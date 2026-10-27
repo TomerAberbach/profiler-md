@@ -85,7 +85,7 @@ formats
   once after the loop. NEVER add a pass over the input only to tally it
 - NEVER index into a plain object with profile-derived strings (e.g. frame
   names): keys like `toString` or `constructor` resolve to `Object.prototype`
-  members. Use a `Map`
+  members. Use a `Map` or an object with a null prototype
 - Undo a difference between formats' encodings of one value (e.g. its case) in
   the parser, so an origin compares one spelling. A spelling the writer chose
   (e.g. a version suffix in speedscope's `exporter`) is the origin's to
