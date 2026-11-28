@@ -72,6 +72,24 @@ test.each([
   expect(md).not.toMatch(/[\u{0}-\u{8}\v\f\u{E}-\u{1F}\u{7F}]/u)
 })
 
+test.each([
+  [`text`, text],
+  [`a code span`, inlineCode],
+])(`unsafe characters serialize as their code points: %s`, (_, node) => {
+  const md = mdastToMarkdown([
+    paragraph([
+      node(
+        `a\u{85}b\u{9B}c\u{2028}d\u{2029}e\u{202E}f\u{2066}g\u{E0041}h\u{E0100}i\u{61C}j\u{200E}k\u{2060}l\u{2064}m\u{FEFF}n`,
+      ),
+    ]),
+  ])
+
+  const [parsed] = parseMd(md).children
+  expect(nodeText(parsed!)).toBe(
+    `a<U+0085>b<U+009B>c<U+2028>d<U+2029>e<U+202E>f<U+2066>g<U+E0041>h<U+E0100>i<U+061C>j<U+200E>k<U+2060>l<U+2064>m<U+FEFF>n`,
+  )
+})
+
 test(`an empty code span stays a code span and cannot open a later one`, () => {
   const location = `x\`\` @user <b>`
 
