@@ -61,14 +61,17 @@ type Segment = {
  * Ordering them for lookup produces a {@link ProcessMaps}.
  */
 export class RecordedMappings {
-  /** Every mapping the process made or inherited, in the order they arrived. */
-  readonly #mappings: Mapping[] = []
+  /**
+   * Every mapping the process made or inherited, in the order they last
+   * arrived.
+   */
+  readonly #mappings = new Set<Mapping>()
 
   /** When the process replaced its address space by an `execve`. */
   readonly #execTimes: number[] = []
 
   public add(mapping: Mapping): void {
-    this.#mappings.push(mapping)
+    this.#mappings.add(mapping)
   }
 
   public addExec(time: number): void {
@@ -77,7 +80,10 @@ export class RecordedMappings {
 
   public inherit(mappings: readonly Mapping[]): void {
     for (const mapping of mappings) {
-      this.#mappings.push(mapping)
+      // Moved to the end, because of mappings with equal times, the one that
+      // arrived last covers the others.
+      this.#mappings.delete(mapping)
+      this.#mappings.add(mapping)
     }
   }
 
@@ -92,7 +98,7 @@ export class RecordedMappings {
         execTime = candidate
       }
     }
-    return this.#mappings.filter(
+    return [...this.#mappings].filter(
       mapping => mapping.time >= execTime && mapping.time <= time,
     )
   }
@@ -105,7 +111,7 @@ export class RecordedMappings {
    */
   public toProcessMaps(): ProcessMaps {
     const starts = imageStarts(this.#execTimes)
-    const mappings = mappingsByImage(this.#mappings, starts)
+    const mappings = mappingsByImage([...this.#mappings], starts)
     const imageOf = (index: number): ProcessImage => ({
       start: starts[index]!,
       segments: segmentsOf(mappings[index]!),
