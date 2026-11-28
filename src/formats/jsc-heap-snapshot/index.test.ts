@@ -375,6 +375,15 @@ describe(`malformed snapshots`, () => {
       normalizeProfileToMdOptions(),
     )
 
+  test.each([`nodes`, `edges`])(
+    `rejects %s that is an object with a length`,
+    field => {
+      expect(() => convert({ ...snapshot, [field]: { length: 1e15 } })).toThrow(
+        `${field} must be an array`,
+      )
+    },
+  )
+
   test(`rejects a GCDebugging snapshot, which auto-detection recognizes`, () => {
     const gcDebugging = { ...snapshot, type: `GCDebugging` }
 

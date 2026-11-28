@@ -42,10 +42,11 @@ formats
 - Cast untyped profile data to typed data for performance. Add a check to a
   parser only where, without it, the conversion would:
   - Lose its place: read past the end of the input or of the enclosing record,
-    loop on a length the remaining bytes can't hold, or read a record by the
-    wrong layout because the value that selects the layout (an encoding, a
-    variant, an allocator) is unknown. Throw, or call
-    `recordTally.endsBefore(...)` where the parser keeps what it read
+    loop on a length the remaining bytes can't hold (including the `length` of
+    JSON that is not an array), or read a record by the wrong layout because the
+    value that selects the layout (an encoding, a variant, an allocator) is
+    unknown. Throw, or call `recordTally.endsBefore(...)` where the parser keeps
+    what it read
   - Drop a record, or replace a record or reference with a default, including
     through a lookup that misses (e.g. a sample referencing a missing node).
     Call `recordTally.skipped(...)`
