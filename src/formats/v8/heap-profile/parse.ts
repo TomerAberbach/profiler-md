@@ -90,11 +90,12 @@ const flattenCallTree = (
   profile: V8HeapProfile,
 ): {
   flatNodes: V8HeapProfileNode[]
-  idToIndex: number[]
+  idToIndex: Map<number, number>
   indexToParentIndex: number[]
 } => {
   const flatNodes: V8HeapProfileNode[] = []
-  const idToIndex: number[] = []
+  // An array would resolve a sample's node ID of `length` or `toString`.
+  const idToIndex = new Map<number, number>()
   const indexToParentIndex: number[] = []
 
   const stack: { node: V8HeapProfileNode; parentIndex: number }[] = [
@@ -104,7 +105,7 @@ const flattenCallTree = (
     const { node, parentIndex } = stack.pop()!
 
     const index = flatNodes.length
-    idToIndex[node.id] = index
+    idToIndex.set(node.id, index)
     node.id = index
     flatNodes.push(node)
     indexToParentIndex.push(parentIndex)
@@ -148,7 +149,7 @@ const VM_STATE_FRAME_NAMES: ReadonlyMap<string, string> = new Map([
 
 function* heapObservations(
   profile: V8HeapProfile,
-  idToIndex: number[],
+  idToIndex: Map<number, number>,
   indexToParentIndex: number[],
   recordTally: RecordTally,
 ): Iterable<Observation> {
@@ -160,7 +161,7 @@ function* heapObservations(
     // V8's sampling heap profiler, which Node's `--heap-prof` writes, returns a
     // sample whose node the call tree omits:
     // https://issues.chromium.org/issues/566593637
-    const nodeIndex = idToIndex[nodeId]
+    const nodeIndex = idToIndex.get(nodeId)
     if (nodeIndex === undefined) {
       missingNodeSamples++
       missingNodeBytes += typeof size === `number` ? size : 0

@@ -163,7 +163,35 @@ const makeIndexToParentIndex = (
     }
   }
   recordTally.skipped(`child reference`, `to a missing node`, missingChildren)
+  recordTally.skipped(
+    `child reference`,
+    `making a node its own ancestor`,
+    breakCycles(indexToParentIndex),
+  )
   return indexToParentIndex
+}
+
+/**
+ * Makes a root of each node whose ancestors include it, so following parents
+ * from any node reaches a root. Returns how many it made.
+ */
+const breakCycles = (indexToParentIndex: Int32Array): number => {
+  let cycleCount = 0
+  // The walk that visited each node, from 1.
+  const indexToWalk = new Int32Array(indexToParentIndex.length)
+  for (let start = 0; start < indexToParentIndex.length; start++) {
+    const walk = start + 1
+    let index = start
+    while (index !== -1 && indexToWalk[index] === 0) {
+      indexToWalk[index] = walk
+      index = indexToParentIndex[index]!
+    }
+    if (index !== -1 && indexToWalk[index] === walk) {
+      indexToParentIndex[index] = -1
+      cycleCount++
+    }
+  }
+  return cycleCount
 }
 
 /**
