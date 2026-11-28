@@ -1758,6 +1758,76 @@ describe(`malformed snapshots`, () => {
     )
   })
 
+  test.each([
+    { scenario: `past the edges`, edgeCounts: [1e15, 0], rejected: 1e15 },
+    {
+      scenario: `that is negative before one that cancels it`,
+      edgeCounts: [-1e15, 1e15 + 1],
+      rejected: -1e15,
+    },
+  ])(
+    `rejects an edge count $scenario`,
+    ({ edgeCounts: [rootEdgeCount, objectEdgeCount], rejected }) => {
+      const snapshot = makeSnapshot()
+      const nodeFieldCount = snapshot.snapshot.meta.node_fields.length
+      const edgeCountOffset =
+        snapshot.snapshot.meta.node_fields.indexOf(`edge_count`)
+      snapshot.nodes[edgeCountOffset] = rootEdgeCount!
+      snapshot.nodes[nodeFieldCount + edgeCountOffset] = objectEdgeCount!
+
+      expect(() => convert(snapshot)).toThrow(
+        `a node's edge count must be within the 1 edges, got: ${rejected}`,
+      )
+    },
+  )
+
+  test.each([`nodes`, `edges`] as const)(
+    `rejects %s that is an object with a length`,
+    field => {
+      const snapshot = makeSnapshot()
+      snapshot[field] = { length: 1e15 } as number[]
+
+      expect(() => convert(snapshot)).toThrow(`${field} must be an array`)
+    },
+  )
+
+  test.each<{
+    scenario: string
+    locations: number[]
+    locationFields: string[]
+    warning: string
+  }>([
+    {
+      scenario: `that are an object with a length`,
+      locations: { length: 1e15 } as number[],
+      locationFields: [`object_index`, `script_id`, `line`, `column`],
+      warning: `warn: skipped 1 location list that is not an array`,
+    },
+    {
+      scenario: `without location fields`,
+      locations: [0],
+      locationFields: [],
+      warning: `warn: skipped 1 location list without location fields`,
+    },
+  ])(
+    `skips locations $scenario, with a warning`,
+    ({ locations, locationFields, warning }) => {
+      const snapshot = makeSnapshot()
+      snapshot.locations = locations
+      snapshot.snapshot.meta.location_fields = locationFields
+
+      const md = convert(snapshot)
+
+      const originLogs = [
+        `debug: origin candidates, in priority order: bun, node, chrome, profile-jl`,
+        `info: fallback origin: chrome`,
+        `debug: no entry marked another origin`,
+      ]
+      expect(md).toBe(convert(makeSnapshot()))
+      expectLogs([...originLogs, warning, ...originLogs])
+    },
+  )
+
   test(`rejects edge counts that don't sum to the edges`, () => {
     expect(() => convert(makeSnapshot({ rootEdgeCount: 0 }))).toThrow(
       `the nodes' edge counts sum to 0 edges, got: 1`,
