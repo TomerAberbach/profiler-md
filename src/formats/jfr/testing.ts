@@ -121,6 +121,27 @@ type JfrMalformations = {
   /** Appends a symbol pool entry whose string has an unknown encoding. */
   unknownStringEncoding?: boolean
 
+  /**
+   * Appends a pool of a type with no fields, which has one entry and claims
+   * more.
+   */
+  overlongEmptyPool?: boolean
+
+  /**
+   * Appends a pool with one entry, of the first of a chain of types. Each type
+   * has two fields of the next type, and the last has these fields.
+   */
+  doublingTypes?: { depth: number; leafFieldCount: number }
+
+  /**
+   * Appends a pool with this many entries, each an array of a type with no
+   * fields, claiming as many elements as the pool's later entries have bytes.
+   */
+  emptyElementArrays?: number
+
+  /** Declares a stack trace's `frames` as a type with a `length` field. */
+  nonArrayFrames?: boolean
+
   /** Bytes appended to the chunk after its last event. */
   trailingBytes?: number[]
 }
@@ -135,6 +156,10 @@ export const makeJfr = ({
     unreadableEventTypes = [],
     overlongStackTraces = [],
     unknownStringEncoding = false,
+    overlongEmptyPool = false,
+    doublingTypes,
+    emptyElementArrays = 0,
+    nonArrayFrames = false,
     trailingBytes = [],
   } = {},
   eventTypesWithoutValueField = [],
@@ -182,7 +207,13 @@ export const makeJfr = ({
   pool.varint(0) // Duration
   pool.varint(0) // Delta
   pool.byte(0) // Flush flags
-  pool.varint(4 + emptyUnknownPools.length) // Pool count
+  pool.varint(
+    4 +
+      emptyUnknownPools.length +
+      (doublingTypes ? 1 : 0) +
+      (emptyElementArrays > 0 ? 1 : 0) +
+      (overlongEmptyPool ? 1 : 0),
+  ) // Pool count
 
   for (const typeId of emptyUnknownPools) {
     pool.varint(typeId)
@@ -232,6 +263,28 @@ export const makeJfr = ({
         pool.varint(0) // Empty `tags` array
       }
     }
+  }
+
+  if (doublingTypes) {
+    pool.varint(FIRST_DOUBLING_TYPE)
+    pool.varint(1)
+    pool.varint(1) // Key
+  }
+
+  if (emptyElementArrays > 0) {
+    pool.varint(EMPTY_ELEMENT_ARRAY)
+    pool.varint(emptyElementArrays)
+    for (let index = 0; index < emptyElementArrays; index++) {
+      pool.varint(index)
+      // A key and a length are at least two bytes.
+      pool.varint(2 * (emptyElementArrays - index - 1))
+    }
+  }
+
+  if (overlongEmptyPool) {
+    pool.varint(EMPTY)
+    pool.varint(2 ** 31)
+    pool.varint(1) // Key
   }
 
   // Events. Field order in each body must match the metadata declaration. A
@@ -319,6 +372,8 @@ export const makeJfr = ({
     eventTypesWithoutValueField,
     unrecognizedFrameLayout,
     untruncatableStackTraces,
+    doublingTypes,
+    nonArrayFrames,
   )
   const constantPool = sizedEvent(CONSTANT_POOL_EVENT, pool)
 
@@ -383,6 +438,8 @@ const makeMetadata = (
   eventTypesWithoutValueField: JfrEventTypeWithoutValueField[],
   unrecognizedFrameLayout: boolean,
   untruncatableStackTraces: boolean,
+  doublingTypes: JfrMalformations[`doublingTypes`],
+  nonArrayFrames: boolean,
 ): ByteWriter => {
   const strings = new StringTable()
 
@@ -448,7 +505,14 @@ const makeMetadata = (
     ]),
     type(STACK_TRACE, `jdk.types.StackTrace`, [
       ...(untruncatableStackTraces ? [] : [field(`truncated`, BOOLEAN)]),
-      field(`frames`, STACK_FRAME, { array: true }),
+      nonArrayFrames
+        ? field(`frames`, FRAMES_WITH_LENGTH)
+        : field(`frames`, STACK_FRAME, { array: true }),
+    ]),
+    type(FRAMES_WITH_LENGTH, `FramesWithLength`, [field(`length`, INT)]),
+    type(EMPTY, `Empty`, []),
+    type(EMPTY_ELEMENT_ARRAY, `EmptyElementArray`, [
+      field(`elements`, EMPTY, { array: true }),
     ]),
     type(EXECUTION_SAMPLE, `jdk.ExecutionSample`, [
       field(`stackTrace`, STACK_TRACE, { constantPool: true }),
@@ -501,6 +565,28 @@ const makeMetadata = (
       field(`allocationSize`, LONG),
     ]),
   ]
+
+  if (doublingTypes) {
+    const { depth, leafFieldCount } = doublingTypes
+    for (let index = 0; index < depth; index++) {
+      const id = FIRST_DOUBLING_TYPE + index
+      classes.push(
+        type(id, `Doubling${index}`, [
+          field(`left`, id + 1),
+          field(`right`, id + 1),
+        ]),
+      )
+    }
+    classes.push(
+      type(
+        FIRST_DOUBLING_TYPE + depth,
+        `DoublingLeaf`,
+        Array.from({ length: leafFieldCount }, (_, index) =>
+          field(`leaf${index}`, INT),
+        ),
+      ),
+    )
+  }
 
   const root: El = {
     name: `root`,
@@ -571,6 +657,11 @@ const LIVE_OBJECT = 28
 const NATIVE_METHOD_SAMPLE = 29
 const THREAD_PARK = 30
 const ACTIVE_SETTING = 31
+
+const FRAMES_WITH_LENGTH = 80
+const EMPTY = 81
+const EMPTY_ELEMENT_ARRAY = 82
+const FIRST_DOUBLING_TYPE = 1000
 
 /** A class id used for a field whose type the metadata never declares. */
 const UNKNOWN_FIELD_CLASS = 901
