@@ -83,12 +83,15 @@ export const phrasing = (
 // represent a backslash directly before a pipe, because the `\|` escape splits
 // the cell before inline parsing and GFM cannot escape a backslash inside a
 // code span (https://github.com/syntax-tree/mdast-util-gfm-table/issues/7), so
-// break the pair with a space.
+// break the pair with a space. An empty code span serializes as two backticks,
+// which can open a code span that a later span's backticks close, so write a
+// space.
 export const inlineCode = (value: string): InlineCode => ({
   type: `inlineCode`,
-  value: toControlPictures(
-    lineEndingsToSpaces(value).replaceAll(String.raw`\|`, String.raw`\ |`),
-  ),
+  value:
+    toControlPictures(
+      lineEndingsToSpaces(value).replaceAll(String.raw`\|`, String.raw`\ |`),
+    ) || ` `,
 })
 
 /**

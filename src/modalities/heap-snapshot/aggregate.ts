@@ -653,15 +653,18 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   #newNodeBuilder(
     categoryOf: (nodeOrdinal: number) => HeapSnapshotNodeCategory,
   ): AggregatedHeapSnapshot[`nodeOf`] {
-    return (ordinal, options) => ({
-      type: `node`,
-      id: ordinal,
-      name: formatRetainerName(this.#retainerOf(ordinal), options),
-      category: categoryOf(ordinal),
-      selfSize: this.#selfSizeOf(ordinal),
-      retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
-      location: this.#entityLocationOf(ordinal),
-    })
+    return (ordinal, options) => {
+      const { name, nameLocation } = this.#retainerOf(ordinal)
+      return {
+        type: `node`,
+        id: ordinal,
+        name: formatName(name, nameLocation, options),
+        category: categoryOf(ordinal),
+        selfSize: this.#selfSizeOf(ordinal),
+        retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
+        location: this.#entityLocationOf(ordinal),
+      }
+    }
   }
 }
 
@@ -777,7 +780,7 @@ export const formatRetainerLabel = (
 export const formatRetainerName = (
   { name = ``, nameLocation }: NodeLabel,
   options: FormattingProfileToMdOptions,
-): string => formatName(name, nameLocation, options)
+): string => formatName(name, nameLocation, options) || `(unknown)`
 
 /**
  * Formats a name as its location where that is relative to the base URL, and
