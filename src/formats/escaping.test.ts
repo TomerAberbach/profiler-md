@@ -108,6 +108,23 @@ test(`a newline in a function name normalizes to a space without breaking struct
   expect(totalTimeTables(md)).toStrictEqual([[functionRow]])
 })
 
+test.each([`x\n+\n+ a`, `x\n-\n- a`, `x\n1.\n1. a`])(
+  `a newline in a unit does not start a list: %j`,
+  unit => {
+    const md = profileToMd({
+      data: JSON.stringify({
+        ...(JSON.parse(makeProfileData(`main`)) as object),
+        profiles: [
+          { type: `sampled`, name: `P`, unit, samples: [[0]], weights: [10] },
+        ],
+      }),
+      format: `speedscope`,
+    })
+
+    expect(parseMd(md).children.map(({ type }) => type)).not.toContain(`list`)
+  },
+)
+
 test(`a backslash-pipe in a function name normalizes with a space without breaking structure`, () => {
   const md = profileToMd({
     data: makeProfileData(String.raw`RegExp: a\|b`),
