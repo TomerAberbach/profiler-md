@@ -1,6 +1,7 @@
 import { createWriteStream } from 'node:fs'
 import { access, constants, stat } from 'node:fs/promises'
 import { dirname } from 'node:path'
+import { toOneLine } from '../helpers/format.ts'
 import type { NormalizedLogger } from '../logger.ts'
 import { isTTY } from './ansis.ts'
 import { CliError, errorCodeOf, isClosedReaderError } from './error.ts'
@@ -52,7 +53,10 @@ export const checkOutputPath = async (outputPath: string): Promise<void> => {
     return
   }
   if (isDirectory) {
-    throw new CliError(`cannot write ${outputPath}: is a directory`, 1)
+    throw new CliError(
+      `cannot write ${toOneLine(outputPath)}: is a directory`,
+      1,
+    )
   }
 }
 
@@ -102,8 +106,8 @@ const writeError = (outputPath: string, error: unknown): CliError => {
   const reason = WRITE_ERROR_REASONS.get(errorCodeOf(error))
   return new CliError(
     reason
-      ? `cannot write ${outputPath}: ${reason}`
-      : `cannot write ${outputPath}`,
+      ? `cannot write ${toOneLine(outputPath)}: ${reason}`
+      : `cannot write ${toOneLine(outputPath)}`,
     1,
     { cause: error },
   )

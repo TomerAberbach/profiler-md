@@ -1,3 +1,5 @@
+import { toOneLine } from './helpers/format.ts'
+
 /**
  * Thrown when a caller's input or options are unusable: an unrecognized
  * format, a malformed profile, an invalid option.
@@ -50,6 +52,4 @@ export const causeChainOf = (error: unknown): unknown[] => {
 
 /** An error's own message on one line, without its causes. */
 export const messageOf = (error: unknown): string =>
-  (error instanceof Error ? error.message : String(error))
-    .replaceAll(/\s+/gu, ` `)
-    .trim()
+  toOneLine(error instanceof Error ? error.message : String(error))

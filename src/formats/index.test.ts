@@ -1918,6 +1918,30 @@ describe(`diffProfiles`, () => {
     )
   })
 
+  test(`states each profile's name on one line when the sides record none in common`, () => {
+    const profilesIn = (...units: string[]): string =>
+      JSON.stringify({
+        $schema: `https://www.speedscope.app/file-format-schema.json`,
+        profiles: units.map(unit => ({
+          type: `sampled`,
+          name: `P`,
+          unit,
+          samples: [[0]],
+          weights: [10],
+        })),
+        shared: { frames: [{ name: `main` }] },
+      })
+
+    expect(() =>
+      diffProfiles(
+        profilesIn(`a\nerror: x`, `u`),
+        profilesIn(`c\n  hint: y`, `v`),
+      ),
+    ).toThrow(
+      `cannot diff inputs with no profiles in common, got: a error: x profile and u profile in the base and c hint: y profile and v profile in the current`,
+    )
+  })
+
   test(`reports a side's parse failure before the pairing failure`, () => {
     expect(() =>
       diffProfiles(

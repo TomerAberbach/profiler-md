@@ -2,6 +2,7 @@ import { glob, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import convertSourceMap from 'convert-source-map'
+import { toOneLine } from '../helpers/format.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import {
   defaultCategorizeFunctions,
@@ -386,7 +387,9 @@ const loadSourceMaps = async (
       patterns.map(async pattern => {
         const matched = await Array.fromAsync(glob(pattern))
         if (matched.length === 0) {
-          logger.warn?.(`--source-maps matched no file, got: ${pattern}`)
+          logger.warn?.(
+            `--source-maps matched no file, got: ${toOneLine(pattern)}`,
+          )
         }
         return matched
       }),
@@ -399,7 +402,7 @@ const loadSourceMaps = async (
       try {
         content = await readFile(path, `utf8`)
       } catch (error) {
-        throw new CliError(`cannot read source map ${path}`, 1, {
+        throw new CliError(`cannot read source map ${toOneLine(path)}`, 1, {
           cause: error,
         })
       }
@@ -407,7 +410,7 @@ const loadSourceMaps = async (
       try {
         return parseSourceMap(content, path, logger)
       } catch (error) {
-        throw new CliError(`cannot parse source map ${path}`, 1, {
+        throw new CliError(`cannot parse source map ${toOneLine(path)}`, 1, {
           cause: error,
         })
       }
@@ -432,7 +435,7 @@ const parseSourceMap = (
     sourceMap = resolveSourceMapSources(JSON.parse(content) as SourceMap, path)
   }
   logger.debug?.(
-    `loaded ${inlineSourceMap ? `inline` : `JSON`} source map from ${path} for generated file ${sourceMap.file ?? `<none>`} with ${sourceMap.sources.length} sources`,
+    `loaded ${inlineSourceMap ? `inline` : `JSON`} source map from ${toOneLine(`${path} for generated file ${sourceMap.file ?? `<none>`}`)} with ${sourceMap.sources.length} sources`,
   )
   return sourceMap
 }

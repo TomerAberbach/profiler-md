@@ -1,5 +1,5 @@
 import plur from 'plur'
-import { formatConjunction } from '../helpers/format.ts'
+import { formatConjunction, toOneLine } from '../helpers/format.ts'
 import type { Logger } from '../logger.ts'
 
 export type Metric = (
@@ -181,7 +181,9 @@ const warnSideUnmatchedMetrics = (
   if (metrics.length > 0) {
     logger.warn?.(
       `diff omits metrics only the ${side} side measures, got: ${formatConjunction(
-        metrics.map(metric => metric.phrases.pastParticipleVerbPhrase),
+        metrics.map(metric =>
+          toOneLine(metric.phrases.pastParticipleVerbPhrase),
+        ),
       )}`,
     )
   }
