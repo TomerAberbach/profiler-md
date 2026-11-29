@@ -10,6 +10,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # `pnpm/action-setup` runs `pnpm store prune` before it caches the store, and
+  # prune deletes each file that no project hard links. pnpm clones files on
+  # macOS by default, so prune would empty the store.
+  npm_config_package_import_method: hardlink
+
 jobs:
   # Checks whose outcome is the same on every platform run once, so they don't
   # compete with the tests for the matrix runners' cores.
