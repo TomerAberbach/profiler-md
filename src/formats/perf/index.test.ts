@@ -516,6 +516,75 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`processes that fork each other repeatedly do not multiply their mappings`, () => {
+    const forks = Array.from({ length: 100 }, (_, index) => [
+      forkRecord({ pid: 2, parentPid: 1, time: 2 * index + 1 }),
+      forkRecord({ pid: 1, parentPid: 2, time: 2 * index + 2 }),
+    ]).flat()
+
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        records: [
+          workloadMapping,
+          ...forks,
+          sampleRecord({
+            pid: 2,
+            callchain: [CONTEXT_USER, 0x40_12_34],
+            time: 300,
+          }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x1234`,
+          Location: `/src/workload`,
+        },
+      ],
+    ])
+  })
+
+  test(`a mapping inherited again covers one made at the same time by the pid's previous process`, () => {
+    const mapping = { start: 0x40_00_00, length: 0x1_00_00, time: 1 }
+
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        records: [
+          mmapRecord({ pid: 1, path: `/src/parent`, ...mapping }),
+          forkRecord({ pid: 2, parentPid: 1, time: 1 }),
+          mmapRecord({ pid: 2, path: `/src/previous`, ...mapping }),
+          forkRecord({ pid: 2, parentPid: 1, time: 2 }),
+          sampleRecord({
+            pid: 2,
+            callchain: [CONTEXT_USER, 0x40_12_34],
+            time: 3,
+          }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x1234`,
+          Location: `/src/parent`,
+        },
+      ],
+    ])
+  })
+
   test(`a forked process inherits the mappings its parent had when it forked`, () => {
     // The kernel reports the parent's mappings and the fork, and nothing about
     // the child's copy of the address space. A grandchild inherits through its
