@@ -4,7 +4,6 @@ description: |
   Profile a program, find its costliest functions or nodes, and lower their
   cost.
 argument-hint: '[what to optimize or focus on]'
-allowed-tools: Bash(profiler-md *)
 ---
 
 Profile a program, find its costliest functions or nodes, and lower their cost.
