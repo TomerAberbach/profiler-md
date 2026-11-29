@@ -60,6 +60,13 @@ export const parseJSCHeapSnapshot = (
   if (type === `GCDebugging`) {
     throw new FormatParseError(`unsupported snapshot type, got: ${type}`)
   }
+  // An object's `length` is whatever the input states, so looping over one reads
+  // past what the input contains.
+  for (const [name, array] of Object.entries({ nodes, edges })) {
+    if (!Array.isArray(array)) {
+      throw new FormatParseError(`${name} must be an array`)
+    }
+  }
   const nodeCount = nodes.length / NODE_FIELD_COUNT
   const rawEdgeCount = edges.length / EDGE_FIELD_COUNT
 

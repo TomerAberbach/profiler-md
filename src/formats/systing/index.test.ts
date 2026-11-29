@@ -440,6 +440,11 @@ describe(`convert`, () => {
       warning: `warn: skipped 2 records other than an array`,
     },
     {
+      scenario: `a stack whose frames are not an array`,
+      lines: [`["s", 99, {"length": 1e15}]`],
+      warning: `warn: skipped 1 stack whose frames are not an array`,
+    },
+    {
       scenario: `a sample referencing a missing stack`,
       lines: [`["x", 1, 9, 1, 4]`],
       warning: `warn: skipped 4 samples referencing a missing stack`,

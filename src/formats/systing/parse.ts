@@ -176,6 +176,12 @@ class SystingProfileBuilder {
   }
 
   #addStack(id: number, frameIds: number[]): void {
+    // An object's `length` is whatever the input states, so looping over one
+    // reads past what the input contains.
+    if (!Array.isArray(frameIds)) {
+      this.#recordTally.skipped(`stack`, `whose frames are not an array`)
+      return
+    }
     const frameIndices = new Array<number>(frameIds.length)
     for (let i = 0; i < frameIds.length; i++) {
       const index = this.#frameIndices.get(frameIds[i]!)
