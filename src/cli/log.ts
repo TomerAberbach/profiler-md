@@ -1,6 +1,7 @@
 import { choice, normalizeInput } from '@optique/core/valueparser'
 import type { ValueParser } from '@optique/core/valueparser'
 import { createEnvContext } from '@optique/env'
+import { toVisible } from '../helpers/visible.ts'
 import { LOG_LEVELS, normalizeLogger } from '../logger.ts'
 import type { Logger, LogLevel } from '../logger.ts'
 import { stderrSupportsColor } from './ansis.ts'
@@ -61,7 +62,7 @@ export const makeCliLogger = (): CliLogger => {
     (label: keyof KindlingPalette[`log`]) =>
     (message: string): void => {
       // eslint-disable-next-line local/no-standard-stream-write -- this is the logger
-      process.stderr.write(`${log[label](`${label}:`)} ${message}\n`)
+      process.stderr.write(`${log[label](`${label}:`)} ${toVisible(message)}\n`)
       wrote = true
     }
   return {

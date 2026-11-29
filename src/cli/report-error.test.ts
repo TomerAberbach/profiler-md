@@ -48,6 +48,15 @@ test(`reports a plain error as a bug, with its trace`, () => {
   expectLogs([`error: the invariant broke`])
 })
 
+test(`replaces control characters in a bug report's trace`, () => {
+  expect(() => report(new Error(`a\u{1B}[2Kb`))).toThrow(EXIT)
+
+  const lines = stderr.join(``).split(`\n`)
+  expect(lines[0]).toBe(`error: a␛[2Kb`)
+  expect(lines[4]).toBe(`Error: a␛[2Kb`)
+  expectLogs([`error: a\u{1B}[2Kb`])
+})
+
 test(`reports a thrown non-error as a bug`, () => {
   expect(() => report(`oops`)).toThrow(EXIT)
 
