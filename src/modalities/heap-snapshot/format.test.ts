@@ -30,6 +30,42 @@ import {
 const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
 
 describe(`formatHeapSnapshot`, () => {
+  test(`labels an entity and a retainer with no name as unknown`, () => {
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        constructors: [
+          makeAggregatedHeapSnapshotConstructor({
+            name: ``,
+            selfSize: 100,
+            retainedSize: 100,
+            instanceCount: 1,
+          }),
+        ],
+      }),
+      ...makeRetainerHops([
+        [
+          {
+            edge: { type: `property`, name: `p` },
+            retainer: { id: 1, name: `` },
+          },
+        ],
+      ]),
+    }
+
+    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+
+    expect(selfSizeRetainerPathTables(md, `(unknown)`)).toStrictEqual([
+      [
+        {
+          '%': `0.0%`,
+          Size: `0 B`,
+          Nodes: `1`,
+          Path: `(unknown) ←.p– (unknown)`,
+        },
+      ],
+    ])
+  })
+
   test(`shows all nodes when a custom showEntry would hide every one`, () => {
     const snapshot = makeAggregatedHeapSnapshot({
       constructors: [

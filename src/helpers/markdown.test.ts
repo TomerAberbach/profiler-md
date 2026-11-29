@@ -1,8 +1,10 @@
+import type { Heading } from 'mdast'
 import { expect, test } from 'vitest'
 import {
   heading,
   inlineCode,
   mdastToMarkdown,
+  nameLocationPhrasing,
   nodeText,
   paragraph,
   phrasing,
@@ -68,6 +70,22 @@ test.each([
 
   expect(md).toContain(`a\u{2400}b\u{2401}c\u{241B}d\u{2421}e\tf`)
   expect(md).not.toMatch(/[\u{0}-\u{8}\v\f\u{E}-\u{1F}\u{7F}]/u)
+})
+
+test(`an empty code span stays a code span and cannot open a later one`, () => {
+  const location = `x\`\` @user <b>`
+
+  const md = mdastToMarkdown([
+    heading(5, nameLocationPhrasing(``, inlineCode(location))),
+  ])
+
+  const [node] = parseMd(md).children
+  expect((node as Heading).children).toMatchObject([
+    { type: `inlineCode`, value: ` ` },
+    { type: `text`, value: ` (` },
+    { type: `inlineCode`, value: location },
+    { type: `text`, value: `)` },
+  ])
 })
 
 test(`trusted formatter characters serialize unescaped`, () => {

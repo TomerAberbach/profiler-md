@@ -393,7 +393,7 @@ class ShownRetainerPaths {
       throw new Error(`retainer path formatted outside a recording`)
     }
 
-    const nodeName = formatRetainerName(node, this.#options) || `(unknown)`
+    const nodeName = formatRetainerName(node, this.#options)
     return steps.length === 0
       ? `${nodeName} ← ${GC_ROOT_NAME}`
       : steps.reduce((path, { edge, retainer }) => {

@@ -167,8 +167,7 @@ const entityColumns = (
 ): Table<{ entity: LabeledEntity }> => [
   {
     header: nameLabel,
-    cellOf: row =>
-      codeCell(formatRetainerName(row.entity, options) || `(unknown)`),
+    cellOf: row => codeCell(formatRetainerName(row.entity, options)),
   },
   ...(hasLocation
     ? [
