@@ -6,6 +6,7 @@ import {
   mkdtemp,
   readFile,
   rm,
+  symlink,
   writeFile,
 } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -723,6 +724,77 @@ test.concurrent(
     await rm(dir, { recursive: true })
   },
 )
+
+test.concurrent.each([
+  {
+    scenario: `a glob does not match a link to a file`,
+    pattern: `*.map`,
+    applied: false,
+  },
+  {
+    scenario: `a glob does not match a file in a linked directory`,
+    pattern: `linked*/*.map`,
+    applied: false,
+  },
+  {
+    scenario: `a glob matches a file in a linked directory it names`,
+    pattern: `linked-directory/*.map`,
+    applied: true,
+  },
+  {
+    scenario: `a glob with a doubled slash does not match a file in a linked directory`,
+    pattern: `/{linked-directory,x}/*.map`,
+    applied: false,
+  },
+  {
+    scenario: `a glob with a doubled slash matches a file`,
+    pattern: `directory//*.map`,
+    applied: true,
+  },
+  {
+    scenario: `a glob does not match a link whose name is the glob`,
+    pattern: `!(x).map`,
+    applied: false,
+  },
+  {
+    scenario: `a recursive glob matches a file but not the directory it names`,
+    pattern: `directory/**`,
+    applied: true,
+  },
+  {
+    scenario: `a path names a link to a file`,
+    pattern: `linked.map`,
+    applied: true,
+  },
+])(`--source-maps: $scenario`, async ({ pattern, applied }) => {
+  const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+  const sourceMapPath = join(dir, `directory`, `a.map`)
+  await mkdir(join(dir, `directory`))
+  await writeFile(
+    sourceMapPath,
+    JSON.stringify({
+      version: 3,
+      file: tscWorkloadUrl,
+      sources: [`/mapped/original.ts`],
+      names: [],
+      mappings: typeCheckProjectMappings,
+    }),
+  )
+  await symlink(sourceMapPath, join(dir, `linked.map`))
+  await symlink(sourceMapPath, join(dir, `!(x).map`))
+  await symlink(join(dir, `directory`), join(dir, `linked-directory`))
+
+  const { status, stdout } = await runCli([
+    cpuProfilePath,
+    `--source-maps`,
+    `${dir}/${pattern}`,
+  ])
+
+  expect(status).toBe(0)
+  expect(stdout.includes(`/mapped/original.ts`)).toBe(applied)
+
+  await rm(dir, { recursive: true })
+})
 
 test.concurrent(
   `--source-maps warns about a glob matching no file`,

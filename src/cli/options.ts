@@ -1,5 +1,5 @@
-import { glob, readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { glob, lstat, readFile } from 'node:fs/promises'
+import { normalize, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import convertSourceMap from 'convert-source-map'
 import { toOneLine } from '../helpers/format.ts'
@@ -385,7 +385,7 @@ const loadSourceMaps = async (
   const paths = (
     await Promise.all(
       patterns.map(async pattern => {
-        const matched = await Array.fromAsync(glob(pattern))
+        const matched = await sourceMapPathsOf(pattern)
         if (matched.length === 0) {
           logger.warn?.(
             `--source-maps matched no file, got: ${toOneLine(pattern)}`,
@@ -417,6 +417,51 @@ const loadSourceMaps = async (
     }),
   )
 }
+
+const sourceMapPathsOf = async (pattern: string): Promise<string[]> => {
+  const paths = []
+  for await (const path of glob(pattern)) {
+    if (await isNamedOrRegularFile(path, pattern)) {
+      paths.push(path)
+    }
+  }
+  return paths
+}
+
+/**
+ * Whether {@link pattern} names {@link path} in full, or {@link path} is a
+ * regular file reached through no link below the directories
+ * {@link pattern} names.
+ *
+ * An attacker can put a link to any file the user can read, or a pipe, where a
+ * glob matches it. The caller chose what a name in the pattern refers to.
+ */
+const isNamedOrRegularFile = async (
+  path: string,
+  pattern: string,
+): Promise<boolean> => {
+  const segments = normalize(path).split(sep)
+  const patternSegments = normalize(pattern).split(sep)
+  const unnamedIndex = segments.findIndex(
+    (segment, index) =>
+      segment !== patternSegments[index] || GLOB_CHARACTER.test(segment),
+  )
+  if (unnamedIndex === -1) {
+    // `directory/**` also matches the directory.
+    return segments.length === patternSegments.length
+  }
+
+  for (let end = unnamedIndex + 1; end < segments.length; end++) {
+    const stats = await lstat(segments.slice(0, end).join(sep))
+    if (stats.isSymbolicLink()) {
+      return false
+    }
+  }
+  return (await lstat(path)).isFile()
+}
+
+/** A link's name can equal the glob that matches it, such as `*.map`. */
+const GLOB_CHARACTER = /[*?[{(\\]/u
 
 const parseSourceMap = (
   content: string,
