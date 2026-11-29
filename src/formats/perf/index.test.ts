@@ -971,7 +971,7 @@ describe(`convert`, () => {
       options(),
     )
 
-    expect(profileTitles(md)).toStrictEqual([`Kmem:kmalloc profile`])
+    expect(profileTitles(md)).toStrictEqual([`kmem:kmalloc profile`])
   })
 
   test(`the streaming parse reads what the whole-file parse does`, async () => {
