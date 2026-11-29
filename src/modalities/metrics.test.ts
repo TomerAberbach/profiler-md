@@ -112,6 +112,24 @@ describe(`parseMetric`, () => {
     })
   })
 
+  test.each([``, `widgets`])(
+    `labels a metric with no name in the unit %j`,
+    unit => {
+      const metric = parseMetric({ name: ``, unit })
+
+      expect(metric).toMatchObject({
+        type: `count`,
+        proseUnit: unit,
+        phrases: {
+          titleNoun: `(unnamed)`,
+          columnNoun: `(unnamed)`,
+          proseNoun: `(unnamed)`,
+          pastParticipleVerbPhrase: `(unnamed) recorded`,
+        },
+      })
+    },
+  )
+
   test(`returns count metric for "none" unit`, () => {
     const metric = parseMetric({ name: `foo`, unit: `none` })
 

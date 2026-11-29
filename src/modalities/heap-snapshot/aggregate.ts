@@ -15,6 +15,7 @@ import type {
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
+import { nameOrUnnamed } from '../name.ts'
 import {
   CategoryKeys,
   EntityCategorizer,
@@ -294,8 +295,18 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     this.#edgeCount = edgeCount
     this.#nodeAdjacencyGraph = nodeAdjacencyGraph
     this.#selfSizeOf = selfSizeOf
-    this.#retainerEdgeOf = retainerEdgeOf
-    this.#retainerOf = retainerOf
+    this.#retainerEdgeOf = (retainerOrdinal, edgeIndex) => {
+      const edge = retainerEdgeOf(retainerOrdinal, edgeIndex)
+      return edge.type === `property` && !edge.name
+        ? { ...edge, name: nameOrUnnamed(edge.name) }
+        : edge
+    }
+    this.#retainerOf = nodeOrdinal => {
+      const retainer = retainerOf(nodeOrdinal)
+      return retainer.name
+        ? retainer
+        : { ...retainer, name: nameOrUnnamed(retainer.name) }
+    }
     this.#isInternalNode = isInternalNode
     this.#unresolvedCategoryOf = unresolvedCategoryOf
 
@@ -358,7 +369,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     node: Extract<HeapSnapshotNode, { type: `constructor` }>,
     categoryKey: number,
   ): void {
-    const { name, location, nameLocation } = node
+    const { location, nameLocation } = node
+    const name = nameOrUnnamed(node.name)
     const selfSize = this.#selfSizeOf(nodeOrdinal)
     const retainedSize = this.#nodeOrdinalToRetainedSize[nodeOrdinal]!
     const key = nodeKey(name, location)

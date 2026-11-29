@@ -1,4 +1,5 @@
 import { parseMetric } from '../../modalities/metrics.ts'
+import { nameOrUnnamed } from '../../modalities/name.ts'
 import type {
   Trace,
   TraceEvent,
@@ -138,8 +139,8 @@ class TraceEventParser {
     this.#nameCounterGauges(hasSeveralProcesses)
     return parsedThreads.map(thread => ({
       name: hasSeveralProcesses
-        ? `${this.#pidToName.get(thread.pid) ?? UNNAMED} / ${thread.name ?? UNNAMED}`
-        : (thread.name ?? UNNAMED),
+        ? `${nameOrUnnamed(this.#pidToName.get(thread.pid))} / ${nameOrUnnamed(thread.name)}`
+        : nameOrUnnamed(thread.name),
     }))
   }
 
@@ -150,7 +151,7 @@ class TraceEventParser {
         const counterGauge =
           seriesToReadings.size === 1 ? name : `${name} ${series}`
         const gauge = hasSeveralProcesses
-          ? `${this.#pidToName.get(pid) ?? UNNAMED} / ${counterGauge}`
+          ? `${nameOrUnnamed(this.#pidToName.get(pid))} / ${counterGauge}`
           : counterGauge
         for (const reading of readings) {
           reading.gauge = gauge
@@ -433,9 +434,6 @@ type ParsedThread = {
   spans: TraceSpan[]
   instants: TraceInstant[]
 }
-
-/** The name shown for a process or thread no metadata event names. */
-const UNNAMED = `(unnamed)`
 
 const COUNTER_METRIC = parseMetric({ name: `value`, unit: `none` })
 
