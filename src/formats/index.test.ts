@@ -89,6 +89,41 @@ describe(`compressed inputs`, () => {
   /** A decoding attempt identifies brotli, and it consumes a stream. */
   const MAGIC_CODECS = CODECS.filter(([name]) => name !== `brotli`)
 
+  const maxDecompressedSize = bytes.length - 1
+  const TOO_LARGE = new ProfilerMdError(
+    `the decompressed input must be at most maxDecompressedSize bytes, got: more than ${maxDecompressedSize} bytes`,
+  )
+
+  test.each(CODECS)(
+    `profileToMd rejects a %s input past maxDecompressedSize`,
+    (_, compressed) => {
+      expect(() => profileToMd(compressed, { maxDecompressedSize })).toThrow(
+        TOO_LARGE,
+      )
+      expect(() =>
+        profileToMd(
+          { data: compressed, format: `speedscope` },
+          { maxDecompressedSize },
+        ),
+      ).toThrow(TOO_LARGE)
+    },
+  )
+
+  test.each(CODECS)(
+    `profileToMdAsync rejects a %s input past maxDecompressedSize`,
+    async (_, compressed) => {
+      await expect(
+        profileToMdAsync(new Blob([compressed]), { maxDecompressedSize }),
+      ).rejects.toThrow(TOO_LARGE)
+      await expect(
+        profileToMdAsync(
+          { data: new Blob([compressed]), format: `speedscope` },
+          { maxDecompressedSize },
+        ),
+      ).rejects.toThrow(TOO_LARGE)
+    },
+  )
+
   test.each(CODECS)(`profileToMd detects a %s input`, (_, compressed) => {
     expect(profileToMd(compressed)).toBe(NO_DATA)
     expect(

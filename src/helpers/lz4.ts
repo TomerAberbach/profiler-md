@@ -1,5 +1,5 @@
 import { DynamicTypedArray } from './array.ts'
-import { ByteQueue } from './bytes.ts'
+import { ByteQueue, SizeLimitError } from './bytes.ts'
 
 /** The little-endian magic that begins an LZ4 frame. */
 const FRAME_MAGIC = 0x18_4d_22_04
@@ -16,14 +16,18 @@ export const isLz4Frame = (bytes: Uint8Array): boolean =>
 /**
  * Decompresses the concatenated LZ4 frames in {@link bytes}.
  *
- * @throws if the bytes are not a well-formed LZ4 frame.
+ * @throws if the bytes are not a well-formed LZ4 frame, or a
+ * {@link SizeLimitError} if they decompress to more than {@link maxSize} bytes.
  */
-export const decompressLz4Frame = (bytes: Uint8Array): Uint8Array => {
+export const decompressLz4Frame = (
+  bytes: Uint8Array,
+  maxSize: number = Number.POSITIVE_INFINITY,
+): Uint8Array => {
   const output = new GrowableBytes(
     Math.max(bytes.length, WINDOW_SIZE),
-    Math.min(bytes.length * MAXIMUM_RATIO, MAXIMUM_RESERVATION),
+    Math.min(bytes.length * MAXIMUM_RATIO, MAXIMUM_RESERVATION, maxSize),
   )
-  const decoder = new Lz4FrameDecoder(output)
+  const decoder = new Lz4FrameDecoder(output, maxSize)
   decoder.push(bytes)
   decoder.end()
   return output.toBytes()
@@ -37,17 +41,20 @@ export const decompressLz4Frame = (bytes: Uint8Array): Uint8Array => {
  * may reach, and the bytes of the block it is decoding, so memory is bounded
  * by the block size a frame declares (at most 4 MiB) however large the input.
  *
- * The returned stream errors if the bytes are not a well-formed LZ4 frame.
+ * The returned stream errors if the bytes are not a well-formed LZ4 frame, or
+ * with a {@link SizeLimitError} if they decompress to more than {@link maxSize}
+ * bytes.
  */
 export const decompressLz4FrameStream = (
   stream: ReadableStream<Uint8Array>,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): ReadableStream<Uint8Array> => {
   let decoder: Lz4FrameDecoder
   return stream.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       start: controller => {
         const output = new Lz4Window()
-        decoder = new Lz4FrameDecoder(output, () => {
+        decoder = new Lz4FrameDecoder(output, maxSize, () => {
           const bytes = output.read()
           if (bytes.length > 0) {
             controller.enqueue(bytes)
@@ -95,11 +102,18 @@ class Lz4FrameDecoder {
   #frame: FrameDescriptor | undefined
   /** The block whose bytes are awaited, or `undefined` between blocks. */
   #block: BlockHeader | undefined
+  /** How many more bytes the input may decompress to. */
+  #remainingSize: number
   /** Bytes to discard before reading on: a skippable frame or a checksum. */
   #skip = 0
 
-  public constructor(output: Lz4Output, onBlock: () => void = () => {}) {
+  public constructor(
+    output: Lz4Output,
+    maxSize: number,
+    onBlock: () => void = () => {},
+  ) {
     this.#output = output
+    this.#remainingSize = maxSize
     this.#onBlock = onBlock
   }
 
@@ -226,9 +240,17 @@ class Lz4FrameDecoder {
     }
     const bytes = this.#input.take(block.size)
     if (block.compressed) {
-      decompressBlock(bytes, this.#output)
+      this.#remainingSize -= decompressBlock(
+        bytes,
+        this.#output,
+        this.#remainingSize,
+      )
     } else {
+      if (bytes.length > this.#remainingSize) {
+        throw new SizeLimitError()
+      }
       this.#output.append(bytes)
+      this.#remainingSize -= bytes.length
     }
     this.#block = undefined
     this.#skip = frame.hasBlockChecksums ? 4 : 0
@@ -252,16 +274,22 @@ const maximumBlockSizeOf = (descriptor: number): number => {
 }
 
 /**
- * Decompresses the LZ4 block {@link bytes} into {@link output}.
+ * Decompresses the LZ4 block {@link bytes} into {@link output}, returning the
+ * decompressed size, which is at most {@link maxSize}.
  *
  * A block is a series of sequences, each a run of literal bytes followed by a
  * match copied from earlier output. In linked mode a match may reach back into
  * a previous block, so matches are copied from the accumulated output rather
  * than from this block alone.
  */
-const decompressBlock = (bytes: Uint8Array, output: Lz4Output): void => {
+const decompressBlock = (
+  bytes: Uint8Array,
+  output: Lz4Output,
+  maxSize: number,
+): number => {
   const end = bytes.length
   let offset = 0
+  let size = 0
   while (offset < end) {
     const token = bytes[offset++]!
 
@@ -274,6 +302,10 @@ const decompressBlock = (bytes: Uint8Array, output: Lz4Output): void => {
     const literalsEnd = offset + literalLength
     if (literalsEnd > end) {
       throw new Error(`LZ4 literals run past the end of the block`)
+    }
+    size += literalLength
+    if (size > maxSize) {
+      throw new SizeLimitError()
     }
     output.append(bytes.subarray(offset, literalsEnd))
     offset = literalsEnd
@@ -297,8 +329,14 @@ const decompressBlock = (bytes: Uint8Array, output: Lz4Output): void => {
       matchLength += readLengthExtension(bytes, offset, end)
       offset += lengthExtensionSize(bytes, offset, end)
     }
-    output.copyWithin(matchOffset, matchLength + MINIMUM_MATCH_LENGTH)
+    matchLength += MINIMUM_MATCH_LENGTH
+    size += matchLength
+    if (size > maxSize) {
+      throw new SizeLimitError()
+    }
+    output.copyWithin(matchOffset, matchLength)
   }
+  return size
 }
 
 /** Sums the `0xff`-terminated length extension bytes beginning at {@link offset}. */

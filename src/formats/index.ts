@@ -273,15 +273,19 @@ const prepareNormalizedInput = (
     logFormat(format, `specified`, options)
 
     const formatSpec = formatToSpec[format]
-    const result = withDecompressed(data, decompressed =>
-      parseAsFormat(formatSpec, decompressed),
+    const result = withDecompressed(
+      data,
+      decompressed => parseAsFormat(formatSpec, decompressed),
+      options.maxDecompressedSize,
     )
     return prepareParseResult(result, options, format, origin)
   }
 
   // Detection reads the data several times.
-  const detected = withBufferedDecompressed(data, decompressed =>
-    detectFormat(decompressed, options),
+  const detected = withBufferedDecompressed(
+    data,
+    decompressed => detectFormat(decompressed, options),
+    options.maxDecompressedSize,
   )
   logFormat(detected.format, `detected`, options)
 
@@ -300,15 +304,19 @@ const prepareNormalizedInputAsync = async (
     logFormat(format, `specified`, options)
 
     const formatSpec = formatToSpec[format]
-    const result = await withDecompressedAsync(data, decompressed =>
-      parseAsFormatAsync(formatSpec, decompressed),
+    const result = await withDecompressedAsync(
+      data,
+      decompressed => parseAsFormatAsync(formatSpec, decompressed),
+      options.maxDecompressedSize,
     )
     return prepareParseResult(result, options, format, origin)
   }
 
   // Detection reads the data several times.
-  const detected = await withBufferedDecompressedAsync(data, decompressed =>
-    detectFormatAsync(decompressed, options),
+  const detected = await withBufferedDecompressedAsync(
+    data,
+    decompressed => detectFormatAsync(decompressed, options),
+    options.maxDecompressedSize,
   )
   logFormat(detected.format, `detected`, options)
 

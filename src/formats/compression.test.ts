@@ -325,6 +325,78 @@ describe(`withBufferedDecompressedAsync`, () => {
   })
 })
 
+describe(`maxSize`, () => {
+  const codecs: [string, Uint8Array][] = [
+    [`gzip`, gzipped],
+    [`an LZ4 frame`, lz4ed],
+    [`brotli`, brotlied],
+  ]
+  const error = `the decompressed input must be at most maxDecompressedSize bytes, got: more than ${text.length - 1} bytes`
+
+  test.each(codecs)(`allows %s that decompresses to it`, (_, compressed) => {
+    expect(withDecompressed(compressed, readText, text.length)).toBe(
+      new TextDecoder().decode(text),
+    )
+  })
+
+  test.each(codecs)(`rejects %s that decompresses past it`, (_, compressed) => {
+    expect(() =>
+      withDecompressed(compressed, readText, text.length - 1),
+    ).toThrow(new ProfilerMdError(error))
+  })
+
+  test.each(codecs)(
+    `allows a blob of %s that decompresses to it`,
+    async (_, compressed) => {
+      await expect(
+        withDecompressedAsync(
+          new Blob([compressed]),
+          readTextAsync,
+          text.length,
+        ),
+      ).resolves.toBe(new TextDecoder().decode(text))
+    },
+  )
+
+  test.each(codecs)(
+    `rejects a blob of %s that decompresses past it`,
+    async (_, compressed) => {
+      await expect(
+        withDecompressedAsync(
+          new Blob([compressed]),
+          readTextAsync,
+          text.length - 1,
+        ),
+      ).rejects.toThrow(new ProfilerMdError(error))
+    },
+  )
+
+  test.each(codecs)(
+    `rejects a stream of %s that decompresses past it when buffering`,
+    async (_, compressed) => {
+      await expect(
+        withBufferedDecompressedAsync(
+          streamOf(...chunk(compressed, 5)),
+          readTextAsync,
+          text.length - 1,
+        ),
+      ).rejects.toThrow(new ProfilerMdError(error))
+    },
+  )
+
+  test(`allows uncompressed data past it`, () => {
+    expect(withDecompressed(text, readText, 1)).toBe(
+      new TextDecoder().decode(text),
+    )
+  })
+
+  test(`allows a size past the largest buffer`, () => {
+    expect(withDecompressed(gzipped, readText, Number.MAX_SAFE_INTEGER)).toBe(
+      new TextDecoder().decode(text),
+    )
+  })
+})
+
 /**
  * Whether the runtime decodes brotli streams on this host. The web runtime
  * needs a `DecompressionStream` that accepts brotli, which older Node 22
@@ -374,15 +446,25 @@ describe.each<[string, CompressionRuntime]>([
   )
 
   test.runIf(name === `node`)(`decodes synchronously`, () => {
-    expect(runtime.decompressGzip(gzipped)).toStrictEqual(text)
-    expect(runtime.tryDecompressBrotli(brotlied)).toStrictEqual(text)
-    expect(runtime.tryDecompressBrotli(text)).toBeUndefined()
+    expect(
+      runtime.decompressGzip(gzipped, Number.POSITIVE_INFINITY),
+    ).toStrictEqual(text)
+    expect(
+      runtime.tryDecompressBrotli(brotlied, Number.POSITIVE_INFINITY),
+    ).toStrictEqual(text)
+    expect(
+      runtime.tryDecompressBrotli(text, Number.POSITIVE_INFINITY),
+    ).toBeUndefined()
   })
 
   test.skipIf(name === `node`)(`cannot decode synchronously`, () => {
-    expect(() => runtime.decompressGzip(gzipped)).toThrow(
+    expect(() =>
+      runtime.decompressGzip(gzipped, Number.POSITIVE_INFINITY),
+    ).toThrow(
       /^cannot decompress a gzip input synchronously in this runtime\n {2}hint: /u,
     )
-    expect(runtime.tryDecompressBrotli(brotlied)).toBeUndefined()
+    expect(
+      runtime.tryDecompressBrotli(brotlied, Number.POSITIVE_INFINITY),
+    ).toBeUndefined()
   })
 })

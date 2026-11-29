@@ -1,5 +1,6 @@
 import { fc, test } from '@fast-check/vitest'
 import { describe, expect } from 'vitest'
+import { SizeLimitError } from './bytes.ts'
 import {
   decompressLz4Frame,
   decompressLz4FrameStream,
@@ -98,6 +99,27 @@ describe(`decompressLz4Frame`, () => {
         ),
       ),
     ).toBe(`abcd`)
+  })
+
+  test(`rejects a match that decompresses past the size limit`, () => {
+    // One literal, then a match of 1044 bytes.
+    const compressed = lz4FrameOf([
+      [0x1f, ...codes(`a`), 0x01, 0x00, 0xff, 0xff, 0xff, 0xff, 0x05],
+    ])
+
+    expect(decompressLz4Frame(compressed, 1045)).toHaveLength(1045)
+    expect(() => decompressLz4Frame(compressed, 1044)).toThrow(SizeLimitError)
+  })
+
+  test(`applies the size limit across blocks and frames`, () => {
+    const frame = lz4FrameOf([
+      [0x40, ...codes(`abcd`)],
+      [0x20, ...codes(`ef`)],
+    ])
+    const compressed = new Uint8Array([...frame, ...frame])
+
+    expect(decompressLz4Frame(compressed, 12)).toHaveLength(12)
+    expect(() => decompressLz4Frame(compressed, 11)).toThrow(SizeLimitError)
   })
 
   test(`does not allocate a declared size the bytes cannot decompress to`, () => {
@@ -217,6 +239,17 @@ describe(`decompressLz4FrameStream`, () => {
     )
 
     expect(chunks.map(text)).toStrictEqual([`abcd`, `ef`, `g`])
+  })
+
+  test(`errors on one chunk that decompresses past the size limit`, async () => {
+    const compressed = lz4FrameOf([
+      [0x40, ...codes(`abcd`)],
+      [0x20, ...codes(`ef`)],
+    ])
+
+    await expect(
+      bytesOf(decompressLz4FrameStream(streamOf(compressed), 5)),
+    ).rejects.toThrow(SizeLimitError)
   })
 
   test(`errors on an input ending inside a block`, async () => {
