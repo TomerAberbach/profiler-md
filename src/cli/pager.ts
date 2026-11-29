@@ -48,18 +48,26 @@ type PagerProcess = ChildProcessByStdio<Writable, null, null>
 const spawnPager = async (
   raw: string | undefined,
 ): Promise<{ command: string; child: PagerProcess } | null> => {
-  const env = {
-    LESS: DEFAULT_LESS,
-    ...process.env,
-  }
-  const commands = raw === undefined ? [DEFAULT_PAGER] : [raw, DEFAULT_PAGER]
-  for (const command of commands) {
-    const child = await trySpawn(command, env)
+  if (raw !== undefined) {
+    const child = await spawnUserPager(raw)
     if (child) {
-      return { command, child }
+      return { command: raw, child }
     }
   }
-  return null
+  const child = await trySpawn(DEFAULT_PAGER)
+  return child && { command: DEFAULT_PAGER, child }
+}
+
+/**
+ * Spawns the user's pager through a shell, as git and man do. Windows sets no
+ * shell that `PAGER` is written for, so it is split on spaces there.
+ */
+const spawnUserPager = (raw: string): Promise<PagerProcess | null> => {
+  if (process.platform !== `win32`) {
+    return trySpawn(raw, [], { shell: true })
+  }
+  const [command, ...args] = raw.trim().split(/\s+/u)
+  return trySpawn(command!, args)
 }
 
 /**
@@ -77,20 +85,17 @@ export const DEFAULT_PAGER = `less`
 
 const trySpawn = (
   command: string,
-  env: NodeJS.ProcessEnv,
+  args: string[] = [],
+  { shell = false }: { shell?: boolean } = {},
 ): Promise<PagerProcess | null> => {
-  const [bin, ...args] = command.trim().split(/\s+/u)
-  if (!bin) {
-    return Promise.resolve(null)
-  }
-
   // `spawn` throws synchronously for errors it doesn't emit as `error` (e.g.
   // ETXTBSY), so a pager that fails either way falls back alike.
   let child: PagerProcess
   try {
-    child = spawn(bin, args, {
+    child = spawn(command, args, {
       stdio: [`pipe`, `inherit`, `inherit`],
-      env,
+      env: { LESS: DEFAULT_LESS, ...process.env },
+      shell,
     })
   } catch {
     return Promise.resolve(null)
@@ -141,10 +146,15 @@ const writeStdin = (child: PagerProcess, text: string): Promise<void> =>
   new Promise((resolve, reject) => {
     const finish = (error?: NodeJS.ErrnoException | null) => {
       // Quitting the pager (e.g. `q` in `less`) before the write finishes
-      // fails the write, a normal exit path. The code is `ECANCELED` when Node
-      // destroyed the pipe on the pager's exit before the pager closed its
-      // stdin.
-      if (!error || isClosedReaderError(error) || error.code === `ECANCELED`) {
+      // fails the write, a normal exit path. The code is `ECANCELED` or
+      // `ERR_STREAM_DESTROYED` when Node destroyed the pipe on the pager's exit
+      // during the write or the close.
+      if (
+        !error ||
+        isClosedReaderError(error) ||
+        error.code === `ECANCELED` ||
+        error.code === `ERR_STREAM_DESTROYED`
+      ) {
         resolve()
       } else {
         reject(error)

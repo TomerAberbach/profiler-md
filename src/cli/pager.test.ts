@@ -91,6 +91,35 @@ test(`falls back to the output and warns when the pager exits non-zero`, async (
   ])
 })
 
+test(`runs PAGER through a shell`, async () => {
+  const received = join(dir, `piped.txt`)
+  vi.stubEnv(`RECEIVED`, received)
+  vi.stubEnv(`PAGER`, `tr 'a-z' "A-Z" | cat > "$RECEIVED"`)
+
+  const fallback = await page(`# Hello\n`)
+
+  await expect(readFile(received, `utf8`)).resolves.toBe(`# HELLO\n`)
+  expect(fallback).toStrictEqual([])
+  expectLogs([])
+})
+
+test.each([
+  { failure: `is not found`, pager: `no-such-pager 2>/dev/null`, status: 127 },
+  { failure: `is not executable`, pager: `/dev/null 2>/dev/null`, status: 126 },
+])(
+  `falls back to the output and warns when PAGER $failure`,
+  async ({ pager, status }) => {
+    vi.stubEnv(`PAGER`, pager)
+
+    const fallback = await page(`# Hello\n`)
+
+    expect(fallback).toStrictEqual([`# Hello\n`])
+    expectLogs([
+      `warn: pager ${pager} exited with a non-zero status, got: ${status}\n  hint: set PAGER to another pager, or pass --no-pager`,
+    ])
+  },
+)
+
 test(`keeps the output in the pager when the user quits it early`, async () => {
   // Quitting `less` closes its stdin before the write finishes, and exits 0.
   vi.stubEnv(`PAGER`, await pagerScript(`quit-pager`, `exit 0`))
