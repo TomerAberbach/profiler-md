@@ -12,11 +12,12 @@ import type {
 } from 'mdast'
 import { gfmTableToMarkdown } from 'mdast-util-gfm-table'
 import { toMarkdown } from 'mdast-util-to-markdown'
+import { capitalizeFirst, conjunctionParts } from './format.ts'
 
-export const heading = (
-  depth: number,
-  children: PhrasingContent[] | string,
-): Heading => {
+/** Text, or phrasing content where part of it needs a node of its own. */
+export type Phrase = string | PhrasingContent[]
+
+export const heading = (depth: number, children: Phrase): Heading => {
   // `toMarkdown` writes a deeper heading as H6, beside the heading it is under.
   if (depth > 6) {
     throw new Error(`heading is deeper than H6, got: ${depth}`)
@@ -28,12 +29,12 @@ export const heading = (
   }
 }
 
-export const paragraph = (children: PhrasingContent[] | string): Paragraph => ({
+export const paragraph = (children: Phrase): Paragraph => ({
   type: `paragraph`,
   children: toPhrasing(children),
 })
 
-const toPhrasing = (children: PhrasingContent[] | string): PhrasingContent[] =>
+const toPhrasing = (children: Phrase): PhrasingContent[] =>
   typeof children === `string` ? [text(children)] : children
 
 /**
@@ -60,12 +61,21 @@ export const phrasing = (
   const push = (value: string | PhrasingContent | PhrasingContent[]) => {
     if (typeof value === `string`) {
       if (value) {
-        children.push(text(value))
+        push(text(value))
       }
     } else if (Array.isArray(value)) {
-      children.push(...value)
+      for (const child of value) {
+        push(child)
+      }
     } else {
-      children.push(value)
+      // The serializer escapes each text node on its own, so one node per run
+      // of text escapes the run as a whole.
+      const last = children.at(-1)
+      if (value.type === `text` && last?.type === `text`) {
+        children[children.length - 1] = text(last.value + value.value)
+      } else {
+        children.push(value)
+      }
     }
   }
 
@@ -166,6 +176,29 @@ export const headingNameLocationKey = (heading: Heading): string | null => {
 export const nameLocationKey = (name: string, location: string): string =>
   `${name} (${location})`
 
+/** The text content of a phrase. */
+export const phraseText = (phrase: Phrase): string =>
+  typeof phrase === `string` ? phrase : phrase.map(nodeText).join(``)
+
+/** Capitalizes a phrase that begins with text. */
+export const capitalizePhrase = (phrase: Phrase): Phrase => {
+  if (typeof phrase === `string`) {
+    return capitalizeFirst(phrase)
+  }
+  const [first, ...rest] = phrase
+  return first?.type === `text`
+    ? [text(capitalizeFirst(first.value)), ...rest]
+    : phrase
+}
+
+/** Joins phrases like {@link formatConjunction}. */
+export const conjunctionPhrase = (phrases: Phrase[]): PhrasingContent[] => {
+  let index = 0
+  return conjunctionParts(phrases.map(phraseText)).flatMap(({ type, value }) =>
+    type === `element` ? toPhrasing(phrases[index++]!) : [text(value)],
+  )
+}
+
 /** The concatenated text content of a node's subtree. */
 export const nodeText = (node: Node): string => {
   if (`value` in node && typeof node.value === `string`) {
@@ -181,7 +214,7 @@ export const formatSectionGroup = (
   sections: RootContent[],
 ): RootContent[] => (sections.length === 0 ? [] : [...header, ...sections])
 
-export type Header = string | { content: string; align: `left` | `right` }
+export type Header = string | { content: Phrase; align: `left` | `right` }
 
 export const table = (
   headers: Header[],
@@ -193,9 +226,9 @@ export const table = (
   ),
   children: [
     tableRow(
-      headers.map(header => [
-        text(typeof header === `string` ? header : header.content),
-      ]),
+      headers.map(header =>
+        toPhrasing(typeof header === `string` ? header : header.content),
+      ),
     ),
     ...rows.map(tableRow),
   ],

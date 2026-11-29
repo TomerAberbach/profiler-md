@@ -1,4 +1,4 @@
-import { capitalizeFirst } from '../../helpers/format.ts'
+import { capitalizePhrase } from '../../helpers/markdown.ts'
 import type { Header } from '../../helpers/markdown.ts'
 import type {
   FormattingProfileToMdOptions,
@@ -6,7 +6,7 @@ import type {
 } from '../../options.ts'
 import { formatCategory } from '../format.ts'
 import type { NamedFunction } from '../format.ts'
-import { metricCell, metricColumnNouns } from '../measure.ts'
+import { metricCell, metricColumnNouns, phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import { codeCell, locationCell, shareCell, textCell } from '../table.ts'
 import type { Column, Table } from '../table.ts'
@@ -160,6 +160,6 @@ export const categoryColumns = (
 }
 
 const metricHeader = (metric: Metric): Header => ({
-  content: capitalizeFirst(metric.phrases.columnNoun),
+  content: capitalizePhrase(phraseOf(metric, `columnNoun`)),
   align: `right`,
 })

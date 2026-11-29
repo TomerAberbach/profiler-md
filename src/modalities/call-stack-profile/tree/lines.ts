@@ -3,6 +3,7 @@ import {
   formatCount,
   formatPercent,
 } from '../../../helpers/format.ts'
+import { phraseText } from '../../../helpers/markdown.ts'
 import { formatSourceLocationDiff } from '../../../location.ts'
 import type { Measure } from '../../function/index.ts'
 import { formatProseValueArrow } from '../../measure.ts'
@@ -312,7 +313,9 @@ const formatMeasured = (
   self = ``,
 ): string => {
   const { metric } = measures[0]!
-  const stated = formatProseValueArrow(values[0]!, values.at(-1)!, metric)
+  const stated = phraseText(
+    formatProseValueArrow(values[0]!, values.at(-1)!, metric),
+  )
   return `${stated} (${formatShares(values, measures)}${self}) `
 }
 
