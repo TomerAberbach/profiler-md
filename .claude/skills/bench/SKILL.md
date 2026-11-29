@@ -3,7 +3,6 @@ name: bench
 description: |
   Profile the CLI converting an input, find its costliest functions, and lower
   their cost.
-disable-model-invocation: true
 argument-hint: '[CLI args]'
 allowed-tools:
   Bash(pnpm bench *), Bash(node src/cli/index.ts *), Bash(pnpm check-examples *)
