@@ -103,6 +103,13 @@ export const parseV8HeapSnapshot = (
     nodes,
     edges,
   } = snapshot
+  // An object's `length` is whatever the input states, so looping over one reads
+  // past what the input contains.
+  for (const [name, array] of Object.entries({ nodes, edges })) {
+    if (!Array.isArray(array)) {
+      throw new FormatParseError(`${name} must be an array`)
+    }
+  }
 
   const fieldLayout = computeFieldLayout(meta)
   if (nodes.length % fieldLayout.nodeFieldCount !== 0) {
@@ -125,6 +132,7 @@ export const parseV8HeapSnapshot = (
     fieldLayout,
     recordTally,
   )
+  snapshot.locations = readableLocations(snapshot, fieldLayout, recordTally)
   const nodeOrdinalToLocation = computeNodeOrdinalToLocation(
     snapshot,
     nodeAdjacencyGraph,
@@ -351,6 +359,15 @@ const computeNodeAdjacencyGraph = (
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     const nodeIndex = nodeOrdinal * nodeFieldCount
     const nodeEdgeCount = nodes[nodeIndex + nodeEdgeCountOffset]!
+    const nodeEdgesEndIndex =
+      nodeEdgesStartIndex + nodeEdgeCount * edgeFieldCount
+    // A negative count would move the start below zero, where the end no longer
+    // bounds a later count.
+    if (!(nodeEdgeCount >= 0 && nodeEdgesEndIndex <= edges.length)) {
+      throw new FormatParseError(
+        `a node's edge count must be within the ${totalEdgeCount} edges, got: ${nodeEdgeCount}`,
+      )
+    }
     for (let edgeOrdinal = 0; edgeOrdinal < nodeEdgeCount; edgeOrdinal++) {
       const edgeIndex = nodeEdgesStartIndex + edgeOrdinal * edgeFieldCount
       const toNode = edges[edgeIndex + edgeToNodeOffset]!
@@ -373,7 +390,7 @@ const computeNodeAdjacencyGraph = (
       offsetToSuccessorEdgeIndex[retainingEdgeCount] = edgeIndex
       retainingEdgeCount++
     }
-    nodeEdgesStartIndex += nodeEdgeCount * edgeFieldCount
+    nodeEdgesStartIndex = nodeEdgesEndIndex
   }
   if (nodeEdgesStartIndex !== edges.length) {
     throw new FormatParseError(
@@ -404,6 +421,23 @@ const computeNodeAdjacencyGraph = (
     // edges of the snapshot all the same.
     edgeCount: totalEdgeCount - skippedEdgeCount,
   }
+}
+
+/** The locations, or none where looping over them would not end. */
+const readableLocations = (
+  { locations }: V8HeapSnapshot,
+  { locationFieldCount }: FieldLayout,
+  recordTally: RecordTally,
+): number[] => {
+  if (!Array.isArray(locations)) {
+    recordTally.skipped(`location list`, `that is not an array`)
+    return []
+  }
+  if (locationFieldCount === 0 && locations.length > 0) {
+    recordTally.skipped(`location list`, `without location fields`)
+    return []
+  }
+  return locations
 }
 
 const computeNodeOrdinalToLocation = (
