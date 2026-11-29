@@ -615,6 +615,30 @@ describe(`longest spans`, () => {
 })
 
 describe(`span breakdowns`, () => {
+  test(`an attribute value recorded as empty leaves its cell blank`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`load`, { duration: 10, attributes: { k: `` } }),
+      ]),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Attribute values`)).toStrictEqual({
+      load: [
+        [
+          {
+            '%': `100.0%`,
+            Time: `10.0ms`,
+            Count: `1`,
+            Mean: `10.0ms`,
+            Max: `10.0ms`,
+            Attribute: `k`,
+            Value: ``,
+          },
+        ],
+      ],
+    })
+  })
+
   test(`attributes show each key's top values by time, and each amount`, () => {
     const md = traceMd(
       makeAggregatedTrace([

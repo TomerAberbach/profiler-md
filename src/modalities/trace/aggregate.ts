@@ -7,6 +7,7 @@ import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
 import type { NormalizedTraceEvent } from '../../origins/spec.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import type { Metric } from '../metric.ts'
+import { nameOrUnnamed } from '../name.ts'
 import { EXCLUSIVE_TRACE_EVENT_CATEGORIES } from './type.ts'
 import type {
   Trace,
@@ -322,7 +323,8 @@ class EventsAggregator {
     this.#categorize = categorizeTraceEvent
     this.#scale = trace.millisecondsPerTimeUnit
     const nameToThread = new Map<string, AggregatedTraceThread>()
-    this.#parsedThreads = trace.threads.map(({ name }) => {
+    this.#parsedThreads = trace.threads.map(parsed => {
+      const name = nameOrUnnamed(parsed.name)
       let thread = nameToThread.get(name)
       if (!thread) {
         thread = { id: nameToThread.size, name, time: 0, count: 0 }
@@ -602,18 +604,19 @@ class EventsAggregator {
       thread.count++
       addStats(entity.threadIdToStats, thread.id, time)
     }
-    const attributes = attributesOf(event)
+    const attributes = namedAttributes(attributesOf(event))
     addAttributes(entity, attributes, time)
     return { thread, attributes }
   }
 
   #aggregateReading({
-    gauge,
+    gauge: recordedGauge,
     thread: threadIndex,
     metric,
     time,
     value,
   }: TraceReading): void {
+    const gauge = nameOrUnnamed(recordedGauge)
     const thread =
       threadIndex === undefined ? undefined : this.#parsedThreads[threadIndex]
     const key = thread ? `${thread.id}\0${gauge}` : gauge
@@ -649,12 +652,13 @@ class EventsAggregator {
   #spanOf(event: TraceSpan): AggregatedTraceSpan {
     const async = event.async === true
     const nameToSpan = async ? this.#nameToAsyncSpan : this.#nameToSpan
-    let span = nameToSpan.get(event.name)
+    const name = nameOrUnnamed(event.name)
+    let span = nameToSpan.get(name)
     if (!span) {
       span = {
         type: `span`,
         id: this.#nextEntityId(),
-        name: event.name,
+        name,
         category: this.#categoryOf(event),
         async,
         count: 0,
@@ -678,25 +682,26 @@ class EventsAggregator {
         childIdToStats: new Map(),
         instances: [],
       }
-      nameToSpan.set(event.name, span)
+      nameToSpan.set(name, span)
     }
     return span
   }
 
   #instantOf(event: TraceInstant): AggregatedTraceInstant {
-    let instant = this.#nameToInstant.get(event.name)
+    const name = nameOrUnnamed(event.name)
+    let instant = this.#nameToInstant.get(name)
     if (!instant) {
       instant = {
         type: `instant`,
         id: this.#nextEntityId(),
-        name: event.name,
+        name,
         category: this.#categoryOf(event),
         count: 0,
         attributeToValues: new Map(),
         attributeToAmount: new Map(),
         threadIdToStats: new Map(),
       }
-      this.#nameToInstant.set(event.name, instant)
+      this.#nameToInstant.set(name, instant)
     }
     return instant
   }
@@ -734,6 +739,16 @@ type OpenSpan = {
   childTime: number
   childCpuTime: number
 }
+
+const namedAttributes = (
+  attributes: readonly TraceAttribute[] | undefined,
+): readonly TraceAttribute[] | undefined =>
+  attributes?.some(({ key }) => key === ``)
+    ? attributes.map(attribute => ({
+        ...attribute,
+        key: nameOrUnnamed(attribute.key),
+      }))
+    : attributes
 
 /**
  * An event's attributes: those its parser or origin set, then each of its

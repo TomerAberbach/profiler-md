@@ -191,7 +191,10 @@ export const attributeValueColumns = ({
 }): Table<AttributeValueRow> => [
   ...breakdownStatsColumns<AttributeValueRow>({ hasTime, hasPercent: true }),
   { header: `Attribute`, cellOf: ({ key }) => codeCell(key) },
-  { header: `Value`, cellOf: ({ value }) => codeCell(value) },
+  {
+    header: `Value`,
+    cellOf: ({ value }) => (value ? codeCell(value) : textCell(``)),
+  },
 ]
 
 export type AmountRow = {

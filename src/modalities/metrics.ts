@@ -5,6 +5,7 @@ import type {
   MetricImprovement,
   MetricPhrases,
 } from './metric.ts'
+import { nameOrUnnamed } from './name.ts'
 
 /** What one count measures for a profiler that samples the call stack. */
 export const SAMPLES: CountMetric = {
@@ -277,16 +278,17 @@ export const parseMetric = ({
   /** Overrides the direction derived from {@link unit}. */
   improvement?: MetricImprovement
 }): Metric => {
+  const noun = nameOrUnnamed(name)
   const metric: Metric = UNIT_METRICS.get(unit.toLowerCase()) ?? {
     type: `count`,
     proseUnit: unit,
     improvement: `unknown`,
     phrases: {
-      titleNoun: name,
-      columnNoun: name,
-      proseNoun: name,
+      titleNoun: noun,
+      columnNoun: noun,
+      proseNoun: noun,
       pastTenseVerb: `recorded`,
-      pastParticipleVerbPhrase: `${name} recorded`,
+      pastParticipleVerbPhrase: `${noun} recorded`,
     },
   }
   const phrases = NAME_PHRASES.get(metric.type)?.get(name.toLowerCase())
