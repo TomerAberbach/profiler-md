@@ -762,6 +762,47 @@ describe(`malformed profiles`, () => {
     },
   )
 
+  test.each([
+    {
+      scenario: `its own child`,
+      children: [[2], [2]],
+      summary: `Took 5.0µs over 2 samples (2.5µs per sample).`,
+    },
+    {
+      scenario: `the parent of its parent`,
+      children: [[2], [3], [2]],
+      summary: `Took 5.0µs over 3 samples (1.7µs per sample).`,
+    },
+  ])(
+    `skips a child reference to a node that is $scenario, with a warning`,
+    ({ children, summary }) => {
+      const profile: V8CpuProfile = {
+        nodes: children.map((childIds, index) => ({
+          ...makeV8CpuProfileRoot(childIds),
+          id: index + 1,
+          hitCount: 1,
+        })),
+        startTime: 0,
+        endTime: 5,
+      }
+
+      const md = convertJsonToMd(
+        v8CpuProfileFormatSpec,
+        profile,
+        normalizeProfileToMdOptions(),
+      )
+
+      expect(summaryLines(md)).toStrictEqual([summary])
+      expectLogs([
+        `debug: origin candidates, in priority order: deno, bun, node, chrome`,
+        `info: fallback origin: chrome`,
+        `debug: no entry marked another origin`,
+        `warn: skipped 1 child reference making a node its own ancestor`,
+        `info: default entry filter ignored because it hides every function, so all functions are shown`,
+      ])
+    },
+  )
+
   test(`skips a child reference to a missing node, with a warning`, () => {
     const makeProfile = (rootChildren: number[]): V8CpuProfile => ({
       nodes: [makeV8CpuProfileRoot(rootChildren), { ...node, id: 2 }],
