@@ -37,7 +37,7 @@ test(`reports a plain error as a bug, with its trace`, () => {
   expect(caveatLines).toStrictEqual([
     `This is a bug in ${packageJson.name}. Report it:`,
     `${packageJson.bugs.url}/new`,
-    `Include the command you ran, the input if you can share it, and this trace:`,
+    `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
   ])
   expect(traceLines[0]).toBe(`Error: the invariant broke`)
   expect(
@@ -77,7 +77,7 @@ test(`reports a thrown non-error as a bug`, () => {
       `error: oops`,
       `This is a bug in ${packageJson.name}. Report it:`,
       `${packageJson.bugs.url}/new`,
-      `Include the command you ran, the input if you can share it, and this trace:`,
+      `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
       `error: oops`,
       ``,
     ].join(`\n`),

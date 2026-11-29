@@ -111,7 +111,7 @@ const bugReport = (request: string, errors: readonly unknown[]): string =>
     [
       request,
       `${packageJson.bugs.url}/new`,
-      `Include the command you ran, the input if you can share it, and this trace:`,
+      `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
       ...errors.map(stackOf),
       ``,
     ].join(`\n`),
