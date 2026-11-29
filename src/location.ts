@@ -218,7 +218,7 @@ const absoluteFilePathURL = (path: string): URL | undefined => {
 const WINDOWS_DRIVE_PATH = /^[a-z]:[\\/]/iu
 
 /** Returns the `file:` URL of an absolute POSIX file path. */
-export const filePathURL = (path: string): URL => {
+const filePathURL = (path: string): URL => {
   const url = new URL(`file://${escapeFilePath(path)}`)
   // The URL's pathname is the escaped path, so it has a dot or empty segment
   // only when the path does.

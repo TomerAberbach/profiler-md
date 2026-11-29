@@ -62,7 +62,7 @@ jobs:
     strategy:
       matrix:
         nodejs: [22.18.0, 24]
-        os: [ubuntu-latest, macOS-latest]
+        os: [ubuntu-latest, macOS-latest, windows-latest]
       fail-fast: false
     steps:
       # Skips the example inputs, which the next step restores from the cache.
