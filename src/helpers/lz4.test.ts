@@ -100,6 +100,17 @@ describe(`decompressLz4Frame`, () => {
     ).toBe(`abcd`)
   })
 
+  test(`does not allocate a declared size the bytes cannot decompress to`, () => {
+    const compressed = lz4FrameOf([[0x40, ...codes(`abcd`)]], {
+      contentSize: 2n ** 32n - 1n,
+    })
+
+    const decompressed = decompressLz4Frame(compressed)
+
+    expect(text(decompressed)).toBe(`abcd`)
+    expect(decompressed.buffer.byteLength).toBeLessThanOrEqual(2 ** 16)
+  })
+
   test(`rejects bytes that aren't a frame`, () => {
     expect(() =>
       decompressLz4Frame(new TextEncoder().encode(`hello!!`)),

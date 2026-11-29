@@ -19,7 +19,10 @@ export const isLz4Frame = (bytes: Uint8Array): boolean =>
  * @throws if the bytes are not a well-formed LZ4 frame.
  */
 export const decompressLz4Frame = (bytes: Uint8Array): Uint8Array => {
-  const output = new GrowableBytes(Math.max(bytes.length, WINDOW_SIZE))
+  const output = new GrowableBytes(
+    Math.max(bytes.length, WINDOW_SIZE),
+    Math.min(bytes.length * MAXIMUM_RATIO, MAXIMUM_RESERVATION),
+  )
   const decoder = new Lz4FrameDecoder(output)
   decoder.push(bytes)
   decoder.end()
@@ -401,10 +404,12 @@ const SLIDE_INTERVAL = 4 << 20
  */
 class GrowableBytes implements Lz4Output {
   readonly #bytes: DynamicTypedArray<Uint8Array>
+  readonly #maximumReservation: number
   #length = 0
 
-  public constructor(capacity: number) {
+  public constructor(capacity: number, maximumReservation = 0) {
     this.#bytes = new DynamicTypedArray(new Uint8Array(capacity))
+    this.#maximumReservation = maximumReservation
   }
 
   public get length(): number {
@@ -413,11 +418,11 @@ class GrowableBytes implements Lz4Output {
 
   /**
    * Grows the buffer to fit the declared bytes without reallocating as they
-   * arrive. A length larger than a typed array can hold is corrupt, and the
+   * arrive. A declared length past the maximum reservation is ignored, and the
    * doubling growth reaches whatever the frame really decompresses to.
    */
   public expect(length: number): void {
-    if (length <= MAXIMUM_RESERVATION) {
+    if (this.#length + length <= this.#maximumReservation) {
       this.#bytes.ensureCapacity(this.#length + length)
     }
   }
@@ -451,6 +456,12 @@ class GrowableBytes implements Lz4Output {
     return this.#bytes.array.subarray(0, this.#length)
   }
 }
+
+/**
+ * The most bytes one byte of an LZ4 frame can decompress to: a length extension
+ * byte of 255.
+ */
+const MAXIMUM_RATIO = 255
 
 /** The largest reservation a frame's declared content size is trusted for. */
 const MAXIMUM_RESERVATION = 2 ** 32 - 1
