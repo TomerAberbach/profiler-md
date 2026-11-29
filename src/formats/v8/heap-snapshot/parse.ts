@@ -371,10 +371,12 @@ const computeNodeAdjacencyGraph = (
     for (let edgeOrdinal = 0; edgeOrdinal < nodeEdgeCount; edgeOrdinal++) {
       const edgeIndex = nodeEdgesStartIndex + edgeOrdinal * edgeFieldCount
       const toNode = edges[edgeIndex + edgeToNodeOffset]!
+      // A division is cheaper than a modulo where the edges hold doubles.
+      const successorOrdinal = toNode / nodeFieldCount
       if (!(
-        toNode >= 0 &&
-        toNode < nodes.length &&
-        toNode % nodeFieldCount === 0
+        successorOrdinal >= 0 &&
+        successorOrdinal < nodeCount &&
+        Number.isSafeInteger(successorOrdinal)
       )) {
         skippedEdgeCount++
         continue
@@ -384,7 +386,6 @@ const computeNodeAdjacencyGraph = (
         continue
       }
 
-      const successorOrdinal = toNode / nodeFieldCount
       ordinalToSuccessorCount[nodeOrdinal]!++
       offsetToSuccessorOrdinal[retainingEdgeCount] = successorOrdinal
       offsetToSuccessorEdgeIndex[retainingEdgeCount] = edgeIndex
