@@ -1189,6 +1189,76 @@ describe(`malformed recordings`, () => {
     ])
   })
 
+  test(`skips the entries a constant pool claims past its event, with a warning`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `com.example.C` }],
+      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+      events: [{ type: `cpu`, stack: 0 }],
+      malformations: { overlongEmptyPool: true },
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
+    expectLogs([
+      ...ORIGIN_LOGS,
+      `warn: skipped 2,147,483,647 constant pool entries with fields past its end`,
+    ])
+  })
+
+  test.each([
+    { leaf: `no fields`, leafFieldCount: 0 },
+    { leaf: `a field`, leafFieldCount: 1 },
+  ])(
+    `skips an entry of doubling types that end in a type with $leaf, with a warning`,
+    ({ leafFieldCount }) => {
+      const bytes = makeJfr({
+        methods: [{ name: `a`, className: `com.example.C` }],
+        stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+        events: [{ type: `cpu`, stack: 0 }],
+        malformations: { doublingTypes: { depth: 60, leafFieldCount } },
+      })
+
+      const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+      expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
+      expectLogs([
+        ...ORIGIN_LOGS,
+        `warn: skipped 1 constant pool entry with fields past its end`,
+      ])
+    },
+  )
+
+  test(`skips arrays with more elements of a type with no fields than their event has bytes, with a warning`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `com.example.C` }],
+      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+      events: [{ type: `cpu`, stack: 0 }],
+      malformations: { emptyElementArrays: 20_000 },
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
+    expectLogs([
+      ...ORIGIN_LOGS,
+      `warn: skipped 19,998 constant pool entries with fields past its end`,
+    ])
+  })
+
+  test(`skips a constant pool entry whose frames are not an array`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `com.example.C` }],
+      stackTraces: [{ frames: [] }],
+      events: [{ type: `cpu`, stack: 0 }],
+      malformations: { nonArrayFrames: true },
+    })
+
+    expect(() => convertBytesToMd(jfrFormatSpec, bytes, options)).toThrow(
+      `no usable records because the parser skipped 1 constant pool entry with frames that are not an array and 1 event referencing a missing stack trace`,
+    )
+  })
+
   test(`skips a constant pool entry with a string of an unknown encoding`, () => {
     const bytes = makeJfr({
       methods: [{ name: `a`, className: `C` }],

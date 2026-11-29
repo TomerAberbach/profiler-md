@@ -573,6 +573,9 @@ class JfrParser {
   // The end of the event being read, which bounds every length it contains.
   #recordEnd = 0
 
+  // How many more objects the event being read may contain.
+  #objectBudget = 0
+
   // Per-chunk state, reset for each chunk by `parseChunk`.
   #types = new Map<number, TypeDef>()
   #typeIdsByName = new Map<string, number>()
@@ -883,6 +886,8 @@ class JfrParser {
         break
       }
       this.#recordEnd = eventEnd
+      // One per byte, which is far more than a recording's types nest.
+      this.#objectBudget = eventEnd - this.#position
       const typeId = this.#readVarint()
 
       if (typeId === CONSTANT_POOL_EVENT_TYPE) {
@@ -1140,6 +1145,10 @@ class JfrParser {
   }
 
   #readFields(type: TypeDef): Record<string, unknown> {
+    // Types can nest exponentially many objects, or objects of no bytes.
+    if (this.#objectBudget-- <= 0 || this.#position > this.#recordEnd) {
+      throw new UnreadableRecordError(`fields past its end`)
+    }
     // Without a prototype, a field the recording names `__proto__` is stored
     // like any other instead of replacing the object's prototype.
     const object = Object.create(null) as Record<string, unknown>
@@ -1544,6 +1553,8 @@ type UnreadableRecordReason =
   | `a field of an unreadable type`
   | `a string of an unknown encoding`
   | `a length past its end`
+  | `fields past its end`
+  | `frames that are not an array`
 
 /**
  * Thrown when a record can't be read to its end, so reading further would
@@ -1603,6 +1614,10 @@ const fieldFromElement = (element: MetadataElement): Field => ({
  */
 const flattenStackTrace = (object: Record<string, unknown>): FlatStackTrace => {
   const frames = (object.frames ?? []) as Record<string, unknown>[]
+  // A recording can declare `frames` as a type with a `length` field.
+  if (!Array.isArray(frames)) {
+    throw new UnreadableRecordError(`frames that are not an array`)
+  }
   const methods = new Array<number>(frames.length)
   for (let i = 0; i < frames.length; i++) {
     methods[i] = frames[i]!.method as number
