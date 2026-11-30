@@ -125,6 +125,18 @@ export type ProfileToMdOptions = {
   sourceMaps?: SourceMap[] | Record<string, SourceMap>
 
   /**
+   * The most bytes an input may decompress to. A conversion of a larger gzip,
+   * LZ4, or brotli input throws a `ProfilerMdError`.
+   *
+   * Set it when converting inputs from an untrusted source, because a small
+   * compressed input can decompress to gigabytes. It does not limit an
+   * uncompressed input.
+   *
+   * Must be a positive integer or `Infinity`. Defaults to `Infinity`.
+   */
+  maxDecompressedSize?: number
+
+  /**
    * Receive the conversion's diagnostics: at `warn`, an option or input that
    * had no effect; at `info`, each decision made on your behalf; and at
    * `debug`, the reasoning behind each decision.
@@ -232,6 +244,7 @@ export type NormalizedProfileToMdOptions = {
   minCategoryShare: number
   baseURL: URL | `auto` | undefined
   sourceMaps: NormalizedSourceMaps
+  maxDecompressedSize: number
   logger: Logger
   entryMatchKeys: (
     entry: ProfileEntry,
@@ -326,6 +339,7 @@ export const normalizeProfileToMdOptions = ({
   minCategoryShare = DEFAULT_MIN_CATEGORY_SHARE,
   baseURL,
   sourceMaps = [],
+  maxDecompressedSize = Number.POSITIVE_INFINITY,
   logger,
   logLevel = `none`,
   matchEntry = defaultMatchEntry,
@@ -338,6 +352,7 @@ export const normalizeProfileToMdOptions = ({
     minCategoryShare: normalizeMinCategoryShare(minCategoryShare),
     baseURL: normalizeBaseURL(baseURL),
     sourceMaps: normalizeSourceMaps(sourceMaps, normalizedLogger),
+    maxDecompressedSize: normalizeMaxDecompressedSize(maxDecompressedSize),
     logger: normalizedLogger,
     entryMatchKeys: cacheEntryFunction((entry, context) =>
       entryMatchKeys(entry, context, matchEntry),
@@ -489,6 +504,18 @@ const ensureTrailingSlash = (url: URL): URL => {
   url = new URL(url.href)
   url.pathname += `/`
   return url
+}
+
+const normalizeMaxDecompressedSize = (maxDecompressedSize: number): number => {
+  if (!(
+    maxDecompressedSize === Number.POSITIVE_INFINITY ||
+    (Number.isSafeInteger(maxDecompressedSize) && maxDecompressedSize >= 1)
+  )) {
+    throw new ProfilerMdError(
+      `maxDecompressedSize must be a positive integer or Infinity, got: ${maxDecompressedSize}`,
+    )
+  }
+  return maxDecompressedSize
 }
 
 const cacheEntryFunction = <Entry extends object, Context, Value>(

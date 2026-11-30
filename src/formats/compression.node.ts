@@ -1,3 +1,4 @@
+import { constants as bufferConstants } from 'node:buffer'
 import { Duplex } from 'node:stream'
 import {
   brotliDecompressSync,
@@ -5,26 +6,60 @@ import {
   createGunzip,
   gunzipSync,
 } from 'node:zlib'
+import type { ZlibOptions } from 'node:zlib'
+import { SizeLimitError } from '../helpers/bytes.ts'
 import type { CompressionRuntime } from './compression.ts'
 
-export const decompressGzip: CompressionRuntime[`decompressGzip`] = bytes =>
-  toUint8Array(gunzipSync(bytes))
+export const decompressGzip: CompressionRuntime[`decompressGzip`] = (
+  bytes,
+  maxSize,
+) => decodeLimited(options => gunzipSync(bytes, options), maxSize)
 
 export const decompressGzipStream: CompressionRuntime[`decompressGzipStream`] =
   stream => pipeThrough(stream, createGunzip({ chunkSize: CHUNK_SIZE }))
 
-export const tryDecompressBrotli: CompressionRuntime[`tryDecompressBrotli`] =
-  bytes => {
-    try {
-      return toUint8Array(brotliDecompressSync(bytes))
-    } catch {
-      return undefined
+export const tryDecompressBrotli: CompressionRuntime[`tryDecompressBrotli`] = (
+  bytes,
+  maxSize,
+) => {
+  try {
+    return decodeLimited(
+      options => brotliDecompressSync(bytes, options),
+      maxSize,
+    )
+  } catch (error: unknown) {
+    if (error instanceof SizeLimitError) {
+      throw error
     }
+    return undefined
   }
+}
 
 export const decompressBrotliStream: CompressionRuntime[`decompressBrotliStream`] =
   stream =>
     pipeThrough(stream, createBrotliDecompress({ chunkSize: CHUNK_SIZE }))
+
+/**
+ * Runs {@link decode}, throwing a {@link SizeLimitError} where it would produce
+ * more than {@link maxSize} bytes.
+ */
+const decodeLimited = (
+  decode: (options: ZlibOptions) => Buffer,
+  maxSize: number,
+): Uint8Array => {
+  // Zlib rejects a limit past the largest buffer, and fails with the same code
+  // when the output outgrows that buffer.
+  if (maxSize >= bufferConstants.MAX_LENGTH) {
+    return toUint8Array(decode({}))
+  }
+  try {
+    return toUint8Array(decode({ maxOutputLength: maxSize }))
+  } catch (error: unknown) {
+    throw (error as NodeJS.ErrnoException).code === `ERR_BUFFER_TOO_LARGE`
+      ? new SizeLimitError()
+      : error
+  }
+}
 
 /**
  * The output buffer size for the decompression transforms. With zlib's 16 KiB

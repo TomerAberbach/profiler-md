@@ -35,6 +35,40 @@ export const concatUint8Arrays = (arrays: Iterable<Uint8Array>): Uint8Array => {
   return concatenated
 }
 
+/** Thrown by a decoder that would produce more bytes than its caller allows. */
+export class SizeLimitError extends Error {
+  public constructor() {
+    super(`size limit exceeded`)
+    this.name = `SizeLimitError`
+  }
+}
+
+/**
+ * Wraps {@link stream} so it fails with a {@link SizeLimitError} once it yields
+ * more than {@link maxSize} bytes.
+ */
+export const limitStreamSize = (
+  stream: ReadableStream<Uint8Array>,
+  maxSize: number,
+): ReadableStream<Uint8Array> => {
+  if (maxSize === Number.POSITIVE_INFINITY) {
+    return stream
+  }
+
+  let size = 0
+  return stream.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform: (chunk, controller) => {
+        size += chunk.length
+        if (size > maxSize) {
+          throw new SizeLimitError()
+        }
+        controller.enqueue(chunk)
+      },
+    }),
+  )
+}
+
 /**
  * Wraps {@link stream} so an error it throws is replaced with the error
  * {@link toError} builds from it.

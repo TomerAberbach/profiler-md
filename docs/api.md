@@ -116,6 +116,10 @@ const options = {
   // Make paths relative to a custom base URL or directory, or pass `auto` to
   // infer one from the locations of the program's own code.
   baseURL: `/path/to/project`,
+  // Throw when a compressed input decompresses to more than 1 GiB. Set this when
+  // converting inputs from an untrusted source, because a small compressed input
+  // can decompress to gigabytes. The default is `Infinity`.
+  maxDecompressedSize: 1024 ** 3,
   // Receive the conversion's diagnostics: at `warn`, an option or input that
   // had no effect; at `info`, each decision made on your behalf; and at
   // `debug`, the reasoning behind each decision. Only defined methods are

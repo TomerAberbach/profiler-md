@@ -2,6 +2,8 @@ import { ProfilerMdError } from '../error.ts'
 import {
   classifyStreamFailures,
   concatUint8Arrays,
+  limitStreamSize,
+  SizeLimitError,
   startsWith,
   streamToUint8Array,
 } from '../helpers/bytes.ts'
@@ -16,11 +18,17 @@ import * as runtime from '#compression'
 
 /** The decoders a runtime provides for the codecs this package leaves to it. */
 export type CompressionRuntime = {
-  decompressGzip: (bytes: Uint8Array) => Uint8Array
+  /** Throws a {@link SizeLimitError} past `maxSize` bytes. */
+  decompressGzip: (bytes: Uint8Array, maxSize: number) => Uint8Array
   decompressGzipStream: (
     stream: ReadableStream<Uint8Array>,
   ) => ReadableStream<Uint8Array>
-  tryDecompressBrotli: (bytes: Uint8Array) => Uint8Array | undefined
+
+  /** Throws a {@link SizeLimitError} past `maxSize` bytes. */
+  tryDecompressBrotli: (
+    bytes: Uint8Array,
+    maxSize: number,
+  ) => Uint8Array | undefined
 
   /** Throws where the runtime cannot decode brotli, like a failed decode. */
   decompressBrotliStream: (
@@ -39,13 +47,16 @@ export type CompressionRuntime = {
  * Use {@link withBufferedDecompressed} where the attempt itself reads the data
  * several times. A string is passed through, because a compressed input
  * arrives as bytes.
+ *
+ * Throws where the data decompresses to more than {@link maxSize} bytes.
  */
 export const withDecompressed = <Result>(
   data: ProfileData,
   attempt: (data: ProfileData) => Result,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Result => {
   if (!isOneShot(data)) {
-    return withBufferedDecompressed(data, attempt)
+    return withBufferedDecompressed(data, attempt, maxSize)
   }
 
   try {
@@ -55,7 +66,7 @@ export const withDecompressed = <Result>(
       yield* data
     })()
     return isGzip(head) || isLz4Frame(head)
-      ? withBufferedDecompressed(rest, attempt)
+      ? withBufferedDecompressed(rest, attempt, maxSize)
       : attempt(rest)
   } finally {
     // Closes the iterator wherever the attempt stopped reading it, so a
@@ -80,19 +91,23 @@ const isOneShot = (
 export const withBufferedDecompressed = <Result>(
   data: ProfileData,
   attempt: (data: string | Uint8Array) => Result,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Result => {
   if (typeof data === `string`) {
     return attempt(data)
   }
 
-  const { data: bytes, compressed } = decompressIdentified(dataToBytes(data))
+  const { data: bytes, compressed } = decompressIdentified(
+    dataToBytes(data),
+    maxSize,
+  )
   try {
     return attempt(bytes)
   } catch (error: unknown) {
     if (compressed) {
       throw error
     }
-    return retryAsBrotli(bytes, error, attempt)
+    return retryAsBrotli(bytes, error, attempt, maxSize)
   }
 }
 
@@ -107,9 +122,12 @@ export const withBufferedDecompressed = <Result>(
 export const withDecompressedAsync = async <Result>(
   data: AsyncProfileData,
   attempt: (data: AsyncProfileData) => Promise<Result>,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Promise<Result> => {
-  const { data: decompressed, compressed } =
-    await decompressIdentifiedAsync(data)
+  const { data: decompressed, compressed } = await decompressIdentifiedAsync(
+    data,
+    maxSize,
+  )
   try {
     return await attempt(decompressed)
   } catch (error: unknown) {
@@ -117,7 +135,7 @@ export const withDecompressedAsync = async <Result>(
       await cancelUnread(decompressed)
       throw error
     }
-    return await retryAsBrotliAsync(decompressed, error, attempt)
+    return await retryAsBrotliAsync(decompressed, error, attempt, maxSize)
   }
 }
 
@@ -128,9 +146,12 @@ export const withDecompressedAsync = async <Result>(
 export const withBufferedDecompressedAsync = async <Result>(
   data: AsyncProfileData,
   attempt: (data: Blob | Uint8Array) => Promise<Result>,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Promise<Result> => {
-  const { data: decompressed, compressed } =
-    await decompressIdentifiedAsync(data)
+  const { data: decompressed, compressed } = await decompressIdentifiedAsync(
+    data,
+    maxSize,
+  )
   const buffered =
     decompressed instanceof Blob
       ? decompressed
@@ -141,7 +162,7 @@ export const withBufferedDecompressedAsync = async <Result>(
     if (compressed) {
       throw error
     }
-    return await retryAsBrotliAsync(buffered, error, attempt)
+    return await retryAsBrotliAsync(buffered, error, attempt, maxSize)
   }
 }
 
@@ -167,12 +188,13 @@ type Decompressed<Data> = { data: Data; compressed: boolean }
 /** Strips the compression the magic bytes identify. */
 export const decompressIdentified = (
   bytes: Uint8Array,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Decompressed<Uint8Array> => {
   if (isGzip(bytes)) {
-    return { data: decompressGzip(bytes), compressed: true }
+    return { data: decompressGzip(bytes, maxSize), compressed: true }
   }
   return isLz4Frame(bytes)
-    ? { data: decompressLz4(bytes), compressed: true }
+    ? { data: decompressLz4(bytes, maxSize), compressed: true }
     : { data: bytes, compressed: false }
 }
 
@@ -187,24 +209,28 @@ export const decompressIdentified = (
  */
 const decompressIdentifiedAsync = async (
   data: AsyncProfileData,
+  maxSize: number,
 ): Promise<Decompressed<AsyncProfileData>> => {
   if (data instanceof Blob) {
     const head = new Uint8Array(await data.slice(0, MAGIC_LENGTH).arrayBuffer())
     if (isGzip(head)) {
-      return { data: decompressGzipStream(data.stream()), compressed: true }
+      return {
+        data: decompressGzipStream(data.stream(), maxSize),
+        compressed: true,
+      }
     }
     return isLz4Frame(head)
-      ? { data: decompressLz4Stream(data.stream()), compressed: true }
+      ? { data: decompressLz4Stream(data.stream(), maxSize), compressed: true }
       : { data, compressed: false }
   }
 
   const { head, chunks } = await peekStream(data, MAGIC_LENGTH)
   const stream = prependChunks(chunks, data)
   if (isGzip(head)) {
-    return { data: decompressGzipStream(stream), compressed: true }
+    return { data: decompressGzipStream(stream, maxSize), compressed: true }
   }
   return isLz4Frame(head)
-    ? { data: decompressLz4Stream(stream), compressed: true }
+    ? { data: decompressLz4Stream(stream, maxSize), compressed: true }
     : { data: stream, compressed: false }
 }
 
@@ -212,41 +238,56 @@ const decompressIdentifiedAsync = async (
  * Decodes gzip, reporting a decoder failure as the input's. A runtime that
  * cannot decode gzip synchronously reports that itself.
  */
-const decompressGzip = (bytes: Uint8Array): Uint8Array => {
+const decompressGzip = (bytes: Uint8Array, maxSize: number): Uint8Array => {
   try {
-    return runtime.decompressGzip(bytes)
+    return runtime.decompressGzip(bytes, maxSize)
   } catch (error: unknown) {
-    throw error instanceof ProfilerMdError ? error : gzipError(error)
+    throw error instanceof ProfilerMdError
+      ? error
+      : decompressionError(`gzip`, error, maxSize)
   }
 }
 
 const decompressGzipStream = (
   stream: ReadableStream<Uint8Array>,
+  maxSize: number,
 ): ReadableStream<Uint8Array> =>
-  classifyStreamFailures(runtime.decompressGzipStream(stream), gzipError)
+  classifyStreamFailures(
+    limitStreamSize(runtime.decompressGzipStream(stream), maxSize),
+    error => decompressionError(`gzip`, error, maxSize),
+  )
 
-const gzipError = (error: unknown): ProfilerMdError =>
-  new ProfilerMdError(`cannot decompress the gzip input`, {
-    cause: error,
-  })
-
-const decompressLz4 = (bytes: Uint8Array): Uint8Array => {
+const decompressLz4 = (bytes: Uint8Array, maxSize: number): Uint8Array => {
   try {
-    return decompressLz4Frame(bytes)
-  } catch (error) {
-    throw lz4Error(error)
+    return decompressLz4Frame(bytes, maxSize)
+  } catch (error: unknown) {
+    throw decompressionError(`LZ4`, error, maxSize)
   }
 }
 
 const decompressLz4Stream = (
   stream: ReadableStream<Uint8Array>,
+  maxSize: number,
 ): ReadableStream<Uint8Array> =>
-  classifyStreamFailures(decompressLz4FrameStream(stream), lz4Error)
+  classifyStreamFailures(decompressLz4FrameStream(stream, maxSize), error =>
+    decompressionError(`LZ4`, error, maxSize),
+  )
 
-const lz4Error = (error: unknown): ProfilerMdError =>
-  new ProfilerMdError(`cannot decompress the LZ4 input`, {
-    cause: error,
-  })
+const decompressionError = (
+  codec: string,
+  error: unknown,
+  maxSize: number,
+): ProfilerMdError =>
+  error instanceof SizeLimitError
+    ? sizeLimitError(maxSize)
+    : new ProfilerMdError(`cannot decompress the ${codec} input`, {
+        cause: error,
+      })
+
+const sizeLimitError = (maxSize: number): ProfilerMdError =>
+  new ProfilerMdError(
+    `the decompressed input must be at most maxDecompressedSize bytes, got: more than ${maxSize} bytes`,
+  )
 
 /**
  * Retries {@link attempt} on the bytes decoded as brotli, once it has failed
@@ -257,8 +298,9 @@ const retryAsBrotli = <Result>(
   bytes: Uint8Array,
   failure: unknown,
   attempt: (bytes: Uint8Array) => Result,
+  maxSize: number,
 ): Result => {
-  const brotli = tryDecompressBrotli(bytes)
+  const brotli = tryDecompressBrotli(bytes, maxSize)
   if (brotli === undefined) {
     throw failure
   }
@@ -273,8 +315,9 @@ const retryAsBrotliAsync = async <Result>(
   data: Blob | Uint8Array,
   failure: unknown,
   attempt: (data: Blob) => Promise<Result>,
+  maxSize: number,
 ): Promise<Result> => {
-  const brotli = await tryDecompressBrotliAsync(data)
+  const brotli = await tryDecompressBrotliAsync(data, maxSize)
   if (brotli === undefined) {
     throw failure
   }
@@ -295,25 +338,35 @@ const retryAsBrotliAsync = async <Result>(
  */
 export const tryDecompressBrotli = (
   bytes: Uint8Array,
+  maxSize: number = Number.POSITIVE_INFINITY,
 ): Uint8Array | undefined => {
-  const decompressed = runtime.tryDecompressBrotli(bytes)
+  let decompressed: Uint8Array | undefined
+  try {
+    decompressed = runtime.tryDecompressBrotli(bytes, maxSize)
+  } catch (error: unknown) {
+    throw error instanceof SizeLimitError ? sizeLimitError(maxSize) : error
+  }
   return decompressed?.length ? decompressed : undefined
 }
 
 /**
  * The async version of {@link tryDecompressBrotli}. A failure anywhere in the
- * stream means the bytes are not brotli.
+ * stream, except passing {@link maxSize}, means the bytes are not brotli.
  */
 const tryDecompressBrotliAsync = async (
   data: Blob | Uint8Array,
+  maxSize: number,
 ): Promise<Blob | undefined> => {
   const blob = data instanceof Blob ? data : new Blob([data])
   let decompressed
   try {
     decompressed = await collectBlob(
-      runtime.decompressBrotliStream(blob.stream()),
+      limitStreamSize(runtime.decompressBrotliStream(blob.stream()), maxSize),
     )
-  } catch {
+  } catch (error: unknown) {
+    if (error instanceof SizeLimitError) {
+      throw sizeLimitError(maxSize)
+    }
     return undefined
   }
   return decompressed.size > 0 ? decompressed : undefined

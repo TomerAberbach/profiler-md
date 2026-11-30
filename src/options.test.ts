@@ -87,6 +87,35 @@ describe(`normalizeProfileToMdOptions`, () => {
     })
   })
 
+  describe(`maxDecompressedSize`, () => {
+    test(`defaults to no limit`, () => {
+      expect(normalizeProfileToMdOptions().maxDecompressedSize).toBe(
+        Number.POSITIVE_INFINITY,
+      )
+    })
+
+    test.each([1, Number.POSITIVE_INFINITY])(
+      `keeps %s`,
+      maxDecompressedSize => {
+        expect(
+          normalizeProfileToMdOptions({ maxDecompressedSize })
+            .maxDecompressedSize,
+        ).toBe(maxDecompressedSize)
+      },
+    )
+
+    test.each([-1, 0, 2.5, Number.NaN, Number.NEGATIVE_INFINITY])(
+      `throws for %s`,
+      maxDecompressedSize => {
+        expect(() =>
+          normalizeProfileToMdOptions({ maxDecompressedSize }),
+        ).toThrow(
+          `maxDecompressedSize must be a positive integer or Infinity, got: ${maxDecompressedSize}`,
+        )
+      },
+    )
+  })
+
   describe(`baseURL`, () => {
     test.each<[string, string | URL, URL]>([
       [`an absolute path`, `/project/src`, new URL(`file:///project/src/`)],
