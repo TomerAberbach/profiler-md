@@ -1,5 +1,4 @@
 import {
-  capitalizeFirst,
   formatArrow,
   formatBytes,
   formatBytesDelta,
@@ -8,7 +7,10 @@ import {
   formatMilliseconds,
   formatMillisecondsDelta,
 } from '../helpers/format.ts'
-import type { Metric } from './metric.ts'
+import { capitalizePhrase, phrasing } from '../helpers/markdown.ts'
+import type { Phrase } from '../helpers/markdown.ts'
+import { formatPercentChange, formatSigned } from './change.ts'
+import type { CountMetric, Metric, MetricPhrases } from './metric.ts'
 import { numberCell } from './table.ts'
 import type { Cell } from './table.ts'
 
@@ -19,31 +21,40 @@ import type { Cell } from './table.ts'
  * ("Allocated", "Retained"), and metrics sharing that too fall back to their
  * title ("CPU", "Wall time").
  */
-export const metricColumnNouns = (metrics: Metric[]): string[] => {
+export const metricColumnNouns = (metrics: Metric[]): Phrase[] => {
   const columnNouns = uniquePhrases(metrics, ({ columnNoun }) => columnNoun)
   const pastTenseVerbs = uniquePhrases(
     metrics.filter(({ phrases }) => !columnNouns.has(phrases.columnNoun)),
     ({ pastTenseVerb }) => pastTenseVerb,
   )
-  return metrics.map(({ phrases }) =>
-    capitalizeFirst(
-      columnNouns.has(phrases.columnNoun)
-        ? phrases.columnNoun
-        : pastTenseVerbs.has(phrases.pastTenseVerb)
-          ? phrases.pastTenseVerb
-          : phrases.titleNoun,
+  return metrics.map(metric =>
+    capitalizePhrase(
+      phraseOf(
+        metric,
+        columnNouns.has(metric.phrases.columnNoun)
+          ? `columnNoun`
+          : pastTenseVerbs.has(metric.phrases.pastTenseVerb)
+            ? `pastTenseVerb`
+            : `titleNoun`,
+      ),
     ),
   )
 }
 
-/** The phrases {@link phraseOf} returns for exactly one of {@link metrics}. */
+/** A metric's phrase for Markdown, where its string is for other text. */
+export const phraseOf = (
+  { phrases }: Metric,
+  name: keyof MetricPhrases,
+): Phrase => phrases[name]
+
+/** The phrases {@link selectPhrase} returns for exactly one of {@link metrics}. */
 const uniquePhrases = (
   metrics: Metric[],
-  phraseOf: (phrases: Metric[`phrases`]) => string,
+  selectPhrase: (phrases: MetricPhrases) => string,
 ): Set<string> => {
   const phraseCounts = new Map<string, number>()
   for (const { phrases } of metrics) {
-    const phrase = phraseOf(phrases)
+    const phrase = selectPhrase(phrases)
     phraseCounts.set(phrase, (phraseCounts.get(phrase) ?? 0) + 1)
   }
   return new Set(
@@ -64,9 +75,9 @@ export const metricCell = (value: number, metric: Metric): Cell =>
  * Formats a metric value for prose, where no column header names a count
  * metric's unit, so the unit noun follows the count.
  */
-export const formatProseValue = (value: number, metric: Metric): string =>
+export const formatProseValue = (value: number, metric: Metric): Phrase =>
   metric.type === `count`
-    ? formatCount(value, metric.proseUnit)
+    ? formatProseCount(value, metric)
     : formatValue(value, metric)
 
 /**
@@ -77,16 +88,41 @@ export const formatProseValueArrow = (
   base: number,
   current: number,
   metric: Metric,
-): string =>
+): Phrase =>
   metric.type === `count`
     ? formatCountArrow(base, current, metric.proseUnit)
     : formatArrow(formatValue(base, metric), formatValue(current, metric))
 
+/** The {@link formatChange} suffix, with a count's unit after its delta. */
+export const formatProseChange = (
+  base: number,
+  current: number,
+  metric: Metric,
+): Phrase => {
+  if (base === current) {
+    return ``
+  }
+  const delta = current - base
+  return phrasing` (${formatSigned(delta, ``)}${formatProseValueDelta(
+    Math.abs(delta),
+    metric,
+  )}, ${formatPercentChange(base, current)})`
+}
+
 /** The delta-precision counterpart to {@link formatProseValue}. */
-export const formatProseValueDelta = (value: number, metric: Metric): string =>
+const formatProseValueDelta = (value: number, metric: Metric): Phrase =>
   metric.type === `count`
-    ? formatCount(value, metric.proseUnit)
+    ? formatProseCount(value, metric)
     : formatValueDelta(value, metric)
+
+/** A count metric's unit in the singular. */
+export const proseUnitOf = ({ proseUnit }: CountMetric): Phrase => proseUnit
+
+/** A count followed by its unit. */
+export const formatProseCount = (
+  count: number,
+  { proseUnit }: CountMetric,
+): Phrase => formatCount(count, proseUnit)
 
 /**
  * A count metric formats as a bare count, since the column header above the

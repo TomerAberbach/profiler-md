@@ -3,25 +3,26 @@ import {
   capitalizeFirst,
   formatArrow,
   formatBytes,
-  formatConjunction,
-  formatCount,
   formatMicroseconds,
   formatPercent,
 } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import {
+  capitalizePhrase,
+  conjunctionPhrase,
   formatSectionGroup,
   heading,
   paragraph,
+  phraseText,
   phrasing,
 } from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
 } from '../../options.ts'
 import { sortDiffCategories } from '../category.ts'
-import { formatChange } from '../change.ts'
 import { functionIdMatcher, lineMatcher } from '../diff.ts'
 import type { Diff, FunctionIdMatcher } from '../diff.ts'
 import {
@@ -58,9 +59,12 @@ import type {
   Measure,
 } from '../function/index.ts'
 import {
+  formatProseChange,
+  formatProseCount,
   formatProseValue,
   formatProseValueArrow,
-  formatProseValueDelta,
+  phraseOf,
+  proseUnitOf,
 } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import { formatDiffTable, formatTable } from '../table.ts'
@@ -268,7 +272,7 @@ const truncatedShareOf = (
 
 const truncatedNote = (share: string, metric: Metric): RootContent =>
   paragraph(
-    `Call stacks missing their outermost callers account for ${share} of the ${metric.phrases.pastParticipleVerbPhrase}.`,
+    phrasing`Call stacks missing their outermost callers account for ${share} of the ${phraseOf(metric, `pastParticipleVerbPhrase`)}.`,
   )
 
 const formatCallTreeSection = (
@@ -321,17 +325,17 @@ const formatSummaryLine = (
     rates,
   }: AggregatedCallStackProfile,
   measures: Measure[],
-): string => {
+): Phrase => {
   if (metrics.length === 0) {
     const { metric } = measures[0]!
-    return `${capitalizeFirst(metric.phrases.pastTenseVerb)} ${formatProseValue(totalCount, metric)}.`
+    return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${formatProseValue(totalCount, metric)}.`
   }
 
-  const totalsSummary = capitalizeFirst(
-    formatConjunction(
+  const totalsSummary = capitalizePhrase(
+    conjunctionPhrase(
       metrics.map(
         (metric, index) =>
-          `${metric.phrases.pastTenseVerb} ${formatProseValue(
+          phrasing`${metric.phrases.pastTenseVerb} ${formatProseValue(
             totalValues[index]!,
             metric,
           )}`,
@@ -339,21 +343,21 @@ const formatSummaryLine = (
     ),
   )
   if (!countMetric) {
-    return `${totalsSummary}.`
+    return phrasing`${totalsSummary}.`
   }
 
   const counted = formatProseValue(totalCount, countMetric)
   // Only a count of things has a noun for one of them to state a rate per, and
   // a profile that counted none of them has no rate either.
   if (countMetric.type !== `count` || totalCount === 0) {
-    return `${totalsSummary} over ${counted}.`
+    return phrasing`${totalsSummary} over ${counted}.`
   }
 
-  const ratesSummary = `(${formatConjunction(
+  const ratesSummary = phrasing`(${conjunctionPhrase(
     Array.from(rates, (rate, index) => formatRate(rate, metrics[index]!)),
-  )} per ${countMetric.proseUnit})`
+  )} per ${proseUnitOf(countMetric)})`
 
-  return `${totalsSummary} over ${counted} ${ratesSummary}.`
+  return phrasing`${totalsSummary} over ${counted} ${ratesSummary}.`
 }
 
 const formatCategoryTable = (
@@ -478,7 +482,7 @@ const formatNeighborSections = ({
       [
         heading(headingLevel, `${entity}s`),
         paragraph(
-          `${entity}s with ${ranking} contribution to each function's ${share} ${metric.phrases.proseNoun}. Inlining can make ${entity.toLowerCase()} attribution imprecise${
+          phrasing`${entity}s with ${ranking} contribution to each function's ${share} ${phraseOf(metric, `proseNoun`)}. Inlining can make ${entity.toLowerCase()} attribution imprecise${
             // One observation counts toward each frame pair its call stack
             // repeats the function in.
             share === `total`
@@ -574,7 +578,7 @@ const FUNCTION_RANKING: FunctionRanking<
     valueOf: totalValueOf,
     countOf: func => func.totalCount,
     descriptionOf: metric =>
-      `${metric.phrases.pastParticipleVerbPhrase} within the function and its callees`,
+      phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
     neighbors: [TOTAL_CALLERS, CALLEES],
   },
   lineValuesOf: metrics => metrics.values,
@@ -673,7 +677,7 @@ export const formatCallStackProfileDiff = (
   return [
     heading(
       headingLevel,
-      `${formatTitle(measures.map(({ metric }) => metric))} diff`,
+      phrasing`${formatTitle(measures.map(({ metric }) => metric))} diff`,
     ),
     ...formatDiffSummary(diff, measures),
     ...formatBaseURLNote(options),
@@ -755,42 +759,38 @@ const formatDiffSummary = (
 const formatDiffSummaryLine = (
   { base, current, metrics, countMetric }: AggregatedCallStackProfileDiff,
   measures: DiffMeasure[],
-): string => {
+): Phrase => {
   if (metrics.length === 0) {
     const { metric } = measures[0]!
     const baseCount = base.totalCount
     const currentCount = current.totalCount
-    const counted = `${formatProseValueArrow(
+    const counted = phrasing`${formatProseValueArrow(
       baseCount,
       currentCount,
       metric,
-    )}${formatChange(baseCount, currentCount, magnitude =>
-      formatProseValueDelta(magnitude, metric),
-    )}`
-    return `${capitalizeFirst(metric.phrases.pastTenseVerb)} ${counted}.`
+    )}${formatProseChange(baseCount, currentCount, metric)}`
+    return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${counted}.`
   }
 
   const valueParts = metrics.map(({ metric, baseIndex, currentIndex }) => {
     const baseValue = base.totalValues[baseIndex]!
     const currentValue = current.totalValues[currentIndex]!
-    return `${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
+    return phrasing`${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
       baseValue,
       currentValue,
       metric,
-    )}${formatChange(baseValue, currentValue, magnitude =>
-      formatProseValueDelta(magnitude, metric),
-    )}`
+    )}${formatProseChange(baseValue, currentValue, metric)}`
   })
   const rateParts = metrics.map(({ metric, baseIndex, currentIndex }) =>
-    formatArrow(
+    formatArrowPhrase(
       formatSideRate(base, baseIndex, metric),
       formatSideRate(current, currentIndex, metric),
     ),
   )
 
-  const totalsSummary = capitalizeFirst(formatConjunction(valueParts))
+  const totalsSummary = capitalizePhrase(conjunctionPhrase(valueParts))
   if (!countMetric) {
-    return `${totalsSummary}.`
+    return phrasing`${totalsSummary}.`
   }
 
   const counted = formatProseValueArrow(
@@ -802,8 +802,8 @@ const formatDiffSummaryLine = (
   // sides that both counted none of them have no rate either.
   return countMetric.type !== `count` ||
     (base.totalCount === 0 && current.totalCount === 0)
-    ? `${totalsSummary} over ${counted}.`
-    : `${totalsSummary} over ${counted} (${formatConjunction(rateParts)} per ${countMetric.proseUnit}).`
+    ? phrasing`${totalsSummary} over ${counted}.`
+    : phrasing`${totalsSummary} over ${counted} (${conjunctionPhrase(rateParts)} per ${proseUnitOf(countMetric)}).`
 }
 
 /**
@@ -814,16 +814,19 @@ const formatSideRate = (
   { totalCount, rates }: AggregatedCallStackProfile,
   index: number,
   metric: Metric,
-): string => (totalCount === 0 ? `—` : formatRate(rates[index]!, metric))
+): Phrase => (totalCount === 0 ? `—` : formatRate(rates[index]!, metric))
 
-const formatRate = (rate: number, metric: Metric): string => {
+const formatArrowPhrase = (left: Phrase, right: Phrase): Phrase =>
+  phraseText(left) === phraseText(right) ? left : phrasing`${left} → ${right}`
+
+const formatRate = (rate: number, metric: Metric): Phrase => {
   switch (metric.type) {
     case `time`:
       return formatMicroseconds(rate * 1000 * metric.milliseconds)
     case `size`:
       return formatBytes(rate * metric.bytes)
     case `count`:
-      return formatCount(rate, metric.proseUnit)
+      return formatProseCount(rate, metric)
   }
 }
 
@@ -998,7 +1001,7 @@ const formatHottestCallStacks = ({
     paragraph(
       rankingSentence(
         `Call stacks`,
-        `${metric.phrases.pastParticipleVerbPhrase} in their leaf frame`,
+        phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} in their leaf frame`,
       ),
     ),
     ...formatCommonCallStack(commonCallStack, options),
@@ -1044,7 +1047,7 @@ const formatDiffCallStacks = ({
   }
 
   const { metric } = measure
-  const verbPhrase = metric.phrases.pastParticipleVerbPhrase
+  const verbPhrase = phraseOf(metric, `pastParticipleVerbPhrase`)
   const changes = rankDiffEntities(active, options)
   return formatDiffPartitionSections({
     headingLevel,
@@ -1053,7 +1056,7 @@ const formatDiffCallStacks = ({
     hasActive: changes.hasActive,
     unchangedSentence: unchangedDiffSentence(
       `call stack`,
-      `${verbPhrase} in its leaf frame`,
+      phrasing`${verbPhrase} in its leaf frame`,
     ),
     formatPartition: ({ change, title }) =>
       formatDiffCallStackRanking({
@@ -1068,7 +1071,7 @@ const formatDiffCallStacks = ({
         sentence: diffRankingSentence(
           `Call stacks`,
           change,
-          `${verbPhrase} in their leaf frame`,
+          phrasing`${verbPhrase} in their leaf frame`,
         ),
       }),
   })
@@ -1091,7 +1094,7 @@ const formatDiffCallStackRanking = ({
   notation: ShownFrameNotation
   headingLevel: number
   title: string
-  sentence: string
+  sentence: Phrase
 }): RootContent[] => {
   if (callStacks.length === 0) {
     return []

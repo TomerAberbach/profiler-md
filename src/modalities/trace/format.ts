@@ -12,6 +12,7 @@ import {
   heading,
   inlineCode,
   paragraph,
+  phraseText,
 } from '../../helpers/markdown.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import {
@@ -856,7 +857,7 @@ const formatAttributes = (
         `${key}=${
           typeof value === `string`
             ? value
-            : formatProseValue(value.amount, value.metric)
+            : phraseText(formatProseValue(value.amount, value.metric))
         }`,
     )
     .join(`, `)

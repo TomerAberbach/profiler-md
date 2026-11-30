@@ -1,3 +1,5 @@
+import { phrasing } from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import {
   metricDiffMeasure,
@@ -5,6 +7,7 @@ import {
   rankedFunctions,
 } from '../function/index.ts'
 import type { DiffMeasure, Measure, MeasureColumns } from '../function/index.ts'
+import { proseUnitOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import type {
   AggregatedCallStackProfile,
@@ -132,7 +135,7 @@ export const totalValueOf = (
 export const zeroTotalScope = ({
   type,
   countMetric,
-}: MeasureColumns): string =>
+}: MeasureColumns): Phrase =>
   type === `count` || countMetric?.type !== `count`
     ? ``
-    : ` in any ${countMetric.proseUnit}`
+    : phrasing` in any ${proseUnitOf(countMetric)}`

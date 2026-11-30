@@ -1,17 +1,19 @@
 import type { RootContent } from 'mdast'
-import { capitalizeFirst, formatConjunction } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import {
+  capitalizePhrase,
+  conjunctionPhrase,
   formatSectionGroup,
   heading,
   paragraph,
+  phrasing,
 } from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
 } from '../../options.ts'
 import { sortDiffCategories } from '../category.ts'
-import { formatChange } from '../change.ts'
 import { functionIdMatcher, lineMatcher } from '../diff.ts'
 import type { FunctionIdMatcher } from '../diff.ts'
 import {
@@ -43,9 +45,10 @@ import type {
   Measure,
 } from '../function/index.ts'
 import {
+  formatProseChange,
   formatProseValue,
   formatProseValueArrow,
-  formatProseValueDelta,
+  phraseOf,
 } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import { formatDiffTable, formatTable } from '../table.ts'
@@ -124,12 +127,12 @@ const totalValueOf = (
 const formatSummaryLine = ({
   metrics,
   totalValues,
-}: AggregatedCallGraph): string =>
-  `${capitalizeFirst(
-    formatConjunction(
+}: AggregatedCallGraph): Phrase =>
+  phrasing`${capitalizePhrase(
+    conjunctionPhrase(
       metrics.map(
         (metric, index) =>
-          `${metric.phrases.pastTenseVerb} ${formatProseValue(
+          phrasing`${metric.phrases.pastTenseVerb} ${formatProseValue(
             totalValues[index]!,
             metric,
           )}`,
@@ -271,7 +274,7 @@ export const formatCallGraphDiff = (
   return [
     heading(
       headingLevel,
-      `${formatTitle(measures.map(({ metric }) => metric))} diff`,
+      phrasing`${formatTitle(measures.map(({ metric }) => metric))} diff`,
     ),
     paragraph(formatDiffSummaryLine(diff)),
     ...formatDiffCategoryTable(diff),
@@ -312,19 +315,17 @@ const diffMeasuresOf = ({
 }: AggregatedCallGraphDiff): DiffMeasure[] =>
   metrics.map(metric => metricDiffMeasure(metric, base, current, null))
 
-const formatDiffSummaryLine = (diff: AggregatedCallGraphDiff): string =>
-  `${capitalizeFirst(
-    formatConjunction(
+const formatDiffSummaryLine = (diff: AggregatedCallGraphDiff): Phrase =>
+  phrasing`${capitalizePhrase(
+    conjunctionPhrase(
       diff.metrics.map(({ metric, baseIndex, currentIndex }) => {
         const baseValue = diff.base.totalValues[baseIndex]!
         const currentValue = diff.current.totalValues[currentIndex]!
-        return `${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
+        return phrasing`${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
           baseValue,
           currentValue,
           metric,
-        )}${formatChange(baseValue, currentValue, magnitude =>
-          formatProseValueDelta(magnitude, metric),
-        )}`
+        )}${formatProseChange(baseValue, currentValue, metric)}`
       }),
     ),
   )}.`
@@ -523,7 +524,7 @@ const FUNCTION_RANKING: FunctionRanking<
     valueOf: totalValueOf,
     countOf: () => 0,
     descriptionOf: metric =>
-      `${metric.phrases.pastParticipleVerbPhrase} within the function and its callees, excluding recursive calls`,
+      phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees, excluding recursive calls`,
     arcs: [CALLER_ARCS, CALLEE_ARCS],
   },
   lineValuesOf: values => values,
@@ -535,5 +536,5 @@ const arcSectionDescription = (
   entity: Arcs[`entity`],
   metric: Metric,
   ranking: `with the largest` | `with the largest change in`,
-): string =>
-  `${entity}s ${ranking} contribution to each function's total ${metric.phrases.proseNoun}. Inlining can make ${entity.toLowerCase()} attribution imprecise, and percentages can exceed 100% for recursive calls.`
+): Phrase =>
+  phrasing`${entity}s ${ranking} contribution to each function's total ${phraseOf(metric, `proseNoun`)}. Inlining can make ${entity.toLowerCase()} attribution imprecise, and percentages can exceed 100% for recursive calls.`

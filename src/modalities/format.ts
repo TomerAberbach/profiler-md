@@ -1,11 +1,9 @@
 import type { Heading, PhrasingContent, RootContent } from 'mdast'
-import {
-  capitalizeFirst,
-  formatConjunction,
-  formatPercent,
-} from '../helpers/format.ts'
+import { formatConjunction, formatPercent } from '../helpers/format.ts'
 import { selectTopN } from '../helpers/heap.ts'
 import {
+  capitalizePhrase,
+  conjunctionPhrase,
   formatSectionGroup,
   heading,
   inlineCode,
@@ -13,6 +11,7 @@ import {
   paragraph,
   phrasing,
 } from '../helpers/markdown.ts'
+import type { Phrase } from '../helpers/markdown.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { absoluteURLPath, formatSourceLocation } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
@@ -22,16 +21,23 @@ import type {
   FormattingProfileToMdOptions,
 } from '../options.ts'
 import type { Diff, DiffSides } from './diff.ts'
+import { phraseOf } from './measure.ts'
 import type { Metric, MetricImprovement } from './metric.ts'
 import type { EntryCategory } from './registry.ts'
 import { formatDiffTable } from './table.ts'
 import type { Table } from './table.ts'
 
 /** The document title for an input with the given metrics. */
-export const formatTitle = (metrics: Metric[]): string =>
-  capitalizeFirst(formatProfileName(metrics))
+export const formatTitle = (metrics: Metric[]): Phrase =>
+  capitalizePhrase(
+    metrics.length > 0
+      ? phrasing`${conjunctionPhrase(
+          metrics.map(metric => phraseOf(metric, `titleNoun`)),
+        )} profile`
+      : `profile`,
+  )
 
-/** Names an input with the given metrics, such as `lock contention profile`. */
+/** {@link formatTitle} within a sentence, for text that is not Markdown. */
 export const formatProfileName = (metrics: Metric[]): string =>
   metrics.length > 0
     ? `${formatConjunction(metrics.map(metric => metric.phrases.titleNoun))} profile`
@@ -81,7 +87,7 @@ export const formatMeasureSections = <M extends { metric: Metric }>(
           [
             heading(
               headingLevel,
-              capitalizeFirst(measure.metric.phrases.titleNoun),
+              capitalizePhrase(phraseOf(measure.metric, `titleNoun`)),
             ),
           ],
           formatSections(measure, headingLevel + 1),
@@ -101,9 +107,11 @@ export const breakdownLimit = ({
  */
 export const formatZeroTotalNote = (
   metric: Metric,
-  scope: string,
+  scope: Phrase,
 ): RootContent =>
-  paragraph(`No ${metric.phrases.pastParticipleVerbPhrase}${scope}.`)
+  paragraph(
+    phrasing`No ${phraseOf(metric, `pastParticipleVerbPhrase`)}${scope}.`,
+  )
 
 /**
  * The name displayed for {@link category}, from any modality's set of
@@ -387,14 +395,14 @@ export const formatDiffMeasureSections = <Entity, Row>({
 
 export type DiffMeasureSectionsArgs<Entity, Row> = {
   headingLevel: number
-  title: string
-  description: string
+  title: Phrase
+  description: Phrase
   improvement: MetricImprovement
   columns: Table<Row>
   ranking: DiffEntityRanking<Entity>
 
   /** The self value a category's share is of, e.g. "self samples". */
-  selfValueNoun: string
+  selfValueNoun: Phrase
   rowOf: (entity: Entity) => Diff<Row>
 
   /** The sections breaking down the distinct entities the rankings show. */
@@ -423,10 +431,10 @@ export const formatDiffPartitionSections = ({
   formatPartition,
 }: {
   headingLevel: number
-  title: string
+  title: Phrase
   improvement: MetricImprovement
   hasActive: boolean
-  unchangedSentence: string
+  unchangedSentence: Phrase
   detailSections?: RootContent[]
   formatPartition: (ranking: DiffRanking) => RootContent[]
 }): RootContent[] => {
@@ -466,13 +474,13 @@ const formatDiffRankingSections = <Entity, Row>({
 }: {
   headingLevel: number
   subtitle: string
-  sentence: string
+  sentence: Phrase
   columns: Table<Row>
   entities: Entity[]
   categoryRankings: DiffCategoryRanking<Entity>[]
 
   /** The self value a category's share is of, e.g. "self samples". */
-  selfValueNoun: string
+  selfValueNoun: Phrase
   minCategoryShare: number
   entitiesOf: (ranking: DiffCategoryRanking<Entity>) => Entity[]
   rowOf: (entity: Entity) => Diff<Row>
@@ -489,7 +497,7 @@ const formatDiffRankingSections = <Entity, Row>({
     heading(headingLevel, subtitle),
     paragraph(
       categoryEntities.some(({ entities }) => entities.length > 0)
-        ? `${sentence} ${formatDiffCategoryShareSentence(minCategoryShare, selfValueNoun)}`
+        ? phrasing`${sentence} ${formatDiffCategoryShareSentence(minCategoryShare, selfValueNoun)}`
         : sentence,
     ),
     ...formatDiffRankingTables({
@@ -508,9 +516,9 @@ const formatDiffRankingSections = <Entity, Row>({
  */
 const formatDiffCategoryShareSentence = (
   minCategoryShare: number,
-  selfValueNoun: string,
-): string =>
-  `Categories account for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun} on the base or the current side.`
+  selfValueNoun: Phrase,
+): Phrase =>
+  phrasing`Categories account for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun} on the base or the current side.`
 
 /**
  * The table ranking {@link entities}, followed by the per-category tables
@@ -621,21 +629,21 @@ const diffRankings = (
 }
 
 /** The sentence opening a ranking of {@link plural} by {@link description}. */
-export const rankingSentence = (plural: string, description: string): string =>
-  `${plural} with the most ${description}.`
+export const rankingSentence = (plural: string, description: Phrase): Phrase =>
+  phrasing`${plural} with the most ${description}.`
 
 /** The sentence opening a ranking of {@link plural} by their {@link change} in {@link description}. */
 export const diffRankingSentence = (
   plural: string,
   change: DiffChange,
-  description: string,
-): string => `${plural} with the largest ${change} in ${description}.`
+  description: Phrase,
+): Phrase => phrasing`${plural} with the largest ${change} in ${description}.`
 
 /** The sentence standing in for a diff ranking where nothing changed. */
 export const unchangedDiffSentence = (
   singular: string,
-  description: string,
-): string => `No ${singular} differed in ${description}.`
+  description: Phrase,
+): Phrase => phrasing`No ${singular} differed in ${description}.`
 
 /**
  * The entities a ranking of one direction of change shows, and those each of

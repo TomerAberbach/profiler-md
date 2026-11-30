@@ -4,6 +4,7 @@ import { code, paragraph } from '../../../helpers/markdown.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import { selectLargestChanges, unchangedDiffSentence } from '../../format.ts'
 import type { DiffMeasure, Measure } from '../../function/index.ts'
+import { phraseOf } from '../../measure.ts'
 import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileFunction,
@@ -92,7 +93,7 @@ export const formatDiffCallTree = ({
       paragraph(
         unchangedDiffSentence(
           `call path`,
-          measure.metric.phrases.pastParticipleVerbPhrase,
+          phraseOf(measure.metric, `pastParticipleVerbPhrase`),
         ),
       ),
     ]

@@ -1,7 +1,13 @@
 import type { RootContent } from 'mdast'
 import { formatPercent } from '../helpers/format.ts'
 import { selectTopN } from '../helpers/heap.ts'
-import { formatSectionGroup, heading, paragraph } from '../helpers/markdown.ts'
+import {
+  formatSectionGroup,
+  heading,
+  paragraph,
+  phrasing,
+} from '../helpers/markdown.ts'
+import type { Phrase } from '../helpers/markdown.ts'
 import type { Diff } from './diff.ts'
 import { formatCategory, isRepeatedByCategory } from './format.ts'
 import type { EntryCategory } from './registry.ts'
@@ -143,7 +149,7 @@ export const formatRankingTables = <Entity>({
   headingLevel: number
 
   /** The self value a category's share is of, e.g. "self samples". */
-  selfValueNoun: string
+  selfValueNoun: Phrase
   minCategoryShare: number
 }): RootContent[] => [
   ...(isRepeatedByCategory(
@@ -156,7 +162,7 @@ export const formatRankingTables = <Entity>({
     [
       heading(headingLevel, `Categories`),
       paragraph(
-        `Categories accounting for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun}.`,
+        phrasing`Categories accounting for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun}.`,
       ),
     ],
     categoryRankings.flatMap(({ category, entities }) =>

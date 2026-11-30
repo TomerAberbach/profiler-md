@@ -5,7 +5,9 @@ import {
   formatSectionGroup,
   heading,
   paragraph,
+  phrasing,
 } from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type {
   FormattingProfileToMdOptions,
@@ -29,6 +31,7 @@ import {
   selectLargestChanges,
 } from '../format.ts'
 import type { NamedFunction } from '../format.ts'
+import { phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import type { AggregatedProfileEntry } from '../registry.ts'
 import { formatDiffTable, formatTable } from '../table.ts'
@@ -63,7 +66,7 @@ export type FunctionDirection<Func> = {
   countOf: (func: Func) => number
 
   /** What a value of {@link metric} measures in this direction. */
-  descriptionOf: (metric: Metric) => string
+  descriptionOf: (metric: Metric) => Phrase
 }
 
 /** What a ranking passes to the breakdowns of the functions it shows. */
@@ -212,7 +215,7 @@ const formatDirectionFunctions = <
           })),
         ),
       headingLevel: headingLevel + 1,
-      selfValueNoun: `self ${metric.phrases.proseNoun}`,
+      selfValueNoun: phrasing`self ${phraseOf(metric, `proseNoun`)}`,
       minCategoryShare: options.minCategoryShare,
     }),
     ...(direction.type === `self`
@@ -274,7 +277,7 @@ const formatHottestLines = <
     [
       heading(headingLevel, `Lines`),
       paragraph(
-        `Lines with the largest contribution to each function's self ${measure.metric.phrases.proseNoun}.`,
+        phrasing`Lines with the largest contribution to each function's self ${phraseOf(measure.metric, `proseNoun`)}.`,
       ),
     ],
     funcs.flatMap(func => {
@@ -439,7 +442,7 @@ const formatDiffDirectionFunctions = <
       options,
       { categories, categoryOf: func => func.category },
     ),
-    selfValueNoun: `self ${metric.phrases.proseNoun}`,
+    selfValueNoun: phrasing`self ${phraseOf(metric, `proseNoun`)}`,
     rowOf: ({ base, current }) => ({
       base: sideRowOf(measure.base, base),
       current: sideRowOf(measure.current, current),
@@ -508,7 +511,7 @@ const formatDiffLines = <
     [
       heading(headingLevel, `Lines`),
       paragraph(
-        `Lines with the largest change in contribution to each function's self ${measure.metric.phrases.proseNoun}.`,
+        phrasing`Lines with the largest change in contribution to each function's self ${phraseOf(measure.metric, `proseNoun`)}.`,
       ),
     ],
     funcs.flatMap(func => {
@@ -565,8 +568,8 @@ const sideValueOf = <Func>(
 ): number => (func === undefined ? 0 : direction.valueOf(side, func))
 
 /** What a self value of {@link metric} measures. */
-export const selfDescriptionOf = (metric: Metric): string =>
-  `${metric.phrases.pastParticipleVerbPhrase} within the function body, excluding callees`
+export const selfDescriptionOf = (metric: Metric): Phrase =>
+  phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function body, excluding callees`
 
-const directionTitle = (type: `self` | `total`, metric: Metric): string =>
-  `${capitalizeFirst(type)} ${metric.phrases.columnNoun}`
+const directionTitle = (type: `self` | `total`, metric: Metric): Phrase =>
+  phrasing`${capitalizeFirst(type)} ${phraseOf(metric, `columnNoun`)}`

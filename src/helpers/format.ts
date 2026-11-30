@@ -117,10 +117,19 @@ export const formatArrow = (left: string, right: string): string =>
   left === right ? left : `${left} → ${right}`
 
 export const formatConjunction = (strings: Iterable<string>): string =>
+  conjunctionFormat().format(strings)
+
+/** The strings and the separators {@link formatConjunction} joins them with. */
+export const conjunctionParts = (
+  strings: Iterable<string>,
+): { type: `element` | `literal`; value: string }[] =>
+  conjunctionFormat().formatToParts(strings)
+
+const conjunctionFormat = (): Intl.ListFormat =>
   (conjunctionFormatter ??= new Intl.ListFormat(`en`, {
     style: `long`,
     type: `conjunction`,
-  })).format(strings)
+  }))
 
 let conjunctionFormatter: Intl.ListFormat | undefined
 
