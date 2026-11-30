@@ -7,7 +7,7 @@ import {
   formatMilliseconds,
   formatMillisecondsDelta,
 } from '../helpers/format.ts'
-import { capitalizePhrase, phrasing } from '../helpers/markdown.ts'
+import { capitalizePhrase, inlineCode, phrasing } from '../helpers/markdown.ts'
 import type { Phrase } from '../helpers/markdown.ts'
 import { formatPercentChange, formatSigned } from './change.ts'
 import type { CountMetric, Metric, MetricPhrases } from './metric.ts'
@@ -45,7 +45,34 @@ export const metricColumnNouns = (metrics: Metric[]): Phrase[] => {
 export const phraseOf = (
   { phrases }: Metric,
   name: keyof MetricPhrases,
-): Phrase => phrases[name]
+): Phrase => {
+  // A metric named by the profiler has its name as its nouns and within its
+  // verb phrase.
+  const phrase = phrases[name]
+  const noun = phrases.proseNoun
+  if (isPlainName(noun)) {
+    return phrase
+  }
+  const index = phrase.indexOf(noun)
+  return index === -1
+    ? codeUnlessPlain(phrase)
+    : phrasing`${phrase.slice(0, index)}${inlineCode(noun)}${phrase.slice(index + noun.length)}`
+}
+
+const codeUnlessPlain = (name: string): Phrase =>
+  isPlainName(name) ? name : [inlineCode(name)]
+
+/**
+ * Whether prose can state a name a profiler chose as text. A Markdown renderer
+ * can turn other names into links, mentions, or formatting.
+ */
+const isPlainName = (name: string): boolean =>
+  PLAIN_NAME.test(name) && !LINKED_REFERENCE.test(name)
+
+const PLAIN_NAME = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N} _-]*[\p{L}\p{N}])?)?$/u
+
+/** GitHub links a commit hash and an issue key. */
+const LINKED_REFERENCE = /\b(?:[\da-f]{7,}|GH-\d+)\b/iu
 
 /** The phrases {@link selectPhrase} returns for exactly one of {@link metrics}. */
 const uniquePhrases = (
@@ -90,7 +117,7 @@ export const formatProseValueArrow = (
   metric: Metric,
 ): Phrase =>
   metric.type === `count`
-    ? formatCountArrow(base, current, metric.proseUnit)
+    ? formatProseCountArrow(base, current, metric)
     : formatArrow(formatValue(base, metric), formatValue(current, metric))
 
 /** The {@link formatChange} suffix, with a count's unit after its delta. */
@@ -115,14 +142,31 @@ const formatProseValueDelta = (value: number, metric: Metric): Phrase =>
     ? formatProseCount(value, metric)
     : formatValueDelta(value, metric)
 
+const formatProseCountArrow = (
+  base: number,
+  current: number,
+  metric: CountMetric,
+): Phrase => {
+  const unit = proseUnitOf(metric)
+  return typeof unit === `string`
+    ? formatCountArrow(base, current, unit)
+    : phrasing`${formatArrow(formatCount(base), formatCount(current))} ${unit}`
+}
+
 /** A count metric's unit in the singular. */
-export const proseUnitOf = ({ proseUnit }: CountMetric): Phrase => proseUnit
+export const proseUnitOf = ({ proseUnit }: CountMetric): Phrase =>
+  codeUnlessPlain(proseUnit)
 
 /** A count followed by its unit. */
 export const formatProseCount = (
   count: number,
-  { proseUnit }: CountMetric,
-): Phrase => formatCount(count, proseUnit)
+  metric: CountMetric,
+): Phrase => {
+  const unit = proseUnitOf(metric)
+  return typeof unit === `string`
+    ? formatCount(count, unit)
+    : phrasing`${formatCount(count)} ${unit}`
+}
 
 /**
  * A count metric formats as a bare count, since the column header above the
