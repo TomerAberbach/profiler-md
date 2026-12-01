@@ -450,8 +450,7 @@ class ObservationsAggregator {
           : this.#functions.executingLine(leafIndex)
     }
 
-    const lineMetrics =
-      leafLine === undefined ? undefined : this.#lineMetricsOf(callee, leafLine)
+    const lineMetrics = this.#lineMetricsOf(callee, leafLine)
 
     this.#totalCount += count
     callStack.selfCount += count
@@ -476,6 +475,9 @@ class ObservationsAggregator {
     }
     for (const { line, count, values } of lines) {
       const lineMetrics = this.#lineMetricsOf(func, line)
+      if (!lineMetrics) {
+        continue
+      }
       lineMetrics.count += count
       for (let i = 0; i < values.length; i++) {
         lineMetrics.values[i]! += values[i]!
@@ -485,8 +487,13 @@ class ObservationsAggregator {
 
   #lineMetricsOf(
     func: AggregatedCallStackProfileFunction,
-    line: number,
-  ): AggregatedCallStackProfileLineMetrics {
+    line: number | undefined,
+  ): AggregatedCallStackProfileLineMetrics | undefined {
+    // A JSON profile can record any value as a line, and the Markdown states a
+    // line without a code span.
+    if (line === undefined || !Number.isFinite(line)) {
+      return undefined
+    }
     let lineMetrics = func.lineToMetrics.get(line)
     if (!lineMetrics) {
       lineMetrics = { count: 0, values: new Float64Array(this.#metrics.length) }
