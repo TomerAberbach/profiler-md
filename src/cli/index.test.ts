@@ -741,6 +741,26 @@ test.concurrent(
 )
 
 test.concurrent(
+  `keeps a newline in a path out of stderr's line breaks`,
+  async () => {
+    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+    const path = join(dir, `x\nerror: y\n  hint: z`)
+    await mkdir(path)
+
+    const pattern = await runCli([cpuProfilePath, `--source-maps`, `${path}*q`])
+    const output = await runCli([cpuProfilePath, `-o`, path])
+
+    const shown = join(dir, `x error: y hint: z`)
+    expect(pattern.stderr).toBe(
+      `warning: --source-maps matched no file, got: ${shown}*q\n`,
+    )
+    expect(output.stderr).toBe(`error: cannot write ${shown}: is a directory\n`)
+
+    await rm(dir, { recursive: true })
+  },
+)
+
+test.concurrent(
   `--source-maps warns about a source map matching no generated file`,
   async () => {
     const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))

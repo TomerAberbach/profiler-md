@@ -246,6 +246,26 @@ describe(`diffAggregatedCallStackProfiles`, () => {
     })
   })
 
+  test(`states what each metric-less profile counts on one line`, () => {
+    const profileCounting = (noun: string) =>
+      makeAggregatedCallStackProfile(
+        [],
+        [],
+        undefined,
+        countMetricOf(noun, { improvement: `decrease` }),
+      )
+
+    const match = matchCallStackProfiles(
+      profileCounting(`a\nerror: entry`),
+      profileCounting(`b\n  hint: object`),
+    )
+
+    expect(match).toStrictEqual({
+      type: `unmatched`,
+      reason: `cannot diff profiles with no metrics in common that count different things, got: a error: entries and b hint: objects`,
+    })
+  })
+
   test(`drops the count metric of metric-ful profiles counting different things`, () => {
     const func = {
       name: `funcA`,

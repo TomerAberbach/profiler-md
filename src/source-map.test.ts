@@ -114,6 +114,19 @@ test(`sourceMaps drops and warns about a list entry whose file field names the s
   ])
 })
 
+test(`states a duplicate source map's file on one line`, () => {
+  const sourceMap = mapping({ file: `/a.js\nerror: x` })
+
+  resolveLocation(
+    LOCATION,
+    resolveProfileToMdOptions({ sourceMaps: [sourceMap, sourceMap] }),
+  )
+
+  expectLogs([
+    `warn: source map ignored: the "file" field of the entry at index 1 names the same generated file as an earlier entry, got: /a.js error: x`,
+  ])
+})
+
 test(`sourceMaps drops and warns about a record entry whose key names the same generated file as an earlier entry`, () => {
   const mappedLocation = resolveLocation(
     LOCATION,

@@ -1,7 +1,7 @@
 import { SourceMapConsumer } from 'source-map-js'
 import type { MappedPosition, RawSourceMap as SourceMap } from 'source-map-js'
 import { ProfilerMdError } from './error.ts'
-import { formatCount } from './helpers/format.ts'
+import { formatCount, toOneLine } from './helpers/format.ts'
 import { makeFileReference, sourceReferenceId } from './location.ts'
 import type { FileReference, SourceLocation } from './location.ts'
 import type { Logger } from './logger.ts'
@@ -33,7 +33,7 @@ export const normalizeSourceMaps = (
     const fileReference = makeSourceMapFileReference(urlOrPath)
     if (!fileReference) {
       logger.warn?.(
-        `source map ignored: ${describeKey(rejectionReason(urlOrPath))}, got: ${urlOrPath}`,
+        `source map ignored: ${describeKey(rejectionReason(urlOrPath))}, got: ${toOneLine(urlOrPath)}`,
       )
       return
     }
@@ -41,7 +41,7 @@ export const normalizeSourceMaps = (
     const generatedFileId = sourceReferenceId(fileReference)
     if (normalized.has(generatedFileId)) {
       logger.warn?.(
-        `source map ignored: ${describeKey(`names the same generated file as an earlier entry`)}, got: ${urlOrPath}`,
+        `source map ignored: ${describeKey(`names the same generated file as an earlier entry`)}, got: ${toOneLine(urlOrPath)}`,
       )
       return
     }
@@ -89,7 +89,7 @@ const makeSourceMapConsumer = (
     return new SourceMapConsumer(sourceMap)
   } catch (error) {
     throw new ProfilerMdError(
-      `sourceMaps entry for ${urlOrPath} is an invalid source map`,
+      `sourceMaps entry for ${toOneLine(urlOrPath)} is an invalid source map`,
       { cause: error },
     )
   }
@@ -256,7 +256,7 @@ export class SourceMapResolver {
       for (const sourceMap of this.#sourceMaps) {
         if (!matched.has(sourceMap)) {
           logger.warn(
-            `source map for ${sourceReferenceId(sourceMap.fileReference)} matched none of the profile's generated files: ${describeGeneratedFiles(this.#generatedFiles.keys())}`,
+            `source map for ${toOneLine(sourceReferenceId(sourceMap.fileReference))} matched none of the profile's generated files: ${describeGeneratedFiles(this.#generatedFiles.keys())}`,
           )
         }
       }
@@ -272,7 +272,7 @@ export class SourceMapResolver {
 
     if (logger.debug) {
       for (const [href, outcome] of this.#generatedFiles) {
-        logger.debug(describeGeneratedFile(href, outcome, baseURL))
+        logger.debug(toOneLine(describeGeneratedFile(href, outcome, baseURL)))
       }
     }
   }
@@ -353,7 +353,7 @@ const describeGeneratedFile = (
     return `${href} has no source map`
   }
   const { sourceMap, unmappedPositions, relativeSource } = outcome
-  const described = `${href} is mapped by the source map for ${sourceReferenceId(sourceMap.fileReference)}`
+  const described = `${href} is mapped by the source map for ${toOneLine(sourceReferenceId(sourceMap.fileReference))}`
   if (relativeSource && !baseURL) {
     return `${described}, whose sources are relative paths and stay unmapped without a base URL`
   }

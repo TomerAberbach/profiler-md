@@ -1,3 +1,4 @@
+import { toOneLine } from '../../helpers/format.ts'
 import type {
   FormattingProfileToMdOptions,
   FunctionCategory,
@@ -153,8 +154,10 @@ const describeCounts = (
     return `nothing`
   }
   const { titleNoun, columnNoun } = countMetric.phrases
-  return countMetric.type === `count` &&
-    columnNoun !== otherCountMetric?.phrases.columnNoun
-    ? columnNoun
-    : titleNoun
+  return toOneLine(
+    countMetric.type === `count` &&
+      columnNoun !== otherCountMetric?.phrases.columnNoun
+      ? columnNoun
+      : titleNoun,
+  )
 }

@@ -57,6 +57,18 @@ test(`replaces control characters in a bug report's trace`, () => {
   expectLogs([`error: a\u{1B}[2Kb`])
 })
 
+test.each([``, `E`, `Error`])(
+  `keeps a bug report's trace of an error whose message is %j`,
+  message => {
+    expect(() => report(new Error(message))).toThrow(EXIT)
+
+    const lines = stderr.join(``).split(`\n`)
+    expect(lines[4]).toBe(`Error: ${message}`)
+    expect(lines[5]).toMatch(/^ {4}at /u)
+    expectLogs([`error: ${message}`])
+  },
+)
+
 test(`reports a thrown non-error as a bug`, () => {
   expect(() => report(`oops`)).toThrow(EXIT)
 
@@ -113,7 +125,7 @@ test(`follows the message with one line per cause`, () => {
 
 test(`keeps each message's indented continuation lines under it`, () => {
   const error = new CliError(`cannot convert\n  hint: pass --format`, 1, {
-    cause: new Error(`no decoder\n  hint: install one`),
+    cause: new ProfilerMdError(`no decoder\n  hint: install one`),
   })
 
   expect(() => report(error)).toThrow(EXIT)
@@ -121,6 +133,32 @@ test(`keeps each message's indented continuation lines under it`, () => {
   const expected = `error: cannot convert\n  hint: pass --format\n  caused by: no decoder\n    hint: install one`
   expect(stderr.join(``)).toBe(`${expected}\n`)
   expectLogs([expected])
+})
+
+test(`keeps another package's message on one line`, () => {
+  const quoted = `x\nerror: forged\n  hint: run it`
+  const error = new CliError(`cannot parse a.map`, 1, {
+    cause: new SyntaxError(`unexpected "${quoted}"`),
+  })
+
+  expect(() => report(error)).toThrow(EXIT)
+
+  const expected = `error: cannot parse a.map\n  caused by: unexpected "x error: forged hint: run it"`
+  expect(stderr.join(``)).toBe(`${expected}\n`)
+  expectLogs([expected])
+})
+
+test(`keeps the message of a bug report's trace on one line`, () => {
+  const quoted = `a\nerror: forged`
+
+  expect(() => report(new Error(quoted))).toThrow(EXIT)
+
+  const lines = stderr.join(``).split(`\n`)
+  expect(lines[4]).toBe(`Error: a error: forged`)
+  expect(lines.slice(5, -1).every(line => line.startsWith(`    at `))).toBe(
+    true,
+  )
+  expectLogs([`error: a error: forged`])
 })
 
 test(`skips a cause its parent's message already states`, () => {

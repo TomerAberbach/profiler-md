@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import { countMetricOf, metricsEqual } from './metric.ts'
+import { resolveProfileToMdOptions } from '../options.ts'
+import { expectLogs } from '../testing.ts'
+import { countMetricOf, metricsEqual, warnUnmatchedMetrics } from './metric.ts'
 import {
   ALLOCATED_HEAP_METRIC,
   BYTES_METRIC,
@@ -58,4 +60,21 @@ describe(`metricsEqual`, () => {
   ])(`returns false for $scenario`, ({ left, right }) => {
     expect(metricsEqual(left, right)).toBe(false)
   })
+})
+
+test(`states each unmatched metric of a diff on one line`, () => {
+  const metric = (noun: string) =>
+    countMetricOf(noun, { improvement: `decrease` })
+
+  warnUnmatchedMetrics(
+    [metric(`a\nerror: entry`)],
+    [metric(`b\n  hint: object`)],
+    [],
+    resolveProfileToMdOptions().logger,
+  )
+
+  expectLogs([
+    `warn: diff omits metrics only the base side measures, got: a error: entries recorded`,
+    `warn: diff omits metrics only the current side measures, got: b hint: objects recorded`,
+  ])
 })

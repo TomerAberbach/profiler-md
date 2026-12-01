@@ -4,6 +4,7 @@ import {
   FormatDetectError,
   unclassifiedParseFailures,
 } from '../formats/error.ts'
+import { toOneLine } from '../helpers/format.ts'
 import { toVisible } from '../helpers/visible.ts'
 import { normalizeLogger } from '../logger.ts'
 import type { Logger, LogLevel } from '../logger.ts'
@@ -91,10 +92,17 @@ const describeErrorLines = (error: unknown): string[] => {
   return lines
 }
 
+/**
+ * An error's message as its first line and its hint. An error this package does
+ * not throw can quote the input, so its message is one line.
+ */
 const messageLinesOf = (error: unknown): [string, ...string[]] =>
-  (error instanceof Error ? error.message : String(error))
-    .split(/\n(?= {2}\S)/u)
-    .map(line => line.replaceAll(/\s+/gu, ` `).trim()) as [string, ...string[]]
+  error instanceof ProfilerMdError
+    ? (error.message.split(/\n(?= {2}hint: )/u).map(toOneLine) as [
+        string,
+        ...string[],
+      ])
+    : [messageOf(error)]
 
 const indent = (line: string): string => `  ${line}`
 
@@ -111,5 +119,19 @@ const bugReport = (request: string, errors: readonly unknown[]): string =>
 
 const stackOf = (error: unknown): string =>
   error instanceof Error
-    ? (error.stack ?? `${error.name}: ${error.message}`)
-    : `error: ${String(error)}`
+    ? `${error.name}: ${messageOf(error)}${stackFramesOf(error)}`
+    : `error: ${messageOf(error)}`
+
+const indexAfter = (string: string, search: string): number => {
+  const index = string.indexOf(search)
+  return index === -1 ? -1 : index + search.length
+}
+
+/** A stack's lines after the message, which can quote the input. */
+const stackFramesOf = ({ stack = ``, message }: Error): string => {
+  const messageEnd =
+    message === ``
+      ? stack.indexOf(`\n`)
+      : indexAfter(stack, `: ${message}\n`) - 1
+  return messageEnd < 0 ? `` : stack.slice(messageEnd)
+}

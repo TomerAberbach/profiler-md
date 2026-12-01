@@ -133,6 +133,13 @@ const conjunctionFormat = (): Intl.ListFormat =>
 
 let conjunctionFormatter: Intl.ListFormat | undefined
 
+/**
+ * {@link string} with each run of whitespace as one space, so a message that
+ * states it stays on its line.
+ */
+export const toOneLine = (string: string): string =>
+  string.replaceAll(/\s+/gu, ` `).trim()
+
 export const capitalizeFirst = (string: string): string =>
   string.length === 0 ? string : string[0]!.toUpperCase() + string.slice(1)
 

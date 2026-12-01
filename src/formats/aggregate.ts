@@ -1,5 +1,5 @@
 import { ProfilerMdError } from '../error.ts'
-import { formatConjunction } from '../helpers/format.ts'
+import { formatConjunction, toOneLine } from '../helpers/format.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId } from '../location.ts'
 import type { Logger } from '../logger.ts'
@@ -242,7 +242,7 @@ const warnUnpairedInputs = (
 }
 
 const inputName = (input: ParsedInput, context: ProfileToMdContext): string =>
-  modalitySpecOf(input).name({ input, context })
+  toOneLine(modalitySpecOf(input).name({ input, context }))
 
 /**
  * Aggregates each prepared input, then rejects the raw input if the parse left
@@ -309,4 +309,4 @@ const describeEntry = ({
   name = `<anonymous>`,
   location,
 }: DeepReadonly<ProfileEntry>): string =>
-  location ? `${name} in ${sourceReferenceId(location)}` : name
+  toOneLine(location ? `${name} in ${sourceReferenceId(location)}` : name)
