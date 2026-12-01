@@ -4,6 +4,7 @@ import {
   FormatDetectError,
   unclassifiedParseFailures,
 } from '../formats/error.ts'
+import { toVisible } from '../helpers/visible.ts'
 import { normalizeLogger } from '../logger.ts'
 import type { Logger, LogLevel } from '../logger.ts'
 import { stderrSupportsColor } from './ansis.ts'
@@ -98,13 +99,15 @@ const messageLinesOf = (error: unknown): [string, ...string[]] =>
 const indent = (line: string): string => `  ${line}`
 
 const bugReport = (request: string, errors: readonly unknown[]): string =>
-  [
-    request,
-    `${packageJson.bugs.url}/new`,
-    `Include the command you ran, the input if you can share it, and this trace:`,
-    ...errors.map(stackOf),
-    ``,
-  ].join(`\n`)
+  toVisible(
+    [
+      request,
+      `${packageJson.bugs.url}/new`,
+      `Include the command you ran, the input if you can share it, and this trace:`,
+      ...errors.map(stackOf),
+      ``,
+    ].join(`\n`),
+  )
 
 const stackOf = (error: unknown): string =>
   error instanceof Error

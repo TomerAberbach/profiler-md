@@ -21,6 +21,16 @@ test(`separate writes an empty line after logged lines, once`, () => {
   expect(stderr.join(``)).toBe(`info: detected format: collapsed\n\n`)
 })
 
+test(`replaces control and bidirectional characters in a message`, () => {
+  const logger = makeCliLogger()
+
+  logger.warn(`\u{1B}[2Ka\u{9B}b\u{202E}c\u{E0041}d\te\n  hint: f`)
+
+  expect(stderr.join(``)).toBe(
+    `warning: ␛[2Ka<U+009B>b<U+202E>c<U+E0041>d\te\n  hint: f\n`,
+  )
+})
+
 test(`separate writes nothing when nothing was logged`, () => {
   const logger = makeCliLogger()
 
