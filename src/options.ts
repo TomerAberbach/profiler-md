@@ -2,7 +2,7 @@ import { ProfilerMdError } from './error.ts'
 import type { Format } from './formats/index.ts'
 import type { DeepReadonly } from './helpers/types.ts'
 import {
-  filePathURL,
+  absoluteFileReference,
   makeFileReference,
   sourceReferenceId,
   sourceReferenceKind,
@@ -475,7 +475,7 @@ const normalizeBaseURL = (
   let url: URL | undefined
   if (baseURL === undefined) {
     if (typeof process !== `undefined`) {
-      url = filePathURL(`${process.cwd()}/`)
+      url = absoluteFileReference(`${process.cwd()}/`)?.url
     }
   } else if (typeof baseURL === `string`) {
     const fileReference = makeFileReference(baseURL)

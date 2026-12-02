@@ -57,6 +57,11 @@ const tscWorkloadUrl = (
 const typeCheckProjectMappings = `${`;`.repeat(2)}gCAAA`
 const expectedCpuProfileMarkdown = /^# CPU profile/u
 
+const isWindows = process.platform === `win32`
+
+const escapeRegExp = (string: string): string =>
+  string.replaceAll(/[$()*+.?[\\\]^{|}]/gu, String.raw`\$&`)
+
 test.concurrent(
   `--version prints the version to stdout and no logo without a TTY`,
   async () => {
@@ -128,26 +133,29 @@ test.concurrent.each([`-`, `/dev/stdin`, `/dev/fd/0`])(
   },
 )
 
-test.concurrent(`reads a profile from a named pipe`, async () => {
-  const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
-  const pipePath = join(dir, `javascript.node.base.cpuprofile`)
-  await execFileAsync(`mkfifo`, [pipePath])
+// Windows has no `mkfifo`.
+test
+  .skipIf(isWindows)
+  .concurrent(`reads a profile from a named pipe`, async () => {
+    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+    const pipePath = join(dir, `javascript.node.base.cpuprofile`)
+    await execFileAsync(`mkfifo`, [pipePath])
 
-  // Opening the pipe for writing resolves once the CLI opens it for reading,
-  // so start the CLI first.
-  const cliPromise = runCli([pipePath])
-  const writer = createWriteStream(pipePath)
-  // A failed CLI run leaves the pipe unread, so the write fails with
-  // `EPIPE`. The assertions below report that failure.
-  writer.on(`error`, () => {})
-  writer.end(cpuProfileContent)
-  const { status, stdout } = await cliPromise
+    // Opening the pipe for writing resolves once the CLI opens it for reading,
+    // so start the CLI first.
+    const cliPromise = runCli([pipePath])
+    const writer = createWriteStream(pipePath)
+    // A failed CLI run leaves the pipe unread, so the write fails with
+    // `EPIPE`. The assertions below report that failure.
+    writer.on(`error`, () => {})
+    writer.end(cpuProfileContent)
+    const { status, stdout } = await cliPromise
 
-  expect(status).toBe(0)
-  expect(stdout).toMatch(expectedCpuProfileMarkdown)
+    expect(status).toBe(0)
+    expect(stdout).toMatch(expectedCpuProfileMarkdown)
 
-  await rm(dir, { recursive: true })
-})
+    await rm(dir, { recursive: true })
+  })
 
 test.concurrent(
   `exits without an error when the reader closes the pipe early`,
@@ -230,7 +238,7 @@ test.concurrent.each([
   expect(stdout).toBe(``)
   expect(stderr).toMatch(
     new RegExp(
-      String.raw`^error: cannot write ${outputPath}: ${expectedReason}(?:\n  caused by: E[A-Z]+: .*)?\n$`,
+      String.raw`^error: cannot write ${escapeRegExp(outputPath)}: ${expectedReason}(?:\n  caused by: E[A-Z]+: .*)?\n$`,
       `u`,
     ),
   )
@@ -253,7 +261,7 @@ test.concurrent(
     expect(stdout).toBe(``)
     expect(stderr).toMatch(
       new RegExp(
-        String.raw`^error: cannot write ${outputPath}: no such directory\n  caused by: ENOENT: `,
+        String.raw`^error: cannot write ${escapeRegExp(outputPath)}: no such directory\n  caused by: ENOENT: `,
         `u`,
       ),
     )
@@ -262,9 +270,9 @@ test.concurrent(
   },
 )
 
-// Root reads a file regardless of its mode.
+// Root reads a file regardless of its mode, as does every user on Windows.
 test
-  .skipIf(process.getuid?.() === 0)
+  .skipIf(isWindows || process.getuid?.() === 0)
   .concurrent(`errors on an unreadable file`, async () => {
     const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
     const unreadablePath = join(dir, `unreadable.cpuprofile`)
@@ -276,7 +284,7 @@ test
     expect(status).toBe(1)
     expect(stderr).toMatch(
       new RegExp(
-        String.raw`^error: cannot read ${unreadablePath}: permission denied\n  caused by: EACCES: `,
+        String.raw`^error: cannot read ${escapeRegExp(unreadablePath)}: permission denied\n  caused by: EACCES: `,
         `u`,
       ),
     )
@@ -306,19 +314,23 @@ test.concurrent(
   },
 )
 
-test.concurrent(
-  `--base-url makes file paths relative to the given directory`,
-  async () => {
-    // The inputs were generated under random nix temporary directories in
-    // /private/tmp
-    const baseURL = `/private/tmp`
+// Windows resolves a path without a drive against the current drive, which is
+// not where the input was generated.
+test
+  .skipIf(isWindows)
+  .concurrent(
+    `--base-url makes file paths relative to the given directory`,
+    async () => {
+      // The inputs were generated under random nix temporary directories in
+      // /private/tmp
+      const baseURL = `/private/tmp`
 
-    const { stdout } = await runCli([cpuProfilePath, `--base-url`, baseURL])
+      const { stdout } = await runCli([cpuProfilePath, `--base-url`, baseURL])
 
-    expect(stdout).not.toContain(`${baseURL}/nix-shell`)
-    expect(stdout).toContain(`./nix-shell`)
-  },
-)
+      expect(stdout).not.toContain(`${baseURL}/nix-shell`)
+      expect(stdout).toContain(`./nix-shell`)
+    },
+  )
 
 test.concurrent(
   `--base-url auto makes file paths relative to their inferred common ancestor`,
@@ -812,25 +824,34 @@ test.concurrent(
   },
 )
 
-test.concurrent(
-  `keeps a newline in a path out of stderr's line breaks`,
-  async () => {
-    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
-    const path = join(dir, `x\nerror: y\n  hint: z`)
-    await mkdir(path)
+// Windows forbids a newline in a path.
+test
+  .skipIf(isWindows)
+  .concurrent(
+    `keeps a newline in a path out of stderr's line breaks`,
+    async () => {
+      const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+      const path = join(dir, `x\nerror: y\n  hint: z`)
+      await mkdir(path)
 
-    const pattern = await runCli([cpuProfilePath, `--source-maps`, `${path}*q`])
-    const output = await runCli([cpuProfilePath, `-o`, path])
+      const pattern = await runCli([
+        cpuProfilePath,
+        `--source-maps`,
+        `${path}*q`,
+      ])
+      const output = await runCli([cpuProfilePath, `-o`, path])
 
-    const shown = join(dir, `x error: y hint: z`)
-    expect(pattern.stderr).toBe(
-      `warning: --source-maps matched no file, got: ${shown}*q\n`,
-    )
-    expect(output.stderr).toBe(`error: cannot write ${shown}: is a directory\n`)
+      const shown = join(dir, `x error: y hint: z`)
+      expect(pattern.stderr).toBe(
+        `warning: --source-maps matched no file, got: ${shown}*q\n`,
+      )
+      expect(output.stderr).toBe(
+        `error: cannot write ${shown}: is a directory\n`,
+      )
 
-    await rm(dir, { recursive: true })
-  },
-)
+      await rm(dir, { recursive: true })
+    },
+  )
 
 test.concurrent(
   `--source-maps warns about a source map matching no generated file`,
@@ -1038,7 +1059,7 @@ test.concurrent(
     expect(status).toBe(1)
     expect(stderr).toMatch(
       new RegExp(
-        String.raw`^error: cannot parse source map ${sourceMapPath}\n  caused by: `,
+        String.raw`^error: cannot parse source map ${escapeRegExp(sourceMapPath)}\n  caused by: `,
         `u`,
       ),
     )
