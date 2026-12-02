@@ -184,6 +184,34 @@ test.each([
   expect(mappedLocation).toStrictEqual(MAPPED_LOCATION)
 })
 
+test(`sourceMaps applies the section of an indexed source map a location is in`, () => {
+  const sectionAt = (line: number, source: string) => ({
+    offset: { line, column: 0 },
+    map: makeSourceMap({
+      sources: [source],
+      mappings: L1_C0_TO_SOURCE_0_L1_C0,
+    }),
+  })
+  const options = makeNormalizedOptions({
+    sourceMaps: [
+      {
+        version: 3,
+        file: `/project/dist/app.js`,
+        sections: [
+          sectionAt(0, `/project/src/original.ts`),
+          sectionAt(5, `/project/src/other.ts`),
+        ],
+      },
+    ],
+  })
+
+  expect(resolveLocation(LOCATION, options)).toStrictEqual(MAPPED_LOCATION)
+  expect(resolveLocation({ ...LOCATION, line: 6 }, options)).toStrictEqual({
+    ...MAPPED_LOCATION,
+    url: new URL(`file:///project/src/other.ts`),
+  })
+})
+
 test(`sourceMaps ignores sourceRoot when resolving the file field`, () => {
   // `sourceRoot` applies to `sources` (original), not to `file` (generated).
   const mappedLocation = resolveLocation(
