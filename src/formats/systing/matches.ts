@@ -1,3 +1,5 @@
+import { isArray, isRecord } from '../../helpers/decode.ts'
+
 export const matchesSysting = (bytes: Uint8Array): boolean => {
   // The signature is in the header line alone. The check verifies identity
   // alone, leaving the parser to reject an unsupported version or stack order
@@ -10,12 +12,9 @@ export const matchesSysting = (bytes: Uint8Array): boolean => {
   }
 
   return (
-    typeof json === `object` &&
-    json !== null &&
-    !Array.isArray(json) &&
-    Number.isSafeInteger(
-      (json as Record<string, unknown>).systing_profile_export,
-    )
+    isRecord(json) &&
+    !isArray(json) &&
+    Number.isSafeInteger(json.systing_profile_export)
   )
 }
 
