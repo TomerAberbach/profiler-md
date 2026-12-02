@@ -482,6 +482,7 @@ const parseSourceMap = (
     )
   }
   // The library accepts a source map of any shape.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
   return resolveSourceMapSources(sourceMap, path) as SourceMap
 }
 

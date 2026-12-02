@@ -144,7 +144,8 @@ export const runFrom = (node: CallTreeNode, tree: DrawnCallTree): Run => {
   // Hiding one frame saves no line, so it gets its own.
   return passed.length < 2
     ? { omitted: undefined, deepest: node }
-    : { omitted: passed as NonNullable<Run[`omitted`]>, deepest }
+    : // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      { omitted: passed as NonNullable<Run[`omitted`]>, deepest }
 }
 
 /**

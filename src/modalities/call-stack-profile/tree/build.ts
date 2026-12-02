@@ -314,10 +314,12 @@ const calleeOf = <Func extends NodeFunction>(
   const key = keyOf(func)
   // A node's key is its function's, so a node found by key stands for `func`.
   if (firstCallee !== undefined && keyOf(firstCallee.func) === key) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     return firstCallee as CallTreeNode<Func>
   }
   const found = otherCallees?.get(key)
   if (found !== undefined) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     return found as CallTreeNode<Func>
   }
 

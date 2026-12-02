@@ -70,6 +70,7 @@ const resolveHelpTopic = (topic: string): HelpTopic => {
     return { type: `language`, id, language }
   }
   if (Object.hasOwn(formatToSpec, topic)) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     return { type: `format`, format: topic as Format }
   }
   // The flag's parser accepts only a language or format topic.

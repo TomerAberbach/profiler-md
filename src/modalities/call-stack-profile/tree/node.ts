@@ -46,7 +46,8 @@ export type SideValues = {
 export type TreeFunction = { type: `function`; id: number; name: string }
 
 /** The drawn callees every node shares until its first is drawn. */
-export const NO_DRAWN_CALLEES: CallTreeNode[] = Object.freeze([]) as never
+export const NO_DRAWN_CALLEES: CallTreeNode[] = []
+Object.freeze(NO_DRAWN_CALLEES)
 
 /** What a node stands for: a function, or frames no function stands for. */
 export type NodeFunction = TreeFunction | PlaceholderFrames

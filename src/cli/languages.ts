@@ -10,9 +10,11 @@ export const languages: ReadonlyMap<string, Language> = new Map(
     id,
     {
       ...meta,
-      formats: formats.filter(format =>
-        formatToSpec[format].languages.includes(id as never),
-      ),
+      formats: formats.filter(format => {
+        const formatLanguages: readonly string[] =
+          formatToSpec[format].languages
+        return formatLanguages.includes(id)
+      }),
     },
   ]),
 )

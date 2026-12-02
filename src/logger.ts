@@ -32,7 +32,7 @@ export const normalizeLogger = (
   logLevel: LogLevel,
 ): NormalizedLogger => {
   if (!logger) {
-    return {} as NormalizedLogger
+    return branded({})
   }
 
   const threshold = LOG_LEVELS.indexOf(logLevel)
@@ -46,5 +46,10 @@ export const normalizeLogger = (
       normalized[level] = message => log.call(logger, message)
     }
   }
-  return normalized as NormalizedLogger
+  return branded(normalized)
 }
+
+// Only a cast adds a brand.
+const branded = (logger: Logger): NormalizedLogger =>
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+  logger as NormalizedLogger

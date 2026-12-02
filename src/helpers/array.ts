@@ -27,6 +27,7 @@ export class DynamicTypedArray<T extends TypedArray> {
   public constructor(initialArray: T) {
     this.#array = initialArray
     this.#arrayConstructor =
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       initialArray.constructor as TypedArrayConstructor<T>
   }
 
@@ -40,6 +41,7 @@ export class DynamicTypedArray<T extends TypedArray> {
       const grown = new this.#arrayConstructor(
         Math.max(minLength, this.#array.length * 2),
       )
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       grown.set(this.#array as never)
       this.#array = grown
     }

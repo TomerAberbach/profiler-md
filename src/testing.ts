@@ -1,4 +1,4 @@
-import type { Node } from 'mdast'
+import type { Nodes } from 'mdast'
 import { expect } from 'vitest'
 import { mdastToMarkdown, nodeText } from './helpers/markdown.ts'
 import {
@@ -137,7 +137,7 @@ export const diffRankingTable = (
     nodesUnderHeadingIn(nodesUnderHeading(parseMd(md), section), ranking),
   )
 
-const tableBeforeSubsections = (nodes: readonly Node[]): Table | undefined => {
+const tableBeforeSubsections = (nodes: readonly Nodes[]): Table | undefined => {
   const table = nextTable(nodes, 0)
   return table && rowsFromTable(table)
 }
@@ -168,7 +168,7 @@ export const categoryRankingTables = (
     nodesUnderHeadingIn(nodesUnderHeading(parseMd(md), section), ranking),
   )
 
-const categoryTablesIn = (nodes: readonly Node[]): Record<string, Table> => {
+const categoryTablesIn = (nodes: readonly Nodes[]): Record<string, Table> => {
   const tables: Record<string, Table> = {}
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]!
@@ -203,7 +203,7 @@ export const totalCallersTables = (md: string, fn: string): Table[] =>
 /**
  * The nodes before the first total ranking heading, or the nodes from it on.
  */
-const rankingNodes = (md: string, ranking: `self` | `total`): Node[] => {
+const rankingNodes = (md: string, ranking: `self` | `total`): Nodes[] => {
   const nodes = parseMd(md).children
   const total = nodes.findIndex(isTotalRankingHeading)
   if (total === -1) {
@@ -212,7 +212,7 @@ const rankingNodes = (md: string, ranking: `self` | `total`): Node[] => {
   return ranking === `self` ? nodes.slice(0, total) : nodes.slice(total)
 }
 
-const isTotalRankingHeading = (node: Node): boolean =>
+const isTotalRankingHeading = (node: Nodes): boolean =>
   node.type === `heading` && nodeText(node).startsWith(`Total `)
 
 export const calleesTables = (md: string, fn: string): Table[] => {

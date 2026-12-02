@@ -7,7 +7,6 @@ import { phraseText } from '../../../helpers/markdown.ts'
 import { formatSourceLocationDiff } from '../../../location.ts'
 import type { Measure } from '../../function/index.ts'
 import { formatProseValueArrow } from '../../measure.ts'
-import type { AggregatedCallStackProfileFunction } from '../aggregate.ts'
 import { shareOf, sideSelfValueOf } from '../measure.ts'
 import {
   frameLocation,
@@ -492,9 +491,6 @@ const formatTreeLocation = (
       ? ``
       : ` at ${present.map(({ text }) => text).reduce(formatArrow)}`
   }
-  const [base, current] = sides as [
-    AggregatedCallStackProfileFunction,
-    AggregatedCallStackProfileFunction,
-  ]
-  return ` at ${formatSourceLocationDiff(base.location, current.location, options)}`
+  const [base, current] = sides
+  return ` at ${formatSourceLocationDiff(base!.location, current!.location, options)}`
 }

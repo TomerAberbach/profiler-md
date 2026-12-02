@@ -1,4 +1,4 @@
-import type { Heading, Table as MdastTable, Node, Root } from 'mdast'
+import type { Heading, Nodes, Root } from 'mdast'
 import { mdastToMarkdown, nodeText } from '../../helpers/markdown.ts'
 import {
   nodesUnderHeadingIn,
@@ -157,19 +157,17 @@ export const tablesBySubheading = (
       current = []
       tables[nodeText(node)] = current
     } else if (node.type === `table`) {
-      current?.push(rowsFromTable(node as MdastTable))
+      current?.push(rowsFromTable(node))
     }
   }
   return tables
 }
 
-const nodesAt = (root: Root, path: string[]): Node[] =>
-  path.reduce<Node[]>(
+const nodesAt = (root: Root, path: string[]): Nodes[] =>
+  path.reduce<Nodes[]>(
     (nodes, heading) => nodesUnderHeadingIn(nodes, heading),
     root.children,
   )
 
-const tablesIn = (nodes: readonly Node[]): Table[] =>
-  nodes
-    .filter(node => node.type === `table`)
-    .map(table => rowsFromTable(table as MdastTable))
+const tablesIn = (nodes: readonly Nodes[]): Table[] =>
+  nodes.filter(node => node.type === `table`).map(table => rowsFromTable(table))
