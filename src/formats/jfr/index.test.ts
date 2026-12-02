@@ -1246,6 +1246,26 @@ describe(`malformed recordings`, () => {
     ])
   })
 
+  test(`skips an event whose value is not a number, with a warning`, () => {
+    const bytes = makeJfr({
+      methods: [{ name: `a`, className: `com.example.C` }],
+      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
+      events: [
+        { type: `cpu`, stack: 0 },
+        { type: `alloc`, stack: 0, value: 0 },
+      ],
+      malformations: { stringWeights: true },
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
+    expectLogs([
+      ...ORIGIN_LOGS,
+      `warn: skipped 1 event with a field that is not a number`,
+    ])
+  })
+
   test(`skips a constant pool entry whose frames are not an array`, () => {
     const bytes = makeJfr({
       methods: [{ name: `a`, className: `com.example.C` }],
