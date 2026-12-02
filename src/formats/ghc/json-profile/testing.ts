@@ -4,6 +4,11 @@ import type {
   GhcJsonProfileNode,
 } from './parse.ts'
 
+/** A cost-centre stack tree node and those below it. */
+type GhcProfileTree = GhcJsonProfileNode & {
+  readonly children?: readonly GhcProfileTree[]
+}
+
 /**
  * Builds a JSON profile of {@link costCentres} and the cost-centre stack tree
  * rooted at {@link profile}, with the metadata GHC writes alongside them.
@@ -14,7 +19,7 @@ export const makeGhcJsonProfile = ({
   tickInterval = 1000,
 }: {
   costCentres: GhcJsonCostCentre[]
-  profile: GhcJsonProfileNode
+  profile: GhcProfileTree
   tickInterval?: number
 }): GhcJsonProfile => {
   const { ticks, alloc } = treeTotals(profile)
@@ -37,9 +42,7 @@ export const makeGhcJsonProfile = ({
  *
  * Summed iteratively so a test can build a tree deeper than the call stack.
  */
-const treeTotals = (
-  root: GhcJsonProfileNode,
-): { ticks: number; alloc: number } => {
+const treeTotals = (root: GhcProfileTree): { ticks: number; alloc: number } => {
   let ticks = 0
   let alloc = 0
   const pending = [root]
@@ -67,5 +70,5 @@ export const makeGhcCostCentre = (
 
 /** Builds a cost-centre stack tree node, defaulting its costs to zero. */
 export const makeGhcProfileNode = (
-  node: Pick<GhcJsonProfileNode, `id`> & Partial<GhcJsonProfileNode>,
-): GhcJsonProfileNode => ({ entries: 0, ticks: 0, alloc: 0, ...node })
+  node: Pick<GhcProfileTree, `id`> & Partial<GhcProfileTree>,
+): GhcProfileTree => ({ entries: 0, ticks: 0, alloc: 0, ...node })
