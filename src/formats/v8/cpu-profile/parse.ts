@@ -14,11 +14,8 @@ import type {
 import { MICROSECONDS_METRIC, SAMPLES } from '../../../modalities/metrics.ts'
 import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
-import {
-  callFrameToStackFrame,
-  isV8CallFrame,
-  makeStackFrameIndicesResolver,
-} from '../common.ts'
+import { CallTree } from '../call-tree.ts'
+import { callFrameToStackFrame, isV8CallFrame } from '../common.ts'
 
 /**
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/profiler/profile-generator.cc#937
@@ -98,11 +95,7 @@ export const parseV8CpuProfile = (
   }
 
   const { nodes, idToIndex } = readNodes(profile, recordTally)
-  const indexToParentIndex = makeIndexToParentIndex(
-    nodes,
-    idToIndex,
-    recordTally,
-  )
+  const callTree = makeCallTree(nodes, idToIndex, recordTally)
 
   const frames = nodes.map(node => callFrameToStackFrame(node.callFrame))
 
@@ -127,11 +120,7 @@ export const parseV8CpuProfile = (
       frames,
       metrics: [MICROSECONDS_METRIC],
       countMetric: SAMPLES,
-      observations: cpuObservations(
-        indexToHitCount,
-        indexToParentIndex,
-        tickTime,
-      ),
+      observations: cpuObservations(indexToHitCount, callTree, tickTime),
       lineMetrics: cpuLineMetrics(
         nodes,
         indexToHitCount,
@@ -163,11 +152,11 @@ const readNodes = (
   return { nodes, idToIndex }
 }
 
-const makeIndexToParentIndex = (
+const makeCallTree = (
   nodes: V8CpuProfileNode[],
   idToIndex: number[],
   recordTally: RecordTally,
-): Int32Array => {
+): CallTree => {
   const indexToParentIndex = new Int32Array(nodes.length).fill(-1)
   let missingChildren = 0
   for (const [index, { children }] of nodes.entries()) {
@@ -184,35 +173,13 @@ const makeIndexToParentIndex = (
     }
   }
   recordTally.skipped(`child reference`, `to a missing node`, missingChildren)
+  const callTree = new CallTree(indexToParentIndex)
   recordTally.skipped(
     `child reference`,
     `making a node its own ancestor`,
-    breakCycles(indexToParentIndex),
+    callTree.cycleCount,
   )
-  return indexToParentIndex
-}
-
-/**
- * Makes a root of each node whose ancestors include it, so following parents
- * from any node reaches a root. Returns how many it made.
- */
-const breakCycles = (indexToParentIndex: Int32Array): number => {
-  let cycleCount = 0
-  // The walk that visited each node, from 1.
-  const indexToWalk = new Int32Array(indexToParentIndex.length)
-  for (let start = 0; start < indexToParentIndex.length; start++) {
-    const walk = start + 1
-    let index = start
-    while (index !== -1 && indexToWalk[index] === 0) {
-      indexToWalk[index] = walk
-      index = indexToParentIndex[index]!
-    }
-    if (index !== -1 && indexToWalk[index] === walk) {
-      indexToParentIndex[index] = -1
-      cycleCount++
-    }
-  }
-  return cycleCount
+  return callTree
 }
 
 /**
@@ -254,10 +221,9 @@ const makeIndexToHitCount = (
 
 function* cpuObservations(
   indexToHitCount: Float64Array,
-  indexToParentIndex: Int32Array,
+  callTree: CallTree,
   tickTime: number,
 ): Iterable<Observation> {
-  const resolveFrameIndices = makeStackFrameIndicesResolver(indexToParentIndex)
   for (let index = 0; index < indexToHitCount.length; index++) {
     const hitCount = indexToHitCount[index]!
     if (!hitCount) {
@@ -265,7 +231,7 @@ function* cpuObservations(
     }
     yield {
       values: [tickTime],
-      frameIndices: resolveFrameIndices(index),
+      frameIndices: callTree.callStackOf(index),
       count: hitCount,
     }
   }

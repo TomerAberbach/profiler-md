@@ -59,32 +59,3 @@ export const callFrameToStackFrame = (callFrame: V8CallFrame): StackFrame => {
 
 const toOneBased = (position: number | null | undefined): number | undefined =>
   isNumber(position) && position >= 0 ? position + 1 : undefined
-
-/**
- * Creates a resolver from a call-tree node index to its stack's frame indices
- * (callee to caller order), caching per node: samples reference far fewer
- * distinct nodes than there are samples, and a node always denotes the same
- * stack, so each sampled node's caller chain is walked at most once.
- */
-export const makeStackFrameIndicesResolver = (
-  indexToParentIndex: ArrayLike<number>,
-): ((leafIndex: number) => number[]) => {
-  const cache: number[][] = []
-  return leafIndex => {
-    let frameIndices = cache[leafIndex]
-    if (!frameIndices) {
-      frameIndices = []
-      let currentIndex = leafIndex
-      while (true) {
-        frameIndices.push(currentIndex)
-        const parentIndex = indexToParentIndex[currentIndex]!
-        if (parentIndex === -1) {
-          break
-        }
-        currentIndex = parentIndex
-      }
-      cache[leafIndex] = frameIndices
-    }
-    return frameIndices
-  }
-}

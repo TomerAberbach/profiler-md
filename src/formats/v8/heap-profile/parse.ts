@@ -13,11 +13,8 @@ import type {
 import { SAMPLED_HEAP_METRIC, SAMPLES } from '../../../modalities/metrics.ts'
 import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
-import {
-  callFrameToStackFrame,
-  isV8CallFrame,
-  makeStackFrameIndicesResolver,
-} from '../common.ts'
+import { CallTree } from '../call-tree.ts'
+import { callFrameToStackFrame, isV8CallFrame } from '../common.ts'
 
 /**
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/inspector/v8-heap-profiler-agent-impl.cc
@@ -77,7 +74,7 @@ export const parseV8HeapProfile = (
   if (!isV8HeapProfile(profile)) {
     throw new FormatParseError(`samples must be an array`)
   }
-  const { flatNodes, idToIndex, indexToParentIndex } = flattenCallTree(
+  const { flatNodes, idToIndex, callTree } = flattenCallTree(
     profile,
     recordTally,
   )
@@ -89,20 +86,15 @@ export const parseV8HeapProfile = (
       frames,
       metrics: [SAMPLED_HEAP_METRIC],
       countMetric: SAMPLES,
-      observations: heapObservations(
-        profile,
-        idToIndex,
-        indexToParentIndex,
-        recordTally,
-      ),
+      observations: heapObservations(profile, idToIndex, callTree, recordTally),
     },
   ]
 }
 
 /**
  * Flattens the call tree, where each node's position is its index in the parsed
- * profile's `frames`, and returns the flattened nodes with the mappings from ID
- * to position and from position to parent position (`-1` for the root).
+ * profile's `frames`, and returns the flattened nodes, the mapping from ID to
+ * position, and the tree of positions.
  */
 const flattenCallTree = (
   profile: V8HeapProfile,
@@ -110,7 +102,7 @@ const flattenCallTree = (
 ): {
   flatNodes: V8HeapProfileNode[]
   idToIndex: number[]
-  indexToParentIndex: number[]
+  callTree: CallTree
 } => {
   const flatNodes: V8HeapProfileNode[] = []
   const idToIndex: number[] = []
@@ -136,7 +128,7 @@ const flattenCallTree = (
     }
   } while (stack.length > 0)
 
-  return { flatNodes, idToIndex, indexToParentIndex }
+  return { flatNodes, idToIndex, callTree: new CallTree(indexToParentIndex) }
 }
 
 const nodeToStackFrame = (node: V8HeapProfileNode) => {
@@ -171,10 +163,9 @@ const VM_STATE_FRAME_NAMES: ReadonlyMap<string, string> = new Map([
 function* heapObservations(
   profile: V8HeapProfile,
   idToIndex: number[],
-  indexToParentIndex: number[],
+  callTree: CallTree,
   recordTally: RecordTally,
 ): Iterable<Observation> {
-  const resolveFrameIndices = makeStackFrameIndicesResolver(indexToParentIndex)
   let missingNodeSamples = 0
   let missingNodeBytes = 0
   let sizelessSamples = 0
@@ -204,7 +195,7 @@ function* heapObservations(
     yield {
       id: nodeIndex,
       values: [size],
-      frameIndices: resolveFrameIndices(nodeIndex),
+      frameIndices: callTree.callStackOf(nodeIndex),
     }
   }
   recordTally.skipped(
