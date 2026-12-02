@@ -315,6 +315,48 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`skips a target and a sample of another shape, with a warning`, () => {
+    const frame = makeWebKitStackFrame({
+      name: `main`,
+      url: `file:///project/src/index.ts`,
+    })
+    const recording = {
+      version: 1,
+      recording: {
+        samples: [
+          {
+            stackTraces: [
+              { stackFrames: [frame] },
+              { stackFrames: [frame, { name: `work` }] },
+              null,
+              { stackFrames: [frame] },
+            ],
+            durations: [0.05, 0.05, 0.05, `0.05`],
+          },
+          null,
+        ],
+      },
+    }
+
+    const md = convertJsonToMd(
+      webkitTimelineRecordingFormatSpec,
+      recording,
+      normalizeProfileToMdOptions({ baseURL: `/project/` }),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 50.0ms over 1 sample (50.0ms per sample).`,
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: safari`,
+      `info: fallback origin: safari`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 1 target of another shape`,
+      `warn: skipped 1 sample without a duration`,
+      `warn: skipped 2 samples of another shape`,
+    ])
+  })
+
   test(`rejects a recording whose every sample lacks a duration`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [{ stackFrames: [] }, { stackFrames: [] }],

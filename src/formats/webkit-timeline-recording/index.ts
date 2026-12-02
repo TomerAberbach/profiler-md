@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesWebKitTimelineRecording } from './matches.ts'
 import { parseWebKitTimelineRecording } from './parse.ts'
-import type { WebKitTimelineRecording } from './parse.ts'
 
 export const webkitTimelineRecordingFormatSpec = {
   id: `webkit-timeline-recording`,
@@ -11,6 +10,5 @@ export const webkitTimelineRecordingFormatSpec = {
   fallbackOrigin: `safari`,
   type: `json`,
   matches: matchesWebKitTimelineRecording,
-  parse: (json, recordTally) =>
-    parseWebKitTimelineRecording(json as WebKitTimelineRecording, recordTally),
+  parse: parseWebKitTimelineRecording,
 } as const satisfies JsonFormatSpec
