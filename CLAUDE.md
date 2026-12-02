@@ -119,6 +119,12 @@ are read or edited.
 
 @.claude/dimensions.md
 
+### Security
+
+Follow the requirements in `security.md` in every change.
+
+@security.md
+
 ### Changes
 
 - Before fixing a problem, search every place that could share its cause: the
