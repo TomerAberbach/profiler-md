@@ -1,5 +1,13 @@
 import { expect, expectTypeOf, test } from 'vitest'
-import { isArray, isNumber, isString, object, optional } from './decode.ts'
+import {
+  isArray,
+  isNumber,
+  isRecord,
+  isString,
+  literal,
+  object,
+  optional,
+} from './decode.ts'
 
 test.each([
   { decoder: isString, name: `isString`, accepted: [``, `a`] },
@@ -35,6 +43,24 @@ test.each([
   { value: `1`, accepted: false },
 ])(`optional(isNumber) decodes $value: $accepted`, ({ value, accepted }) => {
   expect(optional(isNumber)(value)).toBe(accepted)
+})
+
+test.each([
+  { value: `a`, accepted: true },
+  { value: `b`, accepted: true },
+  { value: `c`, accepted: false },
+  { value: undefined, accepted: false },
+])(`literal('a', 'b') decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(literal(`a`, `b`)(value)).toBe(accepted)
+})
+
+test.each([
+  { value: {}, accepted: true },
+  { value: { key: 1 }, accepted: true },
+  { value: null, accepted: false },
+  { value: `text`, accepted: false },
+])(`isRecord decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(isRecord(value)).toBe(accepted)
 })
 
 const isPoint = object({ x: isNumber, label: optional(isString) })

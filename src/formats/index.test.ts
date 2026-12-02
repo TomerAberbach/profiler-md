@@ -242,7 +242,7 @@ describe(`named inputs`, () => {
   })
 })
 
-const SPEEDSCOPE_REJECTION_LOG = `debug: speedscope recognized the input but rejected it: Cannot read properties of undefined (reading 'map')`
+const SPEEDSCOPE_REJECTION_LOG = `debug: speedscope recognized the input but rejected it: profiles and shared.frames must be arrays`
 const V8_CPU_PROFILE_REJECTION_LOG = `debug: v8-cpu-profile recognized the input but rejected it: nodes must be an array and startTime and endTime must be numbers`
 const V8_CPU_PROFILE_CANDIDATES_LOG = `debug: origin candidates, in priority order: deno, bun, node, chrome`
 const NODE_ORIGIN_LOGS = [
