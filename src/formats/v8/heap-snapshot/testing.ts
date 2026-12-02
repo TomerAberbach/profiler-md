@@ -1,4 +1,21 @@
-import type { V8HeapSnapshot } from './parse.ts'
+/** A V8 heap snapshot a test can modify. */
+export type V8HeapSnapshot = {
+  snapshot: {
+    meta: {
+      node_fields: string[]
+      node_types: (string | string[])[]
+      edge_fields: string[]
+      edge_types: (string | string[])[]
+      location_fields: string[]
+    }
+    node_count: number
+    edge_count: number
+  }
+  nodes: number[]
+  edges: number[]
+  strings: string[]
+  locations: number[]
+}
 
 export const NODE_TYPE_STRING = 2
 export const NODE_TYPE_OBJECT = 3

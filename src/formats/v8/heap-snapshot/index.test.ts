@@ -1711,6 +1711,29 @@ describe(`malformed snapshots`, () => {
     )
   })
 
+  test.each([`name_or_index`, `to_node`])(
+    `rejects a meta without the edge field %s`,
+    missing => {
+      const snapshot = makeSnapshot()
+      snapshot.snapshot.meta.edge_fields =
+        snapshot.snapshot.meta.edge_fields.map(field =>
+          field === missing ? `other` : field,
+        )
+
+      expect(() => convert(snapshot)).toThrow(
+        `meta lacks the ${missing} edge field`,
+      )
+    },
+  )
+
+  test(`names a node by its type where its string is missing`, () => {
+    const md = convert({ ...makeSnapshot(), strings: [``, 5] })
+
+    expect(selfSizeTables(md)).toStrictEqual([
+      [{ '%': `100.0%`, Size: `16 B`, Instances: `1`, Constructor: `object` }],
+    ])
+  })
+
   test.each([
     { case: `past the nodes`, toNode: 600 },
     { case: `inside a node`, toNode: 7 },
@@ -1782,12 +1805,16 @@ describe(`malformed snapshots`, () => {
   )
 
   test.each([`nodes`, `edges`] as const)(
-    `rejects %s that is an object with a length`,
+    `rejects %s that is not an array of numbers`,
     field => {
-      const snapshot = makeSnapshot()
-      snapshot[field] = { length: 1e15 } as number[]
+      const message = `nodes and edges must be arrays of numbers`
 
-      expect(() => convert(snapshot)).toThrow(`${field} must be an array`)
+      expect(() =>
+        convert({ ...makeSnapshot(), [field]: { length: 1e15 } }),
+      ).toThrow(message)
+      expect(() => convert({ ...makeSnapshot(), [field]: [`1`] })).toThrow(
+        message,
+      )
     },
   )
 
@@ -1801,7 +1828,7 @@ describe(`malformed snapshots`, () => {
       scenario: `that are an object with a length`,
       locations: { length: 1e15 } as number[],
       locationFields: [`object_index`, `script_id`, `line`, `column`],
-      warning: `warn: skipped 1 location list that is not an array`,
+      warning: `warn: skipped 1 location list that is not an array of numbers`,
     },
     {
       scenario: `without location fields`,
