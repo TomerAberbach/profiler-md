@@ -1,12 +1,3 @@
-export const matchesV8HeapProfile = (json: unknown): boolean => {
-  if (typeof json !== `object` || json === null) {
-    return false
-  }
+import { isArray, isRecord, object } from '../../../helpers/decode.ts'
 
-  const object = json as Record<string, unknown>
-  return (
-    typeof object.head === `object` &&
-    object.head !== null &&
-    Array.isArray(object.samples)
-  )
-}
+export const matchesV8HeapProfile = object({ head: isRecord, samples: isArray })
