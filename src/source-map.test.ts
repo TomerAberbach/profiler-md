@@ -70,6 +70,23 @@ test(`sourceMaps drops and warns about a list entry with no file field`, () => {
   ])
 })
 
+test.each([`null`, `5`, `[]`, `{"file":5}`, `{"file":null}`])(
+  `sourceMaps drops and warns about a list entry that is %s`,
+  json => {
+    const mappedLocation = resolveLocation(
+      LOCATION,
+      resolveProfileToMdOptions({
+        sourceMaps: [JSON.parse(json) as SourceMap],
+      }),
+    )
+
+    expect(mappedLocation).toStrictEqual(LOCATION)
+    expectLogs([
+      `warn: source map ignored: the entry at index 0 has no "file" field naming the generated file it maps`,
+    ])
+  },
+)
+
 test(`sourceMaps drops and warns about a record entry with the placeholder unknown key`, () => {
   const mappedLocation = resolveLocation(
     LOCATION,
