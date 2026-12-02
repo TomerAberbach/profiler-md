@@ -42,6 +42,8 @@ export type RegisteredFormatSpec = (typeof formatSpecs)[number]
 
 export type Format = RegisteredFormatSpec[`id`]
 
+// `Object.fromEntries` loses the relation between an ID and its spec.
+// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
 export const formatToSpec = Object.fromEntries(
   formatSpecs.map(formatSpec => [formatSpec.id, formatSpec]),
 ) as { [C in RegisteredFormatSpec as C[`id`]]: C }

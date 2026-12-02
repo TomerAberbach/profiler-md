@@ -8,6 +8,7 @@ import {
 } from 'node:zlib'
 import type { ZlibOptions } from 'node:zlib'
 import { SizeLimitError } from '../helpers/bytes.ts'
+import { literal, object } from '../helpers/decode.ts'
 import type { CompressionRuntime } from './compression.ts'
 
 export const decompressGzip: CompressionRuntime[`decompressGzip`] = (
@@ -55,11 +56,11 @@ const decodeLimited = (
   try {
     return toUint8Array(decode({ maxOutputLength: maxSize }))
   } catch (error: unknown) {
-    throw (error as NodeJS.ErrnoException).code === `ERR_BUFFER_TOO_LARGE`
-      ? new SizeLimitError()
-      : error
+    throw isBufferTooLargeError(error) ? new SizeLimitError() : error
   }
 }
+
+const isBufferTooLargeError = object({ code: literal(`ERR_BUFFER_TOO_LARGE`) })
 
 /**
  * The output buffer size for the decompression transforms. With zlib's 16 KiB

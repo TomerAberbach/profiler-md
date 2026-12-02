@@ -26,6 +26,14 @@ export default [
     },
   },
   {
+    // A value read from an input has no type until a decoder narrows it.
+    files: [`src/formats/**/*.ts`],
+    ignores: [`src/**/*.test.ts`, `src/**/testing.ts`],
+    rules: {
+      '@typescript-eslint/no-unsafe-type-assertion': `error`,
+    },
+  },
+  {
     rules: {
       // The parsing and aggregation hot paths preallocate arrays with
       // `new Array(length)`. `Array.from({ length })`, the replacement this

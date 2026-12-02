@@ -41,10 +41,12 @@ formats
 
 - Decode each value of a JSON input with `src/helpers/decode.ts` in the loop
   that reads it, and infer its type from the decoder. NEVER cast it, because
-  correct code can then rely on its types alone. Decode an array's elements one
-  at a time (`isArray`, not a check of every element), so a malformed element is
-  skipped by itself and no pass over the input only checks it. Give a field the
-  parser does not read the `isUnknown` decoder
+  correct code can then rely on its types alone. ESLint rejects a cast that
+  narrows a type. Decode an array's elements one at a time (`isArray`, not a
+  check of every element), so a malformed element is skipped by itself and no
+  pass over the input only checks it. The exception is a flat array of
+  fixed-size records (`isNumberArray`), which cannot be decoded one record at a
+  time. Give a field the parser does not read the `isUnknown` decoder
 - Beyond its type, add a check of a value only where, without it, the conversion
   would:
   - Lose its place: read past the end of the input or of the enclosing record,
