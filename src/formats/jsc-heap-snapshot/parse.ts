@@ -1,3 +1,12 @@
+import {
+  isArray,
+  isNumberArray,
+  isRecord,
+  isString,
+  isUnknown,
+  object,
+} from '../../helpers/decode.ts'
+import type { Decoded } from '../../helpers/decode.ts'
 import { computeStartOffsets } from '../../modalities/heap-snapshot/graph.ts'
 import type { NodeAdjacencyGraph } from '../../modalities/heap-snapshot/graph.ts'
 import type {
@@ -13,11 +22,11 @@ import type { RecordTally } from '../spec.ts'
 /**
  * @see https://github.com/WebKit/WebKit/blob/main/Source/JavaScriptCore/heap/HeapSnapshotBuilder.cpp
  */
-export type JSCHeapSnapshot = {
-  version: number
+const isJSCHeapSnapshot = object({
+  version: isUnknown,
 
   /** Snapshot variant: "Inspector", or "GCDebugging", which the parser rejects. */
-  type: string
+  type: isUnknown,
 
   /**
    * Flat array of nodes.
@@ -30,10 +39,10 @@ export type JSCHeapSnapshot = {
    * - `0b0010`: Object subclassification
    * - `0b0100`: Element subclassification
    */
-  nodes: number[]
+  nodes: isNumberArray,
 
   /** String table for node class names, indexed by `classNameIndex`. */
-  nodeClassNames: string[]
+  nodeClassNames: isArray,
 
   /**
    * Flat array of edges.
@@ -42,31 +51,34 @@ export type JSCHeapSnapshot = {
    * `[fromNodeId, toNodeId, edgeType, edgeData]`, where `edgeData` depends on
    * the edge type (see `retainerEdge`).
    */
-  edges: number[]
+  edges: isNumberArray,
 
   /** Edge type names, indexed by the edge type field. */
-  edgeTypes: string[]
+  edgeTypes: isArray,
 
   /** String table for edge names, indexed by a named edge's `edgeData`. */
-  edgeNames: string[]
-}
+  edgeNames: isArray,
+})
+
+export type JSCHeapSnapshot = Decoded<typeof isJSCHeapSnapshot>
 
 export const parseJSCHeapSnapshot = (
-  snapshot: JSCHeapSnapshot,
+  snapshot: unknown,
   recordTally: RecordTally,
 ): HeapSnapshot[] => {
-  const { type, nodes, edges, edgeTypes, nodeClassNames } = snapshot
-  // A `GCDebugging` snapshot adds fields to each node record.
-  if (type === `GCDebugging`) {
-    throw new FormatParseError(`unsupported snapshot type, got: ${type}`)
+  // A `GCDebugging` snapshot adds fields to each node record, and its addresses
+  // are strings.
+  if (isRecord(snapshot) && snapshot.type === `GCDebugging`) {
+    throw new FormatParseError(
+      `unsupported snapshot type, got: ${snapshot.type}`,
+    )
   }
-  // An object's `length` is whatever the input states, so looping over one reads
-  // past what the input contains.
-  for (const [name, array] of Object.entries({ nodes, edges })) {
-    if (!Array.isArray(array)) {
-      throw new FormatParseError(`${name} must be an array`)
-    }
+  if (!isJSCHeapSnapshot(snapshot)) {
+    throw new FormatParseError(
+      `nodes and edges must be arrays of numbers and nodeClassNames, edgeTypes, and edgeNames must be arrays`,
+    )
   }
+  const { nodes, edges, edgeTypes, nodeClassNames } = snapshot
   const nodeCount = nodes.length / NODE_FIELD_COUNT
   const rawEdgeCount = edges.length / EDGE_FIELD_COUNT
 
@@ -111,7 +123,10 @@ export const parseJSCHeapSnapshot = (
  * identifiers reflect allocation order, counted across every snapshot the
  * process took, so the array is sparse.
  */
-const computeIdToOrdinal = (nodes: number[], nodeCount: number): number[] => {
+const computeIdToOrdinal = (
+  nodes: readonly number[],
+  nodeCount: number,
+): number[] => {
   const idToOrdinal: number[] = []
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     idToOrdinal[nodes[nodeOrdinal * NODE_FIELD_COUNT + NODE_ID_OFFSET]!] =
@@ -121,7 +136,7 @@ const computeIdToOrdinal = (nodes: number[], nodeCount: number): number[] => {
 }
 
 const computeNodeAdjacencyGraph = (
-  edges: number[],
+  edges: readonly number[],
   idToOrdinal: number[],
   nodeCount: number,
   rawEdgeCount: number,
@@ -166,7 +181,7 @@ const computeNodeAdjacencyGraph = (
  * excluding and tallying edges between nodes that don't exist.
  */
 const countResolvedEdges = (
-  edges: number[],
+  edges: readonly number[],
   idToOrdinal: number[],
   nodeCount: number,
   rawEdgeCount: number,
@@ -208,7 +223,7 @@ const countResolvedEdges = (
  * fresh ones.
  */
 const computeAdjacencyLists = (
-  edges: number[],
+  edges: readonly number[],
   idToOrdinal: number[],
   nodeCount: number,
   rawEdgeCount: number,
@@ -293,14 +308,14 @@ function* jscSnapshotNodes(
     const flags = nodes[nodeIndex + NODE_FLAGS_OFFSET]!
 
     const name = nodeClassNames[classNameIndex]
-    if (name === undefined) {
+    if (!isString(name)) {
       missingClassNameCount++
     }
     yield classNameIndex === stringClassNameIndex
       ? { category: `string`, type: `string` }
-      : name === undefined
-        ? { category: categorizeNode(flags) }
-        : { category: categorizeNode(flags), type: `constructor`, name }
+      : isString(name)
+        ? { category: categorizeNode(flags), type: `constructor`, name }
+        : { category: categorizeNode(flags) }
   }
   recordTally.skipped(
     `class name reference`,
@@ -322,11 +337,11 @@ const retainerEdge = (
 ): RetainerEdge => {
   const edgeType = edges[edgeIndex + EDGE_TYPE_OFFSET]!
   const edgeData = edges[edgeIndex + EDGE_DATA_OFFSET]!
-  return edgeType === internalEdgeType
-    ? { type: `unlabeled` }
-    : edgeType === indexEdgeType
-      ? { type: `element`, index: edgeData }
-      : { type: `property`, name: edgeNames[edgeData]! }
+  if (edgeType === indexEdgeType) {
+    return { type: `element`, index: edgeData }
+  }
+  const name = edgeType === internalEdgeType ? undefined : edgeNames[edgeData]
+  return isString(name) ? { type: `property`, name } : { type: `unlabeled` }
 }
 
 const nodeClassName = (
@@ -335,7 +350,8 @@ const nodeClassName = (
 ): string => {
   const classNameIndex =
     nodes[nodeOrdinal * NODE_FIELD_COUNT + NODE_CLASS_OFFSET]!
-  return nodeClassNames[classNameIndex] ?? `(unknown)`
+  const name = nodeClassNames[classNameIndex]
+  return isString(name) ? name : `(unknown)`
 }
 
 const isInternalNode = (
@@ -352,7 +368,7 @@ const isInternalNode = (
  */
 const unresolvedCategoryOf = (
   nodeOrdinal: number,
-  nodes: number[],
+  nodes: readonly number[],
   stringClassNameIndex: number,
 ): UnresolvedHeapSnapshotNodeCategory => {
   const nodeIndex = nodeOrdinal * NODE_FIELD_COUNT

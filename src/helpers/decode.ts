@@ -18,6 +18,27 @@ export const isNumber: Decoder<number> = (value): value is number =>
 export const isArray: Decoder<readonly unknown[]> = value =>
   Array.isArray(value)
 
+/**
+ * An array of numbers, for a flat array of fixed-size records, whose records
+ * cannot be decoded one at a time.
+ */
+export const isNumberArray: Decoder<readonly number[]> = (
+  value,
+): value is readonly number[] => {
+  if (!isArray(value)) {
+    return false
+  }
+  // A flat array can have tens of millions of elements, and `for...of` takes
+  // several times as long.
+  // eslint-disable-next-line @typescript-eslint/prefer-for-of
+  for (let index = 0; index < value.length; index++) {
+    if (!isNumber(value[index])) {
+      return false
+    }
+  }
+  return true
+}
+
 /** Any value, such as that of a field the parser does not read. */
 export const isUnknown: Decoder<unknown> = (_value): _value is unknown => true
 
