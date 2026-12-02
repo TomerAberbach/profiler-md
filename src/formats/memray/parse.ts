@@ -420,7 +420,7 @@ class Capture {
     const stackFrames = this.#stackTree.frames.map(frame =>
       this.#toStackFrame(frame),
     )
-    this.#skipUnresolvableStacks(stackFrames)
+    const stacks = this.#resolveStacks(stackFrames)
     const frames = stackFrames.map(frame => frame ?? {})
     return [
       {
@@ -428,14 +428,14 @@ class Capture {
         frames,
         metrics: [PEAK_MEMORY_METRIC],
         countMetric: ALLOCATIONS,
-        observations: this.#observations(`peak`),
+        observations: observationsOf(stacks, `peak`),
       },
       {
         type: `call-stack-profile`,
         frames,
         metrics: [LEAKED_MEMORY_METRIC],
         countMetric: ALLOCATIONS,
-        observations: this.#observations(`leaked`),
+        observations: observationsOf(stacks, `leaked`),
       },
     ]
   }
@@ -756,26 +756,28 @@ class Capture {
   }
 
   /**
-   * Skips every stack an allocation is on whose frames can't be resolved: a
-   * stack or frame no record defines, a cycle of stacks, or a frame whose code
-   * object no record defines, which has no name or location.
+   * The stacks an allocation is on, skipping every one whose frames can't be
+   * resolved: a stack or frame no record defines, a cycle of stacks, or a frame
+   * whose code object no record defines, which has no name or location.
    */
-  #skipUnresolvableStacks(frames: readonly (StackFrame | undefined)[]): void {
+  #resolveStacks(
+    frames: readonly (StackFrame | undefined)[],
+  ): AllocatingStack[] {
+    const stacks: AllocatingStack[] = []
     const skippedByReason = new Map<string, number>()
-    for (const stack of this.#usageByStack.keys()) {
-      const reason =
-        this.#stackTree.unresolvableReason(stack) ??
-        (this.#framesOf(stack).some(frame => frames[frame] === undefined)
-          ? `referencing a missing code object`
-          : undefined)
-      if (reason !== undefined) {
-        this.#usageByStack.delete(stack)
+    for (const [id, usage] of this.#usageByStack) {
+      const resolved = this.#resolveStack(id, frames)
+      if (resolved.type === `frames`) {
+        stacks.push({ id, usage, frameIndices: resolved.frames })
+      } else {
+        const { reason } = resolved
         skippedByReason.set(reason, (skippedByReason.get(reason) ?? 0) + 1)
       }
     }
     for (const [reason, count] of skippedByReason) {
       this.#recordTally.skipped(`stack`, reason, count)
     }
+    return stacks
   }
 
   #toStackFrame({
@@ -800,57 +802,83 @@ class Capture {
   }
 
   /**
-   * The observations of one measure's profile: each stack's bytes, over the
-   * allocations that measure counts for it.
+   * Resolves {@link stack} without the frames the main thread was already in
+   * when tracking started.
    */
-  *#observations(measure: `peak` | `leaked`): Iterable<Observation> {
-    const bytesKey = measure === `peak` ? `peakBytes` : `leakedBytes`
-    const countKey = measure === `peak` ? `peakCount` : `leakedCount`
+  #resolveStack(
+    stack: number,
+    stackFrames: readonly (StackFrame | undefined)[],
+  ): ResolvedStack {
+    const resolved = this.#stackTree.resolve(stack)
+    if (resolved.type === `unresolvable`) {
+      return resolved
+    }
+    const frames = this.#mainThreadStacks.has(stack)
+      ? resolved.frames.slice(
+          0,
+          Math.max(
+            resolved.frames.length - this.#header.skippedFramesOnMainThread,
+            0,
+          ),
+        )
+      : resolved.frames
+    return frames.some(frame => stackFrames[frame] === undefined)
+      ? { type: `unresolvable`, reason: `referencing a missing code object` }
+      : { type: `frames`, frames }
+  }
+}
 
-    for (const [stack, usage] of this.#usageByStack) {
-      const bytes = usage[bytesKey]
-      const count = usage[countKey]
+/** A stack an allocation is on, with its frames leaf first. */
+type AllocatingStack = {
+  id: number
+  usage: StackUsage
+  frameIndices: number[]
+}
 
-      // A stack the other measure counts alone. A stack this one counts holds
-      // no bytes when every allocation it made was of no size, and the profile
-      // still counts those allocations.
-      if (bytes === 0 && count === 0) {
-        continue
-      }
+/**
+ * The observations of one measure's profile: each stack's bytes, over the
+ * allocations that measure counts for it.
+ */
+function* observationsOf(
+  stacks: readonly AllocatingStack[],
+  measure: `peak` | `leaked`,
+): Iterable<Observation> {
+  const bytesKey = measure === `peak` ? `peakBytes` : `leakedBytes`
+  const countKey = measure === `peak` ? `peakCount` : `leakedCount`
 
-      // The aggregator scales an observation's values by its count, so the
-      // bytes go on an observation of one and the stack's remaining
-      // allocations follow as an observation of no bytes. Dividing them across
-      // the count instead would multiply back to a total off by an ulp, which a
-      // diff reports as a change.
-      const frameIndices = this.#framesOf(stack)
-      yield { id: stack, values: [bytes], frameIndices, count: 1 }
+  for (const { id, usage, frameIndices } of stacks) {
+    const bytes = usage[bytesKey]
+    const count = usage[countKey]
 
-      if (count > 1) {
-        yield {
-          id: stack,
-          values: [0],
-          frameIndices,
-          count: count - 1,
-        }
+    // A stack the other measure counts alone. A stack this one counts holds
+    // no bytes when every allocation it made was of no size, and the profile
+    // still counts those allocations.
+    if (bytes === 0 && count === 0) {
+      continue
+    }
+
+    // The aggregator scales an observation's values by its count, so the
+    // bytes go on an observation of one and the stack's remaining
+    // allocations follow as an observation of no bytes. Dividing them across
+    // the count instead would multiply back to a total off by an ulp, which a
+    // diff reports as a change.
+    yield { id, values: [bytes], frameIndices, count: 1 }
+
+    if (count > 1) {
+      yield {
+        id,
+        values: [0],
+        frameIndices,
+        count: count - 1,
       }
     }
   }
-
-  /**
-   * The frames of {@link stack}, leaf first, without the frames the main
-   * thread was already in when tracking started.
-   */
-  #framesOf(stack: number): number[] {
-    const frames = this.#stackTree.framesOf(stack)
-    return this.#mainThreadStacks.has(stack)
-      ? frames.slice(
-          0,
-          Math.max(frames.length - this.#header.skippedFramesOnMainThread, 0),
-        )
-      : frames
-  }
 }
+
+/** A stack's frames, leaf first, or why they can't be resolved. */
+type ResolvedStack =
+  | { type: `frames`; frames: number[] }
+  | { type: `unresolvable`; reason: string }
 
 /** The cache index marking a record's address as following it in full. */
 const UNCACHED_ADDRESS = 0x0f
@@ -888,9 +916,6 @@ class StackTree {
     (item, key) => item.parent === key.parent && item.frame === key.frame,
   )
 
-  /** The frames of each resolved stack, leaf first. */
-  readonly #framesByStack: number[][] = []
-
   /**
    * Why each stack a walk visited can't be resolved, or `null` if it can.
    */
@@ -911,13 +936,20 @@ class StackTree {
     this.#stackParent.push(parent)
   }
 
+  public resolve(stack: number): ResolvedStack {
+    const reason = this.#unresolvableReason(stack)
+    return reason === undefined
+      ? { type: `frames`, frames: this.#framesOf(stack) }
+      : { type: `unresolvable`, reason }
+  }
+
   /**
    * Why {@link stack}'s frames can't be resolved, or `undefined` if they can:
    * the stack or one of its ancestors is undefined, in an undefined frame, or
-   * in a cycle, which would leave {@link framesOf} walking forever. Memoized,
-   * since a stack's parent chain is shared by every stack below it.
+   * in a cycle. Memoized, since a stack's parent chain is shared by every stack
+   * below it.
    */
-  public unresolvableReason(stack: number): string | undefined {
+  #unresolvableReason(stack: number): string | undefined {
     const chain = new Set<number>()
     let reason: string | null = null
     for (let current = stack; current !== 0;) {
@@ -968,22 +1000,15 @@ class StackTree {
     )
   }
 
-  /**
-   * The frames of {@link stack}, leaf first, cached since a stack's parent
-   * chain is shared by every stack below it.
-   */
-  public framesOf(stack: number): number[] {
-    let frames = this.#framesByStack[stack]
-    if (!frames) {
-      frames = []
-      for (
-        let current = stack;
-        current !== 0;
-        current = this.#stackParent[current]!
-      ) {
-        frames.push(this.#stackFrame[current]!)
-      }
-      this.#framesByStack[stack] = frames
+  /** The frames of a stack that has no reason to be unresolvable. */
+  #framesOf(stack: number): number[] {
+    const frames: number[] = []
+    for (
+      let current = stack;
+      current !== 0;
+      current = this.#stackParent[current]!
+    ) {
+      frames.push(this.#stackFrame[current]!)
     }
     return frames
   }
