@@ -1104,7 +1104,7 @@ test.concurrent.each([
     expect(caveatLines).toStrictEqual([
       `If the input opens in its profiler, report this as a bug in ${packageJson.name}:`,
       `${packageJson.bugs.url}/new`,
-      `Include the command you ran, the input if you can share it, and this trace:`,
+      `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
     ])
     expect(traceLines[0]).toMatch(/^TypeError: /u)
     expect(
