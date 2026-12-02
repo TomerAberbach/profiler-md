@@ -213,6 +213,68 @@ describe(`convert`, () => {
       ])
     })
 
+    test(`skips an event of another shape, with a warning`, () => {
+      const md = convertTraceEvents([
+        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 2000 },
+        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: `0`, dur: 2000 },
+        { ph: `X`, name: `task`, pid: {}, tid: 1, ts: 0, dur: 2000 },
+        null,
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [
+          {
+            '%': `100.0%`,
+            Time: `2.0ms`,
+            Count: `1`,
+            Mean: `2.0ms`,
+            Max: `2.0ms`,
+            Span: `task`,
+          },
+        ],
+      ])
+      expectLogs([
+        ...FALLBACK_ORIGIN_LOGS,
+        `warn: skipped 3 events of another shape`,
+      ])
+    })
+
+    test.each([
+      { field: `name`, value: 1 },
+      { field: `cat`, value: 1 },
+      { field: `args`, value: `text` },
+      { field: `id`, value: {} },
+      { field: `id2`, value: `text` },
+      { field: `scope`, value: 1 },
+    ])(
+      `reads a begin event whose $field is of another type as one without it`,
+      ({ field, value }) => {
+        const eventsWith = (fields: object) => [
+          { ph: `B`, name: `outer`, ts: 0 },
+          { ph: `B`, ts: 1000, ...fields },
+          { ph: `E`, ts: 2000 },
+          { ph: `E`, ts: 100_000 },
+        ]
+
+        const md = convertTraceEvents(eventsWith({ [field]: value }))
+
+        expect(summaryLines(md)).toStrictEqual([
+          `Recorded 2 events over 100.0ms.`,
+        ])
+        expect(md).toBe(convertTraceEvents(eventsWith({})))
+      },
+    )
+
+    test(`reads a null field as a missing one`, () => {
+      const event = { ph: `X`, name: `task`, ts: 0, dur: 2000 }
+
+      const md = convertTraceEvents([
+        { ...event, cat: null, pid: null, tid: null, args: null, id: null },
+      ])
+
+      expect(md).toBe(convertTraceEvents([event]))
+    })
+
     test(`counts a span that never ends, with no time`, () => {
       const md = convertTraceEvents([
         { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 2000 },

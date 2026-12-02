@@ -1,5 +1,6 @@
 import { expect, expectTypeOf, test } from 'vitest'
 import {
+  either,
   isArray,
   isNumber,
   isRecord,
@@ -53,6 +54,17 @@ test.each([
 ])(`literal('a', 'b') decodes $value: $accepted`, ({ value, accepted }) => {
   expect(literal(`a`, `b`)(value)).toBe(accepted)
 })
+
+test.each([
+  { value: 1, accepted: true },
+  { value: `1`, accepted: true },
+  { value: null, accepted: false },
+])(
+  `either(isNumber, isString) decodes $value: $accepted`,
+  ({ value, accepted }) => {
+    expect(either(isNumber, isString)(value)).toBe(accepted)
+  },
+)
 
 test.each([
   { value: {}, accepted: true },

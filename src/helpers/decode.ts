@@ -26,6 +26,14 @@ export const literal =
   (value): value is Value =>
     values.some(literal => literal === value)
 
+export const either =
+  <Left, Right>(
+    left: Decoder<Left>,
+    right: Decoder<Right>,
+  ): Decoder<Left | Right> =>
+  value =>
+    left(value) || right(value)
+
 /** An object of any fields, each of which still needs decoding. */
 export const isRecord: Decoder<Readonly<Record<string, unknown>>> = (
   value,
