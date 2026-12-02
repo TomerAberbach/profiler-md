@@ -42,15 +42,15 @@ export const nodeAdjacencyGraphFromSuccessors = (
     ordinalToSuccessorCount,
   )
 
+  const edgeCount = offsetToSuccessorOrdinal.length
   const ordinalToPredecessorCount = new Int32Array(nodeCount)
-  for (const successorOrdinal of offsetToSuccessorOrdinal) {
-    ordinalToPredecessorCount[successorOrdinal]!++
+  for (let offset = 0; offset < edgeCount; offset++) {
+    ordinalToPredecessorCount[offsetToSuccessorOrdinal[offset]!]!++
   }
   const ordinalToPredecessorStartOffset = computeStartOffsets(
     ordinalToPredecessorCount,
   )
 
-  const edgeCount = offsetToSuccessorOrdinal.length
   const offsetToPredecessorOrdinal = new Int32Array(edgeCount)
   const offsetToPredecessorEdgeIndex = new Int32Array(edgeCount)
   const ordinalToPredecessorCursor = ordinalToPredecessorCount
