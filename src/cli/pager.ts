@@ -23,6 +23,13 @@ export const openPager = async (
     return null
   }
 
+  if (process.platform === `win32`) {
+    // Windows looks for a bare command name in the working directory before
+    // `PATH` unless this process, rather than the child's environment, sets this
+    // variable to any value.
+    process.env.NoDefaultCurrentDirectoryInExePath = `1`
+  }
+
   const pager = await spawnPager(raw)
   if (!pager) {
     return null
