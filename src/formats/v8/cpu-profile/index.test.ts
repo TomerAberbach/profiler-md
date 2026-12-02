@@ -710,7 +710,114 @@ describe(`malformed profiles`, () => {
         { nodes: [node], samples: [1], timeDeltas: [5] },
         normalizeProfileToMdOptions(),
       ),
-    ).toThrow(`startTime and endTime must be numbers`)
+    ).toThrow(
+      `nodes must be an array and startTime and endTime must be numbers`,
+    )
+  })
+
+  test(`rejects a profile with neither hit counts nor samples`, () => {
+    expect(() =>
+      convertJsonToMd(
+        v8CpuProfileFormatSpec,
+        {
+          nodes: [{ id: 1, callFrame: node.callFrame }],
+          startTime: 0,
+          endTime: 5,
+        },
+        normalizeProfileToMdOptions(),
+      ),
+    ).toThrow(`samples must be an array because the nodes have no hitCount`)
+  })
+
+  test(`reads a call frame with no URL or position`, () => {
+    const md = convertJsonToMd(
+      v8CpuProfileFormatSpec,
+      {
+        nodes: [
+          makeV8CpuProfileRoot([2]),
+          {
+            id: 2,
+            hitCount: 5,
+            callFrame: { functionName: `(idle)`, scriptId: 0 },
+          },
+        ],
+        startTime: 0,
+        endTime: 5,
+      },
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `5.0µs`,
+          Samples: `5`,
+          Function: `(idle)`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
+  test(`skips a node of another shape, with a warning`, () => {
+    const md = convertJsonToMd(
+      v8CpuProfileFormatSpec,
+      {
+        nodes: [
+          { ...makeV8CpuProfileRoot([2]), id: 1 },
+          { id: 2, hitCount: 4, callFrame: null, children: [3] },
+          { ...node, id: 3 },
+          null,
+        ],
+        startTime: 0,
+        endTime: 5,
+      },
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 5.0µs over 1 sample (5.0µs per sample).`,
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
+      `info: fallback origin: chrome`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 2 nodes of another shape`,
+      `warn: skipped 1 child reference to a missing node`,
+    ])
+  })
+
+  test(`skips a position tick of another shape, with a warning`, () => {
+    const md = convertJsonToMd(
+      v8CpuProfileFormatSpec,
+      {
+        nodes: [
+          {
+            ...node,
+            hitCount: 3,
+            positionTicks: [
+              { line: `@user`, ticks: 1 },
+              { line: 3, ticks: 1 },
+              null,
+            ],
+          },
+        ],
+        startTime: 0,
+        endTime: 3,
+      },
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
+    )
+
+    expect(linesTables(md, `foo`)).toStrictEqual([
+      [{ '%': `33.3%`, Time: `1.0µs`, Samples: `1`, Location: `./a.js:3` }],
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
+      `info: fallback origin: chrome`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 2 position ticks of another shape`,
+    ])
   })
 
   test.each([

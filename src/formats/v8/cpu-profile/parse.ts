@@ -1,3 +1,11 @@
+import {
+  isArray,
+  isNumber,
+  isUnknown,
+  object,
+  optional,
+} from '../../../helpers/decode.ts'
+import type { Decoded } from '../../../helpers/decode.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -8,50 +16,57 @@ import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
 import {
   callFrameToStackFrame,
+  isV8CallFrame,
   makeStackFrameIndicesResolver,
 } from '../common.ts'
-import type { V8CallFrame } from '../common.ts'
 
 /**
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/profiler/profile-generator.cc#937
  */
-export type V8CpuProfile = {
-  /** The profile nodes forming the call tree. */
-  nodes: V8CpuProfileNode[]
+const isV8CpuProfile = object({
+  /** The {@link V8CpuProfileNode}s forming the call tree. */
+  nodes: isArray,
 
   /** Microseconds, on the clock `endTime` reads. */
-  startTime: number
+  startTime: isNumber,
 
-  endTime: number
+  endTime: isNumber,
 
   /**
    * Node IDs in temporal order. Besides a sample per tick, V8 records one at
    * each deoptimization and one when the profile starts.
    */
-  samples?: number[]
+  samples: optional(isArray),
 
   /** Microseconds between consecutive samples. */
-  timeDeltas?: number[]
-}
+  timeDeltas: isUnknown,
+})
 
-export type V8CpuProfileNode = {
-  id: number
+export type V8CpuProfile = Decoded<typeof isV8CpuProfile>
+
+const isV8CpuProfileNode = object({
+  id: isNumber,
 
   /** Number of sampler ticks whose leaf frame is this node. */
-  hitCount?: number
+  hitCount: optional(isNumber),
 
-  callFrame: V8CallFrame
+  callFrame: isV8CallFrame,
 
   /** Child node IDs. */
-  children?: number[]
+  children: optional(isArray),
 
-  /** The node's ticks that V8 attributed to a line, per line. */
-  positionTicks?: {
-    /** The 1-based line number of the code corresponding to this position. */
-    line: number
-    ticks: number
-  }[]
-}
+  /** The ticks V8 attributed to a line, which {@link isPositionTick} decodes. */
+  positionTicks: optional(isArray),
+})
+
+export type V8CpuProfileNode = Decoded<typeof isV8CpuProfileNode>
+
+const isPositionTick = object({
+  /** The 1-based line number of the code corresponding to this position. */
+  line: isNumber,
+
+  ticks: isNumber,
+})
 
 /**
  * Derives every time from tick counts, as Chrome DevTools does. One tick is
@@ -73,30 +88,30 @@ export type V8CpuProfileNode = {
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/profiler/profile-generator.cc#527
  */
 export const parseV8CpuProfile = (
-  profile: V8CpuProfile,
+  profile: unknown,
   recordTally: RecordTally,
 ): CallStackProfile[] => {
-  // Every time is a share of the duration, and formatting crashes on a time
-  // that isn't a number.
-  if (
-    typeof profile.startTime !== `number` ||
-    typeof profile.endTime !== `number`
-  ) {
-    throw new FormatParseError(`startTime and endTime must be numbers`)
+  if (!isV8CpuProfile(profile)) {
+    throw new FormatParseError(
+      `nodes must be an array and startTime and endTime must be numbers`,
+    )
   }
 
-  const idToIndex = reindexNodes(profile)
+  const { nodes, idToIndex } = readNodes(profile, recordTally)
   const indexToParentIndex = makeIndexToParentIndex(
-    profile,
+    nodes,
     idToIndex,
     recordTally,
   )
 
-  const frames = profile.nodes.map(node =>
-    callFrameToStackFrame(node.callFrame),
-  )
+  const frames = nodes.map(node => callFrameToStackFrame(node.callFrame))
 
-  const indexToHitCount = makeIndexToHitCount(profile, idToIndex, recordTally)
+  const indexToHitCount = makeIndexToHitCount(
+    profile,
+    nodes,
+    idToIndex,
+    recordTally,
+  )
   let totalHitCount = 0
   for (const hitCount of indexToHitCount) {
     totalHitCount += hitCount
@@ -118,7 +133,7 @@ export const parseV8CpuProfile = (
         tickTime,
       ),
       lineMetrics: cpuLineMetrics(
-        profile,
+        nodes,
         indexToHitCount,
         tickTime,
         recordTally,
@@ -128,38 +143,44 @@ export const parseV8CpuProfile = (
 }
 
 /**
- * Reindexes nodes so each node's ID is its position in the table, which
- * doubles as its index in the parsed profile's `frames`, and returns the
- * mapping from original ID to position.
+ * Returns the nodes, each of whose position is its index in the parsed
+ * profile's `frames`, and the mapping from ID to position.
  */
-const reindexNodes = (profile: V8CpuProfile): number[] => {
+const readNodes = (
+  profile: V8CpuProfile,
+  recordTally: RecordTally,
+): { nodes: V8CpuProfileNode[]; idToIndex: number[] } => {
+  const nodes: V8CpuProfileNode[] = []
   const idToIndex: number[] = []
-  for (let index = 0; index < profile.nodes.length; index++) {
-    const node = profile.nodes[index]!
-    idToIndex[node.id] = index
-    node.id = index
+  for (const node of profile.nodes) {
+    if (!isV8CpuProfileNode(node)) {
+      recordTally.skipped(`node`, `of another shape`)
+      continue
+    }
+    idToIndex[node.id] = nodes.length
+    nodes.push(node)
   }
-  return idToIndex
+  return { nodes, idToIndex }
 }
 
 const makeIndexToParentIndex = (
-  profile: V8CpuProfile,
+  nodes: V8CpuProfileNode[],
   idToIndex: number[],
   recordTally: RecordTally,
 ): Int32Array => {
-  const indexToParentIndex = new Int32Array(profile.nodes.length).fill(-1)
+  const indexToParentIndex = new Int32Array(nodes.length).fill(-1)
   let missingChildren = 0
-  for (const node of profile.nodes) {
-    if (!node.children) {
+  for (const [index, { children }] of nodes.entries()) {
+    if (!children) {
       continue
     }
-    for (const childId of node.children) {
-      const childIndex = idToIndex[childId]
+    for (const childId of children) {
+      const childIndex = isNumber(childId) ? idToIndex[childId] : undefined
       if (childIndex === undefined) {
         missingChildren++
         continue
       }
-      indexToParentIndex[childIndex] = node.id
+      indexToParentIndex[childIndex] = index
     }
   }
   recordTally.skipped(`child reference`, `to a missing node`, missingChildren)
@@ -200,21 +221,27 @@ const breakCycles = (indexToParentIndex: Int32Array): number => {
  * them.
  */
 const makeIndexToHitCount = (
-  profile: V8CpuProfile,
+  { samples }: V8CpuProfile,
+  nodes: V8CpuProfileNode[],
   idToIndex: number[],
   recordTally: RecordTally,
 ): Float64Array => {
-  const indexToHitCount = new Float64Array(profile.nodes.length)
-  if (profile.nodes[0]?.hitCount !== undefined) {
-    for (const { id, hitCount = 0 } of profile.nodes) {
-      indexToHitCount[id] = hitCount
+  const indexToHitCount = new Float64Array(nodes.length)
+  if (typeof nodes[0]?.hitCount === `number`) {
+    for (let index = 0; index < nodes.length; index++) {
+      indexToHitCount[index] = nodes[index]!.hitCount ?? 0
     }
     return indexToHitCount
   }
 
+  if (!samples) {
+    throw new FormatParseError(
+      `samples must be an array because the nodes have no hitCount`,
+    )
+  }
   let skippedSamples = 0
-  for (const id of profile.samples!) {
-    const index = idToIndex[id]
+  for (const id of samples) {
+    const index = isNumber(id) ? idToIndex[id] : undefined
     if (index === undefined) {
       skippedSamples++
       continue
@@ -245,19 +272,20 @@ function* cpuObservations(
 }
 
 function* cpuLineMetrics(
-  profile: V8CpuProfile,
+  nodes: V8CpuProfileNode[],
   indexToHitCount: Float64Array,
   tickTime: number,
   recordTally: RecordTally,
 ): Iterable<ObservationLineMetrics> {
   let skippedTicks = 0
-  for (const { id, positionTicks } of profile.nodes) {
+  let undecodedTicks = 0
+  for (const [frame, { positionTicks }] of nodes.entries()) {
     if (!positionTicks) {
       continue
     }
     // A line's ticks are among its node's, so a node with none has no function
     // time for its lines to be a share of.
-    if (!indexToHitCount[id]) {
+    if (!indexToHitCount[frame]) {
       skippedTicks += positionTicks.length
       continue
     }
@@ -265,14 +293,17 @@ function* cpuLineMetrics(
     // Bun's `--cpu-prof` omits the tick of a sample taken in optimized code, so
     // a Bun node's lines sum to less than its self time:
     // https://github.com/oven-sh/bun/issues/44158
-    yield {
-      frame: id,
-      lines: positionTicks.map(({ line, ticks }) => ({
-        line,
-        count: ticks,
-        values: [ticks * tickTime],
-      })),
+    const lines: ObservationLineMetrics[`lines`] = []
+    for (const tick of positionTicks) {
+      if (!isPositionTick(tick)) {
+        undecodedTicks++
+        continue
+      }
+      const { line, ticks } = tick
+      lines.push({ line, count: ticks, values: [ticks * tickTime] })
     }
+    yield { frame, lines }
   }
   recordTally.skipped(`position tick`, `on a node with no hits`, skippedTicks)
+  recordTally.skipped(`position tick`, `of another shape`, undecodedTicks)
 }

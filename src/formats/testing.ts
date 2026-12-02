@@ -1,6 +1,8 @@
 import { readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { expect, inject } from 'vitest'
+import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
+import { SAMPLES } from '../modalities/metrics.ts'
 import type { NormalizedProfileToMdOptions } from '../options.ts'
 import { aggregatePreparedInputs, prepareParseResult } from './aggregate.ts'
 import { parseExampleFilename } from './examples.ts'
@@ -165,3 +167,27 @@ const convertParseResultToMd = (
     ),
     options,
   )
+
+const crash = (): never => {
+  throw new TypeError(`parser crash`)
+}
+
+/** Ways a parser can fail with an error it did not classify. */
+export const parserCrashes: {
+  scenario: string
+  parse: () => CallStackProfile[]
+}[] = [
+  { scenario: `before parse returns`, parse: crash },
+  {
+    scenario: `while aggregation consumes the parse's lazy iterable`,
+    parse: () => [
+      {
+        type: `call-stack-profile`,
+        frames: [],
+        metrics: [],
+        countMetric: SAMPLES,
+        observations: { [Symbol.iterator]: () => ({ next: crash }) },
+      },
+    ],
+  },
+]

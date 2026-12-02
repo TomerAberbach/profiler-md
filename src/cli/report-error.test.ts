@@ -1,13 +1,18 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { ProfilerMdError } from '../error.ts'
-import { expectLogs } from '../testing.ts'
+import { profileToMd } from '../formats/index.ts'
+import { parserCrashes } from '../formats/testing.ts'
+import { v8CpuProfileFormatSpec } from '../formats/v8/cpu-profile/index.ts'
+import { expectLogs, takeUnassertedLogs } from '../testing.ts'
 import { CliError } from './error.ts'
 import { getUsageHint } from './help.ts'
 import { makeCliLogger } from './log.ts'
 import { reportError } from './report-error.ts'
 
 const EXIT = `process.exit`
+
+const format = v8CpuProfileFormatSpec.id
 
 const exit = vi.spyOn(process, `exit`).mockImplementation(() => {
   throw new Error(EXIT)
@@ -47,6 +52,47 @@ test(`reports a plain error as a bug, with its trace`, () => {
   expect(exit).toHaveBeenCalledExactlyOnceWith(1)
   expectLogs([`error: the invariant broke`])
 })
+
+test.each(
+  parserCrashes.flatMap(({ scenario, parse }) => [
+    { scenario, parse, detection: `an explicit format`, format },
+    { scenario, parse, detection: `auto-detection`, format: undefined },
+  ]),
+)(
+  `reports a parser crash as unusable input, with a bug report caveat, thrown $scenario under $detection`,
+  ({ parse, format }) => {
+    vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementationOnce(parse)
+    const data = JSON.stringify({ nodes: [], startTime: 0, endTime: 1 })
+    let thrown: unknown
+    try {
+      profileToMd({ data, format })
+    } catch (error: unknown) {
+      thrown = error
+    }
+    takeUnassertedLogs()
+
+    expect(() => report(thrown)).toThrow(EXIT)
+
+    const [errorLine, causeLine, ...caveatLines] = stderr.join(``).split(`\n`)
+    expect(errorLine).toBe(`error: v8-cpu-profile: failed to parse the input`)
+    expect(causeLine).toBe(`  caused by: parser crash`)
+    const traceLines = caveatLines.splice(3)
+    expect(caveatLines).toStrictEqual([
+      `If the input opens in its profiler, report this as a bug in ${packageJson.name}:`,
+      `${packageJson.bugs.url}/new`,
+      `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
+    ])
+    expect(traceLines[0]).toBe(`TypeError: parser crash`)
+    expect(
+      traceLines.slice(1, -1).every(line => line.startsWith(`    at `)),
+    ).toBe(true)
+    expect(traceLines.at(-1)).toBe(``)
+    expect(exit).toHaveBeenCalledExactlyOnceWith(1)
+    expectLogs([
+      `error: v8-cpu-profile: failed to parse the input\n  caused by: parser crash`,
+    ])
+  },
+)
 
 test(`replaces control characters in a bug report's trace`, () => {
   expect(() => report(new Error(`a\u{1B}[2Kb`))).toThrow(EXIT)

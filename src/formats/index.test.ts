@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { projects } from '../../vitest.config.ts'
 import { ProfilerMdError } from '../error.ts'
 import { asLz4Frame } from '../helpers/testing.ts'
@@ -29,10 +29,14 @@ import {
 } from './index.ts'
 import { makeJfr } from './jfr/testing.ts'
 import type { JsonFormatSpec } from './spec.ts'
-import { convertJsonToMd, inputPath, readInput } from './testing.ts'
 import {
-  crashingV8CpuProfile,
-  lazilyCrashingV8CpuProfile,
+  convertJsonToMd,
+  inputPath,
+  parserCrashes,
+  readInput,
+} from './testing.ts'
+import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
+import {
   makeV8CallFrame,
   makeV8CpuProfileRoot,
 } from './v8/cpu-profile/testing.ts'
@@ -46,6 +50,10 @@ import {
 } from './v8/heap-snapshot/testing.ts'
 
 vi.setConfig({ testTimeout: 125_000 })
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 // A valid Speedscope file that carries no profiles, so it aggregates to nothing.
 const emptyProfile = JSON.stringify({
@@ -235,7 +243,7 @@ describe(`named inputs`, () => {
 })
 
 const SPEEDSCOPE_REJECTION_LOG = `debug: speedscope recognized the input but rejected it: Cannot read properties of undefined (reading 'map')`
-const V8_CPU_PROFILE_REJECTION_LOG = `debug: v8-cpu-profile recognized the input but rejected it: Cannot destructure property 'functionName' of 'callFrame' as it is null.`
+const V8_CPU_PROFILE_REJECTION_LOG = `debug: v8-cpu-profile recognized the input but rejected it: nodes must be an array and startTime and endTime must be numbers`
 const V8_CPU_PROFILE_CANDIDATES_LOG = `debug: origin candidates, in priority order: deno, bun, node, chrome`
 const NODE_ORIGIN_LOGS = [
   `info: detected origin: node`,
@@ -664,11 +672,8 @@ describe(`profileToMd`, () => {
       $schema: `https://www.speedscope.app/file-format-schema.json`,
       shared: {},
       profiles: [],
-      nodes: [{ id: 1, callFrame: null }],
-      startTime: 0,
-      endTime: 1,
-      samples: [],
-      timeDeltas: [1],
+      nodes: [],
+      timeDeltas: [],
     })
 
     expect(() => profileToMd(almostBoth)).toThrow(
@@ -704,17 +709,20 @@ describe(`profileToMd`, () => {
     )
   })
 
-  const unclassifiedInputs = [
+  const V8_CPU_PROFILE = JSON.stringify({
+    nodes: [],
+    startTime: 0,
+    endTime: 1,
+  })
+  const crashLogs = [
     {
-      scenario: `before parse returns`,
-      data: crashingV8CpuProfile,
       // Detection logs the rejection and moves on, so no format is detected.
-      detectedLogs: [V8_CPU_PROFILE_REJECTION_LOG],
+      detectedLogs: [
+        `debug: v8-cpu-profile recognized the input but rejected it: parser crash`,
+      ],
       specifiedLogs: [`info: specified format: v8-cpu-profile`],
     },
     {
-      scenario: `while aggregation consumes the parse's lazy iterable`,
-      data: lazilyCrashingV8CpuProfile,
       detectedLogs: [
         `info: detected format: v8-cpu-profile`,
         V8_CPU_PROFILE_CANDIDATES_LOG,
@@ -727,13 +735,18 @@ describe(`profileToMd`, () => {
       ],
     },
   ]
+  const unclassifiedCrashes = parserCrashes.map((crash, index) => ({
+    ...crash,
+    ...crashLogs[index]!,
+  }))
 
-  test.each(unclassifiedInputs)(
+  test.each(unclassifiedCrashes)(
     `a specified format reports an error its parser did not classify as a failure to parse, thrown $scenario`,
-    ({ data }) => {
+    ({ parse }) => {
+      vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementation(parse)
       let thrown
       try {
-        profileToMd({ data, format: `v8-cpu-profile` })
+        profileToMd({ data: V8_CPU_PROFILE, format: `v8-cpu-profile` })
       } catch (error: unknown) {
         thrown = error
       }
@@ -746,13 +759,14 @@ describe(`profileToMd`, () => {
     },
   )
 
-  test.each(unclassifiedInputs)(
+  test.each(unclassifiedCrashes)(
     `a specified format reports an error its parser did not classify as a failure to parse when async, thrown $scenario`,
-    async ({ data }) => {
+    async ({ parse }) => {
+      vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementation(parse)
       let thrown
       try {
         await profileToMdAsync({
-          data: new Blob([data]),
+          data: new Blob([V8_CPU_PROFILE]),
           format: `v8-cpu-profile`,
         })
       } catch (error: unknown) {
@@ -767,19 +781,20 @@ describe(`profileToMd`, () => {
     },
   )
 
-  test.each(unclassifiedInputs)(
+  test.each(unclassifiedCrashes)(
     `detection reports an error a parser did not classify the same way a specified format does, thrown $scenario`,
-    ({ data, detectedLogs, specifiedLogs }) => {
+    ({ parse, detectedLogs, specifiedLogs }) => {
+      vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementation(parse)
       let detected
       try {
-        profileToMd(data)
+        profileToMd(V8_CPU_PROFILE)
       } catch (error: unknown) {
         detected = error
       }
       expectLogs(detectedLogs)
       let specified
       try {
-        profileToMd({ data, format: `v8-cpu-profile` })
+        profileToMd({ data: V8_CPU_PROFILE, format: `v8-cpu-profile` })
       } catch (error: unknown) {
         specified = error
       }
@@ -818,14 +833,19 @@ describe(`profileToMd`, () => {
   )
 
   test(`a specified format's rejection wraps the parser's error as its cause`, () => {
+    const crash = new TypeError(`parser crash`)
+    vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementation(() => {
+      throw crash
+    })
+
     let thrown
     try {
-      profileToMd({ data: crashingV8CpuProfile, format: `v8-cpu-profile` })
+      profileToMd({ data: V8_CPU_PROFILE, format: `v8-cpu-profile` })
     } catch (error: unknown) {
       thrown = error
     }
 
-    expect((thrown as Error).cause).toBeInstanceOf(TypeError)
+    expect((thrown as Error).cause).toBe(crash)
   })
 
   describe(`a failure to read the data escapes unwrapped`, () => {

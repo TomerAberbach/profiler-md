@@ -1,28 +1,42 @@
+import {
+  isNumber,
+  isString,
+  isUnknown,
+  object,
+  optional,
+} from '../../helpers/decode.ts'
+import type { Decoded } from '../../helpers/decode.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 
 /**
+ * V8's trace events omit the URL and position of a frame without a source, and
+ * so does a profile built from them.
+ *
+ * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/profiler/profile-generator.cc#695
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/profiler/profile-generator.cc#937
  */
-export type V8CallFrame = {
+export const isV8CallFrame = object({
   /** The name of the function, or an empty string for anonymous functions. */
-  functionName: string
+  functionName: isString,
 
-  scriptId: number | string
+  scriptId: isUnknown,
 
-  url: string
+  url: optional(isString),
 
   /**
    * The 0-based line number of the code corresponding to this frame, or `-1`
    * if unknown.
    */
-  lineNumber: number
+  lineNumber: optional(isNumber),
 
   /**
    * The 0-based column number of the code corresponding to this frame, or `-1`
    * if unknown.
    */
-  columnNumber: number
-}
+  columnNumber: optional(isNumber),
+})
+
+export type V8CallFrame = Decoded<typeof isV8CallFrame>
 
 /**
  * The callFrame's position is the definition position, because V8 documents
@@ -34,18 +48,17 @@ export const callFrameToStackFrame = (callFrame: V8CallFrame): StackFrame => {
   if (!url) {
     return { name: functionName }
   }
+  const line = toOneBased(lineNumber)
   const position =
-    lineNumber < 0
-      ? undefined
-      : {
-          line: lineNumber + 1,
-          column: columnNumber < 0 ? undefined : columnNumber + 1,
-        }
+    line === undefined ? undefined : { line, column: toOneBased(columnNumber) }
   return {
     name: functionName,
     definition: { type: `file`, urlOrPath: url, ...(position && { position }) },
   }
 }
+
+const toOneBased = (position: number | null | undefined): number | undefined =>
+  isNumber(position) && position >= 0 ? position + 1 : undefined
 
 /**
  * Creates a resolver from a call-tree node index to its stack's frame indices
