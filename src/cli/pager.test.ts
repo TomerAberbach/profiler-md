@@ -204,10 +204,13 @@ const opensDefaultPager = async (cwd: string): Promise<boolean> => {
   return stdout.trim() === `true`
 }
 
-test(`does not run a pager found in the working directory`, async () => {
-  const cwd = await mkdtemp(join(dir, `working-`))
-  await copyFile(process.execPath, join(cwd, `less`))
-  await copyFile(process.execPath, join(cwd, `less.exe`))
+// Only Windows looks for a bare command name in the working directory.
+test.runIf(isWindows)(
+  `does not run a pager found in the working directory`,
+  async () => {
+    const cwd = await mkdtemp(join(dir, `working-`))
+    await copyFile(process.execPath, join(cwd, `less.exe`))
 
-  await expect(opensDefaultPager(cwd)).resolves.toBe(false)
-})
+    await expect(opensDefaultPager(cwd)).resolves.toBe(false)
+  },
+)
