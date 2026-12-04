@@ -1,0 +1,34 @@
+name: Bench
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  bench:
+    name: Bench ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+        rep: [1, 2, 3]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/examples/*/*
+      - uses: ./.github/actions/setup
+        with:
+          node-version: 24
+      - shell: bash
+        run: |
+          grep -m1 'model name' /proc/cpuinfo || true
+          for c in 1 2 3 4 2; do
+            s=$(date +%s%N)
+            node node_modules/eslint/bin/eslint.js --no-cache --concurrency $c . > log.txt 2>&1 || tail -5 log.txt
+            e=$(date +%s%N)
+            echo "RESULT concurrency=$c ms=$(( (e - s) / 1000000 ))"
+          done
