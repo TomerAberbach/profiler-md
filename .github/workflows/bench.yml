@@ -1,0 +1,42 @@
+name: Bench
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  probe:
+    name: Probe ${{ matrix.defender }} ${{ matrix.rep }}
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        defender: [asis, off]
+        rep: [1, 2, 3, 4]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/examples/*/*
+            /examples/input/go.go.threadcreate.base.pprof
+            /examples/input/javascript.bun.base.cpuprofile
+            /examples/input/javascript.deno.base.cpuprofile
+            /examples/input/javascript.node.base.cpuprofile
+            /examples/input/javascript.node.base.heapsnapshot
+            /examples/input/python.py-spy.cpu.base.collapsed
+      - name: Defender state
+        shell: pwsh
+        run: |
+          $s = Get-MpComputerStatus; "RESULT realtime=$($s.RealTimeProtectionEnabled) onaccess=$($s.OnAccessProtectionEnabled)"
+          "RESULT exclusions=$((Get-MpPreference).ExclusionPath -join ';')"
+          if ('${{ matrix.defender }}' -eq 'off') { Set-MpPreference -DisableRealtimeMonitoring $true; $s = Get-MpComputerStatus; "RESULT after realtime=$($s.RealTimeProtectionEnabled)" }
+      - uses: ./.github/actions/setup
+      - shell: bash
+        run: |
+          for i in 1 2; do
+            s=$(node -e 'console.log(Date.now())')
+            node --run test -- --run --project cli --maxConcurrency 10 -t 'prints the version' > log.txt 2>&1 || tail -5 log.txt
+            e=$(node -e 'console.log(Date.now())'); echo "RESULT startup_run$i=$((e - s))ms"
+          done
