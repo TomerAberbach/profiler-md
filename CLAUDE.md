@@ -91,7 +91,11 @@ pnpm generate-inputs go ruby   # Limit to named workload scripts
   `inputProcessingFiles` in `vitest.config.ts`, and take its inputs from
   `injectedInputs()` in `src/formats/testing.ts` rather than the input
   directory, since a format's inputs span several size-balanced projects. Put
-  input-independent tests in another file, which the `unit` project runs once
+  other tests in another file, which runs once
+- When such a test reads a committed input, add the input to the `unit` job's
+  `sparse-checkout` in `.github/workflows/ci.yml`. That job checks out no others
+- List a test that reads every example in `exampleFiles` in `vitest.config.ts`,
+  because only the `inputs` job checks out every example
 - A project can receive none of the inputs a test takes, so register an input
   test with `test.each` or `describe.each` at the top level. NEVER wrap one in a
   `describe`, because vitest fails a suite that registers no tests

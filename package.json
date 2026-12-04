@@ -99,6 +99,7 @@
     "uncovered-lines": "node scripts/uncovered-lines/index.ts",
     "check-input-privacy": "node scripts/check-input-privacy.ts",
     "check-bash": "./scripts/check-bash",
+    "check-lockfile": "pnpm install --frozen-lockfile --lockfile-only",
     "check": "node scripts/check.ts",
     "check:inputs": "node scripts/check.ts inputs",
     "check:static": "node scripts/check.ts source build lint",

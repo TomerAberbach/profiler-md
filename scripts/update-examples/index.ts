@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { parseArgs } from 'node:util'
 import { Worker } from 'node:worker_threads'
 import { exampleDiffPairs } from '../../src/formats/examples.ts'
 import type { ExampleDiffPair } from '../../src/formats/examples.ts'
@@ -9,11 +10,19 @@ import {
 } from '../helpers/example-inputs.ts'
 import { runOnWorkers } from '../helpers/worker-pool.ts'
 import { describeReconversion } from './reconversion.ts'
+import { selectShard } from './shard.ts'
 import type { ExampleResult, ExampleTask } from './worker.ts'
 
 type Example = { name: string; inputs: string[] }
 
-const check = process.argv.includes(`--check`)
+const { values } = parseArgs({
+  options: {
+    check: { type: `boolean`, default: false },
+    /** `<index>/<count>`, 1-based, to convert only that part of the examples. */
+    shard: { type: `string`, default: `1/1` },
+  },
+})
+const { check } = values
 
 // Conversion cost tracks input size, so the largest examples start first.
 // Started last, one would run alone while the other workers sit idle,
@@ -140,6 +149,10 @@ const examples = listExamplesLargestFirst(
   inputFilenames,
   exampleDiffPairs(inputFilenames),
 )
-if (deleteOutputsWithoutInput(examples) || (await convertExamples(examples))) {
+const shardExamples = selectShard(examples, values.shard)
+if (
+  deleteOutputsWithoutInput(examples) ||
+  (await convertExamples(shardExamples))
+) {
   process.exitCode = 1
 }

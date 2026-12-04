@@ -296,6 +296,7 @@ const GROUPS: Group[] = [
       [`format`, `--no-write`, `--check`],
       [`knip`],
       [`check-bash`],
+      [`check-lockfile`],
     ],
     stopsAtFailure: false,
   },
