@@ -1080,10 +1080,9 @@ test.concurrent(
     const { status, stderr } = await runCli([], almostBoth)
 
     expect(status).toBe(1)
-    expect(stderr.split(`\n`).slice(0, 4)).toStrictEqual([
+    expect(stderr.split(`\n`).slice(0, 3)).toStrictEqual([
       `error: stdin: could not detect the profile format, rejected by speedscope and v8-cpu-profile`,
-      `  speedscope: failed to parse the input`,
-      `    caused by: Cannot read properties of undefined (reading 'map')`,
+      `  speedscope: profiles and shared.frames must be arrays`,
       `  v8-cpu-profile: nodes must be an array and startTime and endTime must be numbers`,
     ])
   },

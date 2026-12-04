@@ -1,3 +1,13 @@
+import {
+  isArray,
+  isNumber,
+  isString,
+  isUnknown,
+  literal,
+  object,
+  optional,
+} from '../../helpers/decode.ts'
+import type { Decoded } from '../../helpers/decode.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -12,97 +22,131 @@ import type { RecordTally } from '../spec.ts'
  *
  * @see https://github.com/jlfwong/speedscope/blob/main/src/lib/file-format-spec.ts
  */
-export type SpeedscopeProfile = {
-  $schema: `https://www.speedscope.app/file-format-schema.json`
+const isSpeedscopeProfile = object({
+  $schema: isUnknown,
 
   /** The name of the tool that exported the file, if it identifies itself. */
-  exporter?: string
+  exporter: isUnknown,
 
-  profiles: (SpeedscopeSampledProfile | SpeedscopeEventedProfile)[]
+  /**
+   * Each a {@link SpeedscopeSampledProfile} or a
+   * {@link SpeedscopeEventedProfile}.
+   */
+  profiles: isArray,
 
-  shared: {
-    frames: SpeedscopeFrame[]
-  }
-}
+  shared: object({
+    /** The {@link SpeedscopeFrame}s. */
+    frames: isArray,
+  }),
+})
 
-export type SpeedscopeSampledProfile = {
-  type: `sampled`
+export type SpeedscopeProfile = Decoded<typeof isSpeedscopeProfile>
+
+const isSampledProfile = object({
+  type: literal(`sampled`),
 
   /** A name for this profile (e.g. the name of the process). */
-  name: string
+  name: isUnknown,
 
-  unit: SpeedscopeValueUnit
+  /** A {@link SpeedscopeValueUnit}. */
+  unit: isString,
 
   /**
    * The samples observed, where each element is a stack of frame indices in
    * caller-to-callee order.
    */
-  samples: number[][]
+  samples: isArray,
 
   /** The weight (time or count) for each sample. */
-  weights: number[]
-}
+  weights: isArray,
+})
 
-export type SpeedscopeEventedProfile = {
-  type: `evented`
+export type SpeedscopeSampledProfile = Decoded<typeof isSampledProfile>
+
+const isEventedProfile = object({
+  type: literal(`evented`),
 
   /** A name for this profile (e.g. the name of the process). */
-  name: string
+  name: isUnknown,
 
-  unit: SpeedscopeValueUnit
+  /** A {@link SpeedscopeValueUnit}. */
+  unit: isString,
 
-  events: SpeedscopeEvent[]
-}
+  /** The {@link SpeedscopeEvent}s. */
+  events: isArray,
+})
+
+export type SpeedscopeEventedProfile = Decoded<typeof isEventedProfile>
 
 export type SpeedscopeValueUnit =
   `nanoseconds` | `microseconds` | `milliseconds` | `seconds` | `bytes` | `none`
 
 /** A frame open or close event. */
-export type SpeedscopeEvent = {
+const isSpeedscopeEvent = object({
   /** Open or close. */
-  type: `O` | `C`
+  type: literal(`O`, `C`),
 
   /** The value at which this event occurred (unit determined by profile). */
-  at: number
+  at: isNumber,
 
   /** The index of the frame that was opened or closed. */
-  frame: number
-}
+  frame: isNumber,
+})
+
+export type SpeedscopeEvent = Decoded<typeof isSpeedscopeEvent>
 
 /** A unique location within a function. */
-export type SpeedscopeFrame = {
-  name: string
+const isSpeedscopeFrame = object({
+  name: isString,
 
   /** The path to the file where the function was defined. */
-  file?: string
+  file: optional(isString),
 
-  /**
-   * The 1-based line in the function, if known. The spec only allows omission,
-   * but some origins (py-spy, rbspy) write `null` for unknown.
-   */
-  line?: number | null
+  /** The 1-based line in the function, if known. */
+  line: optional(isNumber),
 
-  /**
-   * The 1-based column in the line in the function, if known. `null` as in
-   * {@link line}.
-   */
-  col?: number | null
-}
+  /** The 1-based column in the line in the function, if known. */
+  col: optional(isNumber),
+})
+
+export type SpeedscopeFrame = Decoded<typeof isSpeedscopeFrame>
 
 export const parseSpeedscope = (
-  profile: SpeedscopeProfile,
+  profile: unknown,
   recordTally: RecordTally,
 ): CallStackProfile[] => {
-  const originHint = profile.exporter
+  if (!isSpeedscopeProfile(profile)) {
+    throw new FormatParseError(`profiles and shared.frames must be arrays`)
+  }
+
+  const originHint = isString(profile.exporter) ? profile.exporter : undefined
   // Speedscope samples reference frames by their index in the shared table, so
   // it doubles as the distinct frames, shared across the file's profiles.
-  const frames = profile.shared.frames.map(frameToStackFrame)
-  return profile.profiles.map(subProfile => ({
-    ...(originHint && { originHint }),
-    ...(subProfile.type === `sampled`
-      ? sampledProfile(frames, subProfile, recordTally)
-      : eventedProfile(frames, subProfile)),
-  }))
+  const frames = profile.shared.frames.map(frame => {
+    if (isSpeedscopeFrame(frame)) {
+      return frameToStackFrame(frame)
+    }
+    recordTally.skipped(`frame`, `of another shape`)
+    // The frames after it keep their indices.
+    return {}
+  })
+  const callStackProfiles: CallStackProfile[] = []
+  for (const subProfile of profile.profiles) {
+    let callStackProfile: CallStackProfile
+    if (isSampledProfile(subProfile)) {
+      callStackProfile = parseSampled(frames, subProfile, recordTally)
+    } else if (isEventedProfile(subProfile)) {
+      callStackProfile = parseEvented(frames, subProfile)
+    } else {
+      recordTally.skipped(`profile`, `of another shape`)
+      continue
+    }
+    callStackProfiles.push({
+      ...(originHint && { originHint }),
+      ...callStackProfile,
+    })
+  }
+  return callStackProfiles
 }
 
 // The `line`/`col` are read as the function's definition position, matching
@@ -118,11 +162,9 @@ const frameToStackFrame = (frame: SpeedscopeFrame): StackFrame => {
   if (!frame.file) {
     return { name: frame.name }
   }
-  // `null` means unknown (see {@link SpeedscopeFrame.line}).
-  const position =
-    frame.line === undefined || frame.line === null
-      ? undefined
-      : { line: frame.line, column: frame.col ?? undefined }
+  const position = isNumber(frame.line)
+    ? { line: frame.line, column: frame.col ?? undefined }
+    : undefined
   return {
     name: frame.name,
     definition: {
@@ -133,23 +175,17 @@ const frameToStackFrame = (frame: SpeedscopeFrame): StackFrame => {
   }
 }
 
-const sampledProfile = (
+const parseSampled = (
   frames: StackFrame[],
   profile: SpeedscopeSampledProfile,
   recordTally: RecordTally,
-): CallStackProfile => {
-  // The observations read these lazily, after auto-detection has moved on.
-  if (!Array.isArray(profile.samples) || !Array.isArray(profile.weights)) {
-    throw new FormatParseError(`samples and weights must be arrays`)
-  }
-  return {
-    type: `call-stack-profile`,
-    frames,
-    metrics: [parseMetric({ name: profile.unit, unit: profile.unit })],
-    countMetric: SAMPLES,
-    observations: sampledObservations(profile, frames.length, recordTally),
-  }
-}
+): CallStackProfile => ({
+  type: `call-stack-profile`,
+  frames,
+  metrics: [parseMetric({ name: profile.unit, unit: profile.unit })],
+  countMetric: SAMPLES,
+  observations: sampledObservations(profile, frames.length, recordTally),
+})
 
 function* sampledObservations(
   profile: SpeedscopeSampledProfile,
@@ -157,54 +193,72 @@ function* sampledObservations(
   recordTally: RecordTally,
 ): Iterable<Observation> {
   const sampleCount = Math.min(profile.samples.length, profile.weights.length)
+  let undecodedCount = 0
   let missingFrameCount = 0
+  let missingWeightCount = profile.samples.length - sampleCount
   for (let index = 0; index < sampleCount; index++) {
-    const weight = profile.weights[index]!
+    const weight = profile.weights[index]
+    if (!isNumber(weight)) {
+      missingWeightCount++
+      continue
+    }
+    const sample = profile.samples[index]
+    if (!isArray(sample)) {
+      undecodedCount++
+      continue
+    }
     // A zero-weight or empty-stack record still counts: dropping it would
     // make the count (and, for an empty stack, the total value) disagree with
     // other presentations of the same recording. The aggregator attributes an
     // empty stack to a shared anonymous function.
-    const frameIndices = profile.samples[index]!
-    if (frameIndices.some(frame => !isFrameIndex(frame, frameCount))) {
+    const frameIndices = decodeFrameIndices(sample, frameCount)
+    if (!frameIndices) {
       missingFrameCount++
       continue
     }
-    // Speedscope stacks are caller-to-callee, and an observation's are
-    // callee-to-caller. The parsed JSON is the parser's own and read once,
-    // so reverse in place instead of copying every record's stack.
-    yield { values: [weight], frameIndices: frameIndices.reverse() }
+    yield { values: [weight], frameIndices }
   }
+  recordTally.skipped(`sample`, `of another shape`, undecodedCount)
   recordTally.skipped(
     `sample`,
     `referencing a missing frame`,
     missingFrameCount,
   )
-  recordTally.skipped(
-    `sample`,
-    `without a weight`,
-    profile.samples.length - sampleCount,
-  )
+  recordTally.skipped(`sample`, `without a weight`, missingWeightCount)
 }
 
-const eventedProfile = (
+/**
+ * A sample's frame indices in callee-to-caller order, or undefined where one is
+ * no frame's. Speedscope's are in caller-to-callee order.
+ */
+const decodeFrameIndices = (
+  sample: readonly unknown[],
+  frameCount: number,
+): number[] | undefined => {
+  const frameIndices = new Array<number>(sample.length)
+  for (let index = 0; index < sample.length; index++) {
+    const frame = sample[index]
+    if (!isNumber(frame) || !isFrameIndex(frame, frameCount)) {
+      return undefined
+    }
+    frameIndices[sample.length - 1 - index] = frame
+  }
+  return frameIndices
+}
+
+const parseEvented = (
   frames: StackFrame[],
   profile: SpeedscopeEventedProfile,
-): CallStackProfile => {
-  // The observations read these lazily, after auto-detection has moved on.
-  if (!Array.isArray(profile.events)) {
-    throw new FormatParseError(`events must be an array`)
-  }
-  return {
-    type: `call-stack-profile`,
-    frames,
-    metrics: [parseMetric({ name: profile.unit, unit: profile.unit })],
-    // The observations are reconstructed intervals rather than anything the
-    // profiler recorded, so counting them would report a rate per record it
-    // never measured.
-    countMetric: null,
-    observations: eventedObservations(profile, frames.length),
-  }
-}
+): CallStackProfile => ({
+  type: `call-stack-profile`,
+  frames,
+  metrics: [parseMetric({ name: profile.unit, unit: profile.unit })],
+  // The observations are reconstructed intervals rather than anything the
+  // profiler recorded, so counting them would report a rate per record it
+  // never measured.
+  countMetric: null,
+  observations: eventedObservations(profile, frames.length),
+})
 
 /**
  * Reconstructs observations from open/close events: each frame's self time (the
@@ -234,6 +288,12 @@ function* eventedObservations(
   }
 
   for (const event of profile.events) {
+    // Without the event, the stack is unknown from there on.
+    if (!isSpeedscopeEvent(event)) {
+      throw new FormatParseError(
+        `event must have an O or C type, a numeric at, and a numeric frame`,
+      )
+    }
     if (!isFrameIndex(event.frame, frameCount)) {
       throw new FormatParseError(
         `event references a missing frame, got: ${event.frame}`,

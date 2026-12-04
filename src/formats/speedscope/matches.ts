@@ -1,13 +1,7 @@
-export const matchesSpeedscope = (json: unknown): boolean => {
-  if (typeof json !== `object` || json === null) {
-    return false
-  }
+import { isArray, isRecord, literal, object } from '../../helpers/decode.ts'
 
-  const object = json as Record<string, unknown>
-  return !(
-    object.$schema !== `https://www.speedscope.app/file-format-schema.json` ||
-    !Array.isArray(object.profiles) ||
-    typeof object.shared !== `object` ||
-    object.shared === null
-  )
-}
+export const matchesSpeedscope = object({
+  $schema: literal(`https://www.speedscope.app/file-format-schema.json`),
+  profiles: isArray,
+  shared: isRecord,
+})

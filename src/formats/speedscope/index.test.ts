@@ -731,6 +731,106 @@ describe(`malformed profiles`, () => {
     ])
   })
 
+  test(`shows a frame of another shape as anonymous, with a warning`, () => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      {
+        $schema: `https://www.speedscope.app/file-format-schema.json`,
+        profiles: [
+          makeSampledProfile({ samples: [[0], [1]], weights: [1, 2] }),
+        ],
+        shared: { frames: [null, { name: `b` }] },
+      },
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `66.7%`,
+          Time: `2.0ms`,
+          Samples: `1`,
+          Function: `b`,
+          Location: `<unknown>`,
+        },
+        {
+          '%': `33.3%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `(anonymous)`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
+      `info: fallback origin: unknown`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 1 frame of another shape`,
+    ])
+  })
+
+  test.each([
+    {
+      scenario: `a sample that is not an array`,
+      profile: { samples: [null, [0]], weights: [1, 2] },
+      warning: `skipped 1 sample of another shape`,
+    },
+    {
+      scenario: `a weight that is not a number`,
+      profile: { samples: [[0], [0]], weights: [`1`, 2] },
+      warning: `skipped 1 sample without a weight`,
+    },
+  ])(`skips $scenario, with a warning`, ({ profile, warning }) => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      {
+        $schema: `https://www.speedscope.app/file-format-schema.json`,
+        profiles: [
+          { ...makeSampledProfile({ samples: [], weights: [] }), ...profile },
+        ],
+        shared: { frames },
+      },
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
+      `info: fallback origin: unknown`,
+      `debug: no entry marked another origin`,
+      `warn: ${warning}`,
+    ])
+  })
+
+  test(`skips a profile of another shape, with a warning`, () => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      {
+        $schema: `https://www.speedscope.app/file-format-schema.json`,
+        profiles: [
+          null,
+          { type: `sampled`, unit: `milliseconds`, samples: { length: 1e9 } },
+          makeSampledProfile({ samples: [[0]], weights: [2] }),
+        ],
+        shared: { frames },
+      },
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
+      `info: fallback origin: unknown`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 2 profiles of another shape`,
+    ])
+  })
+
   test(`rejects a profile whose every sample lacks a weight`, () => {
     expect(() =>
       convert({
@@ -757,5 +857,21 @@ describe(`malformed profiles`, () => {
     expect(() =>
       convert({ profiles: [makeEventedProfile({ events })], frames }),
     ).toThrow(message)
+  })
+
+  test(`rejects an evented profile with an event of another shape`, () => {
+    expect(() =>
+      convertJsonToMd(
+        speedscopeFormatSpec,
+        {
+          $schema: `https://www.speedscope.app/file-format-schema.json`,
+          profiles: [{ ...makeEventedProfile({ events: [] }), events: [null] }],
+          shared: { frames },
+        },
+        normalizeProfileToMdOptions(),
+      ),
+    ).toThrow(
+      `event must have an O or C type, a numeric at, and a numeric frame`,
+    )
   })
 })

@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesSpeedscope } from './matches.ts'
 import { parseSpeedscope } from './parse.ts'
-import type { SpeedscopeProfile } from './parse.ts'
 
 export const speedscopeFormatSpec = {
   id: `speedscope`,
@@ -14,6 +13,5 @@ export const speedscopeFormatSpec = {
   fallbackOrigin: `unknown`,
   type: `json`,
   matches: matchesSpeedscope,
-  parse: (json, recordTally) =>
-    parseSpeedscope(json as SpeedscopeProfile, recordTally),
+  parse: parseSpeedscope,
 } as const satisfies JsonFormatSpec

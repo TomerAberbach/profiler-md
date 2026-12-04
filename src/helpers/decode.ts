@@ -21,6 +21,17 @@ export const isArray: Decoder<readonly unknown[]> = value =>
 /** Any value, such as that of a field the parser does not read. */
 export const isUnknown: Decoder<unknown> = (_value): _value is unknown => true
 
+export const literal =
+  <const Value extends string>(...values: Value[]): Decoder<Value> =>
+  (value): value is Value =>
+    values.some(literal => literal === value)
+
+/** An object of any fields, each of which still needs decoding. */
+export const isRecord: Decoder<Readonly<Record<string, unknown>>> = (
+  value,
+): value is Readonly<Record<string, unknown>> =>
+  typeof value === `object` && value !== null
+
 /** A value that can be missing, which some profilers write as `null`. */
 export const optional =
   <Value>(decoder: Decoder<Value>): Decoder<Value | null | undefined> =>
@@ -47,12 +58,11 @@ export const object = <S extends Shape>(shape: S): Decoder<ShapeValue<S>> => {
   const keys = fields.map(([key]) => key)
   const decoders = fields.map(([, decoder]) => decoder)
   return (value): value is ShapeValue<S> => {
-    if (typeof value !== `object` || value === null) {
+    if (!isRecord(value)) {
       return false
     }
-    const isRecord = value as Record<string, unknown>
     for (let index = 0; index < keys.length; index++) {
-      if (!decoders[index]!(isRecord[keys[index]!])) {
+      if (!decoders[index]!(value[keys[index]!])) {
         return false
       }
     }
