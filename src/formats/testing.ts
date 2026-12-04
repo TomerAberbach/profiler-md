@@ -51,13 +51,25 @@ export const inputPath = (filename?: string): string =>
 
 /**
  * The lines auto-detecting a committed input logs, given the Markdown it
- * converted to. The origin is the one the filename records, and how it is
- * detected varies per input. An input with no profiling data logs no origin.
+ * converted to.
  */
-export const detectionLogs = (filename: string, md: string): unknown[] => {
+export const detectionLogs = (filename: string, md: string): unknown[] =>
+  aggregationLogs(filename, {
+    recorded: !md.startsWith(`No profiles were recorded.`),
+  })
+
+/**
+ * The lines auto-detecting and aggregating a committed input logs. The origin
+ * is the one the filename records, and how it is detected varies per input. An
+ * input that recorded no profiling data logs no origin.
+ */
+export const aggregationLogs = (
+  filename: string,
+  { recorded }: { recorded: boolean },
+): unknown[] => {
   const { format, origin } = parseExampleFilename(filename)
   const logs: unknown[] = [`info: detected format: ${format}`]
-  if (!md.startsWith(`No profiles were recorded.`)) {
+  if (recorded) {
     logs.push(
       expect.stringMatching(/^debug: origin candidates, in priority order: /u),
       expect.stringMatching(

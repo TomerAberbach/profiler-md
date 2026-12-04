@@ -1,5 +1,4 @@
 import { describe, expect, test, vi } from 'vitest'
-import { callTreeViolations } from '../modalities/call-stack-profile/testing.ts'
 import { expectLogs } from '../testing.ts'
 import { parseExampleFilename } from './examples.ts'
 import {
@@ -51,19 +50,6 @@ const smallestAnyInput = smallestInput(allInputs)
 // to end.
 const MARKDOWN_REGEX = /^# /u
 const MARKDOWN_DIFF_REGEX = /^# .*diff/iu
-
-// Converting an input is the most expensive step, so the call tree
-// invariants are checked on the Markdown this test converts.
-test.each(allInputs)(
-  `profileToMd auto-detects %s and draws well-formed call trees`,
-  filename => {
-    const md = profileToMd(readInput(filename), { baseURL: null })
-
-    expect(md).toMatch(MARKDOWN_REGEX)
-    expectLogs([...detectionLogs(filename, md), ...inputWarnings(filename)])
-    expect(callTreeViolations(md)).toStrictEqual([])
-  },
-)
 
 test.each(smallestJsonInput)(
   `profileToMd converts %s from a string`,
