@@ -1,3 +1,14 @@
+import {
+  either,
+  isArray,
+  isNumber,
+  isRecord,
+  isString,
+  isUnknown,
+  object,
+  optional,
+} from '../../helpers/decode.ts'
+import type { Decoded } from '../../helpers/decode.ts'
 import { parseMetric } from '../../modalities/metrics.ts'
 import { nameOrUnnamed } from '../../modalities/name.ts'
 import type {
@@ -8,57 +19,71 @@ import type {
   TraceSpan,
   TraceThread,
 } from '../../modalities/trace/index.ts'
+import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
 
+/** A process, thread, or event ID. */
+const isTraceEventId = either(isNumber, isString)
+
+type TraceEventId = Decoded<typeof isTraceEventId>
+
 /**
+ * A field that neither times an event nor selects its thread is decoded where it
+ * is read, because skipping a begin event makes its end event end another span.
+ *
  * @see https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview
  */
-export type TraceEventFile =
-  TraceEventRecord[] | { traceEvents: TraceEventRecord[] }
-
-type TraceEventRecord = {
-  name?: string
+const isTraceEvent = object({
+  name: isUnknown,
 
   /** A comma-separated list of categories. */
-  cat?: string
+  cat: isUnknown,
 
   /** The phase, which selects what the event records. */
-  ph?: string
+  ph: optional(isString),
 
   /** Microseconds on the tracing clock. */
-  ts?: number
+  ts: optional(isNumber),
 
   /** Microseconds on the thread's clock, which runs only while it does. */
-  tts?: number
-  pid?: number | string
-  tid?: number | string
+  tts: optional(isNumber),
+  pid: optional(isTraceEventId),
+  tid: optional(isTraceEventId),
 
   /** A complete event's duration in microseconds. */
-  dur?: number
+  dur: optional(isNumber),
 
   /** A complete event's duration on the thread's clock. */
-  tdur?: number
-  args?: Record<string, unknown>
+  tdur: optional(isNumber),
+  args: isUnknown,
 
   /** Identifies an async event's tree, or a counter among those of its name. */
-  id?: number | string
-  id2?: { local?: number | string; global?: number | string }
-  scope?: string
-}
+  id: isUnknown,
+
+  /** An ID that is `local` to its process, or `global`. */
+  id2: isUnknown,
+  scope: isUnknown,
+})
+
+type TraceEventRecord = Decoded<typeof isTraceEvent>
+
+export const isTraceEventFile = object({ traceEvents: isArray })
 
 export const parseTraceEvent = (
-  file: TraceEventFile,
+  file: unknown,
   recordTally: RecordTally,
-): Trace[] => [
-  new TraceEventParser(recordTally).parse(
-    Array.isArray(file) ? file : file.traceEvents,
-  ),
-]
+): Trace[] => {
+  const events = isTraceEventFile(file) ? file.traceEvents : file
+  if (!isArray(events)) {
+    throw new FormatParseError(`traceEvents must be an array`)
+  }
+  return [new TraceEventParser(recordTally).parse(events)]
+}
 
 class TraceEventParser {
   readonly #recordTally: RecordTally
 
-  readonly #pidToName = new Map<number | string, string>()
+  readonly #pidToName = new Map<TraceEventId, string>()
   readonly #threads = new Map<string, ParsedThread>()
 
   /**
@@ -82,23 +107,28 @@ class TraceEventParser {
   #lastThread: ParsedThread | undefined
   #unreadPhaseCount = 0
   #unbegunEndCount = 0
+  #undecodedEventCount = 0
 
   public constructor(recordTally: RecordTally) {
     this.#recordTally = recordTally
   }
 
-  public parse(records: TraceEventRecord[]): Trace {
-    for (const record of records) {
-      this.#read(record)
+  public parse(events: readonly unknown[]): Trace {
+    for (const event of events) {
+      if (isTraceEvent(event)) {
+        this.#read(event)
+      } else {
+        this.#undecodedEventCount++
+      }
     }
     this.#readAsyncTrees()
     this.#tallySkippedRecords()
 
     const parsedThreads = [...this.#threads.values()]
     const threads = this.#nameThreadsAndGauges(parsedThreads)
-    const events = this.#threadless
+    const traceEvents = this.#threadless
     for (const thread of parsedThreads) {
-      nestThreadSpans(thread, events)
+      nestThreadSpans(thread, traceEvents)
     }
 
     const [processName] = this.#pidToName.values()
@@ -109,7 +139,7 @@ class TraceEventParser {
       originHint: processName?.toLowerCase(),
       millisecondsPerTimeUnit: 0.001,
       threads,
-      events,
+      events: traceEvents,
     }
   }
 
@@ -123,6 +153,11 @@ class TraceEventParser {
       `end event`,
       `ending nothing begun`,
       this.#unbegunEndCount,
+    )
+    this.#recordTally.skipped(
+      `event`,
+      `of another shape`,
+      this.#undecodedEventCount,
     )
   }
 
@@ -169,7 +204,7 @@ class TraceEventParser {
         const thread = this.#threadOf(record)
         const span = this.#spanOf(record, thread.index)
         thread.spans.push(span)
-        thread.open.push({ span, threadClock: record.tts })
+        thread.open.push({ span, threadClock: record.tts ?? undefined })
         break
       }
       case `E`:
@@ -178,8 +213,8 @@ class TraceEventParser {
       case `X`: {
         const thread = this.#threadOf(record)
         const span = this.#spanOf(record, thread.index)
-        span.duration = record.dur
-        span.cpuDuration = record.tdur
+        span.duration = record.dur ?? undefined
+        span.cpuDuration = record.tdur ?? undefined
         thread.spans.push(span)
         break
       }
@@ -219,7 +254,7 @@ class TraceEventParser {
 
   #readMetadata({ name, pid, tid, args }: TraceEventRecord): void {
     // Clang names its only thread with an empty string.
-    const value = args?.name
+    const value = isRecord(args) ? args.name : undefined
     if (typeof value !== `string` || value === ``) {
       return
     }
@@ -230,7 +265,9 @@ class TraceEventParser {
     }
   }
 
-  #threadOf({ pid = 0, tid = pid }: TraceEventRecord): ParsedThread {
+  #threadOf(record: Pick<TraceEventRecord, `pid` | `tid`>): ParsedThread {
+    const pid = record.pid ?? 0
+    const tid = record.tid ?? pid
     // Consecutive events are mostly one thread's.
     const last = this.#lastThread
     if (last?.pid === pid && last.tid === tid) {
@@ -269,7 +306,7 @@ class TraceEventParser {
     }
     const { span, threadClock } = begun
     closeSpan(span, record)
-    if (threadClock !== undefined && record.tts !== undefined) {
+    if (threadClock !== undefined && isNumber(record.tts)) {
       span.cpuDuration = record.tts - threadClock
     }
   }
@@ -316,7 +353,7 @@ class TraceEventParser {
         }
 
         // An end event ends the innermost span sharing its name.
-        const entry = nameToOpen.get(record.name ?? ``)?.pop()
+        const entry = nameToOpen.get(stringOrEmpty(record.name))?.pop()
         if (entry) {
           entry.ended = true
           closeSpan(entry.span, record)
@@ -331,18 +368,20 @@ class TraceEventParser {
    * A counter event states one or more series, each of which is a gauge. The
    * specification leaves a series' unit unstated.
    */
-  #readCounter({ name = ``, id, pid = 0, ts, args }: TraceEventRecord): void {
-    const series = Object.entries(args ?? {}).filter(
-      (entry): entry is [string, number] => typeof entry[1] === `number`,
+  #readCounter({ id, ts, args, ...record }: TraceEventRecord): void {
+    const name = stringOrEmpty(record.name)
+    const pid = record.pid ?? 0
+    const series = Object.entries(isRecord(args) ? args : {}).filter(
+      (entry): entry is [string, number] => isNumber(entry[1]),
     )
-    const counterName = id === undefined ? name : `${name}[${id}]`
+    const counterName = isTraceEventId(id) ? `${name}[${id}]` : name
     const counter = this.#counterOf(pid, counterName)
     for (const [seriesName, value] of series) {
       const reading: TraceReading = {
         type: `reading`,
         gauge: counterName,
         metric: COUNTER_METRIC,
-        time: ts,
+        time: ts ?? undefined,
         value,
       }
       let readings = counter.seriesToReadings.get(seriesName)
@@ -355,7 +394,7 @@ class TraceEventParser {
     }
   }
 
-  #counterOf(pid: number | string, name: string): Counter {
+  #counterOf(pid: TraceEventId, name: string): Counter {
     const key = `${pid}\0${name}`
     let counter = this.#counters.get(key)
     if (!counter) {
@@ -366,37 +405,35 @@ class TraceEventParser {
   }
 
   #spanOf(
-    { name = ``, cat, ts, args }: TraceEventRecord,
+    { name, cat, ts, args }: TraceEventRecord,
     thread: number | undefined,
   ): TraceSpan {
     return {
       type: `span`,
-      name,
+      name: stringOrEmpty(name),
       declaredCategories: this.#declaredCategoriesOf(cat),
       thread,
-      start: ts,
-      arguments: args,
+      start: ts ?? undefined,
+      arguments: isRecord(args) ? args : undefined,
     }
   }
 
   #instantOf(
-    { name = ``, cat, ts, args }: TraceEventRecord,
+    { name, cat, ts, args }: TraceEventRecord,
     thread: number | undefined,
   ): TraceInstant {
     return {
       type: `instant`,
-      name,
+      name: stringOrEmpty(name),
       declaredCategories: this.#declaredCategoriesOf(cat),
       thread,
-      time: ts,
-      arguments: args,
+      time: ts ?? undefined,
+      arguments: isRecord(args) ? args : undefined,
     }
   }
 
-  #declaredCategoriesOf(
-    cat: string | undefined,
-  ): readonly string[] | undefined {
-    if (!cat) {
+  #declaredCategoriesOf(cat: unknown): readonly string[] | undefined {
+    if (!isString(cat) || cat === ``) {
       return undefined
     }
     let categories = this.#catToDeclaredCategories.get(cat)
@@ -410,15 +447,15 @@ class TraceEventParser {
 
 type Counter = {
   name: string
-  pid: number | string
+  pid: TraceEventId
   seriesToReadings: Map<string, TraceReading[]>
 }
 
 type ParsedThread = {
   /** The thread's index in {@link Trace.threads}. */
   index: number
-  pid: number | string
-  tid: number | string
+  pid: TraceEventId
+  tid: TraceEventId
   name: string | undefined
 
   /**
@@ -438,17 +475,24 @@ type ParsedThread = {
 const COUNTER_METRIC = parseMetric({ name: `value`, unit: `none` })
 
 const closeSpan = (span: TraceSpan, { ts, args }: TraceEventRecord): void => {
-  if (span.start !== undefined && ts !== undefined) {
+  if (span.start !== undefined && isNumber(ts)) {
     span.duration = ts - span.start
   }
-  if (args) {
+  if (isRecord(args)) {
     span.arguments = span.arguments ? { ...span.arguments, ...args } : args
   }
 }
 
-const asyncKey = ({ cat = ``, scope = ``, id, id2, pid }: TraceEventRecord) =>
+const asyncKey = ({ cat, scope, id, id2, pid }: TraceEventRecord): string => {
   // A local ID is unique within its process only.
-  `${cat}\0${scope}\0${id2?.local === undefined ? (id2?.global ?? id ?? ``) : `${pid}:${id2.local}`}`
+  const { local, global } = isRecord(id2) ? id2 : {}
+  const treeId = isTraceEventId(local)
+    ? `${pid ?? ``}:${local}`
+    : ([global, id].find(isTraceEventId) ?? ``)
+  return `${stringOrEmpty(cat)}\0${stringOrEmpty(scope)}\0${treeId}`
+}
+
+const stringOrEmpty = (value: unknown): string => (isString(value) ? value : ``)
 
 /**
  * Appends a thread's events to {@link events}, each span after the span it is

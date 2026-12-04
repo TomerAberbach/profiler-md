@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesTraceEvent } from './matches.ts'
 import { parseTraceEvent } from './parse.ts'
-import type { TraceEventFile } from './parse.ts'
 
 export const traceEventFormatSpec = {
   id: `trace-event`,
@@ -13,6 +12,5 @@ export const traceEventFormatSpec = {
   fallbackOrigin: `chrome`,
   type: `json`,
   matches: matchesTraceEvent,
-  parse: (json, recordTally) =>
-    parseTraceEvent(json as TraceEventFile, recordTally),
+  parse: parseTraceEvent,
 } as const satisfies JsonFormatSpec
