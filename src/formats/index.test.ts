@@ -1,7 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { projects } from '../../vitest.config.ts'
 import { ProfilerMdError } from '../error.ts'
 import { asLz4Frame } from '../helpers/testing.ts'
 import { sourceReferenceId } from '../location.ts'
@@ -66,18 +65,6 @@ const emptyProfile = JSON.stringify({
 // without a type error, and detection runs the format specs in list order.
 test(`registered format specs have distinct IDs in sorted order`, () => {
   expect(formats).toStrictEqual([...new Set(formats)].sort())
-})
-
-describe(`input projects`, () => {
-  // Partitioning a format's inputs across projects could otherwise drop one
-  // silently, since no project can tell what the others hold.
-  test(`cover every committed input exactly once`, () => {
-    const projectInputs = projects.flatMap(project =>
-      `provide` in project.test ? project.test.provide.inputs : [],
-    )
-
-    expect(projectInputs.sort()).toStrictEqual(readdirSync(inputPath()).sort())
-  })
 })
 
 // The pipeline strips an input's compression before detection, so these run

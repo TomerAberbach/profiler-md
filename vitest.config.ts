@@ -1,6 +1,8 @@
 import { readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { configDefaults, defineConfig } from 'vitest/config'
+import { BaseSequencer } from 'vitest/node'
+import type { TestSpecification } from 'vitest/node'
 import { parseExampleFilename } from './src/formats/examples.ts'
 import { formats } from './src/formats/registry.ts'
 import type { Format } from './src/formats/registry.ts'
@@ -10,6 +12,17 @@ import type { Format } from './src/formats/registry.ts'
 const inputProcessingFiles = [
   `src/formats/inputs.test.ts`,
   `src/origins/inputs.test.ts`,
+]
+
+// Spawns the CLI in nearly every test, so it takes as long as the rest of the unit
+// tests together.
+const cliFiles = [`src/cli/index.test.ts`]
+
+// Tests that read every committed input's name or every committed output.
+const exampleFiles = [
+  `src/categories.test.ts`,
+  `src/example-outputs/*.test.ts`,
+  `vitest.config.test.ts`,
 ]
 
 /**
@@ -118,24 +131,52 @@ const formatProjects = (format: Format) => {
   }))
 }
 
-/**
- * The `unit` project runs every test file but the input-processing ones. Input
- * projects follow largest first, so the longest-running partitions start while
- * workers are free.
- */
 export const projects = [
   {
     extends: true as const,
     test: {
       name: `unit`,
-      exclude: [...configDefaults.exclude, ...inputProcessingFiles],
+      exclude: [
+        ...configDefaults.exclude,
+        ...inputProcessingFiles,
+        ...cliFiles,
+        ...exampleFiles,
+      ],
     },
   },
+  {
+    extends: true as const,
+    test: {
+      name: `cli`,
+      include: cliFiles,
+      globalSetup: [`src/cli/build-test-cli.ts`],
+    },
+  },
+  { extends: true as const, test: { name: `examples`, include: exampleFiles } },
   ...formats
     .flatMap(format => formatProjects(format))
+    // Largest first, so the longest-running partitions start while workers are
+    // free.
     .sort((project1, project2) => project2.bytes - project1.bytes)
     .map(({ project }) => project),
 ]
+
+/**
+ * Orders files by project before sharding them. Vitest shards by a file's path
+ * alone, so the input projects' shared files would tie, and two runners could
+ * break the tie differently and both skip a file.
+ */
+class ProjectSequencer extends BaseSequencer {
+  public override async shard(
+    files: TestSpecification[],
+  ): Promise<TestSpecification[]> {
+    return super.shard(
+      files.toSorted((file1, file2) =>
+        file1.project.name.localeCompare(file2.project.name),
+      ),
+    )
+  }
+}
 
 export default defineConfig({
   test: {
@@ -146,7 +187,7 @@ export default defineConfig({
     pool: `threads`,
     isolate: false,
     setupFiles: [`src/test-setup.ts`],
-    globalSetup: [`src/cli/build-test-cli.ts`],
+    sequence: { sequencer: ProjectSequencer },
     projects,
     coverage: {
       include: [`src`],

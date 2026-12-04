@@ -10,98 +10,143 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # `pnpm/action-setup` runs `pnpm store prune` before it caches the store, and
-  # prune deletes each file that no project hard links. pnpm clones files on
-  # macOS by default, so prune would empty the store.
-  npm_config_package_import_method: hardlink
-
+# Every Linux job runs on Arm. Those runners have 4 cores, where the x64 ones have
+# 4 hyperthreads, and their speed varies less from run to run.
+#
+# GitHub runs at most 20 jobs at once. A merge starts a run on main beside the
+# next pull request's, so keep a run to about 10 jobs, or the second one queues.
 jobs:
-  # Checks whose outcome is the same on every platform run once, so they don't
-  # compete with the tests for the matrix runners' cores.
+  # Checks whose outcome is the same on every platform run once, on Linux.
   static:
-    name: Static checks
-    timeout-minutes: 15
-    runs-on: ubuntu-latest
+    name: ${{ matrix.name }}
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
+    strategy:
+      matrix:
+        include:
+          - name: Static checks
+            groups: static build
+            # `check-readme` reads the example outputs, and `check-demo` converts
+            # these inputs.
+            examples: |-
+              !/examples/input/*
+              /examples/input/javascript.node.*.cpuprofile
+          # Takes as long as the other static checks together.
+          - name: Lint
+            groups: lint
+            examples: '!/examples/*/*'
+      fail-fast: false
     steps:
-      # Skips the example inputs except those `check-demo` converts.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            !/examples/input/*
-            /examples/input/javascript.node.*.cpuprofile
+            ${{ matrix.examples }}
 
-      - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup
         with:
           node-version: 24
 
       - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 10
-          cache: true
-          run_install: true
+        run: npm install --global pnpm@10
+
+      # An exact cache hit skips the install, which would otherwise fail here.
+      - name: Check that the lockfile matches package.json
+        run: pnpm install --frozen-lockfile --lockfile-only
 
       # Stops the checks before the job's `timeout-minutes`, leaving time for
       # the steps above, so `check.ts` prints a hung step's output. A job
       # timeout kills the process without it.
       - name: Check
-        run: pnpm check:static --timeout-minutes 12
+        run: node scripts/check.ts ${{ matrix.groups }} --timeout-minutes 3
 
-  test:
-    name: Tests (Node.js v${{ matrix.nodejs }}, ${{ matrix.os }})
-    timeout-minutes: 15
+  unit:
+    name: ${{ matrix.name }}
+    timeout-minutes: 5
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
     strategy:
       matrix:
-        nodejs: [22.18.0, 24]
-        os: [ubuntu-latest, macOS-latest, windows-latest]
+        # Linux runs the oldest supported Node.js version, and the `inputs` job
+        # runs the newest. Windows runs the version its image preinstalls,
+        # because `setup-node` takes 5s there.
+        include:
+          - name: Unit and CLI tests (Node.js v22.18.0, Linux)
+            os: ubuntu-24.04-arm
+            nodejs: 22.18.0
+            projects: --project unit --project cli
+          - name: Unit tests (Windows)
+            os: windows-latest
+            projects: --project unit
+          # On Windows, the unit and CLI tests finished 13% sooner with 10 tests at
+          # once than with the default 5.
+          - name: CLI tests (Windows)
+            os: windows-latest
+            projects: --project cli --maxConcurrency 10
+          - name: Unit tests (Node.js v24, macOS)
+            os: macOS-latest
+            nodejs: 24
+            projects: --project unit
+          - name: CLI tests (Node.js v24, macOS)
+            os: macOS-latest
+            nodejs: 24
+            projects: --project cli
       fail-fast: false
     steps:
-      # Skips the example inputs, which the next step restores from the cache.
+      # Skips the examples except the inputs these tests convert.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            !/examples/input/*
+            !/examples/*/*
+            /examples/input/go.go.threadcreate.base.pprof
+            /examples/input/javascript.bun.base.cpuprofile
+            /examples/input/javascript.deno.base.cpuprofile
+            /examples/input/javascript.node.base.cpuprofile
+            /examples/input/javascript.node.base.heapsnapshot
+            /examples/input/python.py-spy.cpu.base.collapsed
 
-      - uses: ./.github/actions/example-inputs
-
-      - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup
         with:
           node-version: ${{ matrix.nodejs }}
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 10
-          cache: true
-          run_install: true
-
       - name: Test
-        run: pnpm test --run
+        run: node --run test -- --run ${{ matrix.projects }}
 
-  # Runs beside the tests instead of after them. Ubuntu only, so a run holds
-  # no more macOS runners than the test matrix does.
-  examples:
-    name: Example checks (Node.js v${{ matrix.nodejs }})
-    timeout-minutes: 15
-    runs-on: ubuntu-latest
+  # Converts every committed input. Only the newest Node.js version on Linux runs
+  # these, because they take too long to repeat per platform.
+  inputs:
+    name: ${{ matrix.name }}
+    timeout-minutes: 5
+    runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
     strategy:
       matrix:
-        nodejs: [22.18.0, 24]
+        include:
+          - name: Input tests (1/2) and input privacy
+            run: |
+              node --run test -- --run --project '!unit' --project '!cli' --shard 1/2 --maxWorkers 100%
+              node --run check-input-privacy
+          - name: Input tests (2/2) and example checks (1/4)
+            run: |
+              node --run test -- --run --project '!unit' --project '!cli' --shard 2/2 --maxWorkers 100%
+              node --run check-examples -- --shard 1/4
+          - name: Example checks (2/4) and diff matching
+            run: |
+              node --run check-examples -- --shard 2/4
+              node --run check-diff-matching
+          - name: Example checks (3/4, 4/4)
+            run: |
+              node --run check-examples -- --shard 3/4
+              node --run check-examples -- --shard 4/4
       fail-fast: false
     steps:
       # Skips the example inputs, which the next step restores from the cache.
@@ -115,24 +160,9 @@ jobs:
 
       - uses: ./.github/actions/example-inputs
 
-      - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: ./.github/actions/setup
         with:
-          node-version: ${{ matrix.nodejs }}
+          node-version: 24
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 10
-          cache: true
-          run_install: true
-
-      - name: Check examples
-        run: pnpm check-examples
-
-      - name: Check diff matching
-        run: pnpm check-diff-matching
-
-      - name: Check input privacy
-        if: matrix.nodejs == 24
-        run: pnpm check-input-privacy
+      - name: Check
+        run: ${{ matrix.run }}

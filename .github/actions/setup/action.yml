@@ -1,0 +1,50 @@
+name: Setup
+description: >
+  Installs Node.js and restores `node_modules`, keyed by the lockfile. Only a
+  cache miss runs pnpm, because installing pnpm and linking every package takes
+  up to 25s on Windows and macOS.
+
+inputs:
+  node-version:
+    description: Leave empty to use the version the runner's image preinstalls.
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.node-version != ''
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Restore node_modules
+      id: cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules
+        key:
+          dependencies-${{ runner.os }}-${{ runner.arch }}-${{
+          hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml',
+          '.github/actions/setup/action.yml') }}
+        # Lets a lockfile change install only the packages it changed.
+        restore-keys: dependencies-${{ runner.os }}-${{ runner.arch }}-
+
+    # Hoisted on Windows, so the cache holds no directory links.
+    - name: Install dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        # Cached with `node_modules`, because downloading pnpm takes 15s on
+        # Windows.
+        COREPACK_HOME: ${{ github.workspace }}/node_modules/.corepack
+      run:
+        corepack pnpm@10 install --frozen-lockfile ${{ runner.os == 'Windows' &&
+        '--config.node-linker=hoisted' || '' }}
+
+    # Saves before any tool writes results into `node_modules`. A saved lint
+    # result can be stale, because it ignores changes to other files' types.
+    - name: Save node_modules
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules
+        key: ${{ steps.cache.outputs.cache-primary-key }}
