@@ -1,0 +1,40 @@
+name: Bench
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  bench:
+    name: Bench ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        os: [windows-latest, macOS-latest, ubuntu-latest]
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/examples/*/*
+            /examples/input/javascript.bun.base.cpuprofile
+            /examples/input/javascript.deno.base.cpuprofile
+            /examples/input/javascript.node.base.cpuprofile
+            /examples/input/javascript.node.base.heapsnapshot
+            /examples/input/python.py-spy.cpu.base.collapsed
+      - uses: ./.github/actions/setup
+        with:
+          node-version: 24
+      - shell: bash
+        run: |
+          for pass in 1 2; do
+            for variant in "2 5" "3 5" "4 5" "2 10" "3 3" "4 2"; do
+              set -- $variant
+              s=$(node -e 'console.log(Date.now())')
+              node --run test -- --run --project unit --maxWorkers $1 --maxConcurrency $2 > log.txt 2>&1 || tail -20 log.txt
+              e=$(node -e 'console.log(Date.now())')
+              echo "RESULT pass=$pass workers=$1 concurrency=$2 ms=$((e - s))"
+            done
+          done
