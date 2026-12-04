@@ -1,6 +1,7 @@
 import { SourceMapConsumer } from 'source-map-js'
 import type { MappedPosition, RawSourceMap as SourceMap } from 'source-map-js'
 import { ProfilerMdError } from './error.ts'
+import { isRecord, isString } from './helpers/decode.ts'
 import { formatCount, toOneLine } from './helpers/format.ts'
 import { makeFileReference, sourceReferenceId } from './location.ts'
 import type { FileReference, SourceLocation } from './location.ts'
@@ -54,7 +55,7 @@ export const normalizeSourceMaps = (
 
   if (Array.isArray(sourceMaps)) {
     for (const [index, sourceMap] of sourceMaps.entries()) {
-      if (!sourceMap.file) {
+      if (!hasFile(sourceMap)) {
         logger.warn?.(
           `source map ignored: the entry at index ${index} has no "file" field naming the generated file it maps`,
         )
@@ -75,6 +76,10 @@ export const normalizeSourceMaps = (
 
   return [...normalized.values()]
 }
+
+/** A source map can be JSON that nothing checked. */
+const hasFile = (sourceMap: unknown): sourceMap is { file: string } =>
+  isRecord(sourceMap) && isString(sourceMap.file) && sourceMap.file !== ``
 
 const rejectionReason = (urlOrPath: string): string =>
   urlOrPath === UNKNOWN_FILE
