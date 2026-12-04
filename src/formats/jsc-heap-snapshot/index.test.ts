@@ -376,16 +376,37 @@ describe(`malformed snapshots`, () => {
     )
 
   test.each([`nodes`, `edges`])(
-    `rejects %s that is an object with a length`,
+    `rejects %s that is not an array of numbers`,
     field => {
+      const message = `nodes and edges must be arrays of numbers`
+
       expect(() => convert({ ...snapshot, [field]: { length: 1e15 } })).toThrow(
-        `${field} must be an array`,
+        message,
+      )
+      expect(() => convert({ ...snapshot, [field]: [0, `1`, 2, 3] })).toThrow(
+        message,
       )
     },
   )
 
+  test(`reads a class name that is not a string as a missing one`, () => {
+    convert({ ...snapshot, nodeClassNames: [`<root>`, 5] })
+
+    expectLogs([
+      `debug: origin candidates, in priority order: bun, safari`,
+      `info: fallback origin: safari`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 1 class name reference matching no entry in nodeClassNames`,
+      `info: default entry filter ignored because it hides every node, so all nodes are shown`,
+    ])
+  })
+
   test(`rejects a GCDebugging snapshot, which auto-detection recognizes`, () => {
-    const gcDebugging = { ...snapshot, type: `GCDebugging` }
+    const gcDebugging = {
+      ...snapshot,
+      type: `GCDebugging`,
+      nodes: [0, 0, 0, 0, 0, `0x0`, `0x0`],
+    }
 
     expect(jscHeapSnapshotFormatSpec.matches(gcDebugging)).toBe(true)
     expect(() => convert(gcDebugging)).toThrow(

@@ -1,13 +1,8 @@
-export const matchesJSCHeapSnapshot = (json: unknown): boolean => {
-  if (typeof json !== `object` || json === null) {
-    return false
-  }
+import { isArray, isNumber, literal, object } from '../../helpers/decode.ts'
 
-  // Accepts the `GCDebugging` variant, so the parser states why it rejects it.
-  const { version, type, nodes } = json as Record<string, unknown>
-  return (
-    typeof version === `number` &&
-    (type === `Inspector` || type === `GCDebugging`) &&
-    Array.isArray(nodes)
-  )
-}
+// Accepts the `GCDebugging` variant, so the parser states why it rejects it.
+export const matchesJSCHeapSnapshot = object({
+  version: isNumber,
+  type: literal(`Inspector`, `GCDebugging`),
+  nodes: isArray,
+})

@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesJSCHeapSnapshot } from './matches.ts'
 import { parseJSCHeapSnapshot } from './parse.ts'
-import type { JSCHeapSnapshot } from './parse.ts'
 
 export const jscHeapSnapshotFormatSpec = {
   id: `jsc-heap-snapshot`,
@@ -13,6 +12,5 @@ export const jscHeapSnapshotFormatSpec = {
   fallbackOrigin: `safari`,
   type: `json`,
   matches: matchesJSCHeapSnapshot,
-  parse: (json, recordTally) =>
-    parseJSCHeapSnapshot(json as JSCHeapSnapshot, recordTally),
+  parse: parseJSCHeapSnapshot,
 } as const satisfies JsonFormatSpec

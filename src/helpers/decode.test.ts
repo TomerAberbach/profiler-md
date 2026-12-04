@@ -3,6 +3,7 @@ import {
   either,
   isArray,
   isNumber,
+  isNumberArray,
   isRecord,
   isString,
   literal,
@@ -44,6 +45,17 @@ test.each([
   { value: `1`, accepted: false },
 ])(`optional(isNumber) decodes $value: $accepted`, ({ value, accepted }) => {
   expect(optional(isNumber)(value)).toBe(accepted)
+})
+
+test.each([
+  { value: [], accepted: true },
+  { value: [1, -2.5], accepted: true },
+  { value: [1, `2`], accepted: false },
+  { value: [1, null], accepted: false },
+  { value: [Infinity], accepted: false },
+  { value: { length: 1 }, accepted: false },
+])(`isNumberArray decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(isNumberArray(value)).toBe(accepted)
 })
 
 test.each([
