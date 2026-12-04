@@ -27,8 +27,8 @@ export default [
   },
   {
     // A value read from an input has no type until a decoder narrows it.
-    files: [`src/formats/**/*.ts`],
-    ignores: [`src/**/*.test.ts`, `src/**/testing.ts`],
+    files: [`src/**/*.ts`],
+    ignores: [`src/**/*.test.ts`, `src/**/testing.ts`, `src/test-setup.ts`],
     rules: {
       '@typescript-eslint/no-unsafe-type-assertion': `error`,
     },

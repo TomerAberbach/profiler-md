@@ -1,10 +1,4 @@
-import type {
-  Heading,
-  Table as MdastTable,
-  Node,
-  Root,
-  RootContent,
-} from 'mdast'
+import type { Table as MdastTable, Nodes, Root, RootContent } from 'mdast'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmFromMarkdown } from 'mdast-util-gfm'
 import { gfm } from 'micromark-extension-gfm'
@@ -204,7 +198,7 @@ const FENCE_REGEX = /^(?:`{3,}|~{3,})/u
 const HEADING_REGEX = /^(?<hashes>#{1,6})(?: (?<text>.*))?$/u
 
 export const allTablesAfterHeadingContaining = (
-  nodes: readonly Node[],
+  nodes: readonly Nodes[],
   substring: string,
 ): Table[] =>
   allNodesAfterHeading(nodes, text => text.includes(substring), `table`).map(
@@ -218,7 +212,7 @@ type ContentOfType<Type extends RootContent[`type`]> = Extract<
 
 /** The first node of a type in each section whose heading matches. */
 const allNodesAfterHeading = <Type extends `table` | `code`>(
-  nodes: readonly Node[],
+  nodes: readonly Nodes[],
   matches: (headingText: string) => boolean,
   type: Type,
 ): ContentOfType<Type>[] => {
@@ -226,7 +220,7 @@ const allNodesAfterHeading = <Type extends `table` | `code`>(
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]!
     if (node.type === `heading` && matches(nodeText(node))) {
-      const found = firstInSection(nodes, i + 1, (node as Heading).depth, type)
+      const found = firstInSection(nodes, i + 1, node.depth, type)
       if (found) {
         results.push(found)
       }
@@ -236,14 +230,14 @@ const allNodesAfterHeading = <Type extends `table` | `code`>(
 }
 
 const firstInSection = <Type extends `table` | `code`>(
-  nodes: readonly Node[],
+  nodes: readonly Nodes[],
   from: number,
   depth: number,
   type: Type,
 ): ContentOfType<Type> | undefined => {
   for (let i = from; i < nodes.length; i++) {
     const node = nodes[i]!
-    if (node.type === `heading` && (node as Heading).depth <= depth) {
+    if (node.type === `heading` && node.depth <= depth) {
       break
     }
     if (node.type === type) {
@@ -271,19 +265,19 @@ export const rowsFromTable = (table: MdastTable): Row[] => {
   })
 }
 
-export const nodesUnderHeading = (root: Root, heading: string): Node[] =>
+export const nodesUnderHeading = (root: Root, heading: string): Nodes[] =>
   nodesUnderHeadingIn(root.children, heading)
 
 export const nodesUnderHeadingIn = (
-  nodes: readonly (Node | RootContent)[],
+  nodes: readonly (Nodes | RootContent)[],
   heading: string,
-): Node[] => {
+): Nodes[] => {
   let start = -1
   let depth = -1
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]!
     if (node.type === `heading`) {
-      const { depth: nodeDepth } = node as Heading
+      const { depth: nodeDepth } = node
       if (start === -1 && nodeText(node) === heading) {
         start = i + 1
         depth = nodeDepth
@@ -297,7 +291,7 @@ export const nodesUnderHeadingIn = (
 
 /** Finds the first table after index `from`, stopping at the next heading. */
 export const nextTable = (
-  nodes: readonly (Node | RootContent)[],
+  nodes: readonly (Nodes | RootContent)[],
   from: number,
 ): MdastTable | undefined => {
   for (let i = from; i < nodes.length; i++) {
@@ -306,7 +300,7 @@ export const nextTable = (
       break
     }
     if (node.type === `table`) {
-      return node as MdastTable
+      return node
     }
   }
   return undefined

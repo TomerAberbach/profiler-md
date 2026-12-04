@@ -216,12 +216,16 @@ export const metricsEqual = (left: Metric, right: Metric): boolean => {
     return false
   }
 
+  // The types are equal, but TypeScript narrows only `left`.
   switch (left.type) {
     case `time`:
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       return left.milliseconds === (right as typeof left).milliseconds
     case `size`:
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       return left.bytes === (right as typeof left).bytes
     case `count`:
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       return left.proseUnit === (right as typeof left).proseUnit
   }
 }

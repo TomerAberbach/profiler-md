@@ -22,7 +22,9 @@ export const streamToUint8Array = async (
 
 export const concatUint8Arrays = (arrays: Iterable<Uint8Array>): Uint8Array => {
   const arrayArray: Uint8Array[] = Array.isArray(arrays)
-    ? (arrays as Uint8Array[])
+    ? // `Array.isArray` narrows an iterable to an array of `any`.
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      (arrays as Uint8Array[])
     : [...arrays]
   const concatenated = new Uint8Array(
     arrayArray.reduce((size, array) => size + array.length, 0),

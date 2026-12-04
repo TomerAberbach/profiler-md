@@ -182,13 +182,18 @@ export const nonEmptyString = (
  */
 export const option = ((...args: readonly unknown[]) => {
   if (args.some(arg => isValueParser(arg))) {
+    // The arguments are those of one of the overloads.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     return optionBuiltin(...(args as Parameters<typeof optionBuiltin>))
   }
 
+  // The remaining overload takes names, then options.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
   const names = args.filter(arg => typeof arg === `string`) as [
     OptionName,
     ...OptionName[],
   ]
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
   const options = args.find(arg => typeof arg === `object`) as
     OptionOptions | undefined
   return optionBuiltin(...names, {

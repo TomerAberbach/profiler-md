@@ -2,7 +2,7 @@ import type {
   Code,
   Heading,
   InlineCode,
-  Node,
+  Nodes,
   Paragraph,
   PhrasingContent,
   RootContent,
@@ -25,6 +25,7 @@ export const heading = (depth: number, children: Phrase): Heading => {
   }
   return {
     type: `heading`,
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     depth: depth as Heading[`depth`],
     children: toPhrasing(children),
   }
@@ -181,13 +182,11 @@ export const conjunctionPhrase = (phrases: Phrase[]): PhrasingContent[] => {
 }
 
 /** The concatenated text content of a node's subtree. */
-export const nodeText = (node: Node): string => {
-  if (`value` in node && typeof node.value === `string`) {
+export const nodeText = (node: Nodes): string => {
+  if (`value` in node) {
     return node.value
   }
-  return `children` in node && Array.isArray(node.children)
-    ? (node.children as Node[]).map(nodeText).join(``)
-    : ``
+  return `children` in node ? node.children.map(nodeText).join(``) : ``
 }
 
 export const formatSectionGroup = (

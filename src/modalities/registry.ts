@@ -48,6 +48,7 @@ const modalityToSpec: ReadonlyMap<Modality, AnyModalitySpec> = new Map(
     modalitySpec.id,
     // Each modality's functions accept only its own inputs and matches, which
     // the lookup by `type` guarantees.
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     modalitySpec as unknown as AnyModalitySpec,
   ]),
 )

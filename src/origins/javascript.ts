@@ -95,6 +95,7 @@ const getBuiltinNames = (): ReadonlySet<string> => {
     if (typeof value === `function`) {
       names.add(name)
       addMethodNames(value)
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       addMethodNames(value.prototype as object | undefined)
     }
   }
@@ -103,8 +104,10 @@ const getBuiltinNames = (): ReadonlySet<string> => {
   // `next` and the other protocol methods are reachable only through an
   // instance.
   for (const iterator of ITERATORS) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     const prototype = Object.getPrototypeOf(iterator) as object
     addMethodNames(prototype)
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     addMethodNames(Object.getPrototypeOf(prototype) as object)
   }
 
@@ -174,12 +177,7 @@ const getConstructorNameToCategory = (): Map<
   HeapSnapshotNodeCategory
 > => {
   constructorNameToCategory ??= new Map(
-    (
-      Object.entries(CATEGORY_TO_CLASS_NAMES) as [
-        HeapSnapshotNodeCategory,
-        readonly string[],
-      ][]
-    ).flatMap(([category, names]) =>
+    CATEGORY_CLASS_NAMES.flatMap(([category, names]) =>
       names.map(name => [name, category] as const),
     ),
   )
@@ -187,48 +185,58 @@ const getConstructorNameToCategory = (): Map<
 }
 
 /** The classes JavaScript defines, by the category they belong to. */
-const CATEGORY_TO_CLASS_NAMES = {
-  array: [
-    `Array`,
-    `Array Iterator`,
-    `Int8Array`,
-    `Uint8Array`,
-    `Uint8ClampedArray`,
-    `Int16Array`,
-    `Uint16Array`,
-    `Int32Array`,
-    `Uint32Array`,
-    `Float16Array`,
-    `Float32Array`,
-    `Float64Array`,
-    `BigInt64Array`,
-    `BigUint64Array`,
+const CATEGORY_CLASS_NAMES: readonly (readonly [
+  HeapSnapshotNodeCategory,
+  readonly string[],
+])[] = [
+  [
+    `array`,
+    [
+      `Array`,
+      `Array Iterator`,
+      `Int8Array`,
+      `Uint8Array`,
+      `Uint8ClampedArray`,
+      `Int16Array`,
+      `Uint16Array`,
+      `Int32Array`,
+      `Uint32Array`,
+      `Float16Array`,
+      `Float32Array`,
+      `Float64Array`,
+      `BigInt64Array`,
+      `BigUint64Array`,
+    ],
   ],
-  function: [
-    `Function`,
-    `GeneratorFunction`,
-    `AsyncFunction`,
-    `AsyncGeneratorFunction`,
+  [
+    `function`,
+    [
+      `Function`,
+      `GeneratorFunction`,
+      `AsyncFunction`,
+      `AsyncGeneratorFunction`,
+    ],
   ],
-  regexp: [`RegExp`],
+  [`regexp`, [`RegExp`]],
   // The primitive wrappers (`Number`, `String`, `Boolean`, `Symbol`, `BigInt`)
   // are absent: a wrapper is an object holding a primitive, and every format
   // types the primitives themselves directly.
-  object: [
-    `Object`,
-    `Arguments`,
-    `Generator`,
-    `AsyncGenerator`,
-    `Map Iterator`,
-    `Set Iterator`,
-    `String Iterator`,
-    `RegExp String Iterator`,
-    `AsyncIterator`,
-    `AsyncFromSyncIterator`,
+  [
+    `object`,
+    [
+      `Object`,
+      `Arguments`,
+      `Generator`,
+      `AsyncGenerator`,
+      `Map Iterator`,
+      `Set Iterator`,
+      `String Iterator`,
+      `RegExp String Iterator`,
+      `AsyncIterator`,
+      `AsyncFromSyncIterator`,
+    ],
   ],
-} as const satisfies Partial<
-  Record<HeapSnapshotNodeCategory, readonly string[]>
->
+]
 
 /**
  * Strips the per-page-load part of the property jQuery stores a DOM node's data

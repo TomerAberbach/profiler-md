@@ -98,7 +98,9 @@ const describeErrorLines = (error: unknown): string[] => {
  */
 const messageLinesOf = (error: unknown): [string, ...string[]] =>
   error instanceof ProfilerMdError
-    ? (error.message.split(/\n(?= {2}hint: )/u).map(toOneLine) as [
+    ? // The split returns at least one line.
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      (error.message.split(/\n(?= {2}hint: )/u).map(toOneLine) as [
         string,
         ...string[],
       ])

@@ -102,6 +102,7 @@ const fenceLanguagesOf = (root: Root): string[] => {
         languages.add(node.lang)
       }
     } else if (FENCE_CONTAINER_TYPES.has(node.type)) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
       for (const child of (node as Parent).children) {
         visit(child)
       }
@@ -565,9 +566,10 @@ const statedIncreaseSign = (
   regressionSign: 1 | -1,
 ): RegressionSign | null => {
   const row = rows.find(({ relativeDelta }) => relativeDelta !== 0)
-  return row === undefined
-    ? null
-    : ((regressionSign * Math.sign(row.relativeDelta)) as RegressionSign)
+  if (row === undefined) {
+    return null
+  }
+  return row.relativeDelta > 0 === regressionSign > 0 ? 1 : -1
 }
 
 const tintHeldRows = (
