@@ -142,6 +142,12 @@ type JfrMalformations = {
   /** Declares a stack trace's `frames` as a type with a `length` field. */
   nonArrayFrames?: boolean
 
+  /**
+   * Declares an allocation sample's `weight` as a string, so a weight of 0 is
+   * read as a null one.
+   */
+  stringWeights?: boolean
+
   /** Bytes appended to the chunk after its last event. */
   trailingBytes?: number[]
 }
@@ -160,6 +166,7 @@ export const makeJfr = ({
     doublingTypes,
     emptyElementArrays = 0,
     nonArrayFrames = false,
+    stringWeights = false,
     trailingBytes = [],
   } = {},
   eventTypesWithoutValueField = [],
@@ -374,6 +381,7 @@ export const makeJfr = ({
     untruncatableStackTraces,
     doublingTypes,
     nonArrayFrames,
+    stringWeights,
   )
   const constantPool = sizedEvent(CONSTANT_POOL_EVENT, pool)
 
@@ -440,6 +448,7 @@ const makeMetadata = (
   untruncatableStackTraces: boolean,
   doublingTypes: JfrMalformations[`doublingTypes`],
   nonArrayFrames: boolean,
+  stringWeights: boolean,
 ): ByteWriter => {
   const strings = new StringTable()
 
@@ -526,7 +535,7 @@ const makeMetadata = (
     ]),
     type(OBJECT_ALLOCATION_SAMPLE, `jdk.ObjectAllocationSample`, [
       field(`stackTrace`, STACK_TRACE, { constantPool: true }),
-      field(`weight`, LONG),
+      field(`weight`, stringWeights ? STRING : LONG),
     ]),
     type(JAVA_MONITOR_ENTER, `jdk.JavaMonitorEnter`, [
       field(`duration`, LONG),

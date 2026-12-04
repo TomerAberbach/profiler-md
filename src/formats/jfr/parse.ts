@@ -1,4 +1,14 @@
 import { ByteQueue } from '../../helpers/bytes.ts'
+import {
+  either,
+  isArray,
+  isNumber,
+  isRecord,
+  isString,
+  literal,
+  object,
+} from '../../helpers/decode.ts'
+import type { Decoder } from '../../helpers/decode.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import type {
   CallStackProfile,
@@ -562,6 +572,15 @@ type FlatStackTrace = {
 type BuiltinString =
   { type: `inline`; value: string } | { type: `reference`; index: number }
 
+/**
+ * Whether a value a field held is a {@link BuiltinString}. A recording declares
+ * its fields' types, so any field can hold any value.
+ */
+const isBuiltinString: Decoder<BuiltinString> = either(
+  object({ type: literal(`inline`), value: isString }),
+  object({ type: literal(`reference`), index: isNumber }),
+)
+
 class JfrParser {
   readonly #recordTally: RecordTally
 
@@ -647,8 +666,8 @@ class JfrParser {
       this.#recordTally.skipped(`chunk`, skipReason)
       return
     }
-    const { pools, rawEvents } = this.#readChunkBody()
-    this.#resolve(pools, rawEvents)
+    const { pools, stackPool, rawEvents } = this.#readChunkBody()
+    this.#resolve(pools, stackPool, rawEvents)
   }
 
   /** Returns the recording accumulated from every parsed chunk. */
@@ -859,6 +878,7 @@ class JfrParser {
 
   #readChunkBody(): {
     pools: Map<number, Map<number, unknown>>
+    stackPool: Map<number, FlatStackTrace>
     rawEvents: RawEvent[]
   } {
     const chunkEnd = this.#bytes.length
@@ -868,6 +888,7 @@ class JfrParser {
       ? this.#typeIdsByName.get(`jdk.ActiveSetting`)
       : undefined
     const pools = new Map<number, Map<number, unknown>>()
+    const stackPool = new Map<number, FlatStackTrace>()
     const rawEvents: RawEvent[] = []
     const unreadableEventCounts = new Map<UnreadableRecordReason, number>()
 
@@ -891,7 +912,7 @@ class JfrParser {
       const typeId = this.#readVarint()
 
       if (typeId === CONSTANT_POOL_EVENT_TYPE) {
-        this.#parseConstantPool(pools, eventEnd)
+        this.#parseConstantPool(pools, stackPool, eventEnd)
       } else if (typeId === settingTypeId) {
         this.#parseSetting(this.#types.get(typeId)!)
       } else {
@@ -921,7 +942,7 @@ class JfrParser {
     for (const [reason, count] of unreadableEventCounts) {
       this.#recordTally.skipped(`event`, `with ${reason}`, count)
     }
-    return { pools, rawEvents }
+    return { pools, stackPool, rawEvents }
   }
 
   /**
@@ -951,6 +972,7 @@ class JfrParser {
 
   #parseConstantPool(
     pools: Map<number, Map<number, unknown>>,
+    stackPool: Map<number, FlatStackTrace>,
     eventEnd: number,
   ): void {
     this.#readVarint() // Start time
@@ -985,13 +1007,15 @@ class JfrParser {
       const isStackTracePool = poolType === this.#stackTraceTypeId
       for (let j = 0; j < count; j++) {
         const key = this.#readVarint()
-        let value: unknown
         try {
-          value = isStringPool
-            ? this.#readBuiltinString()
-            : isStackTracePool
-              ? this.#readStackTrace(type)
-              : this.#readFields(type)
+          if (isStackTracePool) {
+            stackPool.set(key, this.#readStackTrace(type))
+          } else {
+            pool.set(
+              key,
+              isStringPool ? this.#readBuiltinString() : this.#readFields(type),
+            )
+          }
         } catch (error) {
           // An unreadable entry desyncs the rest of this pool's entries, so
           // abandon the remaining entries of the constant pool event.
@@ -1006,7 +1030,6 @@ class JfrParser {
           this.#position = eventEnd
           return
         }
-        pool.set(key, value)
       }
     }
   }
@@ -1102,12 +1125,13 @@ class JfrParser {
       throw error
     }
 
-    const name = setting.name as BuiltinString | null | undefined
-    const value = setting.value as BuiltinString | null | undefined
+    const { name, value } = setting
     if (
-      name?.type === `inline` &&
+      isBuiltinString(name) &&
+      name.type === `inline` &&
       name.value === `nativemem` &&
-      value?.type === `inline`
+      isBuiltinString(value) &&
+      value.type === `inline`
     ) {
       this.#recordsEveryMalloc =
         this.#recordsEveryMalloc !== false && Number(value.value) <= 1
@@ -1125,13 +1149,13 @@ class JfrParser {
       const value = this.#readValue(field)
       switch (field.name) {
         case `stackTrace`:
-          stackKey = value as number
+          stackKey = numberField(value)
           break
         case valueField:
-          rawValue = value as number
+          rawValue = numberField(value)
           break
         case countField:
-          count = value as number
+          count = numberField(value)
           break
       }
     }
@@ -1151,7 +1175,7 @@ class JfrParser {
     }
     // Without a prototype, a field the recording names `__proto__` is stored
     // like any other instead of replacing the object's prototype.
-    const object = Object.create(null) as Record<string, unknown>
+    const object: Record<string, unknown> = { __proto__: null }
     // The single-value branch is inlined here rather than delegating to
     // `#readValue` to skip a call per field on this hot path.
     for (const field of type.fields) {
@@ -1282,9 +1306,10 @@ class JfrParser {
 
   #resolve(
     pools: Map<number, Map<number, unknown>>,
+    stackPool: Map<number, FlatStackTrace>,
     rawEvents: RawEvent[],
   ): void {
-    const resolver = this.#chunkResolver(pools)
+    const resolver = this.#chunkResolver(pools, stackPool)
     let missingStackCount = 0
     for (const { kind, stackKey, value, count, allocFamily } of rawEvents) {
       let stackTraceId = resolver.resolveStack(stackKey)
@@ -1315,13 +1340,16 @@ class JfrParser {
     )
   }
 
-  #chunkResolver(pools: Map<number, Map<number, unknown>>): ChunkResolver {
+  #chunkResolver(
+    pools: Map<number, Map<number, unknown>>,
+    stacks: Map<number, FlatStackTrace | number>,
+  ): ChunkResolver {
     return new ChunkResolver(
       {
         symbols: this.#pool(pools, `jdk.types.Symbol`),
         methods: this.#pool(pools, `jdk.types.Method`),
         classes: this.#pool(pools, `java.lang.Class`),
-        stacks: this.#pool<FlatStackTrace>(pools, `jdk.types.StackTrace`),
+        stacks,
         strings:
           this.#stringTypeId === undefined
             ? undefined
@@ -1334,19 +1362,16 @@ class JfrParser {
     )
   }
 
-  /**
-   * The constant pool for a type, or an empty map if it's absent. The entry
-   * type is the caller's assertion about what `#parseConstantPool` stores for
-   * the type, which is a {@link FlatStackTrace} for `jdk.types.StackTrace` and
-   * a generically read value otherwise.
-   */
-  #pool<Entry = unknown>(
+  /** The constant pool for a type, or an empty map if it's absent. */
+  #pool(
     pools: Map<number, Map<number, unknown>>,
     name: string,
-  ): Map<number, Entry> {
+  ): Map<number, unknown> {
     const id = this.#typeIdsByName.get(name)
-    return ((id === undefined ? undefined : pools.get(id)) ??
-      new Map<number, unknown>()) as Map<number, Entry>
+    return (
+      (id === undefined ? undefined : pools.get(id)) ??
+      new Map<number, unknown>()
+    )
   }
 
   /** Deduplicates a resolved stack across chunks, returning its global index. */
@@ -1473,20 +1498,18 @@ class ChunkResolver {
     if (typeof raw === `number`) {
       return raw
     }
-    if (raw === undefined) {
+    if (!isRecord(raw)) {
       return undefined
     }
 
-    const method = raw as {
-      type?: unknown
-      name?: unknown
-      descriptor?: unknown
-    }
-    const declaringClass = this.#classPool.get(method.type as number) as
-      { name?: unknown } | undefined
-    const bareName = this.#symbol(method.name)
-    const className = jvmSourceClassName(this.#symbol(declaringClass?.name))
-    const descriptor = this.#symbol(method.descriptor)
+    const declaringClass = isNumber(raw.type)
+      ? this.#classPool.get(raw.type)
+      : undefined
+    const bareName = this.#symbol(raw.name)
+    const className = jvmSourceClassName(
+      this.#symbol(isRecord(declaringClass) ? declaringClass.name : undefined),
+    )
+    const descriptor = this.#symbol(raw.descriptor)
 
     // Merge methods that recur across chunks: chunk-local pool keys differ,
     // but the same method has the same name, class, and descriptor everywhere.
@@ -1507,20 +1530,18 @@ class ChunkResolver {
   }
 
   #symbol(key: unknown): string {
-    const entry = this.#symbolPool.get(key as number) as
-      { string?: unknown } | undefined
-    return this.#resolveString(entry?.string) ?? ``
+    const entry = isNumber(key) ? this.#symbolPool.get(key) : undefined
+    return this.#resolveString(isRecord(entry) ? entry.string : undefined) ?? ``
   }
 
   #resolveString(value: unknown): string | null {
     // Follow string-pool references, bounded against malformed cycles.
-    let current = value as BuiltinString | null | undefined
-    for (let i = 0; i < 8 && current != null; i++) {
+    let current = value
+    for (let i = 0; i < 8 && isBuiltinString(current); i++) {
       if (current.type === `inline`) {
         return current.value
       }
-      current = this.#stringPool?.get(current.index) as
-        BuiltinString | null | undefined
+      current = this.#stringPool?.get(current.index)
     }
     return null
   }
@@ -1555,6 +1576,7 @@ type UnreadableRecordReason =
   | `a length past its end`
   | `fields past its end`
   | `frames that are not an array`
+  | `a field that is not a number`
 
 /**
  * Thrown when a record can't be read to its end, so reading further would
@@ -1612,22 +1634,33 @@ const fieldFromElement = (element: MetadataElement): Field => ({
  * Flattens a generically read `{ frames: [{ method, lineNumber }, …] }` stack
  * trace.
  */
-const flattenStackTrace = (object: Record<string, unknown>): FlatStackTrace => {
-  const frames = (object.frames ?? []) as Record<string, unknown>[]
+const flattenStackTrace = (
+  object: Readonly<Record<string, unknown>>,
+): FlatStackTrace => {
+  const frames = object.frames ?? []
   // A recording can declare `frames` as a type with a `length` field.
-  if (!Array.isArray(frames)) {
+  if (!isArray(frames)) {
     throw new UnreadableRecordError(`frames that are not an array`)
   }
-  const methods = new Array<number>(frames.length)
-  for (let i = 0; i < frames.length; i++) {
-    methods[i] = frames[i]!.method as number
-  }
-  const leafLine = frames[0]?.lineNumber
+  const methods = frames.map(frame =>
+    isRecord(frame) && isNumber(frame.method) ? frame.method : MISSING_METHOD,
+  )
+  const [leaf] = frames
   return {
     methods,
-    leafLine: typeof leafLine === `number` ? leafLine : 0,
+    leafLine: isRecord(leaf) && isNumber(leaf.lineNumber) ? leaf.lineNumber : 0,
     truncated: Boolean(object.truncated),
   }
+}
+
+/** A method key no constant pool entry has, because its keys are unsigned. */
+const MISSING_METHOD = -1
+
+const numberField = (value: unknown): number => {
+  if (!isNumber(value)) {
+    throw new UnreadableRecordError(`a field that is not a number`)
+  }
+  return value
 }
 
 /** The 4-byte magic that begins every JFR chunk: `FLR\0`. */
