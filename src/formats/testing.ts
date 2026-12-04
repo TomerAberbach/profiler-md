@@ -21,21 +21,14 @@ declare module 'vitest' {
   // Module augmentation only merges through an interface.
   // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface ProvidedContext {
-    format: Format
     inputs: string[]
   }
 }
 
 /**
- * The format provided by the current input-processing project (see
- * vitest.config.ts).
- */
-export const injectedFormat = (): Format => inject(`format`)
-
-/**
- * The partition of the injected format's committed inputs the current project
- * handles. A format's inputs may span several projects, so a test over them
- * must never read the input directory.
+ * The partition of a format's committed inputs the current project handles (see
+ * vitest.config.ts). A format's inputs may span several projects, so a test over
+ * them must never read the input directory.
  */
 export const injectedInputs = (): string[] => inject(`inputs`)
 

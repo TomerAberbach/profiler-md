@@ -3,7 +3,7 @@ import { brotliCompressSync, gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { projects } from '../../vitest.config.ts'
 import { ProfilerMdError } from '../error.ts'
-import { asLz4Frame } from '../helpers/testing.ts'
+import { asLz4Frame, streamOf } from '../helpers/testing.ts'
 import { sourceReferenceId } from '../location.ts'
 import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
 import {
@@ -23,6 +23,7 @@ import {
 import { FormatDetectError, unclassifiedParseFailures } from './error.ts'
 import {
   diffProfiles,
+  diffProfilesAsync,
   formats,
   profileToMd,
   profileToMdAsync,
@@ -1119,6 +1120,64 @@ const currentHeapSnapshot = JSON.stringify(
     strings: [``, `Grew`, `Added`],
   }),
 )
+
+// Detection reads JSON and other bytes in separate code.
+describe(`data of an unspecified format`, () => {
+  const INPUTS: [string, Uint8Array, Uint8Array][] = [
+    [
+      `JSON`,
+      new TextEncoder().encode(baseCpuProfile),
+      new TextEncoder().encode(currentCpuProfile),
+    ],
+    [
+      `binary`,
+      new TextEncoder().encode(`main;work 5\n`),
+      new TextEncoder().encode(`main;work 8\n`),
+    ],
+  ]
+
+  test.each(INPUTS)(
+    `profileToMd converts a one-shot iterable of %s data like its bytes`,
+    (_, bytes) => {
+      const iterable = [bytes].values()
+
+      const md = profileToMd(iterable)
+
+      expect(md).toBe(profileToMd(bytes))
+    },
+  )
+
+  test.each(INPUTS)(
+    `profileToMdAsync converts a Blob of %s data like its bytes`,
+    async (_, bytes) => {
+      const blob = new Blob([bytes])
+
+      const md = await profileToMdAsync(blob)
+
+      expect(md).toBe(profileToMd(bytes))
+    },
+  )
+
+  test.each(INPUTS)(
+    `profileToMdAsync converts a ReadableStream of %s data like its bytes`,
+    async (_, bytes) => {
+      const stream = streamOf(bytes)
+
+      const md = await profileToMdAsync(stream)
+
+      expect(md).toBe(profileToMd(bytes))
+    },
+  )
+
+  test.each(INPUTS)(
+    `diffProfilesAsync diffs Blobs of %s data like their bytes`,
+    async (_, base, current) => {
+      const md = await diffProfilesAsync(new Blob([base]), new Blob([current]))
+
+      expect(md).toBe(diffProfiles(base, current))
+    },
+  )
+})
 
 describe(`origin detection`, () => {
   test(`resolves one origin for all parsed inputs from any parsed input's marker entry`, () => {

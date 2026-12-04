@@ -110,7 +110,7 @@ const formatProjects = (format: Format) => {
       test: {
         name: partitions.length > 1 ? `${format}-${index + 1}` : format,
         include: inputProcessingFiles,
-        provide: { format, inputs },
+        provide: { inputs },
         // A partition holding only `current` variants registers no tests in
         // `src/formats/inputs.test.ts`, whose tests take each example's `base`.
         passWithNoTests: true,
