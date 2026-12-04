@@ -1,0 +1,37 @@
+name: Setup
+description: >
+  Installs Node.js and restores `node_modules`, keyed by the lockfile. Only a
+  cache miss runs pnpm, because installing pnpm and linking every package takes
+  up to 25s on Windows and macOS.
+
+inputs:
+  node-version:
+    description: Leave empty to use the version the runner's image preinstalls.
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.node-version != ''
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Restore node_modules
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules
+        key:
+          node-modules-${{ runner.os }}-${{ runner.arch }}-${{
+          hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
+        # Lets a lockfile change install only the packages it changed.
+        restore-keys: node-modules-${{ runner.os }}-${{ runner.arch }}-
+
+    # Hoisted, because tar cannot restore the links of pnpm's default layout on
+    # Windows.
+    - name: Install dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run:
+        corepack pnpm@10 install --frozen-lockfile ${{ runner.os == 'Windows' &&
+        '--config.node-linker=hoisted' || '' }}

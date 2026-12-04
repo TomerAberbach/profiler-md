@@ -6,6 +6,12 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import {
+  isMainThread,
+  parentPort,
+  Worker,
+  workerData,
+} from 'node:worker_threads'
 import { lintSource } from '@secretlint/core'
 import { presetRecommend } from '@secretlint/core/builtin'
 import { parseCookie, parseSetCookie } from 'cookie'
@@ -14,8 +20,15 @@ import {
   decompressIdentified,
   tryDecompressBrotli,
 } from '../src/formats/compression.ts'
+import { runOnWorkers } from './helpers/worker-pool.ts'
 
 type Finding = { rule: Rule; values: Map<string, number> }
+
+/** A finding without its rule's function, which no thread can send another. */
+type ReportedFinding = {
+  rule: Pick<Rule, `name` | `description`>
+  values: Map<string, number>
+}
 
 type Rule = {
   name: string
@@ -642,7 +655,7 @@ const committedInputs = (): string[] =>
 
 const INPUT_DIRECTORY = `examples/input`
 
-const report = (path: string, findings: Finding[]): void => {
+const report = (path: string, findings: ReportedFinding[]): void => {
   console.error(`${relative(process.cwd(), path)}:`)
   for (const { rule, values } of findings) {
     const shown = [...values].slice(0, 8)
@@ -657,30 +670,64 @@ const report = (path: string, findings: Finding[]): void => {
   }
 }
 
-const paths =
-  process.argv.length > 2 ? process.argv.slice(2) : committedInputs()
+/** Returns whether every input passed. */
+const checkInputs = async (): Promise<boolean> => {
+  const paths =
+    process.argv.length > 2 ? process.argv.slice(2) : committedInputs()
+  const allowed = new Set([
+    ...(await assetMatches()),
+    ...ALLOWLIST.map(({ value }) => value),
+  ])
 
-const allowed = new Set([
-  ...(await assetMatches()),
-  ...ALLOWLIST.map(({ value }) => value),
-])
+  const pathToFindings = new Map<string, ReportedFinding[]>()
+  await runOnWorkers<string, ReportedFinding[]>({
+    createWorker: () =>
+      new Worker(new URL(import.meta.url), { workerData: allowed }),
+    // Largest first, so no worker starts a large input as the others finish.
+    tasks: paths.toSorted(
+      (path1, path2) => statSync(path2).size - statSync(path1).size,
+    ),
+    onResult: (findings, path) => {
+      pathToFindings.set(path, findings)
+      return true
+    },
+  })
 
-let failed = 0
-for (const path of paths) {
-  const findings = await checkInput(path, allowed)
-  if (findings.length > 0) {
-    failed++
-    report(path, findings)
+  const failedPaths = paths.filter(path => pathToFindings.get(path)!.length > 0)
+  for (const path of failedPaths) {
+    report(path, pathToFindings.get(path)!)
   }
-}
+  if (failedPaths.length > 0) {
+    console.error(
+      `\n${failedPaths.length} of ${paths.length} inputs contain sensitive data about the generating machine. Regenerate them without it (see docs/languages/ for the profiler's flags), or redact it.`,
+    )
+    return false
+  }
 
-if (failed > 0) {
-  console.error(
-    `\n${failed} of ${paths.length} inputs contain sensitive data about the generating machine. Regenerate them without it (see docs/languages/ for the profiler's flags), or redact it.`,
-  )
-  process.exitCode = 1
-} else {
   console.log(
     `${paths.length} inputs contain no sensitive data about the generating machine`,
   )
+  return true
+}
+
+const postFindings = async (path: string): Promise<void> => {
+  const findings = await checkInput(path, workerData as Set<string>)
+  parentPort!.postMessage(
+    findings.map(
+      ({ rule: { name, description }, values }): ReportedFinding => ({
+        rule: { name, description },
+        values,
+      }),
+    ),
+  )
+}
+
+if (isMainThread) {
+  if (!(await checkInputs())) {
+    process.exitCode = 1
+  }
+} else {
+  parentPort!.on(`message`, (path: string) => {
+    void postFindings(path)
+  })
 }
