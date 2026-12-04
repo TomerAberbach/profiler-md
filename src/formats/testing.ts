@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, inject } from 'vitest'
 import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
@@ -85,23 +85,6 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
     ],
   ],
 ])
-
-/**
- * The smallest of the given inputs, as a single-element array, or an empty
- * array when there are none. A `test.each` over the result registers nothing in
- * a project that received none.
- */
-export const smallestInput = (filenames: string[]): string[] =>
-  filenames.length === 0
-    ? []
-    : [
-        filenames.reduce((smallest, filename) =>
-          statSync(inputPath(filename)).size <
-          statSync(inputPath(smallest)).size
-            ? filename
-            : smallest,
-        ),
-      ]
 
 /** Records nothing, for a test that calls a parse directly. */
 export const noopRecordTally: RecordTally = {

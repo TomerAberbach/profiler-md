@@ -673,6 +673,15 @@ test.concurrent.each([
   expect(stdout).toMatch(expectedCpuProfileMarkdown)
 })
 
+test.concurrent(`converts an uncompressed binary file`, async () => {
+  const { status, stdout } = await runCli([
+    inputPath(`rust.pprof-rs.cpu.base.pprof`),
+  ])
+
+  expect(status).toBe(0)
+  expect(stdout).toMatch(/^# CPU profile/u)
+})
+
 test.concurrent(
   `--source-maps applies source maps to profile locations`,
   async () => {

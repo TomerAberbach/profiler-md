@@ -8,7 +8,6 @@ import type { Format } from './src/formats/registry.ts'
 // For tests that run over all inputs, each project takes a partition of them so
 // the conversions spread across workers instead of running one at a time.
 const inputProcessingFiles = [
-  `src/cli/inputs.test.ts`,
   `src/formats/inputs.test.ts`,
   `src/origins/inputs.test.ts`,
 ]
