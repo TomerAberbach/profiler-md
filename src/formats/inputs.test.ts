@@ -37,14 +37,13 @@ const jsonInputs = [...inputSets.json]
 const binaryInputs = [...inputSets.binary]
 const allInputs = [...jsonInputs, ...binaryInputs]
 
-// The inputs the input-type matrix converts.
-// Reading bytes handed to the pipeline as a string, a `Blob`, or a stream
-// happens before the format's parser runs and is the same for every format. The matrix
-// takes the project's smallest input because converting every committed one
-// would run gigabytes through the pipeline several times over.
+// Only these formats parse a stream themselves. Every other format's bytes pass
+// through code every format shares, which `compression.test.ts` covers.
+const formatSpec = formatToSpec[format]
+const parsesStream = `parseAsync` in formatSpec && formatSpec.parseAsync
+
 const smallestJsonInput = smallestInput(jsonInputs)
-const smallestBinaryInput = smallestInput(binaryInputs)
-const smallestAnyInput = smallestInput(allInputs)
+const smallestStreamedInput = parsesStream ? smallestInput(allInputs) : []
 
 // These regexes check only that the format was detected and conversion ran end
 // to end.
@@ -63,7 +62,7 @@ test.each(smallestJsonInput)(
   },
 )
 
-test.each(smallestBinaryInput)(
+test.each(smallestStreamedInput)(
   `profileToMd converts %s from a one-shot Iterable<Uint8Array>`,
   filename => {
     const bytes = new Uint8Array(readInput(filename))
@@ -78,7 +77,7 @@ test.each(smallestBinaryInput)(
   },
 )
 
-describe.each(smallestAnyInput)(
+describe.each(smallestStreamedInput)(
   `profileToMdAsync auto-detects %s`,
   filename => {
     const content = readInput(filename)
@@ -127,7 +126,7 @@ test.each(allInputs)(
   },
 )
 
-test.each(smallestAnyInput)(
+test.each(smallestStreamedInput)(
   `diffProfilesAsync diffs %s Blob inputs`,
   async filename => {
     const content = readInput(filename)
