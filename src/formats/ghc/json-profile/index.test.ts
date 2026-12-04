@@ -351,7 +351,9 @@ describe(`malformed profiles`, () => {
       profile: makeGhcProfileNode({ id: 1, ticks: 1 }),
     })
 
-    expect(() => convert(profile)).toThrow(`tick_interval must be a number`)
+    expect(() => convert(profile)).toThrow(
+      `cost_centres must be an array and tick_interval must be a number`,
+    )
   })
 
   test(`skips a branch whose cost centre the profile never defined`, () => {
@@ -414,19 +416,45 @@ describe(`malformed profiles`, () => {
     ])
   })
 
-  test(`rejects a tree whose every stack references a missing cost centre, keyed by an id of constructor`, () => {
+  test(`rejects a tree whose root is of another shape`, () => {
     expect(() =>
-      convert(
-        makeGhcJsonProfile({
+      convert({
+        ...makeGhcJsonProfile({
           costCentres: COST_CENTRES,
-          profile: makeGhcProfileNode({
-            id: `constructor` as unknown as number,
-            ticks: 1,
-          }),
+          profile: makeGhcProfileNode({ id: 1 }),
         }),
-      ),
+        profile: { id: `constructor`, entries: 0, ticks: 1, alloc: 0 },
+      }),
     ).toThrow(
-      `ghc-json-profile: no usable records because the parser skipped 1 sample of a stack referencing a missing cost centre`,
+      `ghc-json-profile: no usable records because the parser skipped 1 cost-centre stack of another shape`,
     )
+  })
+
+  test(`skips a cost centre and a branch of another shape, with a warning`, () => {
+    const root = makeGhcProfileNode({ id: 1 })
+    const md = convert({
+      ...makeGhcJsonProfile({ costCentres: COST_CENTRES, profile: root }),
+      cost_centres: [...COST_CENTRES, null],
+      profile: {
+        ...root,
+        children: [
+          null,
+          { id: 2, children: [makeGhcProfileNode({ id: 3, ticks: 9 })] },
+          makeGhcProfileNode({ id: 2, ticks: 3, alloc: 800 }),
+        ],
+      },
+    })
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 3.0ms over 3 samples (1.0ms per sample).`,
+      `Allocated 800\u{A0}B and recorded 0 entries.`,
+    ])
+    expectLogs([
+      `debug: origin candidates, in priority order: ghc`,
+      `info: fallback origin: ghc`,
+      `debug: no entry marked another origin`,
+      `warn: skipped 1 cost centre of another shape`,
+      `warn: skipped 2 cost-centre stacks of another shape`,
+    ])
   })
 })

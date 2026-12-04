@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesGhcJsonProfile } from './matches.ts'
 import { parseGhcJsonProfile } from './parse.ts'
-import type { GhcJsonProfile } from './parse.ts'
 
 export const ghcJsonProfileFormatSpec = {
   id: `ghc-json-profile`,
@@ -13,6 +12,5 @@ export const ghcJsonProfileFormatSpec = {
   fallbackOrigin: `ghc`,
   type: `json`,
   matches: matchesGhcJsonProfile,
-  parse: (json, recordTally) =>
-    parseGhcJsonProfile(json as GhcJsonProfile, recordTally),
+  parse: parseGhcJsonProfile,
 } as const satisfies JsonFormatSpec

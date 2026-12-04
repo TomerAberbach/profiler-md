@@ -1,3 +1,12 @@
+import {
+  isArray,
+  isNumber,
+  isString,
+  isUnknown,
+  object,
+  optional,
+} from '../../../helpers/decode.ts'
+import type { Decoded } from '../../../helpers/decode.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -18,73 +27,82 @@ import { costCentreStackFrame } from '../cost-centre.ts'
  *
  * @see https://downloads.haskell.org/ghc/latest/docs/users_guide/profiling.html
  */
-export type GhcJsonProfile = {
+const isGhcJsonProfile = object({
   /** The profiled program's name. */
-  program: string
+  program: isUnknown,
 
-  arguments: string[]
+  arguments: isUnknown,
 
   /** The runtime's arguments. */
-  rts_arguments: string[]
+  rts_arguments: isUnknown,
 
   /** Seconds of profiled time: {@link total_ticks} at {@link tick_interval}. */
-  total_time: number
+  total_time: isUnknown,
 
   /** The number of ticks the profiler sampled. */
-  total_ticks: number
+  total_ticks: isUnknown,
 
   /** Microseconds between ticks. */
-  tick_interval: number
+  tick_interval: isNumber,
 
   /** The bytes the program allocated. */
-  total_alloc: number
+  total_alloc: isUnknown,
 
-  /** Every cost centre the program was compiled with. */
-  cost_centres: GhcJsonCostCentre[]
+  /** Every {@link GhcJsonCostCentre} the program was compiled with. */
+  cost_centres: isArray,
 
-  /** The tree of cost-centre stacks the ticks and allocation are attributed to. */
-  profile: GhcJsonProfileNode
-}
+  /**
+   * The tree of cost-centre stacks the ticks and allocation are attributed to,
+   * each a {@link GhcJsonProfileNode}.
+   */
+  profile: isUnknown,
+})
+
+export type GhcJsonProfile = Decoded<typeof isGhcJsonProfile>
 
 /** A cost centre's definition within a {@link GhcJsonProfile}. */
-export type GhcJsonCostCentre = {
+const isGhcJsonCostCentre = object({
   /** The ID a {@link GhcJsonProfileNode} references the cost centre by. */
-  id: number
+  id: isNumber,
 
   /** The binding the cost centre covers. */
-  label: string
+  label: isString,
 
   /** The module defining the binding. */
-  module: string
+  module: isString,
 
   /** GHC's source span for the binding, or a placeholder. */
-  src_loc: string
+  src_loc: isString,
 
   /** Whether the binding is a constant applicative form. */
-  is_caf: boolean
-}
+  is_caf: isUnknown,
+})
+
+export type GhcJsonCostCentre = Decoded<typeof isGhcJsonCostCentre>
 
 /**
  * One cost-centre stack: the stack is the path from the tree's root to this
  * node, and the costs are the ones attributed to that stack alone, excluding
- * the {@link children} extending it.
+ * the children extending it.
  */
-export type GhcJsonProfileNode = {
+const isGhcJsonProfileNode = object({
   /** The {@link GhcJsonCostCentre.id} of the stack's innermost cost centre. */
-  id: number
+  id: isNumber,
 
   /** The number of times the program entered this cost-centre stack. */
-  entries: number
+  entries: isNumber,
 
   /** The ticks sampled in this cost-centre stack. */
-  ticks: number
+  ticks: isNumber,
 
   /** The bytes allocated in this cost-centre stack. */
-  alloc: number
+  alloc: isNumber,
 
   /** The cost-centre stacks extending this one. */
-  children?: GhcJsonProfileNode[]
-}
+  children: optional(isArray),
+})
+
+export type GhcJsonProfileNode = Decoded<typeof isGhcJsonProfileNode>
 
 /**
  * Parses the profile into one call stack profile of time and one of
@@ -96,20 +114,20 @@ export type GhcJsonProfileNode = {
  * profiler never sampled still allocated.
  */
 export const parseGhcJsonProfile = (
-  profile: GhcJsonProfile,
+  profile: unknown,
   recordTally: RecordTally,
 ): CallStackProfile[] => {
+  if (!isGhcJsonProfile(profile)) {
+    throw new FormatParseError(
+      `cost_centres must be an array and tick_interval must be a number`,
+    )
+  }
   const {
     cost_centres: costCentres,
     profile: root,
     tick_interval: tickInterval,
   } = profile
-  // The time profile's observations read the interval lazily, and formatting
-  // crashes on a value that isn't a number.
-  if (typeof tickInterval !== `number`) {
-    throw new FormatParseError(`tick_interval must be a number`)
-  }
-  const { frames, idToFrameIndex } = costCentreFrames(costCentres)
+  const { frames, idToFrameIndex } = costCentreFrames(costCentres, recordTally)
 
   return [
     {
@@ -164,11 +182,16 @@ const ENTRIES: Metric = {
 }
 
 const costCentreFrames = (
-  costCentres: GhcJsonCostCentre[],
+  costCentres: readonly unknown[],
+  recordTally: RecordTally,
 ): { frames: StackFrame[]; idToFrameIndex: Map<number, number> } => {
   const frames: StackFrame[] = []
   const idToFrameIndex = new Map<number, number>()
   for (const costCentre of costCentres) {
+    if (!isGhcJsonCostCentre(costCentre)) {
+      recordTally.skipped(`cost centre`, `of another shape`)
+      continue
+    }
     idToFrameIndex.set(costCentre.id, frames.length)
     frames.push(
       costCentreStackFrame({
@@ -184,15 +207,17 @@ const costCentreFrames = (
 
 /** A tick is one sample, so a stack's ticks are its count. */
 function* timeObservations(
-  root: GhcJsonProfileNode,
+  root: unknown,
   idToFrameIndex: Map<number, number>,
   tickInterval: number,
   recordTally: RecordTally,
 ): Iterable<Observation> {
   let skippedTickCount = 0
+  let undecodedNodeCount = 0
   for (const { node, id, path, resolved } of costCentreStacks(
     root,
     idToFrameIndex,
+    () => undecodedNodeCount++,
   )) {
     if (node.ticks === 0) {
       continue
@@ -215,6 +240,11 @@ function* timeObservations(
     `of a stack referencing a missing cost centre`,
     skippedTickCount,
   )
+  recordTally.skipped(
+    `cost-centre stack`,
+    `of another shape`,
+    undecodedNodeCount,
+  )
 }
 
 /**
@@ -223,7 +253,7 @@ function* timeObservations(
  * the runtime counts them independently.
  */
 function* allocationObservations(
-  root: GhcJsonProfileNode,
+  root: unknown,
   idToFrameIndex: Map<number, number>,
   recordTally: RecordTally,
 ): Iterable<Observation> {
@@ -231,6 +261,8 @@ function* allocationObservations(
   for (const { node, id, path, resolved } of costCentreStacks(
     root,
     idToFrameIndex,
+    // The time observations tally these.
+    () => {},
   )) {
     if (node.alloc === 0 && node.entries === 0) {
       continue
@@ -284,22 +316,31 @@ type CostCentreStack = {
  * proportional to the tree's depth rather than its size.
  */
 function* costCentreStacks(
-  root: GhcJsonProfileNode,
+  root: unknown,
   idToFrameIndex: Map<number, number>,
+  onUndecodedNode: () => void,
 ): Iterable<CostCentreStack> {
+  if (!isGhcJsonProfileNode(root)) {
+    onUndecodedNode()
+    return
+  }
+
   const path: number[] = []
   // The path entries that resolve to no frame. A node below one represents a
   // stack containing the undefined cost centre too.
   let missingFrameCount = 0
-  const stack: { node: GhcJsonProfileNode; childIndex: number }[] = [
-    { node: root, childIndex: 0 },
-  ]
+  const stack: {
+    node: GhcJsonProfileNode
+    visited: boolean
+    childIndex: number
+  }[] = [{ node: root, visited: false, childIndex: 0 }]
   let id = 0
 
   while (stack.length > 0) {
     const top = stack.at(-1)!
 
-    if (top.childIndex === 0) {
+    if (!top.visited) {
+      top.visited = true
       const frameIndex = idToFrameIndex.get(top.node.id)
       if (frameIndex === undefined) {
         missingFrameCount++
@@ -311,10 +352,14 @@ function* costCentreStacks(
       id++
     }
 
-    const child = top.node.children?.[top.childIndex]
-    if (child) {
-      top.childIndex++
-      stack.push({ node: child, childIndex: 0 })
+    const { children } = top.node
+    if (children && top.childIndex < children.length) {
+      const child = children[top.childIndex++]
+      if (isGhcJsonProfileNode(child)) {
+        stack.push({ node: child, visited: false, childIndex: 0 })
+      } else {
+        onUndecodedNode()
+      }
     } else {
       stack.pop()
       if (path.pop() === MISSING_FRAME) {
