@@ -703,21 +703,31 @@ test.concurrent(
   },
 )
 
-test.concurrent(
-  `--source-maps resolves relative sources against the source map's directory`,
-  async () => {
+test.concurrent.each([
+  { type: `a source map`, indexed: false },
+  { type: `an indexed source map`, indexed: true },
+])(
+  `--source-maps resolves the relative sources of $type against its directory`,
+  async ({ indexed }) => {
     const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
     const sourceMapDir = join(dir, `maps`)
     await mkdir(sourceMapDir)
+    const sourceMap = {
+      version: 3,
+      file: tscWorkloadUrl,
+      sources: [`src/original.ts`],
+      names: [],
+      mappings: typeCheckProjectMappings,
+    }
+    const section = { offset: { line: 0, column: 0 }, map: sourceMap }
+    const indexedSourceMap = {
+      version: 3,
+      file: tscWorkloadUrl,
+      sections: [section],
+    }
     await writeFile(
       join(sourceMapDir, `tsc-workload.mjs.map`),
-      JSON.stringify({
-        version: 3,
-        file: tscWorkloadUrl,
-        sources: [`src/original.ts`],
-        names: [],
-        mappings: typeCheckProjectMappings,
-      }),
+      JSON.stringify(indexed ? indexedSourceMap : sourceMap),
     )
 
     const { status, stdout } = await runCli([

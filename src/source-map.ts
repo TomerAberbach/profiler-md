@@ -1,11 +1,18 @@
 import { SourceMapConsumer } from 'source-map-js'
-import type { MappedPosition, RawSourceMap as SourceMap } from 'source-map-js'
+import type {
+  MappedPosition,
+  RawIndexMap,
+  RawSourceMapInput,
+} from 'source-map-js'
 import { ProfilerMdError } from './error.ts'
 import { isRecord, isString } from './helpers/decode.ts'
 import { formatCount, toOneLine } from './helpers/format.ts'
 import { makeFileReference, sourceReferenceId } from './location.ts'
 import type { FileReference, SourceLocation } from './location.ts'
 import type { Logger } from './logger.ts'
+
+/** A source map, or an indexed one made of sections. */
+export type SourceMap = RawSourceMapInput | RawIndexMap
 
 /** The caller's source maps, each keyed by the generated file it maps. */
 export type NormalizedSourceMaps = readonly NormalizedSourceMap[]
@@ -368,5 +375,3 @@ const describeGeneratedFile = (
 }
 
 const MAX_LISTED_POSITIONS = 3
-
-export type { RawSourceMap as SourceMap } from 'source-map-js'

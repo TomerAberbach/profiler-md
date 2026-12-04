@@ -2,7 +2,8 @@ import { glob, lstat, readFile } from 'node:fs/promises'
 import { normalize, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import convertSourceMap from 'convert-source-map'
-import { toOneLine } from '../helpers/format.ts'
+import { isArray, isRecord, isString } from '../helpers/decode.ts'
+import { formatCount, toOneLine } from '../helpers/format.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import {
   defaultCategorizeFunctions,
@@ -468,39 +469,61 @@ const parseSourceMap = (
   path: string,
   logger: Logger,
 ): SourceMap => {
-  const inlineSourceMap = convertSourceMap.fromSource(content)?.toObject() as
-    SourceMap | undefined
-  let sourceMap: SourceMap
-  if (inlineSourceMap) {
-    // Default `file` to the containing file, so the map matches profile
-    // locations that reference that file.
-    inlineSourceMap.file ??= pathToFileURL(resolve(path)).href
-    sourceMap = resolveSourceMapSources(inlineSourceMap, path)
-  } else {
-    sourceMap = resolveSourceMapSources(JSON.parse(content) as SourceMap, path)
+  const inline = convertSourceMap.fromSource(content)
+  // Default `file` to the containing file, so the map matches profile locations
+  // that reference that file.
+  const sourceMap: unknown = inline
+    ? withDefaultFile(inline.toObject(), pathToFileURL(resolve(path)).href)
+    : JSON.parse(content)
+  if (logger.debug && isRecord(sourceMap)) {
+    const file = isString(sourceMap.file) ? sourceMap.file : `<none>`
+    logger.debug(
+      `loaded ${inline ? `inline` : `JSON`} source map from ${toOneLine(`${path} for generated file ${file}`)} with ${describeContents(sourceMap)}`,
+    )
   }
-  logger.debug?.(
-    `loaded ${inlineSourceMap ? `inline` : `JSON`} source map from ${toOneLine(`${path} for generated file ${sourceMap.file ?? `<none>`}`)} with ${sourceMap.sources.length} sources`,
-  )
-  return sourceMap
+  // The library accepts a source map of any shape.
+  return resolveSourceMapSources(sourceMap, path) as SourceMap
 }
+
+const describeContents = ({
+  sections,
+  sources,
+}: Readonly<Record<string, unknown>>): string =>
+  isArray(sections)
+    ? formatCount(sections.length, `section`)
+    : formatCount(isArray(sources) ? sources.length : 0, `source`)
+
+const withDefaultFile = (sourceMap: unknown, file: string): unknown =>
+  isRecord(sourceMap)
+    ? { ...sourceMap, file: sourceMap.file ?? file }
+    : sourceMap
 
 /**
  * Pre-resolves relative source paths against the map file's path so that
  * `source-map-js` returns absolute URLs.
  */
-const resolveSourceMapSources = (
-  sourceMap: SourceMap,
-  path: string,
-): SourceMap => {
-  if (sourceMap.sourceRoot) {
+const resolveSourceMapSources = (sourceMap: unknown, path: string): unknown => {
+  if (!isRecord(sourceMap)) {
+    return sourceMap
+  }
+  if (isArray(sourceMap.sections)) {
+    return {
+      ...sourceMap,
+      sections: sourceMap.sections.map(section =>
+        isRecord(section)
+          ? { ...section, map: resolveSourceMapSources(section.map, path) }
+          : section,
+      ),
+    }
+  }
+  if (sourceMap.sourceRoot || !isArray(sourceMap.sources)) {
     return sourceMap
   }
 
   return {
     ...sourceMap,
     sources: sourceMap.sources.map(source =>
-      absoluteFileReference(source)
+      !isString(source) || absoluteFileReference(source)
         ? source
         : new URL(source, pathToFileURL(resolve(path))).href,
     ),
