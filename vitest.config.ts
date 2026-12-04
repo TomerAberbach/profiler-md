@@ -13,6 +13,13 @@ const inputProcessingFiles = [
   `src/origins/inputs.test.ts`,
 ]
 
+// Tests of the CLI, which take as long as the rest of the unit tests together
+// because they spawn it.
+const cliFiles = [`src/cli/*.test.ts`]
+
+// Tests of the committed outputs, whose outcome is the same on every platform.
+const outputFiles = [`src/categories.test.ts`, `src/example-outputs/*.test.ts`]
+
 /**
  * The input bytes one project should process. A format holding more splits
  * across several projects, so its inputs never run one at a time in a single
@@ -120,18 +127,33 @@ const formatProjects = (format: Format) => {
 }
 
 /**
- * The `unit` project runs every test file but the input-processing ones. Input
- * projects follow largest first, so the longest-running partitions start while
- * workers are free.
+ * The `unit` project runs every test file but the input-processing ones, the
+ * CLI's, which the `cli` project runs, and those of the committed outputs, which
+ * the `outputs` project runs. Input projects follow largest first, so the
+ * longest-running partitions start while workers are free.
  */
 export const projects = [
   {
     extends: true as const,
     test: {
       name: `unit`,
+      exclude: [
+        ...configDefaults.exclude,
+        ...inputProcessingFiles,
+        ...cliFiles,
+        ...outputFiles,
+      ],
+    },
+  },
+  {
+    extends: true as const,
+    test: {
+      name: `cli`,
+      include: cliFiles,
       exclude: [...configDefaults.exclude, ...inputProcessingFiles],
     },
   },
+  { extends: true as const, test: { name: `outputs`, include: outputFiles } },
   ...formats
     .flatMap(format => formatProjects(format))
     .sort((project1, project2) => project2.bytes - project1.bytes)

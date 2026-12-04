@@ -101,7 +101,7 @@
     "check-bash": "./scripts/check-bash",
     "check": "node scripts/check.ts",
     "check:inputs": "node scripts/check.ts inputs",
-    "check:static": "node scripts/check.ts static",
+    "check:static": "node scripts/check.ts static build lint",
     "prepublishOnly": "pnpm build"
   },
   "prettier": "@tomer/prettier-config",
