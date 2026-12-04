@@ -39,8 +39,14 @@ formats
 
 ## Parsing
 
-- Cast untyped profile data to typed data for performance. Add a check to a
-  parser only where, without it, the conversion would:
+- Decode each value of a JSON input with `src/helpers/decode.ts` in the loop
+  that reads it, and infer its type from the decoder. NEVER cast it, because
+  correct code can then rely on its types alone. Decode an array's elements one
+  at a time (`isArray`, not a check of every element), so a malformed element is
+  skipped by itself and no pass over the input only checks it. Give a field the
+  parser does not read the `isUnknown` decoder
+- Beyond its type, add a check of a value only where, without it, the conversion
+  would:
   - Lose its place: read past the end of the input or of the enclosing record,
     loop on a length the remaining bytes can't hold (including the `length` of
     JSON that is not an array), or read a record by the wrong layout because the
@@ -59,13 +65,13 @@ formats
   place, or when every record depends on the failed value (e.g. a missing
   `tick_interval`, an unsupported heap snapshot type). The test: if the failed
   value belongs to one sample, frame, node, or edge, skip
-- NEVER check anything else: a field's type, presence, or range, the order of
-  records, or agreement between two fields, when the parser reads the value as
-  the input states it. Such an input converts to whatever Markdown its values
-  produce. An error the unchecked value throws inside `parse` is already
-  reported as unusable input, so NEVER add a check for a nicer message. The
-  test: delete the check. If the bad value then throws inside `parse` or shows
-  up in the output as the input stated it, the check was validation
+- NEVER check anything else: a field's range, the order of records, or agreement
+  between two fields, when the parser reads the value as the input states it.
+  Such an input converts to whatever Markdown its values produce. An error the
+  unchecked value throws inside `parse` is already reported as unusable input,
+  so NEVER add a check for a nicer message. The test: delete the check. If the
+  bad value then throws inside `parse` or shows up in the output as the input
+  stated it, the check was validation
 - Parse a specified format to its specification, accepting every shape the
   specification allows, whether or not a committed input contains it. An
   origin's rules instead cover only the shapes committed inputs contain, because

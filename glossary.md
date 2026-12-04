@@ -28,6 +28,7 @@ of any modality.
 | Term                | Definition                                                                                                               | Aliases to avoid              |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
 | **Decode**          | Convert raw bytes to a generic value (JSON, protobuf) or strip their compression before a parser reads them              | —                             |
+| **Decoder**         | A check that narrows a decoded value to the type a parser reads                                                          | —                             |
 | **Parse**           | Convert raw input bytes to a parsed input                                                                                | deserialize                   |
 | **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                               | row, item                     |
 | **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                               | skip count                    |

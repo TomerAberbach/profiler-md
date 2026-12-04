@@ -16,10 +16,6 @@ import { brotliCompress, constants, gzip } from 'node:zlib'
 import { expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { inputPath } from '../formats/testing.ts'
-import {
-  crashingV8CpuProfile,
-  lazilyCrashingV8CpuProfile,
-} from '../formats/v8/cpu-profile/testing.ts'
 import { languageExtensionToPrimary } from '../languages.ts'
 import { cliPath, compileCachePath, runCli } from './testing.ts'
 
@@ -1068,52 +1064,6 @@ test.concurrent(
   },
 )
 
-test.concurrent.each([
-  {
-    scenario: `under an explicit format`,
-    args: [`--format`, `v8-cpu-profile`],
-    input: crashingV8CpuProfile,
-  },
-  {
-    scenario: `under auto-detection`,
-    args: [],
-    input: crashingV8CpuProfile,
-  },
-  {
-    scenario: `lazily, under an explicit format`,
-    args: [`--format`, `v8-cpu-profile`],
-    input: lazilyCrashingV8CpuProfile,
-  },
-  {
-    scenario: `lazily, under auto-detection`,
-    args: [],
-    input: lazilyCrashingV8CpuProfile,
-  },
-])(
-  `reports an input that crashes a parser as unusable, with a bug report caveat, $scenario`,
-  async ({ args, input }) => {
-    const { status, stderr } = await runCli(args, input)
-
-    expect(status).toBe(1)
-    const [errorLine, causeLine, ...caveatLines] = stderr.split(`\n`)
-    expect(errorLine).toBe(
-      `error: stdin: v8-cpu-profile: failed to parse the input`,
-    )
-    expect(causeLine).toMatch(/^ {2}caused by: /u)
-    const traceLines = caveatLines.splice(3)
-    expect(caveatLines).toStrictEqual([
-      `If the input opens in its profiler, report this as a bug in ${packageJson.name}:`,
-      `${packageJson.bugs.url}/new`,
-      `Include the command you ran, the input if you can share it without sensitive data, and this trace:`,
-    ])
-    expect(traceLines[0]).toMatch(/^TypeError: /u)
-    expect(
-      traceLines.slice(1, -1).every(line => line.startsWith(`    at `)),
-    ).toBe(true)
-    expect(traceLines.at(-1)).toBe(``)
-  },
-)
-
 test.concurrent(
   `lists each format's reason under a detection several formats rejected`,
   async () => {
@@ -1123,22 +1073,18 @@ test.concurrent(
       $schema: `https://www.speedscope.app/file-format-schema.json`,
       shared: {},
       profiles: [],
-      nodes: [{ id: 1, callFrame: null }],
-      startTime: 0,
-      endTime: 1,
-      samples: [],
-      timeDeltas: [1],
+      nodes: [],
+      timeDeltas: [],
     })
 
     const { status, stderr } = await runCli([], almostBoth)
 
     expect(status).toBe(1)
-    expect(stderr.split(`\n`).slice(0, 5)).toStrictEqual([
+    expect(stderr.split(`\n`).slice(0, 4)).toStrictEqual([
       `error: stdin: could not detect the profile format, rejected by speedscope and v8-cpu-profile`,
       `  speedscope: failed to parse the input`,
       `    caused by: Cannot read properties of undefined (reading 'map')`,
-      `  v8-cpu-profile: failed to parse the input`,
-      `    caused by: Cannot destructure property 'functionName' of 'callFrame' as it is null.`,
+      `  v8-cpu-profile: nodes must be an array and startTime and endTime must be numbers`,
     ])
   },
 )
