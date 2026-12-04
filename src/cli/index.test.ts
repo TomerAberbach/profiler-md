@@ -673,6 +673,15 @@ test.concurrent.each([
   expect(stdout).toMatch(expectedCpuProfileMarkdown)
 })
 
+test.concurrent(`converts a gzipped binary profile`, async () => {
+  const { status, stdout } = await runCli([
+    inputPath(`go.go.threadcreate.base.pprof`),
+  ])
+
+  expect(status).toBe(0)
+  expect(stdout).toMatch(/^# /u)
+})
+
 test.concurrent(
   `--source-maps applies source maps to profile locations`,
   async () => {
