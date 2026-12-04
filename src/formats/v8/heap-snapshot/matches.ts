@@ -1,25 +1,6 @@
-export const matchesV8HeapSnapshot = (json: unknown): boolean => {
-  if (typeof json !== `object` || json === null) {
-    return false
-  }
+import { isArray, object } from '../../../helpers/decode.ts'
 
-  const { snapshot, edges } = json as Record<string, unknown>
-  if (typeof snapshot !== `object` || snapshot === null) {
-    return false
-  }
-
-  const { meta } = snapshot as Record<string, unknown>
-  if (
-    typeof meta !== `object` ||
-    meta === null ||
-    !Array.isArray((meta as Record<string, unknown>).node_fields)
-  ) {
-    return false
-  }
-
-  if (!Array.isArray(edges)) {
-    return false
-  }
-
-  return true
-}
+export const matchesV8HeapSnapshot = object({
+  snapshot: object({ meta: object({ node_fields: isArray }) }),
+  edges: isArray,
+})
