@@ -1,7 +1,6 @@
 import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesV8HeapProfile } from './matches.ts'
 import { parseV8HeapProfile } from './parse.ts'
-import type { V8HeapProfile } from './parse.ts'
 
 export const v8HeapProfileFormatSpec = {
   id: `v8-heap-profile`,
@@ -13,6 +12,5 @@ export const v8HeapProfileFormatSpec = {
   fallbackOrigin: `chrome`,
   type: `json`,
   matches: matchesV8HeapProfile,
-  parse: (json, recordTally) =>
-    parseV8HeapProfile(json as V8HeapProfile, recordTally),
+  parse: parseV8HeapProfile,
 } as const satisfies JsonFormatSpec

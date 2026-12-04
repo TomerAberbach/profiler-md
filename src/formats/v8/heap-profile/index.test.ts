@@ -676,7 +676,7 @@ describe(`malformed profiles`, () => {
         ...structuredClone(baseProfile),
         samples: [
           ...baseProfile.samples,
-          { size: 100, nodeId: missingNodeId as number, ordinal: 5 },
+          { size: 100, nodeId: missingNodeId, ordinal: 5 },
         ],
       }
 
@@ -705,4 +705,40 @@ describe(`malformed profiles`, () => {
       ])
     },
   )
+
+  test(`skips a node and a sample of another shape, with a warning`, () => {
+    const { head } = structuredClone(baseProfile)
+    const profile = {
+      head: {
+        ...head,
+        children: [...head.children, null, { id: 99, children: [] }],
+      },
+      samples: [...baseProfile.samples, null],
+    }
+
+    const md = convertJsonToMd(
+      v8HeapProfileFormatSpec,
+      profile,
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
+    )
+
+    expect(md).toBe(
+      convertJsonToMd(
+        v8HeapProfileFormatSpec,
+        structuredClone(baseProfile),
+        normalizeProfileToMdOptions({ baseURL: `/project` }),
+      ),
+    )
+    const originLogs = [
+      `debug: origin candidates, in priority order: node, chrome`,
+      `info: detected origin: node`,
+      `debug: node is marked by the entry readFileSync in node:fs`,
+    ]
+    expectLogs([
+      ...originLogs,
+      `warn: skipped 2 nodes of another shape`,
+      `warn: skipped 1 sample of another shape`,
+      ...originLogs,
+    ])
+  })
 })

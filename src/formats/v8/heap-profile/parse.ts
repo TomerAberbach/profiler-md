@@ -1,3 +1,10 @@
+import {
+  isArray,
+  isNumber,
+  isUnknown,
+  object,
+} from '../../../helpers/decode.ts'
+import type { Decoded } from '../../../helpers/decode.ts'
 import { formatBytes } from '../../../helpers/format.ts'
 import type {
   CallStackProfile,
@@ -8,60 +15,72 @@ import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
 import {
   callFrameToStackFrame,
+  isV8CallFrame,
   makeStackFrameIndicesResolver,
 } from '../common.ts'
-import type { V8CallFrame } from '../common.ts'
 
 /**
  * @see https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/inspector/v8-heap-profiler-agent-impl.cc
  */
-export type V8HeapProfile = {
-  /** Root node of the allocation call tree. */
-  head: V8HeapProfileNode
+const isV8HeapProfile = object({
+  /**
+   * Root {@link V8HeapProfileNode} of the allocation call tree.
+   */
+  head: isUnknown,
 
-  /** Individual allocation samples, each referencing a node in the call tree. */
-  samples: V8HeapProfileSample[]
-}
+  /**
+   * Individual allocation samples, which {@link isV8HeapProfileSample} decodes,
+   * each referencing a node in the call tree.
+   */
+  samples: isArray,
+})
 
-export type V8HeapProfileNode = {
+type V8HeapProfile = Decoded<typeof isV8HeapProfile>
+
+const isV8HeapProfileNode = object({
   /**
    * The allocating function and its definition position. V8's
    * `AllocationProfile::Node` documents the line the function starts at, not
    * the line of the allocation.
    */
-  callFrame: V8CallFrame
+  callFrame: isV8CallFrame,
 
   /**
    * Bytes this node allocated directly, excluding its callees (size × count).
    */
-  selfSize: number
+  selfSize: isUnknown,
 
   /** Unique identifier used to correlate samples back to this node. */
-  id: number
-  children: V8HeapProfileNode[]
-}
+  id: isNumber,
 
-type V8HeapProfileSample = {
+  /** The {@link V8HeapProfileNode}s this node called. */
+  children: isArray,
+})
+
+export type V8HeapProfileNode = Decoded<typeof isV8HeapProfileNode>
+
+const isV8HeapProfileSample = object({
   /** Bytes attributed to this allocation sample (size × count). */
-  size: number
+  size: isUnknown,
 
   /** The node ID in the call tree where this allocation occurred. */
-  nodeId: number
+  nodeId: isUnknown,
 
   /** Time-ordered sequence number. */
-  ordinal: number
-}
+  ordinal: isUnknown,
+})
 
 export const parseV8HeapProfile = (
-  profile: V8HeapProfile,
+  profile: unknown,
   recordTally: RecordTally,
 ): CallStackProfile[] => {
-  // The observations read the samples lazily, after auto-detection has moved
-  // on.
-  if (!Array.isArray(profile.samples)) {
+  if (!isV8HeapProfile(profile)) {
     throw new FormatParseError(`samples must be an array`)
   }
-  const { flatNodes, idToIndex, indexToParentIndex } = flattenCallTree(profile)
+  const { flatNodes, idToIndex, indexToParentIndex } = flattenCallTree(
+    profile,
+    recordTally,
+  )
   const frames = flatNodes.map(nodeToStackFrame)
 
   return [
@@ -81,32 +100,34 @@ export const parseV8HeapProfile = (
 }
 
 /**
- * Flattens the call tree, reindexing each node's ID to its flattened position,
- * which doubles as its index in the parsed profile's `frames`, and returns the
- * flattened nodes with the mappings from original ID to position and from
- * position to parent position (`-1` for the root).
+ * Flattens the call tree, where each node's position is its index in the parsed
+ * profile's `frames`, and returns the flattened nodes with the mappings from ID
+ * to position and from position to parent position (`-1` for the root).
  */
 const flattenCallTree = (
   profile: V8HeapProfile,
+  recordTally: RecordTally,
 ): {
   flatNodes: V8HeapProfileNode[]
-  idToIndex: Map<number, number>
+  idToIndex: number[]
   indexToParentIndex: number[]
 } => {
   const flatNodes: V8HeapProfileNode[] = []
-  // An array would resolve a sample's node ID of `length` or `toString`.
-  const idToIndex = new Map<number, number>()
+  const idToIndex: number[] = []
   const indexToParentIndex: number[] = []
 
-  const stack: { node: V8HeapProfileNode; parentIndex: number }[] = [
+  const stack: { node: unknown; parentIndex: number }[] = [
     { node: profile.head, parentIndex: -1 },
   ]
   do {
     const { node, parentIndex } = stack.pop()!
+    if (!isV8HeapProfileNode(node)) {
+      recordTally.skipped(`node`, `of another shape`)
+      continue
+    }
 
     const index = flatNodes.length
-    idToIndex.set(node.id, index)
-    node.id = index
+    idToIndex[node.id] = index
     flatNodes.push(node)
     indexToParentIndex.push(parentIndex)
 
@@ -149,7 +170,7 @@ const VM_STATE_FRAME_NAMES: ReadonlyMap<string, string> = new Map([
 
 function* heapObservations(
   profile: V8HeapProfile,
-  idToIndex: Map<number, number>,
+  idToIndex: number[],
   indexToParentIndex: number[],
   recordTally: RecordTally,
 ): Iterable<Observation> {
@@ -157,17 +178,23 @@ function* heapObservations(
   let missingNodeSamples = 0
   let missingNodeBytes = 0
   let sizelessSamples = 0
-  for (const { size, nodeId } of profile.samples) {
+  let undecodedSamples = 0
+  for (const sample of profile.samples) {
+    if (!isV8HeapProfileSample(sample)) {
+      undecodedSamples++
+      continue
+    }
+    const { size, nodeId } = sample
     // V8's sampling heap profiler, which Node's `--heap-prof` writes, returns a
     // sample whose node the call tree omits:
     // https://issues.chromium.org/issues/566593637
-    const nodeIndex = idToIndex.get(nodeId)
+    const nodeIndex = isNumber(nodeId) ? idToIndex[nodeId] : undefined
     if (nodeIndex === undefined) {
       missingNodeSamples++
-      missingNodeBytes += typeof size === `number` ? size : 0
+      missingNodeBytes += isNumber(size) ? size : 0
       continue
     }
-    if (typeof size !== `number`) {
+    if (!isNumber(size)) {
       sizelessSamples++
       continue
     }
@@ -186,4 +213,5 @@ function* heapObservations(
     missingNodeSamples,
   )
   recordTally.skipped(`sample`, `without a size`, sizelessSamples)
+  recordTally.skipped(`sample`, `of another shape`, undecodedSamples)
 }
