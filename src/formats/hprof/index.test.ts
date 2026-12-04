@@ -672,6 +672,51 @@ describe(`malformed dumps`, () => {
     ])
   })
 
+  test.each([
+    { scenario: `itself`, superId: ENTRY_CLASS },
+    { scenario: `its own subclass`, superId: HOLDER_CLASS },
+  ])(
+    `reads an instance of a class whose superclass is $scenario, with a warning`,
+    ({ superId }) => {
+      const md = convert(
+        makeHprof({
+          classes: [
+            {
+              id: ENTRY_CLASS,
+              name: `com/example/Derived`,
+              superId,
+              fields: [{ name: `own`, type: HPROF_OBJECT }],
+            },
+            {
+              id: HOLDER_CLASS,
+              name: `com/example/Base`,
+              superId: ENTRY_CLASS,
+            },
+            { id: STRING_CLASS, name: `com/example/Held` },
+          ],
+          instances: [
+            {
+              id: ENTRY,
+              classId: ENTRY_CLASS,
+              fields: { own: HOLDER },
+              unlaidOutBytes: 8,
+            },
+            { id: HOLDER, classId: STRING_CLASS },
+          ],
+          roots: [{ id: ENTRY, tag: HPROF_ROOT_JNI_GLOBAL }],
+        }),
+      )
+
+      expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
+        [`com.example.Held ←.own– com.example.Derived`],
+      ])
+      expectLogs([
+        ...originLogs,
+        `warn: skipped 8 bytes of instance field values whose class or a superclass has no class dump`,
+      ])
+    },
+  )
+
   test(`rejects a dump whose every heap dump sub-record runs past its record`, () => {
     expect(() =>
       hprofFormatSpec.parse(

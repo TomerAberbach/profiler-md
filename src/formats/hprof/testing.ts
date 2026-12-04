@@ -124,16 +124,19 @@ export const makeHprof = ({
   const classById = new Map(
     classes.map(dumpedClass => [dumpedClass.id, dumpedClass]),
   )
-  const fieldsOf = (classId: number): { name: string; type: number }[] => {
+  const fieldsOf = (
+    classId: number,
+    subclassIds: number[] = [],
+  ): { name: string; type: number }[] => {
     const dumpedClass = classById.get(classId)
-    if (!dumpedClass) {
+    if (!dumpedClass || subclassIds.includes(classId)) {
       return []
     }
     return [
       ...(dumpedClass.fields ?? []),
       ...(dumpedClass.superId === undefined
         ? []
-        : fieldsOf(dumpedClass.superId)),
+        : fieldsOf(dumpedClass.superId, [...subclassIds, classId])),
     ]
   }
 

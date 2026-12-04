@@ -1196,6 +1196,8 @@ const flattenedFieldsOf = (
     return dumpedClass.flattenedFields
   }
 
+  // A class that is its own superclass finds these instead of recursing forever.
+  dumpedClass.flattenedFields = MISSING_CLASS_FIELDS
   const { superObjectId } = dumpedClass
   const superFields =
     superObjectId === 0
