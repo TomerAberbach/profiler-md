@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { brotliCompress, constants, gzip } from 'node:zlib'
-import { expect, test, vi } from 'vitest'
+import { afterAll, expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { inputPath } from '../formats/testing.ts'
 import { languageExtensionToPrimary } from '../languages.ts'
@@ -37,17 +37,55 @@ const execFileAsync = promisify(execFile)
 // contention) converts to the no-data message
 const MARKDOWN_OR_NO_DATA = /^(?:# |No profiles were recorded\.)/u
 
-// One input is enough to exercise these general flags.
-const cpuProfilePath = inputPath(`javascript.node.base.cpuprofile`)
-const cpuProfileContent = await readFile(cpuProfilePath)
-// The generated file the `typeCheckProject` frame is in, at the temporary
-// path the input was generated under, which a regeneration changes.
-const tscWorkloadUrl = (
-  JSON.parse(cpuProfileContent.toString()) as {
-    nodes: { callFrame: { url: string } }[]
-  }
-).nodes.find(node => node.callFrame.url.endsWith(`/tsc-workload.mjs`))!
-  .callFrame.url
+const projectUrl = `file:///home/user/project`
+const tscWorkloadUrl = `${projectUrl}/tsc-workload.mjs`
+const callFrame = (
+  functionName: string,
+  url = ``,
+  lineNumber = -1,
+  columnNumber = -1,
+) => ({ functionName, scriptId: `0`, url, lineNumber, columnNumber })
+
+// The CLI tests convert this profile on most of their spawns, so it is small.
+const cpuProfileContent = Buffer.from(
+  JSON.stringify({
+    nodes: [
+      { id: 1, callFrame: callFrame(`(root)`), children: [2, 4, 5] },
+      {
+        id: 2,
+        callFrame: callFrame(`typeCheckProject`, tscWorkloadUrl, 2, 32),
+        children: [3],
+      },
+      {
+        id: 3,
+        callFrame: callFrame(
+          `recursiveTypeRelatedTo`,
+          `${projectUrl}/node_modules/typescript/lib/typescript.js`,
+          10,
+          4,
+        ),
+      },
+      {
+        id: 4,
+        callFrame: callFrame(
+          `wrapSafe`,
+          `node:internal/modules/cjs/loader`,
+          20,
+          17,
+        ),
+      },
+      { id: 5, callFrame: callFrame(`(garbage collector)`) },
+    ],
+    startTime: 0,
+    endTime: 10_000,
+    samples: [2, 3, 3, 3, 3, 3, 4, 4, 5, 5],
+    timeDeltas: new Array<number>(10).fill(1000),
+  }),
+)
+const cpuProfileDirectory = await mkdtemp(join(tmpdir(), `profiler-md-`))
+const cpuProfilePath = join(cpuProfileDirectory, `profile.cpuprofile`)
+await writeFile(cpuProfilePath, cpuProfileContent)
+afterAll(() => rm(cpuProfileDirectory, { recursive: true }))
 // Maps the `typeCheckProject` frame (tsc-workload.mjs line 2 col 32,
 // 0-based) to /mapped/original.ts line 1 col 0
 const typeCheckProjectMappings = `${`;`.repeat(2)}gCAAA`
@@ -158,10 +196,11 @@ test.concurrent(
   async () => {
     // The Markdown exceeds the pipe buffer, so the CLI's write is still in
     // flight when `head` reads its line and exits.
+    const largeInputPath = inputPath(`javascript.node.base.cpuprofile`)
     const reader = spawn(`head`, [`-n`, `1`], {
       stdio: [`pipe`, `pipe`, `inherit`],
     })
-    const child = spawn(process.execPath, [cliPath, cpuProfilePath], {
+    const child = spawn(process.execPath, [cliPath, largeInputPath], {
       stdio: [`ignore`, reader.stdin, `pipe`],
       env: { ...process.env, NODE_COMPILE_CACHE: compileCachePath },
     })
@@ -317,24 +356,18 @@ test
   .concurrent(
     `--base-url makes file paths relative to the given directory`,
     async () => {
-      // The inputs were generated under random nix temporary directories in
-      // /private/tmp
-      const baseURL = `/private/tmp`
+      const baseURL = `/home/user`
 
       const { stdout } = await runCli([cpuProfilePath, `--base-url`, baseURL])
 
-      expect(stdout).not.toContain(`${baseURL}/nix-shell`)
-      expect(stdout).toContain(`./nix-shell`)
+      expect(stdout).not.toContain(`${baseURL}/project`)
+      expect(stdout).toContain(`./project`)
     },
   )
 
 test.concurrent(
   `--base-url auto makes file paths relative to their inferred common ancestor`,
   async () => {
-    // The input's workload code is under this directory on the machine that
-    // generated it
-    const profiledProjectDirectory = `/Users/tomer/Documents/work/code`
-
     const { status, stdout } = await runCli([
       cpuProfilePath,
       `--base-url`,
@@ -343,7 +376,7 @@ test.concurrent(
 
     expect(status).toBe(0)
     expect(stdout).toMatch(/^# /u)
-    expect(stdout).not.toContain(profiledProjectDirectory)
+    expect(stdout).toContain(`./tsc-workload.mjs`)
   },
 )
 

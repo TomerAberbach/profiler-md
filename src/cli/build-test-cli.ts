@@ -28,6 +28,8 @@ const buildTestCli = async (): Promise<void> => {
     entry: [join(root, `src/cli/index.ts`)],
     outDir: join(testCliDirectory, `dist/cli`),
     platform: `node`,
+    // Resolving each dependency's modules takes a quarter of a spawn's CPU time.
+    deps: { alwaysBundle: [/.*/u] },
     dts: false,
     logLevel: `silent`,
   })
