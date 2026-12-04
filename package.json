@@ -76,7 +76,7 @@
   "scripts": {
     "format:base": "prettier --cache --write",
     "format": "pnpm format:base .",
-    "lint:base": "eslint --cache --cache-location node_modules/.cache/eslint/ --fix",
+    "lint:base": "eslint --cache --cache-location node_modules/.cache/eslint/ --concurrency auto --fix",
     "lint": "pnpm lint:base .",
     "typecheck": "tsc --noEmit",
     "knip": "knip",
@@ -101,7 +101,7 @@
     "check-bash": "./scripts/check-bash",
     "check": "node scripts/check.ts",
     "check:inputs": "node scripts/check.ts inputs",
-    "check:static": "node scripts/check.ts static",
+    "check:static": "node scripts/check.ts source build lint",
     "prepublishOnly": "pnpm build"
   },
   "prettier": "@tomer/prettier-config",
