@@ -1,9 +1,19 @@
+import {
+  isArray,
+  isNumber,
+  isString,
+  isUnknown,
+  object,
+  optional,
+} from '../../helpers/decode.ts'
+import type { Decoded } from '../../helpers/decode.ts'
 import type {
   CallStackProfile,
   Observation,
 } from '../../modalities/call-stack-profile/index.ts'
 import { SAMPLES, SECONDS_METRIC } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
+import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
 
 /**
@@ -12,87 +22,105 @@ import type { RecordTally } from '../spec.ts'
  * `sampleStackTraces`/`sampleDurations` pair, and it still reads that layout on
  * its compatibility path. The serialization version stayed 1 across the change.
  */
-export type WebKitTimelineRecording = {
-  version: number
+const isWebKitTimelineRecording = object({
+  version: isUnknown,
 
-  recording: {
+  recording: object({
     /**
-     * The samples per profiled target (the page and each worker).
+     * The samples per profiled target (the page and each worker), which
+     * {@link isWebKitTarget} decodes.
      */
-    samples?: {
-      /**
-       * The call stacks the target's samples observed.
-       *
-       * Parallel to `durations`.
-       */
-      stackTraces: WebKitStackTrace[]
-
-      /**
-       * The duration in seconds of each of the target's samples.
-       *
-       * Parallel to `stackTraces`.
-       */
-      durations: number[]
-    }[]
+    samples: optional(isArray),
 
     /**
      * The call stacks observed in the recording, in the layout `samples`
-     * replaced.
+     * replaced, which {@link isWebKitStackTrace} decodes.
      *
-     * Parallel to {@link WebKitTimelineRecording.recording.sampleDurations}.
+     * Parallel to `sampleDurations`.
      */
-    sampleStackTraces?: WebKitStackTrace[]
+    sampleStackTraces: optional(isArray),
 
     /**
      * The duration in seconds of each sample, in the layout `samples`
      * replaced.
      *
-     * Parallel to {@link WebKitTimelineRecording.recording.sampleStackTraces}.
+     * Parallel to `sampleStackTraces`.
      */
-    sampleDurations?: number[]
-  }
-}
+    sampleDurations: optional(isArray),
+  }),
+})
 
-/** A sample's call stack, with its frames in callee-to-caller order. */
-type WebKitStackTrace = { stackFrames: WebKitStackFrame[] }
+export type WebKitTimelineRecording = Decoded<typeof isWebKitTimelineRecording>
 
-export type WebKitStackFrame = {
+export const isWebKitTarget = object({
+  /**
+   * The call stacks the target's samples observed, which
+   * {@link isWebKitStackTrace} decodes.
+   *
+   * Parallel to `durations`.
+   */
+  stackTraces: isArray,
+
+  /**
+   * The duration in seconds of each of the target's samples.
+   *
+   * Parallel to `stackTraces`.
+   */
+  durations: isArray,
+})
+
+/**
+ * A sample's call stack, with its {@link WebKitStackFrame}s in callee-to-caller
+ * order.
+ */
+const isWebKitStackTrace = object({ stackFrames: isArray })
+
+const isWebKitStackFrame = object({
   /**
    * WebKit's internal unique identifier for the script that contains the
    * function.
    */
-  sourceID: string
+  sourceID: isUnknown,
 
-  name: string
+  name: isString,
 
   /**
    * The 1-based line number of the function definition location, or -1 if
    * unknown.
    */
-  line: number
+  line: isNumber,
 
   /**
    * The 1-based column number of the function definition location, or -1 if
    * unknown.
    */
-  column: number
+  column: isNumber,
 
-  url: string
+  url: isString,
 
   /**
-   * The location of the executing expression within this frame, or absent if
-   * unknown. For the innermost frame, this is the point of execution in the
-   * function body. For outer frames, this is the call site of the callee.
+   * The location of the executing expression within this frame, which
+   * {@link isWebKitExpressionLocation} decodes, or absent if unknown. For the
+   * innermost frame, this is the point of execution in the function body. For
+   * outer frames, this is the call site of the callee.
    */
-  expressionLocation?: { line: number; column: number }
-}
+  expressionLocation: isUnknown,
+})
+
+export type WebKitStackFrame = Decoded<typeof isWebKitStackFrame>
+
+const isWebKitExpressionLocation = object({ line: isNumber, column: isUnknown })
 
 export const parseWebKitTimelineRecording = (
-  {
-    recording: { samples, sampleStackTraces, sampleDurations },
-  }: WebKitTimelineRecording,
+  recording: unknown,
   recordTally: RecordTally,
 ): CallStackProfile[] => {
+  if (!isWebKitTimelineRecording(recording)) {
+    throw new FormatParseError(
+      `samples, sampleStackTraces, and sampleDurations must be arrays`,
+    )
+  }
+  const { samples, sampleStackTraces, sampleDurations } = recording.recording
   const { frames, intern } = createStackFrameInterner()
   const observations: Observation[] = []
   // The legacy layout is the current one with a single target. Every target
@@ -101,23 +129,39 @@ export const parseWebKitTimelineRecording = (
   const targets = samples ?? [
     { stackTraces: sampleStackTraces ?? [], durations: sampleDurations ?? [] },
   ]
-  let skippedSamples = 0
-  for (const { stackTraces, durations } of targets) {
+  let durationlessSamples = 0
+  let undecodedSamples = 0
+  for (const target of targets) {
+    if (!isWebKitTarget(target)) {
+      recordTally.skipped(`target`, `of another shape`)
+      continue
+    }
+    const { stackTraces, durations } = target
     const sampleCount = Math.min(stackTraces.length, durations.length)
-    skippedSamples += stackTraces.length - sampleCount
+    durationlessSamples += stackTraces.length - sampleCount
     for (let index = 0; index < sampleCount; index++) {
-      const { stackFrames } = stackTraces[index]!
+      const duration = durations[index]
+      if (!isNumber(duration)) {
+        durationlessSamples++
+        continue
+      }
+      const stackFrames = decodeStackFrames(stackTraces[index])
+      if (!stackFrames) {
+        undecodedSamples++
+        continue
+      }
       // A sample without frames is a stackless observation, which Web
       // Inspector counts at the root of its call tree.
       const leaf = stackFrames[0]
       observations.push({
-        values: [durations[index]!],
+        values: [duration],
         frameIndices: stackFrames.map(intern),
         ...(leaf && { executingLine: executingLine(leaf) }),
       })
     }
   }
-  recordTally.skipped(`sample`, `without a duration`, skippedSamples)
+  recordTally.skipped(`sample`, `without a duration`, durationlessSamples)
+  recordTally.skipped(`sample`, `of another shape`, undecodedSamples)
 
   return [
     {
@@ -129,6 +173,14 @@ export const parseWebKitTimelineRecording = (
     },
   ]
 }
+
+const decodeStackFrames = (
+  stackTrace: unknown,
+): readonly WebKitStackFrame[] | undefined =>
+  isWebKitStackTrace(stackTrace) &&
+  stackTrace.stackFrames.every(isWebKitStackFrame)
+    ? stackTrace.stackFrames
+    : undefined
 
 /**
  * Frames are inlined per record rather than in a shared table, so dedup them
@@ -183,6 +235,9 @@ const frameToStackFrame = (frame: WebKitStackFrame): StackFrame => {
 }
 
 const executingLine = (leafFrame: WebKitStackFrame): number | undefined => {
-  const line = leafFrame.expressionLocation?.line
-  return line === undefined || line === -1 ? undefined : line
+  const { expressionLocation } = leafFrame
+  return isWebKitExpressionLocation(expressionLocation) &&
+    expressionLocation.line !== -1
+    ? expressionLocation.line
+    : undefined
 }
