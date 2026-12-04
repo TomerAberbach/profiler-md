@@ -1,11 +1,16 @@
 import { expect, test, vi } from 'vitest'
 import { parseExampleFilename } from '../formats/examples.ts'
 import { aggregateInput } from '../formats/index.ts'
-import { injectedInputs, inputWarnings, readInput } from '../formats/testing.ts'
+import {
+  aggregationLogs,
+  injectedInputs,
+  inputWarnings,
+  readInput,
+} from '../formats/testing.ts'
 import { modalitySpecOf } from '../modalities/registry.ts'
 import type { AggregatedInput } from '../modalities/registry.ts'
 import { normalizeProfileToMdOptions } from '../options.ts'
-import { takeUnassertedLogs } from '../testing.ts'
+import { expectLogs } from '../testing.ts'
 import { pprofJlOriginSpec } from './specs/pprof-jl.ts'
 
 vi.setConfig({ testTimeout: 125_000 })
@@ -199,7 +204,10 @@ test.each(groupByExample(inputFilenames))(
         readInput(filename),
         normalizeProfileToMdOptions(),
       )
-      expect(takeUnassertedLogs()).toStrictEqual(inputWarnings(filename))
+      expectLogs([
+        ...aggregationLogs(filename, { recorded: inputs.length > 0 }),
+        ...inputWarnings(filename),
+      ])
       return inputs
     }
     const matchKeysOf = (filename: string): Set<string> => {
