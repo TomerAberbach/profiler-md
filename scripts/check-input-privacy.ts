@@ -6,6 +6,12 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import {
+  isMainThread,
+  parentPort,
+  Worker,
+  workerData,
+} from 'node:worker_threads'
 import { lintSource } from '@secretlint/core'
 import { presetRecommend } from '@secretlint/core/builtin'
 import { parseCookie, parseSetCookie } from 'cookie'
@@ -14,8 +20,13 @@ import {
   decompressIdentified,
   tryDecompressBrotli,
 } from '../src/formats/compression.ts'
+import { runOnWorkers } from './helpers/worker-pool.ts'
 
-type Finding = { rule: Rule; values: Map<string, number> }
+type Finding = {
+  // Without the rule's function, which no thread can send another.
+  rule: Pick<Rule, `name` | `description`>
+  values: Map<string, number>
+}
 
 type Rule = {
   name: string
@@ -148,7 +159,6 @@ const opaqueFinding = (bytes: Uint8Array): Finding | undefined => {
     rule: {
       name: `opaque`,
       description: `bytes that read as compressed or encrypted, which no rule can match. A compression the pipeline does not strip?`,
-      matches: () => [],
     },
     values: new Map([[`${entropy.toFixed(2)} bits per byte`, 1]]),
   }
@@ -201,7 +211,7 @@ const ruleFinding = async (
     values.set(value, (values.get(value) ?? 0) + 1)
   }
   return values.size > 0 && values.size >= (rule.threshold ?? 1)
-    ? { rule, values }
+    ? { rule: { name: rule.name, description: rule.description }, values }
     : undefined
 }
 
@@ -657,30 +667,63 @@ const report = (path: string, findings: Finding[]): void => {
   }
 }
 
-const paths =
-  process.argv.length > 2 ? process.argv.slice(2) : committedInputs()
+/** Returns whether every input passed. */
+const checkInputs = async (): Promise<boolean> => {
+  const paths =
+    process.argv.length > 2 ? process.argv.slice(2) : committedInputs()
+  const allowed = new Set([
+    ...(await assetMatches()),
+    ...ALLOWLIST.map(({ value }) => value),
+  ])
 
-const allowed = new Set([
-  ...(await assetMatches()),
-  ...ALLOWLIST.map(({ value }) => value),
-])
-
-let failed = 0
-for (const path of paths) {
-  const findings = await checkInput(path, allowed)
-  if (findings.length > 0) {
-    failed++
-    report(path, findings)
+  const pathToFindings = await checkOnWorkers(paths, allowed)
+  const failedPaths = paths.filter(path => pathToFindings.get(path)!.length > 0)
+  for (const path of failedPaths) {
+    report(path, pathToFindings.get(path)!)
   }
-}
+  if (failedPaths.length > 0) {
+    console.error(
+      `\n${failedPaths.length} of ${paths.length} inputs contain sensitive data about the generating machine. Regenerate them without it (see docs/languages/ for the profiler's flags), or redact it.`,
+    )
+    return false
+  }
 
-if (failed > 0) {
-  console.error(
-    `\n${failed} of ${paths.length} inputs contain sensitive data about the generating machine. Regenerate them without it (see docs/languages/ for the profiler's flags), or redact it.`,
-  )
-  process.exitCode = 1
-} else {
   console.log(
     `${paths.length} inputs contain no sensitive data about the generating machine`,
   )
+  return true
+}
+
+const checkOnWorkers = async (
+  paths: string[],
+  allowed: Set<string>,
+): Promise<Map<string, Finding[]>> => {
+  const pathToFindings = new Map<string, Finding[]>()
+  await runOnWorkers<string, Finding[]>({
+    createWorker: () =>
+      new Worker(new URL(import.meta.url), { workerData: allowed }),
+    // Largest first, so no worker starts a large input as the others finish.
+    tasks: paths.toSorted(
+      (path1, path2) => statSync(path2).size - statSync(path1).size,
+    ),
+    onResult: (findings, path) => {
+      pathToFindings.set(path, findings)
+      return true
+    },
+  })
+  return pathToFindings
+}
+
+const postFindings = async (path: string): Promise<void> => {
+  parentPort!.postMessage(await checkInput(path, workerData as Set<string>))
+}
+
+if (isMainThread) {
+  if (!(await checkInputs())) {
+    process.exitCode = 1
+  }
+} else {
+  parentPort!.on(`message`, (path: string) => {
+    void postFindings(path)
+  })
 }
