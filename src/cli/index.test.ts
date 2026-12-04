@@ -12,45 +12,78 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { brotliCompress, constants, gzip } from 'node:zlib'
+import { brotliCompress, gzip } from 'node:zlib'
 import { expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { inputPath } from '../formats/testing.ts'
+import {
+  makeV8CallFrame,
+  makeV8CpuProfileRoot,
+} from '../formats/v8/cpu-profile/testing.ts'
 import { languageExtensionToPrimary } from '../languages.ts'
-import { cliPath, compileCachePath, runCli } from './testing.ts'
+import {
+  cliPath,
+  compileCachePath,
+  runCli,
+  testCliDirectory,
+} from './testing.ts'
 
 // Each test spawns the CLI in a subprocess, which can outlast the default 5s.
 vi.setConfig({ testTimeout: 125_000 })
 
 const gzipAsync = promisify(gzip)
-const brotliCompressAsync = async (data: Buffer): Promise<Buffer> =>
-  promisify(brotliCompress)(data, {
-    params: {
-      // The default quality takes about 20s on a 10 MB input, and every quality
-      // decompresses the same way.
-      [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MIN_QUALITY,
-    },
-  })
+const brotliCompressAsync = promisify(brotliCompress)
 const execFileAsync = promisify(execFile)
 
-// An input whose profiler recorded nothing (e.g. a lock profile with no
-// contention) converts to the no-data message
-const MARKDOWN_OR_NO_DATA = /^(?:# |No profiles were recorded\.)/u
-
-// One input is enough to exercise these general flags.
-const cpuProfilePath = inputPath(`javascript.node.base.cpuprofile`)
-const cpuProfileContent = await readFile(cpuProfilePath)
-// The generated file the `typeCheckProject` frame is in, at the temporary
-// path the input was generated under, which a regeneration changes.
-const tscWorkloadUrl = (
-  JSON.parse(cpuProfileContent.toString()) as {
-    nodes: { callFrame: { url: string } }[]
-  }
-).nodes.find(node => node.callFrame.url.endsWith(`/tsc-workload.mjs`))!
-  .callFrame.url
-// Maps the `typeCheckProject` frame (tsc-workload.mjs line 2 col 32,
-// 0-based) to /mapped/original.ts line 1 col 0
-const typeCheckProjectMappings = `${`;`.repeat(2)}gCAAA`
+const projectUrl = `file:///home/user/project`
+const tscWorkloadUrl = `${projectUrl}/tsc-workload.mjs`
+// Most tests spawn a CLI that converts this profile, so it is small.
+const cpuProfileContent = Buffer.from(
+  JSON.stringify({
+    nodes: [
+      makeV8CpuProfileRoot([2, 4, 5]),
+      {
+        id: 2,
+        hitCount: 1,
+        callFrame: makeV8CallFrame(`typeCheckProject`, tscWorkloadUrl),
+        children: [3],
+      },
+      {
+        id: 3,
+        hitCount: 5,
+        callFrame: makeV8CallFrame(
+          `recursiveTypeRelatedTo`,
+          `${projectUrl}/node_modules/typescript/lib/typescript.js`,
+        ),
+      },
+      {
+        id: 4,
+        hitCount: 2,
+        callFrame: makeV8CallFrame(
+          `wrapSafe`,
+          `node:internal/modules/cjs/loader`,
+        ),
+      },
+      {
+        id: 5,
+        hitCount: 2,
+        callFrame: makeV8CallFrame(`(garbage collector)`, ``),
+      },
+    ],
+    startTime: 0,
+    endTime: 10_000,
+    timeDeltas: [],
+  }),
+)
+const cpuProfilePath = join(testCliDirectory, `profile.cpuprofile`)
+await writeFile(cpuProfilePath, cpuProfileContent)
+// Exceeds the pipe buffer, so the CLI reads it in several chunks.
+const pipedCpuProfileContent = Buffer.concat([
+  cpuProfileContent,
+  Buffer.alloc(1024 * 1024, ` `),
+])
+// Maps the `typeCheckProject` frame to the start of /mapped/original.ts.
+const typeCheckProjectMappings = `AAAA`
 const expectedCpuProfileMarkdown = /^# CPU profile/u
 
 const isWindows = process.platform === `win32`
@@ -122,7 +155,7 @@ test.concurrent(
 test.concurrent.each([`-`, `/dev/stdin`, `/dev/fd/0`])(
   `reads a piped profile from %s`,
   async path => {
-    const { status, stdout } = await runCli([path], cpuProfileContent)
+    const { status, stdout } = await runCli([path], pipedCpuProfileContent)
 
     expect(status).toBe(0)
     expect(stdout).toMatch(expectedCpuProfileMarkdown)
@@ -144,7 +177,7 @@ test
     // A failed CLI run leaves the pipe unread, so the write fails with
     // `EPIPE`. The assertions below report that failure.
     writer.on(`error`, () => {})
-    writer.end(cpuProfileContent)
+    writer.end(pipedCpuProfileContent)
     const { status, stdout } = await cliPromise
 
     expect(status).toBe(0)
@@ -158,10 +191,11 @@ test.concurrent(
   async () => {
     // The Markdown exceeds the pipe buffer, so the CLI's write is still in
     // flight when `head` reads its line and exits.
+    const largeInputPath = inputPath(`javascript.node.base.cpuprofile`)
     const reader = spawn(`head`, [`-n`, `1`], {
       stdio: [`pipe`, `pipe`, `inherit`],
     })
-    const child = spawn(process.execPath, [cliPath, cpuProfilePath], {
+    const child = spawn(process.execPath, [cliPath, largeInputPath], {
       stdio: [`ignore`, reader.stdin, `pipe`],
       env: { ...process.env, NODE_COMPILE_CACHE: compileCachePath },
     })
@@ -310,31 +344,25 @@ test.concurrent(
   },
 )
 
-// Windows resolves a path without a drive against the current drive, which is
-// not where the input was generated.
+// Windows resolves a path without a drive against the current drive, and the
+// profile's URLs have no drive.
 test
   .skipIf(isWindows)
   .concurrent(
     `--base-url makes file paths relative to the given directory`,
     async () => {
-      // The inputs were generated under random nix temporary directories in
-      // /private/tmp
-      const baseURL = `/private/tmp`
+      const baseURL = `/home/user`
 
       const { stdout } = await runCli([cpuProfilePath, `--base-url`, baseURL])
 
-      expect(stdout).not.toContain(`${baseURL}/nix-shell`)
-      expect(stdout).toContain(`./nix-shell`)
+      expect(stdout).not.toContain(`${baseURL}/project`)
+      expect(stdout).toContain(`./project`)
     },
   )
 
 test.concurrent(
   `--base-url auto makes file paths relative to their inferred common ancestor`,
   async () => {
-    // The input's workload code is under this directory on the machine that
-    // generated it
-    const profiledProjectDirectory = `/Users/tomer/Documents/work/code`
-
     const { status, stdout } = await runCli([
       cpuProfilePath,
       `--base-url`,
@@ -343,7 +371,7 @@ test.concurrent(
 
     expect(status).toBe(0)
     expect(stdout).toMatch(/^# /u)
-    expect(stdout).not.toContain(profiledProjectDirectory)
+    expect(stdout).toContain(`./tsc-workload.mjs`)
   },
 )
 
@@ -927,7 +955,7 @@ test.concurrent.each([
     )
 
     expect(status).toBe(0)
-    expect(stdout).toMatch(MARKDOWN_OR_NO_DATA)
+    expect(stdout).toMatch(expectedCpuProfileMarkdown)
     expect(stderr).toMatch(
       /^info: detected format: .+\ninfo: (?:detected|fallback) origin: .+\n$/u,
     )
@@ -944,7 +972,7 @@ test.concurrent(
     )
 
     expect(status).toBe(0)
-    expect(stdout).toMatch(MARKDOWN_OR_NO_DATA)
+    expect(stdout).toMatch(expectedCpuProfileMarkdown)
     expect(stderr).toBe(
       `warning: ignoring $PROFILER_MD_LOG, which is not a log level: expected one of none, error, warn, info, debug, got: loud\n`,
     )
@@ -1037,26 +1065,18 @@ test.concurrent.each([`--match-name`, `--match-location`])(
 test.concurrent.each([
   {
     scenario: `two call stack profiles`,
-    baseInput: `javascript.node.base.cpuprofile`,
-    currentInput: `javascript.bun.base.cpuprofile`,
+    path: cpuProfilePath,
   },
   {
     scenario: `two heap snapshots`,
-    baseInput: `javascript.node.base.heapsnapshot`,
-    currentInput: `javascript.node.base.heapsnapshot`,
+    path: inputPath(`javascript.node.base.heapsnapshot`),
   },
-])(
-  `diffs $scenario passed as positional arguments`,
-  async ({ baseInput, currentInput }) => {
-    const { status, stdout } = await runCli([
-      inputPath(baseInput),
-      inputPath(currentInput),
-    ])
+])(`diffs $scenario passed as positional arguments`, async ({ path }) => {
+  const { status, stdout } = await runCli([path, path])
 
-    expect(status).toBe(0)
-    expect(stdout).toMatch(/^# .* diff\n/u)
-  },
-)
+  expect(status).toBe(0)
+  expect(stdout).toMatch(/^# .* diff\n/u)
+})
 
 test.concurrent(
   `errors on a --source-maps file that is not a source map`,
@@ -1146,8 +1166,8 @@ test.concurrent.each([
   },
   {
     scenario: `a JSON file under --format pprof`,
-    args: [`--format`, `pprof`, inputPath(`javascript.node.base.cpuprofile`)],
-    expectedStderr: `error: ${inputPath(`javascript.node.base.cpuprofile`)}: pprof: invalid protobuf encoding\n  caused by: `,
+    args: [`--format`, `pprof`, cpuProfilePath],
+    expectedStderr: `error: ${cpuProfilePath}: pprof: invalid protobuf encoding\n  caused by: `,
     expectedStatus: 1,
   },
   {
@@ -1249,112 +1269,85 @@ test.concurrent.each([
   },
   {
     scenario: `diffing a call stack profile against a heap snapshot`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      inputPath(`javascript.node.base.heapsnapshot`),
-    ],
+    args: [cpuProfilePath, inputPath(`javascript.node.base.heapsnapshot`)],
     expectedStderr: `cannot diff a call stack profile against a heap snapshot`,
     expectedStatus: 1,
   },
   {
     scenario: `a --top-n of 0`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--top-n`, `0`],
+    args: [cpuProfilePath, `--top-n`, `0`],
     expectedStderr: `expected an integer of at least 1, got: "0"`,
     expectedStatus: 2,
   },
   {
     scenario: `a negative --top-n`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--top-n`, `-1`],
+    args: [cpuProfilePath, `--top-n`, `-1`],
     expectedStderr: `expected an integer of at least 1, got: "-1"`,
     expectedStatus: 2,
   },
   {
     scenario: `a fractional --top-n`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--top-n`, `1.5`],
+    args: [cpuProfilePath, `--top-n`, `1.5`],
     expectedStderr: `expected an integer of at least 1, got: "1.5"`,
     expectedStatus: 2,
   },
   {
     scenario: `a --top-n beyond the safe integer range`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      `--top-n`,
-      `99999999999999999999`,
-    ],
+    args: [cpuProfilePath, `--top-n`, `99999999999999999999`],
     expectedStderr: `expected an integer of at least 1, got: "99999999999999999999"`,
     expectedStatus: 2,
   },
   {
     scenario: `a --min-category-share above 1 in exponent notation`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      `--min-category-share`,
-      `1e1`,
-    ],
+    args: [cpuProfilePath, `--min-category-share`, `1e1`],
     expectedStderr: `expected a number from 0 to 1, got: "1e1"`,
     expectedStatus: 2,
   },
   {
     scenario: `a --min-category-share above 1`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      `--min-category-share`,
-      `2`,
-    ],
+    args: [cpuProfilePath, `--min-category-share`, `2`],
     expectedStderr: `expected a number from 0 to 1, got: "2"`,
     expectedStatus: 2,
   },
   {
     scenario: `--match-location without an equals sign`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      `--match-location`,
-      `no-equals-sign`,
-    ],
+    args: [cpuProfilePath, `--match-location`, `no-equals-sign`],
     expectedStderr: `expected REGEX=REPLACEMENT`,
     expectedStatus: 2,
   },
   {
     scenario: `--match-name with an invalid regex`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--match-name`, `[=x`],
+    args: [cpuProfilePath, `--match-name`, `[=x`],
     expectedStderr: `expected a valid regex`,
     expectedStatus: 2,
   },
   {
     scenario: `--category without an equals sign`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--category`, `x`],
+    args: [cpuProfilePath, `--category`, `x`],
     expectedStderr: `expected REGEX=CATEGORY`,
     expectedStatus: 2,
   },
   {
     scenario: `--category with an unknown category`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--category`, `x=our`],
+    args: [cpuProfilePath, `--category`, `x=our`],
     expectedStderr: `expected a function category listed by --help, got: "our"\n  hint: did you mean "ours"?`,
     expectedStatus: 2,
   },
   {
     scenario: `--hide with an invalid regex`,
-    args: [inputPath(`javascript.node.base.cpuprofile`), `--hide`, `[`],
+    args: [cpuProfilePath, `--hide`, `[`],
     expectedStderr: `expected a valid regex`,
     expectedStatus: 2,
   },
   {
     scenario: `--hide-category with an unknown category`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      `--hide-category`,
-      `nope`,
-    ],
+    args: [cpuProfilePath, `--hide-category`, `nope`],
     expectedStderr: `expected a category listed by --help, got: "nope"`,
     expectedStatus: 2,
   },
   {
     scenario: `more than two positional arguments`,
-    args: [
-      inputPath(`javascript.node.base.cpuprofile`),
-      inputPath(`javascript.bun.base.cpuprofile`),
-      inputPath(`javascript.deno.base.cpuprofile`),
-    ],
+    args: [cpuProfilePath, cpuProfilePath, cpuProfilePath],
     expectedStderr: `cannot be used together`,
     expectedStatus: 2,
   },
