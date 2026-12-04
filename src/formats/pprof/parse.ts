@@ -159,7 +159,7 @@ type ValueLayout = {
   /** The metric each of `metricValueIndices` measures, in the same order. */
   metrics: Metric[]
   /** What one unit of the count measures, or `null` when there is no count. */
-  countMetric: CountMetric | null
+  countMetric: Metric | null
   metricValueIndices: number[]
   /**
    * The value index the count is read from, or `undefined` when no value type
@@ -232,10 +232,7 @@ const layoutOf = (valueTypes: ValueType[]): ValueLayout => {
   return {
     ...metricsOf(valueTypes.filter(valueType => valueType !== countValueType)),
     countMetric: countValueType
-      ? (countedAs(countValueType.name) ??
-        // The unit is `count`, so the parsed metric is a count metric named
-        // after the sample type.
-        (parseMetric(countValueType) as CountMetric))
+      ? (countedAs(countValueType.name) ?? parseMetric(countValueType))
       : SAMPLES,
     countValueIndex: countValueType?.index,
   }

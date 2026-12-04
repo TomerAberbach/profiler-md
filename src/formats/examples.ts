@@ -1,3 +1,4 @@
+import { literal } from '../helpers/decode.ts'
 import { origins } from '../origins/index.ts'
 import type { Origin } from '../origins/index.ts'
 import { formats, formatToSpec } from './registry.ts'
@@ -25,12 +26,11 @@ export const parseExampleFilename = (filename: string): Example => {
   const name = filename.endsWith(`.md`) ? filename.slice(0, -3) : filename
   const tokens = name.split(`.`)
 
-  const variantIndex = tokens.findIndex(token =>
-    variants.includes(token as ExampleVariant),
-  )
-  if (variantIndex === -1) {
+  const variant = tokens.find(isVariant)
+  if (variant === undefined) {
     throw new Error(`example ${filename} has no base, current, or diff variant`)
   }
+  const variantIndex = tokens.indexOf(variant)
 
   const extension = tokens.slice(variantIndex + 1).join(`.`)
   const format = extensionFormats.get(extension)
@@ -49,7 +49,7 @@ export const parseExampleFilename = (filename: string): Example => {
     language: tokens[0]!,
     origin,
     config: tokens.slice(2, variantIndex).join(`.`),
-    variant: tokens[variantIndex] as ExampleVariant,
+    variant,
     format,
   }
 }
@@ -57,6 +57,8 @@ export const parseExampleFilename = (filename: string): Example => {
 export type ExampleVariant = (typeof variants)[number]
 
 export const variants = [`base`, `current`, `diff`] as const
+
+const isVariant = literal(...variants)
 
 const extensionFormats = new Map<string, Format>()
 for (const format of formats) {
