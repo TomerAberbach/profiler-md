@@ -6,6 +6,7 @@ import {
   codeCell,
   countCell,
   emptyCell,
+  numberCell,
   shareCell,
   textCell,
 } from '../table.ts'
@@ -363,12 +364,8 @@ type GaugeRow = {
 
 export const gaugeColumns = ({
   hasMean,
-  hasExtremeTimes,
 }: {
   hasMean: boolean
-
-  /** Whether `Min` and `Max` state when the gauge first reached them. */
-  hasExtremeTimes: boolean
 }): Table<GaugeRow> => {
   const valueColumn = (
     header: string,
@@ -386,11 +383,11 @@ export const gaugeColumns = ({
   ): Column<GaugeRow> => ({
     header: { content: header, align: `right` },
     cellOf: ({ gauge }) =>
-      hasExtremeTimes && gauge.timing
-        ? textCell(
-            `${formatValue(valueOf(gauge), gauge.metric)} at ${formatMilliseconds(timeOf(gauge.timing))}`,
-          )
-        : metricCell(valueOf(gauge), gauge.metric),
+      numberCell(valueOf(gauge), value =>
+        gauge.timing
+          ? `${formatValue(value, gauge.metric)} at ${formatMilliseconds(timeOf(gauge.timing))}`
+          : formatValue(value, gauge.metric),
+      ),
   })
   return [
     { header: `Gauge`, cellOf: ({ name }) => codeCell(name) },

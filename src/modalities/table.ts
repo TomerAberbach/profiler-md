@@ -250,7 +250,12 @@ const formatDiffCell = (
 const formatSideValue = (
   cell: Cell | undefined,
   present: Cell & { type: `number` },
-): string => (cell?.type === `empty` ? `—` : present.format(numericValue(cell)))
+): string => {
+  if (cell?.type === `empty`) {
+    return `—`
+  }
+  return cell?.type === `number` ? cell.format(cell.value) : present.format(0)
+}
 
 const numericValue = (cell: Cell | undefined): number =>
   cell?.type === `number` ? cell.value : 0

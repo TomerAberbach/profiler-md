@@ -955,7 +955,7 @@ const formatGauges = (
     heading(headingLevel, `Gauges`),
     paragraph(gaugeSentence(`Gauges with the most readings.`, hasTiming)),
     formatTable(
-      gaugeColumns({ hasMean: hasTiming, hasExtremeTimes: hasTiming }),
+      gaugeColumns({ hasMean: hasTiming }),
       gauges.map(gauge => ({
         name: nameOf(gauge),
         gauge,
@@ -1695,7 +1695,7 @@ const formatDiffGauges = (
       ),
     ),
     formatDiffTable(
-      gaugeColumns({ hasMean, hasExtremeTimes: false }),
+      gaugeColumns({ hasMean }),
       gauges.map(({ base, current }) => {
         const name = nameOf((current ?? base)!)
         const trend = formatDiffTrend({ base, current })
