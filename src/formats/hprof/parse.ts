@@ -656,6 +656,7 @@ const readReferences = (
             nodes,
             body,
             addReference,
+            recordTally,
           )
         }
         break
@@ -869,6 +870,7 @@ const addInstanceReferences = (
   nodes: Nodes,
   body: number,
   addReference: (targetOrdinal: number) => void,
+  recordTally: RecordTally,
 ): number => {
   const { idSize, readId, typeSizes } = dump
   const { ordinalOf } = nodes
@@ -879,18 +881,27 @@ const addInstanceReferences = (
     ordinalOf.get(readId(body + idSize + 4)),
   )
   const fieldsStart = body + idSize * 2 + 8
+  const fieldsEnd =
+    fieldsStart + dumpedObjectSize(dump, HPROF_GC_INSTANCE_DUMP, body)
+  const { types } = fields
   let offset = fieldsStart
-  for (const type of fields.types) {
+  for (let field = 0; field < types.length; field++) {
+    const type = types[field]!
+    const fieldEnd = offset + basicTypeSize(typeSizes, type)
+    if (fieldEnd > fieldsEnd) {
+      recordTally.skipped(
+        `instance field value`,
+        `missing from the end of its instance's record`,
+        types.length - field,
+      )
+      return 0
+    }
     if (type === TYPE_OBJECT) {
       addReference(ordinalOf.get(readId(offset)))
     }
-    offset += basicTypeSize(typeSizes, type)
+    offset = fieldEnd
   }
-  if (fields.complete) {
-    return 0
-  }
-  const end = fieldsStart + dumpedObjectSize(dump, HPROF_GC_INSTANCE_DUMP, body)
-  return Math.max(0, end - offset)
+  return fields.complete ? 0 : fieldsEnd - offset
 }
 
 const addArrayReferences = (

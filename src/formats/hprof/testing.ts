@@ -42,6 +42,9 @@ type HprofInstance = {
    * the dump has no class dump for.
    */
   unlaidOutBytes?: number
+
+  /** Whether the record ends before the field values its class declares. */
+  omitsFieldValues?: boolean
 }
 
 type HprofObjectArray = {
@@ -174,7 +177,7 @@ export const makeHprof = ({
   }
 
   for (const instance of instances) {
-    const fields = fieldsOf(instance.classId)
+    const fields = instance.omitsFieldValues ? [] : fieldsOf(instance.classId)
     heap.u1(HPROF_INSTANCE_DUMP)
     heap.id(instance.id)
     heap.u4(0)

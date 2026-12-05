@@ -717,6 +717,48 @@ describe(`malformed dumps`, () => {
     },
   )
 
+  test(`reads no field value past the end of an instance's record, with a warning`, () => {
+    // The instance tag and first three ID bytes of the record that defines this
+    // object also read as its ID.
+    const heldId = 0x21212121
+
+    const md = convert(
+      makeHprof({
+        idSize: 4,
+        classes: [
+          {
+            id: ENTRY_CLASS,
+            name: `com/example/Short`,
+            fields: [{ name: `missing`, type: HPROF_OBJECT }],
+          },
+          {
+            id: HOLDER_CLASS,
+            name: `com/example/Holder`,
+            fields: [{ name: `held`, type: HPROF_OBJECT }],
+          },
+          { id: STRING_CLASS, name: `com/example/Held` },
+        ],
+        instances: [
+          { id: ENTRY, classId: ENTRY_CLASS, omitsFieldValues: true },
+          { id: heldId, classId: STRING_CLASS },
+          { id: HOLDER, classId: HOLDER_CLASS, fields: { held: heldId } },
+        ],
+        roots: [
+          { id: ENTRY, tag: HPROF_ROOT_JNI_GLOBAL },
+          { id: HOLDER, tag: HPROF_ROOT_JNI_GLOBAL },
+        ],
+      }),
+    )
+
+    expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
+      [`com.example.Held ←.held– com.example.Holder`],
+    ])
+    expectLogs([
+      ...originLogs,
+      `warn: skipped 1 instance field value missing from the end of its instance's record`,
+    ])
+  })
+
   test(`rejects a dump whose every heap dump sub-record runs past its record`, () => {
     expect(() =>
       hprofFormatSpec.parse(
