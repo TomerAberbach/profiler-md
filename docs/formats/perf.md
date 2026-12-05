@@ -57,8 +57,10 @@ from its `System.map`, or from `/proc/kallsyms` on the recording machine.
 
 For function names in the output, symbolize while converting instead: pipe
 `perf script` through FlameGraph's `stackcollapse-perf.pl` and pass the
-collapsed stacks, which this tool also reads.
+collapsed stacks, which this tool also reads. Pass `-F -period` to
+`perf script`, so each count is a number of samples instead of a sum of the
+samples' periods.
 
 ```sh
-perf script -i perf.data | stackcollapse-perf.pl > profile.collapsed
+perf script -i perf.data -F -period | stackcollapse-perf.pl > profile.collapsed
 ```
