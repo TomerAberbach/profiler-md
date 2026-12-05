@@ -6,12 +6,12 @@ source scripts/inputs/_common.sh
 # Debian bookworm ships Ruby 3.1, whose backtrace labels contain the method name
 # alone. Ruby 3.4 qualifies each label with the method's owner, and rbspy
 # records those labels, so the captures run on the official Ruby image instead.
-DOCKER_IMAGE="ruby:3.4.10-slim-bookworm"
+DOCKER_IMAGE="ruby:3.4.11-slim-bookworm"
 
 # Base and current profile consecutive Rails releases, so a diff compares two
 # versions of the same code.
 declare -A RAILS_VERSION=([base]="8.1.3.1" [current]="8.1.4")
-RBSPY_VERSION="0.51.0"
+RBSPY_VERSION="0.53.0"
 RBSPY_URL="https://github.com/rbspy/rbspy/releases/download/v$RBSPY_VERSION/rbspy-aarch64-unknown-linux-musl.tar.gz"
 
 # Seconds the workload serves requests for.
