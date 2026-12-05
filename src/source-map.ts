@@ -4,7 +4,7 @@ import type {
   RawIndexMap,
   RawSourceMapInput,
 } from 'source-map-js'
-import { ProfilerMdError } from './error.ts'
+import { ProfilerMdError, reasonOf } from './error.ts'
 import { isRecord, isString } from './helpers/decode.ts'
 import { formatCount, toOneLine } from './helpers/format.ts'
 import { makeFileReference, sourceReferenceId } from './location.ts'
@@ -20,6 +20,10 @@ export type NormalizedSourceMaps = readonly NormalizedSourceMap[]
 type NormalizedSourceMap = {
   consumer: SourceMapConsumer
   fileReference: FileReference
+  isIndexed: boolean
+
+  /** Why the mappings can't be parsed, once a lookup established it. */
+  invalidMappingsReason?: string
 }
 
 /**
@@ -57,6 +61,7 @@ export const normalizeSourceMaps = (
     normalized.set(generatedFileId, {
       consumer: makeSourceMapConsumer(urlOrPath, sourceMap),
       fileReference,
+      isIndexed: `sections` in sourceMap,
     })
   }
 
@@ -171,10 +176,7 @@ export class SourceMapResolver {
       return location
     }
 
-    const mappedPosition = originalPositionOf(
-      outcome.sourceMap.consumer,
-      location,
-    )
+    const mappedPosition = originalPositionOf(outcome.sourceMap, location)
     if (!mappedPosition) {
       return this.#unmapped(outcome, location)
     }
@@ -272,6 +274,15 @@ export class SourceMapResolver {
           )
         }
       }
+      for (const { fileReference, invalidMappingsReason } of matched) {
+        if (invalidMappingsReason !== undefined) {
+          logger.warn(
+            toOneLine(
+              `source map for ${sourceReferenceId(fileReference)} ignored because its mappings are invalid: ${invalidMappingsReason}`,
+            ),
+          )
+        }
+      }
       if (
         !baseURL &&
         mappedFiles.some(({ relativeSource }) => relativeSource)
@@ -313,24 +324,49 @@ const makeSourceMapFileReference = (
 const UNKNOWN_FILE = `unknown`
 
 const originalPositionOf = (
-  consumer: SourceMapConsumer,
+  sourceMap: NormalizedSourceMap,
   location: SourceLocation & { type: `absolute` },
 ): MappedPosition | undefined => {
+  // `source-map-js` parses invalid mappings again on every lookup.
+  if (sourceMap.invalidMappingsReason !== undefined) {
+    return undefined
+  }
+
   let mappedPosition: MappedPosition
   try {
-    mappedPosition = consumer.originalPositionFor({
+    mappedPosition = sourceMap.consumer.originalPositionFor({
       line: location.line ?? 1,
       // A SourceLocation's columns are 1-based, but source map columns are 0-based.
       column: (location.column ?? 1) - 1,
     })
   } catch {
-    // `source-map-js` throws when a line has mappings, but none at or before
-    // the queried column (no greatest lower bound).
+    // `source-map-js` throws for invalid mappings, a line before the first, and
+    // a mapping to a source the map lacks.
+    sourceMap.invalidMappingsReason = invalidMappingsReasonOf(sourceMap)
     return undefined
   }
   // `source-map-js` types `source` as a string, but returns null for an
   // unmapped position.
   return mappedPosition.source ? mappedPosition : undefined
+}
+
+const invalidMappingsReasonOf = ({
+  consumer,
+  isIndexed,
+}: NormalizedSourceMap): string | undefined => {
+  // A lookup in an indexed source map parses one section, so a throw leaves the
+  // other sections' mappings usable.
+  if (isIndexed) {
+    return undefined
+  }
+
+  try {
+    // No mapping is on this line, so only parsing can throw.
+    consumer.originalPositionFor({ line: Infinity, column: 0 })
+    return undefined
+  } catch (error) {
+    return reasonOf(error)
+  }
 }
 
 const mappedLocation = (
@@ -365,6 +401,9 @@ const describeGeneratedFile = (
     return `${href} has no source map`
   }
   const { sourceMap, unmappedPositions, relativeSource } = outcome
+  if (sourceMap.invalidMappingsReason !== undefined) {
+    return `${href} matches the source map for ${sourceReferenceId(sourceMap.fileReference)}, whose mappings are invalid`
+  }
   const described = `${href} is mapped by the source map for ${toOneLine(sourceReferenceId(sourceMap.fileReference))}`
   if (relativeSource && !baseURL) {
     return `${described}, whose sources are relative paths and stay unmapped without a base URL`
