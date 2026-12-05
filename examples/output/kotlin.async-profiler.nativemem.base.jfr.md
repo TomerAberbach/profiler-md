@@ -17,42 +17,42 @@ Call paths to the hottest functions.
 │   ├── 623 MiB (88.8%) C2Compiler::compile_method
 │   │   └── 623 MiB (88.8%) Compile::Compile
 │   │       ├── 332 MiB (47.3%) Compile::Optimize
-│   │       │   ├── 169 MiB (24.2%) PhaseIdealLoop::optimize
-│   │       │   │   └── 168 MiB (23.9%) PhaseIdealLoop::PhaseIdealLoop
-│   │       │   │       └── 168 MiB (23.9%) PhaseIdealLoop::build_and_optimize
-│   │       │   │           ├── … 148 MiB (21.0%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │           ├── … 5.13 MiB (0.7%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │           └── 15.1 MiB (2.2%) 9 more callees, led by (0.6%) Node_Array::grow
+│   │       │   ├── … 168 MiB (23.9%) PhaseIdealLoop::build_and_optimize at libjvm.dylib
+│   │       │   │   ├── … 148 MiB (21.0%) os::malloc at libjvm.dylib
+│   │       │   │   ├── … 5.13 MiB (0.7%) os::malloc at libjvm.dylib
+│   │       │   │   ├── 4.35 MiB (0.6%) Node_Array::grow
+│   │       │   │   │   └── 4.35 MiB (0.6%) Arena::Arealloc …
+│   │       │   │   └── 10.8 MiB (1.5%) 8 more callees, led by (0.5%) IdealLoopTree::loop_predication
 │   │       │   ├── … 146 MiB (20.8%) PhaseIdealLoop::build_and_optimize at libjvm.dylib
-│   │       │   │   ├── … 130 MiB (18.6%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │   ├── … 4.75 MiB (0.7%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │   └── 10.9 MiB (1.6%) 10 more callees, led by (0.7%) Node_Array::grow
+│   │       │   │   ├── … 130 MiB (18.6%) os::malloc at libjvm.dylib
+│   │       │   │   ├── … 4.75 MiB (0.7%) os::malloc at libjvm.dylib
+│   │       │   │   ├── … 4.56 MiB (0.7%) os::malloc at libjvm.dylib
+│   │       │   │   └── 6.37 MiB (0.9%) 9 more callees, led by (0.3%) Arena::grow
 │   │       │   └── 15.1 MiB (2.1%) 14 more callees, led by (0.5%) PhaseIterGVN::optimize
 │   │       ├── 279 MiB (39.7%) Compile::Code_Gen
 │   │       │   ├── 235 MiB (33.5%) PhaseChaitin::Register_Allocate
-│   │       │   │   ├── … 187 MiB (26.7%, self 100.0% globally) malloc_hook at libasyncProfiler.dylib
-│   │       │   │   ├── … 43.9 MiB (6.3%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │   └── 3.65 MiB (0.5%) 5 more callees, led by (0.3%) PhaseChaitin::Split
+│   │       │   │   ├── … 187 MiB (26.7%, self 89.4% globally) os::malloc at libjvm.dylib
+│   │       │   │   ├── … 43.9 MiB (6.3%) os::malloc at libjvm.dylib
+│   │       │   │   └── 1.91 MiB (0.3%) PhaseChaitin::Split
 │   │       │   ├── 38.5 MiB (5.5%) Matcher::match
 │   │       │   │   ├── 23.9 MiB (3.4%) Matcher::xform
-│   │       │   │   │   ├── … 16.7 MiB (2.4%) malloc_hook at libasyncProfiler.dylib
+│   │       │   │   │   ├── … 16.7 MiB (2.4%) os::malloc at libjvm.dylib
 │   │       │   │   │   └── 7.22 MiB (1.0%) 5 more callees, led by (0.6%) Matcher::match_tree
-│   │       │   │   ├── … 10.6 MiB (1.5%) malloc_hook at libasyncProfiler.dylib
-│   │       │   │   └── 4 MiB (0.6%) 3 more callees, led by (0.5%) Node_Array::grow
-│   │       │   └── 5.3 MiB (0.8%) 5 more callees, led by (0.3%) PhaseCFG::do_global_code_motion
+│   │       │   │   ├── … 10.6 MiB (1.5%) os::malloc at libjvm.dylib
+│   │       │   │   └── 3.25 MiB (0.5%) Node_Array::grow
+│   │       │   └── 2.15 MiB (0.3%) PhaseCFG::do_global_code_motion
 │   │       ├── … 6.91 MiB (1.0%) Parse::do_one_block at libjvm.dylib
 │   │       │   └── 6.91 MiB (1.0%) 12 more callees, led by (0.3%) Parse::do_call
-│   │       └── 4.25 MiB (0.6%) 4 more callees, led by (0.4%) PhaseRemoveUseless::PhaseRemoveUseless
-│   └── … 3.69 MiB (0.5%) Compilation::compile_method at libjvm.dylib
-│       └── 3.69 MiB (0.5%) 3 more callees, led by (0.5%) Compilation::compile_java_method
+│   │       └── 3 MiB (0.4%) PhaseRemoveUseless::PhaseRemoveUseless
+│   └── 3.69 MiB (0.5%) Compiler::compile_method …
 └── 74.6 MiB (10.6%) main(String[]) at org.jetbrains.kotlin.preloading.Preloader
     └── 74.6 MiB (10.6%) run(String[])
         ├── … 60.5 MiB (8.6%) read(byte[], int, int) at java.util.zip.InflaterInputStream
-        │   └── … 60.5 MiB (8.6%) malloc_hook at libasyncProfiler.dylib
-        └── … 8.78 MiB (1.3%) phaseBody(PipelineContext, PipelineArtifact) at org.jetbrains.kotlin.cli.pipeline.PipelinePhase
-            └── 6.36 MiB (0.9%) executePhase(PipelineArtifact) at org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase
-                └── 6.36 MiB (0.9%) executePhase(ConfigurationPipelineArtifact)
-                    └── 6.36 MiB (0.9%) 7 more callees, led by (0.5%) resolveAndCheckFir(FirSession, List, BaseDiagnosticsCollector) at org.jetbrains.kotlin.fir.pipeline.FirUtilsKt
+        │   └── … 60.5 MiB (8.6%) readBytes at libjava.dylib
+        └── … 10.4 MiB (1.5%) exec(PrintStream, Services, MessageRenderer, String[]) at org.jetbrains.kotlin.cli.common.CLICompiler
+            ├── … 6.36 MiB (0.9%) executePhase(ConfigurationPipelineArtifact) at org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase
+            │   └── 3.38 MiB (0.5%) resolveAndCheckFir(FirSession, List, BaseDiagnosticsCollector) at org.jetbrains.kotlin.fir.pipeline.FirUtilsKt
+            └── … 844 KiB (0.1%, self 1.2% globally) Java_java_lang_ClassLoader_defineClass1 at libjava.dylib
 ```
 
 ## Hottest functions
@@ -67,66 +67,141 @@ Categories accounting for at least 1.0% of self size.
 
 ##### Native
 
-|      % |     Size | Sampled allocations | Function       | Location                 |
-| -----: | -------: | ------------------: | -------------- | ------------------------ |
-| 100.0% |  701 MiB |               4,928 | `malloc_hook`  | `libasyncProfiler.dylib` |
-|  <0.1% | 29.1 KiB |                   7 | `calloc_hook`  | `libasyncProfiler.dylib` |
-|  <0.1% | 2.15 KiB |                   9 | `realloc_hook` | `libasyncProfiler.dylib` |
-
-#### Callers
-
-Callers with the largest contribution to each function's self size. Inlining can make caller attribution imprecise.
-
-##### `malloc_hook` (`libasyncProfiler.dylib`)
-
-|     % |     Size | Sampled allocations | Caller                                    | Location          |
+|     % |     Size | Sampled allocations | Function                                  | Location          |
 | ----: | -------: | ------------------: | ----------------------------------------- | ----------------- |
 | 89.4% |  627 MiB |               4,465 | `os::malloc`                              | `libjvm.dylib`    |
 |  9.1% |   64 MiB |                 128 | `readBytes`                               | `libjava.dylib`   |
 |  1.2% | 8.62 MiB |                 259 | `Java_java_lang_ClassLoader_defineClass1` | `libjava.dylib`   |
 |  0.2% | 1.44 MiB |                  46 | `updatewindow`                            | `libzip.dylib`    |
 | <0.1% |   88 KiB |                   9 | `CCalloc`                                 | `libverify.dylib` |
+| <0.1% | 76.9 KiB |                  11 | `inflateInit2_`                           | `libzip.dylib`    |
+| <0.1% |   24 KiB |                   3 | `make_class_info_from_name`               | `libverify.dylib` |
+| <0.1% | 16.9 KiB |                   1 | `writeBytes`                              | `libjava.dylib`   |
+| <0.1% | 6.95 KiB |                   4 | `VerifyClassForMajorVersion`              | `libverify.dylib` |
+| <0.1% | 3.97 KiB |                   6 | `Java_java_lang_ClassLoader_defineClass0` | `libjava.dylib`   |
+| <0.1% | 2.15 KiB |                   9 | `os::realloc`                             | `libjvm.dylib`    |
+| <0.1% |    112 B |                   1 | `Java_java_util_zip_Inflater_init`        | `libzip.dylib`    |
+| <0.1% |     24 B |                   1 | `check_and_push_common`                   | `libverify.dylib` |
+| <0.1% |     24 B |                   1 | `run_dataflow`                            | `libverify.dylib` |
 
-##### `calloc_hook` (`libasyncProfiler.dylib`)
+#### Callers
 
-|     % |     Size | Sampled allocations | Caller                             | Location          |
-| ----: | -------: | ------------------: | ---------------------------------- | ----------------- |
-| 82.5% |   24 KiB |                   3 | `make_class_info_from_name`        | `libverify.dylib` |
-| 17.1% | 4.98 KiB |                   3 | `VerifyClassForMajorVersion`       | `libverify.dylib` |
-|  0.4% |    112 B |                   1 | `Java_java_util_zip_Inflater_init` | `libzip.dylib`    |
+Callers with the largest contribution to each function's self size. Inlining can make caller attribution imprecise.
 
-##### `realloc_hook` (`libasyncProfiler.dylib`)
+##### `os::malloc` (`libjvm.dylib`)
 
-|      % |     Size | Sampled allocations | Caller        | Location       |
-| -----: | -------: | ------------------: | ------------- | -------------- |
-| 100.0% | 2.15 KiB |                   9 | `os::realloc` | `libjvm.dylib` |
+|     % |     Size | Sampled allocations | Caller                 | Location       |
+| ----: | -------: | ------------------: | ---------------------- | -------------- |
+| 99.9% |  627 MiB |               4,244 | `Chunk::operator new`  | `libjvm.dylib` |
+|  0.1% |  424 KiB |                 204 | `AllocateHeap`         | `libjvm.dylib` |
+| <0.1% | 8.33 KiB |                   9 | `os::malloc`           | `libjvm.dylib` |
+| <0.1% |    480 B |                   6 | `AnyObj::operator new` | `libjvm.dylib` |
+| <0.1% |     36 B |                   2 | `os::strdup`           | `libjvm.dylib` |
+
+##### `readBytes` (`libjava.dylib`)
+
+|      % |   Size | Sampled allocations | Caller                        | Location                  |
+| -----: | -----: | ------------------: | ----------------------------- | ------------------------- |
+| 100.0% | 64 MiB |                 128 | `readBytes(byte[], int, int)` | `java.io.FileInputStream` |
+
+##### `Java_java_lang_ClassLoader_defineClass1` (`libjava.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                                                                          | Location                |
+| -----: | -------: | ------------------: | ------------------------------------------------------------------------------- | ----------------------- |
+| 100.0% | 8.62 MiB |                 259 | `defineClass1(ClassLoader, String, byte[], int, int, ProtectionDomain, String)` | `java.lang.ClassLoader` |
+
+##### `updatewindow` (`libzip.dylib`)
+
+|      % |     Size | Sampled allocations | Caller    | Location       |
+| -----: | -------: | ------------------: | --------- | -------------- |
+| 100.0% | 1.44 MiB |                  46 | `inflate` | `libzip.dylib` |
+
+##### `CCalloc` (`libverify.dylib`)
+
+|      % |   Size | Sampled allocations | Caller                       | Location          |
+| -----: | -----: | ------------------: | ---------------------------- | ----------------- |
+| 100.0% | 88 KiB |                   9 | `VerifyClassForMajorVersion` | `libverify.dylib` |
+
+##### `inflateInit2_` (`libzip.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                             | Location       |
+| -----: | -------: | ------------------: | ---------------------------------- | -------------- |
+| 100.0% | 76.9 KiB |                  11 | `Java_java_util_zip_Inflater_init` | `libzip.dylib` |
+
+##### `make_class_info_from_name` (`libverify.dylib`)
+
+|      % |   Size | Sampled allocations | Caller                       | Location          |
+| -----: | -----: | ------------------: | ---------------------------- | ----------------- |
+| 100.0% | 24 KiB |                   3 | `VerifyClassForMajorVersion` | `libverify.dylib` |
+
+##### `writeBytes` (`libjava.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                                  | Location                   |
+| -----: | -------: | ------------------: | --------------------------------------- | -------------------------- |
+| 100.0% | 16.9 KiB |                   1 | `writeBytes(byte[], int, int, boolean)` | `java.io.FileOutputStream` |
+
+##### `VerifyClassForMajorVersion` (`libverify.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                       | Location       |
+| -----: | -------: | ------------------: | ---------------------------- | -------------- |
+| 100.0% | 6.95 KiB |                   4 | `Verifier::inference_verify` | `libjvm.dylib` |
+
+##### `Java_java_lang_ClassLoader_defineClass0` (`libjava.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                                                                                               | Location                |
+| -----: | -------: | ------------------: | ---------------------------------------------------------------------------------------------------- | ----------------------- |
+| 100.0% | 3.97 KiB |                   6 | `defineClass0(ClassLoader, Class, String, byte[], int, int, ProtectionDomain, boolean, int, Object)` | `java.lang.ClassLoader` |
+
+##### `os::realloc` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Caller           | Location       |
+| -----: | -------: | ------------------: | ---------------- | -------------- |
+| 100.0% | 2.15 KiB |                   9 | `ReallocateHeap` | `libjvm.dylib` |
+
+##### `Java_java_util_zip_Inflater_init` (`libzip.dylib`)
+
+|      % |  Size | Sampled allocations | Caller          | Location                 |
+| -----: | ----: | ------------------: | --------------- | ------------------------ |
+| 100.0% | 112 B |                   1 | `init(boolean)` | `java.util.zip.Inflater` |
+
+##### `check_and_push_common` (`libverify.dylib`)
+
+|      % | Size | Sampled allocations | Caller                       | Location          |
+| -----: | ---: | ------------------: | ---------------------------- | ----------------- |
+| 100.0% | 24 B |                   1 | `cp_index_to_class_fullinfo` | `libverify.dylib` |
+
+##### `run_dataflow` (`libverify.dylib`)
+
+|      % | Size | Sampled allocations | Caller                       | Location          |
+| -----: | ---: | ------------------: | ---------------------------- | ----------------- |
+| 100.0% | 24 B |                   1 | `VerifyClassForMajorVersion` | `libverify.dylib` |
 
 ### Total size
 
 Functions with the most native bytes allocated within the function and its callees.
 
-|      % |    Size | Sampled allocations | Function                                   | Location                  |
-| -----: | ------: | ------------------: | ------------------------------------------ | ------------------------- |
-| 100.0% | 701 MiB |               4,928 | `malloc_hook`                              | `libasyncProfiler.dylib`  |
-|  89.4% | 627 MiB |               4,465 | `os::malloc`                               | `libjvm.dylib`            |
-|  89.3% | 627 MiB |               4,244 | `Chunk::operator new`                      | `libjvm.dylib`            |
-|  89.3% | 627 MiB |               4,243 | `Arena::grow`                              | `libjvm.dylib`            |
-|  89.3% | 626 MiB |               4,270 | `Thread::call_run`                         | `libjvm.dylib`            |
-|  89.3% | 626 MiB |               4,270 | `thread_native_entry`                      | `libjvm.dylib`            |
-|  89.3% | 626 MiB |               4,270 | `_pthread_start`                           | `libsystem_pthread.dylib` |
-|  89.3% | 626 MiB |               4,270 | `thread_start`                             | `libsystem_pthread.dylib` |
-|  89.3% | 626 MiB |               4,263 | `CompileBroker::invoke_compiler_on_method` | `libjvm.dylib`            |
-|  89.3% | 626 MiB |               4,263 | `CompileBroker::compiler_thread_loop`      | `libjvm.dylib`            |
-|  89.3% | 626 MiB |               4,263 | `JavaThread::thread_main_inner`            | `libjvm.dylib`            |
-|  88.8% | 623 MiB |               4,131 | `Compile::Compile`                         | `libjvm.dylib`            |
-|  88.8% | 623 MiB |               4,131 | `C2Compiler::compile_method`               | `libjvm.dylib`            |
-|  47.3% | 332 MiB |               2,159 | `Compile::Optimize`                        | `libjvm.dylib`            |
-|  45.1% | 317 MiB |               1,939 | `PhaseIdealLoop::optimize`                 | `libjvm.dylib`            |
-|  44.7% | 314 MiB |               1,907 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib`            |
-|  44.7% | 314 MiB |               1,907 | `PhaseIdealLoop::PhaseIdealLoop`           | `libjvm.dylib`            |
-|  39.7% | 279 MiB |               1,813 | `Compile::Code_Gen`                        | `libjvm.dylib`            |
-|  39.6% | 278 MiB |               1,258 | `PhaseIdealLoop::Dominators`               | `libjvm.dylib`            |
-|  33.5% | 235 MiB |               1,355 | `PhaseChaitin::Register_Allocate`          | `libjvm.dylib`            |
+|     % |    Size | Sampled allocations | Function                                   | Location                  |
+| ----: | ------: | ------------------: | ------------------------------------------ | ------------------------- |
+| 89.4% | 627 MiB |               4,465 | `os::malloc`                               | `libjvm.dylib`            |
+| 89.3% | 627 MiB |               4,244 | `Chunk::operator new`                      | `libjvm.dylib`            |
+| 89.3% | 627 MiB |               4,243 | `Arena::grow`                              | `libjvm.dylib`            |
+| 89.3% | 626 MiB |               4,270 | `Thread::call_run`                         | `libjvm.dylib`            |
+| 89.3% | 626 MiB |               4,270 | `thread_native_entry`                      | `libjvm.dylib`            |
+| 89.3% | 626 MiB |               4,270 | `_pthread_start`                           | `libsystem_pthread.dylib` |
+| 89.3% | 626 MiB |               4,270 | `thread_start`                             | `libsystem_pthread.dylib` |
+| 89.3% | 626 MiB |               4,263 | `CompileBroker::invoke_compiler_on_method` | `libjvm.dylib`            |
+| 89.3% | 626 MiB |               4,263 | `CompileBroker::compiler_thread_loop`      | `libjvm.dylib`            |
+| 89.3% | 626 MiB |               4,263 | `JavaThread::thread_main_inner`            | `libjvm.dylib`            |
+| 88.8% | 623 MiB |               4,131 | `Compile::Compile`                         | `libjvm.dylib`            |
+| 88.8% | 623 MiB |               4,131 | `C2Compiler::compile_method`               | `libjvm.dylib`            |
+| 47.3% | 332 MiB |               2,159 | `Compile::Optimize`                        | `libjvm.dylib`            |
+| 45.1% | 317 MiB |               1,939 | `PhaseIdealLoop::optimize`                 | `libjvm.dylib`            |
+| 44.7% | 314 MiB |               1,907 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib`            |
+| 44.7% | 314 MiB |               1,907 | `PhaseIdealLoop::PhaseIdealLoop`           | `libjvm.dylib`            |
+| 39.7% | 279 MiB |               1,813 | `Compile::Code_Gen`                        | `libjvm.dylib`            |
+| 39.6% | 278 MiB |               1,258 | `PhaseIdealLoop::Dominators`               | `libjvm.dylib`            |
+| 33.5% | 235 MiB |               1,355 | `PhaseChaitin::Register_Allocate`          | `libjvm.dylib`            |
+| 26.7% | 187 MiB |                 911 | `PhaseIFG::init`                           | `libjvm.dylib`            |
 
 #### Categories
 
@@ -134,42 +209,32 @@ Categories accounting for at least 1.0% of self size.
 
 ##### Native
 
-|      % |     Size | Sampled allocations | Function                                                           | Location                  |
-| -----: | -------: | ------------------: | ------------------------------------------------------------------ | ------------------------- |
-| 100.0% |  701 MiB |               4,928 | `malloc_hook`                                                      | `libasyncProfiler.dylib`  |
-|  89.4% |  627 MiB |               4,465 | `os::malloc`                                                       | `libjvm.dylib`            |
-|  89.3% |  627 MiB |               4,244 | `Chunk::operator new`                                              | `libjvm.dylib`            |
-|  89.3% |  627 MiB |               4,243 | `Arena::grow`                                                      | `libjvm.dylib`            |
-|  89.3% |  626 MiB |               4,270 | `Thread::call_run`                                                 | `libjvm.dylib`            |
-|  89.3% |  626 MiB |               4,270 | `thread_native_entry`                                              | `libjvm.dylib`            |
-|  89.3% |  626 MiB |               4,270 | `_pthread_start`                                                   | `libsystem_pthread.dylib` |
-|  89.3% |  626 MiB |               4,270 | `thread_start`                                                     | `libsystem_pthread.dylib` |
-|  89.3% |  626 MiB |               4,263 | `JavaThread::thread_main_inner`                                    | `libjvm.dylib`            |
-|   9.1% |   64 MiB |                 128 | `readBytes`                                                        | `libjava.dylib`           |
-|   7.3% | 50.9 MiB |                 761 | `Arena::Arealloc`                                                  | `libjvm.dylib`            |
-|   1.4% | 9.88 MiB |                 164 | `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` | `libjvm.dylib`            |
-|   1.3% | 8.97 MiB |                 421 | `Java_java_lang_ClassLoader_defineClass1`                          | `libjava.dylib`           |
-|   1.2% |  8.2 MiB |                 111 | `Parse::do_one_block`                                              | `libjvm.dylib`            |
-|   1.2% |  8.2 MiB |                 111 | `Parse::do_all_blocks`                                             | `libjvm.dylib`            |
-|   1.2% |  8.2 MiB |                 111 | `Parse::Parse`                                                     | `libjvm.dylib`            |
-|   1.2% |  8.2 MiB |                 111 | `ParseGenerator::generate`                                         | `libjvm.dylib`            |
-|   0.9% |  6.6 MiB |                  94 | `Parse::do_call`                                                   | `libjvm.dylib`            |
-|   0.7% | 4.88 MiB |                  51 | `Type_Array::grow`                                                 | `libjvm.dylib`            |
-|   0.7% | 4.88 MiB |                  71 | `PredictedCallGenerator::generate`                                 | `libjvm.dylib`            |
+|     % |     Size | Sampled allocations | Function                                                           | Location                  |
+| ----: | -------: | ------------------: | ------------------------------------------------------------------ | ------------------------- |
+| 89.4% |  627 MiB |               4,465 | `os::malloc`                                                       | `libjvm.dylib`            |
+| 89.3% |  627 MiB |               4,244 | `Chunk::operator new`                                              | `libjvm.dylib`            |
+| 89.3% |  627 MiB |               4,243 | `Arena::grow`                                                      | `libjvm.dylib`            |
+| 89.3% |  626 MiB |               4,270 | `Thread::call_run`                                                 | `libjvm.dylib`            |
+| 89.3% |  626 MiB |               4,270 | `thread_native_entry`                                              | `libjvm.dylib`            |
+| 89.3% |  626 MiB |               4,270 | `_pthread_start`                                                   | `libsystem_pthread.dylib` |
+| 89.3% |  626 MiB |               4,270 | `thread_start`                                                     | `libsystem_pthread.dylib` |
+| 89.3% |  626 MiB |               4,263 | `JavaThread::thread_main_inner`                                    | `libjvm.dylib`            |
+|  9.1% |   64 MiB |                 128 | `readBytes`                                                        | `libjava.dylib`           |
+|  7.3% | 50.9 MiB |                 761 | `Arena::Arealloc`                                                  | `libjvm.dylib`            |
+|  1.4% | 9.88 MiB |                 164 | `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` | `libjvm.dylib`            |
+|  1.3% | 8.97 MiB |                 421 | `Java_java_lang_ClassLoader_defineClass1`                          | `libjava.dylib`           |
+|  1.2% |  8.2 MiB |                 111 | `Parse::do_one_block`                                              | `libjvm.dylib`            |
+|  1.2% |  8.2 MiB |                 111 | `Parse::do_all_blocks`                                             | `libjvm.dylib`            |
+|  1.2% |  8.2 MiB |                 111 | `Parse::Parse`                                                     | `libjvm.dylib`            |
+|  1.2% |  8.2 MiB |                 111 | `ParseGenerator::generate`                                         | `libjvm.dylib`            |
+|  0.9% |  6.6 MiB |                  94 | `Parse::do_call`                                                   | `libjvm.dylib`            |
+|  0.7% | 4.88 MiB |                  51 | `Type_Array::grow`                                                 | `libjvm.dylib`            |
+|  0.7% | 4.88 MiB |                  71 | `PredictedCallGenerator::generate`                                 | `libjvm.dylib`            |
+|  0.6% | 4.25 MiB |                  87 | `IdealLoopTree::loop_predication`                                  | `libjvm.dylib`            |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `malloc_hook` (`libasyncProfiler.dylib`)
-
-|     % |     Size | Sampled allocations | Caller                                    | Location          |
-| ----: | -------: | ------------------: | ----------------------------------------- | ----------------- |
-| 89.4% |  627 MiB |               4,465 | `os::malloc`                              | `libjvm.dylib`    |
-|  9.1% |   64 MiB |                 128 | `readBytes`                               | `libjava.dylib`   |
-|  1.2% | 8.62 MiB |                 259 | `Java_java_lang_ClassLoader_defineClass1` | `libjava.dylib`   |
-|  0.2% | 1.44 MiB |                  46 | `updatewindow`                            | `libzip.dylib`    |
-| <0.1% |   88 KiB |                   9 | `CCalloc`                                 | `libverify.dylib` |
 
 ##### `os::malloc` (`libjvm.dylib`)
 
@@ -289,6 +354,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------------------: | ------------------- | -------------- |
 | 100.0% | 235 MiB |               1,355 | `Compile::Code_Gen` | `libjvm.dylib` |
 
+##### `PhaseIFG::init` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Caller                            | Location       |
+| -----: | ------: | ------------------: | --------------------------------- | -------------- |
+| 100.0% | 187 MiB |                 911 | `PhaseChaitin::Register_Allocate` | `libjvm.dylib` |
+
 ##### `readBytes` (`libjava.dylib`)
 
 |      % |   Size | Sampled allocations | Caller                        | Location                  |
@@ -367,16 +438,22 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  52.6% | 2.56 MiB |                  40 | `PredictedCallGenerator::generate`     | `libjvm.dylib` |
 |   1.3% |   64 KiB |                   1 | `CallGenerator::do_late_inline_helper` | `libjvm.dylib` |
 
+##### `IdealLoopTree::loop_predication` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                               | Location       |
+| -----: | -------: | ------------------: | ------------------------------------ | -------------- |
+| 100.0% | 4.25 MiB |                  87 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
+|  34.6% | 1.47 MiB |                  30 | `IdealLoopTree::loop_predication`    | `libjvm.dylib` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
 ##### `os::malloc` (`libjvm.dylib`)
 
-|      % |     Size | Sampled allocations | Callee        | Location                 |
-| -----: | -------: | ------------------: | ------------- | ------------------------ |
-| 100.0% |  627 MiB |               4,465 | `malloc_hook` | `libasyncProfiler.dylib` |
-|  <0.1% | 8.33 KiB |                   9 | `os::malloc`  | `libjvm.dylib`           |
+|     % |     Size | Sampled allocations | Callee       | Location       |
+| ----: | -------: | ------------------: | ------------ | -------------- |
+| <0.1% | 8.33 KiB |                   9 | `os::malloc` | `libjvm.dylib` |
 
 ##### `Chunk::operator new` (`libjvm.dylib`)
 
@@ -511,11 +588,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.4% |  896 KiB |                  12 | `PhaseAggressiveCoalesce::insert_copies`         | `libjvm.dylib` |
 |  0.1% |  359 KiB |                   6 | `PhaseChaitin::stretch_base_pointer_live_ranges` | `libjvm.dylib` |
 
-##### `readBytes` (`libjava.dylib`)
+##### `PhaseIFG::init` (`libjvm.dylib`)
 
-|      % |   Size | Sampled allocations | Callee        | Location                 |
-| -----: | -----: | ------------------: | ------------- | ------------------------ |
-| 100.0% | 64 MiB |                 128 | `malloc_hook` | `libasyncProfiler.dylib` |
+|      % |    Size | Sampled allocations | Callee        | Location       |
+| -----: | ------: | ------------------: | ------------- | -------------- |
+| 100.0% | 187 MiB |                 911 | `Arena::grow` | `libjvm.dylib` |
 
 ##### `Arena::Arealloc` (`libjvm.dylib`)
 
@@ -531,10 +608,9 @@ Callees with the largest contribution to each function's total size. Inlining ca
 
 ##### `Java_java_lang_ClassLoader_defineClass1` (`libjava.dylib`)
 
-|     % |     Size | Sampled allocations | Callee                      | Location                 |
-| ----: | -------: | ------------------: | --------------------------- | ------------------------ |
-| 96.2% | 8.62 MiB |                 259 | `malloc_hook`               | `libasyncProfiler.dylib` |
-|  3.8% |  352 KiB |                 162 | `JVM_DefineClassWithSource` | `libjvm.dylib`           |
+|    % |    Size | Sampled allocations | Callee                      | Location       |
+| ---: | ------: | ------------------: | --------------------------- | -------------- |
+| 3.8% | 352 KiB |                 162 | `JVM_DefineClassWithSource` | `libjvm.dylib` |
 
 ##### `Parse::do_one_block` (`libjvm.dylib`)
 
@@ -594,29 +670,36 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  5.1% |  256 KiB |                   1 | `GraphKit::type_check_receiver`      | `libjvm.dylib` |
 |  3.8% |  192 KiB |                   4 | `GraphKit::null_check_common`        | `libjvm.dylib` |
 
+##### `IdealLoopTree::loop_predication` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Callee                                  | Location       |
+| -----: | -------: | ------------------: | --------------------------------------- | -------------- |
+| 100.0% | 4.25 MiB |                  87 | `PhaseIdealLoop::loop_predication_impl` | `libjvm.dylib` |
+|  34.6% | 1.47 MiB |                  30 | `IdealLoopTree::loop_predication`       | `libjvm.dylib` |
+
 ## Hottest call stacks
 
 Call stacks with the most native bytes allocated in their leaf frame.
 
-|     % |     Size | Sampled allocations | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----: | -------: | ------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 26.7% |  187 MiB |                 911 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIFG::init` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 21.0% |  148 MiB |                 699 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                            |
-| 18.6% |  130 MiB |                 558 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                |
-|  7.8% |   55 MiB |                 110 | `malloc_hook` (`libasyncProfiler.dylib`) ← `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `fill()` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                |
-|  6.3% | 43.9 MiB |                 376 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseLive::compute` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  2.4% | 16.7 MiB |                 108 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|  1.5% | 10.6 MiB |                  95 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Matcher::find_shared` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.8% |  5.5 MiB |                  11 | `malloc_hook` (`libasyncProfiler.dylib`) ← `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `fill()` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])` |
-|  0.7% | 5.13 MiB |                  86 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.7% | 4.75 MiB |                  78 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                          |
-|  0.7% | 4.56 MiB |                  70 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.6% | 4.35 MiB |                  88 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  0.5% | 3.25 MiB |                  44 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.4% | 3.13 MiB |                  31 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `NodeHash::hash_find_insert` ← `PhaseIterGVN::transform_old` ← `PhaseIterGVN::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  0.4% | 3.03 MiB |                  24 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node::out_grow` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  0.4% |    3 MiB |                  34 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `Compile::identify_useful_nodes` ← `PhaseRemoveUseless::PhaseRemoveUseless` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|  0.4% | 2.53 MiB |                  49 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseCCP::transform` ← `PhaseCCP::do_transform` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.4% |  2.5 MiB |                   5 | `malloc_hook` (`libasyncProfiler.dylib`) ← `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `readFully(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `readLOC()` ← `getNextEntry()` ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                      |
-|  0.3% | 2.33 MiB |                  41 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  0.3% | 2.26 MiB |                  42 | `malloc_hook` (`libasyncProfiler.dylib`) ← `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                               |
+|     % |     Size | Sampled allocations | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----: | -------: | ------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 26.7% |  187 MiB |                 911 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIFG::init` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 21.0% |  148 MiB |                 699 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 18.6% |  130 MiB |                 558 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                |
+|  7.8% |   55 MiB |                 110 | `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `fill()` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                |
+|  6.3% | 43.9 MiB |                 376 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseLive::compute` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|  2.4% | 16.7 MiB |                 108 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  1.5% | 10.6 MiB |                  95 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Matcher::find_shared` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.8% |  5.5 MiB |                  11 | `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `fill()` (`java.util.zip.InflaterInputStream`) ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `read(byte[])` (`java.io.FilterInputStream`) ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])` |
+|  0.7% | 5.13 MiB |                  86 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.7% | 4.75 MiB |                  78 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                          |
+|  0.7% | 4.56 MiB |                  70 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.6% | 4.35 MiB |                  88 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                  |
+|  0.5% | 3.25 MiB |                  44 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.4% | 3.13 MiB |                  31 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `NodeHash::hash_find_insert` ← `PhaseIterGVN::transform_old` ← `PhaseIterGVN::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  0.4% | 3.03 MiB |                  24 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node::out_grow` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  0.4% |    3 MiB |                  34 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `Compile::identify_useful_nodes` ← `PhaseRemoveUseless::PhaseRemoveUseless` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|  0.4% | 2.53 MiB |                  49 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `Arena::Arealloc` ← `Node_Array::grow` ← `PhaseCCP::transform` ← `PhaseCCP::do_transform` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.4% |  2.5 MiB |                   5 | `readBytes` (`libjava.dylib`) ← `readBytes(byte[], int, int)` (`java.io.FileInputStream`) ← `read(byte[], int, int)` ← `fill()` (`java.io.BufferedInputStream`) ← `read1(byte[], int, int)` ← `implRead(byte[], int, int)` ← `read(byte[], int, int)` ← `read(byte[], int, int)` (`java.io.FilterInputStream`) ← `read(byte[], int, int)` (`java.io.PushbackInputStream`) ← `readFully(byte[], int, int)` (`java.util.zip.ZipInputStream`) ← `readLOC()` ← `getNextEntry()` ← `loadAllClassesFromJars(Collection, int, ClassHandler)` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`) ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `preloadClasses(Collection, int, ClassLoader, ClassCondition, ClassHandler)` ← `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`) ← `main(String[])`                                                                                      |
+|  0.3% | 2.33 MiB |                  41 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  0.3% | 2.26 MiB |                  42 | `os::malloc` (`libjvm.dylib`) ← `Chunk::operator new` ← `Arena::grow` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                               |
