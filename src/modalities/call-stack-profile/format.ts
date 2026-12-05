@@ -18,6 +18,7 @@ import {
   phrasing,
 } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
+import { isSyntheticEntry } from '../../options.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
@@ -1209,15 +1210,14 @@ const mergeShownCallStacks = (
 }
 
 /**
- * Returns the key of {@link frames} with the hidden frames between two shown
- * ones replaced by {@link HIDDEN_FRAME_KEY}, or `null` when fewer than two
+ * Returns the key of {@link frames} with each run of hidden callers of a shown
+ * frame replaced by {@link HIDDEN_FRAME_KEY}, or `null` when fewer than two
  * frames are shown. A truncated call stack's key ends in
  * {@link TRUNCATED_FRAME_KEY}, which counts as a shown frame, so it never
  * merges with a complete one.
  *
- * Hidden frames below the leaf and above the root are dropped, because they
- * are between a shown frame and an end of the call stack instead of between
- * two shown frames.
+ * Hidden frames below the innermost shown frame are dropped, because the row
+ * attributes their values to that frame.
  */
 const shownCallStackKeyOf = (
   { frames, truncated }: AggregatedCallStackProfileCallStack,
@@ -1228,9 +1228,11 @@ const shownCallStackKeyOf = (
   const key: number[] = []
   let shownCount = 0
   let hidAnyFrame = false
+  let hidAnyFunction = false
   for (const frame of frames) {
     if (!showEntry(frame, context)) {
       hidAnyFrame = true
+      hidAnyFunction ||= !isSyntheticEntry(frame)
       continue
     }
 
@@ -1240,6 +1242,12 @@ const shownCallStackKeyOf = (
     key.push(frameKeyOf(frame))
     shownCount++
     hidAnyFrame = false
+    hidAnyFunction = false
+  }
+  // The program's execution starts at the outermost shown frame when only
+  // synthetic entries are above it.
+  if (hidAnyFunction && shownCount > 0) {
+    key.push(HIDDEN_FRAME_KEY)
   }
   if (truncated && shownCount > 0) {
     key.push(TRUNCATED_FRAME_KEY)
@@ -1284,7 +1292,7 @@ type FunctionOf = (frameKey: number) => AggregatedCallStackProfileFunction
 /**
  * Returns the list of callers of the complete {@link callStacks} that is the
  * longest common suffix of their keys, except it never returns a call stack as
- * long as one of them.
+ * long as one of them, or one with no shown frame.
  *
  * That cap makes it safe to remove the suffix from any complete call stack and
  * still have a non-empty call stack to format. A truncated call stack's root
@@ -1314,10 +1322,10 @@ const findCommonCallStack = (
     suffixLength = length
   }
 
-  return shownFramesOf(
-    firstKey.slice(firstKey.length - suffixLength),
-    functionOf,
-  )
+  const suffix = firstKey.slice(firstKey.length - suffixLength)
+  return suffix.every(frameKey => frameKey === HIDDEN_FRAME_KEY)
+    ? []
+    : shownFramesOf(suffix, functionOf)
 }
 
 const shownFramesOf = (

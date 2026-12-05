@@ -423,7 +423,7 @@ export const defaultShowEntry = (
 export const isSyntheticEntry = ({
   name,
   category,
-}: DeepReadonly<AggregatedProfileEntry>): boolean =>
+}: Pick<DeepReadonly<AggregatedProfileEntry>, `name` | `category`>): boolean =>
   !TEXT_CATEGORIES.has(category) &&
   (name === `(root)` || name === `<root>` || name === `(module)`)
 

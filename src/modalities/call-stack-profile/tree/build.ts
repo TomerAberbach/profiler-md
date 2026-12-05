@@ -37,6 +37,8 @@ export type CallTreeInput = {
 
   isShown: (func: TreeFunction) => boolean
 
+  isSynthetic: (func: TreeFunction) => boolean
+
   /**
    * Calls {@link visit} with each side's call stacks, by the index of their
    * side in {@link measures}.
@@ -61,13 +63,9 @@ export type CallTreeInput = {
  * the measure values of the stacks passing through each node, and collects the
  * nodes of each {@link CallTreeInput.hottest} function.
  */
-export const buildCallTree = ({
-  measures,
-  functionCount,
-  hottest,
-  isShown,
-  forEachCallStack,
-}: CallTreeInput): {
+export const buildCallTree = (
+  input: CallTreeInput,
+): {
   root: CallTreeRoot
 
   /** The node of the call stacks the entry filter hides whole, if any. */
@@ -76,6 +74,7 @@ export const buildCallTree = ({
   /** Each of the hottest functions' nodes, in the same order. */
   nodesOfHottest: FunctionNode[][]
 } => {
+  const { measures, functionCount, hottest, forEachCallStack } = input
   const sideCount = measures.length
   const root = newCallTreeRoot(sideCount)
   // Only the hottest functions' nodes are read, so only theirs are collected.
@@ -106,7 +105,7 @@ export const buildCallTree = ({
     const start = truncated
       ? addPlaceholder(root, TRUNCATED_STACKS, stack, build)
       : root
-    const node = mergeFrames(start, frames, stack, isShown, build, path)
+    const node = mergeFrames(start, frames, stack, input, build, path)
     if (isCallTreeNode(node)) {
       addStackEnd(node, frames[0], stack)
     } else {
@@ -232,9 +231,9 @@ type StackPath = {
  *
  * A hidden frame gets no node, so paths that differ only in which frames are
  * hidden merge into one node, and a node below hidden frames omits them as
- * callers, as {@link CallTreeNode.omittedCallersValue}. Hidden frames above
- * every shown frame are dropped, the way a
- * formatted call stack drops a leading run of hidden frames.
+ * callers, as {@link CallTreeNode.omittedCallersValue}. Synthetic ones above
+ * every shown frame are dropped, because the program's execution starts below
+ * them.
  *
  * A function already on the path takes the frames after its first frame into
  * it, a recursion collapse like the Firefox Profiler's "collapse recursion"
@@ -247,7 +246,7 @@ const mergeFrames = (
   start: CallTreeRoot,
   frames: readonly TreeFunction[],
   stack: StackValue,
-  isShown: (func: TreeFunction) => boolean,
+  { isShown, isSynthetic }: CallTreeInput,
   build: TreeBuild,
   path: StackPath,
 ): CallTreeRoot => {
@@ -260,7 +259,7 @@ const mergeFrames = (
   for (let i = frames.length - 1; i >= 0; i--) {
     const func = frames[i]!
     if (!isShown(func)) {
-      omitted ||= nodes.length > 0
+      omitted ||= nodes.length > 0 || !isSynthetic(func)
       continue
     }
 

@@ -341,7 +341,7 @@ describe(`formatCallStackProfile`, () => {
     ])
   })
 
-  test(`drops hidden frames below the leaf and above the root without an ellipsis`, () => {
+  test(`marks hidden frames above the outermost shown frame and not those below the leaf`, () => {
     const profile = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC],
       [
@@ -385,7 +385,109 @@ describe(`formatCallStackProfile`, () => {
           '%': `100.0%`,
           Time: `0.3ms`,
           Samples: `5`,
-          'Call stack': `funcA (./src/a.ts) ← funcB (./src/b.ts)`,
+          'Call stack': `funcA (./src/a.ts) ← funcB (./src/b.ts) ← …`,
+        },
+      ],
+    ])
+  })
+
+  test(`marks the callers hidden above the common call stack`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [MICROSECONDS_METRIC],
+      [
+        {
+          name: `render`,
+          selfCount: 5,
+          selfValues: [300],
+          callStack: [0, 1, 2],
+        },
+        { name: `page`, selfCount: 5, selfValues: [200], callStack: [1, 2] },
+        { name: `hidden`, selfCount: 0, selfValues: [0] },
+        {
+          name: `parse`,
+          selfCount: 5,
+          selfValues: [100],
+          callStack: [3, 0, 1, 2],
+        },
+      ],
+    )
+    const options = resolveProfileToMdOptions({
+      showEntry: ({ name }) => name !== `hidden`,
+    })
+
+    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+
+    expect(md).toContain(`Common call stack: \`page\` ← …`)
+    expect(callStackTables(md)).toStrictEqual([
+      [
+        { '%': `50.0%`, Time: `0.3ms`, Samples: `5`, 'Call stack': `render` },
+        {
+          '%': `16.7%`,
+          Time: `0.1ms`,
+          Samples: `5`,
+          'Call stack': `parse ← render`,
+        },
+      ],
+    ])
+  })
+
+  test(`has no common call stack where only hidden callers are common`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [MICROSECONDS_METRIC],
+      [
+        { name: `a`, selfCount: 5, selfValues: [300], callStack: [0, 1, 4] },
+        { name: `b`, selfCount: 0, selfValues: [0] },
+        { name: `c`, selfCount: 5, selfValues: [100], callStack: [2, 3, 4] },
+        { name: `d`, selfCount: 0, selfValues: [0] },
+        { name: `hidden`, selfCount: 0, selfValues: [0] },
+      ],
+    )
+    const options = resolveProfileToMdOptions({
+      showEntry: ({ name }) => name !== `hidden`,
+    })
+
+    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+
+    expect(md).not.toContain(`Common call stack`)
+    expect(callStackTables(md)).toStrictEqual([
+      [
+        {
+          '%': `75.0%`,
+          Time: `0.3ms`,
+          Samples: `5`,
+          'Call stack': `a ← b ← …`,
+        },
+        {
+          '%': `25.0%`,
+          Time: `0.1ms`,
+          Samples: `5`,
+          'Call stack': `c ← d ← …`,
+        },
+      ],
+    ])
+  })
+
+  test(`does not mark a hidden synthetic root`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [MICROSECONDS_METRIC],
+      [
+        { name: `a`, selfCount: 5, selfValues: [300], callStack: [0, 1, 2] },
+        { name: `b`, selfCount: 0, selfValues: [0] },
+        { name: `(root)`, selfCount: 0, selfValues: [0] },
+      ],
+    )
+
+    const md = mdastToMarkdown(
+      formatCallStackProfile(profile, resolveProfileToMdOptions()),
+    )
+
+    expect(callStackTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `0.3ms`,
+          Samples: `5`,
+          'Call stack': `a ← b`,
         },
       ],
     ])
