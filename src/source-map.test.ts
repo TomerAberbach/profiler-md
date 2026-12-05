@@ -666,6 +666,48 @@ test(`sourceMaps reports the positions a source map has no mapping for`, () => {
   ])
 })
 
+test(`sourceMaps leaves locations unmapped and warns when a source map's mappings are invalid`, () => {
+  const markdown = profileToMd(cpuProfile, {
+    baseURL: null,
+    sourceMaps: {
+      'file:///project/dist/a.js': mapping({ mappings: `AAAA;!` }),
+    },
+  })
+
+  expect(markdown).toContain(`/project/dist/a.js:1:1`)
+  expect(markdown).not.toContain(`original.ts`)
+  expectLogs([
+    ...DETECTION_LOGS,
+    `info: source maps matched 1 of 2 generated files`,
+    `warn: source map for file:///project/dist/a.js ignored because its mappings are invalid: Invalid base64 digit: !`,
+    `debug: file:///project/dist/a.js matches the source map for file:///project/dist/a.js, whose mappings are invalid`,
+    `debug: file:///project/dist/b.js has no source map`,
+  ])
+})
+
+test(`sourceMaps applies an indexed source map whose other mapping is to a missing source`, () => {
+  const options = makeNormalizedOptions({
+    sourceMaps: [
+      {
+        version: 3,
+        file: `/project/dist/app.js`,
+        sections: [
+          {
+            offset: { line: 0, column: 0 },
+            map: mapping({ mappings: `AAAA;ACAA` }),
+          },
+        ],
+      },
+    ],
+  })
+
+  expect(resolveLocation({ ...LOCATION, line: 2 }, options)).toStrictEqual({
+    ...LOCATION,
+    line: 2,
+  })
+  expect(resolveLocation(LOCATION, options)).toStrictEqual(MAPPED_LOCATION)
+})
+
 test(`sourceMaps logs nothing without source maps`, () => {
   profileToMd(cpuProfile, { baseURL: null })
 
