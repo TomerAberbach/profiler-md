@@ -5,9 +5,8 @@ Collected 33,547 samples.
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
 | Third-party      | 46.5% |  15,607 |
-| Unknown          | 26.3% |   8,815 |
+| Unknown          | 27.0% |   9,073 |
 | Standard library | 26.3% |   8,810 |
-| Native           |  0.8% |     258 |
 | Ours             |  0.2% |      57 |
 
 Paths starting with `./` or `../` are relative to `/tmp/profiler-md-julia-project/`.
@@ -125,6 +124,7 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | ------: | ---------------------------------------------------------------------------- | ----------- |
 | 23.1% |   7,750 | `(anonymous)`                                                                | `<unknown>` |
 |  3.2% |   1,060 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
+|  0.8% |     258 | `[unknown function]`                                                         | `<unknown>` |
 | <0.1% |       5 | `#defaultminimum##0`                                                         | `<unknown>` |
 
 ##### Standard library
@@ -813,6 +813,7 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                                                                                                                                                                                | Location    |
 | ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 76.9% |  25,794 | `[unknown function]`                                                                                                                                                                    | `<unknown>` |
 | 23.1% |   7,750 | `(anonymous)`                                                                                                                                                                           | `<unknown>` |
 | 18.1% |   6,081 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})`                                                                                                            | `<unknown>` |
 | 18.1% |   6,062 | `#defaultminimum##0`                                                                                                                                                                    | `<unknown>` |

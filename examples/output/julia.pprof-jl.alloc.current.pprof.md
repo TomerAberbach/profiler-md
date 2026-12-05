@@ -145,7 +145,6 @@ Categories accounting for at least 1.0% of self size.
 | 100.0% |  577 KiB |   3,551 | `eval_stmt_value`                  | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:194`  |
 | 100.0% |  577 KiB |   3,551 | `eval_body`                        | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:675`  |
 | 100.0% |  577 KiB |   3,551 | `jl_interpret_toplevel_thunk`      | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/interpreter.c:884`  |
-| 100.0% |  577 KiB |   3,551 | `[unknown function]`               | `<unknown>`                                                                                                                                                                                                                                       |
 | 100.0% |  577 KiB |   3,551 | `jl_system_image_data`             | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/lib/julia/sys.dylib`                                                                                                                                                                |
 | 100.0% |  577 KiB |   3,551 | `jl_toplevel_eval_flex`            | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:742`     |
 | 100.0% |  577 KiB |   3,551 | `jl_eval_toplevel_stmts`           | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/toplevel.c:585`     |
@@ -160,6 +159,7 @@ Categories accounting for at least 1.0% of self size.
 |   5.5% |   32 KiB |     917 | `ijl_gc_small_alloc`               | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gc-stock.c:784`     |
 |   3.8% | 21.8 KiB |     137 | `jl_alloc_genericmemory_unchecked` | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/genericmemory.c:41` |
 |   2.3% | 13.5 KiB |   1,730 | `ijl_box_int64`                    | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/datatype.c:1556`    |
+|   1.6% | 8.97 KiB |     250 | `ijl_alloc_string`                 | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/array.c:300`        |
 
 #### Callers
 
@@ -343,6 +343,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  1.4% |    200 B |      25 | `iterate`             | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:75`                                                                                                                                                                              |
 |  1.0% |    144 B |      18 | `iterate`             | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/range.jl`                                                                                                                                                       |
 
+##### `ijl_alloc_string` (`/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/array.c:300`)
+
+|     % |     Size | Samples | Caller                | Location                                                                                                                                                                                                                                   |
+| ----: | -------: | ------: | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 82.3% | 7.38 KiB |     240 | `ijl_pchar_to_string` | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/array.c:309` |
+| 17.7% | 1.59 KiB |      10 | `_string_n`           | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/strings/string.jl:136`                                                                                                                                      |
+
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
@@ -501,6 +508,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Samples | Callee         | Location                                                                                                                                                                                                                                      |
 | -----: | -------: | ------: | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 100.0% | 13.5 KiB |   1,730 | `jl_gc_alloc_` | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gc-stock.c:814` |
+
+##### `ijl_alloc_string` (`/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/array.c:300`)
+
+|      % |     Size | Samples | Callee         | Location                                                                                                                                                                                                                                      |
+| -----: | -------: | ------: | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 100.0% | 8.97 KiB |     250 | `jl_gc_alloc_` | `/Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/builder-honeycrisp-P2C257CXGN.1/019ebd63-635e-4155-b60a-9d2815900786/trusted/build/builder-honeycrisp-P2C257CXGN-1/julialang/julia-ci/src/gc-stock.c:814` |
 
 ## Hottest call stacks
 

@@ -3,7 +3,7 @@ import { sourceReferencePathOrName } from '../../location.ts'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import { SAMPLES } from '../../modalities/metrics.ts'
 import type { ProfileEntry } from '../../options.ts'
-import { locationlessCategory, pathCategory } from '../categorize.ts'
+import { pathCategory } from '../categorize.ts'
 import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
 
@@ -48,7 +48,6 @@ export const pprofJlOriginSpec = {
     juliaDepotPackageCategory(entry) ??
     juliaRuntimeNativeCategory(entry) ??
     juliaFilelessCodeCategory(entry) ??
-    locationlessCategory(entry) ??
     `ours`,
   matchEntry: matchEntryFromRules({ location: JULIA_LOCATION_MATCH_RULES }),
   normalizeStackFrame: input =>
@@ -105,19 +104,13 @@ const juliaRuntimeNativeCategory = (
   pathCategory(entry, `native`, JULIA_NATIVE_SOURCE)
 
 /**
- * Categorizes a named Julia method with no source file as `unknown`, because
- * only its source file states whose code it is. PProf.jl names a frame it could
- * not resolve at all `[unknown function]`, which stays `native`.
+ * Categorizes a function with no source file as `unknown`, because only its
+ * source file states whose code it is.
  */
 const juliaFilelessCodeCategory = ({
-  name,
   location,
 }: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
-  location || name === undefined || name === UNRESOLVED_FUNCTION_NAME
-    ? undefined
-    : `unknown`
-
-const UNRESOLVED_FUNCTION_NAME = `[unknown function]`
+  location ? undefined : `unknown`
 
 const JULIA_NATIVE_SOURCE = /\.(?:[chS]|cpp|dylib|so|dll)[\d.]*$/u
 

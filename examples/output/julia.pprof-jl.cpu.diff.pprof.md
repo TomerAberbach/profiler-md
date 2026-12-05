@@ -5,9 +5,8 @@ Collected 33,547 → 30,400 samples (-3,147 samples, -9.4%).
 | Category         | Change |  Delta |             % |         Samples |
 | ---------------- | -----: | -----: | ------------: | --------------: |
 | Third-party      | -11.3% | -1,758 | 46.5% → 45.6% | 15,607 → 13,849 |
-| Unknown          |  -4.2% |   -368 | 26.3% → 27.8% |   8,815 → 8,447 |
+| Unknown          |  -4.5% |   -408 | 27.0% → 28.5% |   9,073 → 8,665 |
 | Standard library | -11.1% |   -981 | 26.3% → 25.8% |   8,810 → 7,829 |
-| Native           | -15.5% |    -40 |   0.8% → 0.7% |       258 → 218 |
 | Ours             |   0.0% |      0 |          0.2% |              57 |
 
 Paths starting with `./` or `../` are relative to `/tmp/profiler-md-julia-project/`.
@@ -200,6 +199,7 @@ Functions with the largest decrease in samples collected within the function bod
 | -----: | ----: | ------------: | ------------: | ---------------------------------------------------------------------------- | ----------- |
 |  -4.1% |  -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(anonymous)`                                                                | `<unknown>` |
 |  -5.0% |   -53 |   3.2% → 3.3% | 1,060 → 1,007 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
+| -15.5% |   -40 |   0.8% → 0.7% |     258 → 218 | `[unknown function]`                                                         | `<unknown>` |
 
 ##### Standard library
 
@@ -1449,11 +1449,12 @@ Functions with the largest decrease in samples collected within the function and
 
 ##### Unknown
 
-| Change | Delta |             % |       Samples | Function                                                                     | Location    |
-| -----: | ----: | ------------: | ------------: | ---------------------------------------------------------------------------- | ----------- |
-|  -8.9% |  -540 | 18.1% → 18.2% | 6,062 → 5,522 | `#defaultminimum##0`                                                         | `<unknown>` |
-|  -8.9% |  -539 | 18.1% → 18.2% | 6,081 → 5,542 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
-|  -4.1% |  -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(anonymous)`                                                                | `<unknown>` |
+| Change |  Delta |             % |         Samples | Function                                                                     | Location    |
+| -----: | -----: | ------------: | --------------: | ---------------------------------------------------------------------------- | ----------- |
+| -11.0% | -2,838 | 76.9% → 75.5% | 25,794 → 22,956 | `[unknown function]`                                                         | `<unknown>` |
+|  -8.9% |   -540 | 18.1% → 18.2% |   6,062 → 5,522 | `#defaultminimum##0`                                                         | `<unknown>` |
+|  -8.9% |   -539 | 18.1% → 18.2% |   6,081 → 5,542 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
+|  -4.1% |   -315 | 23.1% → 24.5% |   7,750 → 7,435 | `(anonymous)`                                                                | `<unknown>` |
 
 ##### Standard library
 
