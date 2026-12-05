@@ -96,9 +96,9 @@ describe(`categorizeEntry`, () => {
       expected: `unknown`,
     },
     {
-      description: `a function the profiler could not resolve is native`,
+      description: `a function the profiler could not resolve is unknown`,
       entry: relativeEntry(`[unknown function]`),
-      expected: `native`,
+      expected: `unknown`,
     },
     {
       description: `project sources are ours`,
