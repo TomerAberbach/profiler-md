@@ -123,9 +123,9 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 Functions with the largest decrease in instance bytes, including nodes only the instances keep alive.
 
-| Change |  Delta |     % |      Retained | Instances | Paths | Name     | Example path                            |
-| -----: | -----: | ----: | ------------: | --------: | ----: | -------- | --------------------------------------- |
-| -37.2% | -240 B | <0.1% | 645 B → 405 B |         1 |     1 | `Duplex` | `Duplex ←(several paths)– GlobalObject` |
+| Change |  Delta |     % |      Retained | Self | Instances | Paths | Name     | Example path                            |
+| -----: | -----: | ----: | ------------: | ---: | --------: | ----: | -------- | --------------------------------------- |
+| -37.2% | -240 B | <0.1% | 645 B → 405 B | 37 B |         1 |     1 | `Duplex` | `Duplex ←(several paths)– GlobalObject` |
 
 ### Retained nodes
 
@@ -133,10 +133,10 @@ Retained nodes with the largest change in contribution to each function's retain
 
 #### `Duplex`
 
-|  Change |  Delta |            % |        Self | Name        | Path to function                                         |
-| ------: | -----: | -----------: | ----------: | ----------- | -------------------------------------------------------- |
-| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Duplex`             |
-| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Structure ← Duplex` |
+|  Change |  Delta |            % |        Self |    Retained | Name        | Path to function                                         |
+| ------: | -----: | -----------: | ----------: | ----------: | ----------- | -------------------------------------------------------- |
+| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 224 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Duplex`             |
+| removed | -112 B | 17.4% → 0.0% | 112 B → 0 B | 112 B → 0 B | `Structure` | `Structure ← Structure ← Structure ← Structure ← Duplex` |
 
 ## Largest strings
 
