@@ -15,7 +15,10 @@ import type {
   ProfileEntry,
   ProfileToMdContext,
 } from '../options.ts'
-import { ANONYMOUS_FUNCTION_NAME } from '../origins/categorize.ts'
+import {
+  ANONYMOUS_FUNCTION_NAME,
+  STACKLESS_FUNCTION_NAME,
+} from '../origins/categorize.ts'
 import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
 
@@ -304,6 +307,13 @@ export class StackFrameFunctionTable {
   public isTruncationMarker(index: number): boolean {
     return this.#isTruncationMarker(index)
   }
+}
+
+/** The function stackless observations are attributed to. */
+export const STACKLESS_FUNCTION: StackFrameFunction = {
+  name: STACKLESS_FUNCTION_NAME,
+  location: undefined,
+  key: ``,
 }
 
 /** The function a frame with no name or location parses to. */

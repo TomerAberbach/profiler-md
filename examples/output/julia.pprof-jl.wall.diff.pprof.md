@@ -57,7 +57,7 @@ Call paths to the hottest and most changed functions.
 │   │   └── 1,684 → 1,647 samples (5.6% → 5.5%) 2 more callees, led by (4.4% → 4.3%) read at ../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30
 │   ├── … 223 → 241 samples (0.7% → 0.8%) BottomRF at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:84
 │   └── 2,227 → 2,222 samples (7.4%) 11 more callees, led by (3.3% → 3.2%) #write#81 at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl
-└── 6,789 → 6,535 samples (22.4% → 21.8%) (anonymous)
+└── 6,789 → 6,535 samples (22.4% → 21.8%) (no call stack)
 ```
 
 ## Hottest functions
@@ -154,7 +154,7 @@ Functions with the largest decrease in samples collected within the function bod
 
 | Change | Delta |             % |       Samples | Function                                                                                                                                                                                                                         | Location                                                                                              |
 | -----: | ----: | ------------: | ------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-|  -3.7% |  -254 | 22.4% → 21.8% | 6,789 → 6,535 | `(anonymous)`                                                                                                                                                                                                                    | `<unknown>`                                                                                           |
+|  -3.7% |  -254 | 22.4% → 21.8% | 6,789 → 6,535 | `(no call stack)`                                                                                                                                                                                                                | `<unknown>`                                                                                           |
 | -10.7% |  -222 |   6.8% → 6.2% | 2,072 → 1,850 | `indexed_iterate(::Tuple{Vector{UInt8}, Int64, Int64}, ::Int64, ::Int64)`                                                                                                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/tuple.jl:163`          |
 | -53.7% |  -174 |   1.1% → 0.5% |     324 → 150 | `iterate`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:75`                                     |
 |  -0.8% |   -52 | 22.0% → 22.1% | 6,675 → 6,623 | `_symbol`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:1`                                      |
@@ -227,9 +227,9 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Unknown
 
-| Change | Delta |             % |       Samples | Function      | Location    |
-| -----: | ----: | ------------: | ------------: | ------------- | ----------- |
-|  -3.7% |  -254 | 22.4% → 21.8% | 6,789 → 6,535 | `(anonymous)` | `<unknown>` |
+| Change | Delta |             % |       Samples | Function          | Location    |
+| -----: | ----: | ------------: | ------------: | ----------------- | ----------- |
+|  -3.7% |  -254 | 22.4% → 21.8% | 6,789 → 6,535 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -1401,7 +1401,7 @@ Functions with the largest decrease in samples collected within the function and
 |  -1.8% |  -285 | 53.6% → 53.3% | 16,235 → 15,950 | `#write#81`                                                                                                                                                                                                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl`               |
 |  -1.7% |  -282 | 53.8% → 53.5% | 16,285 → 16,003 | `#write#79`                                                                                                                                                                                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157`                                                |
 |  -1.7% |  -279 | 53.8% → 53.5% | 16,288 → 16,009 | `write`                                                                                                                                                                                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:147`                                                |
-|  -3.7% |  -254 | 22.4% → 21.8% |   6,789 → 6,535 | `(anonymous)`                                                                                                                                                                                                                    | `<unknown>`                                                                                                       |
+|  -3.7% |  -254 | 22.4% → 21.8% |   6,789 → 6,535 | `(no call stack)`                                                                                                                                                                                                                | `<unknown>`                                                                                                       |
 | -10.7% |  -222 |   6.8% → 6.2% |   2,072 → 1,850 | `indexed_iterate(::Tuple{Vector{UInt8}, Int64, Int64}, ::Int64, ::Int64)`                                                                                                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/tuple.jl:163`                      |
 | -12.8% |  -135 |   3.5% → 3.1% |     1,051 → 916 | `iterate`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:75`                                                 |
 |  -0.4% |   -91 | 77.6% → 78.2% | 23,486 → 23,395 | `parse_workload`                                                                                                                                                                                                                 | `./profile.jl:18`                                                                                                 |
@@ -1473,7 +1473,7 @@ Functions with the largest decrease in samples collected within the function and
 
 | Change | Delta |             % |         Samples | Function             | Location    |
 | -----: | ----: | ------------: | --------------: | -------------------- | ----------- |
-|  -3.7% |  -254 | 22.4% → 21.8% |   6,789 → 6,535 | `(anonymous)`        | `<unknown>` |
+|  -3.7% |  -254 | 22.4% → 21.8% |   6,789 → 6,535 | `(no call stack)`    | `<unknown>` |
 |  -0.4% |   -89 | 77.6% → 78.2% | 23,486 → 23,397 | `[unknown function]` | `<unknown>` |
 
 #### Callers

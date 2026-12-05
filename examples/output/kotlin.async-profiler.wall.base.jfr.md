@@ -57,7 +57,7 @@ Call paths to the hottest functions.
 │   └── 90 samples (3.2%) run(String[])
 │       ├── 75 samples (2.7%) invoke(Object, Object[]) at java.lang.reflect.Method …
 │       └── … 7 samples (0.3%) inflate_fast at libzip.dylib
-├── 13 samples (0.5%) (anonymous)
+├── 13 samples (0.5%) (no call stack)
 └── 290 samples (10.4%) 4 more root frames, led by (3.4%) run() at java.lang.ref.Finalizer$FinalizerThread
 ```
 
@@ -73,7 +73,7 @@ Functions with the most samples collected within the function body, excluding ca
 | 36.0% |              1,004 | `semaphore_wait_trap`                       | `libsystem_kernel.dylib`  |
 |  3.4% |                 96 | `mach_msg2_trap`                            | `libsystem_kernel.dylib`  |
 |  3.4% |                 96 | `__ulock_wait`                              | `libsystem_kernel.dylib`  |
-|  0.5% |                 13 | `(anonymous)`                               | `<unknown>`               |
+|  0.5% |                 13 | `(no call stack)`                           | `<unknown>`               |
 |  0.3% |                  7 | `inflate_fast`                              | `libzip.dylib`            |
 |  0.3% |                  7 | `SymbolTable::do_lookup`                    | `libjvm.dylib`            |
 |  0.2% |                  5 | `tlv_get_addr`                              | `libdyld.dylib`           |

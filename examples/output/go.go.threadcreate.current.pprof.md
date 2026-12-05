@@ -11,7 +11,7 @@ Recorded 13 thread creations.
 Call paths to the hottest functions.
 
 ```
-└── 13 thread creations (100.0%) (anonymous)
+└── 13 thread creations (100.0%) (no call stack)
 ```
 
 ## Hottest functions
@@ -26,9 +26,9 @@ Categories accounting for at least 1.0% of self thread creations.
 
 ##### Unknown
 
-|      % | Thread creations | Function      | Location    |
-| -----: | ---------------: | ------------- | ----------- |
-| 100.0% |               13 | `(anonymous)` | `<unknown>` |
+|      % | Thread creations | Function          | Location    |
+| -----: | ---------------: | ----------------- | ----------- |
+| 100.0% |               13 | `(no call stack)` | `<unknown>` |
 
 ### Total thread creations
 
@@ -40,6 +40,6 @@ Categories accounting for at least 1.0% of self thread creations.
 
 ##### Unknown
 
-|      % | Thread creations | Function      | Location    |
-| -----: | ---------------: | ------------- | ----------- |
-| 100.0% |               13 | `(anonymous)` | `<unknown>` |
+|      % | Thread creations | Function          | Location    |
+| -----: | ---------------: | ----------------- | ----------- |
+| 100.0% |               13 | `(no call stack)` | `<unknown>` |

@@ -824,7 +824,7 @@ describe(`convert`, () => {
           '%': `66.7%`,
           Time: `2.0ms`,
           Samples: `2`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
         {

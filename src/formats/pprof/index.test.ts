@@ -624,7 +624,7 @@ describe(`convert`, () => {
     ).toStrictEqual([[`_ZN7myClass6methodEv`]])
   })
 
-  test(`counts a sample with no locations under an anonymous function`, () => {
+  test(`counts a sample with no locations as having no call stack`, () => {
     const data = makePprof({
       functions: [
         { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
@@ -655,7 +655,7 @@ describe(`convert`, () => {
           '%': `33.3%`,
           Time: `50.0µs`,
           Samples: `1`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
       ],

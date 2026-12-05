@@ -100,7 +100,7 @@ of any modality.
 | Term                      | Definition                                                                                          | Aliases to avoid                                         |
 | ------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | **Observation**           | A call stack, a value per metric, and how many occurrences it stands for                            | sample, event, record                                    |
-| **Stackless observation** | An observation with an empty call stack, attributed to one shared anonymous function                | —                                                        |
+| **Stackless observation** | An observation with an empty call stack, attributed to one shared function, `(no call stack)`       | —                                                        |
 | **Count metric**          | What one unit of a profile's count measures: a sample, an entry, an allocated object, a microsecond | unit, count unit                                         |
 | **Rate**                  | The average metric value per counted unit, computed as total value ÷ total count                    | sampling rate, sampling interval (for the computed rate) |
 

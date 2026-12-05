@@ -54,7 +54,7 @@ Call paths to the hottest and most changed functions.
 │   │   │                   └── … 5 → 1 sample (2.3% → 0.5%) _stringify_ast_with_new_parent at black/parsing.py
 │   │   └── … 0 → 2 samples (0.0% → 0.9%) parse_parts at pathlib.py
 │   └── 2 → 3 samples (0.9% → 1.4%) _get_module_details …
-└── 8 samples (3.7% → 3.6%) (anonymous)
+└── 8 samples (3.7% → 3.6%) (no call stack)
 ```
 
 ## Hottest functions

@@ -10,9 +10,9 @@ import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
 import type { Metric } from '../metric.ts'
 import {
-  ANONYMOUS_STACK_FRAME_FUNCTION,
   FunctionMerger,
   StackFrameTable,
+  STACKLESS_FUNCTION,
 } from '../stack-frame.ts'
 import type {
   StackFrameFunction,
@@ -418,7 +418,7 @@ class ObservationsAggregator {
   /**
    * Adds {@link Observation.count} occurrences (default `1`) of one
    * observation. An empty {@link Observation.frameIndices} is a stackless
-   * observation, attributed to a single shared anonymous function.
+   * observation, attributed to {@link STACKLESS_FUNCTION}.
    *
    * Passing a count is equivalent to calling this once per occurrence, but runs
    * in time independent of the count.
@@ -536,7 +536,7 @@ class ObservationsAggregator {
       }
     }
     if (frames.length === 0) {
-      frames.push(this.#getOrCreateAnonymousFunction())
+      frames.push(this.#getOrCreateStacklessFunction())
     }
     const callStack = this.#internCallStack(frames, truncated)
 
@@ -548,13 +548,10 @@ class ObservationsAggregator {
     return callStack
   }
 
-  #getOrCreateAnonymousFunction(): AggregatedCallStackProfileFunction {
+  #getOrCreateStacklessFunction(): AggregatedCallStackProfileFunction {
     return (
-      this.#keyToFunction.get(ANONYMOUS_FUNCTION_KEY) ??
-      this.#registerFunction(
-        ANONYMOUS_FUNCTION_KEY,
-        ANONYMOUS_STACK_FRAME_FUNCTION,
-      )
+      this.#keyToFunction.get(STACKLESS_FUNCTION_KEY) ??
+      this.#registerFunction(STACKLESS_FUNCTION_KEY, STACKLESS_FUNCTION)
     )
   }
 
@@ -829,9 +826,9 @@ const sameStackFrameIds = (
 }
 
 /**
- * Key for the single shared anonymous function that stackless observations
- * (empty {@link Observation.frameIndices}) are attributed to. A symbol so it
+ * Key for {@link STACKLESS_FUNCTION}, which stackless observations (empty
+ * {@link Observation.frameIndices}) are attributed to. A symbol so it
  * can never collide with a {@link StackFrameFunction.key}. All stackless
  * observations merge into one bucket because nothing distinguishes them.
  */
-const ANONYMOUS_FUNCTION_KEY = Symbol(`anonymous`)
+const STACKLESS_FUNCTION_KEY = Symbol(`stackless`)

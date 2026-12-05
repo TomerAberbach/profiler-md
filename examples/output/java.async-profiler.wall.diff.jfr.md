@@ -57,7 +57,7 @@ Call paths to the hottest and most changed functions.
 │           ├── … 654 → 2,050 samples (10.6% → 13.1%, self 52.9% → 57.4% globally) __psynch_cvwait at libsystem_kernel.dylib
 │           └── 20 → 263 samples (0.3% → 1.7%) parkUntil(long) at java.util.concurrent.locks.LockSupport …
 ├── … 152 → 405 samples (2.5% → 2.6%) mach_msg2_trap at libsystem_kernel.dylib
-├── 152 → 0 samples (2.5% → 0.0%) (anonymous)
+├── 152 → 0 samples (2.5% → 0.0%) (no call stack)
 └── 605 → 1,621 samples (9.8% → 10.4%) 9 more root frames, led by (2.5% → 2.6%) run() at java.lang.ref.Reference$ReferenceHandler
 ```
 
@@ -164,7 +164,7 @@ Functions with the largest decrease in samples collected within the function bod
 
 |  Change | Delta |            % | Wall clock samples | Function                                                  | Location                                                   |
 | ------: | ----: | -----------: | -----------------: | --------------------------------------------------------- | ---------------------------------------------------------- |
-| removed |  -152 |  2.5% → 0.0% |            152 → 0 | `(anonymous)`                                             | `<unknown>`                                                |
+| removed |  -152 |  2.5% → 0.0% |            152 → 0 | `(no call stack)`                                         | `<unknown>`                                                |
 |  -70.0% |    -7 | 0.2% → <0.1% |             10 → 3 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                        |
 |  -50.0% |    -3 | 0.1% → <0.1% |              6 → 3 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`                        |
 | removed |    -3 | <0.1% → 0.0% |              3 → 0 | `Node_Backward_Iterator::next`                            | `libjvm.dylib`                                             |
@@ -234,9 +234,9 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Unknown
 
-|  Change | Delta |           % | Wall clock samples | Function      | Location    |
-| ------: | ----: | ----------: | -----------------: | ------------- | ----------- |
-| removed |  -152 | 2.5% → 0.0% |            152 → 0 | `(anonymous)` | `<unknown>` |
+|  Change | Delta |           % | Wall clock samples | Function          | Location    |
+| ------: | ----: | ----------: | -----------------: | ----------------- | ----------- |
+| removed |  -152 | 2.5% → 0.0% |            152 → 0 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -1232,7 +1232,7 @@ Functions with the largest decrease in samples collected within the function and
 
 |  Change | Delta |            % | Wall clock samples | Function                                                                                                               | Location                                    |
 | ------: | ----: | -----------: | -----------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| removed |  -152 |  2.5% → 0.0% |            152 → 0 | `(anonymous)`                                                                                                          | `<unknown>`                                 |
+| removed |  -152 |  2.5% → 0.0% |            152 → 0 | `(no call stack)`                                                                                                      | `<unknown>`                                 |
 | removed |  -145 |  2.3% → 0.0% |            145 → 0 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
 | removed |  -139 |  2.2% → 0.0% |            139 → 0 | `$anonfun$1(int)`                                                                                                      | `org.renaissance.jdk.concurrent.FjKmeans`   |
 |  -45.5% |    -5 | 0.2% → <0.1% |             11 → 6 | `Compile::Code_Gen`                                                                                                    | `libjvm.dylib`                              |
@@ -1315,9 +1315,9 @@ Functions with the largest decrease in samples collected within the function and
 
 ##### Unknown
 
-|  Change | Delta |           % | Wall clock samples | Function      | Location    |
-| ------: | ----: | ----------: | -----------------: | ------------- | ----------- |
-| removed |  -152 | 2.5% → 0.0% |            152 → 0 | `(anonymous)` | `<unknown>` |
+|  Change | Delta |           % | Wall clock samples | Function          | Location    |
+| ------: | ----: | ----------: | -----------------: | ----------------- | ----------- |
+| removed |  -152 | 2.5% → 0.0% |            152 → 0 | `(no call stack)` | `<unknown>` |
 
 #### Callers
 

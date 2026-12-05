@@ -15,6 +15,7 @@ import type {
   AggregatedProfileEntry,
   EntryCategory,
 } from './modalities/registry.ts'
+import { STACKLESS_FUNCTION_NAME } from './origins/categorize.ts'
 import { originSpecOf } from './origins/index.ts'
 import type { Origin } from './origins/index.ts'
 import { normalizeSourceMaps, SourceMapResolver } from './source-map.ts'
@@ -397,7 +398,12 @@ export const defaultCategorizeFunctions = (
   { origin }: ProfileToMdContext,
 ): FunctionCategory[] => {
   const { categorizeEntry } = originSpecOf(origin)
-  return entries.map(entry => categorizeEntry(entry))
+  return entries.map(entry =>
+    // The profiler recorded no frame for an origin to categorize.
+    entry.name === STACKLESS_FUNCTION_NAME && !entry.location
+      ? `unknown`
+      : categorizeEntry(entry),
+  )
 }
 
 /**

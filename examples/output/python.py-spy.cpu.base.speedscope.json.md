@@ -55,7 +55,7 @@ Call paths to the hottest functions.
 │   │           ├── 90.0ms (4.9%) _stringify_ast at /venv/lib/python3.11/site-packages/black/parsing.py …
 │   │           └── … 80.0ms (4.3%) parse at /usr/lib/python3.11/ast.py
 │   └── … 10.0ms (0.5%) __enter__ at <frozen importlib._bootstrap>
-└── 50.0ms (2.7%) (anonymous)
+└── 50.0ms (2.7%) (no call stack)
 ```
 
 ## Hottest functions
@@ -78,7 +78,7 @@ Functions with the most time spent within the function body, excluding callees.
 | 2.7% |  50.0ms |       5 | `is_split_before_delimiter`      | `/venv/lib/python3.11/site-packages/black/brackets.py`          |
 | 2.7% |  50.0ms |       5 | `__init__`                       | `<string>`                                                      |
 | 2.7% |  50.0ms |       5 | `_stringify_ast`                 | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
-| 2.7% |  50.0ms |       5 | `(anonymous)`                    | `<unknown>`                                                     |
+| 2.7% |  50.0ms |       5 | `(no call stack)`                | `<unknown>`                                                     |
 | 2.2% |  40.0ms |       4 | `_format_str_once`               | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
 | 2.2% |  40.0ms |       4 | `push`                           | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 | 2.2% |  40.0ms |       4 | `visit`                          | `/venv/lib/python3.11/site-packages/black/nodes.py`             |
@@ -131,9 +131,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 2.7% | 50.0ms |       5 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 2.7% | 50.0ms |       5 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -537,9 +537,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 2.7% | 50.0ms |       5 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 2.7% | 50.0ms |       5 | `(no call stack)` | `<unknown>` |
 
 #### Callers
 

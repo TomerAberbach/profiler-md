@@ -57,7 +57,7 @@ Call paths to the hottest and most changed functions.
 │   └── 90 → 95 samples (3.2% → 3.4%) run(String[])
 │       ├── 75 → 80 samples (2.7% → 2.8%) invoke(Object, Object[]) at java.lang.reflect.Method …
 │       └── … 7 → 10 samples (0.3% → 0.4%) inflate_fast at libzip.dylib
-├── 13 → 0 samples (0.5% → 0.0%) (anonymous)
+├── 13 → 0 samples (0.5% → 0.0%) (no call stack)
 └── 386 → 391 samples (13.8%) 5 more root frames, led by (3.4% → 3.5%) unknown
 ```
 
@@ -173,7 +173,7 @@ Functions with the largest decrease in samples collected within the function bod
 
 |  Change | Delta |            % | Wall clock samples | Function                                                                                               | Location                   |
 | ------: | ----: | -----------: | -----------------: | ------------------------------------------------------------------------------------------------------ | -------------------------- |
-| removed |   -13 |  0.5% → 0.0% |             13 → 0 | `(anonymous)`                                                                                          | `<unknown>`                |
+| removed |   -13 |  0.5% → 0.0% |             13 → 0 | `(no call stack)`                                                                                      | `<unknown>`                |
 |  -80.0% |    -4 | 0.2% → <0.1% |              5 → 1 | `tlv_get_addr`                                                                                         | `libdyld.dylib`            |
 | removed |    -4 |  0.1% → 0.0% |              4 → 0 | `PhaseIdealLoop::build_loop_early`                                                                     | `libjvm.dylib`             |
 | removed |    -3 |  0.1% → 0.0% |              3 → 0 | `IndexSet::initialize`                                                                                 | `libjvm.dylib`             |
@@ -1377,7 +1377,7 @@ Functions with the largest decrease in samples collected within the function and
 |  -10.4% |   -13 |  4.5% → 4.0% |          125 → 112 | `Compile::Compile`                                     | `libjvm.dylib`                                                |
 |  -10.4% |   -13 |  4.5% → 4.0% |          125 → 112 | `C2Compiler::compile_method`                           | `libjvm.dylib`                                                |
 |  -18.1% |   -13 |  2.6% → 2.1% |            72 → 59 | `Compile::Code_Gen`                                    | `libjvm.dylib`                                                |
-| removed |   -13 |  0.5% → 0.0% |             13 → 0 | `(anonymous)`                                          | `<unknown>`                                                   |
+| removed |   -13 |  0.5% → 0.0% |             13 → 0 | `(no call stack)`                                      | `<unknown>`                                                   |
 |   -6.3% |   -11 |  6.2% → 5.7% |          174 → 163 | `CompileBroker::invoke_compiler_on_method`             | `libjvm.dylib`                                                |
 |  -46.7% |    -7 |  0.5% → 0.3% |             15 → 8 | `Matcher::match`                                       | `libjvm.dylib`                                                |
 |  -70.0% |    -7 |  0.4% → 0.1% |             10 → 3 | `ciEnv::register_method`                               | `libjvm.dylib`                                                |

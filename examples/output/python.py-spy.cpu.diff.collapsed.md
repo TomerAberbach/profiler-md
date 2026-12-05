@@ -54,7 +54,7 @@ Call paths to the hottest and most changed functions.
 │   │           ├── … 15 → 13 samples (5.9% → 6.1%) parse at ast.py
 │   │           └── 8 → 14 samples (3.1% → 6.5%, self 2.7% → 6.5%) _stringify_ast at black/parsing.py
 │   └── 5 → 2 samples (2.0% → 0.9%) _get_module_details …
-└── 11 → 12 samples (4.3% → 5.6%) (anonymous)
+└── 11 → 12 samples (4.3% → 5.6%) (no call stack)
 ```
 
 ## Hottest functions
@@ -115,9 +115,9 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Unknown
 
-| Change | Delta |           % | Samples | Function      | Location    |
-| -----: | ----: | ----------: | ------: | ------------- | ----------- |
-|  +9.1% |    +1 | 4.3% → 5.6% | 11 → 12 | `(anonymous)` | `<unknown>` |
+| Change | Delta |           % | Samples | Function          | Location    |
+| -----: | ----: | ----------: | ------: | ----------------- | ----------- |
+|  +9.1% |    +1 | 4.3% → 5.6% | 11 → 12 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 
@@ -745,9 +745,9 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Unknown
 
-| Change | Delta |           % | Samples | Function      | Location    |
-| -----: | ----: | ----------: | ------: | ------------- | ----------- |
-|  +9.1% |    +1 | 4.3% → 5.6% | 11 → 12 | `(anonymous)` | `<unknown>` |
+| Change | Delta |           % | Samples | Function          | Location    |
+| -----: | ----: | ----------: | ------: | ----------------- | ----------- |
+|  +9.1% |    +1 | 4.3% → 5.6% | 11 → 12 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 
