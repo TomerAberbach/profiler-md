@@ -812,6 +812,32 @@ describe(`convert`, () => {
     ])
   })
 
+  test.each([
+    { prefixLength: 47, shown: `${`x`.repeat(47)}😀…` },
+    { prefixLength: 48, shown: `${`x`.repeat(48)}…` },
+    { prefixLength: 49, shown: `${`x`.repeat(49)}…` },
+  ])(
+    `cuts a long string between code points when an emoji follows $prefixLength characters`,
+    ({ prefixLength, shown }) => {
+      const md = convertJsonToMd(
+        v8HeapSnapshotFormatSpec,
+        makeStringSnapshot(`${`x`.repeat(prefixLength)}😀${`y`.repeat(20)}`),
+        normalizeProfileToMdOptions(),
+      )
+
+      expect(largestStringsTables(md)).toStrictEqual([
+        [
+          {
+            '%': `37.5%`,
+            Size: `120 B`,
+            Value: shown,
+            Path: `${shown} ← (GC root)`,
+          },
+        ],
+      ])
+    },
+  )
+
   test(`a diff keeps strings apart that share only their truncated prefix`, () => {
     const prefix = `x`.repeat(60)
     const md = diffProfiles(

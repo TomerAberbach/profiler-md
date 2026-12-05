@@ -798,12 +798,15 @@ const CPP_QUALIFIED_NAME = /^[^/]*::/u
 
 const formatString = (string: string): string => {
   if (string.length > MAX_STRING_LENGTH) {
-    string = `${string.slice(0, MAX_STRING_LENGTH - 1)}…`
+    string = `${string.slice(0, MAX_STRING_LENGTH - 1).replace(TRAILING_HIGH_SURROGATE, ``)}…`
   }
   return string.replaceAll(`\n`, String.raw`\n`)
 }
 
 const MAX_STRING_LENGTH = 50
+
+/** The half left of a surrogate pair that a cut falls within. */
+const TRAILING_HIGH_SURROGATE = /[\uD800-\uDBFF]$/u
 
 const isInternalNode = (
   nodeOrdinal: number,
