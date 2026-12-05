@@ -2481,7 +2481,7 @@ No instant differed in occurrences recorded.
 
 Gauges with the largest relative change in their last reading. Means are weighted by how long each level lasted.
 
-| Gauge                         | Change |      Delta | Readings |                 Min |              Mean |               Max |               First |              Last | Trend                                         |
-| ----------------------------- | -----: | ---------: | -------: | ------------------: | ----------------: | ----------------: | ------------------: | ----------------: | --------------------------------------------- |
-| `Heap used after collection`  |  -0.2% | -1.514 MiB |      350 |   16.9 MiB → 17 MiB | 385 MiB → 381 MiB | 736 MiB → 735 MiB |   16.9 MiB → 17 MiB | 736 MiB → 735 MiB | `▁▂▂▂▃▃▃▃▄▅▅▅▅▆▆▇▇███ → ▁▂▂▂▃▃▃▃▄▅▅▅▅▆▆▇▇▇██` |
-| `Heap used before collection` |  -0.2% | -1.206 MiB |      350 | 17.2 MiB → 17.6 MiB | 396 MiB → 393 MiB | 751 MiB → 750 MiB | 17.4 MiB → 17.8 MiB | 751 MiB → 750 MiB | `▁▂▂▃▃▃▃▄▄▅▅▅▅▆▆▇▇███ → ▁▂▂▃▃▃▃▃▄▅▅▅▅▆▆▇▇▇██` |
+| Gauge                         | Change |      Delta | Readings |                                      Min |              Mean |                                 Max |               First |              Last | Trend                                         |
+| ----------------------------- | -----: | ---------: | -------: | ---------------------------------------: | ----------------: | ----------------------------------: | ------------------: | ----------------: | --------------------------------------------- |
+| `Heap used after collection`  |  -0.2% | -1.514 MiB |      350 |   16.9 MiB at 111.3ms → 17 MiB at 94.3ms | 385 MiB → 381 MiB | 736 MiB at 5.42s → 735 MiB at 5.60s |   16.9 MiB → 17 MiB | 736 MiB → 735 MiB | `▁▂▂▂▃▃▃▃▄▅▅▅▅▆▆▇▇███ → ▁▂▂▂▃▃▃▃▄▅▅▅▅▆▆▇▇▇██` |
+| `Heap used before collection` |  -0.2% | -1.206 MiB |      350 | 17.2 MiB at 111.6ms → 17.6 MiB at 94.7ms | 396 MiB → 393 MiB | 751 MiB at 5.42s → 750 MiB at 5.59s | 17.4 MiB → 17.8 MiB | 751 MiB → 750 MiB | `▁▂▂▃▃▃▃▄▄▅▅▅▅▆▆▇▇███ → ▁▂▂▃▃▃▃▃▄▅▅▅▅▆▆▇▇▇██` |
