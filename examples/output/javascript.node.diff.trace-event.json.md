@@ -641,7 +641,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |  +8.1% |   +1.77ms |          0.4% |   21.9ms → 23.7ms |             348 |           0.1ms |           0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`               |
 |  +3.6% |   +1.77ms |          0.9% |   48.6ms → 50.4ms |   6,931 → 6,944 |   7.0µs → 7.3µs |           0.3ms | `V8.BytecodeBudgetInterrupt`                   |
 |  +3.0% |   +0.92ms |          0.6% |   30.6ms → 31.5ms | 10,058 → 10,115 |   3.0µs → 3.1µs |           0.1ms | `fs.sync.stat`                                 |
-|  +5.3% |   +0.67ms |          0.2% |   12.6ms → 13.3ms |   1,580 → 1,540 | 12.7µs → 13.8µs |           0.1ms | `V8.DeoptimizeCode`                            |
+|  +5.3% |   +0.67ms |          0.2% |   12.6ms → 13.3ms |   1,580 → 1,540 |   8.0µs → 8.6µs |           0.1ms | `V8.DeoptimizeCode`                            |
 |  +8.7% |   +0.60ms |          0.1% |     6.9ms → 7.5ms |       434 → 452 | 15.9µs → 16.6µs |   0.3ms → 0.5ms | `V8.BytecodeBudgetInterruptWithStackCheck`     |
 
 ##### Script
@@ -936,9 +936,9 @@ Threads with the largest change in contribution to each span's total time.
 
 ##### `V8.DeoptimizeCode`
 
-| Change |   Delta |      % |            Time |         Count |            Mean |   Max | Thread                 |
-| -----: | ------: | -----: | --------------: | ------------: | --------------: | ----: | ---------------------- |
-|  +6.2% | +1.25ms | 100.0% | 20.1ms → 21.3ms | 1,580 → 1,540 | 12.7µs → 13.8µs | 0.1ms | `JavaScriptMainThread` |
+| Change |   Delta |      % |            Time |         Count |          Mean |   Max | Thread                 |
+| -----: | ------: | -----: | --------------: | ------------: | ------------: | ----: | ---------------------- |
+|  +5.3% | +0.67ms | 100.0% | 12.6ms → 13.3ms | 1,580 → 1,540 | 8.0µs → 8.6µs | 0.1ms | `JavaScriptMainThread` |
 
 ##### `V8.BytecodeBudgetInterruptWithStackCheck`
 
@@ -1380,8 +1380,8 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |             % |            Time |     Count |            Mean |   Max | Parent              |
 | -----: | ------: | ------------: | --------------: | --------: | --------------: | ----: | ------------------- |
-|  +5.3% | +0.67ms | 62.9% → 62.4% | 12.6ms → 13.3ms | 896 → 870 | 14.1µs → 15.3µs | 0.1ms | `RunMicrotasks`     |
-|  +7.8% | +0.58ms | 37.1% → 37.6% |   7.4ms → 8.0ms | 684 → 670 | 10.9µs → 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
+|  +5.3% | +0.67ms |        100.0% | 12.6ms → 13.3ms | 896 → 870 | 14.1µs → 15.3µs | 0.1ms | `RunMicrotasks`     |
+|  +7.8% | +0.58ms | 58.9% → 60.3% |   7.4ms → 8.0ms | 684 → 670 | 10.9µs → 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
 
 ##### `V8.BytecodeBudgetInterruptWithStackCheck`
 
@@ -1804,7 +1804,7 @@ Child spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |             % |          Time |     Count |            Mean |   Max | Child               |
 | -----: | ------: | ------------: | ------------: | --------: | --------------: | ----: | ------------------- |
-|  +7.8% | +0.58ms | 37.1% → 37.6% | 7.4ms → 8.0ms | 684 → 670 | 10.9µs → 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
+|  +7.8% | +0.58ms | 58.9% → 60.3% | 7.4ms → 8.0ms | 684 → 670 | 10.9µs → 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
 
 ##### `V8.BytecodeBudgetInterruptWithStackCheck`
 
@@ -2172,7 +2172,7 @@ Thread spans with the largest increase in time on a CPU, including child spans. 
 |   +4.7% |   +2.23ms |          0.9% |   47.6ms → 49.8ms |   6,931 → 6,944 |   6.9µs → 7.2µs |           0.3ms | `V8.BytecodeBudgetInterrupt`                   |
 |   +8.4% |   +1.84ms |          0.4% |   21.9ms → 23.7ms |             348 |           0.1ms |           0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`               |
 |   +3.0% |   +0.92ms |          0.6% |   30.4ms → 31.3ms | 10,058 → 10,115 |   3.0µs → 3.1µs |           0.1ms | `fs.sync.stat`                                 |
-|   +5.7% |   +0.71ms |          0.2% |   12.5ms → 13.2ms |   1,580 → 1,540 | 12.6µs → 13.8µs |           0.1ms | `V8.DeoptimizeCode`                            |
+|   +5.7% |   +0.71ms |          0.2% |   12.5ms → 13.2ms |   1,580 → 1,540 |   7.9µs → 8.6µs |           0.1ms | `V8.DeoptimizeCode`                            |
 |  +10.3% |   +0.69ms |          0.1% |     6.8ms → 7.5ms |       434 → 452 | 15.6µs → 16.5µs |   0.3ms → 0.5ms | `V8.BytecodeBudgetInterruptWithStackCheck`     |
 |  +25.2% |   +0.54ms |         <0.1% |     2.2ms → 2.7ms |       195 → 201 | 11.1µs → 13.5µs | 38.0µs → 35.0µs | `V8.GC_BACKGROUND_UNPARK`                      |
 | +162.4% |   +0.50ms |         <0.1% |     0.3ms → 0.8ms |         42 → 43 |  7.3µs → 18.7µs |  46.0µs → 0.3ms | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`    |

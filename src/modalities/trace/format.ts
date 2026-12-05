@@ -232,14 +232,14 @@ const PARENTS: Neighbors = {
   entity: `Parent`,
   plural: `Parents`,
   statsOf: ({ parentIdToStats }) => parentIdToStats,
-  totalOf: ({ summedTime }) => summedTime,
+  totalOf: ({ totalTime }) => totalTime,
 }
 
 const CHILDREN: Neighbors = {
   entity: `Child`,
   plural: `Children`,
   statsOf: ({ childIdToStats }) => childIdToStats,
-  totalOf: ({ summedTime }) => summedTime,
+  totalOf: ({ totalTime }) => totalTime,
 }
 
 /** The spans a measure ranks, which have a section of their own. */
@@ -332,7 +332,7 @@ const totalCpuTime = (hasNesting: boolean): SpanMeasure => ({
   time: {
     header: `CPU time`,
     distributionOf: span => ({
-      mean: meanOf(span.summedCpuTime, span.cpuTimedCount),
+      mean: meanOf(span.totalCpuTime, span.cpuTimedCount),
       max: span.maxCpuTime,
     }),
   },
@@ -341,11 +341,11 @@ const totalCpuTime = (hasNesting: boolean): SpanMeasure => ({
   hasDetail: false,
 })
 
-/** A span's mean and longest durations, nested in its own name or not. */
+/** A span's mean total time, and its longest duration. */
 const durationDistributionOf = (
   span: AggregatedTraceSpan,
 ): { mean: number; max: number } => ({
-  mean: meanOf(span.summedTime, span.timedCount),
+  mean: meanOf(span.totalTime, span.timedCount),
   max: span.maxTime,
 })
 
@@ -605,8 +605,8 @@ const shareSentence = (rows: string, { event, of }: EventShare): string =>
 const shareOf = (
   event: AggregatedTraceEntity,
 ): { hasTime: boolean; total: number } =>
-  event.type === `span` && event.summedTime > 0
-    ? { hasTime: true, total: event.summedTime }
+  event.type === `span` && event.totalTime > 0
+    ? { hasTime: true, total: event.totalTime }
     : { hasTime: false, total: event.count }
 
 const statsValue = (stats: AggregatedTraceStats, hasTime: boolean): number =>
@@ -833,7 +833,7 @@ const instanceRowsOf = (
       start,
       time,
       cpuTime,
-      total: span.summedTime,
+      total: span.totalTime,
       thread:
         threadId === undefined ? undefined : index.threadName.get(threadId),
       attributes: formatAttributes(attributes),
@@ -1372,7 +1372,7 @@ const namedStats = (
  */
 const diffShareOf = (
   { base, current }: Diff<AggregatedTraceEntity>,
-  spanTotalOf: (span: AggregatedTraceSpan) => number = span => span.summedTime,
+  spanTotalOf: (span: AggregatedTraceSpan) => number = span => span.totalTime,
 ): {
   hasTime: boolean
   baseTotal: number
@@ -1406,7 +1406,7 @@ const formatDiffStatsTable = ({
   event: Diff<AggregatedTraceEntity> & { name: string }
   entity: string
 
-  /** A span's time the rows are shares of, its summed time by default. */
+  /** A span's time the rows are shares of, its total time by default. */
   spanTotalOf?: (span: AggregatedTraceSpan) => number
   baseStats: Map<string, AggregatedTraceBreakdownStats> | undefined
   currentStats: Map<string, AggregatedTraceBreakdownStats> | undefined
