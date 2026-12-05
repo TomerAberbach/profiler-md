@@ -180,7 +180,7 @@ javascript.bun.heapsnapshot	204	204	204	204	100.0%	100.0%
 javascript.bun.jsc-heap-snapshot.json	5313	5313	5313	5313	100.0%	100.0%
 javascript.node.heapsnapshot	3132	3132	3132	3132	100.0%	100.0%
 javascript.safari.jsc-heap-snapshot.json	35715	35715	35715	35715	100.0%	100.0%
-julia.profile-jl.heapsnapshot	5260	5260	5260	5260	100.0%	100.0%
+julia.profile-jl.heapsnapshot	501430	501430	501430	501430	100.0%	100.0%
 
 same code, instance groups, by position
 
