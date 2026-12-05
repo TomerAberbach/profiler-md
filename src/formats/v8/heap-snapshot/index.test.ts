@@ -628,6 +628,109 @@ describe(`convert`, () => {
     ).toStrictEqual([])
   })
 
+  test(`a node the GC root doesn't reach has no retainer path`, () => {
+    const makeNode = (name: number, selfSize: number, edgeCount = 0) =>
+      makeV8Node({
+        type: name === 0 ? NODE_TYPE_SYNTHETIC : NODE_TYPE_OBJECT,
+        name,
+        id: 2 * name + 1,
+        selfSize,
+        edgeCount,
+      })
+    const snapshot = makeV8Snapshot({
+      nodeCount: 4,
+      edgeCount: 2,
+      nodes: [
+        ...makeNode(0, 0, 2),
+        ...makeNode(1, 100),
+        ...makeNode(2, 50),
+        ...makeNode(3, 250),
+      ],
+      edges: [
+        ...makeV8Edge({ type: EDGE_TYPE_HIDDEN, nameOrIndex: 0, toNode: 6 }),
+        ...makeV8Edge({ type: EDGE_TYPE_WEAK, nameOrIndex: 4, toNode: 12 }),
+      ],
+      strings: [``, `Kept`, `WeaklyHeld`, `Orphan`, `weak`],
+    })
+
+    const md = convertJsonToMd(
+      v8HeapSnapshotFormatSpec,
+      snapshot,
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Held 400\u{A0}B over 4 nodes and 2 edges, including 300\u{A0}B from 2 unreachable nodes.`,
+    ])
+    expect(retainedSizeTables(md)).toStrictEqual([
+      [
+        { '%': `62.5%`, Size: `250 B`, Instances: `1`, Constructor: `Orphan` },
+        { '%': `25.0%`, Size: `100 B`, Instances: `1`, Constructor: `Kept` },
+        {
+          '%': `12.5%`,
+          Size: `50 B`,
+          Instances: `1`,
+          Constructor: `WeaklyHeld`,
+        },
+      ],
+    ])
+    expect(retainedSizeRetainerPathTables(md, `Orphan`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Size: `250 B`,
+          Nodes: `1`,
+          Path: `Orphan (unreachable)`,
+        },
+      ],
+    ])
+    expect(retainedSizeRetainerPathTables(md, `WeaklyHeld`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Size: `50 B`,
+          Nodes: `1`,
+          Path: `WeaklyHeld (unreachable)`,
+        },
+      ],
+    ])
+    expect(retainedSizeRetainerPathTables(md, `Kept`)).toStrictEqual([
+      [{ '%': `100.0%`, Size: `100 B`, Nodes: `1`, Path: `Kept ← (GC root)` }],
+    ])
+  })
+
+  test(`the summary states no size for unreachable nodes with none`, () => {
+    const snapshot = makeV8Snapshot({
+      nodeCount: 2,
+      edgeCount: 0,
+      nodes: [
+        ...makeV8Node({
+          type: NODE_TYPE_SYNTHETIC,
+          name: 0,
+          id: 1,
+          selfSize: 100,
+          edgeCount: 0,
+        }),
+        ...makeV8Node({
+          type: NODE_TYPE_OBJECT,
+          name: 1,
+          id: 3,
+          selfSize: 0,
+          edgeCount: 0,
+        }),
+      ],
+      edges: [],
+      strings: [``, `Orphan`],
+    })
+    const options = normalizeProfileToMdOptions()
+
+    const md = convertJsonToMd(v8HeapSnapshotFormatSpec, snapshot, options)
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Held 100\u{A0}B over 2 nodes and 0 edges, including 1 unreachable node.`,
+    ])
+  })
+
   test(`a node of a type neither the format nor the origin defines is unknown and unranked`, () => {
     const addedType = 15
     const snapshot = makeV8Snapshot({
@@ -1884,7 +1987,7 @@ describe(`malformed snapshots`, () => {
     const md = convert(makeSnapshot({ toNode }))
 
     expect(summaryLines(md)).toStrictEqual([
-      `Held 16\u{A0}B over 2 nodes and 0 edges.`,
+      `Held 16\u{A0}B over 2 nodes and 0 edges, including 16\u{A0}B from 1 unreachable node.`,
     ])
 
     expect(categoryTables(md)).toStrictEqual([

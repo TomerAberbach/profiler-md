@@ -60,7 +60,10 @@ export type AggregatedHeapSnapshot = {
   nodeCount: number
 
   edgeCount: number
-  nodeCategoryToStats: Map<HeapSnapshotNodeCategory, NodeCategoryStats>
+  nodeCategoryToStats: Map<HeapSnapshotNodeCategory, NodeStats>
+
+  /** The unreachable nodes, which {@link heldSize} counts too. */
+  unreachableStats: NodeStats
 
   constructors: AggregatedHeapSnapshotConstructor[]
   functions: AggregatedHeapSnapshotFunction[]
@@ -82,6 +85,9 @@ export type AggregatedHeapSnapshot = {
    */
   retainerHopOf: (nodeOrdinal: number) => RetainerHop | undefined
 
+  /** Whether no path from the GC root reaches the node. */
+  isUnreachableNode: (nodeOrdinal: number) => boolean
+
   /** The node as a retainer path step shows it. */
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
@@ -100,8 +106,8 @@ export type AggregatedHeapSnapshot = {
   isInternalNode: (nodeOrdinal: number) => boolean
 }
 
-export type NodeCategoryStats = {
-  /** Bytes allocated directly for nodes in this category. */
+export type NodeStats = {
+  /** Bytes allocated directly for the nodes. */
   size: number
   nodeCount: number
 }
@@ -241,6 +247,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   ) => UnresolvedHeapSnapshotNodeCategory
 
   #heldSize = 0
+  readonly #unreachableStats: NodeStats = { size: 0, nodeCount: 0 }
   readonly #categoryKeys = new CategoryKeys()
   readonly #nodeCategoryStats = new NodeCategoryStatsAggregator()
 
@@ -272,6 +279,11 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       this.#retainerEdgeOf,
       this.#isInternalNode,
     )
+
+  readonly #isUnreachableNode = (nodeOrdinal: number): boolean =>
+    this.#immediateDominatorGraph.ordinalToImmediateDominatorOrdinal[
+      nodeOrdinal
+    ] === -1
 
   /** The location of the function or constructor the node is an instance of. */
   readonly #entityLocationOf = (
@@ -375,6 +387,10 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   ): void {
     const selfSize = this.#selfSizeOf(nodeOrdinal)
     this.#heldSize += selfSize
+    if (this.#isUnreachableNode(nodeOrdinal)) {
+      this.#unreachableStats.size += selfSize
+      this.#unreachableStats.nodeCount++
+    }
     this.#nodeCategoryStats.add(node, categoryKey, selfSize)
   }
 
@@ -599,6 +615,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       nodeCount: this.#nodeCount,
       edgeCount: this.#edgeCount,
       nodeCategoryToStats: this.#nodeCategoryStats.aggregate(categories),
+      unreachableStats: this.#unreachableStats,
       constructors: this.#constructors,
       functions: this.#functions,
       strings: this.#strings,
@@ -610,6 +627,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
           logLowerBound,
         ),
       retainerHopOf: this.#retainerHopOf,
+      isUnreachableNode: this.#isUnreachableNode,
       retainerOf: this.#retainerOf,
       nodeOf,
       retainedNodesOf: (nodeOrdinal, options) =>
@@ -713,7 +731,23 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     if (budget.isExhausted) {
       logLowerBound()
     }
+    this.#addUnreachableInstances(retentions, nodeOrdinalToEntityIndex)
     return retentions
+  }
+
+  /** Adds each unreachable instance, which retains itself alone. */
+  #addUnreachableInstances(
+    retentions: EntityRetention[],
+    nodeOrdinalToEntityIndex: Int32Array,
+  ): void {
+    for (let ordinal = 0; ordinal < this.#nodeCount; ordinal++) {
+      const entityIndex = nodeOrdinalToEntityIndex[ordinal]!
+      if (entityIndex !== -1 && this.#isUnreachableNode(ordinal)) {
+        const retention = retentions[entityIndex]!
+        retention.retainedSize += this.#nodeOrdinalToRetainedSize[ordinal]!
+        retention.outermostInstanceOrdinals.push(ordinal)
+      }
+    }
   }
 
   /**

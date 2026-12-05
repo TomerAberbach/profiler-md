@@ -8,7 +8,7 @@
 
 import { originSpecOf } from '../../origins/index.ts'
 import type { Origin } from '../../origins/index.ts'
-import type { NodeCategoryStats } from './aggregate.ts'
+import type { NodeStats } from './aggregate.ts'
 import { HEAP_SNAPSHOT_NODE_CATEGORIES } from './type.ts'
 import type {
   HeapSnapshotNode,
@@ -22,10 +22,10 @@ import type {
  * by its class.
  */
 export class NodeCategoryStatsAggregator {
-  readonly #keyToStats = new Map<number, NodeCategoryStats>()
+  readonly #keyToStats = new Map<number, NodeStats>()
   readonly #keyToConstructorNameToStats = new Map<
     number,
-    Map<string, NodeCategoryStats>
+    Map<string, NodeStats>
   >()
 
   /** Adds a node under its {@link CategoryKeys} key. */
@@ -35,7 +35,7 @@ export class NodeCategoryStatsAggregator {
     stats.nodeCount++
   }
 
-  #statsOf(node: HeapSnapshotNode, key: number): NodeCategoryStats {
+  #statsOf(node: HeapSnapshotNode, key: number): NodeStats {
     if (node.type !== `constructor`) {
       return statsOf(this.#keyToStats, key)
     }
@@ -51,11 +51,8 @@ export class NodeCategoryStatsAggregator {
   public aggregate({
     ofKey,
     ofConstructor,
-  }: CategoryResolver): Map<HeapSnapshotNodeCategory, NodeCategoryStats> {
-    const nodeCategoryToStats = new Map<
-      HeapSnapshotNodeCategory,
-      NodeCategoryStats
-    >()
+  }: CategoryResolver): Map<HeapSnapshotNodeCategory, NodeStats> {
+    const nodeCategoryToStats = new Map<HeapSnapshotNodeCategory, NodeStats>()
     for (const [key, stats] of this.#keyToStats) {
       addStats(nodeCategoryToStats, ofKey(key), stats)
     }
@@ -70,19 +67,16 @@ export class NodeCategoryStatsAggregator {
 }
 
 const addStats = <Key>(
-  keyToStats: Map<Key, NodeCategoryStats>,
+  keyToStats: Map<Key, NodeStats>,
   key: Key,
-  { size, nodeCount }: NodeCategoryStats,
+  { size, nodeCount }: NodeStats,
 ): void => {
   const stats = statsOf(keyToStats, key)
   stats.size += size
   stats.nodeCount += nodeCount
 }
 
-const statsOf = <Key>(
-  keyToStats: Map<Key, NodeCategoryStats>,
-  key: Key,
-): NodeCategoryStats => {
+const statsOf = <Key>(keyToStats: Map<Key, NodeStats>, key: Key): NodeStats => {
   let stats = keyToStats.get(key)
   if (!stats) {
     stats = { size: 0, nodeCount: 0 }

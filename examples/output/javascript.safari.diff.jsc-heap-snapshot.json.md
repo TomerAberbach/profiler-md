@@ -1,6 +1,6 @@
 # Heap snapshot diff
 
-Held 10.4 MiB (+14.46 KiB, +0.1%) over 109,569 → 109,640 nodes and 307,833 → 307,962 edges.
+Held 10.4 MiB (+14.46 KiB, +0.1%) over 109,569 → 109,640 nodes and 307,833 → 307,962 edges, including 26.8 KiB from 394 unreachable nodes.
 
 | Category           | Change |       Delta |             % |                Size |           Nodes |
 | ------------------ | -----: | ----------: | ------------: | ------------------: | --------------: |
@@ -146,7 +146,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |       Delta |             % |                Size | Instances | Constructor            |
 | -----: | ----------: | ------------: | ------------------: | --------: | ---------------------- |
-|  +2.1% | +44.139 KiB | 19.8% → 20.2% | 2.06 MiB → 2.11 MiB |     7,600 | `FunctionExecutable`   |
+|  +2.1% | +44.139 KiB | 19.9% → 20.3% | 2.07 MiB → 2.11 MiB |     7,600 | `FunctionExecutable`   |
 |  +4.4% | +42.135 KiB |   9.0% → 9.4% | 958 KiB → 1,000 KiB |     2,030 | `JSLexicalEnvironment` |
 |  +1.1% | +37.876 KiB | 33.7% → 34.0% | 3.51 MiB → 3.54 MiB |    13,414 | `Function`             |
 |  +6.7% | +13.175 KiB |   1.8% → 2.0% |   197 KiB → 210 KiB | 232 → 270 | `FunctionRareData`     |
@@ -156,7 +156,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 |  +0.4% |      +256 B |          0.6% | 60.5 KiB → 60.8 KiB |        10 | `Element`              |
 |  +0.3% |      +256 B |          0.8% | 87.9 KiB → 88.2 KiB |       205 | `HTMLElement`          |
 |  +2.4% |      +160 B |          0.1% | 6.59 KiB → 6.74 KiB |        14 | `EventTarget`          |
-|    ~0% |      +112 B |          4.4% |             472 KiB |       893 | `StructureRareData`    |
+|    ~0% |      +112 B |          4.4% |             473 KiB |       893 | `StructureRareData`    |
 |  +0.3% |       +98 B |          0.3% | 34.1 KiB → 34.2 KiB |        20 | `Map`                  |
 |  +1.0% |       +48 B |         <0.1% |  4.55 KiB → 4.6 KiB |         4 | `CharacterData`        |
 
@@ -164,7 +164,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |       Delta |             % |                Size | Instances | Constructor          |
 | -----: | ----------: | ------------: | ------------------: | --------: | -------------------- |
-|  +2.1% | +44.139 KiB | 19.8% → 20.2% | 2.06 MiB → 2.11 MiB |     7,600 | `FunctionExecutable` |
+|  +2.1% | +44.139 KiB | 19.9% → 20.3% | 2.07 MiB → 2.11 MiB |     7,600 | `FunctionExecutable` |
 |  +2.2% | +11.825 KiB |   5.0% → 5.1% |   535 KiB → 547 KiB | 162 → 165 | `FunctionCodeBlock`  |
 
 ##### Internal
@@ -173,7 +173,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 | -----: | ----------: | ----------: | ------------------: | --------: | ---------------------- |
 |  +4.4% | +42.135 KiB | 9.0% → 9.4% | 958 KiB → 1,000 KiB |     2,030 | `JSLexicalEnvironment` |
 |  +6.7% | +13.175 KiB | 1.8% → 2.0% |   197 KiB → 210 KiB | 232 → 270 | `FunctionRareData`     |
-|    ~0% |      +112 B |        4.4% |             472 KiB |       893 | `StructureRareData`    |
+|    ~0% |      +112 B |        4.4% |             473 KiB |       893 | `StructureRareData`    |
 
 ##### Object
 
@@ -200,7 +200,7 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 | Change |       Delta |             % |                Size |       Instances | Constructor                  |
 | -----: | ----------: | ------------: | ------------------: | --------------: | ---------------------------- |
 |  -2.0% | -22.077 KiB | 10.2% → 10.0% | 1.06 MiB → 1.04 MiB |              14 | `Window`                     |
-|  -0.1% |  -2.472 KiB | 19.2% → 19.1% |    2 MiB → 1.99 MiB | 12,175 → 12,177 | `Structure`                  |
+|  -0.1% |  -2.472 KiB | 19.3% → 19.2% |            2.01 MiB | 12,175 → 12,177 | `Structure`                  |
 |  -0.1% |  -1.351 KiB |         15.6% | 1.63 MiB → 1.62 MiB |           6,041 | `UnlinkedFunctionExecutable` |
 |  -0.1% |  -1.261 KiB |         11.2% |            1.17 MiB |   1,660 → 1,658 | `UnlinkedFunctionCodeBlock`  |
 |  -0.1% |      -608 B |          7.1% |             754 KiB |           7,409 | `Array`                      |
@@ -220,9 +220,9 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 
 ##### Object shape
 
-| Change |      Delta |             % |             Size |       Instances | Constructor |
-| -----: | ---------: | ------------: | ---------------: | --------------: | ----------- |
-|  -0.1% | -2.472 KiB | 19.2% → 19.1% | 2 MiB → 1.99 MiB | 12,175 → 12,177 | `Structure` |
+| Change |      Delta |             % |     Size |       Instances | Constructor |
+| -----: | ---------: | ------------: | -------: | --------------: | ----------- |
+|  -0.1% | -2.472 KiB | 19.3% → 19.2% | 2.01 MiB | 12,175 → 12,177 | `Structure` |
 
 ##### Internal
 
@@ -341,7 +341,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 |  Change |      Delta |             % |                Size |     Nodes | Path                                                                                                                    |
 | ------: | ---------: | ------------: | ------------------: | --------: | ----------------------------------------------------------------------------------------------------------------------- |
 | +219.6% |  +6.14 KiB |   0.6% → 1.9% |  2.8 KiB → 8.94 KiB |     5 → 7 | `StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– (GC root)`                             |
-|  +12.3% | +6.031 KiB | 10.4% → 11.7% |   49 KiB → 55.1 KiB | 134 → 139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                             |
+|  +12.3% | +6.031 KiB | 10.4% → 11.6% |   49 KiB → 55.1 KiB | 134 → 139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                             |
 |  -21.6% | -5.703 KiB |   5.6% → 4.4% | 26.4 KiB → 20.7 KiB |   66 → 58 | `StructureRareData ← Structure ← (GC root)`                                                                             |
 |  -42.0% | -4.781 KiB |   2.4% → 1.4% | 11.4 KiB → 6.59 KiB |     8 → 6 | `StructureRareData ← Structure ← StructureRareData ← Structure ← (GC root)`                                             |
 | removed | -4.375 KiB |   0.9% → 0.0% |      4.38 KiB → 0 B |     1 → 0 | `StructureRareData ← Structure ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ← (GC root)` |
@@ -369,7 +369,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 |  Change |      Delta |             % |                Size |     Nodes | Path                                                                                                    |
 | ------: | ---------: | ------------: | ------------------: | --------: | ------------------------------------------------------------------------------------------------------- |
-|   +1.9% | +7.845 KiB | 19.8% → 20.2% |   404 KiB → 412 KiB | 512 → 521 | `Structure ←(several paths)– (GC root)`                                                                 |
+|   +1.9% | +7.845 KiB | 19.6% → 20.1% |   404 KiB → 412 KiB | 512 → 521 | `Structure ←(several paths)– (GC root)`                                                                 |
 |  -14.1% |  -7.09 KiB |   2.5% → 2.1% | 50.4 KiB → 43.3 KiB | 150 → 145 | `Structure ← (GC root)`                                                                                 |
 | +255.7% | +5.953 KiB |   0.1% → 0.4% | 2.33 KiB → 8.28 KiB |     3 → 5 | `Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– (GC root)` |
 |  +16.2% | +5.718 KiB |   1.7% → 2.0% | 35.2 KiB → 40.9 KiB |   33 → 34 | `Structure ← StructureRareData ← Structure ←(several paths)– (GC root)`                                 |

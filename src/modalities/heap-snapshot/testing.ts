@@ -14,7 +14,7 @@ import type {
   AggregatedHeapSnapshotConstructor,
   AggregatedHeapSnapshotFunction,
   AggregatedHeapSnapshotString,
-  NodeCategoryStats,
+  NodeStats,
   RetainerHop,
   RetainerPathStep,
 } from './aggregate.ts'
@@ -80,7 +80,7 @@ export const makeNodeAdjacencyGraph = (
 export const makeAggregatedHeapSnapshot = ({
   context = { format: `v8-heap-snapshot`, origin: `node` },
   edgeCount = 0,
-  nodeCategoryToStats = new Map<HeapSnapshotNodeCategory, NodeCategoryStats>(),
+  nodeCategoryToStats = new Map<HeapSnapshotNodeCategory, NodeStats>(),
   constructors = [],
   functions = [],
   strings = [],
@@ -106,7 +106,7 @@ export const makeAggregatedHeapSnapshot = ({
   heldSize?: number
   nodeCount?: number
   edgeCount?: number
-  nodeCategoryToStats?: Map<HeapSnapshotNodeCategory, NodeCategoryStats>
+  nodeCategoryToStats?: Map<HeapSnapshotNodeCategory, NodeStats>
   constructors?: AggregatedHeapSnapshotConstructor[]
   functions?: AggregatedHeapSnapshotFunction[]
   strings?: AggregatedHeapSnapshotString[]
@@ -123,8 +123,10 @@ export const makeAggregatedHeapSnapshot = ({
   constructors,
   functions,
   strings,
+  unreachableStats: { size: 0, nodeCount: 0 },
   retentionsOf,
   retainerHopOf: () => undefined,
+  isUnreachableNode: () => false,
   retainerOf: nodeOrdinal => ({ id: nodeOrdinal, name: `` }),
   nodeOf: () => {
     throw new Error(`expected no jointly retained nodes`)
@@ -179,6 +181,7 @@ export const makeRetainerHops = (
   return {
     nodeCount,
     retainerHopOf,
+    isUnreachableNode: () => false,
     retainerOf,
   }
 }

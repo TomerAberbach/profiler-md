@@ -1,6 +1,6 @@
 # Heap snapshot
 
-Held 5.13 MiB over 68,532 nodes and 285,572 edges.
+Held 5.13 MiB over 68,532 nodes and 285,572 edges, including 512 B from 8 unreachable nodes.
 
 | Category            |     % |     Size |  Nodes |
 | ------------------- | ----: | -------: | -----: |

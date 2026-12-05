@@ -1,6 +1,6 @@
 # Heap snapshot diff
 
-Held 13.4 MiB → 13 MiB (-359.266 KiB, -2.6%) over 700,698 → 704,146 nodes and 852,020 → 787,752 edges.
+Held 13.4 MiB → 13 MiB (-359.266 KiB, -2.6%) over 700,698 → 704,146 nodes and 852,020 → 787,752 edges, including 94.7 KiB → 147 KiB from 3,433 → 3,317 unreachable nodes.
 
 | Category           | Change |        Delta |             % |                Size |             Nodes |
 | ------------------ | -----: | -----------: | ------------: | ------------------: | ----------------: |
@@ -147,11 +147,11 @@ Retainer paths with the largest change in contribution to each constructor's sel
 
 |  Change |       Delta |             % |                Size |     Nodes | Path                                                                                                                                         |
 | ------: | ----------: | ------------: | ------------------: | --------: | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| +230.0% | +57.539 KiB | 14.8% → 36.3% |   25 KiB → 82.6 KiB | 905 → 717 | `int[] ← (GC root)`                                                                                                                          |
+| +181.2% | +45.335 KiB | 14.8% → 31.0% |   25 KiB → 70.4 KiB | 905 → 713 | `int[] (unreachable)`                                                                                                                        |
+|     new | +12.203 KiB |   0.0% → 5.4% |      0 B → 12.2 KiB |     0 → 4 | `int[] ← (GC root)`                                                                                                                          |
 |   +0.6% |      +588 B | 57.3% → 42.8% | 96.7 KiB → 97.3 KiB |        10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                  |
 | removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[332]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
 | removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[333]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
-| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[334]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
 
 ##### `byte[]`
 
@@ -161,7 +161,7 @@ Retainer paths with the largest change in contribution to each constructor's sel
 | +16.6% | +2.668 KiB |   1.0% → 1.2% |   16 KiB → 18.7 KiB | 232 → 291 | `byte[] ←.value– java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                            |
 | +38.7% | +2.529 KiB |   0.4% → 0.6% | 6.53 KiB → 9.06 KiB | 174 → 241 | `byte[] ←.value– java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
 | +38.7% | +2.529 KiB |   0.4% → 0.6% | 6.53 KiB → 9.06 KiB | 174 → 241 | `byte[] ←.value– java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
-|  +4.7% | +1.589 KiB |   2.1% → 2.2% | 33.6 KiB → 35.2 KiB | 942 → 976 | `byte[] ← (GC root)`                                                                                                                                                                                                                                                                                                                                                                      |
+|  +4.7% | +1.589 KiB |   2.1% → 2.2% | 33.6 KiB → 35.2 KiB | 942 → 976 | `byte[] (unreachable)`                                                                                                                                                                                                                                                                                                                                                                    |
 
 ##### `java.lang.ref.SoftReference[]`
 
@@ -191,7 +191,7 @@ Retainer paths with the largest change in contribution to each constructor's sel
 | +38.5% | +938 B |   0.8% → 1.0% | 2.38 KiB → 3.29 KiB |     174 → 241 | `java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 | +25.4% | +826 B |   1.0% → 1.2% | 3.17 KiB → 3.98 KiB |     232 → 291 | `java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                            |
 |  +0.5% | +630 B | 38.0% → 37.2% |   119 KiB → 120 KiB | 8,723 → 8,768 | `java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                            |
-|  +3.6% | +476 B |   4.1% → 4.2% |   13 KiB → 13.4 KiB |     949 → 983 | `java.lang.String ← (GC root)`                                                                                                                                                                                                                                                                                                                                            |
+|  +3.6% | +476 B |          4.1% | 12.9 KiB → 13.3 KiB |     940 → 974 | `java.lang.String (unreachable)`                                                                                                                                                                                                                                                                                                                                          |
 
 ##### `java.lang.invoke.MethodType`
 
@@ -514,11 +514,11 @@ Retainer paths with the largest change in contribution to each constructor's sel
 
 ##### `java.util.HashMap`
 
-|  Change |  Delta |           % |          Size |   Nodes | Path                                                                                                                                                      |
-| ------: | -----: | ----------: | ------------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  -47.4% | -432 B | 4.7% → 2.6% | 912 B → 480 B | 19 → 10 | `java.util.HashMap ← (GC root)`                                                                                                                           |
-| removed | -432 B | 2.2% → 0.0% |   432 B → 0 B |   9 → 0 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                    |
-|  +14.3% |  +48 B | 1.7% → 2.1% | 336 B → 384 B |   7 → 8 | `java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+|  Change |  Delta |           % |          Size |  Nodes | Path                                                                                                                                                      |
+| ------: | -----: | ----------: | ------------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  -50.0% | -432 B | 4.5% → 2.3% | 864 B → 432 B | 18 → 9 | `java.util.HashMap ← (GC root)`                                                                                                                           |
+| removed | -432 B | 2.2% → 0.0% |   432 B → 0 B |  9 → 0 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                    |
+|  +14.3% |  +48 B | 1.7% → 2.1% | 336 B → 384 B |  7 → 8 | `java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
 
 ##### `java.util.concurrent.ForkJoinWorkerThread`
 
@@ -572,10 +572,11 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |       Delta |             % |                Size |       Instances | Constructor                                     |
 | -----: | ----------: | ------------: | ------------------: | --------------: | ----------------------------------------------- |
-|  +4.7% | +57.174 KiB |   8.8% → 9.5% | 1.18 MiB → 1.24 MiB |   2,678 → 2,819 | `java.lang.Class`                               |
+| +34.5% | +58.273 KiB |   1.2% → 1.7% |   169 KiB → 227 KiB |   1,937 → 1,776 | `int[]`                                         |
+|  +4.7% | +57.221 KiB |   8.8% → 9.5% | 1.18 MiB → 1.24 MiB |   2,678 → 2,819 | `java.lang.Class`                               |
 | +32.4% | +39.193 KiB |   0.9% → 1.2% |   121 KiB → 160 KiB |       624 → 767 | `java.lang.invoke.MethodType`                   |
-|  +3.4% | +32.201 KiB |   6.9% → 7.4% |   951 KiB → 983 KiB | 22,938 → 23,581 | `java.lang.String`                              |
-|  +1.9% | +29.126 KiB | 11.3% → 11.8% | 1.51 MiB → 1.54 MiB | 23,684 → 24,314 | `byte[]`                                        |
+|  +3.4% | +32.666 KiB |   7.0% → 7.5% |   964 KiB → 996 KiB | 22,938 → 23,581 | `java.lang.String`                              |
+|  +1.9% | +30.716 KiB | 11.5% → 12.1% | 1.54 MiB → 1.57 MiB | 23,684 → 24,314 | `byte[]`                                        |
 |  +4.6% | +27.894 KiB |   4.4% → 4.8% |   606 KiB → 634 KiB |       119 → 122 | `java.util.concurrent.ConcurrentHashMap`        |
 |  +4.7% | +27.812 KiB |   4.4% → 4.7% |   598 KiB → 626 KiB |         94 → 97 | `java.util.concurrent.ConcurrentHashMap$Node[]` |
 |  +4.8% | +23.187 KiB |   3.5% → 3.8% |   483 KiB → 506 KiB |   6,259 → 6,631 | `java.util.concurrent.ConcurrentHashMap$Node`   |
@@ -587,7 +588,6 @@ Constructors with the largest increase in instance bytes, including nodes only t
 | +11.8% | +14.724 KiB |   0.9% → 1.0% |   124 KiB → 139 KiB |              38 | `java.util.LinkedHashSet`                       |
 | +11.6% | +14.724 KiB |   0.9% → 1.1% |   127 KiB → 141 KiB |               2 | `org.renaissance.core.ModuleLoader`             |
 | +18.3% | +14.479 KiB |   0.6% → 0.7% | 79.3 KiB → 93.7 KiB |              27 | `org.renaissance.core.BenchmarkDescriptor`      |
-|  +9.0% | +12.937 KiB |   1.1% → 1.2% |   144 KiB → 157 KiB |   1,937 → 1,776 | `int[]`                                         |
 |  +9.6% | +11.862 KiB |   0.9% → 1.0% |   123 KiB → 135 KiB |   1,191 → 1,323 | `java.util.LinkedHashMap$Entry`                 |
 | +44.4% | +11.664 KiB |   0.2% → 0.3% | 26.3 KiB → 37.9 KiB |       116 → 167 | `java.lang.invoke.LambdaForm$Name[]`            |
 | +19.0% | +10.562 KiB |   0.4% → 0.5% | 55.6 KiB → 66.2 KiB |               1 | `jdk.internal.util.ReferencedKeySet`            |
@@ -597,20 +597,20 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 |   Change |       Delta |             % |                Size |         Instances | Constructor                                        |
 | -------: | ----------: | ------------: | ------------------: | ----------------: | -------------------------------------------------- |
-|    +1.9% | +29.126 KiB | 11.3% → 11.8% | 1.51 MiB → 1.54 MiB |   23,684 → 24,314 | `byte[]`                                           |
+|   +34.5% | +58.273 KiB |   1.2% → 1.7% |   169 KiB → 227 KiB |     1,937 → 1,776 | `int[]`                                            |
+|    +1.9% | +30.716 KiB | 11.5% → 12.1% | 1.54 MiB → 1.57 MiB |   23,684 → 24,314 | `byte[]`                                           |
 |    +4.7% | +27.812 KiB |   4.4% → 4.7% |   598 KiB → 626 KiB |           94 → 97 | `java.util.concurrent.ConcurrentHashMap$Node[]`    |
 |   +41.3% | +16.953 KiB |   0.3% → 0.4% |   41.1 KiB → 58 KiB |         256 → 388 | `java.lang.ref.SoftReference[]`                    |
-|    +9.0% | +12.937 KiB |   1.1% → 1.2% |   144 KiB → 157 KiB |     1,937 → 1,776 | `int[]`                                            |
 |   +44.4% | +11.664 KiB |   0.2% → 0.3% | 26.3 KiB → 37.9 KiB |         116 → 167 | `java.lang.invoke.LambdaForm$Name[]`               |
 |   +46.4% |  +5.478 KiB |          0.1% | 11.8 KiB → 17.3 KiB |           40 → 54 | `java.lang.invoke.MethodHandle[]`                  |
 | +2484.7% |  +3.494 KiB |         <0.1% |    144 B → 3.63 KiB |             1 → 4 | `java.lang.invoke.LambdaFormEditor$Transform[]`    |
-|   +31.8% |  +3.445 KiB |          0.1% | 10.8 KiB → 14.3 KiB |         497 → 629 | `java.lang.Class[]`                                |
+|   +31.6% |  +3.445 KiB |          0.1% | 10.9 KiB → 14.3 KiB |         497 → 629 | `java.lang.Class[]`                                |
 |  +111.0% |      +634 B |         <0.1% |    571 B → 1.18 KiB |                 3 | `scala.collection.mutable.HashMap$Node[]`          |
 |    +2.3% |      +625 B |          0.2% |   26.4 KiB → 27 KiB |               447 | `java.lang.String[]`                               |
 |      ~0% |      +400 B | 57.1% → 58.6% |            7.63 MiB | 100,005 → 100,010 | `java.lang.Double[]`                               |
-| +3200.0% |      +256 B |         <0.1% |         8 B → 264 B |             3 → 4 | `java.lang.ClassValue$Entry[]`                     |
+|   +49.2% |      +256 B |         <0.1% |       520 B → 776 B |             3 → 4 | `java.lang.ClassValue$Entry[]`                     |
 |   +35.7% |      +200 B |         <0.1% |       560 B → 760 B |            7 → 13 | `double[]`                                         |
-|    +8.6% |      +180 B |         <0.1% | 2.05 KiB → 2.23 KiB |           16 → 17 | `java.util.WeakHashMap$Entry[]`                    |
+|    +7.6% |      +180 B |         <0.1% |  2.3 KiB → 2.48 KiB |           16 → 17 | `java.util.WeakHashMap$Entry[]`                    |
 |   +59.2% |      +180 B |         <0.1% |       304 B → 484 B |                 5 | `java.lang.invoke.LambdaForm$NamedFunction[]`      |
 |  +133.3% |      +160 B |         <0.1% |       120 B → 280 B |             3 → 7 | `java.lang.invoke.BoundMethodHandle$SpeciesData[]` |
 |   +12.5% |       +84 B |         <0.1% |       672 B → 756 B |                 2 | `java.lang.invoke.MethodHandle[][]`                |
@@ -639,7 +639,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 | +19.0% | +10.562 KiB | 0.4% → 0.5% | 55.6 KiB → 66.2 KiB |             1 | `jdk.internal.util.ReferencedKeySet`          |
 | +19.0% | +10.562 KiB | 0.4% → 0.5% | 55.6 KiB → 66.2 KiB |             1 | `jdk.internal.util.ReferencedKeyMap`          |
 | +44.3% |  +9.132 KiB |        0.2% | 20.6 KiB → 29.7 KiB |     317 → 463 | `java.lang.invoke.LambdaForm$Name`            |
-| +19.6% |  +7.725 KiB | 0.3% → 0.4% | 39.3 KiB → 47.1 KiB |     711 → 848 | `java.lang.invoke.MemberName`                 |
+| +19.2% |  +7.725 KiB | 0.3% → 0.4% | 40.3 KiB → 48.1 KiB |     711 → 848 | `java.lang.invoke.MemberName`                 |
 | +11.4% |  +7.362 KiB |        0.5% | 64.8 KiB → 72.1 KiB |             1 | `org.renaissance.core.BenchmarkSuite`         |
 | +11.6% |  +7.362 KiB |        0.5% | 63.3 KiB → 70.7 KiB |             4 | `java.util.Optional`                          |
 | +26.6% |  +5.941 KiB |        0.2% | 22.3 KiB → 28.3 KiB |     627 → 796 | `jdk.internal.util.WeakReferenceKey`          |
@@ -650,7 +650,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |       Delta |           % |              Size |       Instances | Constructor        |
 | -----: | ----------: | ----------: | ----------------: | --------------: | ------------------ |
-|  +3.4% | +32.201 KiB | 6.9% → 7.4% | 951 KiB → 983 KiB | 22,938 → 23,581 | `java.lang.String` |
+|  +3.4% | +32.666 KiB | 7.0% → 7.5% | 964 KiB → 996 KiB | 22,938 → 23,581 | `java.lang.String` |
 
 #### Improvements
 
@@ -659,7 +659,7 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 | Change |        Delta |             % |                Size |       Instances | Constructor                                                 |
 | -----: | -----------: | ------------: | ------------------: | --------------: | ----------------------------------------------------------- |
 |  -6.4% | -607.397 KiB | 69.6% → 67.0% | 9.31 MiB → 8.72 MiB |       239 → 151 | `java.util.ArrayList`                                       |
-|  -5.7% | -571.733 KiB | 73.8% → 71.5% | 9.86 MiB → 9.31 MiB |   2,043 → 2,157 | `java.lang.Object[]`                                        |
+|  -5.6% | -566.569 KiB | 73.8% → 71.5% | 9.87 MiB → 9.31 MiB |   2,043 → 2,157 | `java.lang.Object[]`                                        |
 | -25.0% | -547.613 KiB | 16.0% → 12.3% | 2.14 MiB → 1.61 MiB |       437 → 420 | `java.util.HashMap$Node[]`                                  |
 | -24.9% | -543.734 KiB | 15.9% → 12.3% |  2.13 MiB → 1.6 MiB |       403 → 386 | `java.util.HashMap`                                         |
 | -26.3% | -541.632 KiB | 15.1% → 11.4% | 2.01 MiB → 1.49 MiB | 10,228 → 10,233 | `java.util.HashMap$Node`                                    |
@@ -671,7 +671,7 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 | -87.5% |       -168 B |         <0.1% |        192 B → 24 B |           8 → 1 | `java.util.concurrent.ForkJoinTask$Aux`                     |
 |  -1.7% |       -114 B |         <0.1% | 6.39 KiB → 6.28 KiB |               3 | `jdk.internal.loader.URLClassPath`                          |
 |  -5.1% |        -68 B |         <0.1% | 1.29 KiB → 1.23 KiB |               1 | `java.lang.invoke.LambdaForm$Name[][]`                      |
-|  -7.0% |        -66 B |         <0.1% |       940 B → 874 B |         30 → 28 | `java.lang.Thread$FieldHolder`                              |
+|  -6.6% |        -66 B |         <0.1% |     1,006 B → 940 B |         30 → 28 | `java.lang.Thread$FieldHolder`                              |
 |  -0.2% |         -9 B |         <0.1% | 3.59 KiB → 3.58 KiB |              22 | `java.net.URL`                                              |
 |  -0.3% |         -9 B |         <0.1% | 3.02 KiB → 3.01 KiB |              10 | `jdk.internal.loader.URLClassPath$JarLoader`                |
 | -16.7% |         -8 B |         <0.1% |         48 B → 40 B |           1 → 5 | `org.renaissance.harness.RenaissanceSuite$$$Lambda`         |
@@ -682,7 +682,7 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 
 | Change |        Delta |             % |                Size |     Instances | Constructor                            |
 | -----: | -----------: | ------------: | ------------------: | ------------: | -------------------------------------- |
-|  -5.7% | -571.733 KiB | 73.8% → 71.5% | 9.86 MiB → 9.31 MiB | 2,043 → 2,157 | `java.lang.Object[]`                   |
+|  -5.6% | -566.569 KiB | 73.8% → 71.5% | 9.87 MiB → 9.31 MiB | 2,043 → 2,157 | `java.lang.Object[]`                   |
 | -25.0% | -547.613 KiB | 16.0% → 12.3% | 2.14 MiB → 1.61 MiB |     437 → 420 | `java.util.HashMap$Node[]`             |
 | -13.3% |       -1 KiB |  0.1% → <0.1% |   7.5 KiB → 6.5 KiB |       15 → 13 | `java.util.concurrent.ForkJoinTask[]`  |
 |  -5.1% |        -68 B |         <0.1% | 1.29 KiB → 1.23 KiB |             1 | `java.lang.invoke.LambdaForm$Name[][]` |
@@ -701,7 +701,7 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 | -14.3% |       -464 B |         <0.1% | 3.16 KiB → 2.71 KiB |         14 → 12 | `java.util.concurrent.ForkJoinWorkerThread`                 |
 | -87.5% |       -168 B |         <0.1% |        192 B → 24 B |           8 → 1 | `java.util.concurrent.ForkJoinTask$Aux`                     |
 |  -1.7% |       -114 B |         <0.1% | 6.39 KiB → 6.28 KiB |               3 | `jdk.internal.loader.URLClassPath`                          |
-|  -7.0% |        -66 B |         <0.1% |       940 B → 874 B |         30 → 28 | `java.lang.Thread$FieldHolder`                              |
+|  -6.6% |        -66 B |         <0.1% |     1,006 B → 940 B |         30 → 28 | `java.lang.Thread$FieldHolder`                              |
 |  -0.2% |         -9 B |         <0.1% | 3.59 KiB → 3.58 KiB |              22 | `java.net.URL`                                              |
 |  -0.3% |         -9 B |         <0.1% | 3.02 KiB → 3.01 KiB |              10 | `jdk.internal.loader.URLClassPath$JarLoader`                |
 | -16.7% |         -8 B |         <0.1% |         48 B → 40 B |           1 → 5 | `org.renaissance.harness.RenaissanceSuite$$$Lambda`         |
@@ -711,11 +711,21 @@ Constructors with the largest decrease in instance bytes, including nodes only t
 
 Retainer paths with the largest change in contribution to each constructor's retained size.
 
+##### `int[]`
+
+|  Change |       Delta |             % |                Size |     Nodes | Path                                                                                                                                         |
+| ------: | ----------: | ------------: | ------------------: | --------: | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| +181.2% | +45.335 KiB | 14.8% → 31.0% |   25 KiB → 70.4 KiB | 905 → 713 | `int[] (unreachable)`                                                                                                                        |
+|     new | +12.203 KiB |   0.0% → 5.4% |      0 B → 12.2 KiB |     0 → 4 | `int[] ← (GC root)`                                                                                                                          |
+|   +0.6% |      +588 B | 57.3% → 42.8% | 96.7 KiB → 97.3 KiB |        10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                  |
+| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[332]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
+| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[333]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
+
 ##### `java.lang.Class`
 
 |    Change |       Delta |             % |                Size |         Nodes | Path                                                                                                                                                                   |
 | --------: | ----------: | ------------: | ------------------: | ------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|     +4.9% | +41.029 KiB | 69.2% → 69.3% |   838 KiB → 879 KiB | 1,770 → 1,782 | `java.lang.Class ← (GC root)`                                                                                                                                          |
+|     +4.9% | +40.982 KiB | 69.2% → 69.3% |   838 KiB → 879 KiB | 1,476 → 1,487 | `java.lang.Class ← (GC root)`                                                                                                                                          |
 |    -99.8% | -16.074 KiB |  1.3% → <0.1% |     16.1 KiB → 32 B |             1 | `class scala.collection.immutable.Range$ ←[169]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader ←(several paths)– (GC root)` |
 | +22805.6% | +16.035 KiB |  <0.1% → 1.3% |     72 B → 16.1 KiB |             1 | `class scala.math.BigInt$ ←[171]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader ←(several paths)– (GC root)`                |
 |     +9.4% |  +4.695 KiB |   4.1% → 4.3% | 49.9 KiB → 54.6 KiB |       65 → 73 | `java.lang.Class ←(several paths)– (GC root)`                                                                                                                          |
@@ -736,20 +746,20 @@ Retainer paths with the largest change in contribution to each constructor's ret
 | Change |      Delta |             % |                Size |         Nodes | Path                                                                                                                                                                                                                                                                                                                                                                      |
 | -----: | ---------: | ------------: | ------------------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | +18.1% | +3.475 KiB |   2.0% → 2.3% | 19.2 KiB → 22.7 KiB |     232 → 291 | `java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                            |
-| +38.7% | +3.445 KiB |   0.9% → 1.3% | 8.91 KiB → 12.4 KiB |     174 → 241 | `java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
-| +38.7% | +3.445 KiB |   0.9% → 1.3% | 8.91 KiB → 12.4 KiB |     174 → 241 | `java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
-|  +0.7% | +2.182 KiB | 34.9% → 34.0% |   332 KiB → 334 KiB | 8,723 → 8,768 | `java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                            |
+| +38.7% | +3.445 KiB |   0.9% → 1.2% | 8.91 KiB → 12.4 KiB |     174 → 241 | `java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+| +38.7% | +3.445 KiB |   0.9% → 1.2% | 8.91 KiB → 12.4 KiB |     174 → 241 | `java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+|  +0.7% | +2.182 KiB | 34.4% → 33.5% |   332 KiB → 334 KiB | 8,723 → 8,768 | `java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                            |
 |  +6.4% |     +768 B |   1.2% → 1.3% | 11.8 KiB → 12.5 KiB |       35 → 40 | `java.lang.String ←.value– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                    |
 
 ##### `byte[]`
 
 | Change |      Delta |             % |                Size |     Nodes | Path                                                                                                                                                                                                                                                                                                                                                                                      |
 | -----: | ---------: | ------------: | ------------------: | --------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  +0.6% | +3.976 KiB | 46.3% → 45.7% |   715 KiB → 719 KiB |        10 | `byte[] ←.cen– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                  |
+|  +0.6% | +3.976 KiB | 45.3% → 44.7% |   715 KiB → 719 KiB |        10 | `byte[] ←.cen– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                                  |
 | +16.6% | +2.668 KiB |   1.0% → 1.2% |   16 KiB → 18.7 KiB | 232 → 291 | `byte[] ←.value– java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                            |
 | +38.7% | +2.529 KiB |   0.4% → 0.6% | 6.53 KiB → 9.06 KiB | 174 → 241 | `byte[] ←.value– java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
 | +38.7% | +2.529 KiB |   0.4% → 0.6% | 6.53 KiB → 9.06 KiB | 174 → 241 | `byte[] ←.value– java.lang.String ←.key– java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
-|  +4.7% | +1.589 KiB |          2.2% | 33.6 KiB → 35.2 KiB | 942 → 976 | `byte[] ← (GC root)`                                                                                                                                                                                                                                                                                                                                                                      |
+|  +4.7% | +1.589 KiB |   2.1% → 2.2% | 33.6 KiB → 35.2 KiB | 942 → 976 | `byte[] (unreachable)`                                                                                                                                                                                                                                                                                                                                                                    |
 
 ##### `java.util.concurrent.ConcurrentHashMap`
 
@@ -851,16 +861,6 @@ Retainer paths with the largest change in contribution to each constructor's ret
 | -----: | ----------: | ------------: | ------------------: | ----: | ---------------------------------------------------------------------------------------- |
 | +18.4% | +14.479 KiB | 99.2% → 99.3% | 78.6 KiB → 93.1 KiB |     1 | `java.util.HashMap ←(several org.renaissance.core.BenchmarkDescriptor paths)– (GC root)` |
 
-##### `int[]`
-
-|  Change |       Delta |             % |                Size |     Nodes | Path                                                                                                                                         |
-| ------: | ----------: | ------------: | ------------------: | --------: | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| +230.0% | +57.539 KiB | 17.4% → 52.7% |   25 KiB → 82.6 KiB | 905 → 717 | `int[] ← (GC root)`                                                                                                                          |
-|   +0.6% |      +588 B | 67.2% → 62.0% | 96.7 KiB → 97.3 KiB |        10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                  |
-| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[332]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
-| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[333]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
-| removed |      -104 B |   0.1% → 0.0% |         104 B → 0 B |     1 → 0 | `int[] ←.data– jdk.internal.math.FDBigInteger ←[334]– jdk.internal.math.FDBigInteger[] ←[2]– java.lang.Object[] ←[2221]– java.lang.Object[]` |
-
 ##### `java.util.LinkedHashMap$Entry`
 
 | Change |      Delta |             % |                Size |     Nodes | Path                                                                                                                                                                                                                                                                                                                                              |
@@ -914,9 +914,9 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 | Change |      Delta |             % |                Size |     Nodes | Path                                                                                  |
 | -----: | ---------: | ------------: | ------------------: | --------: | ------------------------------------------------------------------------------------- |
-| +36.5% | +3.164 KiB | 80.2% → 83.0% | 8.68 KiB → 11.8 KiB | 362 → 478 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType ←(several paths)– (GC root)` |
-| +11.2% |     +192 B | 15.4% → 13.0% | 1.67 KiB → 1.86 KiB |   87 → 96 | `java.lang.Class[] ←(several paths)– (GC root)`                                       |
-| +21.8% |      +96 B |   4.0% → 3.7% |       440 B → 536 B |   31 → 38 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType`                             |
+| +36.5% | +3.164 KiB | 79.6% → 82.6% | 8.68 KiB → 11.8 KiB | 362 → 478 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType ←(several paths)– (GC root)` |
+| +11.2% |     +192 B | 15.3% → 13.0% | 1.67 KiB → 1.86 KiB |   87 → 96 | `java.lang.Class[] ←(several paths)– (GC root)`                                       |
+| +21.8% |      +96 B |   3.9% → 3.6% |       440 B → 536 B |   31 → 38 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType`                             |
 
 ##### `scala.collection.mutable.HashMap$Node[]`
 
@@ -944,7 +944,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 | Change |  Delta |            % |        Size | Nodes | Path                                                                                                             |
 | -----: | -----: | -----------: | ----------: | ----: | ---------------------------------------------------------------------------------------------------------------- |
-|    new | +256 B | 0.0% → 97.0% | 0 B → 256 B | 0 → 1 | `java.lang.ClassValue$Entry[] ←.cacheArray– java.lang.ClassValue$ClassValueMap ←.classValueMap– java.lang.Class` |
+|    new | +256 B | 0.0% → 33.0% | 0 B → 256 B | 0 → 1 | `java.lang.ClassValue$Entry[] ←.cacheArray– java.lang.ClassValue$ClassValueMap ←.classValueMap– java.lang.Class` |
 
 ##### `double[]`
 
@@ -960,7 +960,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 | Change |  Delta |           % |        Size | Nodes | Path                                                                                                         |
 | -----: | -----: | ----------: | ----------: | ----: | ------------------------------------------------------------------------------------------------------------ |
-|    new | +180 B | 0.0% → 7.9% | 0 B → 180 B | 0 → 1 | `java.util.WeakHashMap$Entry[] ←.table– java.lang.ClassValue$ClassValueMap ←.classValueMap– java.lang.Class` |
+|    new | +180 B | 0.0% → 7.1% | 0 B → 180 B | 0 → 1 | `java.util.WeakHashMap$Entry[] ←.table– java.lang.ClassValue$ClassValueMap ←.classValueMap– java.lang.Class` |
 
 ##### `java.lang.invoke.LambdaForm$NamedFunction[]`
 
@@ -1005,8 +1005,8 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 |  Change |      Delta |             % |                Size |    Nodes | Path                                                                                                                                                                                                                                     |
 | ------: | ---------: | ------------: | ------------------: | -------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  +48.6% | +2.365 KiB | 12.4% → 15.4% | 4.87 KiB → 7.24 KiB | 83 → 122 | `java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                                                                                                                                         |
-|  +71.5% | +1.273 KiB |   4.5% → 6.5% | 1.78 KiB → 3.06 KiB |  35 → 59 | `java.lang.invoke.MemberName ←(several paths)– (GC root)`                                                                                                                                                                                |
+|  +48.6% | +2.365 KiB | 12.1% → 15.1% | 4.87 KiB → 7.24 KiB | 83 → 122 | `java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                                                                                                                                         |
+|  +71.5% | +1.273 KiB |   4.4% → 6.4% | 1.78 KiB → 3.06 KiB |  35 → 59 | `java.lang.invoke.MemberName ←(several paths)– (GC root)`                                                                                                                                                                                |
 | +100.0% |     +484 B |   1.2% → 2.0% |       484 B → 968 B |  11 → 22 | `java.lang.invoke.MemberName ←.member– java.lang.invoke.LambdaForm$NamedFunction ←.function– java.lang.invoke.LambdaForm$Name ←[6]– java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←(several paths)– (GC root)` |
 |  +80.0% |     +352 B |   1.1% → 1.6% |       440 B → 792 B |  10 → 18 | `java.lang.invoke.MemberName ←.member– java.lang.invoke.DirectMethodHandle ←(several paths)– (GC root)`                                                                                                                                  |
 |  +33.3% |     +220 B |   1.6% → 1.8% |       660 B → 880 B |  15 → 20 | `java.lang.invoke.MemberName ←.member– java.lang.invoke.LambdaForm$NamedFunction ←.function– java.lang.invoke.LambdaForm$Name ←[4]– java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←(several paths)– (GC root)` |
@@ -1059,7 +1059,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 |  Change |        Delta |             % |                Size |            Nodes | Path                                                                                                                                                                                                            |
 | ------: | -----------: | ------------: | ------------------: | ---------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| +674.9% |   +5.494 MiB |  8.3% → 67.8% |  834 KiB → 6.31 MiB |            1 → 3 | `java.lang.Object[] ←.elementData– java.util.ArrayList`                                                                                                                                                         |
+| +674.9% |   +5.494 MiB |  8.3% → 67.7% |  834 KiB → 6.31 MiB |            1 → 3 | `java.lang.Object[] ←.elementData– java.util.ArrayList`                                                                                                                                                         |
 |  -72.0% |   -5.489 MiB | 77.3% → 23.0% | 7.63 MiB → 2.14 MiB | 100,000 → 28,042 | `java.lang.Double[] ←(several java.lang.Object[] paths)– (GC root)`                                                                                                                                             |
 | removed | -114.875 KiB |   1.1% → 0.0% |       115 KiB → 0 B |           17 → 0 | `java.lang.Object[] ←.elementData– java.util.ArrayList ←.value– java.util.HashMap$Node ←[1]– java.util.HashMap$Node[] ←.table– java.util.HashMap`                                                               |
 | removed | -107.445 KiB |   1.1% → 0.0% |       107 KiB → 0 B |           15 → 0 | `java.lang.Object[] ←.elementData– java.util.ArrayList ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[5]– java.util.HashMap$Node[] ←.table– java.util.HashMap` |
@@ -1077,13 +1077,13 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 ##### `java.util.HashMap`
 
-|  Change |        Delta |             % |                Size |   Nodes | Path                                                                                                                                                              |
-| ------: | -----------: | ------------: | ------------------: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  -64.6% | -361.871 KiB | 25.7% → 12.1% |   560 KiB → 199 KiB | 19 → 10 | `java.util.HashMap ← (GC root)`                                                                                                                                   |
-| removed | -211.105 KiB |   9.7% → 0.0% |       211 KiB → 0 B |   9 → 0 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                            |
-|  +18.4% |  +14.479 KiB |   3.6% → 5.7% | 78.6 KiB → 93.1 KiB |       1 | `java.util.HashMap ←(several paths)– (GC root)`                                                                                                                   |
-|  +11.6% |   +7.362 KiB |   2.9% → 4.3% | 63.3 KiB → 70.7 KiB |       1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
-|  +11.6% |   +7.362 KiB |   2.9% → 4.3% | 63.3 KiB → 70.7 KiB |       1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+|  Change |        Delta |             % |                Size |  Nodes | Path                                                                                                                                                              |
+| ------: | -----------: | ------------: | ------------------: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  -64.6% | -361.871 KiB | 25.7% → 12.1% |   560 KiB → 199 KiB | 18 → 9 | `java.util.HashMap ← (GC root)`                                                                                                                                   |
+| removed | -211.105 KiB |   9.7% → 0.0% |       211 KiB → 0 B |  9 → 0 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                            |
+|  +18.4% |  +14.479 KiB |   3.6% → 5.7% | 78.6 KiB → 93.1 KiB |      1 | `java.util.HashMap ←(several paths)– (GC root)`                                                                                                                   |
+|  +11.6% |   +7.362 KiB |   2.9% → 4.3% | 63.3 KiB → 70.7 KiB |      1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+|  +11.6% |   +7.362 KiB |   2.9% → 4.3% | 63.3 KiB → 70.7 KiB |      1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 
 ##### `java.util.HashMap$Node`
 
@@ -1153,7 +1153,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 | Change | Delta |             % |          Size |   Nodes | Path                                                                               |
 | -----: | ----: | ------------: | ------------: | ------: | ---------------------------------------------------------------------------------- |
-| -14.3% | -66 B | 49.1% → 45.3% | 462 B → 396 B | 14 → 12 | `java.lang.Thread$FieldHolder ←.holder– java.util.concurrent.ForkJoinWorkerThread` |
+| -14.3% | -66 B | 45.9% → 42.1% | 462 B → 396 B | 14 → 12 | `java.lang.Thread$FieldHolder ←.holder– java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `java.net.URL`
 

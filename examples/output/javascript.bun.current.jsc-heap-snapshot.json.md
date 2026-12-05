@@ -1,6 +1,6 @@
 # Heap snapshot
 
-Held 1.88 MiB over 23,643 nodes and 59,611 edges.
+Held 1.88 MiB over 23,643 nodes and 59,611 edges, including 40 KiB from 93 unreachable nodes.
 
 | Category           |     % |     Size |  Nodes |
 | ------------------ | ----: | -------: | -----: |
@@ -163,7 +163,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ---: | -------: | ----: | ------------------------------------------------------------------------- |
 | 1.3% | 2.33 KiB |    23 | `Object ←(several paths)– GlobalObject ← (GC root)`                       |
 | 0.9% | 1.64 KiB |    17 | `Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`              |
-| 0.3% |    640 B |     4 | `Object ← (GC root)`                                                      |
+| 0.3% |    640 B |     4 | `Object (unreachable)`                                                    |
 | 0.3% |    571 B |     4 | `Object ←(several paths)– (GC root)`                                      |
 | 0.1% |    242 B |     4 | `Object ←.prototype– Function ←(several paths)– GlobalObject ← (GC root)` |
 
@@ -221,7 +221,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % | Size | Nodes | Path                                                                                           |
 | ---: | ---: | ----: | ---------------------------------------------------------------------------------------------- |
-| 0.2% | 80 B |     5 | `Array ← (GC root)`                                                                            |
+| 0.2% | 80 B |     5 | `Array (unreachable)`                                                                          |
 | 0.2% | 66 B |     1 | `Array ←(several paths)– (GC root)`                                                            |
 | 0.1% | 48 B |     3 | `Array ←.customPromisifyArgs– Function ←(several paths)– GlobalObject ← (GC root)`             |
 | 0.1% | 32 B |     2 | `Array ←.kConstruct– Object ←._events– WriteStream ←(several paths)– GlobalObject ← (GC root)` |
@@ -229,9 +229,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `ModuleRecord`
 
-|      % |     Size | Nodes | Path                       |
-| -----: | -------: | ----: | -------------------------- |
-| 100.0% | 27.8 KiB |     4 | `ModuleRecord ← (GC root)` |
+|      % |     Size | Nodes | Path                         |
+| -----: | -------: | ----: | ---------------------------- |
+| 100.0% | 27.8 KiB |     4 | `ModuleRecord (unreachable)` |
 
 ##### `PropertyTable`
 
@@ -248,7 +248,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |   Size | Nodes | Path                                                                               |
 | ----: | -----: | ----: | ---------------------------------------------------------------------------------- |
 | 93.5% | 16 KiB |     1 | `Cell Butterfly ← Map ←.byId– Object ←.__retained– GlobalObject ← (GC root)`       |
-|  3.6% |  640 B |     2 | `Cell Butterfly ← (GC root)`                                                       |
+|  3.6% |  640 B |     2 | `Cell Butterfly (unreachable)`                                                     |
 |  1.8% |  320 B |     1 | `Cell Butterfly ← Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
 |  0.7% |  128 B |     4 | `Cell Butterfly ←(several paths)– (GC root)`                                       |
 |  0.2% |   32 B |     1 | `Cell Butterfly ←(several paths)– GlobalObject ← (GC root)`                        |
@@ -301,9 +301,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `ModuleProgramCodeBlock`
 
-|      % |     Size | Nodes | Path                                 |
-| -----: | -------: | ----: | ------------------------------------ |
-| 100.0% | 4.96 KiB |     1 | `ModuleProgramCodeBlock ← (GC root)` |
+|      % |     Size | Nodes | Path                                   |
+| -----: | -------: | ----: | -------------------------------------- |
+| 100.0% | 4.96 KiB |     1 | `ModuleProgramCodeBlock (unreachable)` |
 
 ##### `GetterSetter`
 
@@ -327,9 +327,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `JSModuleEnvironment`
 
-|      % |     Size | Nodes | Path                              |
-| -----: | -------: | ----: | --------------------------------- |
-| 100.0% | 2.17 KiB |     4 | `JSModuleEnvironment ← (GC root)` |
+|      % |     Size | Nodes | Path                                |
+| -----: | -------: | ----: | ----------------------------------- |
+| 100.0% | 2.17 KiB |     4 | `JSModuleEnvironment (unreachable)` |
 
 ##### `UnlinkedModuleProgramCodeBlock`
 
@@ -397,9 +397,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `InternalPromise`
 
-|      % |  Size | Nodes | Path                          |
-| -----: | ----: | ----: | ----------------------------- |
-| 100.0% | 512 B |    16 | `InternalPromise ← (GC root)` |
+|      % |  Size | Nodes | Path                            |
+| -----: | ----: | ----: | ------------------------------- |
+| 100.0% | 512 B |    16 | `InternalPromise (unreachable)` |
 
 ##### `Blob`
 
@@ -412,7 +412,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % |  Size | Nodes | Path                                                                                                                                                      |
 | ----: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 38.9% | 128 B |     4 | `Map ← (GC root)`                                                                                                                                         |
+| 38.9% | 128 B |     4 | `Map (unreachable)`                                                                                                                                       |
 | 12.5% |  41 B |     1 | `Map ←(several paths)– GlobalObject ← (GC root)`                                                                                                          |
 |  9.7% |  32 B |     1 | `Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)`                                                                                         |
 |  9.7% |  32 B |     1 | `Map ← GlobalObject ← (GC root)`                                                                                                                          |
@@ -426,9 +426,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `ModuleProgramExecutable`
 
-|      % |  Size | Nodes | Path                                  |
-| -----: | ----: | ----: | ------------------------------------- |
-| 100.0% | 224 B |     2 | `ModuleProgramExecutable ← (GC root)` |
+|      % |  Size | Nodes | Path                                    |
+| -----: | ----: | ----: | --------------------------------------- |
+| 100.0% | 224 B |     2 | `ModuleProgramExecutable (unreachable)` |
 
 ##### `Process`
 
@@ -440,7 +440,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % |  Size | Nodes | Path                                   |
 | ----: | ----: | ----: | -------------------------------------- |
-| 91.4% | 192 B |     3 | `Generator ← (GC root)`                |
+| 91.4% | 192 B |     3 | `Generator (unreachable)`              |
 |  8.6% |  18 B |     1 | `Generator ← GlobalObject ← (GC root)` |
 
 ##### `StructureChain`
@@ -480,16 +480,16 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `JSSourceCode`
 
-|      % |  Size | Nodes | Path                       |
-| -----: | ----: | ----: | -------------------------- |
-| 100.0% | 128 B |     4 | `JSSourceCode ← (GC root)` |
+|      % |  Size | Nodes | Path                         |
+| -----: | ----: | ----: | ---------------------------- |
+| 100.0% | 128 B |     4 | `JSSourceCode (unreachable)` |
 
 ##### `Callee`
 
 |     % | Size | Nodes | Path                                |
 | ----: | ---: | ----: | ----------------------------------- |
 | 75.0% | 96 B |     3 | `Callee ← GlobalObject ← (GC root)` |
-| 25.0% | 32 B |     1 | `Callee ← (GC root)`                |
+| 25.0% | 32 B |     1 | `Callee (unreachable)`              |
 
 ##### `Set`
 
@@ -555,9 +555,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `PromiseReaction`
 
-|      % | Size | Nodes | Path                          |
-| -----: | ---: | ----: | ----------------------------- |
-| 100.0% | 48 B |     1 | `PromiseReaction ← (GC root)` |
+|      % | Size | Nodes | Path                            |
+| -----: | ---: | ----: | ------------------------------- |
+| 100.0% | 48 B |     1 | `PromiseReaction (unreachable)` |
 
 ##### `Array Iterator`
 
@@ -573,24 +573,24 @@ Constructors with the most instance bytes, including nodes only the instances ke
 | ----: | -------: | --------: | ---------------------------- |
 | 87.1% | 1.64 MiB |         1 | `GlobalObject`               |
 | 56.3% | 1.06 MiB |     2,637 | `Object`                     |
-| 45.3% |  870 KiB |     2,129 | `Array`                      |
+| 45.3% |  871 KiB |     2,129 | `Array`                      |
 | 34.6% |  665 KiB |     1,737 | `Function`                   |
 | 29.0% |  558 KiB |       934 | `FunctionExecutable`         |
 | 14.0% |  269 KiB |       126 | `FunctionCodeBlock`          |
 | 12.5% |  240 KiB |     1,878 | `Structure`                  |
 |  4.8% | 92.5 KiB |       125 | `UnlinkedFunctionCodeBlock`  |
 |  4.5% | 87.3 KiB |       928 | `UnlinkedFunctionExecutable` |
-|  2.6% | 50.9 KiB |       653 | `NativeExecutable`           |
+|  2.7% |   51 KiB |       653 | `NativeExecutable`           |
 |  2.6% | 49.5 KiB |         1 | `InternalModuleRegistry`     |
-|  1.4% | 26.9 KiB |       170 | `JSLexicalEnvironment`       |
+|  1.4% | 27.8 KiB |         4 | `ModuleRecord`               |
+|  1.4% | 27.3 KiB |       170 | `JSLexicalEnvironment`       |
 |  1.2% | 22.4 KiB |         1 | `ModuleLoader`               |
 |  1.1% | 21.5 KiB |       105 | `StructureRareData`          |
 |  1.0% | 18.9 KiB |         1 | `Process`                    |
 |  1.0% | 18.7 KiB |         2 | `WriteStream`                |
-|  0.9% | 18.1 KiB |       390 | `PropertyTable`              |
+|  1.0% | 18.3 KiB |       390 | `PropertyTable`              |
 |  0.9% | 17.5 KiB |       210 | `FunctionRareData`           |
-|  0.9% | 16.8 KiB |        10 | `Map`                        |
-|  0.9% | 16.5 KiB |        10 | `Cell Butterfly`             |
+|  0.9% | 17.2 KiB |        10 | `Cell Butterfly`             |
 
 #### Categories
 
@@ -604,12 +604,12 @@ Categories accounting for at least 1.0% of self size.
 | 14.0% |  269 KiB |       126 | `FunctionCodeBlock`              |
 |  4.8% | 92.5 KiB |       125 | `UnlinkedFunctionCodeBlock`      |
 |  4.5% | 87.3 KiB |       928 | `UnlinkedFunctionExecutable`     |
-|  2.6% | 50.9 KiB |       653 | `NativeExecutable`               |
+|  2.7% |   51 KiB |       653 | `NativeExecutable`               |
+|  1.4% | 27.8 KiB |         4 | `ModuleRecord`                   |
+|  0.3% | 4.96 KiB |         1 | `ModuleProgramCodeBlock`         |
 |  0.2% | 3.05 KiB |         2 | `UnlinkedModuleProgramCodeBlock` |
-|  0.0% |      0 B |         4 | `JSSourceCode`                   |
-|  0.0% |      0 B |         2 | `ModuleProgramExecutable`        |
-|  0.0% |      0 B |         4 | `ModuleRecord`                   |
-|  0.0% |      0 B |         1 | `ModuleProgramCodeBlock`         |
+| <0.1% |    224 B |         2 | `ModuleProgramExecutable`        |
+| <0.1% |    128 B |         4 | `JSSourceCode`                   |
 
 ##### Object shape
 
@@ -626,7 +626,7 @@ Categories accounting for at least 1.0% of self size.
 |  2.6% | 49.5 KiB |         1 | `InternalModuleRegistry`           |
 |  1.0% | 18.9 KiB |         1 | `Process`                          |
 |  1.0% | 18.7 KiB |         2 | `WriteStream`                      |
-|  0.9% | 16.8 KiB |        10 | `Map`                              |
+|  0.9% |   17 KiB |        10 | `Map`                              |
 |  0.8% | 15.6 KiB |         1 | `ReadStream`                       |
 |  0.5% | 9.41 KiB |         3 | `ReadableStream`                   |
 |  0.3% | 4.89 KiB |         1 | `console`                          |
@@ -646,20 +646,20 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Instances | Constructor                  |
 | ----: | -------: | --------: | ---------------------------- |
-|  1.4% | 26.9 KiB |       170 | `JSLexicalEnvironment`       |
+|  1.4% | 27.3 KiB |       170 | `JSLexicalEnvironment`       |
 |  1.1% | 21.5 KiB |       105 | `StructureRareData`          |
-|  0.9% | 18.1 KiB |       390 | `PropertyTable`              |
+|  1.0% | 18.3 KiB |       390 | `PropertyTable`              |
 |  0.9% | 17.5 KiB |       210 | `FunctionRareData`           |
-|  0.9% | 16.5 KiB |        10 | `Cell Butterfly`             |
+|  0.9% | 17.2 KiB |        10 | `Cell Butterfly`             |
 |  0.8% | 16.3 KiB |       147 | `GetterSetter`               |
-|  0.6% | 11.3 KiB |       185 | `SymbolTable`                |
+|  0.6% | 11.6 KiB |       185 | `SymbolTable`                |
+|  0.1% | 2.17 KiB |         4 | `JSModuleEnvironment`        |
 |  0.1% | 1.44 KiB |        46 | `CustomGetterSetter`         |
 | <0.1% |    768 B |        16 | `DOMAttributeGetterSetter`   |
 | <0.1% |    240 B |         1 | `JSGlobalLexicalEnvironment` |
 | <0.1% |    212 B |         3 | `JSPropertyNameEnumerator`   |
 | <0.1% |    208 B |        13 | `StructureChain`             |
-|  0.0% |      0 B |         1 | `PromiseReaction`            |
-|  0.0% |      0 B |         4 | `JSModuleEnvironment`        |
+| <0.1% |     48 B |         1 | `PromiseReaction`            |
 
 ##### Function
 
@@ -669,14 +669,14 @@ Categories accounting for at least 1.0% of self size.
 |  0.4% | 8.05 KiB |        70 | `AsyncFunction`          |
 | <0.1% |    488 B |         3 | `GeneratorFunction`      |
 | <0.1% |    466 B |         2 | `AsyncGeneratorFunction` |
-| <0.1% |     96 B |         4 | `Callee`                 |
+| <0.1% |    128 B |         4 | `Callee`                 |
 
 ##### Array
 
 |     % |     Size | Instances | Constructor           |
 | ----: | -------: | --------: | --------------------- |
-| 45.3% |  870 KiB |     2,129 | `Array`               |
-|  0.1% | 1.03 KiB |        34 | `SparseArrayValueMap` |
+| 45.3% |  871 KiB |     2,129 | `Array`               |
+|  0.1% | 1.06 KiB |        34 | `SparseArrayValueMap` |
 | <0.1% |    464 B |         1 | `Array Iterator`      |
 
 #### Retainer paths
@@ -693,9 +693,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                            |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------- |
-| 81.3% |  880 KiB |     1 | `Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| 39.1% |  423 KiB |     1 | `Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-| 39.1% |  423 KiB |     1 | `Object ←[1]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+| 81.2% |  880 KiB |     1 | `Object ←.__retained– GlobalObject ← (GC root)`                                 |
+| 39.0% |  423 KiB |     1 | `Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+| 39.0% |  423 KiB |     1 | `Object ←[1]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
 |  5.7% | 61.6 KiB |    23 | `Object ←(several paths)– GlobalObject ← (GC root)`                             |
 |  4.5% | 48.2 KiB |    17 | `Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                    |
 
@@ -733,7 +733,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                                                                  |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 59.7% |  161 KiB |    52 | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                                                                   |
+| 59.6% |  161 KiB |    52 | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                                                                   |
 | 20.7% | 55.8 KiB |    11 | `FunctionCodeBlock ← FunctionExecutable ←(several paths)– (GC root)`                                                                                                  |
 |  5.1% | 13.8 KiB |     7 | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                          |
 |  2.7% |  7.4 KiB |     1 | `FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ← FunctionCodeBlock ← FunctionExecutable ←(several paths)– GlobalObject ← (GC root)` |
@@ -744,10 +744,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |     Size | Nodes | Path                                                                                                |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------- |
 | 20.4% |   49 KiB |   175 | `Structure ←(several paths)– GlobalObject ← (GC root)`                                              |
-| 10.8% | 25.8 KiB |    12 | `Structure ← Object ←(several paths)– GlobalObject ← (GC root)`                                     |
+| 10.7% | 25.8 KiB |    12 | `Structure ← Object ←(several paths)– GlobalObject ← (GC root)`                                     |
 | 10.0% |   24 KiB |     7 | `Structure ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)`                         |
-|  9.7% | 23.2 KiB |     7 | `Structure ← Structure ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)`             |
-|  9.4% | 22.4 KiB |     6 | `Structure ← Structure ← Structure ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)` |
+|  9.6% | 23.2 KiB |     7 | `Structure ← Structure ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)`             |
+|  9.3% | 22.4 KiB |     6 | `Structure ← Structure ← Structure ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)` |
 
 ##### `UnlinkedFunctionCodeBlock`
 
@@ -773,7 +773,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                       |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------- |
-| 18.9% | 9.61 KiB |   123 | `NativeExecutable ← Function ←(several paths)– GlobalObject ← (GC root)`                                                   |
+| 18.8% | 9.61 KiB |   123 | `NativeExecutable ← Function ←(several paths)– GlobalObject ← (GC root)`                                                   |
 |  4.6% | 2.34 KiB |    30 | `NativeExecutable ← Function ←(several paths)– (GC root)`                                                                  |
 |  2.6% | 1.33 KiB |    17 | `NativeExecutable ← Function ← GlobalObject ← (GC root)`                                                                   |
 |  1.7% |    880 B |    11 | `NativeExecutable ← Function ←(several paths)– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                 |
@@ -785,14 +785,20 @@ Retainer paths with the largest contribution to each constructor's retained size
 | -----: | -------: | ----: | --------------------------------------------------- |
 | 100.0% | 49.5 KiB |     1 | `InternalModuleRegistry ← GlobalObject ← (GC root)` |
 
+##### `ModuleRecord`
+
+|      % |     Size | Nodes | Path                         |
+| -----: | -------: | ----: | ---------------------------- |
+| 100.0% | 27.8 KiB |     4 | `ModuleRecord (unreachable)` |
+
 ##### `JSLexicalEnvironment`
 
 |     % |     Size | Nodes | Path                                                                                                                                             |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 45.6% | 12.3 KiB |    23 | `JSLexicalEnvironment ←(several paths)– GlobalObject ← (GC root)`                                                                                |
-|  9.1% | 2.44 KiB |     8 | `JSLexicalEnvironment ← Function ←(several paths)– GlobalObject ← (GC root)`                                                                     |
-|  5.7% | 1.53 KiB |     5 | `JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– GlobalObject ← (GC root)`                                                         |
-|  5.3% | 1.43 KiB |     2 | `JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                               |
+| 45.0% | 12.3 KiB |    23 | `JSLexicalEnvironment ←(several paths)– GlobalObject ← (GC root)`                                                                                |
+|  9.0% | 2.44 KiB |     8 | `JSLexicalEnvironment ← Function ←(several paths)– GlobalObject ← (GC root)`                                                                     |
+|  5.6% | 1.53 KiB |     5 | `JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– GlobalObject ← (GC root)`                                                         |
+|  5.2% | 1.43 KiB |     2 | `JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                               |
 |  2.3% |    630 B |     1 | `JSLexicalEnvironment ← Function ←.entries– Object ←.homeObject– Function ←.SafeMap– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)` |
 
 ##### `ModuleLoader`
@@ -828,10 +834,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                           |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------- |
-| 12.9% | 2.34 KiB |    50 | `PropertyTable ← Structure ←(several paths)– GlobalObject ← (GC root)`                                         |
+| 12.8% | 2.34 KiB |    50 | `PropertyTable ← Structure ←(several paths)– GlobalObject ← (GC root)`                                         |
 |  6.2% | 1.13 KiB |    24 | `PropertyTable ← Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-|  4.7% |    864 B |    18 | `PropertyTable ← Structure ←(several paths)– (GC root)`                                                        |
-|  3.4% |    624 B |    13 | `PropertyTable ← Structure ←(several paths)– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`       |
+|  4.6% |    864 B |    18 | `PropertyTable ← Structure ←(several paths)– (GC root)`                                                        |
+|  3.3% |    624 B |    13 | `PropertyTable ← Structure ←(several paths)– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`       |
 |  3.1% |    576 B |    12 | `PropertyTable ← Structure ← Object ←(several paths)– GlobalObject ← (GC root)`                                |
 
 ##### `FunctionRareData`
@@ -844,25 +850,25 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  0.4% |     80 B |     1 | `FunctionRareData ← Function ←.Symbol.iterator– Object ←.prototype– Function ←(several paths)– GlobalObject ← (GC root)`                                       |
 |  0.4% |     80 B |     1 | `FunctionRareData ← Function ←.Symbol.iterator– Object ←.prototype– Function ←.SafeStringIterator– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)` |
 
-##### `Map`
-
-|     % |     Size | Nodes | Path                                                              |
-| ----: | -------: | ----: | ----------------------------------------------------------------- |
-| 95.5% | 16.1 KiB |     1 | `Map ←.byId– Object ←.__retained– GlobalObject ← (GC root)`       |
-|  2.0% |    352 B |     1 | `Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
-|  1.9% |    329 B |     1 | `Map ←(several paths)– GlobalObject ← (GC root)`                  |
-|  0.7% |    128 B |     4 | `Map ← (GC root)`                                                 |
-|  0.2% |     32 B |     1 | `Map ← GlobalObject ← (GC root)`                                  |
-
 ##### `Cell Butterfly`
 
 |     % |   Size | Nodes | Path                                                                               |
 | ----: | -----: | ----: | ---------------------------------------------------------------------------------- |
-| 97.1% | 16 KiB |     1 | `Cell Butterfly ← Map ←.byId– Object ←.__retained– GlobalObject ← (GC root)`       |
-|  3.8% |  640 B |     2 | `Cell Butterfly ← (GC root)`                                                       |
-|  1.9% |  320 B |     1 | `Cell Butterfly ← Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
-|  0.8% |  128 B |     4 | `Cell Butterfly ←(several paths)– (GC root)`                                       |
+| 93.5% | 16 KiB |     1 | `Cell Butterfly ← Map ←.byId– Object ←.__retained– GlobalObject ← (GC root)`       |
+|  3.6% |  640 B |     2 | `Cell Butterfly (unreachable)`                                                     |
+|  1.8% |  320 B |     1 | `Cell Butterfly ← Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
+|  0.7% |  128 B |     4 | `Cell Butterfly ←(several paths)– (GC root)`                                       |
 |  0.2% |   32 B |     1 | `Cell Butterfly ←(several paths)– GlobalObject ← (GC root)`                        |
+
+##### `Map`
+
+|     % |     Size | Nodes | Path                                                              |
+| ----: | -------: | ----: | ----------------------------------------------------------------- |
+| 94.8% | 16.1 KiB |     1 | `Map ←.byId– Object ←.__retained– GlobalObject ← (GC root)`       |
+|  2.0% |    352 B |     1 | `Map ←.registry– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
+|  1.9% |    329 B |     1 | `Map ←(several paths)– GlobalObject ← (GC root)`                  |
+|  0.7% |    128 B |     4 | `Map (unreachable)`                                               |
+|  0.2% |     32 B |     1 | `Map ← GlobalObject ← (GC root)`                                  |
 
 ##### `GetterSetter`
 
@@ -884,11 +890,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------- |
-| 53.0% |    6 KiB |    83 | `SymbolTable ←(several paths)– GlobalObject ← (GC root)`                            |
-| 21.0% | 2.38 KiB |    31 | `SymbolTable ←(several paths)– (GC root)`                                           |
-|  8.8% |    1 KiB |    14 | `SymbolTable ←(several paths)– Function ←(several paths)– GlobalObject ← (GC root)` |
-|  7.2% |    832 B |    13 | `SymbolTable ← SymbolTable ←(several paths)– GlobalObject ← (GC root)`              |
-|  3.9% |    448 B |     7 | `SymbolTable ← SymbolTable ←(several paths)– (GC root)`                             |
+| 51.9% |    6 KiB |    83 | `SymbolTable ←(several paths)– GlobalObject ← (GC root)`                            |
+| 20.5% | 2.38 KiB |    31 | `SymbolTable ←(several paths)– (GC root)`                                           |
+|  8.6% |    1 KiB |    14 | `SymbolTable ←(several paths)– Function ←(several paths)– GlobalObject ← (GC root)` |
+|  7.0% |    832 B |    13 | `SymbolTable ← SymbolTable ←(several paths)– GlobalObject ← (GC root)`              |
+|  3.8% |    448 B |     7 | `SymbolTable ← SymbolTable ←(several paths)– (GC root)`                             |
 
 ##### `ReadableStream`
 
@@ -907,6 +913,12 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  3.8% |    311 B |     1 | `AsyncFunction ←.Symbol.asyncDispose– Object ←(several paths)– GlobalObject ← (GC root)` |
 |  2.9% |    240 B |     1 | `AsyncFunction ←.constructor– AsyncFunction ← GlobalObject ← (GC root)`                  |
 |  2.4% |    195 B |     2 | `AsyncFunction ←.chown– Object ←(several paths)– GlobalObject ← (GC root)`               |
+
+##### `ModuleProgramCodeBlock`
+
+|      % |     Size | Nodes | Path                                   |
+| -----: | -------: | ----: | -------------------------------------- |
+| 100.0% | 4.96 KiB |     1 | `ModuleProgramCodeBlock (unreachable)` |
 
 ##### `console`
 
@@ -973,6 +985,12 @@ Retainer paths with the largest contribution to each constructor's retained size
 | -----: | -------: | ----: | -------------------------------------------------------- |
 | 100.0% | 2.35 KiB |     2 | `ArrayBuffer ←(several paths)– GlobalObject ← (GC root)` |
 
+##### `JSModuleEnvironment`
+
+|      % |     Size | Nodes | Path                                |
+| -----: | -------: | ----: | ----------------------------------- |
+| 100.0% | 2.17 KiB |     4 | `JSModuleEnvironment (unreachable)` |
+
 ##### `EventEmitter`
 
 |      % |     Size | Nodes | Path                                                      |
@@ -1007,11 +1025,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |    % | Size | Nodes | Path                                                                                                                                                                                                                |
 | ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 6.1% | 64 B |     2 | `SparseArrayValueMap ← Object ←.prototype– Function ←(several paths)– GlobalObject ← (GC root)`                                                                                                                     |
-| 6.1% | 64 B |     2 | `SparseArrayValueMap ← Function ←(several paths)– GlobalObject ← (GC root)`                                                                                                                                         |
-| 3.0% | 32 B |     1 | `SparseArrayValueMap ← Object ←.prototype– Function ←.SafeStringIterator– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                                                                               |
-| 3.0% | 32 B |     1 | `SparseArrayValueMap ← Function ←.SafeStringIterator– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                                                                                                   |
-| 3.0% | 32 B |     1 | `SparseArrayValueMap ← Object ←.prototype– Function ←.SafeIterator– JSLexicalEnvironment ← Function ←.entries– Object ←.homeObject– Function ←.SafeMap– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)` |
+| 5.9% | 64 B |     2 | `SparseArrayValueMap ← Object ←.prototype– Function ←(several paths)– GlobalObject ← (GC root)`                                                                                                                     |
+| 5.9% | 64 B |     2 | `SparseArrayValueMap ← Function ←(several paths)– GlobalObject ← (GC root)`                                                                                                                                         |
+| 2.9% | 32 B |     1 | `SparseArrayValueMap ← Object ←.prototype– Function ←.SafeStringIterator– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                                                                               |
+| 2.9% | 32 B |     1 | `SparseArrayValueMap ← Function ←.SafeStringIterator– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`                                                                                                   |
+| 2.9% | 32 B |     1 | `SparseArrayValueMap ← Object ←.prototype– Function ←.SafeIterator– JSLexicalEnvironment ← Function ←.entries– Object ←.homeObject– Function ←.SafeMap– Object ← InternalModuleRegistry ← GlobalObject ← (GC root)` |
 
 ##### `DOMAttributeGetterSetter`
 
@@ -1050,6 +1068,12 @@ Retainer paths with the largest contribution to each constructor's retained size
 | -----: | ----: | ----: | ------------------------------------------------------- |
 | 100.0% | 240 B |     1 | `JSGlobalLexicalEnvironment ← GlobalObject ← (GC root)` |
 
+##### `ModuleProgramExecutable`
+
+|      % |  Size | Nodes | Path                                    |
+| -----: | ----: | ----: | --------------------------------------- |
+| 100.0% | 224 B |     2 | `ModuleProgramExecutable (unreachable)` |
+
 ##### `JSPropertyNameEnumerator`
 
 |     % | Size | Nodes | Path                                                                                                                                                    |
@@ -1068,48 +1092,24 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  7.7% | 16 B |     1 | `StructureChain ←(several paths)– (GC root)`                                                   |
 |  7.7% | 16 B |     1 | `StructureChain ← Structure ← Object ← InternalModuleRegistry ← GlobalObject ← (GC root)`      |
 
-##### `Callee`
-
-|      % | Size | Nodes | Path                                |
-| -----: | ---: | ----: | ----------------------------------- |
-| 100.0% | 96 B |     3 | `Callee ← GlobalObject ← (GC root)` |
-|  33.3% | 32 B |     1 | `Callee ← (GC root)`                |
-
 ##### `JSSourceCode`
 
-|    % |  Size | Nodes | Path                       |
-| ---: | ----: | ----: | -------------------------- |
-| 0.0% | 128 B |     4 | `JSSourceCode ← (GC root)` |
+|      % |  Size | Nodes | Path                         |
+| -----: | ----: | ----: | ---------------------------- |
+| 100.0% | 128 B |     4 | `JSSourceCode (unreachable)` |
 
-##### `ModuleProgramExecutable`
+##### `Callee`
 
-|    % |  Size | Nodes | Path                                  |
-| ---: | ----: | ----: | ------------------------------------- |
-| 0.0% | 224 B |     2 | `ModuleProgramExecutable ← (GC root)` |
-
-##### `ModuleRecord`
-
-|    % |     Size | Nodes | Path                       |
-| ---: | -------: | ----: | -------------------------- |
-| 0.0% | 27.8 KiB |     4 | `ModuleRecord ← (GC root)` |
-
-##### `ModuleProgramCodeBlock`
-
-|    % |     Size | Nodes | Path                                 |
-| ---: | -------: | ----: | ------------------------------------ |
-| 0.0% | 4.96 KiB |     1 | `ModuleProgramCodeBlock ← (GC root)` |
+|     % | Size | Nodes | Path                                |
+| ----: | ---: | ----: | ----------------------------------- |
+| 75.0% | 96 B |     3 | `Callee ← GlobalObject ← (GC root)` |
+| 25.0% | 32 B |     1 | `Callee (unreachable)`              |
 
 ##### `PromiseReaction`
 
-|    % | Size | Nodes | Path                          |
-| ---: | ---: | ----: | ----------------------------- |
-| 0.0% | 48 B |     1 | `PromiseReaction ← (GC root)` |
-
-##### `JSModuleEnvironment`
-
-|    % |     Size | Nodes | Path                              |
-| ---: | -------: | ----: | --------------------------------- |
-| 0.0% | 2.17 KiB |     4 | `JSModuleEnvironment ← (GC root)` |
+|      % | Size | Nodes | Path                            |
+| -----: | ---: | ----: | ------------------------------- |
+| 100.0% | 48 B |     1 | `PromiseReaction (unreachable)` |
 
 ## Largest strings
 

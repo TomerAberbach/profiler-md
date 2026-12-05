@@ -1,6 +1,6 @@
 # Heap snapshot diff
 
-Held 1.5 MiB → 1.91 MiB (+424.347 KiB, +27.7%) over 16,751 → 23,701 nodes and 44,867 → 58,968 edges.
+Held 1.5 MiB → 1.91 MiB (+424.347 KiB, +27.7%) over 16,751 → 23,701 nodes and 44,867 → 58,968 edges, including 40.3 KiB from 83 unreachable nodes.
 
 | Category           | Change |        Delta |             % |                Size |          Nodes |
 | ------------------ | -----: | -----------: | ------------: | ------------------: | -------------: |
@@ -58,7 +58,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 | Change |        Delta |             % |                Size |     Instances | Constructor              |
 | -----: | -----------: | ------------: | ------------------: | ------------: | ------------------------ |
 | +40.1% | +512.377 KiB | 83.4% → 91.5% | 1.25 MiB → 1.75 MiB |             1 | `GlobalObject`           |
-| +63.8% | +423.535 KiB | 43.4% → 55.6% |  664 KiB → 1.06 MiB | 1,367 → 2,631 | `Object`                 |
+| +63.7% | +423.535 KiB | 43.4% → 55.6% |  665 KiB → 1.06 MiB | 1,367 → 2,631 | `Object`                 |
 |  +5.7% |   +2.828 KiB |   3.2% → 2.7% | 49.5 KiB → 52.3 KiB |             1 | `InternalModuleRegistry` |
 |  +0.1% |        +48 B |   3.4% → 2.7% |            52.4 KiB |             1 | `url `                   |
 |  +0.3% |        +48 B |   1.2% → 0.9% | 18.3 KiB → 18.4 KiB |             2 | `WriteStream`            |
@@ -87,7 +87,7 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 |  Change |        Delta |             % |                Size | Nodes | Path                                                                    |
 | ------: | -----------: | ------------: | ------------------: | ----: | ----------------------------------------------------------------------- |
-| removed | -441.566 KiB |  66.5% → 0.0% |       442 KiB → 0 B | 1 → 0 | `Object ←[0]– Array (1) ←.documents– Object ←.__retained– GlobalObject` |
+| removed | -441.566 KiB |  66.4% → 0.0% |       442 KiB → 0 B | 1 → 0 | `Object ←[0]– Array (1) ←.documents– Object ←.__retained– GlobalObject` |
 |     new | +422.866 KiB |  0.0% → 38.9% |       0 B → 423 KiB | 0 → 1 | `Object ←[1]– Array (2) ←.documents– Object ←.__retained– GlobalObject` |
 |     new | +422.866 KiB |  0.0% → 38.9% |       0 B → 423 KiB | 0 → 1 | `Object ←[0]– Array (2) ←.documents– Object ←.__retained– GlobalObject` |
 |  +92.0% | +421.519 KiB | 69.0% → 80.9% |   458 KiB → 880 KiB |     1 | `Object ←.__retained– GlobalObject`                                     |

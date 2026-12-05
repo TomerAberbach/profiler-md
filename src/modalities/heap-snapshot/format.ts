@@ -46,6 +46,7 @@ import type {
   AggregatedHeapSnapshotConstructor,
   AggregatedHeapSnapshotFunction,
   AggregatedHeapSnapshotString,
+  NodeStats,
   RetainerPathEdge,
   RetainerPathStep,
   ShownRetainedNode,
@@ -150,7 +151,8 @@ const recordedNodeCount = ({
 const formatOverallSummary = (
   snapshot: AggregatedHeapSnapshot,
 ): RootContent[] => {
-  const { heldSize, edgeCount, nodeCategoryToStats } = snapshot
+  const { heldSize, edgeCount, nodeCategoryToStats, unreachableStats } =
+    snapshot
   const largestNodeCategories = [...nodeCategoryToStats].sort(
     ([, stats1], [, stats2]) => stats2.size - stats1.size,
   )
@@ -163,7 +165,9 @@ const formatOverallSummary = (
       `Held ${formatBytes(heldSize)} over ${formatCount(
         recordedNodeCount(snapshot),
         `node`,
-      )} and ${formatCount(edgeCount, `edge`)}.`,
+      )} and ${formatCount(edgeCount, `edge`)}${formatUnreachable(
+        unreachableStats,
+      )}.`,
     ),
     formatTable(
       categoryColumns,
@@ -175,6 +179,17 @@ const formatOverallSummary = (
       })),
     ),
   ]
+}
+
+const formatUnreachable = ({ size, nodeCount }: NodeStats): string => {
+  if (nodeCount === 0) {
+    return ``
+  }
+
+  const nodes = formatCount(nodeCount, `unreachable node`)
+  return size === 0
+    ? `, including ${nodes}`
+    : `, including ${formatBytes(size)} from ${nodes}`
 }
 
 export const formatHeapSnapshotDiff = (
@@ -246,7 +261,28 @@ const formatDiffSummaryLine = ({
     recordedNodeCount(base),
     recordedNodeCount(current),
     `node`,
-  )} and ${formatCountArrow(base.edgeCount, current.edgeCount, `edge`)}.`
+  )} and ${formatCountArrow(base.edgeCount, current.edgeCount, `edge`)}${formatDiffUnreachable(
+    base.unreachableStats,
+    current.unreachableStats,
+  )}.`
+
+const formatDiffUnreachable = (base: NodeStats, current: NodeStats): string => {
+  if (base.nodeCount === 0 && current.nodeCount === 0) {
+    return ``
+  }
+
+  const nodes = formatCountArrow(
+    base.nodeCount,
+    current.nodeCount,
+    `unreachable node`,
+  )
+  return base.size === 0 && current.size === 0
+    ? `, including ${nodes}`
+    : `, including ${formatArrow(
+        formatBytes(base.size),
+        formatBytes(current.size),
+      )} from ${nodes}`
+}
 
 const formatDiffCategoryTable = (
   diff: AggregatedHeapSnapshotDiff,
@@ -363,7 +399,9 @@ class ShownRetainerPaths {
 
   /** Formats the retainer path with the ID {@link path} from {@link node}. */
   public ofPath(node: NodeLabel, path: number): string {
-    return this.ofSteps(node, this.#paths.stepsOf(path))
+    return path === RetainerPaths.UNREACHABLE
+      ? `${formatRetainerName(node, this.#options)} (unreachable)`
+      : this.ofSteps(node, this.#paths.stepsOf(path))
   }
 
   /**
