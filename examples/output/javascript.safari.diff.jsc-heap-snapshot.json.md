@@ -448,6 +448,6 @@ Strings with the largest increase in bytes. Categories account for at least 1.0%
 
 #### String
 
-| Change |  Delta |             % |     Size | Value             | Path                                                                     |
-| -----: | -----: | ------------: | -------: | ----------------- | ------------------------------------------------------------------------ |
-|    ~0% | +527 B | 32.6% → 32.5% | 3.39 MiB | `(unknown value)` | `string ←.name– Function ←.register– Object ←(several paths)– (GC root)` |
+| Change |  Delta |             % |     Size |       Instances |         Paths | Value             | Example path                                                             |
+| -----: | -----: | ------------: | -------: | --------------: | ------------: | ----------------- | ------------------------------------------------------------------------ |
+|    ~0% | +527 B | 32.6% → 32.5% | 3.39 MiB | 19,395 → 19,426 | 5,522 → 5,529 | `(unknown value)` | `string ←.name– Function ←.register– Object ←(several paths)– (GC root)` |

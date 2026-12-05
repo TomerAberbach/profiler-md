@@ -15,6 +15,7 @@ import type { RetainerPathEdge } from './aggregate.ts'
 import { diffAggregatedHeapSnapshots } from './diff.ts'
 import { formatHeapSnapshot, formatHeapSnapshotDiff } from './format.ts'
 import {
+  largestStringsTables,
   makeAggregatedHeapSnapshot,
   makeAggregatedHeapSnapshotConstructor,
   makeAggregatedHeapSnapshotFunction,
@@ -104,6 +105,165 @@ describe(`formatHeapSnapshot`, () => {
           Size: `150 B`,
           Instances: `1`,
           Constructor: `Widget`,
+        },
+      ],
+    ])
+  })
+
+  test(`merges the strings that share a value`, () => {
+    const edge: RetainerPathEdge = { type: `property`, name: `p` }
+    const holder = [{ edge, retainer: { id: 0, name: `Holder` } }]
+    const other = [{ edge, retainer: { id: 0, name: `Other` } }]
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        strings: [
+          makeAggregatedHeapSnapshotString({ value: `a`, selfSize: 30 }),
+          makeAggregatedHeapSnapshotString({ value: `a`, selfSize: 30 }),
+          makeAggregatedHeapSnapshotString({ value: `b`, selfSize: 25 }),
+          makeAggregatedHeapSnapshotString({ value: `a`, selfSize: 15 }),
+        ].map((string, id) => ({ ...string, id })),
+      }),
+      ...makeRetainerHops([holder, holder, holder, other]),
+    }
+
+    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+
+    expect(largestStringsTables(md)).toStrictEqual([
+      [
+        {
+          '%': `75.0%`,
+          Size: `75 B`,
+          Instances: `3`,
+          Paths: `2`,
+          Value: `a`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+        {
+          '%': `25.0%`,
+          Size: `25 B`,
+          Instances: `1`,
+          Paths: `1`,
+          Value: `b`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+      ],
+    ])
+  })
+
+  test(`keeps strings apart that share only their truncated prefix`, () => {
+    const string = makeAggregatedHeapSnapshotString({
+      value: `a…`,
+      selfSize: 10,
+    })
+    const snapshot = makeAggregatedHeapSnapshot({
+      strings: [
+        { ...string, fullValue: `ab` },
+        { ...string, fullValue: `ac` },
+      ],
+    })
+
+    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+
+    const row = {
+      '%': `50.0%`,
+      Size: `10 B`,
+      Instances: `1`,
+      Paths: `1`,
+      Value: `a…`,
+      'Example path': `(unknown) ← (GC root)`,
+    }
+    expect(largestStringsTables(md)).toStrictEqual([[row, row]])
+  })
+
+  test(`merges strings whose values are unknown only when they share a size and a path`, () => {
+    const edge: RetainerPathEdge = { type: `property`, name: `p` }
+    const holder = [{ edge, retainer: { id: 0, name: `Holder` } }]
+    const other = [{ edge, retainer: { id: 0, name: `Other` } }]
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        strings: [20, 20, 50, 20].map((selfSize, id) => ({
+          ...makeAggregatedHeapSnapshotString({ selfSize }),
+          id,
+        })),
+        heldSize: 200,
+      }),
+      ...makeRetainerHops([holder, holder, holder, other]),
+    }
+
+    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+
+    expect(largestStringsTables(md)).toStrictEqual([
+      [
+        {
+          '%': `25.0%`,
+          Size: `50 B`,
+          Instances: `1`,
+          Paths: `1`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+        {
+          '%': `20.0%`,
+          Size: `40 B`,
+          Instances: `2`,
+          Paths: `1`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+        {
+          '%': `10.0%`,
+          Size: `20 B`,
+          Instances: `1`,
+          Paths: `1`,
+          'Example path': `(unknown) ←.p– Other`,
+        },
+      ],
+    ])
+  })
+
+  test(`merges strings that share a placeholder only when they share a size and a path`, () => {
+    const concatenated = {
+      ...makeAggregatedHeapSnapshotString({
+        value: `(concatenated string)`,
+        selfSize: 20,
+      }),
+      isPlaceholder: true,
+    }
+    const snapshot = makeAggregatedHeapSnapshot({
+      strings: [
+        concatenated,
+        concatenated,
+        { ...concatenated, selfSize: 50 },
+        { ...concatenated, name: `(sliced string)` },
+      ],
+      heldSize: 200,
+    })
+
+    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+
+    expect(largestStringsTables(md)).toStrictEqual([
+      [
+        {
+          '%': `25.0%`,
+          Size: `50 B`,
+          Instances: `1`,
+          Paths: `1`,
+          Value: `(concatenated string)`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+        {
+          '%': `20.0%`,
+          Size: `40 B`,
+          Instances: `2`,
+          Paths: `1`,
+          Value: `(concatenated string)`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+        {
+          '%': `10.0%`,
+          Size: `20 B`,
+          Instances: `1`,
+          Paths: `1`,
+          Value: `(sliced string)`,
+          'Example path': `(unknown) ← (GC root)`,
         },
       ],
     ])
@@ -356,16 +516,20 @@ describe(`formatHeapSnapshot`, () => {
           {
             '%': `60.0%`,
             Size: `600 B`,
+            Instances: `1`,
+            Paths: `1`,
             Value: `flat`,
-            Path: `(unknown) ← (GC root)`,
+            'Example path': `(unknown) ← (GC root)`,
           },
         ],
         'Concatenated string': [
           {
             '%': `40.0%`,
             Size: `400 B`,
+            Instances: `1`,
+            Paths: `1`,
             Value: `joined`,
-            Path: `(unknown) ← (GC root)`,
+            'Example path': `(unknown) ← (GC root)`,
           },
         ],
       })
@@ -624,8 +788,10 @@ describe(`formatHeapSnapshotDiff`, () => {
           Delta: `+110 B`,
           '%': `100.0%`,
           Size: `50 B → 160 B`,
+          Instances: `1 → 2`,
+          Paths: `1`,
           Value: `hello`,
-          Path: `(unknown) ← (GC root)`,
+          'Example path': `(unknown) ← (GC root)`,
         },
       ],
     ])
@@ -1041,8 +1207,10 @@ describe(`formatHeapSnapshotDiff`, () => {
             Delta: `+200 B`,
             '%': `50.0% → 60.0%`,
             Size: `100 B → 300 B`,
+            Instances: `1`,
+            Paths: `1`,
             Value: `flat`,
-            Path: `(unknown) ← (GC root)`,
+            'Example path': `(unknown) ← (GC root)`,
           },
         ],
         'Concatenated string': [
@@ -1051,8 +1219,10 @@ describe(`formatHeapSnapshotDiff`, () => {
             Delta: `+100 B`,
             '%': `50.0% → 40.0%`,
             Size: `100 B → 200 B`,
+            Instances: `1`,
+            Paths: `1`,
             Value: `joined`,
-            Path: `(unknown) ← (GC root)`,
+            'Example path': `(unknown) ← (GC root)`,
           },
         ],
       })

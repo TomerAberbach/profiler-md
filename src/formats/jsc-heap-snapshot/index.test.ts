@@ -147,7 +147,15 @@ describe(`convert`, () => {
       ],
     ])
     expect(largestStringsTables(md)).toStrictEqual([
-      [{ '%': `13.0%`, Size: `60 B`, Path: `string ← (GC root)` }],
+      [
+        {
+          '%': `13.0%`,
+          Size: `60 B`,
+          Instances: `1`,
+          Paths: `1`,
+          'Example path': `string ← (GC root)`,
+        },
+      ],
     ])
   })
 
@@ -173,7 +181,9 @@ describe(`convert`, () => {
     )
 
     expect(
-      largestStringsTables(md).map(table => table.map(row => row.Path)),
+      largestStringsTables(md).map(table =>
+        table.map(row => row[`Example path`]),
+      ),
     ).toStrictEqual([[`string ←[0]– Array`]])
   })
 
@@ -202,7 +212,9 @@ describe(`convert`, () => {
     )
 
     expect(
-      largestStringsTables(md).map(table => table.map(row => row.Path)),
+      largestStringsTables(md).map(table =>
+        table.map(row => row[`Example path`]),
+      ),
     ).toStrictEqual([[`string ←.data– Holder`]])
   })
 
@@ -242,7 +254,9 @@ describe(`convert`, () => {
     )
 
     expect(
-      largestStringsTables(md).map(table => table.map(row => row.Path)),
+      largestStringsTables(md).map(table =>
+        table.map(row => row[`Example path`]),
+      ),
     ).toStrictEqual([[`string ←.data– Holder`]])
   })
 
@@ -270,7 +284,9 @@ describe(`convert`, () => {
     )
 
     expect(
-      largestStringsTables(md).map(table => table.map(row => row.Path)),
+      largestStringsTables(md).map(table =>
+        table.map(row => row[`Example path`]),
+      ),
     ).toStrictEqual([[`string ← Structure`]])
   })
 

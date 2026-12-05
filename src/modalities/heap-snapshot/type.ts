@@ -86,8 +86,14 @@ export type HeapSnapshotNode = UnresolvedHeapSnapshotNodeCategory &
         /** The (truncated) string value, if known. */
         name?: string
 
-        /** The whole string value, where {@link name} truncates it. */
+        /** The whole string value, where it differs from {@link name}. */
         fullValue?: string
+
+        /** Whether the value may be only the start of the string. */
+        isPrefix?: boolean
+
+        /** Whether {@link name} is a placeholder for an unknown value. */
+        isPlaceholder?: boolean
       }
   )
 

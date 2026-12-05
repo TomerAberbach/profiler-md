@@ -9,7 +9,7 @@ import {
   shareCell,
   textCell,
 } from '../table.ts'
-import type { Table } from '../table.ts'
+import type { Column, Table } from '../table.ts'
 import { formatRetainerName } from './aggregate.ts'
 import type { HeapSnapshotNodeCategory } from './type.ts'
 
@@ -40,6 +40,21 @@ const sizeColumns = (sizeLabel: string): Table<SizeRow> => [
   },
 ]
 
+const instancesColumn: Column<{ instanceCount: number }> = {
+  header: { content: `Instances`, align: `right` },
+  cellOf: row => countCell(row.instanceCount),
+}
+
+const pathsColumn: Column<{ pathCount: number }> = {
+  header: { content: `Paths`, align: `right` },
+  cellOf: row => countCell(row.pathCount),
+}
+
+const examplePathColumn: Column<{ examplePath: string }> = {
+  header: `Example path`,
+  cellOf: row => codeCell(row.examplePath),
+}
+
 /** The columns of the overall largest node categories table. */
 export const categoryColumns: Table<CategoryRow> = [
   {
@@ -65,10 +80,7 @@ export const constructorColumns = (
   options: FormattingProfileToMdOptions,
 ): Table<ConstructorRow> => [
   ...sizeColumns(`Size`),
-  {
-    header: { content: `Instances`, align: `right` },
-    cellOf: row => countCell(row.instanceCount),
-  },
+  instancesColumn,
   ...entityColumns(`Constructor`, hasLocation, options),
 ]
 
@@ -102,16 +114,10 @@ export const functionColumns = (
   options: FormattingProfileToMdOptions,
 ): Table<FunctionRow> => [
   ...sizeColumns(`Retained`),
-  {
-    header: { content: `Instances`, align: `right` },
-    cellOf: row => countCell(row.instanceCount),
-  },
-  {
-    header: { content: `Paths`, align: `right` },
-    cellOf: row => countCell(row.pathCount),
-  },
+  instancesColumn,
+  pathsColumn,
   ...entityColumns(`Name`, hasLocation, options),
-  { header: `Example path`, cellOf: row => codeCell(row.examplePath) },
+  examplePathColumn,
 ]
 
 /** A retained node's row, located at its function or constructor. */
@@ -134,24 +140,27 @@ export const retainedColumns = (
   { header: pathHeader, cellOf: row => codeCell(row.path) },
 ]
 
-/** A node's row within a strings table. */
-export type NodeRow = SizeRow & {
+export type StringRow = SizeRow & {
+  instanceCount: number
+  pathCount: number
   name?: string
-  path: string
+  examplePath: string
 }
 
 /** The columns of the largest strings table. */
-export const stringColumns = (hasValues: boolean): Table<NodeRow> => [
+export const stringColumns = (hasValues: boolean): Table<StringRow> => [
   ...sizeColumns(`Size`),
+  instancesColumn,
+  pathsColumn,
   ...(hasValues
     ? [
         {
           header: `Value`,
-          cellOf: (row: NodeRow) => codeCell(row.name ?? `(unknown)`),
+          cellOf: (row: StringRow) => codeCell(row.name ?? `(unknown)`),
         },
       ]
     : []),
-  { header: `Path`, cellOf: row => codeCell(row.path) },
+  examplePathColumn,
 ]
 
 type LabeledEntity = {

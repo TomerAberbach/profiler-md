@@ -53,11 +53,11 @@ export type AggregatedHeapSnapshotDiff = {
    * Strings present in either snapshot, matched across the two by value, with
    * same-valued strings within a side merged together.
    *
-   * Strings without a known value are excluded because they can't be matched
-   * across snapshots, though they still count towards totals and category
-   * stats.
+   * Strings without a known value are merged into one per side, because nothing
+   * pairs them across snapshots. Those with a placeholder are merged into one per
+   * placeholder.
    */
-  strings: AggregatedHeapSnapshotEntityDiff[]
+  strings: AggregatedHeapSnapshotEntityDiff<MergedHeapSnapshotString>[]
 }
 
 export type DiffedHeapSnapshotConstructor = DiffedHeapSnapshotEntity<
@@ -143,8 +143,8 @@ export const diffAggregatedHeapSnapshots = (
     functions,
     strings: entityDiffsFromMatches(
       matchDiffedMaps(
-        mergeStrings(base.strings),
-        mergeStrings(current.strings),
+        mergeSideStrings(base.strings),
+        mergeSideStrings(current.strings),
       ).values(),
     ),
   }
@@ -417,42 +417,70 @@ const mergeLinelessEntities = <
   return diffed
 }
 
+const mergeSideStrings = (
+  strings: AggregatedHeapSnapshotString[],
+): Map<string, MergedHeapSnapshotString> => {
+  const keyToMerged = mergeStrings(strings, stringValueKey)
+  for (const merged of keyToMerged.values()) {
+    merged.name ??= UNKNOWN_STRING_VALUE
+  }
+  return keyToMerged
+}
+
+const UNKNOWN_STRING_VALUE = `(unknown value)`
+
 /**
- * Merges strings sharing the same value, and merges strings without a known
- * value into one row, because nothing else pairs them across snapshots.
+ * A key equal strings share.
+ *
+ * Strings cut to the same prefix share one only when their sizes are equal too.
+ */
+export const stringValueKey = ({
+  name = UNKNOWN_STRING_VALUE,
+  fullValue = name,
+  isPrefix = false,
+  selfSize,
+}: AggregatedHeapSnapshotString): string =>
+  isPrefix ? `${selfSize}:${fullValue}` : fullValue
+
+export type MergedHeapSnapshotString = DiffedHeapSnapshotEntity<{
+  instanceOrdinals: number[]
+}>
+
+/**
+ * Merges the strings that share a {@link keyOf} key.
  *
  * A merged string takes the category of the first string merged into it, like
  * its `id`, because same-valued strings differ only in the representation the
  * engine gave each one.
  */
-const mergeStrings = (
+export const mergeStrings = (
   strings: AggregatedHeapSnapshotString[],
-): Map<string, DiffedHeapSnapshotEntity> => {
-  const valueToString = new Map<string, DiffedHeapSnapshotEntity>()
+  keyOf: (string: AggregatedHeapSnapshotString) => string,
+): Map<string, MergedHeapSnapshotString> => {
+  const keyToMerged = new Map<string, MergedHeapSnapshotString>()
   for (const string of strings) {
-    const name = string.name ?? UNKNOWN_STRING_VALUE
-    const value = string.fullValue ?? name
-    const merged = valueToString.get(value)
+    const key = keyOf(string)
+    const merged = keyToMerged.get(key)
     if (merged) {
       merged.selfSize += string.selfSize
       merged.retainedSize += string.selfSize
       merged.instanceCount++
+      merged.instanceOrdinals.push(string.id)
     } else {
-      valueToString.set(value, {
+      keyToMerged.set(key, {
         type: `node`,
         id: string.id,
-        name,
+        name: string.name,
         category: string.category,
         selfSize: string.selfSize,
         retainedSize: string.selfSize,
         instanceCount: 1,
+        instanceOrdinals: [string.id],
       })
     }
   }
-  return valueToString
+  return keyToMerged
 }
-
-const UNKNOWN_STRING_VALUE = `(unknown value)`
 
 /**
  * A diff's retainer paths, and its retainer paths within a node's dominator

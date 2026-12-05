@@ -1316,25 +1316,25 @@ Categories accounting for at least 1.0% of self size.
 
 #### String
 
-|    % |     Size | Path                                                                                                                |
-| ---: | -------: | ------------------------------------------------------------------------------------------------------------------- |
-| 2.6% |  275 KiB | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery– Object ←(several paths)– (GC root)`          |
-| 1.3% |  137 KiB | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery– Object ←(several paths)– (GC root)`          |
-| 0.9% |   93 KiB | `string ←.ext.popups.main@4i3g7– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.9% |   93 KiB | `string ←.ext.popups.main@4i3g7– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.8% | 86.1 KiB | `string ←.jquery.uls.data@1150b– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.8% | 85.5 KiB | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery.uls.data– Object ←(several paths)– (GC root)` |
-| 0.8% | 84.7 KiB | `string ←.ext.wikimediaEvents@1o9qe– Object ←.items– Object ←(several paths)– (GC root)`                            |
-| 0.8% | 84.7 KiB | `string ←.ext.wikimediaEvents@1o9qe– Object ←.items– Object ←(several paths)– (GC root)`                            |
-| 0.7% | 70.1 KiB | `string ←.mmv.codex@1inu8– Object ←.items– Object ←(several paths)– (GC root)`                                      |
-| 0.7% | 70.1 KiB | `string ←.mmv.codex@1inu8– Object ←.items– Object ←(several paths)– (GC root)`                                      |
-| 0.6% | 61.7 KiB | `string ←.skins.vector.js@1s6hs– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.6% | 61.7 KiB | `string ←.skins.vector.js@1s6hs– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.5% | 50.7 KiB | `string ←.ext.quicksurveys.lib@1to1x– Object ←.items– Object ←(several paths)– (GC root)`                           |
-| 0.5% | 50.1 KiB | `string ← FunctionExecutable ← Function ←.declarator– Object ←(several paths)– (GC root)`                           |
-| 0.4% | 47.5 KiB | `string ←.ext.uls.interface@1u7jd– Object ←.items– Object ←(several paths)– (GC root)`                              |
-| 0.4% | 47.5 KiB | `string ←.ext.uls.interface@1u7jd– Object ←.items– Object ←(several paths)– (GC root)`                              |
-| 0.4% | 43.1 KiB | `string ←.jquery.uls.data@1150b– Object ←.items– Object ←(several paths)– (GC root)`                                |
-| 0.3% | 34.3 KiB | `string ←(several paths)– (GC root)`                                                                                |
-| 0.3% | 34.3 KiB | `string ←[0]– Array ←.css– Object ←.style– Object ←.mmv.codex– Object ←(several paths)– (GC root)`                  |
-| 0.3% | 33.9 KiB | `string ← (GC root)`                                                                                                |
+|    % |     Size | Instances | Paths | Example path                                                                                                        |
+| ---: | -------: | --------: | ----: | ------------------------------------------------------------------------------------------------------------------- |
+| 2.6% |  275 KiB |         1 |     1 | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery– Object ←(several paths)– (GC root)`          |
+| 1.7% |  186 KiB |         2 |     1 | `string ←.ext.popups.main@4i3g7– Object ←.items– Object ←(several paths)– (GC root)`                                |
+| 1.6% |  169 KiB |         2 |     1 | `string ←.ext.wikimediaEvents@1o9qe– Object ←.items– Object ←(several paths)– (GC root)`                            |
+| 1.3% |  140 KiB |         2 |     1 | `string ←.mmv.codex@1inu8– Object ←.items– Object ←(several paths)– (GC root)`                                      |
+| 1.3% |  137 KiB |         1 |     1 | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery– Object ←(several paths)– (GC root)`          |
+| 1.2% |  123 KiB |         2 |     1 | `string ←.skins.vector.js@1s6hs– Object ←.items– Object ←(several paths)– (GC root)`                                |
+| 0.9% | 94.9 KiB |         2 |     1 | `string ←.ext.uls.interface@1u7jd– Object ←.items– Object ←(several paths)– (GC root)`                              |
+| 0.8% | 86.1 KiB |         1 |     1 | `string ←.jquery.uls.data@1150b– Object ←.items– Object ←(several paths)– (GC root)`                                |
+| 0.8% | 85.5 KiB |         1 |     1 | `string ← FunctionExecutable ← Function ←.declarator– Object ←.jquery.uls.data– Object ←(several paths)– (GC root)` |
+| 0.6% |   65 KiB |         2 |     1 | `string ←.ext.testKitchen@18ncf– Object ←.items– Object ←(several paths)– (GC root)`                                |
+| 0.6% | 63.3 KiB |         2 |     1 | `string ←.ext.visualEditor.desktopArticleTarget.init@l0sa4– Object ←.items– Object ←(several paths)– (GC root)`     |
+| 0.6% | 61.8 KiB |         2 |     1 | `string ←.ext.centralNotice.choiceData@1mnos– Object ←.items– Object ←(several paths)– (GC root)`                   |
+| 0.6% | 61.6 KiB |         2 |     1 | `string ←.ext.centralNotice.display@1jbsp– Object ←.items– Object ←(several paths)– (GC root)`                      |
+| 0.6% | 61.4 KiB |         2 |     1 | `string ←.ext.eventLogging@9dgqc– Object ←.items– Object ←(several paths)– (GC root)`                               |
+| 0.6% | 60.3 KiB |         2 |     1 | `string ←.mediawiki.jqueryMsg@1i0ih– Object ←.items– Object ←(several paths)– (GC root)`                            |
+| 0.5% | 56.4 KiB |         2 |     1 | `string ←.mediawiki.base@cuzyq– Object ←.items– Object ←(several paths)– (GC root)`                                 |
+| 0.5% | 54.6 KiB |         2 |     1 | `string ←.mediawiki.api@11jn3– Object ←.items– Object ←(several paths)– (GC root)`                                  |
+| 0.5% |   54 KiB |         2 |     1 | `string ←.ext.cite.referencePreviews@msl9m– Object ←.items– Object ←(several paths)– (GC root)`                     |
+| 0.5% |   51 KiB |         2 |     1 | `string ←.mmv.bootstrap@sr95q– Object ←.items– Object ←(several paths)– (GC root)`                                  |
+| 0.5% | 50.7 KiB |         1 |     1 | `string ←.ext.quicksurveys.lib@1to1x– Object ←.items– Object ←(several paths)– (GC root)`                           |
