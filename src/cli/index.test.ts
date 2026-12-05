@@ -11,7 +11,7 @@ import {
 } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { promisify } from 'node:util'
+import { promisify, stripVTControlCharacters } from 'node:util'
 import { brotliCompress, gzip } from 'node:zlib'
 import { expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
@@ -925,6 +925,21 @@ test.concurrent(
     await rm(dir, { recursive: true })
   },
 )
+
+test.concurrent.each([
+  { flag: `--color`, scenario: `highlights`, highlighted: true },
+  { flag: `--no-color`, scenario: `does not highlight`, highlighted: false },
+])(`$flag $scenario the Markdown`, async ({ flag, highlighted }) => {
+  const { status, stdout } = await runCli([flag, cpuProfilePath], undefined, {
+    FORCE_COLOR: undefined,
+    NO_COLOR: undefined,
+  })
+
+  const markdown = stripVTControlCharacters(stdout)
+  expect(status).toBe(0)
+  expect(markdown).toMatch(expectedCpuProfileMarkdown)
+  expect(stdout !== markdown).toBe(highlighted)
+})
 
 test.concurrent(`prints nothing to stderr by default on success`, async () => {
   const { status, stderr } = await runCli([cpuProfilePath])

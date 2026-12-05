@@ -212,8 +212,8 @@ export const option = ((...args: readonly unknown[]) => {
 export const negatableFlag = (
   names: NegatableFlagNames,
   options?: NegatableFlagOptions,
-): ReturnType<typeof negatableFlagBuiltin> =>
-  negatableFlagBuiltin(names, {
+): ReturnType<typeof negatableFlagBuiltin> => {
+  const parser = negatableFlagBuiltin(names, {
     ...options,
     errors: {
       unexpectedValue: (name, input) =>
@@ -221,6 +221,19 @@ export const negatableFlag = (
       ...options?.errors,
     },
   })
+  return {
+    ...parser,
+    // Optique stores a context's annotations in the initial state, which the
+    // parser mistakes for an earlier flag:
+    // https://github.com/dahlia/optique/issues/1145
+    parse: context =>
+      parser.parse(
+        context.state?.token === undefined
+          ? { ...context, state: undefined }
+          : context,
+      ),
+  }
+}
 
 const unexpectedValue = (names: MessageTerm, input: string): Message =>
   message`${names}: expected no value, got: ${value(input)}`
