@@ -22,7 +22,7 @@ import {
   sampleLayoutOf,
 } from './event.ts'
 import type { EventAttr, SampleLayout } from './event.ts'
-import { MappedFile, RecordedMappings } from './mapping.ts'
+import { MappedFile, RecordedMappings, RecordedProcesses } from './mapping.ts'
 import type { Mapping, ProcessMaps } from './mapping.ts'
 
 /**
@@ -39,9 +39,6 @@ type PerfRecord = {
   payload: number
   payloadEnd: number
 }
-
-/** A process the kernel reported forking, which begins with its parent's maps. */
-type Fork = { pid: number; parentPid: number; time: number }
 
 export class PerfFile {
   readonly #bytes: Uint8Array
@@ -80,7 +77,7 @@ export class PerfFile {
   readonly #unmappedFile = new MappedFile(undefined)
 
   /** What each recorded process had mapped, and what the kernel had. */
-  readonly #processes: ReadonlyMap<number, ProcessMaps>
+  readonly #processes: RecordedProcesses
   readonly #kernelMaps: ProcessMaps
 
   readonly #originHint: string | undefined
@@ -234,7 +231,7 @@ export class PerfFile {
       }
     }
 
-    const maps = this.#processes.get(pid)
+    const maps = this.#processes.mapsOf(pid)
     if (sampleType & SAMPLE_CALLCHAIN) {
       offset = this.#readCallChain(
         offset,
@@ -293,7 +290,7 @@ export class PerfFile {
     offset: number,
     payloadEnd: number,
     misc: number,
-    maps: ProcessMaps | undefined,
+    maps: ProcessMaps,
     time: number,
     samples: EventSamples,
   ): number {
@@ -338,7 +335,7 @@ export class PerfFile {
   #addExecutingFrame(
     ipOffset: number,
     misc: number,
-    maps: ProcessMaps | undefined,
+    maps: ProcessMaps,
     time: number,
     samples: EventSamples,
   ): void {
@@ -365,10 +362,10 @@ export class PerfFile {
   #frameFor(
     high: number,
     low: number,
-    maps: ProcessMaps | undefined,
+    maps: ProcessMaps,
     time: number,
   ): number {
-    const mapping = maps?.find(high, low, time)
+    const mapping = maps.find(high, low, time)
     if (!mapping) {
       return this.#unmappedFile.frameFor(high, low, this.#frames)
     }
@@ -528,27 +525,26 @@ export class PerfFile {
    * samples another CPU took after it.
    */
   #readMappings(): {
-    processes: ReadonlyMap<number, ProcessMaps>
+    processes: RecordedProcesses
     kernelMaps: ProcessMaps
   } {
-    const recorded = new Map<number, RecordedMappings>()
+    const processes = new RecordedProcesses()
     const kernelRecorded = new RecordedMappings()
-    const forks: Fork[] = []
 
     for (const record of this.#records(this.#recordTally)) {
       try {
         switch (record.type) {
           case RECORD_MMAP:
           case RECORD_MMAP2:
-            this.#addMapping(record, recorded, kernelRecorded)
+            this.#addMapping(record, processes, kernelRecorded)
             break
           case RECORD_COMM:
             if (record.misc & MISC_EXEC) {
-              this.#addExec(record, recorded)
+              this.#addExec(record, processes)
             }
             break
           case RECORD_FORK:
-            this.#addFork(record, forks)
+            this.#addFork(record, processes)
             break
           default:
             break
@@ -558,12 +554,6 @@ export class PerfFile {
       }
     }
 
-    inheritForkedMappings(recorded, forks)
-
-    const processes = new Map<number, ProcessMaps>()
-    for (const [pid, maps] of recorded) {
-      processes.set(pid, maps.toProcessMaps())
-    }
     return { processes, kernelMaps: kernelRecorded.toProcessMaps() }
   }
 
@@ -619,7 +609,7 @@ export class PerfFile {
 
   #addMapping(
     record: PerfRecord,
-    recorded: Map<number, RecordedMappings>,
+    processes: RecordedProcesses,
     kernelRecorded: RecordedMappings,
   ): void {
     const mapping = this.#readMapping(record)
@@ -627,9 +617,7 @@ export class PerfFile {
       kernelRecorded.add(mapping)
       return
     }
-    recordedMapsFor(recorded, this.#view.getUint32(record.payload, true)).add(
-      mapping,
-    )
+    processes.addMapping(this.#view.getUint32(record.payload, true), mapping)
   }
 
   #readMapping(record: PerfRecord): Mapping {
@@ -677,7 +665,7 @@ export class PerfFile {
   }
 
   /** Notes that a process replaced its address space by an `execve`. */
-  #addExec(record: PerfRecord, recorded: Map<number, RecordedMappings>): void {
+  #addExec(record: PerfRecord, processes: RecordedProcesses): void {
     const { payload, payloadEnd } = record
     if (payload + 4 > payloadEnd) {
       throw new UnreadableRecordError(
@@ -685,7 +673,8 @@ export class PerfFile {
         `ending before its process ID`,
       )
     }
-    recordedMapsFor(recorded, this.#view.getUint32(payload, true)).addExec(
+    processes.addExec(
+      this.#view.getUint32(payload, true),
       this.#recordTime(record),
     )
   }
@@ -724,7 +713,10 @@ export class PerfFile {
    * running when the recording began is followed by that process's own
    * mappings, so neither inherits anything.
    */
-  #addFork({ misc, payload, payloadEnd }: PerfRecord, forks: Fork[]): void {
+  #addFork(
+    { misc, payload, payloadEnd }: PerfRecord,
+    processes: RecordedProcesses,
+  ): void {
     if (payload + FORK_TIME_OFFSET + 8 > payloadEnd) {
       throw new UnreadableRecordError(`fork record`, `ending before its time`)
     }
@@ -733,10 +725,11 @@ export class PerfFile {
     if (pid === parentPid || misc & MISC_EXEC) {
       return
     }
-    forks.push({
+    processes.addFork({
       pid,
       parentPid,
       time: this.#uint64(payload + FORK_TIME_OFFSET),
+      order: payload,
     })
   }
 
@@ -1053,37 +1046,6 @@ const FILE_HEADER_SIZE = 104
 
 /** The byte length of a `perf_file_section`: an offset and a size. */
 const SECTION_SIZE = 16
-
-/**
- * Gives each forked process a copy of what its parent had mapped when it
- * forked, which the kernel reports no mappings of its own for. The forks are
- * copied in the order they happened, so a grandchild copies what its parent
- * had already inherited.
- */
-const inheritForkedMappings = (
-  recorded: Map<number, RecordedMappings>,
-  forks: Fork[],
-): void => {
-  forks.sort((left, right) => left.time - right.time)
-  for (const { pid, parentPid, time } of forks) {
-    const parent = recorded.get(parentPid)
-    if (parent) {
-      recordedMapsFor(recorded, pid).inherit(parent.mappingsAt(time))
-    }
-  }
-}
-
-const recordedMapsFor = (
-  recorded: Map<number, RecordedMappings>,
-  pid: number,
-): RecordedMappings => {
-  let maps = recorded.get(pid)
-  if (!maps) {
-    maps = new RecordedMappings()
-    recorded.set(pid, maps)
-  }
-  return maps
-}
 
 /** The byte length of a `perf_event_header`: a type, a misc word, and a size. */
 const RECORD_HEADER_SIZE = 8

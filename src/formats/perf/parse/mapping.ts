@@ -56,62 +56,189 @@ type Segment = {
 }
 
 /**
+ * The mappings every process made or inherited, resolving a process to its
+ * {@link ProcessMaps}.
+ */
+export class RecordedProcesses {
+  readonly #mappings = new Map<number, RecordedMappings>()
+  readonly #pidToForks = new Map<number, Fork[]>()
+  #mappingCount = 0
+
+  readonly #maps = new Map<number, ProcessMaps>()
+  #segmentCount = 0
+
+  public addMapping(pid: number, mapping: Mapping): void {
+    this.#mappingsFor(pid).add(mapping)
+    this.#mappingCount++
+  }
+
+  public addExec(pid: number, time: number): void {
+    this.#mappingsFor(pid).addExec(time)
+  }
+
+  public addFork(fork: Fork): void {
+    const forks = this.#pidToForks.get(fork.pid)
+    if (forks) {
+      forks.push(fork)
+    } else {
+      this.#pidToForks.set(fork.pid, [fork])
+    }
+  }
+
+  #mappingsFor(pid: number): RecordedMappings {
+    let mappings = this.#mappings.get(pid)
+    if (!mappings) {
+      mappings = new RecordedMappings()
+      this.#mappings.set(pid, mappings)
+    }
+    return mappings
+  }
+
+  /** Requires that every record was added. */
+  public mapsOf(pid: number): ProcessMaps {
+    let maps = this.#maps.get(pid)
+    if (!maps) {
+      maps = this.#mappingsFor(pid).toProcessMaps(this.#inheritedMappings(pid))
+      this.#cache(pid, maps)
+    }
+    return maps
+  }
+
+  /**
+   * Caches a process's maps. Forked processes can inherit the same mappings any
+   * number of times, so the cache is bounded by the number of recorded mappings.
+   */
+  #cache(pid: number, maps: ProcessMaps): void {
+    const { segmentCount } = maps
+    const maxSegmentCount = Math.max(
+      MIN_CACHED_SEGMENTS,
+      this.#mappingCount * CACHED_SEGMENTS_PER_MAPPING,
+    )
+    if (this.#segmentCount + segmentCount > maxSegmentCount) {
+      this.#maps.clear()
+      this.#segmentCount = 0
+    }
+    this.#maps.set(pid, maps)
+    this.#segmentCount += segmentCount
+  }
+
+  /**
+   * Returns the mappings a process's ancestors had when they forked it or its
+   * nearer ancestors, for which the kernel reports no mappings of the process's
+   * own. The mappings of a later fork come after those of an earlier one,
+   * because of mappings with equal times, the last covers the others.
+   */
+  #inheritedMappings(pid: number): Mapping[] {
+    // The time from which a mapping each process holds reaches `pid` through the
+    // forks visited so far, because an `execve` discards the mappings before it.
+    const heldSince = new Map([[pid, 0]])
+    const inherited = new Set<Mapping>()
+    for (const fork of this.#ancestorForks(pid)) {
+      const childHeldSince = heldSince.get(fork.pid)
+      if (childHeldSince === undefined) {
+        continue
+      }
+
+      const { parentPid, time } = fork
+      const parent = this.#mappings.get(parentPid)
+      const since = Math.max(childHeldSince, parent?.execTimeAt(time) ?? 0)
+      heldSince.set(
+        parentPid,
+        Math.min(heldSince.get(parentPid) ?? Infinity, since),
+      )
+      // Reversed, because the result is reversed below.
+      for (const mapping of parent?.mappingsBetween(since, time).reverse() ??
+        []) {
+        inherited.add(mapping)
+      }
+    }
+    return [...inherited].reverse()
+  }
+
+  /** The forks of a process and of every ancestor's, latest first. */
+  #ancestorForks(pid: number): Fork[] {
+    const forks: Fork[] = []
+    const reached = new Set([pid])
+    const pending = [pid]
+    while (pending.length > 0) {
+      for (const fork of this.#pidToForks.get(pending.pop()!) ?? []) {
+        forks.push(fork)
+        if (!reached.has(fork.parentPid)) {
+          reached.add(fork.parentPid)
+          pending.push(fork.parentPid)
+        }
+      }
+    }
+    return forks
+      .sort((left, right) => left.time - right.time || left.order - right.order)
+      .reverse()
+  }
+}
+
+/** A process the kernel reported forking, which begins with its parent's maps. */
+type Fork = {
+  pid: number
+  parentPid: number
+  time: number
+
+  /** The record's order in the file, which orders forks of one time. */
+  order: number
+}
+
+/** The fewest segments {@link RecordedProcesses} caches before evicting any. */
+const MIN_CACHED_SEGMENTS = 1_000_000
+
+/**
+ * At least 2, so that processes that inherit nothing are all cached, because
+ * `n` mappings have fewer than `2n` segments.
+ */
+const CACHED_SEGMENTS_PER_MAPPING = 8
+
+/**
  * The mappings one process made, as the records establishing them arrive:
  * unordered, and overlapping wherever a later mapping covered an earlier one.
  * Ordering them for lookup produces a {@link ProcessMaps}.
  */
 export class RecordedMappings {
-  /**
-   * Every mapping the process made or inherited, in the order they last
-   * arrived.
-   */
-  readonly #mappings = new Set<Mapping>()
+  /** In the order they arrived. */
+  readonly #mappings: Mapping[] = []
 
   /** When the process replaced its address space by an `execve`. */
   readonly #execTimes: number[] = []
 
   public add(mapping: Mapping): void {
-    this.#mappings.add(mapping)
+    this.#mappings.push(mapping)
   }
 
   public addExec(time: number): void {
     this.#execTimes.push(time)
   }
 
-  public inherit(mappings: readonly Mapping[]): void {
-    for (const mapping of mappings) {
-      // Moved to the end, because of mappings with equal times, the one that
-      // arrived last covers the others.
-      this.#mappings.delete(mapping)
-      this.#mappings.add(mapping)
-    }
-  }
-
-  /**
-   * Returns the mappings the process had at {@link time}: those made since the
-   * last `execve` before then, and none made after.
-   */
-  public mappingsAt(time: number): Mapping[] {
+  /** Returns when the last `execve` at or before {@link time} happened, or 0. */
+  public execTimeAt(time: number): number {
     let execTime = 0
     for (const candidate of this.#execTimes) {
       if (candidate <= time && candidate > execTime) {
         execTime = candidate
       }
     }
-    return [...this.#mappings].filter(
-      mapping => mapping.time >= execTime && mapping.time <= time,
-    )
+    return execTime
+  }
+
+  public mappingsBetween(start: number, end: number): Mapping[] {
+    return this.#mappings.filter(({ time }) => time >= start && time <= end)
   }
 
   /**
-   * Orders the mappings for lookup. Each `execve` starts an image holding the
-   * mappings made from it until the next, since the new image replaced every
-   * mapping the old one had. Within an image, a mapping made later covers
-   * whatever part of its range an earlier one had.
+   * Orders the mappings, and the process's {@link inherited} ones, for lookup.
+   * Each `execve` starts an image holding the mappings made from it until the
+   * next, since the new image replaced every mapping the old one had. Within an
+   * image, a mapping made later covers whatever part of its range an earlier one
+   * had.
    */
-  public toProcessMaps(): ProcessMaps {
+  public toProcessMaps(inherited: readonly Mapping[] = []): ProcessMaps {
     const starts = imageStarts(this.#execTimes)
-    const mappings = mappingsByImage([...this.#mappings], starts)
+    const mappings = mappingsByImage([...this.#mappings, ...inherited], starts)
     const imageOf = (index: number): ProcessImage => ({
       start: starts[index]!,
       segments: segmentsOf(mappings[index]!),
@@ -136,6 +263,13 @@ export class ProcessMaps {
 
   public constructor(images: readonly [ProcessImage, ...ProcessImage[]]) {
     this.#images = images
+  }
+
+  public get segmentCount(): number {
+    return this.#images.reduce(
+      (count, { segments }) => count + segments.length,
+      0,
+    )
   }
 
   /**
