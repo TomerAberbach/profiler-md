@@ -670,11 +670,25 @@ describe(`profileToMd`, () => {
     expectLogs([SPEEDSCOPE_REJECTION_LOG, V8_CPU_PROFILE_REJECTION_LOG])
   })
 
-  test(`detection reports a malformed JSON document as invalid JSON`, () => {
-    expect(() => profileToMd(`{"nodes": [`)).toThrow(
-      `could not detect the profile format, the input reads as JSON but is invalid JSON`,
-    )
-  })
+  test.each([
+    { scenario: `ends within an array`, data: `{"nodes": [` },
+    { scenario: `ends like a collapsed line`, data: `{"name": "Thread 3` },
+    {
+      scenario: `is an array that ends like a collapsed line`,
+      data: `[{"name": "Thread 3`,
+    },
+    {
+      scenario: `starts with a newline, like a pprof`,
+      data: `\n{"nodes":[{"id":1,"callFrame":{"functionName":"(root)"`,
+    },
+  ])(
+    `detection reports a malformed JSON document that $scenario as invalid JSON`,
+    ({ data }) => {
+      expect(() => profileToMd(data)).toThrow(
+        `could not detect the profile format, the input reads as JSON but is invalid JSON`,
+      )
+    },
+  )
 
   test(`a specified JSON format reports invalid JSON as its rejection`, () => {
     expect(() =>

@@ -1,10 +1,16 @@
 import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { startsJsonObject } from '../../helpers/json.ts'
 import { parseCollapsedLine } from './parse.ts'
 
 export const matchesCollapsed = (bytes: Uint8Array): boolean => {
   // A NUL byte never appears in real collapsed text and reveals a binary input
   // that decodes as valid UTF-8.
   if (hasLeadingNulByte(bytes)) {
+    return false
+  }
+
+  // JSON cut short after a space and digits ends like a stack line.
+  if (startsJsonObject(bytes)) {
     return false
   }
 
