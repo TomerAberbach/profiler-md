@@ -53,39 +53,40 @@ Lines with the largest contribution to each function's self instructions.
 |     % | Instructions | Location                       |
 | ----: | -----------: | ------------------------------ |
 | 18.2% |    2,203,194 | `./lib/common/bitstream.h:173` |
+| 13.1% |    1,591,109 | `./lib/common/fse.h:460`       |
 | 11.1% |    1,346,371 | `./lib/common/bitstream.h:186` |
-|  6.1% |      734,382 | `./lib/common/bitstream.h:187` |
-|  3.0% |      367,255 | `./lib/common/bitstream.h:230` |
-|  1.0% |      122,442 | `./lib/common/bitstream.h:227` |
+|  9.1% |    1,101,537 | `./lib/common/fse.h:458`       |
+|  7.1% |      856,751 | `./lib/common/fse.h:456`       |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_double_fast.c`)
 
-|    % | Instructions | Location                                |
-| ---: | -----------: | --------------------------------------- |
-| 5.6% |      611,369 | `./lib/compress/zstd_double_fast.c:310` |
-| 5.6% |      610,889 | `./lib/compress/zstd_double_fast.c:190` |
-| 4.4% |      488,700 | `./lib/compress/zstd_double_fast.c:178` |
-| 3.1% |      339,153 | `./lib/compress/zstd_double_fast.c:290` |
-| 2.3% |      251,826 | `./lib/compress/zstd_double_fast.c:271` |
+|     % | Instructions | Location                                      |
+| ----: | -----------: | --------------------------------------------- |
+| 13.3% |    1,464,036 | `./lib/compress/zstd_compress_internal.h:924` |
+| 10.0% |    1,097,761 | `./lib/compress/zstd_compress_internal.h:909` |
+|  5.6% |      611,369 | `./lib/compress/zstd_double_fast.c:310`       |
+|  5.6% |      610,889 | `./lib/compress/zstd_double_fast.c:190`       |
+|  4.4% |      488,700 | `./lib/compress/zstd_double_fast.c:178`       |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_compress_internal.h`)
 
 |    % | Instructions | Location                                      |
 | ---: | -----------: | --------------------------------------------- |
+| 9.8% |      914,652 | `./lib/compress/zstd_double_fast.c:190`       |
 | 6.6% |      619,974 | `./lib/compress/zstd_compress_internal.h:642` |
+| 4.6% |      431,524 | `./lib/common/mem.h:184`                      |
+| 4.4% |      407,781 | `./lib/compress/zstd_double_fast.c:206`       |
 | 4.3% |      402,346 | `./lib/compress/zstd_compress_internal.h:861` |
-| 3.9% |      367,967 | `./lib/compress/zstd_compress_internal.h:909` |
-| 3.9% |      367,716 | `./lib/compress/zstd_compress_internal.h:924` |
-| 2.9% |      269,866 | `./lib/compress/zstd_compress_internal.h:859` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
-|     % | Instructions | Location                   |
-| ----: | -----------: | -------------------------- |
-| 99.8% |    1,953,875 | `./lib/compress/hist.c:98` |
-| <0.1% |          160 | `./lib/compress/hist.c:81` |
-| <0.1% |           96 | `./lib/compress/hist.c:84` |
-| <0.1% |           64 | `./lib/compress/hist.c:93` |
+|     % | Instructions | Location                              |
+| ----: | -----------: | ------------------------------------- |
+| 99.8% |    1,953,875 | `./lib/compress/hist.c:98`            |
+|  0.1% |        1,614 | `./lib/compress/huf_compress.c:816`   |
+| <0.1% |          411 | `./lib/compress/huf_compress.c:815`   |
+| <0.1% |          347 | `./lib/compress/huf_compress.c:190`   |
+| <0.1% |          184 | `./lib/compress/zstd_compress.c:2830` |
 
 ##### `ZSTD_XXH64_update` (`./lib/common/xxhash.h`)
 
@@ -101,17 +102,21 @@ Lines with the largest contribution to each function's self instructions.
 
 |     % | Instructions | Location                                      |
 | ----: | -----------: | --------------------------------------------- |
+| 27.9% |      382,742 | `./lib/compress/zstd_compress.c:2703`         |
 | 17.9% |      244,864 | `./lib/compress/zstd_compress_internal.h:612` |
+| 17.9% |      244,818 | `./lib/compress/zstd_compress.c:2706`         |
+| 17.9% |      244,812 | `./lib/compress/zstd_compress.c:2709`         |
+| 11.2% |      153,083 | `./lib/common/bits.h:85`                      |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress.c`)
 
-|     % | Instructions | Location                              |
-| ----: | -----------: | ------------------------------------- |
-| 30.0% |      367,523 | `./lib/compress/zstd_compress.c:2703` |
-| 20.0% |      244,818 | `./lib/compress/zstd_compress.c:2704` |
-| 20.0% |      244,816 | `./lib/compress/zstd_compress.c:2707` |
-| <0.1% |           32 | `./lib/compress/zstd_compress.c:2699` |
-| <0.1% |            8 | `./lib/compress/zstd_compress.c:2698` |
+|     % | Instructions | Location                                      |
+| ----: | -----------: | --------------------------------------------- |
+| 30.0% |      367,523 | `./lib/compress/zstd_compress.c:2703`         |
+| 20.0% |      244,860 | `./lib/compress/zstd_compress_internal.h:595` |
+| 20.0% |      244,818 | `./lib/compress/zstd_compress.c:2704`         |
+| 20.0% |      244,816 | `./lib/compress/zstd_compress.c:2707`         |
+| 10.0% |      122,409 | `./lib/common/bits.h:85`                      |
 
 ##### `ZSTD_recordFingerprint_43` (`./lib/compress/zstd_preSplit.c`)
 
@@ -195,23 +200,23 @@ Lines with the largest contribution to each function's self instructions.
 
 ##### `_dl_lookup_symbol_x` (`elf/elf/dl-lookup.c`)
 
-|    % | Instructions | Location                  |
-| ---: | -----------: | ------------------------- |
-| 8.9% |        1,980 | `elf/elf/dl-lookup.c:756` |
-| 6.5% |        1,452 | `elf/elf/dl-lookup.c:776` |
-| 4.1% |          924 | `elf/elf/dl-lookup.c:762` |
-| 3.5% |          792 | `elf/elf/dl-lookup.c:768` |
-| 1.2% |          264 | `elf/elf/dl-lookup.c:758` |
+|    % | Instructions | Location                           |
+| ---: | -----------: | ---------------------------------- |
+| 8.9% |        1,980 | `elf/elf/dl-lookup.c:756`          |
+| 7.9% |        1,770 | `sysdeps/generic/dl-new-hash.h:74` |
+| 7.8% |        1,748 | `sysdeps/generic/dl-new-hash.h:80` |
+| 6.5% |        1,452 | `elf/elf/dl-lookup.c:776`          |
+| 4.3% |          951 | `sysdeps/generic/dl-new-hash.h:77` |
 
 ##### `FSE_compress_usingCTable_generic` (`./lib/compress/fse_compress.c`)
 
-|    % | Instructions | Location                            |
-| ---: | -----------: | ----------------------------------- |
-| 4.0% |          774 | `./lib/compress/fse_compress.c:588` |
-| 2.6% |          500 | `./lib/compress/fse_compress.c:602` |
-| 0.2% |           40 | `./lib/compress/fse_compress.c:554` |
-| 0.2% |           40 | `./lib/compress/fse_compress.c:608` |
-| 0.1% |           16 | `./lib/compress/fse_compress.c:563` |
+|     % | Instructions | Location                       |
+| ----: | -----------: | ------------------------------ |
+| 20.9% |        4,012 | `./lib/common/fse.h:460`       |
+| 15.7% |        3,009 | `./lib/common/fse.h:456`       |
+| 15.7% |        3,009 | `./lib/common/fse.h:458`       |
+| 14.8% |        2,834 | `./lib/common/bitstream.h:173` |
+|  9.3% |        1,786 | `./lib/common/bitstream.h:186` |
 
 ##### `FSE_normalizeCount` (`./lib/compress/fse_compress.c`)
 

@@ -116,7 +116,7 @@ zig.gperftools.heap.pprof	0	0	10	0	-	0.0%
 version change, lines
 
 example pair	lines	found	paired	correct	weighted recall	weighted precision
-c.valgrind.callgrind	5650	5610	5625	5610	99.7%	100.0%
+c.valgrind.callgrind	7749	7687	7707	7687	92.1%	96.7%
 cpp.gperftools.cpu.pprof	6	6	6	6	100.0%	100.0%
 cpp.gperftools.heap.pprof	2	2	2	2	100.0%	100.0%
 fortran.gperftools.cpu.pprof	62	61	61	61	100.0%	100.0%

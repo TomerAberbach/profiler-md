@@ -60,10 +60,16 @@ export const scoredInputPairs = (
  */
 export const locatedEntitiesOf = (
   input: FunctionInput | AggregatedHeapSnapshot,
-): readonly { location?: SourceLocation }[] =>
-  input.type === `heap-snapshot`
-    ? [...input.functions, ...input.constructors]
-    : input.functions
+): readonly { location?: SourceLocation }[] => {
+  switch (input.type) {
+    case `heap-snapshot`:
+      return [...input.functions, ...input.constructors]
+    case `call-graph`:
+      return input.functions.flatMap(func => [func, ...func.inlinedLines])
+    case `call-stack-profile`:
+      return input.functions
+  }
+}
 
 const readInput = (filename: string): ProfileInput<ProfileData> => ({
   data: readFileSync(join(EXAMPLE_INPUT_DIRECTORY, filename)),

@@ -9,6 +9,7 @@ import {
 } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
+import type { SourceLocation } from '../../location.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
@@ -88,6 +89,12 @@ type RankedFunction<LineMetrics> = DeepReadonly<AggregatedProfileEntry> &
   NamedFunction & {
     category: FunctionCategory
     lineToMetrics: ReadonlyMap<number, LineMetrics>
+
+    /** The lines of the code inlined into the function from each other file. */
+    inlinedLines?: readonly {
+      location: SourceLocation
+      lineToMetrics: ReadonlyMap<number, LineMetrics>
+    }[]
   }
 
 /** A function matched across a diff's sides. */
@@ -291,13 +298,7 @@ const formatHottestLines = <
         formatFunctionHeading(headingLevel + 1, func, options),
         formatTable(
           columns,
-          hottestLines.map(({ line, value, count }) => ({
-            func,
-            line,
-            value,
-            count,
-            total: selfValue,
-          })),
+          hottestLines.map(line => ({ ...line, total: selfValue })),
         ),
       ]
     }),
@@ -317,16 +318,29 @@ const selectHottestLines = <
   func: Func,
   measure: Measure,
   options: FormattingProfileToMdOptions,
-): { line: number; value: number; count: number }[] => {
-  const lines: { line: number; value: number; count: number }[] = []
-  for (const [line, metrics] of func.lineToMetrics) {
-    const count = ranking.lineCountOf(metrics)
-    const value = measure.valueOf(ranking.lineValuesOf(metrics), count)
-    if (value > 0) {
-      lines.push({ line, value, count })
+): HottestLine[] => {
+  const lines: HottestLine[] = []
+  for (const { location, lineToMetrics } of [
+    func,
+    ...(func.inlinedLines ?? []),
+  ]) {
+    for (const [line, metrics] of lineToMetrics) {
+      const count = ranking.lineCountOf(metrics)
+      const value = measure.valueOf(ranking.lineValuesOf(metrics), count)
+      if (value > 0) {
+        lines.push({ location, line, value, count })
+      }
     }
   }
   return selectTopN(lines, breakdownLimit(options), ({ value }) => value)
+}
+
+type HottestLine = {
+  /** The location of the function, or of the file the line was inlined from. */
+  location: SourceLocation | undefined
+  line: number
+  value: number
+  count: number
 }
 
 /** The diffing counterpart to {@link formatHottestFunctions}. */
@@ -501,7 +515,7 @@ const formatDiffLines = <
   ) =>
     func &&
     line && {
-      func,
+      location: line.location,
       line: line.line,
       value: lineValueOf(side, line),
       count: ranking.lineCountOf(line.metrics),

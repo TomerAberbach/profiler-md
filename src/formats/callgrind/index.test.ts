@@ -1198,9 +1198,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`keeps fi= inlined costs in the function but out of its line breakdown`, () => {
-    // The inlined cost line's line number belongs to inline.h, not a.c, so it
-    // counts toward `main`'s self cost but not its per-line table.
+  test(`locates fi= inlined costs in the file they were inlined from`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
       makeCallgrind([
@@ -1234,9 +1232,51 @@ describe(`convert`, () => {
           Location: `/app/a.c:1`,
         },
         {
+          '%': `28.6%`,
+          Instructions: `50`,
+          Location: `/app/inline.h:900`,
+        },
+        {
           '%': `14.3%`,
           Instructions: `25`,
           Location: `/app/a.c:2`,
+        },
+      ],
+    ])
+  })
+
+  test(`diffs a function's inlined lines by the file they were inlined from`, () => {
+    const graph = (inlinedCost: number, otherInlinedCost: number) =>
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 100`,
+        `fi=/app/inline.h`,
+        `1 ${inlinedCost}`,
+        `fi=/app/other.h`,
+        `1 ${otherInlinedCost}`,
+      ])
+
+    const md = diffProfiles(graph(50, 10), graph(80, 5), {
+      baseURL: null,
+    })
+
+    expect(linesTables(md, `main`)).toStrictEqual([
+      [
+        {
+          Change: `+60.0%`,
+          Delta: `+30`,
+          '%': `31.3% → 43.2%`,
+          Instructions: `50 → 80`,
+          Location: `/app/inline.h:1`,
+        },
+        {
+          Change: `-50.0%`,
+          Delta: `-5`,
+          '%': `6.3% → 2.7%`,
+          Instructions: `10 → 5`,
+          Location: `/app/other.h:1`,
         },
       ],
     ])
