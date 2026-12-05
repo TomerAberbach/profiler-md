@@ -3,6 +3,7 @@ import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { ProfileEntry } from '../options.ts'
 import { oursIfLocatedCategory, systemDirectoryCategory } from './categorize.ts'
+import { nodeModulesCategory } from './javascript.ts'
 
 /** Categorizes an entry a `perf.data` recording resolved to a mapped file. */
 export const categorizeLinuxEntry = (
@@ -10,6 +11,8 @@ export const categorizeLinuxEntry = (
 ): FunctionCategory =>
   kernelMappingCategory(entry) ??
   anonymousMappingCategory(entry) ??
+  // A global npm install is in a system directory.
+  nodeModulesCategory(entry) ??
   systemDirectoryCategory(entry) ??
   // A profiler resolving addresses against the process's mappings states where
   // every other address came from, so one no mapping covered is code it

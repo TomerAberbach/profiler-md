@@ -2,12 +2,13 @@
 
 Took 5.11s over 5,103 samples (1.0ms per sample).
 
-| Category |     % |    Time | Samples |
-| -------- | ----: | ------: | ------: |
-| Ours     | 95.8% |   4.89s |   4,889 |
-| Kernel   |  2.7% | 137.1ms |     137 |
-| Native   |  1.5% |  75.1ms |      75 |
-| JIT      | <0.1% |   2.0ms |       2 |
+| Category    |     % |    Time | Samples |
+| ----------- | ----: | ------: | ------: |
+| Third-party | 94.4% |   4.82s |   4,816 |
+| Kernel      |  2.7% | 137.1ms |     137 |
+| Native      |  1.5% |  75.1ms |      75 |
+| Ours        |  1.4% |  73.1ms |      73 |
+| JIT         | <0.1% |   2.0ms |       2 |
 
 Paths starting with `./` or `../` are relative to `/usr/local/bin/`.
 
@@ -93,7 +94,7 @@ Functions with the most time spent within the function body, excluding callees.
 
 Categories accounting for at least 1.0% of self time.
 
-##### Ours
+##### Third-party
 
 |     % |    Time | Samples | Function   | Location                                                                            |
 | ----: | ------: | ------: | ---------- | ----------------------------------------------------------------------------------- |
@@ -167,6 +168,31 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |  1.0ms |       1 | `0x138260` | `../../lib/aarch64-linux-gnu/libstdc++.so.6.0.30`   |
 | <0.1% |  1.0ms |       1 | `0x8fbf0`  | `../../lib/aarch64-linux-gnu/libc.so.6`             |
 | <0.1% |  1.0ms |       1 | `0x8e988`  | `../../lib/aarch64-linux-gnu/libc.so.6`             |
+
+##### Ours
+
+|     % |  Time | Samples | Function    | Location |
+| ----: | ----: | ------: | ----------- | -------- |
+|  0.1% | 3.0ms |       3 | `0x18c36e0` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x233f518` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x23f47c8` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x24c3f14` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x244c4f4` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x23e12f0` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x27019ac` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x2567b7c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x273498c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x25f0e00` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x25f9b88` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x25fea3c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x159c440` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x244f6b0` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x248af0c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x2474a9c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x2993520` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x27159ac` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x25f560c` | `./node` |
+| <0.1% | 1.0ms |       1 | `0x25f15d0` | `./node` |
 
 #### Callers
 
@@ -348,6 +374,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | ----: | ------: | ---------- | ----------------------------------------------------------------------------------- |
 | 66.7% | 2.0ms |       2 | `0x1871f4` | `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6` |
 | 33.3% | 1.0ms |       1 | `0x1c832c` | `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6` |
+
+##### `0x18c36e0` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 3.0ms |       3 | `0x1857ef0` | `./node` |
 
 ##### `0x3a02a4` (`[kernel.kallsyms]`)
 
@@ -541,6 +573,120 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | --------- | --------------------------------------- |
 | 100.0% | 1.0ms |       1 | `0x91560` | `../../lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `0x233f518` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x2340b7c` | `./node` |
+
+##### `0x23f47c8` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x23f4c64` | `./node` |
+
+##### `0x24c3f14` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x23f2cd8` | `./node` |
+
+##### `0x244c4f4` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x24c40a0` | `./node` |
+
+##### `0x23e12f0` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x23f2dc4` | `./node` |
+
+##### `0x27019ac` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x282ccbc` | `./node` |
+
+##### `0x2567b7c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x296b9cc` | `./node` |
+
+##### `0x273498c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x27352a8` | `./node` |
+
+##### `0x25f0e00` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x25f6c60` | `./node` |
+
+##### `0x25f9b88` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x25fbbbc` | `./node` |
+
+##### `0x25fea3c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x245ea40` | `./node` |
+
+##### `0x159c440` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x24e604c` | `./node` |
+
+##### `0x244f6b0` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x23f2cd8` | `./node` |
+
+##### `0x248af0c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x2492830` | `./node` |
+
+##### `0x2474a9c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x247cb50` | `./node` |
+
+##### `0x2993520` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x2998bb4` | `./node` |
+
+##### `0x27159ac` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x273b2f4` | `./node` |
+
+##### `0x25f560c` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x25f6c70` | `./node` |
+
+##### `0x25f15d0` (`./node`)
+
+|      % |  Time | Samples | Caller      | Location |
+| -----: | ----: | ------: | ----------- | -------- |
+| 100.0% | 1.0ms |       1 | `0x25f72a0` | `./node` |
+
 ### Total time
 
 Functions with the most time spent within the function and its callees.
@@ -572,7 +718,7 @@ Functions with the most time spent within the function and its callees.
 
 Categories accounting for at least 1.0% of self time.
 
-##### Ours
+##### Third-party
 
 |     % |  Time | Samples | Function   | Location                                                                            |
 | ----: | ----: | ------: | ---------- | ----------------------------------------------------------------------------------- |
@@ -646,6 +792,31 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |  3.0ms |       3 | `0xe7e0c`  | `../../lib/aarch64-linux-gnu/libc.so.6`             |
 |  0.1% |  3.0ms |       3 | `0xe7e4c`  | `../../lib/aarch64-linux-gnu/libc.so.6`             |
 |  0.1% |  3.0ms |       3 | `0x91e6c`  | `../../lib/aarch64-linux-gnu/libc.so.6`             |
+
+##### Ours
+
+|    % |    Time | Samples | Function    | Location |
+| ---: | ------: | ------: | ----------- | -------- |
+| 2.4% | 124.1ms |     124 | `0xb22fa0`  | `./node` |
+| 2.4% | 124.1ms |     124 | `0x182e5fc` | `./node` |
+| 1.5% |  76.1ms |      76 | `0xa5d1f0`  | `./node` |
+| 1.3% |  64.1ms |      64 | `0xb19834`  | `./node` |
+| 1.2% |  59.1ms |      59 | `0x1894850` | `./node` |
+| 1.2% |  59.1ms |      59 | `0x19611b8` | `./node` |
+| 1.2% |  59.1ms |      59 | `0x1884b34` | `./node` |
+| 1.2% |  59.1ms |      59 | `0x1855af4` | `./node` |
+| 1.2% |  59.1ms |      59 | `0xf32424`  | `./node` |
+| 1.2% |  59.1ms |      59 | `0xf33460`  | `./node` |
+| 1.2% |  59.1ms |      59 | `0xf63504`  | `./node` |
+| 1.2% |  59.1ms |      59 | `0xf638d0`  | `./node` |
+| 1.2% |  59.1ms |      59 | `0xa6a6d8`  | `./node` |
+| 1.1% |  57.1ms |      57 | `0x1857ef0` | `./node` |
+| 1.1% |  56.1ms |      56 | `0xa722a8`  | `./node` |
+| 1.1% |  56.1ms |      56 | `0xbb7dac`  | `./node` |
+| 1.1% |  54.1ms |      54 | `0xa6a8e8`  | `./node` |
+| 1.1% |  54.1ms |      54 | `0xb19a1c`  | `./node` |
+| 0.8% |  41.0ms |      41 | `0x1859f98` | `./node` |
+| 0.7% |  34.0ms |      34 | `0x1d507d8` | `./node` |
 
 #### Callers
 
@@ -795,6 +966,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  8.9% | 12.0ms |      12 | `0x9e654`  | `../../lib/aarch64-linux-gnu/libc.so.6`                                             |
 |  2.2% |  3.0ms |       3 | `0xe7e0c`  | `../../lib/aarch64-linux-gnu/libc.so.6`                                             |
 
+##### `0xb22fa0` (`./node`)
+
+|      % |    Time | Samples | Caller      | Location |
+| -----: | ------: | ------: | ----------- | -------- |
+| 100.0% | 124.1ms |     124 | `0x182e5fc` | `./node` |
+
+##### `0x182e5fc` (`./node`)
+
+|      % |    Time | Samples | Caller    | Location                                |
+| -----: | ------: | ------: | --------- | --------------------------------------- |
+| 100.0% | 124.1ms |     124 | `0x82030` | `../../lib/aarch64-linux-gnu/libc.so.6` |
+
 ##### `0x14bceb0` (`[kernel.kallsyms]`)
 
 |      % |    Time | Samples | Caller   | Location            |
@@ -870,6 +1053,101 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------- | -------- |
 | 100.0% | 76.1ms |      76 | `0xa5d1f0` | `./node` |
 
+##### `0xb19834` (`./node`)
+
+|      % |   Time | Samples | Caller    | Location                                |
+| -----: | -----: | ------: | --------- | --------------------------------------- |
+| 100.0% | 64.1ms |      64 | `0x27744` | `../../lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x1894850` (`./node`)
+
+|      % |   Time | Samples | Caller      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x19611b8` | `./node` |
+
+##### `0x19611b8` (`./node`)
+
+|      % |   Time | Samples | Caller      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x1884b34` | `./node` |
+
+##### `0x1884b34` (`./node`)
+
+|      % |   Time | Samples | Caller      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x1855af4` | `./node` |
+
+##### `0x1855af4` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf32424` | `./node` |
+
+##### `0xf32424` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf33460` | `./node` |
+
+##### `0xf33460` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf63504` | `./node` |
+
+##### `0xf63504` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf638d0` | `./node` |
+
+##### `0xf638d0` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xa6a6d8` | `./node` |
+
+##### `0xa6a6d8` (`./node`)
+
+|     % |   Time | Samples | Caller     | Location |
+| ----: | -----: | ------: | ---------- | -------- |
+| 91.5% | 54.1ms |      54 | `0xa6a8e8` | `./node` |
+|  8.5% |  5.0ms |       5 | `0xa6a964` | `./node` |
+
+##### `0x1857ef0` (`./node`)
+
+|     % |   Time | Samples | Caller           | Location |
+| ----: | -----: | ------: | ---------------- | -------- |
+| 71.9% | 41.0ms |      41 | `0x1857ef0`      | `./node` |
+| 64.9% | 37.0ms |      37 | `0x1894850`      | `./node` |
+| 35.1% | 20.0ms |      20 | `0x1855c0c`      | `./node` |
+| 28.1% | 16.0ms |      16 | `0xffff840193ec` | `//anon` |
+| 19.3% | 11.0ms |      11 | `0xffff8405d80c` | `//anon` |
+
+##### `0xa722a8` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 56.1ms |      56 | `0xbb7dac` | `./node` |
+
+##### `0xbb7dac` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 56.1ms |      56 | `0xb19834` | `./node` |
+
+##### `0xa6a8e8` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 54.1ms |      54 | `0xb19a1c` | `./node` |
+
+##### `0xb19a1c` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 54.1ms |      54 | `0xa722a8` | `./node` |
+
 ##### `0x9d200` (`../../lib/aarch64-linux-gnu/libc.so.6`)
 
 |     % |   Time | Samples | Caller     | Location                                                                            |
@@ -879,6 +1157,22 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  7.3% |  3.0ms |       3 | `0x1a304c` | `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6` |
 |  4.9% |  2.0ms |       2 | `0x46929c` | `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6` |
 |  4.9% |  2.0ms |       2 | `0x15c40c` | `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6` |
+
+##### `0x1859f98` (`./node`)
+
+|     % |   Time | Samples | Caller           | Location |
+| ----: | -----: | ------: | ---------------- | -------- |
+| 87.8% | 36.0ms |      36 | `0x1857ef0`      | `./node` |
+|  7.3% |  3.0ms |       3 | `0xffff84004094` | `//anon` |
+|  7.3% |  3.0ms |       3 | `0xffff84051a68` | `//anon` |
+|  2.4% |  1.0ms |       1 | `0xffff8400d898` | `//anon` |
+|  2.4% |  1.0ms |       1 | `0xffff8401a3e4` | `//anon` |
+
+##### `0x1d507d8` (`./node`)
+
+|      % |   Time | Samples | Caller     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 34.0ms |      34 | `0xbef63c` | `./node` |
 
 ##### `0x14bce80` (`[kernel.kallsyms]`)
 
@@ -1208,6 +1502,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.7% |   1.0ms |       1 | `0x14bce30` | `[kernel.kallsyms]` |
 |  0.7% |   1.0ms |       1 | `0x14bcec0` | `[kernel.kallsyms]` |
 
+##### `0xb22fa0` (`./node`)
+
+|      % |    Time | Samples | Callee    | Location                                                                            |
+| -----: | ------: | ------: | --------- | ----------------------------------------------------------------------------------- |
+| 100.0% | 124.1ms |     124 | `0x22a4c` | `/src/resize/node_modules/@img/sharp-linux-arm64/lib/sharp-linux-arm64-0.35.4.node` |
+
+##### `0x182e5fc` (`./node`)
+
+|      % |    Time | Samples | Callee     | Location |
+| -----: | ------: | ------: | ---------- | -------- |
+| 100.0% | 124.1ms |     124 | `0xb22fa0` | `./node` |
+
 ##### `0x14bceb0` (`[kernel.kallsyms]`)
 
 |     % |    Time | Samples | Callee      | Location            |
@@ -1287,11 +1593,135 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------- | --------------------------------------- |
 | 100.0% | 76.1ms |      76 | `0x27744` | `../../lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `0xa5d1f0` (`./node`)
+
+|      % |   Time | Samples | Callee    | Location                                |
+| -----: | -----: | ------: | --------- | --------------------------------------- |
+| 100.0% | 76.1ms |      76 | `0x27818` | `../../lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0xb19834` (`./node`)
+
+|     % |   Time | Samples | Callee     | Location |
+| ----: | -----: | ------: | ---------- | -------- |
+| 87.5% | 56.1ms |      56 | `0xbb7dac` | `./node` |
+|  7.8% |  5.0ms |       5 | `0xbb7d80` | `./node` |
+|  4.7% |  3.0ms |       3 | `0xbb7d00` | `./node` |
+
+##### `0x1894850` (`./node`)
+
+|     % |   Time | Samples | Callee           | Location |
+| ----: | -----: | ------: | ---------------- | -------- |
+| 62.7% | 37.0ms |      37 | `0x1857ef0`      | `./node` |
+| 32.2% | 19.0ms |      19 | `0xffff8401ba8c` | `//anon` |
+|  1.7% |  1.0ms |       1 | `0x19c4fe0`      | `./node` |
+|  1.7% |  1.0ms |       1 | `0xffff8401a8b0` | `//anon` |
+|  1.7% |  1.0ms |       1 | `0xffff8401a3e4` | `//anon` |
+
+##### `0x19611b8` (`./node`)
+
+|      % |   Time | Samples | Callee      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x1894850` | `./node` |
+
+##### `0x1884b34` (`./node`)
+
+|      % |   Time | Samples | Callee      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x19611b8` | `./node` |
+
+##### `0x1855af4` (`./node`)
+
+|      % |   Time | Samples | Callee      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x1884b34` | `./node` |
+
+##### `0xf32424` (`./node`)
+
+|      % |   Time | Samples | Callee      | Location |
+| -----: | -----: | ------: | ----------- | -------- |
+| 100.0% | 59.1ms |      59 | `0x1855af4` | `./node` |
+
+##### `0xf33460` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf32424` | `./node` |
+
+##### `0xf63504` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf33460` | `./node` |
+
+##### `0xf638d0` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf63504` | `./node` |
+
+##### `0xa6a6d8` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 59.1ms |      59 | `0xf638d0` | `./node` |
+
+##### `0x1857ef0` (`./node`)
+
+|     % |   Time | Samples | Callee           | Location |
+| ----: | -----: | ------: | ---------------- | -------- |
+| 71.9% | 41.0ms |      41 | `0x1857ef0`      | `./node` |
+| 63.2% | 36.0ms |      36 | `0x1859f98`      | `./node` |
+| 29.8% | 17.0ms |      17 | `0xffff8405b07c` | `//anon` |
+| 10.5% |  6.0ms |       6 | `0x19d0990`      | `./node` |
+|  8.8% |  5.0ms |       5 | `0xffff84003dfc` | `//anon` |
+
+##### `0xa722a8` (`./node`)
+
+|     % |   Time | Samples | Callee     | Location |
+| ----: | -----: | ------: | ---------- | -------- |
+| 96.4% | 54.1ms |      54 | `0xb19a1c` | `./node` |
+|  3.6% |  2.0ms |       2 | `0xb19f6c` | `./node` |
+
+##### `0xbb7dac` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 56.1ms |      56 | `0xa722a8` | `./node` |
+
+##### `0xa6a8e8` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 54.1ms |      54 | `0xa6a6d8` | `./node` |
+
+##### `0xb19a1c` (`./node`)
+
+|      % |   Time | Samples | Callee     | Location |
+| -----: | -----: | ------: | ---------- | -------- |
+| 100.0% | 54.1ms |      54 | `0xa6a8e8` | `./node` |
+
 ##### `0x9d200` (`../../lib/aarch64-linux-gnu/libc.so.6`)
 
 |    % |  Time | Samples | Callee   | Location            |
 | ---: | ----: | ------: | -------- | ------------------- |
 | 2.4% | 1.0ms |       1 | `0x15a0` | `[kernel.kallsyms]` |
+
+##### `0x1859f98` (`./node`)
+
+|     % |   Time | Samples | Callee     | Location |
+| ----: | -----: | ------: | ---------- | -------- |
+| 73.2% | 30.0ms |      30 | `0xb122a0` | `./node` |
+| 17.1% |  7.0ms |       7 | `0xaf7858` | `./node` |
+| 14.6% |  6.0ms |       6 | `0xb73068` | `./node` |
+|  9.8% |  4.0ms |       4 | `0xb24cd0` | `./node` |
+|  7.3% |  3.0ms |       3 | `0xb40e28` | `./node` |
+
+##### `0x1d507d8` (`./node`)
+
+|     % |   Time | Samples | Callee      | Location |
+| ----: | -----: | ------: | ----------- | -------- |
+| 97.1% | 33.0ms |      33 | `0xebcdd4`  | `./node` |
+|  2.9% |  1.0ms |       1 | `0x1087a2c` | `./node` |
 
 ##### `0x14bce80` (`[kernel.kallsyms]`)
 

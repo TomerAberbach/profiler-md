@@ -41,6 +41,13 @@ describe(`categorizeEntry`, () => {
     ).toBe(`native`)
   })
 
+  test.each([
+    `/src/resize/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6`,
+    `/usr/local/lib/node_modules/sharp/lib/libvips-cpp.so.8.18.6`,
+  ])(`an address in %s, which npm installed, is third-party`, path => {
+    expect(categorizeEntry(relativeEntry(`0x1ca8b8`, path))).toBe(`third-party`)
+  })
+
   test(`an address in the profiled program's own binary is ours`, () => {
     expect(categorizeEntry(relativeEntry(`0x1234`, `/src/workload`))).toBe(
       `ours`,

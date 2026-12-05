@@ -129,10 +129,10 @@ const ITERATORS = [
  * Categorizes a frame resolved from a `node_modules/` directory as
  * `third-party`.
  *
- * Specific to the npm package ecosystem, which every JavaScript runtime (Node,
- * Deno, Bun, browsers) installs dependencies into.
+ * Specific to the npm package ecosystem, whose package managers install only
+ * dependencies there, including native libraries.
  */
-const nodeModulesCategory = ({
+export const nodeModulesCategory = ({
   location,
 }: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
   hasNodeModulesPath(location) ? `third-party` : undefined
