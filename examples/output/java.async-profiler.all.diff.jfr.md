@@ -5,11 +5,11 @@ Collected 5,345 → 5,393 samples (+48 samples, +0.9%).
 | Category          | Change | Delta |             % |       Samples |
 | ----------------- | -----: | ----: | ------------: | ------------: |
 | Ours              |  +3.1% |   +75 | 46.0% → 47.0% | 2,459 → 2,534 |
-| Native            |  -4.1% |   -87 | 39.6% → 37.6% | 2,116 → 2,029 |
+| Native            |  -3.9% |   -83 | 39.4% → 37.5% | 2,105 → 2,022 |
 | Standard library  |  +1.1% |    +7 | 11.6% → 11.7% |     622 → 629 |
 | JIT               | +36.2% |   +21 |   1.1% → 1.5% |       58 → 79 |
+| Garbage collector | +44.7% |   +21 |   0.9% → 1.3% |       47 → 68 |
 | Compiler          | +13.0% |    +7 |   1.0% → 1.1% |       54 → 61 |
-| Garbage collector | +69.4% |   +25 |   0.7% → 1.1% |       36 → 61 |
 
 `…` stands for omitted frames.
 
@@ -163,6 +163,29 @@ Functions with the largest increase in samples collected within the function bod
 | +36.4% |   +20 |  1.0% → 1.4% | 55 → 75 | `zero_blocks` | `<unknown>` |
 |    new |    +2 | 0.0% → <0.1% |   0 → 2 | `itable stub` | `<unknown>` |
 
+##### Garbage collector
+
+|  Change | Delta |            % | Samples | Function                                                                          | Location       |
+| ------: | ----: | -----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
+|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
+| +100.0% |    +8 |  0.1% → 0.3% |  8 → 16 | `G1FullGCMarker::mark_object`                                                     | `libjvm.dylib` |
+| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location`                                | `libjvm.dylib` |
+| +300.0% |    +3 | <0.1% → 0.1% |   1 → 4 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `libjvm.dylib` |
+| +100.0% |    +1 |        <0.1% |   1 → 2 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                              | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::attempt_allocation_slow`                                        | `libjvm.dylib` |
+| +100.0% |    +1 |        <0.1% |   1 → 2 | `G1FullGCCompactTask::compact_region`                                             | `libjvm.dylib` |
+|  +50.0% |    +1 | <0.1% → 0.1% |   2 → 3 | `G1BarrierSet::invalidate`                                                        | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1MonitoringSupport::update_eden_size`                                           | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1FullGCCompactionPoint::forward`                                                | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1NUMA::is_enabled`                                                              | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1RegionMarkStatsCache::evict_all`                                               | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::par_iterate_regions_array`                                      | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::unsafe_max_tlab_alloc`                                          | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `HeapRegionManager::allocate_free_region`                                         | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `HeapRegion::update_bot_for_block`                                                | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1BarrierSet::write_ref_array_work`                                              | `libjvm.dylib` |
+|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1Allocator::unsafe_max_tlab_alloc`                                              | `libjvm.dylib` |
+
 ##### Compiler
 
 |  Change | Delta |            % | Samples | Function                                   | Location       |
@@ -187,29 +210,6 @@ Functions with the largest increase in samples collected within the function bod
 |     new |    +1 | 0.0% → <0.1% |   0 → 1 | `ciMethod::code_size_for_inlining`         | `libjvm.dylib` |
 |     new |    +1 | 0.0% → <0.1% |   0 → 1 | `ciTypeFlow::Block::successors`            | `libjvm.dylib` |
 |     new |    +1 | 0.0% → <0.1% |   0 → 1 | `PhaseIdealLoop::get_early_ctrl`           | `libjvm.dylib` |
-
-##### Garbage collector
-
-|  Change | Delta |            % | Samples | Function                                                                          | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
-|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
-| +100.0% |    +8 |  0.1% → 0.3% |  8 → 16 | `G1FullGCMarker::mark_object`                                                     | `libjvm.dylib` |
-| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location`                                | `libjvm.dylib` |
-| +300.0% |    +3 | <0.1% → 0.1% |   1 → 4 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `libjvm.dylib` |
-| +100.0% |    +1 |        <0.1% |   1 → 2 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                              | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::attempt_allocation_slow`                                        | `libjvm.dylib` |
-| +100.0% |    +1 |        <0.1% |   1 → 2 | `G1FullGCCompactTask::compact_region`                                             | `libjvm.dylib` |
-|  +50.0% |    +1 | <0.1% → 0.1% |   2 → 3 | `G1BarrierSet::invalidate`                                                        | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1MonitoringSupport::update_eden_size`                                           | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1FullGCCompactionPoint::forward`                                                | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1NUMA::is_enabled`                                                              | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1RegionMarkStatsCache::evict_all`                                               | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::par_iterate_regions_array`                                      | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1CollectedHeap::unsafe_max_tlab_alloc`                                          | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `HeapRegionManager::allocate_free_region`                                         | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `HeapRegion::update_bot_for_block`                                                | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1BarrierSet::write_ref_array_work`                                              | `libjvm.dylib` |
-|     new |    +1 | 0.0% → <0.1% |   0 → 1 | `G1Allocator::unsafe_max_tlab_alloc`                                              | `libjvm.dylib` |
 
 #### Improvements
 
@@ -310,6 +310,25 @@ Functions with the largest decrease in samples collected within the function bod
 | ------: | ----: | -----------: | ------: | -------------------------- | ----------- |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `I2C/C2I adapters(0xbbaa)` | `<unknown>` |
 
+##### Garbage collector
+
+|  Change | Delta |            % | Samples | Function                                                                                             | Location       |
+| ------: | ----: | -----------: | ------: | ---------------------------------------------------------------------------------------------------- | -------------- |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1CollectedHeap::mem_allocate`                                                                      | `libjvm.dylib` |
+|  -40.0% |    -2 |         0.1% |   5 → 3 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>`                                      | `libjvm.dylib` |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1BarrierSetRuntime::write_ref_array_post_entry`                                                    | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1FullGCMarker::complete_marking`                                                                   | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::retire_mutator_alloc_region`                                                       | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::attempt_allocation`                                                                | `libjvm.dylib` |
+|  -25.0% |    -1 |         0.1% |   4 → 3 | `G1FullGCMarker::follow_object`                                                                      | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CardSet::occupied`                                                                                | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CommittedRegionMap::num_active`                                                                   | `libjvm.dylib` |
+|  -16.7% |    -1 |         0.1% |   6 → 5 | `G1RegionMarkStatsCache::add_live_words`                                                             | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>`         | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1Analytics::report_card_scan_to_merge_ratio`                                                       | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask`                          | `libjvm.dylib` |
+
 ##### Compiler
 
 |  Change | Delta |            % | Samples | Function                                    | Location       |
@@ -334,22 +353,6 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `PhaseIdealLoop::build_loop_tree`           | `libjvm.dylib` |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `RegMask::is_misaligned_pair`               | `libjvm.dylib` |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `Node_Backward_Iterator::next`              | `libjvm.dylib` |
-
-##### Garbage collector
-
-|  Change | Delta |            % | Samples | Function                                                                    | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------------------------------------------------------- | -------------- |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1CollectedHeap::mem_allocate`                                             | `libjvm.dylib` |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1BarrierSetRuntime::write_ref_array_post_entry`                           | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1FullGCMarker::complete_marking`                                          | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::retire_mutator_alloc_region`                              | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::attempt_allocation`                                       | `libjvm.dylib` |
-|  -25.0% |    -1 |         0.1% |   4 → 3 | `G1FullGCMarker::follow_object`                                             | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CardSet::occupied`                                                       | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CommittedRegionMap::num_active`                                          | `libjvm.dylib` |
-|  -16.7% |    -1 |         0.1% |   6 → 5 | `G1RegionMarkStatsCache::add_live_words`                                    | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1Analytics::report_card_scan_to_merge_ratio`                              | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask` | `libjvm.dylib` |
 
 #### Lines
 
@@ -1098,6 +1101,97 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ------------- | ---------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `accept(int)` | `java.util.stream.IntPipeline$1$1` |
 
+##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                                  | Location       |
+| ------: | ----: | -----: | ------: | --------------------------------------- | -------------- |
+| +300.0% |    +3 | 100.0% |   1 → 4 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------- | -------------- |
+|     new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1FullGCCompactTask::compact_region` | `libjvm.dylib` |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCCompactTask::work`           | `libjvm.dylib` |
+
+##### `G1CollectedHeap::attempt_allocation_slow` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CollectedHeap::attempt_allocation` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                      | Location       |
+| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | `G1FullGCCompactTask::work` | `libjvm.dylib` |
+
+##### `G1BarrierSet::invalidate` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                           | Location    |
+| -----: | ----: | -----: | ------: | -------------------------------- | ----------- |
+| +50.0% |    +1 | 100.0% |   2 → 3 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
+
+##### `G1MonitoringSupport::update_eden_size` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                           | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1AllocRegion::retire_internal` | `libjvm.dylib` |
+
+##### `G1FullGCCompactionPoint::forward` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                                                                       | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
+
+##### `G1NUMA::is_enabled` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                      | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CollectedHeap::new_mutator_alloc_region` | `libjvm.dylib` |
+
+##### `G1RegionMarkStatsCache::evict_all` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                   | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------ | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::par_iterate_regions_array` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                                                    | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1PostEvacuateCollectionSetCleanupTask2::FreeCollectionSetTask::do_work` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::unsafe_max_tlab_alloc` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                   | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------ | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `MemAllocator::allocate` | `libjvm.dylib` |
+
+##### `HeapRegionManager::allocate_free_region` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                         | Location       |
+| -----: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1AllocRegion::new_alloc_region_and_allocate` | `libjvm.dylib` |
+
+##### `HeapRegion::update_bot_for_block` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                                                                       | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
+
+##### `G1BarrierSet::write_ref_array_work` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller               | Location              |
+| -----: | ----: | ------------: | ------: | -------------------- | --------------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `addAll(Collection)` | `java.util.ArrayList` |
+
+##### `G1Allocator::unsafe_max_tlab_alloc` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                        | Location       |
+| -----: | ----: | ------------: | ------: | --------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `MemAllocator::mem_allocate_inside_tlab_slow` | `libjvm.dylib` |
+
 ##### `PhaseIdealLoop::split_if_with_blocks` (`libjvm.dylib`)
 
 | Change | Delta |             % | Samples | Caller                               | Location       |
@@ -1218,97 +1312,6 @@ Callers with the largest change in contribution to each function's self samples.
 | Change | Delta |             % | Samples | Caller                             | Location       |
 | -----: | ----: | ------------: | ------: | ---------------------------------- | -------------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `PhaseIdealLoop::build_loop_early` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                                  | Location       |
-| ------: | ----: | -----: | ------: | --------------------------------------- | -------------- |
-| +300.0% |    +3 | 100.0% |   1 → 4 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------------------- | -------------- |
-|     new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1FullGCCompactTask::compact_region` | `libjvm.dylib` |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCCompactTask::work`           | `libjvm.dylib` |
-
-##### `G1CollectedHeap::attempt_allocation_slow` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CollectedHeap::attempt_allocation` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                      | Location       |
-| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
-| +100.0% |    +1 | 100.0% |   1 → 2 | `G1FullGCCompactTask::work` | `libjvm.dylib` |
-
-##### `G1BarrierSet::invalidate` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                           | Location    |
-| -----: | ----: | -----: | ------: | -------------------------------- | ----------- |
-| +50.0% |    +1 | 100.0% |   2 → 3 | `arrayof_oop_disjoint_arraycopy` | `<unknown>` |
-
-##### `G1MonitoringSupport::update_eden_size` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                           | Location       |
-| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1AllocRegion::retire_internal` | `libjvm.dylib` |
-
-##### `G1FullGCCompactionPoint::forward` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                                                       | Location       |
-| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
-
-##### `G1NUMA::is_enabled` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                      | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CollectedHeap::new_mutator_alloc_region` | `libjvm.dylib` |
-
-##### `G1RegionMarkStatsCache::evict_all` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                   | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------ | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::par_iterate_regions_array` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                                    | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1PostEvacuateCollectionSetCleanupTask2::FreeCollectionSetTask::do_work` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::unsafe_max_tlab_alloc` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                   | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------ | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `MemAllocator::allocate` | `libjvm.dylib` |
-
-##### `HeapRegionManager::allocate_free_region` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                         | Location       |
-| -----: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1AllocRegion::new_alloc_region_and_allocate` | `libjvm.dylib` |
-
-##### `HeapRegion::update_bot_for_block` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                                                       | Location       |
-| -----: | ----: | ------------: | ------: | -------------------------------------------------------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` | `libjvm.dylib` |
-
-##### `G1BarrierSet::write_ref_array_work` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller               | Location              |
-| -----: | ----: | ------------: | ------: | -------------------- | --------------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `addAll(Collection)` | `java.util.ArrayList` |
-
-##### `G1Allocator::unsafe_max_tlab_alloc` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                        | Location       |
-| -----: | ----: | ------------: | ------: | --------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `MemAllocator::mem_allocate_inside_tlab_slow` | `libjvm.dylib` |
 
 ##### `__psynch_cvwait` (`libsystem_kernel.dylib`)
 
@@ -1649,6 +1652,92 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ------------------------------------ | ------------------------------------------------------ |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `<init>(JavaKMeans, List, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
+##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
+
+|  Change | Delta |            % | Samples | Caller                          | Location       |
+| ------: | ----: | -----------: | ------: | ------------------------------- | -------------- |
+| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `MemAllocator::allocate`        | `libjvm.dylib` |
+| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
+
+##### `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                  | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------------- | -------------- |
+| -40.0% |    -2 | 100.0% |   5 → 3 | `G1AdjustRegionClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller               | Location              |
+| ------: | ----: | ------------: | ------: | -------------------- | --------------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `addAll(Collection)` | `java.util.ArrayList` |
+
+##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                   | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------ | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
+
+##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                        | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::retire_mutator_alloc_region` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                       | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MutatorAllocRegion::retire` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::attempt_allocation` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                        | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MemAllocator::mem_allocate_inside_tlab_slow` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::follow_object` (`libjvm.dylib`)
+
+|  Change | Delta |            % | Samples | Caller                                  | Location       |
+| ------: | ----: | -----------: | ------: | --------------------------------------- | -------------- |
+| removed |    -1 | 25.0% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `G1CardSet::occupied` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                                      | Location       |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1CommittedRegionMap::num_active` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                   | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1MonitoringSupport::recalculate_sizes` | `libjvm.dylib` |
+
+##### `G1RegionMarkStatsCache::add_live_words` (`libjvm.dylib`)
+
+| Change | Delta |              % | Samples | Caller                                                          | Location       |
+| -----: | ----: | -------------: | ------: | --------------------------------------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% → 80.0% |   6 → 4 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
+|    new |    +1 |   0.0% → 20.0% |   0 → 1 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
+
+##### `void HeapRegion::apply_to_marked_objects<G1FullGCPrepareTask::G1PrepareCompactLiveClosure>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                      | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCPrepareTask::work` | `libjvm.dylib` |
+
+##### `G1Analytics::report_card_scan_to_merge_ratio` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                      | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1YoungCollector::collect` | `libjvm.dylib` |
+
+##### `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                      | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1YoungCollector::collect` | `libjvm.dylib` |
+
 ##### `PhaseCFG::schedule_pinned_nodes` (`libjvm.dylib`)
 
 |  Change | Delta |             % | Samples | Caller                         | Location       |
@@ -1763,74 +1852,6 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ------------------------- | -------------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `PhaseCFG::schedule_late` | `libjvm.dylib` |
 
-##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Samples | Caller                          | Location       |
-| ------: | ----: | -----------: | ------: | ------------------------------- | -------------- |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `MemAllocator::allocate`        | `libjvm.dylib` |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
-
-##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller               | Location              |
-| ------: | ----: | ------------: | ------: | -------------------- | --------------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `addAll(Collection)` | `java.util.ArrayList` |
-
-##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                   | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------ | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::retire_mutator_alloc_region` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                       | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MutatorAllocRegion::retire` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::attempt_allocation` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                        | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MemAllocator::mem_allocate_inside_tlab_slow` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::follow_object` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Samples | Caller                                  | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------------------- | -------------- |
-| removed |    -1 | 25.0% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
-
-##### `G1CardSet::occupied` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                                      | Location       |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
-
-##### `G1CommittedRegionMap::num_active` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                   | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1MonitoringSupport::recalculate_sizes` | `libjvm.dylib` |
-
-##### `G1RegionMarkStatsCache::add_live_words` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Caller                                                          | Location       |
-| -----: | ----: | -------------: | ------: | --------------------------------------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% → 80.0% |   6 → 4 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
-|    new |    +1 |   0.0% → 20.0% |   0 → 1 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
-
-##### `G1Analytics::report_card_scan_to_merge_ratio` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                      | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1YoungCollector::collect` | `libjvm.dylib` |
-
-##### `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                      | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1YoungCollector::collect` | `libjvm.dylib` |
-
 ### Total samples
 
 #### Regressions
@@ -1891,7 +1912,6 @@ Functions with the largest increase in samples collected within the function and
 | ------: | ----: | -----------: | --------: | ------------------------------------------------------------------------------- | -------------------------- |
 |  +45.6% |   +36 |  1.5% → 2.1% |  79 → 115 | `WorkerThread::run`                                                             | `libjvm.dylib`             |
 |  +85.0% |   +17 |  0.4% → 0.7% |   20 → 37 | `semaphore_wait_trap`                                                           | `libsystem_kernel.dylib`   |
-|  +73.3% |   +11 |  0.3% → 0.5% |   15 → 26 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                 | `libjvm.dylib`             |
 |   +9.0% |   +10 |  2.1% → 2.2% | 111 → 121 | `JvmtiObjectAllocEventCollector::generate_call_for_allocated`                   | `libjvm.dylib`             |
 |   +9.0% |   +10 |  2.1% → 2.2% | 111 → 121 | `JvmtiSampledObjectAllocEventCollector::~JvmtiSampledObjectAllocEventCollector` | `libjvm.dylib`             |
 |   +8.4% |   +10 |  2.2% → 2.4% | 119 → 129 | `MemAllocator::Allocation::notify_allocation_jvmti_sampler`                     | `libjvm.dylib`             |
@@ -1909,6 +1929,7 @@ Functions with the largest increase in samples collected within the function and
 | +200.0% |    +4 | <0.1% → 0.1% |     2 → 6 | `ClassFileParser::parse_constant_pool`                                          | `libjvm.dylib`             |
 | +400.0% |    +4 | <0.1% → 0.1% |     1 → 5 | `ClassFileParser::parse_constant_pool_entries`                                  | `libjvm.dylib`             |
 | +133.3% |    +4 |         0.1% |     3 → 7 | `InstanceKlass::get_jmethod_id`                                                 | `libjvm.dylib`             |
+| +400.0% |    +4 | <0.1% → 0.1% |     1 → 5 | `CodeCacheUnloadingTask::work`                                                  | `libjvm.dylib`             |
 
 ##### Standard library
 
@@ -1942,6 +1963,31 @@ Functions with the largest increase in samples collected within the function and
 | +36.4% |   +20 |  1.0% → 1.4% | 55 → 75 | `zero_blocks` | `<unknown>` |
 |    new |    +2 | 0.0% → <0.1% |   0 → 2 | `itable stub` | `<unknown>` |
 
+##### Garbage collector
+
+|  Change | Delta |            % | Samples | Function                                                                          | Location       |
+| ------: | ----: | -----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
+|  +55.9% |   +19 |  0.6% → 1.0% | 34 → 53 | `G1FullGCMarkTask::work`                                                          | `libjvm.dylib` |
+|  +52.9% |   +18 |  0.6% → 1.0% | 34 → 52 | `G1FullGCMarker::complete_marking`                                                | `libjvm.dylib` |
+|  +73.3% |   +11 |  0.3% → 0.5% | 15 → 26 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                   | `libjvm.dylib` |
+|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
+|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region`               | `libjvm.dylib` |
+|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::work`                                                 | `libjvm.dylib` |
+| +350.0% |    +7 | <0.1% → 0.2% |   2 → 9 | `G1FullGCCompactTask::compact_region`                                             | `libjvm.dylib` |
+| +116.7% |    +7 |  0.1% → 0.2% |  6 → 13 | `HeapRegionManager::par_iterate`                                                  | `libjvm.dylib` |
+|  +42.9% |    +6 |  0.3% → 0.4% | 14 → 20 | `G1FullGCMarker::mark_object`                                                     | `libjvm.dylib` |
+| +200.0% |    +6 |  0.1% → 0.2% |   3 → 9 | `G1FullGCCompactTask::work`                                                       | `libjvm.dylib` |
+|  +27.8% |    +5 |  0.3% → 0.4% | 18 → 23 | `G1FullGCMarker::follow_marking_stacks`                                           | `libjvm.dylib` |
+| +250.0% |    +5 | <0.1% → 0.1% |   2 → 7 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                              | `libjvm.dylib` |
+| +500.0% |    +5 | <0.1% → 0.1% |   1 → 6 | `G1YoungCollector::post_evacuate_collection_set`                                  | `libjvm.dylib` |
+| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location`                                | `libjvm.dylib` |
+| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1ParallelCleaningTask::work`                                                    | `libjvm.dylib` |
+|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `libjvm.dylib` |
+|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1YoungCollector::collect`                                                       | `libjvm.dylib` |
+|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`                        | `libjvm.dylib` |
+|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint`                               | `libjvm.dylib` |
+| +200.0% |    +2 | <0.1% → 0.1% |   1 → 3 | `G1PageBasedVirtualSpace::uncommit`                                               | `libjvm.dylib` |
+
 ##### Compiler
 
 |  Change | Delta |            % | Samples | Function                                 | Location       |
@@ -1966,31 +2012,6 @@ Functions with the largest increase in samples collected within the function and
 | +100.0% |    +2 | <0.1% → 0.1% |   2 → 4 | `Matcher::match`                         | `libjvm.dylib` |
 | +200.0% |    +2 | <0.1% → 0.1% |   1 → 3 | `Matcher::xform`                         | `libjvm.dylib` |
 |     new |    +2 | 0.0% → <0.1% |   0 → 2 | `PhaseCCP::push_more_uses`               | `libjvm.dylib` |
-
-##### Garbage collector
-
-|  Change | Delta |            % | Samples | Function                                                                          | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
-|  +55.9% |   +19 |  0.6% → 1.0% | 34 → 53 | `G1FullGCMarkTask::work`                                                          | `libjvm.dylib` |
-|  +52.9% |   +18 |  0.6% → 1.0% | 34 → 52 | `G1FullGCMarker::complete_marking`                                                | `libjvm.dylib` |
-|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
-|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region`               | `libjvm.dylib` |
-|     new |    +9 |  0.0% → 0.2% |   0 → 9 | `G1FullGCResetMetadataTask::work`                                                 | `libjvm.dylib` |
-| +350.0% |    +7 | <0.1% → 0.2% |   2 → 9 | `G1FullGCCompactTask::compact_region`                                             | `libjvm.dylib` |
-| +116.7% |    +7 |  0.1% → 0.2% |  6 → 13 | `HeapRegionManager::par_iterate`                                                  | `libjvm.dylib` |
-|  +42.9% |    +6 |  0.3% → 0.4% | 14 → 20 | `G1FullGCMarker::mark_object`                                                     | `libjvm.dylib` |
-| +200.0% |    +6 |  0.1% → 0.2% |   3 → 9 | `G1FullGCCompactTask::work`                                                       | `libjvm.dylib` |
-|  +27.8% |    +5 |  0.3% → 0.4% | 18 → 23 | `G1FullGCMarker::follow_marking_stacks`                                           | `libjvm.dylib` |
-| +250.0% |    +5 | <0.1% → 0.1% |   2 → 7 | `G1FullGCCompactTask::G1CompactRegionClosure::apply`                              | `libjvm.dylib` |
-| +500.0% |    +5 | <0.1% → 0.1% |   1 → 6 | `G1YoungCollector::post_evacuate_collection_set`                                  | `libjvm.dylib` |
-| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location`                                | `libjvm.dylib` |
-| +400.0% |    +4 | <0.1% → 0.1% |   1 → 5 | `G1ParallelCleaningTask::work`                                                    | `libjvm.dylib` |
-|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `libjvm.dylib` |
-|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1YoungCollector::collect`                                                       | `libjvm.dylib` |
-|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`                        | `libjvm.dylib` |
-|  +50.0% |    +3 |  0.1% → 0.2% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint`                               | `libjvm.dylib` |
-| +200.0% |    +2 | <0.1% → 0.1% |   1 → 3 | `G1PageBasedVirtualSpace::uncommit`                                               | `libjvm.dylib` |
-| +200.0% |    +2 | <0.1% → 0.1% |   1 → 3 | `HeapRegionManager::uncommit_regions`                                             | `libjvm.dylib` |
 
 #### Improvements
 
@@ -2100,6 +2121,31 @@ Functions with the largest decrease in samples collected within the function and
 | ------: | ----: | -----------: | ------: | -------------------------- | ----------- |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `I2C/C2I adapters(0xbbaa)` | `<unknown>` |
 
+##### Garbage collector
+
+|  Change | Delta |            % | Samples | Function                                                        | Location       |
+| ------: | ----: | -----------: | ------: | --------------------------------------------------------------- | -------------- |
+|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`              | `libjvm.dylib` |
+|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void`                        | `libjvm.dylib` |
+|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects`                  | `libjvm.dylib` |
+|  -84.2% |   -16 |  0.4% → 0.1% |  19 → 3 | `G1EvacuateRegionsBaseTask::work`                               | `libjvm.dylib` |
+|  -75.0% |    -3 | 0.1% → <0.1% |   4 → 1 | `G1CollectedHeap::mem_allocate`                                 | `libjvm.dylib` |
+| removed |    -3 |  0.1% → 0.0% |   3 → 0 | `G1ConcurrentRefineThread::run_service`                         | `libjvm.dylib` |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1ServiceThread::wait_for_task`                                | `libjvm.dylib` |
+|  -33.3% |    -2 |         0.1% |   6 → 4 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` | `libjvm.dylib` |
+|  -33.3% |    -2 |         0.1% |   6 → 4 | `G1AdjustRegionClosure::do_heap_region`                         | `libjvm.dylib` |
+|  -33.3% |    -2 |         0.1% |   6 → 4 | `G1FullGCAdjustTask::work`                                      | `libjvm.dylib` |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1BarrierSetRuntime::write_ref_array_post_entry`               | `libjvm.dylib` |
+| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers`   | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::retire_mutator_alloc_region`                  | `libjvm.dylib` |
+|  -33.3% |    -1 | 0.1% → <0.1% |   3 → 2 | `G1BatchedTask::work`                                           | `libjvm.dylib` |
+|  -25.0% |    -1 |         0.1% |   4 → 3 | `G1FullGCMarker::follow_object`                                 | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CardSet::occupied`                                           | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region`     | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectionSet::iterate`                                      | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically`               | `libjvm.dylib` |
+| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step`           | `libjvm.dylib` |
+
 ##### Compiler
 
 |  Change | Delta |            % |  Samples | Function                                    | Location       |
@@ -2124,31 +2170,6 @@ Functions with the largest decrease in samples collected within the function and
 | removed |    -3 |  0.1% → 0.0% |    3 → 0 | `GraphBuilder::access_field`                | `libjvm.dylib` |
 |   -9.1% |    -2 |         0.4% |  22 → 20 | `PhaseChaitin::Register_Allocate`           | `libjvm.dylib` |
 |   -6.1% |    -2 |         0.6% |  33 → 31 | `Compile::Code_Gen`                         | `libjvm.dylib` |
-
-##### Garbage collector
-
-|  Change | Delta |            % | Samples | Function                                                      | Location       |
-| ------: | ----: | -----------: | ------: | ------------------------------------------------------------- | -------------- |
-|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`            | `libjvm.dylib` |
-|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void`                      | `libjvm.dylib` |
-|  -88.9% |   -16 | 0.3% → <0.1% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects`                | `libjvm.dylib` |
-|  -84.2% |   -16 |  0.4% → 0.1% |  19 → 3 | `G1EvacuateRegionsBaseTask::work`                             | `libjvm.dylib` |
-|  -75.0% |    -3 | 0.1% → <0.1% |   4 → 1 | `G1CollectedHeap::mem_allocate`                               | `libjvm.dylib` |
-| removed |    -3 |  0.1% → 0.0% |   3 → 0 | `G1ConcurrentRefineThread::run_service`                       | `libjvm.dylib` |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1ServiceThread::wait_for_task`                              | `libjvm.dylib` |
-|  -33.3% |    -2 |         0.1% |   6 → 4 | `G1AdjustRegionClosure::do_heap_region`                       | `libjvm.dylib` |
-|  -33.3% |    -2 |         0.1% |   6 → 4 | `G1FullGCAdjustTask::work`                                    | `libjvm.dylib` |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1BarrierSetRuntime::write_ref_array_post_entry`             | `libjvm.dylib` |
-| removed |    -2 | <0.1% → 0.0% |   2 → 0 | `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectedHeap::retire_mutator_alloc_region`                | `libjvm.dylib` |
-|  -33.3% |    -1 | 0.1% → <0.1% |   3 → 2 | `G1BatchedTask::work`                                         | `libjvm.dylib` |
-|  -25.0% |    -1 |         0.1% |   4 → 3 | `G1FullGCMarker::follow_object`                               | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CardSet::occupied`                                         | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region`   | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CollectionSet::iterate`                                    | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically`             | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step`         | `libjvm.dylib` |
-| removed |    -1 | <0.1% → 0.0% |   1 → 0 | `G1CommittedRegionMap::num_active`                            | `libjvm.dylib` |
 
 #### Callers
 
@@ -2354,13 +2375,6 @@ Callers with the largest change in contribution to each function's total samples
 |     new |    +3 |   0.0% → 8.1% |   0 → 3 | `WorkerThreads::run_task`        | `libjvm.dylib` |
 |  -25.0% |    -2 | 40.0% → 16.2% |   8 → 6 | `GenericWaitBarrier::Cell::wait` | `libjvm.dylib` |
 
-##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                  | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
-| +116.7% |    +7 | 40.0% → 50.0% |  6 → 13 | `G1FullGCMarker::complete_marking`      | `libjvm.dylib` |
-|  +44.4% |    +4 | 60.0% → 50.0% |  9 → 13 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
-
 ##### `JvmtiObjectAllocEventCollector::generate_call_for_allocated` (`libjvm.dylib`)
 
 | Change | Delta |      % |   Samples | Caller                                                                          | Location       |
@@ -2467,6 +2481,12 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | -------------------- | -------------- |
 | +133.3% |    +4 | 100.0% |   3 → 7 | `Method::jmethod_id` | `libjvm.dylib` |
 
+##### `CodeCacheUnloadingTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                         | Location       |
+| ------: | ----: | -----: | ------: | ------------------------------ | -------------- |
+| +400.0% |    +4 | 100.0% |   1 → 5 | `G1ParallelCleaningTask::work` | `libjvm.dylib` |
+
 ##### `add(Object, Object[], int)` (`java.util.ArrayList`)
 
 | Change | Delta |      % |   Samples | Caller        | Location              |
@@ -2539,6 +2559,131 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Caller        | Location                           |
 | -----: | ----: | ------------: | ------: | ------------- | ---------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `accept(int)` | `java.util.stream.IntPipeline$1$1` |
+
+##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller              | Location       |
+| -----: | ----: | -----: | ------: | ------------------- | -------------- |
+| +55.9% |   +19 | 100.0% | 34 → 53 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                   | Location       |
+| -----: | ----: | -----: | ------: | ------------------------ | -------------- |
+| +52.9% |   +18 | 100.0% | 34 → 52 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
+
+##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                  | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
+| +116.7% |    +7 | 40.0% → 50.0% |  6 → 13 | `G1FullGCMarker::complete_marking`      | `libjvm.dylib` |
+|  +44.4% |    +4 | 60.0% → 50.0% |  9 → 13 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                                              | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------- | -------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                           | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+
+##### `G1FullGCResetMetadataTask::work` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller              | Location       |
+| -----: | ----: | ------------: | ------: | ------------------- | -------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                      | Location       |
+| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
+| +350.0% |    +7 | 100.0% |   2 → 9 | `G1FullGCCompactTask::work` | `libjvm.dylib` |
+
+##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
+
+| Change | Delta |              % | Samples | Caller                            | Location       |
+| -----: | ----: | -------------: | ------: | --------------------------------- | -------------- |
+|    new |    +9 |   0.0% → 69.2% |   0 → 9 | `G1FullGCResetMetadataTask::work` | `libjvm.dylib` |
+| -33.3% |    -2 | 100.0% → 30.8% |   6 → 4 | `G1FullGCAdjustTask::work`        | `libjvm.dylib` |
+
+##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                                                          | Location       |
+| -----: | ----: | ------------: | ------: | --------------------------------------------------------------- | -------------- |
+| +58.3% |    +7 | 85.7% → 95.0% | 12 → 19 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
+| -50.0% |    -1 |  14.3% → 5.0% |   2 → 1 | `G1FullGCMarker::follow_marking_stacks`                         | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller              | Location       |
+| ------: | ----: | -----: | ------: | ------------------- | -------------- |
+| +200.0% |    +6 | 100.0% |   3 → 9 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::follow_marking_stacks` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                             | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------- | -------------- |
+| +27.8% |    +5 | 100.0% | 18 → 23 | `G1FullGCMarker::complete_marking` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
+
+|  Change | Delta |              % | Samples | Caller                                | Location       |
+| ------: | ----: | -------------: | ------: | ------------------------------------- | -------------- |
+| +600.0% |    +6 | 50.0% → 100.0% |   1 → 7 | `G1FullGCCompactTask::compact_region` | `libjvm.dylib` |
+| removed |    -1 |   50.0% → 0.0% |   1 → 0 | `G1FullGCCompactTask::work`           | `libjvm.dylib` |
+
+##### `G1YoungCollector::post_evacuate_collection_set` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                      | Location       |
+| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
+| +500.0% |    +5 | 100.0% |   1 → 6 | `G1YoungCollector::collect` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::copy_object_to_new_location` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller                                               | Location       |
+| ------: | ----: | -----: | ------: | ---------------------------------------------------- | -------------- |
+| +400.0% |    +4 | 100.0% |   1 → 5 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
+
+##### `G1ParallelCleaningTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Caller              | Location       |
+| ------: | ----: | -----: | ------: | ------------------- | -------------- |
+| +400.0% |    +4 | 100.0% |   1 → 5 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                  | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `G1YoungCollector::collect` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                                     | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                              | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                            | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `VM_G1CollectForAllocation::doit` | `libjvm.dylib` |
+
+##### `G1PageBasedVirtualSpace::uncommit` (`libjvm.dylib`)
+
+|  Change | Delta |              % | Samples | Caller                                                   | Location       |
+| ------: | ----: | -------------: | ------: | -------------------------------------------------------- | -------------- |
+| +100.0% |    +1 | 100.0% → 66.7% |   1 → 2 | `G1RegionsLargerThanCommitSizeMapper::uncommit_regions`  | `libjvm.dylib` |
+|     new |    +1 |   0.0% → 33.3% |   0 → 1 | `G1RegionsSmallerThanCommitSizeMapper::uncommit_regions` | `libjvm.dylib` |
 
 ##### `Compile::optimize_loops` (`libjvm.dylib`)
 
@@ -2662,130 +2807,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Caller                                   | Location       |
 | -----: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `PhaseCCP::push_child_nodes_to_worklist` | `libjvm.dylib` |
-
-##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller              | Location       |
-| -----: | ----: | -----: | ------: | ------------------- | -------------- |
-| +55.9% |   +19 | 100.0% | 34 → 53 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                   | Location       |
-| -----: | ----: | -----: | ------: | ------------------------ | -------------- |
-| +52.9% |   +18 | 100.0% | 34 → 52 | `G1FullGCMarkTask::work` | `libjvm.dylib` |
-
-##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                              | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------- | -------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` | `libjvm.dylib` |
-
-##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                           | Location       |
-| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
-
-##### `G1FullGCResetMetadataTask::work` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller              | Location       |
-| -----: | ----: | ------------: | ------: | ------------------- | -------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                      | Location       |
-| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
-| +350.0% |    +7 | 100.0% |   2 → 9 | `G1FullGCCompactTask::work` | `libjvm.dylib` |
-
-##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Caller                            | Location       |
-| -----: | ----: | -------------: | ------: | --------------------------------- | -------------- |
-|    new |    +9 |   0.0% → 69.2% |   0 → 9 | `G1FullGCResetMetadataTask::work` | `libjvm.dylib` |
-| -33.3% |    -2 | 100.0% → 30.8% |   6 → 4 | `G1FullGCAdjustTask::work`        | `libjvm.dylib` |
-
-##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                          | Location       |
-| -----: | ----: | ------------: | ------: | --------------------------------------------------------------- | -------------- |
-| +58.3% |    +7 | 85.7% → 95.0% | 12 → 19 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
-| -50.0% |    -1 |  14.3% → 5.0% |   2 → 1 | `G1FullGCMarker::follow_marking_stacks`                         | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::work` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller              | Location       |
-| ------: | ----: | -----: | ------: | ------------------- | -------------- |
-| +200.0% |    +6 | 100.0% |   3 → 9 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::follow_marking_stacks` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                             | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------- | -------------- |
-| +27.8% |    +5 | 100.0% | 18 → 23 | `G1FullGCMarker::complete_marking` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Caller                                | Location       |
-| ------: | ----: | -------------: | ------: | ------------------------------------- | -------------- |
-| +600.0% |    +6 | 50.0% → 100.0% |   1 → 7 | `G1FullGCCompactTask::compact_region` | `libjvm.dylib` |
-| removed |    -1 |   50.0% → 0.0% |   1 → 0 | `G1FullGCCompactTask::work`           | `libjvm.dylib` |
-
-##### `G1YoungCollector::post_evacuate_collection_set` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                      | Location       |
-| ------: | ----: | -----: | ------: | --------------------------- | -------------- |
-| +500.0% |    +5 | 100.0% |   1 → 6 | `G1YoungCollector::collect` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::copy_object_to_new_location` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                                               | Location       |
-| ------: | ----: | -----: | ------: | ---------------------------------------------------- | -------------- |
-| +400.0% |    +4 | 100.0% |   1 → 5 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
-
-##### `G1ParallelCleaningTask::work` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller              | Location       |
-| ------: | ----: | -----: | ------: | ------------------- | -------------- |
-| +400.0% |    +4 | 100.0% |   1 → 5 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::publish_and_drain_oop_tasks` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                  | Location       |
-| -----: | ----: | -----: | ------: | --------------------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
-
-##### `G1YoungCollector::collect` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                                     | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                              | Location       |
-| -----: | ----: | -----: | ------: | --------------------------------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                            | Location       |
-| -----: | ----: | -----: | ------: | --------------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `VM_G1CollectForAllocation::doit` | `libjvm.dylib` |
-
-##### `G1PageBasedVirtualSpace::uncommit` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Caller                                                   | Location       |
-| ------: | ----: | -------------: | ------: | -------------------------------------------------------- | -------------- |
-| +100.0% |    +1 | 100.0% → 66.7% |   1 → 2 | `G1RegionsLargerThanCommitSizeMapper::uncommit_regions`  | `libjvm.dylib` |
-|     new |    +1 |   0.0% → 33.3% |   0 → 1 | `G1RegionsSmallerThanCommitSizeMapper::uncommit_regions` | `libjvm.dylib` |
-
-##### `HeapRegionManager::uncommit_regions` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Caller                                         | Location       |
-| ------: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
-| +200.0% |    +2 | 100.0% |   1 → 3 | `HeapRegionManager::uncommit_inactive_regions` | `libjvm.dylib` |
 
 ##### `__psynch_cvwait` (`libsystem_kernel.dylib`)
 
@@ -3200,6 +3221,127 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | ------------------------------------ | ------------------------------------------------------ |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `<init>(JavaKMeans, List, int, int)` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
+##### `G1ParEvacuateFollowersClosure::offer_termination` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                   | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
+
+##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                         | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
+
+##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                            | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `G1EvacuateRegionsBaseTask::work` | `libjvm.dylib` |
+
+##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller              | Location       |
+| -----: | ----: | -----: | ------: | ------------------- | -------------- |
+| -84.2% |   -16 | 100.0% |  19 → 3 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
+
+|  Change | Delta |              % | Samples | Caller                          | Location       |
+| ------: | ----: | -------------: | ------: | ------------------------------- | -------------- |
+|  -66.7% |    -2 | 75.0% → 100.0% |   3 → 1 | `MemAllocator::allocate`        | `libjvm.dylib` |
+| removed |    -1 |   25.0% → 0.0% |   1 → 0 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
+
+##### `G1ConcurrentRefineThread::run_service` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                    | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------- | -------------- |
+| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `ConcurrentGCThread::run` | `libjvm.dylib` |
+
+##### `G1ServiceThread::wait_for_task` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                         | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------ | -------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1ServiceThread::run_service` | `libjvm.dylib` |
+
+##### `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                  | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `G1AdjustRegionClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1AdjustRegionClosure::do_heap_region` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                           | Location       |
+| -----: | ----: | -----: | ------: | -------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+
+##### `G1FullGCAdjustTask::work` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller              | Location       |
+| -----: | ----: | -----: | ------: | ------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller               | Location              |
+| ------: | ----: | ------------: | ------: | -------------------- | --------------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `addAll(Collection)` | `java.util.ArrayList` |
+
+##### `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                  | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1ConcurrentRefineThread::run_service` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::retire_mutator_alloc_region` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                       | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MutatorAllocRegion::retire` | `libjvm.dylib` |
+
+##### `G1BatchedTask::work` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller              | Location       |
+| -----: | ----: | -----: | ------: | ------------------- | -------------- |
+| -33.3% |    -1 | 100.0% |   3 → 2 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::follow_object` (`libjvm.dylib`)
+
+|  Change | Delta |            % | Samples | Caller                                  | Location       |
+| ------: | ----: | -----------: | ------: | --------------------------------------- | -------------- |
+| removed |    -1 | 25.0% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
+
+##### `G1CardSet::occupied` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                                      | Location       |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                     | Location       |
+| ------: | ----: | ------------: | ------: | -------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CollectionSet::iterate` | `libjvm.dylib` |
+
+##### `G1CollectionSet::iterate` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                            | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically` | `libjvm.dylib` |
+
+##### `G1ConcurrentRefine::adjust_threads_periodically` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                                | Location       |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step` | `libjvm.dylib` |
+
+##### `G1PrimaryConcurrentRefineThread::do_refinement_step` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                  | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefineThread::run_service` | `libjvm.dylib` |
+
 ##### `CompileBroker::invoke_compiler_on_method` (`libjvm.dylib`)
 
 | Change | Delta |      % | Samples | Caller                                | Location       |
@@ -3310,127 +3452,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller             | Location       |
 | -----: | ----: | -----: | ------: | ------------------ | -------------- |
 |  -6.1% |    -2 | 100.0% | 33 → 31 | `Compile::Compile` | `libjvm.dylib` |
-
-##### `G1ParEvacuateFollowersClosure::offer_termination` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                   | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
-
-##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                         | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
-
-##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                            | Location       |
-| -----: | ----: | -----: | ------: | --------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `G1EvacuateRegionsBaseTask::work` | `libjvm.dylib` |
-
-##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller              | Location       |
-| -----: | ----: | -----: | ------: | ------------------- | -------------- |
-| -84.2% |   -16 | 100.0% |  19 → 3 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Caller                          | Location       |
-| ------: | ----: | -------------: | ------: | ------------------------------- | -------------- |
-|  -66.7% |    -2 | 75.0% → 100.0% |   3 → 1 | `MemAllocator::allocate`        | `libjvm.dylib` |
-| removed |    -1 |   25.0% → 0.0% |   1 → 0 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
-
-##### `G1ConcurrentRefineThread::run_service` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                    | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------- | -------------- |
-| removed |    -3 | 100.0% → 0.0% |   3 → 0 | `ConcurrentGCThread::run` | `libjvm.dylib` |
-
-##### `G1ServiceThread::wait_for_task` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                         | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------------ | -------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1ServiceThread::run_service` | `libjvm.dylib` |
-
-##### `G1AdjustRegionClosure::do_heap_region` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                           | Location       |
-| -----: | ----: | -----: | ------: | -------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
-
-##### `G1FullGCAdjustTask::work` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller              | Location       |
-| -----: | ----: | -----: | ------: | ------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller               | Location              |
-| ------: | ----: | ------------: | ------: | -------------------- | --------------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `addAll(Collection)` | `java.util.ArrayList` |
-
-##### `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                  | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1ConcurrentRefineThread::run_service` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::retire_mutator_alloc_region` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                       | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `MutatorAllocRegion::retire` | `libjvm.dylib` |
-
-##### `G1BatchedTask::work` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller              | Location       |
-| -----: | ----: | -----: | ------: | ------------------- | -------------- |
-| -33.3% |    -1 | 100.0% |   3 → 2 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::follow_object` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Samples | Caller                                  | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------------------- | -------------- |
-| removed |    -1 | 25.0% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_marking_stacks` | `libjvm.dylib` |
-
-##### `G1CardSet::occupied` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                                      | Location       |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
-
-##### `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                     | Location       |
-| ------: | ----: | ------------: | ------: | -------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CollectionSet::iterate` | `libjvm.dylib` |
-
-##### `G1CollectionSet::iterate` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                            | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically` | `libjvm.dylib` |
-
-##### `G1ConcurrentRefine::adjust_threads_periodically` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                                | Location       |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step` | `libjvm.dylib` |
-
-##### `G1PrimaryConcurrentRefineThread::do_refinement_step` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                  | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefineThread::run_service` | `libjvm.dylib` |
-
-##### `G1CommittedRegionMap::num_active` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Caller                                   | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1MonitoringSupport::recalculate_sizes` | `libjvm.dylib` |
 
 #### Callees
 
@@ -3668,14 +3689,6 @@ Callees with the largest change in contribution to each function's total samples
 |     new |    +9 |   0.0% → 7.8% |   0 → 9 | `G1FullGCResetMetadataTask::work` | `libjvm.dylib`           |
 | +200.0% |    +6 |   3.8% → 7.8% |   3 → 9 | `G1FullGCCompactTask::work`       | `libjvm.dylib`           |
 
-##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Callee                                   | Location       |
-| -----: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
-| +58.3% |    +7 | 80.0% → 73.1% | 12 → 19 | `G1FullGCMarker::mark_object`            | `libjvm.dylib` |
-|    new |    +3 |  0.0% → 11.5% |   0 → 3 | `MarkBitMap::check_mark`                 | `libjvm.dylib` |
-|    new |    +1 |   0.0% → 3.8% |   0 → 1 | `G1RegionMarkStatsCache::add_live_words` | `libjvm.dylib` |
-
 ##### `JvmtiObjectAllocEventCollector::generate_call_for_allocated` (`libjvm.dylib`)
 
 |  Change | Delta |             % |   Samples | Callee                                                                           | Location       |
@@ -3799,6 +3812,14 @@ Callees with the largest change in contribution to each function's total samples
 |     new |    +1 |   0.0% → 20.0% |   0 → 1 | `UTF8::is_legal_utf8`      | `libjvm.dylib` |
 |     new |    +1 |   0.0% → 20.0% |   0 → 1 | `SymbolTable::do_lookup`   | `libjvm.dylib` |
 
+##### `CodeCacheUnloadingTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                   | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
+|     new |    +3 |  0.0% → 60.0% |   0 → 3 | `nmethod::unlink`                        | `libjvm.dylib` |
+|     new |    +2 |  0.0% → 40.0% |   0 → 2 | `CodeCacheUnloadingTask::claim_nmethods` | `libjvm.dylib` |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `BarrierSetNMethod::set_guard_value`     | `libjvm.dylib` |
+
 ##### `add(Object, Object[], int)` (`java.util.ArrayList`)
 
 | Change | Delta |             % |  Samples | Callee              | Location              |
@@ -3866,6 +3887,125 @@ Callees with the largest change in contribution to each function's total samples
 |    new |    +1 |    0.0% → 4.8% |   0 → 1 | `run()`         | `jdk.internal.loader.BuiltinClassLoader$2`                    |
 |    new |    +1 |    0.0% → 4.8% |   0 → 1 | `run(): Object` | `jdk.internal.loader.URLClassPath$JarLoader$1`                |
 |    new |    +1 |    0.0% → 4.8% |   0 → 1 | `run(): Object` | `jdk.internal.loader.URLClassPath$3`                          |
+
+##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
+
+| Change | Delta |              % | Samples | Callee                              | Location       |
+| -----: | ----: | -------------: | ------: | ----------------------------------- | -------------- |
+| +52.9% |   +18 | 100.0% → 98.1% | 34 → 52 | `G1FullGCMarker::complete_marking`  | `libjvm.dylib` |
+|    new |    +1 |    0.0% → 1.9% |   0 → 1 | `G1RegionMarkStatsCache::evict_all` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                                                                     | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------------------- | -------------- |
+| +128.6% |    +9 | 20.6% → 30.8% |  7 → 16 | `TaskTerminator::offer_termination`                                                                        | `libjvm.dylib` |
+| +116.7% |    +7 | 17.6% → 25.0% |  6 → 13 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                                            | `libjvm.dylib` |
+|  +27.8% |    +5 | 52.9% → 44.2% | 18 → 23 | `G1FullGCMarker::follow_marking_stacks`                                                                    | `libjvm.dylib` |
+| removed |    -2 |   5.9% → 0.0% |   2 → 0 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` | `libjvm.dylib` |
+
+##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Callee                                   | Location       |
+| -----: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
+| +58.3% |    +7 | 80.0% → 73.1% | 12 → 19 | `G1FullGCMarker::mark_object`            | `libjvm.dylib` |
+|    new |    +3 |  0.0% → 11.5% |   0 → 3 | `MarkBitMap::check_mark`                 | `libjvm.dylib` |
+|    new |    +1 |   0.0% → 3.8% |   0 → 1 | `G1RegionMarkStatsCache::add_live_words` | `libjvm.dylib` |
+
+##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Callee                                                                            | Location       |
+| -----: | ----: | ------------: | ------: | --------------------------------------------------------------------------------- | -------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
+
+##### `G1FullGCResetMetadataTask::work` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Callee                           | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
+|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                               | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------- | -------------- |
+| +600.0% |    +6 | 50.0% → 77.8% |   1 → 7 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
+
+##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
+
+| Change | Delta |              % | Samples | Callee                                                              | Location       |
+| -----: | ----: | -------------: | ------: | ------------------------------------------------------------------- | -------------- |
+|    new |    +9 |   0.0% → 69.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` | `libjvm.dylib` |
+| -33.3% |    -2 | 100.0% → 30.8% |   6 → 4 | `G1AdjustRegionClosure::do_heap_region`                             | `libjvm.dylib` |
+
+##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Callee                                   | Location       |
+| -----: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
+| -33.3% |    -2 | 42.9% → 20.0% |   6 → 4 | `G1RegionMarkStatsCache::add_live_words` | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |              % | Samples | Callee                                               | Location       |
+| ------: | ----: | -------------: | ------: | ---------------------------------------------------- | -------------- |
+| +350.0% |    +7 | 66.7% → 100.0% |   2 → 9 | `G1FullGCCompactTask::compact_region`                | `libjvm.dylib` |
+| removed |    -1 |   33.3% → 0.0% |   1 → 0 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
+
+##### `G1FullGCMarker::follow_marking_stacks` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                          | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------------------------------- | -------------- |
+|  +44.4% |    +4 | 50.0% → 56.5% |  9 → 13 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
+|  +50.0% |    +3 | 33.3% → 39.1% |   6 → 9 | `G1FullGCMarker::publish_and_drain_oop_tasks`                   | `libjvm.dylib` |
+|  -50.0% |    -1 |  11.1% → 4.3% |   2 → 1 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
+| removed |    -1 |   5.6% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_object`                                 | `libjvm.dylib` |
+
+##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                             | Location       |
+| ------: | ----: | ------------: | ------: | -------------------------------------------------- | -------------- |
+| +400.0% |    +4 | 50.0% → 71.4% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location` | `libjvm.dylib` |
+
+##### `G1YoungCollector::post_evacuate_collection_set` (`libjvm.dylib`)
+
+|  Change | Delta |              % | Samples | Callee                                                | Location       |
+| ------: | ----: | -------------: | ------: | ----------------------------------------------------- | -------------- |
+| +300.0% |    +3 | 100.0% → 66.7% |   1 → 4 | `WorkerThreads::run_task`                             | `libjvm.dylib` |
+|     new |    +1 |   0.0% → 16.7% |   0 → 1 | `G1CollectedHeap::expand_heap_after_young_collection` | `libjvm.dylib` |
+|     new |    +1 |   0.0% → 16.7% |   0 → 1 | `ReferenceProcessor::set_active_mt_degree`            | `libjvm.dylib` |
+
+##### `G1ParallelCleaningTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Callee                         | Location       |
+| ------: | ----: | -----: | ------: | ------------------------------ | -------------- |
+| +400.0% |    +4 | 100.0% |   1 → 5 | `CodeCacheUnloadingTask::work` | `libjvm.dylib` |
+
+##### `G1YoungCollector::collect` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                                      | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------------------------------------------- | -------------- |
+| +500.0% |    +5 | 16.7% → 66.7% |   1 → 6 | `G1YoungCollector::post_evacuate_collection_set`                            | `libjvm.dylib` |
+| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1Analytics::report_card_scan_to_merge_ratio`                              | `libjvm.dylib` |
+|  -50.0% |    -1 | 33.3% → 11.1% |   2 → 1 | `G1YoungCollector::evacuate_initial_collection_set`                         | `libjvm.dylib` |
+| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask` | `libjvm.dylib` |
+| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1YoungCollector::pre_evacuate_collection_set`                             | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                      | Location       |
+| -----: | ----: | -----: | ------: | --------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `G1YoungCollector::collect` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                                                     | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------------------------- | -------------- |
+| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
+
+##### `G1PageBasedVirtualSpace::uncommit` (`libjvm.dylib`)
+
+|  Change | Delta |      % | Samples | Callee                   | Location       |
+| ------: | ----: | -----: | ------: | ------------------------ | -------------- |
+| +200.0% |    +2 | 100.0% |   1 → 3 | `os::pd_uncommit_memory` | `libjvm.dylib` |
 
 ##### `Compile::optimize_loops` (`libjvm.dylib`)
 
@@ -4006,124 +4146,6 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |            % | Samples | Callee               | Location       |
 | -----: | ----: | -----------: | ------: | -------------------- | -------------- |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `ReturnNode::Opcode` | `libjvm.dylib` |
-
-##### `G1FullGCMarkTask::work` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Callee                              | Location       |
-| -----: | ----: | -------------: | ------: | ----------------------------------- | -------------- |
-| +52.9% |   +18 | 100.0% → 98.1% | 34 → 52 | `G1FullGCMarker::complete_marking`  | `libjvm.dylib` |
-|    new |    +1 |    0.0% → 1.9% |   0 → 1 | `G1RegionMarkStatsCache::evict_all` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::complete_marking` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                                                                     | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------------------- | -------------- |
-| +128.6% |    +9 | 20.6% → 30.8% |  7 → 16 | `TaskTerminator::offer_termination`                                                                        | `libjvm.dylib` |
-| +116.7% |    +7 | 17.6% → 25.0% |  6 → 13 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                                            | `libjvm.dylib` |
-|  +27.8% |    +5 | 52.9% → 44.2% | 18 → 23 | `G1FullGCMarker::follow_marking_stacks`                                                                    | `libjvm.dylib` |
-| removed |    -2 |   5.9% → 0.0% |   2 → 0 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` | `libjvm.dylib` |
-
-##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Callee                                                                            | Location       |
-| -----: | ----: | ------------: | ------: | --------------------------------------------------------------------------------- | -------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `libjvm.dylib` |
-
-##### `G1FullGCResetMetadataTask::work` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Callee                           | Location       |
-| -----: | ----: | ------------: | ------: | -------------------------------- | -------------- |
-|    new |    +9 | 0.0% → 100.0% |   0 → 9 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::compact_region` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                               | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------- | -------------- |
-| +600.0% |    +6 | 50.0% → 77.8% |   1 → 7 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
-
-##### `HeapRegionManager::par_iterate` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Callee                                                              | Location       |
-| -----: | ----: | -------------: | ------: | ------------------------------------------------------------------- | -------------- |
-|    new |    +9 |   0.0% → 69.2% |   0 → 9 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region` | `libjvm.dylib` |
-| -33.3% |    -2 | 100.0% → 30.8% |   6 → 4 | `G1AdjustRegionClosure::do_heap_region`                             | `libjvm.dylib` |
-
-##### `G1FullGCMarker::mark_object` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Callee                                   | Location       |
-| -----: | ----: | ------------: | ------: | ---------------------------------------- | -------------- |
-| -33.3% |    -2 | 42.9% → 20.0% |   6 → 4 | `G1RegionMarkStatsCache::add_live_words` | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::work` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Callee                                               | Location       |
-| ------: | ----: | -------------: | ------: | ---------------------------------------------------- | -------------- |
-| +350.0% |    +7 | 66.7% → 100.0% |   2 → 9 | `G1FullGCCompactTask::compact_region`                | `libjvm.dylib` |
-| removed |    -1 |   33.3% → 0.0% |   1 → 0 | `G1FullGCCompactTask::G1CompactRegionClosure::apply` | `libjvm.dylib` |
-
-##### `G1FullGCMarker::follow_marking_stacks` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                          | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------------------------------- | -------------- |
-|  +44.4% |    +4 | 50.0% → 56.5% |  9 → 13 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `libjvm.dylib` |
-|  +50.0% |    +3 | 33.3% → 39.1% |   6 → 9 | `G1FullGCMarker::publish_and_drain_oop_tasks`                   | `libjvm.dylib` |
-|  -50.0% |    -1 |  11.1% → 4.3% |   2 → 1 | `G1FullGCMarker::mark_object`                                   | `libjvm.dylib` |
-| removed |    -1 |   5.6% → 0.0% |   1 → 0 | `G1FullGCMarker::follow_object`                                 | `libjvm.dylib` |
-
-##### `G1FullGCCompactTask::G1CompactRegionClosure::apply` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                             | Location       |
-| ------: | ----: | ------------: | ------: | -------------------------------------------------- | -------------- |
-| +400.0% |    +4 | 50.0% → 71.4% |   1 → 5 | `G1FullGCCompactTask::copy_object_to_new_location` | `libjvm.dylib` |
-
-##### `G1YoungCollector::post_evacuate_collection_set` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Callee                                                | Location       |
-| ------: | ----: | -------------: | ------: | ----------------------------------------------------- | -------------- |
-| +300.0% |    +3 | 100.0% → 66.7% |   1 → 4 | `WorkerThreads::run_task`                             | `libjvm.dylib` |
-|     new |    +1 |   0.0% → 16.7% |   0 → 1 | `G1CollectedHeap::expand_heap_after_young_collection` | `libjvm.dylib` |
-|     new |    +1 |   0.0% → 16.7% |   0 → 1 | `ReferenceProcessor::set_active_mt_degree`            | `libjvm.dylib` |
-
-##### `G1ParallelCleaningTask::work` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Callee                         | Location       |
-| ------: | ----: | -----: | ------: | ------------------------------ | -------------- |
-| +400.0% |    +4 | 100.0% |   1 → 5 | `CodeCacheUnloadingTask::work` | `libjvm.dylib` |
-
-##### `G1YoungCollector::collect` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                                      | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------------------------------------------- | -------------- |
-| +500.0% |    +5 | 16.7% → 66.7% |   1 → 6 | `G1YoungCollector::post_evacuate_collection_set`                            | `libjvm.dylib` |
-| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1Analytics::report_card_scan_to_merge_ratio`                              | `libjvm.dylib` |
-|  -50.0% |    -1 | 33.3% → 11.1% |   2 → 1 | `G1YoungCollector::evacuate_initial_collection_set`                         | `libjvm.dylib` |
-| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1PreEvacuateCollectionSetBatchTask::~G1PreEvacuateCollectionSetBatchTask` | `libjvm.dylib` |
-| removed |    -1 |  16.7% → 0.0% |   1 → 0 | `G1YoungCollector::pre_evacuate_collection_set`                             | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                      | Location       |
-| -----: | ----: | -----: | ------: | --------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `G1YoungCollector::collect` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                                                     | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------------------------- | -------------- |
-| +50.0% |    +3 | 100.0% |   6 → 9 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `libjvm.dylib` |
-
-##### `G1PageBasedVirtualSpace::uncommit` (`libjvm.dylib`)
-
-|  Change | Delta |      % | Samples | Callee                   | Location       |
-| ------: | ----: | -----: | ------: | ------------------------ | -------------- |
-| +200.0% |    +2 | 100.0% |   1 → 3 | `os::pd_uncommit_memory` | `libjvm.dylib` |
-
-##### `HeapRegionManager::uncommit_regions` (`libjvm.dylib`)
-
-|  Change | Delta |              % | Samples | Callee                                                   | Location       |
-| ------: | ----: | -------------: | ------: | -------------------------------------------------------- | -------------- |
-| +100.0% |    +1 | 100.0% → 66.7% |   1 → 2 | `G1RegionsLargerThanCommitSizeMapper::uncommit_regions`  | `libjvm.dylib` |
-|     new |    +1 |   0.0% → 33.3% |   0 → 1 | `G1RegionsSmallerThanCommitSizeMapper::uncommit_regions` | `libjvm.dylib` |
 
 ##### `LockTracer::UnsafeParkHook` (`libasyncProfiler.dylib`)
 
@@ -4554,6 +4576,100 @@ Callees with the largest change in contribution to each function's total samples
 |  -25.0% |    -1 | 22.2% → 21.4% |   4 → 3 | `next(): Object`                                | `java.util.HashMap$EntryIterator` |
 | removed |    -1 |   5.6% → 0.0% |   1 → 0 | `hasNext()`                                     | `java.util.HashMap$HashIterator`  |
 
+##### `G1ParEvacuateFollowersClosure::offer_termination` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                              | Location       |
+| -----: | ----: | -----: | ------: | ----------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `TaskTerminator::offer_termination` | `libjvm.dylib` |
+
+##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                                             | Location       |
+| -----: | ----: | -----: | ------: | -------------------------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::offer_termination` | `libjvm.dylib` |
+
+##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                                   | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------- | -------------- |
+| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
+
+##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Callee                                         | Location       |
+| -----: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
+| -88.9% |   -16 | 94.7% → 66.7% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
+
+##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
+
+| Change | Delta |              % | Samples | Callee                                     | Location       |
+| -----: | ----: | -------------: | ------: | ------------------------------------------ | -------------- |
+| -50.0% |    -1 | 50.0% → 100.0% |   2 → 1 | `G1CollectedHeap::attempt_allocation_slow` | `libjvm.dylib` |
+
+##### `G1ConcurrentRefineThread::run_service` (`libjvm.dylib`)
+
+|  Change | Delta |            % | Samples | Callee                                                        | Location       |
+| ------: | ----: | -----------: | ------: | ------------------------------------------------------------- | -------------- |
+| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` | `libjvm.dylib` |
+| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step`         | `libjvm.dylib` |
+
+##### `G1ServiceThread::wait_for_task` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                  | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `Monitor::wait_without_safepoint_check` | `libjvm.dylib` |
+
+##### `G1AdjustRegionClosure::do_heap_region` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                                                          | Location       |
+| -----: | ----: | -----: | ------: | --------------------------------------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` | `libjvm.dylib` |
+
+##### `G1FullGCAdjustTask::work` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Callee                           | Location       |
+| -----: | ----: | -----: | ------: | -------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
+
+##### `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                  | Location       |
+| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `Monitor::wait_without_safepoint_check` | `libjvm.dylib` |
+
+##### `G1BatchedTask::work` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                                    | Location                   |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------------------------- | -------------------------- |
+|     new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1PostEvacuateCollectionSetCleanupTask2::FreeCollectionSetTask::do_work` | `libjvm.dylib`             |
+| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `_platform_memset`                                                        | `libsystem_platform.dylib` |
+| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `G1ParScanThreadStateSet::flush_stats`                                    | `libjvm.dylib`             |
+| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `CompositeElapsedCounterSource::now`                                      | `libjvm.dylib`             |
+
+##### `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                | Location       |
+| ------: | ----: | ------------: | ------: | --------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CardSet::occupied` | `libjvm.dylib` |
+
+##### `G1CollectionSet::iterate` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                      | Location       |
+| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
+
+##### `G1ConcurrentRefine::adjust_threads_periodically` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                     | Location       |
+| ------: | ----: | ------------: | ------: | -------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CollectionSet::iterate` | `libjvm.dylib` |
+
+##### `G1PrimaryConcurrentRefineThread::do_refinement_step` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                            | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically` | `libjvm.dylib` |
+
 ##### `CompileBroker::invoke_compiler_on_method` (`libjvm.dylib`)
 
 |  Change | Delta |             % | Samples | Callee                          | Location       |
@@ -4687,100 +4803,6 @@ Callees with the largest change in contribution to each function's total samples
 | +100.0% |    +2 |  6.1% → 12.9% |   2 → 4 | `Matcher::match`                  | `libjvm.dylib` |
 |  -33.3% |    -1 |   9.1% → 6.5% |   3 → 2 | `PhaseOutput::Output`             | `libjvm.dylib` |
 | removed |    -1 |   3.0% → 0.0% |   1 → 0 | `PhaseCFG::PhaseCFG`              | `libjvm.dylib` |
-
-##### `G1ParEvacuateFollowersClosure::offer_termination` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                              | Location       |
-| -----: | ----: | -----: | ------: | ----------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `TaskTerminator::offer_termination` | `libjvm.dylib` |
-
-##### `G1ParEvacuateFollowersClosure::do_void` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                                             | Location       |
-| -----: | ----: | -----: | ------: | -------------------------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::offer_termination` | `libjvm.dylib` |
-
-##### `G1EvacuateRegionsTask::evacuate_live_objects` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                                   | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------- | -------------- |
-| -88.9% |   -16 | 100.0% |  18 → 2 | `G1ParEvacuateFollowersClosure::do_void` | `libjvm.dylib` |
-
-##### `G1EvacuateRegionsBaseTask::work` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Callee                                         | Location       |
-| -----: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
-| -88.9% |   -16 | 94.7% → 66.7% |  18 → 2 | `G1EvacuateRegionsTask::evacuate_live_objects` | `libjvm.dylib` |
-
-##### `G1CollectedHeap::mem_allocate` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Callee                                     | Location       |
-| -----: | ----: | -------------: | ------: | ------------------------------------------ | -------------- |
-| -50.0% |    -1 | 50.0% → 100.0% |   2 → 1 | `G1CollectedHeap::attempt_allocation_slow` | `libjvm.dylib` |
-
-##### `G1ConcurrentRefineThread::run_service` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Samples | Callee                                                        | Location       |
-| ------: | ----: | -----------: | ------: | ------------------------------------------------------------- | -------------- |
-| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` | `libjvm.dylib` |
-| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `G1PrimaryConcurrentRefineThread::do_refinement_step`         | `libjvm.dylib` |
-
-##### `G1ServiceThread::wait_for_task` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                  | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `Monitor::wait_without_safepoint_check` | `libjvm.dylib` |
-
-##### `G1AdjustRegionClosure::do_heap_region` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                                                          | Location       |
-| -----: | ----: | -----: | ------: | --------------------------------------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` | `libjvm.dylib` |
-
-##### `G1FullGCAdjustTask::work` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                           | Location       |
-| -----: | ----: | -----: | ------: | -------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
-
-##### `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                  | Location       |
-| ------: | ----: | ------------: | ------: | --------------------------------------- | -------------- |
-| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `Monitor::wait_without_safepoint_check` | `libjvm.dylib` |
-
-##### `G1BatchedTask::work` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                                    | Location                   |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------------------------------- | -------------------------- |
-|     new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1PostEvacuateCollectionSetCleanupTask2::FreeCollectionSetTask::do_work` | `libjvm.dylib`             |
-| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `_platform_memset`                                                        | `libsystem_platform.dylib` |
-| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `G1ParScanThreadStateSet::flush_stats`                                    | `libjvm.dylib`             |
-| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `CompositeElapsedCounterSource::now`                                      | `libjvm.dylib`             |
-
-##### `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                | Location       |
-| ------: | ----: | ------------: | ------: | --------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CardSet::occupied` | `libjvm.dylib` |
-
-##### `G1CollectionSet::iterate` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                      | Location       |
-| ------: | ----: | ------------: | ------: | ----------------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::RemSetSamplingClosure::do_heap_region` | `libjvm.dylib` |
-
-##### `G1ConcurrentRefine::adjust_threads_periodically` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                     | Location       |
-| ------: | ----: | ------------: | ------: | -------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CollectionSet::iterate` | `libjvm.dylib` |
-
-##### `G1PrimaryConcurrentRefineThread::do_refinement_step` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                            | Location       |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ConcurrentRefine::adjust_threads_periodically` | `libjvm.dylib` |
 
 ## Hottest call stacks
 

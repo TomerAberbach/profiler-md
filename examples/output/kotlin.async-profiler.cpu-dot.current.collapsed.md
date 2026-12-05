@@ -5,10 +5,10 @@ Collected 1,319 samples.
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
 | Compiler          | 47.7% |     629 |
-| Native            | 34.4% |     454 |
+| Native            | 32.4% |     427 |
 | Ours              | 10.4% |     137 |
+| Garbage collector |  4.5% |      59 |
 | Standard library  |  3.9% |      51 |
-| Garbage collector |  2.4% |      32 |
 | JIT               |  1.1% |      15 |
 | Unknown           |  0.1% |       1 |
 
@@ -134,15 +134,15 @@ Categories accounting for at least 1.0% of self samples.
 | 0.8% |      10 | `fwd_copy_again`                                                                                                                                         | `<unknown>` |
 | 0.7% |       9 | `InstanceKlass::find_method_index`                                                                                                                       | `<unknown>` |
 | 0.7% |       9 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
-| 0.7% |       9 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>`                             | `<unknown>` |
 | 0.6% |       8 | `inflate`                                                                                                                                                | `<unknown>` |
-| 0.5% |       7 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                   | `<unknown>` |
 | 0.5% |       7 | `Arena::contains`                                                                                                                                        | `<unknown>` |
-| 0.5% |       6 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                           | `<unknown>` |
 | 0.5% |       6 | `inflate_table`                                                                                                                                          | `<unknown>` |
 | 0.5% |       6 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
 | 0.4% |       5 | `__psynch_cvbroad`                                                                                                                                       | `<unknown>` |
 | 0.4% |       5 | `Dictionary::find`                                                                                                                                       | `<unknown>` |
+| 0.4% |       5 | `SymbolTable::lookup_shared`                                                                                                                             | `<unknown>` |
+| 0.3% |       4 | `UTF8::is_legal_utf8`                                                                                                                                    | `<unknown>` |
+| 0.3% |       4 | `CodeCache::make_marked_nmethods_deoptimized`                                                                                                            | `<unknown>` |
 
 ##### Ours
 
@@ -169,6 +169,28 @@ Categories accounting for at least 1.0% of self samples.
 | 0.1% |       1 | `<init>`                                                     | `org.jetbrains.kotlin.utils.SmartSet`                                                                    |
 | 0.1% |       1 | `loadProperty`                                               | `org.jetbrains.kotlin.fir.deserialization.FirMemberDeserializer`                                         |
 
+##### Garbage collector
+
+|    % | Samples | Function                                                                                                                     | Location    |
+| ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 0.7% |       9 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+| 0.5% |       7 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
+| 0.5% |       7 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `<unknown>` |
+| 0.5% |       6 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `<unknown>` |
+| 0.5% |       6 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
+| 0.3% |       4 | `G1CardSet::add_card`                                                                                                        | `<unknown>` |
+| 0.3% |       4 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `<unknown>` |
+| 0.2% |       3 | `G1CodeRootSet::add`                                                                                                         | `<unknown>` |
+| 0.2% |       2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
+| 0.2% |       2 | `G1CardSet::add_to_howl`                                                                                                     | `<unknown>` |
+| 0.2% |       2 | `G1CMBitMap::iterate`                                                                                                        | `<unknown>` |
+| 0.2% |       2 | `G1CardSetHashTable::get_or_add`                                                                                             | `<unknown>` |
+| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `<unknown>` |
+| 0.1% |       1 | `G1SATBMarkQueueSet::filter`                                                                                                 | `<unknown>` |
+| 0.1% |       1 | `G1AllocRegion::new_alloc_region_and_allocate`                                                                               | `<unknown>` |
+| 0.1% |       1 | `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>`                                                          | `<unknown>` |
+| 0.1% |       1 | `G1CardSet::add_to_container`                                                                                                | `<unknown>` |
+
 ##### Standard library
 
 |    % | Samples | Function                      | Location                                                 |
@@ -193,23 +215,6 @@ Categories accounting for at least 1.0% of self samples.
 | 0.1% |       1 | `equals`                      | `java.util.Objects`                                      |
 | 0.1% |       1 | `throwParameterIsNullNPE`     | `kotlin.jvm.internal.Intrinsics`                         |
 | 0.1% |       1 | `clinit`                      | `java.lang.invoke.InvokerBytecodeGenerator`              |
-
-##### Garbage collector
-
-|    % | Samples | Function                                                                          | Location    |
-| ---: | ------: | --------------------------------------------------------------------------------- | ----------- |
-| 0.5% |       7 | `G1ParScanThreadState::do_copy_to_survivor_space`                                 | `<unknown>` |
-| 0.5% |       6 | `G1ParScanThreadState::trim_queue_to_threshold`                                   | `<unknown>` |
-| 0.3% |       4 | `G1CardSet::add_card`                                                             | `<unknown>` |
-| 0.2% |       3 | `G1CodeRootSet::add`                                                              | `<unknown>` |
-| 0.2% |       2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`          | `<unknown>` |
-| 0.2% |       2 | `G1CardSet::add_to_howl`                                                          | `<unknown>` |
-| 0.2% |       2 | `G1CMBitMap::iterate`                                                             | `<unknown>` |
-| 0.2% |       2 | `G1CardSetHashTable::get_or_add`                                                  | `<unknown>` |
-| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
-| 0.1% |       1 | `G1SATBMarkQueueSet::filter`                                                      | `<unknown>` |
-| 0.1% |       1 | `G1AllocRegion::new_alloc_region_and_allocate`                                    | `<unknown>` |
-| 0.1% |       1 | `G1CardSet::add_to_container`                                                     | `<unknown>` |
 
 ##### JIT
 
@@ -452,17 +457,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------------------------- | ----------- |
 | 100.0% |       7 | `LinearScanWalker::alloc_free_reg` | `<unknown>` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
-
-|      % | Samples | Caller                                                                   | Location    |
-| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
-| 100.0% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
-
 ##### `Arena::contains` (`<unknown>`)
 
 |      % | Samples | Caller           | Location    |
 | -----: | ------: | ---------------- | ----------- |
 | 100.0% |       7 | `Matcher::xform` | `<unknown>` |
+
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
@@ -480,12 +485,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 16.7% |       1 | `ProjNode::is_uncommon_trap_proj`           | `<unknown>` |
 | 16.7% |       1 | `PhaseIdealLoop::Dominators`                | `<unknown>` |
 
-##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
-
-|      % | Samples | Caller                                         | Location    |
-| -----: | ------: | ---------------------------------------------- | ----------- |
-| 100.0% |       6 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
-
 ##### `inflate_table` (`<unknown>`)
 
 |      % | Samples | Caller    | Location    |
@@ -498,6 +497,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | --------------------------------------- | ----------- |
 | 83.3% |       5 | `ciObjectFactory::get_symbol`           | `<unknown>` |
 | 16.7% |       1 | `AnnotationCollector::annotation_index` | `<unknown>` |
+
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       6 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
 
 ##### `G1ParScanThreadState::trim_queue_to_threshold` (`<unknown>`)
 
@@ -529,6 +534,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 60.0% |       3 | `SystemDictionary::resolve_instance_class_or_null`           | `<unknown>` |
 | 40.0% |       2 | `SystemDictionary::find_constrained_instance_or_array_klass` | `<unknown>` |
 
+##### `SymbolTable::lookup_shared` (`<unknown>`)
+
+|     % | Samples | Caller                     | Location    |
+| ----: | ------: | -------------------------- | ----------- |
+| 60.0% |       3 | `SymbolTable::lookup_only` | `<unknown>` |
+| 40.0% |       2 | `SymbolTable::new_symbol`  | `<unknown>` |
+
 ##### `checkNotNullParameter` (`kotlin.jvm.internal.Intrinsics`)
 
 |     % | Samples | Caller                                   | Location                                                                         |
@@ -539,6 +551,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 20.0% |       1 | `isIntersection`                         | `org.jetbrains.kotlin.resolve.calls.inference.model.NewConstraintSystemImpl`     |
 | 20.0% |       1 | `isClassType`                            | `org.jetbrains.kotlin.types.model.TypeSystemContextContextualKt`                 |
 
+##### `UTF8::is_legal_utf8` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       4 | `ClassFileParser::parse_constant_pool_entries` | `<unknown>` |
+
+##### `CodeCache::make_marked_nmethods_deoptimized` (`<unknown>`)
+
+|      % | Samples | Caller                                  | Location    |
+| -----: | ------: | --------------------------------------- | ----------- |
+| 100.0% |       4 | `Deoptimization::deoptimize_all_marked` | `<unknown>` |
+
 ##### `G1CardSet::add_card` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                                 | Location    |
@@ -546,6 +570,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       2 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
 | 25.0% |       1 | `G1CardSet::transfer_cards_in_howl`                                                                    | `<unknown>` |
 | 25.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object`                         | `<unknown>` |
+
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|     % | Samples | Caller                        | Location    |
+| ----: | ------: | ----------------------------- | ----------- |
+| 50.0% |       2 | `G1CMBitMap::iterate`         | `<unknown>` |
+| 25.0% |       1 | `G1CMTask::do_marking_step`   | `<unknown>` |
+| 25.0% |       1 | `G1CMTask::drain_local_queue` | `<unknown>` |
 
 ##### `G1CodeRootSet::add` (`<unknown>`)
 
@@ -593,24 +625,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | ------------------------------------------------------- |
 | 100.0% |       2 | `isArrayTypeOrNullableArrayType` | `org.jetbrains.kotlin.fir.types.ConeBuiltinTypeUtilsKt` |
 
-##### `checkIndex` (`java.lang.String`)
-
-|      % | Samples | Caller   | Location                 |
-| -----: | ------: | -------- | ------------------------ |
-| 100.0% |       2 | `charAt` | `java.lang.StringLatin1` |
-
-##### `sanitizeStackTrace` (`kotlin.jvm.internal.Intrinsics`)
-
-|      % | Samples | Caller                    | Location                         |
-| -----: | ------: | ------------------------- | -------------------------------- |
-| 100.0% |       2 | `throwParameterIsNullNPE` | `kotlin.jvm.internal.Intrinsics` |
-
-##### `putVal` (`java.util.HashMap`)
-
-|      % | Samples | Caller | Location            |
-| -----: | ------: | ------ | ------------------- |
-| 100.0% |       2 | `put`  | `java.util.HashMap` |
-
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` (`<unknown>`)
 
 |      % | Samples | Caller                                                                             | Location    |
@@ -634,6 +648,24 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                | Location    |
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       2 | `G1CardSet::add_card` | `<unknown>` |
+
+##### `checkIndex` (`java.lang.String`)
+
+|      % | Samples | Caller   | Location                 |
+| -----: | ------: | -------- | ------------------------ |
+| 100.0% |       2 | `charAt` | `java.lang.StringLatin1` |
+
+##### `sanitizeStackTrace` (`kotlin.jvm.internal.Intrinsics`)
+
+|      % | Samples | Caller                    | Location                         |
+| -----: | ------: | ------------------------- | -------------------------------- |
+| 100.0% |       2 | `throwParameterIsNullNPE` | `kotlin.jvm.internal.Intrinsics` |
+
+##### `putVal` (`java.util.HashMap`)
+
+|      % | Samples | Caller | Location            |
+| -----: | ------: | ------ | ------------------- |
+| 100.0% |       2 | `put`  | `java.util.HashMap` |
 
 ##### `zero_blocks` (`<unknown>`)
 
@@ -738,6 +770,36 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------- | ----------------------------------------------------------------- |
 | 100.0% |       1 | `deserializeClassToSymbol` | `org.jetbrains.kotlin.fir.deserialization.ClassDeserializationKt` |
 
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
+
+|      % | Samples | Caller                                                                             | Location    |
+| -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
+
+##### `G1SATBMarkQueueSet::filter` (`<unknown>`)
+
+|      % | Samples | Caller                                   | Location    |
+| -----: | ------: | ---------------------------------------- | ----------- |
+| 100.0% |       1 | `SATBMarkQueueSet::enqueue_known_active` | `<unknown>` |
+
+##### `G1AllocRegion::new_alloc_region_and_allocate` (`<unknown>`)
+
+|      % | Samples | Caller                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |       1 | `G1CollectedHeap::attempt_allocation_slow` | `<unknown>` |
+
+##### `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>` (`<unknown>`)
+
+|      % | Samples | Caller                     | Location    |
+| -----: | ------: | -------------------------- | ----------- |
+| 100.0% |       1 | `ClassLoaderData::oops_do` | `<unknown>` |
+
+##### `G1CardSet::add_to_container` (`<unknown>`)
+
+|      % | Samples | Caller                                                                      | Location    |
+| -----: | ------: | --------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>` | `<unknown>` |
+
 ##### `invokeExact_MT` (`java.lang.invoke.Invokers$Holder`)
 
 |      % | Samples | Caller   | Location                                  |
@@ -833,30 +895,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                        | Location                                    |
 | -----: | ------: | ----------------------------- | ------------------------------------------- |
 | 100.0% |       1 | `generateCustomizedCodeBytes` | `java.lang.invoke.InvokerBytecodeGenerator` |
-
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
-
-|      % | Samples | Caller                                                                             | Location    |
-| -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
-
-##### `G1SATBMarkQueueSet::filter` (`<unknown>`)
-
-|      % | Samples | Caller                                   | Location    |
-| -----: | ------: | ---------------------------------------- | ----------- |
-| 100.0% |       1 | `SATBMarkQueueSet::enqueue_known_active` | `<unknown>` |
-
-##### `G1AllocRegion::new_alloc_region_and_allocate` (`<unknown>`)
-
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       1 | `G1CollectedHeap::attempt_allocation_slow` | `<unknown>` |
-
-##### `G1CardSet::add_to_container` (`<unknown>`)
-
-|      % | Samples | Caller                                                                      | Location    |
-| -----: | ------: | --------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>` | `<unknown>` |
 
 ##### `I2C/C2I adapters(0xbab)` (`<unknown>`)
 
@@ -976,6 +1014,31 @@ Categories accounting for at least 1.0% of self samples.
 | 16.6% |     219 | `executePhase`                             | `org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase` |
 | 12.1% |     160 | `resolveAndCheckFir`                       | `org.jetbrains.kotlin.fir.pipeline.FirUtilsKt`                   |
 
+##### Garbage collector
+
+|    % | Samples | Function                                                                                                                                                        | Location    |
+| ---: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 3.0% |      39 | `G1EvacuateRegionsBaseTask::work`                                                                                                                               | `<unknown>` |
+| 2.3% |      30 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                                                                 | `<unknown>` |
+| 1.5% |      20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region`                                                                              | `<unknown>` |
+| 1.5% |      20 | `HeapRegionManager::par_iterate`                                                                                                                                | `<unknown>` |
+| 1.5% |      20 | `G1RebuildRSAndScrubTask::work`                                                                                                                                 | `<unknown>` |
+| 1.4% |      19 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                                                        | `<unknown>` |
+| 1.3% |      17 | `G1EvacuateRegionsTask::scan_roots`                                                                                                                             | `<unknown>` |
+| 1.2% |      16 | `G1ParEvacuateFollowersClosure::do_void`                                                                                                                        | `<unknown>` |
+| 1.2% |      16 | `G1EvacuateRegionsTask::evacuate_live_objects`                                                                                                                  | `<unknown>` |
+| 1.1% |      15 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                          | `<unknown>` |
+| 1.1% |      15 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                                                               | `<unknown>` |
+| 1.1% |      15 | `G1ParScanThreadState::steal_and_trim_queue`                                                                                                                    | `<unknown>` |
+| 1.1% |      14 | `G1ScanHRForRegionClosure::scan_memregion`                                                                                                                      | `<unknown>` |
+| 1.1% |      14 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
+| 1.1% |      14 | `G1ScanHRForRegionClosure::scan_heap_roots`                                                                                                                     | `<unknown>` |
+| 1.1% |      14 | `G1ScanHRForRegionClosure::do_heap_region`                                                                                                                      | `<unknown>` |
+| 1.1% |      14 | `G1RemSet::scan_heap_roots`                                                                                                                                     | `<unknown>` |
+| 1.0% |      13 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                                                               | `<unknown>` |
+| 0.9% |      12 | `G1CMTask::do_marking_step`                                                                                                                                     | `<unknown>` |
+| 0.9% |      12 | `G1CMConcurrentMarkingTask::work`                                                                                                                               | `<unknown>` |
+
 ##### Standard library
 
 |     % | Samples | Function            | Location                                              |
@@ -1000,31 +1063,6 @@ Categories accounting for at least 1.0% of self samples.
 |  0.8% |      10 | `getValue`          | `kotlin.SynchronizedLazyImpl`                         |
 |  0.6% |       8 | `linkCallSiteImpl`  | `java.lang.invoke.MethodHandleNatives`                |
 |  0.6% |       8 | `linkCallSite`      | `java.lang.invoke.MethodHandleNatives`                |
-
-##### Garbage collector
-
-|    % | Samples | Function                                                                           | Location    |
-| ---: | ------: | ---------------------------------------------------------------------------------- | ----------- |
-| 3.0% |      39 | `G1EvacuateRegionsBaseTask::work`                                                  | `<unknown>` |
-| 2.3% |      30 | `G1ParScanThreadState::trim_queue_to_threshold`                                    | `<unknown>` |
-| 1.5% |      20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
-| 1.5% |      20 | `HeapRegionManager::par_iterate`                                                   | `<unknown>` |
-| 1.5% |      20 | `G1RebuildRSAndScrubTask::work`                                                    | `<unknown>` |
-| 1.4% |      19 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`           | `<unknown>` |
-| 1.3% |      17 | `G1EvacuateRegionsTask::scan_roots`                                                | `<unknown>` |
-| 1.2% |      16 | `G1ParEvacuateFollowersClosure::do_void`                                           | `<unknown>` |
-| 1.2% |      16 | `G1EvacuateRegionsTask::evacuate_live_objects`                                     | `<unknown>` |
-| 1.1% |      15 | `G1ParScanThreadState::do_copy_to_survivor_space`                                  | `<unknown>` |
-| 1.1% |      15 | `G1ParScanThreadState::steal_and_trim_queue`                                       | `<unknown>` |
-| 1.1% |      14 | `G1ScanHRForRegionClosure::scan_memregion`                                         | `<unknown>` |
-| 1.1% |      14 | `G1ScanHRForRegionClosure::scan_heap_roots`                                        | `<unknown>` |
-| 1.1% |      14 | `G1ScanHRForRegionClosure::do_heap_region`                                         | `<unknown>` |
-| 1.1% |      14 | `G1RemSet::scan_heap_roots`                                                        | `<unknown>` |
-| 1.0% |      13 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`  | `<unknown>` |
-| 0.9% |      12 | `G1CMTask::do_marking_step`                                                        | `<unknown>` |
-| 0.9% |      12 | `G1CMConcurrentMarkingTask::work`                                                  | `<unknown>` |
-| 0.8% |      10 | `G1CMBitMap::iterate`                                                              | `<unknown>` |
-| 0.7% |       9 | `G1CardSet::add_card`                                                              | `<unknown>` |
 
 ##### JIT
 
@@ -1566,15 +1604,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------- | ----------- |
 | 100.0% |      16 | `G1EvacuateRegionsBaseTask::work` | `<unknown>` |
 
-##### `getValue` (`kotlin.UnsafeLazyImpl`)
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
 
-|     % | Samples | Caller                                                 | Location                                                                           |
-| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| 66.7% |      10 | `resolveVariableAccessAndSelectCandidateImpl$lambda$1` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                           |
-| 13.3% |       2 | `getSystem`                                            | `org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate`                       |
-|  6.7% |       1 | `getReversedFilteredLocalScopes`                       | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerDataElementsForName`            |
-|  6.7% |       1 | `approximateParametrizedType$lambda$1`                 | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                              |
-|  6.7% |       1 | `getClassifierResolverResult`                          | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.PlainJavaClassifierType` |
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |      15 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
@@ -1588,11 +1622,27 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------- | ----------- |
 | 100.0% |      15 | `G1ParEvacuateFollowersClosure::do_void` | `<unknown>` |
 
+##### `getValue` (`kotlin.UnsafeLazyImpl`)
+
+|     % | Samples | Caller                                                 | Location                                                                           |
+| ----: | ------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 66.7% |      10 | `resolveVariableAccessAndSelectCandidateImpl$lambda$1` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver`                           |
+| 13.3% |       2 | `getSystem`                                            | `org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate`                       |
+|  6.7% |       1 | `getReversedFilteredLocalScopes`                       | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerDataElementsForName`            |
+|  6.7% |       1 | `approximateParametrizedType$lambda$1`                 | `org.jetbrains.kotlin.types.AbstractTypeApproximator`                              |
+|  6.7% |       1 | `getClassifierResolverResult`                          | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.PlainJavaClassifierType` |
+
 ##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                                                                          | Location    |
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      14 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
+
+##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` (`<unknown>`)
+
+|      % | Samples | Caller                                      | Location    |
+| -----: | ------: | ------------------------------------------- | ----------- |
+| 100.0% |      14 | `G1ScanHRForRegionClosure::scan_heap_roots` | `<unknown>` |
 
 ##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
 
@@ -1618,15 +1668,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      13 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 
-##### `getValue` (`kotlin.SafePublicationLazyImpl`)
-
-|     % | Samples | Caller                                     | Location                                                                          |
-| ----: | ------: | ------------------------------------------ | --------------------------------------------------------------------------------- |
-| 58.3% |       7 | `getJavaField`                             | `kotlin.reflect.jvm.internal.DescriptorKProperty`                                 |
-| 25.0% |       3 | `getAnnotationInfo`                        | `org.jetbrains.kotlin.fir.java.deserialization.JvmBinaryAnnotationDeserializer`   |
-|  8.3% |       1 | `getOptionalAnnotationClassNamesByPackage` | `org.jetbrains.kotlin.fir.java.deserialization.OptionalAnnotationClassesProvider` |
-|  8.3% |       1 | `getImplicitScope`                         | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue`                    |
-
 ##### `G1CMTask::do_marking_step` (`<unknown>`)
 
 |      % | Samples | Caller                            | Location    |
@@ -1639,6 +1680,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------- | ----------- |
 | 100.0% |      12 | `WorkerThread::run` | `<unknown>` |
 
+##### `getValue` (`kotlin.SafePublicationLazyImpl`)
+
+|     % | Samples | Caller                                     | Location                                                                          |
+| ----: | ------: | ------------------------------------------ | --------------------------------------------------------------------------------- |
+| 58.3% |       7 | `getJavaField`                             | `kotlin.reflect.jvm.internal.DescriptorKProperty`                                 |
+| 25.0% |       3 | `getAnnotationInfo`                        | `org.jetbrains.kotlin.fir.java.deserialization.JvmBinaryAnnotationDeserializer`   |
+|  8.3% |       1 | `getOptionalAnnotationClassNamesByPackage` | `org.jetbrains.kotlin.fir.java.deserialization.OptionalAnnotationClassesProvider` |
+|  8.3% |       1 | `getImplicitScope`                         | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue`                    |
+
 ##### `getValue` (`kotlin.SynchronizedLazyImpl`)
 
 |     % | Samples | Caller                         | Location                                                                 |
@@ -1648,20 +1698,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 10.0% |       1 | `invokeLowerings$lambda$2`     | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory`                   |
 | 10.0% |       1 | `getMAP`                       | `org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrorsDefaultMessages` |
 | 10.0% |       1 | `getAnnotations`               | `org.jetbrains.kotlin.ir.descriptors.IrBasedDeclarationDescriptor`       |
-
-##### `G1CMBitMap::iterate` (`<unknown>`)
-
-|      % | Samples | Caller                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 100.0% |      10 | `G1CMTask::do_marking_step` | `<unknown>` |
-
-##### `G1CardSet::add_card` (`<unknown>`)
-
-|     % | Samples | Caller                                                                                                 | Location    |
-| ----: | ------: | ------------------------------------------------------------------------------------------------------ | ----------- |
-| 88.9% |       8 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
-| 33.3% |       3 | `G1CardSet::transfer_cards_in_howl`                                                                    | `<unknown>` |
-| 11.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object`                         | `<unknown>` |
 
 ##### `linkCallSiteImpl` (`java.lang.invoke.MethodHandleNatives`)
 
@@ -2354,15 +2390,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------- | ----------- |
 | 100.0% |      16 | `G1ParEvacuateFollowersClosure::do_void` | `<unknown>` |
 
-##### `getValue` (`kotlin.UnsafeLazyImpl`)
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
 
-|     % | Samples | Callee   | Location                                                                                              |
-| ----: | ------: | -------- | ----------------------------------------------------------------------------------------------------- |
-| 66.7% |      10 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver$$Lambda.0x000000d8016828a0`                   |
-|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate$$Lambda.0x000000d801670000`               |
-|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerDataElementsForName$$Lambda.0x000000d80165fce0`    |
-|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x000000d80169b7d0`                      |
-|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryJavaClass$$Lambda.0x000000d8016089c8` |
+|     % | Samples | Callee                | Location    |
+| ----: | ------: | --------------------- | ----------- |
+| 53.3% |       8 | `G1CardSet::add_card` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
@@ -2377,11 +2409,27 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 86.7% |      13 | `G1ParScanThreadState::trim_queue_to_threshold`                                                           | `<unknown>` |
 | 13.3% |       2 | `GenericTaskQueueSet<OverflowTaskQueue<ScannerTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` | `<unknown>` |
 
+##### `getValue` (`kotlin.UnsafeLazyImpl`)
+
+|     % | Samples | Callee   | Location                                                                                              |
+| ----: | ------: | -------- | ----------------------------------------------------------------------------------------------------- |
+| 66.7% |      10 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.FirCallResolver$$Lambda.0x000000d8016828a0`                   |
+|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate$$Lambda.0x000000d801670000`               |
+|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.tower.TowerDataElementsForName$$Lambda.0x000000d80165fce0`    |
+|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.types.AbstractTypeApproximator$$Lambda.0x000000d80169b7d0`                      |
+|  6.7% |       1 | `invoke` | `org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryJavaClass$$Lambda.0x000000d8016089c8` |
+
 ##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
 
 |      % | Samples | Callee                                          | Location    |
 | -----: | ------: | ----------------------------------------------- | ----------- |
 | 100.0% |      14 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
+
+##### `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` (`<unknown>`)
+
+|      % | Samples | Callee                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |      14 | `G1ScanHRForRegionClosure::scan_memregion` | `<unknown>` |
 
 ##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
 
@@ -2407,15 +2455,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------ | ----------- |
 | 92.3% |      12 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
-##### `getValue` (`kotlin.SafePublicationLazyImpl`)
-
-|     % | Samples | Callee   | Location                                                                                                     |
-| ----: | ------: | -------- | ------------------------------------------------------------------------------------------------------------ |
-| 58.3% |       7 | `invoke` | `kotlin.reflect.jvm.internal.DescriptorKProperty$$Lambda$0`                                                  |
-| 25.0% |       3 | `invoke` | `org.jetbrains.kotlin.fir.java.deserialization.JvmBinaryAnnotationDeserializer$$Lambda.0x000000d8015d74a0`   |
-|  8.3% |       1 | `invoke` | `org.jetbrains.kotlin.fir.java.deserialization.OptionalAnnotationClassesProvider$$Lambda.0x000000d801476790` |
-|  8.3% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue$$Lambda.0x000000d801655c20`                    |
-
 ##### `G1CMTask::do_marking_step` (`<unknown>`)
 
 |     % | Samples | Callee                                         | Location    |
@@ -2430,6 +2469,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | ----------- |
 | 100.0% |      12 | `G1CMTask::do_marking_step` | `<unknown>` |
 
+##### `getValue` (`kotlin.SafePublicationLazyImpl`)
+
+|     % | Samples | Callee   | Location                                                                                                     |
+| ----: | ------: | -------- | ------------------------------------------------------------------------------------------------------------ |
+| 58.3% |       7 | `invoke` | `kotlin.reflect.jvm.internal.DescriptorKProperty$$Lambda$0`                                                  |
+| 25.0% |       3 | `invoke` | `org.jetbrains.kotlin.fir.java.deserialization.JvmBinaryAnnotationDeserializer$$Lambda.0x000000d8015d74a0`   |
+|  8.3% |       1 | `invoke` | `org.jetbrains.kotlin.fir.java.deserialization.OptionalAnnotationClassesProvider$$Lambda.0x000000d801476790` |
+|  8.3% |       1 | `invoke` | `org.jetbrains.kotlin.fir.resolve.calls.ImplicitReceiverValue$$Lambda.0x000000d801655c20`                    |
+
 ##### `getValue` (`kotlin.SynchronizedLazyImpl`)
 
 |     % | Samples | Callee   | Location                                                                                         |
@@ -2439,21 +2487,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 10.0% |       1 | `invoke` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x000000d801820000`                |
 | 10.0% |       1 | `invoke` | `org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMapKt$$Lambda.0x000000d801141e48` |
 | 10.0% |       1 | `invoke` | `org.jetbrains.kotlin.ir.descriptors.IrBasedDeclarationDescriptor$annotations$2`                 |
-
-##### `G1CMBitMap::iterate` (`<unknown>`)
-
-|     % | Samples | Callee                                         | Location    |
-| ----: | ------: | ---------------------------------------------- | ----------- |
-| 60.0% |       6 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
-| 20.0% |       2 | `G1CMTask::drain_local_queue`                  | `<unknown>` |
-
-##### `G1CardSet::add_card` (`<unknown>`)
-
-|     % | Samples | Callee                           | Location    |
-| ----: | ------: | -------------------------------- | ----------- |
-| 44.4% |       4 | `G1CardSet::add_to_howl`         | `<unknown>` |
-| 22.2% |       2 | `G1CardSetHashTable::get_or_add` | `<unknown>` |
-| 11.1% |       1 | `FreeListAllocator::release`     | `<unknown>` |
 
 ##### `linkCallSiteImpl` (`java.lang.invoke.MethodHandleNatives`)
 

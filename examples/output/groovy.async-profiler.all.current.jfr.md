@@ -5,9 +5,9 @@ Collected 1,684 samples.
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
 | Compiler          | 52.4% |     883 |
-| Native            | 27.4% |     462 |
+| Native            | 26.2% |     441 |
 | Standard library  | 17.5% |     295 |
-| Garbage collector |  1.5% |      26 |
+| Garbage collector |  2.8% |      47 |
 | JIT               |  0.6% |      10 |
 | Ours              |  0.5% |       8 |
 
@@ -129,7 +129,6 @@ Categories accounting for at least 1.0% of self samples.
 | 0.8% |      14 | `_platform_memset`                                                                                                                                       | `libsystem_platform.dylib` |
 | 0.7% |      11 | `__psynch_cvwait`                                                                                                                                        | `libsystem_kernel.dylib`   |
 | 0.7% |      11 | `_platform_memmove`                                                                                                                                      | `libsystem_platform.dylib` |
-| 0.7% |      11 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>`                             | `libjvm.dylib`             |
 | 0.6% |      10 | `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>` | `libjvm.dylib`             |
 | 0.5% |       9 | `bsearch`                                                                                                                                                | `libsystem_c.dylib`        |
 | 0.5% |       9 | `InstanceKlass::find_method_index`                                                                                                                       | `libjvm.dylib`             |
@@ -142,6 +141,7 @@ Categories accounting for at least 1.0% of self samples.
 | 0.3% |       5 | `__psynch_mutexdrop`                                                                                                                                     | `libsystem_kernel.dylib`   |
 | 0.3% |       5 | `vmSymbols::find_sid`                                                                                                                                    | `libjvm.dylib`             |
 | 0.3% |       5 | `ScopeDesc::decode_body`                                                                                                                                 | `libjvm.dylib`             |
+| 0.2% |       4 | `inflate`                                                                                                                                                | `libzip.dylib`             |
 
 ##### Standard library
 
@@ -170,18 +170,25 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Garbage collector
 
-|    % | Samples | Function                                                                          | Location       |
-| ---: | ------: | --------------------------------------------------------------------------------- | -------------- |
-| 0.7% |      11 | `G1ParScanThreadState::do_copy_to_survivor_space`                                 | `libjvm.dylib` |
-| 0.4% |       6 | `G1ParScanThreadState::trim_queue_to_threshold`                                   | `libjvm.dylib` |
-| 0.1% |       2 | `g1_post_barrier_slow`                                                            | `<unknown>`    |
-| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`          | `libjvm.dylib` |
-| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `libjvm.dylib` |
-| 0.1% |       1 | `G1CardSet::add_to_howl`                                                          | `libjvm.dylib` |
-| 0.1% |       1 | `G1CardSet::add_card`                                                             | `libjvm.dylib` |
-| 0.1% |       1 | `HeapRegion::block_size`                                                          | `libjvm.dylib` |
-| 0.1% |       1 | `G1ParScanThreadState::start_partial_objarray`                                    | `libjvm.dylib` |
-| 0.1% |       1 | `G1MergeHeapRootsTask::G1MergeLogBufferCardsClosure::do_card_ptr`                 | `libjvm.dylib` |
+|    % | Samples | Function                                                                                                                     | Location       |
+| ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 0.7% |      11 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| 0.7% |      11 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `libjvm.dylib` |
+| 0.4% |       6 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `libjvm.dylib` |
+| 0.2% |       3 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `libjvm.dylib` |
+| 0.1% |       2 | `g1_post_barrier_slow`                                                                                                       | `<unknown>`    |
+| 0.1% |       2 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `libjvm.dylib` |
+| 0.1% |       2 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `libjvm.dylib` |
+| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `libjvm.dylib` |
+| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `libjvm.dylib` |
+| 0.1% |       1 | `void InstanceMirrorKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>`                                               | `libjvm.dylib` |
+| 0.1% |       1 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                      | `libjvm.dylib` |
+| 0.1% |       1 | `G1CardSet::add_to_howl`                                                                                                     | `libjvm.dylib` |
+| 0.1% |       1 | `G1CardSet::add_card`                                                                                                        | `libjvm.dylib` |
+| 0.1% |       1 | `HeapRegion::block_size`                                                                                                     | `libjvm.dylib` |
+| 0.1% |       1 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                                                     | `libjvm.dylib` |
+| 0.1% |       1 | `G1ParScanThreadState::start_partial_objarray`                                                                               | `libjvm.dylib` |
+| 0.1% |       1 | `G1MergeHeapRootsTask::G1MergeLogBufferCardsClosure::do_card_ptr`                                                            | `libjvm.dylib` |
 
 #### Lines
 
@@ -601,6 +608,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------- | -------------------------------------- |
 | 100.0% |       5 | `equals(Object)` | `jdk.internal.util.StrongReferenceKey` |
 
+##### `inflate` (`libzip.dylib`)
+
+|      % | Samples | Caller                                          | Location       |
+| -----: | ------: | ----------------------------------------------- | -------------- |
+| 100.0% |       4 | `Java_java_util_zip_Inflater_inflateBytesBytes` | `libzip.dylib` |
+
 ##### `closure(ATNConfig, ATNConfigSet, ATNConfigSet, Set, boolean, boolean, PredictionContextCache, int, boolean)` (`groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`)
 
 |     % | Samples | Caller                                                                                                        | Location                                               |
@@ -681,6 +694,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 33.3% |       1 | `invoke(Object, Object)`                                | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
 | 33.3% |       1 | `guard(Object, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$MH.0x00000070012ae400` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                         | Location       |
+| -----: | ------: | ---------------------------------------------- | -------------- |
+| 100.0% |       3 | `void G1CMTask::process_grey_task_entry<true>` | `libjvm.dylib` |
+
 ##### `getLoader(int)` (`jdk.internal.loader.URLClassPath`)
 
 |      % | Samples | Caller                         | Location                           |
@@ -731,6 +750,19 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `toArray()`                                                                                 | `java.lang.PublicMethods`                            |
 | 50.0% |       1 | `invokeStatic(Object, Object, Object, Object, int, Object, Object, Object, Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+|     % | Samples | Caller                        | Location       |
+| ----: | ------: | ----------------------------- | -------------- |
+| 50.0% |       1 | `G1CMBitMap::iterate`         | `libjvm.dylib` |
+| 50.0% |       1 | `G1CMTask::drain_local_queue` | `libjvm.dylib` |
+
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                                                   | Location       |
+| -----: | ------: | ------------------------------------------------------------------------ | -------------- |
+| 100.0% |       2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
+
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` (`libjvm.dylib`)
 
 |      % | Samples | Caller                                                                             | Location       |
@@ -742,6 +774,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                                                                             | Location       |
 | -----: | ------: | ---------------------------------------------------------------------------------- | -------------- |
 | 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
+
+##### `void InstanceMirrorKlass::oop_oop_iterate<narrowOop, G1RebuildRemSetClosure>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                                                   | Location       |
+| -----: | ------: | ------------------------------------------------------------------------ | -------------- |
+| 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
+
+##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                               | Location       |
+| -----: | ------: | ------------------------------------ | -------------- |
+| 100.0% |       1 | `G1ConcurrentMark::scan_root_region` | `libjvm.dylib` |
 
 ##### `G1CardSet::add_to_howl` (`libjvm.dylib`)
 
@@ -760,6 +804,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                                                                          | Location       |
 | -----: | ------: | ------------------------------------------------------------------------------- | -------------- |
 | 100.0% |       1 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` | `libjvm.dylib` |
+
+##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                   | Location       |
+| -----: | ------: | ---------------------------------------- | -------------- |
+| 100.0% |       1 | `G1ParScanThreadState::do_partial_array` | `libjvm.dylib` |
 
 ##### `G1ParScanThreadState::start_partial_objarray` (`libjvm.dylib`)
 
@@ -881,28 +931,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Garbage collector
 
-|    % | Samples | Function                                                                           | Location       |
-| ---: | ------: | ---------------------------------------------------------------------------------- | -------------- |
-| 1.9% |      32 | `G1EvacuateRegionsBaseTask::work`                                                  | `libjvm.dylib` |
-| 1.8% |      30 | `G1ParScanThreadState::trim_queue_to_threshold`                                    | `libjvm.dylib` |
-| 1.3% |      22 | `G1ParScanThreadState::do_copy_to_survivor_space`                                  | `libjvm.dylib` |
-| 1.2% |      20 | `G1EvacuateRegionsTask::scan_roots`                                                | `libjvm.dylib` |
-| 0.9% |      15 | `G1ScanHRForRegionClosure::scan_memregion`                                         | `libjvm.dylib` |
-| 0.9% |      15 | `G1ScanHRForRegionClosure::scan_heap_roots`                                        | `libjvm.dylib` |
-| 0.9% |      15 | `G1ScanHRForRegionClosure::do_heap_region`                                         | `libjvm.dylib` |
-| 0.9% |      15 | `G1RemSet::scan_heap_roots`                                                        | `libjvm.dylib` |
-| 0.7% |      12 | `G1ParEvacuateFollowersClosure::do_void`                                           | `libjvm.dylib` |
-| 0.7% |      12 | `G1EvacuateRegionsTask::evacuate_live_objects`                                     | `libjvm.dylib` |
-| 0.4% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
-| 0.4% |       7 | `HeapRegionManager::par_iterate`                                                   | `libjvm.dylib` |
-| 0.4% |       7 | `G1RebuildRSAndScrubTask::work`                                                    | `libjvm.dylib` |
-| 0.4% |       6 | `G1CMBitMap::iterate`                                                              | `libjvm.dylib` |
-| 0.4% |       6 | `G1CMTask::do_marking_step`                                                        | `libjvm.dylib` |
-| 0.4% |       6 | `G1CMConcurrentMarkingTask::work`                                                  | `libjvm.dylib` |
-| 0.4% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`           | `libjvm.dylib` |
-| 0.4% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`  | `libjvm.dylib` |
-| 0.3% |       5 | `G1RootProcessor::process_java_roots`                                              | `libjvm.dylib` |
-| 0.3% |       5 | `G1RootProcessor::evacuate_roots`                                                  | `libjvm.dylib` |
+|    % | Samples | Function                                                                                                                     | Location       |
+| ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 1.9% |      32 | `G1EvacuateRegionsBaseTask::work`                                                                                            | `libjvm.dylib` |
+| 1.8% |      30 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `libjvm.dylib` |
+| 1.3% |      22 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `libjvm.dylib` |
+| 1.2% |      20 | `G1EvacuateRegionsTask::scan_roots`                                                                                          | `libjvm.dylib` |
+| 0.9% |      15 | `G1ScanHRForRegionClosure::scan_memregion`                                                                                   | `libjvm.dylib` |
+| 0.9% |      15 | `G1ScanHRForRegionClosure::scan_heap_roots`                                                                                  | `libjvm.dylib` |
+| 0.9% |      15 | `G1ScanHRForRegionClosure::do_heap_region`                                                                                   | `libjvm.dylib` |
+| 0.9% |      15 | `G1RemSet::scan_heap_roots`                                                                                                  | `libjvm.dylib` |
+| 0.7% |      12 | `G1ParEvacuateFollowersClosure::do_void`                                                                                     | `libjvm.dylib` |
+| 0.7% |      12 | `G1EvacuateRegionsTask::evacuate_live_objects`                                                                               | `libjvm.dylib` |
+| 0.7% |      11 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| 0.4% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region`                                           | `libjvm.dylib` |
+| 0.4% |       7 | `HeapRegionManager::par_iterate`                                                                                             | `libjvm.dylib` |
+| 0.4% |       7 | `G1RebuildRSAndScrubTask::work`                                                                                              | `libjvm.dylib` |
+| 0.4% |       6 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `libjvm.dylib` |
+| 0.4% |       6 | `G1CMBitMap::iterate`                                                                                                        | `libjvm.dylib` |
+| 0.4% |       6 | `G1CMTask::do_marking_step`                                                                                                  | `libjvm.dylib` |
+| 0.4% |       6 | `G1CMConcurrentMarkingTask::work`                                                                                            | `libjvm.dylib` |
+| 0.4% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `libjvm.dylib` |
+| 0.4% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `libjvm.dylib` |
 
 #### Callers
 
@@ -1381,6 +1431,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------- | -------------- |
 | 100.0% |      12 | `G1EvacuateRegionsBaseTask::work` | `libjvm.dylib` |
 
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+|      % | Samples | Caller                                            | Location       |
+| -----: | ------: | ------------------------------------------------- | -------------- |
+| 100.0% |      11 | `G1ParScanThreadState::do_copy_to_survivor_space` | `libjvm.dylib` |
+
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` (`libjvm.dylib`)
 
 |      % | Samples | Caller                           | Location       |
@@ -1398,6 +1454,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller              | Location       |
 | -----: | ------: | ------------------- | -------------- |
 | 100.0% |       7 | `WorkerThread::run` | `libjvm.dylib` |
+
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+|     % | Samples | Caller                        | Location       |
+| ----: | ------: | ----------------------------- | -------------- |
+| 66.7% |       4 | `G1CMBitMap::iterate`         | `libjvm.dylib` |
+| 33.3% |       2 | `G1CMTask::drain_local_queue` | `libjvm.dylib` |
 
 ##### `G1CMBitMap::iterate` (`libjvm.dylib`)
 
@@ -1429,18 +1492,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller                                                                             | Location       |
 | -----: | ------: | ---------------------------------------------------------------------------------- | -------------- |
 | 100.0% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
-
-##### `G1RootProcessor::process_java_roots` (`libjvm.dylib`)
-
-|      % | Samples | Caller                            | Location       |
-| -----: | ------: | --------------------------------- | -------------- |
-| 100.0% |       5 | `G1RootProcessor::evacuate_roots` | `libjvm.dylib` |
-
-##### `G1RootProcessor::evacuate_roots` (`libjvm.dylib`)
-
-|      % | Samples | Caller                              | Location       |
-| -----: | ------: | ----------------------------------- | -------------- |
-| 100.0% |       5 | `G1EvacuateRegionsTask::scan_roots` | `libjvm.dylib` |
 
 #### Callees
 
@@ -2043,6 +2094,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------- | -------------- |
 | 100.0% |       7 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+|     % | Samples | Callee                                                                                         | Location       |
+| ----: | ------: | ---------------------------------------------------------------------------------------------- | -------------- |
+| 50.0% |       3 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| 16.7% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>`                            | `libjvm.dylib` |
+
 ##### `G1CMBitMap::iterate` (`libjvm.dylib`)
 
 |     % | Samples | Callee                                         | Location       |
@@ -2075,19 +2133,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee                                                                   | Location       |
 | ----: | ------: | ------------------------------------------------------------------------ | -------------- |
 | 83.3% |       5 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-
-##### `G1RootProcessor::process_java_roots` (`libjvm.dylib`)
-
-|     % | Samples | Callee                               | Location       |
-| ----: | ------: | ------------------------------------ | -------------- |
-| 80.0% |       4 | `ClassLoaderDataGraph::roots_cld_do` | `libjvm.dylib` |
-| 20.0% |       1 | `Threads::possibly_parallel_oops_do` | `libjvm.dylib` |
-
-##### `G1RootProcessor::evacuate_roots` (`libjvm.dylib`)
-
-|      % | Samples | Callee                                | Location       |
-| -----: | ------: | ------------------------------------- | -------------- |
-| 100.0% |       5 | `G1RootProcessor::process_java_roots` | `libjvm.dylib` |
 
 ## Hottest call stacks
 

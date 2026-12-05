@@ -4,10 +4,10 @@ Collected 2,910 samples.
 
 | Category          |     % | Wall clock samples |
 | ----------------- | ----: | -----------------: |
-| Native            | 92.0% |              2,678 |
+| Native            | 92.0% |              2,677 |
 | Compiler          |  6.0% |                174 |
 | Standard library  |  1.8% |                 53 |
-| Garbage collector |  0.1% |                  3 |
+| Garbage collector |  0.1% |                  4 |
 | JIT               |  0.1% |                  2 |
 
 `…` stands for omitted frames.

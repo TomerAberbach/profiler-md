@@ -5,9 +5,9 @@ Collected 4,682 samples.
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
 | Ours              | 57.4% |   2,688 |
-| Native            | 24.2% |   1,132 |
+| Native            | 23.7% |   1,109 |
 | Standard library  | 14.2% |     665 |
-| Garbage collector |  1.8% |      84 |
+| Garbage collector |  2.3% |     107 |
 | JIT               |  1.4% |      64 |
 | Compiler          |  1.0% |      49 |
 
@@ -117,28 +117,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Native
 
-|     % | Samples | Function                                                                                             | Location    |
-| ----: | ------: | ---------------------------------------------------------------------------------------------------- | ----------- |
-| 13.8% |     648 | `__psynch_cvwait`                                                                                    | `<unknown>` |
-|  5.0% |     236 | `forward_copy_longs`                                                                                 | `<unknown>` |
-|  1.0% |      48 | `__psynch_cvsignal`                                                                                  | `<unknown>` |
-|  0.4% |      20 | `_platform_bzero`                                                                                    | `<unknown>` |
-|  0.3% |      15 | `arrayof_jint_disjoint_arraycopy`                                                                    | `<unknown>` |
-|  0.3% |      12 | `semaphore_wait_trap`                                                                                | `<unknown>` |
-|  0.3% |      12 | `pthread_jit_write_protect_np`                                                                       | `<unknown>` |
-|  0.3% |      12 | `__psynch_mutexwait`                                                                                 | `<unknown>` |
-|  0.2% |       8 | `inflate_fast`                                                                                       | `<unknown>` |
-|  0.2% |       8 | `_platform_memset`                                                                                   | `<unknown>` |
-|  0.2% |       8 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                             | `<unknown>` |
-|  0.1% |       6 | `_sigtramp`                                                                                          | `<unknown>` |
-|  0.1% |       5 | `tlv_get_addr`                                                                                       | `<unknown>` |
-|  0.1% |       5 | `ClassLoaderDataGraphKlassIteratorAtomic::next_klass`                                                | `<unknown>` |
-|  0.1% |       4 | `ObjArrayAllocator::initialize`                                                                      | `<unknown>` |
-|  0.1% |       4 | `InstanceKlass::find_method_index`                                                                   | `<unknown>` |
-|  0.1% |       4 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                                      | `<unknown>` |
-|  0.1% |       4 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
-|  0.1% |       3 | `arrayof_oop_disjoint_arraycopy`                                                                     | `<unknown>` |
-|  0.1% |       3 | `__psynch_mutexdrop`                                                                                 | `<unknown>` |
+|     % | Samples | Function                                              | Location    |
+| ----: | ------: | ----------------------------------------------------- | ----------- |
+| 13.8% |     648 | `__psynch_cvwait`                                     | `<unknown>` |
+|  5.0% |     236 | `forward_copy_longs`                                  | `<unknown>` |
+|  1.0% |      48 | `__psynch_cvsignal`                                   | `<unknown>` |
+|  0.4% |      20 | `_platform_bzero`                                     | `<unknown>` |
+|  0.3% |      15 | `arrayof_jint_disjoint_arraycopy`                     | `<unknown>` |
+|  0.3% |      12 | `semaphore_wait_trap`                                 | `<unknown>` |
+|  0.3% |      12 | `pthread_jit_write_protect_np`                        | `<unknown>` |
+|  0.3% |      12 | `__psynch_mutexwait`                                  | `<unknown>` |
+|  0.2% |       8 | `inflate_fast`                                        | `<unknown>` |
+|  0.2% |       8 | `_platform_memset`                                    | `<unknown>` |
+|  0.1% |       6 | `_sigtramp`                                           | `<unknown>` |
+|  0.1% |       5 | `tlv_get_addr`                                        | `<unknown>` |
+|  0.1% |       5 | `ClassLoaderDataGraphKlassIteratorAtomic::next_klass` | `<unknown>` |
+|  0.1% |       4 | `ObjArrayAllocator::initialize`                       | `<unknown>` |
+|  0.1% |       4 | `InstanceKlass::find_method_index`                    | `<unknown>` |
+|  0.1% |       3 | `arrayof_oop_disjoint_arraycopy`                      | `<unknown>` |
+|  0.1% |       3 | `__psynch_mutexdrop`                                  | `<unknown>` |
+| <0.1% |       2 | `Continuation::is_return_barrier_entry`               | `<unknown>` |
+| <0.1% |       2 | `klassVtable::get_mirandas`                           | `<unknown>` |
+| <0.1% |       2 | `JavaThreadParkedState::JavaThreadParkedState`        | `<unknown>` |
 
 ##### Standard library
 
@@ -167,22 +167,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Garbage collector
 
-|     % | Samples | Function                                                                          | Location    |
-| ----: | ------: | --------------------------------------------------------------------------------- | ----------- |
-|  0.6% |      26 | `G1FullGCMarker::mark_object`                                                     | `<unknown>` |
-|  0.2% |      10 | `G1ParScanThreadState::do_copy_to_survivor_space`                                 | `<unknown>` |
-|  0.2% |       9 | `G1RegionMarkStatsCache::add_live_words`                                          | `<unknown>` |
-|  0.2% |       8 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `<unknown>` |
-|  0.1% |       6 | `G1ParScanThreadState::do_partial_array`                                          | `<unknown>` |
-|  0.1% |       5 | `G1ParScanThreadState::trim_queue_to_threshold`                                   | `<unknown>` |
-|  0.1% |       5 | `G1FullGCMarker::follow_object`                                                   | `<unknown>` |
-|  0.1% |       4 | `G1BarrierSet::invalidate`                                                        | `<unknown>` |
-|  0.1% |       4 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `<unknown>` |
-|  0.1% |       3 | `G1FullGCMarker::follow_marking_stacks`                                           | `<unknown>` |
-| <0.1% |       1 | `G1FullGCMarker::complete_marking`                                                | `<unknown>` |
-| <0.1% |       1 | `HeapRegionManager::allocate_free_region`                                         | `<unknown>` |
-| <0.1% |       1 | `G1MonotonicArena::slot_size`                                                     | `<unknown>` |
-| <0.1% |       1 | `G1MonitoringSupport::recalculate_sizes`                                          | `<unknown>` |
+|     % | Samples | Function                                                                                                                     | Location    |
+| ----: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
+|  0.6% |      26 | `G1FullGCMarker::mark_object`                                                                                                | `<unknown>` |
+|  0.2% |      10 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `<unknown>` |
+|  0.2% |       9 | `G1RegionMarkStatsCache::add_live_words`                                                                                     | `<unknown>` |
+|  0.2% |       8 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                                                     | `<unknown>` |
+|  0.2% |       8 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region`                                            | `<unknown>` |
+|  0.1% |       6 | `G1ParScanThreadState::do_partial_array`                                                                                     | `<unknown>` |
+|  0.1% |       5 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
+|  0.1% |       5 | `G1FullGCMarker::follow_object`                                                                                              | `<unknown>` |
+|  0.1% |       4 | `G1BarrierSet::invalidate`                                                                                                   | `<unknown>` |
+|  0.1% |       4 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                                                                | `<unknown>` |
+|  0.1% |       4 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                                                              | `<unknown>` |
+|  0.1% |       4 | `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                         | `<unknown>` |
+|  0.1% |       3 | `G1FullGCMarker::follow_marking_stacks`                                                                                      | `<unknown>` |
+| <0.1% |       2 | `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>`                                                              | `<unknown>` |
+| <0.1% |       2 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+| <0.1% |       1 | `G1FullGCMarker::complete_marking`                                                                                           | `<unknown>` |
+| <0.1% |       1 | `HeapRegionManager::allocate_free_region`                                                                                    | `<unknown>` |
+| <0.1% |       1 | `G1MonotonicArena::slot_size`                                                                                                | `<unknown>` |
+| <0.1% |       1 | `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>`                                                              | `<unknown>` |
+| <0.1% |       1 | `void OopOopIterateBoundedDispatch<G1AdjustClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>`               | `<unknown>` |
 
 ##### JIT
 
@@ -411,13 +417,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------ | ----------- |
 | 100.0% |       8 | `MemAllocator::allocate` | `<unknown>` |
 
-##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`<unknown>`)
-
-|     % | Samples | Caller                                          | Location    |
-| ----: | ------: | ----------------------------------------------- | ----------- |
-| 87.5% |       7 | `G1ParScanThreadState::do_partial_array`        | `<unknown>` |
-| 12.5% |       1 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
-
 ##### `copyOf` (`java.util.Arrays`)
 
 |     % | Samples | Caller    | Location              |
@@ -430,6 +429,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller | Location              |
 | -----: | ------: | ------ | --------------------- |
 | 100.0% |       8 | `grow` | `java.util.ArrayList` |
+
+##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                          | Location    |
+| ----: | ------: | ----------------------------------------------- | ----------- |
+| 87.5% |       7 | `G1ParScanThreadState::do_partial_array`        | `<unknown>` |
+| 12.5% |       1 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
 
 ##### `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` (`<unknown>`)
 
@@ -508,20 +514,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       2 | `InstanceKlass::find_method`            | `<unknown>` |
 | 50.0% |       2 | `InstanceKlass::uncached_lookup_method` | `<unknown>` |
 
-##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`<unknown>`)
-
-|     % | Samples | Caller                                  | Location    |
-| ----: | ------: | --------------------------------------- | ----------- |
-| 75.0% |       3 | `G1FullGCMarker::follow_marking_stacks` | `<unknown>` |
-| 25.0% |       1 | `G1FullGCMarker::complete_marking`      | `<unknown>` |
-
-##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
-
-|     % | Samples | Caller                                        | Location    |
-| ----: | ------: | --------------------------------------------- | ----------- |
-| 50.0% |       2 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `<unknown>` |
-| 50.0% |       2 | `G1FullGCMarker::follow_marking_stacks`       | `<unknown>` |
-
 ##### `forEach` (`java.util.HashMap`)
 
 |      % | Samples | Caller  | Location                                    |
@@ -540,6 +532,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                                  | Location    |
 | -----: | ------: | --------------------------------------- | ----------- |
 | 100.0% |       4 | `G1FullGCMarker::follow_marking_stacks` | `<unknown>` |
+
+##### `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` (`<unknown>`)
+
+|     % | Samples | Caller                                  | Location    |
+| ----: | ------: | --------------------------------------- | ----------- |
+| 75.0% |       3 | `G1FullGCMarker::follow_marking_stacks` | `<unknown>` |
+| 25.0% |       1 | `G1FullGCMarker::complete_marking`      | `<unknown>` |
+
+##### `void OopOopIterateDispatch<G1MarkAndPushClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                        | Location    |
+| ----: | ------: | --------------------------------------------- | ----------- |
+| 50.0% |       2 | `G1FullGCMarker::publish_and_drain_oop_tasks` | `<unknown>` |
+| 50.0% |       2 | `G1FullGCMarker::follow_marking_stacks`       | `<unknown>` |
 
 ##### `accept` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000000801186d88`)
 
@@ -608,6 +614,26 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------- | ------------------------------------------------------ |
 | 100.0% |       2 | `compute` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
+##### `Continuation::is_return_barrier_entry` (`<unknown>`)
+
+|     % | Samples | Caller                                     | Location    |
+| ----: | ------: | ------------------------------------------ | ----------- |
+| 50.0% |       1 | `java_lang_Throwable::fill_in_stack_trace` | `<unknown>` |
+| 50.0% |       1 | `frame::sender_for_compiled_frame`         | `<unknown>` |
+
+##### `klassVtable::get_mirandas` (`<unknown>`)
+
+|      % | Samples | Caller                                              | Location    |
+| -----: | ------: | --------------------------------------------------- | ----------- |
+| 100.0% |       2 | `klassVtable::compute_vtable_size_and_num_mirandas` | `<unknown>` |
+
+##### `JavaThreadParkedState::JavaThreadParkedState` (`<unknown>`)
+
+|     % | Samples | Caller        | Location                   |
+| ----: | ------: | ------------- | -------------------------- |
+| 50.0% |       1 | `Unsafe_Park` | `<unknown>`                |
+| 50.0% |       1 | `park`        | `jdk.internal.misc.Unsafe` |
+
 ##### `awaitDone` (`java.util.concurrent.ForkJoinTask`)
 
 |      % | Samples | Caller | Location                            |
@@ -632,6 +658,20 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | --------------- | ----------------------------------- |
 | 50.0% |       1 | `signalWaiters` | `java.util.concurrent.ForkJoinTask` |
 | 50.0% |       1 | `tryCompensate` | `java.util.concurrent.ForkJoinPool` |
+
+##### `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                                   | Location    |
+| ----: | ------: | -------------------------------------------------------- | ----------- |
+| 50.0% |       1 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` | `<unknown>` |
+| 50.0% |       1 | `G1ParScanThreadState::do_partial_array`                 | `<unknown>` |
+
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                            | Location    |
+| ----: | ------: | ------------------------------------------------- | ----------- |
+| 50.0% |       1 | `G1ParScanThreadState::trim_queue_to_threshold`   | `<unknown>` |
+| 50.0% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
 
 ##### `vtable stub` (`<unknown>`)
 
@@ -712,11 +752,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------------- | ----------- |
 | 100.0% |       1 | `G1CardSetMemoryManager::memory_stats` | `<unknown>` |
 
-##### `G1MonitoringSupport::recalculate_sizes` (`<unknown>`)
+##### `void HeapRegion::apply_to_marked_objects<G1AdjustLiveClosure>` (`<unknown>`)
 
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       1 | `G1AllocRegion::retire_internal` | `<unknown>` |
+|      % | Samples | Caller                                  | Location    |
+| -----: | ------: | --------------------------------------- | ----------- |
+| 100.0% |       1 | `G1AdjustRegionClosure::do_heap_region` | `<unknown>` |
+
+##### `void OopOopIterateBoundedDispatch<G1AdjustClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                  | Location    |
+| -----: | ------: | --------------------------------------- | ----------- |
+| 100.0% |       1 | `G1AdjustRegionClosure::do_heap_region` | `<unknown>` |
 
 ##### `itable stub` (`<unknown>`)
 
@@ -878,28 +924,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Native
 
-|     % | Samples | Function                                                        | Location    |
-| ----: | ------: | --------------------------------------------------------------- | ----------- |
-| 13.8% |     648 | `__psynch_cvwait`                                               | `<unknown>` |
-| 13.7% |     643 | `Unsafe_Park`                                                   | `<unknown>` |
-| 13.6% |     635 | `Parker::park`                                                  | `<unknown>` |
-|  5.0% |     236 | `forward_copy_longs`                                            | `<unknown>` |
-|  4.5% |     212 | `_pthread_start`                                                | `<unknown>` |
-|  4.5% |     212 | `thread_start`                                                  | `<unknown>` |
-|  4.5% |     211 | `Thread::call_run`                                              | `<unknown>` |
-|  4.5% |     211 | `thread_native_entry`                                           | `<unknown>` |
-|  4.5% |     209 | `arrayof_jint_disjoint_arraycopy`                               | `<unknown>` |
-|  2.9% |     134 | `WorkerThread::run`                                             | `<unknown>` |
-|  1.6% |      73 | `JavaThread::thread_main_inner`                                 | `<unknown>` |
-|  1.1% |      51 | `arrayof_oop_disjoint_arraycopy`                                | `<unknown>` |
-|  1.1% |      51 | `Unsafe_Unpark`                                                 | `<unknown>` |
-|  1.0% |      48 | `__psynch_cvsignal`                                             | `<unknown>` |
-|  1.0% |      45 | `_new_array_Java`                                               | `<unknown>` |
-|  0.9% |      44 | `OptoRuntime::new_array_C`                                      | `<unknown>` |
-|  0.9% |      41 | `MemAllocator::allocate`                                        | `<unknown>` |
-|  0.9% |      40 | `InstanceKlass::allocate_objArray`                              | `<unknown>` |
-|  0.8% |      39 | `CollectedHeap::array_allocate`                                 | `<unknown>` |
-|  0.7% |      33 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>` | `<unknown>` |
+|     % | Samples | Function                           | Location    |
+| ----: | ------: | ---------------------------------- | ----------- |
+| 13.8% |     648 | `__psynch_cvwait`                  | `<unknown>` |
+| 13.7% |     643 | `Unsafe_Park`                      | `<unknown>` |
+| 13.6% |     635 | `Parker::park`                     | `<unknown>` |
+|  5.0% |     236 | `forward_copy_longs`               | `<unknown>` |
+|  4.5% |     212 | `_pthread_start`                   | `<unknown>` |
+|  4.5% |     212 | `thread_start`                     | `<unknown>` |
+|  4.5% |     211 | `Thread::call_run`                 | `<unknown>` |
+|  4.5% |     211 | `thread_native_entry`              | `<unknown>` |
+|  4.5% |     209 | `arrayof_jint_disjoint_arraycopy`  | `<unknown>` |
+|  2.9% |     134 | `WorkerThread::run`                | `<unknown>` |
+|  1.6% |      73 | `JavaThread::thread_main_inner`    | `<unknown>` |
+|  1.1% |      51 | `arrayof_oop_disjoint_arraycopy`   | `<unknown>` |
+|  1.1% |      51 | `Unsafe_Unpark`                    | `<unknown>` |
+|  1.0% |      48 | `__psynch_cvsignal`                | `<unknown>` |
+|  1.0% |      45 | `_new_array_Java`                  | `<unknown>` |
+|  0.9% |      44 | `OptoRuntime::new_array_C`         | `<unknown>` |
+|  0.9% |      41 | `MemAllocator::allocate`           | `<unknown>` |
+|  0.9% |      40 | `InstanceKlass::allocate_objArray` | `<unknown>` |
+|  0.8% |      39 | `CollectedHeap::array_allocate`    | `<unknown>` |
+|  0.4% |      21 | `PlatformMonitor::wait`            | `<unknown>` |
 
 ##### Standard library
 
@@ -937,6 +983,7 @@ Categories accounting for at least 1.0% of self samples.
 | 0.8% |      36 | `G1ParEvacuateFollowersClosure::do_void`                                          | `<unknown>` |
 | 0.8% |      36 | `G1EvacuateRegionsTask::evacuate_live_objects`                                    | `<unknown>` |
 | 0.7% |      35 | `G1FullGCMarker::mark_object`                                                     | `<unknown>` |
+| 0.7% |      33 | `void objArrayOopDesc::oop_iterate_range<G1MarkAndPushClosure>`                   | `<unknown>` |
 | 0.7% |      32 | `G1ParScanThreadState::trim_queue_to_threshold`                                   | `<unknown>` |
 | 0.5% |      22 | `G1ParScanThreadState::steal_and_trim_queue`                                      | `<unknown>` |
 | 0.3% |      15 | `G1ParScanThreadState::do_partial_array`                                          | `<unknown>` |
@@ -945,11 +992,10 @@ Categories accounting for at least 1.0% of self samples.
 | 0.2% |      11 | `G1FullGCMarker::publish_and_drain_oop_tasks`                                     | `<unknown>` |
 | 0.2% |      10 | `G1ParEvacuateFollowersClosure::offer_termination`                                | `<unknown>` |
 | 0.2% |       9 | `G1EvacuateRegionsTask::scan_roots`                                               | `<unknown>` |
+| 0.2% |       9 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                          | `<unknown>` |
 | 0.2% |       9 | `G1RegionMarkStatsCache::add_live_words`                                          | `<unknown>` |
 | 0.2% |       8 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `<unknown>` |
 | 0.2% |       8 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::do_heap_region`               | `<unknown>` |
-| 0.2% |       8 | `G1FullGCResetMetadataTask::work`                                                 | `<unknown>` |
-| 0.1% |       6 | `G1ScanHRForRegionClosure::scan_memregion`                                        | `<unknown>` |
 
 ##### JIT
 
@@ -1461,6 +1507,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------- | ----------- |
 | 100.0% |      22 | `G1ParEvacuateFollowersClosure::do_void` | `<unknown>` |
 
+##### `PlatformMonitor::wait` (`<unknown>`)
+
+|     % | Samples | Caller                                  | Location    |
+| ----: | ------: | --------------------------------------- | ----------- |
+| 57.1% |      12 | `Monitor::wait`                         | `<unknown>` |
+| 42.9% |       9 | `Monitor::wait_without_safepoint_check` | `<unknown>` |
+
 ##### `Compile::Optimize` (`<unknown>`)
 
 |      % | Samples | Caller             | Location    |
@@ -1549,6 +1602,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------- | ----------- |
 | 100.0% |       9 | `G1EvacuateRegionsBaseTask::work` | `<unknown>` |
 
+##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                          | Location    |
+| ----: | ------: | ----------------------------------------------- | ----------- |
+| 88.9% |       8 | `G1ParScanThreadState::do_partial_array`        | `<unknown>` |
+| 11.1% |       1 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
+
 ##### `G1RegionMarkStatsCache::add_live_words` (`<unknown>`)
 
 |     % | Samples | Caller                                                          | Location    |
@@ -1580,23 +1640,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       8 | `HeapRegionManager::par_iterate` | `<unknown>` |
 
-##### `G1FullGCResetMetadataTask::work` (`<unknown>`)
-
-|      % | Samples | Caller              | Location    |
-| -----: | ------: | ------------------- | ----------- |
-| 100.0% |       8 | `WorkerThread::run` | `<unknown>` |
-
 ##### `Compilation::build_hir` (`<unknown>`)
 
 |      % | Samples | Caller                             | Location    |
 | -----: | ------: | ---------------------------------- | ----------- |
 | 100.0% |       7 | `Compilation::compile_java_method` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
-
-|      % | Samples | Caller                                                                                                                                                          | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       6 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder` (`<unknown>`)
 
@@ -2174,6 +2222,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 95.5% |      21 | `G1ParScanThreadState::trim_queue_to_threshold`   | `<unknown>` |
 |  4.5% |       1 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
 
+##### `PlatformMonitor::wait` (`<unknown>`)
+
+|     % | Samples | Callee               | Location    |
+| ----: | ------: | -------------------- | ----------- |
+| 85.7% |      18 | `__psynch_cvwait`    | `<unknown>` |
+| 14.3% |       3 | `_pthread_cond_wait` | `<unknown>` |
+
 ##### `Compile::Optimize` (`<unknown>`)
 
 |     % | Samples | Callee                         | Location    |
@@ -2280,6 +2335,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 66.7% |       6 | `G1RemSet::scan_heap_roots`       | `<unknown>` |
 | 33.3% |       3 | `G1RootProcessor::evacuate_roots` | `<unknown>` |
 
+##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`<unknown>`)
+
+|     % | Samples | Callee                                                          | Location    |
+| ----: | ------: | --------------------------------------------------------------- | ----------- |
+| 11.1% |       1 | `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>` | `<unknown>` |
+
 ##### `Compilation::compile_java_method` (`<unknown>`)
 
 |     % | Samples | Callee                         | Location    |
@@ -2300,12 +2361,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       8 | `G1FullGCResetMetadataTask::G1ResetMetadataClosure::scrub_skip_compacting_region` | `<unknown>` |
 
-##### `G1FullGCResetMetadataTask::work` (`<unknown>`)
-
-|      % | Samples | Callee                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       8 | `HeapRegionManager::par_iterate` | `<unknown>` |
-
 ##### `Compilation::build_hir` (`<unknown>`)
 
 |     % | Samples | Callee                   | Location    |
@@ -2313,12 +2368,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 71.4% |       5 | `IR::IR`                 | `<unknown>` |
 | 14.3% |       1 | `IR::compute_code`       | `<unknown>` |
 | 14.3% |       1 | `IR::compute_use_counts` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
-
-|      % | Samples | Callee                                          | Location    |
-| -----: | ------: | ----------------------------------------------- | ----------- |
-| 100.0% |       6 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
 
 ##### `GraphBuilder::GraphBuilder` (`<unknown>`)
 

@@ -162,12 +162,103 @@ const isHotspotNativeStackFrame = ({
 const JIT_STUB =
   /^(?:vtable stub|itable stub|call_stub|zero_blocks|I2C\/C2I adapters)/u
 
+const PARALLEL_COLLECTOR_CLASSES = [
+  `PSCardTable`,
+  `PSParallelCompact`,
+  `PSPromotionManager`,
+  `PSPushContentsClosure`,
+  `PSRootsClosure`,
+  `PSScavenge`,
+  `PSThreadRootsTaskClosure`,
+  `PSVirtualSpace`,
+  `PSYoungGen`,
+  `ParCompactionManager`,
+  `ParMarkBitMap`,
+  `ParallelCompactData`,
+  `ParallelScavengeHeap`,
+  `MutableSpace`,
+]
+
+const SERIAL_COLLECTOR_CLASSES = [
+  `CardTableRS`,
+  `ContiguousSpace`,
+  `DefNewGeneration`,
+  `GenCollectedHeap`,
+  `GenMarkSweep`,
+  `MarkAndPushClosure`,
+  `MarkSweep`,
+  `OldGenScanClosure`,
+  `SerialHeap`,
+  `TenuredGeneration`,
+  `TenuredSpace`,
+  `YoungGenScanClosure`,
+]
+
 /**
- * G1's generated barriers and its collector's own classes, except the classes
- * that emit barrier code while a method compiles.
+ * What the names of Z's classes start with after the prefix `Z`, or `X` for the
+ * non-generational ones of JDK 21 to 23.
  */
-const GC_STUB =
-  /^(?:g1_(?:pre|post)_barrier_slow$|G1(?!BarrierSet(?:C[12]|Assembler))|HeapRegion)/u
+const Z_COLLECTOR_CLASSES = [
+  `Barrier`,
+  `CollectedHeap`,
+  `CompiledIC`,
+  `Director`,
+  `Driver`,
+  `Flip`,
+  `Forwarding`,
+  `Generation`,
+  `Heap`,
+  `IsUnloading`,
+  `JavaThreads`,
+  `LiveMap`,
+  `LoadBarrier`,
+  `Mark`,
+  `Metronome`,
+  `NMethod`,
+  `Obj`,
+  `Page`,
+  `Phantom`,
+  `PhysicalMemory`,
+  `ProcessWeakRoots`,
+  `Relocat`,
+  `Remap`,
+  `Remembered`,
+  `RootsIterator`,
+  `StackWatermark`,
+  `Task`,
+  `ThreadLocalAlloc`,
+  `Unload`,
+  `Unmapper`,
+  `WeakRoots`,
+  `Workers`,
+].map(name => String.raw`[XZ]${name}\w*`)
+
+/**
+ * A class of one of HotSpot's collectors, except one that compiles a method's
+ * barriers. G1's and Shenandoah's share a prefix.
+ */
+const COLLECTOR_CLASS = String.raw`(?!\w*(?:Assembler|C[12]\w*|Node)\b)(?:(?:G1|Shenandoah)\w+|HeapRegion\w*|(?:${[
+  ...PARALLEL_COLLECTOR_CLASSES,
+  ...SERIAL_COLLECTOR_CLASSES,
+  ...Z_COLLECTOR_CLASSES,
+].join(`|`)})(?=::|[,<>]))`
+
+/**
+ * G1's generated barriers, a collector's own functions, and HotSpot's object
+ * iteration instantiated with a collector's closure.
+ *
+ * The C++ demangler writes a function template's return type before its name
+ * (`void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`), and the
+ * iteration's closure as a template argument
+ * (`void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<…>`).
+ *
+ * Misses the functions HotSpot's collectors share (`TaskTerminator`),
+ * which stay `native`.
+ */
+const GC_STUB = new RegExp(
+  String.raw`^(?:g1_(?:pre|post)_barrier_slow$|(?:\w+\**\s)?${COLLECTOR_CLASS}|void (?:OopOopIterate\w*Dispatch<|\w+::oop_(?:oop_)?iterate\w*<(?:(?:narrowOop|oopDesc\*), )?)${COLLECTOR_CLASS})`,
+  `u`,
+)
 
 /**
  * HotSpot's compiler internals: the compile broker and tiering policy, C1's

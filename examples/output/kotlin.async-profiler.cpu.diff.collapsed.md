@@ -5,10 +5,10 @@ Collected 1,672 → 1,305 samples (-367 samples, -21.9%).
 | Category          | Change | Delta |             % |   Samples |
 | ----------------- | -----: | ----: | ------------: | --------: |
 | Compiler          |  -9.3% |   -61 | 39.4% → 45.7% | 658 → 597 |
-| Native            | -34.1% |  -249 | 43.7% → 36.9% | 731 → 482 |
+| Native            | -33.6% |  -236 | 42.0% → 35.7% | 702 → 466 |
 | Ours              | -16.1% |   -24 |   8.9% → 9.6% | 149 → 125 |
 | Standard library  | -29.3% |   -24 |   4.9% → 4.4% |   82 → 58 |
-| Garbage collector | -35.1% |   -13 |   2.2% → 1.8% |   37 → 24 |
+| Garbage collector | -39.4% |   -26 |   3.9% → 3.1% |   66 → 40 |
 | JIT               | +26.7% |    +4 |   0.9% → 1.5% |   15 → 19 |
 
 `…` stands for omitted frames.
@@ -124,7 +124,6 @@ Functions with the largest increase in samples collected within the function bod
 | +200.0% |    +6 | 0.2% → 0.7% |   3 → 9 | `Arena::contains`                                                                                                                                        | `<unknown>` |
 |  +62.5% |    +5 | 0.5% → 1.0% |  8 → 13 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
 |     new |    +4 | 0.0% → 0.3% |   0 → 4 | `ClassFileParser::skip_over_field_signature`                                                                                                             | `<unknown>` |
-|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                           | `<unknown>` |
 | +300.0% |    +3 | 0.1% → 0.3% |   1 → 4 | `__vfprintf`                                                                                                                                             | `<unknown>` |
 |  +10.0% |    +2 | 1.2% → 1.7% | 20 → 22 | `SymbolTable::do_lookup`                                                                                                                                 | `<unknown>` |
 | +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `ClassFileParser::parse_constant_pool_entries`                                                                                                           | `<unknown>` |
@@ -140,6 +139,7 @@ Functions with the largest increase in samples collected within the function bod
 |     new |    +2 | 0.0% → 0.2% |   0 → 2 | `klassVtable::update_inherited_vtable`                                                                                                                   | `<unknown>` |
 |     new |    +2 | 0.0% → 0.2% |   0 → 2 | `MoveResolver::resolve_mappings`                                                                                                                         | `<unknown>` |
 |     new |    +2 | 0.0% → 0.2% |   0 → 2 | `nmethod::stub_end`                                                                                                                                      | `<unknown>` |
+|     new |    +2 | 0.0% → 0.2% |   0 → 2 | `Klass::check_array_allocation_length`                                                                                                                   | `<unknown>` |
 
 ##### Ours
 
@@ -193,14 +193,17 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                     | Location    |
-| ------: | ----: | ----------: | ------: | -------------------------------------------- | ----------- |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMTask::make_reference_grey`              | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1ParScanThreadState::steal_and_trim_queue` | `<unknown>` |
-|  +50.0% |    +1 | 0.1% → 0.2% |   2 → 3 | `G1CardSetHashTable::get_or_add`             | `<unknown>` |
-| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1CodeRootSet::add`                         | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                       | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::coarsen_container`               | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                                                                               | Location    |
+| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------------------------------------ | ----------- |
+|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`         | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMTask::make_reference_grey`                                                                        | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `void G1CMTask::process_grey_task_entry<true>`                                                         | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1ParScanThreadState::steal_and_trim_queue`                                                           | `<unknown>` |
+|  +50.0% |    +1 | 0.1% → 0.2% |   2 → 3 | `G1CardSetHashTable::get_or_add`                                                                       | `<unknown>` |
+| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1CodeRootSet::add`                                                                                   | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                                                                                 | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::coarsen_container`                                                                         | `<unknown>` |
 
 ##### JIT
 
@@ -266,28 +269,28 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Native
 
-|  Change | Delta |           % | Samples | Function                                                                                                                     | Location    |
-| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
-|  -83.1% |   -64 | 4.6% → 1.0% | 77 → 13 | `__psynch_mutexwait`                                                                                                         | `<unknown>` |
-|  -80.6% |   -50 | 3.7% → 0.9% | 62 → 12 | `__psynch_cvwait`                                                                                                            | `<unknown>` |
-|  -32.9% |   -23 | 4.2% → 3.6% | 70 → 47 | `inflate_fast`                                                                                                               | `<unknown>` |
-|  -68.2% |   -15 | 1.3% → 0.5% |  22 → 7 | `_platform_memset`                                                                                                           | `<unknown>` |
-|  -78.6% |   -11 | 0.8% → 0.2% |  14 → 3 | `semaphore_wait_trap`                                                                                                        | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `swtch_pri`                                                                                                                  | `<unknown>` |
-| removed |    -8 | 0.5% → 0.0% |   8 → 0 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
-|  -87.5% |    -7 | 0.5% → 0.1% |   8 → 1 | `CodeCache::make_marked_nmethods_deoptimized`                                                                                | `<unknown>` |
-|  -66.7% |    -6 | 0.5% → 0.2% |   9 → 3 | `Dictionary::find`                                                                                                           | `<unknown>` |
-|  -62.5% |    -5 | 0.5% → 0.2% |   8 → 3 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
-|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `__psynch_cvbroad`                                                                                                           | `<unknown>` |
-|  -40.0% |    -4 | 0.6% → 0.5% |  10 → 6 | `inflate`                                                                                                                    | `<unknown>` |
-| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `SignatureStream::next`                                                                                                      | `<unknown>` |
-|  -28.6% |    -4 |        0.8% | 14 → 10 | `InstanceKlass::find_method_index`                                                                                           | `<unknown>` |
-| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `forward_copy_longs`                                                                                                         | `<unknown>` |
-| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `mach_absolute_time`                                                                                                         | `<unknown>` |
-|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `__psynch_mutexdrop`                                                                                                         | `<unknown>` |
-|  -42.9% |    -3 | 0.4% → 0.3% |   7 → 4 | `fwd_copy_again`                                                                                                             | `<unknown>` |
-|  -37.5% |    -3 | 0.5% → 0.4% |   8 → 5 | `vmSymbols::find_sid`                                                                                                        | `<unknown>` |
-| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `BitMap::set_from`                                                                                                           | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                      | Location    |
+| ------: | ----: | ----------: | ------: | --------------------------------------------- | ----------- |
+|  -83.1% |   -64 | 4.6% → 1.0% | 77 → 13 | `__psynch_mutexwait`                          | `<unknown>` |
+|  -80.6% |   -50 | 3.7% → 0.9% | 62 → 12 | `__psynch_cvwait`                             | `<unknown>` |
+|  -32.9% |   -23 | 4.2% → 3.6% | 70 → 47 | `inflate_fast`                                | `<unknown>` |
+|  -68.2% |   -15 | 1.3% → 0.5% |  22 → 7 | `_platform_memset`                            | `<unknown>` |
+|  -78.6% |   -11 | 0.8% → 0.2% |  14 → 3 | `semaphore_wait_trap`                         | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `swtch_pri`                                   | `<unknown>` |
+|  -87.5% |    -7 | 0.5% → 0.1% |   8 → 1 | `CodeCache::make_marked_nmethods_deoptimized` | `<unknown>` |
+|  -66.7% |    -6 | 0.5% → 0.2% |   9 → 3 | `Dictionary::find`                            | `<unknown>` |
+|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `__psynch_cvbroad`                            | `<unknown>` |
+|  -40.0% |    -4 | 0.6% → 0.5% |  10 → 6 | `inflate`                                     | `<unknown>` |
+| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `SignatureStream::next`                       | `<unknown>` |
+|  -28.6% |    -4 |        0.8% | 14 → 10 | `InstanceKlass::find_method_index`            | `<unknown>` |
+| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `forward_copy_longs`                          | `<unknown>` |
+| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `mach_absolute_time`                          | `<unknown>` |
+|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `__psynch_mutexdrop`                          | `<unknown>` |
+|  -42.9% |    -3 | 0.4% → 0.3% |   7 → 4 | `fwd_copy_again`                              | `<unknown>` |
+|  -37.5% |    -3 | 0.5% → 0.4% |   8 → 5 | `vmSymbols::find_sid`                         | `<unknown>` |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `BitMap::set_from`                            | `<unknown>` |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `ValueRecorder<Metadata*>::maybe_find_index`  | `<unknown>` |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `Symbol::decrement_refcount`                  | `<unknown>` |
 
 ##### Ours
 
@@ -341,17 +344,22 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                                                 | Location    |
-| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------ | ----------- |
-|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `G1ParScanThreadState::trim_queue_to_threshold`                          | `<unknown>` |
-| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `G1CardSet::add_to_howl`                                                 | `<unknown>` |
-|  -42.9% |    -3 | 0.4% → 0.3% |   7 → 4 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
-|  -60.0% |    -3 | 0.3% → 0.2% |   5 → 2 | `G1CardSet::add_card`                                                    | `<unknown>` |
-|  -50.0% |    -1 |        0.1% |   2 → 1 | `G1ConcurrentMark::mark_in_bitmap`                                       | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1ClearBitMapTask::G1ClearBitmapHRClosure::do_heap_region`              | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CardSet::add_to_container`                                            | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CMTask::drain_global_stack`                                           | `<unknown>` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1PreBarrierStub::visit`                                                | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                                                                                                     | Location    |
+| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| removed |    -8 | 0.5% → 0.0% |   8 → 0 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+|  -62.5% |    -5 | 0.5% → 0.2% |   8 → 3 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
+|  -80.0% |    -4 | 0.3% → 0.1% |   5 → 1 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
+| removed |    -4 | 0.2% → 0.0% |   4 → 0 | `G1CardSet::add_to_howl`                                                                                                     | `<unknown>` |
+|  -42.9% |    -3 | 0.4% → 0.3% |   7 → 4 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
+|  -60.0% |    -3 | 0.3% → 0.2% |   5 → 2 | `G1CardSet::add_card`                                                                                                        | `<unknown>` |
+| removed |    -3 | 0.2% → 0.0% |   3 → 0 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                      | `<unknown>` |
+|  -50.0% |    -1 |        0.1% |   2 → 1 | `G1ConcurrentMark::mark_in_bitmap`                                                                                           | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1ClearBitMapTask::G1ClearBitmapHRClosure::do_heap_region`                                                                  | `<unknown>` |
+|  -50.0% |    -1 |        0.1% |   2 → 1 | `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>`                | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CardSet::add_to_container`                                                                                                | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>`                                                          | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CMTask::drain_global_stack`                                                                                               | `<unknown>` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1PreBarrierStub::visit`                                                                                                    | `<unknown>` |
 
 ##### JIT
 
@@ -649,6 +657,13 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | --------------------------- | ----------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `RelocIterator::initialize` | `<unknown>` |
 
+##### `Klass::check_array_allocation_length` (`<unknown>`)
+
+| Change | Delta |            % | Samples | Caller                          | Location    |
+| -----: | ----: | -----------: | ------: | ------------------------------- | ----------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `InterpreterRuntime::newarray`  | `<unknown>` |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `InterpreterRuntime::anewarray` | `<unknown>` |
+
 ##### `processCandidatesWithGivenImplicitReceiverAsValue` (`org.jetbrains.kotlin.fir.resolve.calls.tower.FirTowerResolveTask`)
 
 | Change | Delta |            % | Samples | Caller                                                     | Location                                                           |
@@ -901,6 +916,12 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------- | ----------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `<unknown>` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Caller                        | Location    |
+| -----: | ----: | ------------: | ------: | ----------------------------- | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CMTask::drain_local_queue` | `<unknown>` |
+
 ##### `G1ParScanThreadState::steal_and_trim_queue` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Caller                                   | Location    |
@@ -924,6 +945,12 @@ Callers with the largest change in contribution to each function's self samples.
 | Change | Delta |             % | Samples | Caller                                             | Location                                         |
 | -----: | ----: | ------------: | ------: | -------------------------------------------------- | ------------------------------------------------ |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `filterOutEquivalentSupertypesWithSameConstructor` | `org.jetbrains.kotlin.types.AbstractTypeChecker` |
+
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Caller                                                                   | Location    |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------ | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `G1CardSet::coarsen_container` (`<unknown>`)
 
@@ -1248,6 +1275,20 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -2 | 66.7% → 0.0% |   2 → 0 | `MethodLiveness::get_liveness_at` | `<unknown>` |
 | removed |    -1 | 33.3% → 0.0% |   1 → 0 | `Parse::ensure_phi`               | `<unknown>` |
 
+##### `ValueRecorder<Metadata*>::maybe_find_index` (`<unknown>`)
+
+|  Change | Delta |            % | Samples | Caller                                     | Location    |
+| ------: | ----: | -----------: | ------: | ------------------------------------------ | ----------- |
+| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `OopRecorder::find_index`                  | `<unknown>` |
+| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `DebugInformationRecorder::describe_scope` | `<unknown>` |
+
+##### `Symbol::decrement_refcount` (`<unknown>`)
+
+|  Change | Delta |            % | Samples | Caller                              | Location    |
+| ------: | ----: | -----------: | ------: | ----------------------------------- | ----------- |
+| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `ciObjectFactory::remove_symbols`   | `<unknown>` |
+| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `ClassFileParser::~ClassFileParser` | `<unknown>` |
+
 ##### `loadAllClassesFromJars` (`org.jetbrains.kotlin.preloading.ClassPreloadingUtils`)
 
 | Change | Delta |      % | Samples | Caller           | Location                                               |
@@ -1501,6 +1542,13 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----: | ------: | ------------------------------------------------------------------------------------------------------ | ----------- |
 | -60.0% |    -3 | 100.0% |   5 → 2 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|  Change | Delta |            % | Samples | Caller                               | Location    |
+| ------: | ----: | -----------: | ------: | ------------------------------------ | ----------- |
+| removed |    -2 | 66.7% → 0.0% |   2 → 0 | `G1ConcurrentMark::scan_root_region` | `<unknown>` |
+| removed |    -1 | 33.3% → 0.0% |   1 → 0 | `G1CMRootRegionScanTask::work`       | `<unknown>` |
+
 ##### `G1ConcurrentMark::mark_in_bitmap` (`<unknown>`)
 
 | Change | Delta |      % | Samples | Caller                          | Location    |
@@ -1513,11 +1561,24 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | -------------------------------- | ----------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `HeapRegionManager::par_iterate` | `<unknown>` |
 
+##### `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                                 | Location    |
+| ------: | ----: | ------------: | ------: | -------------------------------------- | ----------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1CMObjArrayProcessor::process_slice` | `<unknown>` |
+|     new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CMObjArrayProcessor::process_obj`   | `<unknown>` |
+
 ##### `G1CardSet::add_to_container` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Caller                | Location    |
 | ------: | ----: | ------------: | ------: | --------------------- | ----------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CardSet::add_card` | `<unknown>` |
+
+##### `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                     | Location    |
+| ------: | ----: | ------------: | ------: | -------------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `ClassLoaderData::oops_do` | `<unknown>` |
 
 ##### `G1CMTask::drain_global_stack` (`<unknown>`)
 
@@ -1593,28 +1654,28 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Native
 
-|  Change | Delta |           % | Samples | Function                                                                                       | Location    |
-| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------- | ----------- |
-|  +52.6% |   +10 | 1.1% → 2.2% | 19 → 29 | `tlv_get_addr`                                                                                 | `<unknown>` |
-|  +88.9% |    +8 | 0.5% → 1.3% |  9 → 17 | `nmethod::nmethod`                                                                             | `<unknown>` |
-|  +50.0% |    +7 | 0.8% → 1.6% | 14 → 21 | `nmethod::new_nmethod`                                                                         | `<unknown>` |
-| +200.0% |    +6 | 0.2% → 0.7% |   3 → 9 | `State::DFA`                                                                                   | `<unknown>` |
-| +200.0% |    +6 | 0.2% → 0.7% |   3 → 9 | `Arena::contains`                                                                              | `<unknown>` |
-|  +62.5% |    +5 | 0.5% → 1.0% |  8 → 13 | `pthread_jit_write_protect_np`                                                                 | `<unknown>` |
-|  +40.0% |    +4 | 0.6% → 1.1% | 10 → 14 | `void G1CMTask::process_grey_task_entry<true>`                                                 | `<unknown>` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `__vfprintf`                                                                                   | `<unknown>` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `_vsnprintf`                                                                                   | `<unknown>` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `os::vsnprintf`                                                                                | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `klassVtable::initialize_vtable`                                                               | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `klassVtable::initialize_vtable_and_check_constraints`                                         | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `Parse::build_exits`                                                                           | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `MethodData::initialize`                                                                       | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `ClassFileParser::skip_over_field_signature`                                                   | `<unknown>` |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `State::_sub_Op_ConI`                                                                          | `<unknown>` |
-|  +15.8% |    +3 | 1.1% → 1.7% | 19 → 22 | `SymbolTable::lookup_only`                                                                     | `<unknown>` |
-|  +33.3% |    +3 | 0.5% → 0.9% |  9 → 12 | `GlobalValueNumbering::GlobalValueNumbering`                                                   | `<unknown>` |
-|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
-| +150.0% |    +3 | 0.1% → 0.4% |   2 → 5 | `ImmutableOopMapBuilder::build`                                                                | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                               | Location    |
+| ------: | ----: | ----------: | ------: | ------------------------------------------------------ | ----------- |
+|  +52.6% |   +10 | 1.1% → 2.2% | 19 → 29 | `tlv_get_addr`                                         | `<unknown>` |
+|  +88.9% |    +8 | 0.5% → 1.3% |  9 → 17 | `nmethod::nmethod`                                     | `<unknown>` |
+|  +50.0% |    +7 | 0.8% → 1.6% | 14 → 21 | `nmethod::new_nmethod`                                 | `<unknown>` |
+| +200.0% |    +6 | 0.2% → 0.7% |   3 → 9 | `State::DFA`                                           | `<unknown>` |
+| +200.0% |    +6 | 0.2% → 0.7% |   3 → 9 | `Arena::contains`                                      | `<unknown>` |
+|  +62.5% |    +5 | 0.5% → 1.0% |  8 → 13 | `pthread_jit_write_protect_np`                         | `<unknown>` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `__vfprintf`                                           | `<unknown>` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `_vsnprintf`                                           | `<unknown>` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `os::vsnprintf`                                        | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `klassVtable::initialize_vtable`                       | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `klassVtable::initialize_vtable_and_check_constraints` | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `Parse::build_exits`                                   | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `MethodData::initialize`                               | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `ClassFileParser::skip_over_field_signature`           | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `State::_sub_Op_ConI`                                  | `<unknown>` |
+|  +15.8% |    +3 | 1.1% → 1.7% | 19 → 22 | `SymbolTable::lookup_only`                             | `<unknown>` |
+|  +33.3% |    +3 | 0.5% → 0.9% |  9 → 12 | `GlobalValueNumbering::GlobalValueNumbering`           | `<unknown>` |
+| +150.0% |    +3 | 0.1% → 0.4% |   2 → 5 | `ImmutableOopMapBuilder::build`                        | `<unknown>` |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `SharedRuntime::resolve_static_call_C`                 | `<unknown>` |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `resolve_static_call`                                  | `<unknown>` |
 
 ##### Ours
 
@@ -1668,22 +1729,27 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                                                       | Location    |
-| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------------ | ----------- |
-|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `G1CollectedHeap::register_nmethod`                                            | `<unknown>` |
-|  +37.5% |    +3 | 0.5% → 0.8% |  8 → 11 | `G1CMBitMap::iterate`                                                          | `<unknown>` |
-|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `G1CMTask::drain_local_queue`                                                  | `<unknown>` |
-|  +14.3% |    +2 | 0.8% → 1.2% | 14 → 16 | `G1CMTask::do_marking_step`                                                    | `<unknown>` |
-|  +14.3% |    +2 | 0.8% → 1.2% | 14 → 16 | `G1CMConcurrentMarkingTask::work`                                              | `<unknown>` |
-| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1RootProcessor::process_java_roots`                                          | `<unknown>` |
-| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1RootProcessor::evacuate_roots`                                              | `<unknown>` |
-|  +50.0% |    +1 | 0.1% → 0.2% |   2 → 3 | `G1CardSetHashTable::get_or_add`                                               | `<unknown>` |
-| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1CodeRootSet::add`                                                           | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object` | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMObjArrayProcessor::process_obj`                                           | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                                                         | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::coarsen_container`                                                 | `<unknown>` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSetHashTable::grow`                                                     | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                                                                                              | Location    |
+| ------: | ----: | ----------: | ------: | --------------------------------------------------------------------------------------------------------------------- | ----------- |
+|  +40.0% |    +4 | 0.6% → 1.1% | 10 → 14 | `void G1CMTask::process_grey_task_entry<true>`                                                                        | `<unknown>` |
+|     new |    +4 | 0.0% → 0.3% |   0 → 4 | `G1CollectedHeap::register_nmethod`                                                                                   | `<unknown>` |
+|  +37.5% |    +3 | 0.5% → 0.8% |  8 → 11 | `G1CMBitMap::iterate`                                                                                                 | `<unknown>` |
+|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `G1CMTask::drain_local_queue`                                                                                         | `<unknown>` |
+|  +60.0% |    +3 | 0.3% → 0.6% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                        | `<unknown>` |
+|  +14.3% |    +2 | 0.8% → 1.2% | 14 → 16 | `G1CMTask::do_marking_step`                                                                                           | `<unknown>` |
+|  +14.3% |    +2 | 0.8% → 1.2% | 14 → 16 | `G1CMConcurrentMarkingTask::work`                                                                                     | `<unknown>` |
+| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`                        | `<unknown>` |
+| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1RootProcessor::process_java_roots`                                                                                 | `<unknown>` |
+| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1RootProcessor::evacuate_roots`                                                                                     | `<unknown>` |
+|  +50.0% |    +1 | 0.1% → 0.2% |   2 → 3 | `G1CardSetHashTable::get_or_add`                                                                                      | `<unknown>` |
+| +100.0% |    +1 | 0.1% → 0.2% |   1 → 2 | `G1CodeRootSet::add`                                                                                                  | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `void OopOopIterateBoundedDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object`                                        | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMObjArrayProcessor::process_obj`                                                                                  | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                                                                                                | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`                | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::coarsen_container`                                                                                        | `<unknown>` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSetHashTable::grow`                                                                                            | `<unknown>` |
 
 ##### JIT
 
@@ -1824,28 +1890,28 @@ Functions with the largest decrease in samples collected within the function and
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                                                           | Location    |
-| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------- | ----------- |
-|  -72.2% |   -39 | 3.2% → 1.1% | 54 → 15 | `G1EvacuateRegionsBaseTask::work`                                                  | `<unknown>` |
-|  -76.3% |   -29 | 2.3% → 0.7% |  38 → 9 | `G1ParEvacuateFollowersClosure::do_void`                                           | `<unknown>` |
-|  -76.3% |   -29 | 2.3% → 0.7% |  38 → 9 | `G1EvacuateRegionsTask::evacuate_live_objects`                                     | `<unknown>` |
-|  -60.0% |   -15 | 1.5% → 0.8% | 25 → 10 | `G1ParScanThreadState::trim_queue_to_threshold`                                    | `<unknown>` |
-|  -45.5% |   -15 | 2.0% → 1.4% | 33 → 18 | `HeapRegionManager::par_iterate`                                                   | `<unknown>` |
-|  -88.2% |   -15 | 1.0% → 0.2% |  17 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`                                 | `<unknown>` |
-|  -77.8% |   -14 | 1.1% → 0.3% |  18 → 4 | `G1ParScanThreadState::steal_and_trim_queue`                                       | `<unknown>` |
-|  -39.3% |   -11 | 1.7% → 1.3% | 28 → 17 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`           | `<unknown>` |
-|  -37.9% |   -11 | 1.7% → 1.4% | 29 → 18 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
-|  -37.9% |   -11 | 1.7% → 1.4% | 29 → 18 | `G1RebuildRSAndScrubTask::work`                                                    | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CodeBlobClosure::do_code_blob`                                                  | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                      | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CodeRootSet::nmethods_do`                                                       | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1ScanCodeRootsClosure::do_heap_region`                                           | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CollectedHeap::par_iterate_regions_array`                                       | `<unknown>` |
-| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1RemSet::scan_collection_set_code_roots`                                         | `<unknown>` |
-|  -58.3% |    -7 | 0.7% → 0.4% |  12 → 5 | `G1ParScanThreadState::do_copy_to_survivor_space`                                  | `<unknown>` |
-|  -30.4% |    -7 | 1.4% → 1.2% | 23 → 16 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`  | `<unknown>` |
-| removed |    -7 | 0.4% → 0.0% |   7 → 0 | `G1YoungCollector::collect`                                                        | `<unknown>` |
-| removed |    -7 | 0.4% → 0.0% |   7 → 0 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`                         | `<unknown>` |
+|  Change | Delta |           % | Samples | Function                                                                                                                     | Location    |
+| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
+|  -72.2% |   -39 | 3.2% → 1.1% | 54 → 15 | `G1EvacuateRegionsBaseTask::work`                                                                                            | `<unknown>` |
+|  -76.3% |   -29 | 2.3% → 0.7% |  38 → 9 | `G1ParEvacuateFollowersClosure::do_void`                                                                                     | `<unknown>` |
+|  -76.3% |   -29 | 2.3% → 0.7% |  38 → 9 | `G1EvacuateRegionsTask::evacuate_live_objects`                                                                               | `<unknown>` |
+|  -60.0% |   -15 | 1.5% → 0.8% | 25 → 10 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
+|  -45.5% |   -15 | 2.0% → 1.4% | 33 → 18 | `HeapRegionManager::par_iterate`                                                                                             | `<unknown>` |
+|  -88.2% |   -15 | 1.0% → 0.2% |  17 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`                                                                           | `<unknown>` |
+|  -77.8% |   -14 | 1.1% → 0.3% |  18 → 4 | `G1ParScanThreadState::steal_and_trim_queue`                                                                                 | `<unknown>` |
+|  -39.3% |   -11 | 1.7% → 1.3% | 28 → 17 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
+|  -37.9% |   -11 | 1.7% → 1.4% | 29 → 18 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region`                                           | `<unknown>` |
+|  -37.9% |   -11 | 1.7% → 1.4% | 29 → 18 | `G1RebuildRSAndScrubTask::work`                                                                                              | `<unknown>` |
+|  -47.6% |   -10 | 1.3% → 0.8% | 21 → 11 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CodeBlobClosure::do_code_blob`                                                                                            | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                                                                | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CodeRootSet::nmethods_do`                                                                                                 | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1ScanCodeRootsClosure::do_heap_region`                                                                                     | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1CollectedHeap::par_iterate_regions_array`                                                                                 | `<unknown>` |
+| removed |    -9 | 0.5% → 0.0% |   9 → 0 | `G1RemSet::scan_collection_set_code_roots`                                                                                   | `<unknown>` |
+| removed |    -8 | 0.5% → 0.0% |   8 → 0 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+|  -58.3% |    -7 | 0.7% → 0.4% |  12 → 5 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `<unknown>` |
+|  -30.4% |    -7 | 1.4% → 1.2% | 23 → 16 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `<unknown>` |
 
 ##### JIT
 
@@ -2062,14 +2128,6 @@ Callers with the largest change in contribution to each function's total samples
 | removed |    -1 | 12.5% → 0.0% |   1 → 0 | `Runtime1::counter_overflow`    | `<unknown>`                                               |
 |     new |    +1 |  0.0% → 7.7% |   0 → 1 | `InterpreterRuntime::anewarray` | `<unknown>`                                               |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                        | Location    |
-| ------: | ----: | ------------: | ------: | ----------------------------- | ----------- |
-|  +60.0% |    +3 | 50.0% → 57.1% |   5 → 8 | `G1CMTask::drain_local_queue` | `<unknown>` |
-|  +50.0% |    +2 | 40.0% → 42.9% |   4 → 6 | `G1CMBitMap::iterate`         | `<unknown>` |
-| removed |    -1 |  10.0% → 0.0% |   1 → 0 | `G1CMTask::do_marking_step`   | `<unknown>` |
-
 ##### `__vfprintf` (`<unknown>`)
 
 |  Change | Delta |      % | Samples | Caller       | Location    |
@@ -2140,17 +2198,25 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------------------------ | ----------- |
 | +33.3% |    +3 | 100.0% |  9 → 12 | `Compilation::build_hir` | `<unknown>` |
 
-##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
-
-| Change | Delta |      % | Samples | Caller                                         | Location    |
-| -----: | ----: | -----: | ------: | ---------------------------------------------- | ----------- |
-| +60.0% |    +3 | 100.0% |   5 → 8 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
-
 ##### `ImmutableOopMapBuilder::build` (`<unknown>`)
 
 |  Change | Delta |      % | Samples | Caller                           | Location    |
 | ------: | ----: | -----: | ------: | -------------------------------- | ----------- |
 | +150.0% |    +3 | 100.0% |   2 → 5 | `ImmutableOopMapSet::build_from` | `<unknown>` |
+
+##### `SharedRuntime::resolve_static_call_C` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Caller                | Location    |
+| -----: | ----: | ------------: | ------: | --------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `resolve_static_call` | `<unknown>` |
+
+##### `resolve_static_call` (`<unknown>`)
+
+| Change | Delta |            % | Samples | Caller                      | Location                                                                   |
+| -----: | ----: | -----------: | ------: | --------------------------- | -------------------------------------------------------------------------- |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `check`                     | `org.jetbrains.kotlin.fir.analysis.checkers.type.RedundantNullableChecker` |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `toMethodDescriptorString`  | `java.lang.invoke.MethodType`                                              |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `hasFqNameEqualToSignature` | `org.jetbrains.kotlin.ir.types.IrTypePredicatesKt`                         |
 
 ##### `acceptChildren` (`org.jetbrains.kotlin.ir.declarations.IrClass`)
 
@@ -2409,6 +2475,14 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | ------: | --------------- | -------------------------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `toMutableList` | `kotlin.collections.CollectionsKt___CollectionsKt` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Caller                        | Location    |
+| ------: | ----: | ------------: | ------: | ----------------------------- | ----------- |
+|  +60.0% |    +3 | 50.0% → 57.1% |   5 → 8 | `G1CMTask::drain_local_queue` | `<unknown>` |
+|  +50.0% |    +2 | 40.0% → 42.9% |   4 → 6 | `G1CMBitMap::iterate`         | `<unknown>` |
+| removed |    -1 |  10.0% → 0.0% |   1 → 0 | `G1CMTask::do_marking_step`   | `<unknown>` |
+
 ##### `G1CollectedHeap::register_nmethod` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Caller             | Location    |
@@ -2428,6 +2502,12 @@ Callers with the largest change in contribution to each function's total samples
 | +100.0% |    +2 | 40.0% → 50.0% |   2 → 4 | `G1CMBitMap::iterate`       | `<unknown>` |
 |  +33.3% |    +1 | 60.0% → 50.0% |   3 → 4 | `G1CMTask::do_marking_step` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |      % | Samples | Caller                                         | Location    |
+| -----: | ----: | -----: | ------: | ---------------------------------------------- | ----------- |
+| +60.0% |    +3 | 100.0% |   5 → 8 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
+
 ##### `G1CMTask::do_marking_step` (`<unknown>`)
 
 | Change | Delta |      % | Samples | Caller                            | Location    |
@@ -2439,6 +2519,12 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller              | Location    |
 | -----: | ----: | -----: | ------: | ------------------- | ----------- |
 | +14.3% |    +2 | 100.0% | 14 → 16 | `WorkerThread::run` | `<unknown>` |
+
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+|  Change | Delta |      % | Samples | Caller                                         | Location    |
+| ------: | ----: | -----: | ------: | ---------------------------------------------- | ----------- |
+| +100.0% |    +1 | 100.0% |   1 → 2 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
 
 ##### `G1RootProcessor::process_java_roots` (`<unknown>`)
 
@@ -2464,6 +2550,12 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | ------------------ | ----------- |
 | +100.0% |    +1 | 100.0% |   1 → 2 | `nmethod::oops_do` | `<unknown>` |
 
+##### `void OopOopIterateBoundedDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Caller                                                                         | Location    |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------------ | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object` | `<unknown>` |
+
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Caller                                                                   | Location    |
@@ -2481,6 +2573,12 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Caller                                             | Location                                         |
 | -----: | ----: | ------------: | ------: | -------------------------------------------------- | ------------------------------------------------ |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `filterOutEquivalentSupertypesWithSameConstructor` | `org.jetbrains.kotlin.types.AbstractTypeChecker` |
+
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Caller                                                                   | Location    |
+| -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------ | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `G1CardSet::coarsen_container` (`<unknown>`)
 
@@ -3117,6 +3215,12 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ------------------- | ----------- |
 | -37.9% |   -11 | 100.0% | 29 → 18 | `WorkerThread::run` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |      % | Samples | Caller                                                                   | Location    |
+| -----: | ----: | -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| -47.6% |   -10 | 100.0% | 21 → 11 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
+
 ##### `G1CodeBlobClosure::do_code_blob` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Caller                                        | Location    |
@@ -3153,6 +3257,13 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | ------: | --------------------------------- | ----------- |
 | removed |    -9 | 100.0% → 0.0% |   9 → 0 | `G1EvacuateRegionsBaseTask::work` | `<unknown>` |
 
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|  Change | Delta |            % | Samples | Caller                                            | Location    |
+| ------: | ----: | -----------: | ------: | ------------------------------------------------- | ----------- |
+| removed |    -7 | 87.5% → 0.0% |   7 → 0 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
+| removed |    -1 | 12.5% → 0.0% |   1 → 0 | `G1ParScanThreadState::trim_queue_to_threshold`   | `<unknown>` |
+
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
 |  Change | Delta |              % | Samples | Caller                                          | Location    |
@@ -3165,19 +3276,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller                                                                             | Location    |
 | -----: | ----: | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | -30.4% |    -7 | 100.0% | 23 → 16 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
-
-##### `G1YoungCollector::collect` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Caller                                                     | Location    |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------------- | ----------- |
-| removed |    -7 | 100.0% → 0.0% |   7 → 0 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper` | `<unknown>` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`<unknown>`)
-
-|  Change | Delta |            % | Samples | Caller                                                         | Location    |
-| ------: | ----: | -----------: | ------: | -------------------------------------------------------------- | ----------- |
-| removed |    -6 | 85.7% → 0.0% |   6 → 0 | `G1CollectedHeap::do_collection_pause_at_safepoint`            | `<unknown>` |
-| removed |    -1 | 14.3% → 0.0% |   1 → 0 | `G1CollectedHeap::start_concurrent_gc_for_metadata_allocation` | `<unknown>` |
 
 ##### `zero_blocks` (`<unknown>`)
 
@@ -3406,16 +3504,6 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -1 |  16.7% → 0.0% |   1 → 0 | `Instruction::as_Constant`       | `<unknown>` |
 | removed |    -1 |  16.7% → 0.0% |   1 → 0 | `LIRGenerator::is_vreg_flag_set` | `<unknown>` |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Callee                                                                                         | Location    |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------- | ----------- |
-| removed |    -3 |  30.0% → 0.0% |   3 → 0 | `G1CMObjArrayProcessor::process_slice`                                                         | `<unknown>` |
-|  +60.0% |    +3 | 50.0% → 57.1% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
-| +100.0% |    +1 | 10.0% → 14.3% |   1 → 2 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `<unknown>` |
-|     new |    +1 |   0.0% → 7.1% |   0 → 1 | `G1CMObjArrayProcessor::process_obj`                                                           | `<unknown>` |
-|     new |    +1 |   0.0% → 7.1% |   0 → 1 | `ClassLoaderData::oops_do`                                                                     | `<unknown>` |
-
 ##### `__vfprintf` (`<unknown>`)
 
 | Change | Delta |            % | Samples | Callee    | Location    |
@@ -3492,6 +3580,18 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `_platform_memcmp`                  | `<unknown>` |
 |     new |    +1 | 0.0% → 20.0% |   0 → 1 | `ImmutableOopMapBuilder::heap_size` | `<unknown>` |
 |     new |    +1 | 0.0% → 20.0% |   0 → 1 | `_platform_memmove`                 | `<unknown>` |
+
+##### `SharedRuntime::resolve_static_call_C` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Callee                          | Location    |
+| -----: | ----: | ------------: | ------: | ------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `SharedRuntime::resolve_helper` | `<unknown>` |
+
+##### `resolve_static_call` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Callee                                 | Location    |
+| -----: | ----: | ------------: | ------: | -------------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |   0 → 3 | `SharedRuntime::resolve_static_call_C` | `<unknown>` |
 
 ##### `acceptChildren` (`org.jetbrains.kotlin.ir.declarations.IrClass`)
 
@@ -3748,6 +3848,16 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----------: | ------: | --------- | --------------------------------------- |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `toArray` | `kotlin.collections.AbstractCollection` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|  Change | Delta |             % | Samples | Callee                                                                                         | Location    |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------- | ----------- |
+| removed |    -3 |  30.0% → 0.0% |   3 → 0 | `G1CMObjArrayProcessor::process_slice`                                                         | `<unknown>` |
+|  +60.0% |    +3 | 50.0% → 57.1% |   5 → 8 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
+| +100.0% |    +1 | 10.0% → 14.3% |   1 → 2 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `<unknown>` |
+|     new |    +1 |   0.0% → 7.1% |   0 → 1 | `G1CMObjArrayProcessor::process_obj`                                                           | `<unknown>` |
+|     new |    +1 |   0.0% → 7.1% |   0 → 1 | `ClassLoaderData::oops_do`                                                                     | `<unknown>` |
+
 ##### `G1CollectedHeap::register_nmethod` (`<unknown>`)
 
 | Change | Delta |             % | Samples | Callee             | Location    |
@@ -3784,6 +3894,12 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | --------------------------- | ----------- |
 | +14.3% |    +2 | 100.0% | 14 → 16 | `G1CMTask::do_marking_step` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |            % | Samples | Callee                          | Location    |
+| -----: | ----: | -----------: | ------: | ------------------------------- | ----------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `G1CMTask::make_reference_grey` | `<unknown>` |
+
 ##### `G1RootProcessor::process_java_roots` (`<unknown>`)
 
 | Change | Delta |            % | Samples | Callee                               | Location    |
@@ -3795,6 +3911,12 @@ Callees with the largest change in contribution to each function's total samples
 |  Change | Delta |      % | Samples | Callee                                | Location    |
 | ------: | ----: | -----: | ------: | ------------------------------------- | ----------- |
 | +100.0% |    +1 | 100.0% |   1 → 2 | `G1RootProcessor::process_java_roots` | `<unknown>` |
+
+##### `void OopOopIterateBoundedDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Callee                | Location    |
+| -----: | ----: | ------------: | ------: | --------------------- | ----------- |
+|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CardSet::add_card` | `<unknown>` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object` (`<unknown>`)
 
@@ -4498,6 +4620,13 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | -------------------------------- | ----------- |
 | -37.9% |   -11 | 100.0% | 29 → 18 | `HeapRegionManager::par_iterate` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+| Change | Delta |             % | Samples | Callee                | Location    |
+| -----: | ----: | ------------: | ------: | --------------------- | ----------- |
+| -46.2% |    -6 | 61.9% → 63.6% |  13 → 7 | `G1CardSet::add_card` | `<unknown>` |
+|    new |    +1 |   0.0% → 9.1% |   0 → 1 | `tlv_get_addr`        | `<unknown>` |
+
 ##### `G1CodeBlobClosure::do_code_blob` (`<unknown>`)
 
 |  Change | Delta |             % | Samples | Callee                          | Location    |
@@ -4545,20 +4674,6 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Callee                                                                   | Location    |
 | -----: | ----: | ------------: | ------: | ------------------------------------------------------------------------ | ----------- |
 | -31.8% |    -7 | 95.7% → 93.8% | 22 → 15 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
-
-##### `G1YoungCollector::collect` (`<unknown>`)
-
-|  Change | Delta |            % | Samples | Callee                                              | Location    |
-| ------: | ----: | -----------: | ------: | --------------------------------------------------- | ----------- |
-| removed |    -3 | 42.9% → 0.0% |   3 → 0 | `G1YoungCollector::evacuate_initial_collection_set` | `<unknown>` |
-| removed |    -2 | 28.6% → 0.0% |   2 → 0 | `G1YoungCollector::pre_evacuate_collection_set`     | `<unknown>` |
-| removed |    -2 | 28.6% → 0.0% |   2 → 0 | `WorkerThreads::set_active_workers`                 | `<unknown>` |
-
-##### `G1CollectedHeap::do_collection_pause_at_safepoint_helper` (`<unknown>`)
-
-|  Change | Delta |             % | Samples | Callee                      | Location    |
-| ------: | ----: | ------------: | ------: | --------------------------- | ----------- |
-| removed |    -7 | 100.0% → 0.0% |   7 → 0 | `G1YoungCollector::collect` | `<unknown>` |
 
 ## Hottest call stacks
 

@@ -5,10 +5,10 @@ Collected 1,308 → 1,366 samples (+58 samples, +4.4%).
 | Category          |  Change | Delta |             % |   Samples |
 | ----------------- | ------: | ----: | ------------: | --------: |
 | Compiler          |   -0.5% |    -3 | 45.3% → 43.1% | 592 → 589 |
-| Native            |  +15.6% |   +74 | 36.3% → 40.2% | 475 → 549 |
+| Native            |  +16.3% |   +74 | 34.6% → 38.6% | 453 → 527 |
 | Ours              |  -11.2% |   -16 |  10.9% → 9.3% | 143 → 127 |
 | Standard library  |   +9.8% |    +6 |   4.7% → 4.9% |   61 → 67 |
-| Garbage collector |  -36.7% |   -11 |   2.3% → 1.4% |   30 → 19 |
+| Garbage collector |  -21.2% |   -11 |   4.0% → 3.0% |   52 → 41 |
 | JIT               | +114.3% |    +8 |   0.5% → 1.1% |    7 → 15 |
 
 `…` stands for omitted frames.
@@ -118,28 +118,28 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Native
 
-|  Change | Delta |           % | Samples | Function                                                                                                | Location                  |
-| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------------------------------------- | ------------------------- |
-| +100.0% |   +20 | 1.5% → 2.9% | 20 → 40 | `tlv_get_addr`                                                                                          | `libdyld.dylib`           |
-| +283.3% |   +17 | 0.5% → 1.7% |  6 → 23 | `__psynch_cvwait`                                                                                       | `libsystem_kernel.dylib`  |
-|  +56.3% |    +9 | 1.2% → 1.8% | 16 → 25 | `__psynch_mutexwait`                                                                                    | `libsystem_kernel.dylib`  |
-|  +90.0% |    +9 | 0.8% → 1.4% | 10 → 19 | `pthread_jit_write_protect_np`                                                                          | `libsystem_pthread.dylib` |
-| +125.0% |    +5 | 0.3% → 0.7% |   4 → 9 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`  | `libjvm.dylib`            |
-| +100.0% |    +4 | 0.3% → 0.6% |   4 → 8 | `resource_allocate_bytes`                                                                               | `libjvm.dylib`            |
-| +300.0% |    +3 | 0.1% → 0.3% |   1 → 4 | `BytecodeStream::next`                                                                                  | `libjvm.dylib`            |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `fwd_copy_drain`                                                                                        | `libjvm.dylib`            |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `__psynch_cvbroad`                                                                                      | `libsystem_kernel.dylib`  |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `VerificationType::is_assignable_from`                                                                  | `libjvm.dylib`            |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `PackedTableLookup::search`                                                                             | `libjvm.dylib`            |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `Parse::do_one_block`                                                                                   | `libjvm.dylib`            |
-|  +66.7% |    +2 | 0.2% → 0.4% |   3 → 5 | `vmSymbols::find_sid`                                                                                   | `libjvm.dylib`            |
-| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `updateBytesCRC32`                                                                                      | `<unknown>`               |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `ClassFileParser::parse_constant_pool_entries`                                                          | `libjvm.dylib`            |
-| +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `java_lang_String::equals`                                                                              | `libjvm.dylib`            |
-| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `trampoline_stub_Relocation::get_trampoline_for`                                                        | `libjvm.dylib`            |
-| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `CodeCache::make_marked_nmethods_deoptimized`                                                           | `libjvm.dylib`            |
-| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `ValueRecorder<Metadata*>::maybe_find_index`                                                            | `libjvm.dylib`            |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib`            |
+|  Change | Delta |           % | Samples | Function                                         | Location                   |
+| ------: | ----: | ----------: | ------: | ------------------------------------------------ | -------------------------- |
+| +100.0% |   +20 | 1.5% → 2.9% | 20 → 40 | `tlv_get_addr`                                   | `libdyld.dylib`            |
+| +283.3% |   +17 | 0.5% → 1.7% |  6 → 23 | `__psynch_cvwait`                                | `libsystem_kernel.dylib`   |
+|  +56.3% |    +9 | 1.2% → 1.8% | 16 → 25 | `__psynch_mutexwait`                             | `libsystem_kernel.dylib`   |
+|  +90.0% |    +9 | 0.8% → 1.4% | 10 → 19 | `pthread_jit_write_protect_np`                   | `libsystem_pthread.dylib`  |
+| +100.0% |    +4 | 0.3% → 0.6% |   4 → 8 | `resource_allocate_bytes`                        | `libjvm.dylib`             |
+| +300.0% |    +3 | 0.1% → 0.3% |   1 → 4 | `BytecodeStream::next`                           | `libjvm.dylib`             |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `fwd_copy_drain`                                 | `libjvm.dylib`             |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `__psynch_cvbroad`                               | `libsystem_kernel.dylib`   |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `VerificationType::is_assignable_from`           | `libjvm.dylib`             |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `PackedTableLookup::search`                      | `libjvm.dylib`             |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `Parse::do_one_block`                            | `libjvm.dylib`             |
+|  +66.7% |    +2 | 0.2% → 0.4% |   3 → 5 | `vmSymbols::find_sid`                            | `libjvm.dylib`             |
+| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `updateBytesCRC32`                               | `<unknown>`                |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `ClassFileParser::parse_constant_pool_entries`   | `libjvm.dylib`             |
+| +200.0% |    +2 | 0.1% → 0.2% |   1 → 3 | `java_lang_String::equals`                       | `libjvm.dylib`             |
+| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `trampoline_stub_Relocation::get_trampoline_for` | `libjvm.dylib`             |
+| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `CodeCache::make_marked_nmethods_deoptimized`    | `libjvm.dylib`             |
+| +100.0% |    +2 | 0.2% → 0.3% |   2 → 4 | `ValueRecorder<Metadata*>::maybe_find_index`     | `libjvm.dylib`             |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `_platform_strcmp`                               | `libsystem_platform.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `SharedRuntime::java_calling_convention`         | `libjvm.dylib`             |
 
 ##### Ours
 
@@ -193,12 +193,14 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Garbage collector
 
-| Change | Delta |           % | Samples | Function                                                                          | Location       |
-| -----: | ----: | ----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
-|    new |    +3 | 0.0% → 0.2% |   0 → 3 | `G1CodeRootSet::add`                                                              | `libjvm.dylib` |
-|    new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `libjvm.dylib` |
-|    new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMIsAliveClosure::do_object_b`                                                 | `libjvm.dylib` |
-|    new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                                                            | `<unknown>`    |
+|  Change | Delta |           % | Samples | Function                                                                                                | Location       |
+| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------------------------------------- | -------------- |
+| +125.0% |    +5 | 0.3% → 0.7% |   4 → 9 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`  | `libjvm.dylib` |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `G1CodeRootSet::add`                                                                                    | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                       | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMIsAliveClosure::do_object_b`                                                                       | `libjvm.dylib` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `g1_post_barrier_slow`                                                                                  | `<unknown>`    |
 
 ##### JIT
 
@@ -274,7 +276,6 @@ Functions with the largest decrease in samples collected within the function bod
 |  -75.0% |    -3 | 0.3% → 0.1% |   4 → 1 | `read`                                                                                                                                                   | `libsystem_kernel.dylib`   |
 |  -66.7% |    -2 | 0.2% → 0.1% |   3 → 1 | `posix_madvise`                                                                                                                                          | `libsystem_kernel.dylib`   |
 |  -28.6% |    -2 | 0.5% → 0.4% |   7 → 5 | `_platform_memset`                                                                                                                                       | `libsystem_platform.dylib` |
-|  -33.3% |    -2 | 0.5% → 0.3% |   6 → 4 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                           | `libjvm.dylib`             |
 | removed |    -2 | 0.2% → 0.0% |   2 → 0 | `pread`                                                                                                                                                  | `libsystem_kernel.dylib`   |
 | removed |    -2 | 0.2% → 0.0% |   2 → 0 | `_large_arrays_hashcode_boolean`                                                                                                                         | `<unknown>`                |
 |  -40.0% |    -2 | 0.4% → 0.2% |   5 → 3 | `ClassFileParser::skip_over_field_signature`                                                                                                             | `libjvm.dylib`             |
@@ -284,6 +285,7 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -2 | 0.2% → 0.0% |   2 → 0 | `PcDescContainer::find_pc_desc_internal`                                                                                                                 | `libjvm.dylib`             |
 | removed |    -2 | 0.2% → 0.0% |   2 → 0 | `frame::sender_for_compiled_frame`                                                                                                                       | `libjvm.dylib`             |
 | removed |    -2 | 0.2% → 0.0% |   2 → 0 | `Mutex::unlock`                                                                                                                                          | `libjvm.dylib`             |
+|  -66.7% |    -2 | 0.2% → 0.1% |   3 → 1 | `methodHandle::~methodHandle`                                                                                                                            | `libjvm.dylib`             |
 
 ##### Ours
 
@@ -337,17 +339,23 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                                                 | Location       |
-| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------ | -------------- |
-|  -80.0% |    -4 | 0.4% → 0.1% |   5 → 1 | `G1ParScanThreadState::trim_queue_to_threshold`                          | `libjvm.dylib` |
-|  -80.0% |    -4 | 0.4% → 0.1% |   5 → 1 | `G1ParScanThreadState::do_copy_to_survivor_space`                        | `libjvm.dylib` |
-|  -40.0% |    -2 | 0.4% → 0.2% |   5 → 3 | `G1CardSet::add_to_howl`                                                 | `libjvm.dylib` |
-|  -40.0% |    -2 | 0.4% → 0.2% |   5 → 3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-| removed |    -2 | 0.2% → 0.0% |   2 → 0 | `G1CMTask::drain_global_stack`                                           | `libjvm.dylib` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CardSet::add_to_container`                                            | `libjvm.dylib` |
-|  -33.3% |    -1 | 0.2% → 0.1% |   3 → 2 | `G1CardSet::add_card`                                                    | `libjvm.dylib` |
-|  -50.0% |    -1 | 0.2% → 0.1% |   2 → 1 | `G1CardSetHashTable::get_or_add`                                         | `libjvm.dylib` |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1RegionsOnNodes::add`                                                  | `libjvm.dylib` |
+|  Change | Delta |           % | Samples | Function                                                                                                                     | Location       |
+| ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------- |
+|  -80.0% |    -4 | 0.4% → 0.1% |   5 → 1 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `libjvm.dylib` |
+|  -80.0% |    -4 | 0.4% → 0.1% |   5 → 1 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `libjvm.dylib` |
+|  -40.0% |    -2 | 0.4% → 0.2% |   5 → 3 | `G1CardSet::add_to_howl`                                                                                                     | `libjvm.dylib` |
+|  -40.0% |    -2 | 0.4% → 0.2% |   5 → 3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `libjvm.dylib` |
+| removed |    -2 | 0.2% → 0.0% |   2 → 0 | `G1CMTask::drain_global_stack`                                                                                               | `libjvm.dylib` |
+|  -33.3% |    -2 | 0.5% → 0.3% |   6 → 4 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `void G1ScanCardClosure::do_oop_work<narrowOop>`                                                                             | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`                                              | `libjvm.dylib` |
+|  -16.7% |    -1 | 0.5% → 0.4% |   6 → 5 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1CardSet::add_to_container`                                                                                                | `libjvm.dylib` |
+|  -33.3% |    -1 | 0.2% → 0.1% |   3 → 2 | `G1CardSet::add_card`                                                                                                        | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `libjvm.dylib` |
+|  -50.0% |    -1 | 0.2% → 0.1% |   2 → 1 | `G1CardSetHashTable::get_or_add`                                                                                             | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `G1RegionsOnNodes::add`                                                                                                      | `libjvm.dylib` |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `void OopOopIterateBoundedDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>`        | `libjvm.dylib` |
 
 ##### JIT
 
@@ -1118,11 +1126,19 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----: | ------: | ------------------------- | -------------- |
 | +100.0% |    +2 | 100.0% |   2 → 4 | `OopRecorder::find_index` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+##### `_platform_strcmp` (`libsystem_platform.dylib`)
 
-| Change | Delta |             % | Samples | Caller                               | Location       |
-| -----: | ----: | ------------: | ------: | ------------------------------------ | -------------- |
-|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1ConcurrentMark::scan_root_region` | `libjvm.dylib` |
+| Change | Delta |            % | Samples | Caller                                      | Location       |
+| -----: | ----: | -----------: | ------: | ------------------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `ProjNode::is_uncommon_trap_proj`           | `libjvm.dylib` |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `PhaseIdealLoop::build_loop_late_post_work` | `libjvm.dylib` |
+
+##### `SharedRuntime::java_calling_convention` (`libjvm.dylib`)
+
+| Change | Delta |            % | Samples | Caller                              | Location       |
+| -----: | ----: | -----------: | ------: | ----------------------------------- | -------------- |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `Matcher::match_sfpt`               | `libjvm.dylib` |
+|    new |    +1 | 0.0% → 50.0% |   0 → 1 | `FrameMap::java_calling_convention` | `libjvm.dylib` |
 
 ##### `getNonDispatchParameters(IrFunction)` (`org.jetbrains.kotlin.ir.util.IrUtilsKt`)
 
@@ -1377,6 +1393,12 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------- | -------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
 
+##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                               | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------ | -------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1ConcurrentMark::scan_root_region` | `libjvm.dylib` |
+
 ##### `G1CMIsAliveClosure::do_object_b` (`libjvm.dylib`)
 
 | Change | Delta |             % | Samples | Caller                                                                 | Location       |
@@ -1620,12 +1642,6 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -1 | 14.3% → 0.0% |   1 → 0 | `ConstantPoolCache::allocate` | `libjvm.dylib` |
 | removed |    -1 | 14.3% → 0.0% |   1 → 0 | `Matcher::match_tree`         | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Caller                                         | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `void G1CMTask::process_grey_task_entry<true>` | `libjvm.dylib` |
-
 ##### `pread` (`libsystem_kernel.dylib`)
 
 |  Change | Delta |             % | Samples | Caller               | Location          |
@@ -1684,6 +1700,14 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | -----------: | ------: | ------------------------------------- | -------------- |
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `SystemDictionary::check_constraints` | `libjvm.dylib` |
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `ciMethod::ciMethod`                  | `libjvm.dylib` |
+
+##### `methodHandle::~methodHandle` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                         | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
+| removed |    -2 |  66.7% → 0.0% |   2 → 0 | `CompileQueue::get`                            | `libjvm.dylib` |
+| removed |    -1 |  33.3% → 0.0% |   1 → 0 | `SharedRuntime::resolve_sub_helper`            | `libjvm.dylib` |
+|     new |    +1 | 0.0% → 100.0% |   0 → 1 | `LinkResolver::runtime_resolve_special_method` | `libjvm.dylib` |
 
 ##### `createSubstitutionForScope(List, ConeClassLikeType, FirSession)` (`org.jetbrains.kotlin.fir.resolve.SupertypeUtilsKt`)
 
@@ -1945,6 +1969,30 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `G1CMBitMap::iterate`       | `libjvm.dylib` |
 | removed |    -1 | 50.0% → 0.0% |   1 → 0 | `G1CMTask::do_marking_step` | `libjvm.dylib` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                         | Location       |
+| -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
+| -33.3% |    -2 | 100.0% |   6 → 4 | `void G1CMTask::process_grey_task_entry<true>` | `libjvm.dylib` |
+
+##### `void G1ScanCardClosure::do_oop_work<narrowOop>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                                                                                           | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `void OopOopIterateBoundedDispatch<G1ScanCardClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` | `libjvm.dylib` |
+
+##### `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                     | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------------ | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1ScanHRForRegionClosure::scan_memregion` | `libjvm.dylib` |
+
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+| Change | Delta |      % | Samples | Caller                                            | Location       |
+| -----: | ----: | -----: | ------: | ------------------------------------------------- | -------------- |
+| -16.7% |    -1 | 100.0% |   6 → 5 | `G1ParScanThreadState::do_copy_to_survivor_space` | `libjvm.dylib` |
+
 ##### `G1CardSet::add_to_container` (`libjvm.dylib`)
 
 |  Change | Delta |             % | Samples | Caller                   | Location       |
@@ -1959,6 +2007,12 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -1 |   33.3% → 0.0% |   1 → 0 | `G1CardSet::add_card`                                                                                  | `libjvm.dylib` |
 | removed |    -1 |   33.3% → 0.0% |   1 → 0 | `G1CardSet::add_to_howl`                                                                               | `libjvm.dylib` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                | Location       |
+| ------: | ----: | ------------: | ------: | --------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1CMBitMap::iterate` | `libjvm.dylib` |
+
 ##### `G1CardSetHashTable::get_or_add` (`libjvm.dylib`)
 
 | Change | Delta |      % | Samples | Caller                | Location       |
@@ -1970,6 +2024,12 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % | Samples | Caller                                         | Location       |
 | ------: | ----: | ------------: | ------: | ---------------------------------------------- | -------------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1AllocRegion::new_alloc_region_and_allocate` | `libjvm.dylib` |
+
+##### `void OopOopIterateBoundedDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                                                         | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------------------------------ | -------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_large_object` | `libjvm.dylib` |
 
 ##### `zero_blocks` (`<unknown>`)
 
@@ -2108,28 +2168,28 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Garbage collector
 
-|  Change | Delta |           % | Samples | Function                                                                          | Location       |
-| ------: | ----: | ----------: | ------: | --------------------------------------------------------------------------------- | -------------- |
-| +116.7% |    +7 | 0.5% → 1.0% |  6 → 13 | `G1ParEvacuateFollowersClosure::do_void`                                          | `libjvm.dylib` |
-| +120.0% |    +6 | 0.4% → 0.8% |  5 → 11 | `G1ParScanThreadState::steal_and_trim_queue`                                      | `libjvm.dylib` |
-| +100.0% |    +6 | 0.5% → 0.9% |  6 → 12 | `G1EvacuateRegionsTask::evacuate_live_objects`                                    | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CodeBlobClosure::do_code_blob`                                                 | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                     | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CodeRootSet::nmethods_do`                                                      | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1ScanCodeRootsClosure::do_heap_region`                                          | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CollectedHeap::par_iterate_regions_array`                                      | `libjvm.dylib` |
-| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1RemSet::scan_collection_set_code_roots`                                        | `libjvm.dylib` |
-| +300.0% |    +3 | 0.1% → 0.3% |   1 → 4 | `G1CollectedHeap::register_nmethod`                                               | `libjvm.dylib` |
-|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `G1CodeRootSet::add`                                                              | `libjvm.dylib` |
-|  +11.1% |    +2 | 1.4% → 1.5% | 18 → 20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `libjvm.dylib` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1ConcurrentMark::scan_root_region`                                              | `libjvm.dylib` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1CMRootRegionScanTask::work`                                                    | `libjvm.dylib` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`                                | `libjvm.dylib` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1YoungCollector::collect`                                                       | `libjvm.dylib` |
-|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`                        | `libjvm.dylib` |
-|  +14.3% |    +1 | 0.5% → 0.6% |   7 → 8 | `G1ParallelCleaningTask::work`                                                    | `libjvm.dylib` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::transfer_cards_in_howl`                                               | `libjvm.dylib` |
-|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CMIsAliveClosure::do_object_b`                                                 | `libjvm.dylib` |
+|  Change | Delta |           % | Samples | Function                                                                                                | Location       |
+| ------: | ----: | ----------: | ------: | ------------------------------------------------------------------------------------------------------- | -------------- |
+| +116.7% |    +7 | 0.5% → 1.0% |  6 → 13 | `G1ParEvacuateFollowersClosure::do_void`                                                                | `libjvm.dylib` |
+| +120.0% |    +6 | 0.4% → 0.8% |  5 → 11 | `G1ParScanThreadState::steal_and_trim_queue`                                                            | `libjvm.dylib` |
+| +100.0% |    +6 | 0.5% → 0.9% |  6 → 12 | `G1EvacuateRegionsTask::evacuate_live_objects`                                                          | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CodeBlobClosure::do_code_blob`                                                                       | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                                           | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CodeRootSet::nmethods_do`                                                                            | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1ScanCodeRootsClosure::do_heap_region`                                                                | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1CollectedHeap::par_iterate_regions_array`                                                            | `libjvm.dylib` |
+| +400.0% |    +4 | 0.1% → 0.4% |   1 → 5 | `G1RemSet::scan_collection_set_code_roots`                                                              | `libjvm.dylib` |
+| +300.0% |    +3 | 0.1% → 0.3% |   1 → 4 | `G1CollectedHeap::register_nmethod`                                                                     | `libjvm.dylib` |
+|     new |    +3 | 0.0% → 0.2% |   0 → 3 | `G1CodeRootSet::add`                                                                                    | `libjvm.dylib` |
+|  +11.1% |    +2 | 1.4% → 1.5% | 18 → 20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                       | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1ConcurrentMark::scan_root_region`                                                                    | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1CMRootRegionScanTask::work`                                                                          | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1ParEvacuateFollowersClosure::offer_termination`                                                      | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1YoungCollector::collect`                                                                             | `libjvm.dylib` |
+|     new |    +2 | 0.0% → 0.1% |   0 → 2 | `G1CollectedHeap::do_collection_pause_at_safepoint_helper`                                              | `libjvm.dylib` |
+|  +14.3% |    +1 | 0.5% → 0.6% |   7 → 8 | `G1ParallelCleaningTask::work`                                                                          | `libjvm.dylib` |
+|     new |    +1 | 0.0% → 0.1% |   0 → 1 | `G1CardSet::transfer_cards_in_howl`                                                                     | `libjvm.dylib` |
 
 ##### JIT
 
@@ -2212,9 +2272,9 @@ Functions with the largest decrease in samples collected within the function and
 | removed |    -4 | 0.3% → 0.0% |   4 → 0 | `nmethod::unlink`                                                                                                                                               | `libjvm.dylib`  |
 |  -25.0% |    -4 | 1.2% → 0.9% | 16 → 12 | `InstanceKlass::find_method_index`                                                                                                                              | `libjvm.dylib`  |
 |  -30.8% |    -4 | 1.0% → 0.7% |  13 → 9 | `InstanceKlass::uncached_lookup_method`                                                                                                                         | `libjvm.dylib`  |
-|  -36.4% |    -4 | 0.8% → 0.5% |  11 → 7 | `void G1CMTask::process_grey_task_entry<true>`                                                                                                                  | `libjvm.dylib`  |
 |   -6.1% |    -4 | 5.0% → 4.5% | 66 → 62 | `Java_java_lang_ClassLoader_defineClass1`                                                                                                                       | `libjava.dylib` |
 |  -66.7% |    -4 | 0.5% → 0.1% |   6 → 2 | `UTF8::is_legal_utf8`                                                                                                                                           | `libjvm.dylib`  |
+|  -14.3% |    -4 | 2.1% → 1.8% | 28 → 24 | `SymbolTable::do_lookup`                                                                                                                                        | `libjvm.dylib`  |
 
 ##### Ours
 
@@ -2283,13 +2343,13 @@ Functions with the largest decrease in samples collected within the function and
 |  -18.2% |    -4 | 1.7% → 1.3% | 22 → 18 | `G1ParScanThreadState::trim_queue_to_threshold`                                    | `libjvm.dylib` |
 |  -36.4% |    -4 | 0.8% → 0.5% |  11 → 7 | `G1ParScanThreadState::do_copy_to_survivor_space`                                  | `libjvm.dylib` |
 |  -57.1% |    -4 | 0.5% → 0.2% |   7 → 3 | `G1CardSet::add_to_howl`                                                           | `libjvm.dylib` |
+|  -36.4% |    -4 | 0.8% → 0.5% |  11 → 7 | `void G1CMTask::process_grey_task_entry<true>`                                     | `libjvm.dylib` |
 |  -75.0% |    -3 | 0.3% → 0.1% |   4 → 1 | `G1RootProcessor::process_java_roots`                                              | `libjvm.dylib` |
 |  -75.0% |    -3 | 0.3% → 0.1% |   4 → 1 | `G1RootProcessor::evacuate_roots`                                                  | `libjvm.dylib` |
+| removed |    -2 | 0.2% → 0.0% |   2 → 0 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`    | `libjvm.dylib` |
 |   -9.1% |    -2 | 1.7% → 1.5% | 22 → 20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
 |   -9.1% |    -2 | 1.7% → 1.5% | 22 → 20 | `HeapRegionManager::par_iterate`                                                   | `libjvm.dylib` |
 |   -9.1% |    -2 | 1.7% → 1.5% | 22 → 20 | `G1RebuildRSAndScrubTask::work`                                                    | `libjvm.dylib` |
-| removed |    -2 | 0.2% → 0.0% |   2 → 0 | `G1CMTask::drain_global_stack`                                                     | `libjvm.dylib` |
-|  -33.3% |    -2 | 0.5% → 0.3% |   6 → 4 | `G1CMTask::drain_local_queue`                                                      | `libjvm.dylib` |
 
 ##### JIT
 
@@ -2886,6 +2946,12 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ---------------------------------------------------------------------------------- | -------------- |
 | +11.1% |    +2 | 100.0% | 18 → 20 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `libjvm.dylib` |
 
+##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                               | Location       |
+| -----: | ----: | ------------: | ------: | ------------------------------------ | -------------- |
+|    new |    +2 | 0.0% → 100.0% |   0 → 2 | `G1ConcurrentMark::scan_root_region` | `libjvm.dylib` |
+
 ##### `G1ConcurrentMark::scan_root_region` (`libjvm.dylib`)
 
 | Change | Delta |             % | Samples | Caller                         | Location       |
@@ -2928,12 +2994,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % | Samples | Caller                   | Location       |
 | -----: | ----: | ------------: | ------: | ------------------------ | -------------- |
 |    new |    +1 | 0.0% → 100.0% |   0 → 1 | `G1CardSet::add_to_howl` | `libjvm.dylib` |
-
-##### `G1CMIsAliveClosure::do_object_b` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                                                                 | Location       |
-| -----: | ----: | ------------: | ------: | ---------------------------------------------------------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |   0 → 1 | `void WeakProcessor::Task::work<G1CMIsAliveClosure, DoNothingClosure>` | `libjvm.dylib` |
 
 ##### `I2C/C2I adapters(0xb)` (`<unknown>`)
 
@@ -3256,13 +3316,6 @@ Callers with the largest change in contribution to each function's total samples
 |  -50.0% |    -1 | 15.4% → 11.1% |   2 → 1 | `LinkResolver::resolve_interface_method`          | `libjvm.dylib` |
 |     new |    +1 |  0.0% → 11.1% |   0 → 1 | `LinkResolver::runtime_resolve_interface_method`  | `libjvm.dylib` |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
-
-| Change | Delta |             % | Samples | Caller                        | Location       |
-| -----: | ----: | ------------: | ------: | ----------------------------- | -------------- |
-| -40.0% |    -2 | 45.5% → 42.9% |   5 → 3 | `G1CMBitMap::iterate`         | `libjvm.dylib` |
-| -33.3% |    -2 | 54.5% → 57.1% |   6 → 4 | `G1CMTask::drain_local_queue` | `libjvm.dylib` |
-
 ##### `Java_java_lang_ClassLoader_defineClass1` (`libjava.dylib`)
 
 | Change | Delta |      % | Samples | Caller                                                                          | Location                |
@@ -3274,6 +3327,13 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller                                         | Location       |
 | -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
 | -66.7% |    -4 | 100.0% |   6 → 2 | `ClassFileParser::parse_constant_pool_entries` | `libjvm.dylib` |
+
+##### `SymbolTable::do_lookup` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                     | Location       |
+| -----: | ----: | ------------: | ------: | -------------------------- | -------------- |
+| -10.0% |    -2 | 71.4% → 75.0% | 20 → 18 | `SymbolTable::lookup_only` | `libjvm.dylib` |
+| -50.0% |    -2 |  14.3% → 8.3% |   4 → 2 | `SymbolTable::new_symbol`  | `libjvm.dylib` |
 
 ##### `consumeCallableCandidate(FirCallableSymbol, CallInfo, TowerLevelProcessor)` (`org.jetbrains.kotlin.fir.resolve.calls.tower.ScopeBasedTowerLevel`)
 
@@ -3574,6 +3634,13 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | --------------------- | -------------- |
 | -57.1% |    -4 | 100.0% |   7 → 3 | `G1CardSet::add_card` | `libjvm.dylib` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+| Change | Delta |             % | Samples | Caller                        | Location       |
+| -----: | ----: | ------------: | ------: | ----------------------------- | -------------- |
+| -40.0% |    -2 | 45.5% → 42.9% |   5 → 3 | `G1CMBitMap::iterate`         | `libjvm.dylib` |
+| -33.3% |    -2 | 54.5% → 57.1% |   6 → 4 | `G1CMTask::drain_local_queue` | `libjvm.dylib` |
+
 ##### `G1RootProcessor::process_java_roots` (`libjvm.dylib`)
 
 | Change | Delta |      % | Samples | Caller                            | Location       |
@@ -3585,6 +3652,12 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller                              | Location       |
 | -----: | ----: | -----: | ------: | ----------------------------------- | -------------- |
 | -75.0% |    -3 | 100.0% |   4 → 1 | `G1EvacuateRegionsTask::scan_roots` | `libjvm.dylib` |
+
+##### `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Caller                                     | Location       |
+| ------: | ----: | ------------: | ------: | ------------------------------------------ | -------------- |
+| removed |    -2 | 100.0% → 0.0% |   2 → 0 | `G1ScanHRForRegionClosure::scan_memregion` | `libjvm.dylib` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` (`libjvm.dylib`)
 
@@ -3603,20 +3676,6 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Caller              | Location       |
 | -----: | ----: | -----: | ------: | ------------------- | -------------- |
 |  -9.1% |    -2 | 100.0% | 22 → 20 | `WorkerThread::run` | `libjvm.dylib` |
-
-##### `G1CMTask::drain_global_stack` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Samples | Caller                      | Location       |
-| ------: | ----: | -----------: | ------: | --------------------------- | -------------- |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `G1CMBitMap::iterate`       | `libjvm.dylib` |
-| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `G1CMTask::do_marking_step` | `libjvm.dylib` |
-
-##### `G1CMTask::drain_local_queue` (`libjvm.dylib`)
-
-| Change | Delta |              % | Samples | Caller                      | Location       |
-| -----: | ----: | -------------: | ------: | --------------------------- | -------------- |
-| -83.3% |    -5 | 100.0% → 25.0% |   6 → 1 | `G1CMBitMap::iterate`       | `libjvm.dylib` |
-|    new |    +3 |   0.0% → 75.0% |   0 → 3 | `G1CMTask::do_marking_step` | `libjvm.dylib` |
 
 ##### `zero_blocks` (`<unknown>`)
 
@@ -4637,13 +4696,6 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | ------: | ---------------------------------- | -------------- |
 | -30.8% |    -4 | 100.0% |  13 → 9 | `InstanceKlass::find_method_index` | `libjvm.dylib` |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Samples | Callee                                                                                         | Location       |
-| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------- | -------------- |
-| removed |    -2 |  18.2% → 0.0% |   2 → 0 | `ClassLoaderData::oops_do`                                                                     | `libjvm.dylib` |
-|  -16.7% |    -1 | 54.5% → 71.4% |   6 → 5 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
-
 ##### `Java_java_lang_ClassLoader_defineClass1` (`libjava.dylib`)
 
 | Change | Delta |              % | Samples | Callee                      | Location                   |
@@ -4957,6 +5009,13 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -1 | 14.3% → 0.0% |   1 → 0 | `G1CardSet::add_card`               | `libjvm.dylib` |
 |     new |    +1 | 0.0% → 33.3% |   0 → 1 | `G1CardSet::transfer_cards_in_howl` | `libjvm.dylib` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Samples | Callee                                                                                         | Location       |
+| ------: | ----: | ------------: | ------: | ---------------------------------------------------------------------------------------------- | -------------- |
+| removed |    -2 |  18.2% → 0.0% |   2 → 0 | `ClassLoaderData::oops_do`                                                                     | `libjvm.dylib` |
+|  -16.7% |    -1 | 54.5% → 71.4% |   6 → 5 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib` |
+
 ##### `G1RootProcessor::process_java_roots` (`libjvm.dylib`)
 
 |  Change | Delta |              % | Samples | Callee                               | Location       |
@@ -4969,6 +5028,12 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Callee                                | Location       |
 | -----: | ----: | -----: | ------: | ------------------------------------- | -------------- |
 | -75.0% |    -3 | 100.0% |   4 → 1 | `G1RootProcessor::process_java_roots` | `libjvm.dylib` |
+
+##### `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` (`libjvm.dylib`)
+
+|  Change | Delta |            % | Samples | Callee                                                                                                           | Location       |
+| ------: | ----: | -----------: | ------: | ---------------------------------------------------------------------------------------------------------------- | -------------- |
+| removed |    -1 | 50.0% → 0.0% |   1 → 0 | `void OopOopIterateBoundedDispatch<G1ScanCardClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` | `libjvm.dylib` |
 
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` (`libjvm.dylib`)
 
@@ -4988,12 +5053,6 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Samples | Callee                           | Location       |
 | -----: | ----: | -----: | ------: | -------------------------------- | -------------- |
 |  -9.1% |    -2 | 100.0% | 22 → 20 | `HeapRegionManager::par_iterate` | `libjvm.dylib` |
-
-##### `G1CMTask::drain_local_queue` (`libjvm.dylib`)
-
-| Change | Delta |      % | Samples | Callee                                         | Location       |
-| -----: | ----: | -----: | ------: | ---------------------------------------------- | -------------- |
-| -33.3% |    -2 | 100.0% |   6 → 4 | `void G1CMTask::process_grey_task_entry<true>` | `libjvm.dylib` |
 
 ## Hottest call stacks
 

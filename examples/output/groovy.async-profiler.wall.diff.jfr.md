@@ -4,10 +4,10 @@ Collected 2,686 → 2,910 samples (+224 samples, +8.3%).
 
 | Category          |  Change | Delta |             % | Wall clock samples |
 | ----------------- | ------: | ----: | ------------: | -----------------: |
-| Native            |   +9.6% |  +235 | 91.0% → 92.0% |      2,443 → 2,678 |
+| Native            |   +9.8% |  +238 | 90.8% → 92.0% |      2,439 → 2,677 |
 | Compiler          |   -1.1% |    -2 |   6.6% → 6.0% |          176 → 174 |
 | Standard library  |   +3.9% |    +2 |   1.9% → 1.8% |            51 → 53 |
-| Garbage collector |  -50.0% |    -3 |   0.2% → 0.1% |              6 → 3 |
+| Garbage collector |  -60.0% |    -6 |   0.4% → 0.1% |             10 → 4 |
 | Unknown           | removed |    -5 |   0.2% → 0.0% |              5 → 0 |
 | Ours              | removed |    -4 |   0.1% → 0.0% |              4 → 0 |
 | JIT               | +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 |
@@ -94,28 +94,28 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Native
 
-|  Change | Delta |             % | Wall clock samples | Function                                                                                               | Location                 |
-| ------: | ----: | ------------: | -----------------: | ------------------------------------------------------------------------------------------------------ | ------------------------ |
-|   +9.1% |  +109 | 44.6% → 44.9% |      1,198 → 1,307 | `__psynch_cvwait`                                                                                      | `libsystem_kernel.dylib` |
-|  +10.2% |  +101 | 36.8% → 37.5% |        989 → 1,090 | `semaphore_wait_trap`                                                                                  | `libsystem_kernel.dylib` |
-| +300.0% |    +9 |   0.1% → 0.4% |             3 → 12 | `__psynch_mutexwait`                                                                                   | `libsystem_kernel.dylib` |
-|   +7.9% |    +7 |          3.3% |            89 → 96 | `mach_msg2_trap`                                                                                       | `libsystem_kernel.dylib` |
-|   +7.9% |    +7 |          3.3% |            89 → 96 | `__ulock_wait`                                                                                         | `libsystem_kernel.dylib` |
-|     new |    +4 |   0.0% → 0.1% |              0 → 4 | `Arena::contains`                                                                                      | `libjvm.dylib`           |
-| +150.0% |    +3 |   0.1% → 0.2% |              2 → 5 | `java_lang_Throwable::fill_in_stack_trace`                                                             | `libjvm.dylib`           |
-|     new |    +2 |   0.0% → 0.1% |              0 → 2 | `__vfprintf`                                                                                           | `libsystem_c.dylib`      |
-|     new |    +2 |   0.0% → 0.1% |              0 → 2 | `frame::sender_for_compiled_frame`                                                                     | `libjvm.dylib`           |
-| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `Dict::Insert`                                                                                         | `libjvm.dylib`           |
-| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `posix_madvise`                                                                                        | `libsystem_kernel.dylib` |
-| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `BacktraceBuilder::push`                                                                               | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `nmethod::check_dependency_on`                                                                         | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `vframeStreamCommon::next`                                                                             | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ConstantPool::klass_at_impl`                                                                          | `libjvm.dylib`           |
-| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `InstanceKlass::find_method_index`                                                                     | `libjvm.dylib`           |
-| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `ValueRecorder<Metadata*>::maybe_find_index`                                                           | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ImmutableOopMapSet::find_slot_for_offset`                                                             | `libjvm.dylib`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `free`                                                                                                 | `libsystem_malloc.dylib` |
+|  Change | Delta |             % | Wall clock samples | Function                                     | Location                 |
+| ------: | ----: | ------------: | -----------------: | -------------------------------------------- | ------------------------ |
+|   +9.1% |  +109 | 44.6% → 44.9% |      1,198 → 1,307 | `__psynch_cvwait`                            | `libsystem_kernel.dylib` |
+|  +10.2% |  +101 | 36.8% → 37.5% |        989 → 1,090 | `semaphore_wait_trap`                        | `libsystem_kernel.dylib` |
+| +300.0% |    +9 |   0.1% → 0.4% |             3 → 12 | `__psynch_mutexwait`                         | `libsystem_kernel.dylib` |
+|   +7.9% |    +7 |          3.3% |            89 → 96 | `mach_msg2_trap`                             | `libsystem_kernel.dylib` |
+|   +7.9% |    +7 |          3.3% |            89 → 96 | `__ulock_wait`                               | `libsystem_kernel.dylib` |
+|     new |    +4 |   0.0% → 0.1% |              0 → 4 | `Arena::contains`                            | `libjvm.dylib`           |
+| +150.0% |    +3 |   0.1% → 0.2% |              2 → 5 | `java_lang_Throwable::fill_in_stack_trace`   | `libjvm.dylib`           |
+|     new |    +2 |   0.0% → 0.1% |              0 → 2 | `__vfprintf`                                 | `libsystem_c.dylib`      |
+|     new |    +2 |   0.0% → 0.1% |              0 → 2 | `frame::sender_for_compiled_frame`           | `libjvm.dylib`           |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `Dict::Insert`                               | `libjvm.dylib`           |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `posix_madvise`                              | `libsystem_kernel.dylib` |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `BacktraceBuilder::push`                     | `libjvm.dylib`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `nmethod::check_dependency_on`               | `libjvm.dylib`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `vframeStreamCommon::next`                   | `libjvm.dylib`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ConstantPool::klass_at_impl`                | `libjvm.dylib`           |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `InstanceKlass::find_method_index`           | `libjvm.dylib`           |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `ValueRecorder<Metadata*>::maybe_find_index` | `libjvm.dylib`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ImmutableOopMapSet::find_slot_for_offset`   | `libjvm.dylib`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `free`                                       | `libsystem_malloc.dylib` |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `trace_frequency_order`                      | `libjvm.dylib`           |
 
 ##### Compiler
 
@@ -196,28 +196,28 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Native
 
-|  Change | Delta |            % | Wall clock samples | Function                                                                                                                     | Location                   |
-| ------: | ----: | -----------: | -----------------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| removed |    -3 |  0.1% → 0.0% |              3 → 0 | `CompiledMethod::cleanup_inline_caches_impl`                                                                                 | `libjvm.dylib`             |
-| removed |    -3 |  0.1% → 0.0% |              3 → 0 | `sys_icache_invalidate`                                                                                                      | `libsystem_platform.dylib` |
-| removed |    -2 |  0.1% → 0.0% |              2 → 0 | `Dictionary::find`                                                                                                           | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `LibraryCallKit::inline_native_Class_query`                                                                                  | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `cmpOpOper::num_edges`                                                                                                       | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_bzero`                                                                                                            | `libsystem_platform.dylib` |
-|  -33.3% |    -1 |         0.1% |              3 → 2 | `_platform_memset`                                                                                                           | `libsystem_platform.dylib` |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>`                                                              | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `nmethod::stub_begin`                                                                                                        | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_strcmp`                                                                                                           | `libsystem_platform.dylib` |
-|  -33.3% |    -1 |         0.1% |              3 → 2 | `pthread_jit_write_protect_np`                                                                                               | `libsystem_pthread.dylib`  |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `pthread_mutex_trylock`                                                                                                      | `libsystem_pthread.dylib`  |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `JavaFrameAnchor::make_walkable`                                                                                             | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `SymbolTable::lookup_only`                                                                                                   | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `java_lang_String::create_from_unicode`                                                                                      | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `inflate_fast`                                                                                                               | `libzip.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `lseek`                                                                                                                      | `libsystem_kernel.dylib`   |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_sigtramp`                                                                                                                  | `libsystem_platform.dylib` |
+|  Change | Delta |            % | Wall clock samples | Function                                                                                                                                                     | Location                   |
+| ------: | ----: | -----------: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| removed |    -3 |  0.1% → 0.0% |              3 → 0 | `CompiledMethod::cleanup_inline_caches_impl`                                                                                                                 | `libjvm.dylib`             |
+| removed |    -3 |  0.1% → 0.0% |              3 → 0 | `sys_icache_invalidate`                                                                                                                                      | `libsystem_platform.dylib` |
+| removed |    -2 |  0.1% → 0.0% |              2 → 0 | `Dictionary::find`                                                                                                                                           | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `LibraryCallKit::inline_native_Class_query`                                                                                                                  | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `cmpOpOper::num_edges`                                                                                                                                       | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_bzero`                                                                                                                                            | `libsystem_platform.dylib` |
+|  -33.3% |    -1 |         0.1% |              3 → 2 | `_platform_memset`                                                                                                                                           | `libsystem_platform.dylib` |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `nmethod::stub_begin`                                                                                                                                        | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_strcmp`                                                                                                                                           | `libsystem_platform.dylib` |
+|  -33.3% |    -1 |         0.1% |              3 → 2 | `pthread_jit_write_protect_np`                                                                                                                               | `libsystem_pthread.dylib`  |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `pthread_mutex_trylock`                                                                                                                                      | `libsystem_pthread.dylib`  |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `JavaFrameAnchor::make_walkable`                                                                                                                             | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `SymbolTable::lookup_only`                                                                                                                                   | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `java_lang_String::create_from_unicode`                                                                                                                      | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `inflate_fast`                                                                                                                                               | `libzip.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `lseek`                                                                                                                                                      | `libsystem_kernel.dylib`   |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_sigtramp`                                                                                                                                                  | `libsystem_platform.dylib` |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `UTF8::is_legal_utf8`                                                                                                                                        | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `stringStream::write`                                                                                                                                        | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `AccessInternal::PostRuntimeDispatch<G1BarrierSet::AccessBarrier<2383974ull, G1BarrierSet>, (AccessInternal::BarrierType)1, 2383974ull>::oop_access_barrier` | `libjvm.dylib`             |
 
 ##### Compiler
 
@@ -636,12 +636,6 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----------: | -----------------: | ------------------------------ | -------------- |
 |    new |    +1 | 0.0% → 50.0% |              0 → 1 | `MacroAssembler::mov_metadata` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-| Change | Delta |             % | Wall clock samples | Caller                                                                   | Location       |
-| -----: | ----: | ------------: | -----------------: | ------------------------------------------------------------------------ | -------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-
 ##### `ImmutableOopMapSet::find_slot_for_offset` (`libjvm.dylib`)
 
 | Change | Delta |             % | Wall clock samples | Caller                          | Location       |
@@ -653,6 +647,12 @@ Callers with the largest change in contribution to each function's self samples.
 | Change | Delta |             % | Wall clock samples | Caller             | Location       |
 | -----: | ----: | ------------: | -----------------: | ------------------ | -------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `Chunk::next_chop` | `libjvm.dylib` |
+
+##### `trace_frequency_order` (`libjvm.dylib`)
+
+| Change | Delta |             % | Wall clock samples | Caller   | Location            |
+| -----: | ----: | ------------: | -----------------: | -------- | ------------------- |
+|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `_isort` | `libsystem_c.dylib` |
 
 ##### `LinearScan::resolve_data_flow` (`libjvm.dylib`)
 
@@ -978,24 +978,6 @@ Callers with the largest change in contribution to each function's self samples.
 |     new |    +1 | 0.0% → 50.0% |              0 → 1 | `Matcher::Label_Root`                    | `libjvm.dylib` |
 |     new |    +1 | 0.0% → 50.0% |              0 → 1 | `ThreadsSMRSupport::add_thread`          | `libjvm.dylib` |
 
-##### `void G1ScanClosureBase::handle_non_cset_obj_common<narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                                                                                            | Location       |
-| ------: | ----: | ------------: | -----------------: | ------------------------------------------------------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `void OopOopIterateDispatch<G1ScanCardClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `libjvm.dylib` |
-
-##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                                            | Location       |
-| ------: | ----: | ------------: | -----------------: | ------------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `G1ParScanThreadState::do_copy_to_survivor_space` | `libjvm.dylib` |
-
-##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                                         | Location       |
-| ------: | ----: | ------------: | -----------------: | ---------------------------------------------- | -------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `void G1CMTask::process_grey_task_entry<true>` | `libjvm.dylib` |
-
 ##### `nmethod::stub_begin` (`libjvm.dylib`)
 
 |  Change | Delta |             % | Wall clock samples | Caller                   | Location       |
@@ -1051,6 +1033,24 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % | Wall clock samples | Caller        | Location                   |
 | ------: | ----: | ------------: | -----------------: | ------------- | -------------------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `seek0(long)` | `java.io.RandomAccessFile` |
+
+##### `UTF8::is_legal_utf8` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                                         | Location       |
+| ------: | ----: | ------------: | -----------------: | ---------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ClassFileParser::parse_constant_pool_entries` | `libjvm.dylib` |
+
+##### `stringStream::write` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                | Location       |
+| ------: | ----: | ------------: | -----------------: | --------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `outputStream::print` | `libjvm.dylib` |
+
+##### `AccessInternal::PostRuntimeDispatch<G1BarrierSet::AccessBarrier<2383974ull, G1BarrierSet>, (AccessInternal::BarrierType)1, 2383974ull>::oop_access_barrier` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                     | Location       |
+| ------: | ----: | ------------: | -----------------: | -------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `BacktraceBuilder::expand` | `libjvm.dylib` |
 
 ##### `LinearScanWalker::free_collect_inactive_fixed` (`libjvm.dylib`)
 

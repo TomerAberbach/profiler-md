@@ -4,12 +4,12 @@ Collected 2,791 → 2,835 samples (+44 samples, +1.6%).
 
 | Category          |  Change | Delta |             % | Wall clock samples |
 | ----------------- | ------: | ----: | ------------: | -----------------: |
-| Native            |   +2.6% |   +67 | 93.1% → 94.0% |      2,599 → 2,666 |
+| Native            |   +2.6% |   +68 | 93.0% → 93.9% |      2,595 → 2,663 |
 | Compiler          |   -4.7% |    -6 |   4.6% → 4.3% |          129 → 123 |
 | Ours              |   +6.9% |    +2 |   1.0% → 1.1% |            29 → 31 |
 | Standard library  |  -35.7% |    -5 |   0.5% → 0.3% |             14 → 9 |
 | Unknown           | removed |   -13 |   0.5% → 0.0% |             13 → 0 |
-| Garbage collector |  -20.0% |    -1 |   0.2% → 0.1% |              5 → 4 |
+| Garbage collector |  -22.2% |    -2 |   0.3% → 0.2% |              9 → 7 |
 | JIT               |    0.0% |     0 |          0.1% |                  2 |
 
 `…` stands for omitted frames.
@@ -115,7 +115,7 @@ Functions with the largest increase in samples collected within the function bod
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ClassVerifier::verify_invoke_instructions`                                                                                                              | `libjvm.dylib`             |
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `Mutex::lock`                                                                                                                                            | `libjvm.dylib`             |
 |  +50.0% |    +1 |          0.1% |              2 → 3 | `_platform_memset`                                                                                                                                       | `libsystem_platform.dylib` |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `void G1CMTask::process_grey_task_entry<true>`                                                                                                           | `libjvm.dylib`             |
+| +100.0% |    +1 |  <0.1% → 0.1% |              1 → 2 | `sys_icache_invalidate`                                                                                                                                  | `libsystem_platform.dylib` |
 
 ##### Compiler
 
@@ -200,7 +200,6 @@ Functions with the largest decrease in samples collected within the function bod
 | ------: | ----: | -----------: | -----------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 |  -80.0% |    -4 | 0.2% → <0.1% |              5 → 1 | `tlv_get_addr`                                                                                                                                                                                                                                           | `libdyld.dylib`            |
 | removed |    -2 |  0.1% → 0.0% |              2 → 0 | `os::malloc`                                                                                                                                                                                                                                             | `libjvm.dylib`             |
-| removed |    -2 |  0.1% → 0.0% |              2 → 0 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                                                                                                                   | `libjvm.dylib`             |
 |  -66.7% |    -2 | 0.1% → <0.1% |              3 → 1 | `pthread_jit_write_protect_np`                                                                                                                                                                                                                           | `libsystem_pthread.dylib`  |
 | removed |    -2 |  0.1% → 0.0% |              2 → 0 | `forward_copy_longs`                                                                                                                                                                                                                                     | `<unknown>`                |
 |  -28.6% |    -2 |  0.3% → 0.2% |              7 → 5 | `SymbolTable::do_lookup`                                                                                                                                                                                                                                 | `libjvm.dylib`             |
@@ -208,7 +207,6 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `nanov2_find_block_and_allocate`                                                                                                                                                                                                                         | `libsystem_malloc.dylib`   |
 |  -33.3% |    -1 |         0.1% |              3 → 2 | `fwd_copy_again`                                                                                                                                                                                                                                         | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `State::_sub_Op_AndI`                                                                                                                                                                                                                                    | `libjvm.dylib`             |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`                                                                                                                                                   | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `StackMapFrame::is_assignable_to`                                                                                                                                                                                                                        | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `StackMapTable::StackMapTable`                                                                                                                                                                                                                           | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `StackMapTable::check_jump_target`                                                                                                                                                                                                                       | `libjvm.dylib`             |
@@ -218,6 +216,8 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `GrowableArrayWithAllocator<Symbol*, GrowableArray<Symbol*>>::expand_to`                                                                                                                                                                                 | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `PcDescContainer::find_pc_desc_internal`                                                                                                                                                                                                                 | `libjvm.dylib`             |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `Bytecode_member_ref::signature`                                                                                                                                                                                                                         | `libjvm.dylib`             |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `pthread_mutex_trylock`                                                                                                                                                                                                                                  | `libsystem_pthread.dylib`  |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `JavaCalls::call_helper`                                                                                                                                                                                                                                 | `libjvm.dylib`             |
 
 ##### Compiler
 
@@ -690,11 +690,13 @@ Callers with the largest change in contribution to each function's self samples.
 |     new |    +1 | 0.0% → 33.3% |              0 → 1 | `Compilation::compile_method`                   | `libjvm.dylib` |
 |     new |    +1 | 0.0% → 33.3% |              0 → 1 | `MarkBitMap::do_clear`                          | `libjvm.dylib` |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`libjvm.dylib`)
+##### `sys_icache_invalidate` (`libsystem_platform.dylib`)
 
-| Change | Delta |             % | Wall clock samples | Caller                | Location       |
-| -----: | ----: | ------------: | -----------------: | --------------------- | -------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `G1CMBitMap::iterate` | `libjvm.dylib` |
+|  Change | Delta |             % | Wall clock samples | Caller                           | Location       |
+| ------: | ----: | ------------: | -----------------: | -------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `nmethod::nmethod`               | `libjvm.dylib` |
+|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `CompiledIC::set_to_monomorphic` | `libjvm.dylib` |
+|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `ICStub::finalize`               | `libjvm.dylib` |
 
 ##### `PhaseCFG::partial_latency_of_defs` (`libjvm.dylib`)
 
@@ -1030,12 +1032,6 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | -----------------: | ------------ | -------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `State::DFA` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                                                                   | Location       |
-| ------: | ----: | ------------: | -----------------: | ------------------------------------------------------------------------ | -------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-
 ##### `StackMapFrame::is_assignable_to` (`libjvm.dylib`)
 
 |  Change | Delta |             % | Wall clock samples | Caller                          | Location       |
@@ -1089,6 +1085,18 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % | Wall clock samples | Caller                               | Location       |
 | ------: | ----: | ------------: | -----------------: | ------------------------------------ | -------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `InterpreterRuntime::resolve_invoke` | `libjvm.dylib` |
+
+##### `pthread_mutex_trylock` (`libsystem_pthread.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                                             | Location       |
+| ------: | ----: | ------------: | -----------------: | -------------------------------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `SystemDictionary::resolve_instance_class_or_null` | `libjvm.dylib` |
+
+##### `JavaCalls::call_helper` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                    | Location       |
+| ------: | ----: | ------------: | -----------------: | ------------------------- | -------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `JavaCalls::call_virtual` | `libjvm.dylib` |
 
 ##### `LinearScan::build_intervals` (`libjvm.dylib`)
 
@@ -1403,7 +1411,6 @@ Functions with the largest decrease in samples collected within the function and
 |  -41.7% |    -5 |  0.4% → 0.2% |             12 → 7 | `PredictedCallGenerator::generate`                                                                                                                              | `libjvm.dylib`            |
 |  -80.0% |    -4 | 0.2% → <0.1% |              5 → 1 | `tlv_get_addr`                                                                                                                                                  | `libdyld.dylib`           |
 |  -30.8% |    -4 |  0.5% → 0.3% |             13 → 9 | `Parse::do_call`                                                                                                                                                | `libjvm.dylib`            |
-| removed |    -4 |  0.1% → 0.0% |              4 → 0 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                          | `libjvm.dylib`            |
 | removed |    -3 |  0.1% → 0.0% |              3 → 0 | `os::malloc`                                                                                                                                                    | `libjvm.dylib`            |
 |  -20.0% |    -3 |  0.5% → 0.4% |            15 → 12 | `Parse::do_one_block`                                                                                                                                           | `libjvm.dylib`            |
 |  -20.0% |    -3 |  0.5% → 0.4% |            15 → 12 | `Parse::do_all_blocks`                                                                                                                                          | `libjvm.dylib`            |
@@ -1419,6 +1426,7 @@ Functions with the largest decrease in samples collected within the function and
 |  -66.7% |    -2 | 0.1% → <0.1% |              3 → 1 | `pthread_jit_write_protect_np`                                                                                                                                  | `libsystem_pthread.dylib` |
 | removed |    -2 |  0.1% → 0.0% |              2 → 0 | `forward_copy_longs`                                                                                                                                            | `<unknown>`               |
 |  -66.7% |    -2 | 0.1% → <0.1% |              3 → 1 | `CollectedHeap::array_allocate`                                                                                                                                 | `libjvm.dylib`            |
+| removed |    -2 |  0.1% → 0.0% |              2 → 0 | `OptoRuntime::new_array_nozero_C`                                                                                                                               | `libjvm.dylib`            |
 
 ##### Compiler
 
@@ -2001,12 +2009,6 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ------------------- | -------------- |
 | -40.0% |    -4 | 100.0% |             10 → 6 | `Compile::Code_Gen` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                                                                   | Location       |
-| ------: | ----: | ------------: | -----------------: | ------------------------------------------------------------------------ | -------------- |
-| removed |    -4 | 100.0% → 0.0% |              4 → 0 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-
 ##### `os::malloc` (`libjvm.dylib`)
 
 |  Change | Delta |            % | Wall clock samples | Caller                                                                                                                                                                                                                                                   | Location       |
@@ -2105,6 +2107,12 @@ Callers with the largest change in contribution to each function's total samples
 |  Change | Delta |            % | Wall clock samples | Caller                            | Location       |
 | ------: | ----: | -----------: | -----------------: | --------------------------------- | -------------- |
 | removed |    -2 | 66.7% → 0.0% |              2 → 0 | `OptoRuntime::new_array_nozero_C` | `libjvm.dylib` |
+
+##### `OptoRuntime::new_array_nozero_C` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                   | Location    |
+| ------: | ----: | ------------: | -----------------: | ------------------------ | ----------- |
+| removed |    -2 | 100.0% → 0.0% |              2 → 0 | `_new_array_nozero_Java` | `<unknown>` |
 
 ##### `LinearScan::build_intervals` (`libjvm.dylib`)
 
@@ -2824,12 +2832,6 @@ Callees with the largest change in contribution to each function's total samples
 |  -33.3% |    -1 | 30.0% → 33.3% |              3 → 2 | `Scheduling::DoScheduling`              | `libjvm.dylib` |
 | removed |    -1 |  10.0% → 0.0% |              1 → 0 | `PhaseOutput::shorten_branches`         | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-|  Change | Delta |            % | Wall clock samples | Callee                | Location       |
-| ------: | ----: | -----------: | -----------------: | --------------------- | -------------- |
-| removed |    -2 | 50.0% → 0.0% |              2 → 0 | `G1CardSet::add_card` | `libjvm.dylib` |
-
 ##### `os::malloc` (`libjvm.dylib`)
 
 |  Change | Delta |            % | Wall clock samples | Callee                     | Location                 |
@@ -2922,6 +2924,12 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Wall clock samples | Callee                   | Location       |
 | -----: | ----: | -----: | -----------------: | ------------------------ | -------------- |
 | -66.7% |    -2 | 100.0% |              3 → 1 | `MemAllocator::allocate` | `libjvm.dylib` |
+
+##### `OptoRuntime::new_array_nozero_C` (`libjvm.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Callee                          | Location       |
+| ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------- |
+| removed |    -2 | 100.0% → 0.0% |              2 → 0 | `CollectedHeap::array_allocate` | `libjvm.dylib` |
 
 ##### `LinearScan::build_intervals` (`libjvm.dylib`)
 
