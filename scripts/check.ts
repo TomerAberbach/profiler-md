@@ -28,8 +28,8 @@ import {
  * steps with SIGTERM and reports them with their output so far. A repeated
  * signal stops them with SIGKILL.
  *
- * `node scripts/check.ts` runs both groups in parallel. `inputs` or `static`
- * runs one.
+ * `node scripts/check.ts` runs every group in parallel. Pass group names to run
+ * only those.
  */
 
 type Group = {
@@ -290,17 +290,24 @@ const GROUPS: Group[] = [
     stopsAtFailure: true,
   },
   {
-    name: `static`,
+    name: `source`,
     steps: [
-      [`build`],
       [`typecheck`],
-      [`lint`, `--no-fix`],
       [`format`, `--no-write`, `--check`],
       [`knip`],
       [`check-bash`],
-      [`check-readme`],
-      [`check-demo`],
+      [`check-lockfile`],
     ],
+    stopsAtFailure: false,
+  },
+  {
+    name: `build`,
+    steps: [[`build`], [`check-readme`], [`check-demo`]],
+    stopsAtFailure: false,
+  },
+  {
+    name: `lint`,
+    steps: [[`lint`, `--no-fix`]],
     stopsAtFailure: false,
   },
 ]

@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, inject } from 'vitest'
 import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
@@ -21,21 +21,14 @@ declare module 'vitest' {
   // Module augmentation only merges through an interface.
   // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface ProvidedContext {
-    format: Format
     inputs: string[]
   }
 }
 
 /**
- * The format provided by the current input-processing project (see
- * vitest.config.ts).
- */
-export const injectedFormat = (): Format => inject(`format`)
-
-/**
- * The partition of the injected format's committed inputs the current project
- * handles. A format's inputs may span several projects, so a test over them
- * must never read the input directory.
+ * The partition of a format's committed inputs the current project handles (see
+ * vitest.config.ts). A format's inputs may span several projects, so a test over
+ * them must never read the input directory.
  */
 export const injectedInputs = (): string[] => inject(`inputs`)
 
@@ -92,23 +85,6 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
     ],
   ],
 ])
-
-/**
- * The smallest of the given inputs, as a single-element array, or an empty
- * array when there are none. A `test.each` over the result registers nothing in
- * a project that received none.
- */
-export const smallestInput = (filenames: string[]): string[] =>
-  filenames.length === 0
-    ? []
-    : [
-        filenames.reduce((smallest, filename) =>
-          statSync(inputPath(filename)).size <
-          statSync(inputPath(smallest)).size
-            ? filename
-            : smallest,
-        ),
-      ]
 
 /** Records nothing, for a test that calls a parse directly. */
 export const noopRecordTally: RecordTally = {
