@@ -59,6 +59,22 @@ export const startsJsonDocumentAsync = async (data: Blob): Promise<boolean> =>
 const START_JSON_DOCUMENT_PREFIX_LENGTH = 16
 
 /**
+ * Whether the input opens a JSON object with a key, or an array of them.
+ *
+ * Stricter than {@link startsJsonDocument}, which a name in brackets passes.
+ */
+export const startsJsonObject = (bytes: Uint8Array): boolean =>
+  JSON_OBJECT_START.test(
+    new TextDecoder().decode(
+      bytes.subarray(0, START_JSON_OBJECT_PREFIX_LENGTH),
+    ),
+  )
+
+const JSON_OBJECT_START = /^[\t\n\r ]*(?:\[[\t\n\r ]*)?\{[\t\n\r ]*"/u
+
+const START_JSON_OBJECT_PREFIX_LENGTH = 64
+
+/**
  * The code of {@link data}'s first character that isn't JSON whitespace,
  * within its first {@link prefixLength} characters after any byte order mark,
  * or `undefined` when they are all whitespace.

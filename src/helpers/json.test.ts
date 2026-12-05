@@ -4,6 +4,7 @@ import {
   maybeJsonAsync,
   startsJsonDocument,
   startsJsonDocumentAsync,
+  startsJsonObject,
 } from './json.ts'
 
 test.each([
@@ -117,5 +118,22 @@ test.each([
     await expect(startsJsonDocumentAsync(new Blob([input]))).resolves.toBe(
       expected,
     )
+  },
+)
+
+test.each([
+  [`{"a":1}`, true],
+  [`{ "a":1}`, true],
+  [`[{"a":1}]`, true],
+  [` \n[\n  {\n    "a":1}]`, true],
+  [`\u{FEFF}{"a":1}`, true],
+  [`{{closure}};main 1`, false],
+  [`[ForkJoinPool-1-worker-13 tid=40459];main 1`, false],
+  [`[1,2]`, false],
+  [``, false],
+])(
+  `startsJsonObject reports %j as opening a JSON object: %s`,
+  (input, expected) => {
+    expect(startsJsonObject(new TextEncoder().encode(input))).toBe(expected)
   },
 )
