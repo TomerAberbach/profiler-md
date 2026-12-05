@@ -31,14 +31,16 @@ jobs:
           version: 10
           run_install: true
 
-      - name: Check the tag matches the version
+      - name: Check the tag matches the versions
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          version="$(node -p 'require("./package.json").version')"
-          if [ "$tag" != "$version" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match package.json version $version" >&2
-            exit 1
-          fi
+          for file in package.json .claude-plugin/plugin.json; do
+            version="$(node -p "require('./$file').version")"
+            if [ "$tag" != "$version" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match $file version $version" >&2
+              exit 1
+            fi
+          done
 
       - name: Publish
         run: npm publish --provenance --access public
