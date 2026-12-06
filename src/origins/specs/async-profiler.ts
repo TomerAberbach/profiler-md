@@ -1,3 +1,4 @@
+import type { StackFrame } from '../../modalities/stack-frame.ts'
 import {
   categorizeJvmEntry,
   hotspotRuntimeCategory,
@@ -26,7 +27,7 @@ export const asyncProfilerOriginSpec = {
     // A sourced (JFR) frame already carries its declaring class; only
     // collapsed names need splitting.
     if (input.definition) {
-      return input
+      return isAllocationHook(input) ? null : input
     }
 
     let name = input.name ?? ``
@@ -58,6 +59,27 @@ export const asyncProfilerOriginSpec = {
     }
   },
 } as const satisfies OriginSpec
+
+/**
+ * Whether a frame is one of the functions async-profiler's `nativemem` mode
+ * replaces the process's allocation functions with, and records the call stack
+ * from:
+ * https://github.com/async-profiler/async-profiler/blob/499904dce79a3b4ae9711fd5bae0da933fee7312/src/mallocTracer.cpp#L35-L98
+ */
+const isAllocationHook = ({ name, definition }: StackFrame): boolean =>
+  name !== undefined &&
+  ALLOCATION_HOOKS.has(name) &&
+  definition?.type === `logical` &&
+  definition.name.startsWith(`libasyncProfiler.`)
+
+const ALLOCATION_HOOKS: ReadonlySet<string> = new Set([
+  `malloc_hook`,
+  `calloc_hook`,
+  `realloc_hook`,
+  `free_hook`,
+  `posix_memalign_hook`,
+  `aligned_alloc_hook`,
+])
 
 /**
  * The frame the `threads` option roots every stack at: the thread's name and

@@ -244,6 +244,30 @@ describe(`normalizeStackFrame`, () => {
     })
   })
 
+  test.each([`libasyncProfiler.dylib`, `libasyncProfiler.so`])(
+    `drops an allocation hook in %s`,
+    library => {
+      expect(
+        normalizeStackFrame({
+          name: `malloc_hook`,
+          definition: { type: `logical`, name: library },
+        }),
+      ).toBeNull()
+    },
+  )
+
+  test.each([
+    { name: `malloc_hook`, library: `libapp.so` },
+    { name: `Profiler::timerLoop`, library: `libasyncProfiler.so` },
+  ])(`keeps the $name frame in $library`, ({ name, library }) => {
+    const frame = {
+      name,
+      definition: { type: `logical`, name: library },
+    } as const
+
+    expect(normalizeStackFrame(frame)).toBe(frame)
+  })
+
   test(`strips the annotation from a native frame without locating it`, () => {
     expect(
       normalizeStackFrame({ name: `Parker::park(bool, long)_[j]` }),
