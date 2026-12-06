@@ -116,6 +116,30 @@ describe(`summary`, () => {
     ])
   })
 
+  test.each([
+    { scenario: `sum to more than 100%`, workerDuration: 60, notes: 1 },
+    { scenario: `sum to 100%`, workerDuration: 0, notes: 0 },
+  ])(
+    `states that threads run concurrently $notes times when the category percentages $scenario`,
+    ({ workerDuration, notes }) => {
+      const md = traceMd(
+        makeAggregatedTrace(
+          [
+            span(`run`, { start: 0, duration: 100, thread: 0 }),
+            span(`work`, { start: 0, duration: workerDuration, thread: 1 }),
+          ],
+          { threads: [`main`, `worker`] },
+        ),
+      )
+
+      expect(
+        md.split(
+          `Threads run concurrently, so percentages can sum to more than 100%.`,
+        ),
+      ).toHaveLength(notes + 1)
+    },
+  )
+
   test(`a category's share is its self time over the recorded duration`, () => {
     const md = traceMd(
       makeAggregatedTrace([

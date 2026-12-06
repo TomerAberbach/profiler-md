@@ -5,6 +5,7 @@ import {
   formatCountArrow,
   formatMilliseconds,
   formatMillisecondsDelta,
+  PERCENT_RESOLUTION,
 } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import {
@@ -120,8 +121,26 @@ const formatCategoryTable = (trace: AggregatedTrace): RootContent[] => {
         total: trace.duration,
       })),
     ),
+    ...formatConcurrencyNote(trace),
   ]
 }
+
+/** The note explaining percentages that sum to more than 100%. */
+const formatConcurrencyNote = (...traces: AggregatedTrace[]): RootContent[] =>
+  traces.some(
+    trace =>
+      trace.duration !== undefined &&
+      categoriesTime(trace) > trace.duration * (1 + PERCENT_RESOLUTION),
+  )
+    ? [
+        paragraph(
+          `Threads run concurrently, so percentages can sum to more than 100%.`,
+        ),
+      ]
+    : []
+
+const categoriesTime = ({ categoryToStats }: AggregatedTrace): number =>
+  categoryToStats.values().reduce((sum, { time }) => sum + time, 0)
 
 const formatThreads = (
   trace: AggregatedTrace,
@@ -151,13 +170,8 @@ const formatThreads = (
 
 const threadsSentence = (
   ranking: string,
-  { hasTime, hasPercent }: StatsColumnOptions,
-): string =>
-  `Threads with ${ranking} ${hasTime ? `time in spans` : `events`}.${
-    hasPercent
-      ? ` Threads run concurrently, so percentages can sum to more than 100%.`
-      : ``
-  }`
+  { hasTime }: StatsColumnOptions,
+): string => `Threads with ${ranking} ${hasTime ? `time in spans` : `events`}.`
 
 const summaryColumnOptions = (
   ...traces: AggregatedTrace[]
@@ -1104,6 +1118,7 @@ const formatDiffCategoryTable = ({
         },
       })),
     ),
+    ...formatConcurrencyNote(base, current),
   ]
 }
 
@@ -1112,16 +1127,8 @@ const formatDiffCategoryTable = ({
  * which the `%` column divides by, or the categories' summed time when the
  * trace times no event's start.
  */
-const timeTotal = ({ duration, categoryToStats }: AggregatedTrace): number => {
-  if (duration !== undefined) {
-    return duration
-  }
-  let total = 0
-  for (const { time } of categoryToStats.values()) {
-    total += time
-  }
-  return total
-}
+const timeTotal = (trace: AggregatedTrace): number =>
+  trace.duration ?? categoriesTime(trace)
 
 const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
 

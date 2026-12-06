@@ -11,9 +11,11 @@ Recorded 42,414 events over 5.60s.
 | Compilation              |  0.2% |  13.3ms |  1,540 |
 | Other                    |  0.1% |   3.4ms |     85 |
 
+Threads run concurrently, so percentages can sum to more than 100%.
+
 ## Threads
 
-Threads with the most time in spans. Threads run concurrently, so percentages can sum to more than 100%.
+Threads with the most time in spans.
 
 |     % |  Time |  Count | Thread                 |
 | ----: | ----: | -----: | ---------------------- |

@@ -11,9 +11,11 @@ Recorded 42,533 → 42,414 events (-119, -0.3%) over 5.42s → 5.60s (+181.20ms,
 | Compilation              |  +5.3% |   +0.67ms |          0.2% |   12.6ms → 13.3ms |   1,580 → 1,540 |
 | Other                    |  -4.7% |   -0.17ms |          0.1% |     3.6ms → 3.4ms |              85 |
 
+Threads run concurrently, so percentages can sum to more than 100%.
+
 ## Threads
 
-Threads with the largest change in time in spans. Threads run concurrently, so percentages can sum to more than 100%.
+Threads with the largest change in time in spans.
 
 | Change |     Delta |             % |          Time |           Count | Thread                 |
 | -----: | --------: | ------------: | ------------: | --------------: | ---------------------- |
