@@ -390,7 +390,7 @@ Thread spans with the most time, including child spans.
 |  0.6% |  31.5ms | 10,115 |  3.1µs |  0.1ms | `fs.sync.stat`                                 |
 |  0.4% |  23.7ms |    348 |  0.1ms |  0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`               |
 |  0.4% |  23.3ms |  1,125 | 20.7µs |  0.1ms | `fs.sync.open`                                 |
-|  0.2% |  13.3ms |  1,540 | 13.8µs |  0.1ms | `V8.DeoptimizeCode`                            |
+|  0.2% |  13.3ms |  1,540 |  8.6µs |  0.1ms | `V8.DeoptimizeCode`                            |
 |  0.2% |  11.0ms |      2 |  5.5ms |  5.5ms | `V8.GCHandleGCRequest`                         |
 
 #### Categories
@@ -611,9 +611,9 @@ Threads with the largest contribution to each span's total time.
 
 ##### `V8.DeoptimizeCode`
 
-|      % |   Time | Count |   Mean |   Max | Thread                 |
-| -----: | -----: | ----: | -----: | ----: | ---------------------- |
-| 100.0% | 21.3ms | 1,540 | 13.8µs | 0.1ms | `JavaScriptMainThread` |
+|      % |   Time | Count |  Mean |   Max | Thread                 |
+| -----: | -----: | ----: | ----: | ----: | ---------------------- |
+| 100.0% | 13.3ms | 1,540 | 8.6µs | 0.1ms | `JavaScriptMainThread` |
 
 ##### `V8.GCHandleGCRequest`
 
@@ -879,10 +879,10 @@ Parent spans with the largest contribution to each span's total time.
 
 ##### `V8.DeoptimizeCode`
 
-|     % |   Time | Count |   Mean |   Max | Parent              |
-| ----: | -----: | ----: | -----: | ----: | ------------------- |
-| 62.4% | 13.3ms |   870 | 15.3µs | 0.1ms | `RunMicrotasks`     |
-| 37.6% |  8.0ms |   670 | 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
+|      % |   Time | Count |   Mean |   Max | Parent              |
+| -----: | -----: | ----: | -----: | ----: | ------------------- |
+| 100.0% | 13.3ms |   870 | 15.3µs | 0.1ms | `RunMicrotasks`     |
+|  60.3% |  8.0ms |   670 | 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
 
 ##### `V8.GCHandleGCRequest`
 
@@ -1128,7 +1128,7 @@ Child spans with the largest contribution to each span's total time.
 
 |     % |  Time | Count |   Mean |   Max | Child               |
 | ----: | ----: | ----: | -----: | ----: | ------------------- |
-| 37.6% | 8.0ms |   670 | 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
+| 60.3% | 8.0ms |   670 | 12.0µs | 0.1ms | `V8.DeoptimizeCode` |
 
 ##### `V8.GCHandleGCRequest`
 
@@ -1440,11 +1440,11 @@ Instances of each span with the most time.
 
 |    % |  Time | CPU time |   Start | Thread                 |
 | ---: | ----: | -------: | ------: | ---------------------- |
-| 0.5% | 0.1ms |    0.1ms |   3.28s | `JavaScriptMainThread` |
-| 0.4% | 0.1ms |    0.1ms |   1.20s | `JavaScriptMainThread` |
-| 0.4% | 0.1ms |    0.1ms |   2.92s | `JavaScriptMainThread` |
-| 0.4% | 0.1ms |    0.1ms | 956.6ms | `JavaScriptMainThread` |
-| 0.3% | 0.1ms |    0.1ms |   2.17s | `JavaScriptMainThread` |
+| 0.8% | 0.1ms |    0.1ms |   3.28s | `JavaScriptMainThread` |
+| 0.7% | 0.1ms |    0.1ms |   1.20s | `JavaScriptMainThread` |
+| 0.6% | 0.1ms |    0.1ms |   2.92s | `JavaScriptMainThread` |
+| 0.6% | 0.1ms |    0.1ms | 956.6ms | `JavaScriptMainThread` |
+| 0.5% | 0.1ms |    0.1ms |   2.17s | `JavaScriptMainThread` |
 
 ##### `V8.GCHandleGCRequest`
 
@@ -1816,7 +1816,7 @@ Thread spans with the most time on a CPU, including child spans.
 |  0.6% |   31.3ms | 10,115 |  3.1µs |  0.1ms | `fs.sync.stat`                                 |
 |  0.4% |   23.7ms |    348 |  0.1ms |  0.2ms | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`               |
 |  0.4% |   23.2ms |  1,125 | 20.6µs |  0.1ms | `fs.sync.open`                                 |
-|  0.2% |   13.2ms |  1,540 | 13.8µs |  0.1ms | `V8.DeoptimizeCode`                            |
+|  0.2% |   13.2ms |  1,540 |  8.6µs |  0.1ms | `V8.DeoptimizeCode`                            |
 |  0.2% |   10.7ms |      2 |  5.4ms |  5.5ms | `V8.GCHandleGCRequest`                         |
 |  0.2% |   10.7ms |      2 |  5.3ms |  5.4ms | `MajorGC`                                      |
 |  0.2% |   10.6ms |      2 |  5.3ms |  5.4ms | `V8.GCFinalizeMC`                              |

@@ -1020,9 +1020,9 @@ Spans of operations that stay pending while threads do other work. Async spans o
 
 Async spans with the largest increase in time elapsed from start to end.
 
-| Change |    Delta |              Time |   Count |            Mean |              Max | Span     |
-| -----: | -------: | ----------------: | ------: | --------------: | ---------------: | -------- |
-| +17.6% | +20.05ms | 113.9ms → 133.9ms | 22 → 23 | 14.6ms → 16.2ms | 96.6ms → 111.9ms | `Source` |
+| Change |    Delta |              Time |   Count |          Mean |              Max | Span     |
+| -----: | -------: | ----------------: | ------: | ------------: | ---------------: | -------- |
+| +17.6% | +20.05ms | 113.9ms → 133.9ms | 22 → 23 | 5.2ms → 5.8ms | 96.6ms → 111.9ms | `Source` |
 
 #### Attribute values
 
@@ -1032,11 +1032,11 @@ Attribute values with the largest change in contribution to each span's elapsed 
 
 | Change |    Delta |             % |             Time | Count |             Mean |              Max | Attribute | Value                                              |
 | -----: | -------: | ------------: | ---------------: | ----: | ---------------: | ---------------: | --------- | -------------------------------------------------- |
-| +15.8% | +15.26ms | 30.1% → 30.0% | 96.6ms → 111.9ms |     1 | 96.6ms → 111.9ms | 96.6ms → 111.9ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
-| +15.0% | +13.18ms | 27.3% → 27.1% | 87.7ms → 100.9ms |     1 | 87.7ms → 100.9ms | 87.7ms → 100.9ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
-| +15.1% | +13.15ms | 27.2% → 26.9% | 87.3ms → 100.4ms |     1 | 87.3ms → 100.4ms | 87.3ms → 100.4ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
-| +26.2% |  +3.03ms |   3.6% → 3.9% |  11.6ms → 14.6ms |     1 |  11.6ms → 14.6ms |  11.6ms → 14.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
-| +55.5% |  +1.17ms |   0.7% → 0.9% |    2.1ms → 3.3ms |     1 |    2.1ms → 3.3ms |    2.1ms → 3.3ms | `detail`  | `/src/zstd/lib/compress/../common/../zstd.h`       |
+| +15.8% | +15.26ms | 84.9% → 83.5% | 96.6ms → 111.9ms |     1 | 96.6ms → 111.9ms | 96.6ms → 111.9ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
+| +15.0% | +13.18ms | 77.0% → 75.3% | 87.7ms → 100.9ms |     1 | 87.7ms → 100.9ms | 87.7ms → 100.9ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
+| +15.1% | +13.15ms | 76.6% → 75.0% | 87.3ms → 100.4ms |     1 | 87.3ms → 100.4ms | 87.3ms → 100.4ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
+| +26.2% |  +3.03ms | 10.2% → 10.9% |  11.6ms → 14.6ms |     1 |  11.6ms → 14.6ms |  11.6ms → 14.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
+| +55.5% |  +1.17ms |   1.9% → 2.5% |    2.1ms → 3.3ms |     1 |    2.1ms → 3.3ms |    2.1ms → 3.3ms | `detail`  | `/src/zstd/lib/compress/../common/../zstd.h`       |
 
 #### Parents
 
@@ -1044,9 +1044,9 @@ Parent spans with the largest change in contribution to each span's elapsed time
 
 ##### `Source`
 
-| Change |    Delta |             % |              Time | Count |            Mean |              Max | Parent   |
-| -----: | -------: | ------------: | ----------------: | ----: | --------------: | ---------------: | -------- |
-| +15.3% | +31.76ms | 64.5% → 64.1% | 207.0ms → 238.8ms |    17 | 12.2ms → 14.0ms | 87.7ms → 100.9ms | `Source` |
+| Change |    Delta |             % |              Time | Count |          Mean |              Max | Parent   |
+| -----: | -------: | ------------: | ----------------: | ----: | ------------: | ---------------: | -------- |
+| +16.0% | +16.95ms | 93.1% → 91.9% | 106.1ms → 123.0ms |    17 | 6.2ms → 7.2ms | 87.7ms → 100.9ms | `Source` |
 
 #### Children
 
@@ -1054,9 +1054,9 @@ Child spans with the largest change in contribution to each span's elapsed time.
 
 ##### `Source`
 
-| Change |    Delta |             % |              Time | Count |            Mean |              Max | Child    |
-| -----: | -------: | ------------: | ----------------: | ----: | --------------: | ---------------: | -------- |
-| +15.3% | +31.76ms | 64.5% → 64.1% | 207.0ms → 238.8ms |    17 | 12.2ms → 14.0ms | 87.7ms → 100.9ms | `Source` |
+| Change |    Delta |             % |              Time | Count |          Mean |              Max | Child    |
+| -----: | -------: | ------------: | ----------------: | ----: | ------------: | ---------------: | -------- |
+| +16.0% | +16.95ms | 93.1% → 91.9% | 106.1ms → 123.0ms |    17 | 6.2ms → 7.2ms | 87.7ms → 100.9ms | `Source` |
 
 ### Count
 

@@ -190,7 +190,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 | Change |    Delta |             % |              Time |     Count |              Mean |               Max | Span                            |
 | -----: | -------: | ------------: | ----------------: | --------: | ----------------: | ----------------: | ------------------------------- |
 |  +1.2% | +36.18ms | 74.7% → 75.3% |     2.90s → 2.94s |        83 |   35.0ms → 35.4ms | 601.2ms → 643.9ms | `checkSourceFile`               |
-|  +3.2% | +33.59ms | 26.9% → 27.6% |     1.04s → 1.08s | 558 → 565 |     5.2ms → 5.1ms | 118.6ms → 124.9ms | `checkExpression`               |
+|  +3.2% | +33.59ms | 26.9% → 27.6% |     1.04s → 1.08s | 558 → 565 |             1.9ms | 118.6ms → 124.9ms | `checkExpression`               |
 |  +4.1% | +32.57ms | 20.6% → 21.3% | 799.1ms → 831.6ms |   81 → 88 |     9.9ms → 9.5ms | 118.8ms → 125.2ms | `checkVariableDeclaration`      |
 |  +1.9% | +20.02ms | 27.0% → 27.4% |     1.05s → 1.07s | 116 → 117 |     9.0ms → 9.1ms | 122.3ms → 128.2ms | `checkDeferredNode`             |
 |  +3.8% | +14.59ms | 10.0% → 10.3% | 388.3ms → 402.9ms |         1 | 388.3ms → 402.9ms | 388.3ms → 402.9ms | `processRootFiles`              |
@@ -204,10 +204,10 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 
 |  Change |    Delta |             % |              Time |     Count |              Mean |               Max | Span                                       |
 | ------: | -------: | ------------: | ----------------: | --------: | ----------------: | ----------------: | ------------------------------------------ |
-|   -9.6% | -25.84ms |   6.9% → 6.2% | 268.2ms → 242.4ms |   28 → 24 |   50.9ms → 48.4ms | 172.9ms → 152.0ms | `getVariancesWorker`                       |
-|   -2.5% | -12.00ms | 12.5% → 12.2% | 487.0ms → 475.0ms | 279 → 278 |   16.9ms → 14.5ms | 173.2ms → 152.4ms | `structuredTypeRelatedTo`                  |
+|   -9.6% | -25.84ms |   6.9% → 6.2% | 268.2ms → 242.4ms |   28 → 24 |    9.6ms → 10.1ms | 172.9ms → 152.0ms | `getVariancesWorker`                       |
+|   -2.5% | -12.00ms | 12.5% → 12.2% | 487.0ms → 475.0ms | 279 → 278 |             1.7ms | 173.2ms → 152.4ms | `structuredTypeRelatedTo`                  |
 |   -1.2% |  -7.07ms | 15.2% → 15.0% | 590.8ms → 583.7ms |         1 | 590.8ms → 583.7ms | 590.8ms → 583.7ms | `createProgram`                            |
-|   -1.0% |  -5.00ms | 13.0% → 12.8% | 503.6ms → 498.6ms |   60 → 63 |   28.1ms → 27.2ms | 190.8ms → 204.2ms | `findSourceFile`                           |
+|   -1.0% |  -5.00ms | 13.0% → 12.8% | 503.6ms → 498.6ms |   60 → 63 |     8.4ms → 7.9ms | 190.8ms → 204.2ms | `findSourceFile`                           |
 | removed |  -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |       2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
 |   -0.7% |  -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |             1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
 |   -0.5% |  -1.95ms | 11.1% → 11.0% | 432.9ms → 431.0ms |       276 |             1.6ms |   79.8ms → 75.8ms | `createSourceFile`                         |
@@ -219,10 +219,10 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 
 |  Change |    Delta |             % |              Time |     Count |              Mean |               Max | Span                                       |
 | ------: | -------: | ------------: | ----------------: | --------: | ----------------: | ----------------: | ------------------------------------------ |
-|   -9.6% | -25.84ms |   6.9% → 6.2% | 268.2ms → 242.4ms |   28 → 24 |   50.9ms → 48.4ms | 172.9ms → 152.0ms | `getVariancesWorker`                       |
-|   -2.5% | -12.00ms | 12.5% → 12.2% | 487.0ms → 475.0ms | 279 → 278 |   16.9ms → 14.5ms | 173.2ms → 152.4ms | `structuredTypeRelatedTo`                  |
+|   -9.6% | -25.84ms |   6.9% → 6.2% | 268.2ms → 242.4ms |   28 → 24 |    9.6ms → 10.1ms | 172.9ms → 152.0ms | `getVariancesWorker`                       |
+|   -2.5% | -12.00ms | 12.5% → 12.2% | 487.0ms → 475.0ms | 279 → 278 |             1.7ms | 173.2ms → 152.4ms | `structuredTypeRelatedTo`                  |
 |   -1.2% |  -7.07ms | 15.2% → 15.0% | 590.8ms → 583.7ms |         1 | 590.8ms → 583.7ms | 590.8ms → 583.7ms | `createProgram`                            |
-|   -1.0% |  -5.00ms | 13.0% → 12.8% | 503.6ms → 498.6ms |   60 → 63 |   28.1ms → 27.2ms | 190.8ms → 204.2ms | `findSourceFile`                           |
+|   -1.0% |  -5.00ms | 13.0% → 12.8% | 503.6ms → 498.6ms |   60 → 63 |     8.4ms → 7.9ms | 190.8ms → 204.2ms | `findSourceFile`                           |
 | removed |  -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |       2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
 |   -0.7% |  -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |             1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
 | removed |  -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |       0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                           |
@@ -251,13 +251,13 @@ Attribute values with the largest change in contribution to each span's total ti
 
 ##### `checkExpression`
 
-|  Change |     Delta |             % |              Time |    Count |           Mean |               Max | Attribute | Value                                                 |
-| ------: | --------: | ------------: | ----------------: | -------: | -------------: | ----------------: | --------- | ----------------------------------------------------- |
-|  -52.2% | -139.36ms |   9.2% → 4.5% | 266.8ms → 127.4ms |  44 → 22 |  6.1ms → 5.8ms |   15.6ms → 16.8ms | `path`    | `/src/zod/src/__tests__/partials.test.ts`             |
-|  +51.3% |  +81.91ms |   5.5% → 8.5% | 159.8ms → 241.7ms | 97 → 114 |  1.6ms → 2.1ms |   13.8ms → 21.8ms | `path`    | `/src/zod/src/types.ts`                               |
-|   -4.6% |  -46.11ms | 34.7% → 33.8% |   1.01s → 964.9ms | 104 → 85 | 9.7ms → 11.4ms | 118.6ms → 124.9ms | `path`    | `/src/zod/src/__tests__/discriminated-unions.test.ts` |
-| +586.0% |  +36.43ms |   0.2% → 1.5% |    6.2ms → 42.6ms |   5 → 19 |  1.2ms → 2.2ms |     2.2ms → 6.9ms | `path`    | `/src/zod/src/__tests__/readonly.test.ts`             |
-|  +60.6% |  +36.05ms |   2.0% → 3.3% |   59.5ms → 95.6ms |  19 → 27 |  3.1ms → 3.5ms |   14.7ms → 16.4ms | `path`    | `/src/zod/src/__tests__/error.test.ts`                |
+|  Change |    Delta |            % |             Time |    Count |          Mean |             Max | Attribute | Value                                          |
+| ------: | -------: | -----------: | ---------------: | -------: | ------------: | --------------: | --------- | ---------------------------------------------- |
+|  -24.7% | -19.73ms |  7.7% → 5.6% |  80.0ms → 60.3ms |  44 → 22 | 1.8ms → 2.7ms | 15.6ms → 16.8ms | `path`    | `/src/zod/src/__tests__/partials.test.ts`      |
+|  +19.3% | +18.45ms | 9.2% → 10.6% | 95.8ms → 114.3ms | 97 → 114 |         1.0ms | 13.8ms → 21.8ms | `path`    | `/src/zod/src/types.ts`                        |
+|  -34.3% | -17.58ms |  4.9% → 3.1% |  51.3ms → 33.7ms |       21 | 2.4ms → 1.6ms | 19.0ms → 18.6ms | `path`    | `/src/zod/src/__tests__/async-parsing.test.ts` |
+| +188.8% | +11.50ms |  0.6% → 1.6% |   6.1ms → 17.6ms |   5 → 19 | 1.2ms → 0.9ms |   2.2ms → 6.9ms | `path`    | `/src/zod/src/__tests__/readonly.test.ts`      |
+| +174.7% |  +8.17ms |  0.4% → 1.2% |   4.7ms → 12.8ms |   7 → 12 | 0.7ms → 1.1ms |   2.8ms → 7.1ms | `path`    | `/src/zod/src/__tests__/refine.test.ts`        |
 
 ##### `checkVariableDeclaration`
 
@@ -310,16 +310,16 @@ Attribute values with the largest change in contribution to each span's total ti
 
 | Change |    Delta |             % |              Time |   Count |              Mean |               Max | Attribute         | Value                                                      |
 | -----: | -------: | ------------: | ----------------: | ------: | ----------------: | ----------------: | ----------------- | ---------------------------------------------------------- |
-| -26.2% | -22.76ms |   5.2% → 3.8% |   86.9ms → 64.2ms |       1 |   86.9ms → 64.2ms |   86.9ms → 64.2ms | `fileName`        | `/src/zod/node_modules/typescript/lib/lib.dom.d.ts`        |
-|  +7.1% | +13.45ms | 11.3% → 11.9% | 190.8ms → 204.2ms |       1 | 190.8ms → 204.2ms | 190.8ms → 204.2ms | `fileName`        | `/src/zod/src/__tests__/all-errors.test.ts`                |
-|  +7.0% | +13.06ms | 11.1% → 11.7% | 187.3ms → 200.4ms |       1 | 187.3ms → 200.4ms | 187.3ms → 200.4ms | `fileName`        | `/src/zod/node_modules/@jest/globals/build/index.d.ts`     |
-|  +7.2% | +12.54ms | 10.4% → 10.9% | 174.4ms → 187.0ms |       1 | 174.4ms → 187.0ms | 174.4ms → 187.0ms | `fileName`        | `/src/zod/node_modules/@jest/environment/build/index.d.ts` |
-|  +6.4% |  +8.75ms |   8.2% → 8.6% | 137.6ms → 146.3ms |       1 | 137.6ms → 146.3ms | 137.6ms → 146.3ms | `fileName`        | `/src/zod/node_modules/@types/node/index.d.ts`             |
-|  +2.4% | +19.58ms | 49.2% → 49.6% | 828.1ms → 847.7ms | 22 → 21 |   37.6ms → 40.4ms | 187.3ms → 200.4ms | `fileIncludeKind` | `Import`                                                   |
-| -18.3% | -19.43ms |   6.3% → 5.1% |  106.3ms → 86.9ms |       2 |   53.1ms → 43.4ms |   86.9ms → 64.2ms | `fileIncludeKind` | `LibFile`                                                  |
-|  +3.3% | +10.97ms | 19.6% → 20.0% | 330.8ms → 341.8ms |  9 → 10 |   36.8ms → 34.2ms | 190.8ms → 204.2ms | `fileIncludeKind` | `RootFile`                                                 |
-|  +6.4% |  +8.75ms |   8.2% → 8.6% | 137.6ms → 146.3ms |       1 | 137.6ms → 146.3ms | 137.6ms → 146.3ms | `fileIncludeKind` | `TypeReferenceDirective`                                   |
-|  +8.1% |  +3.68ms |   2.7% → 2.9% |   45.4ms → 49.1ms | 10 → 11 |             4.5ms |    9.0ms → 10.1ms | `fileIncludeKind` | `ReferenceFile`                                            |
+| -26.2% | -22.76ms | 17.3% → 12.9% |   86.9ms → 64.2ms |       1 |   86.9ms → 64.2ms |   86.9ms → 64.2ms | `fileName`        | `/src/zod/node_modules/typescript/lib/lib.dom.d.ts`        |
+|  +7.1% | +13.45ms | 37.9% → 41.0% | 190.8ms → 204.2ms |       1 | 190.8ms → 204.2ms | 190.8ms → 204.2ms | `fileName`        | `/src/zod/src/__tests__/all-errors.test.ts`                |
+|  +7.0% | +13.06ms | 37.2% → 40.2% | 187.3ms → 200.4ms |       1 | 187.3ms → 200.4ms | 187.3ms → 200.4ms | `fileName`        | `/src/zod/node_modules/@jest/globals/build/index.d.ts`     |
+|  +7.2% | +12.54ms | 34.6% → 37.5% | 174.4ms → 187.0ms |       1 | 174.4ms → 187.0ms | 174.4ms → 187.0ms | `fileName`        | `/src/zod/node_modules/@jest/environment/build/index.d.ts` |
+|  +6.4% |  +8.75ms | 27.3% → 29.3% | 137.6ms → 146.3ms |       1 | 137.6ms → 146.3ms | 137.6ms → 146.3ms | `fileName`        | `/src/zod/node_modules/@types/node/index.d.ts`             |
+| -18.3% | -19.43ms | 21.1% → 17.4% |  106.3ms → 86.9ms |       2 |   53.1ms → 43.4ms |   86.9ms → 64.2ms | `fileIncludeKind` | `LibFile`                                                  |
+|  +3.3% | +10.97ms | 65.7% → 68.6% | 330.8ms → 341.8ms |  9 → 10 |   36.8ms → 34.2ms | 190.8ms → 204.2ms | `fileIncludeKind` | `RootFile`                                                 |
+|  +6.4% |  +8.75ms | 27.3% → 29.3% | 137.6ms → 146.3ms |       1 | 137.6ms → 146.3ms | 137.6ms → 146.3ms | `fileIncludeKind` | `TypeReferenceDirective`                                   |
+|  +2.5% |  +8.18ms | 66.0% → 68.3% | 332.3ms → 340.5ms | 22 → 21 |   15.1ms → 16.2ms | 187.3ms → 200.4ms | `fileIncludeKind` | `Import`                                                   |
+|  +8.1% |  +3.68ms |   9.0% → 9.9% |   45.4ms → 49.1ms | 10 → 11 |             4.5ms |    9.0ms → 10.1ms | `fileIncludeKind` | `ReferenceFile`                                            |
 
 ##### `resolveTypeReferenceDirectiveNamesWorker`
 
@@ -366,9 +366,9 @@ Threads with the largest change in contribution to each span's total time.
 
 ##### `checkExpression`
 
-| Change |    Delta |      % |          Time |     Count |          Mean |               Max | Thread |
-| -----: | -------: | -----: | ------------: | --------: | ------------: | ----------------: | ------ |
-|  -1.9% | -54.53ms | 100.0% | 2.91s → 2.86s | 558 → 565 | 5.2ms → 5.1ms | 118.6ms → 124.9ms | `Main` |
+| Change |    Delta |      % |          Time |     Count |  Mean |               Max | Thread |
+| -----: | -------: | -----: | ------------: | --------: | ----: | ----------------: | ------ |
+|  +3.2% | +33.59ms | 100.0% | 1.04s → 1.08s | 558 → 565 | 1.9ms | 118.6ms → 124.9ms | `Main` |
 
 ##### `checkVariableDeclaration`
 
@@ -408,15 +408,15 @@ Threads with the largest change in contribution to each span's total time.
 
 ##### `getVariancesWorker`
 
-| Change |     Delta |      % |          Time |   Count |            Mean |               Max | Thread |
-| -----: | --------: | -----: | ------------: | ------: | --------------: | ----------------: | ------ |
-| -18.6% | -264.66ms | 100.0% | 1.43s → 1.16s | 28 → 24 | 50.9ms → 48.4ms | 172.9ms → 152.0ms | `Main` |
+| Change |    Delta |      % |              Time |   Count |           Mean |               Max | Thread |
+| -----: | -------: | -----: | ----------------: | ------: | -------------: | ----------------: | ------ |
+|  -9.6% | -25.84ms | 100.0% | 268.2ms → 242.4ms | 28 → 24 | 9.6ms → 10.1ms | 172.9ms → 152.0ms | `Main` |
 
 ##### `structuredTypeRelatedTo`
 
-| Change |     Delta |      % |          Time |     Count |            Mean |               Max | Thread |
-| -----: | --------: | -----: | ------------: | --------: | --------------: | ----------------: | ------ |
-| -14.4% | -677.00ms | 100.0% | 4.71s → 4.03s | 279 → 278 | 16.9ms → 14.5ms | 173.2ms → 152.4ms | `Main` |
+| Change |    Delta |      % |              Time |     Count |  Mean |               Max | Thread |
+| -----: | -------: | -----: | ----------------: | --------: | ----: | ----------------: | ------ |
+|  -2.5% | -12.00ms | 100.0% | 487.0ms → 475.0ms | 279 → 278 | 1.7ms | 173.2ms → 152.4ms | `Main` |
 
 ##### `createProgram`
 
@@ -426,9 +426,9 @@ Threads with the largest change in contribution to each span's total time.
 
 ##### `findSourceFile`
 
-| Change |    Delta |      % |          Time |   Count |            Mean |               Max | Thread |
-| -----: | -------: | -----: | ------------: | ------: | --------------: | ----------------: | ------ |
-|  +1.6% | +26.52ms | 100.0% | 1.68s → 1.71s | 60 → 63 | 28.1ms → 27.2ms | 190.8ms → 204.2ms | `Main` |
+| Change |   Delta |      % |              Time |   Count |          Mean |               Max | Thread |
+| -----: | ------: | -----: | ----------------: | ------: | ------------: | ----------------: | ------ |
+|  -1.0% | -5.00ms | 100.0% | 503.6ms → 498.6ms | 60 → 63 | 8.4ms → 7.9ms | 190.8ms → 204.2ms | `Main` |
 
 ##### `resolveTypeReferenceDirectiveNamesWorker`
 
@@ -474,10 +474,10 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |    Delta |             % |              Time |     Count |          Mean |               Max | Parent                     |
 | -----: | -------: | ------------: | ----------------: | --------: | ------------: | ----------------: | -------------------------- |
-|  -4.7% | -88.12ms | 64.1% → 62.3% |     1.87s → 1.78s | 379 → 383 | 4.9ms → 4.6ms | 101.2ms → 106.9ms | `checkExpression`          |
-| +38.9% | +30.90ms |   2.7% → 3.9% |  79.5ms → 110.4ms |   35 → 43 | 2.3ms → 2.6ms |   13.8ms → 21.8ms | `checkSourceFile`          |
-|  +3.6% | +27.44ms | 25.9% → 27.3% | 752.1ms → 779.6ms |   78 → 86 | 9.6ms → 9.1ms | 118.6ms → 124.9ms | `checkVariableDeclaration` |
-| -11.7% | -24.75ms |   7.3% → 6.6% | 211.8ms → 187.0ms |   66 → 53 | 3.2ms → 3.5ms |   24.6ms → 24.7ms | `checkDeferredNode`        |
+| +38.9% | +30.90ms |  7.6% → 10.3% |  79.5ms → 110.4ms |   35 → 43 | 2.3ms → 2.6ms |   13.8ms → 21.8ms | `checkSourceFile`          |
+|  +3.6% | +27.44ms | 72.1% → 72.4% | 752.1ms → 779.6ms |   78 → 86 | 9.6ms → 9.1ms | 118.6ms → 124.9ms | `checkVariableDeclaration` |
+| -11.7% | -24.75ms | 20.3% → 17.4% | 211.8ms → 187.0ms |   66 → 53 | 3.2ms → 3.5ms |   24.6ms → 24.7ms | `checkDeferredNode`        |
+|  +1.2% |  +8.35ms | 66.6% → 65.3% | 694.8ms → 703.2ms | 379 → 383 |         1.8ms | 101.2ms → 106.9ms | `checkExpression`          |
 
 ##### `checkVariableDeclaration`
 
@@ -519,29 +519,29 @@ Parent spans with the largest change in contribution to each span's total time.
 
 ##### `getVariancesWorker`
 
-| Change |     Delta |     % |            Time |   Count |            Mean |               Max | Parent                    |
-| -----: | --------: | ----: | --------------: | ------: | --------------: | ----------------: | ------------------------- |
-| -18.6% | -259.12ms | 97.9% |   1.40s → 1.14s | 24 → 21 | 58.1ms → 54.1ms | 172.9ms → 152.0ms | `structuredTypeRelatedTo` |
-| -18.2% |   -5.54ms |  2.1% | 30.4ms → 24.8ms |   4 → 3 |   7.6ms → 8.3ms |   13.0ms → 11.4ms | `checkExpression`         |
+| Change |    Delta |             % |              Time |   Count |            Mean |               Max | Parent                    |
+| -----: | -------: | ------------: | ----------------: | ------: | --------------: | ----------------: | ------------------------- |
+|  -9.5% | -22.77ms | 89.6% → 89.7% | 240.3ms → 217.5ms | 24 → 21 | 10.0ms → 10.4ms | 172.9ms → 152.0ms | `structuredTypeRelatedTo` |
+| -18.2% |  -5.54ms | 11.3% → 10.3% |   30.4ms → 24.8ms |   4 → 3 |   7.6ms → 8.3ms |   13.0ms → 11.4ms | `checkExpression`         |
 
 ##### `structuredTypeRelatedTo`
 
-|  Change |     Delta |             % |              Time |     Count |            Mean |               Max | Parent                     |
-| ------: | --------: | ------------: | ----------------: | --------: | --------------: | ----------------: | -------------------------- |
-|  -14.3% | -411.28ms | 61.2% → 61.3% |     2.88s → 2.47s | 183 → 179 | 15.8ms → 13.8ms | 163.2ms → 142.5ms | `structuredTypeRelatedTo`  |
-|  -18.9% | -257.61ms | 28.9% → 27.4% |     1.36s → 1.10s |        29 | 46.9ms → 38.1ms | 169.9ms → 148.9ms | `getVariancesWorker`       |
-| removed |   -6.04ms |   0.1% → 0.0% |       6.0ms → 0ms |     3 → 0 |     2.0ms → 0ms |       2.7ms → 0ms | `checkVariableDeclaration` |
-|  +32.1% |   +3.77ms |   0.2% → 0.4% |   11.7ms → 15.5ms |     7 → 9 |           1.7ms |     2.4ms → 3.5ms | `checkDeferredNode`        |
-|   -1.0% |   -3.52ms |   7.3% → 8.5% | 344.8ms → 341.3ms |        17 | 20.3ms → 20.1ms | 173.2ms → 152.4ms | `checkSourceFile`          |
+|  Change |    Delta |             % |              Time |   Count |            Mean |               Max | Parent                     |
+| ------: | -------: | ------------: | ----------------: | ------: | --------------: | ----------------: | -------------------------- |
+|   -9.6% | -23.46ms | 50.3% → 46.6% | 244.7ms → 221.3ms |      29 |   8.4ms → 7.6ms | 169.9ms → 148.9ms | `getVariancesWorker`       |
+| removed |  -6.04ms |   1.2% → 0.0% |       6.0ms → 0ms |   3 → 0 |     2.0ms → 0ms |       2.7ms → 0ms | `checkVariableDeclaration` |
+|  +32.1% |  +3.77ms |   2.4% → 3.3% |   11.7ms → 15.5ms |   7 → 9 |           1.7ms |     2.4ms → 3.5ms | `checkDeferredNode`        |
+|   -1.0% |  -3.52ms | 70.8% → 71.9% | 344.8ms → 341.3ms |      17 | 20.3ms → 20.1ms | 173.2ms → 152.4ms | `checkSourceFile`          |
+|   -2.2% |  -2.32ms | 21.2% → 21.3% | 103.3ms → 101.0ms | 40 → 44 |   2.6ms → 2.3ms |   16.1ms → 16.9ms | `checkExpression`          |
 
 ##### `findSourceFile`
 
 | Change |    Delta |             % |              Time |   Count |            Mean |               Max | Parent                          |
 | -----: | -------: | ------------: | ----------------: | ------: | --------------: | ----------------: | ------------------------------- |
-|  +2.2% | +22.77ms | 61.9% → 62.3% |     1.04s → 1.07s | 44 → 46 | 23.7ms → 23.2ms | 187.3ms → 200.4ms | `findSourceFile`                |
-| -18.3% | -19.43ms |   6.3% → 5.1% |  106.3ms → 86.9ms |       2 | 53.1ms → 43.4ms |   86.9ms → 64.2ms | `createProgram`                 |
-|  +6.0% | +12.20ms | 12.1% → 12.6% | 204.1ms → 216.3ms |       5 | 40.8ms → 43.3ms | 137.6ms → 146.3ms | `processTypeReferenceDirective` |
-|  +3.3% | +10.97ms | 19.6% → 20.0% | 330.8ms → 341.8ms |  9 → 10 | 36.8ms → 34.2ms | 190.8ms → 204.2ms | `processRootFiles`              |
+| -18.3% | -19.43ms | 21.1% → 17.4% |  106.3ms → 86.9ms |       2 | 53.1ms → 43.4ms |   86.9ms → 64.2ms | `createProgram`                 |
+|  +6.0% | +12.20ms | 40.5% → 43.4% | 204.1ms → 216.3ms |       5 | 40.8ms → 43.3ms | 137.6ms → 146.3ms | `processTypeReferenceDirective` |
+|  +3.5% | +12.14ms | 68.9% → 72.0% | 346.9ms → 359.0ms | 44 → 46 |   7.9ms → 7.8ms | 187.3ms → 200.4ms | `findSourceFile`                |
+|  +3.3% | +10.97ms | 65.7% → 68.6% | 330.8ms → 341.8ms |  9 → 10 | 36.8ms → 34.2ms | 190.8ms → 204.2ms | `processRootFiles`              |
 
 ##### `resolveTypeReferenceDirectiveNamesWorker`
 
@@ -584,11 +584,11 @@ Child spans with the largest change in contribution to each span's total time.
 
 ##### `checkExpression`
 
-| Change |    Delta |             % |              Time |     Count |          Mean |               Max | Child                     |
-| -----: | -------: | ------------: | ----------------: | --------: | ------------: | ----------------: | ------------------------- |
-|  -4.7% | -88.12ms | 64.1% → 62.3% |     1.87s → 1.78s | 379 → 383 | 4.9ms → 4.6ms | 101.2ms → 106.9ms | `checkExpression`         |
-| -18.2% |  -5.54ms |   1.0% → 0.9% |   30.4ms → 24.8ms |     4 → 3 | 7.6ms → 8.3ms |   13.0ms → 11.4ms | `getVariancesWorker`      |
-|  -2.2% |  -2.32ms |   3.6% → 3.5% | 103.3ms → 101.0ms |   40 → 44 | 2.6ms → 2.3ms |   16.1ms → 16.9ms | `structuredTypeRelatedTo` |
+| Change |   Delta |             % |              Time |     Count |          Mean |               Max | Child                     |
+| -----: | ------: | ------------: | ----------------: | --------: | ------------: | ----------------: | ------------------------- |
+|  +1.2% | +8.35ms | 66.6% → 65.3% | 694.8ms → 703.2ms | 379 → 383 |         1.8ms | 101.2ms → 106.9ms | `checkExpression`         |
+| -18.2% | -5.54ms |   2.9% → 2.3% |   30.4ms → 24.8ms |     4 → 3 | 7.6ms → 8.3ms |   13.0ms → 11.4ms | `getVariancesWorker`      |
+|  -2.2% | -2.32ms |   9.9% → 9.4% | 103.3ms → 101.0ms |   40 → 44 | 2.6ms → 2.3ms |   16.1ms → 16.9ms | `structuredTypeRelatedTo` |
 
 ##### `checkVariableDeclaration`
 
@@ -628,16 +628,16 @@ Child spans with the largest change in contribution to each span's total time.
 
 ##### `getVariancesWorker`
 
-| Change |     Delta |             % |          Time | Count |            Mean |               Max | Child                     |
-| -----: | --------: | ------------: | ------------: | ----: | --------------: | ----------------: | ------------------------- |
-| -18.9% | -257.61ms | 95.5% → 95.0% | 1.36s → 1.10s |    29 | 46.9ms → 38.1ms | 169.9ms → 148.9ms | `structuredTypeRelatedTo` |
+| Change |    Delta |             % |              Time | Count |          Mean |               Max | Child                     |
+| -----: | -------: | ------------: | ----------------: | ----: | ------------: | ----------------: | ------------------------- |
+|  -9.6% | -23.46ms | 91.2% → 91.3% | 244.7ms → 221.3ms |    29 | 8.4ms → 7.6ms | 169.9ms → 148.9ms | `structuredTypeRelatedTo` |
 
 ##### `structuredTypeRelatedTo`
 
-| Change |     Delta |             % |          Time |     Count |            Mean |               Max | Child                     |
-| -----: | --------: | ------------: | ------------: | --------: | --------------: | ----------------: | ------------------------- |
-| -14.3% | -411.28ms | 61.2% → 61.3% | 2.88s → 2.47s | 183 → 179 | 15.8ms → 13.8ms | 163.2ms → 142.5ms | `structuredTypeRelatedTo` |
-| -18.6% | -259.12ms | 29.6% → 28.2% | 1.40s → 1.14s |   24 → 21 | 58.1ms → 54.1ms | 172.9ms → 152.0ms | `getVariancesWorker`      |
+| Change |    Delta |             % |              Time |     Count |            Mean |               Max | Child                     |
+| -----: | -------: | ------------: | ----------------: | --------: | --------------: | ----------------: | ------------------------- |
+|  -9.5% | -22.77ms | 49.3% → 45.8% | 240.3ms → 217.5ms |   24 → 21 | 10.0ms → 10.4ms | 172.9ms → 152.0ms | `getVariancesWorker`      |
+|  -0.5% |  -2.02ms | 75.6% → 77.1% | 368.1ms → 366.1ms | 183 → 179 |           2.0ms | 163.2ms → 142.5ms | `structuredTypeRelatedTo` |
 
 ##### `createProgram`
 
@@ -651,10 +651,10 @@ Child spans with the largest change in contribution to each span's total time.
 
 |  Change |    Delta |             % |              Time |     Count |              Mean |               Max | Child                           |
 | ------: | -------: | ------------: | ----------------: | --------: | ----------------: | ----------------: | ------------------------------- |
-|   +2.2% | +22.77ms | 61.9% → 62.3% |     1.04s → 1.07s |   44 → 46 |   23.7ms → 23.2ms | 187.3ms → 200.4ms | `findSourceFile`                |
-|   +6.4% |  +8.84ms |   8.2% → 8.6% | 137.7ms → 146.6ms |         1 | 137.7ms → 146.6ms | 137.7ms → 146.6ms | `processTypeReferenceDirective` |
-|   -2.3% |  -8.83ms | 23.1% → 22.2% | 388.4ms → 379.6ms | 213 → 215 |             1.8ms |   79.8ms → 75.8ms | `createSourceFile`              |
-|  +19.7% |  +0.70ms |          0.2% |     3.5ms → 4.2ms |     2 → 4 |     1.8ms → 1.1ms |     3.0ms → 2.0ms | `resolveModuleNamesWorker`      |
+|   +3.5% | +12.14ms | 68.9% → 72.0% | 346.9ms → 359.0ms |   44 → 46 |     7.9ms → 7.8ms | 187.3ms → 200.4ms | `findSourceFile`                |
+|   +6.4% |  +8.84ms | 27.3% → 29.4% | 137.7ms → 146.6ms |         1 | 137.7ms → 146.6ms | 137.7ms → 146.6ms | `processTypeReferenceDirective` |
+|   -2.3% |  -8.83ms | 77.1% → 76.1% | 388.4ms → 379.6ms | 213 → 215 |             1.8ms |   79.8ms → 75.8ms | `createSourceFile`              |
+|  +19.7% |  +0.70ms |   0.7% → 0.8% |     3.5ms → 4.2ms |     2 → 4 |     1.8ms → 1.1ms |     3.0ms → 2.0ms | `resolveModuleNamesWorker`      |
 | removed |  -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |       0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                |
 
 ##### `emit`

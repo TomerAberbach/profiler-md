@@ -262,11 +262,11 @@ Thread spans with the most time, including child spans.
 |  15.7% |   1.51s |   830 |   1.8ms | 103.8ms | `RunPass`                                                                                     |
 |  14.7% |   1.41s |   594 |   2.4ms | 114.3ms | `CGSCCToFunctionPassAdaptor`                                                                  |
 |  13.5% |   1.30s |     1 |   1.30s |   1.30s | `PerformPendingInstantiations`                                                                |
-|  12.8% |   1.23s | 1,696 |   2.7ms |  34.0ms | `InstantiateFunction`                                                                         |
+|  12.8% |   1.23s | 1,696 |   0.7ms |  34.0ms | `InstantiateFunction`                                                                         |
 |   8.1% | 781.7ms |     6 | 130.3ms | 515.2ms | `ModuleToFunctionPassAdaptor`                                                                 |
 |   7.0% | 672.3ms |   206 |   3.3ms |  48.1ms | `ParseDeclarationOrFunctionDefinition`                                                        |
 |   4.9% | 470.6ms |   162 |   2.9ms |  29.5ms | `ParseFunctionDefinition`                                                                     |
-|   3.6% | 344.0ms |   421 |   1.9ms |  12.3ms | `InstantiateClass`                                                                            |
+|   3.6% | 344.0ms |   421 |   0.8ms |  12.3ms | `InstantiateClass`                                                                            |
 
 #### Categories
 
@@ -291,9 +291,9 @@ Categories accounting for at least 1.0% of self time.
 |  15.7% |   1.51s |   830 |   1.8ms | 103.8ms | `RunPass`                                                                                     |
 |  14.7% |   1.41s |   594 |   2.4ms | 114.3ms | `CGSCCToFunctionPassAdaptor`                                                                  |
 |  13.5% |   1.30s |     1 |   1.30s |   1.30s | `PerformPendingInstantiations`                                                                |
-|  12.8% |   1.23s | 1,696 |   2.7ms |  34.0ms | `InstantiateFunction`                                                                         |
+|  12.8% |   1.23s | 1,696 |   0.7ms |  34.0ms | `InstantiateFunction`                                                                         |
 |   8.1% | 781.7ms |     6 | 130.3ms | 515.2ms | `ModuleToFunctionPassAdaptor`                                                                 |
-|   3.6% | 344.0ms |   421 |   1.9ms |  12.3ms | `InstantiateClass`                                                                            |
+|   3.6% | 344.0ms |   421 |   0.8ms |  12.3ms | `InstantiateClass`                                                                            |
 |   3.3% | 316.5ms |   250 |   1.3ms |   9.0ms | `InstCombinePass`                                                                             |
 |   2.5% | 238.3ms |   122 |   2.0ms |  21.0ms | `InlinerPass`                                                                                 |
 
@@ -361,8 +361,8 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |    Time | Count |   Mean |     Max | Attribute | Value                                                |
 | ---: | ------: | ----: | -----: | ------: | --------- | ---------------------------------------------------- |
-| 8.0% | 148.7ms |     3 | 49.6ms | 113.2ms | `detail`  | `_GLOBAL__sub_I_format_test.cc`                      |
-| 5.4% | 100.3ms |     5 | 20.1ms |  64.0ms | `detail`  | `_ZN26format_test_precision_Test8TestBodyEv`         |
+| 8.0% | 148.0ms |     3 | 49.3ms | 113.2ms | `detail`  | `_GLOBAL__sub_I_format_test.cc`                      |
+| 5.4% |  99.5ms |     5 | 19.9ms |  64.0ms | `detail`  | `_ZN26format_test_precision_Test8TestBodyEv`         |
 | 4.9% |  91.4ms |     4 | 22.9ms |  60.9ms | `detail`  | `_ZN34format_test_runtime_precision_Test8TestBodyEv` |
 | 3.4% |  62.7ms |     4 | 15.7ms |  46.9ms | `detail`  | `_ZN30format_test_runtime_width_Test8TestBodyEv`     |
 | 2.7% |  49.5ms |     4 | 12.4ms |  35.2ms | `detail`  | `_ZN26format_test_hash_flag_Test8TestBodyEv`         |
@@ -391,11 +391,11 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |   Time | Count |   Mean |    Max | Attribute | Value                                                                                                                             |
 | ---: | -----: | ----: | -----: | -----: | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 0.7% | 34.0ms |     1 | 34.0ms | 34.0ms | `detail`  | `fmt::nested_formatter<double>::write_padded<fmt::context, (lambda at /src/fmt/test/format-test.cc:1894:30)>`                     |
-| 0.7% | 33.8ms |     1 | 33.8ms | 33.8ms | `detail`  | `fmt::formatter<point>::format(point, format_context &)::(anonymous class)::operator()<fmt::basic_appender<char>>`                |
-| 0.7% | 31.3ms |     1 | 31.3ms | 31.3ms | `detail`  | `fmt::format_to<fmt::basic_appender<char> &, fmt::nested_view<double, char>, fmt::nested_view<double, char>, 0>`                  |
-| 0.6% | 27.7ms |     1 | 27.7ms | 27.7ms | `detail`  | `fmt::detail::value<fmt::context>::value<fmt::nested_view<double, char>, 0>`                                                      |
-| 0.6% | 27.4ms |     1 | 27.4ms | 27.4ms | `detail`  | `fmt::detail::value<fmt::context>::format_custom<fmt::nested_view<double, char>, fmt::formatter<fmt::nested_view<double, char>>>` |
+| 2.8% | 34.0ms |     1 | 34.0ms | 34.0ms | `detail`  | `fmt::nested_formatter<double>::write_padded<fmt::context, (lambda at /src/fmt/test/format-test.cc:1894:30)>`                     |
+| 2.7% | 33.8ms |     1 | 33.8ms | 33.8ms | `detail`  | `fmt::formatter<point>::format(point, format_context &)::(anonymous class)::operator()<fmt::basic_appender<char>>`                |
+| 2.5% | 31.3ms |     1 | 31.3ms | 31.3ms | `detail`  | `fmt::format_to<fmt::basic_appender<char> &, fmt::nested_view<double, char>, fmt::nested_view<double, char>, 0>`                  |
+| 2.2% | 27.7ms |     1 | 27.7ms | 27.7ms | `detail`  | `fmt::detail::value<fmt::context>::value<fmt::nested_view<double, char>, 0>`                                                      |
+| 2.2% | 27.4ms |     1 | 27.4ms | 27.4ms | `detail`  | `fmt::detail::value<fmt::context>::format_custom<fmt::nested_view<double, char>, fmt::formatter<fmt::nested_view<double, char>>>` |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -407,11 +407,11 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |   Time | Count |   Mean |    Max | Attribute | Value                                                                                     |
 | ---: | -----: | ----: | -----: | -----: | --------- | ----------------------------------------------------------------------------------------- |
-| 7.1% | 48.1ms |     1 | 48.1ms | 48.1ms | `detail`  | `/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
-| 4.3% | 29.5ms |     1 | 29.5ms | 29.5ms | `detail`  | `/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
+| 7.2% | 48.1ms |     1 | 48.1ms | 48.1ms | `detail`  | `/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
+| 4.4% | 29.5ms |     1 | 29.5ms | 29.5ms | `detail`  | `/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
 | 4.2% | 28.2ms |     1 | 28.2ms | 28.2ms | `detail`  | `/src/fmt/test/format-test.cc:950:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
 | 3.6% | 24.2ms |     1 | 24.2ms | 24.2ms | `detail`  | `/usr/include/math.h:34:1 <Spelling=/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24>`   |
-| 3.1% | 21.2ms |     1 | 21.2ms | 21.2ms | `detail`  | `/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
+| 3.2% | 21.2ms |     1 | 21.2ms | 21.2ms | `detail`  | `/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
 
 ##### `ParseFunctionDefinition`
 
@@ -427,11 +427,11 @@ Attribute values with the largest contribution to each span's total time.
 
 |    % |   Time | Count |   Mean |    Max | Attribute | Value                                                                                                                              |
 | ---: | -----: | ----: | -----: | -----: | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| 1.5% | 12.3ms |     1 | 12.3ms | 12.3ms | `detail`  | `std::is_array<const char[6]>`                                                                                                     |
-| 1.1% |  8.7ms |     1 |  8.7ms |  8.7ms | `detail`  | `testing::internal::MatcherBase<std::basic_string<char>>::ValuePolicy<const testing::MatcherInterface<std::basic_string<char>> *>` |
-| 1.1% |  8.7ms |     1 |  8.7ms |  8.7ms | `detail`  | `testing::internal::MockSpec<int *(unsigned long)>`                                                                                |
-| 1.1% |  8.6ms |     1 |  8.6ms |  8.6ms | `detail`  | `testing::internal::SharedPayload<std::unique_ptr<const testing::MatcherInterface<std::basic_string<char>>>>`                      |
-| 1.0% |  8.5ms |     1 |  8.5ms |  8.5ms | `detail`  | `std::unique_ptr<testing::internal::ActionResultHolder<int *>>`                                                                    |
+| 3.6% | 12.3ms |     1 | 12.3ms | 12.3ms | `detail`  | `std::is_array<const char[6]>`                                                                                                     |
+| 2.5% |  8.7ms |     1 |  8.7ms |  8.7ms | `detail`  | `testing::internal::MatcherBase<std::basic_string<char>>::ValuePolicy<const testing::MatcherInterface<std::basic_string<char>> *>` |
+| 2.5% |  8.7ms |     1 |  8.7ms |  8.7ms | `detail`  | `testing::internal::MockSpec<int *(unsigned long)>`                                                                                |
+| 2.5% |  8.6ms |     1 |  8.6ms |  8.6ms | `detail`  | `testing::internal::SharedPayload<std::unique_ptr<const testing::MatcherInterface<std::basic_string<char>>>>`                      |
+| 2.5% |  8.5ms |     1 |  8.5ms |  8.5ms | `detail`  | `std::unique_ptr<testing::internal::ActionResultHolder<int *>>`                                                                    |
 
 ##### `InstCombinePass`
 
@@ -561,7 +561,7 @@ Threads with the largest contribution to each span's total time.
 
 |      % |  Time | Count |  Mean |    Max | Thread    |
 | -----: | ----: | ----: | ----: | -----: | --------- |
-| 100.0% | 4.56s | 1,696 | 2.7ms | 34.0ms | `clang++` |
+| 100.0% | 1.23s | 1,696 | 0.7ms | 34.0ms | `clang++` |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -573,7 +573,7 @@ Threads with the largest contribution to each span's total time.
 
 |      % |    Time | Count |  Mean |    Max | Thread    |
 | -----: | ------: | ----: | ----: | -----: | --------- |
-| 100.0% | 677.9ms |   206 | 3.3ms | 48.1ms | `clang++` |
+| 100.0% | 672.3ms |   206 | 3.3ms | 48.1ms | `clang++` |
 
 ##### `ParseFunctionDefinition`
 
@@ -585,7 +585,7 @@ Threads with the largest contribution to each span's total time.
 
 |      % |    Time | Count |  Mean |    Max | Thread    |
 | -----: | ------: | ----: | ----: | -----: | --------- |
-| 100.0% | 811.5ms |   421 | 1.9ms | 12.3ms | `clang++` |
+| 100.0% | 344.0ms |   421 | 0.8ms | 12.3ms | `clang++` |
 
 ##### `InstCombinePass`
 
@@ -697,13 +697,13 @@ Parent spans with the largest contribution to each span's total time.
 
 ##### `InstantiateFunction`
 
-|     % |   Time | Count |  Mean |    Max | Parent                         |
-| ----: | -----: | ----: | ----: | -----: | ------------------------------ |
-| 72.6% |  3.31s | 1,233 | 2.7ms | 33.8ms | `InstantiateFunction`          |
-| 26.2% |  1.19s |   408 | 2.9ms | 34.0ms | `PerformPendingInstantiations` |
-|  0.7% | 31.9ms |    43 | 0.7ms |  5.6ms | `InstantiateClass`             |
-|  0.4% | 19.8ms |     7 | 2.8ms |  7.8ms | `ParseClass`                   |
-|  0.1% |  6.7ms |     5 | 1.3ms |  4.1ms | `ParseFunctionDefinition`      |
+|     % |    Time | Count |  Mean |    Max | Parent                         |
+| ----: | ------: | ----: | ----: | -----: | ------------------------------ |
+| 96.7% |   1.19s |   408 | 2.9ms | 34.0ms | `PerformPendingInstantiations` |
+| 69.8% | 860.7ms | 1,233 | 0.7ms | 33.8ms | `InstantiateFunction`          |
+|  2.6% |  31.9ms |    43 | 0.7ms |  5.6ms | `InstantiateClass`             |
+|  1.6% |  19.8ms |     7 | 2.8ms |  7.8ms | `ParseClass`                   |
+|  0.5% |   6.7ms |     5 | 1.3ms |  4.1ms | `ParseFunctionDefinition`      |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -714,10 +714,10 @@ Parent spans with the largest contribution to each span's total time.
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|     % |    Time | Count |  Mean |    Max | Parent                                 |
-| ----: | ------: | ----: | ----: | -----: | -------------------------------------- |
-| 99.2% | 672.3ms |   203 | 3.3ms | 48.1ms | `Frontend`                             |
-|  0.8% |   5.6ms |     3 | 1.9ms |  3.3ms | `ParseDeclarationOrFunctionDefinition` |
+|      % |    Time | Count |  Mean |    Max | Parent                                 |
+| -----: | ------: | ----: | ----: | -----: | -------------------------------------- |
+| 100.0% | 672.3ms |   203 | 3.3ms | 48.1ms | `Frontend`                             |
+|   0.8% |   5.6ms |     3 | 1.9ms |  3.3ms | `ParseDeclarationOrFunctionDefinition` |
 
 ##### `ParseFunctionDefinition`
 
@@ -730,11 +730,11 @@ Parent spans with the largest contribution to each span's total time.
 
 |     % |    Time | Count |  Mean |    Max | Parent                    |
 | ----: | ------: | ----: | ----: | -----: | ------------------------- |
-| 54.6% | 443.0ms |   195 | 2.3ms |  8.6ms | `InstantiateClass`        |
-| 28.5% | 231.2ms |   148 | 1.6ms | 12.3ms | `InstantiateFunction`     |
-|  9.8% |  79.6ms |    40 | 2.0ms |  6.8ms | `ParseClass`              |
-|  6.1% |  49.9ms |    35 | 1.4ms |  8.7ms | `ParseFunctionDefinition` |
-|  0.9% |   7.2ms |     2 | 3.6ms |  5.4ms | `Frontend`                |
+| 63.8% | 219.6ms |   148 | 1.5ms | 12.3ms | `InstantiateFunction`     |
+| 54.0% | 185.6ms |   195 | 1.0ms |  8.6ms | `InstantiateClass`        |
+| 23.1% |  79.6ms |    40 | 2.0ms |  6.8ms | `ParseClass`              |
+| 14.5% |  49.9ms |    35 | 1.4ms |  8.7ms | `ParseFunctionDefinition` |
+|  2.1% |   7.2ms |     2 | 3.6ms |  5.4ms | `Frontend`                |
 
 ##### `InstCombinePass`
 
@@ -872,8 +872,8 @@ Child spans with the largest contribution to each span's total time.
 
 |     % |    Time | Count |  Mean |    Max | Child                 |
 | ----: | ------: | ----: | ----: | -----: | --------------------- |
-| 72.6% |   3.31s | 1,233 | 2.7ms | 33.8ms | `InstantiateFunction` |
-|  5.1% | 231.2ms |   148 | 1.6ms | 12.3ms | `InstantiateClass`    |
+| 69.8% | 860.7ms | 1,233 | 0.7ms | 33.8ms | `InstantiateFunction` |
+| 17.8% | 219.6ms |   148 | 1.5ms | 12.3ms | `InstantiateClass`    |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -885,8 +885,8 @@ Child spans with the largest contribution to each span's total time.
 
 |     % |    Time | Count |  Mean |    Max | Child                                  |
 | ----: | ------: | ----: | ----: | -----: | -------------------------------------- |
-| 64.9% | 440.2ms |   132 | 3.3ms | 29.5ms | `ParseFunctionDefinition`              |
-| 18.9% | 128.2ms |    51 | 2.5ms | 11.3ms | `ParseClass`                           |
+| 65.5% | 440.2ms |   132 | 3.3ms | 29.5ms | `ParseFunctionDefinition`              |
+| 19.1% | 128.2ms |    51 | 2.5ms | 11.3ms | `ParseClass`                           |
 |  0.8% |   5.6ms |     3 | 1.9ms |  3.3ms | `ParseDeclarationOrFunctionDefinition` |
 |  0.1% |   0.6ms |     1 | 0.6ms |  0.6ms | `InstantiateClass`                     |
 
@@ -901,8 +901,8 @@ Child spans with the largest contribution to each span's total time.
 
 |     % |    Time | Count |  Mean |   Max | Child                 |
 | ----: | ------: | ----: | ----: | ----: | --------------------- |
-| 54.6% | 443.0ms |   195 | 2.3ms | 8.6ms | `InstantiateClass`    |
-|  3.9% |  31.9ms |    43 | 0.7ms | 5.6ms | `InstantiateFunction` |
+| 54.0% | 185.6ms |   195 | 1.0ms | 8.6ms | `InstantiateClass`    |
+|  9.3% |  31.9ms |    43 | 0.7ms | 5.6ms | `InstantiateFunction` |
 
 ##### `InstCombinePass`
 
@@ -1046,11 +1046,11 @@ Instances of each span with the most time.
 
 |    % |   Time | Start | Thread    | Attributes                                                                                                                               |
 | ---: | -----: | ----: | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.7% | 34.0ms | 2.38s | `clang++` | `detail=fmt::nested_formatter<double>::write_padded<fmt::context, (lambda at /src/fmt/test/format-test.cc:1894:30)>`                     |
-| 0.7% | 33.8ms | 2.38s | `clang++` | `detail=fmt::formatter<point>::format(point, format_context &)::(anonymous class)::operator()<fmt::basic_appender<char>>`                |
-| 0.7% | 31.3ms | 2.38s | `clang++` | `detail=fmt::format_to<fmt::basic_appender<char> &, fmt::nested_view<double, char>, fmt::nested_view<double, char>, 0>`                  |
-| 0.6% | 27.7ms | 2.39s | `clang++` | `detail=fmt::detail::value<fmt::context>::value<fmt::nested_view<double, char>, 0>`                                                      |
-| 0.6% | 27.4ms | 2.39s | `clang++` | `detail=fmt::detail::value<fmt::context>::format_custom<fmt::nested_view<double, char>, fmt::formatter<fmt::nested_view<double, char>>>` |
+| 2.8% | 34.0ms | 2.38s | `clang++` | `detail=fmt::nested_formatter<double>::write_padded<fmt::context, (lambda at /src/fmt/test/format-test.cc:1894:30)>`                     |
+| 2.7% | 33.8ms | 2.38s | `clang++` | `detail=fmt::formatter<point>::format(point, format_context &)::(anonymous class)::operator()<fmt::basic_appender<char>>`                |
+| 2.5% | 31.3ms | 2.38s | `clang++` | `detail=fmt::format_to<fmt::basic_appender<char> &, fmt::nested_view<double, char>, fmt::nested_view<double, char>, 0>`                  |
+| 2.2% | 27.7ms | 2.39s | `clang++` | `detail=fmt::detail::value<fmt::context>::value<fmt::nested_view<double, char>, 0>`                                                      |
+| 2.2% | 27.4ms | 2.39s | `clang++` | `detail=fmt::detail::value<fmt::context>::format_custom<fmt::nested_view<double, char>, fmt::formatter<fmt::nested_view<double, char>>>` |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -1066,11 +1066,11 @@ Instances of each span with the most time.
 
 |    % |   Time |   Start | Thread    | Attributes                                                                                       |
 | ---: | -----: | ------: | --------- | ------------------------------------------------------------------------------------------------ |
-| 7.1% | 48.1ms |  71.4ms | `clang++` | `detail=/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
-| 4.3% | 29.5ms |   1.06s | `clang++` | `detail=/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
+| 7.2% | 48.1ms |  71.4ms | `clang++` | `detail=/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath:83:1`                 |
+| 4.4% | 29.5ms |   1.06s | `clang++` | `detail=/src/fmt/test/format-test.cc:1108:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>` |
 | 4.2% | 28.2ms |   1.02s | `clang++` | `detail=/src/fmt/test/format-test.cc:950:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
 | 3.6% | 24.2ms |  42.1ms | `clang++` | `detail=/usr/include/math.h:34:1 <Spelling=/usr/include/aarch64-linux-gnu/sys/cdefs.h:140:24>`   |
-| 3.1% | 21.2ms | 991.1ms | `clang++` | `detail=/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
+| 3.2% | 21.2ms | 991.1ms | `clang++` | `detail=/src/fmt/test/format-test.cc:891:1 <Spelling=/src/fmt/test/gtest/gtest/gtest.h:4936:3>`  |
 
 ##### `ParseFunctionDefinition`
 
@@ -1086,11 +1086,11 @@ Instances of each span with the most time.
 
 |    % |   Time |   Start | Thread    | Attributes                                                                                                                                |
 | ---: | -----: | ------: | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.5% | 12.3ms |   1.78s | `clang++` | `detail=std::is_array<const char[6]>`                                                                                                     |
-| 1.1% |  8.7ms |   1.49s | `clang++` | `detail=testing::internal::MatcherBase<std::basic_string<char>>::ValuePolicy<const testing::MatcherInterface<std::basic_string<char>> *>` |
-| 1.1% |  8.7ms | 789.7ms | `clang++` | `detail=testing::internal::MockSpec<int *(unsigned long)>`                                                                                |
-| 1.1% |  8.6ms |   1.49s | `clang++` | `detail=testing::internal::SharedPayload<std::unique_ptr<const testing::MatcherInterface<std::basic_string<char>>>>`                      |
-| 1.0% |  8.5ms |   1.69s | `clang++` | `detail=std::unique_ptr<testing::internal::ActionResultHolder<int *>>`                                                                    |
+| 3.6% | 12.3ms |   1.78s | `clang++` | `detail=std::is_array<const char[6]>`                                                                                                     |
+| 2.5% |  8.7ms |   1.49s | `clang++` | `detail=testing::internal::MatcherBase<std::basic_string<char>>::ValuePolicy<const testing::MatcherInterface<std::basic_string<char>> *>` |
+| 2.5% |  8.7ms | 789.7ms | `clang++` | `detail=testing::internal::MockSpec<int *(unsigned long)>`                                                                                |
+| 2.5% |  8.6ms |   1.49s | `clang++` | `detail=testing::internal::SharedPayload<std::unique_ptr<const testing::MatcherInterface<std::basic_string<char>>>>`                      |
+| 2.5% |  8.5ms |   1.69s | `clang++` | `detail=std::unique_ptr<testing::internal::ActionResultHolder<int *>>`                                                                    |
 
 ##### `InstCombinePass`
 
@@ -1194,9 +1194,9 @@ Spans of operations that stay pending while threads do other work. Async spans o
 
 Async spans with the most time elapsed from start to end.
 
-|    Time | Count |   Mean |     Max | Span     |
-| ------: | ----: | -----: | ------: | -------- |
-| 757.5ms |   195 | 13.5ms | 433.5ms | `Source` |
+|    Time | Count |  Mean |     Max | Span     |
+| ------: | ----: | ----: | ------: | -------- |
+| 757.5ms |   195 | 3.9ms | 433.5ms | `Source` |
 
 #### Attribute values
 
@@ -1206,11 +1206,11 @@ Attribute values with the largest contribution to each span's elapsed time.
 
 |     % |    Time | Count |    Mean |     Max | Attribute | Value                                                                |
 | ----: | ------: | ----: | ------: | ------: | --------- | -------------------------------------------------------------------- |
-| 16.5% | 433.5ms |     1 | 433.5ms | 433.5ms | `detail`  | `/src/fmt/test/gtest-extra.h`                                        |
-| 16.4% | 430.0ms |     1 | 430.0ms | 430.0ms | `detail`  | `/src/fmt/test/gtest/gmock/gmock.h`                                  |
-|  9.2% | 242.5ms |     1 | 242.5ms | 242.5ms | `detail`  | `/src/fmt/include/fmt/format.h`                                      |
-|  8.2% | 215.2ms |     1 | 215.2ms | 215.2ms | `detail`  | `/src/fmt/test/gtest/gtest/gtest.h`                                  |
-|  3.0% |  79.6ms |     1 |  79.6ms |  79.6ms | `detail`  | `/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath` |
+| 57.2% | 433.5ms |     1 | 433.5ms | 433.5ms | `detail`  | `/src/fmt/test/gtest-extra.h`                                        |
+| 56.8% | 430.0ms |     1 | 430.0ms | 430.0ms | `detail`  | `/src/fmt/test/gtest/gmock/gmock.h`                                  |
+| 32.0% | 242.5ms |     1 | 242.5ms | 242.5ms | `detail`  | `/src/fmt/include/fmt/format.h`                                      |
+| 28.4% | 215.2ms |     1 | 215.2ms | 215.2ms | `detail`  | `/src/fmt/test/gtest/gtest/gtest.h`                                  |
+| 10.5% |  79.6ms |     1 |  79.6ms |  79.6ms | `detail`  | `/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath` |
 
 #### Parents
 
@@ -1218,9 +1218,9 @@ Parent spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |  Time | Count |   Mean |     Max | Parent   |
-| ----: | ----: | ----: | -----: | ------: | -------- |
-| 71.2% | 1.87s |   185 | 10.1ms | 430.0ms | `Source` |
+|     % |    Time | Count |  Mean |     Max | Parent   |
+| ----: | ------: | ----: | ----: | ------: | -------- |
+| 92.0% | 697.2ms |   185 | 3.8ms | 430.0ms | `Source` |
 
 #### Children
 
@@ -1228,9 +1228,9 @@ Child spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |  Time | Count |   Mean |     Max | Child    |
-| ----: | ----: | ----: | -----: | ------: | -------- |
-| 71.2% | 1.87s |   185 | 10.1ms | 430.0ms | `Source` |
+|     % |    Time | Count |  Mean |     Max | Child    |
+| ----: | ------: | ----: | ----: | ------: | -------- |
+| 92.0% | 697.2ms |   185 | 3.8ms | 430.0ms | `Source` |
 
 #### Longest instances
 
@@ -1240,11 +1240,11 @@ Instances of each span with the most time.
 
 |     % |    Time |   Start | Attributes                                                                  |
 | ----: | ------: | ------: | --------------------------------------------------------------------------- |
-| 16.5% | 433.5ms | 323.8ms | `detail=/src/fmt/test/gtest-extra.h`                                        |
-| 16.4% | 430.0ms | 327.0ms | `detail=/src/fmt/test/gtest/gmock/gmock.h`                                  |
-|  9.2% | 242.5ms |   2.4ms | `detail=/src/fmt/include/fmt/format.h`                                      |
-|  8.2% | 215.2ms | 448.1ms | `detail=/src/fmt/test/gtest/gtest/gtest.h`                                  |
-|  3.0% |  79.6ms |  39.7ms | `detail=/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath` |
+| 57.2% | 433.5ms | 323.8ms | `detail=/src/fmt/test/gtest-extra.h`                                        |
+| 56.8% | 430.0ms | 327.0ms | `detail=/src/fmt/test/gtest/gmock/gmock.h`                                  |
+| 32.0% | 242.5ms |   2.4ms | `detail=/src/fmt/include/fmt/format.h`                                      |
+| 28.4% | 215.2ms | 448.1ms | `detail=/src/fmt/test/gtest/gtest/gtest.h`                                  |
+| 10.5% |  79.6ms |  39.7ms | `detail=/usr/lib/gcc/aarch64-linux-gnu/14/../../../../include/c++/14/cmath` |
 
 ### Count
 

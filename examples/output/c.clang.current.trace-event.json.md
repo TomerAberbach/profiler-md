@@ -1074,9 +1074,9 @@ Spans of operations that stay pending while threads do other work. Async spans o
 
 Async spans with the most time elapsed from start to end.
 
-|    Time | Count |   Mean |     Max | Span     |
-| ------: | ----: | -----: | ------: | -------- |
-| 133.9ms |    23 | 16.2ms | 111.9ms | `Source` |
+|    Time | Count |  Mean |     Max | Span     |
+| ------: | ----: | ----: | ------: | -------- |
+| 133.9ms |    23 | 5.8ms | 111.9ms | `Source` |
 
 #### Attribute values
 
@@ -1086,11 +1086,11 @@ Attribute values with the largest contribution to each span's elapsed time.
 
 |     % |    Time | Count |    Mean |     Max | Attribute | Value                                              |
 | ----: | ------: | ----: | ------: | ------: | --------- | -------------------------------------------------- |
-| 30.0% | 111.9ms |     1 | 111.9ms | 111.9ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
-| 27.1% | 100.9ms |     1 | 100.9ms | 100.9ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
-| 26.9% | 100.4ms |     1 | 100.4ms | 100.4ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
-|  3.9% |  14.6ms |     1 |  14.6ms |  14.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
-|  2.0% |   7.3ms |     1 |   7.3ms |   7.3ms | `detail`  | `/src/zstd/lib/compress/../common/zstd_deps.h`     |
+| 83.5% | 111.9ms |     1 | 111.9ms | 111.9ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
+| 75.3% | 100.9ms |     1 | 100.9ms | 100.9ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
+| 75.0% | 100.4ms |     1 | 100.4ms | 100.4ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
+| 10.9% |  14.6ms |     1 |  14.6ms |  14.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
+|  5.5% |   7.3ms |     1 |   7.3ms |   7.3ms | `detail`  | `/src/zstd/lib/compress/../common/zstd_deps.h`     |
 
 #### Parents
 
@@ -1098,9 +1098,9 @@ Parent spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |    Time | Count |   Mean |     Max | Parent   |
-| ----: | ------: | ----: | -----: | ------: | -------- |
-| 64.1% | 238.8ms |    17 | 14.0ms | 100.9ms | `Source` |
+|     % |    Time | Count |  Mean |     Max | Parent   |
+| ----: | ------: | ----: | ----: | ------: | -------- |
+| 91.9% | 123.0ms |    17 | 7.2ms | 100.9ms | `Source` |
 
 #### Children
 
@@ -1108,9 +1108,9 @@ Child spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |    Time | Count |   Mean |     Max | Child    |
-| ----: | ------: | ----: | -----: | ------: | -------- |
-| 64.1% | 238.8ms |    17 | 14.0ms | 100.9ms | `Source` |
+|     % |    Time | Count |  Mean |     Max | Child    |
+| ----: | ------: | ----: | ----: | ------: | -------- |
+| 91.9% | 123.0ms |    17 | 7.2ms | 100.9ms | `Source` |
 
 #### Longest instances
 
@@ -1120,11 +1120,11 @@ Instances of each span with the most time.
 
 |     % |    Time |   Start | Attributes                                                |
 | ----: | ------: | ------: | --------------------------------------------------------- |
-| 30.0% | 111.9ms |   2.9ms | `detail=/src/zstd/lib/compress/../common/allocations.h`   |
-| 27.1% | 100.9ms |  10.2ms | `detail=/src/zstd/lib/compress/../common/compiler.h`      |
-| 26.9% | 100.4ms |  10.4ms | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
-|  3.9% |  14.6ms | 121.7ms | `detail=/src/zstd/lib/compress/zstd_compress_internal.h`  |
-|  2.0% |   7.3ms |   2.9ms | `detail=/src/zstd/lib/compress/../common/zstd_deps.h`     |
+| 83.5% | 111.9ms |   2.9ms | `detail=/src/zstd/lib/compress/../common/allocations.h`   |
+| 75.3% | 100.9ms |  10.2ms | `detail=/src/zstd/lib/compress/../common/compiler.h`      |
+| 75.0% | 100.4ms |  10.4ms | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
+| 10.9% |  14.6ms | 121.7ms | `detail=/src/zstd/lib/compress/zstd_compress_internal.h`  |
+|  5.5% |   7.3ms |   2.9ms | `detail=/src/zstd/lib/compress/../common/zstd_deps.h`     |
 
 ### Count
 

@@ -1060,9 +1060,9 @@ Spans of operations that stay pending while threads do other work. Async spans o
 
 Async spans with the most time elapsed from start to end.
 
-|    Time | Count |   Mean |    Max | Span     |
-| ------: | ----: | -----: | -----: | -------- |
-| 113.9ms |    22 | 14.6ms | 96.6ms | `Source` |
+|    Time | Count |  Mean |    Max | Span     |
+| ------: | ----: | ----: | -----: | -------- |
+| 113.9ms |    22 | 5.2ms | 96.6ms | `Source` |
 
 #### Attribute values
 
@@ -1072,11 +1072,11 @@ Attribute values with the largest contribution to each span's elapsed time.
 
 |     % |   Time | Count |   Mean |    Max | Attribute | Value                                              |
 | ----: | -----: | ----: | -----: | -----: | --------- | -------------------------------------------------- |
-| 30.1% | 96.6ms |     1 | 96.6ms | 96.6ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
-| 27.3% | 87.7ms |     1 | 87.7ms | 87.7ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
-| 27.2% | 87.3ms |     1 | 87.3ms | 87.3ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
-|  3.6% | 11.6ms |     1 | 11.6ms | 11.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
-|  2.0% |  6.5ms |     1 |  6.5ms |  6.5ms | `detail`  | `/src/zstd/lib/compress/../common/zstd_deps.h`     |
+| 84.9% | 96.6ms |     1 | 96.6ms | 96.6ms | `detail`  | `/src/zstd/lib/compress/../common/allocations.h`   |
+| 77.0% | 87.7ms |     1 | 87.7ms | 87.7ms | `detail`  | `/src/zstd/lib/compress/../common/compiler.h`      |
+| 76.6% | 87.3ms |     1 | 87.3ms | 87.3ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
+| 10.2% | 11.6ms |     1 | 11.6ms | 11.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress_internal.h`  |
+|  5.7% |  6.5ms |     1 |  6.5ms |  6.5ms | `detail`  | `/src/zstd/lib/compress/../common/zstd_deps.h`     |
 
 #### Parents
 
@@ -1084,9 +1084,9 @@ Parent spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |    Time | Count |   Mean |    Max | Parent   |
-| ----: | ------: | ----: | -----: | -----: | -------- |
-| 64.5% | 207.0ms |    17 | 12.2ms | 87.7ms | `Source` |
+|     % |    Time | Count |  Mean |    Max | Parent   |
+| ----: | ------: | ----: | ----: | -----: | -------- |
+| 93.1% | 106.1ms |    17 | 6.2ms | 87.7ms | `Source` |
 
 #### Children
 
@@ -1094,9 +1094,9 @@ Child spans with the largest contribution to each span's elapsed time.
 
 ##### `Source`
 
-|     % |    Time | Count |   Mean |    Max | Child    |
-| ----: | ------: | ----: | -----: | -----: | -------- |
-| 64.5% | 207.0ms |    17 | 12.2ms | 87.7ms | `Source` |
+|     % |    Time | Count |  Mean |    Max | Child    |
+| ----: | ------: | ----: | ----: | -----: | -------- |
+| 93.1% | 106.1ms |    17 | 6.2ms | 87.7ms | `Source` |
 
 #### Longest instances
 
@@ -1106,11 +1106,11 @@ Instances of each span with the most time.
 
 |     % |   Time |   Start | Attributes                                                |
 | ----: | -----: | ------: | --------------------------------------------------------- |
-| 30.1% | 96.6ms |   2.3ms | `detail=/src/zstd/lib/compress/../common/allocations.h`   |
-| 27.3% | 87.7ms |   8.9ms | `detail=/src/zstd/lib/compress/../common/compiler.h`      |
-| 27.2% | 87.3ms |   9.0ms | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
-|  3.6% | 11.6ms | 104.2ms | `detail=/src/zstd/lib/compress/zstd_compress_internal.h`  |
-|  2.0% |  6.5ms |   2.3ms | `detail=/src/zstd/lib/compress/../common/zstd_deps.h`     |
+| 84.9% | 96.6ms |   2.3ms | `detail=/src/zstd/lib/compress/../common/allocations.h`   |
+| 77.0% | 87.7ms |   8.9ms | `detail=/src/zstd/lib/compress/../common/compiler.h`      |
+| 76.6% | 87.3ms |   9.0ms | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h` |
+| 10.2% | 11.6ms | 104.2ms | `detail=/src/zstd/lib/compress/zstd_compress_internal.h`  |
+|  5.7% |  6.5ms |   2.3ms | `detail=/src/zstd/lib/compress/../common/zstd_deps.h`     |
 
 ### Count
 

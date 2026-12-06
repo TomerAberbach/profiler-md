@@ -843,7 +843,7 @@ describe(`convert`, () => {
           {
             Time: `10.0ms`,
             Count: `2`,
-            Mean: `6.0ms`,
+            Mean: `5.0ms`,
             Max: `10.0ms`,
             Span: `Source`,
           },
@@ -861,7 +861,7 @@ describe(`convert`, () => {
       ).toStrictEqual([
         [
           {
-            '%': `16.7%`,
+            '%': `20.0%`,
             Time: `2.0ms`,
             Count: `1`,
             Mean: `2.0ms`,

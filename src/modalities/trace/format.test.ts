@@ -285,8 +285,127 @@ describe(`longest spans`, () => {
           '%': `100.0%`,
           Time: `100.0ms`,
           Count: `3`,
-          Mean: `53.3ms`,
+          Mean: `33.3ms`,
           Max: `100.0ms`,
+          Span: `f`,
+        },
+      ],
+    ])
+  })
+
+  test(`a span nested in a span of its own name adds nothing to a breakdown row of both`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`run`, { start: 0, duration: 100, thread: 0 }),
+          span(`f`, {
+            start: 0,
+            duration: 80,
+            parent: 0,
+            thread: 0,
+            attributes: { file: `a` },
+          }),
+          span(`f`, {
+            start: 10,
+            duration: 50,
+            parent: 1,
+            thread: 0,
+            attributes: { file: `b` },
+          }),
+          span(`f`, {
+            start: 20,
+            duration: 10,
+            parent: 2,
+            thread: 0,
+            attributes: { file: `a` },
+          }),
+          // Nested in none of the spans above, so its time counts again.
+          span(`f`, {
+            start: 80,
+            duration: 20,
+            parent: 0,
+            thread: 0,
+            attributes: { file: `a` },
+          }),
+        ],
+        { threads: [`main`] },
+      ),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Threads`).f).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `100.0ms`,
+          Count: `4`,
+          Mean: `25.0ms`,
+          Max: `80.0ms`,
+          Thread: `main`,
+        },
+      ],
+    ])
+    expect(spanBreakdown(md, `Total time`, `Attribute values`).f).toStrictEqual(
+      [
+        [
+          {
+            '%': `100.0%`,
+            Time: `100.0ms`,
+            Count: `3`,
+            Mean: `33.3ms`,
+            Max: `80.0ms`,
+            Attribute: `file`,
+            Value: `a`,
+          },
+          {
+            '%': `50.0%`,
+            Time: `50.0ms`,
+            Count: `1`,
+            Mean: `50.0ms`,
+            Max: `50.0ms`,
+            Attribute: `file`,
+            Value: `b`,
+          },
+        ],
+      ],
+    )
+    expect(spanBreakdown(md, `Total time`, `Parents`).f).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `100.0ms`,
+          Count: `2`,
+          Mean: `50.0ms`,
+          Max: `80.0ms`,
+          Parent: `run`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `50.0ms`,
+          Count: `2`,
+          Mean: `25.0ms`,
+          Max: `50.0ms`,
+          Parent: `f`,
+        },
+      ],
+    ])
+  })
+
+  test(`a timed span nested in an untimed span of its own name counts`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`f`, { start: 0 }),
+        span(`f`, { start: 10, duration: 50, parent: 0 }),
+      ]),
+    )
+
+    expect(spanRanking(md, `Total time`)).toStrictEqual([
+      [
+        {
+          '%': `83.3%`,
+          Time: `50.0ms`,
+          Count: `2`,
+          Mean: `50.0ms`,
+          Max: `50.0ms`,
           Span: `f`,
         },
       ],
