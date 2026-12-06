@@ -265,6 +265,16 @@ export type OriginSpec = {
   ) => TraceEventCategory | undefined
 
   /**
+   * Whether an async span is its thread's own work, for a profiler that marks
+   * such a span async only because it can overlap its thread's other spans. The
+   * thread's time in the span, and in no span that started since, then counts
+   * toward the span's category.
+   *
+   * Defaults to no async span being its thread's work when omitted.
+   */
+  isThreadWork?: (span: DeepReadonly<Pick<TraceEvent, `name`>>) => boolean
+
+  /**
    * Normalizes a parsed trace event to a canonical form: turns one of the
    * format's {@link TraceEvent.arguments} into an attribute or a gauge reading
    * recorded beside the event, and removes an argument that is neither. Each

@@ -114,4 +114,6 @@ modalities
   within one thread where the format's spans nest by construction
 - Mark a span async when its duration is elapsed time that no thread spent on it
   alone. An async span has no self time and adds to no category's time, because
-  it overlaps the spans its threads ran meanwhile
+  it overlaps the spans its threads ran meanwhile. The exception is a span an
+  origin's `isThreadWork` marks as its thread's own work, which counts toward
+  its category where no span that started since does

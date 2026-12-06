@@ -83,9 +83,16 @@ export type TraceSpan = TraceEventFields & {
    * Whether the span is an operation that stays pending while threads do
    * other work, overlapping others of its kind. Its duration is the time that
    * elapsed, which no thread spent on it alone, so it has no self time and adds
-   * to no category's time.
+   * to no category's time unless it is its thread's own work
+   * (`OriginSpec.isThreadWork`).
    */
   async?: boolean
+
+  /**
+   * The index in {@link Trace.threads} of the thread an async span began on,
+   * which need not be the thread its operation ran on.
+   */
+  beginThread?: number
 
   /**
    * The position in {@link Trace.events} of the span this one is nested in.

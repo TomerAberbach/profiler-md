@@ -8,6 +8,8 @@ import type { NormalizedTraceEvent } from '../../origins/spec.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import type { Metric } from '../metric.ts'
 import { nameOrUnnamed } from '../name.ts'
+import { forEachAsyncWork } from './thread-work.ts'
+import type { ThreadInterval } from './thread-work.ts'
 import { EXCLUSIVE_TRACE_EVENT_CATEGORIES } from './type.ts'
 import type {
   Trace,
@@ -47,7 +49,8 @@ export type AggregatedTrace = {
   /**
    * Category to the summed self time and count of that category's events. A
    * span nested in a span of an exclusive category counts toward that
-   * category.
+   * category. An async span adds its time only where it is its thread's work
+   * (`OriginSpec.isThreadWork`).
    */
   categoryToStats: Map<TraceEventCategory, AggregatedTraceStats>
   spans: AggregatedTraceSpan[]
@@ -269,7 +272,14 @@ class EventsAggregator {
   readonly #context: ProfileToMdContext
   readonly #normalize: (event: TraceEvent) => NormalizedTraceEvent
   readonly #categorize: ResolvedOriginSpec[`categorizeTraceEvent`]
+  readonly #isThreadWork: ResolvedOriginSpec[`isThreadWork`]
   readonly #scale: number
+
+  /**
+   * Per index in {@link Trace.threads}, its spans' intervals, collected only for
+   * an origin whose async spans can be their threads' work.
+   */
+  readonly #threadIntervals = new Map<number, ThreadInterval[]>()
 
   readonly #nameToSpan = new Map<string, AggregatedTraceSpan>()
   readonly #nameToAsyncSpan = new Map<string, AggregatedTraceSpan>()
@@ -297,7 +307,7 @@ class EventsAggregator {
   readonly #openCounts: number[] = []
 
   /** The stats and amounts an open span's time counts toward. */
-  readonly #openStats = new Set<OpenKeys[number]>()
+  readonly #openStats = new Set<CountedStats[number]>()
 
   /**
    * The position of each span the origin dropped, to the position of the span
@@ -314,11 +324,11 @@ class EventsAggregator {
   public constructor(trace: Trace, context: ProfileToMdContext) {
     this.#trace = trace
     this.#context = context
-    const { normalizeTraceEvent, categorizeTraceEvent } = originSpecOf(
-      context.origin,
-    )
+    const { normalizeTraceEvent, categorizeTraceEvent, isThreadWork } =
+      originSpecOf(context.origin)
     this.#normalize = normalizeTraceEvent
     this.#categorize = categorizeTraceEvent
+    this.#isThreadWork = isThreadWork
     this.#scale = trace.millisecondsPerTimeUnit
     const nameToThread = new Map<string, AggregatedTraceThread>()
     this.#parsedThreads = trace.threads.map(parsed => {
@@ -336,6 +346,7 @@ class EventsAggregator {
   public aggregate(): AggregatedTrace {
     this.#aggregateEvents()
     this.#closeSpansOutside(undefined)
+    this.#categorizeAsyncWork()
 
     const spans = [
       ...this.#nameToSpan.values(),
@@ -449,15 +460,17 @@ class EventsAggregator {
     }
     if (start !== undefined && time !== undefined) {
       this.#end = Math.max(this.#end, start + time)
+      this.#addThreadInterval(event, span, start, time)
     }
 
     const parent = this.#closeSpansOutside(this.#parentPosition(event.parent))
-    const openKeys: OpenKeys = []
+    const countedStats: CountedStats | undefined =
+      time === undefined ? undefined : []
     const { thread, attributes } = this.#countEvent(
       span,
       event,
       time ?? 0,
-      time === undefined ? undefined : openKeys,
+      countedStats,
     )
     if (time !== undefined) {
       span.timedCount++
@@ -476,11 +489,48 @@ class EventsAggregator {
       parent,
       position,
       thread,
-      openKeys,
-      isTimed: time !== undefined,
+      countedStats,
       time: time ?? 0,
       cpuTime,
     })
+  }
+
+  #addThreadInterval(
+    { name, thread: spanThread, beginThread }: TraceSpan,
+    { async: isAsync, category }: AggregatedTraceSpan,
+    start: number,
+    time: number,
+  ): void {
+    const thread = spanThread ?? beginThread
+    if (
+      !this.#isThreadWork ||
+      thread === undefined ||
+      (isAsync && !this.#isThreadWork({ name }))
+    ) {
+      return
+    }
+    let intervals = this.#threadIntervals.get(thread)
+    if (!intervals) {
+      intervals = []
+      this.#threadIntervals.set(thread, intervals)
+    }
+    intervals.push({ start, end: start + time, category, isAsync })
+  }
+
+  /** Counts each thread's time in its async work toward that work's category. */
+  #categorizeAsyncWork(): void {
+    for (const [index, intervals] of this.#threadIntervals) {
+      forEachAsyncWork(intervals, (from, to, time) => {
+        this.#categoryStats(to).time += time
+        if (from === undefined) {
+          this.#parsedThreads[index]!.time += time
+        } else {
+          const stats = this.#categoryStats(from)
+          // Rounding can leave the difference just below zero.
+          stats.time = Math.max(stats.time - time, 0)
+        }
+      })
+    }
   }
 
   /**
@@ -492,13 +542,12 @@ class EventsAggregator {
     parent,
     position,
     thread,
-    openKeys,
-    isTimed,
+    countedStats,
     time,
     cpuTime,
   }: Pick<
     OpenSpan,
-    `span` | `position` | `thread` | `openKeys` | `isTimed` | `time` | `cpuTime`
+    `span` | `position` | `thread` | `countedStats` | `time` | `cpuTime`
   > & { parent: OpenSpan | undefined }): void {
     if (parent) {
       if (!span.async) {
@@ -506,9 +555,8 @@ class EventsAggregator {
       }
       parent.childTime += time
       parent.childCpuTime += cpuTime
-      const claimed = isTimed ? openKeys : undefined
-      this.#addStats(span.parentIdToStats, parent.span.id, time, claimed)
-      this.#addStats(parent.span.childIdToStats, span.id, time, claimed)
+      this.#addStats(span.parentIdToStats, parent.span.id, time, countedStats)
+      this.#addStats(parent.span.childIdToStats, span.id, time, countedStats)
     }
     // A span nested in another of its name adds nothing to their total, which
     // the outer span's time already includes.
@@ -518,7 +566,7 @@ class EventsAggregator {
       span.totalCpuTime += cpuTime
     }
     // An untimed span has no time to include the spans nested in it.
-    if (isTimed) {
+    if (countedStats) {
       this.#openCounts[span.id] = openCount + 1
     }
     this.#open.push({
@@ -526,8 +574,7 @@ class EventsAggregator {
       parent: parent?.span,
       position,
       thread,
-      openKeys,
-      isTimed,
+      countedStats,
       exclusiveCategory: EXCLUSIVE_TRACE_EVENT_CATEGORIES.has(span.category)
         ? span.category
         : parent?.exclusiveCategory,
@@ -561,19 +608,18 @@ class EventsAggregator {
     span,
     parent,
     thread,
-    openKeys,
-    isTimed,
+    countedStats,
     exclusiveCategory,
     time,
     cpuTime,
     childTime,
     childCpuTime,
   }: OpenSpan): void {
-    if (isTimed) {
+    if (countedStats) {
       this.#openCounts[span.id]!--
-    }
-    for (const stats of openKeys) {
-      this.#openStats.delete(stats)
+      for (const stats of countedStats) {
+        this.#openStats.delete(stats)
+      }
     }
     // A span partly overlapping its parent can make the nested time exceed
     // the parent's own.
@@ -613,7 +659,7 @@ class EventsAggregator {
     entity: AggregatedTraceEntity,
     event: TraceEvent,
     time: number,
-    openKeys: OpenKeys | undefined,
+    countedStats: CountedStats | undefined,
   ): {
     thread: AggregatedTraceThread | undefined
     attributes: readonly TraceAttribute[] | undefined
@@ -623,10 +669,10 @@ class EventsAggregator {
       event.thread === undefined ? undefined : this.#parsedThreads[event.thread]
     if (thread) {
       thread.count++
-      this.#addStats(entity.threadIdToStats, thread.id, time, openKeys)
+      this.#addStats(entity.threadIdToStats, thread.id, time, countedStats)
     }
     const attributes = namedAttributes(attributesOf(event))
-    this.#addAttributes(entity, attributes, time, openKeys)
+    this.#addAttributes(entity, attributes, time, countedStats)
     return { thread, attributes }
   }
 
@@ -634,7 +680,7 @@ class EventsAggregator {
     entity: AggregatedTraceEntity,
     attributes: readonly TraceAttribute[] | undefined,
     time: number,
-    openKeys: OpenKeys | undefined,
+    countedStats: CountedStats | undefined,
   ): void {
     if (!attributes) {
       return
@@ -646,7 +692,7 @@ class EventsAggregator {
           values = new Map()
           entity.attributeToValues.set(key, values)
         }
-        this.#addStats(values, value, time, openKeys)
+        this.#addStats(values, value, time, countedStats)
         continue
       }
 
@@ -664,7 +710,7 @@ class EventsAggregator {
       amount.count++
       amount.total += value.amount
       amount.max = Math.max(amount.max, value.amount)
-      this.#addTime(amount, time, openKeys)
+      this.#addTime(amount, time, countedStats)
     }
   }
 
@@ -672,7 +718,7 @@ class EventsAggregator {
     keyToStats: Map<Key, AggregatedTraceBreakdownStats>,
     key: Key,
     time: number,
-    openKeys: OpenKeys | undefined,
+    countedStats: CountedStats | undefined,
   ): void {
     let stats = keyToStats.get(key)
     if (!stats) {
@@ -681,25 +727,25 @@ class EventsAggregator {
     }
     stats.count++
     stats.max = Math.max(stats.max, time)
-    this.#addTime(stats, time, openKeys)
+    this.#addTime(stats, time, countedStats)
   }
 
   /**
    * Adds an event's time to {@link stats}, unless the event is nested in a span
-   * whose time is in them already. Records {@link stats} in {@link openKeys},
+   * whose time is in them already. Records {@link stats} in {@link countedStats},
    * which is `undefined` when no event's time includes another's.
    */
   #addTime(
-    stats: OpenKeys[number],
+    stats: CountedStats[number],
     time: number,
-    openKeys: OpenKeys | undefined,
+    countedStats: CountedStats | undefined,
   ): void {
-    if (!openKeys) {
+    if (!countedStats) {
       stats.time += time
     } else if (!this.#openStats.has(stats)) {
       stats.time += time
       this.#openStats.add(stats)
-      openKeys.push(stats)
+      countedStats.push(stats)
     }
   }
 
@@ -820,8 +866,9 @@ type OpenSpan = {
   /** The span's position in the parsed events. */
   position: number
   thread: AggregatedTraceThread | undefined
-  openKeys: OpenKeys
-  isTimed: boolean
+
+  /** `undefined` for an untimed span, whose time includes no other span's. */
+  countedStats: CountedStats | undefined
 
   /**
    * The exclusive category of the span, or of the nearest span it is nested
@@ -838,7 +885,7 @@ type OpenSpan = {
  * The stats and amounts a span's time counts toward, and no span it is nested in
  * counts toward.
  */
-type OpenKeys = (AggregatedTraceBreakdownStats | AggregatedTraceAmount)[]
+type CountedStats = (AggregatedTraceBreakdownStats | AggregatedTraceAmount)[]
 
 const namedAttributes = (
   attributes: readonly TraceAttribute[] | undefined,

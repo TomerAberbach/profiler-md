@@ -48,6 +48,74 @@ describe(`summary`, () => {
     ])
   })
 
+  test(`an async span that is its thread's work adds the time no later span covers to its category`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`Source`, {
+            async: true,
+            start: 10,
+            duration: 60,
+            beginThread: 0,
+          }),
+          // Overlaps the span above, so their shared 10ms count once, and
+          // outlasts every thread span by 10ms.
+          span(`Source`, {
+            async: true,
+            start: 60,
+            duration: 30,
+            beginThread: 0,
+          }),
+          span(`Frontend`, { start: 0, duration: 80, thread: 0 }),
+          span(`InstantiateClass`, {
+            start: 20,
+            duration: 25,
+            parent: 2,
+            thread: 0,
+          }),
+        ],
+        {
+          threads: [`clang`],
+          context: { format: `trace-event`, origin: `clang` },
+        },
+      ),
+    )
+
+    expect(summaryTables(md)).toStrictEqual([
+      [
+        { Category: `Parsing`, '%': `61.1%`, Time: `55.0ms`, Count: `2` },
+        { Category: `Compilation`, '%': `38.9%`, Time: `35.0ms`, Count: `2` },
+      ],
+    ])
+  })
+
+  test(`an async span that is its thread's work counts when a thread span lasts as long`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`Source`, {
+            async: true,
+            start: 0,
+            duration: 10,
+            beginThread: 0,
+          }),
+          span(`Frontend`, { start: 0, duration: 10, thread: 0 }),
+        ],
+        {
+          threads: [`clang`],
+          context: { format: `trace-event`, origin: `clang` },
+        },
+      ),
+    )
+
+    expect(summaryTables(md)).toStrictEqual([
+      [
+        { Category: `Parsing`, '%': `100.0%`, Time: `10.0ms`, Count: `1` },
+        { Category: `Compilation`, '%': `0.0%`, Time: `0ms`, Count: `1` },
+      ],
+    ])
+  })
+
   test(`a category's share is its self time over the recorded duration`, () => {
     const md = traceMd(
       makeAggregatedTrace([

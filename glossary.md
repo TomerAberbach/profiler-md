@@ -183,6 +183,7 @@ of any modality.
 | **Span**               | A named event with a duration                                                                               | slice, interval, duration event      |
 | **Thread span**        | A span recorded on one thread, timed by that thread's time between its start and end                        | sync span, duration event            |
 | **Async span**         | A span of an operation that stays pending while threads do other work, timed by the time that elapsed       | async event                          |
+| **Thread work**        | An async span that is its thread's own work, so the thread's time in it counts toward its category          | —                                    |
 | **Instant**            | A named event at a moment, with no duration                                                                 | mark, point event                    |
 | **Gauge**              | A named quantity whose level the input records over time                                                    | counter, series                      |
 | **Reading**            | One recorded value of a gauge                                                                               | sample, point                        |
@@ -356,6 +357,7 @@ of any modality.
   the input states the nesting or its **format**'s **spans** nest by
   construction within one **thread**
 - A **span** is exactly one of a **thread span** or an **async span**
+- An **async span** is **thread work** only where its **origin** states so
 - A **thread span**'s **self** time is its time less that of its **children**,
   and its **total** time is its own. An **async span** has **elapsed time** and
   neither

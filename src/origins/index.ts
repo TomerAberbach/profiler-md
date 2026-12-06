@@ -242,16 +242,20 @@ export const origins: Origin[] = originSpecs
 
 /** An {@link OriginSpec} with every optional field set to its default. */
 export type ResolvedOriginSpec = Required<
-  Omit<OriginSpec, `id` | `categorizeTraceEvent` | `matchHeapSnapshotEdgeName`>
-> & {
-  id: Origin
-  categorizeTraceEvent: (
-    ...args: Parameters<NonNullable<OriginSpec[`categorizeTraceEvent`]>>
-  ) => TraceEventCategory
-  matchHeapSnapshotEdgeName: (
-    ...args: Parameters<NonNullable<OriginSpec[`matchHeapSnapshotEdgeName`]>>
-  ) => string
-}
+  Omit<
+    OriginSpec,
+    `isThreadWork` | `id` | `categorizeTraceEvent` | `matchHeapSnapshotEdgeName`
+  >
+> &
+  Pick<OriginSpec, `isThreadWork`> & {
+    id: Origin
+    categorizeTraceEvent: (
+      ...args: Parameters<NonNullable<OriginSpec[`categorizeTraceEvent`]>>
+    ) => TraceEventCategory
+    matchHeapSnapshotEdgeName: (
+      ...args: Parameters<NonNullable<OriginSpec[`matchHeapSnapshotEdgeName`]>>
+    ) => string
+  }
 
 const resolveOriginSpec = (
   spec: OriginSpec & { id: Origin },
