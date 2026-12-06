@@ -167,7 +167,7 @@ export const parseCollapsedLine = (
   }
 
   const countText = line.slice(lastSpace + 1)
-  if (!/^\d+$/u.test(countText)) {
+  if (!/^-?\d+$/u.test(countText)) {
     return `with an invalid sample count`
   }
 

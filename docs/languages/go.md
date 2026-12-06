@@ -58,6 +58,9 @@ runtime.MemProfileRate = 1
 # Live heap (inuse)
 curl -o heap.pprof 'http://localhost:6060/debug/pprof/heap'
 
+# Change in the heap over 30 seconds, negative where it shrank
+curl -o heap-delta.pprof 'http://localhost:6060/debug/pprof/heap?seconds=30'
+
 # All allocations since start
 curl -o allocs.pprof 'http://localhost:6060/debug/pprof/allocs'
 

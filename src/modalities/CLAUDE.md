@@ -29,6 +29,9 @@ modalities
 ## Formatting
 
 - Select a ranking's top N with a heap instead of fully sorting its rows
+- Rank a call stack profile's or call graph's rows by the magnitude of their
+  values, and drop only a row whose value is 0, because a profile made by
+  subtracting another contains negative values
 - `src/cli/highlight-markdown.ts` heat-tints stdout by re-parsing the emitted
   Markdown (column headers like `%`, `Delta`, and `Location`, `name (location)`
   heading keys, and the ranking headings a diff sorts its rows under). Update it

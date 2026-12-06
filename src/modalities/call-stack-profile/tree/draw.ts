@@ -5,6 +5,7 @@ import type { DrawnCallTree, Run, UndrawnBranches } from './state.ts'
 import {
   forEachRun,
   isBelowResolution,
+  magnitudeOf,
   summarizedValuesOf,
   undrawnBranchesOf,
 } from './state.ts'
@@ -49,7 +50,9 @@ const largestSummarizedCallee = (
     if (
       !isBelowResolution(tree, hottest) &&
       !excluded.has(hottest) &&
-      (largest === undefined || hottest.value > largest.value)
+      (largest === undefined ||
+        magnitudeOf(tree, hottest, `value`) >
+          magnitudeOf(tree, largest, `value`))
     ) {
       largest = hottest
     }
@@ -94,7 +97,10 @@ const loneSummarizedCallees = (tree: DrawnCallTree): CallTreeNode[] =>
   summarizedBranchesOf(tree)
     .filter(({ count }) => count === 1)
     .map(({ hottest }) => hottest)
-    .sort((left, right) => right.value - left.value)
+    .sort(
+      (left, right) =>
+        magnitudeOf(tree, right, `value`) - magnitudeOf(tree, left, `value`),
+    )
 
 /**
  * The undrawn callees of each drawn node with a summary line, in the order a
@@ -109,7 +115,7 @@ const summarizedBranchesOf = (tree: DrawnCallTree): UndrawnBranches[] => {
     if (summarizedValuesOf(tree, node) === undefined) {
       continue
     }
-    const undrawn = undrawnBranchesOf(node)
+    const undrawn = undrawnBranchesOf(tree, node)
     if (undrawn !== undefined) {
       summarized.push(undrawn)
     }
@@ -208,7 +214,7 @@ type NodeRank = { value: number; selfValue: number }
 const rankOf = (node: FunctionNode): NodeRank => {
   const [base, current] = sideValuesOf(node)
   return current === undefined
-    ? base!
+    ? { value: Math.abs(base!.value), selfValue: Math.abs(base!.selfValue) }
     : {
         value: Math.abs(current.value - base!.value),
         selfValue: Math.abs(current.selfValue - base!.selfValue),
@@ -260,7 +266,9 @@ const undrawLast = (node: CallTreeNode): void => {
  */
 export const expandRuns = (tree: DrawnCallTree): void => {
   const runs = omittingRunsOf(tree).sort(
-    (left, right) => right.deepest.value - left.deepest.value,
+    (left, right) =>
+      magnitudeOf(tree, right.deepest, `value`) -
+      magnitudeOf(tree, left.deepest, `value`),
   )
   const partialRuns = runs.filter(({ omitted }) => !nameIfFits(tree, omitted))
   for (const { omitted } of partialRuns) {

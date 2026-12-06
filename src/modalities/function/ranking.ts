@@ -259,7 +259,7 @@ export const rankedFunctions = <
   { showEntry }: FormattingProfileToMdOptions,
 ): Func[] =>
   functions.filter(
-    func => valueOf(measure, func) > 0 && showEntry(func, context),
+    func => valueOf(measure, func) !== 0 && showEntry(func, context),
   )
 
 const formatHottestLines = <
@@ -327,12 +327,14 @@ const selectHottestLines = <
     for (const [line, metrics] of lineToMetrics) {
       const count = ranking.lineCountOf(metrics)
       const value = measure.valueOf(ranking.lineValuesOf(metrics), count)
-      if (value > 0) {
+      if (value !== 0) {
         lines.push({ location, line, value, count })
       }
     }
   }
-  return selectTopN(lines, breakdownLimit(options), ({ value }) => value)
+  return selectTopN(lines, breakdownLimit(options), ({ value }) =>
+    Math.abs(value),
+  )
 }
 
 type HottestLine = {

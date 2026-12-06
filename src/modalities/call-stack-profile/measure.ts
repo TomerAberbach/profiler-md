@@ -92,7 +92,7 @@ const countMeasure = (
   metric: countMetric,
   countMetric,
   valueOf: (_values, count) => count,
-  total: profile.totalCount,
+  total: profile.absoluteTotalCount,
 })
 
 export const selfValueOf = (

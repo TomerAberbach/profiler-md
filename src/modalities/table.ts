@@ -62,7 +62,7 @@ export const numberCell = (
 
 /** {@link value}'s share of {@link total}, or 0% of a zero total. */
 export const shareCell = (value: number, total: number): Cell =>
-  numberCell(total ? value / total : 0, formatPercent)
+  numberCell(total ? value / Math.abs(total) : 0, formatPercent)
 
 export const countCell = (count: number): Cell => numberCell(count, formatCount)
 

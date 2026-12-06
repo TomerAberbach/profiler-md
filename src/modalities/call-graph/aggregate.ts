@@ -43,6 +43,12 @@ export type AggregatedCallGraph = {
    */
   totalValues: Float64Array
 
+  /**
+   * For each metric, the summed magnitudes of the functions' self values, which
+   * exceeds {@link totalValues} where one is negative.
+   */
+  absoluteTotalValues: Float64Array
+
   /** Function category to the summed self values of that category. */
   categoryToMetrics: Map<FunctionCategory, AggregatedCallGraphCategoryMetrics>
   functions: AggregatedCallGraphFunction[]
@@ -184,6 +190,7 @@ class FunctionsAggregator {
   readonly #cycleArcs: CallGraphFunction[`arcs`][]
 
   readonly #totalValues: Float64Array
+  readonly #absoluteTotalValues: Float64Array
 
   public constructor(
     graph: CallGraph,
@@ -202,6 +209,7 @@ class FunctionsAggregator {
     this.#mergedFunctions = this.#mergeFunctions()
     this.#cycleArcs = this.#cycleAnalysisArcs()
     this.#totalValues = new Float64Array(metrics.length)
+    this.#absoluteTotalValues = new Float64Array(metrics.length)
   }
 
   /**
@@ -287,6 +295,7 @@ class FunctionsAggregator {
       metrics: this.#metrics,
       callCountMetric: this.#callCountMetric,
       totalValues: this.#totalValues,
+      absoluteTotalValues: this.#absoluteTotalValues,
       categoryToMetrics: this.#categorize(functions),
       functions,
     }
@@ -298,6 +307,7 @@ class FunctionsAggregator {
 
       addValues(func.selfValues, parsed.selfValues)
       addValues(this.#totalValues, parsed.selfValues)
+      addAbsoluteValues(this.#absoluteTotalValues, parsed.selfValues)
       this.#aggregateLineCosts(func.lineToMetrics, parsed.lineToValues)
       for (const { source, lineToValues } of parsed.inlinedLines ?? []) {
         const location = this.#normalizedLocation(source)
@@ -459,7 +469,7 @@ class FunctionsAggregator {
       const category = categories[index]!
       func.category = category
 
-      if (!func.selfValues.some(value => value > 0)) {
+      if (!func.selfValues.some(value => value !== 0)) {
         continue
       }
 
@@ -518,8 +528,21 @@ const addValues = (target: Float64Array, values: ArrayLike<number>): void => {
   }
 }
 
+const addAbsoluteValues = (
+  target: Float64Array,
+  values: ArrayLike<number>,
+): void => {
+  for (let i = 0; i < target.length; i++) {
+    target[i]! += Math.abs(values[i] ?? 0)
+  }
+}
+
 const raiseValues = (target: Float64Array, values: ArrayLike<number>): void => {
   for (let i = 0; i < target.length; i++) {
-    target[i] = Math.max(target[i]!, values[i] ?? 0)
+    const value = values[i] ?? 0
+    const isSameSign = target[i]! * value >= 0
+    if (isSameSign && Math.abs(value) > Math.abs(target[i]!)) {
+      target[i] = value
+    }
   }
 }

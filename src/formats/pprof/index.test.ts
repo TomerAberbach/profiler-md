@@ -2,6 +2,7 @@ import { Profile, StringTable, ValueType } from 'pprof-format'
 import { describe, expect, test } from 'vitest'
 import { streamOf } from '../../helpers/testing.ts'
 import {
+  callTreeLines,
   selfSamplesTables,
   selfSizeTables,
   selfTimeTables,
@@ -622,6 +623,58 @@ describe(`convert`, () => {
     expect(
       selfTimeTables(md).map(table => table.map(row => row.Function)),
     ).toStrictEqual([[`_ZN7myClass6methodEv`]])
+  })
+
+  test(`sums a negative value and takes shares of the values' magnitudes`, () => {
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      makePprof({
+        functions: [
+          { id: 1, name: `main`, filename: `/a.go`, startLine: 1 },
+          { id: 2, name: `grow`, filename: `/a.go`, startLine: 10 },
+          { id: 3, name: `shrink`, filename: `/a.go`, startLine: 20 },
+        ],
+        locations: [
+          { id: 1, lines: [{ functionId: 1, line: 2 }] },
+          { id: 2, lines: [{ functionId: 2, line: 11 }] },
+          { id: 3, lines: [{ functionId: 3, line: 21 }] },
+        ],
+        samples: [
+          { locationIds: [2, 1], values: [10_000_000] },
+          { locationIds: [3, 1], values: [-40_000_000] },
+        ],
+      }),
+      normalizeProfileToMdOptions({ baseURL: null }),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took -30.0ms over 2 samples (-15.0ms per sample).`,
+    ])
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── -30.0ms (-60.0%) main at /a.go:1`,
+        `    ├── -40.0ms (-80.0%) shrink at 20`,
+        `    └── 10.0ms (20.0%) grow at 10`,
+      ],
+    ])
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `-80.0%`,
+          Time: `-40.0ms`,
+          Samples: `1`,
+          Function: `shrink`,
+          Location: `/a.go:20`,
+        },
+        {
+          '%': `20.0%`,
+          Time: `10.0ms`,
+          Samples: `1`,
+          Function: `grow`,
+          Location: `/a.go:10`,
+        },
+      ],
+    ])
   })
 
   test(`counts a sample with no locations as having no call stack`, () => {

@@ -357,6 +357,31 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`reads a negative count`, () => {
+    const md = convertBytesToMd(
+      collapsedFormatSpec,
+      makeCollapsed([`main;grow 40`, `main;shrink -40`]),
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(selfSamplesTables(md)).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Samples: `40`,
+          Function: `grow`,
+          Location: `<unknown>`,
+        },
+        {
+          '%': `-50.0%`,
+          Samples: `-40`,
+          Function: `shrink`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
   test(`a stackless sample is counted and formatted as having no call stack`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,

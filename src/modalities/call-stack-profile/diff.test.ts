@@ -2009,6 +2009,32 @@ describe(`formatCallStackProfileDiff call tree`, () => {
     ])
   })
 
+  test(`orders a callee whose value changes sign by its size on each side`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`small`, 1, { stack: [1, 0] }),
+        {
+          ...makeFunction(`flipped`, 1, { stack: [2, 0] }),
+          selfValues: [-4],
+        },
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`small`, 1, { stack: [1, 0] }),
+        makeFunction(`flipped`, 4, { stack: [2, 0] }),
+      ],
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── -3.0µs → 5.0µs (-60.0% → 100.0%) main at ./src/main.ts:1`,
+        `    ├── -4.0µs → 4.0µs (-80.0% → 80.0%) flipped at ./src/flipped.ts:1`,
+        `    └── 1.0µs (20.0%) small at ./src/small.ts:1`,
+      ],
+    ])
+  })
+
   test(`states each side's self share of a frame with callees`, () => {
     const md = formatDiff(
       [

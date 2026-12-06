@@ -89,6 +89,7 @@ of any modality.
 | **Value**                 | A numeric measurement for one metric, summed across the observations or costs it aggregates               | measurement, weight              |
 | **Self**                  | Aggregated from a function's body, excluding its callees                                                  | exclusive, direction             |
 | **Total**                 | Aggregated from a function's body and its transitive callees                                              | inclusive, cumulative, direction |
+| **Absolute total**        | The sum of an input's values for one metric, ignoring their signs                                         | —                                |
 | **Function**              | A unique function, identified by name and location, aggregating every observation or cost recorded for it | node, call frame, function node  |
 | **Caller**                | A function that calls another                                                                             | parent                           |
 | **Callee**                | A function another calls                                                                                  | child                            |

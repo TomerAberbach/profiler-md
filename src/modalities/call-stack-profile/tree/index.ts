@@ -205,7 +205,7 @@ const hottestFunctions = (
     selfRankedFunctions(profile, measure, options),
     // No tree draws more functions than it has lines.
     lineBudget,
-    func => selfValueOf(measure, func),
+    func => Math.abs(selfValueOf(measure, func)),
   )
 
 /**

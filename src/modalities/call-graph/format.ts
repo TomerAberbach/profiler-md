@@ -141,17 +141,18 @@ const formatSummaryLine = ({
   )}.`
 
 const formatCategoryTable = (graph: AggregatedCallGraph): RootContent[] => {
-  const { metrics, categoryToMetrics, totalValues } = graph
+  const { metrics, categoryToMetrics, absoluteTotalValues } = graph
   // The first metric determines sorting and %.
   const hottestCategories = [...categoryToMetrics].sort(
-    ([, metrics1], [, metrics2]) => metrics2.values[0]! - metrics1.values[0]!,
+    ([, metrics1], [, metrics2]) =>
+      Math.abs(metrics2.values[0]!) - Math.abs(metrics1.values[0]!),
   )
   if (hottestCategories.length === 0) {
     return []
   }
 
   const metricIndices = metrics.map((_, index) => index)
-  const firstTotal = totalValues[0]!
+  const firstTotal = absoluteTotalValues[0]!
   return [
     formatTable(
       categoryColumns(metrics, null),
@@ -234,10 +235,10 @@ const formatHottestArcs = ({
     arcs
       .rowsOf(func, measure)
       .map(([, row]) => row)
-      .filter(row => options.showEntry(row.func, context) && row.value > 0)
+      .filter(row => options.showEntry(row.func, context) && row.value !== 0)
       .toArray(),
     breakdownLimit(options),
-    ({ value }) => value,
+    ({ value }) => Math.abs(value),
   )
   if (hottestArcs.length === 0) {
     return []
@@ -342,8 +343,8 @@ const formatDiffCategoryTable = (
   const { baseIndex, currentIndex } = diff.metrics[0]!
   const baseIndices = diff.metrics.map(metric => metric.baseIndex)
   const currentIndices = diff.metrics.map(metric => metric.currentIndex)
-  const baseTotal = diff.base.totalValues[baseIndex]!
-  const currentTotal = diff.current.totalValues[currentIndex]!
+  const baseTotal = diff.base.absoluteTotalValues[baseIndex]!
+  const currentTotal = diff.current.absoluteTotalValues[currentIndex]!
   const categories = sortDiffCategories(diff.categoryToMetrics, [
     {
       valueOf: ({ values }, side) =>

@@ -696,20 +696,17 @@ const parseSubposition = (token: string): number => {
 }
 
 /**
- * Parses a decimal or `0x`-prefixed hexadecimal unsigned integer, returning
+ * Parses a decimal or `0x`-prefixed hexadecimal integer, returning
  * `NaN` when the token is not one.
  */
-const parseCost = (token: string): number => {
+const parseCost = (token: string): number =>
   // `Number('')` is `0`, so an empty token needs its own rejection. A bare `+`
   // or `-` subposition leaves one when its sign is sliced off.
-  const value =
-    token.length === 0
-      ? Number.NaN
-      : token.startsWith(`0x`)
-        ? Number.parseInt(token, 16)
-        : Number(token)
-  return value < 0 ? Number.NaN : value
-}
+  token.length === 0
+    ? Number.NaN
+    : token.startsWith(`0x`)
+      ? Number.parseInt(token, 16)
+      : Number(token)
 
 /** Adds {@link values} into {@link target} element-wise, growing it. */
 const addValues = (target: number[], values: number[]): void => {

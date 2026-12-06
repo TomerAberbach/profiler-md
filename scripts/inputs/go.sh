@@ -62,6 +62,16 @@ copy_go_trimpath_profile() {
   cp "${trimpath_profile[$side]}" "$out"
 }
 
+# A delta profile, whose values are negative where the heap shrank.
+# capture_fn for emit: $1=out
+capture_heap_delta() {
+  local out=$1 dir=/tmp/profiler-md-go-heap-delta
+  fetch_twitter_json || return 1
+  notice "Profiling the change in an encoding/json workload's heap using go"
+  fresh_run_dir "$dir" "$REPO/scripts/inputs/assets/go/heap-delta/main.go" || return 1
+  GOCACHE="$WORKDIR/gocache" GOFLAGS=-mod=mod go run "$dir/main.go" "$out" "$TWITTER_JSON"
+}
+
 # capture_fn for emit: $1=out  $2=side  $3=pprof profile name
 copy_go_profile() {
   local out=$1 side=$2 name=$3
@@ -76,6 +86,7 @@ for side in base current; do
   done
   try emit "$GENERATED_INPUTS/go.go.cpu-trimpath.$side.pprof" \
     copy_go_trimpath_profile "$side"
+  try emit "$GENERATED_INPUTS/go.go.heap-delta.$side.pprof" capture_heap_delta
 done
 
 verify_pairs

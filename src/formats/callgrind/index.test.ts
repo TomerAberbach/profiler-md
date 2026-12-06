@@ -1198,6 +1198,38 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`reads a negative cost`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=grow`,
+        `1 10`,
+        `fn=shrink`,
+        `2 -40`,
+      ]),
+      options,
+    )
+
+    expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+      [
+        {
+          '%': `-80.0%`,
+          Instructions: `-40`,
+          Function: `shrink`,
+          Location: `/app/a.c`,
+        },
+        {
+          '%': `20.0%`,
+          Instructions: `10`,
+          Function: `grow`,
+          Location: `/app/a.c`,
+        },
+      ],
+    ])
+  })
+
   test(`locates fi= inlined costs in the file they were inlined from`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
