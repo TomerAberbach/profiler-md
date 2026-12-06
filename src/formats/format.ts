@@ -4,11 +4,14 @@ import {
   commonAncestorDirectoryURL,
   isBaseURLInferableLocation,
   isBelowURL,
+  resolveSourceLocation,
 } from '../location.ts'
+import type { SourceLocation } from '../location.ts'
 import { matchDiffedInputEntries } from '../modalities/diff.ts'
 import { modalitySpecOf } from '../modalities/registry.ts'
 import type { AggregatedInput } from '../modalities/registry.ts'
 import type { EntityLocation } from '../modalities/spec.ts'
+import { ownEntryMatchKey } from '../options.ts'
 import type {
   FormattingProfileToMdOptions,
   NormalizedProfileToMdOptions,
@@ -45,10 +48,13 @@ export const formatAggregatedDiff = (
   pairs: AggregatedInputPair[],
   options: NormalizedProfileToMdOptions,
 ): string => {
-  const formattingOptions = makeDiffFormattingProfileToMdOptions(
+  const formattingOptions = matchSourceMappedLocations(
+    makeDiffFormattingProfileToMdOptions(
+      options,
+      pairs.map(({ base }) => base),
+      pairs.map(({ current }) => current),
+    ),
     options,
-    pairs.map(({ base }) => base),
-    pairs.map(({ current }) => current),
   )
   const contents = pairs.flatMap(
     ({ base: baseInput, current: currentInput, match }) =>
@@ -65,6 +71,46 @@ export const formatAggregatedDiff = (
   )
   formattingOptions.sourceMaps.report(formattingOptions.baseURL)
   return toMarkdown(contents)
+}
+
+/**
+ * Pairs a diff's entries by the locations the source maps resolve theirs to, so
+ * a function pairs across two builds whose generated files differ.
+ *
+ * Entries in generated files of one name pair by their generated locations
+ * first, because one source map then applies to both builds, and it can be right
+ * for only one of them.
+ */
+const matchSourceMappedLocations = (
+  formattingOptions: FormattingProfileToMdOptions,
+  { sourceMaps }: NormalizedProfileToMdOptions,
+): FormattingProfileToMdOptions => {
+  if (sourceMaps.length === 0) {
+    return formattingOptions
+  }
+
+  const { entryMatchKeys } = formattingOptions
+  const resolveMatchLocation = (location: SourceLocation) =>
+    resolveSourceLocation(location, formattingOptions)
+  // Keyed by the entry, because the match keys are cached by it and each mapped
+  // entry is a new object.
+  const entryToMapped = new WeakMap<ProfileEntry, ProfileEntry>()
+  return {
+    ...formattingOptions,
+    resolveMatchLocation,
+    entryMatchKeys: (entry, context) => {
+      let mapped = entryToMapped.get(entry)
+      if (!mapped) {
+        const location = entry.location && resolveMatchLocation(entry.location)
+        mapped = location === entry.location ? entry : { ...entry, location }
+        entryToMapped.set(entry, mapped)
+      }
+      const keys = entryMatchKeys(mapped, context)
+      return mapped === entry
+        ? keys
+        : { ...keys, ownNameAndLocation: ownEntryMatchKey(entry) }
+    },
+  }
 }
 
 const toMarkdown = (contents: RootContent[]): string =>

@@ -3,7 +3,7 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { FileReference, SourceLocation } from '../location.ts'
 import type {
-  NormalizedProfileToMdOptions,
+  FormattingProfileToMdOptions,
   ProfileEntry,
   ProfileToMdContext,
 } from '../options.ts'
@@ -43,14 +43,29 @@ export const matchDiffedInputEntries = <
   base: Input,
   current: Input,
   entriesOf: (input: Input) => Entry[],
-  { entryMatchKeys }: Pick<NormalizedProfileToMdOptions, `entryMatchKeys`>,
+  options: Pick<
+    FormattingProfileToMdOptions,
+    `entryMatchKeys` | `resolveMatchLocation`
+  >,
 ): EntryDiff<Entry>[] =>
   matchDiffedEntries(
     entriesOf(base),
     entriesOf(current),
-    entry => entryMatchKeys(entry, base.context),
-    entry => entryMatchKeys(entry, current.context),
+    entry => options.entryMatchKeys(entry, base.context),
+    entry => options.entryMatchKeys(entry, current.context),
+    matchLocationOf(options),
   )
+
+/**
+ * Returns the location of an entry that {@link matchDiffedEntries} pairs it by
+ * across generated files, or `undefined` when no source map applies.
+ */
+export const matchLocationOf = ({
+  resolveMatchLocation,
+}: Pick<FormattingProfileToMdOptions, `resolveMatchLocation`>):
+  ((entry: ProfileEntry) => SourceLocation | undefined) | undefined =>
+  resolveMatchLocation &&
+  (({ location }) => location && resolveMatchLocation(location))
 
 /**
  * Names and locates the other side of each pair with a merged entry as the
@@ -110,6 +125,9 @@ export type DiffedMatchKeys = {
  * leftover on the other side is left over because its side has more entries of
  * that key, and it pairs by the entry match key.
  *
+ * The leftovers pair by the positions {@link leftoverLocationOf} returns for
+ * them, their own by default.
+ *
  * The result keeps the first pass's order, with a leftover pair in its base
  * entry's position, so the second pass reorders nothing it does not pair.
  */
@@ -118,6 +136,8 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   currentEntries: Entry[],
   baseMatchKeys: (entry: Entry) => DiffedMatchKeys,
   currentMatchKeys: (entry: Entry) => DiffedMatchKeys,
+  leftoverLocationOf: (entry: Entry) => DiffableEntry[`location`] = entry =>
+    entry.location,
 ): EntryDiff<Entry>[] => {
   const matchedByOwnKeys = matchEntryGroups(
     baseEntries,
@@ -151,12 +171,20 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
     return matchedByOwnKeys
   }
 
+  const locate = (entry: Entry) => ({
+    entry,
+    location: leftoverLocationOf(entry),
+  })
   const leftoverMatched = matchEntryGroups(
-    realignableBase,
-    realignableCurrent,
-    entry => baseMatchKeys(entry).nameAndLocation,
-    entry => currentMatchKeys(entry).nameAndLocation,
-  )
+    realignableBase.map(locate),
+    realignableCurrent.map(locate),
+    ({ entry }) => baseMatchKeys(entry).nameAndLocation,
+    ({ entry }) => currentMatchKeys(entry).nameAndLocation,
+  ).map(({ base, current, byPosition }) => ({
+    base: base?.entry,
+    current: current?.entry,
+    byPosition,
+  }))
   return spliceLeftoverDiffs(matchedByOwnKeys, leftoverMatched)
 }
 

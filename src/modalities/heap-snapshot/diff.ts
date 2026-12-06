@@ -15,6 +15,7 @@ import {
   copyMergedIdentities,
   matchDiffedEntries,
   matchDiffedMaps,
+  matchLocationOf,
 } from '../diff.ts'
 import type {
   AggregatedHeapSnapshot,
@@ -229,6 +230,7 @@ const matchDiffedEntities = <
     ),
     entity => entryMatchKeys(entity, base.context),
     entity => entryMatchKeys(entity, current.context),
+    matchLocationOf(options),
   )
   copyMergedIdentities(matches)
   return entityDiffsFromMatches(matches)
