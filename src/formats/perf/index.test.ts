@@ -551,6 +551,51 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`a process inherits through a parent with no mappings of its own`, () => {
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        records: [
+          workloadMapping,
+          commRecord({ pid: 1, time: 5, exec: true }),
+          forkRecord({ pid: 2, parentPid: 1, time: 2 }),
+          forkRecord({ pid: 3, parentPid: 2, time: 3 }),
+          forkRecord({ pid: 4, parentPid: 1, time: 6 }),
+          sampleRecord({
+            pid: 3,
+            callchain: [CONTEXT_USER, 0x40_12_34],
+            time: 7,
+          }),
+          sampleRecord({
+            pid: 4,
+            callchain: [CONTEXT_USER, 0x40_12_34],
+            time: 7,
+          }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `50.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x1234`,
+          Location: `/src/workload`,
+        },
+        {
+          '%': `50.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x401234`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
   test(`a mapping inherited again covers one made at the same time by the pid's previous process`, () => {
     const mapping = { start: 0x40_00_00, length: 0x1_00_00, time: 1 }
 
