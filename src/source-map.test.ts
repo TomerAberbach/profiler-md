@@ -212,6 +212,44 @@ test(`sourceMaps applies the section of an indexed source map a location is in`,
   })
 })
 
+test(`sourceMaps applies a nested section of an indexed source map`, () => {
+  const options = makeNormalizedOptions({
+    sourceMaps: [
+      {
+        version: 3,
+        file: `/project/dist/app.js`,
+        sections: [
+          {
+            offset: { line: 2, column: 4 },
+            map: {
+              version: 3,
+              sections: [
+                { offset: { line: 0, column: 3 }, map: mapping() },
+                {
+                  offset: { line: 1, column: 5 },
+                  map: mapping({ sources: [`/project/src/other.ts`] }),
+                },
+              ],
+            },
+          },
+        ],
+      },
+    ],
+  })
+
+  const before = { ...LOCATION, line: 3, column: 7 }
+  expect(resolveLocation(before, options)).toStrictEqual(before)
+  expect(
+    resolveLocation({ ...LOCATION, line: 3, column: 8 }, options),
+  ).toStrictEqual(MAPPED_LOCATION)
+  expect(
+    resolveLocation({ ...LOCATION, line: 4, column: 6 }, options),
+  ).toStrictEqual({
+    ...MAPPED_LOCATION,
+    url: new URL(`file:///project/src/other.ts`),
+  })
+})
+
 test(`sourceMaps ignores sourceRoot when resolving the file field`, () => {
   // `sourceRoot` applies to `sources` (original), not to `file` (generated).
   const mappedLocation = resolveLocation(
@@ -706,6 +744,56 @@ test(`sourceMaps applies an indexed source map whose other mapping is to a missi
     line: 2,
   })
   expect(resolveLocation(LOCATION, options)).toStrictEqual(MAPPED_LOCATION)
+})
+
+test(`sourceMaps applies the other sections and warns when a section's mappings are invalid`, () => {
+  const sectionedCpuProfile = JSON.stringify({
+    nodes: [
+      makeV8CpuProfileRoot([2, 3]),
+      {
+        id: 2,
+        hitCount: 1,
+        callFrame: makeV8CallFrame(`funcA`, `file:///project/dist/a.js`),
+      },
+      {
+        id: 3,
+        hitCount: 1,
+        callFrame: {
+          ...makeV8CallFrame(`funcB`, `file:///project/dist/a.js`),
+          lineNumber: 5,
+        },
+      },
+    ],
+    startTime: 0,
+    endTime: 20,
+    samples: [2, 3],
+    timeDeltas: [10, 10],
+  })
+
+  const markdown = profileToMd(sectionedCpuProfile, {
+    baseURL: null,
+    sourceMaps: {
+      'file:///project/dist/a.js': {
+        version: 3,
+        sections: [
+          {
+            offset: { line: 0, column: 0 },
+            map: mapping({ mappings: `AAAA;!` }),
+          },
+          { offset: { line: 5, column: 0 }, map: mapping() },
+        ],
+      },
+    },
+  })
+
+  expect(markdown).toContain(`/project/dist/a.js:1:1`)
+  expect(markdown).toContain(`/project/src/original.ts:1:1`)
+  expectLogs([
+    ...DETECTION_LOGS,
+    `info: source maps matched 1 of 1 generated files`,
+    `warn: 1 section of the source map for file:///project/dist/a.js ignored because of invalid mappings: Invalid base64 digit: !`,
+    `debug: file:///project/dist/a.js is mapped by the source map for file:///project/dist/a.js, which has no mapping for 1 position such as 1:1`,
+  ])
 })
 
 test(`sourceMaps logs nothing without source maps`, () => {

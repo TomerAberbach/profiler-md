@@ -1,6 +1,7 @@
 import { SourceMapConsumer } from 'source-map-js'
 import type {
   MappedPosition,
+  Position,
   RawIndexMap,
   RawSourceMapInput,
 } from 'source-map-js'
@@ -18,12 +19,25 @@ export type SourceMap = RawSourceMapInput | RawIndexMap
 export type NormalizedSourceMaps = readonly NormalizedSourceMap[]
 
 type NormalizedSourceMap = {
-  consumer: SourceMapConsumer
+  mappings: Mappings
   fileReference: FileReference
-  isIndexed: boolean
 
-  /** Why the mappings can't be parsed, once a lookup established it. */
-  invalidMappingsReason?: string
+  /** Why each of the mappings that lookups failed to parse is invalid. */
+  invalidMappingsReasons: Map<UnsectionedMappings, string>
+}
+
+type Mappings = UnsectionedMappings | SectionedMappings
+
+type UnsectionedMappings = { type: `unsectioned`; consumer: SourceMapConsumer }
+
+/** An indexed source map's mappings, in the order of their sections' offsets. */
+type SectionedMappings = { type: `sectioned`; sections: MappingsSection[] }
+
+type MappingsSection = {
+  /** The 0-based generated line and column the section starts at. */
+  offset: Position
+
+  mappings: Mappings
 }
 
 /**
@@ -59,9 +73,9 @@ export const normalizeSourceMaps = (
     }
 
     normalized.set(generatedFileId, {
-      consumer: makeSourceMapConsumer(urlOrPath, sourceMap),
+      mappings: makeValidMappings(urlOrPath, sourceMap),
       fileReference,
-      isIndexed: `sections` in sourceMap,
+      invalidMappingsReasons: new Map(),
     })
   }
 
@@ -98,12 +112,15 @@ const rejectionReason = (urlOrPath: string): string =>
     ? `is the placeholder a compiler writes when given no file name`
     : `is not a URL or file path`
 
-const makeSourceMapConsumer = (
+const makeValidMappings = (
   urlOrPath: string,
   sourceMap: SourceMap,
-): SourceMapConsumer => {
+): Mappings => {
   try {
-    return new SourceMapConsumer(sourceMap)
+    const consumer = new SourceMapConsumer(sourceMap)
+    return isIndexMap(sourceMap)
+      ? makeSectionedMappings(sourceMap)
+      : { type: `unsectioned`, consumer }
   } catch (error) {
     throw new ProfilerMdError(
       `sourceMaps entry for ${toOneLine(urlOrPath)} is an invalid source map`,
@@ -111,6 +128,25 @@ const makeSourceMapConsumer = (
     )
   }
 }
+
+/**
+ * Makes a consumer per section, because an indexed source map's own consumer
+ * doesn't state which section's mappings a lookup failed to parse.
+ */
+const makeSectionedMappings = ({
+  sections,
+}: RawIndexMap): SectionedMappings => ({
+  type: `sectioned`,
+  sections: sections.map(({ offset, map }) => ({
+    offset,
+    mappings: isIndexMap(map)
+      ? makeSectionedMappings(map)
+      : { type: `unsectioned`, consumer: new SourceMapConsumer(map) },
+  })),
+})
+
+const isIndexMap = (sourceMap: SourceMap): sourceMap is RawIndexMap =>
+  `sections` in sourceMap && Array.isArray(sourceMap.sections)
 
 type GeneratedFileOutcome = UnmappedGeneratedFile | MappedGeneratedFile
 
@@ -274,13 +310,10 @@ export class SourceMapResolver {
           )
         }
       }
-      for (const { fileReference, invalidMappingsReason } of matched) {
-        if (invalidMappingsReason !== undefined) {
-          logger.warn(
-            toOneLine(
-              `source map for ${sourceReferenceId(fileReference)} ignored because its mappings are invalid: ${invalidMappingsReason}`,
-            ),
-          )
+      for (const sourceMap of matched) {
+        const warning = invalidMappingsWarning(sourceMap)
+        if (warning !== undefined) {
+          logger.warn(toOneLine(warning))
         }
       }
       if (
@@ -323,26 +356,45 @@ const makeSourceMapFileReference = (
  */
 const UNKNOWN_FILE = `unknown`
 
+const invalidMappingsWarning = ({
+  mappings,
+  fileReference,
+  invalidMappingsReasons,
+}: NormalizedSourceMap): string | undefined => {
+  const [reason] = invalidMappingsReasons.values()
+  if (reason === undefined) {
+    return undefined
+  }
+  const id = sourceReferenceId(fileReference)
+  return mappings.type === `unsectioned`
+    ? `source map for ${id} ignored because its mappings are invalid: ${reason}`
+    : `${formatCount(invalidMappingsReasons.size, `section`)} of the source map for ${id} ignored because of invalid mappings: ${reason}`
+}
+
 const originalPositionOf = (
-  sourceMap: NormalizedSourceMap,
+  { mappings, invalidMappingsReasons }: NormalizedSourceMap,
   location: SourceLocation & { type: `absolute` },
 ): MappedPosition | undefined => {
+  const found = findUnsectionedMappings(mappings, {
+    line: location.line ?? 1,
+    // A SourceLocation's columns are 1-based, but source map columns are 0-based.
+    column: (location.column ?? 1) - 1,
+  })
   // `source-map-js` parses invalid mappings again on every lookup.
-  if (sourceMap.invalidMappingsReason !== undefined) {
+  if (!found || invalidMappingsReasons.has(found.mappings)) {
     return undefined
   }
 
   let mappedPosition: MappedPosition
   try {
-    mappedPosition = sourceMap.consumer.originalPositionFor({
-      line: location.line ?? 1,
-      // A SourceLocation's columns are 1-based, but source map columns are 0-based.
-      column: (location.column ?? 1) - 1,
-    })
+    mappedPosition = found.mappings.consumer.originalPositionFor(found.position)
   } catch {
     // `source-map-js` throws for invalid mappings, a line before the first, and
     // a mapping to a source the map lacks.
-    sourceMap.invalidMappingsReason = invalidMappingsReasonOf(sourceMap)
+    const reason = invalidMappingsReasonOf(found.mappings)
+    if (reason !== undefined) {
+      invalidMappingsReasons.set(found.mappings, reason)
+    }
     return undefined
   }
   // `source-map-js` types `source` as a string, but returns null for an
@@ -350,16 +402,58 @@ const originalPositionOf = (
   return mappedPosition.source ? mappedPosition : undefined
 }
 
+/**
+ * Returns the mappings of the innermost section {@link position} is in, with the
+ * position relative to that section, or `undefined` when no section contains it.
+ */
+const findUnsectionedMappings = (
+  mappings: Mappings,
+  position: Position,
+): { mappings: UnsectionedMappings; position: Position } | undefined => {
+  while (mappings.type === `sectioned`) {
+    const section = findSection(mappings.sections, position)
+    if (!section) {
+      return undefined
+    }
+    const { offset } = section
+    position = {
+      line: position.line - offset.line,
+      column:
+        position.line - 1 === offset.line
+          ? position.column - offset.column
+          : position.column,
+    }
+    ;({ mappings } = section)
+  }
+  return { mappings, position }
+}
+
+/** Returns the last section that starts at or before {@link position}. */
+const findSection = (
+  sections: readonly MappingsSection[],
+  { line, column }: Position,
+): MappingsSection | undefined => {
+  let low = 0
+  let high = sections.length
+  while (low < high) {
+    const middle = (low + high) >> 1
+    const { offset } = sections[middle]!
+    // A section offset's lines are 0-based, but a position's are 1-based.
+    if (
+      offset.line < line - 1 ||
+      (offset.line === line - 1 && offset.column <= column)
+    ) {
+      low = middle + 1
+    } else {
+      high = middle
+    }
+  }
+  return sections[low - 1]
+}
+
 const invalidMappingsReasonOf = ({
   consumer,
-  isIndexed,
-}: NormalizedSourceMap): string | undefined => {
-  // A lookup in an indexed source map parses one section, so a throw leaves the
-  // other sections' mappings usable.
-  if (isIndexed) {
-    return undefined
-  }
-
+}: UnsectionedMappings): string | undefined => {
   try {
     // No mapping is on this line, so only parsing can throw.
     consumer.originalPositionFor({ line: Infinity, column: 0 })
@@ -401,7 +495,10 @@ const describeGeneratedFile = (
     return `${href} has no source map`
   }
   const { sourceMap, unmappedPositions, relativeSource } = outcome
-  if (sourceMap.invalidMappingsReason !== undefined) {
+  if (
+    sourceMap.mappings.type === `unsectioned` &&
+    sourceMap.invalidMappingsReasons.size > 0
+  ) {
     return `${href} matches the source map for ${sourceReferenceId(sourceMap.fileReference)}, whose mappings are invalid`
   }
   const described = `${href} is mapped by the source map for ${toOneLine(sourceReferenceId(sourceMap.fileReference))}`
