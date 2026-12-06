@@ -78,6 +78,9 @@ export const codeCell = (value: string): Cell => textCell([inlineCode(value)])
 
 export const emptyCell: Cell = { type: `empty` }
 
+/** What an {@link emptyCell} formats as. */
+export const EMPTY = `—`
+
 /**
  * A location cell, which a diff formats from both sides' locations because a
  * diff pairs entities whose positions may differ.
@@ -103,7 +106,7 @@ const formatCell = (cell: Cell): PhrasingContent[] => {
     case `text`:
       return cell.children
     case `empty`:
-      return []
+      return [text(EMPTY)]
     case `location`:
       return [inlineCode(formatSourceLocation(cell.location, cell.options))]
   }
@@ -194,6 +197,18 @@ const formatDiffRow = <Row>(
   const cells = present.map((_, index) =>
     formatDiffCell(baseCells?.[index], currentCells?.[index]),
   )
+  if (
+    baseCells?.[primaryIndex]!.type === `empty` ||
+    currentCells?.[primaryIndex]!.type === `empty`
+  ) {
+    return [
+      ...cells.slice(0, changeDeltaIndex),
+      [text(isPaired ? EMPTY : unpairedChange)],
+      [text(EMPTY)],
+      ...cells.slice(changeDeltaIndex),
+    ]
+  }
+
   const baseValue = numericValue(baseCells?.[primaryIndex])
   const currentValue = numericValue(currentCells?.[primaryIndex])
   const delta = currentValue - baseValue
@@ -232,7 +247,7 @@ const formatDiffCell = (
     case `text`:
       return present.children
     case `empty`:
-      return []
+      return [text(EMPTY)]
     case `location`:
       return [
         inlineCode(
@@ -252,7 +267,7 @@ const formatSideValue = (
   present: Cell & { type: `number` },
 ): string => {
   if (cell?.type === `empty`) {
-    return `—`
+    return EMPTY
   }
   return cell?.type === `number` ? cell.format(cell.value) : present.format(0)
 }

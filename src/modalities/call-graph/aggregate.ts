@@ -114,9 +114,13 @@ type AggregatedCallGraphCallerMetrics = {
   /** The number of calls the arc records. */
   callCount: number
 
+  /** Whether every call is within a recursion cycle, so none has a cost. */
+  isRecursive: boolean
+
   /**
    * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the function and its callees during calls from this caller.
+   * in the function and its callees during calls from this caller, excluding
+   * the calls within a recursion cycle.
    */
   totalValues: Float64Array
 }
@@ -128,9 +132,13 @@ type AggregatedCallGraphCalleeMetrics = {
   /** The number of calls the arc records. */
   callCount: number
 
+  /** Whether every call is within a recursion cycle, so none has a cost. */
+  isRecursive: boolean
+
   /**
    * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the callee and its callees during this function's calls to it.
+   * in the callee and its callees during this function's calls to it, excluding
+   * the calls within a recursion cycle.
    */
   totalValues: Float64Array
 }
@@ -180,6 +188,12 @@ class FunctionsAggregator {
     AggregatedCallGraphFunction
   >()
 
+  /** Per function ID and source reference ID, the lines inlined from there. */
+  readonly #keyToInlinedLines = new Map<
+    string,
+    AggregatedCallGraphInlinedLines
+  >()
+
   /** Per parsed function index, the merged function it aggregates into. */
   readonly #mergedFunctions: AggregatedCallGraphFunction[]
 
@@ -188,6 +202,9 @@ class FunctionsAggregator {
    * empty for a function whose origin marks them runtime-inserted.
    */
   readonly #cycleArcs: CallGraphFunction[`arcs`][]
+
+  /** Per parsed function index, its recursion cycle's index. */
+  readonly #componentIndices: number[]
 
   readonly #totalValues: Float64Array
   readonly #absoluteTotalValues: Float64Array
@@ -208,6 +225,10 @@ class FunctionsAggregator {
 
     this.#mergedFunctions = this.#mergeFunctions()
     this.#cycleArcs = this.#cycleAnalysisArcs()
+    this.#componentIndices = stronglyConnectedComponents(
+      this.#cycleArcs,
+      arc => arc.callee,
+    )
     this.#totalValues = new Float64Array(metrics.length)
     this.#absoluteTotalValues = new Float64Array(metrics.length)
   }
@@ -313,16 +334,31 @@ class FunctionsAggregator {
         const location = this.#normalizedLocation(source)
         if (location) {
           this.#aggregateLineCosts(
-            inlinedLineToMetrics(func, location),
+            this.#inlinedLineToMetrics(func, location),
             lineToValues,
           )
         }
       }
 
       for (const arc of parsed.arcs) {
-        this.#aggregateArc(func, arc)
+        this.#aggregateArc(index, arc)
       }
     }
+  }
+
+  /** The lines inlined into {@link func} from the file at {@link location}. */
+  #inlinedLineToMetrics(
+    func: AggregatedCallGraphFunction,
+    location: SourceLocation,
+  ): Map<number, Float64Array> {
+    const key = `${func.id}\0${sourceReferenceId(location)}`
+    let inlined = this.#keyToInlinedLines.get(key)
+    if (!inlined) {
+      inlined = { location, lineToMetrics: new Map() }
+      this.#keyToInlinedLines.set(key, inlined)
+      func.inlinedLines.push(inlined)
+    }
+    return inlined.lineToMetrics
   }
 
   #normalizedLocation(
@@ -349,49 +385,67 @@ class FunctionsAggregator {
     }
   }
 
-  #aggregateArc(
-    func: AggregatedCallGraphFunction,
-    arc: CallGraphFunction[`arcs`][number],
-  ): void {
+  #aggregateArc(index: number, arc: CallGraphFunction[`arcs`][number]): void {
+    const func = this.#mergedFunctions[index]!
     const callee = this.#mergedFunctions[arc.callee]!
-    this.#aggregateCalleeMetrics(func, callee, arc)
-    this.#aggregateCallerMetrics(func, callee, arc)
+    const isRecursive = this.#isRecursiveArc(index, arc)
+    for (const metrics of [
+      this.#calleeMetricsOf(func, callee),
+      this.#callerMetricsOf(func, callee),
+    ]) {
+      metrics.callCount += arc.callCount
+      if (!isRecursive) {
+        metrics.isRecursive = false
+        addValues(metrics.totalValues, arc.totalValues)
+      }
+    }
   }
 
-  #aggregateCalleeMetrics(
+  /**
+   * Whether an arc is within a recursion cycle. A call's total cost includes the
+   * calls nested in it, so summing the calls of such an arc counts the nested
+   * ones again, and Callgrind's manual calls the sum meaningless:
+   * https://valgrind.org/docs/manual/cl-manual.html#cl-manual.cycles
+   */
+  #isRecursiveArc(
+    index: number,
+    arc: CallGraphFunction[`arcs`][number],
+  ): boolean {
+    return this.#componentIndices[arc.callee] === this.#componentIndices[index]
+  }
+
+  #calleeMetricsOf(
     func: AggregatedCallGraphFunction,
     callee: AggregatedCallGraphFunction,
-    arc: CallGraphFunction[`arcs`][number],
-  ): void {
+  ): AggregatedCallGraphCalleeMetrics {
     let calleeMetrics = func.calleeIdToMetrics.get(callee.id)
     if (!calleeMetrics) {
       calleeMetrics = {
         callee,
         callCount: 0,
+        isRecursive: true,
         totalValues: new Float64Array(this.#metrics.length),
       }
       func.calleeIdToMetrics.set(callee.id, calleeMetrics)
     }
-    calleeMetrics.callCount += arc.callCount
-    addValues(calleeMetrics.totalValues, arc.totalValues)
+    return calleeMetrics
   }
 
-  #aggregateCallerMetrics(
+  #callerMetricsOf(
     func: AggregatedCallGraphFunction,
     callee: AggregatedCallGraphFunction,
-    arc: CallGraphFunction[`arcs`][number],
-  ): void {
+  ): AggregatedCallGraphCallerMetrics {
     let callerMetrics = callee.callerIdToMetrics.get(func.id)
     if (!callerMetrics) {
       callerMetrics = {
         caller: func,
         callCount: 0,
+        isRecursive: true,
         totalValues: new Float64Array(this.#metrics.length),
       }
       callee.callerIdToMetrics.set(func.id, callerMetrics)
     }
-    callerMetrics.callCount += arc.callCount
-    addValues(callerMetrics.totalValues, arc.totalValues)
+    return callerMetrics
   }
 
   /**
@@ -402,16 +456,14 @@ class FunctionsAggregator {
    * merge, because an origin that separates recursion levels (callgrind's
    * `fn'2`) keeps the parsed graph acyclic where the merged graph is not:
    *
-   * - Arcs within a recursion cycle re-count the same work each time around
-   *   the loop and can inflate far past the whole program's total, so totals
-   *   exclude them. Each member is totalled on its own, so the total
-   *   understates the member a cycle is entered at: the rest of the cycle's
-   *   subtree counts toward the members that call out to it, not toward the
-   *   entry point. Totalling a cycle as one unit, the standard alternative,
-   *   fails on real inputs. The calls between libc's own functions join many
-   *   unrelated functions into one cycle, and every function in it would then
-   *   report the whole program's cost. The arcs themselves stay in the
-   *   caller/callee metrics, so recursion is still visible.
+   * - Totals exclude the arcs within a recursion cycle
+   *   ({@link FunctionsAggregator.#isRecursiveArc}). That leaves out what a
+   *   function costs through the rest of its cycle, so its total is at least
+   *   the cost of the calls to it from outside the cycle, none of which is
+   *   nested in another. Totalling a cycle as one unit, the standard
+   *   alternative, fails on real inputs. The calls between libc's own functions
+   *   join many unrelated functions into one cycle, and every function in it
+   *   would then report the whole program's cost.
    * - When several parsed functions merge into one function, their subtrees
    *   overlap rather than add: a recursion level's cost is already inside the
    *   outer level's arcs. The merged function reports the largest instance's
@@ -419,27 +471,56 @@ class FunctionsAggregator {
    *   self cost.
    */
   #computeTotals(): void {
-    const componentIndices = stronglyConnectedComponents(
-      this.#cycleArcs,
-      arc => arc.callee,
-    )
+    const enteringValues = this.#cycleEnteringValues()
     for (let index = 0; index < this.#functions.length; index++) {
-      raiseValues(
-        this.#mergedFunctions[index]!.totalValues,
-        this.#acyclicTotalValues(index, componentIndices),
-      )
+      const { totalValues } = this.#mergedFunctions[index]!
+      raiseValues(totalValues, this.#acyclicTotalValues(index))
+      const entering = enteringValues.get(index)
+      if (entering) {
+        raiseValues(totalValues, entering)
+      }
     }
 
     for (const func of this.#keyToFunction.values()) {
-      raiseValues(func.totalValues, func.selfValues)
+      floorValues(func.totalValues, func.selfValues)
     }
   }
 
-  #acyclicTotalValues(index: number, componentIndices: number[]): Float64Array {
+  /**
+   * Returns, per index of a parsed function in a recursion cycle, the summed
+   * cost of the calls to it from outside the cycle.
+   */
+  #cycleEnteringValues(): Map<number, Float64Array> {
+    const componentSizes: number[] = []
+    for (const component of this.#componentIndices) {
+      componentSizes[component] = (componentSizes[component] ?? 0) + 1
+    }
+
+    const indexToValues = new Map<number, Float64Array>()
+    // A runtime-inserted arc can be nested in the cycle it enters.
+    for (const [index, arcs] of this.#cycleArcs.entries()) {
+      for (const arc of arcs) {
+        const isInCycle =
+          componentSizes[this.#componentIndices[arc.callee]!]! > 1
+        if (!isInCycle || this.#isRecursiveArc(index, arc)) {
+          continue
+        }
+        let values = indexToValues.get(arc.callee)
+        if (!values) {
+          values = new Float64Array(this.#metrics.length)
+          indexToValues.set(arc.callee, values)
+        }
+        addValues(values, arc.totalValues)
+      }
+    }
+    return indexToValues
+  }
+
+  #acyclicTotalValues(index: number): Float64Array {
     const totalValues = new Float64Array(this.#metrics.length)
     addValues(totalValues, this.#functions[index]!.selfValues)
     for (const arc of this.#functions[index]!.arcs) {
-      if (componentIndices[arc.callee] !== componentIndices[index]) {
+      if (!this.#isRecursiveArc(index, arc)) {
         addValues(totalValues, arc.totalValues)
       }
     }
@@ -485,22 +566,6 @@ class FunctionsAggregator {
   }
 }
 
-/** The lines inlined into {@link func} from the file at {@link location}. */
-const inlinedLineToMetrics = (
-  func: AggregatedCallGraphFunction,
-  location: SourceLocation,
-): Map<number, Float64Array> => {
-  const id = sourceReferenceId(location)
-  let inlined = func.inlinedLines.find(
-    candidate => sourceReferenceId(candidate.location) === id,
-  )
-  if (!inlined) {
-    inlined = { location, lineToMetrics: new Map() }
-    func.inlinedLines.push(inlined)
-  }
-  return inlined.lineToMetrics
-}
-
 /** What a call graph measures. */
 export type CallGraphMeasures = Pick<CallGraph, `metrics` | `callCountMetric`>
 
@@ -537,11 +602,20 @@ const addAbsoluteValues = (
   }
 }
 
+/** Raises each positive value of {@link target} to at least {@link floor}'s. */
+const floorValues = (target: Float64Array, floor: Float64Array): void => {
+  for (let i = 0; i < target.length; i++) {
+    if (target[i]! >= 0) {
+      target[i] = Math.max(target[i]!, floor[i]!)
+    }
+  }
+}
+
+/** Replaces each value of {@link target} with {@link values}' if that is larger. */
 const raiseValues = (target: Float64Array, values: ArrayLike<number>): void => {
   for (let i = 0; i < target.length; i++) {
     const value = values[i] ?? 0
-    const isSameSign = target[i]! * value >= 0
-    if (isSameSign && Math.abs(value) > Math.abs(target[i]!)) {
+    if (Math.abs(value) > Math.abs(target[i]!)) {
       target[i] = value
     }
   }

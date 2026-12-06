@@ -770,12 +770,11 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`excludes recursion-cycle arcs from totals but shows them as arcs`, () => {
+  test(`shows recursion-cycle arcs without their costs`, () => {
     // `ping` and `pong` call each other, so their arcs' inclusive costs
     // re-count the same work (the back arc counts 25 that's already inside
-    // ping's 90). Totals skip the intra-cycle arcs; the Callers tables still
-    // show them, with percentages of the function's total that can exceed
-    // 100%.
+    // ping's 90). Totals skip the intra-cycle arcs, so `ping`'s is the
+    // cost of the call from `main`, and the Callers tables show no cost for them.
     const md = convertBytesToMd(
       callgrindFormatSpec,
       makeCallgrind([
@@ -810,31 +809,34 @@ describe(`convert`, () => {
           Location: `/app/a.c`,
         },
         {
+          '%': `90.0%`,
+          Instructions: `90`,
+          Function: `ping`,
+          Location: `/app/a.c`,
+        },
+        {
           '%': `60.0%`,
           Instructions: `60`,
           Function: `pong`,
           Location: `/app/a.c`,
         },
-        {
-          '%': `30.0%`,
-          Instructions: `30`,
-          Function: `ping`,
-          Location: `/app/a.c`,
-        },
       ],
     ])
+    expect(md).toContain(
+      `\`—\` stands for a recursive call's cost, which may be overcounted.`,
+    )
     expect(totalCallersTables(md, `ping`)).toStrictEqual([
       [
         {
-          '%': `300.0%`,
+          '%': `100.0%`,
           Instructions: `90`,
           Calls: `1`,
           Caller: `main`,
           Location: `/app/a.c`,
         },
         {
-          '%': `83.3%`,
-          Instructions: `25`,
+          '%': `—`,
+          Instructions: `—`,
           Calls: `2`,
           Caller: `pong`,
           Location: `/app/a.c`,
@@ -843,11 +845,10 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`attributes a cycle's outside subtree to the member that calls it`, () => {
+  test(`totals the function a cycle is entered through by the calls entering it`, () => {
     // `parse` and `parseExpr` call each other and `parseExpr` also calls
-    // `lex`, which is outside the cycle. `lex`'s 50 counts toward `parseExpr`
-    // alone, so `parse`, the function the cycle is entered through, reports
-    // its own 20 rather than the 90 the cycle costs.
+    // `lex`, which is outside the cycle. Only `main` calls into the cycle, so
+    // `parse` reports the 90 that call costs.
     const md = convertBytesToMd(
       callgrindFormatSpec,
       makeCallgrind([
@@ -887,6 +888,12 @@ describe(`convert`, () => {
           Location: `/app/a.c`,
         },
         {
+          '%': `90.0%`,
+          Instructions: `90`,
+          Function: `parse`,
+          Location: `/app/a.c`,
+        },
+        {
           '%': `70.0%`,
           Instructions: `70`,
           Function: `parseExpr`,
@@ -898,14 +905,144 @@ describe(`convert`, () => {
           Function: `lex`,
           Location: `/app/a.c`,
         },
+      ],
+    ])
+  })
+
+  test(`diffs a recursion-cycle arc by its call count alone`, () => {
+    const graph = (recursiveCalls: number) =>
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 10`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `1 ${90 + recursiveCalls}`,
+        `fn=ping`,
+        `5 ${30 + recursiveCalls}`,
+        `cfn=pong`,
+        `calls=3 8`,
+        `5 60`,
+        `fn=pong`,
+        `8 60`,
+        `cfn=ping`,
+        `calls=${recursiveCalls} 5`,
+        `8 25`,
+      ])
+
+    const md = diffProfiles(graph(2), graph(4), { baseURL: null })
+
+    expect(md).toContain(
+      `\`—\` stands for a recursive call's cost, which may be overcounted.`,
+    )
+    expect(totalCallersTables(md, `ping`)).toStrictEqual([
+      [
         {
-          '%': `20.0%`,
-          Instructions: `20`,
-          Function: `parse`,
+          Change: `+2.2%`,
+          Delta: `+2`,
+          '%': `100.0%`,
+          Instructions: `92 → 94`,
+          Calls: `1`,
+          Caller: `main`,
+          Location: `/app/a.c`,
+        },
+        {
+          Change: `—`,
+          Delta: `—`,
+          '%': `—`,
+          Instructions: `—`,
+          Calls: `2 → 4`,
+          Caller: `pong`,
           Location: `/app/a.c`,
         },
       ],
     ])
+  })
+
+  test(`diffs an arc that is recursive on one side by its call count alone`, () => {
+    const graph = (
+      pongCallsPing: boolean,
+      pongCalls: number,
+      pongCost: number,
+    ) =>
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 10`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `1 ${30 + pongCost}`,
+        `fn=ping`,
+        `5 30`,
+        `cfn=pong`,
+        `calls=${pongCalls} 8`,
+        `5 ${pongCost}`,
+        `fn=pong`,
+        `8 ${pongCost}`,
+        ...(pongCallsPing ? [`cfn=ping`, `calls=2 5`, `8 25`] : []),
+      ])
+
+    const md = diffProfiles(graph(false, 3, 60), graph(true, 4, 70), {
+      baseURL: null,
+    })
+
+    expect(totalCallersTables(md, `pong`)).toStrictEqual([
+      [
+        {
+          Change: `—`,
+          Delta: `—`,
+          '%': `100.0% → —`,
+          Instructions: `60 → —`,
+          Calls: `3 → 4`,
+          Caller: `ping`,
+          Location: `/app/a.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`leaves a trampoline the cycle calls out of the calls entering it`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `creator: callgrind-3.22.0`,
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 10`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `1 90`,
+        `fn=ping`,
+        `5 30`,
+        `cfn=pong`,
+        `calls=3 8`,
+        `5 60`,
+        `fn=pong`,
+        `8 55`,
+        `cfn=ping`,
+        `calls=2 5`,
+        `8 25`,
+        `cfn=_dl_runtime_resolve_xsave`,
+        `calls=1 9`,
+        `8 80`,
+        `fn=_dl_runtime_resolve_xsave`,
+        `9 5`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `9 75`,
+      ]),
+      options,
+    )
+
+    expect(totalValuesTables(md, `instructions`).flat()).toContainEqual({
+      '%': `90.0%`,
+      Instructions: `90`,
+      Function: `ping`,
+      Location: `/app/a.c`,
+    })
   })
 
   test(`keeps the lazy-binding trampoline out of the cycle analysis alone`, () => {

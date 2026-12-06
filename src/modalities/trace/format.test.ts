@@ -1428,7 +1428,7 @@ describe(`gauges`, () => {
           Gauge: `served`,
           Readings: `1`,
           Min: `4`,
-          Mean: ``,
+          Mean: `—`,
           Max: `4`,
           First: `4`,
           Last: `4`,

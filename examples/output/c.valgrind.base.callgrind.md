@@ -9,6 +9,8 @@ Recorded 39,557,650 instructions.
 
 Paths starting with `./` or `../` are relative to `/src/zstd/`.
 
+`—` stands for a recursive call's cost, which may be overcounted.
+
 ## Hottest functions
 
 ### Self instructions
@@ -283,45 +285,45 @@ Categories accounting for at least 1.0% of self instructions.
 
 #### Callers
 
-Callers with the largest contribution to each function's total instructions. Inlining can make caller attribution imprecise, and percentages can exceed 100% for recursive calls.
+Callers with the largest contribution to each function's total instructions. Inlining can make caller attribution imprecise.
 
 ##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Caller                         | Location                                  |
-| -----: | -----------: | ----: | ------------------------------ | ----------------------------------------- |
-| 144.1% |   55,245,537 |     8 | `ZSTD_compressBlock_internal`  | `./lib/compress/zstd_compress.c`          |
-|  98.0% |   37,593,868 |     2 | `ZSTD_compress_frameChunk`     | `./lib/compress/zstd_compress.c`          |
-|  51.4% |   19,696,277 |     1 | `ZSTD_compressContinue_public` | `./lib/compress/zstd_compress.c`          |
-|  48.6% |   18,651,550 |     1 | `ZSTD_compressEnd_public`      | `./lib/compress/zstd_compress_internal.h` |
+|     % | Instructions | Calls | Caller                         | Location                                  |
+| ----: | -----------: | ----: | ------------------------------ | ----------------------------------------- |
+| 98.0% |   37,593,868 |     2 | `ZSTD_compress_frameChunk`     | `./lib/compress/zstd_compress.c`          |
+| 51.4% |   19,696,277 |     1 | `ZSTD_compressContinue_public` | `./lib/compress/zstd_compress.c`          |
+| 48.6% |   18,651,550 |     1 | `ZSTD_compressEnd_public`      | `./lib/compress/zstd_compress_internal.h` |
+|     — |            — |     8 | `ZSTD_compressBlock_internal`  | `./lib/compress/zstd_compress.c`          |
 
 ##### `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Caller                          | Location                            |
-| -----: | -----------: | ----: | ------------------------------- | ----------------------------------- |
-| 187.5% |   37,593,067 |     8 | `ZSTD_compressBlock_internal`   | `./lib/compress/zstd_compress.c`    |
-|  <0.1% |          291 |     8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c` |
+|     % | Instructions | Calls | Caller                          | Location                            |
+| ----: | -----------: | ----: | ------------------------------- | ----------------------------------- |
+| <0.1% |          291 |     8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c` |
+|     — |            — |     8 | `ZSTD_compressBlock_internal`   | `./lib/compress/zstd_compress.c`    |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_double_fast.c`)
 
-|         % |    Instructions |   Calls | Caller                          | Location                                  |
-| --------: | --------------: | ------: | ------------------------------- | ----------------------------------------- |
-| 755503.0% | 151,432,182,725 | 122,208 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
-|    100.0% |      20,043,888 |       8 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`          |
-|     62.5% |      12,527,271 |       9 | `ZSTD_compressBlock_doubleFast` | `./lib/common/mem.h`                      |
+|      % | Instructions |   Calls | Caller                          | Location                                  |
+| -----: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
+| 100.0% |   20,043,888 |       8 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`          |
+|      — |            — | 122,208 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|      — |            — |       9 | `ZSTD_compressBlock_doubleFast` | `./lib/common/mem.h`                      |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_compress_internal.h`)
 
-|         % |    Instructions |   Calls | Caller                          | Location                                  |
-| --------: | --------------: | ------: | ------------------------------- | ----------------------------------------- |
-| 755572.1% | 151,440,509,530 | 122,209 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
-|    100.0% |      20,042,901 |       8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|      % | Instructions |   Calls | Caller                          | Location                                  |
+| -----: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
+| 100.0% |   20,043,157 | 122,209 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
+| 100.0% |   20,042,901 |       8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
 
 ##### `ZSTD_compressContinue_public` (`./lib/compress/zstd_compress.c`)
 
 |      % | Instructions | Calls | Caller                         | Location                                  |
 | -----: | -----------: | ----: | ------------------------------ | ----------------------------------------- |
-| 194.7% |   38,348,721 |     1 | `ZSTDMT_compressionJob`        | `./lib/compress/zstdmt_compress.c`        |
 | 100.0% |   19,696,287 |     1 | `ZSTD_compressContinue_public` | `./lib/compress/zstd_compress_internal.h` |
+|      — |            — |     1 | `ZSTDMT_compressionJob`        | `./lib/compress/zstdmt_compress.c`        |
 
 ##### `ZSTD_compressContinue_public` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -331,10 +333,10 @@ Callers with the largest contribution to each function's total instructions. Inl
 
 ##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Caller                           | Location                           |
-| -----: | -----------: | ----: | -------------------------------- | ---------------------------------- |
-| 100.0% |   18,652,011 |     1 | `__pthread_mutex_unlock_usercnt` | `nptl/nptl/pthread_mutex_unlock.c` |
-|  <0.1% |           97 |     1 | `ZSTD_compress_frameChunk`       | `./lib/compress/zstd_compress.c`   |
+|     % | Instructions | Calls | Caller                           | Location                           |
+| ----: | -----------: | ----: | -------------------------------- | ---------------------------------- |
+| <0.1% |           97 |     1 | `ZSTD_compress_frameChunk`       | `./lib/compress/zstd_compress.c`   |
+|     — |            — |     1 | `__pthread_mutex_unlock_usercnt` | `nptl/nptl/pthread_mutex_unlock.c` |
 
 ##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -344,9 +346,9 @@ Callers with the largest contribution to each function's total instructions. Inl
 
 ##### `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`)
 
-|      % | Instructions | Calls | Caller                          | Location                         |
-| -----: | -----------: | ----: | ------------------------------- | -------------------------------- |
-| 100.0% |   12,119,408 |     8 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
+|  % | Instructions | Calls | Caller                          | Location                         |
+| -: | -----------: | ----: | ------------------------------- | -------------------------------- |
+|  — |            — |     8 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_encodeSequences` (`./lib/common/mem.h`)
 
@@ -363,16 +365,16 @@ Callers with the largest contribution to each function's total instructions. Inl
 
 ##### `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Caller                        | Location                         |
-| -----: | -----------: | ----: | ----------------------------- | -------------------------------- |
-| 367.5% |   16,650,034 |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
+|  % | Instructions | Calls | Caller                        | Location                         |
+| -: | -----------: | ----: | ----------------------------- | -------------------------------- |
+|  — |            — |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
-|      % | Instructions | Calls | Caller                | Location                |
-| -----: | -----------: | ----: | --------------------- | ----------------------- |
-| 137.2% |    3,881,646 |    24 | `HIST_countFast_wksp` | `./lib/compress/hist.c` |
-|  31.6% |      893,896 |     8 | `HIST_count_wksp`     | `./lib/compress/hist.c` |
+|     % | Instructions | Calls | Caller                | Location                |
+| ----: | -----------: | ----: | --------------------- | ----------------------- |
+| 68.4% |    1,935,358 |    24 | `HIST_countFast_wksp` | `./lib/compress/hist.c` |
+| 31.6% |      893,896 |     8 | `HIST_count_wksp`     | `./lib/compress/hist.c` |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress.c`)
 
@@ -384,22 +386,22 @@ Callers with the largest contribution to each function's total instructions. Inl
 
 |      % | Instructions | Calls | Caller                          | Location                                   |
 | -----: | -----------: | ----: | ------------------------------- | ------------------------------------------ |
-| 100.6% |    1,946,432 |    16 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
 | 100.0% |    1,935,430 |     8 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`           |
+|  66.2% |    1,280,691 |    16 | `ZSTD_buildCTable`              | `./lib/compress/zstd_compress_sequences.c` |
 
 ##### `ZSTD_XXH64_update` (`./lib/common/xxhash.h`)
 
-|       % | Instructions | Calls | Caller                                 | Location                         |
-| ------: | -----------: | ----: | -------------------------------------- | -------------------------------- |
-| 2594.0% |   39,103,207 |     1 | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c` |
-|   50.0% |      753,754 |     2 | `ZSTD_compress_frameChunk`             | `./lib/compress/zstd_compress.c` |
+|     % | Instructions | Calls | Caller                                 | Location                         |
+| ----: | -----------: | ----: | -------------------------------------- | -------------------------------- |
+| 50.0% |      753,754 |     2 | `ZSTD_compress_frameChunk`             | `./lib/compress/zstd_compress.c` |
+|     — |            — |     1 | `ZSTD_compressBegin_advanced_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_buildCTable` (`./lib/compress/zstd_compress_sequences.c`)
 
 |      % | Instructions | Calls | Caller                     | Location                        |
 | -----: | -----------: | ----: | -------------------------- | ------------------------------- |
-| 160.2% |    2,205,964 |    24 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c`         |
-|  <0.1% |          120 |    24 | `FSE_buildCTable_wksp`     | `./lib/compress/fse_compress.c` |
+| 100.0% |    1,376,670 |    24 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c`         |
+|      — |            — |    24 | `FSE_buildCTable_wksp`     | `./lib/compress/fse_compress.c` |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -409,54 +411,54 @@ Callers with the largest contribution to each function's total instructions. Inl
 
 ##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
 
-|       % | Instructions | Calls | Caller                  | Location                                  |
-| ------: | -----------: | ----: | ----------------------- | ----------------------------------------- |
-| 1954.3% |   17,548,082 |     8 | `ZSTD_buildSeqStore`    | `./lib/compress/zstd_compress.c`          |
-|   99.7% |      895,240 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
-|   <0.1% |           72 |     8 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c`           |
+|     % | Instructions | Calls | Caller                  | Location                                  |
+| ----: | -----------: | ----: | ----------------------- | ----------------------------------------- |
+| 99.7% |      895,240 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
+|     — |            — |     8 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c`           |
+|     — |            — |     8 | `ZSTD_buildSeqStore`    | `./lib/compress/zstd_compress.c`          |
 
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
-|      % | Instructions | Calls | Caller                  | Location                                  |
-| -----: | -----------: | ----: | ----------------------- | ----------------------------------------- |
-| 100.0% |      895,016 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
+|  % | Instructions | Calls | Caller                  | Location                                  |
+| -: | -----------: | ----: | ----------------------- | ----------------------------------------- |
+|  — |            — |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
 
 #### Callees
 
-Callees with the largest contribution to each function's total instructions. Inlining can make callee attribution imprecise, and percentages can exceed 100% for recursive calls.
+Callees with the largest contribution to each function's total instructions. Inlining can make callee attribution imprecise.
 
 ##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Callee                         | Location                         |
-| -----: | -----------: | ----: | ------------------------------ | -------------------------------- |
-| 242.1% |   92,838,852 |     8 | `ZSTD_compressBlock_internal`  | `./lib/compress/zstd_compress.c` |
-|  98.0% |   37,593,868 |     2 | `ZSTD_compress_frameChunk`     | `./lib/compress/zstd_compress.c` |
-|   2.0% |      753,754 |     2 | `ZSTD_XXH64_update`            | `./lib/common/xxhash.h`          |
-|  <0.1% |           97 |     1 | `ZSTD_compressEnd_public`      | `./lib/compress/zstd_compress.c` |
-|  <0.1% |           48 |     8 | `ZSTD_overflowCorrectIfNeeded` | `./lib/compress/zstd_compress.c` |
+|     % | Instructions | Calls | Callee                         | Location                         |
+| ----: | -----------: | ----: | ------------------------------ | -------------------------------- |
+| 98.0% |   37,593,868 |     2 | `ZSTD_compress_frameChunk`     | `./lib/compress/zstd_compress.c` |
+|  2.0% |      753,754 |     2 | `ZSTD_XXH64_update`            | `./lib/common/xxhash.h`          |
+| <0.1% |           97 |     1 | `ZSTD_compressEnd_public`      | `./lib/compress/zstd_compress.c` |
+| <0.1% |           48 |     8 | `ZSTD_overflowCorrectIfNeeded` | `./lib/compress/zstd_compress.c` |
+|     — |            — |     8 | `ZSTD_compressBlock_internal`  | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`)
 
 |      % | Instructions | Calls | Callee                          | Location                                  |
 | -----: | -----------: | ----: | ------------------------------- | ----------------------------------------- |
 | 100.0% |   20,043,888 |     8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
-|  87.5% |   17,548,082 |     8 | `ZSTD_compressLiterals`         | `./lib/compress/zstd_compress_literals.c` |
 |  <0.1% |          131 |     8 | `__GI_memcpy`                   | `sysdeps/aarch64/memcpy.S`                |
+|      — |            — |     8 | `ZSTD_compressLiterals`         | `./lib/compress/zstd_compress_literals.c` |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_double_fast.c`)
 
-|         % |    Instructions |   Calls | Callee                          | Location                                  |
-| --------: | --------------: | ------: | ------------------------------- | ----------------------------------------- |
-| 755544.6% | 151,440,509,530 | 122,209 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
-|     62.5% |      12,527,622 |       9 | `ZSTD_compressBlock_doubleFast` | `./lib/common/mem.h`                      |
-|     <0.1% |             291 |       8 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`          |
+|      % | Instructions |   Calls | Callee                          | Location                                  |
+| -----: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
+| 100.0% |   20,043,157 | 122,209 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|  <0.1% |          291 |       8 | `ZSTD_buildSeqStore`            | `./lib/compress/zstd_compress.c`          |
+|      — |            — |       9 | `ZSTD_compressBlock_doubleFast` | `./lib/common/mem.h`                      |
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_compress_internal.h`)
 
-|         % |    Instructions |   Calls | Callee                          | Location                                  |
-| --------: | --------------: | ------: | ------------------------------- | ----------------------------------------- |
-| 755530.6% | 151,432,182,725 | 122,208 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
-|    100.0% |      20,042,901 |       8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|      % | Instructions |   Calls | Callee                          | Location                                  |
+| -----: | -----------: | ------: | ------------------------------- | ----------------------------------------- |
+| 100.0% |   20,042,901 |       8 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_compress_internal.h` |
+|      — |            — | 122,208 | `ZSTD_compressBlock_doubleFast` | `./lib/compress/zstd_double_fast.c`       |
 
 ##### `ZSTD_compressContinue_public` (`./lib/compress/zstd_compress.c`)
 
@@ -464,9 +466,9 @@ Callees with the largest contribution to each function's total instructions. Inl
 | -----: | -----------: | ----: | --------------------------------- | ----------------------------------------- |
 | 100.0% |   19,696,318 |     1 | `ZSTD_compressContinue_public`    | `./lib/compress/zstd_compress_internal.h` |
 | 100.0% |   19,696,277 |     1 | `ZSTD_compress_frameChunk`        | `./lib/compress/zstd_compress.c`          |
-|  94.7% |   18,652,248 |     1 | `pthread_cond_signal@@GLIBC_2.17` | `nptl/nptl/pthread_cond_signal.c`         |
 |  <0.1% |           61 |     1 | `ZSTD_writeFrameHeader`           | `./lib/compress/zstd_compress.c`          |
-|  <0.1% |           42 |     1 | `pthread_mutex_lock@@GLIBC_2.17`  | `nptl/nptl/pthread_mutex_lock.c`          |
+|      — |            — |     1 | `pthread_cond_signal@@GLIBC_2.17` | `nptl/nptl/pthread_cond_signal.c`         |
+|      — |            — |     1 | `pthread_mutex_lock@@GLIBC_2.17`  | `nptl/nptl/pthread_mutex_lock.c`          |
 
 ##### `ZSTD_compressContinue_public` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -479,10 +481,10 @@ Callees with the largest contribution to each function's total instructions. Inl
 |      % | Instructions | Calls | Callee                             | Location                                  |
 | -----: | -----------: | ----: | ---------------------------------- | ----------------------------------------- |
 | 100.0% |   18,651,568 |     1 | `ZSTD_compressEnd_public`          | `./lib/compress/zstd_compress_internal.h` |
-|  <0.1% |          334 |     1 | `pthread_mutex_unlock@@GLIBC_2.17` | `nptl/nptl/pthread_mutex_unlock.c`        |
 |  <0.1% |           67 |     1 | `ZSTD_XXH64_digest`                | `./lib/common/xxhash.h`                   |
-|  <0.1% |           42 |     1 | `pthread_mutex_lock@@GLIBC_2.17`   | `nptl/nptl/pthread_mutex_lock.c`          |
 |  <0.1% |           14 |     1 | `ZSTD_CCtx_trace`                  | `./lib/compress/zstd_compress.c`          |
+|      — |            — |     1 | `pthread_mutex_unlock@@GLIBC_2.17` | `nptl/nptl/pthread_mutex_unlock.c`        |
+|      — |            — |     1 | `pthread_mutex_lock@@GLIBC_2.17`   | `nptl/nptl/pthread_mutex_lock.c`          |
 
 ##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -495,7 +497,7 @@ Callees with the largest contribution to each function's total instructions. Inl
 |      % | Instructions | Calls | Callee                        | Location                         |
 | -----: | -----------: | ----: | ----------------------------- | -------------------------------- |
 | 100.0% |   12,118,064 |     8 | `ZSTD_encodeSequences`        | `./lib/common/mem.h`             |
-|  <0.1% |           88 |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
+|      — |            — |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_encodeSequences` (`./lib/common/mem.h`)
 
@@ -511,17 +513,17 @@ Callees with the largest contribution to each function's total instructions. Inl
 
 ##### `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`)
 
-|      % | Instructions | Calls | Callee                 | Location                                   |
-| -----: | -----------: | ----: | ---------------------- | ------------------------------------------ |
-| 267.5% |   12,119,408 |     8 | `ZSTD_encodeSequences` | `./lib/compress/zstd_compress_sequences.c` |
-|  57.3% |    2,594,708 |     8 | `ZSTD_seqToCodes`      | `./lib/compress/zstd_compress.c`           |
-|  42.7% |    1,935,430 |     8 | `HIST_countFast_wksp`  | `./lib/compress/hist.c`                    |
+|     % | Instructions | Calls | Callee                 | Location                                   |
+| ----: | -----------: | ----: | ---------------------- | ------------------------------------------ |
+| 57.3% |    2,594,708 |     8 | `ZSTD_seqToCodes`      | `./lib/compress/zstd_compress.c`           |
+| 42.7% |    1,935,430 |     8 | `HIST_countFast_wksp`  | `./lib/compress/hist.c`                    |
+|     — |            — |     8 | `ZSTD_encodeSequences` | `./lib/compress/zstd_compress_sequences.c` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
 |     % | Instructions | Calls | Callee                  | Location                                   |
 | ----: | -----------: | ----: | ----------------------- | ------------------------------------------ |
-| 78.0% |    2,205,964 |    24 | `ZSTD_buildCTable`      | `./lib/compress/zstd_compress_sequences.c` |
+| 48.7% |    1,376,670 |    24 | `ZSTD_buildCTable`      | `./lib/compress/zstd_compress_sequences.c` |
 | 15.6% |      441,661 |     7 | `HUF_compress_internal` | `./lib/compress/huf_compress.c`            |
 |  5.4% |      153,989 |     1 | `HUF_buildCTable_wksp`  | `./lib/compress/huf_compress.c`            |
 |  0.4% |       10,816 |    32 | `__GI_memset`           | `sysdeps/aarch64/memset.S`                 |
@@ -537,34 +539,34 @@ Callees with the largest contribution to each function's total instructions. Inl
 
 |      % | Instructions | Calls | Callee                     | Location                |
 | -----: | -----------: | ----: | -------------------------- | ----------------------- |
-| 200.6% |    3,881,646 |    24 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
+| 100.0% |    1,935,358 |    24 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
 
 ##### `ZSTD_XXH64_update` (`./lib/common/xxhash.h`)
 
-|       % | Instructions | Calls | Callee                  | Location                           |
-| ------: | -----------: | ----: | ----------------------- | ---------------------------------- |
-| 2544.0% |   38,349,498 |     1 | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
+|  % | Instructions | Calls | Callee                  | Location                           |
+| -: | -----------: | ----: | ----------------------- | ---------------------------------- |
+|  — |            — |     1 | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
 
 ##### `ZSTD_buildCTable` (`./lib/compress/zstd_compress_sequences.c`)
 
-|      % | Instructions | Calls | Callee                | Location                        |
-| -----: | -----------: | ----: | --------------------- | ------------------------------- |
-| 141.4% |    1,946,432 |    16 | `HIST_countFast_wksp` | `./lib/compress/hist.c`         |
-|  18.7% |      257,596 |    24 | `FSE_normalizeCount`  | `./lib/compress/fse_compress.c` |
-|  <0.1% |          624 |    24 | `FSE_optimalTableLog` | `./lib/common/bits.h`           |
+|     % | Instructions | Calls | Callee                | Location                        |
+| ----: | -----------: | ----: | --------------------- | ------------------------------- |
+| 93.0% |    1,280,691 |    16 | `HIST_countFast_wksp` | `./lib/compress/hist.c`         |
+|  6.9% |       95,363 |    24 | `FSE_normalizeCount`  | `./lib/compress/fse_compress.c` |
+| <0.1% |          624 |    24 | `FSE_optimalTableLog` | `./lib/common/bits.h`           |
 
 ##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
 
-|       % | Instructions | Calls | Callee                        | Location                                  |
-| ------: | -----------: | ----: | ----------------------------- | ----------------------------------------- |
-| 1854.3% |   16,650,162 |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c`          |
-|   99.7% |      895,240 |     8 | `ZSTD_compressLiterals`       | `./lib/compress/zstd_compress_literals.c` |
-|   99.7% |      895,016 |     8 | `HUF_compress4X_repeat`       | `./lib/compress/huf_compress.c`           |
-|    0.2% |        2,096 |     8 | `__GI_memcpy`                 | `sysdeps/aarch64/memcpy.S`                |
+|     % | Instructions | Calls | Callee                        | Location                                  |
+| ----: | -----------: | ----: | ----------------------------- | ----------------------------------------- |
+| 99.7% |      895,240 |     8 | `ZSTD_compressLiterals`       | `./lib/compress/zstd_compress_literals.c` |
+|  0.2% |        2,096 |     8 | `__GI_memcpy`                 | `sysdeps/aarch64/memcpy.S`                |
+|     — |            — |     8 | `HUF_compress4X_repeat`       | `./lib/compress/huf_compress.c`           |
+|     — |            — |     8 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c`          |
 
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
 |      % | Instructions | Calls | Callee                  | Location                                  |
 | -----: | -----------: | ----: | ----------------------- | ----------------------------------------- |
 | 100.0% |      894,608 |     8 | `HUF_compress_internal` | `./lib/compress/huf_compress.c`           |
-|  <0.1% |           72 |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
+|      — |            — |     8 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
