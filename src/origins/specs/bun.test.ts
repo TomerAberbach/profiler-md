@@ -91,3 +91,45 @@ describe(`categorizeEntry`, () => {
     ).toBe(`third-party`)
   })
 })
+
+describe(`heapSnapshotStringValueType`, () => {
+  const { heapSnapshotStringValueType } = bunOriginSpec
+
+  test.each([
+    {
+      scenario: `a concatenated string`,
+      value: `ab`,
+      category: `concatenated-string`,
+      expected: `whole`,
+    },
+    {
+      scenario: `a sliced string`,
+      value: `ab`,
+      category: `sliced-string`,
+      expected: `whole`,
+    },
+    {
+      scenario: `a concatenated string too long to flatten`,
+      value: `(concatenated string)`,
+      category: `concatenated-string`,
+      expected: `unknown`,
+    },
+    {
+      scenario: `a sliced string too long to flatten`,
+      value: `(concatenated string)`,
+      category: `sliced-string`,
+      expected: `unknown`,
+    },
+    {
+      scenario: `a string as long as the limit`,
+      value: `x`.repeat(1024),
+      category: `string`,
+      expected: `prefix`,
+    },
+  ] as const)(
+    `the value of $scenario is $expected`,
+    ({ value, category, expected }) => {
+      expect(heapSnapshotStringValueType(value, category)).toBe(expected)
+    },
+  )
+})

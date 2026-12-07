@@ -262,6 +262,8 @@ const resolveOriginSpec = (
     spec.categorizeHeapSnapshotConstructor ?? (() => undefined),
   categorizeHeapSnapshotDeclaredType:
     spec.categorizeHeapSnapshotDeclaredType ?? (() => undefined),
+  heapSnapshotStringValueType:
+    spec.heapSnapshotStringValueType ?? (() => `whole`),
   countMetric: spec.countMetric ?? (() => undefined),
   hasRuntimeInsertedArcs: spec.hasRuntimeInsertedArcs ?? (() => false),
   matchEntry: spec.matchEntry ?? (() => undefined),

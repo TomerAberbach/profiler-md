@@ -847,9 +847,8 @@ const mergeShownStrings = (
 ]
 
 const hasUnknownValue = ({
-  name,
-  isPlaceholder = false,
-}: AggregatedHeapSnapshotString): boolean => name === undefined || isPlaceholder
+  valueType,
+}: AggregatedHeapSnapshotString): boolean => valueType === `unknown`
 
 const formatDiffConstructors = ({
   diff,

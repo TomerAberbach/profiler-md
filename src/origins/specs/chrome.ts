@@ -3,6 +3,7 @@ import {
   javaScriptConstructorCategory,
   javaScriptMatchHeapSnapshotEdgeName,
   v8JavaScriptCategory,
+  v8StringValueType,
 } from '../javascript.ts'
 import type { OriginSpec } from '../spec.ts'
 import {
@@ -42,6 +43,7 @@ export const chromeOriginSpec = {
     protocolCategory(entry, `third-party`, [EXTENSION_PROTOCOL]) ??
     `ours`,
   categorizeHeapSnapshotConstructor: javaScriptConstructorCategory,
+  heapSnapshotStringValueType: v8StringValueType,
   matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,
   normalizeSourceReference: reference =>
     reference.type === `relative` && V8_EXTENSION_SCRIPT.test(reference.path)

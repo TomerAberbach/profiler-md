@@ -437,10 +437,10 @@ const UNKNOWN_STRING_VALUE = `(unknown value)`
 export const stringValueKey = ({
   name = UNKNOWN_STRING_VALUE,
   fullValue = name,
-  isPrefix = false,
+  valueType,
   selfSize,
 }: AggregatedHeapSnapshotString): string =>
-  isPrefix ? `${selfSize}:${fullValue}` : fullValue
+  valueType === `prefix` ? `${selfSize}:${fullValue}` : fullValue
 
 export type MergedHeapSnapshotString = DiffedHeapSnapshotEntity<{
   instanceOrdinals: number[]

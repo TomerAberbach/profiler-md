@@ -3,7 +3,10 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { HeapSnapshotNodeCategory } from '../modalities/heap-snapshot/type.ts'
+import type {
+  HeapSnapshotNodeCategory,
+  HeapSnapshotStringValueType,
+} from '../modalities/heap-snapshot/type.ts'
 import type { ProfileEntry } from '../options.ts'
 import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
 
@@ -237,6 +240,29 @@ const CATEGORY_CLASS_NAMES: readonly (readonly [
     ],
   ],
 ]
+
+/**
+ * How much of a heap snapshot string's value V8 recorded in {@link value}.
+ *
+ * V8 writes a placeholder for every concatenated or sliced string, see
+ * https://github.com/v8/v8/blob/main/src/profiler/heap-snapshot-generator.cc.
+ */
+export const v8StringValueType = (
+  value: string,
+  category: HeapSnapshotNodeCategory,
+): HeapSnapshotStringValueType => {
+  if (category === `concatenated-string` || category === `sliced-string`) {
+    return `unknown`
+  }
+  return value.length === V8_STRING_LIMIT ? `prefix` : `whole`
+}
+
+/**
+ * The length V8 cuts a string's value to by default, see
+ * `heap_snapshot_string_limit` in
+ * https://github.com/v8/v8/blob/main/src/flags/flag-definitions.h.
+ */
+const V8_STRING_LIMIT = 1024
 
 /**
  * Strips the per-page-load part of the property jQuery stores a DOM node's data
