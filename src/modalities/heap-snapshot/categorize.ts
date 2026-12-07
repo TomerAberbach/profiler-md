@@ -254,7 +254,7 @@ export class CategoryKeys {
     const ofDeclaredType = (declaredType: string): HeapSnapshotNodeCategory => {
       let category = declaredTypeToCategory.get(declaredType)
       if (category === undefined) {
-        category = categorizeHeapSnapshotDeclaredType(declaredType) ?? `object`
+        category = categorizeHeapSnapshotDeclaredType(declaredType) ?? `unknown`
         declaredTypeToCategory.set(declaredType, category)
       }
       return category

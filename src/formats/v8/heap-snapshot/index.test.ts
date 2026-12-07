@@ -628,6 +628,47 @@ describe(`convert`, () => {
     ).toStrictEqual([])
   })
 
+  test(`a node of a type neither the format nor the origin defines is unknown and unranked`, () => {
+    const addedType = 15
+    const snapshot = makeV8Snapshot({
+      nodeCount: 2,
+      edgeCount: 1,
+      nodes: [
+        ...makeV8Node({
+          type: NODE_TYPE_SYNTHETIC,
+          name: 0,
+          id: 1,
+          selfSize: 0,
+          edgeCount: 1,
+        }),
+        ...makeV8Node({
+          type: addedType,
+          name: 1,
+          id: 3,
+          selfSize: 100,
+          edgeCount: 0,
+        }),
+      ],
+      edges: makeV8Edge({ type: EDGE_TYPE_HIDDEN, nameOrIndex: 0, toNode: 6 }),
+      strings: [``, `name`],
+      addedNodeTypes: [`added type`],
+    })
+
+    const md = convertJsonToMd(
+      v8HeapSnapshotFormatSpec,
+      snapshot,
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        { Category: `Unknown`, '%': `100.0%`, Size: `100 B`, Nodes: `1` },
+        { Category: `Synthetic`, '%': `0.0%`, Size: `0 B`, Nodes: `1` },
+      ],
+    ])
+    expect(selfSizeTables(md)).toStrictEqual([])
+  })
+
   test(`weak edges are not followed for retainer paths`, () => {
     // Root -> parent (Object) via HIDDEN, parent -> child (Object) via WEAK only.
     // child's only potential retainer is parent, but the weak edge is excluded

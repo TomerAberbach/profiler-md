@@ -31,8 +31,10 @@ import {
   newEntityRetentionsBudget,
 } from './retained.ts'
 import type { DominatorTreePreorder, EntityRetention } from './retained.ts'
+import { formatStringValue } from './string.ts'
 import type {
   HeapSnapshot,
+  HeapSnapshotDeclaredTypeEntity,
   HeapSnapshotNode,
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
@@ -231,6 +233,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   readonly #retainerEdgeOf: HeapSnapshot[`retainerEdgeOf`]
   #retainerOf: HeapSnapshot[`retainerOf`]
 
+  readonly #recordedNameOf: HeapSnapshot[`recordedNameOf`]
   readonly #isInternalNode: (nodeOrdinal: number) => boolean
 
   readonly #unresolvedCategoryOf: (
@@ -253,6 +256,9 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   readonly #nodeOrdinalToFunctionIndex: Int32Array
 
   readonly #strings: AggregatedHeapSnapshotString[] = []
+
+  /** The nodes whose entity the origin states, so `aggregate` adds them. */
+  readonly #declaredTypeOrdinals: number[] = []
 
   readonly #entityCategorizer = new EntityCategorizer()
 
@@ -291,6 +297,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       nodes,
       retainerEdgeOf,
       retainerOf,
+      recordedNameOf,
       isInternalNode,
       unresolvedCategoryOf,
     } = snapshot
@@ -310,6 +317,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
         ? retainer
         : { ...retainer, name: nameOrUnnamed(retainer.name) }
     }
+    this.#recordedNameOf = recordedNameOf
     this.#isInternalNode = isInternalNode
     this.#unresolvedCategoryOf = unresolvedCategoryOf
 
@@ -342,6 +350,9 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
           this.#addStringNode(nodeOrdinal, node, categoryKey)
           break
         case undefined:
+          if (node.declaredType !== undefined) {
+            this.#declaredTypeOrdinals.push(nodeOrdinal)
+          }
           break
       }
       nodeOrdinal++
@@ -475,12 +486,81 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     this.#entityCategorizer.addStringNode(categoryKey)
   }
 
+  /** Adds each node with a declared type to the entity the origin states. */
+  #addDeclaredTypeNodes(
+    entityOfDeclaredType: (
+      declaredType: string,
+    ) => HeapSnapshotDeclaredTypeEntity | undefined,
+  ): void {
+    const recordedNameOf = this.#recordedNameOf
+    if (!recordedNameOf) {
+      return
+    }
+
+    // A category key identifies a declared type, of which a snapshot can have
+    // thousands, each with many nodes.
+    const categoryKeyToEntity = new Map<
+      number,
+      HeapSnapshotDeclaredTypeEntity | undefined
+    >()
+    const stringOrdinals = new Set<number>()
+    for (const nodeOrdinal of this.#declaredTypeOrdinals) {
+      const category = this.#unresolvedCategoryOf(nodeOrdinal)
+      const categoryKey = this.#categoryKeys.keyOf(category)
+      if (!categoryKeyToEntity.has(categoryKey)) {
+        categoryKeyToEntity.set(
+          categoryKey,
+          entityOfDeclaredType(category.declaredType!),
+        )
+      }
+      const entity = categoryKeyToEntity.get(categoryKey)
+      if (!entity) {
+        continue
+      }
+
+      const recordedName = recordedNameOf(nodeOrdinal)
+      switch (entity.type) {
+        case `constructor`: {
+          const { type, name = recordedName } = entity
+          const node = { ...category, type, name }
+          this.#addConstructorNode(nodeOrdinal, node, categoryKey)
+          break
+        }
+        case `string`: {
+          const name = formatStringValue(recordedName)
+          const fullValue = recordedName === name ? undefined : recordedName
+          const node = { ...category, type: entity.type, name, fullValue }
+          this.#addStringNode(nodeOrdinal, node, categoryKey)
+          stringOrdinals.add(nodeOrdinal)
+          break
+        }
+      }
+    }
+
+    if (stringOrdinals.size === 0) {
+      return
+    }
+    const retainerOf = this.#retainerOf
+    this.#retainerOf = nodeOrdinal => {
+      const retainer = retainerOf(nodeOrdinal)
+      if (!stringOrdinals.has(nodeOrdinal)) {
+        return retainer
+      }
+      const name = formatStringValue(recordedNameOf(nodeOrdinal))
+      return { id: retainer.id, name: nameOrUnnamed(name) }
+    }
+  }
+
   public aggregate(
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
   ): AggregatedHeapSnapshot {
-    const { normalizeSourceReference, heapSnapshotStringValueType } =
-      originSpecOf(context.origin)
+    const {
+      normalizeSourceReference,
+      heapSnapshotDeclaredTypeEntity,
+      heapSnapshotStringValueType,
+    } = originSpecOf(context.origin)
+    this.#addDeclaredTypeNodes(heapSnapshotDeclaredTypeEntity)
     const normalizeLocation = (location: SourceLocation) =>
       normalizeSourceLocation(location, normalizeSourceReference)
     this.#normalizeLocations(normalizeLocation)

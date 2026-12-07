@@ -64,6 +64,7 @@ export const makeV8Snapshot = ({
   locations = [],
   nodeCount,
   edgeCount,
+  addedNodeTypes = [],
 }: {
   nodes: number[]
   edges: number[]
@@ -71,6 +72,9 @@ export const makeV8Snapshot = ({
   locations?: number[]
   nodeCount: number
   edgeCount: number
+
+  /** Node types declared after V8's own, from type index 15. */
+  addedNodeTypes?: string[]
 }): V8HeapSnapshot => ({
   snapshot: {
     meta: {
@@ -99,6 +103,7 @@ export const makeV8Snapshot = ({
           `symbol`,
           `bigint`,
           `object shape`,
+          ...addedNodeTypes,
         ],
         `string`,
         `number`,

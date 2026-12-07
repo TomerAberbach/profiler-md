@@ -15,6 +15,7 @@ import {
 import type { FileReference, SourceLocation } from '../../../location.ts'
 import { nodeAdjacencyGraphFromSuccessors } from '../../../modalities/heap-snapshot/graph.ts'
 import type { NodeAdjacencyGraph } from '../../../modalities/heap-snapshot/graph.ts'
+import { formatStringValue } from '../../../modalities/heap-snapshot/string.ts'
 import type {
   HeapSnapshot,
   HeapSnapshotNode,
@@ -167,6 +168,12 @@ export const parseV8HeapSnapshot = (
         ...nodeName(nodeOrdinal, tables, fieldLayout),
         location: nodeOrdinalToLocation[nodeOrdinal],
       }),
+      recordedNameOf: nodeOrdinal =>
+        nameString(
+          nodeOrdinal * fieldLayout.nodeFieldCount,
+          tables,
+          fieldLayout,
+        ) ?? ``,
       isInternalNode: nodeOrdinal =>
         isInternalNode(nodeOrdinal, tables, fieldLayout),
       unresolvedCategoryOf: nodeOrdinal =>
@@ -671,7 +678,7 @@ function* v8SnapshotNodes(
       case fieldLayout.nodeTypeSlicedString:
       case fieldLayout.nodeTypeConcatenatedString: {
         const value = nameString(nodeIndex, tables, fieldLayout) ?? ``
-        const name = formatString(value)
+        const name = formatStringValue(value)
         yield {
           category,
           declaredType,
@@ -765,7 +772,7 @@ const nodeName = (
     case fieldLayout.nodeTypeString:
     case fieldLayout.nodeTypeSlicedString:
     case fieldLayout.nodeTypeConcatenatedString:
-      return { name: formatString(value ?? ``) }
+      return { name: formatStringValue(value ?? ``) }
     case fieldLayout.nodeTypeClosure:
       return { name: value ?? `(anonymous)` }
     default: {
@@ -796,18 +803,6 @@ const nameString = (
  * the scheme `modulemap:`.
  */
 const CPP_QUALIFIED_NAME = /^[^/]*::/u
-
-const formatString = (string: string): string => {
-  if (string.length > MAX_STRING_LENGTH) {
-    string = `${string.slice(0, MAX_STRING_LENGTH - 1).replace(TRAILING_HIGH_SURROGATE, ``)}…`
-  }
-  return string.replaceAll(`\n`, String.raw`\n`)
-}
-
-const MAX_STRING_LENGTH = 50
-
-/** The half left of a surrogate pair that a cut falls within. */
-const TRAILING_HIGH_SURROGATE = /[\uD800-\uDBFF]$/u
 
 const isInternalNode = (
   nodeOrdinal: number,
