@@ -33,7 +33,7 @@ of any modality.
 | **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                               | row, item                     |
 | **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                               | skip count                    |
 | **Rejection**       | A format's failure to parse an input it was specified for or recognized during detection                                 | refusal                       |
-| **Placeholder**     | A value a profiler writes in a frame field to mean the information is unknown                                            | sentinel, dummy               |
+| **Placeholder**     | A value a profiler writes in a frame's or node's field to mean the information is unknown                                | sentinel, dummy               |
 | **Detect**          | Infer an input's format or origin when the user doesn't specify one                                                      | sniff, guess                  |
 | **Marker entry**    | An entry carrying evidence unique to an origin; the unit of detection                                                    | signature, signal             |
 | **Origin hint**     | Format metadata identifying the writer, set by a parser when entries carry no marker                                     | —                             |
@@ -48,20 +48,20 @@ of any modality.
 
 ### Formatting
 
-| Term                    | Definition                                                                                                      | Aliases to avoid                    |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| **Entity**              | A named aggregated unit a ranking shows: a function, a heap snapshot constructor or string, or an event         | aggregated node                     |
-| **Instance**            | One of the individual things an entity aggregates: a node of a constructor or function, or one span of an event | object                              |
-| **Ranking**             | A list of entities ordered by one measure, shown as tables truncated to the top N                               | leaderboard                         |
-| **Profile section**     | The Markdown section, under one H1 heading, for one parsed input                                                | —                                   |
-| **Entity section**      | A heading over a ranking's rows, naming them with the ranking's direction                                       | —                                   |
-| **Partition**           | A heading over a subset of a ranking's rows (e.g. a category subsection, `Regressions`)                         | —                                   |
-| **Breakdown**           | A table under an entity's heading that splits its value by lines, callers, callees, or retainer paths           | —                                   |
-| **Synthetic entry**     | A profiler-invented entry (e.g. `(root)`, `(garbage collector)`) that exists in no source file                  | fake, artificial, sentinel function |
-| **Measure**             | A quantity a section ranks and tabulates by: a metric, or the count when there is none                          | metric, value                       |
-| **Top N**               | The per-ranking display count; a truncation limit, not a synonym for hottest/largest                            | top entry count                     |
-| **Category share**      | A category's part of the summed self values of the entries a ranking shows                                      | coverage, weight                    |
-| **Category subsection** | A ranking of one category's own entries, repeating its ranking within that category                             | category section                    |
+| Term                    | Definition                                                                                                               | Aliases to avoid                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| **Entity**              | A named aggregated unit a ranking shows: a function, a heap snapshot constructor or string, or an event                  | aggregated node                     |
+| **Instance**            | One of the individual things an entity aggregates: a node of a constructor, function, or string, or one span of an event | object                              |
+| **Ranking**             | A list of entities ordered by one measure, shown as tables truncated to the top N                                        | leaderboard                         |
+| **Profile section**     | The Markdown section, under one H1 heading, for one parsed input                                                         | —                                   |
+| **Entity section**      | A heading over a ranking's rows, naming them with the ranking's direction                                                | —                                   |
+| **Partition**           | A heading over a subset of a ranking's rows (e.g. a category subsection, `Regressions`)                                  | —                                   |
+| **Breakdown**           | A table under an entity's heading that splits its value by lines, callers, callees, or retainer paths                    | —                                   |
+| **Synthetic entry**     | A profiler-invented entry (e.g. `(root)`, `(garbage collector)`) that exists in no source file                           | fake, artificial, sentinel function |
+| **Measure**             | A quantity a section ranks and tabulates by: a metric, or the count when there is none                                   | metric, value                       |
+| **Top N**               | The per-ranking display count; a truncation limit, not a synonym for hottest/largest                                     | top entry count                     |
+| **Category share**      | A category's part of the summed self values of the entries a ranking shows                                               | coverage, weight                    |
+| **Category subsection** | A ranking of one category's own entries, repeating its ranking within that category                                      | category section                    |
 
 ## Code location
 
@@ -312,9 +312,9 @@ of any modality.
   **ordinal**
 - A **retainer path** keeps one step per **retainer hop**, except trailing hops
   through **internal nodes**
-- A heap snapshot **entity** aggregates one or more **nodes**. A constructor or
-  function **entity**'s **nodes** are its **instances**, and a string **entity**
-  is exactly one **node**
+- A heap snapshot **entity** aggregates one or more **nodes**. Those **nodes**
+  are its **instances**. A string **entity**'s **nodes** are the strings that
+  share a value
 - An **entity**'s **retained size** counts every node its **instances** keep
   reachable, alone or together, up to a work limit past which it is a lower
   bound. Its **retained nodes** come from its **outermost instances** and its

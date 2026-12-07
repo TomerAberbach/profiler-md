@@ -129,8 +129,14 @@ export type AggregatedHeapSnapshotFunction = AggregatedHeapSnapshotEntity & {
 } & EntityRetention
 
 export type AggregatedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
-  /** The whole string value, where the name truncates it. */
+  /** The whole string value, where it differs from the name. */
   fullValue?: string
+
+  /** Whether the value may be only the start of the string. */
+  isPrefix?: boolean
+
+  /** Whether the name is a placeholder for an unknown value. */
+  isPlaceholder?: boolean
 
   /** What this string holds: its representation in the heap. */
   category: HeapSnapshotNodeCategory
@@ -463,6 +469,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       id: nodeOrdinal,
       name: node.name,
       fullValue: node.fullValue,
+      isPrefix: node.isPrefix,
+      isPlaceholder: node.isPlaceholder,
       // `aggregate` assigns this once the origin is known.
       category: `string`,
       selfSize,

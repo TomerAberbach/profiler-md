@@ -1229,56 +1229,79 @@ Retained nodes with the largest contribution to each function's retained size.
 
 Strings with the most bytes.
 
+|    % |     Size | Instances | Paths | Value                                                 | Example path                                                                                                                                                 |
+| ---: | -------: | --------: | ----: | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0.3% | 16.8 KiB |        58 |     1 | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`  | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←(several paths)– (GC root)`                                                              |
+| 0.3% | 16.8 KiB |        58 |     1 | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると…`  | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると… ←.text– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                   |
+| 0.3% | 13.9 KiB |       444 |     1 | `(concatenated string)`                               | `(concatenated string) ←(several paths)– (GC root)`                                                                                                          |
+| 0.2% | 11.8 KiB |       503 |     6 | `ja`                                                  | `ja ←.lang– Object ←(several paths)– (GC root)`                                                                                                              |
+| 0.2% | 10.8 KiB |       153 |     2 | `https://abs.twimg.com/images/themes/theme1/bg.png`   | `https://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url_https– Object ←.user– Object ←(several paths)– (GC root)`                  |
+| 0.2% | 9.97 KiB |        58 |     1 | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ …` | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ … ←.description– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`            |
+| 0.2% | 9.56 KiB |       153 |     2 | `http://abs.twimg.com/images/themes/theme1/bg.png`    | `http://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url– Object ←.user– Object ←(several paths)– (GC root)`                         |
+| 0.2% | 9.06 KiB |        58 |     1 | `<a href="https://twitter.com/shiawaseomamori" rel…`  | `<a href="https://twitter.com/shiawaseomamori" rel… ←.source– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                 |
+| 0.1% | 7.31 KiB |       312 |     4 | `C0DEED`                                              | `C0DEED ←.profile_background_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                       |
+| 0.1% | 5.44 KiB |        58 |     1 | `http://pbs.twimg.com/profile_images/5017424376062…`  | `http://pbs.twimg.com/profile_images/5017424376062… ←.profile_image_url– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`       |
+| 0.1% | 5.44 KiB |        58 |     1 | `https://pbs.twimg.com/profile_images/501742437606…`  | `https://pbs.twimg.com/profile_images/501742437606… ←.profile_image_url_https– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)` |
+| 0.1% | 4.53 KiB |        58 |     1 | `https://pbs.twimg.com/profile_banners/2745121514/…`  | `https://pbs.twimg.com/profile_banners/2745121514/… ←.profile_banner_url– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`      |
+| 0.1% | 4.05 KiB |       173 |     2 | `recent`                                              | `recent ←.result_type– Object ←.metadata– Object ←(several paths)– (GC root)`                                                                                |
+| 0.1% | 3.87 KiB |       165 |     2 | `333333`                                              | `333333 ←.profile_text_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
+| 0.1% | 3.75 KiB |       160 |     2 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                     |
+| 0.1% | 3.68 KiB |       157 |     2 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
+| 0.1% | 3.63 KiB |       116 |     2 | `2745121514`                                          | `2745121514 ←.id_str– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                          |
+| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
+| 0.1% | 3.63 KiB |       116 |     2 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                |
+| 0.1% | 2.72 KiB |        58 |     1 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                 |
+
 ### Categories
 
 Categories accounting for at least 1.0% of self size.
 
 #### String
 
-|     % |     Size | Value                                                    | Path                                                                                                                                             |
-| ----: | -------: | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <0.1% | 1.45 KiB | `^(?:(?:(?:[0-9a-fA-F]{1,4}):){7}(?:(?:[0-9a-fA-F]…`     | `^(?:(?:(?:[0-9a-fA-F]{1,4}):){7}(?:(?:[0-9a-fA-F]… ←(several paths)– (GC root)`                                                                 |
-| <0.1% | 1.05 KiB | `import { readFileSync } from 'node:fs'\nimport { a…`    | `import { readFileSync } from 'node:fs'\nimport { a… ←.source– ./heap-snapshot.mjs ←(several paths)– (GC root)`                                  |
-| <0.1% |    432 B | `TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA2…`     | `TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA2… ←(several paths)– (GC root)`                                                                 |
-| <0.1% |    432 B | `TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA2…`     | `TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA2… ←.--tls-cipher-list– Object ←.optionsDict– system / Context ←(several paths)– (GC root)`     |
-| <0.1% |    336 B | `THE SECOND/劇団EXILE/EXILE/二代目JSB ☞KENCHI.AKIRA.青柳翔…`     | `THE SECOND/劇団EXILE/EXILE/二代目JSB ☞KENCHI.AKIRA.青柳翔… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    336 B | `ROMって楽しんでいる部分もあり無言フォロー多めですすみません…。ツイート数多め・あらぶり多めなの…`     | `ROMって楽しんでいる部分もあり無言フォロー多めですすみません…。ツイート数多め・あらぶり多めなの… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    336 B | `アッサム山中の趣味用アカ。当分の間、選挙啓発用としても使っていきます。このアカウントがアッサム山中…`     | `アッサム山中の趣味用アカ。当分の間、選挙啓発用としても使っていきます。このアカウントがアッサム山中… ←.description– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)` |
-| <0.1% |    336 B | `ブリヂストンのスポーツタイヤ「POTENZA」のアカウントです。レースやタイヤの事などをつぶやきま…`     | `ブリヂストンのスポーツタイヤ「POTENZA」のアカウントです。レースやタイヤの事などをつぶやきま… ←.description– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)` |
-| <0.1% |    336 B | `define unhandled rejections behavior. Options are…`     | `define unhandled rejections behavior. Options are… ←.helpText– Object ←.345– array ←.table– Map ←(several paths)– (GC root)`                    |
-| <0.1% |    328 B | `ﾟ.＊97line おさらに貢いでる系女子＊.゜                         …`     | `ﾟ.＊97line おさらに貢いでる系女子＊.゜                         … ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    320 B | `ニコ動で踊り手やってます!!応援本当に嬉しいですありがとうございます!!　ぽっちゃりだけど前向きに…`     | `ニコ動で踊り手やってます!!応援本当に嬉しいですありがとうございます!!　ぽっちゃりだけど前向きに… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    312 B | `【無断転載禁止･コピペ禁止・非公式RT禁止】【必読！】⇒ http://t.co/nuUvfUVD…`     | `【無断転載禁止･コピペ禁止・非公式RT禁止】【必読！】⇒ http://t.co/nuUvfUVD… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    304 B | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み…` | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み… ←.text– Object ←(several paths)– (GC root)`                                              |
-| <0.1% |    304 B | `RT @AFmbsk: @samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印…`  | `RT @AFmbsk: @samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印… ←.text– Object ←(several paths)– (GC root)`                                               |
-| <0.1% |    304 B | `ヤー・チャイカ。紫宝勢の末席くらいでQMAやってます。 \n9/13（土）「九州杯」今年も宜しくお願…`    | `ヤー・チャイカ。紫宝勢の末席くらいでQMAやってます。 \n9/13（土）「九州杯」今年も宜しくお願… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                           |
-| <0.1% |    304 B | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／…`     | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／… ←.description– Object ←.user– Object ←(several paths)– (GC root)`                            |
-| <0.1% |    296 B | `RT @omo_kko: ラウワン脱出→友達が家に連んで帰ってって言うから友達ん家に乗せて帰る(1…`     | `RT @omo_kko: ラウワン脱出→友達が家に連んで帰ってって言うから友達ん家に乗せて帰る(1… ←.text– Object ←(several paths)– (GC root)`                                                  |
-| <0.1% |    296 B | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`     | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←(several paths)– (GC root)`                                                  |
-| <0.1% |    296 B | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`     | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←(several paths)– (GC root)`                                                  |
-| <0.1% |    296 B | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`     | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←(several paths)– (GC root)`                                                  |
+|    % |     Size | Instances | Paths | Value                                                 | Example path                                                                                                                                                 |
+| ---: | -------: | --------: | ----: | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0.3% | 16.8 KiB |        58 |     1 | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな…`  | `RT @shiawaseomamori: 一に止まると書いて、正しいという意味だなんて、この年にな… ←.text– Object ←(several paths)– (GC root)`                                                              |
+| 0.3% | 16.8 KiB |        58 |     1 | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると…`  | `一に止まると書いて、正しいという意味だなんて、この年になるまで知りませんでした。 人は生きていると… ←.text– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                   |
+| 0.2% | 11.8 KiB |       503 |     6 | `ja`                                                  | `ja ←.lang– Object ←(several paths)– (GC root)`                                                                                                              |
+| 0.2% | 10.8 KiB |       153 |     2 | `https://abs.twimg.com/images/themes/theme1/bg.png`   | `https://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url_https– Object ←.user– Object ←(several paths)– (GC root)`                  |
+| 0.2% | 9.97 KiB |        58 |     1 | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ …` | `自分が幸せだと周りも幸せにできる！  \nそんな人生を精一杯生きるために必要な言葉をお届けします♪ … ←.description– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`            |
+| 0.2% | 9.56 KiB |       153 |     2 | `http://abs.twimg.com/images/themes/theme1/bg.png`    | `http://abs.twimg.com/images/themes/theme1/bg.png ←.profile_background_image_url– Object ←.user– Object ←(several paths)– (GC root)`                         |
+| 0.2% | 9.06 KiB |        58 |     1 | `<a href="https://twitter.com/shiawaseomamori" rel…`  | `<a href="https://twitter.com/shiawaseomamori" rel… ←.source– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                 |
+| 0.1% | 7.31 KiB |       312 |     4 | `C0DEED`                                              | `C0DEED ←.profile_background_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                       |
+| 0.1% | 5.44 KiB |        58 |     1 | `http://pbs.twimg.com/profile_images/5017424376062…`  | `http://pbs.twimg.com/profile_images/5017424376062… ←.profile_image_url– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`       |
+| 0.1% | 5.44 KiB |        58 |     1 | `https://pbs.twimg.com/profile_images/501742437606…`  | `https://pbs.twimg.com/profile_images/501742437606… ←.profile_image_url_https– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)` |
+| 0.1% | 4.53 KiB |        58 |     1 | `https://pbs.twimg.com/profile_banners/2745121514/…`  | `https://pbs.twimg.com/profile_banners/2745121514/… ←.profile_banner_url– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`      |
+| 0.1% | 4.05 KiB |       173 |     2 | `recent`                                              | `recent ←.result_type– Object ←.metadata– Object ←(several paths)– (GC root)`                                                                                |
+| 0.1% | 3.87 KiB |       165 |     2 | `333333`                                              | `333333 ←.profile_text_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
+| 0.1% | 3.75 KiB |       160 |     2 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                     |
+| 0.1% | 3.68 KiB |       157 |     2 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
+| 0.1% | 3.63 KiB |       116 |     2 | `2745121514`                                          | `2745121514 ←.id_str– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                          |
+| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
+| 0.1% | 3.63 KiB |       116 |     2 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                |
+| 0.1% | 2.72 KiB |        58 |     1 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                 |
+| 0.1% | 2.72 KiB |        58 |     1 | `Tue Aug 19 14:45:19 +0000 2014`                      | `Tue Aug 19 14:45:19 +0000 2014 ←.created_at– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                  |
 
 #### Concatenated string
 
-|     % | Size | Value                   | Path                                                |
-| ----: | ---: | ----------------------- | --------------------------------------------------- |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
-| <0.1% | 32 B | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)` |
+|     % |     Size | Instances | Paths | Value                   | Example path                                                                                                        |
+| ----: | -------: | --------: | ----: | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+|  0.3% | 13.9 KiB |       444 |     1 | `(concatenated string)` | `(concatenated string) ←(several paths)– (GC root)`                                                                 |
+| <0.1% |    416 B |        13 |     1 | `(concatenated string)` | `(concatenated string) ←.first– (concatenated string) ←(several paths)– (GC root)`                                  |
+| <0.1% |    320 B |        10 |     1 | `(concatenated string)` | `(concatenated string) ←.first– (concatenated string) ←.first– (concatenated string) ←(several paths)– (GC root)`   |
+| <0.1% |     96 B |         3 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ←(several paths)– (GC root)`                                 |
+| <0.1% |     64 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ←.second– (concatenated string) ←(several paths)– (GC root)` |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←.name– get (node:internal/util:647:17) ←.get navigator– global`                             |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[97]– Array ←(several paths)– (GC root)`                                                    |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[98]– Array ←(several paths)– (GC root)`                                                    |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[99]– Array ←(several paths)– (GC root)`                                                    |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[100]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[101]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[102]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[103]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[104]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[105]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[106]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[107]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[108]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[109]– Array ←(several paths)– (GC root)`                                                   |
+| <0.1% |     32 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←[110]– Array ←(several paths)– (GC root)`                                                   |

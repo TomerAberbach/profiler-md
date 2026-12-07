@@ -62,7 +62,9 @@ import {
   groupConstructorNodes,
   matchConstructorRetainerGroups,
   matchFunctionRetainedNodeGroups,
+  mergeStrings,
   RetainerPaths,
+  stringValueKey,
 } from './diff.ts'
 import type {
   AggregatedHeapSnapshotDiff,
@@ -72,6 +74,7 @@ import type {
   DiffedHeapSnapshotEntity,
   DiffedHeapSnapshotFunction,
   DiffRetainerPaths,
+  MergedHeapSnapshotString,
   PathSnapshot,
   RetainerGroup,
 } from './diff.ts'
@@ -83,7 +86,7 @@ import {
   retainedColumns,
   stringColumns,
 } from './table.ts'
-import type { FunctionRow, NodeRow } from './table.ts'
+import type { FunctionRow, StringRow } from './table.ts'
 import type { HeapSnapshotNodeCategory, NodeLabel } from './type.ts'
 
 export const formatHeapSnapshot = (
@@ -183,7 +186,9 @@ export const formatHeapSnapshotDiff = (
     options,
     showsAnyEntry: showEntry =>
       [diff.constructors, diff.functions, diff.strings].some(entities =>
-        entities.some(entity => showDiffEntity(entity, diff, showEntry)),
+        entities.some((entity: AggregatedHeapSnapshotEntityDiff) =>
+          showDiffEntity(entity, diff, showEntry),
+        ),
       ),
     formatsAnyEntry:
       diff.constructors.length > 0 ||
@@ -780,15 +785,16 @@ const formatLargestStrings = ({
   shownPaths: ShownRetainerPaths
   options: FormattingProfileToMdOptions
 }): RootContent[] => {
-  const { heldSize, strings, context } = snapshot
-  const shownStrings = strings.filter(string =>
-    options.showEntry(string, context),
+  const { strings, context } = snapshot
+  const mergedStrings = mergeShownStrings(
+    strings.filter(string => options.showEntry(string, context)),
+    shownPaths.pathOf(snapshot),
   )
-  const selfSizeOf = (string: AggregatedHeapSnapshotString) => string.selfSize
+  const selfSizeOf = (string: MergedHeapSnapshotString) => string.selfSize
   const ranking = rankEntities({
-    entities: shownStrings,
+    entities: mergedStrings,
     categories: subsectionCategories({
-      entries: shownStrings,
+      entries: mergedStrings,
       selfValueOf: selfSizeOf,
       categoryOf: string => string.category,
       minCategoryShare: options.minCategoryShare,
@@ -811,12 +817,7 @@ const formatLargestStrings = ({
       formatEntityTable: entities =>
         formatTable(
           stringColumns(hasValues),
-          entities.map(string => ({
-            name: string.name,
-            size: string.selfSize,
-            total: heldSize,
-            path: shownPaths.ofNode(snapshot, string.id),
-          })),
+          entities.map(string => stringRowOf(string, snapshot, shownPaths)),
         ),
       headingLevel: 3,
       selfValueNoun: `self size`,
@@ -824,6 +825,30 @@ const formatLargestStrings = ({
     }),
   ]
 }
+
+/**
+ * Merges the strings that share a value. Merges those without a known value only
+ * when they share a size, a retainer path, and any placeholder, or they would all
+ * be one row.
+ */
+const mergeShownStrings = (
+  strings: AggregatedHeapSnapshotString[],
+  pathOf: (nodeOrdinal: number) => number,
+): MergedHeapSnapshotString[] => [
+  ...mergeStrings(
+    strings.filter(string => !hasUnknownValue(string)),
+    stringValueKey,
+  ).values(),
+  ...mergeStrings(
+    strings.filter(hasUnknownValue),
+    ({ id, name, selfSize }) => `${selfSize}:${pathOf(id)}:${name}`,
+  ).values(),
+]
+
+const hasUnknownValue = ({
+  name,
+  isPlaceholder = false,
+}: AggregatedHeapSnapshotString): boolean => name === undefined || isPlaceholder
 
 const formatDiffConstructors = ({
   diff,
@@ -1108,10 +1133,17 @@ const functionRowOf = (
   entity,
   size: entity.retainedSize,
   total: snapshot.heldSize,
-  instanceCount: entity.instanceOrdinals.length,
-  pathCount: new Set(entity.instanceOrdinals.map(shownPaths.pathOf(snapshot)))
-    .size,
-  examplePath: shownPaths.ofNode(snapshot, entity.id),
+  ...pathCellsOf(entity, snapshot, shownPaths),
+})
+
+const pathCellsOf = (
+  { id, instanceOrdinals }: { id: number; instanceOrdinals: number[] },
+  snapshot: AggregatedHeapSnapshot,
+  shownPaths: ShownRetainerPaths,
+): Pick<FunctionRow, `instanceCount` | `pathCount` | `examplePath`> => ({
+  instanceCount: instanceOrdinals.length,
+  pathCount: new Set(instanceOrdinals.map(shownPaths.pathOf(snapshot))).size,
+  examplePath: shownPaths.ofNode(snapshot, id),
 })
 
 const formatDiffFunctionRetainedNodes = ({
@@ -1266,9 +1298,12 @@ const formatDiffStrings = ({
     { categories, categoryOf },
   )
 
-  const rowOf = ({ base, current }: AggregatedHeapSnapshotEntityDiff) => ({
-    base: base && nodeRowOf(base, diff.base, shownPaths),
-    current: current && nodeRowOf(current, diff.current, shownPaths),
+  const rowOf = ({
+    base,
+    current,
+  }: AggregatedHeapSnapshotEntityDiff<MergedHeapSnapshotString>) => ({
+    base: base && stringRowOf(base, diff.base, shownPaths),
+    current: current && stringRowOf(current, diff.current, shownPaths),
   })
 
   return formatDiffEntitySections({
@@ -1280,15 +1315,15 @@ const formatDiffStrings = ({
   })
 }
 
-const nodeRowOf = (
-  entity: DiffedHeapSnapshotEntity,
+const stringRowOf = (
+  entity: MergedHeapSnapshotString,
   snapshot: AggregatedHeapSnapshot,
   shownPaths: ShownRetainerPaths,
-): NodeRow => ({
+): StringRow => ({
   name: entity.name,
   size: entity.selfSize,
   total: snapshot.heldSize,
-  path: shownPaths.ofNode(snapshot, entity.id),
+  ...pathCellsOf(entity, snapshot, shownPaths),
 })
 
 /**

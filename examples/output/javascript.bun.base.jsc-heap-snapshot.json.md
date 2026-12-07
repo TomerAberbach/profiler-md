@@ -1121,25 +1121,25 @@ Categories accounting for at least 1.0% of self size.
 
 #### String
 
-|     % |  Size | Path                                                                                                                                                                                 |
-| ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <0.1% | 374 B | `string ←.expanded_url– Object ←[0]– Array ←.urls– Object ←.entities– Object ←[42]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-| <0.1% | 336 B | `string ←.description– Object ←.user– Object ←[25]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| <0.1% | 334 B | `string ←.description– Object ←.user– Object ←.retweeted_status– Object ←[12]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`      |
-| <0.1% | 334 B | `string ←.description– Object ←.user– Object ←.retweeted_status– Object ←[17]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`      |
-| <0.1% | 332 B | `string ←.description– Object ←.user– Object ←[41]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| <0.1% | 326 B | `string ←.description– Object ←.user– Object ←[8]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                  |
-| <0.1% | 314 B | `string ←.description– Object ←.user– Object ←[99]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| <0.1% | 306 B | `string ←.description– Object ←.user– Object ←[57]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| <0.1% | 304 B | `string ←.text– Object ←[0]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                        |
-| <0.1% | 304 B | `string ←.description– Object ←.user– Object ←[6]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                  |
-| <0.1% | 298 B | `string ←.text– Object ←[8]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                        |
-| <0.1% | 298 B | `string ←.description– Object ←.user– Object ←[45]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
-| <0.1% | 296 B | `string ←.description– Object ←.user– Object ←.retweeted_status– Object ←[4]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`       |
-| <0.1% | 296 B | `string ←.text– Object ←.retweeted_status– Object ←[8]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                             |
-| <0.1% | 296 B | `string ←.text– Object ←[10]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                       |
-| <0.1% | 296 B | `string ←.text– Object ←.retweeted_status– Object ←[10]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                            |
-| <0.1% | 296 B | `string ←.text– Object ←[11]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                       |
-| <0.1% | 296 B | `string ←.text– Object ←.retweeted_status– Object ←[11]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                            |
-| <0.1% | 296 B | `string ←.text– Object ←[13]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                       |
-| <0.1% | 296 B | `string ←.text– Object ←.retweeted_status– Object ←[13]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                            |
+|     % |     Size | Instances | Paths | Example path                                                                                                                                                                         |
+| ----: | -------: | --------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|  0.3% | 4.32 KiB |       260 |     1 | `string ← (GC root)`                                                                                                                                                                 |
+|  0.2% | 2.27 KiB |       137 |     1 | `string ←(several paths)– GlobalObject ← (GC root)`                                                                                                                                  |
+|  0.1% | 1.41 KiB |        85 |     1 | `string ←(several paths)– (GC root)`                                                                                                                                                 |
+|  0.1% | 1.23 KiB |        74 |     1 | `string ←.name– Function ←(several paths)– GlobalObject ← (GC root)`                                                                                                                 |
+|  0.1% |    884 B |        52 |     1 | `string ←(several paths)– FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                                                                             |
+| <0.1% |    492 B |        12 |     1 | `string ←(several paths)– FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                                                                             |
+| <0.1% |    450 B |        25 |     1 | `string ←(several paths)– FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                                                                             |
+| <0.1% |    442 B |        26 |     1 | `string ←(several paths)– FunctionExecutable ←(several paths)– (GC root)`                                                                                                            |
+| <0.1% |    374 B |         1 |     1 | `string ←.expanded_url– Object ←[0]– Array ←.urls– Object ←.entities– Object ←[42]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+| <0.1% |    336 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[25]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
+| <0.1% |    334 B |         1 |     1 | `string ←.description– Object ←.user– Object ←.retweeted_status– Object ←[12]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`      |
+| <0.1% |    334 B |         1 |     1 | `string ←.description– Object ←.user– Object ←.retweeted_status– Object ←[17]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`      |
+| <0.1% |    332 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[41]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
+| <0.1% |    326 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[8]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                  |
+| <0.1% |    314 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[99]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
+| <0.1% |    306 B |        17 |     1 | `string ←(several paths)– GlobalObject ← (GC root)`                                                                                                                                  |
+| <0.1% |    306 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[57]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                 |
+| <0.1% |    304 B |         1 |     1 | `string ←.text– Object ←[0]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                        |
+| <0.1% |    304 B |         1 |     1 | `string ←.description– Object ←.user– Object ←[6]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                  |
+| <0.1% |    298 B |         1 |     1 | `string ←.text– Object ←[8]– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                                        |

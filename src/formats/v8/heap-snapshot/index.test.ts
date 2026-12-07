@@ -28,6 +28,7 @@ import {
   makeV8Node,
   makeV8Snapshot,
   NODE_TYPE_CLOSURE,
+  NODE_TYPE_CONCATENATED_STRING,
   NODE_TYPE_NATIVE,
   NODE_TYPE_OBJECT,
   NODE_TYPE_STRING,
@@ -223,6 +224,29 @@ const makeStringSnapshot = (value: string) =>
     strings: [``, `MyClass`, value],
   })
 
+// A snapshot of a 60 B and a 40 B string node of the given type and values.
+const makeStringsSnapshot = (type: number, values: string[]) =>
+  makeV8Snapshot({
+    nodeCount: 3,
+    edgeCount: 2,
+    nodes: [
+      ...makeV8Node({
+        type: NODE_TYPE_SYNTHETIC,
+        name: 0,
+        id: 1,
+        selfSize: 0,
+        edgeCount: 2,
+      }),
+      ...makeV8Node({ type, name: 1, id: 3, selfSize: 60, edgeCount: 0 }),
+      ...makeV8Node({ type, name: 2, id: 5, selfSize: 40, edgeCount: 0 }),
+    ],
+    edges: [
+      ...makeV8Edge({ type: EDGE_TYPE_HIDDEN, nameOrIndex: 0, toNode: 6 }),
+      ...makeV8Edge({ type: EDGE_TYPE_HIDDEN, nameOrIndex: 0, toNode: 12 }),
+    ],
+    strings: [``, ...values],
+  })
+
 const property = (name: number, toOrdinal: number) =>
   makeV8Edge({
     type: EDGE_TYPE_PROPERTY,
@@ -399,14 +423,18 @@ describe(`convert`, () => {
         {
           '%': `26.1%`,
           Size: `110 B`,
+          Instances: `1`,
+          Paths: `1`,
           Value: `hello world`,
-          Path: `hello world ← (GC root)`,
+          'Example path': `hello world ← (GC root)`,
         },
         {
           '%': `0.0%`,
           Size: `0 B`,
+          Instances: `1`,
+          Paths: `1`,
           Value: `file:///project/src/a.ts`,
-          Path: `file:///project/src/a.ts ← (GC root)`,
+          'Example path': `file:///project/src/a.ts ← (GC root)`,
         },
       ],
     ])
@@ -496,14 +524,18 @@ describe(`convert`, () => {
         {
           '%': `26.1%`,
           Size: `110 B`,
+          Instances: `1`,
+          Paths: `1`,
           Value: `hello world`,
-          Path: `hello world ← (GC root)`,
+          'Example path': `hello world ← (GC root)`,
         },
         {
           '%': `0.0%`,
           Size: `0 B`,
+          Instances: `1`,
+          Paths: `1`,
           Value: `file:///home/user/project/lib/a.ts`,
-          Path: `file:///home/user/project/lib/a.ts ← (GC root)`,
+          'Example path': `file:///home/user/project/lib/a.ts ← (GC root)`,
         },
       ],
     ])
@@ -830,8 +862,10 @@ describe(`convert`, () => {
           {
             '%': `37.5%`,
             Size: `120 B`,
+            Instances: `1`,
+            Paths: `1`,
             Value: shown,
-            Path: `${shown} ← (GC root)`,
+            'Example path': `${shown} ← (GC root)`,
           },
         ],
       ])
@@ -1311,6 +1345,34 @@ describe(`convert`, () => {
     ])
   })
 
+  test.each([
+    {
+      scenario: `concatenated strings, whose values V8 omits`,
+      type: NODE_TYPE_CONCATENATED_STRING,
+      values: [`(concatenated string)`, `(concatenated string)`],
+    },
+    {
+      scenario: `strings of different sizes that V8 cut to the same prefix`,
+      type: NODE_TYPE_STRING,
+      values: [`x`.repeat(1024), `x`.repeat(1024)],
+    },
+    {
+      scenario: `strings that differ only in how they write a newline`,
+      type: NODE_TYPE_STRING,
+      values: [`a\nb`, String.raw`a\nb`],
+    },
+  ])(`does not merge $scenario`, ({ type, values }) => {
+    const md = convertJsonToMd(
+      v8HeapSnapshotFormatSpec,
+      makeStringsSnapshot(type, values),
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(
+      largestStringsTables(md).map(table => table.map(row => row.Size)),
+    ).toStrictEqual([[`60 B`, `40 B`]])
+  })
+
   test(`a string holding a synthetic entry's name is shown`, () => {
     const md = convertJsonToMd(
       v8HeapSnapshotFormatSpec,
@@ -1323,8 +1385,10 @@ describe(`convert`, () => {
         {
           '%': `37.5%`,
           Size: `120 B`,
+          Instances: `1`,
+          Paths: `1`,
           Value: `(module)`,
-          Path: `(module) ← (GC root)`,
+          'Example path': `(module) ← (GC root)`,
         },
       ],
     ])
