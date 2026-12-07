@@ -769,6 +769,7 @@ const formatFunctionRetainedNodes = ({
       retainedNodes.map(retainedNode => ({
         entity: retainedNode.node,
         size: retainedNode.node.selfSize,
+        retainedSize: retainedNode.node.retainedSize,
         total: fn.retainedSize,
         path: shownPaths.ofRetainedNode(snapshot, retainedNode, functionName),
       })),
@@ -1133,6 +1134,7 @@ const functionRowOf = (
   entity,
   size: entity.retainedSize,
   total: snapshot.heldSize,
+  selfSize: entity.selfSize,
   ...pathCellsOf(entity, snapshot, shownPaths),
 })
 
@@ -1175,6 +1177,7 @@ const formatDiffFunctionRetainedNodes = ({
     columns: retainedColumns(`Path to function`, hasLocation, options),
     rowOf: (group, size, total) => ({
       entity: group.node,
+      retainedSize: group.retainedSize,
       path: shownPaths.ofSteps(
         group.node,
         retainerPaths.within.paths.stepsOf(group.path),

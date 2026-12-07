@@ -1120,6 +1120,12 @@ const groupInstancesByPath = (
  */
 export type DiffedRetainedNodeGroup = RetainerGroup & {
   node: AggregatedHeapSnapshotNode
+
+  /**
+   * The summed retained sizes of the nodes. Nodes with one path can't dominate
+   * one another, so their retained nodes are disjoint.
+   */
+  retainedSize: number
 }
 
 /** Pairs a function's shown retained node groups across a diff's sides. */
@@ -1176,8 +1182,10 @@ export const groupFunctionRetainedNodes = (
     const group = keyToGroup.get(key)
     if (group) {
       group.selfSize += node.selfSize
+      group.retainedSize += node.retainedSize
     } else {
-      keyToGroup.set(key, { path, node, selfSize: node.selfSize })
+      const { selfSize, retainedSize } = node
+      keyToGroup.set(key, { path, node, selfSize, retainedSize })
     }
   }
   return [...keyToGroup.values()]

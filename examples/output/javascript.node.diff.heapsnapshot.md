@@ -134,9 +134,9 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 Functions with the largest increase in instance bytes, including nodes only the instances keep alive.
 
-|  Change |  Delta |     % |     Retained | Instances | Paths | Name    | Location                   | Example path                        |
-| ------: | -----: | ----: | -----------: | --------: | ----: | ------- | -------------------------- | ----------------------------------- |
-| +154.5% | +136 B | <0.1% | 88 B → 224 B |         1 |     1 | `isURL` | `node:internal/url:770:15` | `isURL ←(several paths)– (GC root)` |
+|  Change |  Delta |     % |     Retained | Self | Instances | Paths | Name    | Location                   | Example path                        |
+| ------: | -----: | ----: | -----------: | ---: | --------: | ----: | ------- | -------------------------- | ----------------------------------- |
+| +154.5% | +136 B | <0.1% | 88 B → 224 B | 64 B |         1 |     1 | `isURL` | `node:internal/url:770:15` | `isURL ←(several paths)– (GC root)` |
 
 ### Retained nodes
 
@@ -144,9 +144,9 @@ Retained nodes with the largest change in contribution to each function's retain
 
 #### `isURL` (`node:internal/url:770:15`)
 
-| Change |  Delta |            % |        Self | Name                      | Location    | Path to function                                                                                           |
-| -----: | -----: | -----------: | ----------: | ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-|    new | +136 B | 0.0% → 60.7% | 0 B → 136 B | `system / FeedbackVector` | `<unknown>` | `system / FeedbackVector ←.value– system / FeedbackCell ←.feedback_cell– isURL (node:internal/url:770:15)` |
+| Change |  Delta |            % |        Self |    Retained | Name                      | Location    | Path to function                                                                                           |
+| -----: | -----: | -----------: | ----------: | ----------: | ------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+|    new | +136 B | 0.0% → 60.7% | 0 B → 136 B | 0 B → 136 B | `system / FeedbackVector` | `<unknown>` | `system / FeedbackVector ←.value– system / FeedbackCell ←.feedback_cell– isURL (node:internal/url:770:15)` |
 
 ## Largest strings
 

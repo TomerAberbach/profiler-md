@@ -409,6 +409,7 @@ describe(`convert`, () => {
         {
           '%': `15.2%`,
           Retained: `64 B`,
+          Self: `64 B`,
           Instances: `1`,
           Paths: `1`,
           Name: `myFn`,
@@ -509,6 +510,7 @@ describe(`convert`, () => {
         {
           '%': `15.2%`,
           Retained: `64 B`,
+          Self: `64 B`,
           Instances: `1`,
           Paths: `1`,
           Name: `myFn`,
@@ -592,6 +594,7 @@ describe(`convert`, () => {
       Delta: `+64 B`,
       '%': `0.0% → 15.2%`,
       Retained: `0 B → 64 B`,
+      Self: `0 B → 64 B`,
       Instances: `0 → 1`,
       Paths: `0 → 1`,
       Name: `myFn`,
@@ -603,6 +606,7 @@ describe(`convert`, () => {
       Delta: `-64 B`,
       '%': `15.2% → 0.0%`,
       Retained: `64 B → 0 B`,
+      Self: `64 B → 0 B`,
       Instances: `1 → 0`,
       Paths: `1 → 0`,
       Name: `myFn`,
@@ -762,12 +766,14 @@ describe(`convert`, () => {
         {
           '%': `92.6%`,
           Self: `800 B`,
+          Retained: `800 B`,
           Name: `Array`,
           Path: `Array ←.data– Joint ←(several Owner paths)– (GC root)`,
         },
         {
           '%': `1.9%`,
           Self: `16 B`,
+          Retained: `816 B`,
           Name: `Joint`,
           Path: `Joint ←(several Owner paths)– (GC root)`,
         },
@@ -905,6 +911,7 @@ describe(`convert`, () => {
         {
           '%': `66.7%`,
           Self: `128 B`,
+          Retained: `128 B`,
           Name: `payload`,
           Path: `payload ←.${propertyName}– myFn`,
         },
@@ -930,6 +937,7 @@ describe(`convert`, () => {
           {
             '%': `66.7%`,
             Self: `128 B`,
+            Retained: `128 B`,
             Name: `payload`,
             Path: `payload ←.${shown}– myFn`,
           },
@@ -1234,6 +1242,7 @@ describe(`convert`, () => {
         {
           '%': `66.7%`,
           Self: `128 B`,
+          Retained: `128 B`,
           Name: `payload`,
           Path: `payload ←.data– myFn`,
         },
@@ -1253,6 +1262,7 @@ describe(`convert`, () => {
         {
           '%': `100.0%`,
           Retained: `192 B`,
+          Self: `64 B`,
           Instances: `1`,
           Paths: `1`,
           Name: `myFn`,
@@ -1603,6 +1613,7 @@ test(`diffProfiles shows the change in the nodes a function's instances retain o
         Delta: `+800 B`,
         '%': `92.6% → 96.2%`,
         Self: `800 B → 1.56 KiB`,
+        Retained: `800 B → 1.56 KiB`,
         Name: `Array`,
         'Path to function': `Array ←.data– Joint ←(several Owner paths)– Owner`,
       },
@@ -1724,6 +1735,7 @@ test(`diffProfiles counts the nodes a merged function's unmerged entities retain
         Delta: `+800 B`,
         '%': `100.0%`,
         Retained: `848 B → 1.61 KiB`,
+        Self: `48 B`,
         Instances: `2`,
         Paths: `2`,
         Name: `Foo`,

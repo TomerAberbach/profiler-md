@@ -103,6 +103,7 @@ export const constructorRetainerGroupColumns: Table<ConstructorRetainerGroupRow>
 /** A function's row on one side. */
 export type FunctionRow = SizeRow & {
   entity: LabeledEntity
+  selfSize: number
   instanceCount: number
   pathCount: number
   examplePath: string
@@ -114,6 +115,10 @@ export const functionColumns = (
   options: FormattingProfileToMdOptions,
 ): Table<FunctionRow> => [
   ...sizeColumns(`Retained`),
+  {
+    header: { content: `Self`, align: `right` },
+    cellOf: row => bytesCell(row.selfSize),
+  },
   instancesColumn,
   pathsColumn,
   ...entityColumns(`Name`, hasLocation, options),
@@ -123,6 +128,7 @@ export const functionColumns = (
 /** A retained node's row, located at its function or constructor. */
 type RetainedRow = SizeRow & {
   entity: LabeledEntity
+  retainedSize: number
   path: string
 }
 
@@ -136,6 +142,10 @@ export const retainedColumns = (
   options: FormattingProfileToMdOptions,
 ): Table<RetainedRow> => [
   ...sizeColumns(`Self`),
+  {
+    header: { content: `Retained`, align: `right` },
+    cellOf: row => bytesCell(row.retainedSize),
+  },
   ...entityColumns(`Name`, hasLocation, options),
   { header: pathHeader, cellOf: row => codeCell(row.path) },
 ]
