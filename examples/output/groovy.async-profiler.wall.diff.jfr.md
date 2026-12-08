@@ -57,7 +57,7 @@ Call paths to the hottest and most changed functions.
 │       │       └── 178 → 192 samples (6.6%) 2 more callees, led by (3.3%) VMThread::run
 │       └── … 89 → 96 samples (3.3%) __ulock_wait at libsystem_kernel.dylib
 ├── … 89 → 96 samples (3.3%) mach_msg2_trap at libsystem_kernel.dylib
-├── 5 → 0 samples (0.2% → 0.0%) (anonymous)
+├── 5 → 0 samples (0.2% → 0.0%) (no call stack)
 └── 354 → 382 samples (13.2% → 13.1%) 7 more root frames, led by (3.3%) run() at java.lang.ref.Finalizer$FinalizerThread
 ```
 
@@ -173,7 +173,7 @@ Functions with the largest decrease in samples collected within the function bod
 
 |  Change | Delta |            % | Wall clock samples | Function                                          | Location                                     |
 | ------: | ----: | -----------: | -----------------: | ------------------------------------------------- | -------------------------------------------- |
-| removed |    -5 |  0.2% → 0.0% |              5 → 0 | `(anonymous)`                                     | `<unknown>`                                  |
+| removed |    -5 |  0.2% → 0.0% |              5 → 0 | `(no call stack)`                                 | `<unknown>`                                  |
 | removed |    -4 |  0.1% → 0.0% |              4 → 0 | `Node::is_CFG`                                    | `libjvm.dylib`                               |
 | removed |    -4 |  0.1% → 0.0% |              4 → 0 | `Matcher::match_tree`                             | `libjvm.dylib`                               |
 |  -57.1% |    -4 |  0.3% → 0.1% |              7 → 3 | `PhaseChaitin::build_ifg_physical`                | `libjvm.dylib`                               |

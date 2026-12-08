@@ -57,7 +57,7 @@ Call paths to the hottest functions.
 │       │       └── 178 samples (6.6%) 2 more callees, led by (3.3%) VMThread::run
 │       └── … 89 samples (3.3%) __ulock_wait at libsystem_kernel.dylib
 ├── … 89 samples (3.3%) mach_msg2_trap at libsystem_kernel.dylib
-├── 5 samples (0.2%) (anonymous)
+├── 5 samples (0.2%) (no call stack)
 └── 354 samples (13.2%) 6 more root frames, led by (3.3%) run() at java.lang.ref.Finalizer$FinalizerThread
 ```
 
@@ -78,7 +78,7 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.3% |                  7 | `PhaseChaitin::Split`                             | `libjvm.dylib`             |
 |  0.2% |                  5 | `PhaseChaitin::elide_copy`                        | `libjvm.dylib`             |
 |  0.2% |                  5 | `Node::dominates`                                 | `libjvm.dylib`             |
-|  0.2% |                  5 | `(anonymous)`                                     | `<unknown>`                |
+|  0.2% |                  5 | `(no call stack)`                                 | `<unknown>`                |
 |  0.1% |                  4 | `Node::is_CFG`                                    | `libjvm.dylib`             |
 |  0.1% |                  4 | `IndexSetIterator::advance_and_next`              | `libjvm.dylib`             |
 |  0.1% |                  4 | `Matcher::match_tree`                             | `libjvm.dylib`             |

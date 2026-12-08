@@ -55,7 +55,7 @@ Call paths to the hottest and most changed functions.
 │   │           ├── … 80.0ms → 100.0ms (4.3% → 5.0%) parse at /usr/lib/python3.11/ast.py
 │   │           └── 90.0ms → 80.0ms (4.9% → 4.0%) _stringify_ast at /venv/lib/python3.11/site-packages/black/parsing.py …
 │   └── 10.0ms → 20.0ms (0.5% → 1.0%) _get_module_details …
-└── 50.0ms → 70.0ms (2.7% → 3.5%) (anonymous)
+└── 50.0ms → 70.0ms (2.7% → 3.5%) (no call stack)
 ```
 
 ## Hottest functions
@@ -79,7 +79,7 @@ Functions with the largest increase in time spent within the function body, excl
 |  +66.7% | +20.00ms | 1.6% → 2.5% |   30.0ms → 50.0ms |   3 → 5 | `visit_default`                     | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 |  +66.7% | +20.00ms | 1.6% → 2.5% |   30.0ms → 50.0ms |   3 → 5 | `update_sibling_maps`               | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`       |
 |  +40.0% | +20.00ms | 2.7% → 3.5% |   50.0ms → 70.0ms |   5 → 7 | `_stringify_ast`                    | `/venv/lib/python3.11/site-packages/black/parsing.py`         |
-|  +40.0% | +20.00ms | 2.7% → 3.5% |   50.0ms → 70.0ms |   5 → 7 | `(anonymous)`                       | `<unknown>`                                                   |
+|  +40.0% | +20.00ms | 2.7% → 3.5% |   50.0ms → 70.0ms |   5 → 7 | `(no call stack)`                   | `<unknown>`                                                   |
 |     new | +20.00ms | 0.0% → 1.0% |      0ms → 20.0ms |   0 → 2 | `maybe_empty_lines`                 | `/venv/lib/python3.11/site-packages/black/lines.py`           |
 |     new | +20.00ms | 0.0% → 1.0% |      0ms → 20.0ms |   0 → 2 | `delimiter_split`                   | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
 |     new | +20.00ms | 0.0% → 1.0% |      0ms → 20.0ms |   0 → 2 | `visit_INDENT`                      | `/venv/lib/python3.11/site-packages/black/linegen.py`         |
@@ -127,9 +127,9 @@ Functions with the largest increase in time spent within the function body, excl
 
 ##### Unknown
 
-| Change |    Delta |           % |            Time | Samples | Function      | Location    |
-| -----: | -------: | ----------: | --------------: | ------: | ------------- | ----------- |
-| +40.0% | +20.00ms | 2.7% → 3.5% | 50.0ms → 70.0ms |   5 → 7 | `(anonymous)` | `<unknown>` |
+| Change |    Delta |           % |            Time | Samples | Function          | Location    |
+| -----: | -------: | ----------: | --------------: | ------: | ----------------- | ----------- |
+| +40.0% | +20.00ms | 2.7% → 3.5% | 50.0ms → 70.0ms |   5 → 7 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 
@@ -924,9 +924,9 @@ Functions with the largest increase in time spent within the function and its ca
 
 ##### Unknown
 
-| Change |    Delta |           % |            Time | Samples | Function      | Location    |
-| -----: | -------: | ----------: | --------------: | ------: | ------------- | ----------- |
-| +40.0% | +20.00ms | 2.7% → 3.5% | 50.0ms → 70.0ms |   5 → 7 | `(anonymous)` | `<unknown>` |
+| Change |    Delta |           % |            Time | Samples | Function          | Location    |
+| -----: | -------: | ----------: | --------------: | ------: | ----------------- | ----------- |
+| +40.0% | +20.00ms | 2.7% → 3.5% | 50.0ms → 70.0ms |   5 → 7 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 

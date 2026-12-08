@@ -225,7 +225,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`empty stack samples count under an anonymous function`, () => {
+  test(`empty stack samples count as having no call stack`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [
         { stackFrames: [] },
@@ -259,7 +259,7 @@ describe(`convert`, () => {
           '%': `80.0%`,
           Time: `200.0ms`,
           Samples: `2`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
         {

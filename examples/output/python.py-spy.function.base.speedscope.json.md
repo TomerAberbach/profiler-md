@@ -55,7 +55,7 @@ Call paths to the hottest functions.
 │           ├── … 160.0ms (7.0%) parse at /usr/lib/python3.11/ast.py
 │           └── 100.0ms (4.4%, self 3.5%) _stringify_ast at /venv/lib/python3.11/site-packages/black/parsing.py
 │               └── 20.0ms (0.9%) _stringify_ast_with_new_parent
-└── 70.0ms (3.1%) (anonymous)
+└── 70.0ms (3.1%) (no call stack)
 ```
 
 ## Hottest functions
@@ -75,7 +75,7 @@ Functions with the most time spent within the function body, excluding callees.
 |  3.9% |  90.0ms |       9 | `mark`              | `/venv/lib/python3.11/site-packages/black/brackets.py`          |
 |  3.5% |  80.0ms |       8 | `_stringify_ast`    | `/venv/lib/python3.11/site-packages/black/parsing.py`           |
 |  3.5% |  80.0ms |       8 | `__init__`          | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
-|  3.1% |  70.0ms |       7 | `(anonymous)`       | `<unknown>`                                                     |
+|  3.1% |  70.0ms |       7 | `(no call stack)`   | `<unknown>`                                                     |
 |  2.6% |  60.0ms |       6 | `changed`           | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
 |  2.6% |  60.0ms |       6 | `push`              | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 |  2.2% |  50.0ms |       5 | `__init__`          | `<string>`                                                      |
@@ -128,9 +128,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 3.1% | 70.0ms |       7 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 3.1% | 70.0ms |       7 | `(no call stack)` | `<unknown>` |
 
 ##### Ours
 
@@ -546,9 +546,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 3.1% | 70.0ms |       7 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 3.1% | 70.0ms |       7 | `(no call stack)` | `<unknown>` |
 
 ##### Ours
 

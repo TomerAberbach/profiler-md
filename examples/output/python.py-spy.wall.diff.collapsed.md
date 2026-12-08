@@ -54,7 +54,7 @@ Call paths to the hottest and most changed functions.
 │   │           └── 8 → 11 samples (3.7% → 5.3%, self 3.7% → 2.9%) _stringify_ast at black/parsing.py
 │   │               └── … 0 → 5 samples (0.0% → 2.4%) _stringify_ast_with_new_parent at black/parsing.py
 │   └── 6 → 4 samples (2.8% → 1.9%) _get_module_details …
-└── 9 → 12 samples (4.2% → 5.8%) (anonymous)
+└── 9 → 12 samples (4.2% → 5.8%) (no call stack)
 ```
 
 ## Hottest functions
@@ -75,7 +75,7 @@ Functions with the largest increase in samples collected within the function bod
 | +400.0% |    +4 | 0.5% → 2.4% |   1 → 5 | `convert_one_fmt_off_pair`       | `black/comments.py`       |
 |  +75.0% |    +3 | 1.9% → 3.4% |   4 → 7 | `mark`                           | `black/brackets.py`       |
 | +300.0% |    +3 | 0.5% → 1.9% |   1 → 4 | `__init__`                       | `blib2to3/pytree.py`      |
-|  +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(anonymous)`                    | `<unknown>`               |
+|  +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(no call stack)`                | `<unknown>`               |
 |     new |    +2 | 0.0% → 1.0% |   0 → 2 | `clone`                          | `blib2to3/pytree.py`      |
 |     new |    +2 | 0.0% → 1.0% |   0 → 2 | `remove`                         | `blib2to3/pytree.py`      |
 | +100.0% |    +1 | 0.5% → 1.0% |   1 → 2 | `prefix`                         | `blib2to3/pytree.py`      |
@@ -115,9 +115,9 @@ Functions with the largest increase in samples collected within the function bod
 
 ##### Unknown
 
-| Change | Delta |           % | Samples | Function      | Location    |
-| -----: | ----: | ----------: | ------: | ------------- | ----------- |
-| +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(anonymous)` | `<unknown>` |
+| Change | Delta |           % | Samples | Function          | Location    |
+| -----: | ----: | ----------: | ------: | ----------------- | ----------- |
+| +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 
@@ -733,7 +733,7 @@ Functions with the largest increase in samples collected within the function and
 | +100.0% |    +3 |   1.4% → 2.9% |   3 → 6 | `convert_one_fmt_off_pair`       | `black/comments.py`       |
 | +100.0% |    +3 |   1.4% → 2.9% |   3 → 6 | `normalize_fmt_off`              | `black/comments.py`       |
 | +150.0% |    +3 |   0.9% → 2.4% |   2 → 5 | `hug_power_op`                   | `black/trans.py`          |
-|  +33.3% |    +3 |   4.2% → 5.8% |  9 → 12 | `(anonymous)`                    | `<unknown>`               |
+|  +33.3% |    +3 |   4.2% → 5.8% |  9 → 12 | `(no call stack)`                | `<unknown>`               |
 |   +4.4% |    +2 | 20.9% → 22.6% | 45 → 47 | `visit_simple_stmt`              | `black/linegen.py`        |
 |  +11.8% |    +2 |   7.9% → 9.1% | 17 → 19 | `append`                         | `black/lines.py`          |
 |     new |    +2 |   0.0% → 1.0% |   0 → 2 | `preceding_leaf`                 | `black/nodes.py`          |
@@ -767,9 +767,9 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Unknown
 
-| Change | Delta |           % | Samples | Function      | Location    |
-| -----: | ----: | ----------: | ------: | ------------- | ----------- |
-| +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(anonymous)` | `<unknown>` |
+| Change | Delta |           % | Samples | Function          | Location    |
+| -----: | ----: | ----------: | ------: | ----------------- | ----------- |
+| +33.3% |    +3 | 4.2% → 5.8% |  9 → 12 | `(no call stack)` | `<unknown>` |
 
 #### Improvements
 

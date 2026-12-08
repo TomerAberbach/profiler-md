@@ -430,7 +430,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`counts events with an empty call stack as an anonymous frame`, () => {
+  test(`counts events with an empty call stack as having none`, () => {
     const bytes = makeJfr({
       methods: [{ name: `a`, className: `C` }],
       stackTraces: [{ frames: [{ method: 0, line: 1 }] }, { frames: [] }],
@@ -458,7 +458,7 @@ describe(`convert`, () => {
         {
           '%': `33.3%`,
           Samples: `1`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
       ],
@@ -491,7 +491,7 @@ describe(`convert`, () => {
           '%': `66.7%`,
           Size: `2 KiB`,
           Samples: `1`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
         {

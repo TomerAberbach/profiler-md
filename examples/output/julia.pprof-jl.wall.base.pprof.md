@@ -57,7 +57,7 @@ Call paths to the hottest functions.
 │   ├── … 836 samples (2.8%, self 2.7%) (::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})
 │   ├── … 223 samples (0.7%) BottomRF at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:84
 │   └── 1,391 samples (4.6%) 9 more callees, led by (3.3%) #write#81 at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl
-└── 6,789 samples (22.4%) (anonymous)
+└── 6,789 samples (22.4%) (no call stack)
 ```
 
 ## Hottest functions
@@ -68,7 +68,7 @@ Functions with the most samples collected within the function body, excluding ca
 
 |     % | Samples | Function                                                                                                                                                                                                                         | Location                                                                                             |
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 22.4% |   6,789 | `(anonymous)`                                                                                                                                                                                                                    | `<unknown>`                                                                                          |
+| 22.4% |   6,789 | `(no call stack)`                                                                                                                                                                                                                | `<unknown>`                                                                                          |
 | 22.0% |   6,675 | `_symbol`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/utils.jl:1`                                     |
 | 20.5% |   6,202 | `#write#79`                                                                                                                                                                                                                      | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/write.jl:157`                                   |
 |  6.8% |   2,072 | `indexed_iterate(::Tuple{Vector{UInt8}, Int64, Int64}, ::Int64, ::Int64)`                                                                                                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/tuple.jl:163`         |
@@ -147,7 +147,7 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                                                                                                                                                                                | Location    |
 | ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 22.4% |   6,789 | `(anonymous)`                                                                                                                                                                           | `<unknown>` |
+| 22.4% |   6,789 | `(no call stack)`                                                                                                                                                                       | `<unknown>` |
 |  3.1% |     934 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})`                                                                                                            | `<unknown>` |
 |  0.7% |     204 | `[unknown function]`                                                                                                                                                                    | `<unknown>` |
 | <0.1% |       3 | `#defaultminimum##0`                                                                                                                                                                    | `<unknown>` |
@@ -767,7 +767,7 @@ Functions with the most samples collected within the function and its callees.
 | 53.8% |  16,288 | `write`                                                            | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/write.jl:147`                                                |
 | 53.8% |  16,285 | `#write#79`                                                        | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/write.jl:157`                                                |
 | 53.6% |  16,235 | `#write#81`                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl`               |
-| 22.4% |   6,789 | `(anonymous)`                                                      | `<unknown>`                                                                                                       |
+| 22.4% |   6,789 | `(no call stack)`                                                  | `<unknown>`                                                                                                       |
 | 22.0% |   6,675 | `_symbol`                                                          | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/utils.jl:1`                                                  |
 | 22.0% |   6,675 | `getvalue`                                                         | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/utils.jl:187`                                                |
 | 18.0% |   5,442 | `defaultminimum`                                                   | `../profiler-md-julia-depot/packages/JSON3/jSAdy/src/write.jl:12`                                                 |
@@ -833,7 +833,7 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Samples | Function                                                                                                                                                                                | Location    |
 | ----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 77.6% |  23,486 | `[unknown function]`                                                                                                                                                                    | `<unknown>` |
-| 22.4% |   6,789 | `(anonymous)`                                                                                                                                                                           | `<unknown>` |
+| 22.4% |   6,789 | `(no call stack)`                                                                                                                                                                       | `<unknown>` |
 | 17.9% |   5,430 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})`                                                                                                            | `<unknown>` |
 | 17.9% |   5,410 | `#defaultminimum##0`                                                                                                                                                                    | `<unknown>` |
 | <0.1% |       4 | `(::JSON3.var\"#defaultminimum##0#defaultminimum##1\"{JSON3.Array{Int64, Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}}})(::Int64)` | `<unknown>` |

@@ -125,6 +125,9 @@ export const locationlessCategory = ({
   return name === ANONYMOUS_FUNCTION_NAME ? `unknown` : `native`
 }
 
+/** The name of the function stackless observations are attributed to. */
+export const STACKLESS_FUNCTION_NAME = `(no call stack)`
+
 /** The name of a function whose frame the profiler left unnamed. */
 export const ANONYMOUS_FUNCTION_NAME = `(anonymous)`
 

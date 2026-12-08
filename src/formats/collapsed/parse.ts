@@ -67,7 +67,7 @@ class CollapsedProfileBuilder {
     }
 
     // An empty stack is a stackless sample. Pass no frames so the aggregator
-    // attributes it to an anonymous function, not a lone empty frame.
+    // attributes it to none, not to a lone empty frame.
     const indices: readonly number[] =
       parsed.stack === `` ? [] : this.#internStackFrames(parsed.stack)
     // Collapsed stacks are root-to-leaf, but the aggregator requires

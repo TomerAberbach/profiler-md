@@ -57,7 +57,7 @@ Call paths to the hottest functions.
 │       │   └── … 10 samples (0.2%) __psynch_cvsignal at libsystem_kernel.dylib
 │       └── … 654 samples (10.6%, self 52.9% globally) __psynch_cvwait at libsystem_kernel.dylib
 ├── … 152 samples (2.5%) mach_msg2_trap at libsystem_kernel.dylib
-├── 152 samples (2.5%) (anonymous)
+├── 152 samples (2.5%) (no call stack)
 └── 605 samples (9.8%) 5 more root frames, led by (2.5%) run() at java.lang.ref.Reference$ReferenceHandler
 ```
 
@@ -75,7 +75,7 @@ Functions with the most samples collected within the function body, excluding ca
 |  3.3% |                206 | `accumulate(Double[], double[])`                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 |  2.5% |                152 | `mach_msg2_trap`                                          | `libsystem_kernel.dylib`                                   |
 |  2.5% |                152 | `__ulock_wait`                                            | `libsystem_kernel.dylib`                                   |
-|  2.5% |                152 | `(anonymous)`                                             | `<unknown>`                                                |
+|  2.5% |                152 | `(no call stack)`                                         | `<unknown>`                                                |
 |  1.9% |                117 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 |  1.7% |                103 | `findNearestCentroid()`                                   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 |  0.8% |                 49 | `forward_copy_longs`                                      | `<unknown>`                                                |
@@ -160,9 +160,9 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Unknown
 
-|    % | Wall clock samples | Function      | Location    |
-| ---: | -----------------: | ------------- | ----------- |
-| 2.5% |                152 | `(anonymous)` | `<unknown>` |
+|    % | Wall clock samples | Function          | Location    |
+| ---: | -----------------: | ----------------- | ----------- |
+| 2.5% |                152 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -790,9 +790,9 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Unknown
 
-|    % | Wall clock samples | Function      | Location    |
-| ---: | -----------------: | ------------- | ----------- |
-| 2.5% |                152 | `(anonymous)` | `<unknown>` |
+|    % | Wall clock samples | Function          | Location    |
+| ---: | -----------------: | ----------------- | ----------- |
+| 2.5% |                152 | `(no call stack)` | `<unknown>` |
 
 #### Callers
 

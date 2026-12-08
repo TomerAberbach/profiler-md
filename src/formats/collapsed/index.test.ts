@@ -357,7 +357,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`a stackless sample is counted and formatted as an anonymous function`, () => {
+  test(`a stackless sample is counted and formatted as having no call stack`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
       makeCollapsed([`main;work 6`, ` 4`]),
@@ -376,7 +376,7 @@ describe(`convert`, () => {
         {
           '%': `40.0%`,
           Samples: `4`,
-          Function: `(anonymous)`,
+          Function: `(no call stack)`,
           Location: `<unknown>`,
         },
       ],

@@ -55,7 +55,7 @@ Call paths to the hottest functions.
 │   │           └── 70.0ms (3.7%, self 2.1%) _stringify_ast at /venv/lib/python3.11/site-packages/black/parsing.py
 │   │               └── … 30.0ms (1.6%) _stringify_ast_with_new_parent at /venv/lib/python3.11/site-packages/black/parsing.py
 │   └── 20.0ms (1.1%) _get_module_details …
-└── 90.0ms (4.8%) (anonymous)
+└── 90.0ms (4.8%) (no call stack)
 ```
 
 ## Hottest functions
@@ -71,7 +71,7 @@ Functions with the most time spent within the function body, excluding callees.
 |  6.9% | 130.0ms |      13 | `generate_comments`              | `/venv/lib/python3.11/site-packages/black/comments.py`          |
 |  6.4% | 120.0ms |      12 | `get_features_used`              | `/venv/lib/python3.11/site-packages/black/__init__.py`          |
 |  4.8% |  90.0ms |       9 | `pop`                            | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
-|  4.8% |  90.0ms |       9 | `(anonymous)`                    | `<unknown>`                                                     |
+|  4.8% |  90.0ms |       9 | `(no call stack)`                | `<unknown>`                                                     |
 |  4.3% |  80.0ms |       8 | `generate_tokens`                | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/tokenize.py` |
 |  4.3% |  80.0ms |       8 | `push`                           | `/venv/lib/python3.11/site-packages/blib2to3/pgen2/parse.py`    |
 |  2.7% |  50.0ms |       5 | `changed`                        | `/venv/lib/python3.11/site-packages/blib2to3/pytree.py`         |
@@ -126,9 +126,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 4.8% | 90.0ms |       9 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 4.8% | 90.0ms |       9 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -493,9 +493,9 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Unknown
 
-|    % |   Time | Samples | Function      | Location    |
-| ---: | -----: | ------: | ------------- | ----------- |
-| 4.8% | 90.0ms |       9 | `(anonymous)` | `<unknown>` |
+|    % |   Time | Samples | Function          | Location    |
+| ---: | -----: | ------: | ----------------- | ----------- |
+| 4.8% | 90.0ms |       9 | `(no call stack)` | `<unknown>` |
 
 #### Callers
 

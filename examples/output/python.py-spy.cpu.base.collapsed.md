@@ -54,7 +54,7 @@ Call paths to the hottest functions.
 │   │           ├── … 15 samples (5.9%) parse at ast.py
 │   │           └── 8 samples (3.1%, self 2.7%) _stringify_ast at black/parsing.py
 │   └── 5 samples (2.0%) _get_module_details …
-└── 11 samples (4.3%) (anonymous)
+└── 11 samples (4.3%) (no call stack)
 ```
 
 ## Hottest functions
@@ -70,7 +70,7 @@ Functions with the most samples collected within the function body, excluding ca
 | 5.9% |      15 | `__init__`            | `blib2to3/pytree.py`         |
 | 5.9% |      15 | `__str__`             | `black/lines.py`             |
 | 5.9% |      15 | `parse`               | `ast.py`                     |
-| 4.3% |      11 | `(anonymous)`         | `<unknown>`                  |
+| 4.3% |      11 | `(no call stack)`     | `<unknown>`                  |
 | 3.5% |       9 | `parse_tokens`        | `blib2to3/pgen2/driver.py`   |
 | 3.5% |       9 | `generate_comments`   | `black/comments.py`          |
 | 2.7% |       7 | `_stringify_ast`      | `black/parsing.py`           |
@@ -117,9 +117,9 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Unknown
 
-|    % | Samples | Function      | Location    |
-| ---: | ------: | ------------- | ----------- |
-| 4.3% |      11 | `(anonymous)` | `<unknown>` |
+|    % | Samples | Function          | Location    |
+| ---: | ------: | ----------------- | ----------- |
+| 4.3% |      11 | `(no call stack)` | `<unknown>` |
 
 #### Lines
 
@@ -486,9 +486,9 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Unknown
 
-|    % | Samples | Function      | Location    |
-| ---: | ------: | ------------- | ----------- |
-| 4.3% |      11 | `(anonymous)` | `<unknown>` |
+|    % | Samples | Function          | Location    |
+| ---: | ------: | ----------------- | ----------- |
+| 4.3% |      11 | `(no call stack)` | `<unknown>` |
 
 #### Callers
 

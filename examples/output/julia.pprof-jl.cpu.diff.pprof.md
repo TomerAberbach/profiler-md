@@ -57,7 +57,7 @@ Call paths to the hottest and most changed functions.
 │   │   └── 392 → 406 samples (1.2% → 1.3%) length(::String) at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/strings/string.jl:540 …
 │   ├── … 942 → 911 samples (2.8% → 3.0%, self 2.7% → 2.9%) (::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})
 │   └── 1,757 → 1,590 samples (5.2%) 13 more callees, led by (3.1% → 3.0%) #write#81 at /nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl
-└── 7,750 → 7,435 samples (23.1% → 24.5%) (anonymous)
+└── 7,750 → 7,435 samples (23.1% → 24.5%) (no call stack)
 ```
 
 ## Hottest functions
@@ -150,7 +150,7 @@ Functions with the largest decrease in samples collected within the function bod
 |  -14.1% | -1,020 | 21.6% → 20.4% | 7,236 → 6,216 | `_symbol`                                                                                                                                                               | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:1`                                      |
 |   -9.2% |   -647 |         20.9% | 7,010 → 6,363 | `#write#79`                                                                                                                                                             | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157`                                    |
 |  -18.9% |   -434 |   6.9% → 6.1% | 2,300 → 1,866 | `indexed_iterate(::Tuple{Vector{UInt8}, Int64, Int64}, ::Int64, ::Int64)`                                                                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/tuple.jl:163`          |
-|   -4.1% |   -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(anonymous)`                                                                                                                                                           | `<unknown>`                                                                                           |
+|   -4.1% |   -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(no call stack)`                                                                                                                                                       | `<unknown>`                                                                                           |
 |  -18.5% |   -284 |   4.6% → 4.1% | 1,535 → 1,251 | `indexed_iterate`                                                                                                                                                       | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/tuple.jl:163`          |
 |  -20.0% |   -234 |   3.5% → 3.1% |   1,168 → 934 | `GenericMemory`                                                                                                                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:588`           |
 |   -5.0% |    -53 |   3.2% → 3.3% | 1,060 → 1,007 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})`                                                                                            | `<unknown>`                                                                                           |
@@ -197,7 +197,7 @@ Functions with the largest decrease in samples collected within the function bod
 
 | Change | Delta |             % |       Samples | Function                                                                     | Location    |
 | -----: | ----: | ------------: | ------------: | ---------------------------------------------------------------------------- | ----------- |
-|  -4.1% |  -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(anonymous)`                                                                | `<unknown>` |
+|  -4.1% |  -315 | 23.1% → 24.5% | 7,750 → 7,435 | `(no call stack)`                                                            | `<unknown>` |
 |  -5.0% |   -53 |   3.2% → 3.3% | 1,060 → 1,007 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
 | -15.5% |   -40 |   0.8% → 0.7% |     258 → 218 | `[unknown function]`                                                         | `<unknown>` |
 
@@ -1454,7 +1454,7 @@ Functions with the largest decrease in samples collected within the function and
 | -11.0% | -2,838 | 76.9% → 75.5% | 25,794 → 22,956 | `[unknown function]`                                                         | `<unknown>` |
 |  -8.9% |   -540 | 18.1% → 18.2% |   6,062 → 5,522 | `#defaultminimum##0`                                                         | `<unknown>` |
 |  -8.9% |   -539 | 18.1% → 18.2% |   6,081 → 5,542 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>` |
-|  -4.1% |   -315 | 23.1% → 24.5% |   7,750 → 7,435 | `(anonymous)`                                                                | `<unknown>` |
+|  -4.1% |   -315 | 23.1% → 24.5% |   7,750 → 7,435 | `(no call stack)`                                                            | `<unknown>` |
 
 ##### Standard library
 
