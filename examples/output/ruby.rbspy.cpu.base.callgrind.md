@@ -1,13 +1,14 @@
 # Sampling profile
 
-Collected 1,555 samples.
+Collected 1,583 samples.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
-| Native           | 53.5% |     832 |
-| Third-party      | 42.1% |     655 |
-| Unknown          |  3.7% |      57 |
+| Native           | 59.3% |     939 |
+| Third-party      | 35.6% |     564 |
+| Unknown          |  4.3% |      68 |
 | Standard library |  0.7% |      11 |
+| Ours             |  0.1% |       1 |
 
 Paths starting with `./` or `../` are relative to `/src/app/`.
 
@@ -17,28 +18,28 @@ Paths starting with `./` or `../` are relative to `/src/app/`.
 
 Functions with the most samples collected within the function body, excluding callees.
 
-|    % | Samples | Function                                                                 | Location                                                                                            |
-| ---: | ------: | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 9.5% |     148 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`       | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-| 6.0% |      94 | `Digest::Base#<< [c function]`                                           | `<unknown>`                                                                                         |
-| 5.1% |      79 | `Nokogiri::XML::NodeSet#each`                                            | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-| 4.5% |      70 | `Module#extend_object [c function]`                                      | `<unknown>`                                                                                         |
-| 3.7% |      57 | `Nokogiri::Gumbo.fragment [c function]`                                  | `<unknown>`                                                                                         |
-| 3.7% |      57 | `String#encode [c function]`                                             | `<unknown>`                                                                                         |
-| 3.0% |      46 | `block in decorate`                                                      | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
-| 2.8% |      44 | `String#gsub [c function]`                                               | `<unknown>`                                                                                         |
-| 2.0% |      31 | `Nokogiri::HTML4::Document.new [c function]`                             | `<unknown>`                                                                                         |
-| 1.9% |      30 | `String#gsub! [c function]`                                              | `<unknown>`                                                                                         |
-| 1.6% |      25 | `Kernel.require [c function]`                                            | `<unknown>`                                                                                         |
-| 1.5% |      24 | `String#split [c function]`                                              | `<unknown>`                                                                                         |
-| 1.5% |      24 | `block in _app_views_statuses_index_html_erb___3573933945962839437_3112` | `<unknown>`                                                                                         |
-| 1.4% |      21 | `Regexp#match? [c function]`                                             | `<unknown>`                                                                                         |
-| 1.3% |      20 | `Nokogiri::XML::Node#children [c function]`                              | `<unknown>`                                                                                         |
-| 1.3% |      20 | `Nokogiri::XML::Node#html_standard_serialize [c function]`               | `<unknown>`                                                                                         |
-| 1.0% |      16 | `Array#each`                                                             | `<unknown>`                                                                                         |
-| 1.0% |      16 | `Hash#merge [c function]`                                                | `<unknown>`                                                                                         |
-| 0.9% |      14 | `Nokogiri::HTML5::Node#write_to`                                         | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`               |
-| 0.9% |      14 | `Nokogiri::XML::Node#to_format`                                          | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
+|    % | Samples | Function                                                             | Location                                                                                            |
+| ---: | ------: | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 8.5% |     135 | `Module#extend_object [c function]`                                  | `<unknown>`                                                                                         |
+| 4.0% |      63 | `Nokogiri::Gumbo.fragment [c function]`                              | `<unknown>`                                                                                         |
+| 3.3% |      53 | `Nokogiri::XML::Node#html_standard_serialize [c function]`           | `<unknown>`                                                                                         |
+| 3.2% |      50 | `Digest::Base#<< [c function]`                                       | `<unknown>`                                                                                         |
+| 2.3% |      37 | `block in decorate`                                                  | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
+| 2.2% |      35 | `Kernel.require [c function]`                                        | `<unknown>`                                                                                         |
+| 2.0% |      31 | `Hash#merge [c function]`                                            | `<unknown>`                                                                                         |
+| 1.9% |      30 | `Nokogiri::HTML4::Document.new [c function]`                         | `<unknown>`                                                                                         |
+| 1.8% |      29 | `String#gsub! [c function]`                                          | `<unknown>`                                                                                         |
+| 1.6% |      26 | `Kernel#dup [c function]`                                            | `<unknown>`                                                                                         |
+| 1.6% |      25 | `Array#each`                                                         | `<unknown>`                                                                                         |
+| 1.5% |      24 | `Nokogiri::XML::NodeSet#each`                                        | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
+| 1.5% |      23 | `block in _app_views_statuses_index_html_erb__1809193347984176_3112` | `<unknown>`                                                                                         |
+| 1.3% |      21 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`   | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 1.3% |      20 | `Hash#transform_keys [c function]`                                   | `<unknown>`                                                                                         |
+| 1.3% |      20 | `String#encode [c function]`                                         | `<unknown>`                                                                                         |
+| 1.3% |      20 | `String#split [c function]`                                          | `<unknown>`                                                                                         |
+| 1.3% |      20 | `ActionView::OutputBuffer#<<`                                        | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                              |
+| 1.1% |      18 | `Nokogiri::HTML5::Node#write_to`                                     | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`               |
+| 1.1% |      17 | `Class#new [c function]`                                             | `<unknown>`                                                                                         |
 
 #### Categories
 
@@ -48,219 +49,212 @@ Categories accounting for at least 1.0% of self samples.
 
 |    % | Samples | Function                                                   | Location    |
 | ---: | ------: | ---------------------------------------------------------- | ----------- |
-| 6.0% |      94 | `Digest::Base#<< [c function]`                             | `<unknown>` |
-| 4.5% |      70 | `Module#extend_object [c function]`                        | `<unknown>` |
-| 3.7% |      57 | `Nokogiri::Gumbo.fragment [c function]`                    | `<unknown>` |
-| 3.7% |      57 | `String#encode [c function]`                               | `<unknown>` |
-| 2.8% |      44 | `String#gsub [c function]`                                 | `<unknown>` |
-| 2.0% |      31 | `Nokogiri::HTML4::Document.new [c function]`               | `<unknown>` |
-| 1.9% |      30 | `String#gsub! [c function]`                                | `<unknown>` |
-| 1.6% |      25 | `Kernel.require [c function]`                              | `<unknown>` |
-| 1.5% |      24 | `String#split [c function]`                                | `<unknown>` |
-| 1.4% |      21 | `Regexp#match? [c function]`                               | `<unknown>` |
-| 1.3% |      20 | `Nokogiri::XML::Node#children [c function]`                | `<unknown>` |
-| 1.3% |      20 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
-| 1.0% |      16 | `Hash#merge [c function]`                                  | `<unknown>` |
-| 0.8% |      13 | `Hash#each [c function]`                                   | `<unknown>` |
-| 0.8% |      13 | `Kernel#dup [c function]`                                  | `<unknown>` |
-| 0.8% |      12 | `Kernel#require_relative [c function]`                     | `<unknown>` |
-| 0.6% |      10 | `ERB::Util.html_escape [c function]`                       | `<unknown>` |
-| 0.6% |      10 | `Nokogiri::XML::Node#node_name [c function]`               | `<unknown>` |
-| 0.6% |       9 | `Array#join [c function]`                                  | `<unknown>` |
-| 0.6% |       9 | `Nokogiri::XML::Attr#value= [c function]`                  | `<unknown>` |
+| 8.5% |     135 | `Module#extend_object [c function]`                        | `<unknown>` |
+| 4.0% |      63 | `Nokogiri::Gumbo.fragment [c function]`                    | `<unknown>` |
+| 3.3% |      53 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
+| 3.2% |      50 | `Digest::Base#<< [c function]`                             | `<unknown>` |
+| 2.2% |      35 | `Kernel.require [c function]`                              | `<unknown>` |
+| 2.0% |      31 | `Hash#merge [c function]`                                  | `<unknown>` |
+| 1.9% |      30 | `Nokogiri::HTML4::Document.new [c function]`               | `<unknown>` |
+| 1.8% |      29 | `String#gsub! [c function]`                                | `<unknown>` |
+| 1.6% |      26 | `Kernel#dup [c function]`                                  | `<unknown>` |
+| 1.3% |      20 | `Hash#transform_keys [c function]`                         | `<unknown>` |
+| 1.3% |      20 | `String#encode [c function]`                               | `<unknown>` |
+| 1.3% |      20 | `String#split [c function]`                                | `<unknown>` |
+| 1.1% |      17 | `Class#new [c function]`                                   | `<unknown>` |
+| 1.1% |      17 | `Hash#except [c function]`                                 | `<unknown>` |
+| 1.1% |      17 | `Kernel#require_relative [c function]`                     | `<unknown>` |
+| 1.1% |      17 | `Regexp#match? [c function]`                               | `<unknown>` |
+| 1.0% |      16 | `Nokogiri::XML::Node#children [c function]`                | `<unknown>` |
+| 0.9% |      15 | `Hash#each [c function]`                                   | `<unknown>` |
+| 0.9% |      15 | `Nokogiri::XML::Node#attribute_nodes [c function]`         | `<unknown>` |
+| 0.9% |      15 | `String#gsub [c function]`                                 | `<unknown>` |
 
 ##### Third-party
 
-|    % | Samples | Function                                                           | Location                                                                                            |
-| ---: | ------: | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 9.5% |     148 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-| 5.1% |      79 | `Nokogiri::XML::NodeSet#each`                                      | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-| 3.0% |      46 | `block in decorate`                                                | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
-| 0.9% |      14 | `Nokogiri::HTML5::Node#write_to`                                   | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`               |
-| 0.9% |      14 | `Nokogiri::XML::Node#to_format`                                    | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
-| 0.8% |      13 | `Nokogiri::XML::DocumentFragment.new`                              | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`    |
-| 0.8% |      12 | `block in each`                                                    | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-| 0.7% |      11 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/scrubber.rb`                                       |
-| 0.6% |      10 | `Nokogiri::XML::Node#serialize`                                    | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
-| 0.6% |       9 | `ActionView::OutputBuffer#<<`                                      | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                              |
-| 0.6% |       9 | `Loofah::ScrubBehavior::Node#scrub!`                               | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb`                                       |
-| 0.6% |       9 | `Rails::HTML::PermitScrubber#skip_node?`                           | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`                     |
-| 0.5% |       8 | `block in force_correct_attribute_escaping!`                       | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                                    |
-| 0.5% |       7 | `Nokogiri::XML::Document#decorate`                                 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
-| 0.4% |       6 | `block (2 levels) in translate`                                    | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                  |
-| 0.4% |       6 | `ActiveSupport::CoreExt::ERBUtil#html_escape`                      | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/erb/util.rb`              |
-| 0.4% |       6 | `ActionView::Helpers::TagHelper::TagBuilder#content_tag_string`    | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`                   |
-| 0.4% |       6 | `Nokogiri::XML::Document#decorators`                               | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
-| 0.4% |       6 | `Nokogiri::XML::DocumentFragment#to_html`                          | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`    |
-| 0.4% |       6 | `Nokogiri::XML::Node#to_html`                                      | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
+|    % | Samples | Function                                                            | Location                                                                                            |
+| ---: | ------: | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 2.3% |      37 | `block in decorate`                                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
+| 1.5% |      24 | `Nokogiri::XML::NodeSet#each`                                       | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
+| 1.3% |      21 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`  | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 1.3% |      20 | `ActionView::OutputBuffer#<<`                                       | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                              |
+| 1.1% |      18 | `Nokogiri::HTML5::Node#write_to`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`               |
+| 1.0% |      16 | `Nokogiri::XML::Document#decorators`                                | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`             |
+| 1.0% |      16 | `Nokogiri::XML::DocumentFragment.new`                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`    |
+| 0.9% |      15 | `Nokogiri::XML::NodeSet#to_html`                                    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
+| 0.9% |      14 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                       |
+| 0.8% |      12 | `block (2 levels) in translate`                                     | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                  |
+| 0.8% |      12 | `I18n::Backend::Base#translate`                                     | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb`                                       |
+| 0.7% |      11 | `block in each`                                                     | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
+| 0.7% |      11 | `Rails::HTML::Sanitizer#properly_encode`                            | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                     |
+| 0.6% |      10 | `Nokogiri::HTML5::DocumentFragment#initialize`                      | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`  |
+| 0.5% |       8 | `Nokogiri::XML::Node#serialize`                                     | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
+| 0.4% |       7 | `ActionView::Helpers::TagHelper::TagBuilder#content_tag_string`     | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`                   |
+| 0.4% |       7 | `ActionView::Helpers::UrlHelper#convert_options_to_data_attributes` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb`                   |
+| 0.4% |       7 | `Loofah::ScrubBehavior::Node#scrub!`                                | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                       |
+| 0.4% |       7 | `Loofah::HTML5::Scrub.cdata_needs_escaping?`                        | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                    |
+| 0.4% |       7 | `Rails::HTML::PermitScrubber#scrub`                                 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                     |
 
 ##### Unknown
 
-|    % | Samples | Function                                                                                    | Location    |
-| ---: | ------: | ------------------------------------------------------------------------------------------- | ----------- |
-| 1.5% |      24 | `block in _app_views_statuses_index_html_erb___3573933945962839437_3112`                    | `<unknown>` |
-| 1.0% |      16 | `Array#each`                                                                                | `<unknown>` |
-| 0.1% |       2 | `#<Class:0xffff71e26550>#_app_views_layouts_application_html_erb__2593190439123575800_3144` | `<unknown>` |
-| 0.1% |       2 | `ActionDispatch::Request.ignore_accept_header`                                              | `<unknown>` |
-| 0.1% |       2 | `ActionView::Helpers::ControllerHelper#response`                                            | `<unknown>` |
-| 0.1% |       2 | `String#unpack`                                                                             | `<unknown>` |
-| 0.1% |       1 | `Ractor.make_shareable`                                                                     | `<unknown>` |
-| 0.1% |       1 | `Time.now`                                                                                  | `<unknown>` |
-| 0.1% |       1 | `ActionController::Metal#session`                                                           | `<unknown>` |
-| 0.1% |       1 | `ActionController::Base::HelperMethods#content_security_policy?`                            | `<unknown>` |
-| 0.1% |       1 | `Kernel#Float`                                                                              | `<unknown>` |
-| 0.1% |       1 | `Array#select`                                                                              | `<unknown>` |
-| 0.1% |       1 | `Hash#initialize`                                                                           | `<unknown>` |
-| 0.1% |       1 | `I18n::Base#default_separator`                                                              | `<unknown>` |
-| 0.1% |       1 | `ApplicationController#_layout`                                                             | `<unknown>` |
+|    % | Samples | Function                                                                        | Location    |
+| ---: | ------: | ------------------------------------------------------------------------------- | ----------- |
+| 1.6% |      25 | `Array#each`                                                                    | `<unknown>` |
+| 1.5% |      23 | `block in _app_views_statuses_index_html_erb__1809193347984176_3112`            | `<unknown>` |
+| 0.1% |       2 | `ActionView::Helpers::ControllerHelper#response`                                | `<unknown>` |
+| 0.1% |       2 | `ActiveSupport::NumberHelper::NumberConverter#namespace`                        | `<unknown>` |
+| 0.1% |       1 | `<compiled>`                                                                    | `<unknown>` |
+| 0.1% |       1 | `Time#initialize`                                                               | `<unknown>` |
+| 0.1% |       1 | `Integer#times`                                                                 | `<unknown>` |
+| 0.1% |       1 | `ActionController::Metal#session`                                               | `<unknown>` |
+| 0.1% |       1 | `ActionController::Base#default_url_options`                                    | `<unknown>` |
+| 0.1% |       1 | `Array#map`                                                                     | `<unknown>` |
+| 0.1% |       1 | `Kernel#Float`                                                                  | `<unknown>` |
+| 0.1% |       1 | `ActionView::LookupContext::Accessors#formats=`                                 | `<unknown>` |
+| 0.1% |       1 | `Array#select`                                                                  | `<unknown>` |
+| 0.1% |       1 | `ActionDispatch::Callbacks#__callbacks`                                         | `<unknown>` |
+| 0.1% |       1 | `Hash#initialize`                                                               | `<unknown>` |
+| 0.1% |       1 | `String#unpack`                                                                 | `<unknown>` |
+| 0.1% |       1 | `IO#readline`                                                                   | `<unknown>` |
+| 0.1% |       1 | `AbstractController::Base.config`                                               | `<unknown>` |
+| 0.1% |       1 | `ActionController::Base._renderers`                                             | `<unknown>` |
+| 0.1% |       1 | `block (2 levels) in _app_views_statuses_index_html_erb__1809193347984176_3112` | `<unknown>` |
 
 #### Lines
 
 Lines with the largest contribution to each function's self samples.
 
-##### `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` (`/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb`)
-
-|      % | Samples | Location                                                                                                |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------- |
-| 100.0% |     148 | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb:164` |
-
-##### `Nokogiri::XML::NodeSet#each` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+##### `block in decorate` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
 
 |      % | Samples | Location                                                                                    |
 | -----: | ------: | ------------------------------------------------------------------------------------------- |
-| 100.0% |      79 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:240` |
-
-##### `block in decorate` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
-
-|      % | Samples | Location                                                                                    |
-| -----: | ------: | ------------------------------------------------------------------------------------------- |
-| 100.0% |      46 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:417` |
-
-##### `block in _app_views_statuses_index_html_erb___3573933945962839437_3112` (`<unknown>`)
-
-|      % | Samples | Location |
-| -----: | ------: | -------- |
-| 100.0% |      24 | 29       |
+| 100.0% |      37 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:417` |
 
 ##### `Array#each` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |      16 | 231      |
+| 100.0% |      25 | 231      |
 
-##### `Nokogiri::HTML5::Node#write_to` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`)
-
-|      % | Samples | Location                                                                                 |
-| -----: | ------: | ---------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb:68` |
-
-##### `Nokogiri::XML::Node#to_format` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
-
-|      % | Samples | Location                                                                                 |
-| -----: | ------: | ---------------------------------------------------------------------------------------- |
-| 100.0% |      14 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1677` |
-
-##### `Nokogiri::XML::DocumentFragment.new` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`)
-
-|      % | Samples | Location                                                                                            |
-| -----: | ------: | --------------------------------------------------------------------------------------------------- |
-| 100.0% |      13 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb:46` |
-
-##### `block in each` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+##### `Nokogiri::XML::NodeSet#each` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
 
 |      % | Samples | Location                                                                                    |
 | -----: | ------: | ------------------------------------------------------------------------------------------- |
-| 100.0% |      12 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:238` |
+| 100.0% |      24 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:240` |
 
-##### `Loofah::Scrubber#traverse_conditionally_bottom_up` (`/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/scrubber.rb`)
+##### `block in _app_views_statuses_index_html_erb__1809193347984176_3112` (`<unknown>`)
 
-|      % | Samples | Location                                                          |
-| -----: | ------: | ----------------------------------------------------------------- |
-| 100.0% |      11 | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/scrubber.rb:138` |
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |      23 | 29       |
 
-##### `Nokogiri::XML::Node#serialize` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
+##### `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` (`/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb`)
 
-|      % | Samples | Location                                                                                 |
-| -----: | ------: | ---------------------------------------------------------------------------------------- |
-| 100.0% |      10 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1433` |
+|      % | Samples | Location                                                                                                |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------- |
+| 100.0% |      21 | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb:164` |
 
 ##### `ActionView::OutputBuffer#<<` (`/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`)
 
 |      % | Samples | Location                                                                  |
 | -----: | ------: | ------------------------------------------------------------------------- |
-| 100.0% |       9 | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb:52` |
+| 100.0% |      20 | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb:52` |
 
-##### `Loofah::ScrubBehavior::Node#scrub!` (`/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb`)
+##### `Nokogiri::HTML5::Node#write_to` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`)
 
-|      % | Samples | Location                                                         |
-| -----: | ------: | ---------------------------------------------------------------- |
-| 100.0% |       9 | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb:48` |
+|      % | Samples | Location                                                                                 |
+| -----: | ------: | ---------------------------------------------------------------------------------------- |
+| 100.0% |      18 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb:68` |
 
-##### `Rails::HTML::PermitScrubber#skip_node?` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`)
-
-|      % | Samples | Location                                                                           |
-| -----: | ------: | ---------------------------------------------------------------------------------- |
-| 100.0% |       9 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb:89` |
-
-##### `block in force_correct_attribute_escaping!` (`/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`)
-
-|      % | Samples | Location                                                             |
-| -----: | ------: | -------------------------------------------------------------------- |
-| 100.0% |       8 | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb:258` |
-
-##### `Nokogiri::XML::Document#decorate` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
+##### `Nokogiri::XML::Document#decorators` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
 
 |      % | Samples | Location                                                                                    |
 | -----: | ------: | ------------------------------------------------------------------------------------------- |
-| 100.0% |       7 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:418` |
+| 100.0% |      16 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:372` |
+
+##### `Nokogiri::XML::DocumentFragment.new` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`)
+
+|      % | Samples | Location                                                                                            |
+| -----: | ------: | --------------------------------------------------------------------------------------------------- |
+| 100.0% |      16 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb:46` |
+
+##### `Nokogiri::XML::NodeSet#to_html` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+
+|      % | Samples | Location                                                                                    |
+| -----: | ------: | ------------------------------------------------------------------------------------------- |
+| 100.0% |      15 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:356` |
+
+##### `Loofah::Scrubber#traverse_conditionally_bottom_up` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
+
+|      % | Samples | Location                                                          |
+| -----: | ------: | ----------------------------------------------------------------- |
+| 100.0% |      14 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb:138` |
 
 ##### `block (2 levels) in translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`)
 
 |      % | Samples | Location                                                              |
 | -----: | ------: | --------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb:63` |
+| 100.0% |      12 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb:63` |
 
-##### `ActiveSupport::CoreExt::ERBUtil#html_escape` (`/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/erb/util.rb`)
+##### `I18n::Backend::Base#translate` (`/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb`)
 
-|      % | Samples | Location                                                                                  |
-| -----: | ------: | ----------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/erb/util.rb:17` |
+|      % | Samples | Location                                                         |
+| -----: | ------: | ---------------------------------------------------------------- |
+| 100.0% |      12 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb:69` |
+
+##### `block in each` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+
+|      % | Samples | Location                                                                                    |
+| -----: | ------: | ------------------------------------------------------------------------------------------- |
+| 100.0% |      11 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:238` |
+
+##### `Rails::HTML::Sanitizer#properly_encode` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`)
+
+|      % | Samples | Location                                                                           |
+| -----: | ------: | ---------------------------------------------------------------------------------- |
+| 100.0% |      11 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:34` |
+
+##### `Nokogiri::HTML5::DocumentFragment#initialize` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`)
+
+|      % | Samples | Location                                                                                               |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------ |
+| 100.0% |      10 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb:171` |
+
+##### `Nokogiri::XML::Node#serialize` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
+
+|      % | Samples | Location                                                                                 |
+| -----: | ------: | ---------------------------------------------------------------------------------------- |
+| 100.0% |       8 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1435` |
 
 ##### `ActionView::Helpers::TagHelper::TagBuilder#content_tag_string` (`/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`)
 
 |      % | Samples | Location                                                                              |
 | -----: | ------: | ------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb:233` |
+| 100.0% |       7 | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb:233` |
 
-##### `Nokogiri::XML::Document#decorators` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
+##### `ActionView::Helpers::UrlHelper#convert_options_to_data_attributes` (`/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb`)
 
-|      % | Samples | Location                                                                                    |
-| -----: | ------: | ------------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:372` |
+|      % | Samples | Location                                                                              |
+| -----: | ------: | ------------------------------------------------------------------------------------- |
+| 100.0% |       7 | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb:720` |
 
-##### `Nokogiri::XML::DocumentFragment#to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb`)
+##### `Loofah::ScrubBehavior::Node#scrub!` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
-|      % | Samples | Location                                                                                             |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb:145` |
+|      % | Samples | Location                                                         |
+| -----: | ------: | ---------------------------------------------------------------- |
+| 100.0% |       7 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb:48` |
 
-##### `Nokogiri::XML::Node#to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
+##### `Loofah::HTML5::Scrub.cdata_needs_escaping?` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`)
 
-|      % | Samples | Location                                                                                 |
-| -----: | ------: | ---------------------------------------------------------------------------------------- |
-| 100.0% |       6 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1444` |
+|      % | Samples | Location                                                             |
+| -----: | ------: | -------------------------------------------------------------------- |
+| 100.0% |       7 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:323` |
 
-##### `#<Class:0xffff71e26550>#_app_views_layouts_application_html_erb__2593190439123575800_3144` (`<unknown>`)
+##### `Rails::HTML::PermitScrubber#scrub` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
 
-|      % | Samples | Location |
-| -----: | ------: | -------- |
-| 100.0% |       2 | 31       |
-
-##### `ActionDispatch::Request.ignore_accept_header` (`<unknown>`)
-
-|      % | Samples | Location |
-| -----: | ------: | -------- |
-| 100.0% |       2 | 20       |
+|      % | Samples | Location                                                                           |
+| -----: | ------: | ---------------------------------------------------------------------------------- |
+| 100.0% |       7 | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:80` |
 
 ##### `ActionView::Helpers::ControllerHelper#response` (`<unknown>`)
 
@@ -268,23 +262,29 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------- |
 | 100.0% |       2 | 18       |
 
-##### `String#unpack` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter#namespace` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |       2 | 26       |
+| 100.0% |       2 | 14       |
 
-##### `Ractor.make_shareable` (`<unknown>`)
-
-|      % | Samples | Location |
-| -----: | ------: | -------- |
-| 100.0% |       1 | 836      |
-
-##### `Time.now` (`<unknown>`)
+##### `<compiled>` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |       1 | 266      |
+| 100.0% |       1 | 4        |
+
+##### `Time#initialize` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 453      |
+
+##### `Integer#times` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 261      |
 
 ##### `ActionController::Metal#session` (`<unknown>`)
 
@@ -292,11 +292,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------- |
 | 100.0% |       1 | 176      |
 
-##### `ActionController::Base::HelperMethods#content_security_policy?` (`<unknown>`)
+##### `ActionController::Base#default_url_options` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |       1 | 13       |
+| 100.0% |       1 | 100      |
+
+##### `Array#map` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 251      |
 
 ##### `Kernel#Float` (`<unknown>`)
 
@@ -304,11 +310,23 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------- |
 | 100.0% |       1 | 199      |
 
+##### `ActionView::LookupContext::Accessors#formats=` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 34       |
+
 ##### `Array#select` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
 | 100.0% |       1 | 276      |
+
+##### `ActionDispatch::Callbacks#__callbacks` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 70       |
 
 ##### `Hash#initialize` (`<unknown>`)
 
@@ -316,44 +334,62 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------- |
 | 100.0% |       1 | 39       |
 
-##### `I18n::Base#default_separator` (`<unknown>`)
+##### `String#unpack` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |       1 | 102      |
+| 100.0% |       1 | 26       |
 
-##### `ApplicationController#_layout` (`<unknown>`)
+##### `IO#readline` (`<unknown>`)
 
 |      % | Samples | Location |
 | -----: | ------: | -------- |
-| 100.0% |       1 | 334      |
+| 100.0% |       1 | 135      |
+
+##### `AbstractController::Base.config` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 49       |
+
+##### `ActionController::Base._renderers` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 43       |
+
+##### `block (2 levels) in _app_views_statuses_index_html_erb__1809193347984176_3112` (`<unknown>`)
+
+|      % | Samples | Location |
+| -----: | ------: | -------- |
+| 100.0% |       1 | 19       |
 
 ### Total samples
 
 Functions with the most samples collected within the function and its callees, excluding recursive calls.
 
-|     % | Samples | Function                                                           | Location                                                                                            |
-| ----: | ------: | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 99.9% |   1,554 | `<main>`                                                           | `./profile.rb`                                                                                      |
-| 94.9% |   1,475 | `Rails::Engine#call`                                               | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb`                                       |
-| 94.7% |   1,473 | `ActionDispatch::AssumeSSL#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`            |
-| 94.7% |   1,473 | `ActionDispatch::SSL#call`                                         | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`                   |
-| 94.5% |   1,469 | `Rack::Sendfile#call`                                              | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb`                                            |
-| 94.4% |   1,468 | `ActionDispatch::Static#call`                                      | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`                |
-| 94.0% |   1,461 | `ActionDispatch::Executor#call`                                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`              |
-| 94.0% |   1,461 | `Rack::Runtime#call`                                               | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb`                                             |
-| 93.9% |   1,460 | `ActionDispatch::RequestId#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`            |
-| 93.9% |   1,460 | `Rack::MethodOverride#call`                                        | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb`                                     |
-| 93.8% |   1,459 | `ActionDispatch::RemoteIp#call`                                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`             |
-| 93.8% |   1,458 | `Rails::Rack::SilenceRequest#call`                                 | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`                         |
-| 93.8% |   1,458 | `Rails::Rack::Logger#call`                                         | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                                  |
-| 93.8% |   1,458 | `Rails::Rack::Logger#call_app`                                     | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                                  |
-| 93.7% |   1,457 | `ActionDispatch::Callbacks#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`             |
-| 93.7% |   1,457 | `ActionDispatch::DebugExceptions#call`                             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb`      |
-| 93.7% |   1,457 | `ActionDispatch::ShowExceptions#call`                              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`       |
-| 14.3% |     223 | `Array#each`                                                       | `<unknown>`                                                                                         |
-| 10.0% |     155 | `block in each`                                                    | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-|  9.8% |     152 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+|     % | Samples | Function                               | Location                                                                                       |
+| ----: | ------: | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 99.9% |   1,582 | `<main>`                               | `./profile.rb`                                                                                 |
+| 93.2% |   1,476 | `Rails::Engine#call`                   | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb`                                  |
+| 93.2% |   1,476 | `ActionDispatch::AssumeSSL#call`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`       |
+| 93.2% |   1,476 | `ActionDispatch::SSL#call`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`              |
+| 93.1% |   1,474 | `Rack::Sendfile#call`                  | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb`                                       |
+| 93.1% |   1,474 | `ActionDispatch::Static#call`          | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`           |
+| 92.4% |   1,462 | `ActionDispatch::Executor#call`        | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`         |
+| 92.4% |   1,462 | `Rack::Runtime#call`                   | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb`                                        |
+| 92.4% |   1,462 | `ActionDispatch::RemoteIp#call`        | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`        |
+| 92.4% |   1,462 | `Rails::Rack::SilenceRequest#call`     | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`                    |
+| 92.4% |   1,462 | `ActionDispatch::RequestId#call`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`       |
+| 92.4% |   1,462 | `Rack::MethodOverride#call`            | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb`                                |
+| 92.4% |   1,462 | `Rails::Rack::Logger#call`             | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                             |
+| 92.3% |   1,461 | `Rails::Rack::Logger#call_app`         | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                             |
+| 92.2% |   1,460 | `ActionDispatch::Callbacks#call`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`        |
+| 92.2% |   1,460 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
+| 92.2% |   1,460 | `ActionDispatch::ShowExceptions#call`  | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`  |
+| 16.9% |     267 | `Array#each`                           | `<unknown>`                                                                                    |
+|  9.0% |     142 | `block (2 levels) in decorate`         | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`        |
+|  8.9% |     141 | `Kernel#extend [c function]`           | `<unknown>`                                                                                    |
 
 #### Categories
 
@@ -363,76 +399,76 @@ Categories accounting for at least 1.0% of self samples.
 
 |    % | Samples | Function                                                   | Location    |
 | ---: | ------: | ---------------------------------------------------------- | ----------- |
-| 6.0% |      94 | `Digest::Base#<< [c function]`                             | `<unknown>` |
-| 4.7% |      73 | `Kernel#extend [c function]`                               | `<unknown>` |
-| 4.5% |      70 | `Module#extend_object [c function]`                        | `<unknown>` |
-| 3.7% |      57 | `Nokogiri::Gumbo.fragment [c function]`                    | `<unknown>` |
-| 3.7% |      57 | `String#encode [c function]`                               | `<unknown>` |
-| 3.1% |      48 | `Nokogiri::HTML4::Document.new [c function]`               | `<unknown>` |
-| 2.9% |      45 | `String#gsub [c function]`                                 | `<unknown>` |
-| 1.9% |      30 | `String#gsub! [c function]`                                | `<unknown>` |
-| 1.7% |      27 | `Class#new [c function]`                                   | `<unknown>` |
-| 1.7% |      26 | `Kernel.require [c function]`                              | `<unknown>` |
-| 1.5% |      24 | `String#split [c function]`                                | `<unknown>` |
-| 1.4% |      21 | `Regexp#match? [c function]`                               | `<unknown>` |
-| 1.3% |      20 | `Kernel#dup [c function]`                                  | `<unknown>` |
-| 1.3% |      20 | `Nokogiri::XML::Node#children [c function]`                | `<unknown>` |
-| 1.3% |      20 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
-| 1.0% |      16 | `Hash#each [c function]`                                   | `<unknown>` |
-| 1.0% |      16 | `Hash#each_pair [c function]`                              | `<unknown>` |
-| 1.0% |      16 | `Hash#merge [c function]`                                  | `<unknown>` |
-| 0.9% |      14 | `Kernel#require_relative [c function]`                     | `<unknown>` |
-| 0.8% |      13 | `String.new [c function]`                                  | `<unknown>` |
+| 8.9% |     141 | `Kernel#extend [c function]`                               | `<unknown>` |
+| 8.5% |     135 | `Module#extend_object [c function]`                        | `<unknown>` |
+| 4.0% |      63 | `Nokogiri::Gumbo.fragment [c function]`                    | `<unknown>` |
+| 3.3% |      53 | `Class#new [c function]`                                   | `<unknown>` |
+| 3.3% |      53 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
+| 3.2% |      51 | `Nokogiri::HTML4::Document.new [c function]`               | `<unknown>` |
+| 3.2% |      50 | `Digest::Base#<< [c function]`                             | `<unknown>` |
+| 2.3% |      36 | `Kernel#dup [c function]`                                  | `<unknown>` |
+| 2.3% |      36 | `Kernel.require [c function]`                              | `<unknown>` |
+| 2.0% |      31 | `Hash#merge [c function]`                                  | `<unknown>` |
+| 1.8% |      29 | `String#gsub! [c function]`                                | `<unknown>` |
+| 1.4% |      22 | `Hash#each [c function]`                                   | `<unknown>` |
+| 1.3% |      20 | `Hash#transform_keys [c function]`                         | `<unknown>` |
+| 1.3% |      20 | `Kernel#require_relative [c function]`                     | `<unknown>` |
+| 1.3% |      20 | `String#encode [c function]`                               | `<unknown>` |
+| 1.3% |      20 | `String#split [c function]`                                | `<unknown>` |
+| 1.1% |      18 | `Hash#each_pair [c function]`                              | `<unknown>` |
+| 1.1% |      18 | `String.new [c function]`                                  | `<unknown>` |
+| 1.1% |      17 | `Hash#except [c function]`                                 | `<unknown>` |
+| 1.1% |      17 | `Regexp#match? [c function]`                               | `<unknown>` |
 
 ##### Third-party
 
-|     % | Samples | Function                                                           | Location                                                                                            |
-| ----: | ------: | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 94.9% |   1,475 | `Rails::Engine#call`                                               | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb`                                       |
-| 94.7% |   1,473 | `ActionDispatch::AssumeSSL#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`            |
-| 94.7% |   1,473 | `ActionDispatch::SSL#call`                                         | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`                   |
-| 94.5% |   1,469 | `Rack::Sendfile#call`                                              | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb`                                            |
-| 94.4% |   1,468 | `ActionDispatch::Static#call`                                      | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`                |
-| 94.0% |   1,461 | `ActionDispatch::Executor#call`                                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`              |
-| 94.0% |   1,461 | `Rack::Runtime#call`                                               | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb`                                             |
-| 93.9% |   1,460 | `ActionDispatch::RequestId#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`            |
-| 93.9% |   1,460 | `Rack::MethodOverride#call`                                        | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb`                                     |
-| 93.8% |   1,459 | `ActionDispatch::RemoteIp#call`                                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`             |
-| 93.8% |   1,458 | `Rails::Rack::SilenceRequest#call`                                 | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`                         |
-| 93.8% |   1,458 | `Rails::Rack::Logger#call`                                         | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                                  |
-| 93.8% |   1,458 | `Rails::Rack::Logger#call_app`                                     | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                                  |
-| 93.7% |   1,457 | `ActionDispatch::Callbacks#call`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`             |
-| 93.7% |   1,457 | `ActionDispatch::DebugExceptions#call`                             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb`      |
-| 93.7% |   1,457 | `ActionDispatch::ShowExceptions#call`                              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`       |
-| 10.0% |     155 | `block in each`                                                    | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-|  9.8% |     152 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-|  9.1% |     142 | `block in to_html`                                                 | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`             |
-|  9.0% |     140 | `Nokogiri::XML::Node#to_html`                                      | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                 |
+|     % | Samples | Function                                           | Location                                                                                       |
+| ----: | ------: | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 93.2% |   1,476 | `Rails::Engine#call`                               | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb`                                  |
+| 93.2% |   1,476 | `ActionDispatch::AssumeSSL#call`                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`       |
+| 93.2% |   1,476 | `ActionDispatch::SSL#call`                         | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`              |
+| 93.1% |   1,474 | `Rack::Sendfile#call`                              | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb`                                       |
+| 93.1% |   1,474 | `ActionDispatch::Static#call`                      | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`           |
+| 92.4% |   1,462 | `ActionDispatch::Executor#call`                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`         |
+| 92.4% |   1,462 | `Rack::Runtime#call`                               | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb`                                        |
+| 92.4% |   1,462 | `ActionDispatch::RemoteIp#call`                    | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`        |
+| 92.4% |   1,462 | `Rails::Rack::SilenceRequest#call`                 | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`                    |
+| 92.4% |   1,462 | `ActionDispatch::RequestId#call`                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`       |
+| 92.4% |   1,462 | `Rack::MethodOverride#call`                        | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb`                                |
+| 92.4% |   1,462 | `Rails::Rack::Logger#call`                         | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                             |
+| 92.3% |   1,461 | `Rails::Rack::Logger#call_app`                     | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`                             |
+| 92.2% |   1,460 | `ActionDispatch::Callbacks#call`                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`        |
+| 92.2% |   1,460 | `ActionDispatch::DebugExceptions#call`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
+| 92.2% |   1,460 | `ActionDispatch::ShowExceptions#call`              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`  |
+|  9.0% |     142 | `block (2 levels) in decorate`                     | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`        |
+|  6.3% |      99 | `Nokogiri::HTML5::Node#write_to`                   | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`          |
+|  3.5% |      56 | `Rails::HTML::PermitScrubber#scrub_attribute`      | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                |
+|  3.5% |      55 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                  |
 
 ##### Unknown
 
-|     % | Samples | Function                                                                                    | Location    |
-| ----: | ------: | ------------------------------------------------------------------------------------------- | ----------- |
-| 14.3% |     223 | `Array#each`                                                                                | `<unknown>` |
-|  5.5% |      86 | `block in _app_views_statuses_index_html_erb___3573933945962839437_3112`                    | `<unknown>` |
-|  0.8% |      12 | `#<Class:0xffff71e26550>#_app_views_layouts_application_html_erb__2593190439123575800_3144` | `<unknown>` |
-|  0.3% |       4 | `Array#map`                                                                                 | `<unknown>` |
-|  0.2% |       3 | `Kernel#tap`                                                                                | `<unknown>` |
-|  0.1% |       2 | `ActionController::Metal#content_type=`                                                     | `<unknown>` |
-|  0.1% |       2 | `ActionDispatch::Request.ignore_accept_header`                                              | `<unknown>` |
-|  0.1% |       2 | `ActionView::Helpers::ControllerHelper#response`                                            | `<unknown>` |
-|  0.1% |       2 | `I18n::Base#default_separator`                                                              | `<unknown>` |
-|  0.1% |       2 | `String#unpack`                                                                             | `<unknown>` |
-|  0.1% |       2 | `block (2 levels) in _app_views_statuses_index_html_erb___3573933945962839437_3112`         | `<unknown>` |
-|  0.1% |       1 | `Integer#times`                                                                             | `<unknown>` |
-|  0.1% |       1 | `Ractor.make_shareable`                                                                     | `<unknown>` |
-|  0.1% |       1 | `Time.now`                                                                                  | `<unknown>` |
-|  0.1% |       1 | `ActionController::Base.logger`                                                             | `<unknown>` |
-|  0.1% |       1 | `ActionController::Base#per_form_csrf_tokens`                                               | `<unknown>` |
-|  0.1% |       1 | `ActionController::Metal#session`                                                           | `<unknown>` |
-|  0.1% |       1 | `ActionDispatch::ParamBuilder.from_query_string`                                            | `<unknown>` |
-|  0.1% |       1 | `ActionController::Base::HelperMethods#content_security_policy?`                            | `<unknown>` |
-|  0.1% |       1 | `Kernel#Float`                                                                              | `<unknown>` |
+|     % | Samples | Function                                                                                     | Location    |
+| ----: | ------: | -------------------------------------------------------------------------------------------- | ----------- |
+| 16.9% |     267 | `Array#each`                                                                                 | `<unknown>` |
+|  3.2% |      50 | `block in _app_views_statuses_index_html_erb__1809193347984176_3112`                         | `<unknown>` |
+|  0.8% |      12 | `Integer#times`                                                                              | `<unknown>` |
+|  0.4% |       6 | `#<Class:0xffff7824ebb8>#_app_views_layouts_application_html_erb___4602334727319372973_3936` | `<unknown>` |
+|  0.4% |       6 | `Array#map`                                                                                  | `<unknown>` |
+|  0.2% |       3 | `ActionController::Metal#content_type=`                                                      | `<unknown>` |
+|  0.2% |       3 | `Kernel#tap`                                                                                 | `<unknown>` |
+|  0.2% |       3 | `ActionController::Base::HelperMethods#protect_against_forgery?`                             | `<unknown>` |
+|  0.1% |       2 | `ActionView::ViewPaths#formats=`                                                             | `<unknown>` |
+|  0.1% |       2 | `ActionController::Base#allow_forgery_protection`                                            | `<unknown>` |
+|  0.1% |       2 | `ActionView::Helpers::ControllerHelper#response`                                             | `<unknown>` |
+|  0.1% |       2 | `ActiveSupport::NumberHelper::NumberConverter#namespace`                                     | `<unknown>` |
+|  0.1% |       1 | `<compiled>`                                                                                 | `<unknown>` |
+|  0.1% |       1 | `Time#initialize`                                                                            | `<unknown>` |
+|  0.1% |       1 | `ActionController::Base#_renderers`                                                          | `<unknown>` |
+|  0.1% |       1 | `ActionController::Metal#media_type`                                                         | `<unknown>` |
+|  0.1% |       1 | `ActionController::Metal#session`                                                            | `<unknown>` |
+|  0.1% |       1 | `ActionController::Base.default_static_extension`                                            | `<unknown>` |
+|  0.1% |       1 | `ActionController::Base#default_url_options`                                                 | `<unknown>` |
+|  0.1% |       1 | `Kernel#Float`                                                                               | `<unknown>` |
 
 #### Callers
 
@@ -442,321 +478,335 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Caller   | Location       |
 | -----: | ------: | -------- | -------------- |
-| 100.0% |   1,475 | `<main>` | `./profile.rb` |
+| 100.0% |   1,476 | `<main>` | `./profile.rb` |
 
 ##### `ActionDispatch::AssumeSSL#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`)
 
 |      % | Samples | Caller               | Location                                                      |
 | -----: | ------: | -------------------- | ------------------------------------------------------------- |
-| 100.0% |   1,473 | `Rails::Engine#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb` |
+| 100.0% |   1,476 | `Rails::Engine#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb` |
 
 ##### `ActionDispatch::SSL#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`)
 
 |      % | Samples | Caller                           | Location                                                                                 |
 | -----: | ------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |   1,473 | `ActionDispatch::AssumeSSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb` |
+| 100.0% |   1,476 | `ActionDispatch::AssumeSSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb` |
 
-##### `Rack::Sendfile#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb`)
+##### `Rack::Sendfile#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb`)
 
 |      % | Samples | Caller                     | Location                                                                          |
 | -----: | ------: | -------------------------- | --------------------------------------------------------------------------------- |
-| 100.0% |   1,469 | `ActionDispatch::SSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
+| 100.0% |   1,474 | `ActionDispatch::SSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
 
 ##### `ActionDispatch::Static#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`)
 
 |      % | Samples | Caller                | Location                                                 |
 | -----: | ------: | --------------------- | -------------------------------------------------------- |
-| 100.0% |   1,468 | `Rack::Sendfile#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb` |
+| 100.0% |   1,474 | `Rack::Sendfile#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb` |
 
 ##### `ActionDispatch::Executor#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`)
 
 |      % | Samples | Caller                        | Location                                                                             |
 | -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------ |
-| 100.0% |   1,461 | `ActionDispatch::Static#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
+| 100.0% |   1,462 | `ActionDispatch::Static#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
 
-##### `Rack::Runtime#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb`)
+##### `Rack::Runtime#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb`)
 
 |      % | Samples | Caller                          | Location                                                                               |
 | -----: | ------: | ------------------------------- | -------------------------------------------------------------------------------------- |
-| 100.0% |   1,461 | `ActionDispatch::Executor#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb` |
-
-##### `ActionDispatch::RequestId#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`)
-
-|      % | Samples | Caller                      | Location                                                        |
-| -----: | ------: | --------------------------- | --------------------------------------------------------------- |
-| 100.0% |   1,460 | `Rack::MethodOverride#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb` |
-
-##### `Rack::MethodOverride#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb`)
-
-|      % | Samples | Caller               | Location                                                |
-| -----: | ------: | -------------------- | ------------------------------------------------------- |
-| 100.0% |   1,460 | `Rack::Runtime#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb` |
+| 100.0% |   1,462 | `ActionDispatch::Executor#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb` |
 
 ##### `ActionDispatch::RemoteIp#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`)
 
 |      % | Samples | Caller                           | Location                                                                                 |
 | -----: | ------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |   1,459 | `ActionDispatch::RequestId#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb` |
+| 100.0% |   1,462 | `ActionDispatch::RequestId#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb` |
 
 ##### `Rails::Rack::SilenceRequest#call` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`)
 
 |      % | Samples | Caller                          | Location                                                                                |
 | -----: | ------: | ------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% |   1,458 | `ActionDispatch::RemoteIp#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb` |
+| 100.0% |   1,462 | `ActionDispatch::RemoteIp#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb` |
+
+##### `ActionDispatch::RequestId#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`)
+
+|      % | Samples | Caller                      | Location                                                        |
+| -----: | ------: | --------------------------- | --------------------------------------------------------------- |
+| 100.0% |   1,462 | `Rack::MethodOverride#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb` |
+
+##### `Rack::MethodOverride#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb`)
+
+|      % | Samples | Caller               | Location                                                |
+| -----: | ------: | -------------------- | ------------------------------------------------------- |
+| 100.0% |   1,462 | `Rack::Runtime#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb` |
 
 ##### `Rails::Rack::Logger#call` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`)
 
 |      % | Samples | Caller                             | Location                                                                    |
 | -----: | ------: | ---------------------------------- | --------------------------------------------------------------------------- |
-| 100.0% |   1,458 | `Rails::Rack::SilenceRequest#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb` |
+| 100.0% |   1,462 | `Rails::Rack::SilenceRequest#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb` |
 
 ##### `Rails::Rack::Logger#call_app` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`)
 
 |      % | Samples | Caller                     | Location                                                           |
 | -----: | ------: | -------------------------- | ------------------------------------------------------------------ |
-| 100.0% |   1,458 | `Rails::Rack::Logger#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
+| 100.0% |   1,461 | `Rails::Rack::Logger#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
 
 ##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`)
 
 |      % | Samples | Caller                                 | Location                                                                                       |
 | -----: | ------: | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 100.0% |   1,457 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
+| 100.0% |   1,460 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
 
 ##### `ActionDispatch::DebugExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb`)
 
 |      % | Samples | Caller                                | Location                                                                                      |
 | -----: | ------: | ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   1,457 | `ActionDispatch::ShowExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb` |
+| 100.0% |   1,460 | `ActionDispatch::ShowExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb` |
 
 ##### `ActionDispatch::ShowExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`)
 
 |      % | Samples | Caller                         | Location                                                           |
 | -----: | ------: | ------------------------------ | ------------------------------------------------------------------ |
-| 100.0% |   1,457 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
+| 100.0% |   1,460 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
 
 ##### `Array#each` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                  | Location                                                                                |
-| -----: | ------: | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 599.1% |   1,336 | `ActionDispatch::Journey::Router#recognize`                                             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router.rb`       |
-| 553.4% |   1,234 | `#<Class:0xffff71e26550>#_app_views_statuses_index_html_erb___3573933945962839437_3112` | `<unknown>`                                                                             |
-|  42.2% |      94 | `Rack::ETag#digest_body`                                                                | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/etag.rb`                                    |
-|  39.0% |      87 | `Rails::HTML::PermitScrubber#scrub_attributes`                                          | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`         |
-|  34.5% |      77 | `block in decorate`                                                                     | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|      % | Samples | Caller                                                                              | Location                                                                                |
+| -----: | ------: | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 518.7% |   1,385 | `ActionDispatch::Journey::Router#recognize`                                         | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router.rb`       |
+| 483.5% |   1,291 | `#<Class:0xffff7824ebb8>#_app_views_statuses_index_html_erb__1809193347984176_3112` | `<unknown>`                                                                             |
+|  53.9% |     144 | `block in decorate`                                                                 | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|  38.6% |     103 | `Rails::HTML::PermitScrubber#scrub_attributes`                                      | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`         |
+|  29.2% |      78 | `I18n::Backend::Fallbacks#translate`                                                | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                      |
 
-##### `block in each` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+##### `block (2 levels) in decorate` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
 
-|      % | Samples | Caller                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 308.4% |     478 | `Integer#upto [c function]` | `<unknown>` |
-
-##### `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` (`/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb`)
-
-|      % | Samples | Caller                                                        | Location                                                                                            |
-| -----: | ------: | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 163.2% |     248 | `ActiveSupport::NumberHelper::NumberConverter#format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-
-##### `block in to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
-
-|      % | Samples | Caller          | Location                                                                                |
-| -----: | ------: | --------------- | --------------------------------------------------------------------------------------- |
-| 100.0% |     142 | `block in each` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
-
-##### `Nokogiri::XML::Node#to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
-
-|      % | Samples | Caller             | Location                                                                                |
-| -----: | ------: | ------------------ | --------------------------------------------------------------------------------------- |
-| 100.0% |     140 | `block in to_html` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
-
-##### `Digest::Base#<< [c function]` (`<unknown>`)
-
-|      % | Samples | Caller                 | Location                                             |
-| -----: | ------: | ---------------------- | ---------------------------------------------------- |
-| 100.0% |      94 | `block in digest_body` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/etag.rb` |
-
-##### `block in _app_views_statuses_index_html_erb___3573933945962839437_3112` (`<unknown>`)
-
-|       % | Samples | Caller       | Location    |
-| ------: | ------: | ------------ | ----------- |
-| 1433.7% |   1,233 | `Array#each` | `<unknown>` |
+|      % | Samples | Caller       | Location    |
+| -----: | ------: | ------------ | ----------- |
+| 100.0% |     142 | `Array#each` | `<unknown>` |
 
 ##### `Kernel#extend [c function]` (`<unknown>`)
 
-|      % | Samples | Caller                         | Location                                                                                |
-| -----: | ------: | ------------------------------ | --------------------------------------------------------------------------------------- |
-| 100.0% |      73 | `block (2 levels) in decorate` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|     % | Samples | Caller                         | Location                                                                                |
+| ----: | ------: | ------------------------------ | --------------------------------------------------------------------------------------- |
+| 99.3% |     140 | `block (2 levels) in decorate` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|  0.7% |       1 | `Kernel.require [c function]`  | `<unknown>`                                                                             |
 
 ##### `Module#extend_object [c function]` (`<unknown>`)
 
 |      % | Samples | Caller                       | Location    |
 | -----: | ------: | ---------------------------- | ----------- |
-| 100.0% |      70 | `Kernel#extend [c function]` | `<unknown>` |
+| 100.0% |     135 | `Kernel#extend [c function]` | `<unknown>` |
+
+##### `Nokogiri::HTML5::Node#write_to` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`)
+
+|      % | Samples | Caller                          | Location                                                                            |
+| -----: | ------: | ------------------------------- | ----------------------------------------------------------------------------------- |
+| 104.0% |     103 | `Nokogiri::XML::Node#serialize` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb` |
 
 ##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
 
 |      % | Samples | Caller                                         | Location                                                                                           |
 | -----: | ------: | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 147.4% |      84 | `Nokogiri::HTML5::DocumentFragment#initialize` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
+| 131.7% |      83 | `Nokogiri::HTML5::DocumentFragment#initialize` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
 
-##### `String#encode [c function]` (`<unknown>`)
+##### `Rails::HTML::PermitScrubber#scrub_attribute` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
 
-|      % | Samples | Caller                           | Location                                                                              |
-| -----: | ------: | -------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |      57 | `Nokogiri::HTML5::Node#write_to` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb` |
+|      % | Samples | Caller                      | Location                                                                        |
+| -----: | ------: | --------------------------- | ------------------------------------------------------------------------------- |
+| 162.5% |      91 | `block in scrub_attributes` | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb` |
 
-##### `Nokogiri::HTML4::Document.new [c function]` (`<unknown>`)
+##### `Loofah::HtmlFragmentBehavior::ClassMethods#parse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
 
-|      % | Samples | Caller                                             | Location                                                      |
-| -----: | ------: | -------------------------------------------------- | ------------------------------------------------------------- |
-| 100.0% |      48 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse` | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb` |
-
-##### `String#gsub [c function]` (`<unknown>`)
-
-|     % | Samples | Caller                                                              | Location                                                                                |
-| ----: | ------: | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 57.8% |      26 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape_segment` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router/utils.rb` |
-| 22.2% |      10 | `Loofah::HTML5::Scrub.allowed_uri?`                                 | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                        |
-| 11.1% |       5 | `ActionDispatch::Journey::Router::Utils::UriEncoder#escape`         | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router/utils.rb` |
-|  4.4% |       2 | `Loofah::HTML5::Scrub.decode_numeric_character_references`          | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                        |
-|  2.2% |       1 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                          | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                        |
-
-##### `String#gsub! [c function]` (`<unknown>`)
-
-|     % | Samples | Caller                                                            | Location                                                                                                         |
-| ----: | ------: | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 46.7% |      14 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                        | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                                                 |
-| 40.0% |      12 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`   | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
-|  3.3% |       1 | `ActiveSupport::Autoload#autoload`                                | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/dependencies/autoload.rb`                       |
-|  3.3% |       1 | `ActiveSupport::JSON::Encoding::JSONGemCoderEncoder#encode`       | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/json/encoding.rb`                               |
-|  3.3% |       1 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#convert` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
+|      % | Samples | Caller                  | Location                                             |
+| -----: | ------: | ----------------------- | ---------------------------------------------------- |
+| 363.6% |     200 | `Loofah.html5_fragment` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah.rb` |
 
 ##### `Class#new [c function]` (`<unknown>`)
 
-|     % | Samples | Caller                                                              | Location                                                                                              |
-| ----: | ------: | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 37.0% |      10 | `ActionDispatch::Cookies::ChainedCookieJars#encrypted`              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`                 |
-| 25.9% |       7 | `OpenSSL::HMAC.digest`                                              | `/usr/local/lib/ruby/3.4.0/openssl/hmac.rb`                                                           |
-| 11.1% |       3 | `ActionController::RequestForgeryProtection#csrf_token_hmac`        | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
-|  7.4% |       2 | `ActionDispatch::Cookies::EncryptedKeyRotatingCookieJar#initialize` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`                 |
-|  7.4% |       2 | `ActionDispatch::Response.create`                                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb`                      |
-
-##### `Kernel.require [c function]` (`<unknown>`)
-
-|      % | Samples | Caller                                | Location                                    |
-| -----: | ------: | ------------------------------------- | ------------------------------------------- |
-| 734.6% |     191 | `block (2 levels) in replace_require` | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb` |
-
-##### `String#split [c function]` (`<unknown>`)
-
-|     % | Samples | Caller                                                          | Location                                                                                                         |
-| ----: | ------: | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 75.0% |      18 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
-| 25.0% |       6 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                      | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                                                 |
-
-##### `Regexp#match? [c function]` (`<unknown>`)
-
-|     % | Samples | Caller                                                       | Location                                                                                   |
-| ----: | ------: | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 61.9% |      13 | `String#blank?`                                              | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/object/blank.rb` |
-| 28.6% |       6 | `ActionView::Helpers::TagHelper#ensure_valid_html5_tag_name` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`          |
-|  4.8% |       1 | `block in flag_cookies_as_secure!`                           | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`          |
-|  4.8% |       1 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                   | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/html5/scrub.rb`                           |
-
-##### `Kernel#dup [c function]` (`<unknown>`)
-
-|     % | Samples | Caller                                                                | Location                                                                                            |
-| ----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 40.0% |       8 | `ActiveSupport::NumberHelper::NumberConverter#default_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-| 20.0% |       4 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`    | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-| 15.0% |       3 | `Rails::HTML::PermitScrubber#attributes=`                             | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`                     |
-| 15.0% |       3 | `Rails::HTML::PermitScrubber#tags=`                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`                     |
-|  5.0% |       1 | `ActionDispatch::Request::Session::Options#to_hash`                   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/request/session.rb`                  |
-
-##### `Nokogiri::XML::Node#children [c function]` (`<unknown>`)
-
-|      % | Samples | Caller                                              | Location                                                                                         |
-| -----: | ------: | --------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 240.0% |      48 | `Loofah::Scrubber#traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/scrubber.rb`                                    |
-| 165.0% |      33 | `Loofah::ScrubBehavior::Node#scrub!`                | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb`                                    |
-|  85.0% |      17 | `Nokogiri::XML::DocumentFragment#to_html`           | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb` |
+|     % | Samples | Caller                                                 | Location                                                                                            |
+| ----: | ------: | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| 20.8% |      11 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`       | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb`                     |
+| 17.0% |       9 | `ActiveSupport::NumberHelper::NumberConverter.convert` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 11.3% |       6 | `ActionDispatch::Cookies::ChainedCookieJars#encrypted` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`               |
+|  9.4% |       5 | `OpenSSL::HMAC.digest`                                 | `/usr/local/lib/ruby/3.4.0/openssl/hmac.rb`                                                         |
+|  7.5% |       4 | `ActionView::Rendering#view_context`                   | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/rendering.rb`                            |
 
 ##### `Nokogiri::XML::Node#html_standard_serialize [c function]` (`<unknown>`)
 
 |      % | Samples | Caller                           | Location                                                                              |
 | -----: | ------: | -------------------------------- | ------------------------------------------------------------------------------------- |
-| 100.0% |      20 | `Nokogiri::HTML5::Node#write_to` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/html5/node.rb` |
+| 100.0% |      53 | `Nokogiri::HTML5::Node#write_to` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb` |
 
-##### `Hash#each [c function]` (`<unknown>`)
+##### `Nokogiri::HTML4::Document.new [c function]` (`<unknown>`)
 
-|      % | Samples | Caller                                     | Location                                                                                |
-| -----: | ------: | ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| 868.8% |     139 | `Nokogiri::XML::Document#decorate`         | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
-|  12.5% |       2 | `block in eager_load`                      | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb`               |
-|  12.5% |       2 | `ActionDispatch::Cookies::CookieJar#write` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`   |
-|   6.3% |       1 | `Enumerable#map [c function]`              | `<unknown>`                                                                             |
+|      % | Samples | Caller                                             | Location                                                      |
+| -----: | ------: | -------------------------------------------------- | ------------------------------------------------------------- |
+| 100.0% |      51 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
 
-##### `Hash#each_pair [c function]` (`<unknown>`)
+##### `Digest::Base#<< [c function]` (`<unknown>`)
 
-|     % | Samples | Caller                                                                 | Location                                                                                          |
-| ----: | ------: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 93.8% |      15 | `ActionView::Helpers::TagHelper::TagBuilder#tag_options`               | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`                 |
-|  6.3% |       1 | `ActiveSupport::HashWithIndifferentAccess#update_with_single_argument` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/hash_with_indifferent_access.rb` |
+|      % | Samples | Caller                 | Location                                             |
+| -----: | ------: | ---------------------- | ---------------------------------------------------- |
+| 100.0% |      50 | `block in digest_body` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/etag.rb` |
+
+##### `block in _app_views_statuses_index_html_erb__1809193347984176_3112` (`<unknown>`)
+
+|       % | Samples | Caller       | Location    |
+| ------: | ------: | ------------ | ----------- |
+| 2580.0% |   1,290 | `Array#each` | `<unknown>` |
+
+##### `Kernel#dup [c function]` (`<unknown>`)
+
+|     % | Samples | Caller                                                                | Location                                                                                            |
+| ----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 33.3% |      12 | `ActiveSupport::NumberHelper::NumberConverter#default_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 33.3% |      12 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`    | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 16.7% |       6 | `ActionController::UrlFor#url_options`                                | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/url_for.rb`                  |
+| 11.1% |       4 | `ActionDispatch::Journey::Format#evaluate`                            | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/visitors.rb`                 |
+|  5.6% |       2 | `Rails::HTML::PermitScrubber#tags=`                                   | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                     |
+
+##### `Kernel.require [c function]` (`<unknown>`)
+
+|      % | Samples | Caller                                | Location                                    |
+| -----: | ------: | ------------------------------------- | ------------------------------------------- |
+| 858.3% |     309 | `block (2 levels) in replace_require` | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb` |
 
 ##### `Hash#merge [c function]` (`<unknown>`)
 
 |     % | Samples | Caller                                                                                        | Location                                                                                            |
 | ----: | ------: | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 68.8% |      11 | `I18n::Backend::Fallbacks#translate`                                                          | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                  |
-| 18.8% |       3 | `ActiveSupport::NumberHelper::NumberConverter#options`                                        | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
-| 12.5% |       2 | `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb`                |
+| 67.7% |      21 | `I18n::Backend::Fallbacks#translate`                                                          | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                                  |
+| 19.4% |       6 | `ActiveSupport::NumberHelper::NumberConverter#options`                                        | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 12.9% |       4 | `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb`                |
+
+##### `String#gsub! [c function]` (`<unknown>`)
+
+|     % | Samples | Caller                                                          | Location                                                                                                         |
+| ----: | ------: | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 48.3% |      14 | `Loofah::HTML5::Scrub.allowed_uri?`                             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                                 |
+| 41.4% |      12 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
+| 10.3% |       3 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                      | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                                 |
+
+##### `Hash#each [c function]` (`<unknown>`)
+
+|      % | Samples | Caller                                            | Location                                                                                  |
+| -----: | ------: | ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 909.1% |     200 | `Nokogiri::XML::Document#decorate`                | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`   |
+|  13.6% |       3 | `ActionDispatch::Cookies::CookieJar#write`        | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`     |
+|  13.6% |       3 | `ActiveSupport::Notifications::Fanout#groups_for` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/notifications/fanout.rb` |
+|   9.1% |       2 | `block in eager_load`                             | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb`                 |
+|   4.5% |       1 | `ActionDispatch::Response#initialize`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb`          |
+
+##### `Hash#transform_keys [c function]` (`<unknown>`)
+
+|      % | Samples | Caller                | Location                                                                                |
+| -----: | ------: | --------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% |      20 | `Hash#symbolize_keys` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/hash/keys.rb` |
 
 ##### `Kernel#require_relative [c function]` (`<unknown>`)
 
 |      % | Samples | Caller                                    | Location                                               |
 | -----: | ------: | ----------------------------------------- | ------------------------------------------------------ |
-| 507.1% |      71 | `<main>`                                  | `./profile.rb`                                         |
-| 178.6% |      25 | `Kernel.require [c function]`             | `<unknown>`                                            |
-|  21.4% |       3 | `Kernel#require [c function]`             | `<unknown>`                                            |
-|   7.1% |       1 | `Bundler::Source::Rubygems#normalize_uri` | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb` |
+| 505.0% |     101 | `<main>`                                  | `./profile.rb`                                         |
+| 180.0% |      36 | `Kernel.require [c function]`             | `<unknown>`                                            |
+|  30.0% |       6 | `Kernel#require [c function]`             | `<unknown>`                                            |
+|  10.0% |       2 | `Bundler::Source::Rubygems#normalize_uri` | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb` |
+
+##### `String#encode [c function]` (`<unknown>`)
+
+|     % | Samples | Caller                              | Location                                                                              |
+| ----: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| 95.0% |      19 | `Nokogiri::HTML5::Node#write_to`    | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb` |
+|  5.0% |       1 | `Loofah::HTML5::Scrub.allowed_uri?` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                      |
+
+##### `String#split [c function]` (`<unknown>`)
+
+|     % | Samples | Caller                                                          | Location                                                                                                         |
+| ----: | ------: | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 55.0% |      11 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_to_delimited_converter.rb` |
+| 40.0% |       8 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                      | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                                                 |
+|  5.0% |       1 | `block (2 levels) in replace_require`                           | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                                                      |
+
+##### `Hash#each_pair [c function]` (`<unknown>`)
+
+|      % | Samples | Caller                                                   | Location                                                                          |
+| -----: | ------: | -------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 100.0% |      18 | `ActionView::Helpers::TagHelper::TagBuilder#tag_options` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb` |
 
 ##### `String.new [c function]` (`<unknown>`)
 
 |     % | Samples | Caller                          | Location                                                                                           |
 | ----: | ------: | ------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 92.3% |      12 | `String#html_safe`              | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/string/output_safety.rb` |
-|  7.7% |       1 | `Nokogiri::XML::Node#serialize` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                |
+| 55.6% |      10 | `String#html_safe`              | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/string/output_safety.rb` |
+| 44.4% |       8 | `Nokogiri::XML::Node#serialize` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`                |
 
-##### `#<Class:0xffff71e26550>#_app_views_layouts_application_html_erb__2593190439123575800_3144` (`<unknown>`)
+##### `Hash#except [c function]` (`<unknown>`)
+
+|      % | Samples | Caller               | Location                                               |
+| -----: | ------: | -------------------- | ------------------------------------------------------ |
+| 100.0% |      17 | `I18n::Utils.except` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb` |
+
+##### `Regexp#match? [c function]` (`<unknown>`)
+
+|     % | Samples | Caller                                                       | Location                                                                                   |
+| ----: | ------: | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 52.9% |       9 | `String#blank?`                                              | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/object/blank.rb` |
+| 35.3% |       6 | `ActionView::Helpers::TagHelper#ensure_valid_html5_tag_name` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb`          |
+| 11.8% |       2 | `Loofah::HTML5::Scrub.scrub_uri_attribute`                   | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb`                           |
+
+##### `Integer#times` (`<unknown>`)
+
+|     % | Samples | Caller                                                                                                     | Location                                                                             |
+| ----: | ------: | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 66.7% |       8 | `Enumerator#each [c function]`                                                                             | `<unknown>`                                                                          |
+| 33.3% |       4 | `ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#parameterize_args` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb` |
+
+##### `#<Class:0xffff7824ebb8>#_app_views_layouts_application_html_erb___4602334727319372973_3936` (`<unknown>`)
 
 |      % | Samples | Caller                            | Location    |
 | -----: | ------: | --------------------------------- | ----------- |
-| 433.3% |      52 | `Kernel#public_send [c function]` | `<unknown>` |
+| 766.7% |      46 | `Kernel#public_send [c function]` | `<unknown>` |
 
 ##### `Array#map` (`<unknown>`)
 
 |     % | Samples | Caller                                                    | Location                                                                                |
 | ----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 50.0% |       2 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
-| 25.0% |       1 | `Rack::Response::Helpers#set_cookie`                      | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/response.rb`                                |
-| 25.0% |       1 | `ActionDispatch::SSL#flag_cookies_as_secure!`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`       |
-
-##### `Kernel#tap` (`<unknown>`)
-
-|      % | Samples | Caller                     | Location                                                                          |
-| -----: | ------: | -------------------------- | --------------------------------------------------------------------------------- |
-| 100.0% |       3 | `ActionDispatch::SSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
+| 83.3% |       5 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
+| 16.7% |       1 | `ActiveSupport::BroadcastLogger#dispatch`                 | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/broadcast_logger.rb`   |
 
 ##### `ActionController::Metal#content_type=` (`<unknown>`)
 
 |      % | Samples | Caller                                                   | Location                                                                             |
 | -----: | ------: | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 100.0% |       2 | `ActionController::Rendering#_set_rendered_content_type` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/rendering.rb` |
+| 100.0% |       3 | `ActionController::Rendering#_set_rendered_content_type` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/rendering.rb` |
 
-##### `ActionDispatch::Request.ignore_accept_header` (`<unknown>`)
+##### `Kernel#tap` (`<unknown>`)
 
-|      % | Samples | Caller                                                    | Location                                                                                 |
-| -----: | ------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |       2 | `ActionDispatch::Http::MimeNegotiation#use_accept_header` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/mime_negotiation.rb` |
+|     % | Samples | Caller                          | Location                                                                                |
+| ----: | ------: | ------------------------------- | --------------------------------------------------------------------------------------- |
+| 66.7% |       2 | `ActionDispatch::SSL#call`      | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`       |
+| 33.3% |       1 | `Nokogiri::VersionInfo#to_hash` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
+| 33.3% |       1 | `block in to_hash`              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
+
+##### `ActionController::Base::HelperMethods#protect_against_forgery?` (`<unknown>`)
+
+|      % | Samples | Caller                                           | Location                                                                           |
+| -----: | ------: | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 100.0% |       3 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csrf_helper.rb` |
+
+##### `ActionView::ViewPaths#formats=` (`<unknown>`)
+
+|      % | Samples | Caller                                       | Location                                                                             |
+| -----: | ------: | -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 100.0% |       2 | `ActionController::Rendering#process_action` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/rendering.rb` |
+
+##### `ActionController::Base#allow_forgery_protection` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                                                                                              |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       2 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
 
 ##### `ActionView::Helpers::ControllerHelper#response` (`<unknown>`)
 
@@ -764,73 +814,55 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | 100.0% |       2 | `ActionView::Helpers::AssetTagHelper#send_preload_links_header` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
 
-##### `I18n::Base#default_separator` (`<unknown>`)
+##### `ActiveSupport::NumberHelper::NumberConverter#namespace` (`<unknown>`)
 
-|      % | Samples | Caller                      | Location                                         |
-| -----: | ------: | --------------------------- | ------------------------------------------------ |
-| 100.0% |       2 | `I18n::Base#normalize_keys` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
+|     % | Samples | Caller                                                                | Location                                                                                            |
+| ----: | ------: | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 50.0% |       1 | `ActiveSupport::NumberHelper::NumberConverter#default_format_options` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 50.0% |       1 | `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options`    | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
 
-##### `String#unpack` (`<unknown>`)
+##### `<compiled>` (`<unknown>`)
 
-|     % | Samples | Caller                                      | Location                                                                         |
-| ----: | ------: | ------------------------------------------- | -------------------------------------------------------------------------------- |
-| 50.0% |       1 | `block in parse`                            | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
-| 50.0% |       1 | `TZInfo::DataSources::ZoneinfoReader#parse` | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
+|      % | Samples | Caller                                   | Location    |
+| -----: | ------: | ---------------------------------------- | ----------- |
+| 300.0% |       3 | `BasicObject#instance_eval [c function]` | `<unknown>` |
+| 100.0% |       1 | `Kernel#eval [c function]`               | `<unknown>` |
 
-##### `block (2 levels) in _app_views_statuses_index_html_erb___3573933945962839437_3112` (`<unknown>`)
+##### `Time#initialize` (`<unknown>`)
 
-|       % | Samples | Caller       | Location    |
-| ------: | ------: | ------------ | ----------- |
-| 1650.0% |      33 | `Array#each` | `<unknown>` |
+|      % | Samples | Caller                   | Location    |
+| -----: | ------: | ------------------------ | ----------- |
+| 100.0% |       1 | `Class#new [c function]` | `<unknown>` |
 
-##### `Integer#times` (`<unknown>`)
+##### `ActionController::Base#_renderers` (`<unknown>`)
 
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 800.0% |       8 | `Enumerator#each [c function]`         | `<unknown>` |
-| 100.0% |       1 | `Kernel#require_relative [c function]` | `<unknown>` |
+|      % | Samples | Caller                                                      | Location                                                                             |
+| -----: | ------: | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `ActionController::Renderers#_render_to_body_with_renderer` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/renderers.rb` |
 
-##### `Ractor.make_shareable` (`<unknown>`)
+##### `ActionController::Metal#media_type` (`<unknown>`)
 
-|      % | Samples | Caller                                 | Location    |
-| -----: | ------: | -------------------------------------- | ----------- |
-| 100.0% |       1 | `Kernel#require_relative [c function]` | `<unknown>` |
-
-##### `Time.now` (`<unknown>`)
-
-|      % | Samples | Caller   | Location       |
-| -----: | ------: | -------- | -------------- |
-| 100.0% |       1 | `<main>` | `./profile.rb` |
-
-##### `ActionController::Base.logger` (`<unknown>`)
-
-|      % | Samples | Caller                                   | Location                                                                            |
-| -----: | ------: | ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| 100.0% |       1 | `ActionController::LogSubscriber#logger` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/log_subscriber.rb` |
-
-##### `ActionController::Base#per_form_csrf_tokens` (`<unknown>`)
-
-|      % | Samples | Caller                                                                 | Location                                                                                              |
-| -----: | ------: | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `ActionController::RequestForgeryProtection#masked_authenticity_token` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
+|      % | Samples | Caller                                                                    | Location                                                                                              |
+| -----: | ------: | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       1 | `ActionController::RequestForgeryProtection#non_xhr_javascript_response?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
 
 ##### `ActionController::Metal#session` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                                                                                              |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 200.0% |       2 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
+| 100.0% |       1 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
 
-##### `ActionDispatch::ParamBuilder.from_query_string` (`<unknown>`)
+##### `ActionController::Base.default_static_extension` (`<unknown>`)
 
-|      % | Samples | Caller         | Location                                                                        |
-| -----: | ------: | -------------- | ------------------------------------------------------------------------------- |
-| 100.0% |       1 | `block in GET` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/request.rb` |
+|      % | Samples | Caller                                                | Location                                                                             |
+| -----: | ------: | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 100.0% |       1 | `ActionDispatch::FileHandler#each_candidate_filepath` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
 
-##### `ActionController::Base::HelperMethods#content_security_policy?` (`<unknown>`)
+##### `ActionController::Base#default_url_options` (`<unknown>`)
 
-|      % | Samples | Caller                                        | Location                                                                          |
-| -----: | ------: | --------------------------------------------- | --------------------------------------------------------------------------------- |
-| 100.0% |       1 | `ActionView::Helpers::CspHelper#csp_meta_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csp_helper.rb` |
+|      % | Samples | Caller                                                        | Location                                                                           |
+| -----: | ------: | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 100.0% |       1 | `ActionDispatch::Routing::UrlFor#optimize_routes_generation?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/url_for.rb` |
 
 ##### `Kernel#Float` (`<unknown>`)
 
@@ -846,318 +878,315 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee                                 | Location                                                      |
 | ----: | ------: | -------------------------------------- | ------------------------------------------------------------- |
-| 94.9% |   1,475 | `Rails::Engine#call`                   | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb` |
-|  4.6% |      71 | `Kernel#require_relative [c function]` | `<unknown>`                                                   |
-|  0.5% |       7 | `Rack::BodyProxy#close`                | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/body_proxy.rb`    |
-|  0.1% |       1 | `Time.now`                             | `<unknown>`                                                   |
+| 93.3% |   1,476 | `Rails::Engine#call`                   | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb` |
+|  6.4% |     101 | `Kernel#require_relative [c function]` | `<unknown>`                                                   |
+|  0.3% |       4 | `Rack::BodyProxy#close`                | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/body_proxy.rb`    |
 
 ##### `Rails::Engine#call` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/engine.rb`)
 
-|     % | Samples | Callee                             | Location                                                                                 |
-| ----: | ------: | ---------------------------------- | ---------------------------------------------------------------------------------------- |
-| 99.9% |   1,473 | `ActionDispatch::AssumeSSL#call`   | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb` |
-|  0.1% |       2 | `Rails::Application#build_request` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/application.rb`                       |
+|      % | Samples | Callee                           | Location                                                                                 |
+| -----: | ------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% |   1,476 | `ActionDispatch::AssumeSSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb` |
 
 ##### `ActionDispatch::AssumeSSL#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/assume_ssl.rb`)
 
 |      % | Samples | Callee                     | Location                                                                          |
 | -----: | ------: | -------------------------- | --------------------------------------------------------------------------------- |
-| 100.0% |   1,473 | `ActionDispatch::SSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
+| 100.0% |   1,476 | `ActionDispatch::SSL#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
 
 ##### `ActionDispatch::SSL#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`)
 
 |     % | Samples | Callee                | Location                                                 |
 | ----: | ------: | --------------------- | -------------------------------------------------------- |
-| 99.7% |   1,469 | `Rack::Sendfile#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb` |
-|  0.2% |       3 | `Kernel#tap`          | `<unknown>`                                              |
+| 99.9% |   1,474 | `Rack::Sendfile#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb` |
+|  0.1% |       2 | `Kernel#tap`          | `<unknown>`                                              |
 
-##### `Rack::Sendfile#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/sendfile.rb`)
+##### `Rack::Sendfile#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/sendfile.rb`)
 
-|     % | Samples | Callee                            | Location                                                                             |
-| ----: | ------: | --------------------------------- | ------------------------------------------------------------------------------------ |
-| 99.9% |   1,468 | `ActionDispatch::Static#call`     | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
-|  0.1% |       1 | `Kernel#respond_to? [c function]` | `<unknown>`                                                                          |
+|      % | Samples | Callee                        | Location                                                                             |
+| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------ |
+| 100.0% |   1,474 | `ActionDispatch::Static#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb` |
 
 ##### `ActionDispatch::Static#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`)
 
 |     % | Samples | Callee                                | Location                                                                               |
 | ----: | ------: | ------------------------------------- | -------------------------------------------------------------------------------------- |
-| 99.5% |   1,461 | `ActionDispatch::Executor#call`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb` |
-|  0.5% |       7 | `ActionDispatch::FileHandler#attempt` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`   |
+| 99.2% |   1,462 | `ActionDispatch::Executor#call`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb` |
+|  0.8% |      12 | `ActionDispatch::FileHandler#attempt` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/static.rb`   |
 
 ##### `ActionDispatch::Executor#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/executor.rb`)
 
 |      % | Samples | Callee               | Location                                                |
 | -----: | ------: | -------------------- | ------------------------------------------------------- |
-| 100.0% |   1,461 | `Rack::Runtime#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb` |
+| 100.0% |   1,462 | `Rack::Runtime#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb` |
 
-##### `Rack::Runtime#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/runtime.rb`)
+##### `Rack::Runtime#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/runtime.rb`)
 
-|     % | Samples | Callee                      | Location                                                        |
-| ----: | ------: | --------------------------- | --------------------------------------------------------------- |
-| 99.9% |   1,460 | `Rack::MethodOverride#call` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb` |
-
-##### `ActionDispatch::RequestId#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`)
-
-|     % | Samples | Callee                                      | Location                                                                                 |
-| ----: | ------: | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 99.9% |   1,459 | `ActionDispatch::RemoteIp#call`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`  |
-|  0.1% |       1 | `ActionDispatch::RequestId#make_request_id` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb` |
-
-##### `Rack::MethodOverride#call` (`/usr/local/bundle/gems/rack-3.2.7/lib/rack/method_override.rb`)
-
-|      % | Samples | Callee                           | Location                                                                                 |
-| -----: | ------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |   1,460 | `ActionDispatch::RequestId#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb` |
+|      % | Samples | Callee                      | Location                                                        |
+| -----: | ------: | --------------------------- | --------------------------------------------------------------- |
+| 100.0% |   1,462 | `Rack::MethodOverride#call` | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb` |
 
 ##### `ActionDispatch::RemoteIp#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb`)
 
-|     % | Samples | Callee                               | Location                                                                        |
-| ----: | ------: | ------------------------------------ | ------------------------------------------------------------------------------- |
-| 99.9% |   1,458 | `Rails::Rack::SilenceRequest#call`   | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`     |
-|  0.1% |       1 | `ActionDispatch::Request#remote_ip=` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/request.rb` |
+|      % | Samples | Callee                             | Location                                                                    |
+| -----: | ------: | ---------------------------------- | --------------------------------------------------------------------------- |
+| 100.0% |   1,462 | `Rails::Rack::SilenceRequest#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb` |
 
 ##### `Rails::Rack::SilenceRequest#call` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/silence_request.rb`)
 
 |      % | Samples | Callee                     | Location                                                           |
 | -----: | ------: | -------------------------- | ------------------------------------------------------------------ |
-| 100.0% |   1,458 | `Rails::Rack::Logger#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
+| 100.0% |   1,462 | `Rails::Rack::Logger#call` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
+
+##### `ActionDispatch::RequestId#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb`)
+
+|      % | Samples | Callee                          | Location                                                                                |
+| -----: | ------: | ------------------------------- | --------------------------------------------------------------------------------------- |
+| 100.0% |   1,462 | `ActionDispatch::RemoteIp#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/remote_ip.rb` |
+
+##### `Rack::MethodOverride#call` (`/usr/local/bundle/gems/rack-3.2.9/lib/rack/method_override.rb`)
+
+|      % | Samples | Callee                           | Location                                                                                 |
+| -----: | ------: | -------------------------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% |   1,462 | `ActionDispatch::RequestId#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/request_id.rb` |
 
 ##### `Rails::Rack::Logger#call` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`)
 
-|      % | Samples | Callee                         | Location                                                           |
-| -----: | ------: | ------------------------------ | ------------------------------------------------------------------ |
-| 100.0% |   1,458 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
+|     % | Samples | Callee                         | Location                                                           |
+| ----: | ------: | ------------------------------ | ------------------------------------------------------------------ |
+| 99.9% |   1,461 | `Rails::Rack::Logger#call_app` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb` |
 
 ##### `Rails::Rack::Logger#call_app` (`/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/rack/logger.rb`)
 
-|     % | Samples | Callee                                                    | Location                                                                                        |
-| ----: | ------: | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 99.9% |   1,457 | `ActionDispatch::ShowExceptions#call`                     | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`   |
-|  0.1% |       1 | `ActiveSupport::Notifications::Instrumenter#build_handle` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/notifications/instrumenter.rb` |
+|     % | Samples | Callee                                | Location                                                                                      |
+| ----: | ------: | ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 99.9% |   1,460 | `ActionDispatch::ShowExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb` |
+|  0.1% |       1 | `ActiveSupport::BroadcastLogger#info` | `<unknown>`                                                                                   |
 
 ##### `ActionDispatch::Callbacks#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb`)
 
 |      % | Samples | Callee                                   | Location                                                                       |
 | -----: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------ |
-| 100.0% |   1,457 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/callbacks.rb` |
+| 100.0% |   1,460 | `ActiveSupport::Callbacks#run_callbacks` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/callbacks.rb` |
 
 ##### `ActionDispatch::DebugExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb`)
 
 |      % | Samples | Callee                           | Location                                                                                |
 | -----: | ------: | -------------------------------- | --------------------------------------------------------------------------------------- |
-| 100.0% |   1,457 | `ActionDispatch::Callbacks#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb` |
+| 100.0% |   1,460 | `ActionDispatch::Callbacks#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/callbacks.rb` |
 
 ##### `ActionDispatch::ShowExceptions#call` (`/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/show_exceptions.rb`)
 
 |      % | Samples | Callee                                 | Location                                                                                       |
 | -----: | ------: | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 100.0% |   1,457 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
+| 100.0% |   1,460 | `ActionDispatch::DebugExceptions#call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/debug_exceptions.rb` |
 
 ##### `Array#each` (`<unknown>`)
 
-|      % | Samples | Callee                                                                   | Location                                                                                |
-| -----: | ------: | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| 599.1% |   1,336 | `block in recognize`                                                     | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router.rb`       |
-| 552.9% |   1,233 | `block in _app_views_statuses_index_html_erb___3573933945962839437_3112` | `<unknown>`                                                                             |
-|  42.2% |      94 | `block in digest_body`                                                   | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/etag.rb`                                    |
-|  38.6% |      86 | `block in scrub_attributes`                                              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.1/lib/rails/html/scrubbers.rb`         |
-|  33.6% |      75 | `block (2 levels) in decorate`                                           | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|      % | Samples | Callee                                                               | Location                                                                                |
+| -----: | ------: | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 518.7% |   1,385 | `block in recognize`                                                 | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router.rb`       |
+| 483.1% |   1,290 | `block in _app_views_statuses_index_html_erb__1809193347984176_3112` | `<unknown>`                                                                             |
+|  53.2% |     142 | `block (2 levels) in decorate`                                       | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|  38.6% |     103 | `block in scrub_attributes`                                          | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`         |
+|  29.2% |      78 | `block in translate`                                                 | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/fallbacks.rb`                      |
 
-##### `block in each` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
+##### `block (2 levels) in decorate` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`)
 
-|      % | Samples | Callee                                      | Location                                                                                |
-| -----: | ------: | ------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 189.7% |     294 | `block in scrub!`                           | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb`                           |
-|  91.6% |     142 | `block in to_html`                          | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
-|  18.7% |      29 | `block in traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/scrubber.rb`                           |
-|   0.6% |       1 | `Nokogiri::XML::NodeSet#[] [c function]`    | `<unknown>`                                                                             |
-
-##### `ActiveSupport::NumberHelper::NumberConverter#i18n_format_options` (`/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb`)
-
-|     % | Samples | Callee                    | Location                                         |
-| ----: | ------: | ------------------------- | ------------------------------------------------ |
-| 63.2% |      96 | `I18n::Base#translate`    | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n.rb` |
-|  2.6% |       4 | `Kernel#dup [c function]` | `<unknown>`                                      |
-
-##### `block in to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb`)
-
-|     % | Samples | Callee                        | Location                                                                            |
-| ----: | ------: | ----------------------------- | ----------------------------------------------------------------------------------- |
-| 98.6% |     140 | `Nokogiri::XML::Node#to_html` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb` |
-
-##### `Nokogiri::XML::Node#to_html` (`/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb`)
-
-|     % | Samples | Callee                          | Location                                                                            |
-| ----: | ------: | ------------------------------- | ----------------------------------------------------------------------------------- |
-| 95.7% |     134 | `Nokogiri::XML::Node#to_format` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/node.rb` |
-
-##### `block in _app_views_statuses_index_html_erb___3573933945962839437_3112` (`<unknown>`)
-
-|      % | Samples | Callee                                                    | Location                                                                               |
-| -----: | ------: | --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 862.8% |     742 | `ActionView::Helpers::SanitizeHelper#sanitize`            | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/sanitize_helper.rb` |
-| 390.7% |     336 | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/number_helper.rb`   |
-|  41.9% |      36 | `block in define_url_helper`                              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb`   |
-|  40.7% |      35 | `ActionView::Helpers::UrlHelper#link_to`                  | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb`      |
-|  38.4% |      33 | `Array#each`                                              | `<unknown>`                                                                            |
+|     % | Samples | Callee                       | Location    |
+| ----: | ------: | ---------------------------- | ----------- |
+| 98.6% |     140 | `Kernel#extend [c function]` | `<unknown>` |
 
 ##### `Kernel#extend [c function]` (`<unknown>`)
 
 |     % | Samples | Callee                              | Location    |
 | ----: | ------: | ----------------------------------- | ----------- |
-| 95.9% |      70 | `Module#extend_object [c function]` | `<unknown>` |
+| 95.7% |     135 | `Module#extend_object [c function]` | `<unknown>` |
+
+##### `Nokogiri::HTML5::Node#write_to` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/node.rb`)
+
+|     % | Samples | Callee                                                     | Location    |
+| ----: | ------: | ---------------------------------------------------------- | ----------- |
+| 53.5% |      53 | `Nokogiri::XML::Node#html_standard_serialize [c function]` | `<unknown>` |
+| 19.2% |      19 | `String#encode [c function]`                               | `<unknown>` |
+|  5.1% |       5 | `Kernel#lambda [c function]`                               | `<unknown>` |
+|  4.0% |       4 | `Class#new [c function]`                                   | `<unknown>` |
+|  3.0% |       3 | `IO::generic_writable#<< [c function]`                     | `<unknown>` |
 
 ##### `Nokogiri::Gumbo.fragment [c function]` (`<unknown>`)
 
 |     % | Samples | Callee                                             | Location    |
 | ----: | ------: | -------------------------------------------------- | ----------- |
-| 47.4% |      27 | `Nokogiri::XML::Node#internal_subset [c function]` | `<unknown>` |
+| 31.7% |      20 | `Nokogiri::XML::Node#internal_subset [c function]` | `<unknown>` |
+
+##### `Rails::HTML::PermitScrubber#scrub_attribute` (`/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`)
+
+|     % | Samples | Callee                                                   | Location                                                         |
+| ----: | ------: | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| 91.1% |      51 | `Loofah::HTML5::Scrub.scrub_attribute_value`             | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb` |
+| 35.7% |      20 | `Loofah::HTML5::Scrub.force_correct_attribute_escaping!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb` |
+| 26.8% |      15 | `Array#each`                                             | `<unknown>`                                                      |
+|  5.4% |       3 | `Loofah::HTML5::Scrub.prefixed_attribute_name`           | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/html5/scrub.rb` |
+
+##### `Loofah::HtmlFragmentBehavior::ClassMethods#parse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`)
+
+|      % | Samples | Callee                                           | Location                                                                                         |
+| -----: | ------: | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 263.6% |     145 | `Nokogiri::XML::DocumentFragment.new`            | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document_fragment.rb` |
+|  92.7% |      51 | `Nokogiri::HTML4::Document.new [c function]`     | `<unknown>`                                                                                      |
+|   3.6% |       2 | `Encoding#name [c function]`                     | `<unknown>`                                                                                      |
+|   1.8% |       1 | `Nokogiri::XML::Document#encoding= [c function]` | `<unknown>`                                                                                      |
+
+##### `Class#new [c function]` (`<unknown>`)
+
+|     % | Samples | Callee                                                              | Location                                                                                            |
+| ----: | ------: | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 15.1% |       8 | `ActiveSupport::NumberHelper::NumberConverter#initialize`           | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/number_helper/number_converter.rb` |
+| 11.3% |       6 | `ActionDispatch::Cookies::EncryptedKeyRotatingCookieJar#initialize` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`               |
+|  9.4% |       5 | `OpenSSL::HMAC#initialize [c function]`                             | `<unknown>`                                                                                         |
+|  7.5% |       4 | `ActionDispatch::Routing::UrlFor#initialize`                        | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/url_for.rb`                  |
+|  7.5% |       4 | `Rails::HTML::PermitScrubber#initialize`                            | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`                     |
 
 ##### `Nokogiri::HTML4::Document.new [c function]` (`<unknown>`)
 
 |     % | Samples | Callee                                 | Location                                                      |
 | ----: | ------: | -------------------------------------- | ------------------------------------------------------------- |
-| 35.4% |      17 | `Loofah::DocumentDecorator#initialize` | `/usr/local/bundle/gems/loofah-2.25.2/lib/loofah/concerns.rb` |
+| 41.2% |      21 | `Loofah::DocumentDecorator#initialize` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
 
-##### `String#gsub [c function]` (`<unknown>`)
+##### `block in _app_views_statuses_index_html_erb__1809193347984176_3112` (`<unknown>`)
 
-|    % | Samples | Callee            | Location                                                                                |
-| ---: | ------: | ----------------- | --------------------------------------------------------------------------------------- |
-| 2.2% |       1 | `block in escape` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/journey/router/utils.rb` |
-
-##### `Class#new [c function]` (`<unknown>`)
-
-|     % | Samples | Callee                                                              | Location                                                                              |
-| ----: | ------: | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 37.0% |      10 | `ActionDispatch::Cookies::EncryptedKeyRotatingCookieJar#initialize` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb` |
-| 22.2% |       6 | `OpenSSL::HMAC#initialize [c function]`                             | `<unknown>`                                                                           |
-| 14.8% |       4 | `ActiveSupport::Messages::Rotator#initialize`                       | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/messages/rotator.rb` |
-| 11.1% |       3 | `OpenSSL::Cipher#initialize [c function]`                           | `<unknown>`                                                                           |
-| 11.1% |       3 | `block (3 levels) in <class:Digest>`                                | `/usr/local/lib/ruby/3.4.0/openssl/digest.rb`                                         |
-
-##### `Kernel.require [c function]` (`<unknown>`)
-
-|      % | Samples | Callee                                        | Location                                                                                   |
-| -----: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 434.6% |     113 | `block (2 levels) in replace_require`         | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                                |
-| 100.0% |      26 | `Kernel#require`                              | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb`                    |
-|  96.2% |      25 | `Kernel#require_relative [c function]`        | `<unknown>`                                                                                |
-|   3.8% |       1 | `ActiveSupport::Autoload#autoload`            | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/dependencies/autoload.rb` |
-|   3.8% |       1 | `ActiveSupport::LazyLoadHooks#run_load_hooks` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/lazy_load_hooks.rb`       |
+|       % | Samples | Callee                                                    | Location                                                                               |
+| ------: | ------: | --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1686.0% |     843 | `ActionView::Helpers::SanitizeHelper#sanitize`            | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/sanitize_helper.rb` |
+|  596.0% |     298 | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/number_helper.rb`   |
+|   92.0% |      46 | `ActionView::Helpers::UrlHelper#link_to`                  | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb`      |
+|   90.0% |      45 | `block in define_url_helper`                              | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb`   |
+|   46.0% |      23 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                 |
 
 ##### `Kernel#dup [c function]` (`<unknown>`)
 
 |     % | Samples | Callee                               | Location    |
 | ----: | ------: | ------------------------------------ | ----------- |
-| 35.0% |       7 | `Kernel#initialize_dup [c function]` | `<unknown>` |
+| 27.8% |      10 | `Kernel#initialize_dup [c function]` | `<unknown>` |
 
-##### `Nokogiri::XML::Node#children [c function]` (`<unknown>`)
+##### `Kernel.require [c function]` (`<unknown>`)
 
-|      % | Samples | Callee                             | Location                                                                                |
-| -----: | ------: | ---------------------------------- | --------------------------------------------------------------------------------------- |
-| 390.0% |      78 | `Nokogiri::XML::Document#decorate` | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb` |
+|      % | Samples | Callee                                 | Location                                                                |
+| -----: | ------: | -------------------------------------- | ----------------------------------------------------------------------- |
+| 563.9% |     203 | `block (2 levels) in replace_require`  | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                             |
+| 100.0% |      36 | `Kernel#require_relative [c function]` | `<unknown>`                                                             |
+|  77.8% |      28 | `Kernel#require`                       | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/kernel.rb` |
+|   5.6% |       2 | `Array#each [c function]`              | `<unknown>`                                                             |
+|   5.6% |       2 | `Zeitwerk::ConstAdded#const_added`     | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/core_ext/module.rb` |
 
 ##### `Hash#each [c function]` (`<unknown>`)
 
 |      % | Samples | Callee                           | Location                                                                                  |
 | -----: | ------: | -------------------------------- | ----------------------------------------------------------------------------------------- |
-| 787.5% |     126 | `block in decorate`              | `/usr/local/bundle/gems/nokogiri-1.19.4-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`   |
-|  12.5% |       2 | `block in write`                 | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`     |
-|  12.5% |       2 | `block (2 levels) in eager_load` | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb`                 |
-|   6.3% |       1 | `block in build_handle`          | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/notifications/fanout.rb` |
-
-##### `Hash#each_pair [c function]` (`<unknown>`)
-
-|     % | Samples | Callee                 | Location                                                                          |
-| ----: | ------: | ---------------------- | --------------------------------------------------------------------------------- |
-| 93.8% |      15 | `block in tag_options` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb` |
+| 845.5% |     186 | `block in decorate`              | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb`   |
+|  13.6% |       3 | `block in write`                 | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/cookies.rb`     |
+|   9.1% |       2 | `block in groups_for`            | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/notifications/fanout.rb` |
+|   9.1% |       2 | `block (2 levels) in eager_load` | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/eager_load.rb`                 |
+|   4.5% |       1 | `block in initialize`            | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb`          |
 
 ##### `Kernel#require_relative [c function]` (`<unknown>`)
 
 |      % | Samples | Callee                                            | Location                                                                         |
 | -----: | ------: | ------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 250.0% |      35 | `Rails::Application#initialize!`                  | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/application.rb`               |
-| 221.4% |      31 | `block (2 levels) in replace_require`             | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                      |
-|  57.1% |       8 | `Kernel#require`                                  | `<unknown>`                                                                      |
-|  28.6% |       4 | `Rails::Application::Configuration#load_defaults` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/application/configuration.rb` |
-|  28.6% |       4 | `Rails::Railtie.config`                           | `<unknown>`                                                                      |
+| 260.0% |      52 | `block (2 levels) in replace_require`             | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                      |
+| 230.0% |      46 | `Rails::Application#initialize!`                  | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/application.rb`               |
+|  70.0% |      14 | `Kernel#require`                                  | `<unknown>`                                                                      |
+|  30.0% |       6 | `Rails::Railtie.config`                           | `<unknown>`                                                                      |
+|  20.0% |       4 | `Rails::Application::Configuration#load_defaults` | `/usr/local/bundle/gems/railties-8.1.3.1/lib/rails/application/configuration.rb` |
+
+##### `Hash#each_pair [c function]` (`<unknown>`)
+
+|     % | Samples | Callee                 | Location                                                                          |
+| ----: | ------: | ---------------------- | --------------------------------------------------------------------------------- |
+| 77.8% |      14 | `block in tag_options` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/tag_helper.rb` |
 
 ##### `String.new [c function]` (`<unknown>`)
 
 |     % | Samples | Callee                                 | Location                                                                                           |
 | ----: | ------: | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 53.8% |       7 | `ActiveSupport::SafeBuffer#initialize` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/string/output_safety.rb` |
+| 27.8% |       5 | `ActiveSupport::SafeBuffer#initialize` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/core_ext/string/output_safety.rb` |
 
-##### `#<Class:0xffff71e26550>#_app_views_layouts_application_html_erb__2593190439123575800_3144` (`<unknown>`)
+##### `Integer#times` (`<unknown>`)
+
+|     % | Samples | Callee                       | Location                                                                             |
+| ----: | ------: | ---------------------------- | ------------------------------------------------------------------------------------ |
+| 66.7% |       8 | `block in parse`             | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb`     |
+| 25.0% |       3 | `block in parameterize_args` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb` |
+
+##### `#<Class:0xffff7824ebb8>#_app_views_layouts_application_html_erb___4602334727319372973_3936` (`<unknown>`)
 
 |      % | Samples | Callee                                                    | Location                                                                                |
 | -----: | ------: | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 333.3% |      40 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csrf_helper.rb`      |
-|  41.7% |       5 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                  |
-|  33.3% |       4 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
-|   8.3% |       1 | `ActionView::Helpers::CspHelper#csp_meta_tag`             | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csp_helper.rb`       |
+| 500.0% |      30 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csrf_helper.rb`      |
+| 166.7% |      10 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
+|  83.3% |       5 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/buffers.rb`                  |
+|  16.7% |       1 | `ActionView::Helpers::CaptureHelper#content_for`          | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/capture_helper.rb`   |
 
 ##### `Array#map` (`<unknown>`)
 
-|     % | Samples | Callee                             | Location                                                                                |
-| ----: | ------: | ---------------------------------- | --------------------------------------------------------------------------------------- |
-| 50.0% |       2 | `block in stylesheet_link_tag`     | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
-| 25.0% |       1 | `block in flag_cookies_as_secure!` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`       |
-| 25.0% |       1 | `block in set_cookie_header`       | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/utils.rb`                                   |
-
-##### `Kernel#tap` (`<unknown>`)
-
-|      % | Samples | Callee          | Location                                                                          |
-| -----: | ------: | --------------- | --------------------------------------------------------------------------------- |
-| 100.0% |       3 | `block in call` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb` |
+|     % | Samples | Callee                         | Location                                                                                |
+| ----: | ------: | ------------------------------ | --------------------------------------------------------------------------------------- |
+| 66.7% |       4 | `block in stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/asset_tag_helper.rb` |
+| 16.7% |       1 | `block in dispatch`            | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/broadcast_logger.rb`   |
 
 ##### `ActionController::Metal#content_type=` (`<unknown>`)
 
 |      % | Samples | Callee                                   | Location                                                                         |
 | -----: | ------: | ---------------------------------------- | -------------------------------------------------------------------------------- |
-| 100.0% |       2 | `ActionDispatch::Response#content_type=` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb` |
+| 100.0% |       3 | `ActionDispatch::Response#content_type=` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb` |
 
-##### `I18n::Base#default_separator` (`<unknown>`)
+##### `Kernel#tap` (`<unknown>`)
 
-|     % | Samples | Callee                           | Location                                                |
-| ----: | ------: | -------------------------------- | ------------------------------------------------------- |
-| 50.0% |       1 | `I18n::Config#default_separator` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/config.rb` |
+|     % | Samples | Callee                        | Location                                                                                |
+| ----: | ------: | ----------------------------- | --------------------------------------------------------------------------------------- |
+| 66.7% |       2 | `block in call`               | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/middleware/ssl.rb`       |
+| 33.3% |       1 | `block (2 levels) in to_hash` | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
+| 33.3% |       1 | `block in to_hash`            | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/version/info.rb` |
 
-##### `block (2 levels) in _app_views_statuses_index_html_erb___3573933945962839437_3112` (`<unknown>`)
+##### `ActionController::Base::HelperMethods#protect_against_forgery?` (`<unknown>`)
 
-|       % | Samples | Callee                                   | Location                                                                             |
-| ------: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| 1550.0% |      31 | `block in define_url_helper`             | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/routing/route_set.rb` |
-|  100.0% |       2 | `ActionView::Helpers::UrlHelper#link_to` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/url_helper.rb`    |
+|      % | Samples | Callee                                                                | Location                                                                                              |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 100.0% |       3 | `ActionController::RequestForgeryProtection#protect_against_forgery?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_controller/metal/request_forgery_protection.rb` |
 
-##### `Integer#times` (`<unknown>`)
+##### `ActionView::ViewPaths#formats=` (`<unknown>`)
 
-|      % | Samples | Callee                  | Location                                                                         |
-| -----: | ------: | ----------------------- | -------------------------------------------------------------------------------- |
-| 800.0% |       8 | `block in parse`        | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
-| 100.0% |       1 | `block in <module:URI>` | `/usr/local/bundle/gems/uri-1.1.1/lib/uri/common.rb`                             |
+|      % | Samples | Callee                               | Location                                                                      |
+| -----: | ------: | ------------------------------------ | ----------------------------------------------------------------------------- |
+| 100.0% |       2 | `ActionView::LookupContext#formats=` | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/lookup_context.rb` |
 
-##### `ActionController::Base.logger` (`<unknown>`)
-
-|      % | Samples | Callee                                         | Location                                                                             |
-| -----: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/ordered_options.rb` |
-
-##### `ActionController::Base#per_form_csrf_tokens` (`<unknown>`)
+##### `ActionController::Base#allow_forgery_protection` (`<unknown>`)
 
 |      % | Samples | Callee                                         | Location                                                                             |
 | -----: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 100.0% |       1 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/ordered_options.rb` |
+| 100.0% |       2 | `ActiveSupport::OrderedOptions#method_missing` | `/usr/local/bundle/gems/activesupport-8.1.3.1/lib/active_support/ordered_options.rb` |
 
-##### `ActionController::Metal#session` (`<unknown>`)
+##### `<compiled>` (`<unknown>`)
 
-|      % | Samples | Callee                           | Location                                                |
-| -----: | ------: | -------------------------------- | ------------------------------------------------------- |
-| 100.0% |       1 | `Rack::Request::Helpers#session` | `/usr/local/bundle/gems/rack-3.2.7/lib/rack/request.rb` |
+|      % | Samples | Callee                | Location                                   |
+| -----: | ------: | --------------------- | ------------------------------------------ |
+| 200.0% |       2 | `Bundler::Dsl#source` | `/usr/local/lib/ruby/3.4.0/bundler/dsl.rb` |
+| 100.0% |       1 | `Bundler::Dsl#gem`    | `/usr/local/lib/ruby/3.4.0/bundler/dsl.rb` |
 
-##### `ActionDispatch::ParamBuilder.from_query_string` (`<unknown>`)
+##### `ActionController::Base#_renderers` (`<unknown>`)
 
-|      % | Samples | Callee                                           | Location                                                                              |
-| -----: | ------: | ------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| 100.0% |       1 | `ActionDispatch::ParamBuilder#from_query_string` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/param_builder.rb` |
+|      % | Samples | Callee                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       1 | `ActionController::Base._renderers` | `<unknown>` |
+
+##### `ActionController::Metal#media_type` (`<unknown>`)
+
+|      % | Samples | Callee                                | Location                                                                         |
+| -----: | ------: | ------------------------------------- | -------------------------------------------------------------------------------- |
+| 100.0% |       1 | `ActionDispatch::Response#media_type` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb` |
+
+##### `ActionController::Base.default_static_extension` (`<unknown>`)
+
+|      % | Samples | Callee                            | Location    |
+| -----: | ------: | --------------------------------- | ----------- |
+| 100.0% |       1 | `AbstractController::Base.config` | `<unknown>` |
