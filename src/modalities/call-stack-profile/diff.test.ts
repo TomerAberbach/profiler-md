@@ -2043,6 +2043,23 @@ describe(`formatCallStackProfileDiff call tree`, () => {
     )
   })
 
+  test(`omits the callers the entry filter hides above the outermost shown frame`, () => {
+    const options = resolveProfileToMdOptions({
+      baseURL: `/project`,
+      showEntry: entry => entry.name !== `main`,
+    })
+
+    const md = formatDiff(
+      [makeFunction(`main`, 0), makeFunction(`leaf`, 4, { stack: [1, 0] })],
+      [makeFunction(`main`, 0), makeFunction(`leaf`, 6, { stack: [1, 0] })],
+      options,
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [`└── … 4.0µs → 6.0µs (100.0%) leaf at ./src/leaf.ts:1`],
+    ])
+  })
+
   test(`notes the ellipsis below the summary when the tree omits frames`, () => {
     const options = resolveProfileToMdOptions({
       baseURL: `/project`,

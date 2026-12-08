@@ -221,6 +221,38 @@ describe(`call tree`, () => {
     ])
   })
 
+  test(`omits the callers the entry filter hides above the outermost shown frame`, () => {
+    // Main → render → parse, where the entry filter hides main.
+    expect(
+      treesUnder(
+        { showEntry: ({ name }) => name !== `main` },
+        [MICROSECONDS_METRIC],
+        [
+          passThrough(`main`, 1),
+          executing(`render`, `render.ts`, 5, 40, [1, 0]),
+          executing(`parse`, `parse.ts`, 9, 60, [2, 1, 0]),
+        ],
+      ),
+    ).toStrictEqual([
+      [
+        `└── … 100.0ms (100.0%, self 40.0%) render at ./src/render.ts:5`,
+        `    └── 60.0ms (60.0%) parse at ./src/parse.ts:9`,
+      ],
+    ])
+  })
+
+  test(`does not mark a hidden synthetic root`, () => {
+    expect(
+      treesOf(
+        [MICROSECONDS_METRIC],
+        [
+          passThrough(`(root)`, 1),
+          executing(`main`, `main.ts`, 5, 100, [1, 0]),
+        ],
+      ),
+    ).toStrictEqual([[`└── 100.0ms (100.0%) main at ./src/main.ts:5`]])
+  })
+
   test(`states a function's self value across call stacks where its drawn path holds part`, () => {
     // Main → parse → leaf, and main → load → leaf, where the second leaf
     // frame is the same function reached by another path.

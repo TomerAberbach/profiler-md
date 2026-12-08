@@ -91,10 +91,10 @@ export type CallTreeNode<Func extends NodeFunction = NodeFunction> =
     hiddenCalleesValue: number
 
     /**
-     * The measure value of the call stacks that skip frames between its caller
-     * and it, because the entry filter hides them or because the caller was
-     * reached by returning from a recursive call. Formatting decides from it
-     * whether the node's line omits them.
+     * The measure value of the call stacks that skip frames between its caller,
+     * or the start of the call stack, and it, because the entry filter hides
+     * them or because the caller was reached by returning from a recursive
+     * call. Formatting decides from it whether the node's line omits them.
      */
     omittedCallersValue: number
 

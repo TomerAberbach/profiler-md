@@ -31,8 +31,7 @@ export type ShownFrame =
   | typeof TRUNCATED_FRAMES
 
 /**
- * Stands in for the frames `showEntry` hides between two shown frames of a
- * call stack.
+ * Stands in for a run of callers of a shown frame that `showEntry` hides.
  */
 export const HIDDEN_FRAMES = { type: `hidden` } as const
 
@@ -110,7 +109,7 @@ export const callStackColumns = (
 
 /**
  * Formats a call stack as a chain of functions, leaf to root, with an ellipsis
- * for each run of hidden frames between two shown ones, and
+ * for each run of hidden callers of a shown frame, and
  * {@link TRUNCATED_FRAMES_NAME} after the root frame of a truncated one.
  */
 export const formatCallStack = (

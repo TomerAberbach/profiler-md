@@ -1,6 +1,7 @@
 import type { RootContent } from 'mdast'
 import { selectTopN } from '../../../helpers/heap.ts'
 import { code, paragraph } from '../../../helpers/markdown.ts'
+import { isSyntheticEntry } from '../../../options.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import { selectLargestChanges, unchangedDiffSentence } from '../../format.ts'
 import type { DiffMeasure, Measure } from '../../function/index.ts'
@@ -176,6 +177,7 @@ export const drawCallTree = ({
       ),
       // A profile's function IDs index its functions.
       isShown: ({ id }) => showEntry(functions[id]!, context),
+      isSynthetic: ({ id }) => isSyntheticEntry(functions[id]!),
       forEachCallStack: visit => {
         for (const callStack of callStacks) {
           visit(
@@ -234,6 +236,7 @@ const diffCallTreeInput = (
       lineBudgetOf(options),
     ),
     isShown: func => shownByIndex[func.id]!,
+    isSynthetic: ({ id }) => isSyntheticEntry(diff.functions[id]!),
     forEachCallStack: visit => {
       for (const [side, name] of sides.entries()) {
         const sideMeasure = measure[name]
