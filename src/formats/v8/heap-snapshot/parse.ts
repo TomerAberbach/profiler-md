@@ -678,11 +678,6 @@ function* v8SnapshotNodes(
           type: `string`,
           name,
           fullValue: value === name ? undefined : value,
-          isPrefix: value.length === V8_STRING_LIMIT,
-          // V8 names every concatenated or sliced string alike, whatever its
-          // value, see
-          // https://github.com/v8/v8/blob/main/src/profiler/heap-snapshot-generator.cc.
-          isPlaceholder: nodeType !== fieldLayout.nodeTypeString,
         }
         break
       }
@@ -810,13 +805,6 @@ const formatString = (string: string): string => {
 }
 
 const MAX_STRING_LENGTH = 50
-
-/**
- * The length V8 cuts a string's value to by default, see
- * `heap_snapshot_string_limit` in
- * https://github.com/v8/v8/blob/main/src/flags/flag-definitions.h.
- */
-const V8_STRING_LIMIT = 1024
 
 /** The half left of a surrogate pair that a cut falls within. */
 const TRAILING_HIGH_SURROGATE = /[\uD800-\uDBFF]$/u

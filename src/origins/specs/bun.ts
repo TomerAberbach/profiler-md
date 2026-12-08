@@ -29,8 +29,22 @@ export const bunOriginSpec = {
     `ours`,
   categorizeHeapSnapshotConstructor: name =>
     jscConstructorCategory(name) ?? javaScriptConstructorCategory(name),
+  // See
+  // https://github.com/oven-sh/WebKit/blob/main/Source/JavaScriptCore/heap/BunV8HeapSnapshotBuilder.cpp.
+  heapSnapshotStringValueType: (value, category) => {
+    if (category !== `string` && value === UNRESOLVED_ROPE) {
+      return `unknown`
+    }
+    return value.length === BUN_STRING_LIMIT ? `prefix` : `whole`
+  },
   matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,
 } as const satisfies OriginSpec
+
+/** What Bun records for a concatenated or sliced string too long to flatten. */
+const UNRESOLVED_ROPE = `(concatenated string)`
+
+/** The length Bun cuts a string's value to in a V8 heap snapshot. */
+const BUN_STRING_LIMIT = 1024
 
 /**
  * JavaScriptCore module-loader builtins. These appear in Bun profiles (Bun runs

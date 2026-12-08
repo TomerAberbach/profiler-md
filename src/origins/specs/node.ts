@@ -11,6 +11,7 @@ import {
   javaScriptMatchHeapSnapshotEdgeName,
   NODE_PROTOCOLS,
   v8JavaScriptCategory,
+  v8StringValueType,
 } from '../javascript.ts'
 import type { OriginSpec } from '../spec.ts'
 import {
@@ -38,6 +39,7 @@ export const nodeOriginSpec = {
     protocolCategory(entry, `stdlib`, NODE_PROTOCOLS) ??
     `ours`,
   categorizeHeapSnapshotConstructor: javaScriptConstructorCategory,
+  heapSnapshotStringValueType: v8StringValueType,
   matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,
   categorizeTraceEvent: event =>
     v8TraceEventCategory(event) ?? nodeTraceEventCategory(event),

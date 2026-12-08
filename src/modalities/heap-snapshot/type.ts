@@ -88,14 +88,14 @@ export type HeapSnapshotNode = UnresolvedHeapSnapshotNodeCategory &
 
         /** The whole string value, where it differs from {@link name}. */
         fullValue?: string
-
-        /** Whether the value may be only the start of the string. */
-        isPrefix?: boolean
-
-        /** Whether {@link name} is a placeholder for an unknown value. */
-        isPlaceholder?: boolean
       }
   )
+
+/**
+ * How much of a string's value a profiler recorded: all of it, possibly only its
+ * start, or none, recording at most a placeholder.
+ */
+export type HeapSnapshotStringValueType = `whole` | `prefix` | `unknown`
 
 /**
  * What a heap snapshot node holds, as the format categorized it, before the

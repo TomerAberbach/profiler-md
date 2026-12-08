@@ -277,6 +277,7 @@ export const makeAggregatedHeapSnapshotString = ({
   type: `node`,
   id: 0,
   name: value,
+  valueType: value === undefined ? `unknown` : `whole`,
   category,
   selfSize,
   retainedSize: selfSize,

@@ -3,7 +3,10 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId } from '../location.ts'
 import type { SourceReferenceNormalizer } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { HeapSnapshotNodeCategory } from '../modalities/heap-snapshot/type.ts'
+import type {
+  HeapSnapshotNodeCategory,
+  HeapSnapshotStringValueType,
+} from '../modalities/heap-snapshot/type.ts'
 import type { Metric } from '../modalities/metric.ts'
 import type { FunctionIdentity, StackFrame } from '../modalities/stack-frame.ts'
 import type {
@@ -155,6 +158,17 @@ export type OriginSpec = {
    * resolved.
    */
   matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
+
+  /**
+   * Returns how much of a heap snapshot string's value this origin's profiler
+   * recorded in {@link value}, so strings that only look equal are not merged.
+   *
+   * Defaults to `whole` when omitted.
+   */
+  heapSnapshotStringValueType?: (
+    value: string,
+    category: HeapSnapshotNodeCategory,
+  ) => HeapSnapshotStringValueType
 
   /**
    * Returns the name to match a heap snapshot property edge by across diffed

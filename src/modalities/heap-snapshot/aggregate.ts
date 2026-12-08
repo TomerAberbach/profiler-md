@@ -35,6 +35,7 @@ import type {
   HeapSnapshot,
   HeapSnapshotNode,
   HeapSnapshotNodeCategory,
+  HeapSnapshotStringValueType,
   NodeLabel,
   RetainerEdge,
   RetainerNode,
@@ -132,11 +133,7 @@ export type AggregatedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
   /** The whole string value, where it differs from the name. */
   fullValue?: string
 
-  /** Whether the value may be only the start of the string. */
-  isPrefix?: boolean
-
-  /** Whether the name is a placeholder for an unknown value. */
-  isPlaceholder?: boolean
+  valueType: HeapSnapshotStringValueType
 
   /** What this string holds: its representation in the heap. */
   category: HeapSnapshotNodeCategory
@@ -469,9 +466,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       id: nodeOrdinal,
       name: node.name,
       fullValue: node.fullValue,
-      isPrefix: node.isPrefix,
-      isPlaceholder: node.isPlaceholder,
-      // `aggregate` assigns this once the origin is known.
+      // `aggregate` assigns these once the origin is known.
+      valueType: `unknown`,
       category: `string`,
       selfSize,
       retainedSize: selfSize,
@@ -483,7 +479,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
   ): AggregatedHeapSnapshot {
-    const { normalizeSourceReference } = originSpecOf(context.origin)
+    const { normalizeSourceReference, heapSnapshotStringValueType } =
+      originSpecOf(context.origin)
     const normalizeLocation = (location: SourceLocation) =>
       normalizeSourceLocation(location, normalizeSourceReference)
     this.#normalizeLocations(normalizeLocation)
@@ -503,6 +500,12 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       this.#strings,
       categories,
     )
+    for (const string of this.#strings) {
+      const value = string.fullValue ?? string.name
+      if (value !== undefined) {
+        string.valueType = heapSnapshotStringValueType(value, string.category)
+      }
+    }
 
     const categoryOf = this.#newNodeCategorizer(categories)
     this.#categorizeNodes(categoryOf)

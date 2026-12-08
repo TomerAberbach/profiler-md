@@ -225,7 +225,7 @@ describe(`formatHeapSnapshot`, () => {
         value: `(concatenated string)`,
         selfSize: 20,
       }),
-      isPlaceholder: true,
+      valueType: `unknown` as const,
     }
     const snapshot = makeAggregatedHeapSnapshot({
       strings: [
