@@ -45,6 +45,12 @@ export type HeapSnapshot = {
   /** The node as a retainer path step or a retained node listing shows it. */
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
+  /**
+   * The name the format records for the node, which an origin can interpret.
+   * Required of a format whose nodes can have a declared type.
+   */
+  recordedNameOf?: (nodeOrdinal: number) => string
+
   /** Whether the node is a bookkeeping node that never points to user code. */
   isInternalNode: (nodeOrdinal: number) => boolean
 
@@ -90,6 +96,14 @@ export type HeapSnapshotNode = UnresolvedHeapSnapshotNodeCategory &
         fullValue?: string
       }
   )
+
+/**
+ * The entity a node with a declared type aggregates into: a constructor, named
+ * by the node when {@link name} is undefined, or a string whose value is the
+ * node's name.
+ */
+export type HeapSnapshotDeclaredTypeEntity =
+  { type: `constructor`; name?: string } | { type: `string` }
 
 /**
  * How much of a string's value a profiler recorded: all of it, possibly only its

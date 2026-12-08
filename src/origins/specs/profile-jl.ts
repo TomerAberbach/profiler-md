@@ -20,7 +20,8 @@ export const profileJlOriginSpec = {
     JULIA_MEMORY_NODES.has(name),
   categorizeEntry: categorizeGenericEntry,
   categorizeHeapSnapshotDeclaredType: declaredType =>
-    juliaTypeCategory(declaredType),
+    // A type no rule matches is a struct.
+    juliaTypeCategory(declaredType) ?? `object`,
 } as const satisfies OriginSpec
 
 /**
@@ -29,8 +30,7 @@ export const profileJlOriginSpec = {
  * Julia writes the concrete type of every node into V8's `meta.node_types`,
  * so the table holds thousands of names built from the program's own types
  * rather than the fifteen V8 defines. The rules match the type constructors
- * Julia's runtime and standard library define. A name none of them matches is a
- * struct, which the format categorizes as an object.
+ * Julia's runtime and standard library define.
  */
 const juliaTypeCategory = (
   declaredType: string,

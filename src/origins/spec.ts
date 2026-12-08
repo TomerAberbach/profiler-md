@@ -4,6 +4,7 @@ import { sourceReferenceId } from '../location.ts'
 import type { SourceReferenceNormalizer } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type {
+  HeapSnapshotDeclaredTypeEntity,
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
@@ -106,8 +107,7 @@ export type OriginSpec = {
 
   /**
    * Returns the category of a heap snapshot node whose declared type name the
-   * format's own type table doesn't name, or `undefined` to leave it
-   * uncategorized.
+   * format's own type table doesn't name, or `undefined` for `unknown`.
    *
    * Applies to an origin whose language writes its own type names into a
    * format's type table (Julia into V8's `meta.node_types`), so the names are
@@ -158,6 +158,17 @@ export type OriginSpec = {
    * resolved.
    */
   matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
+
+  /**
+   * Returns the entity that nodes of {@link declaredType} aggregate into, where
+   * the format's own type table doesn't name the type, or `undefined` when they
+   * aggregate into none.
+   *
+   * Defaults to none when omitted.
+   */
+  heapSnapshotDeclaredTypeEntity?: (
+    declaredType: string,
+  ) => HeapSnapshotDeclaredTypeEntity | undefined
 
   /**
    * Returns how much of a heap snapshot string's value this origin's profiler
