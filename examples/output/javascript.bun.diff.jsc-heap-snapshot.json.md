@@ -1,6 +1,6 @@
 # Heap snapshot diff
 
-Held 1.47 MiB → 1.88 MiB (+421.522 KiB, +28.1%) over 16,720 → 23,643 nodes and 45,506 → 59,611 edges.
+Held 1.47 MiB → 1.88 MiB (+421.522 KiB, +28.1%) over 16,720 → 23,643 nodes and 45,506 → 59,611 edges, including 41.6 KiB → 40 KiB from 108 → 93 unreachable nodes.
 
 | Category           | Change |       Delta |             % |              Size |          Nodes |
 | ------------------ | -----: | ----------: | ------------: | ----------------: | -------------: |
@@ -74,15 +74,14 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |        Delta |             % |                Size |     Instances | Constructor          |
 | -----: | -----------: | ------------: | ------------------: | ------------: | -------------------- |
-| +65.1% | +426.894 KiB | 43.6% → 56.3% |  655 KiB → 1.06 MiB | 1,373 → 2,637 | `Object`             |
-| +93.9% | +421.522 KiB | 29.9% → 45.3% |   449 KiB → 870 KiB | 1,079 → 2,129 | `Array`              |
+| +65.1% | +426.894 KiB | 43.7% → 56.3% |  656 KiB → 1.06 MiB | 1,373 → 2,637 | `Object`             |
+| +93.9% | +421.522 KiB | 29.9% → 45.3% |   449 KiB → 871 KiB | 1,079 → 2,129 | `Array`              |
 | +25.5% | +340.317 KiB | 88.8% → 87.1% |  1.3 MiB → 1.64 MiB |             1 | `GlobalObject`       |
 | +12.2% |   +2.031 KiB |   1.1% → 1.0% | 16.7 KiB → 18.7 KiB |             2 | `WriteStream`        |
 |  +0.2% |   +1.562 KiB | 44.2% → 34.6% |   663 KiB → 665 KiB |         1,737 | `Function`           |
 |  +0.3% |   +1.562 KiB | 37.1% → 29.0% |   557 KiB → 558 KiB |           934 | `FunctionExecutable` |
-|  +0.7% |   +1.562 KiB | 15.9% → 12.5% |   238 KiB → 240 KiB |         1,878 | `Structure`          |
-|  +4.1% |       +864 B |   1.4% → 1.1% | 20.7 KiB → 21.5 KiB |           105 | `StructureRareData`  |
-|  +0.3% |        +48 B |   1.2% → 0.9% |            18.1 KiB |           390 | `PropertyTable`      |
+|  +3.6% |       +768 B |   1.4% → 1.1% | 20.8 KiB → 21.5 KiB |           105 | `StructureRareData`  |
+|  +0.1% |       +144 B | 16.0% → 12.5% |             240 KiB |         1,878 | `Structure`          |
 |    ~0% |         +3 B |   1.3% → 1.0% |            18.9 KiB |             1 | `Process`            |
 
 ##### Code
@@ -93,15 +92,15 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 ##### Object shape
 
-| Change |      Delta |             % |              Size | Instances | Constructor |
-| -----: | ---------: | ------------: | ----------------: | --------: | ----------- |
-|  +0.7% | +1.562 KiB | 15.9% → 12.5% | 238 KiB → 240 KiB |     1,878 | `Structure` |
+| Change |  Delta |             % |    Size | Instances | Constructor |
+| -----: | -----: | ------------: | ------: | --------: | ----------- |
+|  +0.1% | +144 B | 16.0% → 12.5% | 240 KiB |     1,878 | `Structure` |
 
 ##### Object
 
 | Change |        Delta |             % |                Size |     Instances | Constructor    |
 | -----: | -----------: | ------------: | ------------------: | ------------: | -------------- |
-| +65.1% | +426.894 KiB | 43.6% → 56.3% |  655 KiB → 1.06 MiB | 1,373 → 2,637 | `Object`       |
+| +65.1% | +426.894 KiB | 43.7% → 56.3% |  656 KiB → 1.06 MiB | 1,373 → 2,637 | `Object`       |
 | +25.5% | +340.317 KiB | 88.8% → 87.1% |  1.3 MiB → 1.64 MiB |             1 | `GlobalObject` |
 | +12.2% |   +2.031 KiB |   1.1% → 1.0% | 16.7 KiB → 18.7 KiB |             2 | `WriteStream`  |
 |    ~0% |         +3 B |   1.3% → 1.0% |            18.9 KiB |             1 | `Process`      |
@@ -110,8 +109,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |  Delta |           % |                Size | Instances | Constructor         |
 | -----: | -----: | ----------: | ------------------: | --------: | ------------------- |
-|  +4.1% | +864 B | 1.4% → 1.1% | 20.7 KiB → 21.5 KiB |       105 | `StructureRareData` |
-|  +0.3% |  +48 B | 1.2% → 0.9% |            18.1 KiB |       390 | `PropertyTable`     |
+|  +3.6% | +768 B | 1.4% → 1.1% | 20.8 KiB → 21.5 KiB |       105 | `StructureRareData` |
 
 ##### Function
 
@@ -123,7 +121,7 @@ Constructors with the largest increase in instance bytes, including nodes only t
 
 | Change |        Delta |             % |              Size |     Instances | Constructor |
 | -----: | -----------: | ------------: | ----------------: | ------------: | ----------- |
-| +93.9% | +421.522 KiB | 29.9% → 45.3% | 449 KiB → 870 KiB | 1,079 → 2,129 | `Array`     |
+| +93.9% | +421.522 KiB | 29.9% → 45.3% | 449 KiB → 871 KiB | 1,079 → 2,129 | `Array`     |
 
 #### Retainer paths
 
@@ -133,9 +131,9 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 |   Change |        Delta |             % |                Size |   Nodes | Path                                                                            |
 | -------: | -----------: | ------------: | ------------------: | ------: | ------------------------------------------------------------------------------- |
-|      new | +422.866 KiB |  0.0% → 39.1% |       0 B → 423 KiB |   0 → 1 | `Object ←[1]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-|   +92.0% | +421.519 KiB | 69.9% → 81.3% |   458 KiB → 880 KiB |       1 | `Object ←.__retained– GlobalObject ← (GC root)`                                 |
-|    -4.2% |    -18.7 KiB | 67.4% → 39.1% |   442 KiB → 423 KiB |       1 | `Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+|      new | +422.866 KiB |  0.0% → 39.0% |       0 B → 423 KiB |   0 → 1 | `Object ←[1]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+|   +92.0% | +421.519 KiB | 69.9% → 81.2% |   458 KiB → 880 KiB |       1 | `Object ←.__retained– GlobalObject ← (GC root)`                                 |
+|    -4.2% |    -18.7 KiB | 67.3% → 39.0% |   442 KiB → 423 KiB |       1 | `Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
 | +1024.3% |  +12.673 KiB |   0.2% → 1.3% | 1.24 KiB → 13.9 KiB |   1 → 4 | `Object ←(several paths)– (GC root)`                                            |
 |   -17.1% |  -12.673 KiB |  11.3% → 5.7% | 74.3 KiB → 61.6 KiB | 26 → 23 | `Object ←(several paths)– GlobalObject ← (GC root)`                             |
 
@@ -144,8 +142,8 @@ Retainer paths with the largest change in contribution to each constructor's ret
 |  Change |        Delta |             % |              Size | Nodes | Path                                                                                              |
 | ------: | -----------: | ------------: | ----------------: | ----: | ------------------------------------------------------------------------------------------------- |
 |     new | +422.389 KiB |  0.0% → 48.5% |     0 B → 422 KiB | 0 → 1 | `Array ←.statuses– Object ←[1]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-|  +95.4% | +421.369 KiB | 98.4% → 99.1% | 442 KiB → 863 KiB |     1 | `Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                |
-|   -4.0% |  -17.399 KiB | 98.0% → 48.5% | 440 KiB → 422 KiB |     1 | `Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+|  +95.4% | +421.369 KiB | 98.3% → 99.1% | 442 KiB → 863 KiB |     1 | `Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                |
+|   -4.0% |  -17.399 KiB | 97.9% → 48.5% | 440 KiB → 422 KiB |     1 | `Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
 | removed |   -5.275 KiB |   1.2% → 0.0% |    5.28 KiB → 0 B | 1 → 0 | `Array ← GlobalObject ← (GC root)`                                                                |
 |     new |   +5.275 KiB |   0.0% → 0.6% |    0 B → 5.28 KiB | 0 → 1 | `Array ←(several paths)– (GC root)`                                                               |
 
@@ -171,39 +169,29 @@ Retainer paths with the largest change in contribution to each constructor's ret
 | ------: | ----------: | ------------: | ------------------: | --------: | ----------------------------------------------------------------------------------------------------- |
 |  -79.0% | -37.273 KiB |   8.5% → 1.8% | 47.2 KiB → 9.88 KiB |  204 → 31 | `FunctionExecutable ← Function ← GlobalObject ← (GC root)`                                            |
 |  +57.0% | +33.587 KiB | 10.6% → 16.6% | 58.9 KiB → 92.5 KiB |  89 → 143 | `FunctionExecutable ←(several paths)– (GC root)`                                                      |
-|  -11.5% | -33.587 KiB | 52.6% → 46.4% |   293 KiB → 259 KiB | 456 → 402 | `FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                       |
+|  -11.5% | -33.587 KiB | 52.5% → 46.4% |   293 KiB → 259 KiB | 456 → 402 | `FunctionExecutable ←(several paths)– GlobalObject ← (GC root)`                                       |
 | removed |  -4.457 KiB |   0.8% → 0.0% |      4.46 KiB → 0 B |     1 → 0 | `FunctionExecutable ← Function ←.requestInstantiate– ModuleLoader ← GlobalObject ← (GC root)`         |
 |     new |  +4.457 KiB |   0.0% → 0.8% |      0 B → 4.46 KiB |     0 → 1 | `FunctionExecutable ← Function ←.requestInstantiate– ModuleLoader ←.Loader– GlobalObject ← (GC root)` |
-
-##### `Structure`
-
-|  Change |       Delta |           % |                Size |   Nodes | Path                                                                                                                                      |
-| ------: | ----------: | ----------: | ------------------: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------- |
-|     new | +17.203 KiB | 0.0% → 7.2% |      0 B → 17.2 KiB |  0 → 32 | `Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                            |
-| removed | -14.296 KiB | 6.0% → 0.0% |      14.3 KiB → 0 B |  26 → 0 | `Structure ←(several paths)– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`             |
-|     new | +12.578 KiB | 0.0% → 5.2% |      0 B → 12.6 KiB |  0 → 24 | `Structure ← Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                |
-| removed | -10.609 KiB | 4.5% → 0.0% |      10.6 KiB → 0 B |  18 → 0 | `Structure ← Structure ←(several paths)– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-| +238.0% | +10.093 KiB | 1.8% → 6.0% | 4.24 KiB → 14.3 KiB | 23 → 75 | `Structure ←(several paths)– (GC root)`                                                                                                   |
 
 ##### `StructureRareData`
 
 | Change |      Delta |             % |                Size | Nodes | Path                                                                                                                                                                                                       |
 | -----: | ---------: | ------------: | ------------------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | -81.8% | -1.546 KiB |   9.1% → 1.6% |    1.89 KiB → 352 B | 7 → 1 | `StructureRareData ← Structure ← Function ← GlobalObject ← (GC root)`                                                                                                                                      |
-| +41.2% | +1.421 KiB | 16.7% → 22.6% | 3.45 KiB → 4.88 KiB | 4 → 3 | `StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– GlobalObject ← (GC root)`                                                                                                 |
+| +41.2% | +1.421 KiB | 16.6% → 22.6% | 3.45 KiB → 4.88 KiB | 4 → 3 | `StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– GlobalObject ← (GC root)`                                                                                                 |
 | +48.1% | +1.406 KiB | 14.1% → 20.1% | 2.92 KiB → 4.33 KiB | 1 → 2 | `StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– GlobalObject ← (GC root)`                                                                 |
 | +45.0% | +1.203 KiB | 12.9% → 18.0% | 2.67 KiB → 3.88 KiB | 1 → 2 | `StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– GlobalObject ← (GC root)`                                 |
 | +41.3% |     +1 KiB | 11.7% → 15.9% | 2.42 KiB → 3.42 KiB | 1 → 2 | `StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– GlobalObject ← (GC root)` |
 
-##### `PropertyTable`
+##### `Structure`
 
-|  Change |      Delta |             % |                Size |   Nodes | Path                                                                                                                                          |
-| ------: | ---------: | ------------: | ------------------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------- |
-|  -76.9% | -1.406 KiB |  10.1% → 2.3% |    1.83 KiB → 432 B |  39 → 9 | `PropertyTable ← Structure ← Function ← GlobalObject ← (GC root)`                                                                             |
-|     new | +1.125 KiB |   0.0% → 6.2% |      0 B → 1.13 KiB |  0 → 24 | `PropertyTable ← Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                |
-| removed |     -864 B |   4.7% → 0.0% |         864 B → 0 B |  18 → 0 | `PropertyTable ← Structure ←(several paths)– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
-|  -23.1% |     -720 B | 16.8% → 12.9% | 3.05 KiB → 2.34 KiB | 65 → 50 | `PropertyTable ← Structure ←(several paths)– GlobalObject ← (GC root)`                                                                        |
-| +260.0% |     +624 B |   1.3% → 4.7% |       240 B → 864 B |  5 → 18 | `PropertyTable ← Structure ←(several paths)– (GC root)`                                                                                       |
+|  Change |       Delta |           % |                Size |   Nodes | Path                                                                                                                                      |
+| ------: | ----------: | ----------: | ------------------: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------- |
+|     new | +17.203 KiB | 0.0% → 7.2% |      0 B → 17.2 KiB |  0 → 32 | `Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                            |
+| removed | -14.296 KiB | 5.9% → 0.0% |      14.3 KiB → 0 B |  26 → 0 | `Structure ←(several paths)– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`             |
+|     new | +12.578 KiB | 0.0% → 5.2% |      0 B → 12.6 KiB |  0 → 24 | `Structure ← Structure ←(several paths)– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)`                                |
+| removed | -10.609 KiB | 4.4% → 0.0% |      10.6 KiB → 0 B |  18 → 0 | `Structure ← Structure ←(several paths)– Array ←.statuses– Object ←[0]– Array ←.documents– Object ←.__retained– GlobalObject ← (GC root)` |
+| +238.0% | +10.093 KiB | 1.8% → 6.0% | 4.24 KiB → 14.3 KiB | 23 → 75 | `Structure ←(several paths)– (GC root)`                                                                                                   |
 
 ##### `Process`
 

@@ -1,6 +1,6 @@
 # Heap snapshot
 
-Held 13.4 MiB over 700,698 nodes and 852,020 edges.
+Held 13.4 MiB over 700,698 nodes and 852,020 edges, including 94.7 KiB from 3,433 unreachable nodes.
 
 | Category           |     % |     Size |   Nodes |
 | ------------------ | ----: | -------: | ------: |
@@ -150,7 +150,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 45.3% |  715 KiB |    10 | `byte[] ←.cen– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                                                                                                                |
 | 13.4% |  212 KiB | 8,712 | `byte[] ←.value– java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                          |
-|  2.1% | 33.6 KiB |   942 | `byte[] ← (GC root)`                                                                                                                                                                                                                    |
+|  2.1% | 33.6 KiB |   942 | `byte[] (unreachable)`                                                                                                                                                                                                                  |
 |  2.0% | 31.1 KiB |   116 | `byte[] ←(several paths)– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.regionToRules– java.time.zone.TzdbZoneRulesProvider ←(several paths)– class java.time.zone.ZoneRulesProvider` |
 |  1.0% |   16 KiB |   232 | `byte[] ←.value– java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                          |
 
@@ -169,7 +169,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                        |
 | ----: | -------: | ----: | --------------------------------------------------------------------------- |
 | 38.0% |  119 KiB | 8,723 | `java.lang.String ←(several paths)– (GC root)`                              |
-|  4.1% |   13 KiB |   949 | `java.lang.String ← (GC root)`                                              |
+|  4.1% | 12.9 KiB |   940 | `java.lang.String (unreachable)`                                            |
 |  2.6% | 8.26 KiB |   604 | `java.lang.String ←(several paths)– class java.time.zone.ZoneRulesProvider` |
 |  2.5% | 7.72 KiB |   565 | `java.lang.String ←(several paths)– class sun.security.util.KnownOIDs`      |
 |  1.6% | 4.94 KiB |   361 | `java.lang.String ←(several paths)– class sun.util.calendar.ZoneInfoFile`   |
@@ -209,7 +209,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                        |
 | ----: | -------: | ----: | --------------------------------------------------------------------------- |
 | 57.3% | 96.7 KiB |    10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)` |
-| 14.8% |   25 KiB |   905 | `int[] ← (GC root)`                                                         |
+| 14.8% |   25 KiB |   905 | `int[] (unreachable)`                                                       |
 |  9.5% | 16.1 KiB |    10 | `int[] ←.table– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`   |
 |  2.4% | 4.13 KiB |     1 | `int[] ←.A– class java.lang.CharacterData00`                                |
 |  1.4% | 2.36 KiB |     1 | `int[] ←.indices– class sun.util.calendar.ZoneInfoFile`                     |
@@ -258,11 +258,11 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % |     Size | Nodes | Path                                                                                                                                               |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 76.4% | 33.4 KiB | 1,770 | `java.lang.Class ← (GC root)`                                                                                                                      |
+| 75.9% | 33.2 KiB | 1,476 | `java.lang.Class ← (GC root)`                                                                                                                      |
 |  1.8% |    804 B |    65 | `java.lang.Class ←(several paths)– (GC root)`                                                                                                      |
 |  0.7% |    320 B |    37 | `java.lang.Class ←.clazz– java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                          |
+|  0.6% |    256 B |   294 | `java.lang.Class (unreachable)`                                                                                                                    |
 |  0.5% |    224 B |     1 | `class scala.package$ ←[32]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader ←(several paths)– (GC root)` |
-|  0.5% |    224 B |     1 | `class scala.package$ ←[75]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader`                             |
 
 ##### `scala.math.BigInt[]`
 
@@ -277,7 +277,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 11.7% | 3.57 KiB |    83 | `java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                                                                                                                                         |
 |  4.9% |  1.5 KiB |    35 | `java.lang.invoke.MemberName ←(several paths)– (GC root)`                                                                                                                                                                                |
-|  3.4% | 1.03 KiB |    24 | `java.lang.invoke.MemberName ← (GC root)`                                                                                                                                                                                                |
+|  3.2% |  1,012 B |    23 | `java.lang.invoke.MemberName (unreachable)`                                                                                                                                                                                              |
 |  2.7% |    836 B |    19 | `java.lang.invoke.MemberName ←.member– java.lang.invoke.LambdaForm$NamedFunction ←.function– java.lang.invoke.LambdaForm$Name ←[5]– java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←(several paths)– (GC root)` |
 |  2.1% |    660 B |    15 | `java.lang.invoke.MemberName ←.member– java.lang.invoke.LambdaForm$NamedFunction ←.function– java.lang.invoke.LambdaForm$Name ←[4]– java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←(several paths)– (GC root)` |
 
@@ -328,7 +328,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 14.9% | 2.81 KiB |    60 | `java.util.HashMap ←.map– java.util.HashSet ←.reads– java.lang.Module ←(several paths)– (GC root)`                                                                                                                                                   |
 | 12.4% | 2.34 KiB |    50 | `java.util.HashMap ←.exportedPackages– java.lang.Module ←(several paths)– (GC root)`                                                                                                                                                                 |
 |  7.4% | 1.41 KiB |    30 | `java.util.HashMap ←.attributes– java.security.Provider$Service ←(several paths)– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.serviceMap– sun.security.provider.Sun ←(several paths)– (GC root)` |
-|  4.7% |    912 B |    19 | `java.util.HashMap ← (GC root)`                                                                                                                                                                                                                      |
+|  4.5% |    864 B |    18 | `java.util.HashMap ← (GC root)`                                                                                                                                                                                                                      |
 |  2.2% |    432 B |     9 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                                                                                                               |
 
 ##### `long[]`
@@ -358,7 +358,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 79.6% | 8.68 KiB |   362 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType ←(several paths)– (GC root)`                |
 | 15.3% | 1.67 KiB |    87 | `java.lang.Class[] ←(several paths)– (GC root)`                                                      |
 |  3.9% |    440 B |    31 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType`                                            |
-|  0.6% |     72 B |    10 | `java.lang.Class[] ← (GC root)`                                                                      |
+|  0.6% |     72 B |     9 | `java.lang.Class[] (unreachable)`                                                                    |
 |  0.2% |     24 B |     1 | `java.lang.Class[] ←.STATICALLY_INVOCABLE_PACKAGES– class java.lang.invoke.InvokerBytecodeGenerator` |
 
 ##### `java.lang.invoke.LambdaForm$Name`
@@ -393,9 +393,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `java.lang.reflect.Field`
 
-|      % |     Size | Nodes | Path                                  |
-| -----: | -------: | ----: | ------------------------------------- |
-| 100.0% | 9.67 KiB |   101 | `java.lang.reflect.Field ← (GC root)` |
+|      % |     Size | Nodes | Path                                    |
+| -----: | -------: | ----: | --------------------------------------- |
+| 100.0% | 9.67 KiB |   101 | `java.lang.reflect.Field (unreachable)` |
 
 ##### `java.lang.module.ModuleDescriptor$Exports`
 
@@ -434,7 +434,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |    Size | Nodes | Path                                                                                                                                                                      |
 | ----: | ------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 18.1% | 1.3 KiB |    31 | `java.lang.invoke.DirectMethodHandle ←(several paths)– (GC root)`                                                                                                         |
-|  2.9% |   215 B |     5 | `java.lang.invoke.DirectMethodHandle ← (GC root)`                                                                                                                         |
+|  2.3% |   172 B |     4 | `java.lang.invoke.DirectMethodHandle (unreachable)`                                                                                                                       |
 |  1.2% |    86 B |     2 | `java.lang.invoke.DirectMethodHandle ←.e0– java.util.ImmutableCollections$List12 ←.factories– java.lang.invoke.BoundMethodHandle$SpeciesData ←(several paths)– (GC root)` |
 |  0.6% |    43 B |     1 | `java.lang.invoke.DirectMethodHandle ←(several paths)– java.lang.invoke.BoundMethodHandle$SpeciesData ←(several paths)– (GC root)`                                        |
 |  0.6% |    43 B |     1 | `java.lang.invoke.DirectMethodHandle ←[49]– java.lang.Object[] ←.<resolved_references>– class java.time.format.DateTimeFormatterBuilder`                                  |
@@ -443,7 +443,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % |  Size | Nodes | Path                                                                                                                                                                             |
 | ---: | ----: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 7.3% | 531 B |     9 | `java.lang.invoke.DirectMethodHandle$Constructor ← (GC root)`                                                                                                                    |
+| 7.3% | 531 B |     9 | `java.lang.invoke.DirectMethodHandle$Constructor (unreachable)`                                                                                                                  |
 | 3.3% | 236 B |     4 | `java.lang.invoke.DirectMethodHandle$Constructor ←(several paths)– (GC root)`                                                                                                    |
 | 0.8% |  59 B |     1 | `java.lang.invoke.DirectMethodHandle$Constructor ←[26]– java.lang.Object[] ←.<resolved_references>– class org.renaissance.jdk.concurrent.JavaKMeans ←(several paths)– (GC root)` |
 | 0.8% |  59 B |     1 | `java.lang.invoke.DirectMethodHandle$Constructor ←[178]– java.lang.Object[] ←.<resolved_references>– class sun.launcher.LauncherHelper`                                          |
@@ -454,7 +454,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                           |
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | 18.2% | 1.13 KiB |    29 | `java.lang.ref.SoftReference ←[2]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`   |
-| 14.5% |    920 B |    23 | `java.lang.ref.SoftReference ← (GC root)`                                                                                                      |
+| 14.5% |    920 B |    23 | `java.lang.ref.SoftReference (unreachable)`                                                                                                    |
 | 11.3% |    720 B |    18 | `java.lang.ref.SoftReference ←[1]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`   |
 | 10.1% |    640 B |    16 | `java.lang.ref.SoftReference ←[0]– java.lang.ref.SoftReference[] ←.methodHandles– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)` |
 |  7.5% |    480 B |    12 | `java.lang.ref.SoftReference ←[15]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`  |
@@ -564,19 +564,19 @@ Constructors with the most instance bytes, including nodes only the instances ke
 
 |     % |      Size | Instances | Constructor                                                |
 | ----: | --------: | --------: | ---------------------------------------------------------- |
-| 73.8% |  9.86 MiB |     2,043 | `java.lang.Object[]`                                       |
+| 73.8% |  9.87 MiB |     2,043 | `java.lang.Object[]`                                       |
 | 69.6% |  9.31 MiB |       239 | `java.util.ArrayList`                                      |
 | 57.1% |  7.63 MiB |   100,005 | `java.lang.Double[]`                                       |
 | 28.5% |  3.81 MiB |   500,026 | `java.lang.Double`                                         |
 | 16.0% |  2.14 MiB |       437 | `java.util.HashMap$Node[]`                                 |
 | 15.9% |  2.13 MiB |       403 | `java.util.HashMap`                                        |
 | 15.1% |  2.01 MiB |    10,228 | `java.util.HashMap$Node`                                   |
-| 11.3% |  1.51 MiB |    23,684 | `byte[]`                                                   |
+| 11.5% |  1.54 MiB |    23,684 | `byte[]`                                                   |
 |  8.8% |  1.18 MiB |     2,678 | `java.lang.Class`                                          |
-|  7.4% | 1,016 KiB |       159 | `java.lang.ref.SoftReference`                              |
+|  7.4% | 1,017 KiB |       159 | `java.lang.ref.SoftReference`                              |
 |  7.3% | 1,004 KiB |        10 | `java.util.jar.JarFile`                                    |
 |  7.3% | 1,001 KiB |         7 | `java.util.jar.Manifest`                                   |
-|  6.9% |   951 KiB |    22,938 | `java.lang.String`                                         |
+|  7.0% |   964 KiB |    22,938 | `java.lang.String`                                         |
 |  6.1% |   829 KiB |        10 | `java.util.zip.ZipFile$Source`                             |
 |  4.4% |   606 KiB |       119 | `java.util.concurrent.ConcurrentHashMap`                   |
 |  4.4% |   598 KiB |        94 | `java.util.concurrent.ConcurrentHashMap$Node[]`            |
@@ -593,12 +593,12 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Instances | Constructor                                     |
 | ----: | -------: | --------: | ----------------------------------------------- |
-| 73.8% | 9.86 MiB |     2,043 | `java.lang.Object[]`                            |
+| 73.8% | 9.87 MiB |     2,043 | `java.lang.Object[]`                            |
 | 57.1% | 7.63 MiB |   100,005 | `java.lang.Double[]`                            |
 | 16.0% | 2.14 MiB |       437 | `java.util.HashMap$Node[]`                      |
-| 11.3% | 1.51 MiB |    23,684 | `byte[]`                                        |
+| 11.5% | 1.54 MiB |    23,684 | `byte[]`                                        |
 |  4.4% |  598 KiB |        94 | `java.util.concurrent.ConcurrentHashMap$Node[]` |
-|  1.1% |  144 KiB |     1,937 | `int[]`                                         |
+|  1.2% |  169 KiB |     1,937 | `int[]`                                         |
 |  0.7% | 89.4 KiB |         1 | `byte[][]`                                      |
 |  0.4% | 51.3 KiB |       223 | `char[]`                                        |
 |  0.3% | 41.1 KiB |       256 | `java.lang.ref.SoftReference[]`                 |
@@ -608,7 +608,7 @@ Categories accounting for at least 1.0% of self size.
 |  0.2% | 26.3 KiB |       116 | `java.lang.invoke.LambdaForm$Name[]`            |
 |  0.1% | 15.6 KiB |        16 | `long[]`                                        |
 |  0.1% | 11.8 KiB |        40 | `java.lang.invoke.MethodHandle[]`               |
-|  0.1% | 10.8 KiB |       497 | `java.lang.Class[]`                             |
+|  0.1% | 10.9 KiB |       497 | `java.lang.Class[]`                             |
 |  0.1% | 9.69 KiB |         2 | `java.time.LocalDateTime[]`                     |
 |  0.1% | 8.47 KiB |         1 | `java.lang.ThreadLocal$ThreadLocalMap$Entry[]`  |
 |  0.1% |    8 KiB |         1 | `java.nio.ByteBuffer[]`                         |
@@ -632,7 +632,7 @@ Categories accounting for at least 1.0% of self size.
 | 69.6% |  9.31 MiB |       239 | `java.util.ArrayList`                                      |
 | 15.9% |  2.13 MiB |       403 | `java.util.HashMap`                                        |
 | 15.1% |  2.01 MiB |    10,228 | `java.util.HashMap$Node`                                   |
-|  7.4% | 1,016 KiB |       159 | `java.lang.ref.SoftReference`                              |
+|  7.4% | 1,017 KiB |       159 | `java.lang.ref.SoftReference`                              |
 |  7.3% | 1,004 KiB |        10 | `java.util.jar.JarFile`                                    |
 |  7.3% | 1,001 KiB |         7 | `java.util.jar.Manifest`                                   |
 |  6.1% |   829 KiB |        10 | `java.util.zip.ZipFile$Source`                             |
@@ -654,7 +654,7 @@ Categories accounting for at least 1.0% of self size.
 
 |    % |    Size | Instances | Constructor        |
 | ---: | ------: | --------: | ------------------ |
-| 6.9% | 951 KiB |    22,938 | `java.lang.String` |
+| 7.0% | 964 KiB |    22,938 | `java.lang.String` |
 
 #### Retainer paths
 
@@ -667,7 +667,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 77.3% | 7.63 MiB | 100,000 | `java.lang.Double[] ←(several java.lang.Object[] paths)– (GC root)`                                                                               |
 |  8.3% |  834 KiB |       1 | `java.lang.Object[] ←.elementData– java.util.ArrayList`                                                                                           |
 |  1.7% |  174 KiB |   4,067 | `java.lang.String ←(several java.lang.Object[] paths)– (GC root)`                                                                                 |
-|  1.4% |  141 KiB |      35 | `java.lang.Object[] ← (GC root)`                                                                                                                  |
+|  1.4% |  140 KiB |       3 | `java.lang.Object[] ← (GC root)`                                                                                                                  |
 |  1.1% |  115 KiB |      17 | `java.lang.Object[] ←.elementData– java.util.ArrayList ←.value– java.util.HashMap$Node ←[1]– java.util.HashMap$Node[] ←.table– java.util.HashMap` |
 
 ##### `java.util.ArrayList`
@@ -711,7 +711,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |     Size | Nodes | Path                                                                                                                                                      |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 45.0% |  982 KiB |     7 | `java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
-| 25.7% |  560 KiB |    19 | `java.util.HashMap ← (GC root)`                                                                                                                           |
+| 25.7% |  560 KiB |    18 | `java.util.HashMap ← (GC root)`                                                                                                                           |
 |  9.7% |  211 KiB |     9 | `java.util.HashMap ←.result– org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`                                                                    |
 |  3.6% | 78.6 KiB |     1 | `java.util.HashMap ←(several paths)– (GC root)`                                                                                                           |
 |  2.9% | 63.3 KiB |     1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                         |
@@ -730,9 +730,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                    |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 46.3% |  715 KiB |    10 | `byte[] ←.cen– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                                                                                                                |
-| 13.7% |  212 KiB | 8,712 | `byte[] ←.value– java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                          |
-|  2.2% | 33.6 KiB |   942 | `byte[] ← (GC root)`                                                                                                                                                                                                                    |
+| 45.3% |  715 KiB |    10 | `byte[] ←.cen– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`                                                                                                                                                                |
+| 13.4% |  212 KiB | 8,712 | `byte[] ←.value– java.lang.String ←(several paths)– (GC root)`                                                                                                                                                                          |
+|  2.1% | 33.6 KiB |   942 | `byte[] (unreachable)`                                                                                                                                                                                                                  |
 |  2.0% | 31.1 KiB |   116 | `byte[] ←(several paths)– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.regionToRules– java.time.zone.TzdbZoneRulesProvider ←(several paths)– class java.time.zone.ZoneRulesProvider` |
 |  1.0% |   16 KiB |   232 | `byte[] ←.value– java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)`                                                                                                                          |
 
@@ -740,7 +740,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                 |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------ |
-| 69.2% |  838 KiB | 1,770 | `java.lang.Class ← (GC root)`                                                        |
+| 69.2% |  838 KiB | 1,476 | `java.lang.Class ← (GC root)`                                                        |
 |  4.6% | 56.2 KiB |   467 | `java.lang.invoke.MethodType ←(several java.lang.Class paths)– (GC root)`            |
 |  4.1% | 49.9 KiB |    65 | `java.lang.Class ←(several paths)– (GC root)`                                        |
 |  4.0% | 48.9 KiB |     1 | `sun.security.provider.Sun ←(several java.lang.Class paths)– (GC root)`              |
@@ -774,11 +774,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                           |
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------- |
-| 34.9% |  332 KiB | 8,723 | `java.lang.String ←(several paths)– (GC root)`                                                 |
+| 34.4% |  332 KiB | 8,723 | `java.lang.String ←(several paths)– (GC root)`                                                 |
 |  2.0% | 19.2 KiB |   232 | `java.lang.String ←.methodDescriptor– java.lang.invoke.MethodType ←(several paths)– (GC root)` |
-|  1.8% | 16.7 KiB |   604 | `java.lang.String ←(several paths)– class java.time.zone.ZoneRulesProvider`                    |
+|  1.7% | 16.7 KiB |   604 | `java.lang.String ←(several paths)– class java.time.zone.ZoneRulesProvider`                    |
 |  1.7% | 16.2 KiB |   565 | `java.lang.String ←(several paths)– class sun.security.util.KnownOIDs`                         |
-|  1.4% | 13.2 KiB |   949 | `java.lang.String ← (GC root)`                                                                 |
+|  1.3% | 12.9 KiB |   940 | `java.lang.String (unreachable)`                                                               |
 
 ##### `java.util.zip.ZipFile$Source`
 
@@ -847,11 +847,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                        |
 | ----: | -------: | ----: | --------------------------------------------------------------------------- |
-| 67.2% | 96.7 KiB |    10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)` |
-| 17.4% |   25 KiB |   905 | `int[] ← (GC root)`                                                         |
-| 11.2% | 16.1 KiB |    10 | `int[] ←.table– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`   |
-|  2.9% | 4.13 KiB |     1 | `int[] ←.A– class java.lang.CharacterData00`                                |
-|  1.6% | 2.36 KiB |     1 | `int[] ←.indices– class sun.util.calendar.ZoneInfoFile`                     |
+| 57.3% | 96.7 KiB |    10 | `int[] ←.entries– java.util.zip.ZipFile$Source ←(several paths)– (GC root)` |
+| 14.8% |   25 KiB |   905 | `int[] (unreachable)`                                                       |
+|  9.5% | 16.1 KiB |    10 | `int[] ←.table– java.util.zip.ZipFile$Source ←(several paths)– (GC root)`   |
+|  2.4% | 4.13 KiB |     1 | `int[] ←.A– class java.lang.CharacterData00`                                |
+|  1.4% | 2.36 KiB |     1 | `int[] ←.indices– class sun.util.calendar.ZoneInfoFile`                     |
 
 ##### `java.net.URLClassLoader`
 
@@ -1007,10 +1007,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                 |
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------- |
-| 80.2% | 8.68 KiB |   362 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType ←(several paths)– (GC root)`                |
-| 15.4% | 1.67 KiB |    87 | `java.lang.Class[] ←(several paths)– (GC root)`                                                      |
-|  4.0% |    440 B |    31 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType`                                            |
-|  0.6% |     72 B |    10 | `java.lang.Class[] ← (GC root)`                                                                      |
+| 79.6% | 8.68 KiB |   362 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType ←(several paths)– (GC root)`                |
+| 15.3% | 1.67 KiB |    87 | `java.lang.Class[] ←(several paths)– (GC root)`                                                      |
+|  3.9% |    440 B |    31 | `java.lang.Class[] ←.ptypes– java.lang.invoke.MethodType`                                            |
+|  0.6% |     72 B |     9 | `java.lang.Class[] (unreachable)`                                                                    |
 |  0.2% |     24 B |     1 | `java.lang.Class[] ←.STATICALLY_INVOCABLE_PACKAGES– class java.lang.invoke.InvokerBytecodeGenerator` |
 
 ##### `java.time.LocalDateTime[]`

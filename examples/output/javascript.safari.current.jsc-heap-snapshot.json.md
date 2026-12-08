@@ -1,6 +1,6 @@
 # Heap snapshot
 
-Held 10.4 MiB over 109,640 nodes and 307,962 edges.
+Held 10.4 MiB over 109,640 nodes and 307,962 edges, including 26.8 KiB from 394 unreachable nodes.
 
 | Category           |     % |     Size |  Nodes |
 | ------------------ | ----: | -------: | -----: |
@@ -271,7 +271,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ---: | -------: | ----: | ------------------------------------------------------------------ |
 | 7.4% | 7.69 KiB |   164 | `PropertyTable ← Structure ←(several paths)– (GC root)`            |
 | 6.2% | 6.47 KiB |   138 | `PropertyTable ← Structure ← Object ←(several paths)– (GC root)`   |
-| 2.4% | 2.48 KiB |    53 | `PropertyTable ← (GC root)`                                        |
+| 2.4% | 2.48 KiB |    53 | `PropertyTable (unreachable)`                                      |
 | 2.3% | 2.44 KiB |    52 | `PropertyTable ← Structure ← (GC root)`                            |
 | 2.2% |  2.3 KiB |    49 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 
@@ -420,7 +420,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------ |
 | 12.1% | 1.13 KiB |    36 | `GetterSetter ←(several paths)– (GC root)`                                                 |
 |  9.1% |    864 B |    27 | `GetterSetter ← Window ←(several paths)– (GC root)`                                        |
-|  4.0% |    384 B |    12 | `GetterSetter ← (GC root)`                                                                 |
+|  4.0% |    384 B |    12 | `GetterSetter (unreachable)`                                                               |
 |  2.4% |    224 B |     7 | `GetterSetter ←.__proto__– Object ←(several paths)– (GC root)`                             |
 |  2.0% |    192 B |     6 | `GetterSetter ←.evaluate– InjectedScriptHost ← Structure ← InjectedScriptHost ← (GC root)` |
 
@@ -672,8 +672,8 @@ Constructors with the most instance bytes, including nodes only the instances ke
 | ----: | --------: | --------: | ---------------------------- |
 | 58.7% |  6.12 MiB |    11,833 | `Object`                     |
 | 34.0% |  3.54 MiB |    13,414 | `Function`                   |
-| 20.2% |  2.11 MiB |     7,600 | `FunctionExecutable`         |
-| 19.1% |  1.99 MiB |    12,177 | `Structure`                  |
+| 20.3% |  2.11 MiB |     7,600 | `FunctionExecutable`         |
+| 19.2% |  2.01 MiB |    12,177 | `Structure`                  |
 | 15.6% |  1.62 MiB |     6,041 | `UnlinkedFunctionExecutable` |
 | 11.2% |  1.17 MiB |     1,658 | `UnlinkedFunctionCodeBlock`  |
 | 10.0% |  1.04 MiB |        14 | `Window`                     |
@@ -681,14 +681,14 @@ Constructors with the most instance bytes, including nodes only the instances ke
 |  7.1% |   754 KiB |     7,409 | `Array`                      |
 |  5.1% |   547 KiB |       165 | `FunctionCodeBlock`          |
 |  4.5% |   479 KiB |    10,225 | `DOMAttributeGetterSetter`   |
-|  4.4% |   472 KiB |       893 | `StructureRareData`          |
+|  4.4% |   473 KiB |       893 | `StructureRareData`          |
 |  2.6% |   273 KiB |        20 | `CSSStyleDeclaration`        |
 |  2.5% |   271 KiB |         6 | `InjectedScript`             |
 |  2.0% |   210 KiB |       270 | `FunctionRareData`           |
 |  1.4% |   154 KiB |     3,780 | `Immutable Butterfly`        |
 |  1.0% |   108 KiB |       453 | `RegExp`                     |
+|  1.0% |   104 KiB |     2,226 | `PropertyTable`              |
 |  1.0% |   104 KiB |        14 | `UnlinkedProgramCodeBlock`   |
-|  1.0% |   102 KiB |     2,226 | `PropertyTable`              |
 |  0.8% |  88.2 KiB |       205 | `HTMLElement`                |
 
 #### Categories
@@ -699,7 +699,7 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Instances | Constructor                  |
 | ----: | -------: | --------: | ---------------------------- |
-| 20.2% | 2.11 MiB |     7,600 | `FunctionExecutable`         |
+| 20.3% | 2.11 MiB |     7,600 | `FunctionExecutable`         |
 | 15.6% | 1.62 MiB |     6,041 | `UnlinkedFunctionExecutable` |
 | 11.2% | 1.17 MiB |     1,658 | `UnlinkedFunctionCodeBlock`  |
 |  5.1% |  547 KiB |       165 | `FunctionCodeBlock`          |
@@ -710,7 +710,7 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Instances | Constructor |
 | ----: | -------: | --------: | ----------- |
-| 19.1% | 1.99 MiB |    12,177 | `Structure` |
+| 19.2% | 2.01 MiB |    12,177 | `Structure` |
 
 ##### Internal
 
@@ -718,13 +718,13 @@ Categories accounting for at least 1.0% of self size.
 | ----: | --------: | --------: | ---------------------------- |
 |  9.4% | 1,000 KiB |     2,030 | `JSLexicalEnvironment`       |
 |  4.5% |   479 KiB |    10,225 | `DOMAttributeGetterSetter`   |
-|  4.4% |   472 KiB |       893 | `StructureRareData`          |
+|  4.4% |   473 KiB |       893 | `StructureRareData`          |
 |  2.0% |   210 KiB |       270 | `FunctionRareData`           |
+|  1.0% |   104 KiB |     2,226 | `PropertyTable`              |
 |  1.0% |   104 KiB |        14 | `UnlinkedProgramCodeBlock`   |
-|  1.0% |   102 KiB |     2,226 | `PropertyTable`              |
-|  0.8% |  85.1 KiB |     1,364 | `SymbolTable`                |
-|  0.6% |  67.4 KiB |     2,159 | `CustomGetterSetter`         |
-|  0.5% |  57.4 KiB |       297 | `GetterSetter`               |
+|  0.8% |  85.3 KiB |     1,364 | `SymbolTable`                |
+|  0.6% |  67.5 KiB |     2,159 | `CustomGetterSetter`         |
+|  0.5% |  57.8 KiB |       297 | `GetterSetter`               |
 |  0.4% |  37.9 KiB |       101 | `JSPropertyNameEnumerator`   |
 |  0.3% |  32.4 KiB |        87 | `UnlinkedEvalCodeBlock`      |
 |  0.2% |  17.5 KiB |       160 | `EvalExecutable`             |
@@ -824,10 +824,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |    Size | Nodes | Path                                                                                 |
 | ----: | ------: | ----: | ------------------------------------------------------------------------------------ |
-| 20.2% | 412 KiB |   521 | `Structure ←(several paths)– (GC root)`                                              |
+| 20.1% | 412 KiB |   521 | `Structure ←(several paths)– (GC root)`                                              |
 | 10.4% | 213 KiB |   170 | `Structure ← Object ←(several paths)– (GC root)`                                     |
 |  7.1% | 145 KiB |   113 | `Structure ← Structure ← Object ←(several paths)– (GC root)`                         |
-|  6.5% | 132 KiB |    85 | `Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)`             |
+|  6.4% | 132 KiB |    85 | `Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)`             |
 |  6.0% | 123 KiB |    68 | `Structure ← Structure ← Structure ← Structure ← Object ←(several paths)– (GC root)` |
 
 ##### `UnlinkedFunctionExecutable`
@@ -904,8 +904,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                            |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 25.9% |  122 KiB |     4 | `StructureRareData ← Structure ← Object ←(several paths)– Object ←.mediawiki.base– Object ←(several paths)– (GC root)`                                                                                                                                                          |
-| 11.7% | 55.1 KiB |   139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                                                                                                                                                                                     |
+| 25.8% |  122 KiB |     4 | `StructureRareData ← Structure ← Object ←(several paths)– Object ←.mediawiki.base– Object ←(several paths)– (GC root)`                                                                                                                                                          |
+| 11.6% | 55.1 KiB |   139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                                                                                                                                                                                     |
 |  9.0% | 42.6 KiB |    23 | `StructureRareData ← Structure ← Object ←(several paths)– (GC root)`                                                                                                                                                                                                            |
 |  6.3% | 29.8 KiB |     6 | `StructureRareData ← Structure ← Object ←.methods– Function ←.CommandLineAPI– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– InjectedScript ← (GC root)`                                                                                                         |
 |  5.2% | 24.4 KiB |     6 | `StructureRareData ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← StructureRareData ← Structure ← Object ←.methods– Function ←.CommandLineAPI– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– InjectedScript ← (GC root)` |
@@ -956,21 +956,21 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  2.7% | 2.88 KiB |     8 | `RegExp ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ←(several paths)– (GC root)` |
 |  1.4% | 1.52 KiB |     3 | `RegExp ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ← UnlinkedProgramCodeBlock ← (GC root)`                                               |
 
+##### `PropertyTable`
+
+|    % |     Size | Nodes | Path                                                               |
+| ---: | -------: | ----: | ------------------------------------------------------------------ |
+| 7.4% | 7.69 KiB |   164 | `PropertyTable ← Structure ←(several paths)– (GC root)`            |
+| 6.2% | 6.47 KiB |   138 | `PropertyTable ← Structure ← Object ←(several paths)– (GC root)`   |
+| 2.4% | 2.48 KiB |    53 | `PropertyTable (unreachable)`                                      |
+| 2.3% | 2.44 KiB |    52 | `PropertyTable ← Structure ← (GC root)`                            |
+| 2.2% |  2.3 KiB |    49 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
+
 ##### `UnlinkedProgramCodeBlock`
 
 |      % |    Size | Nodes | Path                                   |
 | -----: | ------: | ----: | -------------------------------------- |
 | 100.0% | 104 KiB |    14 | `UnlinkedProgramCodeBlock ← (GC root)` |
-
-##### `PropertyTable`
-
-|    % |     Size | Nodes | Path                                                               |
-| ---: | -------: | ----: | ------------------------------------------------------------------ |
-| 7.5% | 7.69 KiB |   164 | `PropertyTable ← Structure ←(several paths)– (GC root)`            |
-| 6.4% | 6.47 KiB |   138 | `PropertyTable ← Structure ← Object ←(several paths)– (GC root)`   |
-| 2.4% | 2.48 KiB |    53 | `PropertyTable ← (GC root)`                                        |
-| 2.4% | 2.44 KiB |    52 | `PropertyTable ← Structure ← (GC root)`                            |
-| 2.3% |  2.3 KiB |    49 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 
 ##### `HTMLElement`
 
@@ -994,7 +994,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                                                        |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 28.3% | 24.1 KiB |   385 | `SymbolTable ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ←(several paths)– (GC root)`                                                          |
+| 28.2% | 24.1 KiB |   385 | `SymbolTable ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ←(several paths)– (GC root)`                                                          |
 | 11.7% | 9.94 KiB |   159 | `SymbolTable ← JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                            |
 |  9.2% | 7.81 KiB |   125 | `SymbolTable ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ←(several paths)– (GC root)` |
 |  6.7% | 5.69 KiB |    91 | `SymbolTable ← JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– (GC root)`                                                                     |

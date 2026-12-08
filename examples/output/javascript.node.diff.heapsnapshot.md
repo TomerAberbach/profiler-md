@@ -1,6 +1,6 @@
 # Heap snapshot diff
 
-Held 5.13 MiB → 5.57 MiB (+449.875 KiB, +8.6%) over 68,532 → 76,227 nodes and 285,572 → 308,335 edges.
+Held 5.13 MiB → 5.57 MiB (+449.875 KiB, +8.6%) over 68,532 → 76,227 nodes and 285,572 → 308,335 edges, including 512 B from 8 unreachable nodes.
 
 | Category            | Change |        Delta |             % |                Size |           Nodes |
 | ------------------- | -----: | -----------: | ------------: | ------------------: | --------------: |

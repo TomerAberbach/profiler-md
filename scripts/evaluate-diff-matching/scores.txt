@@ -175,7 +175,7 @@ javascript.safari.26.webkit-timeline-recording.json	4	4	4	4	100.0%	100.0%
 same code, instance groups
 
 example pair	groups	found	paired	correct	weighted recall	weighted precision
-java.jdk.hprof	47091	47091	47091	47091	100.0%	100.0%
+java.jdk.hprof	47106	47106	47106	47106	100.0%	100.0%
 javascript.bun.heapsnapshot	204	204	204	204	100.0%	100.0%
 javascript.bun.jsc-heap-snapshot.json	5313	5313	5313	5313	100.0%	100.0%
 javascript.node.heapsnapshot	3132	3132	3132	3132	100.0%	100.0%

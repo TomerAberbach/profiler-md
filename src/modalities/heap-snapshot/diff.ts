@@ -23,7 +23,7 @@ import type {
   AggregatedHeapSnapshotFunction,
   AggregatedHeapSnapshotNode,
   AggregatedHeapSnapshotString,
-  NodeCategoryStats,
+  NodeStats,
   RetainerHop,
   RetainerPathEdge,
   RetainerPathStep,
@@ -45,7 +45,7 @@ import type { HeapSnapshotNodeCategory, RetainerNode } from './type.ts'
 export type AggregatedHeapSnapshotDiff = {
   base: AggregatedHeapSnapshot
   current: AggregatedHeapSnapshot
-  nodeCategoryToStats: Map<HeapSnapshotNodeCategory, Diff<NodeCategoryStats>>
+  nodeCategoryToStats: Map<HeapSnapshotNodeCategory, Diff<NodeStats>>
   constructors: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>[]
   functions: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>[]
 
@@ -513,7 +513,7 @@ export const diffRetainerPaths = (
 /** What a snapshot provides to walk its nodes' retainer paths. */
 export type PathSnapshot = Pick<
   AggregatedHeapSnapshot,
-  `nodeCount` | `retainerHopOf` | `retainerOf`
+  `nodeCount` | `retainerHopOf` | `isUnreachableNode` | `retainerOf`
 >
 
 /**
@@ -529,24 +529,33 @@ export class RetainerPaths {
   /** The ID of the empty path, formatted `(GC root)`. */
   public static readonly ROOT = 0
 
+  /** The ID of an unreachable node's path, which has no steps. */
+  public static readonly UNREACHABLE = 1
+
   /** The options the paths' steps are formatted and keyed under. */
   public readonly options: FormattingProfileToMdOptions
   readonly #isWithinDominator: boolean
 
   /** By path ID, each path's first step and the ID of the rest. */
-  readonly #steps: (RetainerPathStep | undefined)[] = [undefined]
-  readonly #rests: number[] = [-1]
+  readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
+  readonly #rests: number[] = [-1, -1]
   readonly #stepKeyToPath = new Map<string, number>()
 
   /** By path ID, the ID of the path from its first step with a line. */
-  readonly #pathToLocated: number[] = [RetainerPaths.ROOT]
+  readonly #pathToLocated: number[] = [
+    RetainerPaths.ROOT,
+    RetainerPaths.UNREACHABLE,
+  ]
 
   readonly #contextToKeys = new Map<
     ProfileToMdContext,
     { own: number[]; normalized: number[] }
   >()
 
-  /** IDs of the keys of paths' steps, from `1` because `0` keys the root path. */
+  /**
+   * IDs of the keys of paths' steps, from `2` because `0` keys the root path and
+   * `1` an unreachable node's.
+   */
   readonly #keyToId = new Map<string, number>()
 
   /** By snapshot, the function {@link pathOfNodeIn} returns for it. */
@@ -647,7 +656,9 @@ export class RetainerPaths {
       while (path === -1) {
         const hop = snapshot.retainerHopOf(ordinal)
         if (!hop) {
-          path = RetainerPaths.ROOT
+          path = snapshot.isUnreachableNode(ordinal)
+            ? RetainerPaths.UNREACHABLE
+            : RetainerPaths.ROOT
           memoizePath(ordinal, path)
           break
         }
@@ -778,7 +789,7 @@ export class RetainerPaths {
   public keysOf(path: number, context: ProfileToMdContext): DiffedMatchKeys {
     let keys = this.#contextToKeys.get(context)
     if (!keys) {
-      keys = { own: [0], normalized: [0] }
+      keys = { own: [0, 1], normalized: [0, 1] }
       this.#contextToKeys.set(context, keys)
     }
     const { own, normalized } = keys
@@ -886,7 +897,7 @@ export class RetainerPaths {
   #keyId(key: string): number {
     let id = this.#keyToId.get(key)
     if (id === undefined) {
-      id = this.#keyToId.size + 1
+      id = this.#keyToId.size + 2
       this.#keyToId.set(key, id)
     }
     return id
