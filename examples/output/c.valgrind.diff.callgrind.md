@@ -100,13 +100,13 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_compress_internal.h`)
 
-| Change |    Delta |           % |      Instructions | Location                                            |
-| -----: | -------: | ----------: | ----------------: | --------------------------------------------------- |
-|    new | +619,974 | 0.0% → 6.6% |       0 → 619,974 | `./lib/compress/zstd_compress_internal.h:642`       |
-| -14.7% |  -69,125 | 5.7% → 4.3% | 471,471 → 402,346 | `./lib/compress/zstd_compress_internal.h:756 → 861` |
-| -35.3% |  -66,770 | 2.3% → 1.3% | 188,952 → 122,182 | `./lib/compress/zstd_compress_internal.h:752 → 857` |
-|    new |  +27,489 | 0.0% → 0.3% |        0 → 27,489 | `./lib/compress/zstd_compress_internal.h:758`       |
-|    new |  +27,431 | 0.0% → 0.3% |        0 → 27,431 | `./lib/compress/zstd_compress_internal.h:808`       |
+|  Change |    Delta |           % | Instructions | Location                                      |
+| ------: | -------: | ----------: | -----------: | --------------------------------------------- |
+|     new | +619,974 | 0.0% → 6.6% |  0 → 619,974 | `./lib/compress/zstd_compress_internal.h:642` |
+|     new | +431,524 | 0.0% → 4.6% |  0 → 431,524 | `./lib/common/mem.h:184`                      |
+| removed | -395,972 | 4.8% → 0.0% |  395,972 → 0 | `./lib/compress/zstd_double_fast.c:209`       |
+|     new | +395,900 | 0.0% → 4.2% |  0 → 395,900 | `./lib/compress/zstd_double_fast.c:220`       |
+|     new | +373,327 | 0.0% → 4.0% |  0 → 373,327 | `./lib/compress/zstd_double_fast.c:271`       |
 
 ##### `ZSTD_recordFingerprint_43` (`./lib/compress/zstd_preSplit.c`)
 
@@ -130,43 +130,43 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
 
-|  Change | Delta |           % | Instructions | Location                            |
-| ------: | ----: | ----------: | -----------: | ----------------------------------- |
-| +101.7% |  +243 | 0.2% → 0.5% |    239 → 482 | `./lib/compress/huf_compress.c:691` |
-|  +98.5% |  +194 | 0.2% → 0.4% |    197 → 391 | `./lib/compress/huf_compress.c:696` |
-|  +67.9% |   +74 | 0.1% → 0.2% |    109 → 183 | `./lib/compress/huf_compress.c:655` |
-|  +58.5% |   +72 | 0.1% → 0.2% |    123 → 195 | `./lib/compress/huf_compress.c:656` |
-|  +50.0% |   +50 | 0.1% → 0.2% |    100 → 150 | `./lib/compress/huf_compress.c:660` |
+|  Change |  Delta |           % | Instructions | Location                            |
+| ------: | -----: | ----------: | -----------: | ----------------------------------- |
+|     new | +1,043 | 0.0% → 1.1% |    0 → 1,043 | `./lib/common/bits.h:85`            |
+| removed | -1,039 | 1.1% → 0.0% |    1,039 → 0 | `./lib/common/bits.h:84`            |
+| +101.7% |   +243 | 0.2% → 0.5% |    239 → 482 | `./lib/compress/huf_compress.c:691` |
+|  +98.5% |   +194 | 0.2% → 0.4% |    197 → 391 | `./lib/compress/huf_compress.c:696` |
+|  +67.9% |    +74 | 0.1% → 0.2% |    109 → 183 | `./lib/compress/huf_compress.c:655` |
 
 ##### `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`)
 
-| Change | Delta |            % | Instructions | Location                             |
-| -----: | ----: | -----------: | -----------: | ------------------------------------ |
-|    new |   +91 | 0.0% → 17.0% |       0 → 91 | `./lib/compress/zstd_preSplit.c:53`  |
-|    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_preSplit.c:231` |
-|    new |   +42 |  0.0% → 7.8% |       0 → 42 | `./lib/compress/zstd_preSplit.c:162` |
-|    new |    +7 |  0.0% → 1.3% |        0 → 7 | `./lib/compress/zstd_preSplit.c:175` |
-|    new |    +7 |  0.0% → 1.3% |        0 → 7 | `./lib/compress/zstd_preSplit.c:234` |
+| Change | Delta |            % | Instructions | Location                                       |
+| -----: | ----: | -----------: | -----------: | ---------------------------------------------- |
+|    new |   +91 | 0.0% → 17.0% |       0 → 91 | `./lib/compress/zstd_preSplit.c:53`            |
+|    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_preSplit.c:231`           |
+|    new |   +49 |  0.0% → 9.1% |       0 → 49 | `./lib/compress/zstd_compress.c:4646`          |
+|    new |   +46 |  0.0% → 8.6% |       0 → 46 | `./lib/compress/zstd_compress_internal.h:1315` |
+|    new |   +42 |  0.0% → 7.8% |       0 → 42 | `./lib/compress/zstd_preSplit.c:162`           |
 
 ##### `ZSTD_encodeSequences` (`./lib/common/bitstream.h`)
 
-| Change | Delta |     % |          Instructions | Location                             |
-| -----: | ----: | ----: | --------------------: | ------------------------------------ |
-|    ~0% |   +72 | 18.2% | 2,203,122 → 2,203,194 | `./lib/common/bitstream.h:172 → 173` |
-|    ~0% |   +44 | 11.1% | 1,346,327 → 1,346,371 | `./lib/common/bitstream.h:185 → 186` |
-|    ~0% |   +24 |  6.1% |     734,358 → 734,382 | `./lib/common/bitstream.h:186 → 187` |
-|    ~0% |   +12 |  3.0% |     367,243 → 367,255 | `./lib/common/bitstream.h:229 → 230` |
-|    ~0% |    +4 |  1.0% |     122,389 → 122,393 | `./lib/common/bitstream.h:187 → 188` |
+|  Change |    Delta |           % |          Instructions | Location                             |
+| ------: | -------: | ----------: | --------------------: | ------------------------------------ |
+|     new | +122,442 | 0.0% → 1.0% |           0 → 122,442 | `./lib/common/mem.h:189`             |
+| removed | -122,438 | 1.0% → 0.0% |           122,438 → 0 | `./lib/common/mem.h:190`             |
+|     ~0% |      +72 |       18.2% | 2,203,122 → 2,203,194 | `./lib/common/bitstream.h:172 → 173` |
+|     ~0% |      +52 |       13.1% | 1,591,057 → 1,591,109 | `./lib/common/fse.h:469 → 460`       |
+|     ~0% |      +44 |       11.1% | 1,346,327 → 1,346,371 | `./lib/common/bitstream.h:185 → 186` |
 
 ##### `FSE_buildCTable_wksp` (`./lib/compress/fse_compress.c`)
 
-| Change | Delta |     % |    Instructions | Location                            |
-| -----: | ----: | ----: | --------------: | ----------------------------------- |
-|  +0.1% |   +23 | 14.3% | 32,108 → 32,131 | `./lib/compress/fse_compress.c:160` |
-|  +0.7% |   +20 |  1.4% |   3,047 → 3,067 | `./lib/compress/fse_compress.c:157` |
-|  +0.5% |   +16 |  1.4% |   3,052 → 3,068 | `./lib/compress/fse_compress.c:103` |
-|  +0.6% |   +16 |  1.2% |   2,732 → 2,748 | `./lib/compress/fse_compress.c:104` |
-|  +0.3% |   +14 |  1.8% |   4,008 → 4,022 | `./lib/compress/fse_compress.c:179` |
+|  Change | Delta |           % |    Instructions | Location                            |
+| ------: | ----: | ----------: | --------------: | ----------------------------------- |
+|     new |  +695 | 0.0% → 0.3% |         0 → 695 | `./lib/common/bits.h:85`            |
+| removed |  -691 | 0.3% → 0.0% |         691 → 0 | `./lib/common/bits.h:84`            |
+|   +0.1% |   +23 |       14.3% | 32,108 → 32,131 | `./lib/compress/fse_compress.c:160` |
+|   +0.7% |   +20 |        1.4% |   3,047 → 3,067 | `./lib/compress/fse_compress.c:157` |
+|   +0.5% |   +16 |        1.4% |   3,052 → 3,068 | `./lib/compress/fse_compress.c:103` |
 
 ##### `FSE_writeNCount_generic` (`./lib/compress/fse_compress.c`)
 
@@ -180,31 +180,50 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTD_checkCParams` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |           % | Instructions | Location                              |
-| -----: | ----: | ----------: | -----------: | ------------------------------------- |
-|    new |    +3 | 0.0% → 3.9% |        0 → 3 | `./lib/compress/zstd_compress.c:1389` |
-|    new |    +2 | 0.0% → 2.6% |        0 → 2 | `./lib/compress/zstd_compress.c:1398` |
-|    new |    +1 | 0.0% → 1.3% |        0 → 1 | `./lib/compress/zstd_compress.c:1390` |
-|    new |    +1 | 0.0% → 1.3% |        0 → 1 | `./lib/compress/zstd_compress.c:1391` |
-|    new |    +1 | 0.0% → 1.3% |        0 → 1 | `./lib/compress/zstd_compress.c:1392` |
+| Change | Delta |            % | Instructions | Location                                      |
+| -----: | ----: | -----------: | -----------: | --------------------------------------------- |
+|    new |   +21 | 0.0% → 27.6% |       0 → 21 | `./lib/compress/zstd_compress_internal.h:623` |
+|    new |   +14 | 0.0% → 18.4% |       0 → 14 | `./lib/compress/zstd_compress_internal.h:620` |
+|    new |   +14 | 0.0% → 18.4% |       0 → 14 | `./lib/compress/zstd_compress_internal.h:621` |
+|    new |   +14 | 0.0% → 18.4% |       0 → 14 | `./lib/compress/zstd_compress_internal.h:622` |
+|    new |    +3 |  0.0% → 3.9% |        0 → 3 | `./lib/compress/zstd_compress.c:1389`         |
 
 ##### `FSE_normalizeCount` (`./lib/compress/fse_compress.c`)
 
-| Change | Delta |           % |  Instructions | Location                            |
-| -----: | ----: | ----------: | ------------: | ----------------------------------- |
-|  +0.6% |   +24 |       25.4% | 4,146 → 4,170 | `./lib/compress/fse_compress.c:487` |
-|  +0.6% |   +12 |       12.9% | 2,105 → 2,117 | `./lib/compress/fse_compress.c:486` |
-|  +0.6% |   +12 |       12.7% | 2,073 → 2,085 | `./lib/compress/fse_compress.c:488` |
-|  +0.9% |   +10 | 6.5% → 6.6% | 1,069 → 1,079 | `./lib/compress/fse_compress.c:496` |
-|  -1.2% |    -6 |        3.1% |     514 → 508 | `./lib/compress/fse_compress.c:491` |
+|  Change | Delta |           % |  Instructions | Location                            |
+| ------: | ----: | ----------: | ------------: | ----------------------------------- |
+| removed |   -64 | 0.4% → 0.0% |        64 → 0 | `./lib/common/bits.h:84`            |
+|     new |   +64 | 0.0% → 0.4% |        0 → 64 | `./lib/common/bits.h:85`            |
+|   +0.6% |   +24 |       25.4% | 4,146 → 4,170 | `./lib/compress/fse_compress.c:487` |
+|   +0.6% |   +12 |       12.9% | 2,105 → 2,117 | `./lib/compress/fse_compress.c:486` |
+|   +0.6% |   +12 |       12.7% | 2,073 → 2,085 | `./lib/compress/fse_compress.c:488` |
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |     % |      Instructions | Location                                     |
-| -----: | ----: | ----: | ----------------: | -------------------------------------------- |
-|    ~0% |   +12 | 30.0% | 367,511 → 367,523 | `./lib/compress/zstd_compress.c:2691 → 2703` |
-|    ~0% |    +8 | 20.0% | 244,810 → 244,818 | `./lib/compress/zstd_compress.c:2692 → 2704` |
-|    ~0% |    +8 | 20.0% | 244,808 → 244,816 | `./lib/compress/zstd_compress.c:2695 → 2707` |
+|  Change |    Delta |            % |      Instructions | Location                                            |
+| ------: | -------: | -----------: | ----------------: | --------------------------------------------------- |
+|     new | +122,409 | 0.0% → 10.0% |       0 → 122,409 | `./lib/common/bits.h:85`                            |
+| removed | -122,405 | 10.0% → 0.0% |       122,405 → 0 | `./lib/common/bits.h:84`                            |
+|     ~0% |      +16 |        20.0% | 244,844 → 244,860 | `./lib/compress/zstd_compress_internal.h:528 → 595` |
+|     ~0% |      +12 |        30.0% | 367,511 → 367,523 | `./lib/compress/zstd_compress.c:2691 → 2703`        |
+|     ~0% |       +8 |        20.0% | 244,810 → 244,818 | `./lib/compress/zstd_compress.c:2692 → 2704`        |
+
+##### `0x0000000000008840` (`./programs/zstd`)
+
+| Change | Delta |            % | Instructions | Location                    |
+| -----: | ----: | -----------: | -----------: | --------------------------- |
+|    new |    +5 | 0.0% → 14.3% |        0 → 5 | `elf/elf/dl-call_fini.c:49` |
+|    new |    +4 | 0.0% → 11.4% |        0 → 4 | `elf/elf/dl-call_fini.c:42` |
+|    new |    +2 |  0.0% → 5.7% |        0 → 2 | `elf/elf/dl-call_fini.c:50` |
+|    new |    +1 |  0.0% → 2.9% |        0 → 1 | `elf/elf/dl-call_fini.c:47` |
+|    new |    +1 |  0.0% → 2.9% |        0 → 1 | `elf/elf/dl-call_fini.c:48` |
+
+##### `_dl_relocate_object` (`sysdeps/generic/ldsodefs.h`)
+
+| Change | Delta |     % |  Instructions | Location                           |
+| -----: | ----: | ----: | ------------: | ---------------------------------- |
+|  +0.2% |   +16 | 55.1% | 6,812 → 6,828 | `sysdeps/aarch64/dl-machine.h:301` |
+|  +0.2% |   +12 | 41.4% | 5,115 → 5,127 | `elf/elf/do-rel.h:123`             |
 
 ##### `ZSTD_cParam_getBounds` (`./lib/compress/zstd_compress.c`)
 
@@ -214,29 +233,33 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
 
-|  Change | Delta |           % | Instructions | Location                                       |
-| ------: | ----: | ----------: | -----------: | ---------------------------------------------- |
-|     new |   +17 | 0.0% → 1.1% |       0 → 17 | `./lib/compress/zstdmt_compress.c:1587`        |
-|  +33.3% |   +11 | 2.1% → 2.8% |      33 → 44 | `./lib/compress/zstdmt_compress.c:1829 → 1870` |
-|  -20.0% |   -11 | 3.5% → 2.8% |      55 → 44 | `./lib/compress/zstdmt_compress.c:1830 → 1871` |
-|  -16.7% |    -8 | 3.1% → 2.5% |      48 → 40 | `./lib/compress/zstdmt_compress.c:1716 → 1757` |
-| removed |    -2 | 0.1% → 0.0% |        2 → 0 | `./lib/compress/zstdmt_compress.c:1549`        |
+| Change | Delta |           % | Instructions | Location                                       |
+| -----: | ----: | ----------: | -----------: | ---------------------------------------------- |
+| -33.3% |   -18 | 3.5% → 2.3% |      54 → 36 | `./lib/compress/zstd_compress.c:6189 → 6317`   |
+| +50.0% |   +18 | 2.3% → 3.4% |      36 → 54 | `./lib/compress/zstd_compress.c:6411 → 6544`   |
+|    new |   +17 | 0.0% → 1.1% |       0 → 17 | `./lib/compress/zstdmt_compress.c:1587`        |
+| +33.3% |   +11 | 2.1% → 2.8% |      33 → 44 | `./lib/compress/zstdmt_compress.c:1829 → 1870` |
+| -20.0% |   -11 | 3.5% → 2.8% |      55 → 44 | `./lib/compress/zstdmt_compress.c:1830 → 1871` |
 
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
 |  Change | Delta |            % | Instructions | Location                                     |
 | ------: | ----: | -----------: | -----------: | -------------------------------------------- |
-| removed |   -17 | 13.3% → 0.0% |       17 → 0 | `./lib/compress/zstdmt_compress.c:617`       |
-|  -94.4% |   -17 | 14.1% → 0.7% |       18 → 1 | `./lib/compress/zstdmt_compress.c:686 → 697` |
 |     new |   +17 | 0.0% → 11.7% |       0 → 17 | `./lib/compress/zstdmt_compress.c:619`       |
-|     new |   +16 | 0.0% → 11.0% |       0 → 16 | `./lib/compress/zstdmt_compress.c:696`       |
-| removed |    -8 |  6.3% → 0.0% |        8 → 0 | `./lib/compress/zstdmt_compress.c:684`       |
+|  -76.5% |   -13 | 13.3% → 2.8% |       17 → 4 | `./lib/compress/zstdmt_compress.c:617 → 615` |
+|     new |    +8 |  0.0% → 5.5% |        0 → 8 | `./lib/compress/zstdmt_compress.c:586`       |
+| removed |    -4 |  3.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:718`       |
+|     new |    +4 |  0.0% → 2.8% |        0 → 4 | `./lib/compress/zstdmt_compress.c:618`       |
 
 ##### `_dl_relocate_object` (`elf/elf/do-rel.h`)
 
-| Change | Delta |     % | Instructions | Location              |
-| -----: | ----: | ----: | -----------: | --------------------- |
-|  +0.9% |    +3 | 13.0% |    327 → 330 | `elf/elf/do-rel.h:83` |
+| Change | Delta |             % | Instructions | Location                           |
+| -----: | ----: | ------------: | -----------: | ---------------------------------- |
+|  +0.9% |    +3 |         13.0% |    327 → 330 | `elf/elf/do-rel.h:83`              |
+|  +1.0% |    +3 | 12.2% → 12.3% |    309 → 312 | `sysdeps/aarch64/dl-machine.h:340` |
+|  +1.0% |    +2 |   8.3% → 8.4% |    210 → 212 | `sysdeps/aarch64/dl-machine.h:314` |
+|  +1.0% |    +2 |          8.2% |    206 → 208 | `sysdeps/aarch64/dl-machine.h:316` |
+|  +1.0% |    +2 |          8.2% |    206 → 208 | `sysdeps/aarch64/dl-machine.h:339` |
 
 ##### `strcspn` (`string/string/strcspn.c`)
 
@@ -260,23 +283,23 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/compress/zstd_double_fast.c`)
 
-|  Change |    Delta |           % |      Instructions | Location                                      |
-| ------: | -------: | ----------: | ----------------: | --------------------------------------------- |
-|  -96.0% | -244,446 | 2.2% → 0.1% |  254,746 → 10,300 | `./lib/compress/zstd_double_fast.c:199 → 209` |
-|  +66.7% | +244,377 | 3.1% → 5.6% | 366,512 → 610,889 | `./lib/compress/zstd_double_fast.c:185 → 190` |
-|  -38.6% | -158,200 | 3.5% → 2.3% | 410,026 → 251,826 | `./lib/compress/zstd_double_fast.c:259 → 271` |
-|  -16.6% | -121,941 | 6.3% → 5.6% | 733,310 → 611,369 | `./lib/compress/zstd_double_fast.c:298 → 310` |
-| removed |  -53,570 | 0.5% → 0.0% |        53,570 → 0 | `./lib/compress/zstd_double_fast.c:257`       |
+|  Change |    Delta |            % |     Instructions | Location                                      |
+| ------: | -------: | -----------: | ---------------: | --------------------------------------------- |
+|  -99.7% | -487,074 | 4.2% → <0.1% |  488,642 → 1,568 | `./lib/common/mem.h:185`                      |
+| removed | -349,858 |  3.0% → 0.0% |      349,858 → 0 | `./lib/compress/zstd_compress_internal.h:681` |
+|     new | +339,720 |  0.0% → 3.1% |      0 → 339,720 | `./lib/compress/zstd_compress_internal.h:758` |
+|     new | +338,975 |  0.0% → 3.1% |      0 → 338,975 | `./lib/compress/zstd_compress_internal.h:808` |
+|  -96.0% | -244,446 |  2.2% → 0.1% | 254,746 → 10,300 | `./lib/compress/zstd_double_fast.c:199 → 209` |
 
 ##### `HUF_compress1X_usingCTable_internal.constprop.0` (`./lib/compress/huf_compress.c`)
 
-| Change | Delta |     % |      Instructions | Location                            |
-| -----: | ----: | ----: | ----------------: | ----------------------------------- |
-|  -0.8% |  -964 | 29.6% | 127,056 → 126,092 | `./lib/compress/huf_compress.c:987` |
-|  -0.7% |  -427 | 13.3% |   57,187 → 56,760 | `./lib/compress/huf_compress.c:886` |
-|  -0.7% |  -427 | 13.3% |   57,219 → 56,792 | `./lib/compress/huf_compress.c:891` |
-|  -0.7% |  -357 | 11.9% |   50,847 → 50,490 | `./lib/compress/huf_compress.c:887` |
-|  -0.8% |  -194 |  6.0% |   25,538 → 25,344 | `./lib/compress/huf_compress.c:943` |
+|  Change |   Delta |           % |      Instructions | Location                            |
+| ------: | ------: | ----------: | ----------------: | ----------------------------------- |
+| removed | -12,782 | 3.0% → 0.0% |        12,782 → 0 | `./lib/common/mem.h:190`            |
+|     new | +12,686 | 0.0% → 3.0% |        0 → 12,686 | `./lib/common/mem.h:189`            |
+|   -0.8% |    -964 |       29.6% | 127,056 → 126,092 | `./lib/compress/huf_compress.c:987` |
+|   -0.7% |    -427 |       13.3% |   57,187 → 56,760 | `./lib/compress/huf_compress.c:886` |
+|   -0.7% |    -427 |       13.3% |   57,219 → 56,792 | `./lib/compress/huf_compress.c:891` |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
@@ -296,19 +319,23 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTD_seqToCodes` (`./lib/compress/zstd_compress_internal.h`)
 
-| Change | Delta |     % |      Instructions | Location                                            |
-| -----: | ----: | ----: | ----------------: | --------------------------------------------------- |
-|    ~0% |    +8 | 17.9% | 244,856 → 244,864 | `./lib/compress/zstd_compress_internal.h:545 → 612` |
+|  Change |    Delta |            % |      Instructions | Location                                     |
+| ------: | -------: | -----------: | ----------------: | -------------------------------------------- |
+| removed | -153,155 | 11.2% → 0.0% |       153,155 → 0 | `./lib/common/bits.h:84`                     |
+|     new | +153,083 | 0.0% → 11.2% |       0 → 153,083 | `./lib/common/bits.h:85`                     |
+| removed |  -30,717 |  2.2% → 0.0% |        30,717 → 0 | `./lib/common/bits.h:172`                    |
+|     new |  +30,683 |  0.0% → 2.2% |        0 → 30,683 | `./lib/common/bits.h:177`                    |
+|     ~0% |     -114 |        27.9% | 382,856 → 382,742 | `./lib/compress/zstd_compress.c:2691 → 2703` |
 
 ##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |            % | Instructions | Location                                     |
-| -----: | ----: | -----------: | -----------: | -------------------------------------------- |
-| -93.5% |   -86 | 15.0% → 1.3% |       92 → 6 | `./lib/compress/zstd_compress.c:4522 → 4627` |
-| -89.1% |   -57 | 10.4% → 1.5% |       64 → 7 | `./lib/compress/zstd_compress.c:4541 → 4646` |
-|    new |   +56 | 0.0% → 12.0% |       0 → 56 | `./lib/compress/zstd_compress.c:4560`        |
-|    new |   +35 |  0.0% → 7.5% |       0 → 35 | `./lib/compress/zstd_compress.c:4581`        |
-|    new |   +32 |  0.0% → 6.9% |       0 → 32 | `./lib/compress/zstd_compress.c:4573`        |
+| Change | Delta |            % | Instructions | Location                                              |
+| -----: | ----: | -----------: | -----------: | ----------------------------------------------------- |
+| -93.5% |   -86 | 15.0% → 1.3% |       92 → 6 | `./lib/compress/zstd_compress.c:4522 → 4627`          |
+| -89.1% |   -57 | 10.4% → 1.5% |       64 → 7 | `./lib/compress/zstd_compress.c:4541 → 4646`          |
+|    new |   +56 | 0.0% → 12.0% |       0 → 56 | `./lib/compress/zstd_compress.c:4560`                 |
+| -86.8% |   -46 |  8.6% → 1.5% |       53 → 7 | `./lib/compress/zstd_compress_internal.h:1209 → 1315` |
+|    new |   +35 |  0.0% → 7.5% |       0 → 35 | `./lib/compress/zstd_compress.c:4581`                 |
 
 ##### `strcmp` (`sysdeps/aarch64/strcmp.S`)
 
@@ -332,11 +359,13 @@ Lines with the largest change in contribution to each function's self instructio
 
 ##### `ZSTD_compressBegin_advanced_internal` (`./lib/compress/zstd_compress.c`)
 
-| Change | Delta |            % | Instructions | Location                                     |
-| -----: | ----: | -----------: | -----------: | -------------------------------------------- |
-|    new |    +9 | 0.0% → 18.8% |        0 → 9 | `./lib/compress/zstd_compress.c:5295`        |
-|  -9.1% |    -1 | 8.7% → 20.8% |      11 → 10 | `./lib/compress/zstd_compress.c:5167 → 5292` |
-| +12.5% |    +1 | 6.3% → 18.8% |        8 → 9 | `./lib/compress/zstd_compress.c:5171 → 5296` |
+|  Change | Delta |            % | Instructions | Location                                      |
+| ------: | ----: | -----------: | -----------: | --------------------------------------------- |
+| removed |   -25 | 19.7% → 0.0% |       25 → 0 | `./lib/compress/zstdmt_compress.c:585`        |
+| removed |   -21 | 16.5% → 0.0% |       21 → 0 | `./lib/compress/zstd_compress_internal.h:556` |
+| removed |   -18 | 14.2% → 0.0% |       18 → 0 | `./lib/compress/zstd_compress_internal.h:553` |
+| removed |   -14 | 11.0% → 0.0% |       14 → 0 | `./lib/compress/zstd_compress_internal.h:554` |
+| removed |   -14 | 11.0% → 0.0% |       14 → 0 | `./lib/compress/zstd_compress_internal.h:555` |
 
 ##### `__GI_memcpy` (`sysdeps/aarch64/memcpy.S`)
 
@@ -348,6 +377,16 @@ Lines with the largest change in contribution to each function's self instructio
 |    ~0% |    -8 | 12.4% | 22,779 → 22,771 | `sysdeps/aarch64/memcpy.S:169` |
 |    ~0% |    -8 | 12.4% | 22,779 → 22,771 | `sysdeps/aarch64/memcpy.S:170` |
 
+##### `0x0000000000008740` (`./programs/zstd`)
+
+|  Change | Delta |            % | Instructions | Location                    |
+| ------: | ----: | -----------: | -----------: | --------------------------- |
+| removed |    -5 | 14.3% → 0.0% |        5 → 0 | `elf/elf/dl-call_fini.c:49` |
+| removed |    -4 | 11.4% → 0.0% |        4 → 0 | `elf/elf/dl-call_fini.c:42` |
+| removed |    -2 |  5.7% → 0.0% |        2 → 0 | `elf/elf/dl-call_fini.c:50` |
+| removed |    -1 |  2.9% → 0.0% |        1 → 0 | `elf/elf/dl-call_fini.c:47` |
+| removed |    -1 |  2.9% → 0.0% |        1 → 0 | `elf/elf/dl-call_fini.c:48` |
+
 ##### `__GI_strlen` (`sysdeps/aarch64/strlen.S`)
 
 | Change | Delta |    % | Instructions | Location                      |
@@ -358,22 +397,47 @@ Lines with the largest change in contribution to each function's self instructio
 | -50.0% |    -1 | 5.0% |        2 → 1 | `sysdeps/aarch64/strlen.S:55` |
 | -50.0% |    -1 | 5.0% |        2 → 1 | `sysdeps/aarch64/strlen.S:56` |
 
+##### `UTIL_allocateFileNamesTable` (`./programs/util.c`)
+
+| Change | Delta |             % | Instructions | Location                         |
+| -----: | ----: | ------------: | -----------: | -------------------------------- |
+| -20.3% |   -13 | 49.6% → 44.0% |      64 → 51 | `./programs/zstdcli.c:118 → 116` |
+
+##### `__pthread_mutex_unlock_usercnt` (`nptl/nptl/pthread_mutex_unlock.c`)
+
+|  Change | Delta |            % | Instructions | Location                                     |
+| ------: | ----: | -----------: | -----------: | -------------------------------------------- |
+|  -77.8% |    -7 | 0.1% → <0.1% |        9 → 2 | `./lib/compress/zstdmt_compress.c:755 → 771` |
+| removed |    -4 | <0.1% → 0.0% |        4 → 0 | `./lib/compress/zstdmt_compress.c:746`       |
+|     new |    +4 | 0.0% → <0.1% |        0 → 4 | `./lib/compress/zstdmt_compress.c:733`       |
+| removed |    -2 | <0.1% → 0.0% |        2 → 0 | `./lib/compress/zstdmt_compress.c:620`       |
+| removed |    -2 | <0.1% → 0.0% |        2 → 0 | `./lib/compress/zstdmt_compress.c:737`       |
+
 ##### `ZSTD_compressBlock_doubleFast` (`./lib/common/mem.h`)
 
-|  Change | Delta |           % | Instructions | Location                 |
-| ------: | ----: | ----------: | -----------: | ------------------------ |
-| removed |    -9 | 2.6% → 0.0% |        9 → 0 | `./lib/common/mem.h:185` |
-|     new |    +9 | 0.0% → 2.6% |        0 → 9 | `./lib/common/mem.h:184` |
+|  Change | Delta |           % | Instructions | Location                                      |
+| ------: | ----: | ----------: | -----------: | --------------------------------------------- |
+| removed |   -18 | 5.1% → 0.0% |       18 → 0 | `./lib/compress/zstd_compress_internal.h:669` |
+| removed |   -18 | 5.1% → 0.0% |       18 → 0 | `./lib/compress/zstd_compress_internal.h:689` |
+| removed |   -18 | 5.1% → 0.0% |       18 → 0 | `./lib/compress/zstd_compress_internal.h:697` |
+| removed |   -18 | 5.1% → 0.0% |       18 → 0 | `./lib/compress/zstd_compress_internal.h:705` |
+|     new |   +18 | 0.0% → 5.3% |       0 → 18 | `./lib/compress/zstd_compress_internal.h:749` |
 
 ##### `exeNameMatch` (`./programs/zstdcli.c`)
 
-|  Change | Delta |            % | Instructions | Location                   |
-| ------: | ----: | -----------: | -----------: | -------------------------- |
-|     new |  +244 | 0.0% → 49.7% |      0 → 244 | `./programs/zstdcli.c:131` |
-|  -84.0% |  -205 | 48.8% → 7.9% |     244 → 39 | `./programs/zstdcli.c:133` |
-| removed |   -65 | 13.0% → 0.0% |       65 → 0 | `./programs/zstdcli.c:132` |
-|     new |   +65 | 0.0% → 13.2% |       0 → 65 | `./programs/zstdcli.c:130` |
-| removed |   -39 |  7.8% → 0.0% |       39 → 0 | `./programs/zstdcli.c:135` |
+|  Change | Delta |           % | Instructions | Location                         |
+| ------: | ----: | ----------: | -----------: | -------------------------------- |
+| +200.0% |    +2 | 0.2% → 0.6% |        1 → 3 | `./programs/zstdcli.c:847 → 860` |
+|  -66.7% |    -2 | 0.6% → 0.2% |        3 → 1 | `./programs/zstdcli.c:871 → 884` |
+|  -66.7% |    -2 | 0.6% → 0.2% |        3 → 1 | `./programs/zstdcli.c:897 → 910` |
+|  -16.7% |    -2 | 2.4% → 2.0% |      12 → 10 | `./programs/zstdcli.c:923 → 932` |
+|  -18.2% |    -2 | 2.2% → 1.8% |       11 → 9 | `./programs/zstdcli.c:925 → 934` |
+
+##### `ZSTDMT_createCCtx_advanced` (`./lib/compress/zstdmt_compress.c`)
+
+| Change | Delta |             % | Instructions | Location                                     |
+| -----: | ----: | ------------: | -----------: | -------------------------------------------- |
+|  -8.3% |    -2 | 28.9% → 27.2% |      24 → 22 | `./lib/compress/zstd_compress.c:6275 → 6408` |
 
 ### Total instructions
 

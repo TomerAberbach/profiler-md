@@ -49,6 +49,9 @@ type CallgrindFunction = {
   object: string
   selfValues: number[]
   lineToValues: Map<number, number[]>
+
+  /** Each other file code was inlined from, to its lines' self costs. */
+  fileToInlinedLineToValues: Map<string, Map<number, number[]>>
   calleeToCalls: Map<CallgrindFunction, CallgrindCall>
 }
 
@@ -500,6 +503,7 @@ class CallgrindProfileBuilder {
         object,
         selfValues: [],
         lineToValues: new Map(),
+        fileToInlinedLineToValues: new Map(),
         calleeToCalls: new Map(),
       }
       this.#functions.set(key, func)
@@ -528,16 +532,26 @@ class CallgrindProfileBuilder {
     values: number[],
   ): void {
     addValues(func.selfValues, values)
-    // Line 0 means "no line information". A cost line in an `fi=`-switched
-    // file belongs to a different file than the function's own, so its line
-    // numbers would be misleading in the function's per-line breakdown.
-    if (
-      costLine !== undefined &&
-      costLine > 0 &&
-      this.#costFile === func.file
-    ) {
-      addValues(mapValues(func.lineToValues, costLine), values)
+    // Line 0 means "no line information".
+    if (costLine !== undefined && costLine > 0) {
+      addValues(mapValues(this.#lineToValuesOf(func), costLine), values)
     }
+  }
+
+  /**
+   * The lines of the current cost file, which an `fi=` or `fe=` switches to the
+   * file of code inlined into {@link func}.
+   */
+  #lineToValuesOf(func: CallgrindFunction): Map<number, number[]> {
+    if (this.#costFile === func.file) {
+      return func.lineToValues
+    }
+    let lineToValues = func.fileToInlinedLineToValues.get(this.#costFile)
+    if (!lineToValues) {
+      lineToValues = new Map()
+      func.fileToInlinedLineToValues.set(this.#costFile, lineToValues)
+    }
+    return lineToValues
   }
 
   public build(): CallGraph[] {
@@ -833,9 +847,25 @@ const CALLS = countMetricOf(`call`, { improvement: `decrease` })
 const callGraphFunction = (func: CallgrindFunction): CallGraphFunction => ({
   selfValues: func.selfValues,
   lineToValues: func.lineToValues,
+  ...(func.fileToInlinedLineToValues.size > 0
+    ? { inlinedLines: inlinedLinesOf(func) }
+    : {}),
   arcs: Array.from(func.calleeToCalls, ([callee, call]) => ({
     callee: callee.index,
     callCount: call.callCount,
     totalValues: call.totalValues,
   })),
 })
+
+const inlinedLinesOf = ({
+  fileToInlinedLineToValues,
+}: CallgrindFunction): CallGraphFunction[`inlinedLines`] => {
+  const inlinedLines: CallGraphFunction[`inlinedLines`] = []
+  for (const [file, lineToValues] of fileToInlinedLineToValues) {
+    const source = sourceOf(file)
+    if (source) {
+      inlinedLines.push({ source, lineToValues })
+    }
+  }
+  return inlinedLines
+}

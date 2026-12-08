@@ -134,8 +134,12 @@ export const evaluate = (
       if (!baseLine) {
         continue
       }
+      const isInlined = baseLine.location !== baseFunc.location
       const mapped = positionMap({
-        sourceReference,
+        sourceReference:
+          isInlined && baseLine.location
+            ? sourceReferencePathOrName(baseLine.location)
+            : sourceReference,
         line: baseLine.line,
         column: undefined,
       })
@@ -146,7 +150,10 @@ export const evaluate = (
         evaluation.lines,
         {
           hasExpected:
-            mapped !== null && currentFunc.lineToMetrics.has(mapped.line),
+            mapped !== null &&
+            (isInlined
+              ? hasInlinedLine(currentFunc, mapped)
+              : currentFunc.lineToMetrics.has(mapped.line)),
           predicted: currentLine !== undefined,
           correct: mapped !== null && currentLine?.line === mapped.line,
         },
@@ -181,6 +188,17 @@ export const evaluate = (
   }
   return evaluation
 }
+
+const hasInlinedLine = (
+  func: Func,
+  { sourceReference, line }: { sourceReference: string; line: number },
+): boolean =>
+  `inlinedLines` in func &&
+  func.inlinedLines.some(
+    ({ location, lineToMetrics }) =>
+      sourceReferencePathOrName(location) === sourceReference &&
+      lineToMetrics.has(line),
+  )
 
 export const emptyEvaluation = (milliseconds = 0): Evaluation => ({
   all: emptyScores(),

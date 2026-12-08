@@ -1,5 +1,13 @@
 import { stronglyConnectedComponents } from '../../helpers/graph.ts'
-import type { SourceLocation } from '../../location.ts'
+import {
+  makeSourceLocation,
+  normalizeSourceLocation,
+  sourceReferenceId,
+} from '../../location.ts'
+import type {
+  SourceLocation,
+  UnresolvedSourceReference,
+} from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   FunctionCategory,
@@ -78,11 +86,19 @@ export type AggregatedCallGraphFunction = {
   /** 1-based line number to the self values recorded at that line. */
   lineToMetrics: Map<number, Float64Array>
 
+  /** The lines of the code inlined into the function from each other file. */
+  inlinedLines: AggregatedCallGraphInlinedLines[]
+
   /** Direct caller ID to the costs recorded during that caller's calls. */
   callerIdToMetrics: Map<number, AggregatedCallGraphCallerMetrics>
 
   /** Direct callee ID to the costs recorded during calls to that callee. */
   calleeIdToMetrics: Map<number, AggregatedCallGraphCalleeMetrics>
+}
+
+type AggregatedCallGraphInlinedLines = {
+  location: SourceLocation
+  lineToMetrics: Map<number, Float64Array>
 }
 
 /** One function's recorded costs during calls from a given direct caller. */
@@ -230,6 +246,7 @@ class FunctionsAggregator {
       selfValues: new Float64Array(this.#metrics.length),
       totalValues: new Float64Array(this.#metrics.length),
       lineToMetrics: new Map(),
+      inlinedLines: [],
       callerIdToMetrics: new Map(),
       calleeIdToMetrics: new Map(),
     }
@@ -281,7 +298,16 @@ class FunctionsAggregator {
 
       addValues(func.selfValues, parsed.selfValues)
       addValues(this.#totalValues, parsed.selfValues)
-      this.#aggregateLineCosts(func, parsed.lineToValues)
+      this.#aggregateLineCosts(func.lineToMetrics, parsed.lineToValues)
+      for (const { source, lineToValues } of parsed.inlinedLines ?? []) {
+        const location = this.#normalizedLocation(source)
+        if (location) {
+          this.#aggregateLineCosts(
+            inlinedLineToMetrics(func, location),
+            lineToValues,
+          )
+        }
+      }
 
       for (const arc of parsed.arcs) {
         this.#aggregateArc(func, arc)
@@ -289,15 +315,25 @@ class FunctionsAggregator {
     }
   }
 
+  #normalizedLocation(
+    source: UnresolvedSourceReference,
+  ): SourceLocation | undefined {
+    const location = makeSourceLocation(source)
+    const { normalizeSourceReference } = originSpecOf(this.#context.origin)
+    return (
+      location && normalizeSourceLocation(location, normalizeSourceReference)
+    )
+  }
+
   #aggregateLineCosts(
-    func: AggregatedCallGraphFunction,
+    lineToMetrics: Map<number, Float64Array>,
     lineToValues: CallGraphFunction[`lineToValues`],
   ): void {
     for (const [line, values] of lineToValues) {
-      let lineMetrics = func.lineToMetrics.get(line)
+      let lineMetrics = lineToMetrics.get(line)
       if (!lineMetrics) {
         lineMetrics = new Float64Array(this.#metrics.length)
-        func.lineToMetrics.set(line, lineMetrics)
+        lineToMetrics.set(line, lineMetrics)
       }
       addValues(lineMetrics, values)
     }
@@ -437,6 +473,22 @@ class FunctionsAggregator {
 
     return categoryToMetrics
   }
+}
+
+/** The lines inlined into {@link func} from the file at {@link location}. */
+const inlinedLineToMetrics = (
+  func: AggregatedCallGraphFunction,
+  location: SourceLocation,
+): Map<number, Float64Array> => {
+  const id = sourceReferenceId(location)
+  let inlined = func.inlinedLines.find(
+    candidate => sourceReferenceId(candidate.location) === id,
+  )
+  if (!inlined) {
+    inlined = { location, lineToMetrics: new Map() }
+    func.inlinedLines.push(inlined)
+  }
+  return inlined.lineToMetrics
 }
 
 /** What a call graph measures. */

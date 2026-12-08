@@ -1,5 +1,6 @@
 import { capitalizePhrase } from '../../helpers/markdown.ts'
 import type { Header } from '../../helpers/markdown.ts'
+import type { SourceLocation } from '../../location.ts'
 import type {
   FormattingProfileToMdOptions,
   FunctionCategory,
@@ -38,12 +39,15 @@ export const functionNameColumns = (
   },
 ]
 
-/** A row for one of {@link func}'s lines. */
-type LineRow = MeasureRow & { func: NamedFunction; line: number }
+/** A row for one of a function's lines, in the source at {@link location}. */
+type LineRow = MeasureRow & {
+  location: SourceLocation | undefined
+  line: number
+}
 
 /**
  * The {@link measureColumns} followed by a `Location` column resolving each
- * line against its function's location.
+ * line against its location.
  */
 export const lineColumns = (
   measure: MeasureColumns,
@@ -52,9 +56,9 @@ export const lineColumns = (
   ...measureColumns(measure),
   {
     header: `Location`,
-    cellOf: ({ func, line }) =>
-      func.location
-        ? locationCell({ ...func.location, line, column: undefined }, options)
+    cellOf: ({ location, line }) =>
+      location
+        ? locationCell({ ...location, line, column: undefined }, options)
         : textCell(String(line)),
   },
 ]

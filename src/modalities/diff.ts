@@ -780,6 +780,14 @@ export const matchDiffedMaps = <Key, Value>(
 type LineDiffableFunction<Metrics> = {
   location?: SourceLocation
   lineToMetrics: ReadonlyMap<number, Metrics>
+
+  /** The lines of the code inlined into the function from each other file. */
+  inlinedLines?: readonly InlinedLines<Metrics>[]
+}
+
+type InlinedLines<Metrics> = {
+  location: SourceLocation
+  lineToMetrics: ReadonlyMap<number, Metrics>
 }
 
 /** A diff's two sides, with the functions whose executing lines it pairs. */
@@ -795,7 +803,12 @@ export type LineMatcher<Metrics> = (
 ) => Diff<DiffedLine<Metrics>>[]
 
 /** An executing line and its metrics on one side of a diff. */
-export type DiffedLine<Metrics> = { line: number; metrics: Metrics }
+export type DiffedLine<Metrics> = {
+  /** The location of the function, or of the file the line was inlined from. */
+  location: SourceLocation | undefined
+  line: number
+  metrics: Metrics
+}
 
 /**
  * Returns a function that pairs the executing lines of a function matched
@@ -822,14 +835,18 @@ export type DiffedLine<Metrics> = { line: number; metrics: Metrics }
  * A function with no source reference has its own lines paired by
  * {@link pairLines}.
  *
+ * The lines inlined from a file pair the same way as the lines of a function
+ * with no definition line.
+ *
  * A line that is not a finite number stays unpaired. The returned diffs list
- * the base lines in order, then the unpaired current lines in order.
+ * the base lines in order, then the unpaired current lines in order, for the
+ * function's own lines and then for the lines inlined from each file.
  */
 export const lineMatcher = <Metrics>(
   sides: LineDiffSides<Metrics>,
 ): LineMatcher<Metrics> => {
   const fileLinePairsOf = fileLineAligner(sides)
-  return ({ base, current }) => {
+  const matchOwnLines: LineMatcher<Metrics> = ({ base, current }) => {
     const baseLines = sortedLines(base)
     const currentLines = sortedLines(current)
     const anchors = definitionLinesOf(base, current, sides)
@@ -861,6 +878,22 @@ export const lineMatcher = <Metrics>(
     }
     return lineDiffs(baseLines, currentLines, pairs, isPairedCurrent)
   }
+  return func => [
+    ...matchOwnLines(func),
+    ...matchInlinedLines(func).flatMap(matchOwnLines),
+  ]
+}
+
+/** Pairs the files that code was inlined into a function from. */
+const matchInlinedLines = <Metrics>({
+  base,
+  current,
+}: Diff<LineDiffableFunction<Metrics>>): Diff<InlinedLines<Metrics>>[] => {
+  const entriesOf = (func: LineDiffableFunction<Metrics> | undefined) =>
+    (func?.inlinedLines ?? []).map(
+      inlined => [sourceKeyOf(inlined.location), inlined] as const,
+    )
+  return [...matchDiffedMaps(entriesOf(base), entriesOf(current)).values()]
 }
 
 /**
@@ -908,18 +941,23 @@ const sortedFileLines = (
 ): Map<string, number[]> => {
   const fileLines = new Map<string, Set<number>>()
   for (const func of functions) {
-    if (!func.location) {
-      continue
-    }
-    const file = sourceKeyOf(func.location)
-    let lines = fileLines.get(file)
-    if (!lines) {
-      lines = new Set()
-      fileLines.set(file, lines)
-    }
-    for (const line of func.lineToMetrics.keys()) {
-      if (Number.isFinite(line)) {
-        lines.add(line)
+    for (const { location, lineToMetrics } of [
+      func,
+      ...(func.inlinedLines ?? []),
+    ]) {
+      if (!location) {
+        continue
+      }
+      const file = sourceKeyOf(location)
+      let lines = fileLines.get(file)
+      if (!lines) {
+        lines = new Set()
+        fileLines.set(file, lines)
+      }
+      for (const line of lineToMetrics.keys()) {
+        if (Number.isFinite(line)) {
+          lines.add(line)
+        }
       }
     }
   }
@@ -942,7 +980,11 @@ const sortedLines = <Metrics>(
   const finite: DiffedLine<Metrics>[] = []
   const nonFinite: DiffedLine<Metrics>[] = []
   for (const [line, metrics] of func?.lineToMetrics ?? []) {
-    ;(Number.isFinite(line) ? finite : nonFinite).push({ line, metrics })
+    ;(Number.isFinite(line) ? finite : nonFinite).push({
+      location: func?.location,
+      line,
+      metrics,
+    })
   }
   finite.sort((left, right) => left.line - right.line)
   return { finite, nonFinite }

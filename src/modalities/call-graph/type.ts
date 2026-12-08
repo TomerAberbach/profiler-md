@@ -1,3 +1,4 @@
+import type { UnresolvedSourceReference } from '../../location.ts'
 import type { Metric } from '../metric.ts'
 import type { StackFrame } from '../stack-frame.ts'
 
@@ -42,7 +43,20 @@ export type CallGraphFunction = {
 
   /** Each 1-based line to the self cost recorded at that line, per metric. */
   lineToValues: Map<number, number[]>
+
+  /**
+   * The self cost of the code inlined into the function from other files, whose
+   * lines {@link lineToValues} excludes.
+   */
+  inlinedLines?: CallGraphInlinedLines[]
   arcs: CallGraphArc[]
+}
+
+type CallGraphInlinedLines = {
+  source: UnresolvedSourceReference
+
+  /** Each 1-based line of {@link source} to the self cost recorded at it. */
+  lineToValues: Map<number, number[]>
 }
 
 /** One caller→callee arc: the recorded call count and total cost. */
