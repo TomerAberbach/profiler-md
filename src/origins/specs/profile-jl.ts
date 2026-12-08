@@ -22,7 +22,25 @@ export const profileJlOriginSpec = {
   categorizeHeapSnapshotDeclaredType: declaredType =>
     // A type no rule matches is a struct.
     juliaTypeCategory(declaredType) ?? `object`,
+  heapSnapshotDeclaredTypeEntity: declaredType => {
+    if (declaredType === `String`) {
+      return { type: `string` }
+    }
+    return VALUE_NAMED_TYPES.has(declaredType)
+      ? { type: `constructor`, name: declaredType }
+      : { type: `constructor` }
+  },
+  // Julia cuts a string at its first NUL, which the value doesn't show.
+  heapSnapshotStringValueType: value =>
+    value === `<redacted>` ? `unknown` : `prefix`,
 } as const satisfies OriginSpec
+
+/**
+ * The types whose nodes Julia names by value. It names any other node by its
+ * type, see
+ * https://github.com/JuliaLang/julia/blob/v1.13.1/src/gc-heap-snapshot.cpp.
+ */
+const VALUE_NAMED_TYPES = new Set([`jl_sym_t`, `jl_module_t`, `jl_datatype_t`])
 
 /**
  * The category of a node whose declared Julia type is {@link declaredType}.
