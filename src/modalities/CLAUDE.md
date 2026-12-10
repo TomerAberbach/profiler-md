@@ -78,6 +78,10 @@ modalities
 - Rank rows whose values differ in unit by a quantity they share: the time or
   count of the events recording them, a number of readings, or in a diff the
   change relative to the base value
+- In a table with a `%` column, put the measure that ranks the rows directly
+  after the `%`, which is that measure's share, and the other measures after it.
+  NEVER add columns between a `%` column and its measure column only for
+  consistency with another table
 - Open the heading directly above a ranking's tables with one sentence naming
   the rows and what ranks them: `<Rows> with the most <amount>` or
   `<Rows> with the largest <contribution>`, and
