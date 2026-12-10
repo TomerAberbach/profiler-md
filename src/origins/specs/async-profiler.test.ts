@@ -303,25 +303,45 @@ describe(`categorizeEntry`, () => {
     expect(categorizeEntry(logicalEntry(name))).toBe(`jit`)
   })
 
-  test(`HotSpot GC barrier stubs are the garbage collector`, () => {
-    expect(
-      categorizeEntry(logicalEntry(`G1ParScanThreadState::trim_queue`)),
-    ).toBe(`garbage-collector`)
-    expect(
-      categorizeEntry(logicalEntry(`HeapRegionManager::par_iterate`)),
-    ).toBe(`garbage-collector`)
-    expect(categorizeEntry(logicalEntry(`G1BarrierSetC2::load_at`))).toBe(
-      `native`,
-    )
-    expect(categorizeEntry(logicalEntry(`g1_post_barrier_slow`))).toBe(
-      `garbage-collector`,
-    )
+  test.each([
+    // Generated barriers
+    `g1_post_barrier_slow`,
+    // Collector classes
+    `G1ParScanThreadState::trim_queue`,
+    `HeapRegionManager::par_iterate`,
+    `PSParallelCompact::mark_obj`,
+    `ContiguousSpace::compact`,
+    `ShenandoahMark::count_liveness`,
+    `XBarrierSetRuntime::load_barrier_on_oop_array`,
+    // Templates with a return type
+    `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`,
+    `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`,
+    `oopDesc* PSPromotionManager::copy_unmarked_to_survivor_space<false>`,
+    // Object iteration with a collector's closure
+    `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`,
+    `void OopOopIterateDispatch<YoungGenScanClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`,
+    `void InstanceMirrorKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>`,
+    `void objArrayOopDesc::oop_iterate_range<MarkAndPushClosure>`,
+  ])(`the HotSpot collector frame %s is the garbage collector`, name => {
+    expect(categorizeEntry(logicalEntry(name))).toBe(`garbage-collector`)
+  })
+
+  test.each([
+    `G1BarrierSetC2::load_at`,
+    `ShenandoahBarrierC2Support::expand`,
+    `XBarrierSetC2::load_at`,
+    `XBarrierStubC2::entry`,
+    `XMLParser::parse`,
+    `void WeakProcessor::Task::work<DoNothingClosure>`,
+  ])(`the frame %s is not the garbage collector`, name => {
+    expect(categorizeEntry(logicalEntry(name))).toBe(`native`)
   })
 
   test.each([
     [`CompileBroker::compiler_thread_loop`, `libjvm.dylib`],
     [`LinearScan::do_linear_scan`, `libjvm.dylib`],
     [`Compile::Optimize`, undefined],
+    [`ShenandoahLoadReferenceBarrierNode::Ideal`, undefined],
   ])(`the HotSpot compiler frame %s is compiler`, (name, path) => {
     expect(categorizeEntry(logicalEntry(name, path))).toBe(`compiler`)
   })

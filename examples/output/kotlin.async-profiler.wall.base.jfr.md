@@ -4,12 +4,12 @@ Collected 2,791 samples.
 
 | Category          |     % | Wall clock samples |
 | ----------------- | ----: | -----------------: |
-| Native            | 93.1% |              2,599 |
+| Native            | 93.0% |              2,595 |
 | Compiler          |  4.6% |                129 |
 | Ours              |  1.0% |                 29 |
 | Standard library  |  0.5% |                 14 |
 | Unknown           |  0.5% |                 13 |
-| Garbage collector |  0.2% |                  5 |
+| Garbage collector |  0.3% |                  9 |
 | JIT               |  0.1% |                  2 |
 
 `…` stands for omitted frames.
@@ -96,28 +96,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Native
 
-|     % | Wall clock samples | Function                                                                                               | Location                   |
-| ----: | -----------------: | ------------------------------------------------------------------------------------------------------ | -------------------------- |
-| 46.8% |              1,305 | `__psynch_cvwait`                                                                                      | `libsystem_kernel.dylib`   |
-| 36.0% |              1,004 | `semaphore_wait_trap`                                                                                  | `libsystem_kernel.dylib`   |
-|  3.4% |                 96 | `mach_msg2_trap`                                                                                       | `libsystem_kernel.dylib`   |
-|  3.4% |                 96 | `__ulock_wait`                                                                                         | `libsystem_kernel.dylib`   |
-|  0.3% |                  7 | `inflate_fast`                                                                                         | `libzip.dylib`             |
-|  0.3% |                  7 | `SymbolTable::do_lookup`                                                                               | `libjvm.dylib`             |
-|  0.2% |                  5 | `tlv_get_addr`                                                                                         | `libdyld.dylib`            |
-|  0.1% |                  4 | `__psynch_mutexwait`                                                                                   | `libsystem_kernel.dylib`   |
-|  0.1% |                  3 | `fwd_copy_again`                                                                                       | `libjvm.dylib`             |
-|  0.1% |                  3 | `pthread_jit_write_protect_np`                                                                         | `libsystem_pthread.dylib`  |
-|  0.1% |                  2 | `os::malloc`                                                                                           | `libjvm.dylib`             |
-|  0.1% |                  2 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `libjvm.dylib`             |
-|  0.1% |                  2 | `forward_copy_longs`                                                                                   | `<unknown>`                |
-|  0.1% |                  2 | `InstanceKlass::find_method_index`                                                                     | `libjvm.dylib`             |
-|  0.1% |                  2 | `_platform_memcmp`                                                                                     | `libsystem_platform.dylib` |
-|  0.1% |                  2 | `_platform_memset`                                                                                     | `libsystem_platform.dylib` |
-| <0.1% |                  1 | `nanov2_find_block_and_allocate`                                                                       | `libsystem_malloc.dylib`   |
-| <0.1% |                  1 | `State::_sub_Op_AndI`                                                                                  | `libjvm.dylib`             |
-| <0.1% |                  1 | `unknown`                                                                                              | `<unknown>`                |
-| <0.1% |                  1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `libjvm.dylib`             |
+|     % | Wall clock samples | Function                           | Location                   |
+| ----: | -----------------: | ---------------------------------- | -------------------------- |
+| 46.8% |              1,305 | `__psynch_cvwait`                  | `libsystem_kernel.dylib`   |
+| 36.0% |              1,004 | `semaphore_wait_trap`              | `libsystem_kernel.dylib`   |
+|  3.4% |                 96 | `mach_msg2_trap`                   | `libsystem_kernel.dylib`   |
+|  3.4% |                 96 | `__ulock_wait`                     | `libsystem_kernel.dylib`   |
+|  0.3% |                  7 | `inflate_fast`                     | `libzip.dylib`             |
+|  0.3% |                  7 | `SymbolTable::do_lookup`           | `libjvm.dylib`             |
+|  0.2% |                  5 | `tlv_get_addr`                     | `libdyld.dylib`            |
+|  0.1% |                  4 | `__psynch_mutexwait`               | `libsystem_kernel.dylib`   |
+|  0.1% |                  3 | `fwd_copy_again`                   | `libjvm.dylib`             |
+|  0.1% |                  3 | `pthread_jit_write_protect_np`     | `libsystem_pthread.dylib`  |
+|  0.1% |                  2 | `os::malloc`                       | `libjvm.dylib`             |
+|  0.1% |                  2 | `forward_copy_longs`               | `<unknown>`                |
+|  0.1% |                  2 | `InstanceKlass::find_method_index` | `libjvm.dylib`             |
+|  0.1% |                  2 | `_platform_memcmp`                 | `libsystem_platform.dylib` |
+|  0.1% |                  2 | `_platform_memset`                 | `libsystem_platform.dylib` |
+| <0.1% |                  1 | `nanov2_find_block_and_allocate`   | `libsystem_malloc.dylib`   |
+| <0.1% |                  1 | `State::_sub_Op_AndI`              | `libjvm.dylib`             |
+| <0.1% |                  1 | `unknown`                          | `<unknown>`                |
+| <0.1% |                  1 | `write`                            | `libsystem_kernel.dylib`   |
+| <0.1% |                  1 | `inflate_table`                    | `libzip.dylib`             |
 
 ##### Compiler
 
@@ -426,12 +426,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | -------------------------------------- | -------------- |
 | 100.0% |                  2 | `PhaseRenumberLive::PhaseRenumberLive` | `libjvm.dylib` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`libjvm.dylib`)
-
-|      % | Wall clock samples | Caller                                                                   | Location       |
-| -----: | -----------------: | ------------------------------------------------------------------------ | -------------- |
-| 100.0% |                  2 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
-
 ##### `forward_copy_longs` (`<unknown>`)
 
 |     % | Wall clock samples | Caller                             | Location    |
@@ -554,11 +548,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | --------- | ----------- |
 | 100.0% |                  1 | `unknown` | `<unknown>` |
 
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`libjvm.dylib`)
+##### `write` (`libsystem_kernel.dylib`)
 
-|      % | Wall clock samples | Caller                                                                   | Location       |
-| -----: | -----------------: | ------------------------------------------------------------------------ | -------------- |
-| 100.0% |                  1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `libjvm.dylib` |
+|      % | Wall clock samples | Caller                  | Location                 |
+| -----: | -----------------: | ----------------------- | ------------------------ |
+| 100.0% |                  1 | `Profiler::runInternal` | `libasyncProfiler.dylib` |
+
+##### `inflate_table` (`libzip.dylib`)
+
+|      % | Wall clock samples | Caller    | Location       |
+| -----: | -----------------: | --------- | -------------- |
+| 100.0% |                  1 | `inflate` | `libzip.dylib` |
 
 ##### `zzUnpackcmap_blocks(String, int, int[])` (`org.jetbrains.kotlin.lexer._JetLexer`)
 

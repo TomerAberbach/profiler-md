@@ -17,8 +17,12 @@ declare -A RENAISSANCE_SHA256=(
 
 REPETITIONS=4
 
+# A capture per collector adds ten inputs, so each covers one repetition.
+COLLECTOR_REPETITIONS=1
+
 JVM_HEAP_DUMP=1
 JVM_TRUNCATED_JFR=1
+JVM_COLLECTORS=1
 
 # The heap dump is taken from a running JVM, so its run is bounded by wall-clock
 # time rather than repetitions and outlives the warmup below on any machine.
@@ -60,8 +64,12 @@ run_jvm_workload() {
       -t "$HEAP_DUMP_RUN_SECONDS" fj-kmeans
     return
   fi
+  local repetitions=$REPETITIONS
+  if [[ -n "${AP_COLLECTOR_JVM_ARGS[$cfg]:-}" ]]; then
+    repetitions=$COLLECTOR_REPETITIONS
+  fi
   java "${jvm_args[@]}" -jar "$jar" \
-    --scratch-base "$WORKDIR" -r "$REPETITIONS" fj-kmeans
+    --scratch-base "$WORKDIR" -r "$repetitions" fj-kmeans
 }
 
 emit_jvm_captures

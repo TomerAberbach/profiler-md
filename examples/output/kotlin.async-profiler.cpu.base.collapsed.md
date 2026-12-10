@@ -4,11 +4,11 @@ Collected 1,672 samples.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
-| Native            | 43.7% |     731 |
+| Native            | 42.0% |     702 |
 | Compiler          | 39.4% |     658 |
 | Ours              |  8.9% |     149 |
 | Standard library  |  4.9% |      82 |
-| Garbage collector |  2.2% |      37 |
+| Garbage collector |  3.9% |      66 |
 | JIT               |  0.9% |      15 |
 
 `…` stands for omitted frames.
@@ -110,13 +110,13 @@ Categories accounting for at least 1.0% of self samples.
 | 0.5% |       9 | `Dictionary::find`                                                                                                                                       | `<unknown>` |
 | 0.5% |       9 | `swtch_pri`                                                                                                                                              | `<unknown>` |
 | 0.5% |       8 | `bsearch`                                                                                                                                                | `<unknown>` |
-| 0.5% |       8 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>`                             | `<unknown>` |
 | 0.5% |       8 | `inflate_table`                                                                                                                                          | `<unknown>` |
 | 0.5% |       8 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
 | 0.5% |       8 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
-| 0.5% |       8 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                                                   | `<unknown>` |
 | 0.5% |       8 | `CodeCache::make_marked_nmethods_deoptimized`                                                                                                            | `<unknown>` |
 | 0.4% |       7 | `fwd_copy_again`                                                                                                                                         | `<unknown>` |
+| 0.4% |       6 | `SymbolTable::lookup_only`                                                                                                                               | `<unknown>` |
+| 0.4% |       6 | `sys_icache_invalidate`                                                                                                                                  | `<unknown>` |
 
 ##### Compiler
 
@@ -195,22 +195,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Garbage collector
 
-|    % | Samples | Function                                                                          | Location    |
-| ---: | ------: | --------------------------------------------------------------------------------- | ----------- |
-| 0.4% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`          | `<unknown>` |
-| 0.3% |       5 | `G1ParScanThreadState::do_copy_to_survivor_space`                                 | `<unknown>` |
-| 0.3% |       5 | `G1ParScanThreadState::trim_queue_to_threshold`                                   | `<unknown>` |
-| 0.3% |       5 | `G1CardSet::add_card`                                                             | `<unknown>` |
-| 0.2% |       4 | `G1CardSet::add_to_howl`                                                          | `<unknown>` |
-| 0.1% |       2 | `G1ConcurrentMark::mark_in_bitmap`                                                | `<unknown>` |
-| 0.1% |       2 | `G1CardSetHashTable::get_or_add`                                                  | `<unknown>` |
-| 0.1% |       1 | `G1CMBitMap::iterate`                                                             | `<unknown>` |
-| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
-| 0.1% |       1 | `G1ClearBitMapTask::G1ClearBitmapHRClosure::do_heap_region`                       | `<unknown>` |
-| 0.1% |       1 | `G1CardSet::add_to_container`                                                     | `<unknown>` |
-| 0.1% |       1 | `G1CodeRootSet::add`                                                              | `<unknown>` |
-| 0.1% |       1 | `G1CMTask::drain_global_stack`                                                    | `<unknown>` |
-| 0.1% |       1 | `G1PreBarrierStub::visit`                                                         | `<unknown>` |
+|    % | Samples | Function                                                                                                                     | Location    |
+| ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 0.5% |       8 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+| 0.5% |       8 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
+| 0.4% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
+| 0.3% |       5 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `<unknown>` |
+| 0.3% |       5 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
+| 0.3% |       5 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `<unknown>` |
+| 0.3% |       5 | `G1CardSet::add_card`                                                                                                        | `<unknown>` |
+| 0.2% |       4 | `G1CardSet::add_to_howl`                                                                                                     | `<unknown>` |
+| 0.2% |       3 | `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                      | `<unknown>` |
+| 0.1% |       2 | `G1ConcurrentMark::mark_in_bitmap`                                                                                           | `<unknown>` |
+| 0.1% |       2 | `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>`                | `<unknown>` |
+| 0.1% |       2 | `G1CardSetHashTable::get_or_add`                                                                                             | `<unknown>` |
+| 0.1% |       1 | `G1CMBitMap::iterate`                                                                                                        | `<unknown>` |
+| 0.1% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`                               | `<unknown>` |
+| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `<unknown>` |
+| 0.1% |       1 | `G1ClearBitMapTask::G1ClearBitmapHRClosure::do_heap_region`                                                                  | `<unknown>` |
+| 0.1% |       1 | `void OopOopIterateDispatch<G1ScanCardClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                            | `<unknown>` |
+| 0.1% |       1 | `G1CardSet::add_to_container`                                                                                                | `<unknown>` |
+| 0.1% |       1 | `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>`                                                          | `<unknown>` |
+| 0.1% |       1 | `G1CodeRootSet::add`                                                                                                         | `<unknown>` |
 
 #### Callers
 
@@ -370,13 +376,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       8 | `encoding_for_logical_immediate` | `<unknown>` |
 
-##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
-
-|     % | Samples | Caller                                            | Location    |
-| ----: | ------: | ------------------------------------------------- | ----------- |
-| 87.5% |       7 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
-| 12.5% |       1 | `G1ParScanThreadState::trim_queue_to_threshold`   | `<unknown>` |
-
 ##### `inflate_table` (`<unknown>`)
 
 |      % | Samples | Caller    | Location    |
@@ -398,12 +397,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                        | Location    |
 | -----: | ------: | ----------------------------- | ----------- |
 | 100.0% |       8 | `ciObjectFactory::get_symbol` | `<unknown>` |
-
-##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
-
-|      % | Samples | Caller                                                                   | Location    |
-| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
-| 100.0% |       8 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `CodeCache::make_marked_nmethods_deoptimized` (`<unknown>`)
 
@@ -430,6 +423,19 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ---------------------------------------- | ----------- |
 | 87.5% |       7 | `PhaseRemoveUseless::PhaseRemoveUseless` | `<unknown>` |
 | 12.5% |       1 | `PhaseCCP::transform`                    | `<unknown>` |
+
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                                            | Location    |
+| ----: | ------: | ------------------------------------------------- | ----------- |
+| 87.5% |       7 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
+| 12.5% |       1 | `G1ParScanThreadState::trim_queue_to_threshold`   | `<unknown>` |
+
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |       8 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
 ##### `fwd_copy_again` (`<unknown>`)
 
@@ -490,6 +496,22 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 57.1% |       4 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 | 42.9% |       3 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`  | `<unknown>` |
 
+##### `SymbolTable::lookup_only` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       6 | `ClassFileParser::parse_constant_pool_entries` | `<unknown>` |
+
+##### `sys_icache_invalidate` (`<unknown>`)
+
+|     % | Samples | Caller                           | Location    |
+| ----: | ------: | -------------------------------- | ----------- |
+| 33.3% |       2 | `nmethod::oops_do_process_weak`  | `<unknown>` |
+| 16.7% |       1 | `CodeBuffer::copy_code_to`       | `<unknown>` |
+| 16.7% |       1 | `CompiledIC::set_to_megamorphic` | `<unknown>` |
+| 16.7% |       1 | `ICStub::finalize`               | `<unknown>` |
+| 16.7% |       1 | `nmethod::nmethod`               | `<unknown>` |
+
 ##### `MultiNode::is_CFG` (`<unknown>`)
 
 |     % | Samples | Caller                                 | Location    |
@@ -524,6 +546,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 40.0% |       2 | `G1ScanHRForRegionClosure::scan_memregion`   | `<unknown>` |
 | 20.0% |       1 | `G1ParEvacuateFollowersClosure::do_void`     | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       5 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
+
 ##### `G1CardSet::add_card` (`<unknown>`)
 
 |      % | Samples | Caller                                                                                                 | Location    |
@@ -550,6 +578,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller           | Location                                               |
 | -----: | ------: | ---------------- | ------------------------------------------------------ |
 | 100.0% |       3 | `preloadClasses` | `org.jetbrains.kotlin.preloading.ClassPreloadingUtils` |
+
+##### `void OopOopIterateDispatch<G1RootRegionScanClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|     % | Samples | Caller                               | Location    |
+| ----: | ------: | ------------------------------------ | ----------- |
+| 66.7% |       2 | `G1ConcurrentMark::scan_root_region` | `<unknown>` |
+| 33.3% |       1 | `G1CMRootRegionScanTask::work`       | `<unknown>` |
 
 ##### `analyzeMainLoop` (`org.jetbrains.kotlin.codegen.optimization.common.FastAnalyzer`)
 
@@ -580,6 +615,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                          | Location    |
 | -----: | ------: | ------------------------------- | ----------- |
 | 100.0% |       2 | `G1CMTask::make_reference_grey` | `<unknown>` |
+
+##### `void OopOopIterateBoundedDispatch<G1CMOopClosure>::Table::oop_oop_iterate_bounded<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                 | Location    |
+| -----: | ------: | -------------------------------------- | ----------- |
+| 100.0% |       2 | `G1CMObjArrayProcessor::process_slice` | `<unknown>` |
 
 ##### `G1CardSetHashTable::get_or_add` (`<unknown>`)
 
@@ -785,6 +826,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------- | ----------- |
 | 100.0% |       1 | `G1CMTask::do_marking_step` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                         | Location    |
+| -----: | ------: | ---------------------------------------------- | ----------- |
+| 100.0% |       1 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
+
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
 
 |      % | Samples | Caller                                                                             | Location    |
@@ -797,29 +844,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       1 | `HeapRegionManager::par_iterate` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1ScanCardClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                                                          | Location    |
+| -----: | ------: | ------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` | `<unknown>` |
+
 ##### `G1CardSet::add_to_container` (`<unknown>`)
 
 |      % | Samples | Caller                | Location    |
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |       1 | `G1CardSet::add_card` | `<unknown>` |
 
+##### `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>` (`<unknown>`)
+
+|      % | Samples | Caller                     | Location    |
+| -----: | ------: | -------------------------- | ----------- |
+| 100.0% |       1 | `ClassLoaderData::oops_do` | `<unknown>` |
+
 ##### `G1CodeRootSet::add` (`<unknown>`)
 
 |      % | Samples | Caller             | Location    |
 | -----: | ------: | ------------------ | ----------- |
 | 100.0% |       1 | `nmethod::oops_do` | `<unknown>` |
-
-##### `G1CMTask::drain_global_stack` (`<unknown>`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |       1 | `G1CMBitMap::iterate` | `<unknown>` |
-
-##### `G1PreBarrierStub::visit` (`<unknown>`)
-
-|      % | Samples | Caller                                | Location    |
-| -----: | ------: | ------------------------------------- | ----------- |
-| 100.0% |       1 | `LinearScan::compute_local_live_sets` | `<unknown>` |
 
 ### Total samples
 
@@ -954,28 +1001,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Garbage collector
 
-|    % | Samples | Function                                                                           | Location    |
-| ---: | ------: | ---------------------------------------------------------------------------------- | ----------- |
-| 3.2% |      54 | `G1EvacuateRegionsBaseTask::work`                                                  | `<unknown>` |
-| 2.3% |      38 | `G1ParEvacuateFollowersClosure::do_void`                                           | `<unknown>` |
-| 2.3% |      38 | `G1EvacuateRegionsTask::evacuate_live_objects`                                     | `<unknown>` |
-| 2.0% |      33 | `HeapRegionManager::par_iterate`                                                   | `<unknown>` |
-| 1.7% |      29 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
-| 1.7% |      29 | `G1RebuildRSAndScrubTask::work`                                                    | `<unknown>` |
-| 1.7% |      28 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`           | `<unknown>` |
-| 1.5% |      25 | `G1ParScanThreadState::trim_queue_to_threshold`                                    | `<unknown>` |
-| 1.4% |      23 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`  | `<unknown>` |
-| 1.1% |      18 | `G1ParScanThreadState::steal_and_trim_queue`                                       | `<unknown>` |
-| 1.0% |      17 | `G1ParEvacuateFollowersClosure::offer_termination`                                 | `<unknown>` |
-| 0.8% |      14 | `G1CMTask::do_marking_step`                                                        | `<unknown>` |
-| 0.8% |      14 | `G1CMConcurrentMarkingTask::work`                                                  | `<unknown>` |
-| 0.8% |      13 | `G1CardSet::add_card`                                                              | `<unknown>` |
-| 0.7% |      12 | `G1ParScanThreadState::do_copy_to_survivor_space`                                  | `<unknown>` |
-| 0.5% |       9 | `G1CodeBlobClosure::do_code_blob`                                                  | `<unknown>` |
-| 0.5% |       9 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                      | `<unknown>` |
-| 0.5% |       9 | `G1CodeRootSet::nmethods_do`                                                       | `<unknown>` |
-| 0.5% |       9 | `G1ScanCodeRootsClosure::do_heap_region`                                           | `<unknown>` |
-| 0.5% |       9 | `G1CollectedHeap::par_iterate_regions_array`                                       | `<unknown>` |
+|    % | Samples | Function                                                                                               | Location    |
+| ---: | ------: | ------------------------------------------------------------------------------------------------------ | ----------- |
+| 3.2% |      54 | `G1EvacuateRegionsBaseTask::work`                                                                      | `<unknown>` |
+| 2.3% |      38 | `G1ParEvacuateFollowersClosure::do_void`                                                               | `<unknown>` |
+| 2.3% |      38 | `G1EvacuateRegionsTask::evacuate_live_objects`                                                         | `<unknown>` |
+| 2.0% |      33 | `HeapRegionManager::par_iterate`                                                                       | `<unknown>` |
+| 1.7% |      29 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region`                     | `<unknown>` |
+| 1.7% |      29 | `G1RebuildRSAndScrubTask::work`                                                                        | `<unknown>` |
+| 1.7% |      28 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                               | `<unknown>` |
+| 1.5% |      25 | `G1ParScanThreadState::trim_queue_to_threshold`                                                        | `<unknown>` |
+| 1.4% |      23 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                      | `<unknown>` |
+| 1.3% |      21 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
+| 1.1% |      18 | `G1ParScanThreadState::steal_and_trim_queue`                                                           | `<unknown>` |
+| 1.0% |      17 | `G1ParEvacuateFollowersClosure::offer_termination`                                                     | `<unknown>` |
+| 0.8% |      14 | `G1CMTask::do_marking_step`                                                                            | `<unknown>` |
+| 0.8% |      14 | `G1CMConcurrentMarkingTask::work`                                                                      | `<unknown>` |
+| 0.8% |      13 | `G1CardSet::add_card`                                                                                  | `<unknown>` |
+| 0.7% |      12 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                      | `<unknown>` |
+| 0.6% |      10 | `void G1CMTask::process_grey_task_entry<true>`                                                         | `<unknown>` |
+| 0.5% |       9 | `G1CodeBlobClosure::do_code_blob`                                                                      | `<unknown>` |
+| 0.5% |       9 | `G1ScanAndCountCodeBlobClosure::do_code_blob`                                                          | `<unknown>` |
+| 0.5% |       9 | `G1CodeRootSet::nmethods_do`                                                                           | `<unknown>` |
 
 #### Callers
 
@@ -1516,6 +1563,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | 100.0% |      23 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                                                   | Location    |
+| -----: | ------: | ------------------------------------------------------------------------ | ----------- |
+| 100.0% |      21 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
+
 ##### `G1ParScanThreadState::steal_and_trim_queue` (`<unknown>`)
 
 |      % | Samples | Caller                                   | Location    |
@@ -1589,6 +1642,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 91.7% |      11 | `G1ParScanThreadState::trim_queue_to_threshold` | `<unknown>` |
 |  8.3% |       1 | `G1ParScanThreadState::steal_and_trim_queue`    | `<unknown>` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|     % | Samples | Caller                        | Location    |
+| ----: | ------: | ----------------------------- | ----------- |
+| 50.0% |       5 | `G1CMTask::drain_local_queue` | `<unknown>` |
+| 40.0% |       4 | `G1CMBitMap::iterate`         | `<unknown>` |
+| 10.0% |       1 | `G1CMTask::do_marking_step`   | `<unknown>` |
+
 ##### `G1CodeBlobClosure::do_code_blob` (`<unknown>`)
 
 |      % | Samples | Caller                                        | Location    |
@@ -1606,18 +1667,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Caller                                   | Location    |
 | -----: | ------: | ---------------------------------------- | ----------- |
 | 100.0% |       9 | `G1ScanCodeRootsClosure::do_heap_region` | `<unknown>` |
-
-##### `G1ScanCodeRootsClosure::do_heap_region` (`<unknown>`)
-
-|      % | Samples | Caller                                       | Location    |
-| -----: | ------: | -------------------------------------------- | ----------- |
-| 100.0% |       9 | `G1CollectedHeap::par_iterate_regions_array` | `<unknown>` |
-
-##### `G1CollectedHeap::par_iterate_regions_array` (`<unknown>`)
-
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       9 | `G1RemSet::scan_collection_set_code_roots` | `<unknown>` |
 
 #### Callees
 
@@ -2278,6 +2327,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------------------------------------------ | ----------- |
 | 95.7% |      22 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` | `<unknown>` |
 
+##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|     % | Samples | Callee                | Location    |
+| ----: | ------: | --------------------- | ----------- |
+| 61.9% |      13 | `G1CardSet::add_card` | `<unknown>` |
+
 ##### `G1ParScanThreadState::steal_and_trim_queue` (`<unknown>`)
 
 |     % | Samples | Callee                                            | Location    |
@@ -2355,6 +2410,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 58.3% |       7 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
 
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|     % | Samples | Callee                                                                                         | Location    |
+| ----: | ------: | ---------------------------------------------------------------------------------------------- | ----------- |
+| 50.0% |       5 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
+| 30.0% |       3 | `G1CMObjArrayProcessor::process_slice`                                                         | `<unknown>` |
+| 10.0% |       1 | `void InstanceMirrorKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>`                         | `<unknown>` |
+| 10.0% |       1 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>` | `<unknown>` |
+
 ##### `G1CodeBlobClosure::do_code_blob` (`<unknown>`)
 
 |      % | Samples | Callee                          | Location    |
@@ -2372,18 +2436,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Samples | Callee                                                                                                                                                                                  | Location    |
 | -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       9 | `void ConcurrentHashTable<G1CodeRootSetHashTableConfig, (MEMFLAGS)5>::ScanTask::do_safepoint_scan<G1CodeRootSetHashTable::iterate_at_safepoint(CodeBlobClosure*)::'lambda'(nmethod**)>` | `<unknown>` |
-
-##### `G1ScanCodeRootsClosure::do_heap_region` (`<unknown>`)
-
-|      % | Samples | Callee                       | Location    |
-| -----: | ------: | ---------------------------- | ----------- |
-| 100.0% |       9 | `G1CodeRootSet::nmethods_do` | `<unknown>` |
-
-##### `G1CollectedHeap::par_iterate_regions_array` (`<unknown>`)
-
-|      % | Samples | Callee                                   | Location    |
-| -----: | ------: | ---------------------------------------- | ----------- |
-| 100.0% |       9 | `G1ScanCodeRootsClosure::do_heap_region` | `<unknown>` |
 
 ## Hottest call stacks
 

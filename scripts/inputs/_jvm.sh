@@ -21,6 +21,11 @@
 # traces sets:
 #
 #   JVM_TRUNCATED_JFR     capture the JDK_JFR_TRUNCATED_CONFIGS
+#
+# A workload script that also captures collapsed stacks under each garbage
+# collector but G1, the JVM's default, sets:
+#
+#   JVM_COLLECTORS        capture the AP_COLLECTOR_CONFIGS
 
 # Resolves libasyncProfiler once per run. Call it directly rather than in a
 # command substitution, whose subshell would discard the memoization.
@@ -105,12 +110,26 @@ declare -A AP_COLLAPSED_OPTS=(
 )
 AP_COLLAPSED_CONFIGS=(cpu alloc cpu-threads-ann-sig cpu-dot alloc-dot)
 
+declare -A AP_COLLECTOR_JVM_ARGS=(
+  [cpu-parallel-gc]="-XX:+UseParallelGC"
+  [cpu-serial-gc]="-XX:+UseSerialGC"
+  [cpu-shenandoah-gc]="-XX:+UseShenandoahGC"
+  [cpu-z-gc]="-XX:+UseZGC"
+  [cpu-z-generational-gc]="-XX:+UseZGC -XX:+ZGenerational"
+)
+AP_COLLECTOR_CONFIGS=(cpu-parallel-gc cpu-serial-gc cpu-shenandoah-gc cpu-z-gc cpu-z-generational-gc)
+for cfg in "${AP_COLLECTOR_CONFIGS[@]}"; do
+  AP_COLLAPSED_OPTS[$cfg]="event=cpu"
+done
+
 # capture_fn for emit: $1=out  $2=side  $3=config  $4=agent options
 capture_ap_collapsed() {
-  local out=$1 side=$2 cfg=$3 opts=$4
+  local out=$1 side=$2 cfg=$3 opts=$4 collector_args
+  read -ra collector_args <<<"${AP_COLLECTOR_JVM_ARGS[$cfg]:-}"
   ensure_ap_lib || return 1
   notice "Profiling $JVM_WORKLOAD using async-profiler collapsed ($side, $opts)"
-  run_jvm_workload "$cfg" collapsed "$side" "-agentpath:$ap_lib=start,$opts,file=$out,collapsed"
+  run_jvm_workload "$cfg" collapsed "$side" "-agentpath:$ap_lib=start,$opts,file=$out,collapsed" \
+    "${collector_args[@]}"
 }
 
 # The JVMs running now, one PID per line, excluding the `jcmd` process listing
@@ -190,7 +209,11 @@ emit_jvm_captures() {
       try emit "$out" capture_ap_jfr "$side" "$cfg" "${AP_EVENT[$cfg]}"
     done
 
-    for cfg in "${AP_COLLAPSED_CONFIGS[@]}"; do
+    local ap_collapsed_configs=("${AP_COLLAPSED_CONFIGS[@]}")
+    if [[ -n "${JVM_COLLECTORS:-}" ]]; then
+      ap_collapsed_configs+=("${AP_COLLECTOR_CONFIGS[@]}")
+    fi
+    for cfg in "${ap_collapsed_configs[@]}"; do
       out="$GENERATED_INPUTS/$JVM_LANGUAGE.async-profiler.$cfg.$side.collapsed"
       try emit "$out" capture_ap_collapsed "$side" "$cfg" "${AP_COLLAPSED_OPTS[$cfg]}"
     done
