@@ -131,7 +131,9 @@ const embeddedTexts = (bytes: Uint8Array): string[] => {
     ...[...text.matchAll(JSON_BYTE_STRING)].map(([literal]) =>
       jsonByteStringBytes(literal),
     ),
-    ...[...text.matchAll(BASE64_GZIP)].map(([encoded]) => base64Bytes(encoded)),
+    ...[...text.matchAll(BASE64_GZIP)].map(([encoded]) =>
+      Buffer.from(encoded, `base64`),
+    ),
   ].flatMap(stream => (stream ? streamTexts(stream) : []))
 }
 
@@ -191,16 +193,6 @@ const jsonByteStringBytes = (literal: string): Uint8Array | undefined => {
 
 /** Base64 or base64url text that decodes to a gzip magic. */
 const BASE64_GZIP = /(?<![\w+/-])H4sI[\w+/-]+={0,2}/gu
-
-const base64Bytes = (encoded: string): Uint8Array | undefined => {
-  try {
-    return Uint8Array.fromBase64(
-      encoded.replaceAll(`-`, `+`).replaceAll(`_`, `/`),
-    )
-  } catch {
-    return undefined
-  }
-}
 
 const opaqueFinding = (bytes: Uint8Array): Finding | undefined => {
   const entropy = bytes.length >= MIN_ENTROPY_BYTES ? entropyOf(bytes) : 0
