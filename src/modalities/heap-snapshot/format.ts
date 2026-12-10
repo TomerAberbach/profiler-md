@@ -842,7 +842,10 @@ const formatDiffSizeConstructors = (
           formatDiffEntityGroups({
             section,
             entity: constructor,
-            groupDiffs: retainerGroupDiffsOf(constructor),
+            groupDiffs: retainerGroupDiffsOf(constructor).filter(
+              ({ base, current = base }) =>
+                size === RETAINED_SIZE || isInstanceGroup(current!),
+            ),
             sizeOf,
             countOf: group => group.nodeCount,
             totalOf: sizeOf,
@@ -883,6 +886,10 @@ const retainerGroupLabel = (
   const onlyInstance = nodeCount === 1 ? retainerOf(nodeOrdinal) : undefined
   return onlyInstance?.name ? onlyInstance : constructor
 }
+
+/** Whether a group is of instances rather than of jointly retained nodes. */
+const isInstanceGroup = ({ node }: DiffedConstructorRetainerGroup): boolean =>
+  node === undefined
 
 const formatDiffFunctions = (section: DiffSection): RootContent[] => {
   const { diff, hasLocation, shownPaths, options } = section

@@ -1735,6 +1735,53 @@ test(`diffProfiles shows the change in the nodes a constructor's instances retai
   ])
 })
 
+test(`diffProfiles omits the nodes a constructor's instances retain only together from its self size retainer paths`, () => {
+  const singleOwnerSnapshot = makeV8Snapshot({
+    nodeCount: 2,
+    edgeCount: 1,
+    nodes: [
+      ...makeV8Node({
+        type: NODE_TYPE_SYNTHETIC,
+        name: 0,
+        id: 1,
+        selfSize: 0,
+        edgeCount: 1,
+      }),
+      ...makeV8Node({
+        type: NODE_TYPE_OBJECT,
+        name: 1,
+        id: 3,
+        selfSize: 24,
+        edgeCount: 0,
+      }),
+    ],
+    edges: makeV8Edge({ type: EDGE_TYPE_HIDDEN, nameOrIndex: 0, toNode: 6 }),
+    strings: [``, `Owner`],
+  })
+
+  const md = diffProfiles(
+    { data: JSON.stringify(singleOwnerSnapshot), format: `v8-heap-snapshot` },
+    {
+      data: JSON.stringify(makeJointlyRetainedSnapshot(800)),
+      format: `v8-heap-snapshot`,
+    },
+    { baseURL: null },
+  )
+
+  expect(selfSizeRetainerPathTables(md, `Owner`)).toStrictEqual([
+    [
+      {
+        Change: `+100.0%`,
+        Delta: `+24 B`,
+        '%': `100.0%`,
+        Size: `24 B → 48 B`,
+        Nodes: `1 → 2`,
+        Path: `Owner ← (GC root)`,
+      },
+    ],
+  ])
+})
+
 test(`diffProfiles shows the change in the nodes a function's instances retain only together`, () => {
   const md = diffProfiles(
     {
