@@ -50,6 +50,36 @@ const { profile } = await session.post(`Profiler.stop`)
 writeFileSync(`cpu.cpuprofile`, JSON.stringify(profile))
 ```
 
+### @datadog/pprof
+
+The [`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) package
+profiles a section of Node.js code, and emits a
+[pprof](https://github.com/google/pprof) profile. It samples the JavaScript
+thread's wall-clock time, so the profile includes time spent waiting.
+
+```js
+import { writeFile } from 'node:fs/promises'
+import { encode, time } from '@datadog/pprof'
+
+const profile = await time.profile({
+  durationMillis: 10_000,
+  lineNumbers: true,
+})
+await writeFile(`cpu.pb.gz`, await encode(profile))
+```
+
+Without `lineNumbers: true`, each function's `Lines` section lists its
+definition line as its only row. With it, each executing line of an anonymous
+function is listed as a function. With either setting, the profile lacks
+definition lines, and same-named functions in one file merge into one function.
+See
+[DataDog/dd-trace-js#10415](https://github.com/DataDog/dd-trace-js/issues/10415).
+
+### Chrome DevTools
+
+[Connect DevTools](#connecting-an-inspector), open the **Performance** panel,
+and click **Record**. Stop recording when done.
+
 ### Linux perf
 
 [Linux `perf`](https://perfwiki.github.io/main/) samples every thread of the
@@ -69,19 +99,6 @@ The profile contains addresses rather than function names. See
 `profiler-md --help perf` for how to symbolize them. Pass `--perf-basic-prof` to
 Node.js so that `perf script` can name JavaScript functions.
 
-## Runtime profiler CPU flags
-
-| Flag                       | Default   | Description                          |
-| -------------------------- | --------- | ------------------------------------ |
-| `--cpu-prof`               | —         | Write a CPU profile on exit when set |
-| `--cpu-prof-interval=<µs>` | `1000`    | Sampling interval in microseconds    |
-| `--cpu-prof-dir=<dir>`     | `.`       | Directory for the profile            |
-| `--cpu-prof-name=<name>`   | see below | Filename for the profile             |
-
-Node.js names the profile
-`CPU.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.cpuprofile`, and Deno and Bun name it
-`CPU.<timestamp>.<pid>.cpuprofile`.
-
 ## Linux perf CLI flags
 
 | Flag | Default     | Description                                                          |
@@ -97,6 +114,8 @@ Node.js names the profile
 Samples heap allocations by stack trace. Useful for finding allocation hot spots
 and reducing GC pressure.
 
+### Runtime profilers
+
 `bun --heap-prof` generates a V8 heap _snapshot_ on exit, not a heap _profile_.
 Deno has no equivalent.
 
@@ -108,26 +127,14 @@ garbage collection freed. Set both to profile allocation hot spots, and leave
 them off to profile what stays in memory. `--heap-prof` sets neither and has no
 flag for them, so use the programmatic API to set them.
 
-### CLI
+#### CLI
 
 ```sh
 # Node.js
 node --heap-prof script.js
 ```
 
-#### Flags
-
-| Flag                           | Default   | Description                                 |
-| ------------------------------ | --------- | ------------------------------------------- |
-| `--heap-prof`                  | —         | Write a heap profile on exit when set       |
-| `--heap-prof-interval=<bytes>` | `524288`  | Sampling interval in bytes (default 512 KB) |
-| `--heap-prof-dir=<dir>`        | `.`       | Directory for the profile                   |
-| `--heap-prof-name=<name>`      | see below | Filename for the profile                    |
-
-Node.js names the profile
-`Heap.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.heapprofile`.
-
-### Programmatic API
+#### Programmatic API
 
 ```js
 import { writeFileSync } from 'node:fs'
@@ -148,12 +155,34 @@ const { profile } = await session.post(`HeapProfiler.stopSampling`)
 writeFileSync(`heap.heapprofile`, JSON.stringify(profile))
 ```
 
+### @datadog/pprof
+
+```js
+import { writeFile } from 'node:fs/promises'
+import { encode, heap } from '@datadog/pprof'
+
+// Sampling interval in bytes, and max stack depth. A deeper stack loses its
+// outermost callers
+heap.start(512 * 1024, 1024)
+
+// Code to profile...
+
+await writeFile(`heap.pb.gz`, await encode(await heap.profile()))
+```
+
+### Chrome DevTools
+
+[Connect DevTools](#connecting-an-inspector), open the **Memory** panel, select
+**Allocation sampling**, and click **Start**. Stop when done.
+
 ## Heap snapshots
 
 Captures a snapshot of all live objects on the heap. Useful for diagnosing
 memory leaks.
 
-### CLI
+### Runtime profilers
+
+#### CLI
 
 ```sh
 # Trigger on OOM
@@ -166,22 +195,7 @@ node --heapsnapshot-signal=SIGUSR2 script.js  # then: kill -USR2 <pid>
 bun --heap-prof script.ts
 ```
 
-#### Node.js flags
-
-| Flag                                 | Default | Description                                                |
-| ------------------------------------ | ------- | ---------------------------------------------------------- |
-| `--heapsnapshot-near-heap-limit=<n>` | —       | Write up to n snapshots when the heap approaches its limit |
-| `--heapsnapshot-signal=<signal>`     | —       | Signal that triggers a snapshot on demand (e.g. `SIGUSR2`) |
-
-#### Bun flags
-
-| Flag                      | Default | Description                            |
-| ------------------------- | ------- | -------------------------------------- |
-| `--heap-prof`             | —       | Write a heap snapshot on exit when set |
-| `--heap-prof-dir=<dir>`   | `.`     | Directory for the snapshot             |
-| `--heap-prof-name=<name>` | —       | Filename for the snapshot              |
-
-### Programmatic API
+#### Programmatic API
 
 `node:v8`'s `writeHeapSnapshot` writes a V8-format snapshot and works in
 Node.js, Deno, and Bun:
@@ -206,6 +220,65 @@ await Bun.write(`heap.json`, JSON.stringify(jsc))
 const v8 = generateHeapSnapshot(`v8`)
 await Bun.write(`heap.heapsnapshot`, v8)
 ```
+
+### Chrome DevTools
+
+[Connect DevTools](#connecting-an-inspector), open the **Memory** panel, select
+**Heap snapshot**, and click **Take snapshot**.
+
+### Safari Web Inspector
+
+[Open the Web Inspector](#connecting-an-inspector), open the **Memory** panel,
+select **Heap Snapshot**, and click **Take Snapshot**.
+
+`console.takeHeapSnapshot()` is a non-standard WebKit extension that takes a
+heap snapshot from JavaScript and adds it to the **Memory** panel:
+
+```js
+console.takeHeapSnapshot()
+```
+
+## Runtime profiler CLI flags
+
+### CPU profiling
+
+| Flag                       | Default   | Description                          |
+| -------------------------- | --------- | ------------------------------------ |
+| `--cpu-prof`               | —         | Write a CPU profile on exit when set |
+| `--cpu-prof-interval=<µs>` | `1000`    | Sampling interval in microseconds    |
+| `--cpu-prof-dir=<dir>`     | `.`       | Directory for the profile            |
+| `--cpu-prof-name=<name>`   | see below | Filename for the profile             |
+
+Node.js names the profile
+`CPU.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.cpuprofile`, and Deno and Bun name it
+`CPU.<timestamp>.<pid>.cpuprofile`.
+
+### Memory profiling
+
+| Flag                           | Default   | Description                                 |
+| ------------------------------ | --------- | ------------------------------------------- |
+| `--heap-prof`                  | —         | Write a heap profile on exit when set       |
+| `--heap-prof-interval=<bytes>` | `524288`  | Sampling interval in bytes (default 512 KB) |
+| `--heap-prof-dir=<dir>`        | `.`       | Directory for the profile                   |
+| `--heap-prof-name=<name>`      | see below | Filename for the profile                    |
+
+Node.js names the profile
+`Heap.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.heapprofile`.
+
+### Node.js heap snapshots
+
+| Flag                                 | Default | Description                                                |
+| ------------------------------------ | ------- | ---------------------------------------------------------- |
+| `--heapsnapshot-near-heap-limit=<n>` | —       | Write up to n snapshots when the heap approaches its limit |
+| `--heapsnapshot-signal=<signal>`     | —       | Signal that triggers a snapshot on demand (e.g. `SIGUSR2`) |
+
+### Bun heap snapshots
+
+| Flag                      | Default | Description                            |
+| ------------------------- | ------- | -------------------------------------- |
+| `--heap-prof`             | —       | Write a heap snapshot on exit when set |
+| `--heap-prof-dir=<dir>`   | `.`     | Directory for the snapshot             |
+| `--heap-prof-name=<name>` | —       | Filename for the snapshot              |
 
 ## Runtime tracing
 
@@ -272,59 +345,35 @@ directory. It records a type comparison only when the comparison is running at
 one of its 10 ms sampling points, so an event's count excludes the comparisons
 that ran between sampling points.
 
-## pprof
+## Timeline recording
 
-Node.js can also emit [pprof](https://github.com/google/pprof) profiles via the
-[`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) package, which
-profiles a section of code rather than the whole process.
+Records a timeline that combines CPU sampling, browser activity, and optionally
+memory readings and heap allocations, all exported as a single file. Useful for
+finding what a page did while it was slow.
 
-### CPU profiling
+[Open the Web Inspector](#connecting-an-inspector) in Safari, then:
 
-Samples the JavaScript thread's wall-clock time. Useful for finding CPU hot
-spots and time spent waiting.
+1. Click the **Timelines** tab.
+2. Enable the instruments: **JavaScript & Events** (always), and optionally
+   **Memory** and **JavaScript Allocations**.
+3. Click **Start Recording** (or ⌘R).
+4. Reproduce the scenario to profile.
+5. Click **Stop Recording**.
+6. Click the **Export** button (arrow icon) and save as a `.json` file.
 
-```js
-import { writeFile } from 'node:fs/promises'
-import { encode, time } from '@datadog/pprof'
+With the **Network** instrument enabled, the export embeds every request and
+response of the recording as a HAR entry: URLs, request and response headers,
+cookies, and request bodies. Those can include session cookies, credentials, and
+your location or public IP address, which some sites store in a cookie or echo
+in a response header. Disable the Network instrument before recording, or redact
+the sensitive headers, cookies, and request bodies before sharing the file.
 
-const profile = await time.profile({
-  durationMillis: 10_000,
-  lineNumbers: true,
-})
-await writeFile(`cpu.pb.gz`, await encode(profile))
-```
+## Connecting an inspector
 
-Without `lineNumbers: true`, each function's `Lines` section lists its
-definition line as its only row. With it, each executing line of an anonymous
-function is listed as a function. With either setting, the profile lacks
-definition lines, and same-named functions in one file merge into one function.
-See
-[DataDog/dd-trace-js#10415](https://github.com/DataDog/dd-trace-js/issues/10415).
-
-### Memory profiling
-
-Samples heap allocations by stack trace. Useful for finding allocation hot spots
-and reducing GC pressure.
-
-```js
-import { writeFile } from 'node:fs/promises'
-import { encode, heap } from '@datadog/pprof'
-
-// Sampling interval in bytes, and max stack depth. A deeper stack loses its
-// outermost callers
-heap.start(512 * 1024, 1024)
-
-// Code to profile...
-
-await writeFile(`heap.pb.gz`, await encode(await heap.profile()))
-```
-
-## Chrome DevTools
+### Chrome DevTools
 
 Chrome DevTools can profile JavaScript running in the browser or connected to
 Node.js or Deno via `--inspect`. The panels and workflow are identical.
-
-### Connecting
 
 **In the browser:** open DevTools with ⌥⌘I (macOS) or Ctrl+Shift+I
 (Windows/Linux).
@@ -349,21 +398,7 @@ deno run --inspect script.ts
 | `--inspect-wait[=<host:port>]` | Wait for a debugger to attach before running                |
 | `--inspect-brk[=<host:port>]`  | Wait for a debugger to attach, then break on the first line |
 
-### CPU profiling
-
-Open the **Performance** panel and click **Record**. Stop recording when done.
-
-### Heap allocation profiling
-
-Open the **Memory** panel, select **Allocation sampling**, and click **Start**.
-Stop when done to see allocation hot spots by call stack.
-
-### Heap snapshots
-
-Open the **Memory** panel, select **Heap snapshot**, and click **Take
-snapshot**.
-
-## debug.bun.sh
+### debug.bun.sh
 
 Bun's inspector speaks the WebKit Inspector Protocol rather than V8's, so it
 connects through [debug.bun.sh](https://debug.bun.sh) instead of Chrome
@@ -374,46 +409,9 @@ DevTools. Start the process with `--inspect` and open the URL printed to stderr.
 bun --inspect script.ts
 ```
 
-## Safari Web Inspector
-
-Safari's Web Inspector records a timeline that combines CPU sampling, browser
-activity, and optionally memory readings and heap allocations, all exported as a
-single file.
-
-### Connecting
+### Safari Web Inspector
 
 Open the Web Inspector with **Develop → Show Web Inspector** (or ⌥⌘I).
-
-### Recording
-
-1. Click the **Timelines** tab.
-2. Enable the instruments: **JavaScript & Events** (always), and optionally
-   **Memory** and **JavaScript Allocations**.
-3. Click **Start Recording** (or ⌘R).
-4. Reproduce the scenario to profile.
-5. Click **Stop Recording**.
-6. Click the **Export** button (arrow icon) and save as a `.json` file.
-
-With the **Network** instrument enabled, the export embeds every request and
-response of the recording as a HAR entry: URLs, request and response headers,
-cookies, and request bodies. Those can include session cookies, credentials, and
-your location or public IP address, which some sites store in a cookie or echo
-in a response header. Disable the Network instrument before recording, or redact
-the sensitive headers, cookies, and request bodies before sharing the file.
-
-### Heap snapshots
-
-Open the **Memory** panel, select **Heap Snapshot**, and click **Take
-Snapshot**.
-
-#### Programmatic API
-
-`console.takeHeapSnapshot()` is a non-standard WebKit extension that takes a
-heap snapshot from JavaScript and adds it to the **Memory** panel:
-
-```js
-console.takeHeapSnapshot()
-```
 
 ## Tips
 
