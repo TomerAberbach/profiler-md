@@ -11,8 +11,7 @@ import type { FileReference, SourceLocation } from '../../location.ts'
 import type { ProfileToMdContext } from '../../options.ts'
 import type {
   AggregatedHeapSnapshot,
-  AggregatedHeapSnapshotConstructor,
-  AggregatedHeapSnapshotFunction,
+  AggregatedHeapSnapshotRetainingEntity,
   AggregatedHeapSnapshotString,
   NodeStats,
   RetainerHop,
@@ -87,10 +86,7 @@ export const makeAggregatedHeapSnapshot = ({
   nodeCount = Math.max(
     0,
     ...[...constructors, ...functions, ...strings].map(({ id }) => id + 1),
-    ...constructors.flatMap(({ instances }) =>
-      instances.map(({ id }) => id + 1),
-    ),
-    ...functions.flatMap(({ instanceOrdinals }) =>
+    ...[...constructors, ...functions].flatMap(({ instanceOrdinals }) =>
       instanceOrdinals.map(id => id + 1),
     ),
   ),
@@ -98,6 +94,7 @@ export const makeAggregatedHeapSnapshot = ({
     (heldSize, entity) => heldSize + entity.selfSize,
     0,
   ),
+  instanceSizes = [],
   retentionsOf = () => {
     throw new Error(`expected retentionsOf for a snapshot whose entities merge`)
   },
@@ -107,9 +104,12 @@ export const makeAggregatedHeapSnapshot = ({
   nodeCount?: number
   edgeCount?: number
   nodeCategoryToStats?: Map<HeapSnapshotNodeCategory, NodeStats>
-  constructors?: AggregatedHeapSnapshotConstructor[]
-  functions?: AggregatedHeapSnapshotFunction[]
+  constructors?: AggregatedHeapSnapshotRetainingEntity[]
+  functions?: AggregatedHeapSnapshotRetainingEntity[]
   strings?: AggregatedHeapSnapshotString[]
+
+  /** The sizes of the constructors' instances, by ordinal. */
+  instanceSizes?: readonly number[]
 
   /** What a diff assigns the snapshot's merged entities. */
   retentionsOf?: AggregatedHeapSnapshot[`retentionsOf`]
@@ -132,6 +132,16 @@ export const makeAggregatedHeapSnapshot = ({
   nodeOf: () => {
     throw new Error(`expected no jointly retained nodes`)
   },
+  instanceOf: id => ({
+    type: `node`,
+    id,
+    name: constructors.find(({ instanceOrdinals }) =>
+      instanceOrdinals.includes(id),
+    )!.name,
+    category: `object`,
+    selfSize: instanceSizes[id] ?? 0,
+    retainedSize: instanceSizes[id] ?? 0,
+  }),
   retainedNodesOf: () => [],
   isInternalNode: () => false,
 })
@@ -216,7 +226,7 @@ export const makeAggregatedHeapSnapshotConstructor = ({
   retainedSize: number
   instanceCount: number
   category?: HeapSnapshotNodeCategory
-}): AggregatedHeapSnapshotConstructor => ({
+}): AggregatedHeapSnapshotRetainingEntity => ({
   type: `node`,
   id: 0,
   name,
@@ -225,14 +235,7 @@ export const makeAggregatedHeapSnapshotConstructor = ({
   category,
   selfSize,
   retainedSize,
-  instances: Array.from({ length: instanceCount }, (_, index) => ({
-    type: `node`,
-    id: index,
-    name,
-    category,
-    selfSize: 0,
-    retainedSize: 0,
-  })),
+  instanceOrdinals: Array.from({ length: instanceCount }, (_, index) => index),
   outermostInstanceOrdinals: Array.from(
     { length: instanceCount },
     (_, index) => index,
@@ -254,7 +257,7 @@ export const makeAggregatedHeapSnapshotFunction = ({
   retainedSize: number
   instanceCount?: number
   category?: HeapSnapshotNodeCategory
-}): AggregatedHeapSnapshotFunction => ({
+}): AggregatedHeapSnapshotRetainingEntity => ({
   type: `node`,
   id: 0,
   name,

@@ -44,8 +44,7 @@ import { formatDiffTable, formatTable } from '../table.ts'
 import type { Table } from '../table.ts'
 import type {
   AggregatedHeapSnapshot,
-  AggregatedHeapSnapshotConstructor,
-  AggregatedHeapSnapshotFunction,
+  AggregatedHeapSnapshotRetainingEntity,
   AggregatedHeapSnapshotString,
   NodeStats,
   RetainerPathEdge,
@@ -73,9 +72,7 @@ import type {
   AggregatedHeapSnapshotDiff,
   AggregatedHeapSnapshotEntityDiff,
   DiffedConstructorRetainerGroup,
-  DiffedHeapSnapshotConstructor,
   DiffedHeapSnapshotEntity,
-  DiffedHeapSnapshotFunction,
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
@@ -340,18 +337,10 @@ class ShownRetainerPaths {
     this.#options = paths.options
   }
 
-  /**
-   * Returns the function that interns the retainer path of a node of
-   * {@link snapshot}, the path {@link ofNode} formats.
-   */
-  public pathOf(snapshot: PathSnapshot): (nodeOrdinal: number) => number {
-    return this.paths.pathOfNodeIn(snapshot)
-  }
-
   public ofNode(snapshot: PathSnapshot, nodeOrdinal: number): string {
     return this.ofPath(
       snapshot.retainerOf(nodeOrdinal),
-      this.pathOf(snapshot)(nodeOrdinal),
+      this.paths.pathOfNodeIn(snapshot)(nodeOrdinal),
     )
   }
 
@@ -565,7 +554,7 @@ const formatLargestSizeConstructors = (
             entity: constructor,
             size: sizeOf(constructor),
             total: heldSize,
-            instanceCount: constructor.instances.length,
+            instanceCount: constructor.instanceOrdinals.length,
           })),
         ),
       headingLevel: 4,
@@ -581,12 +570,18 @@ const formatLargestSizeConstructors = (
 
 const formatLargestConstructorInstances = (
   { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
-  constructor: AggregatedHeapSnapshotConstructor,
+  constructor: AggregatedHeapSnapshotRetainingEntity,
   size: ConstructorSize,
 ): RootContent[] => {
   const { sizeOf } = size
   const largestRetainerGroups = selectTopN(
-    constructorRetainerGroups(constructor, snapshot, size, shownPaths, options),
+    groupConstructorNodes(
+      snapshot,
+      constructor,
+      formatRetainerName(constructor, options),
+      shownPaths.paths,
+      options,
+    ).filter(group => hasSize(group, size)),
     breakdownLimit(options),
     sizeOf,
   )
@@ -611,27 +606,6 @@ const formatLargestConstructorInstances = (
     ),
   ]
 }
-
-/**
- * Includes jointly retained nodes only for retained size, because they have no
- * self size.
- */
-const constructorRetainerGroups = (
-  constructor: AggregatedHeapSnapshotConstructor,
-  snapshot: AggregatedHeapSnapshot,
-  size: ConstructorSize,
-  shownPaths: ShownRetainerPaths,
-  options: FormattingProfileToMdOptions,
-) =>
-  groupConstructorNodes(
-    snapshot,
-    size === RETAINED_SIZE
-      ? constructor
-      : { instances: constructor.instances, jointlyRetainedOrdinals: [] },
-    formatRetainerName(constructor, options),
-    shownPaths.paths,
-    options,
-  )
 
 const formatLargestFunctions = (section: SnapshotSection): RootContent[] => {
   const { snapshot, hasLocation, shownPaths, options } = section
@@ -665,7 +639,7 @@ const formatLargestFunctions = (section: SnapshotSection): RootContent[] => {
 
 const formatFunctionRetainedNodes = (
   { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
-  fn: AggregatedHeapSnapshotFunction,
+  fn: AggregatedHeapSnapshotRetainingEntity,
 ): RootContent[] => {
   const retainedNodes = selectTopN(
     [...shownRetainedNodes(fn, snapshot, options)],
@@ -700,7 +674,7 @@ const formatLargestStrings = ({
   const { strings, context } = snapshot
   const mergedStrings = mergeShownStrings(
     strings.filter(string => options.showEntry(string, context)),
-    shownPaths.pathOf(snapshot),
+    shownPaths.paths.pathOfNodeIn(snapshot),
   )
   const selfSizeOf = (string: MergedHeapSnapshotString) => string.selfSize
   const ranking = rankEntities({
@@ -772,7 +746,7 @@ const formatDiffConstructors = (section: DiffSection): RootContent[] => {
 
   // Both rankings break down the same groups.
   const constructorToGroupDiffs = new Map<
-    AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
+    AggregatedHeapSnapshotEntityDiff,
     EntryDiff<DiffedConstructorRetainerGroup>[]
   >()
   const retainerGroupDiffsOf: ConstructorRetainerGroupDiffs = constructor => {
@@ -803,7 +777,7 @@ const formatDiffConstructors = (section: DiffSection): RootContent[] => {
 }
 
 type ConstructorRetainerGroupDiffs = (
-  constructor: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
+  constructor: AggregatedHeapSnapshotEntityDiff,
 ) => EntryDiff<DiffedConstructorRetainerGroup>[]
 
 const formatDiffSizeConstructors = (
@@ -827,7 +801,7 @@ const formatDiffSizeConstructors = (
       entity,
       size: sizeOf(entity),
       total: diff[side].heldSize,
-      instanceCount: entity.instanceCount,
+      instanceCount: entity.instanceOrdinals.length,
     }))
 
   return formatDiffEntitySections({
@@ -843,8 +817,7 @@ const formatDiffSizeConstructors = (
             section,
             entity: constructor,
             groupDiffs: retainerGroupDiffsOf(constructor).filter(
-              ({ base, current = base }) =>
-                size === RETAINED_SIZE || isInstanceGroup(current!),
+              ({ base, current = base }) => hasSize(current!, size),
             ),
             sizeOf,
             countOf: group => group.nodeCount,
@@ -887,9 +860,11 @@ const retainerGroupLabel = (
   return onlyInstance?.name ? onlyInstance : constructor
 }
 
-/** Whether a group is of instances rather than of jointly retained nodes. */
-const isInstanceGroup = ({ node }: DiffedConstructorRetainerGroup): boolean =>
-  node === undefined
+/** Whether a group has a {@link size}. Jointly retained nodes lack a self size. */
+const hasSize = (
+  { node }: DiffedConstructorRetainerGroup,
+  size: ConstructorSize,
+): boolean => size === RETAINED_SIZE || node === undefined
 
 const formatDiffFunctions = (section: DiffSection): RootContent[] => {
   const { diff, hasLocation, shownPaths, options } = section
@@ -900,9 +875,7 @@ const formatDiffFunctions = (section: DiffSection): RootContent[] => {
     options,
   )
 
-  const rowOf = (
-    fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
-  ) =>
+  const rowOf = (fn: AggregatedHeapSnapshotEntityDiff) =>
     mapDiff(fn, (entity, side) => functionRowOf(entity, diff[side], shownPaths))
 
   return formatDiffEntitySections({
@@ -931,7 +904,7 @@ const formatDiffFunctions = (section: DiffSection): RootContent[] => {
 
 /** A function's row on one side, counting its distinct retainer paths. */
 const functionRowOf = (
-  entity: AggregatedHeapSnapshotFunction | DiffedHeapSnapshotFunction,
+  entity: AggregatedHeapSnapshotRetainingEntity,
   snapshot: AggregatedHeapSnapshot,
   shownPaths: ShownRetainerPaths,
 ): FunctionRow => ({
@@ -948,13 +921,15 @@ const pathCellsOf = (
   shownPaths: ShownRetainerPaths,
 ): Pick<FunctionRow, `instanceCount` | `pathCount` | `examplePath`> => ({
   instanceCount: instanceOrdinals.length,
-  pathCount: new Set(instanceOrdinals.map(shownPaths.pathOf(snapshot))).size,
+  pathCount: new Set(
+    instanceOrdinals.map(shownPaths.paths.pathOfNodeIn(snapshot)),
+  ).size,
   examplePath: shownPaths.ofNode(snapshot, id),
 })
 
 const formatDiffFunctionRetainedNodes = (
   section: DiffSection,
-  fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
+  fn: AggregatedHeapSnapshotEntityDiff,
   withinPaths: RetainerPaths,
 ): RootContent[] => {
   const { diff, hasLocation, shownPaths, options } = section
@@ -983,11 +958,7 @@ const formatDiffFunctionRetainedNodes = (
  * It groups every shown node, because a group's change needs its whole
  * size on both sides. It formats only the paths of the groups it shows.
  */
-const formatDiffEntityGroups = <
-  Entity extends DiffedHeapSnapshotEntity,
-  Group extends RetainerGroup,
-  Row,
->({
+const formatDiffEntityGroups = <Group extends RetainerGroup, Row>({
   section: { hasLocation, options },
   entity,
   groupDiffs,
@@ -999,7 +970,7 @@ const formatDiffEntityGroups = <
   rowOf,
 }: {
   section: DiffSection
-  entity: AggregatedHeapSnapshotEntityDiff<Entity>
+  entity: AggregatedHeapSnapshotEntityDiff
   groupDiffs: EntryDiff<Group>[]
   sizeOf: (group: Group) => number
 
@@ -1010,7 +981,7 @@ const formatDiffEntityGroups = <
   countOf?: (group: Group) => number
 
   /** The size a group's share is of. */
-  totalOf: (entity: Entity) => number
+  totalOf: (entity: DiffedHeapSnapshotEntity) => number
   headingLevel: Heading[`depth`]
   columns: Table<Row>
   rowOf: (

@@ -19,10 +19,9 @@ import {
 } from '../diff.ts'
 import type {
   AggregatedHeapSnapshot,
-  AggregatedHeapSnapshotConstructor,
   AggregatedHeapSnapshotEntity,
-  AggregatedHeapSnapshotFunction,
   AggregatedHeapSnapshotNode,
+  AggregatedHeapSnapshotRetainingEntity,
   AggregatedHeapSnapshotString,
   NodeStats,
   RetainerHop,
@@ -40,49 +39,29 @@ import {
   nodeKey,
   shownRetainedNodes,
 } from './aggregate.ts'
-import type { EntityRetention } from './retained.ts'
 import type { HeapSnapshotNodeCategory, RetainerNode } from './type.ts'
 
 export type AggregatedHeapSnapshotDiff = {
   base: AggregatedHeapSnapshot
   current: AggregatedHeapSnapshot
   nodeCategoryToStats: Map<HeapSnapshotNodeCategory, Diff<NodeStats>>
-  constructors: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>[]
-  functions: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>[]
+  constructors: AggregatedHeapSnapshotEntityDiff[]
+  functions: AggregatedHeapSnapshotEntityDiff[]
 }
 
-export type DiffedHeapSnapshotConstructor = DiffedHeapSnapshotEntity<
-  {
-    name: string
-    instances: AggregatedHeapSnapshotNode[]
-  } & EntityRetention
->
-
-/** A function's side, with its instances' node ordinals. */
-export type DiffedHeapSnapshotFunction = DiffedHeapSnapshotEntity<
-  {
-    name: string
-    instanceOrdinals: number[]
-  } & EntityRetention
->
-
 /**
- * One side's data for an entity matched across the base and current snapshots,
- * with the data {@link Instances} its kind keeps of its instances.
+ * One side's data for an entity matched across the base and current snapshots.
  *
  * The `id` is the ordinal of one of the entity's nodes within that side's
  * snapshot, so it never compares across the two snapshots.
  */
-export type DiffedHeapSnapshotEntity<Instances = unknown> =
-  AggregatedHeapSnapshotEntity & {
-    instanceCount: number
-
-    /**
-     * Whether the entity merges several entities of its side that have no line
-     * and share a match key, so the entry match names and locates it.
-     */
-    merged?: boolean
-  } & Instances
+export type DiffedHeapSnapshotEntity = AggregatedHeapSnapshotRetainingEntity & {
+  /**
+   * Whether the entity merges several entities of its side that have no line
+   * and share a match key, so the entry match names and locates it.
+   */
+  merged?: boolean
+}
 
 /**
  * An entity matched across the base and current snapshots.
@@ -90,9 +69,7 @@ export type DiffedHeapSnapshotEntity<Instances = unknown> =
  * The name and location come from the current snapshot when the entity is
  * present in it, and from the base snapshot otherwise.
  */
-export type AggregatedHeapSnapshotEntityDiff<
-  Entity extends DiffedHeapSnapshotEntity = DiffedHeapSnapshotEntity,
-> = {
+export type AggregatedHeapSnapshotEntityDiff = {
   name: string
   category: HeapSnapshotNodeCategory
 
@@ -100,7 +77,7 @@ export type AggregatedHeapSnapshotEntityDiff<
   nameLocation?: FileReference
 
   location?: SourceLocation
-} & Diff<Entity>
+} & Diff<DiffedHeapSnapshotEntity>
 
 export const diffAggregatedHeapSnapshots = (
   base: AggregatedHeapSnapshot,
@@ -111,18 +88,17 @@ export const diffAggregatedHeapSnapshots = (
     base,
     current,
     snapshot => snapshot.constructors,
-    mergeConstructors,
     options,
   )
   const functions = matchDiffedEntities(
     base,
     current,
     snapshot => snapshot.functions,
-    mergeFunctions,
     options,
   )
-  assignMergedRetentions(base, `base`, constructors, functions)
-  assignMergedRetentions(current, `current`, constructors, functions)
+  const entities = [...constructors, ...functions]
+  assignMergedRetentions(base, `base`, entities)
+  assignMergedRetentions(current, `current`, entities)
   return {
     base,
     current,
@@ -136,33 +112,24 @@ export const diffAggregatedHeapSnapshots = (
 }
 
 /**
- * Assigns a side's merged constructors' and functions' retentions from one pass,
- * so they count the nodes their unmerged entities retain only together.
+ * Assigns a side's merged entities' retentions from one pass, so they count the
+ * nodes their unmerged entities retain only together.
  */
 const assignMergedRetentions = (
   { retentionsOf }: Pick<AggregatedHeapSnapshot, `retentionsOf`>,
   side: `base` | `current`,
-  constructors: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>[],
-  functions: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>[],
+  entities: AggregatedHeapSnapshotEntityDiff[],
 ): void => {
-  const mergedEntities: EntityRetention[] = []
-  const instanceOrdinalSets: number[][] = []
-  for (const { [side]: constructor } of constructors) {
-    if (constructor?.merged) {
-      mergedEntities.push(constructor)
-      instanceOrdinalSets.push(constructor.instances.map(({ id }) => id))
-    }
-  }
-  for (const { [side]: func } of functions) {
-    if (func?.merged) {
-      mergedEntities.push(func)
-      instanceOrdinalSets.push(func.instanceOrdinals)
-    }
-  }
+  const mergedEntities = entities
+    .map(entity => entity[side])
+    .filter(entity => entity !== undefined)
+    .filter(({ merged }) => merged)
   if (mergedEntities.length === 0) {
     return
   }
-  const retentions = retentionsOf(instanceOrdinalSets)
+  const retentions = retentionsOf(
+    mergedEntities.map(({ instanceOrdinals }) => instanceOrdinals),
+  )
   for (const [index, entity] of mergedEntities.entries()) {
     Object.assign(entity, retentions[index])
   }
@@ -174,42 +141,28 @@ const assignMergedRetentions = (
  * match key and that the other side lacks. Each side's entities are keyed
  * under that side's own context, because the origin builds their match keys.
  */
-const matchDiffedEntities = <
-  Entity extends AggregatedHeapSnapshotEntity,
-  Diffed extends DiffedHeapSnapshotEntity,
->(
+const matchDiffedEntities = (
   base: AggregatedHeapSnapshot,
   current: AggregatedHeapSnapshot,
-  entitiesOf: (snapshot: AggregatedHeapSnapshot) => Entity[],
-  merge: (
-    entities: Entity[],
-    side: MergeSide,
-    options: FormattingProfileToMdOptions,
-  ) => Diffed[],
+  entitiesOf: (
+    snapshot: AggregatedHeapSnapshot,
+  ) => AggregatedHeapSnapshotRetainingEntity[],
   options: FormattingProfileToMdOptions,
-): AggregatedHeapSnapshotEntityDiff<Diffed>[] => {
+): AggregatedHeapSnapshotEntityDiff[] => {
   const { entryMatchKeys } = options
   const baseEntities = entitiesOf(base)
   const currentEntities = entitiesOf(current)
   const matches = matchDiffedEntries(
-    merge(
+    mergeLinelessEntities(
       baseEntities,
-      {
-        context: base.context,
-        otherSideKeys: linelessOwnKeys(
-          currentEntities,
-          current.context,
-          options,
-        ),
-      },
+      base.context,
+      linelessOwnKeys(currentEntities, current.context, options),
       options,
     ),
-    merge(
+    mergeLinelessEntities(
       currentEntities,
-      {
-        context: current.context,
-        otherSideKeys: linelessOwnKeys(baseEntities, base.context, options),
-      },
+      current.context,
+      linelessOwnKeys(baseEntities, base.context, options),
       options,
     ),
     entity => entryMatchKeys(entity, base.context),
@@ -217,16 +170,10 @@ const matchDiffedEntities = <
     matchLocationOf(options),
   )
   copyMergedIdentities(matches)
-  return entityDiffsFromMatches(matches)
-}
-
-/**
- * A side's context, and the own keys of the other side's entities with no
- * line, which decide which of the side's entities merge.
- */
-type MergeSide = {
-  context: ProfileToMdContext
-  otherSideKeys: ReadonlySet<string>
+  return matches.map(({ base, current }) => {
+    const { name, nameLocation, location, category } = (current ?? base)!
+    return { name, nameLocation, location, category, base, current }
+  })
 }
 
 const linelessOwnKeys = (
@@ -243,164 +190,69 @@ const linelessOwnKeys = (
   return keys
 }
 
-const entityDiffsFromMatches = <Entity extends DiffedHeapSnapshotEntity>(
-  diffs: Iterable<Diff<Entity>>,
-): AggregatedHeapSnapshotEntityDiff<Entity>[] =>
-  Array.from(diffs, ({ base, current }) => {
-    const { name, nameLocation, location, category } = (current ?? base)!
-    return { name: name!, nameLocation, location, category, base, current }
-  })
-
 /**
- * A side's constructors, with those that share a match key, have no line, and
- * that the other side lacks merged, because the diff has nothing to pair them
- * by. The JVM includes an address in the names of the hidden classes it
- * generates for lambdas, so one class's lambdas share a match key.
+ * Copies a side's entities, merging those that share a match key, have no line,
+ * and that the other side lacks, because the diff has nothing to pair them by.
+ * The JVM includes an address in the names of the hidden classes it generates
+ * for lambdas, so one class's lambdas share a match key.
  *
- * A merged constructor takes the entry match's name its unmerged entities
- * share, because each one's own name contains the per-run part they differ in.
- * They can be categorized differently, so it takes the category of the largest.
+ * {@link diffAggregatedHeapSnapshots} assigns a merged entity's retention.
  */
-const mergeConstructors = (
-  constructors: AggregatedHeapSnapshotConstructor[],
-  side: MergeSide,
+const mergeLinelessEntities = (
+  entities: readonly AggregatedHeapSnapshotRetainingEntity[],
+  context: ProfileToMdContext,
+  otherSideKeys: ReadonlySet<string>,
   options: FormattingProfileToMdOptions,
-): DiffedHeapSnapshotConstructor[] => {
-  const largestSelfSizes = new Map<DiffedHeapSnapshotConstructor, number>()
-  // A merged constructor shares its first unmerged entity's instances until
-  // another unmerged entity merges into it.
-  const copiedInstances = new Set<DiffedHeapSnapshotConstructor>()
-  return mergeLinelessEntities({
-    entities: constructors,
-    side,
-    options,
-    toDiffed: constructor => {
-      const diffed: DiffedHeapSnapshotConstructor = {
-        type: `node`,
-        id: constructor.id,
-        name: constructor.name,
-        nameLocation: constructor.nameLocation,
-        location: constructor.location,
-        category: constructor.category,
-        selfSize: constructor.selfSize,
-        retainedSize: constructor.retainedSize,
-        instanceCount: constructor.instances.length,
-        instances: constructor.instances,
-        outermostInstanceOrdinals: constructor.outermostInstanceOrdinals,
-        jointlyRetainedOrdinals: constructor.jointlyRetainedOrdinals,
+): DiffedHeapSnapshotEntity[] => {
+  const groups: AggregatedHeapSnapshotRetainingEntity[][] = []
+  const keyToGroup = new Map<string, AggregatedHeapSnapshotRetainingEntity[]>()
+  for (const entity of entities) {
+    const group = [entity]
+    if (entity.location?.line === undefined) {
+      const keys = options.entryMatchKeys(entity, context)
+      if (!otherSideKeys.has(keys.ownNameAndLocation)) {
+        const existing = keyToGroup.get(keys.nameAndLocation)
+        if (existing) {
+          existing.push(entity)
+          continue
+        }
+        keyToGroup.set(keys.nameAndLocation, group)
       }
-      largestSelfSizes.set(diffed, constructor.selfSize)
-      return diffed
-    },
-    merge: (merged, constructor) => {
-      merged.selfSize += constructor.selfSize
-      merged.instanceCount += constructor.instances.length
-      if (!copiedInstances.has(merged)) {
-        merged.instances = [...merged.instances]
-        copiedInstances.add(merged)
-      }
-      for (const instance of constructor.instances) {
-        merged.instances.push(instance)
-      }
-      if (constructor.selfSize > largestSelfSizes.get(merged)!) {
-        merged.category = constructor.category
-        largestSelfSizes.set(merged, constructor.selfSize)
-      }
-    },
-  })
+    }
+    groups.push(group)
+  }
+  return groups.map(group =>
+    group.length === 1
+      ? { ...group[0]! }
+      : mergeEntities(group, context, options),
+  )
 }
 
 /**
- * A side's functions, with those that share a match key, have no line, and
- * that the other side lacks merged, because the diff has nothing to pair them
- * by.
+ * Merges entities that share a match key into one with the entry match's name
+ * and location, because each one's own contain the per-run part they differ in.
+ * They can be categorized differently, so it takes the category of the largest.
  */
-const mergeFunctions = (
-  functions: AggregatedHeapSnapshotFunction[],
-  side: MergeSide,
+const mergeEntities = (
+  entities: readonly AggregatedHeapSnapshotRetainingEntity[],
+  context: ProfileToMdContext,
   options: FormattingProfileToMdOptions,
-): DiffedHeapSnapshotFunction[] =>
-  mergeLinelessEntities({
-    entities: functions,
-    side,
-    options,
-    toDiffed: func => ({
-      type: `node`,
-      id: func.id,
-      name: func.name,
-      location: func.location,
-      category: func.category,
-      selfSize: func.selfSize,
-      retainedSize: func.retainedSize,
-      instanceCount: func.instanceOrdinals.length,
-      instanceOrdinals: [...func.instanceOrdinals],
-      outermostInstanceOrdinals: func.outermostInstanceOrdinals,
-      jointlyRetainedOrdinals: func.jointlyRetainedOrdinals,
-    }),
-    merge: (merged, func) => {
-      merged.selfSize += func.selfSize
-      merged.instanceCount += func.instanceOrdinals.length
-      merged.instanceOrdinals.push(...func.instanceOrdinals)
-    },
-  })
-
-/**
- * Converts a side's entities to their diffed form, merging each entity that
- * has no line and that the other side lacks into the first such entity that
- * shares its match key, which then takes the entry match's name and location.
- * {@link diffAggregatedHeapSnapshots} assigns a merged entity's retention once
- * both kinds of entity have merged.
- */
-const mergeLinelessEntities = <
-  Entity extends AggregatedHeapSnapshotEntity,
-  Diffed extends DiffedHeapSnapshotEntity,
->({
-  entities,
-  side: { context, otherSideKeys },
-  options,
-  toDiffed,
-  merge,
-}: {
-  entities: Entity[]
-  side: MergeSide
-  options: FormattingProfileToMdOptions
-  toDiffed: (entity: Entity) => Diffed
-  merge: (merged: Diffed, entity: Entity) => void
-}): Diffed[] => {
-  const diffed: Diffed[] = []
-  const keyToMerged = new Map<string, Diffed>()
-  for (const entity of entities) {
-    if (entity.location?.line !== undefined) {
-      diffed.push(toDiffed(entity))
-      continue
-    }
-
-    const keys = options.entryMatchKeys(entity, context)
-    if (otherSideKeys.has(keys.ownNameAndLocation)) {
-      diffed.push(toDiffed(entity))
-      continue
-    }
-
-    const merged = keyToMerged.get(keys.nameAndLocation)
-    if (merged) {
-      merge(merged, entity)
-      if (!merged.merged) {
-        merged.name = keys.name
-        merged.nameLocation &&= absoluteFileReference(keys.name)
-        merged.location = withSourceReferenceId(entity.location, keys.location)
-        merged.merged = true
-      }
-    } else {
-      const first = toDiffed(entity)
-      // Caches the match keys of the entity's own name and location, so the
-      // diff pairs it by those once a merge renames it.
-      options.entryMatchKeys(first, context)
-      keyToMerged.set(keys.nameAndLocation, first)
-      diffed.push(first)
-    }
-  }
-
-  return diffed
+): DiffedHeapSnapshotEntity => {
+  const merged: DiffedHeapSnapshotEntity = { ...entities[0]!, merged: true }
+  // Caches the match keys of the first entity's own name and location, so the
+  // diff pairs the merged entity by those.
+  const { name, location } = options.entryMatchKeys(merged, context)
+  merged.name = name
+  merged.nameLocation &&= absoluteFileReference(name)
+  merged.location = withSourceReferenceId(merged.location, location)
+  merged.category = entities.reduce((largest, entity) =>
+    entity.selfSize > largest.selfSize ? entity : largest,
+  ).category
+  merged.selfSize = entities.reduce((sum, { selfSize }) => sum + selfSize, 0)
+  merged.instanceOrdinals = entities.flatMap(
+    ({ instanceOrdinals }) => instanceOrdinals,
+  )
+  return merged
 }
 
 export type HeapSnapshotStringDiff = {
@@ -564,9 +416,9 @@ export const stringValueKey = ({
 }: AggregatedHeapSnapshotString): string =>
   valueType === `prefix` ? `${selfSize}:${fullValue}` : fullValue
 
-export type MergedHeapSnapshotString = DiffedHeapSnapshotEntity<{
+export type MergedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
   instanceOrdinals: number[]
-}>
+}
 
 /**
  * Merges the strings that share a {@link keyOf} key.
@@ -586,7 +438,6 @@ export const mergeStrings = <Key>(
     if (merged) {
       merged.selfSize += string.selfSize
       merged.retainedSize += string.selfSize
-      merged.instanceCount++
       merged.instanceOrdinals.push(string.id)
     } else {
       keyToMerged.set(key, {
@@ -596,7 +447,6 @@ export const mergeStrings = <Key>(
         category: string.category,
         selfSize: string.selfSize,
         retainedSize: string.selfSize,
-        instanceCount: 1,
         instanceOrdinals: [string.id],
       })
     }
@@ -1111,7 +961,7 @@ type DiffedJointlyRetainedNodeGroup = RetainerGroup & {
 /** Pairs a constructor's shown retainer groups across a diff's sides. */
 export const matchConstructorRetainerGroups = (
   diff: AggregatedHeapSnapshotDiff,
-  constructor: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
+  constructor: AggregatedHeapSnapshotEntityDiff,
   paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<DiffedConstructorRetainerGroup>[] =>
@@ -1143,11 +993,14 @@ export const matchConstructorRetainerGroups = (
  */
 export const groupConstructorNodes = (
   snapshot: PathSnapshot &
-    Pick<AggregatedHeapSnapshot, `nodeOf` | `context` | `isInternalNode`>,
+    Pick<
+      AggregatedHeapSnapshot,
+      `nodeOf` | `instanceOf` | `context` | `isInternalNode`
+    >,
   constructor:
     | Pick<
-        AggregatedHeapSnapshotConstructor,
-        `instances` | `jointlyRetainedOrdinals`
+        AggregatedHeapSnapshotRetainingEntity,
+        `instanceOrdinals` | `jointlyRetainedOrdinals`
       >
     | undefined,
   constructorName: string,
@@ -1155,9 +1008,9 @@ export const groupConstructorNodes = (
   options: FormattingProfileToMdOptions,
 ): DiffedConstructorRetainerGroup[] => [
   ...groupInstancesByPath(
-    (constructor?.instances ?? []).filter(instance =>
-      options.showEntry(instance, snapshot.context),
-    ),
+    (constructor?.instanceOrdinals ?? [])
+      .map(snapshot.instanceOf)
+      .filter(instance => options.showEntry(instance, snapshot.context)),
     paths.pathOfNodeIn(snapshot),
   ),
   ...groupJointlyRetainedNodes(
@@ -1254,7 +1107,7 @@ export type DiffedRetainedNodeGroup = RetainerGroup & {
 /** Pairs a function's shown retained node groups across a diff's sides. */
 export const matchFunctionRetainedNodeGroups = (
   diff: AggregatedHeapSnapshotDiff,
-  fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
+  fn: AggregatedHeapSnapshotEntityDiff,
   withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<DiffedRetainedNodeGroup>[] =>
@@ -1281,7 +1134,7 @@ export const matchFunctionRetainedNodeGroups = (
  */
 export const groupFunctionRetainedNodes = (
   diff: AggregatedHeapSnapshotDiff,
-  fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
+  fn: AggregatedHeapSnapshotEntityDiff,
   side: `base` | `current`,
   withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
@@ -1314,7 +1167,7 @@ export const groupFunctionRetainedNodes = (
  * a step recording that every path passes through an instance of it.
  */
 const newRetainedNodePathOf = (
-  fn: DiffedHeapSnapshotFunction,
+  fn: DiffedHeapSnapshotEntity,
   snapshot: PathSnapshot,
   withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
