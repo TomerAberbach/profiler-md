@@ -1,19 +1,13 @@
 # C/C++
 
-C and C++ profiling uses [gperftools](https://github.com/gperftools/gperftools),
-[Valgrind's Callgrind](https://valgrind.org/docs/manual/cl-manual.html),
-[Linux `perf`](https://perfwiki.github.io/main/),
-[simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md),
-or [systing](https://github.com/josefbacik/systing).
-[Clang](https://clang.llvm.org) also traces its own compilation of a file.
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
 ### gperftools
 
-Link with `-lprofiler`:
+Install [gperftools](https://github.com/gperftools/gperftools) and link with
+`-lprofiler`:
 
 ```sh
 gcc -O2 -Wl,--no-as-needed -lprofiler -o program program.c    # C
@@ -125,7 +119,7 @@ Both write a `perf.data` that contains addresses rather than function names. See
 Periodically dumps the live heap, capturing allocation stack traces. Useful for
 finding memory leaks and allocation hot spots.
 
-Link with `-ltcmalloc`:
+Install gperftools and link with `-ltcmalloc`:
 
 ```sh
 gcc -O2 -Wl,--no-as-needed -ltcmalloc -o program program.c    # C
@@ -170,9 +164,10 @@ HeapProfilerStop();
 
 ## Callgrind profiling
 
-Counts every executed instruction and records the call graph. Exact instead of
-sampled, but runs the program ~20–100× slower. Requires Linux or another
-Valgrind-supported platform.
+[Callgrind](https://valgrind.org/docs/manual/cl-manual.html) counts every
+executed instruction and records the call graph. Exact instead of sampled, but
+runs the program ~20–100× slower. Requires Linux or another Valgrind-supported
+platform.
 
 Build with debug info so functions resolve to source files and lines:
 
@@ -288,9 +283,9 @@ sudo systing --duration 30 --output profile.systing --pid <pid>
 
 ## Compilation tracing
 
-Traces Clang compiling one file: each header it reads, each template it
-instantiates, and each optimization pass it runs on each function. Useful for
-finding the headers and templates that slow a build.
+Traces [Clang](https://clang.llvm.org) compiling one file: each header it reads,
+each template it instantiates, and each optimization pass it runs on each
+function. Useful for finding the headers and templates that slow a build.
 
 ### CLI
 

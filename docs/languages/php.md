@@ -1,8 +1,8 @@
 # PHP
 
-PHP profiling uses the [Excimer](https://github.com/wikimedia/php-excimer)
-extension. Excimer samples from a PHP-controlled timer, so you start and stop it
-within the program or a prepended bootstrap script.
+The [Excimer](https://github.com/wikimedia/php-excimer) extension samples from a
+PHP-controlled timer, so start and stop it within the program or a prepended
+bootstrap script.
 
 A new `ExcimerProfiler` samples wall-clock time every 0.1 seconds, so the
 recipes below set the event type and the period.

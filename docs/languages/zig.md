@@ -1,18 +1,14 @@
 # Zig
 
-Zig profiling uses [gperftools](https://github.com/gperftools/gperftools), whose
-CPU profiler and tcmalloc heap profiler attach to any dynamically linked native
-program, or [Linux `perf`](https://perfwiki.github.io/main/), which samples the
-program from the kernel.
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
 ### gperftools
 
-Link libc dynamically so the profiler can be preloaded, and keep frame pointers
-so its unwinder can walk the stack:
+Install [gperftools](https://github.com/gperftools/gperftools). Link libc
+dynamically so the profiler can be preloaded, and keep frame pointers so its
+unwinder can walk the stack:
 
 ```sh
 zig build-exe -O ReleaseSafe -fno-omit-frame-pointer -lc program.zig

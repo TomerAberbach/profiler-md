@@ -1,13 +1,10 @@
 # Elixir/Erlang
 
-Elixir and Erlang profiling uses
-[eflambe](https://github.com/Stratus3D/eflambe).
-
 ## Wall-clock profiling
 
 Traces function calls and writes them as collapsed stacks. Useful for finding
-hot spots, including time spent sleeping, which eflambe records as its own
-frame.
+hot spots, including time spent sleeping, which
+[eflambe](https://github.com/Stratus3D/eflambe) records as its own frame.
 
 eflambe's default `brendan_gregg` format is collapsed stacks. Add `eflambe` to
 your dependencies, then profile a specific function.

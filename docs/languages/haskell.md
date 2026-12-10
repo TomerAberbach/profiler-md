@@ -1,16 +1,12 @@
 # Haskell
 
-Haskell profiling uses GHC's built-in
-[cost-centre profiler](https://downloads.haskell.org/ghc/latest/docs/users_guide/profiling.html),
-which writes a JSON report (`+RTS -pj`) and an eventlog (`+RTS -l`). A cost
-centre is an annotation on a binding that the runtime attributes time and
-allocation to.
-
 ## Wall-clock profiling
 
-Periodically samples the cost-centre stack. Useful for finding hot spots,
-including the time the program spends blocked, which the runtime attributes to
-the built-in `IDLE` cost centre.
+Periodically samples the cost-centre stack with GHC's built-in
+[profiler](https://downloads.haskell.org/ghc/latest/docs/users_guide/profiling.html).
+A cost centre is an annotation on a binding that the runtime attributes time and
+allocation to. Useful for finding hot spots, including the time the program
+spends blocked, which the runtime attributes to the built-in `IDLE` cost centre.
 
 The timer runs on real time and samples every capability whether or not it is
 running Haskell. The runtime also counts every byte the program allocates per

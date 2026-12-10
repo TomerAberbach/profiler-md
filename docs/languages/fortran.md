@@ -1,8 +1,8 @@
 # Fortran
 
-Fortran profiling uses [gperftools](https://github.com/gperftools/gperftools),
-whose CPU profiler and tcmalloc heap profiler attach to any dynamically linked
-native program, including one built by `gfortran`, `ifx`, or `flang`.
+[gperftools](https://github.com/gperftools/gperftools) attaches to any
+dynamically linked program, including one built by `gfortran`, `ifx`, or
+`flang`.
 
 ## CPU profiling
 

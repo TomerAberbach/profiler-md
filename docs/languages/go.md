@@ -1,12 +1,12 @@
 # Go
 
-Go profiling uses pprof, built into the runtime as the
-[`runtime/pprof`](https://pkg.go.dev/runtime/pprof) package and the
-[`net/http/pprof`](https://pkg.go.dev/net/http/pprof) HTTP handler.
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
+
+Record a profile over HTTP with
+[`net/http/pprof`](https://pkg.go.dev/net/http/pprof), or from code with
+[`runtime/pprof`](https://pkg.go.dev/runtime/pprof).
 
 Samples at 100 Hz by default. Call `runtime.SetCPUProfileRate(hz)` before
 starting a profile to change the rate.

@@ -1,14 +1,12 @@
 # Nix
 
-Nix profiling uses the
-[evaluation profiler](https://nix.dev/manual/nix/latest/advanced-topics/eval-profiler)
-built into Nix 2.30 and later.
-
 ## Evaluation profiling
 
 Samples the Nix function call stack at a fixed rate and writes the samples as
 collapsed stacks. Useful for finding the functions a slow evaluation spends its
-time in.
+time in. The
+[evaluation profiler](https://nix.dev/manual/nix/latest/advanced-topics/eval-profiler)
+requires Nix 2.30 or later.
 
 ```sh
 # Profile evaluating a package

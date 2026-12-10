@@ -1,17 +1,13 @@
 # Python
 
-Python profiling uses [py-spy](https://github.com/benfred/py-spy), Tachyon (the
-[sampling profiler](https://docs.python.org/3.15/library/profiling.sampling.html)
-built into Python 3.15),
-[pyinstrument](https://github.com/joerick/pyinstrument),
-[memray](https://github.com/bloomberg/memray), or
-[systing](https://github.com/josefbacik/systing).
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
 ### py-spy
+
+[py-spy](https://github.com/benfred/py-spy) samples a program from another
+process.
 
 ```sh
 # Collapsed format (wrap a script)
@@ -29,10 +25,12 @@ py-spy record -f raw -o cpu.collapsed --native -- python script.py
 
 ### Tachyon
 
-Tachyon ships with Python 3.15 as `profiling.sampling`. It reads the call stack
-of another interpreter process through the remote debugging interface, so it
-requires no extension and adds no code to the profiled program. Pass
-`--mode cpu` because the default mode samples wall-clock time.
+Tachyon ships with Python 3.15 as
+[`profiling.sampling`](https://docs.python.org/3.15/library/profiling.sampling.html).
+It reads the call stack of another interpreter process through the remote
+debugging interface, so it requires no extension and adds no code to the
+profiled program. Pass `--mode cpu` because the default mode samples wall-clock
+time.
 
 ```sh
 # Profile a script
@@ -82,8 +80,9 @@ python -m profiling.sampling run --mode exception --collapsed -o exception.colla
 
 ### pyinstrument
 
-pyinstrument samples the call stack from inside the interpreter, so it needs no
-ptrace access. Its speedscope renderer writes a format this tool reads.
+[pyinstrument](https://github.com/joerick/pyinstrument) samples the call stack
+from inside the interpreter, so it needs no ptrace access. Its speedscope
+renderer writes a format this tool reads.
 
 ```sh
 # Profile a script

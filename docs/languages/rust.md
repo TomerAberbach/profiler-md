@@ -1,13 +1,10 @@
 # Rust
 
-Rust CPU profiling uses [pprof-rs](https://github.com/tikv/pprof-rs) or
-[systing](https://github.com/josefbacik/systing).
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
-Add to `Cargo.toml`:
+Add [pprof-rs](https://github.com/tikv/pprof-rs) to `Cargo.toml`:
 
 ```toml
 [dependencies]

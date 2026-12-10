@@ -1,10 +1,7 @@
 # Swift
 
-Swift profiling on Linux uses
-[gperftools](https://github.com/gperftools/gperftools), whose CPU profiler and
-tcmalloc heap profiler attach to any dynamically linked native program. Swift
-allocates class instances and buffers through `malloc`, so tcmalloc records
-them.
+CPU and memory profiling require Linux and
+[gperftools](https://github.com/gperftools/gperftools).
 
 ## CPU profiling
 
@@ -63,7 +60,8 @@ ProfilerStop()
 Periodically dumps the live heap, capturing allocation stack traces. Useful for
 finding memory leaks and allocation hot spots.
 
-Link `-ltcmalloc` the same way:
+Swift allocates class instances and buffers through `malloc`, so tcmalloc
+records them. Link `-ltcmalloc` the same way:
 
 ```sh
 swiftc -O -g program.swift -o program -Xlinker --no-as-needed -Xlinker -ltcmalloc
