@@ -202,7 +202,7 @@ const highlightFences = async (
   markdown: string,
 ): Promise<{ lang: string; line: number; isHighlighted: boolean }[]> => {
   const root = parseMd(markdown)
-  const highlighter = await getMarkdownHighlighter(root)
+  const highlighter = await getMarkdownHighlighter(markdown)
   const { tokens } = highlighter.codeToTokens(markdown, {
     lang: `markdown`,
     theme: `kindling`,

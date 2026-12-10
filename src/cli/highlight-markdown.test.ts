@@ -623,6 +623,28 @@ describe(`diff table intensity`, () => {
     expect(maxRed(highlighted, 14)).toBe(maxRed(highlighted, 6))
   })
 
+  test(`a Lines breakdown takes what its own metric's rankings call an increase`, async () => {
+    const highlighted = await highlight(
+      [
+        `# Instruction and weight profile diff`,
+        ``,
+        `## Instruction`,
+        ``,
+        rankingSection(`Regressions`, [`| +100.0% |  +16ms  | 1.6% → 3.2% |`]),
+        ``,
+        `## Weight`,
+        ``,
+        rankingSection(`Increases`, [`| +100.0% |  +16ms  | 1.6% → 3.2% |`]),
+        ``,
+        `#### Lines`,
+        ``,
+        diffTable([`| +100.0% |  +16ms  | 1.6% → 3.2% |`]),
+      ].join(`\n`),
+    )
+
+    expect(maxRed(highlighted, 22)).toBe(defaultRowRed)
+  })
+
   test(`diff table rows don't propagate intensity to matching headings`, async () => {
     const markdown = [
       `### Regressions`,
