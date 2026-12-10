@@ -4,7 +4,14 @@ import { noStandardStreamWrite } from './eslint-rules/no-standard-stream-write.j
 
 export default [
   ...config,
-  { ignores: [`examples/**/*`, `skills/**/*`] },
+  {
+    ignores: [
+      `examples/**/*`,
+      `skills/**/*`,
+      // Written by a model.
+      `scripts/evaluate-reading/scenarios/**/*.js`,
+    ],
+  },
   {
     plugins: {
       local: {

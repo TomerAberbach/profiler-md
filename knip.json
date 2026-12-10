@@ -1,12 +1,17 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
-  "entry": ["scripts/*.ts"],
+  "entry": [
+    "scripts/*.ts",
+    "scripts/evaluate-reading/apply-change.ts",
+    "scripts/evaluate-reading/scenarios/*/*.ts"
+  ],
   "project": [
     "src/**/*.ts",
     "scripts/*.ts",
     "scripts/helpers/*.ts",
     "scripts/evaluate-diff-matching/*.ts",
     "scripts/evaluate-call-tree/*.ts",
+    "scripts/evaluate-reading/**/*.ts",
     "scripts/update-examples/*.ts",
     "scripts/uncovered-lines/*.ts"
   ],

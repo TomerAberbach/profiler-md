@@ -22,3 +22,19 @@ const mulberry32 = (seed: number): (() => number) => {
     return ((value ^ (value >>> 14)) >>> 0) / 4_294_967_296
   }
 }
+
+export const drawPoisson = (mean: number, random: () => number): number => {
+  // The product of uniform draws underflows for a large mean, for which the
+  // normal distribution is close.
+  if (mean > 50) {
+    const normal =
+      Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random())
+    return Math.max(0, Math.round(mean + normal * Math.sqrt(mean)))
+  }
+  const limit = Math.exp(-mean)
+  let count = 0
+  for (let product = random(); product > limit; product *= random()) {
+    count++
+  }
+  return count
+}

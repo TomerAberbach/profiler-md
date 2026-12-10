@@ -3,3 +3,4 @@
 docs/** linguist-documentation
 examples/** linguist-generated
 examples/input/** -diff
+scripts/evaluate-reading/scenarios/**/*.js linguist-generated

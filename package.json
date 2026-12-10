@@ -89,6 +89,7 @@
     "update-diff-matching": "node scripts/evaluate-diff-matching/index.ts --update-stale",
     "check-diff-matching": "node scripts/evaluate-diff-matching/index.ts --check",
     "evaluate-call-tree": "node scripts/evaluate-call-tree/index.ts",
+    "evaluate-reading": "node scripts/evaluate-reading/index.ts",
     "build": "tsdown && node scripts/build-man.ts",
     "generate-inputs": "./scripts/generate-inputs",
     "update-readme": "node scripts/update-readme.ts",
