@@ -897,8 +897,9 @@ export const retainerEdgeMatchKey = (
   edge: RetainerPathEdge,
   { origin }: ProfileToMdContext,
 ): string =>
-  formatRetainerEdge(edge, ({ name }) =>
-    originSpecOf(origin).matchHeapSnapshotEdgeName(name),
+  formatRetainerEdge(
+    edge,
+    ({ name }) => originSpecOf(origin).matchHeapSnapshotEdgeName(name) ?? name,
   )
 
 /** Whether two locations are at one position, or both have no line. */

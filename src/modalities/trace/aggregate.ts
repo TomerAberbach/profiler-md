@@ -853,7 +853,7 @@ class EventsAggregator {
   }
 
   #categoryOf(event: TraceEvent): TraceEventCategory {
-    return event.category ?? this.#categorize(event)
+    return event.category ?? this.#categorize(event) ?? `other`
   }
 }
 
