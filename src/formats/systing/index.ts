@@ -1,6 +1,7 @@
+import { lineParsers } from '../lines.ts'
 import type { BinaryFormatSpec } from '../spec.ts'
 import { matchesSysting } from './matches.ts'
-import { parseSysting, parseSystingAsync } from './parse.ts'
+import { SystingProfileBuilder } from './parse.ts'
 
 export const systingFormatSpec = {
   id: `systing`,
@@ -10,6 +11,5 @@ export const systingFormatSpec = {
   fallbackOrigin: `systing`,
   type: `binary`,
   matches: matchesSysting,
-  parse: parseSysting,
-  parseAsync: parseSystingAsync,
+  ...lineParsers(SystingProfileBuilder),
 } as const satisfies BinaryFormatSpec

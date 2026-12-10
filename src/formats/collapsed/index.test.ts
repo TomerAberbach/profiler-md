@@ -21,7 +21,6 @@ import {
   noopRecordTally,
 } from '../testing.ts'
 import { collapsedFormatSpec } from './index.ts'
-import { parseCollapsed } from './parse.ts'
 import { makeCollapsed } from './testing.ts'
 
 const encodeUtf8 = (text: string): Uint8Array => new TextEncoder().encode(text)
@@ -56,7 +55,9 @@ describe(`matches`, () => {
     // reveals binary input, so detection rejects it.
     const bytes = makeCollapsed([`main;wo\0rk 1`])
 
-    expect(() => parseCollapsed(bytes, noopRecordTally)).not.toThrow()
+    expect(() =>
+      collapsedFormatSpec.parse(bytes, noopRecordTally),
+    ).not.toThrow()
     expect(collapsedFormatSpec.matches(bytes)).toBe(false)
   })
 

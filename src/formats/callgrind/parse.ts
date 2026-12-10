@@ -1,4 +1,3 @@
-import { decodeUtf8Lines, decodeUtf8LinesAsync } from '../../helpers/bytes.ts'
 import type { UnresolvedSourceReference } from '../../location.ts'
 import type {
   CallGraph,
@@ -15,28 +14,6 @@ import {
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
-
-export const parseCallgrind = (
-  bytes: Uint8Array,
-  recordTally: RecordTally,
-): CallGraph[] => {
-  const builder = new CallgrindProfileBuilder(recordTally)
-  for (const line of decodeUtf8Lines(bytes)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
-
-export const parseCallgrindAsync = async (
-  stream: ReadableStream<Uint8Array>,
-  recordTally: RecordTally,
-): Promise<CallGraph[]> => {
-  const builder = new CallgrindProfileBuilder(recordTally)
-  for await (const line of decodeUtf8LinesAsync(stream)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
 
 /**
  * One function's summed costs. Value arrays are indexed by the builder's
@@ -119,7 +96,7 @@ class PendingCallSlot {
   }
 }
 
-class CallgrindProfileBuilder {
+export class CallgrindProfileBuilder {
   /** Global event names, in first-seen order across parts. */
   readonly #eventNames: string[] = []
   readonly #eventIndices = new Map<string, number>()

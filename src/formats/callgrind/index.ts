@@ -1,6 +1,7 @@
+import { lineParsers } from '../lines.ts'
 import type { BinaryFormatSpec } from '../spec.ts'
 import { matchesCallgrind } from './matches.ts'
-import { parseCallgrind, parseCallgrindAsync } from './parse.ts'
+import { CallgrindProfileBuilder } from './parse.ts'
 
 export const callgrindFormatSpec = {
   id: `callgrind`,
@@ -13,6 +14,5 @@ export const callgrindFormatSpec = {
   fallbackOrigin: `valgrind`,
   type: `binary`,
   matches: matchesCallgrind,
-  parse: parseCallgrind,
-  parseAsync: parseCallgrindAsync,
+  ...lineParsers(CallgrindProfileBuilder),
 } as const satisfies BinaryFormatSpec

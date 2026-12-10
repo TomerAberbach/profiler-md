@@ -23,7 +23,6 @@ import {
   noopRecordTally,
 } from '../testing.ts'
 import { systingFormatSpec } from './index.ts'
-import { parseSysting } from './parse.ts'
 import { makeSysting, systingHeader } from './testing.ts'
 
 describe(`matches`, () => {
@@ -65,19 +64,19 @@ describe(`matches`, () => {
 
   test(`parse reports an unsupported or missing version`, () => {
     expect(() =>
-      parseSysting(
+      systingFormatSpec.parse(
         makeSysting([], { ...systingHeader, systing_profile_export: 2 }),
         noopRecordTally,
       ),
     ).toThrow(`unsupported systing_profile_export, expected 1, got: 2`)
     expect(() =>
-      parseSysting(
+      systingFormatSpec.parse(
         makeSysting([], { ...systingHeader, systing_profile_export: 0 }),
         noopRecordTally,
       ),
     ).toThrow(`unsupported systing_profile_export, expected 1, got: 0`)
     expect(() =>
-      parseSysting(
+      systingFormatSpec.parse(
         makeSysting([], {
           ...systingHeader,
           systing_profile_export: undefined,
@@ -97,7 +96,7 @@ describe(`matches`, () => {
 
   test(`parse reports the unsupported stack order`, () => {
     expect(() =>
-      parseSysting(
+      systingFormatSpec.parse(
         makeSysting([], { ...systingHeader, stack_order: `root_first` }),
         noopRecordTally,
       ),
@@ -107,7 +106,7 @@ describe(`matches`, () => {
   test(`parse classifies a truncated header line as invalid JSON`, () => {
     let thrown
     try {
-      parseSysting(
+      systingFormatSpec.parse(
         new TextEncoder().encode(
           `{"systing_profile_export": 1, "sample_event": "cpu-clock`,
         ),

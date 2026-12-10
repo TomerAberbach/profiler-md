@@ -31,7 +31,6 @@ import {
   noopRecordTally,
 } from '../testing.ts'
 import { callgrindFormatSpec } from './index.ts'
-import { parseCallgrind } from './parse.ts'
 import { makeCallgrind } from './testing.ts'
 
 const callgrindOriginLogs = [
@@ -94,7 +93,7 @@ describe(`matches`, () => {
 describe(`parse`, () => {
   test(`rejects prose`, () => {
     expect(() =>
-      parseCallgrind(
+      callgrindFormatSpec.parse(
         makeCallgrind([`hello world, not a profile`]),
         noopRecordTally,
       ),
@@ -103,7 +102,7 @@ describe(`parse`, () => {
 
   test(`rejects a file without an events header`, () => {
     expect(() =>
-      parseCallgrind(
+      callgrindFormatSpec.parse(
         makeCallgrind([`fl=/app/a.c`, `fn=main`]),
         noopRecordTally,
       ),
@@ -112,19 +111,25 @@ describe(`parse`, () => {
 
   test(`rejects a cost line before the events header`, () => {
     expect(() =>
-      parseCallgrind(makeCallgrind([`fn=main`, `1 10`]), noopRecordTally),
+      callgrindFormatSpec.parse(
+        makeCallgrind([`fn=main`, `1 10`]),
+        noopRecordTally,
+      ),
     ).toThrow(`cost line before events header`)
   })
 
   test(`rejects a cost line before any fn=`, () => {
     expect(() =>
-      parseCallgrind(makeCallgrind([`events: Ir`, `1 10`]), noopRecordTally),
+      callgrindFormatSpec.parse(
+        makeCallgrind([`events: Ir`, `1 10`]),
+        noopRecordTally,
+      ),
     ).toThrow(`cost line before fn=`)
   })
 
   test(`rejects a compressed name referenced before definition`, () => {
     expect(() =>
-      parseCallgrind(
+      callgrindFormatSpec.parse(
         makeCallgrind([`events: Ir`, `fn=(3)`, `1 10`]),
         noopRecordTally,
       ),
@@ -133,7 +138,7 @@ describe(`parse`, () => {
 
   test(`rejects a relative subposition with no offset after its sign`, () => {
     expect(() =>
-      parseCallgrind(
+      callgrindFormatSpec.parse(
         makeCallgrind([`events: Ir`, `fn=main`, `1 10`, `+ 20`]),
         noopRecordTally,
       ),
@@ -141,7 +146,7 @@ describe(`parse`, () => {
   })
 
   test(`defines a compressed name written with extra spaces after its ID`, () => {
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl=/app/a.c`,
@@ -159,7 +164,7 @@ describe(`parse`, () => {
   })
 
   test(`reads a calls= count written after spaces`, () => {
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl=/app/a.c`,
@@ -183,7 +188,7 @@ describe(`parse`, () => {
 
   test(`reads a relative subposition after one before position 0`, () => {
     // `+4` moves from the skipped line's -2, not from 3.
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl=/app/a.c`,
@@ -208,7 +213,7 @@ describe(`parse`, () => {
   })
 
   test(`reads a cost line whose last value is followed by a space`, () => {
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([`events: Ir`, `fl=/app/a.c`, `fn=main`, `1 10 `, `2 20 `]),
       noopRecordTally,
     )
@@ -226,7 +231,7 @@ describe(`parse`, () => {
   })
 
   test(`defines a compressed name written with spaces before its ID`, () => {
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl= (1) /app/a.c`,
@@ -247,7 +252,7 @@ describe(`parse`, () => {
   test(`calls the last callee named for a calls= written without a cfn=`, () => {
     // A position spec holds until it is written again, so the second `calls=`
     // targets `work` too rather than needing its own `cfn=`.
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl=/app/a.c`,
@@ -280,7 +285,7 @@ describe(`parse`, () => {
     // A file truncated between `calls=` and the cost line carrying that call's
     // inclusive cost. `work`'s first cost line is its own self cost, not an
     // arc to the stale `missing` callee.
-    const [graph] = parseCallgrind(
+    const [graph] = callgrindFormatSpec.parse(
       makeCallgrind([
         `events: Ir`,
         `fl=/app/a.c`,
