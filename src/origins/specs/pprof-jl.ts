@@ -1,8 +1,5 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
-import { sourceReferencePathOrName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import { SAMPLES } from '../../modalities/metrics.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { pathCategory } from '../categorize.ts'
 import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
@@ -67,9 +64,7 @@ const ALLOCATION_RECORDING_HOOK = `maybe_record_alloc_to_profile`
  * Categorizes frames from the Julia install's `share/julia/` tree (`Base`,
  * the standard library, and the compiler) as `stdlib`.
  */
-const juliaInstallCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const juliaInstallCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, JULIA_INSTALL_SOURCE)
 
 /** The runtime sources a Julia install lays out under `share/julia/`. */
@@ -80,17 +75,8 @@ const JULIA_INSTALL_SOURCE = /\/share\/julia\//u
  * (`<depot>/packages/<Name>/<slug>/src/...`), where the package manager
  * installs dependencies, as `third-party`.
  */
-const juliaDepotPackageCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
-  if (!location) {
-    return undefined
-  }
-  const path = sourceReferencePathOrName(location)
-  return path.includes(`/packages/`) && path.endsWith(`.jl`)
-    ? `third-party`
-    : undefined
-}
+const juliaDepotPackageCategory: CategoryRule = entry =>
+  pathCategory(entry, `third-party`, /\/packages\/.*\.jl$/u)
 
 /**
  * Categorizes the runtime's own native frames — C/C++ sources from the Julia
@@ -98,18 +84,14 @@ const juliaDepotPackageCategory = ({
  * as `native`. User code is always `.jl`, so a non-Julia source in a Julia
  * profile is runtime internals.
  */
-const juliaRuntimeNativeCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const juliaRuntimeNativeCategory: CategoryRule = entry =>
   pathCategory(entry, `native`, JULIA_NATIVE_SOURCE)
 
 /**
  * Categorizes a function with no source file as `unknown`, because only its
  * source file states whose code it is.
  */
-const juliaFilelessCodeCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const juliaFilelessCodeCategory: CategoryRule = ({ location }) =>
   location ? undefined : `unknown`
 
 const JULIA_NATIVE_SOURCE = /\.(?:[chS]|cpp|dylib|so|dll)[\d.]*$/u

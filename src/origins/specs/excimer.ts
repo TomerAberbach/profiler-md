@@ -1,6 +1,4 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { oursIfLocatedCategory, pathCategory } from '../categorize.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -128,9 +126,7 @@ const TRUNCATION_FRAME = `excimer_truncated`
  * a file. Neither contains an install directory, so only file-scope and closure
  * frames can match this rule.
  */
-const vendorCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const vendorCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, VENDOR_DIRECTORY)
 
 /** Composer's install directory, at the root of a project or of a package. */

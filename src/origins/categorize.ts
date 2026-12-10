@@ -4,6 +4,11 @@ import type { SourceLocation } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { ProfileEntry } from '../options.ts'
 
+/** A rule's category for an entry, or `undefined` where it does not apply. */
+export type CategoryRule = (
+  entry: DeepReadonly<ProfileEntry>,
+) => FunctionCategory | undefined
+
 /**
  * The categorization for origins with no runtime-specific conventions: only
  * the universal rules that hold regardless of which profiler wrote the input.
@@ -21,9 +26,7 @@ export const categorizeGenericEntry = (
  * Categorizes a frame a symbolizer attributed to an object file, or to GCC's C
  * runtime startup source, as `native`, because neither is the program's source.
  */
-const toolchainObjectCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const toolchainObjectCategory: CategoryRule = entry =>
   pathCategory(entry, `native`, TOOLCHAIN_OBJECT)
 
 const TOOLCHAIN_OBJECT = /(?:^|\/)crtstuff\.c$|\.o$/u
@@ -43,9 +46,7 @@ const TOOLCHAIN_OBJECT = /(?:^|\/)crtstuff\.c$|\.o$/u
  * was rather than what it was doing (V8's `(program)`, `(v8 api)`, and `(root)`)
  * has no activity to name and categorizes as `native` there.
  */
-export const syntheticFrameCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+export const syntheticFrameCategory: CategoryRule = ({ name }) => {
   const label = name && SYNTHETIC_FRAME_LABEL.exec(name)?.groups!.label
   return label ? SYNTHETIC_FRAME_LABEL_CATEGORIES.get(label) : undefined
 }
@@ -84,9 +85,7 @@ const SYNTHETIC_FRAME_LABEL_CATEGORIES: ReadonlyMap<string, FunctionCategory> =
  * C standard library, the dynamic loader, or any installed dependency, and the
  * path alone doesn't distinguish them.
  */
-export const systemDirectoryCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+export const systemDirectoryCategory: CategoryRule = ({ location }) => {
   if (!location) {
     return undefined
   }
@@ -115,10 +114,7 @@ const SYSTEM_LIBRARY_DIRECTORY = /^\/usr\/(?:local\/)?(?:lib|lib64|libexec)\//u
  * not attribute, for a *named* frame, draws that line itself before reaching
  * this rule.
  */
-export const locationlessCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+export const locationlessCategory: CategoryRule = ({ name, location }) => {
   if (location) {
     return undefined
   }
@@ -137,9 +133,8 @@ export const ANONYMOUS_FUNCTION_NAME = `(anonymous)`
  * `libsystem_kernel.dylib`, or a versioned `libc.so.6`) as the location of a
  * frame it symbolicated to no source file.
  */
-export const nativeLibraryCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined => pathCategory(entry, `native`, NATIVE_LIBRARY)
+export const nativeLibraryCategory: CategoryRule = entry =>
+  pathCategory(entry, `native`, NATIVE_LIBRARY)
 
 /** A shared-library path or file name. */
 export const NATIVE_LIBRARY = /\.(?:dylib|so|dll)[\d.]*$/u

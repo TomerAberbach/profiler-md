@@ -3,6 +3,7 @@ import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { HeapSnapshotNodeCategory } from '../modalities/heap-snapshot/type.ts'
 import type { ProfileEntry } from '../options.ts'
+import type { CategoryRule } from './categorize.ts'
 import {
   locationlessCategory,
   NATIVE_LIBRARY,
@@ -113,9 +114,7 @@ const JVM_STDLIB_PACKAGE =
  * for generated code with no more specific one. Folding it into `jit` would
  * hide the cost of collection and leave `jit` meaning two unrelated things.
  */
-export const hotspotRuntimeCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined => {
+export const hotspotRuntimeCategory: CategoryRule = entry => {
   const { name } = entry
   if (name === undefined || !isHotspotNativeStackFrame(entry)) {
     return undefined
@@ -290,9 +289,7 @@ const HOTSPOT_COMPILER =
  * frame and `[stale_jmethodID]` for a method whose ID no longer resolves. The
  * code behind them is as likely to be Java as native.
  */
-const unresolvedFrameCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const unresolvedFrameCategory: CategoryRule = ({ name }) =>
   name !== undefined && UNRESOLVED_FRAME.has(name) ? `unknown` : undefined
 
 /** Async-profiler's markers for a stack entry it could not resolve. */
@@ -317,10 +314,7 @@ const UNRESOLVED_FRAME: ReadonlySet<string> = new Set([
  * while native symbols are bare (`__CFRunLoopRun`), so a signature-less name
  * disambiguates.
  */
-const nativeModuleCategory = ({
-  name = ``,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const nativeModuleCategory: CategoryRule = ({ name = ``, location }) =>
   location &&
   !sourceReferencePathOrName(location).includes(`.`) &&
   !name.includes(`(`)

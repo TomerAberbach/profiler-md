@@ -1,8 +1,6 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
 import { logicalReferenceName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import { WALL_TIME_METRIC } from '../../modalities/metrics.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -83,9 +81,7 @@ const ERLANG_MFA = /^[a-z]\w*:.+\/\d+$/u
  * module-qualified `sleep` (`timer:sleep/1`) is a real function and keeps its
  * module, so only the bare name matches.
  */
-const sleepCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const sleepCategory: CategoryRule = ({ name }) =>
   name === SCHEDULED_OUT_FRAME ? `idle` : undefined
 
 const SCHEDULED_OUT_FRAME = `sleep`
@@ -100,9 +96,7 @@ const SCHEDULED_OUT_FRAME = `sleep`
  * Hex dependencies (e.g. `Elixir.Jason`) carry no marker distinguishing them
  * from application modules, so they fall to `ours`.
  */
-const beamModuleCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const beamModuleCategory: CategoryRule = ({ location }) => {
   const module = location && logicalReferenceName(location)
   if (module === undefined) {
     return undefined

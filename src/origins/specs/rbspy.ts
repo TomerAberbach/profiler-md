@@ -1,7 +1,4 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
-import { sourceReferencePathOrName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { oursIfLocatedCategory, pathCategory } from '../categorize.ts'
 import {
   matchEntryFromRules,
@@ -140,9 +137,7 @@ const isRbspyStackFrame = (name: string | undefined): boolean =>
   (METHOD_FILE_LINE.test(name) ||
     name.includes(C_FUNCTION) ||
     name === `<main>` ||
-    name === `<top (required)>` ||
-    name.startsWith(`<main> ${SEPARATOR}`) ||
-    name.startsWith(`<top (required)> ${SEPARATOR}`))
+    name === `<top (required)>`)
 
 const METHOD_FILE_LINE = / - .+:\d+$/u
 
@@ -157,9 +152,7 @@ const FILE_LINE = /^(?<file>.+):(?<line>\d+)$/u
  * all rbspy records, so the method may belong to core Ruby or to a gem's
  * extension.
  */
-const cFunctionCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const cFunctionCategory: CategoryRule = ({ name }) =>
   name?.includes(C_FUNCTION) ? `native` : undefined
 
 /** Rbspy's marker for a native (C) method, which carries no Ruby location. */
@@ -168,31 +161,18 @@ const C_FUNCTION = `[c function]`
 /** An installed gem's source, e.g. `…/gems/rake-13.0.6/lib/rake.rb`. */
 const GEM_SOURCE = /\/gems\//u
 
-const rubyStdlibCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
-  if (!location) {
-    return undefined
-  }
-  const path = sourceReferencePathOrName(location)
-  return path.startsWith(RUBY_INTERNAL_PREFIX) ||
-    path.includes(`/usr/lib/ruby/`) ||
-    path.includes(`vendor_ruby`) ||
-    RUBY_VERSIONED_LIB.test(path)
-    ? `stdlib`
-    : undefined
-}
+const rubyStdlibCategory: CategoryRule = entry =>
+  pathCategory(entry, `stdlib`, RUBY_STDLIB_SOURCE)
 
 /**
- * The prefix Ruby writes on the path of a source compiled into the interpreter,
- * e.g. `<internal:kernel>` for a method written in Ruby inside it, or
+ * A source in a Ruby library directory, e.g. `/ruby/3.1.0/psych.rb`, or one
+ * compiled into the interpreter, e.g. `<internal:kernel>` for a method written
+ * in Ruby inside it, or
  * `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>`
  * for one of its prelude files.
  */
-const RUBY_INTERNAL_PREFIX = `<internal:`
-
-/** A versioned Ruby library directory, e.g. `/ruby/3.1.0/psych.rb`. */
-const RUBY_VERSIONED_LIB = /\/ruby\/\d/u
+const RUBY_STDLIB_SOURCE =
+  /^<internal:|\/usr\/lib\/ruby\/|vendor_ruby|\/ruby\/\d/u
 
 /**
  * The paths rbspy writes for a frame without a source file.

@@ -1,7 +1,5 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
 import { logicalReferenceName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
@@ -109,9 +107,7 @@ const ASSEMBLY_BANG_METHOD = /^[\w.]+!\S[^\s(]*\(.*\)$/u
  * NuGet dependencies (e.g. `Newtonsoft.Json`) carry no marker distinguishing
  * them from application namespaces, so they fall to `ours`.
  */
-const dotnetNamespaceCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const dotnetNamespaceCategory: CategoryRule = ({ location }) => {
   const namespace = location && logicalReferenceName(location)
   if (namespace === undefined) {
     return undefined
@@ -136,9 +132,7 @@ const DOTNET_STDLIB_NAMESPACE = /^(?:System|Microsoft|Internal)(?:[.+`]|$)/u
  * CoreCLR's own compiled code outside the managed stack, which falls through to
  * `native`.
  */
-const unknownAssemblyCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const unknownAssemblyCategory: CategoryRule = ({ name }) =>
   name?.startsWith(UNKNOWN_ASSEMBLY_PREFIX) === true ? `unknown` : undefined
 
 /** TraceEvent's marker for an assembly it could not resolve. */

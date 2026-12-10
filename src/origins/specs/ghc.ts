@@ -1,6 +1,5 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import {
   locationlessCategory,
   pathCategory,
@@ -54,10 +53,7 @@ export const ghcOriginSpec = {
  * compiled module defines, so the missing location excludes a binding of the
  * profiled program that happens to be named `GC`.
  */
-const runtimeActivityCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const runtimeActivityCategory: CategoryRule = ({ name, location }) =>
   location || name === undefined
     ? undefined
     : RUNTIME_ACTIVITY_CATEGORIES.get(name)
@@ -72,10 +68,7 @@ const RUNTIME_ACTIVITY_CATEGORIES = new Map<string, FunctionCategory>([
  * module in its name: `stdlib` for the `GHC.` namespace the boot libraries
  * reserve, and `ours` otherwise, like any other binding a package compiled.
  */
-const moduleCafCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const moduleCafCategory: CategoryRule = ({ name, location }) => {
   if (location || !name || !MODULE_CAF.test(name)) {
     return undefined
   }
@@ -93,9 +86,7 @@ const MODULE_CAF = /\.CAF(?::.*)?$/u
  * and compiled from paths relative to it, so nothing a dependency contributes
  * is rooted in `libraries/`.
  */
-const bootLibraryCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const bootLibraryCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, BOOT_LIBRARY_SOURCE)
 
 /** A path under a boot library's directory in GHC's source tree. */

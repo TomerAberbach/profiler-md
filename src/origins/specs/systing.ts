@@ -1,7 +1,5 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory, systemDirectoryCategory } from '../categorize.ts'
 import { pythonStdlibCategory, pythonThirdPartyCategory } from '../cpython.ts'
 import {
@@ -53,9 +51,7 @@ export const systingOriginSpec = {
  * no runtime symbolizer resolved. An `([exited])` frame, whose process exited
  * before symbolization, stays `native` like any other unresolved native code.
  */
-const labelModuleCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const labelModuleCategory: CategoryRule = ({ name }) => {
   const label = name && LABEL_MODULE.exec(name)?.groups!.label
   if (!label) {
     return undefined

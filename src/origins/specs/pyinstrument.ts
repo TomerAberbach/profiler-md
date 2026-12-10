@@ -1,7 +1,5 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { categorizeCPythonEntry } from '../cpython.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -56,9 +54,7 @@ const SELF_TIME_FRAME = `[self]`
  * file `<built-in>`, which marks the function as compiled interpreter code
  * rather than naming a Python library, so it is no evidence for `stdlib`.
  */
-const builtInCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const builtInCategory: CategoryRule = ({ location }) =>
   location && sourceReferencePathOrName(location) === BUILT_IN_FILE
     ? `native`
     : undefined
