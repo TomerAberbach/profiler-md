@@ -677,6 +677,29 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`shows the category of a function whose counts cancel`, () => {
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      makePprof({
+        valueTypes: [
+          { type: `inuse_objects`, unit: `count` },
+          { type: `inuse_space`, unit: `bytes` },
+        ],
+        functions: [{ id: 1, name: `leaf`, filename: `/a.go`, startLine: 1 }],
+        locations: [{ id: 1, lines: [{ functionId: 1, line: 2 }] }],
+        samples: [
+          { locationIds: [1], values: [10, 10_240] },
+          { locationIds: [1], values: [-10, -4096] },
+        ],
+      }),
+      normalizeProfileToMdOptions({ baseURL: null }),
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [{ Category: `Ours`, '%': `42.9%`, Size: `6 KiB`, Objects: `0` }],
+    ])
+  })
+
   test(`counts a sample with no locations as having no call stack`, () => {
     const data = makePprof({
       functions: [
