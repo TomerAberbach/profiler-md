@@ -598,28 +598,17 @@ const entryMatchKeys = (
   context: ProfileToMdContext,
   matchEntry: Exclude<ProfileToMdOptions[`matchEntry`], undefined>,
 ): EntryMatchKeys => {
-  const entryName = entry.name ?? ``
-  const entryLocation = entry.location
-    ? sourceReferenceId(entry.location)
-    : undefined
-  const ownNameAndLocation = nameAndLocationKey(entry, entryName, entryLocation)
-
   const match = matchEntry(entry, context)
-  if (!match) {
-    return {
-      name: entryName,
-      location: entryLocation,
-      nameAndLocation: ownNameAndLocation,
-      ownNameAndLocation,
-    }
-  }
-
-  const name = match.name ?? entryName
-  const location = match.location ?? entryLocation
+  const name = match?.name ?? entry.name ?? ``
+  const location =
+    match?.location ?? (entry.location && sourceReferenceId(entry.location))
+  const ownNameAndLocation = ownEntryMatchKey(entry)
   return {
     name,
     location,
-    nameAndLocation: nameAndLocationKey(entry, name, location),
+    nameAndLocation: match
+      ? nameAndLocationKey(entry, name, location)
+      : ownNameAndLocation,
     ownNameAndLocation,
   }
 }
