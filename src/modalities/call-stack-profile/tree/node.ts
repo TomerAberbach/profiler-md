@@ -21,16 +21,13 @@ export type CallTreeRoot = {
   drawnCallees: CallTreeNode[]
 
   /**
-   * In a diff's tree, the node's values on each side, indexed like the tree's
-   * measures. The node's own values weigh both sides for drawing.
+   * In a diff's tree, the node's values on the current side. The node's own
+   * values are then the base side's.
    */
-  sideValues: SideValues[] | undefined
+  current: SideValues | undefined
 }
 
-/**
- * A diff tree node's values on one side, each the side's measure value of what
- * the {@link CallTreeNode} field of the same name weighs.
- */
+/** A node's values on one side of its tree. */
 export type SideValues = {
   value: number
   selfValue: number
@@ -72,16 +69,10 @@ export type CallTreeNode<Func extends NodeFunction = NodeFunction> =
     func: Func
     caller: CallTreeRoot
 
-    /**
-     * The measure value of every call stack passing through this node, or in a
-     * diff's tree, the sum of its shares of each side's total.
-     */
+    /** The measure value of every call stack passing through this node. */
     value: number
 
-    /**
-     * The measure value of the call stacks whose leaf frame is this node,
-     * weighed like {@link value}.
-     */
+    /** The measure value of the call stacks whose leaf frame is this node. */
     selfValue: number
 
     /**
@@ -116,14 +107,7 @@ export const isFunctionNode = (node: CallTreeNode): node is FunctionNode =>
 
 /** {@link node}'s values on each side of its tree. */
 export const sideValuesOf = (node: CallTreeNode): readonly SideValues[] =>
-  node.sideValues ?? [node]
-
-/** {@link node}'s {@link field} on {@link side} of its tree. */
-export const sideValueOf = (
-  node: CallTreeNode,
-  side: number,
-  field: keyof SideValues,
-): number => (node.sideValues?.[side] ?? node)[field]
+  node.current === undefined ? [node] : [node, node.current]
 
 /** {@link node}'s {@link field} on each side of its tree. */
 export const sidesOf = (
@@ -135,14 +119,17 @@ export const sidesOf = (
  * The summed value of the callees {@link node} draws no path to on each side,
  * apart from its hidden callees.
  */
-export const sideUndrawnValuesOf = (node: CallTreeRoot): number[] =>
-  (node.sideValues ?? [node]).map(({ calleesValue }, side) => {
+export const sideUndrawnValuesOf = (node: CallTreeRoot): number[] => {
+  const undrawn = [undrawnValueOf(node)]
+  if (node.current !== undefined) {
     let drawnValue = 0
     for (const callee of node.drawnCallees) {
-      drawnValue += sideValueOf(callee, side, `value`)
+      drawnValue += callee.current!.value
     }
-    return calleesValue - drawnValue
-  })
+    undrawn.push(node.current.calleesValue - drawnValue)
+  }
+  return undrawn
+}
 
 /** Every callee of the node, in the order they were reached. */
 export const calleesOf = ({
