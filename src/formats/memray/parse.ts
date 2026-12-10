@@ -1,4 +1,4 @@
-import { concatUint8Arrays } from '../../helpers/bytes.ts'
+import { concatUint8Arrays, streamChunks } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import type {
   CallStackProfile,
@@ -43,17 +43,8 @@ export const parseMemrayAsync = async (
   recordTally: RecordTally,
 ): Promise<CallStackProfile[]> => {
   const parser = new MemrayParser(recordTally)
-  const reader = stream.getReader()
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) {
-        break
-      }
-      parser.push(value)
-    }
-  } finally {
-    reader.releaseLock()
+  for await (const bytes of streamChunks(stream)) {
+    parser.push(bytes)
   }
   return parser.end()
 }
