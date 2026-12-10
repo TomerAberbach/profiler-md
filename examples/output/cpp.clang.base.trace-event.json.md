@@ -2,10 +2,10 @@
 
 Recorded 8,315 events over 9.62s.
 
-| Category    |     % |    Time | Count |
-| ----------- | ----: | ------: | ----: |
-| Compilation | 92.8% |   8.92s | 7,609 |
-| Parsing     |  7.2% | 690.9ms |   706 |
+| Category    |     % |  Time | Count |
+| ----------- | ----: | ----: | ----: |
+| Compilation | 89.3% | 8.59s | 7,609 |
+| Parsing     | 10.7% | 1.03s |   706 |
 
 ## Threads
 

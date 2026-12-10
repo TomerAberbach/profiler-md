@@ -266,15 +266,14 @@ class TraceEventParser {
   }
 
   #threadOf(record: Pick<TraceEventRecord, `pid` | `tid`>): ParsedThread {
-    const pid = record.pid ?? 0
-    const tid = record.tid ?? pid
+    const { pid, tid } = threadIdsOf(record)
     // Consecutive events are mostly one thread's.
     const last = this.#lastThread
     if (last?.pid === pid && last.tid === tid) {
       return last
     }
 
-    const key = `${pid}\0${tid}`
+    const key = threadKey(record)
     let thread = this.#threads.get(key)
     if (!thread) {
       thread = {
@@ -336,6 +335,7 @@ class TraceEventParser {
           }
           const span = this.#spanOf(record, undefined)
           span.async = true
+          span.beginThread = this.#threads.get(threadKey(record))?.index
           span.parent = begun.at(-1)?.position
           const entry = {
             span,
@@ -482,6 +482,19 @@ const closeSpan = (span: TraceSpan, { ts, args }: TraceEventRecord): void => {
     span.arguments = span.arguments ? { ...span.arguments, ...args } : args
   }
 }
+
+const threadKey = (record: Pick<TraceEventRecord, `pid` | `tid`>): string => {
+  const { pid, tid } = threadIdsOf(record)
+  return `${pid}\0${tid}`
+}
+
+const threadIdsOf = ({
+  pid,
+  tid,
+}: Pick<TraceEventRecord, `pid` | `tid`>): {
+  pid: TraceEventId
+  tid: TraceEventId
+} => ({ pid: pid ?? 0, tid: tid ?? pid ?? 0 })
 
 const asyncKey = ({ cat, scope, id, id2, pid }: TraceEventRecord): string => {
   // A local ID is unique within its process only.

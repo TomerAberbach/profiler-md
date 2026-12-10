@@ -33,6 +33,15 @@ describe(`detection`, () => {
   })
 })
 
+describe(`isThreadWork`, () => {
+  test.each([
+    [`Source`, true],
+    [`SourceManager`, false],
+  ])(`%s is its thread's work: %s`, (name, expected) => {
+    expect(clangOriginSpec.isThreadWork({ name })).toBe(expected)
+  })
+})
+
 describe(`categorizeTraceEvent`, () => {
   const { categorizeTraceEvent } = clangOriginSpec
 

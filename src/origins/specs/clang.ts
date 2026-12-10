@@ -20,6 +20,10 @@ export const clangOriginSpec = {
   // one file, and the `Parse*` events are the parsing of one declaration.
   categorizeTraceEvent: ({ name }) =>
     PARSING_EVENT.test(name) ? `parsing` : `compilation`,
+  // Clang compiles on one thread. It marks a `Source` event async because a file
+  // and a declaration can each start in the other and end outside it:
+  // https://github.com/llvm/llvm-project/commit/e61922d327c39805a7303586f4b0accf3398c774
+  isThreadWork: ({ name }) => name === `Source`,
   // Clang ends a trace with one `Total <name>` event per event name, each on a
   // thread of its own, stating the summed duration of that name's events. Its
   // `count` and `avg ms` arguments are the only arguments Clang writes as

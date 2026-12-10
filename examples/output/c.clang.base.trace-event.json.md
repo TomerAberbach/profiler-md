@@ -4,8 +4,8 @@ Recorded 740 events over 744.0ms.
 
 | Category    |     % |    Time | Count |
 | ----------- | ----: | ------: | ----: |
-| Compilation | 97.6% | 726.5ms |   680 |
-| Parsing     |  2.4% |  17.5ms |    60 |
+| Compilation | 83.0% | 617.5ms |   680 |
+| Parsing     | 17.0% | 126.4ms |    60 |
 
 ## Threads
 
