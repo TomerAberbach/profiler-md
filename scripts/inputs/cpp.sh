@@ -13,16 +13,11 @@ CLANG_DOCKER_IMAGE="debian:trixie-slim"
 
 profile="$REPO/scripts/inputs/assets/cpp/profile.cpp"
 
-declare -A rundir=()
-run_for_side() {
-  local side=$1
-  if [[ -n "${rundir[$side]:-}" ]]; then
-    return 0
-  fi
-  local dir="$WORKDIR/cpp-$side"
-  mkdir -p "$dir"
+# run function for copy_from_run: $1=dir  $2=side
+run_gperftools() {
+  local dir=$1 side=$2
   # Stage the harness where the container can see it.
-  cp "$profile" "$dir/profile.cpp"
+  cp "$profile" "$dir/profile.cpp" || return 1
 
   stage_container_pprof "$dir" || return 1
 
@@ -60,27 +55,7 @@ run_for_side() {
         HEAP_PROFILE_ALLOCATION_INTERVAL=1048576 \
         /out/binary
       cp "$(ls -1 /out/heap.*.heap | sort | tail -n1)" /out/heap.raw
-
-      # pprof symbolizes against the files the profiles map, and the runtime
-      # libraries among them exist only in this container. pprof cannot
-      # symbolize the kernel'"'"'s pseudo-mappings, such as [vdso], so the grep
-      # drops its warnings about them. pprof prefers llvm-symbolizer, which
-      # reports an unknown file as empty. addr2line reports `??:?`, which pprof
-      # keeps as a file name (https://github.com/google/pprof/issues/1044).
-      for name in cpu heap; do
-        /out/pprof -proto /out/binary "/out/$name.raw" >"/out/$name.pprof" \
-          2> >(grep -v "Local symbolization failed for \[" >&2 || true)
-      done
-    ' -e SIDE="$side"
-
-  rundir[$side]=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container basename (cpu|heap)
-copy_cpp_profile() {
-  local out=$1 side=$2 name=$3
-  run_for_side "$side"
-  cp "${rundir[$side]}/$name.pprof" "$out"
+    '"$SYMBOLIZE_GPERFTOOLS_PROFILES"
 }
 
 # capture_fn for emit: $1=out  $2=side
@@ -120,7 +95,7 @@ capture_perf() {
       # exposes no PMU, so the hardware counter would fall back anyway.
       perf record -F 999 -e cpu-clock --call-graph fp -o /out/cpu.perf.data \
         -- /tmp/binary
-    ' --privileged -e SIDE="$side"
+    ' --privileged || return 1
 
   cp "$dir/cpu.perf.data" "$out"
 }
@@ -155,8 +130,8 @@ capture_clang_time_trace() {
 ensure_docker
 
 for side in base current; do
-  try emit "$GENERATED_INPUTS/cpp.gperftools.cpu.$side.pprof"  copy_cpp_profile "$side" cpu
-  try emit "$GENERATED_INPUTS/cpp.gperftools.heap.$side.pprof" copy_cpp_profile "$side" heap
+  try emit "$GENERATED_INPUTS/cpp.gperftools.cpu.$side.pprof"  copy_from_run cpu.pprof run_gperftools "$side"
+  try emit "$GENERATED_INPUTS/cpp.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/cpp.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/cpp.clang.$side.trace-event.json" capture_clang_time_trace "$side"
 done

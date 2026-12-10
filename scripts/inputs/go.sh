@@ -19,18 +19,13 @@ export GOEXPERIMENT=goroutineleakprofile
 # paths as the other.
 profile_dir=/tmp/profiler-md-go-workload
 
-declare -A rundir=()
-run_for_side() {
-  local side=$1
-  if [[ -z "${rundir[$side]:-}" ]]; then
-    local dir="$WORKDIR/go-$side"
-    mkdir -p "$dir"
-    fetch_twitter_json
-    notice "Profiling encoding/json using go ($side)"
-    fresh_run_dir "$profile_dir" "$REPO/scripts/inputs/assets/go/profile.go" || return 1
-    GOCACHE="$WORKDIR/gocache" GOFLAGS=-mod=mod go run "$profile_dir/profile.go" "$dir" "$TWITTER_JSON"
-    rundir[$side]=$dir
-  fi
+# run function for copy_from_run: $1=dir  $2=side
+run_go() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  notice "Profiling encoding/json using go ($side)"
+  fresh_run_dir "$profile_dir" "$REPO/scripts/inputs/assets/go/profile.go" || return 1
+  GOCACHE="$WORKDIR/gocache" GOFLAGS=-mod=mod go run "$profile_dir/profile.go" "$dir" "$TWITTER_JSON"
 }
 
 # A -trimpath build rewrites every file path to its package's import path,
@@ -40,26 +35,14 @@ run_for_side() {
 # shape a downloaded module takes.
 trimpath_workload="$REPO/scripts/inputs/assets/go/trimpath"
 
-declare -A trimpath_profile=()
-run_trimpath_for_side() {
-  local side=$1
-  if [[ -z "${trimpath_profile[$side]:-}" ]]; then
-    local dir="$WORKDIR/go-trimpath-$side"
-    mkdir -p "$dir"
-    fetch_twitter_json
-    notice "Profiling encoding/json using a -trimpath go build ($side)"
-    GOCACHE="$WORKDIR/gocache" go build -C "$trimpath_workload" -trimpath \
-      -o "$dir/workload" .
-    "$dir/workload" "$dir/cpu.pprof" "$TWITTER_JSON"
-    trimpath_profile[$side]=$dir/cpu.pprof
-  fi
-}
-
-# capture_fn for emit: $1=out  $2=side
-copy_go_trimpath_profile() {
-  local out=$1 side=$2
-  run_trimpath_for_side "$side"
-  cp "${trimpath_profile[$side]}" "$out"
+# run function for copy_from_run: $1=dir  $2=side
+run_go_trimpath() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  notice "Profiling encoding/json using a -trimpath go build ($side)"
+  GOCACHE="$WORKDIR/gocache" go build -C "$trimpath_workload" -trimpath \
+    -o "$dir/workload" . || return 1
+  "$dir/workload" "$dir/cpu.pprof" "$TWITTER_JSON"
 }
 
 # A delta profile, whose values are negative where the heap shrank.
@@ -72,20 +55,13 @@ capture_heap_delta() {
   GOCACHE="$WORKDIR/gocache" GOFLAGS=-mod=mod go run "$dir/main.go" "$out" "$TWITTER_JSON"
 }
 
-# capture_fn for emit: $1=out  $2=side  $3=pprof profile name
-copy_go_profile() {
-  local out=$1 side=$2 name=$3
-  run_for_side "$side"
-  cp "${rundir[$side]}/$name.pprof" "$out"
-}
-
 for side in base current; do
   for cfg in "${CONFIGS[@]}"; do
     out="$GENERATED_INPUTS/go.go.$cfg.$side.pprof"
-    try emit "$out" copy_go_profile "$side" "${CONFIG_TO_PROFILE[$cfg]}"
+    try emit "$out" copy_from_run "${CONFIG_TO_PROFILE[$cfg]}.pprof" run_go "$side"
   done
   try emit "$GENERATED_INPUTS/go.go.cpu-trimpath.$side.pprof" \
-    copy_go_trimpath_profile "$side"
+    copy_from_run cpu.pprof run_go_trimpath "$side"
   try emit "$GENERATED_INPUTS/go.go.heap-delta.$side.pprof" capture_heap_delta
 done
 

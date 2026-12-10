@@ -15,19 +15,10 @@ profile_dir="$REPO/scripts/inputs/assets/swift/profile"
 # compares two versions of the same code. The committed manifest pins base's.
 declare -A SWIFT_SYNTAX_VERSION=([base]="601.0.1" [current]="602.0.0")
 
-rundir=
-run_failed=
+# run function for copy_from_run: $1=dir
 run_swift() {
-  if [[ -n "$rundir" ]]; then
-    return 0
-  fi
-  # A retry would repeat a build that takes minutes.
-  if [[ -n "$run_failed" ]]; then
-    return 1
-  fi
-  local dir="$WORKDIR/swift"
-  mkdir -p "$dir/pkg"
-  cp -R "$profile_dir/." "$dir/pkg"
+  local dir=$1
+  cp -R "$profile_dir" "$dir/pkg" || return 1
   stage_container_pprof "$dir" || return 1
 
 
@@ -109,27 +100,14 @@ run_swift() {
             2> >(grep -v "Local symbolization failed for \[" >&2 || true)
         done
       done
-    ' || {
-    run_failed=1
-    return 1
-  }
-
-  rundir=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container basename (cpu|heap)
-copy_swift_profile() {
-  local out=$1 side=$2 name=$3
-  run_swift || return 1
-
-  cp "$rundir/$name.$side.pprof" "$out"
+    '
 }
 
 ensure_docker
 
 for side in base current; do
-  try emit "$GENERATED_INPUTS/swift.gperftools.cpu.$side.pprof"  copy_swift_profile "$side" cpu
-  try emit "$GENERATED_INPUTS/swift.gperftools.heap.$side.pprof" copy_swift_profile "$side" heap
+  try emit "$GENERATED_INPUTS/swift.gperftools.cpu.$side.pprof"  copy_from_run "cpu.$side.pprof" run_swift
+  try emit "$GENERATED_INPUTS/swift.gperftools.heap.$side.pprof" copy_from_run "heap.$side.pprof" run_swift
 done
 
 verify_pairs

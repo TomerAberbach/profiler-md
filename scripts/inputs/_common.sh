@@ -93,6 +93,22 @@ stage_container_pprof() {
   cp "$bin" "$dir/pprof"
 }
 
+# The end of a container script that profiles /out/binary with gperftools:
+# converts /out/{cpu,heap}.raw to pprof.
+#
+# pprof symbolizes against the files the profiles map, and the runtime libraries
+# among them exist only in the container. pprof cannot symbolize the kernel's
+# pseudo-mappings, such as [vdso], so the grep drops its warnings about them.
+# pprof prefers llvm-symbolizer, which reports an unknown file as empty.
+# addr2line reports `??:?`, which pprof keeps as a file name
+# (https://github.com/google/pprof/issues/1044).
+SYMBOLIZE_GPERFTOOLS_PROFILES='
+      for name in cpu heap; do
+        /out/pprof -proto /out/binary "/out/$name.raw" >"/out/$name.pprof" \
+          2> >(grep -v "Local symbolization failed for \[" >&2 || true)
+      done
+'
+
 # docker_capture <out_dir> <container_script> [extra `docker run` args...]
 #   Runs <container_script> under `bash -euo pipefail` in DOCKER_IMAGE with
 #   <out_dir> bind-mounted at /out.
@@ -267,6 +283,27 @@ emit() {
     verify_generated_input "$out" || return 1
   fi
   case "$out" in *.base.*) _emitted_bases+=("$out") ;; esac
+}
+
+# The directory of each run `copy_from_run` made, by the run's command.
+declare -A _run_dirs=()
+
+# capture_fn for emit, for a run that writes several inputs:
+# $1=out  $2=file the run writes  $3=run function  [args...]
+#   Copies <file> from the directory the run function writes to, which it
+#   receives before its args. Runs each function once per args, even one that
+#   fails, because a run can take minutes.
+copy_from_run() {
+  local out=$1 file=$2 run=$3 command="${*:3}"
+  shift 3
+  if [[ -z "${_run_dirs[$command]:-}" ]]; then
+    local dir="$WORKDIR/run-${#_run_dirs[@]}"
+    mkdir -p "$dir" || return 1
+    _run_dirs[$command]=$dir
+    "$run" "$dir" "$@" || { rm -rf "$dir"; return 1; }
+  fi
+  [[ -d "${_run_dirs[$command]}" ]] || return 1
+  cp "${_run_dirs[$command]}/$file" "$out"
 }
 
 # Empties $1, a directory that outlives the run, and copies the remaining
