@@ -88,7 +88,7 @@ A `perf.data` file contains addresses rather than function names. See
 | `-F`           | `4000`      | Samples per second                                                   |
 | `-e`           | `cycles`    | Event to sample (`cpu-clock` where no hardware counter is available) |
 | `-g`           | off         | Record call chains                                                   |
-| `--call-graph` | `fp`        | How to unwind: `fp`, `dwarf` (larger files), or `lbr`                |
+| `--call-graph` | `fp`        | How to unwind: `fp` or `lbr`                                         |
 | `-o`           | `perf.data` | Output path                                                          |
 | `-a`           | off         | Sample every CPU on the system rather than one command               |
 
