@@ -1,6 +1,7 @@
 import type { ExampleDiffPair } from '../../src/formats/examples.ts'
 import type { RetainerGroup } from '../../src/modalities/heap-snapshot/diff.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
+import { seededRandom } from '../helpers/random.ts'
 import { hasFileDiff, profiledUpgradedFiles } from './ground-truth.ts'
 import type { GroundTruth, ProfiledFile } from './ground-truth.ts'
 import { scoredInputPairs } from './inputs.ts'
@@ -14,7 +15,7 @@ import {
 import type { RetainerGroupInput } from './retainer-groups.ts'
 import { evaluate } from './score.ts'
 import type { Evaluation } from './score.ts'
-import { applySyntheticEdit, pairRandom } from './synthetic-edits.ts'
+import { applySyntheticEdit } from './synthetic-edits.ts'
 import type { GroupsName, TableName } from './table.ts'
 import { versionChangeMap } from './version-change.ts'
 
@@ -53,7 +54,7 @@ export const evaluatePair = (
 
   const context = {
     edits,
-    random: pairRandom(seed, pair.base),
+    random: seededRandom(seed, pair.base),
     groundTruth,
     options,
   }
@@ -67,7 +68,7 @@ export const evaluatePair = (
 
 type Context = {
   edits: number
-  random: ReturnType<typeof pairRandom>
+  random: ReturnType<typeof seededRandom>
   groundTruth: GroundTruth
   options: FormattingProfileToMdOptions
 }

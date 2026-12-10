@@ -1,4 +1,3 @@
-import { HASH_SEED, mixHash } from '../../src/helpers/intern.ts'
 import { matchDiffedInputEntries } from '../../src/modalities/diff.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
 import type { Func, FunctionInput } from './inputs.ts'
@@ -185,28 +184,4 @@ const moveLines = <Metrics>(
     }
   }
   func.lineToMetrics = moved
-}
-
-/**
- * A seeded pseudorandom generator for the example pair whose base filename is
- * {@link name}, so an example pair's synthetic edits are the same whichever
- * example pairs run before it.
- */
-export const pairRandom = (seed: number, name: string): (() => number) => {
-  let hash = mixHash(HASH_SEED, seed)
-  for (const character of name) {
-    hash = mixHash(hash, character.codePointAt(0)!)
-  }
-  return mulberry32(hash)
-}
-
-const mulberry32 = (seed: number): (() => number) => {
-  let state = seed >>> 0
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0
-    let value = state
-    value = Math.imul(value ^ (value >>> 15), value | 1)
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
-    return ((value ^ (value >>> 14)) >>> 0) / 4_294_967_296
-  }
 }
