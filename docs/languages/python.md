@@ -11,16 +11,16 @@ process.
 
 ```sh
 # Collapsed format (wrap a script)
-py-spy record -f raw -o cpu.collapsed -- python script.py
+py-spy record -f raw --full-filenames -o cpu.collapsed -- python script.py
 
 # Speedscope format (wrap a script)
 py-spy record -f speedscope -o cpu.speedscope.json -- python script.py
 
 # Attach to a running process
-py-spy record -f raw -o cpu.collapsed --pid <pid>
+py-spy record -f raw --full-filenames -o cpu.collapsed --pid <pid>
 
 # Include native Cython or C extensions
-py-spy record -f raw -o cpu.collapsed --native -- python script.py
+py-spy record -f raw --full-filenames -o cpu.collapsed --native -- python script.py
 ```
 
 ### Tachyon
@@ -51,7 +51,7 @@ waiting. Useful for I/O-bound or latency-sensitive code.
 ### py-spy
 
 ```sh
-py-spy record -f raw -o wall.collapsed --idle -- python script.py
+py-spy record -f raw --full-filenames -o wall.collapsed --idle -- python script.py
 ```
 
 ### Tachyon
@@ -126,6 +126,7 @@ py-spy dump --pid <pid> --locals
 | `-r` / `--rate`     | `100`        | Sampling rate in Hz                                                                                                                                                                     |
 | `--idle`            | off          | Include stack traces for idle (sleeping/waiting) threads                                                                                                                                |
 | `--native`          | off          | Profile native Cython or C extensions                                                                                                                                                   |
+| `--full-filenames`  | off          | Keep each file's whole path in the `raw` format. Pass it, because a shortened path hides whether code is the program's own, a package's, or the standard library's                      |
 | `--function`        | off          | Record the first line of each function in place of the executing line. Omit it, because each function's `Lines` section then lists the definition line as if it were the executing line |
 | `--nonblocking`     | off          | Sample without pausing the process (less accurate)                                                                                                                                      |
 | `--subprocesses`    | off          | Also profile subprocesses of the target                                                                                                                                                 |

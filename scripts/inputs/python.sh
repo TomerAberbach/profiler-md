@@ -61,13 +61,15 @@ run_for_side() {
         done
         return 1
       }
-      cap /out/cpu.collapsed raw
+      # Without --full-filenames, the raw format shortens each path to its
+      # package, hiding the directory that identifies installed code.
+      cap /out/cpu.collapsed raw --full-filenames
       cap /out/cpu.speedscope.json speedscope
-      cap /out/wall.collapsed raw --idle
+      cap /out/wall.collapsed raw --full-filenames --idle
       # --function writes the first line of each function in place of the
       # executing line, in the same "name (file:line)" shape, so one function
       # is one frame string.
-      cap /out/function.collapsed raw --function
+      cap /out/function.collapsed raw --full-filenames --function
       cap /out/function.speedscope.json speedscope --function
     ' --cap-add SYS_PTRACE \
     -e PY_SPY_VERSION="$PY_SPY_VERSION" \
@@ -127,7 +129,7 @@ run_native() {
       for side in base current; do
         version=BLACK_VERSION_$side
         /venv/bin/pip install --quiet "black==${!version}"
-        cap /out/$side/native.collapsed raw
+        cap /out/$side/native.collapsed raw --full-filenames
         cap /out/$side/native.speedscope.json speedscope
       done
     ' PY_SPY_VERSION="$PY_SPY_VERSION" \
