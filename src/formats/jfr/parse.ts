@@ -1,4 +1,4 @@
-import { ByteQueue } from '../../helpers/bytes.ts'
+import { ByteQueue, streamChunks } from '../../helpers/bytes.ts'
 import {
   either,
   isArray,
@@ -44,9 +44,7 @@ export const parseJfr = (
   recordTally: RecordTally,
 ): CallStackProfile[] => {
   const parser = new JfrParser(recordTally)
-  for (const chunk of jfrChunks(bytes, recordTally)) {
-    parser.parseChunk(chunk)
-  }
+  parser.push(bytes)
   return jfrToProfiles(parser.finish())
 }
 
@@ -60,106 +58,10 @@ export const parseJfrAsync = async (
   recordTally: RecordTally,
 ): Promise<CallStackProfile[]> => {
   const parser = new JfrParser(recordTally)
-  for await (const chunk of jfrChunksAsync(stream, recordTally)) {
-    parser.parseChunk(chunk)
+  for await (const bytes of streamChunks(stream)) {
+    parser.push(bytes)
   }
   return jfrToProfiles(parser.finish())
-}
-
-/**
- * Splits a recording into its self-contained chunks, each yielded as a view
- * into {@link bytes}. Stops at the first byte that doesn't begin a valid chunk
- * (a non-magic prefix, or a declared size too small to hold the chunk header),
- * or at a truncated trailing chunk whose size runs past the buffer, keeping the
- * chunks read so far and recording the rest on {@link recordTally}.
- */
-function* jfrChunks(
-  bytes: Uint8Array,
-  recordTally: RecordTally,
-): Iterable<Uint8Array> {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
-  let position = 0
-  while (
-    position + CHUNK_HEADER_SIZE <= bytes.length &&
-    view.getUint32(position) === JFR_MAGIC
-  ) {
-    const size = Number(view.getBigInt64(position + CHUNK_SIZE_FIELD))
-    if (size < CHUNK_HEADER_SIZE) {
-      break
-    }
-    const end = position + size
-    if (end > bytes.length) {
-      recordCutOffChunk(recordTally)
-      return
-    }
-    yield bytes.subarray(position, end)
-    position = end
-  }
-  recordBytesAfterChunks(recordTally, bytes.length - position)
-}
-
-/**
- * Reads {@link stream} and yields each complete chunk as its bytes arrive,
- * buffering only the chunk currently being assembled. Stops on the first input
- * that doesn't begin a valid chunk, mirroring {@link jfrChunks}, and reads the
- * rest of the stream only to count its bytes. A truncated trailing chunk is
- * left unread.
- */
-async function* jfrChunksAsync(
-  stream: ReadableStream<Uint8Array>,
-  recordTally: RecordTally,
-): AsyncGenerator<Uint8Array> {
-  const queue = new ByteQueue()
-  const reader = stream.getReader()
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) {
-        break
-      }
-      queue.push(value)
-
-      while (queue.length >= CHUNK_HEADER_SIZE) {
-        const size = queue.int64(CHUNK_SIZE_FIELD)
-        if (queue.uint32(0) !== JFR_MAGIC || size < CHUNK_HEADER_SIZE) {
-          let byteCount = queue.length
-          for (
-            let read = await reader.read();
-            !read.done;
-            read = await reader.read()
-          ) {
-            byteCount += read.value.length
-          }
-          recordBytesAfterChunks(recordTally, byteCount)
-          return
-        }
-        if (queue.length < size) {
-          // The chunk's tail hasn't arrived yet; resume once more bytes do.
-          break
-        }
-        yield queue.take(size)
-      }
-    }
-
-    if (queue.length >= CHUNK_HEADER_SIZE) {
-      recordCutOffChunk(recordTally)
-    } else {
-      recordBytesAfterChunks(recordTally, queue.length)
-    }
-  } finally {
-    reader.releaseLock()
-  }
-}
-
-const recordCutOffChunk = (recordTally: RecordTally): void => {
-  recordTally.skipped(`chunk`, `cut off by the end of the input`)
-}
-
-const recordBytesAfterChunks = (
-  recordTally: RecordTally,
-  byteCount: number,
-): void => {
-  recordTally.skipped(`byte`, `not forming a chunk`, byteCount)
 }
 
 const jfrToProfiles = ({
@@ -174,6 +76,11 @@ const jfrToProfiles = ({
   const frames = methods.map(methodToStackFrame)
 
   const byKind = Map.groupBy(events, event => event.kind)
+  if (byKind.has(`alloc`)) {
+    // Both kinds measure the same allocations, so showing both would count them
+    // twice.
+    byKind.delete(`tlab-alloc`)
+  }
 
   // A recording can mix sample kinds, so emit one call stack profile per kind
   // present.
@@ -265,6 +172,7 @@ const KINDS: {
   { kind: `native-method`, countMetric: NATIVE_METHOD_SAMPLES },
   { kind: `wall`, countMetric: WALL_CLOCK_SAMPLES },
   { kind: `alloc`, metric: ALLOCATED_HEAP_METRIC, countMetric: SAMPLES },
+  { kind: `tlab-alloc`, metric: ALLOCATED_HEAP_METRIC, countMetric: SAMPLES },
   { kind: `live`, metric: RETAINED_HEAP_METRIC, countMetric: SAMPLED_OBJECTS },
   {
     kind: `nativemem`,
@@ -365,8 +273,9 @@ type JfrSampleEvent = {
  *   {@link JfrSampleEvent.count} samples. It ranks by count, because its
  *   `timeSpan` is zero for most uncoalesced samples, so ranking by it would
  *   understate where wall-clock time goes.
- * - `alloc`: heap allocation sampling (`jdk.ObjectAllocationSample` and the
- *   TLAB variants), measured in the allocated bytes the event stands for.
+ * - `alloc`: heap allocation sampling (`jdk.ObjectAllocationSample`), measured
+ *   in the allocated bytes the event stands for.
+ * - `tlab-alloc`: the same allocations as the legacy TLAB events measure them.
  * - `nativemem`: off-heap native memory allocation (async-profiler's
  *   `profiler.Malloc`), measured in allocated bytes. The paired
  *   `profiler.Free` events are ignored: like `alloc`, this profiles where
@@ -386,6 +295,7 @@ type JfrSampleKind =
   | `native-method`
   | `wall`
   | `alloc`
+  | `tlab-alloc`
   | `live`
   | `nativemem`
   | `lock`
@@ -481,7 +391,6 @@ type RawEvent = {
   stackKey: number
   value: number
   count: number
-  allocFamily?: AllocFamily
 }
 
 type EventKind = {
@@ -499,27 +408,14 @@ type EventKind = {
 
   /** The field holding a batched sample count, for coalesced events. */
   countField?: string
-
-  /** Which allocation family this event belongs to, for `alloc` events. */
-  allocFamily?: AllocFamily
 }
-
-/**
- * Among `alloc` events, the modern unified sampled event vs. the legacy TLAB
- * pair. They measure the same allocations differently, so only one family is
- * kept when both are present (see {@link JfrParser.finish}).
- */
-type AllocFamily = `sampled` | `tlab`
 
 /** The supported sample event types, by the event names JFR records. */
 const EVENT_KINDS_BY_NAME: [string, EventKind][] = [
   [`jdk.ExecutionSample`, { kind: `cpu` }],
   [`jdk.NativeMethodSample`, { kind: `native-method` }],
   [`profiler.WallClockSample`, { kind: `wall`, countField: `samples` }],
-  [
-    `jdk.ObjectAllocationSample`,
-    { kind: `alloc`, valueField: `weight`, allocFamily: `sampled` },
-  ],
+  [`jdk.ObjectAllocationSample`, { kind: `alloc`, valueField: `weight` }],
   [
     // The JVM emits one event per TLAB refill, and async-profiler one per
     // `--alloc` interval of allocated bytes. async-profiler writes the
@@ -528,13 +424,13 @@ const EVENT_KINDS_BY_NAME: [string, EventKind][] = [
     // the sample stands for, and `allocationSize` is the size of the object
     // that triggered it.
     `jdk.ObjectAllocationInNewTLAB`,
-    { kind: `alloc`, valueField: `tlabSize`, allocFamily: `tlab` },
+    { kind: `tlab-alloc`, valueField: `tlabSize` },
   ],
   [
     // The JVM records an allocation too large for a TLAB in full, so its size
     // is the bytes the event stands for. The type declares no `tlabSize`.
     `jdk.ObjectAllocationOutsideTLAB`,
-    { kind: `alloc`, valueField: `allocationSize`, allocFamily: `tlab` },
+    { kind: `tlab-alloc`, valueField: `allocationSize` },
   ],
   [`jdk.OldObjectSample`, { kind: `live`, valueField: `objectSize` }],
   [`profiler.LiveObject`, { kind: `live`, valueField: `allocationSize` }],
@@ -584,6 +480,11 @@ const isBuiltinString: Decoder<BuiltinString> = either(
 class JfrParser {
   readonly #recordTally: RecordTally
 
+  // The bytes not yet formed into a chunk.
+  readonly #queue = new ByteQueue()
+  // How many bytes follow the last valid chunk, once one doesn't begin another.
+  #bytesAfterChunks: number | undefined
+
   // The chunk currently being parsed.
   #bytes: Uint8Array = new Uint8Array()
   #view: DataView = new DataView(new ArrayBuffer(0))
@@ -595,7 +496,7 @@ class JfrParser {
   // How many more objects the event being read may contain.
   #objectBudget = 0
 
-  // Per-chunk state, reset for each chunk by `parseChunk`.
+  // Per-chunk state, reset for each chunk by `#parseChunk`.
   #types = new Map<number, TypeDef>()
   #typeIdsByName = new Map<string, number>()
   #stringTypeId: number | undefined
@@ -629,16 +530,36 @@ class JfrParser {
       sameMethodIds(stack.methodIds, key.methodIds),
   )
 
-  // Sample events, with legacy TLAB allocation events kept apart so they can
-  // be dropped when the modern unified sampled event is also present.
   readonly #events: JfrSampleEvent[] = []
-  readonly #tlabEvents: JfrSampleEvent[] = []
-
-  #hasSampledAlloc = false
   readonly #metriclessKinds = new Set<JfrSampleKind>()
 
   public constructor(recordTally: RecordTally) {
     this.#recordTally = recordTally
+  }
+
+  /**
+   * Parses every chunk the bytes so far complete, stopping at the first byte
+   * that doesn't begin a valid chunk: a non-magic prefix, or a declared size
+   * too small to hold the chunk header.
+   */
+  public push(bytes: Uint8Array): void {
+    if (this.#bytesAfterChunks !== undefined) {
+      this.#bytesAfterChunks += bytes.length
+      return
+    }
+    const queue = this.#queue
+    queue.push(bytes)
+    while (queue.length >= CHUNK_HEADER_SIZE) {
+      const size = queue.int64(CHUNK_SIZE_FIELD)
+      if (queue.uint32(0) !== JFR_MAGIC || size < CHUNK_HEADER_SIZE) {
+        this.#bytesAfterChunks = queue.length
+        return
+      }
+      if (queue.length < size) {
+        return
+      }
+      this.#parseChunk(queue.take(size))
+    }
   }
 
   /**
@@ -649,7 +570,7 @@ class JfrParser {
    * Skips a chunk whose metadata is missing or unreadable, because its events
    * are unreadable without their types.
    */
-  public parseChunk(chunkBytes: Uint8Array): void {
+  #parseChunk(chunkBytes: Uint8Array): void {
     this.#bytes = chunkBytes
     this.#view = new DataView(
       chunkBytes.buffer,
@@ -672,25 +593,23 @@ class JfrParser {
 
   /** Returns the recording accumulated from every parsed chunk. */
   public finish(): Jfr {
+    const byteCount = this.#bytesAfterChunks ?? this.#queue.length
+    if (
+      this.#bytesAfterChunks === undefined &&
+      byteCount >= CHUNK_HEADER_SIZE
+    ) {
+      this.#recordTally.skipped(`chunk`, `cut off by the end of the input`)
+    } else {
+      this.#recordTally.skipped(`byte`, `not forming a chunk`, byteCount)
+    }
     return {
       methods: this.#methods,
       stackTraces: this.#stackInterner.items,
-      events: this.#finalizeEvents(),
+      events: this.#events,
       isAsyncProfiler: this.#isAsyncProfiler,
       metriclessKinds: this.#metriclessKinds,
       unsampledKinds: new Set(this.#recordsEveryMalloc ? [`nativemem`] : []),
     }
-  }
-
-  /**
-   * Drops the legacy TLAB allocation events when the modern unified
-   * `jdk.ObjectAllocationSample` is also present: both measure the same
-   * allocations, so summing them would double-count allocated bytes.
-   */
-  #finalizeEvents(): JfrSampleEvent[] {
-    return this.#hasSampledAlloc
-      ? this.#events
-      : [...this.#events, ...this.#tlabEvents]
   }
 
   /**
@@ -1140,7 +1059,7 @@ class JfrParser {
 
   #parseEvent(
     type: TypeDef,
-    { kind, valueField, valueInTicks, countField, allocFamily }: EventKind,
+    { kind, valueField, valueInTicks, countField }: EventKind,
   ): RawEvent {
     let stackKey = 0
     let rawValue = 1
@@ -1161,7 +1080,7 @@ class JfrParser {
     }
 
     const value = valueInTicks ? this.#ticksToNanoseconds(rawValue) : rawValue
-    return { kind, stackKey, value, count, allocFamily }
+    return { kind, stackKey, value, count }
   }
 
   #readValue(field: Field): unknown {
@@ -1311,7 +1230,7 @@ class JfrParser {
   ): void {
     const resolver = this.#chunkResolver(pools, stackPool)
     let missingStackCount = 0
-    for (const { kind, stackKey, value, count, allocFamily } of rawEvents) {
+    for (const { kind, stackKey, value, count } of rawEvents) {
       let stackTraceId = resolver.resolveStack(stackKey)
       if (stackTraceId === undefined) {
         // A key of 0 is a null reference, which an event the JVM recorded
@@ -1323,15 +1242,7 @@ class JfrParser {
         stackTraceId = resolver.emptyStack()
       }
 
-      const event: JfrSampleEvent = { kind, stackTraceId, value, count }
-      if (allocFamily === `tlab`) {
-        this.#tlabEvents.push(event)
-      } else {
-        if (allocFamily === `sampled`) {
-          this.#hasSampledAlloc = true
-        }
-        this.#events.push(event)
-      }
+      this.#events.push({ kind, stackTraceId, value, count })
     }
     this.#recordTally.skipped(
       `event`,
