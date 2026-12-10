@@ -28,13 +28,7 @@ describe(`metricColumnNouns`, () => {
   test(`heads a metric by its verb when only a metric headed by its noun shares the verb`, () => {
     const objects = metricWithPhrases(
       countMetricOf(`object`, { improvement: `decrease` }),
-      {
-        titleNoun: `allocated objects`,
-        columnNoun: `objects`,
-        proseNoun: `objects`,
-        pastTenseVerb: `allocated`,
-        pastParticipleVerbPhrase: `objects allocated`,
-      },
+      { pastTenseVerb: `allocated` },
     )
 
     expect(

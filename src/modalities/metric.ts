@@ -108,11 +108,14 @@ export const countMetricOf = (
   }
 }
 
-/** Returns {@link metric} rephrased, keeping its type and unit. */
+/**
+ * Returns {@link metric} with {@link phrases} in place of its own, keeping its
+ * type and unit.
+ */
 export const metricWithPhrases = <M extends Metric>(
   metric: M,
-  phrases: MetricPhrases,
-): M => ({ ...metric, phrases })
+  phrases: Partial<MetricPhrases>,
+): M => ({ ...metric, phrases: { ...metric.phrases, ...phrases } })
 
 /** A metric measured on both sides of a diff. */
 export type DiffMetric = {
@@ -230,7 +233,6 @@ export const metricsEqual = (left: Metric, right: Metric): boolean => {
   }
 }
 
-// Skips `proseNoun`, which drops a qualifier the title noun already states.
 const phrasesEqual = (left: MetricPhrases, right: MetricPhrases): boolean =>
   left.titleNoun === right.titleNoun &&
   left.columnNoun === right.columnNoun &&
