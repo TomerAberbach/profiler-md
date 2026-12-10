@@ -5,6 +5,7 @@ import {
   metricDiffMeasure,
   metricMeasure,
   rankedFunctions,
+  selfValueOf,
 } from '../function/index.ts'
 import type { DiffMeasure, Measure, MeasureColumns } from '../function/index.ts'
 import { proseUnitOf } from '../measure.ts'
@@ -95,11 +96,6 @@ const countMeasure = (
   total: profile.absoluteTotalCount,
 })
 
-export const selfValueOf = (
-  measure: Measure,
-  entity: { selfValues: Float64Array; selfCount: number },
-): number => measure.valueOf(entity.selfValues, entity.selfCount)
-
 /** The self value of a diff side's entity, or 0 when the side lacks it. */
 export const sideSelfValueOf = (
   measure: Measure,
@@ -119,12 +115,12 @@ export const selfRankedFunctions = (
   measure: Measure,
   options: FormattingProfileToMdOptions,
 ): AggregatedCallStackProfile[`functions`] =>
-  rankedFunctions(selfValueOf, functions, measure, context, options)
-
-export const totalValueOf = (
-  measure: Measure,
-  entity: { totalValues: Float64Array; totalCount: number },
-): number => measure.valueOf(entity.totalValues, entity.totalCount)
+  rankedFunctions(
+    func => selfValueOf(measure, func),
+    functions,
+    context,
+    options,
+  )
 
 /**
  * The scope of a measure's zero total, for the note shown in place of its
