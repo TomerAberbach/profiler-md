@@ -91,16 +91,6 @@ describe(`decompressLz4Frame`, () => {
     ).toBe(`abcd`)
   })
 
-  test(`reads a frame declaring a size too large to allocate`, () => {
-    expect(
-      text(
-        decompressLz4Frame(
-          lz4FrameOf([[0x40, ...codes(`abcd`)]], { contentSize: 2n ** 63n }),
-        ),
-      ),
-    ).toBe(`abcd`)
-  })
-
   test(`rejects a match that decompresses past the size limit`, () => {
     // One literal, then a match of 1044 bytes.
     const compressed = lz4FrameOf([

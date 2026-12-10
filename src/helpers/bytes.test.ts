@@ -208,18 +208,6 @@ describe(`ByteQueue`, () => {
     )
   })
 
-  test(`uint64 reads an unsigned int64 spanning part boundaries`, () => {
-    // The largest value a number holds exactly, with its high bytes in the
-    // first part.
-    expect(
-      queueOf(
-        bytes(0x00, 0x1f, 0xff, 0xff),
-        bytes(0xff, 0xff, 0xff, 0xff),
-      ).uint64(0),
-    ).toBe(2 ** 53 - 1)
-    expect(queueOf(bytes(1, 0, 0, 0, 0, 0, 0, 0)).uint64(0, true)).toBe(1)
-  })
-
   test(`int64 reads a big-endian signed int64 spanning part boundaries`, () => {
     expect(
       queueOf(

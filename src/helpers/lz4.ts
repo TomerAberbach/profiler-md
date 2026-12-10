@@ -1,5 +1,5 @@
 import { DynamicTypedArray } from './array.ts'
-import { ByteQueue, SizeLimitError } from './bytes.ts'
+import { ByteQueue, concatUint8Arrays, SizeLimitError } from './bytes.ts'
 
 /** The little-endian magic that begins an LZ4 frame. */
 const FRAME_MAGIC = 0x18_4d_22_04
@@ -23,14 +23,11 @@ export const decompressLz4Frame = (
   bytes: Uint8Array,
   maxSize: number = Number.POSITIVE_INFINITY,
 ): Uint8Array => {
-  const output = new GrowableBytes(
-    Math.max(bytes.length, WINDOW_SIZE),
-    Math.min(bytes.length * MAXIMUM_RATIO, MAXIMUM_RESERVATION, maxSize),
-  )
-  const decoder = new Lz4FrameDecoder(output, maxSize)
+  const blocks: Uint8Array[] = []
+  const decoder = new Lz4FrameDecoder(maxSize, block => blocks.push(block))
   decoder.push(bytes)
   decoder.end()
-  return output.toBytes()
+  return concatUint8Arrays(blocks)
 }
 
 /**
@@ -53,13 +50,9 @@ export const decompressLz4FrameStream = (
   return stream.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       start: controller => {
-        const output = new Lz4Window()
-        decoder = new Lz4FrameDecoder(output, maxSize, () => {
-          const bytes = output.read()
-          if (bytes.length > 0) {
-            controller.enqueue(bytes)
-          }
-        })
+        decoder = new Lz4FrameDecoder(maxSize, block =>
+          controller.enqueue(block),
+        )
       },
       transform: chunk => decoder.push(chunk),
       flush: () => decoder.end(),
@@ -87,8 +80,8 @@ type BlockHeader = {
 
 /**
  * Decompresses LZ4 frames incrementally. Each {@link push} decodes every block
- * the bytes so far complete into the output, calling {@link onBlock} after
- * each, and {@link end} checks that the input stopped at a frame boundary.
+ * the bytes so far complete and passes it to `onBlock`, and {@link end} checks
+ * that the input stopped at a frame boundary.
  *
  * Checksums are read past but not verified.
  *
@@ -96,8 +89,8 @@ type BlockHeader = {
  */
 class Lz4FrameDecoder {
   readonly #input = new ByteQueue()
-  readonly #output: Lz4Output
-  readonly #onBlock: () => void
+  readonly #output = new Lz4Window()
+  readonly #onBlock: (block: Uint8Array) => void
   /** The frame whose blocks are being read, or `undefined` between frames. */
   #frame: FrameDescriptor | undefined
   /** The block whose bytes are awaited, or `undefined` between blocks. */
@@ -107,12 +100,7 @@ class Lz4FrameDecoder {
   /** Bytes to discard before reading on: a skippable frame or a checksum. */
   #skip = 0
 
-  public constructor(
-    output: Lz4Output,
-    maxSize: number,
-    onBlock: () => void = () => {},
-  ) {
-    this.#output = output
+  public constructor(maxSize: number, onBlock: (block: Uint8Array) => void) {
     this.#remainingSize = maxSize
     this.#onBlock = onBlock
   }
@@ -193,16 +181,12 @@ class Lz4FrameDecoder {
       return false
     }
     const maximumBlockSize = maximumBlockSizeOf(input.uint8(5))
-    const contentSize = hasContentSize ? input.uint64(6, true) : undefined
     input.take(headerLength)
 
     this.#frame = {
       maximumBlockSize,
       hasContentChecksum: (flags & 0b0000_0100) !== 0,
       hasBlockChecksums: (flags & 0b0001_0000) !== 0,
-    }
-    if (contentSize !== undefined) {
-      this.#output.expect?.(contentSize)
     }
     return true
   }
@@ -254,7 +238,10 @@ class Lz4FrameDecoder {
     }
     this.#block = undefined
     this.#skip = frame.hasBlockChecksums ? 4 : 0
-    this.#onBlock()
+    const decoded = this.#output.read()
+    if (decoded.length > 0) {
+      this.#onBlock(decoded)
+    }
     return true
   }
 }
@@ -284,7 +271,7 @@ const maximumBlockSizeOf = (descriptor: number): number => {
  */
 const decompressBlock = (
   bytes: Uint8Array,
-  output: Lz4Output,
+  output: Lz4Window,
   maxSize: number,
 ): number => {
   const end = bytes.length
@@ -295,8 +282,9 @@ const decompressBlock = (
 
     let literalLength = token >> 4
     if (literalLength === 15) {
-      literalLength += readLengthExtension(bytes, offset, end)
-      offset += lengthExtensionSize(bytes, offset, end)
+      const extensionEnd = lengthExtensionEnd(bytes, offset)
+      literalLength += lengthExtension(bytes, offset, extensionEnd)
+      offset = extensionEnd
     }
 
     const literalsEnd = offset + literalLength
@@ -326,8 +314,9 @@ const decompressBlock = (
 
     let matchLength = token & 0x0f
     if (matchLength === 15) {
-      matchLength += readLengthExtension(bytes, offset, end)
-      offset += lengthExtensionSize(bytes, offset, end)
+      const extensionEnd = lengthExtensionEnd(bytes, offset)
+      matchLength += lengthExtension(bytes, offset, extensionEnd)
+      offset = extensionEnd
     }
     matchLength += MINIMUM_MATCH_LENGTH
     size += matchLength
@@ -339,131 +328,47 @@ const decompressBlock = (
   return size
 }
 
-/** Sums the `0xff`-terminated length extension bytes beginning at {@link offset}. */
-const readLengthExtension = (
-  bytes: Uint8Array,
-  offset: number,
-  end: number,
-): number => {
-  let length = 0
-  while (true) {
-    if (offset >= end) {
-      throw new Error(`truncated LZ4 length extension`)
-    }
-    const byte = bytes[offset++]!
-    length += byte
-    if (byte !== 0xff) {
-      return length
-    }
+/**
+ * The offset past the length extension at {@link offset}, which ends at its
+ * first byte other than `0xff`.
+ */
+const lengthExtensionEnd = (bytes: Uint8Array, offset: number): number => {
+  while (bytes[offset] === 0xff) {
+    offset++
   }
+  if (offset >= bytes.length) {
+    throw new Error(`truncated LZ4 length extension`)
+  }
+  return offset + 1
 }
 
-/** The number of bytes {@link readLengthExtension} consumes at {@link offset}. */
-const lengthExtensionSize = (
+/** The sum of the length extension bytes in `[start, end)`. */
+const lengthExtension = (
   bytes: Uint8Array,
-  offset: number,
+  start: number,
   end: number,
-): number => {
-  let size = 1
-  while (offset + size <= end && bytes[offset + size - 1] === 0xff) {
-    size++
-  }
-  return size
-}
+): number => (end - start - 1) * 0xff + bytes[end - 1]!
 
 /** The length every match encodes implicitly, since no shorter match is coded. */
 const MINIMUM_MATCH_LENGTH = 4
 
 /**
- * Where a decoder writes decompressed bytes: an append-only buffer a match can
- * copy earlier output from.
- */
-type Lz4Output = {
-  /** Declares that the frame being decoded will append {@link length} bytes. */
-  expect?: (length: number) => void
-  append: (bytes: Uint8Array) => void
-  /** Appends {@link length} bytes copied from {@link distance} bytes back. */
-  copyWithin: (distance: number, length: number) => void
-}
-
-/**
- * An {@link Lz4Output} that returns its bytes as they are decoded, retaining
- * only the window a later match may copy from.
+ * The decompressed bytes, returned as they are decoded, retaining only the
+ * window a later match may copy from.
  *
  * The buffer is never written below its length and is replaced rather than
  * reused when the window slides, so a view {@link read} returned stays valid
  * however much is decoded after it.
  */
-class Lz4Window implements Lz4Output {
+class Lz4Window {
   /**
    * Sized for the window and a few small blocks, and grown by doubling to fit
    * the block size the frames turn out to use.
    */
-  #bytes = new GrowableBytes(2 * WINDOW_SIZE)
-  /** The length of {@link bytes} already returned by {@link read}. */
-  #read = 0
-
-  public append(bytes: Uint8Array): void {
-    this.#bytes.append(bytes)
-  }
-
-  public copyWithin(distance: number, length: number): void {
-    this.#bytes.copyWithin(distance, length)
-  }
-
-  /** Returns the bytes decoded since the last read. */
-  public read(): Uint8Array {
-    const bytes = this.#bytes.toBytes().subarray(this.#read)
-    this.#read = this.#bytes.length
-
-    // Slide once the bytes before the window outgrow the slide interval, so a
-    // slide copies the window at most once per block, and the buffer holds at
-    // most the interval, the window, and one decoded block.
-    if (this.#read - WINDOW_SIZE >= SLIDE_INTERVAL) {
-      const window = new GrowableBytes(this.#read)
-      window.append(this.#bytes.toBytes().subarray(this.#read - WINDOW_SIZE))
-      this.#bytes = window
-      this.#read = WINDOW_SIZE
-    }
-    return bytes
-  }
-}
-
-/**
- * How many bytes past the window the buffer accumulates between slides: the
- * largest block a frame may declare, so copying the window costs at most a
- * fraction of decoding a block's worth of output.
- */
-const SLIDE_INTERVAL = 4 << 20
-
-/**
- * An append-only byte buffer that doubles its capacity as it fills, holding
- * everything appended to it.
- */
-class GrowableBytes implements Lz4Output {
-  readonly #bytes: DynamicTypedArray<Uint8Array>
-  readonly #maximumReservation: number
+  #bytes = new DynamicTypedArray(new Uint8Array(2 * WINDOW_SIZE))
   #length = 0
-
-  public constructor(capacity: number, maximumReservation = 0) {
-    this.#bytes = new DynamicTypedArray(new Uint8Array(capacity))
-    this.#maximumReservation = maximumReservation
-  }
-
-  public get length(): number {
-    return this.#length
-  }
-
-  /**
-   * Grows the buffer to fit the declared bytes without reallocating as they
-   * arrive. A declared length past the maximum reservation is ignored, and the
-   * doubling growth reaches whatever the frame really decompresses to.
-   */
-  public expect(length: number): void {
-    if (this.#length + length <= this.#maximumReservation) {
-      this.#bytes.ensureCapacity(this.#length + length)
-    }
-  }
+  /** The length already returned by {@link read}. */
+  #read = 0
 
   public append(part: Uint8Array): void {
     const bytes = this.#bytes.ensureCapacity(this.#length + part.length)
@@ -472,8 +377,9 @@ class GrowableBytes implements Lz4Output {
   }
 
   /**
-   * Copies one byte at a time because the ranges may overlap when the match
-   * repeats a shorter pattern.
+   * Appends {@link length} bytes copied from {@link distance} bytes back, one
+   * at a time because the ranges may overlap when the match repeats a shorter
+   * pattern.
    */
   public copyWithin(distance: number, length: number): void {
     if (distance > this.#length) {
@@ -489,17 +395,29 @@ class GrowableBytes implements Lz4Output {
     this.#length = to
   }
 
-  /** A view of the bytes appended so far. */
-  public toBytes(): Uint8Array {
-    return this.#bytes.array.subarray(0, this.#length)
+  /** Returns the bytes decoded since the last read. */
+  public read(): Uint8Array {
+    const bytes = this.#bytes.array.subarray(this.#read, this.#length)
+    this.#read = this.#length
+
+    // Slide once the bytes before the window outgrow the slide interval, so a
+    // slide copies the window at most once per block, and the buffer holds at
+    // most the interval, the window, and one decoded block.
+    const windowStart = this.#length - WINDOW_SIZE
+    if (windowStart >= SLIDE_INTERVAL) {
+      const slid = new Uint8Array(this.#length)
+      slid.set(this.#bytes.array.subarray(windowStart, this.#length))
+      this.#bytes = new DynamicTypedArray(slid)
+      this.#length = WINDOW_SIZE
+      this.#read = WINDOW_SIZE
+    }
+    return bytes
   }
 }
 
 /**
- * The most bytes one byte of an LZ4 frame can decompress to: a length extension
- * byte of 255.
+ * How many bytes past the window the buffer accumulates between slides: the
+ * largest block a frame may declare, so copying the window costs at most a
+ * fraction of decoding a block's worth of output.
  */
-const MAXIMUM_RATIO = 255
-
-/** The largest reservation a frame's declared content size is trusted for. */
-const MAXIMUM_RESERVATION = 2 ** 32 - 1
+const SLIDE_INTERVAL = 4 << 20
