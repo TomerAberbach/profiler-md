@@ -7,7 +7,10 @@ import {
   object,
 } from '../../helpers/decode.ts'
 import type { Decoded } from '../../helpers/decode.ts'
-import { computeStartOffsets } from '../../modalities/heap-snapshot/graph.ts'
+import {
+  computeStartOffsets,
+  nodeAdjacencyGraphFromSuccessors,
+} from '../../modalities/heap-snapshot/graph.ts'
 import type { NodeAdjacencyGraph } from '../../modalities/heap-snapshot/graph.ts'
 import type {
   HeapSnapshot,
@@ -80,7 +83,6 @@ export const parseJSCHeapSnapshot = (
   }
   const { nodes, edges, edgeTypes, nodeClassNames } = snapshot
   const nodeCount = nodes.length / NODE_FIELD_COUNT
-  const rawEdgeCount = edges.length / EDGE_FIELD_COUNT
 
   const indexEdgeType = edgeTypes.indexOf(`Index`)
   const internalEdgeType = edgeTypes.indexOf(`Internal`)
@@ -91,7 +93,6 @@ export const parseJSCHeapSnapshot = (
     edges,
     idToOrdinal,
     nodeCount,
-    rawEdgeCount,
     recordTally,
   )
 
@@ -135,159 +136,53 @@ const computeIdToOrdinal = (
   return idToOrdinal
 }
 
+/**
+ * Groups the edges by the node holding each, excluding and tallying edges
+ * between nodes that don't exist, which JSC's `HeapSnapshotBuilder` sometimes
+ * outputs.
+ */
 const computeNodeAdjacencyGraph = (
   edges: readonly number[],
   idToOrdinal: number[],
   nodeCount: number,
-  rawEdgeCount: number,
   recordTally: RecordTally,
 ): NodeAdjacencyGraph => {
-  const { ordinalToSuccessorCount, ordinalToPredecessorCount } =
-    countResolvedEdges(edges, idToOrdinal, nodeCount, rawEdgeCount, recordTally)
-  const ordinalToSuccessorStartOffset = computeStartOffsets(
-    ordinalToSuccessorCount,
-  )
-  const ordinalToPredecessorStartOffset = computeStartOffsets(
-    ordinalToPredecessorCount,
-  )
-  const {
-    offsetToSuccessorOrdinal,
-    offsetToSuccessorEdgeIndex,
-    offsetToPredecessorOrdinal,
-    offsetToPredecessorEdgeIndex,
-  } = computeAdjacencyLists(
-    edges,
-    idToOrdinal,
-    nodeCount,
-    rawEdgeCount,
-    ordinalToSuccessorStartOffset,
-    ordinalToPredecessorStartOffset,
-    ordinalToSuccessorCount,
-    ordinalToPredecessorCount,
-  )
-
-  return {
-    ordinalToSuccessorStartOffset,
-    offsetToSuccessorOrdinal,
-    offsetToSuccessorEdgeIndex,
-    ordinalToPredecessorStartOffset,
-    offsetToPredecessorOrdinal,
-    offsetToPredecessorEdgeIndex,
-  }
-}
-
-/**
- * Counts each node's outgoing (successor) and incoming (predecessor) edges,
- * excluding and tallying edges between nodes that don't exist.
- */
-const countResolvedEdges = (
-  edges: readonly number[],
-  idToOrdinal: number[],
-  nodeCount: number,
-  rawEdgeCount: number,
-  recordTally: RecordTally,
-): {
-  ordinalToSuccessorCount: Int32Array
-  ordinalToPredecessorCount: Int32Array
-} => {
   const ordinalToSuccessorCount = new Int32Array(nodeCount)
-  const ordinalToPredecessorCount = new Int32Array(nodeCount)
+  let edgeCount = 0
   let skippedEdgeCount = 0
-  for (let edgeOrdinal = 0; edgeOrdinal < rawEdgeCount; edgeOrdinal++) {
-    const edgeIndex = edgeOrdinal * EDGE_FIELD_COUNT
-    const fromNodeOrdinal = resolveIdToOrdinal(
-      idToOrdinal,
-      edges[edgeIndex + EDGE_FROM_OFFSET]!,
-    )
-    const toNodeOrdinal = resolveIdToOrdinal(
-      idToOrdinal,
-      edges[edgeIndex + EDGE_TO_OFFSET]!,
-    )
-    if (fromNodeOrdinal === -1 || toNodeOrdinal === -1) {
+  for (let edge = 0; edge < edges.length; edge += EDGE_FIELD_COUNT) {
+    const fromOrdinal = idToOrdinal[edges[edge + EDGE_FROM_OFFSET]!]
+    if (
+      fromOrdinal === undefined ||
+      idToOrdinal[edges[edge + EDGE_TO_OFFSET]!] === undefined
+    ) {
       skippedEdgeCount++
-      continue
+    } else {
+      ordinalToSuccessorCount[fromOrdinal]!++
+      edgeCount++
     }
-
-    ordinalToSuccessorCount[fromNodeOrdinal]!++
-    ordinalToPredecessorCount[toNodeOrdinal]!++
   }
   recordTally.skipped(`edge`, `referencing a missing node`, skippedEdgeCount)
-  return { ordinalToSuccessorCount, ordinalToPredecessorCount }
-}
 
-/**
- * Fills the CSR successor and predecessor lists, excluding edges between nodes
- * that don't exist.
- *
- * Zeroes and reuses the count arrays as write cursors rather than allocating
- * fresh ones.
- */
-const computeAdjacencyLists = (
-  edges: readonly number[],
-  idToOrdinal: number[],
-  nodeCount: number,
-  rawEdgeCount: number,
-  ordinalToSuccessorStartOffset: Int32Array,
-  ordinalToPredecessorStartOffset: Int32Array,
-  ordinalToSuccessorCursor: Int32Array,
-  ordinalToPredecessorCursor: Int32Array,
-): {
-  offsetToSuccessorOrdinal: Int32Array
-  offsetToSuccessorEdgeIndex: Int32Array
-  offsetToPredecessorOrdinal: Int32Array
-  offsetToPredecessorEdgeIndex: Int32Array
-} => {
-  const totalEdges = ordinalToSuccessorStartOffset[nodeCount]!
-  const offsetToSuccessorOrdinal = new Int32Array(totalEdges)
-  const offsetToSuccessorEdgeIndex = new Int32Array(totalEdges)
-  const offsetToPredecessorOrdinal = new Int32Array(totalEdges)
-  const offsetToPredecessorEdgeIndex = new Int32Array(totalEdges)
-
-  ordinalToSuccessorCursor.fill(0)
-  ordinalToPredecessorCursor.fill(0)
-  for (let edgeOrdinal = 0; edgeOrdinal < rawEdgeCount; edgeOrdinal++) {
-    const edgeIndex = edgeOrdinal * EDGE_FIELD_COUNT
-    const fromNodeOrdinal = resolveIdToOrdinal(
-      idToOrdinal,
-      edges[edgeIndex + EDGE_FROM_OFFSET]!,
-    )
-    const toNodeOrdinal = resolveIdToOrdinal(
-      idToOrdinal,
-      edges[edgeIndex + EDGE_TO_OFFSET]!,
-    )
-    if (fromNodeOrdinal === -1 || toNodeOrdinal === -1) {
-      continue
+  const offsetToSuccessorOrdinal = new Int32Array(edgeCount)
+  const offsetToSuccessorEdgeIndex = new Int32Array(edgeCount)
+  const ordinalToNextOffset = computeStartOffsets(ordinalToSuccessorCount)
+  for (let edge = 0; edge < edges.length; edge += EDGE_FIELD_COUNT) {
+    const fromOrdinal = idToOrdinal[edges[edge + EDGE_FROM_OFFSET]!]
+    const toOrdinal = idToOrdinal[edges[edge + EDGE_TO_OFFSET]!]
+    if (fromOrdinal !== undefined && toOrdinal !== undefined) {
+      const offset = ordinalToNextOffset[fromOrdinal]!++
+      offsetToSuccessorOrdinal[offset] = toOrdinal
+      offsetToSuccessorEdgeIndex[offset] = edge
     }
-
-    const successorOffset =
-      ordinalToSuccessorStartOffset[fromNodeOrdinal]! +
-      ordinalToSuccessorCursor[fromNodeOrdinal]!
-    offsetToSuccessorOrdinal[successorOffset] = toNodeOrdinal
-    offsetToSuccessorEdgeIndex[successorOffset] = edgeIndex
-    ordinalToSuccessorCursor[fromNodeOrdinal]!++
-
-    const predecessorOffset =
-      ordinalToPredecessorStartOffset[toNodeOrdinal]! +
-      ordinalToPredecessorCursor[toNodeOrdinal]!
-    offsetToPredecessorOrdinal[predecessorOffset] = fromNodeOrdinal
-    offsetToPredecessorEdgeIndex[predecessorOffset] = edgeIndex
-    ordinalToPredecessorCursor[toNodeOrdinal]!++
   }
 
-  return {
+  return nodeAdjacencyGraphFromSuccessors(
+    ordinalToSuccessorCount,
     offsetToSuccessorOrdinal,
     offsetToSuccessorEdgeIndex,
-    offsetToPredecessorOrdinal,
-    offsetToPredecessorEdgeIndex,
-  }
+  )
 }
-
-/**
- * Resolves a node id to its ordinal, or -1 for ids of nodes that don't exist,
- * which JSC's `HeapSnapshotBuilder` sometimes outputs edge endpoints for.
- */
-const resolveIdToOrdinal = (idToOrdinal: number[], id: number): number =>
-  idToOrdinal[id] ?? -1
 
 /**
  * Yields each node, and records each node whose class name index matches no
