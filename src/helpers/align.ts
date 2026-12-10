@@ -83,7 +83,7 @@ export const alignPositions = (
     Math.ceil(Math.sqrt(base.length + current.length)),
   )
   let consideredPairs = 0
-  let pairs: Int32Array | undefined
+  let alignment: Alignment | undefined
   for (let slack = 1; ; slack = Math.min(2 * slack, slackLimit)) {
     // The band always spans the diagonals between `0` and the lists' length
     // difference, because every pair on them leaves only the positions the
@@ -94,18 +94,19 @@ export const alignPositions = (
       lowestDiagonal: Math.min(0, lengthDifference) - slack,
       highestDiagonal: Math.max(0, lengthDifference) + slack,
     }
-    consideredPairs +=
-      base.length *
-      Math.min(band.highestDiagonal - band.lowestDiagonal + 1, current.length)
+    const width = band.highestDiagonal - band.lowestDiagonal + 1
+    consideredPairs += base.length * Math.min(width, current.length)
     if (consideredPairs > BAND_PAIRS_LIMIT) {
-      return pairs ?? pairEqualPositions(base, current)
+      return alignment?.pairs ?? pairEqualPositions(base, current)
     }
-    pairs = alignInBand(base, current, band, costs)
+    alignment = alignInBand(base, current, band, costs)
     if (
       slack >= slackLimit ||
-      isProvenCheapest(base, current, pairs, band, costs)
+      // An alignment with a pair outside the band leaves more positions
+      // unpaired than the band's width, each costing at least UNPAIRED_COST.
+      alignment.cost <= UNPAIRED_COST * width
     ) {
-      return pairs
+      return alignment.pairs
     }
   }
 }
@@ -159,13 +160,13 @@ const MINIMUM_SLACK_LIMIT = 32
 
 /**
  * The pairs {@link alignPositions}'s passes consider in total, past which it
- * stops widening its band. A pass takes about 200 nanoseconds per pair.
+ * stops widening its band. A pass takes about 50 nanoseconds per pair.
  *
  * It is about 20 times the most any group of same-named functions in the
  * committed examples considers. Aligning every executing line of a large file
  * can exceed it: the 3,397 and 3,443 lines of TypeScript's `typescript.js` in
- * `javascript.node-pprof.cpu-lines` align in 348 milliseconds, pairing 1,830
- * lines where a limit of 2^22 pairs 1,842 in 800.
+ * `javascript.node-pprof.cpu-lines` align in 44 milliseconds, pairing 1,830
+ * lines where a limit of 2^22 pairs 1,842 in 115.
  */
 export const BAND_PAIRS_LIMIT = 2 ** 20
 
@@ -195,413 +196,95 @@ const pairEqualPositions = (
   return pairs
 }
 
-/** Returns the cheapest alignment of the lists among those pairing only in the band. */
+type Alignment = { pairs: Int32Array; cost: number }
+
+/**
+ * Returns the cheapest alignment of the lists among those pairing only in the
+ * band, and its cost.
+ *
+ * An alignment ending in a pair costs its sum so far, excluding the unpaired
+ * positions after the pair. A pair saves its two positions' unpaired costs, and
+ * extends any alignment before it for its offset's cost, plus `offsetChange`
+ * when the offsets differ. Offsets are equal only for pairs at increasing
+ * indices, because both lists are strictly increasing.
+ */
 const alignInBand = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  band: Band,
-  costs: Costs,
-): Int32Array => {
-  const pairs = new Int32Array(base.length).fill(-1)
-  alignRange(base, current, pairs, band, costs, {
-    baseStart: 0,
-    baseEnd: base.length,
-    currentStart: 0,
-    currentEnd: current.length,
-    startOffset: 0,
-    endOffset: undefined,
-  })
-  return pairs
-}
-
-/**
- * A subproblem: the positions from each start to each end, exclusive, between
- * the pairs whose offsets are {@link startOffset} and {@link endOffset}.
- */
-type Range = {
-  baseStart: number
-  baseEnd: number
-  currentStart: number
-  currentEnd: number
-
-  startOffset: number
-
-  /** `undefined` when no pair follows, so the last pair's offset is free. */
-  endOffset: number | undefined
-}
-
-/**
- * Records in `pairs` the cheapest alignment of the range among those pairing
- * only in the band.
- *
- * It splits the range at the pairs beside its middle base position and recurses
- * on each side. Each level of recursion keeps only one row of costs per pass,
- * so memory stays linear in the lists' lengths plus the band's pairs, as in
- * Hirschberg's linear-space longest common subsequence
- * ([Hirschberg 1975](https://doi.org/10.1145/360825.360861)).
- */
-const alignRange = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  pairs: Int32Array,
-  band: Band,
-  costs: Costs,
-  range: Range,
-) => {
-  if (
-    range.baseStart === range.baseEnd ||
-    range.currentStart === range.currentEnd
-  ) {
-    return
-  }
-
-  const { before, after } = splitRange(base, current, band, costs, range)
-  if (before) {
-    pairs[before.base] = before.current
-    alignRange(base, current, pairs, band, costs, {
-      ...range,
-      baseEnd: before.base,
-      currentEnd: before.current,
-      endOffset: current[before.current]! - base[before.base]!,
-    })
-  }
-  if (after) {
-    pairs[after.base] = after.current
-    alignRange(base, current, pairs, band, costs, {
-      ...range,
-      baseStart: after.base + 1,
-      currentStart: after.current + 1,
-      startOffset: current[after.current]! - base[after.base]!,
-    })
-  }
-}
-
-/** Indices into a diff's base and current lists. */
-type Pair = { base: number; current: number }
-
-/**
- * Returns the last pair before the range's middle base position and the first
- * pair at or after it, of an optimal alignment of the range. Either is
- * `undefined` when the alignment pairs nothing on its side.
- */
-const splitRange = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  band: Band,
-  costs: Costs,
-  range: Range,
-): { before?: Pair; after?: Pair } => {
-  const { baseStart, baseEnd, currentStart, currentEnd, endOffset } = range
-  const middle = baseStart + ((baseEnd - baseStart) >> 1)
-  const first = forwardFrontier(base, current, band, costs, range, middle)
-  const second = backwardFrontier(base, current, band, costs, range, middle)
-  const join = cheapestJoin(
-    first,
-    second,
-    currentEnd - currentStart,
-    endOffset === undefined,
-    costs,
-  )
-  return {
-    before:
-      join.first.row === -1
-        ? undefined
-        : {
-            base: baseStart + join.first.row,
-            current: currentStart + join.first.column,
-          },
-    after:
-      join.second.row === -1
-        ? undefined
-        : {
-            base: baseEnd - 1 - join.second.row,
-            current: currentEnd - 1 - join.second.column,
-          },
-  }
-}
-
-/**
- * The cheapest alignments of every row of a pass, each ending in a pair, keyed
- * two ways for joining with another pass.
- */
-type Frontier = {
-  /**
-   * At index `k`, the cost of the cheapest alignment whose last pair's column
-   * is before `k`.
-   */
-  costs: Float64Array
-
-  /** The last pair of the alignment {@link costs} has at index `k`. */
-  pairAt: (k: number) => FrontierPair
-
-  /** The last pair of the cheapest alignment whose last pair has each offset. */
-  pairsByOffset: Map<number, FrontierPair>
-}
-
-/**
- * A pair ending an alignment of a pass's rows, or the pair before them at row
- * and column `-1`, with the alignment's cost.
- */
-type FrontierPair = { cost: number; row: number; column: number }
-
-/** Aligns the range's base positions before {@link middle} from its start. */
-const forwardFrontier = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
+  base: readonly number[],
+  current: readonly number[],
   { lowestDiagonal, highestDiagonal }: Band,
   costs: Costs,
-  { baseStart, currentStart, currentEnd, startOffset }: Range,
-  middle: number,
-): Frontier => {
-  const rows = new Float64Array(middle - baseStart)
-  for (let row = 0; row < rows.length; row++) {
-    rows[row] = base[baseStart + row]!
-  }
-  const columns = new Float64Array(currentEnd - currentStart)
-  for (let column = 0; column < columns.length; column++) {
-    columns[column] = current[currentStart + column]!
-  }
-  // A pass's row and column index the range from its start, so a pair's
-  // diagonal is its column minus its row plus the range's own diagonal.
-  return alignmentFrontier(rows, columns, startOffset, costs, {
-    lowestShift: lowestDiagonal - (currentStart - baseStart),
-    highestShift: highestDiagonal - (currentStart - baseStart),
-  })
-}
+): Alignment => {
+  const width = current.length
+  // A cell is a pair in the band, numbered row by row. `-1` is the start.
+  const stride = Math.min(highestDiagonal - lowestDiagonal + 1, width)
+  const firstColumnOf = (row: number) => Math.max(0, row + lowestDiagonal)
+  const previousCells = new Int32Array(base.length * stride)
 
-/**
- * Aligns the range's base positions from {@link middle} on, mirrored to run
- * from the range's end.
- */
-const backwardFrontier = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  { lowestDiagonal, highestDiagonal }: Band,
-  costs: Costs,
-  { baseEnd, currentStart, currentEnd, endOffset }: Range,
-  middle: number,
-): Frontier => {
-  const rows = new Float64Array(baseEnd - middle)
-  for (let row = 0; row < rows.length; row++) {
-    rows[row] = -base[baseEnd - 1 - row]!
-  }
-  const columns = new Float64Array(currentEnd - currentStart)
-  for (let column = 0; column < columns.length; column++) {
-    columns[column] = -current[currentEnd - 1 - column]!
-  }
-  // The mirrored pass counts rows and columns from the range's ends, which
-  // negates the diagonal.
-  return alignmentFrontier(
-    rows,
-    columns,
-    endOffset === undefined ? undefined : -endOffset,
-    costs,
-    {
-      lowestShift: currentEnd - baseEnd - highestDiagonal,
-      highestShift: currentEnd - baseEnd - lowestDiagonal,
-    },
+  // At index `k`, the cheapest alignment whose last pair's column is before `k`.
+  const prefixCosts = new Float64Array(width + 1).fill(
+    UNPAIRED_COST * (base.length + width),
   )
-}
-
-/**
- * The columns a pass pairs with each row: from the row plus
- * {@link lowestShift} to the row plus {@link highestShift}.
- */
-type ColumnShifts = { lowestShift: number; highestShift: number }
-
-/**
- * Aligns every row with a prefix of the columns, pairing each row only with the
- * columns {@link ColumnShifts} allows, and keeping only the cheapest alignments
- * a following pair could extend.
- *
- * An alignment's cost excludes the unpaired positions after its last pair, as
- * `cost - UNPAIRED_COST * (row + column)`. A pair extends any alignment before
- * it for its offset's cost less `2 * UNPAIRED_COST`, plus `offsetChange`
- * when the offsets differ. Offsets are equal only for pairs in increasing rows
- * and columns, because both lists are strictly increasing.
- */
-const alignmentFrontier = (
-  rows: Float64Array,
-  columns: Float64Array,
-  startOffset: number | undefined,
-  alignmentCosts: Costs,
-  { lowestShift, highestShift }: ColumnShifts,
-): Frontier => {
-  const width = columns.length
-  const startCost = 2 * UNPAIRED_COST
-  const costs = new Float64Array(width + 1).fill(startCost)
-  const costRows = new Int32Array(width + 1).fill(-1)
-  const costColumns = new Int32Array(width + 1).fill(-1)
-  const pairsByOffset = new Map<number, FrontierPair>()
-  if (startOffset !== undefined) {
-    pairsByOffset.set(startOffset, { cost: startCost, row: -1, column: -1 })
+  const prefixCells = new Int32Array(width + 1).fill(-1)
+  const propagate = (column: number) => {
+    if (prefixCosts[column]! < prefixCosts[column + 1]!) {
+      prefixCosts[column + 1] = prefixCosts[column]!
+      prefixCells[column + 1] = prefixCells[column]!
+    }
   }
-  const anyOffsetCost = startOffset === undefined ? startCost : Infinity
-
+  const lastByOffset = new Map([[0, { cost: prefixCosts[0]!, cell: -1 }]])
   const rowCosts = new Float64Array(width)
-  for (let row = 0; row < rows.length; row++) {
-    const position = rows[row]!
-    const firstColumn = Math.max(0, row + lowestShift)
-    const lastColumn = Math.min(width - 1, row + highestShift)
+
+  for (let row = 0; row < base.length; row++) {
+    const firstColumn = firstColumnOf(row)
+    const lastColumn = Math.min(width - 1, row + highestDiagonal)
+    const firstCell = row * stride - firstColumn
     for (let column = firstColumn; column <= lastColumn; column++) {
-      const offset = columns[column]! - position
-      const previous = pairsByOffset.get(offset)
+      const cell = firstCell + column
+      const offset = current[column]! - base[row]!
+      const last = lastByOffset.get(offset)
+      const changedCost = prefixCosts[column]! + costs.offsetChange
+      const keepsOffset = last !== undefined && last.cost <= changedCost
       const cost =
-        Math.min(
-          costs[column]! + alignmentCosts.offsetChange,
-          anyOffsetCost,
-          previous?.cost ?? Infinity,
-        ) -
-        2 * UNPAIRED_COST +
-        alignmentCosts.offset * Math.abs(offset)
+        (keepsOffset ? last.cost : changedCost) +
+        costs.offset * Math.abs(offset) -
+        2 * UNPAIRED_COST
       rowCosts[column] = cost
+      previousCells[cell] = keepsOffset ? last.cell : prefixCells[column]!
 
       // No other pair in the row has this offset. Extending an alignment always
       // lowers its cost, because an offset's cost is less than
       // 2 * UNPAIRED_COST. The latest pair with an offset is therefore the
       // cheapest.
-      if (previous) {
-        previous.cost = cost
-        previous.row = row
-        previous.column = column
+      if (last) {
+        last.cost = cost
+        last.cell = cell
       } else {
-        pairsByOffset.set(offset, { cost, row, column })
+        lastByOffset.set(offset, { cost, cell })
       }
     }
 
     // The next row's columns start at most one past this row's, so propagating
     // the prefix minimums through this row's columns keeps them current for it.
     for (let column = firstColumn; column <= lastColumn; column++) {
-      propagatePrefixMinimum(costs, costRows, costColumns, column)
-      if (rowCosts[column]! < costs[column + 1]!) {
-        costs[column + 1] = rowCosts[column]!
-        costRows[column + 1] = row
-        costColumns[column + 1] = column
+      propagate(column)
+      if (rowCosts[column]! < prefixCosts[column + 1]!) {
+        prefixCosts[column + 1] = rowCosts[column]!
+        prefixCells[column + 1] = firstCell + column
       }
     }
   }
   for (let column = 0; column < width; column++) {
-    propagatePrefixMinimum(costs, costRows, costColumns, column)
+    propagate(column)
   }
 
-  return {
-    costs,
-    pairAt: k => ({
-      cost: costs[k]!,
-      row: costRows[k]!,
-      column: costColumns[k]!,
-    }),
-    pairsByOffset,
+  const pairs = new Int32Array(base.length).fill(-1)
+  for (
+    let cell = prefixCells[width]!;
+    cell !== -1;
+    cell = previousCells[cell]!
+  ) {
+    const row = Math.floor(cell / stride)
+    pairs[row] = firstColumnOf(row) + (cell % stride)
   }
-}
-
-const propagatePrefixMinimum = (
-  costs: Float64Array,
-  costRows: Int32Array,
-  costColumns: Int32Array,
-  column: number,
-) => {
-  if (costs[column]! < costs[column + 1]!) {
-    costs[column + 1] = costs[column]!
-    costRows[column + 1] = costRows[column]!
-    costColumns[column + 1] = costColumns[column]!
-  }
-}
-
-/**
- * Returns the pairs of a forward and a backward frontier over a range of
- * {@link width} current positions whose alignments join most cheaply.
- * {@link isEndFree} is whether no pair follows the range. Two pairs join at no
- * cost when their offsets are equal.
- */
-const cheapestJoin = (
-  first: Frontier,
-  second: Frontier,
-  width: number,
-  isEndFree: boolean,
-  costs: Costs,
-): { first: FrontierPair; second: FrontierPair } => {
-  // The first pass's pair must precede the second's in the current positions,
-  // so their columns, counted from opposite ends, sum to less than the width.
-  let bestCost = Infinity
-  let bestFirst: FrontierPair | undefined
-  let bestSecond: FrontierPair | undefined
-  for (const [offset, firstPair] of first.pairsByOffset) {
-    const secondPair = second.pairsByOffset.get(-offset)
-    if (secondPair && firstPair.cost + secondPair.cost < bestCost) {
-      bestCost = firstPair.cost + secondPair.cost
-      bestFirst = firstPair
-      bestSecond = secondPair
-    }
-  }
-  if (isEndFree) {
-    const cost = first.costs[width]! + second.costs[0]!
-    if (cost < bestCost) {
-      bestCost = cost
-      bestFirst = first.pairAt(width)
-      bestSecond = second.pairAt(0)
-    }
-  }
-  for (let split = 0; split <= width; split++) {
-    const cost =
-      first.costs[split]! + second.costs[width - split]! + costs.offsetChange
-    if (cost < bestCost) {
-      bestCost = cost
-      bestFirst = first.pairAt(split)
-      bestSecond = second.pairAt(width - split)
-    }
-  }
-  return { first: bestFirst!, second: bestSecond! }
-}
-
-/**
- * Whether the cheapest alignment in the band is the cheapest of all: the band
- * covers every pair, or the alignment costs no more than any alignment with a
- * pair outside the band could.
- */
-const isProvenCheapest = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  pairs: Int32Array,
-  { lowestDiagonal, highestDiagonal }: Band,
-  costs: Costs,
-): boolean => {
-  if (lowestDiagonal <= -base.length && highestDiagonal >= current.length) {
-    return true
-  }
-  // An alignment with a pair outside the band leaves more positions unpaired
-  // than the band's width allows, each costing at least UNPAIRED_COST.
-  const outsideCost = UNPAIRED_COST * (highestDiagonal - lowestDiagonal + 1)
-  return alignmentCost(base, current, pairs, costs) <= outsideCost
-}
-
-/** The cost {@link alignPositions} minimizes, of the given pairs. */
-const alignmentCost = (
-  base: ArrayLike<number>,
-  current: ArrayLike<number>,
-  pairs: Int32Array,
-  costs: Costs,
-): number => {
-  let paired = 0
-  let offsetsCost = 0
-  let offsetChanges = 0
-  let previousOffset = 0
-  for (let index = 0; index < pairs.length; index++) {
-    const pair = pairs[index]!
-    if (pair === -1) {
-      continue
-    }
-    paired++
-    const offset = current[pair]! - base[index]!
-    offsetsCost += costs.offset * Math.abs(offset)
-    if (offset !== previousOffset) {
-      offsetChanges++
-    }
-    previousOffset = offset
-  }
-  return (
-    UNPAIRED_COST * (base.length + current.length - 2 * paired) +
-    costs.offsetChange * offsetChanges +
-    offsetsCost
-  )
+  return { pairs, cost: prefixCosts[width]! }
 }
