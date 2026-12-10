@@ -1,143 +1,13 @@
-/**
- * Reports how the committed examples are categorized, so a change to a
- * categorization rule can be judged against real inputs rather than by reading
- * the rule.
- *
- * Usage:
- * - The default report reads the generated `examples/output/` and prints which
- *   categories each example emits, and which no example emits
- * - `--rule <pattern>` runs every `examples/input/` profile through the
- *   pipeline and reports the function names a candidate name-matching rule
- *   matches, grouped by the category each name has today. The categorizing
- *   principles in `src/origins/CLAUDE.md` require a long-tail rule to record
- *   what it matches and misses
- */
-
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { openInputAsBlob } from '../src/cli/input.ts'
 import { profileToMdAsync } from '../src/formats/index.ts'
 import type { DeepReadonly } from '../src/helpers/types.ts'
-import { FUNCTION_CATEGORY_SET } from '../src/modalities/category-sets.ts'
 import type { FunctionCategory } from '../src/modalities/category-sets.ts'
-import { formatCategory } from '../src/modalities/category.ts'
-import { HEAP_SNAPSHOT_NODE_CATEGORY_SET } from '../src/modalities/heap-snapshot/type.ts'
-import { CATEGORY_SETS } from '../src/modalities/registry.ts'
-import type { EntryCategory } from '../src/modalities/registry.ts'
 import type { ProfileEntry } from '../src/options.ts'
 import { defaultCategorizeFunctions } from '../src/options.ts'
 
-const OUTPUT_DIRECTORY = `examples/output`
 const INPUT_DIRECTORY = `examples/input`
-
-const reportCategories = (): void => {
-  const filenames = readdirSync(OUTPUT_DIRECTORY).filter(filename =>
-    filename.endsWith(`.md`),
-  )
-  const setToCategoryToFilenames = groupExamplesByCategory(filenames)
-
-  console.log(`${filenames.length} examples`)
-  for (const [
-    { noun, categories },
-    categoryToFilenames,
-  ] of setToCategoryToFilenames) {
-    console.log(`\n${noun} categories\n`)
-    printEmittedCategories(categoryToFilenames)
-    printUnemittedCategories(categories, categoryToFilenames)
-  }
-}
-
-/** The filenames of the examples emitting each category, per category set. */
-const groupExamplesByCategory = (
-  filenames: readonly string[],
-): Map<(typeof CATEGORY_SETS)[number], Map<string, string[]>> => {
-  const setToCategoryToFilenames = new Map(
-    CATEGORY_SETS.map(set => [set, new Map<string, string[]>()]),
-  )
-  for (const filename of filenames) {
-    const output = readFileSync(join(OUTPUT_DIRECTORY, filename), `utf8`)
-    const categoryToFilenames = setToCategoryToFilenames.get(
-      isHeapSnapshot(output)
-        ? HEAP_SNAPSHOT_NODE_CATEGORY_SET
-        : FUNCTION_CATEGORY_SET,
-    )!
-    for (const category of emittedCategories(output)) {
-      let categoryFilenames = categoryToFilenames.get(category)
-      if (!categoryFilenames) {
-        categoryFilenames = []
-        categoryToFilenames.set(category, categoryFilenames)
-      }
-      categoryFilenames.push(filename)
-    }
-  }
-  return setToCategoryToFilenames
-}
-
-/**
- * A heap snapshot uses its own set of categories, sharing several names with
- * the function categories.
- */
-const isHeapSnapshot = (output: string): boolean =>
-  output.startsWith(`# Heap snapshot`)
-
-/**
- * The categories {@link output} emits, by their displayed name.
- *
- * Read from the generated Markdown rather than by re-running the pipeline, so
- * the report covers every modality through the table each one writes.
- */
-const emittedCategories = (output: string): Set<string> => {
-  const categories = new Set<string>()
-  let inCategoryTable = false
-  for (const line of output.split(`\n`)) {
-    if (line.startsWith(`| Category`)) {
-      inCategoryTable = true
-      continue
-    }
-    if (!inCategoryTable) {
-      continue
-    }
-    if (!line.startsWith(`|`)) {
-      inCategoryTable = false
-      continue
-    }
-    const category = CATEGORY_ROW.exec(line)?.groups!.category
-    if (category !== undefined && category !== `-`) {
-      categories.add(category)
-    }
-  }
-  return categories
-}
-
-/** A row of an emitted `| Category | … |` table, which every modality writes. */
-const CATEGORY_ROW =
-  /^\| (?<category>[A-Z](?:[A-Za-z0-9 -]*[A-Za-z0-9-])?) +\|/u
-
-const printEmittedCategories = (
-  categoryToFilenames: Map<string, string[]>,
-): void => {
-  const rows = [...categoryToFilenames].sort(
-    ([, filenames1], [, filenames2]) => filenames2.length - filenames1.length,
-  )
-  const width = Math.max(...rows.map(([category]) => category.length))
-  for (const [category, filenames] of rows) {
-    console.log(
-      `  ${category.padEnd(width)}  ${String(filenames.length).padStart(3)} examples  ${filenames[0]}${filenames.length > 1 ? ` …` : ``}`,
-    )
-  }
-}
-
-const printUnemittedCategories = (
-  categories: readonly EntryCategory[],
-  categoryToFilenames: Map<string, string[]>,
-): void => {
-  const unemitted = categories
-    .map(category => formatCategory(category))
-    .filter(category => !categoryToFilenames.has(category))
-  if (unemitted.length > 0) {
-    console.log(`  no example emits: ${unemitted.join(`, `)}`)
-  }
-}
 
 /**
  * Reports the function names {@link pattern} matches across every committed
@@ -254,14 +124,9 @@ const printMatchedNames = (categoryToNames: Map<string, Set<string>>): void => {
   }
 }
 
-const ruleIndex = process.argv.indexOf(`--rule`)
-if (ruleIndex === -1) {
-  reportCategories()
-} else {
-  const pattern = process.argv[ruleIndex + 1]
-  if (pattern === undefined) {
-    console.error(`--rule needs a pattern`)
-    process.exit(1)
-  }
-  await reportRuleMatches(pattern)
+const pattern = process.argv[2]
+if (pattern === undefined) {
+  console.error(`usage: pnpm categories <pattern>`)
+  process.exit(1)
 }
+await reportRuleMatches(pattern)
