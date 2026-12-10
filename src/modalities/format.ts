@@ -20,6 +20,12 @@ import type {
   AggregatedProfileEntry,
   FormattingProfileToMdOptions,
 } from '../options.ts'
+import {
+  formatCategoryTables,
+  formatOverallTable,
+  rankEntities,
+} from './category.ts'
+import type { EntityRanking } from './category.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import { phraseOf } from './measure.ts'
 import type { Metric, MetricImprovement } from './metric.ts'
@@ -113,54 +119,6 @@ export const formatZeroTotalNote = (
     phrasing`No ${phraseOf(metric, `pastParticipleVerbPhrase`)}${scope}.`,
   )
 
-/**
- * The name displayed for {@link category}, from any modality's set of
- * categories.
- *
- * A category's value is an identifier, so its displayed name capitalizes it and
- * spells out the abbreviations and run-together words a reader would otherwise
- * expand. Categories both modalities define share a name.
- */
-export const formatCategory = (category: EntryCategory): string =>
-  CATEGORY_NAMES[category]
-
-const CATEGORY_NAMES: Record<EntryCategory, string> = {
-  ours: `Ours`,
-  'third-party': `Third-party`,
-  stdlib: `Standard library`,
-  native: `Native`,
-  unknown: `Unknown`,
-  'garbage-collector': `Garbage collector`,
-  compiler: `Compiler`,
-  jit: `JIT`,
-  kernel: `Kernel`,
-  idle: `Idle`,
-  object: `Object`,
-  array: `Array`,
-  string: `String`,
-  'concatenated-string': `Concatenated string`,
-  'sliced-string': `Sliced string`,
-  function: `Function`,
-  code: `Code`,
-  regexp: `Regular expression`,
-  number: `Number`,
-  'big-number': `Big number`,
-  symbol: `Symbol`,
-  'object-shape': `Object shape`,
-  internal: `Internal`,
-  synthetic: `Synthetic`,
-  script: `Script`,
-  parsing: `Parsing`,
-  compilation: `Compilation`,
-  'garbage-collection-pause': `Garbage collection pause`,
-  'garbage-collection': `Garbage collection`,
-  style: `Style`,
-  layout: `Layout`,
-  paint: `Paint`,
-  io: `I/O`,
-  other: `Other`,
-}
-
 export type NamedFunction = {
   name: string
   location?: SourceLocation
@@ -216,20 +174,14 @@ export const resolveEntryFilter = ({
   return { ...options, showEntry: () => true }
 }
 
-type DiffEntityCategories<Entity> = {
-  categories: EntryCategory[]
-  categoryOf: (entity: Entity) => EntryCategory
-}
-
 /**
  * A diff's ranking of entities by one measure: the entities whose value
  * increased and decreased the most, overall and within each category.
  */
-type DiffEntityRanking<Entity> = {
-  increases: ActiveDiffEntity<Entity>[]
-  decreases: ActiveDiffEntity<Entity>[]
-  categoryRankings: DiffCategoryRanking<ActiveDiffEntity<Entity>>[]
-
+type DiffEntityRanking<Entity> = Record<
+  DiffChange,
+  EntityRanking<ActiveDiffEntity<Entity>>
+> & {
   /** The least share a category accounts for to get its own ranking. */
   minCategoryShare: number
 
@@ -243,37 +195,42 @@ type DiffEntityRanking<Entity> = {
 /** A diffed entity paired with its base and current values for one measure. */
 export type ActiveDiffEntity<Entity> = {
   entity: Entity
+  category?: EntryCategory
   baseValue: number
   currentValue: number
 }
 
-/** One category's own increases and decreases within a diff ranking. */
-type DiffCategoryRanking<Item> = {
-  category: EntryCategory
-  increases: Item[]
-  decreases: Item[]
-}
-
 /**
- * Selects the entities whose measure increased and decreased the most from
- * {@link candidates}, keeping only those active on at least one side and shown
- * by {@link options}, as {@link rankDiffEntities} does.
+ * Selects the entities whose {@link valueOf} increased and decreased the most,
+ * keeping only those active on at least one side and shown by {@link options},
+ * as {@link rankDiffEntities} does.
  */
 export const selectDiffEntities = <
-  Entity extends Diff<DeepReadonly<AggregatedProfileEntry>>,
+  Entry extends DeepReadonly<AggregatedProfileEntry>,
+  Entity extends { category?: EntryCategory },
 >(
-  candidates: ActiveDiffEntity<Entity>[],
+  entities: readonly (Entity & Diff<Entry>)[],
+  valueOf: (entry: Entry, side: keyof DiffSides) => number,
   sides: DiffSides,
   options: FormattingProfileToMdOptions,
-  categories?: DiffEntityCategories<Entity>,
-): DiffEntityRanking<Entity> => {
-  const active = candidates.filter(
-    ({ entity, baseValue, currentValue }) =>
-      (baseValue !== 0 || currentValue !== 0) &&
-      showDiffEntity(entity, sides, options.showEntry),
+  categories: readonly EntryCategory[] = [],
+): DiffEntityRanking<Entity & Diff<Entry>> =>
+  rankDiffEntities(
+    entities
+      .map(entity => ({
+        entity,
+        category: entity.category,
+        baseValue: entity.base ? valueOf(entity.base, `base`) : 0,
+        currentValue: entity.current ? valueOf(entity.current, `current`) : 0,
+      }))
+      .filter(
+        ({ entity, baseValue, currentValue }) =>
+          (baseValue !== 0 || currentValue !== 0) &&
+          showDiffEntity(entity, sides, options.showEntry),
+      ),
+    options,
+    categories,
   )
-  return rankDiffEntities(active, options, categories)
-}
 
 /** Whether {@link showEntry} shows a diffed entity's entry on either side. */
 export const showDiffEntity = <
@@ -301,39 +258,15 @@ export const rankDiffEntities = <Entity>(
     topN,
     minCategoryShare,
   }: Pick<FormattingProfileToMdOptions, `topN` | `minCategoryShare`>,
-  categories?: DiffEntityCategories<Entity>,
+  categories: readonly EntryCategory[] = [],
 ): DiffEntityRanking<Entity> => {
-  const increased = entities.filter(
-    ({ baseValue, currentValue }) => currentValue > baseValue,
-  )
-  const decreased = entities.filter(
-    ({ baseValue, currentValue }) => currentValue < baseValue,
-  )
-  const topIncreases = (entities: ActiveDiffEntity<Entity>[]) =>
-    selectTopN(
-      entities,
-      topN,
-      ({ baseValue, currentValue }) => currentValue - baseValue,
-    )
-  const topDecreases = (entities: ActiveDiffEntity<Entity>[]) =>
-    selectTopN(
-      entities,
-      topN,
-      ({ baseValue, currentValue }) => baseValue - currentValue,
-    )
-
+  const deltaOf = ({ baseValue, currentValue }: ActiveDiffEntity<Entity>) =>
+    currentValue - baseValue
+  const rank = (changed: ActiveDiffEntity<Entity>[]) =>
+    rankEntities({ entities: changed, categories, valueOf: deltaOf, topN })
   return {
-    increases: topIncreases(increased),
-    decreases: topDecreases(decreased),
-    categoryRankings: (categories?.categories ?? []).map(category => {
-      const inCategory = ({ entity }: ActiveDiffEntity<Entity>) =>
-        categories!.categoryOf(entity) === category
-      return {
-        category,
-        increases: topIncreases(increased.filter(inCategory)),
-        decreases: topDecreases(decreased.filter(inCategory)),
-      }
-    }),
+    increase: rank(entities.filter(entity => deltaOf(entity) > 0)),
+    decrease: rank(entities.filter(entity => deltaOf(entity) < 0)),
     minCategoryShare,
     hasActive: entities.length > 0,
   }
@@ -384,12 +317,14 @@ export const formatDiffMeasureSections = <Entity, Row>({
         headingLevel: headingLevel + 1,
         subtitle,
         sentence: diffRankingSentence(entities.plural, change, description),
-        columns,
-        ...changedEntities(change, ranking),
-        categoryRankings: ranking.categoryRankings,
+        ranking: ranking[change],
         selfValueNoun,
         minCategoryShare: ranking.minCategoryShare,
-        rowOf: ({ entity }) => rowOf(entity),
+        formatEntityTable: ranked =>
+          formatDiffTable(
+            columns,
+            ranked.map(({ entity }) => rowOf(entity)),
+          ),
       }),
   })
 
@@ -460,53 +395,43 @@ export const FUNCTION_NOUN: EntityNoun = {
   plural: `Functions`,
 }
 
-const formatDiffRankingSections = <Entity, Row>({
+const formatDiffRankingSections = <Entity>({
   headingLevel,
   subtitle,
   sentence,
-  columns,
-  entities,
-  categoryRankings,
+  ranking,
   selfValueNoun,
   minCategoryShare,
-  entitiesOf,
-  rowOf,
+  formatEntityTable,
 }: {
   headingLevel: number
   subtitle: string
   sentence: Phrase
-  columns: Table<Row>
-  entities: Entity[]
-  categoryRankings: DiffCategoryRanking<Entity>[]
+  ranking: EntityRanking<Entity>
 
   /** The self value a category's share is of, e.g. "self samples". */
   selfValueNoun: Phrase
   minCategoryShare: number
-  entitiesOf: (ranking: DiffCategoryRanking<Entity>) => Entity[]
-  rowOf: (entity: Entity) => Diff<Row>
+  formatEntityTable: (entities: Entity[]) => RootContent
 }): RootContent[] => {
-  if (entities.length === 0) {
+  if (ranking.rankedEntities.length === 0) {
     return []
   }
 
-  const categoryEntities = categoryRankings.map(ranking => ({
-    category: ranking.category,
-    entities: entitiesOf(ranking),
-  }))
+  const categoryTables = formatCategoryTables(
+    ranking,
+    formatEntityTable,
+    headingLevel + 1,
+  )
   return [
     heading(headingLevel, subtitle),
     paragraph(
-      categoryEntities.some(({ entities }) => entities.length > 0)
+      categoryTables.length > 0
         ? phrasing`${sentence} ${formatDiffCategoryShareSentence(minCategoryShare, selfValueNoun)}`
         : sentence,
     ),
-    ...formatDiffRankingTables({
-      headingLevel: headingLevel + 1,
-      columns,
-      entities,
-      categoryEntities,
-      rowOf,
-    }),
+    ...formatOverallTable(ranking, formatEntityTable),
+    ...categoryTables,
   ]
 }
 
@@ -521,57 +446,6 @@ const formatDiffCategoryShareSentence = (
   phrasing`Categories account for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun} on the base or the current side.`
 
 /**
- * The table ranking {@link entities}, followed by the per-category tables
- * repeating that ranking within each category.
- *
- * A category ranking exactly {@link entities} repeats the overall table, which
- * then shows once, under the heading naming the category every entity falls in.
- */
-const formatDiffRankingTables = <Entity, Row>({
-  headingLevel,
-  columns,
-  entities,
-  categoryEntities,
-  rowOf,
-}: {
-  headingLevel: number
-  columns: Table<Row>
-  entities: Entity[]
-  categoryEntities: { category: EntryCategory; entities: Entity[] }[]
-  rowOf: (entity: Entity) => Diff<Row>
-}): RootContent[] => [
-  ...(isRepeatedByCategory(
-    entities,
-    categoryEntities.map(({ entities }) => entities),
-  )
-    ? []
-    : [formatDiffTable(columns, entities.map(rowOf))]),
-  ...categoryEntities.flatMap(({ category, entities }) =>
-    entities.length === 0
-      ? []
-      : [
-          heading(headingLevel, formatCategory(category)),
-          formatDiffTable(columns, entities.map(rowOf)),
-        ],
-  ),
-]
-
-/**
- * Whether one of {@link categoryRankings} ranks exactly {@link ranking}'s
- * entries, whose subsection then repeats the ranking's own table. A ranking
- * whose entries all fall in one category has such a subsection.
- */
-export const isRepeatedByCategory = <Entity>(
-  ranking: readonly Entity[],
-  categoryRankings: readonly (readonly Entity[])[],
-): boolean =>
-  categoryRankings.some(
-    entries =>
-      entries.length === ranking.length &&
-      entries.every((entry, index) => entry === ranking[index]),
-  )
-
-/**
  * The distinct entities a diff's rankings show, in the order they first
  * appear.
  */
@@ -581,10 +455,10 @@ export const shownDiffEntities = <Entity>(
 ): Entity[] =>
   Array.from(
     new Set(
-      diffRankings(improvement).flatMap(({ change }) => {
-        const { entities, entitiesOf } = changedEntities(change, ranking)
-        return [...entities, ...ranking.categoryRankings.flatMap(entitiesOf)]
-      }),
+      diffRankings(improvement).flatMap(({ change }) => [
+        ...ranking[change].rankedEntities,
+        ...ranking[change].categoryRankings.flatMap(({ entities }) => entities),
+      ]),
     ),
     ({ entity }) => entity,
   )
@@ -644,18 +518,3 @@ export const unchangedDiffSentence = (
   singular: string,
   description: Phrase,
 ): Phrase => phrasing`No ${singular} differed in ${description}.`
-
-/**
- * The entities a ranking of one direction of change shows, and those each of
- * its category subsections shows.
- */
-const changedEntities = <Entity>(
-  change: DiffChange,
-  { increases, decreases }: { increases: Entity[]; decreases: Entity[] },
-): {
-  entities: Entity[]
-  entitiesOf: (ranking: DiffCategoryRanking<Entity>) => Entity[]
-} =>
-  change === `increase`
-    ? { entities: increases, entitiesOf: ranking => ranking.increases }
-    : { entities: decreases, entitiesOf: ranking => ranking.decreases }

@@ -1,6 +1,6 @@
 import type { FileReference, SourceLocation } from '../../location.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import { formatCategory } from '../format.ts'
+import { formatCategory } from '../category.ts'
 import {
   bytesCell,
   codeCell,

@@ -23,7 +23,6 @@ import {
   rankEntities,
   sortDiffCategories,
   subsectionCategories,
-  subsectionDiffCategories,
 } from '../category.ts'
 import { formatChange } from '../change.ts'
 import type { EntryDiff } from '../diff.ts'
@@ -486,14 +485,13 @@ const formatLargestConstructors = ({
   // Resolved once for both rankings: a category qualifies for a subsection by
   // its share of the shown constructors' summed self size, which the ranking it
   // appears under doesn't change.
-  const categories = subsectionCategories({
-    entries: snapshot.constructors.filter(constructor =>
+  const categories = subsectionCategories(
+    snapshot.constructors.filter(constructor =>
       options.showEntry(constructor, snapshot.context),
     ),
-    selfValueOf: constructor => constructor.selfSize,
-    categoryOf: constructor => constructor.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+    options.minCategoryShare,
+    constructor => constructor.selfSize,
+  )
 
   return formatSectionGroup(
     [heading(2, `Largest constructors`)],
@@ -840,12 +838,11 @@ const formatLargestStrings = ({
   const selfSizeOf = (string: MergedHeapSnapshotString) => string.selfSize
   const ranking = rankEntities({
     entities: mergedStrings,
-    categories: subsectionCategories({
-      entries: mergedStrings,
-      selfValueOf: selfSizeOf,
-      categoryOf: string => string.category,
-      minCategoryShare: options.minCategoryShare,
-    }),
+    categories: subsectionCategories(
+      mergedStrings,
+      options.minCategoryShare,
+      selfSizeOf,
+    ),
     valueOf: selfSizeOf,
     topN: options.topN,
   })
@@ -908,15 +905,14 @@ const formatDiffConstructors = ({
   // Resolved once for both rankings: a category qualifies for a subsection by
   // its share of the shown constructors' summed self size, which the ranking it
   // appears under doesn't change.
-  const categories = subsectionDiffCategories({
-    entries: diff.constructors.filter(entity =>
+  const categories = subsectionCategories(
+    diff.constructors.filter(entity =>
       showDiffEntity(entity, diff, options.showEntry),
     ),
-    baseSelfValueOf: entity => entity.base?.selfSize ?? 0,
-    currentSelfValueOf: entity => entity.current?.selfSize ?? 0,
-    categoryOf: entity => entity.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+    options.minCategoryShare,
+    entity => entity.base?.selfSize ?? 0,
+    entity => entity.current?.selfSize ?? 0,
+  )
 
   const constructorRetainerGroupDiffs = memoizeConstructorRetainerGroupDiffs(
     diff,
@@ -1000,14 +996,11 @@ const formatDiffSizeConstructors = ({
 }): RootContent[] => {
   const { sizeOf, prose } = size
   const ranking = selectDiffEntities(
-    diff.constructors.map(entity => ({
-      entity,
-      baseValue: entity.base ? sizeOf(entity.base) : 0,
-      currentValue: entity.current ? sizeOf(entity.current) : 0,
-    })),
+    diff.constructors,
+    sizeOf,
     diff,
     options,
-    { categories, categoryOf: entity => entity.category },
+    categories,
   )
 
   const sideRowOf = (total: number, entity?: DiffedHeapSnapshotEntity) =>
@@ -1118,11 +1111,8 @@ const formatDiffFunctions = ({
   options: FormattingProfileToMdOptions
 }): RootContent[] => {
   const ranking = selectDiffEntities(
-    diff.functions.map(entity => ({
-      entity,
-      baseValue: entity.base ? entity.base.retainedSize : 0,
-      currentValue: entity.current ? entity.current.retainedSize : 0,
-    })),
+    diff.functions,
+    fn => fn.retainedSize,
     diff,
     options,
   )
@@ -1320,24 +1310,19 @@ const formatDiffStrings = ({
   options: FormattingProfileToMdOptions
 }): RootContent[] => {
   const strings = matchStrings(diff, shownPaths.paths, options)
-  const categoryOf = (entity: HeapSnapshotStringDiff) => entity.category
-  const categories = subsectionDiffCategories({
-    entries: strings,
-    baseSelfValueOf: entity => entity.base?.selfSize ?? 0,
-    currentSelfValueOf: entity => entity.current?.selfSize ?? 0,
-    categoryOf,
-    minCategoryShare: options.minCategoryShare,
-  })
+  const categories = subsectionCategories(
+    strings,
+    options.minCategoryShare,
+    entity => entity.base?.selfSize ?? 0,
+    entity => entity.current?.selfSize ?? 0,
+  )
 
   const ranking = selectDiffEntities(
-    strings.map(entity => ({
-      entity,
-      baseValue: entity.base ? entity.base.selfSize : 0,
-      currentValue: entity.current ? entity.current.selfSize : 0,
-    })),
+    strings,
+    string => string.selfSize,
     diff,
     options,
-    { categories, categoryOf },
+    categories,
   )
 
   const rowOf = ({ base, current }: HeapSnapshotStringDiff) => ({

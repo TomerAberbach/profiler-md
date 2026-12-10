@@ -5,7 +5,7 @@ import type {
   FormattingProfileToMdOptions,
   FunctionCategory,
 } from '../../options.ts'
-import { formatCategory } from '../format.ts'
+import { formatCategory } from '../category.ts'
 import type { NamedFunction } from '../format.ts'
 import { metricCell, metricColumnNouns, phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'

@@ -1,5 +1,5 @@
 import { formatMilliseconds } from '../../helpers/format.ts'
-import { formatCategory } from '../format.ts'
+import { formatCategory } from '../category.ts'
 import { formatValue, metricCell } from '../measure.ts'
 import { MILLISECONDS_METRIC } from '../metrics.ts'
 import {

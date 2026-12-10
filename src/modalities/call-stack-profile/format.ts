@@ -724,8 +724,7 @@ const formatDiffCallStacks = ({
     ),
     formatPartition: ({ change, title }) =>
       formatDiffCallStackRanking({
-        callStacks:
-          change === `increase` ? changes.increases : changes.decreases,
+        callStacks: changes[change].rankedEntities,
         functions,
         measure,
         options,
