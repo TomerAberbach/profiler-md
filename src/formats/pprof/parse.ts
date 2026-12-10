@@ -535,9 +535,16 @@ const knownPprofLine = (
   if (line === undefined) {
     return undefined
   }
-  const signedLine = typeof line === `bigint` ? BigInt.asIntN(64, line) : line
-  return signedLine > 0 ? Number(signedLine) : undefined
+  const signedLine = signedPprofInt64(line)
+  return signedLine > 0 ? signedLine : undefined
 }
+
+/**
+ * Reads an `int64` back as signed, because `pprof-format` decodes a negative one
+ * as the unsigned 64-bit value.
+ */
+const signedPprofInt64 = (value: number | bigint): number =>
+  typeof value === `bigint` ? Number(BigInt.asIntN(64, value)) : value
 
 /**
  * A mapped file, owning the frames of the unsymbolized addresses sampled
@@ -625,19 +632,21 @@ function* parseObservations(
       continue
     }
     const recordedCount =
-      countValueIndex === undefined ? 1 : Number(value[countValueIndex]!)
+      countValueIndex === undefined
+        ? 1
+        : signedPprofInt64(value[countValueIndex]!)
     // A record's metric values are totals across its aggregated occurrences,
     // and the aggregator scales values by the count, so divide them back to
     // per-occurrence. A count of zero still describes one occurrence wherever a
     // metric value remains, because some profilers zero the count.
-    const count = recordedCount > 0 ? recordedCount : 1
+    const count = recordedCount === 0 ? 1 : recordedCount
     const values = metricValueIndices.map(
-      index => Number(value[index]!) / count,
+      index => signedPprofInt64(value[index]!) / count,
     )
     // A record the count counted none of and measured nothing in stands for no
     // occurrence. A heap profile's `inuse_objects` and `inuse_space` are both
     // zero for every allocation freed before the dump.
-    if (recordedCount <= 0 && values.every(value => value === 0)) {
+    if (recordedCount === 0 && values.every(value => value === 0)) {
       continue
     }
     yield { values, frameIndices, count }

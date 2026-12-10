@@ -209,8 +209,9 @@ export const callTreeLines = (md: string): string[][] =>
  * - It fits the line budget of the default `topN`
  * - Its branch glyphs connect each frame to its caller and siblings
  * - A frame's share is at least each callee's, and at least their sum, within
- *   the rounding of the shares
- * - A frame states no more than the frame above it among its siblings
+ *   the rounding of the shares, unless the tree states a negative share
+ * - A frame's share is no larger in magnitude than that of the frame above it
+ *   among its siblings
  * - A line totalling undrawn callees states at least {@link NEGLIGIBLE_SHARE}
  *   and is its caller's last callee, with none of its own
  */
@@ -222,7 +223,7 @@ export const callTreeViolations = (md: string): string[] =>
 const LINE_BUDGET = lineBudgetOf({ topN: DEFAULT_TOP_N })
 
 const GLYPH_LENGTH = 4
-const SHARE_REGEX = / \((?<share><0\.1|\d+\.\d)%(?:\) |, self )/u
+const SHARE_REGEX = / \((?<share><0\.1|>-0\.1|-?\d+\.\d)%(?:\) |, self )/u
 const SUMMARY_REGEX = /^[\d,]+ more (?:callee|root frame)s?, /u
 
 /** Half the resolution of a displayed share, the most rounding moves it. */
@@ -239,13 +240,14 @@ const treeViolations = (lines: string[]): string[] => {
     last: boolean
     /**
      * The stated share, in percent. The share it rounds from is within
-     * {@link SHARE_ROUNDING} of it, so `<0.1%` reads as 0.
+     * {@link SHARE_ROUNDING} of it, so `<0.1%` and `>-0.1%` read as 0.
      */
     share: number
     callees: TreeLine[]
     type: `frame` | `summary`
   }
   const root: TreeLine[] = []
+  let hasNegativeShare = false
   // The innermost callers of the current line, outermost first.
   const ancestors: TreeLine[] = []
   for (const [index, text] of lines.entries()) {
@@ -282,7 +284,9 @@ const treeViolations = (lines: string[]): string[] => {
     const line: TreeLine = {
       index,
       last: branch === `└── `,
-      share: share.groups!.share === `<0.1` ? 0 : Number(share.groups!.share),
+      share: /^[<>]/u.test(share.groups!.share!)
+        ? 0
+        : Number(share.groups!.share),
       callees: [],
       type: SUMMARY_REGEX.test(rest) ? `summary` : `frame`,
     }
@@ -294,6 +298,7 @@ const treeViolations = (lines: string[]): string[] => {
       )
     }
     siblings.push(line)
+    hasNegativeShare ||= line.share < 0
     ancestors.push(line)
   }
 
@@ -309,7 +314,8 @@ const treeViolations = (lines: string[]): string[] => {
       if (line.type === `frame`) {
         if (
           previousFrame &&
-          line.share > previousFrame.share + 2 * SHARE_ROUNDING
+          Math.abs(line.share) >
+            Math.abs(previousFrame.share) + 2 * SHARE_ROUNDING
         ) {
           violations.push(
             `line ${line.index + 1} states more than its sibling above it on line ${previousFrame.index + 1}`,
@@ -317,13 +323,17 @@ const treeViolations = (lines: string[]): string[] => {
         }
         previousFrame = line
       }
-      if (caller && line.share > caller.share + 2 * SHARE_ROUNDING) {
+      if (
+        caller &&
+        !hasNegativeShare &&
+        line.share > caller.share + 2 * SHARE_ROUNDING
+      ) {
         violations.push(
           `line ${line.index + 1} states more than its caller on line ${caller.index + 1}`,
         )
       }
       if (line.type === `summary`) {
-        if (line.share < NEGLIGIBLE_SHARE * 100) {
+        if (Math.abs(line.share) < NEGLIGIBLE_SHARE * 100) {
           violations.push(
             `line ${line.index + 1} totals less than ${NEGLIGIBLE_SHARE * 100}%`,
           )
@@ -336,7 +346,11 @@ const treeViolations = (lines: string[]): string[] => {
       }
       check(line.callees, line)
     }
-    if (caller && sum > caller.share + (lines.length + 1) * SHARE_ROUNDING) {
+    if (
+      caller &&
+      !hasNegativeShare &&
+      sum > caller.share + (lines.length + 1) * SHARE_ROUNDING
+    ) {
       violations.push(
         `the callees of line ${caller.index + 1} state more than it`,
       )

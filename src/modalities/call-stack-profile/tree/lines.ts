@@ -19,7 +19,7 @@ import {
   isFunctionNode,
   keyOf,
   sidesOf,
-  undrawnValueOf,
+  sideValuesOf,
 } from './node.ts'
 import type {
   CallTreeNode,
@@ -31,6 +31,7 @@ import {
   areNegligible,
   forEachRun,
   isNegligible,
+  magnitudeOf,
   runFrom,
   summarizedValuesOf,
   undrawnBranchesOf,
@@ -78,15 +79,25 @@ const selfNoteFramesOf = (tree: DrawnCallTree): Map<number, CallTreeNode> => {
   const frames = new Map<number, CallTreeNode>()
   forEachRun(tree, ({ deepest }) => {
     const noted = frames.get(keyOf(deepest.func))
-    if (
-      noted === undefined ||
-      deepest.selfValue > noted.selfValue ||
-      (deepest.selfValue === noted.selfValue && deepest.value > noted.value)
-    ) {
+    if (noted === undefined || holdsMore(deepest, noted, tree)) {
       frames.set(keyOf(deepest.func), deepest)
     }
   })
   return frames
+}
+
+const holdsMore = (
+  left: CallTreeNode,
+  right: CallTreeNode,
+  tree: DrawnCallTree,
+): boolean => {
+  const selfDifference =
+    magnitudeOf(tree, left, `selfValue`) - magnitudeOf(tree, right, `selfValue`)
+  return (
+    selfDifference > 0 ||
+    (selfDifference === 0 &&
+      magnitudeOf(tree, left, `value`) > magnitudeOf(tree, right, `value`))
+  )
 }
 
 /**
@@ -127,7 +138,7 @@ export const countLines = (
     formatted: FormattedCallTree,
   ): void => {
     const undrawn =
-      summarizedValues === undefined ? undefined : undrawnBranchesOf(node)
+      summarizedValues === undefined ? undefined : undrawnBranchesOf(tree, node)
     const lone = undrawn?.count === 1 ? undrawn.hottest : undefined
     const summary = lone === undefined ? undrawn : undefined
     const lines = calleeLinesOf(node, lone, tree)
@@ -208,11 +219,11 @@ const glyph = (prefix: string, last: boolean): string =>
 type CalleeLine = {
   type: `branch` | `lone`
   callee: CallTreeNode
-  value: number
+  magnitude: number
 }
 
 /**
- * {@link node}'s callees' lines, largest first by the value each states: its
+ * {@link node}'s callees' lines, largest first by the size of the value each states: its
  * drawn callees' branches, and its {@link lone} undrawn callee's frame.
  *
  * A branch's line states its run's deepest frame's value rather than its own
@@ -227,12 +238,16 @@ const calleeLinesOf = (
   const lines: CalleeLine[] = node.drawnCallees.map(callee => ({
     type: `branch`,
     callee,
-    value: runFrom(callee, tree).deepest.value,
+    magnitude: magnitudeOf(tree, runFrom(callee, tree).deepest, `value`),
   }))
   if (lone !== undefined) {
-    lines.push({ type: `lone`, callee: lone, value: undrawnValueOf(node) })
+    lines.push({
+      type: `lone`,
+      callee: lone,
+      magnitude: magnitudeOf(tree, lone, `value`),
+    })
   }
-  return lines.sort((left, right) => right.value - left.value)
+  return lines.sort((left, right) => right.magnitude - left.magnitude)
 }
 
 /**
@@ -345,7 +360,10 @@ const formatSelf = (
   let self = ``
   const selfValues = sidesOf(node, `selfValue`)
   // A frame whose value is all self states it as its value already.
-  if (!areNegligible(tree, selfValues) && node.selfValue < node.value) {
+  const allSelf = sideValuesOf(node).every(
+    ({ value, selfValue }) => selfValue === value,
+  )
+  if (!areNegligible(tree, selfValues) && !allSelf) {
     self += `, self ${formatShares(selfValues, measures)}`
   }
   if (!noted) {
@@ -388,7 +406,7 @@ const runOmitsCallers = (
  * states a direct call no stack made.
  */
 const omitsCallers = (node: CallTreeNode, tree: DrawnCallTree): boolean =>
-  node.omittedCallersValue > 0 &&
+  magnitudeOf(tree, node, `omittedCallersValue`) !== 0 &&
   (!isNegligible(tree, node, `omittedCallersValue`) ||
     node.omittedCallersValue === node.value)
 

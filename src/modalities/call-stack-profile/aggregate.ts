@@ -57,11 +57,20 @@ export type AggregatedCallStackProfile = {
   /** The number of counted units recorded within this profile. */
   totalCount: number
 
+  /** The summed magnitudes of the observations' counts. */
+  absoluteTotalCount: number
+
   /**
    * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
    * values from observations recorded within this profile.
    */
   totalValues: Float64Array
+
+  /**
+   * For each metric, the summed magnitudes of the observations' values, which
+   * exceeds {@link totalValues} where an observation's value is negative.
+   */
+  absoluteTotalValues: Float64Array
 
   /**
    * For each metric in {@link AggregatedCallStackProfile.metrics}, the average
@@ -352,7 +361,9 @@ class ObservationsAggregator {
   readonly #context: ProfileToMdContext
 
   #totalCount: number
+  #absoluteTotalCount = 0
   readonly #totalValues: Float64Array
+  readonly #absoluteTotalValues: Float64Array
 
   // Call stacks are deduplicated by a numeric hash of their frames' function
   // IDs rather than a joined string key, whose building and hashing dominated
@@ -408,6 +419,7 @@ class ObservationsAggregator {
 
     this.#totalCount = 0
     this.#totalValues = new Float64Array(this.#metrics.length)
+    this.#absoluteTotalValues = new Float64Array(this.#metrics.length)
 
     this.#idToCallStack = []
     this.#keyToFunction = new Map()
@@ -431,7 +443,7 @@ class ObservationsAggregator {
     count = 1,
     truncated = false,
   }: Observation): void {
-    if (count <= 0) {
+    if (count === 0) {
       return
     }
 
@@ -454,6 +466,7 @@ class ObservationsAggregator {
       leafLine === undefined ? undefined : this.#lineMetricsOf(callee, leafLine)
 
     this.#totalCount += count
+    this.#absoluteTotalCount += Math.abs(count)
     callStack.selfCount += count
     if (lineMetrics) {
       lineMetrics.count += count
@@ -462,6 +475,7 @@ class ObservationsAggregator {
     for (let i = 0; i < values.length; i++) {
       const value = values[i]! * count
       this.#totalValues[i]! += value
+      this.#absoluteTotalValues[i]! += Math.abs(value)
       callStack.selfValues[i]! += value
       if (lineMetrics) {
         lineMetrics.values[i]! += value
@@ -624,7 +638,7 @@ class ObservationsAggregator {
     this.#propagateCallStackMetrics()
 
     const rates = new Float64Array(this.#metrics.length)
-    if (this.#totalCount > 0) {
+    if (this.#totalCount !== 0) {
       for (let i = 0; i < rates.length; i++) {
         rates[i] = this.#totalValues[i]! / this.#totalCount
       }
@@ -639,7 +653,9 @@ class ObservationsAggregator {
       metrics: this.#metrics,
       countMetric: this.#countMetric,
       totalCount: this.#totalCount,
+      absoluteTotalCount: this.#absoluteTotalCount,
       totalValues: this.#totalValues,
+      absoluteTotalValues: this.#absoluteTotalValues,
       rates,
       categoryToMetrics: this.#categorize(functions),
       functions,

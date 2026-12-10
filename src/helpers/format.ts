@@ -42,6 +42,9 @@ const formatMicrosecondsToDigits = (
   microseconds: number,
   decimalDigits: number,
 ): string => {
+  if (microseconds < 0) {
+    return `-${formatMicrosecondsToDigits(-microseconds, decimalDigits)}`
+  }
   if (microseconds >= 1000) {
     return formatMillisecondsToDigits(microseconds / 1000, decimalDigits)
   }
@@ -59,7 +62,7 @@ const formatMillisecondsToDigits = (
 ): string =>
   // A nonzero time that pretty-ms would round to `0ms` reads as absent, so
   // drop down to microseconds instead.
-  milliseconds > 0 && milliseconds < 0.5 * 10 ** -decimalDigits
+  milliseconds !== 0 && Math.abs(milliseconds) < 0.5 * 10 ** -decimalDigits
     ? formatMicrosecondsToDigits(milliseconds * 1000, decimalDigits)
     : prettyMilliseconds(
         roundToSecondsDigits(milliseconds, decimalDigits + 1),
@@ -107,6 +110,12 @@ const prettyBytesOptions: PrettyBytesOptions = {
 export const PERCENT_RESOLUTION = 0.0005
 
 export const formatPercent = (fraction: number): string => {
+  if (fraction < 0) {
+    const magnitude = formatPercent(-fraction)
+    return magnitude.startsWith(`<`)
+      ? `>-${magnitude.slice(1)}`
+      : `-${magnitude}`
+  }
   const formatted = `${(fraction * 100).toFixed(1)}%`
   // A nonzero value that rounds to `0.0%` would read as absent, so clamp it to
   // the display resolution instead.

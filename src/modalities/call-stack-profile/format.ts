@@ -265,7 +265,7 @@ const truncatedShareOf = (
   let truncatedValue = 0
   for (const callStack of callStacks) {
     if (callStack.truncated) {
-      truncatedValue += selfValueOf(measure, callStack)
+      truncatedValue += Math.abs(selfValueOf(measure, callStack))
     }
   }
   return truncatedValue / measure.total
@@ -369,8 +369,8 @@ const formatCategoryTable = (
   const primaryMeasure = measures[0]!
   const hottestCategories = [...categoryToMetrics].sort(
     ([, metrics1], [, metrics2]) =>
-      primaryMeasure.valueOf(metrics2.values, metrics2.count) -
-      primaryMeasure.valueOf(metrics1.values, metrics1.count),
+      Math.abs(primaryMeasure.valueOf(metrics2.values, metrics2.count)) -
+      Math.abs(primaryMeasure.valueOf(metrics1.values, metrics1.count)),
   )
   if (hottestCategories.length === 0) {
     return []
@@ -443,9 +443,9 @@ const formatFunctionHottestNeighbors = ({
     Array.from(
       neighborRowsOf(measure, func, neighbors),
       ([, row]) => row,
-    ).filter(row => options.showEntry(row.func, context) && row.value > 0),
+    ).filter(row => options.showEntry(row.func, context) && row.value !== 0),
     breakdownLimit(options),
-    row => row.value,
+    row => Math.abs(row.value),
   )
   if (hottestRows.length === 0) {
     return []
@@ -986,9 +986,9 @@ const formatHottestCallStacks = ({
   headingLevel: number
 }): RootContent[] => {
   const hottestCallStacks = selectTopN(
-    callStacks.filter(callStack => selfValueOf(measure, callStack) > 0),
+    callStacks.filter(callStack => selfValueOf(measure, callStack) !== 0),
     options.topN,
-    callStack => selfValueOf(measure, callStack),
+    callStack => Math.abs(selfValueOf(measure, callStack)),
   )
   if (hottestCallStacks.length === 0) {
     return []
@@ -1042,7 +1042,7 @@ const formatDiffCallStacks = ({
     const { base, current } = callStack
     const baseValue = base ? selfValueOf(measure.base, base) : 0
     const currentValue = current ? selfValueOf(measure.current, current) : 0
-    if (baseValue > 0 || currentValue > 0) {
+    if (baseValue !== 0 || currentValue !== 0) {
       active.push({ entity: callStack, baseValue, currentValue })
     }
   }

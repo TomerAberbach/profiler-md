@@ -9,7 +9,10 @@ export type Measure = MeasureColumns & {
   /** The value an entity contributes: its metric value, or its count. */
   valueOf: (values: Float64Array, count: number) => number
 
-  /** The input-wide total. */
+  /**
+   * The total of the input's values without their signs, so every share of it
+   * is at most 100% where the input records negative values.
+   */
   total: number
 }
 
@@ -38,12 +41,12 @@ export type DiffMeasure = MeasureColumns & {
 }
 
 /**
- * An input a measure is resolved against: its totals, indexed like its
+ * An input a measure is resolved against: its absolute totals, indexed like its
  * metrics, and what one unit of its count measures, which an input that counts
  * nothing lacks.
  */
 type MeasuredInput = {
-  totalValues: Float64Array
+  absoluteTotalValues: Float64Array
   countMetric?: Metric | null
 }
 
@@ -51,13 +54,13 @@ type MeasuredInput = {
 export const metricMeasure = (
   metric: Metric,
   index: number,
-  { totalValues, countMetric = null }: MeasuredInput,
+  { absoluteTotalValues, countMetric = null }: MeasuredInput,
 ): Measure => ({
   type: `metric`,
   metric,
   countMetric,
   valueOf: values => values[index]!,
-  total: totalValues[index]!,
+  total: absoluteTotalValues[index]!,
 })
 
 /** The diffing counterpart to {@link metricMeasure}. */

@@ -31,7 +31,7 @@ export const formatPercentChange = (base: number, current: number): string => {
   if (current === 0) {
     return `removed`
   }
-  const change = (current - base) / base
+  const change = (current - base) / Math.abs(base)
   const magnitude = formatPercent(Math.abs(change))
   return magnitude === `<0.1%`
     ? // A signed below-resolution bound (i.e. `+<0.1%`) would read awkwardly.

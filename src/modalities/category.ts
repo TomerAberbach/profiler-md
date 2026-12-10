@@ -94,7 +94,7 @@ type EntityRanking<Entity> = {
 }
 
 /**
- * Ranks {@link entities} by {@link valueOf}, overall and within each of
+ * Ranks {@link entities} by the size of {@link valueOf}, overall and within each of
  * {@link categories}, keeping the top {@link topN} of each.
  *
  * Every ranked entity has the same breakdowns below it, whichever ranking
@@ -112,13 +112,14 @@ export const rankEntities = <Entity extends { category: EntryCategory }>({
   valueOf: (entity: Entity) => number
   topN: number
 }): EntityRanking<Entity> => {
-  const rankedEntities = selectTopN(entities, topN, valueOf)
+  const sizeOf = (entity: Entity) => Math.abs(valueOf(entity))
+  const rankedEntities = selectTopN(entities, topN, sizeOf)
   const categoryRankings = categories.map(category => ({
     category,
     entities: selectTopN(
       entities.filter(entity => entity.category === category),
       topN,
-      valueOf,
+      sizeOf,
     ),
   }))
   const displayedEntities = [
@@ -126,7 +127,7 @@ export const rankEntities = <Entity extends { category: EntryCategory }>({
       ...rankedEntities,
       ...categoryRankings.flatMap(({ entities }) => entities),
     ]),
-  ].sort((entity1, entity2) => valueOf(entity2) - valueOf(entity1))
+  ].sort((entity1, entity2) => sizeOf(entity2) - sizeOf(entity1))
   return { rankedEntities, categoryRankings, displayedEntities }
 }
 
@@ -193,8 +194,8 @@ const sumByCategory = <Entry, Category extends string>({
   const categoryToValue = new Map<Category, number>()
   let total = 0
   for (const entry of entries) {
-    const value = valueOf(entry)
-    if (value <= 0) {
+    const value = Math.abs(valueOf(entry))
+    if (value === 0) {
       continue
     }
     total += value
@@ -246,8 +247,8 @@ const sumSidesByCategory = <Entry, Category extends string>({
   let baseTotal = 0
   let currentTotal = 0
   for (const entry of entries) {
-    const baseValue = Math.max(baseSelfValueOf(entry), 0)
-    const currentValue = Math.max(currentSelfValueOf(entry), 0)
+    const baseValue = Math.abs(baseSelfValueOf(entry))
+    const currentValue = Math.abs(currentSelfValueOf(entry))
     if (baseValue === 0 && currentValue === 0) {
       continue
     }
@@ -339,4 +340,4 @@ const largerShare = (
 // A side where every entry's value is zero has no shares, which leaves that
 // side out of the comparison rather than dividing by zero.
 const shareOf = (value: number, total: number): number =>
-  value > 0 && total > 0 ? value / total : 0
+  total > 0 ? Math.abs(value) / total : 0

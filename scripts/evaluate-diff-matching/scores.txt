@@ -7,6 +7,7 @@ go.go.cpu.pprof	189	189	189	189	100.0%	100.0%
 go.go.goroutine.pprof	12	12	12	12	100.0%	100.0%
 go.go.goroutineleak.pprof	4	4	4	4	100.0%	100.0%
 go.go.heap-alloc.pprof	137	137	137	137	100.0%	100.0%
+go.go.heap-delta.pprof	150	150	150	150	100.0%	100.0%
 go.go.heap.pprof	137	137	137	137	100.0%	100.0%
 go.go.mutex.pprof	149	149	149	149	100.0%	100.0%
 haskell.ghc.eventlog	44	44	44	44	100.0%	100.0%
@@ -31,6 +32,7 @@ go.go.cpu.pprof	35	35	35	35	100.0%	100.0%
 go.go.goroutine.pprof	2	2	2	2	100.0%	100.0%
 go.go.goroutineleak.pprof	1	1	1	1	100.0%	100.0%
 go.go.heap-alloc.pprof	51	51	51	51	100.0%	100.0%
+go.go.heap-delta.pprof	67	67	67	67	100.0%	100.0%
 go.go.heap.pprof	51	51	51	51	100.0%	100.0%
 go.go.mutex.pprof	2	2	2	2	100.0%	100.0%
 javascript.safari.17.webkit-timeline-recording.json	7	7	7	7	100.0%	100.0%

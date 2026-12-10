@@ -47,7 +47,7 @@ export const isNegligible = (
     if (minus !== undefined) {
       value -= sideValueOf(minus, side, minusField)
     }
-    if (shareOf(value, measures[side]!) >= NEGLIGIBLE_SHARE) {
+    if (Math.abs(shareOf(value, measures[side]!)) >= NEGLIGIBLE_SHARE) {
       return false
     }
   }
@@ -63,8 +63,28 @@ export const areNegligible = (
   values: readonly number[],
 ): boolean =>
   values.every(
-    (value, side) => shareOf(value, measures[side]!) < NEGLIGIBLE_SHARE,
+    (value, side) =>
+      Math.abs(shareOf(value, measures[side]!)) < NEGLIGIBLE_SHARE,
   )
+
+/**
+ * The size of {@link node}'s {@link field} whatever its sign, or in a diff's
+ * tree, the sum of its sizes on each side as shares of the side's total.
+ */
+export const magnitudeOf = (
+  { measures }: DrawnCallTree,
+  node: CallTreeNode,
+  field: keyof SideValues,
+): number => {
+  if (node.sideValues === undefined) {
+    return Math.abs(node[field])
+  }
+  let magnitude = 0
+  for (const [side, values] of node.sideValues.entries()) {
+    magnitude += Math.abs(shareOf(values[field], measures[side]!))
+  }
+  return magnitude
+}
 
 /** Whether a line stating {@link node}'s value would state `<0.1%` on every side. */
 export const isBelowResolution = (
@@ -73,7 +93,8 @@ export const isBelowResolution = (
 ): boolean =>
   measures.every(
     (measure, side) =>
-      shareOf(sideValueOf(node, side, `value`), measure) < PERCENT_RESOLUTION,
+      Math.abs(shareOf(sideValueOf(node, side, `value`), measure)) <
+      PERCENT_RESOLUTION,
   )
 
 /**
@@ -161,17 +182,25 @@ export type UndrawnBranches = {
 }
 
 export const undrawnBranchesOf = (
+  tree: DrawnCallTree,
   caller: CallTreeRoot,
 ): UndrawnBranches | undefined => {
   let count = 0
   let hottest: CallTreeNode | undefined
+  let hottestMagnitude = 0
   const add = (callee: CallTreeNode): void => {
-    if (!isUndrawnBranch(callee)) {
+    if (callee.drawn) {
+      return
+    }
+    const magnitude = magnitudeOf(tree, callee, `value`)
+    // A recursion collapse can leave a node no stack's path kept, with no value.
+    if (magnitude === 0) {
       return
     }
     count++
-    if (hottest === undefined || callee.value > hottest.value) {
+    if (magnitude > hottestMagnitude) {
       hottest = callee
+      hottestMagnitude = magnitude
     }
   }
   if (caller.firstCallee !== undefined) {
@@ -182,7 +211,3 @@ export const undrawnBranchesOf = (
   }
   return hottest && { count, hottest }
 }
-
-// A recursion collapse can leave a node no stack's path kept, with no value.
-const isUndrawnBranch = (node: CallTreeNode): boolean =>
-  !node.drawn && node.value > 0

@@ -269,7 +269,7 @@ export const selectDiffEntities = <
 ): DiffEntityRanking<Entity> => {
   const active = candidates.filter(
     ({ entity, baseValue, currentValue }) =>
-      (baseValue > 0 || currentValue > 0) &&
+      (baseValue !== 0 || currentValue !== 0) &&
       showDiffEntity(entity, sides, options.showEntry),
   )
   return rankDiffEntities(active, options, categories)

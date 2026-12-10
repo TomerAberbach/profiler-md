@@ -278,6 +278,37 @@ describe(`call tree`, () => {
     ])
   })
 
+  test(`states a negative self value across call stacks on the path holding the most of it`, () => {
+    // Main → parse → leaf, and main → load → leaf, where the second leaf
+    // frame is the same function reached by another path.
+    expect(
+      treesOf(
+        [MICROSECONDS_METRIC],
+        [
+          passThrough(`main`, 1),
+          passThrough(`parse`, 10),
+          passThrough(`load`, 20),
+          {
+            ...executing(`leaf`, `leaf.ts`, 5, 1, [3, 1, 0]),
+            selfValues: [-60_000],
+          },
+          {
+            ...executing(`leaf`, `leaf.ts`, 5, 1, [4, 2, 0]),
+            selfValues: [-40_000],
+          },
+        ],
+      ),
+    ).toStrictEqual([
+      [
+        `└── -100.0ms (-100.0%) main at ./src/main.ts:1`,
+        `    ├── -60.0ms (-60.0%) parse at 10`,
+        `    │   └── -60.0ms (-60.0%, self -100.0% globally) leaf at ./src/leaf.ts:5`,
+        `    └── -40.0ms (-40.0%) load at 20`,
+        `        └── -40.0ms (-40.0%) leaf at ./src/leaf.ts:5`,
+      ],
+    ])
+  })
+
   test(`states a frame's self value apart from its function's across call stacks`, () => {
     // Main → parse → leaf → callee, and main → load → leaf, where leaf was
     // recorded executing on both paths.
