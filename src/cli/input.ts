@@ -2,7 +2,7 @@ import { createReadStream, openAsBlob } from 'node:fs'
 import { access, constants, stat } from 'node:fs/promises'
 import { blob } from 'node:stream/consumers'
 import { toOneLine } from '../helpers/format.ts'
-import { CliError, errorCodeOf } from './error.ts'
+import { CliError, fileError } from './error.ts'
 
 export const openInputAsBlob = async (
   filePath: string | undefined,
@@ -16,35 +16,14 @@ export const openInputAsBlob = async (
   let stats
   try {
     stats = await stat(filePath)
+    // `openAsBlob` opens the file lazily, so an unreadable file would fail on
+    // the first read.
+    await access(filePath, constants.R_OK)
   } catch (error) {
-    if (errorCodeOf(error) === `ENOENT`) {
-      throw new CliError(
-        `cannot read ${toOneLine(filePath)}: no such file`,
-        1,
-        {
-          cause: error,
-        },
-      )
-    }
-    throw new CliError(`cannot read ${toOneLine(filePath)}`, 1, {
-      cause: error,
-    })
+    throw fileError(`read`, filePath, error)
   }
   if (stats.isDirectory()) {
     throw new CliError(`cannot read ${toOneLine(filePath)}: is a directory`, 1)
-  }
-  // `openAsBlob` opens the file lazily, so an unreadable file fails on the
-  // first read instead of here.
-  try {
-    await access(filePath, constants.R_OK)
-  } catch (error) {
-    throw new CliError(
-      `cannot read ${toOneLine(filePath)}: permission denied`,
-      1,
-      {
-        cause: error,
-      },
-    )
   }
   // `openAsBlob` takes the content length from the file's size. For a pipe,
   // terminal, or socket that size is the bytes currently buffered, not the
@@ -57,9 +36,7 @@ export const openInputAsBlob = async (
   try {
     return await openAsBlob(filePath)
   } catch (error) {
-    throw new CliError(`cannot read ${toOneLine(filePath)}`, 1, {
-      cause: error,
-    })
+    throw fileError(`read`, filePath, error)
   }
 }
 
@@ -82,6 +59,6 @@ const readStreamAsBlob = async (
   try {
     return await blob(stream)
   } catch (error) {
-    throw new CliError(`cannot read ${toOneLine(name)}`, 1, { cause: error })
+    throw fileError(`read`, name, error)
   }
 }
