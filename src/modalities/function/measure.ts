@@ -81,3 +81,17 @@ export const isZeroTotal = (measure: Measure): boolean => measure.total === 0
 
 export const isZeroDiffTotal = ({ base, current }: DiffMeasure): boolean =>
   base.total === 0 && current.total === 0
+
+/** An entity's self value. An input that counts nothing has no counts. */
+export const selfValueOf = (
+  measure: Measure,
+  entity: { selfValues: Float64Array; selfCount?: number },
+): number => measure.valueOf(entity.selfValues, entity.selfCount ?? 0)
+
+export const totalValueOf = (
+  measure: Measure,
+  entity: { totalValues: Float64Array; totalCount?: number },
+): number => measure.valueOf(entity.totalValues, entity.totalCount ?? 0)
+
+/** The values of a line or category, with a count where the input counts. */
+export type FunctionMetrics = { values: Float64Array; count?: number }

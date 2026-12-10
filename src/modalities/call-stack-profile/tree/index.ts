@@ -4,6 +4,7 @@ import { code, paragraph } from '../../../helpers/markdown.ts'
 import { isSyntheticEntry } from '../../../options.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import { selectLargestChanges, unchangedDiffSentence } from '../../format.ts'
+import { selfValueOf } from '../../function/index.ts'
 import type { DiffMeasure, Measure } from '../../function/index.ts'
 import { phraseOf } from '../../measure.ts'
 import type {
@@ -11,11 +12,7 @@ import type {
   AggregatedCallStackProfileFunction,
 } from '../aggregate.ts'
 import type { AggregatedCallStackProfileDiff } from '../diff.ts'
-import {
-  selfRankedFunctions,
-  selfValueOf,
-  sideSelfValueOf,
-} from '../measure.ts'
+import { selfRankedFunctions, sideSelfValueOf } from '../measure.ts'
 import type { ShownFrameNotation } from '../table.ts'
 import { buildCallTree } from './build.ts'
 import type { CallTreeInput } from './build.ts'
