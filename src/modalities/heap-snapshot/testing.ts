@@ -126,6 +126,7 @@ export const makeAggregatedHeapSnapshot = ({
   unreachableStats: { size: 0, nodeCount: 0 },
   retentionsOf,
   retainerHopOf: () => undefined,
+  dominatorOf: () => -1,
   isUnreachableNode: () => false,
   retainerOf: nodeOrdinal => ({ id: nodeOrdinal, name: `` }),
   nodeOf: () => {
@@ -154,7 +155,7 @@ export const fixedRetentions =
 export const makeRetainerHops = (
   paths: readonly (readonly RetainerPathStep[])[],
   endOrdinals: readonly (number | undefined)[] = [],
-): PathSnapshot => {
+): PathSnapshot & Pick<AggregatedHeapSnapshot, `dominatorOf`> => {
   const hops: RetainerHop[] = []
   const retainers: RetainerNode[] = []
   let nodeCount = paths.length
@@ -181,6 +182,7 @@ export const makeRetainerHops = (
   return {
     nodeCount,
     retainerHopOf,
+    dominatorOf: nodeOrdinal => hops[nodeOrdinal]?.dominatorOrdinal ?? -1,
     isUnreachableNode: () => false,
     retainerOf,
   }

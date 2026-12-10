@@ -575,7 +575,7 @@ export const isRepeatedByCategory = <Entity>(
  * The distinct entities a diff's rankings show, in the order they first
  * appear.
  */
-const shownDiffEntities = <Entity>(
+export const shownDiffEntities = <Entity>(
   improvement: MetricImprovement,
   ranking: DiffEntityRanking<Entity>,
 ): Entity[] =>

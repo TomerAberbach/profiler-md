@@ -41,9 +41,6 @@ const EXCEPTIONS: ReadonlyMap<string, `accepted` | `todo`> = new Map([
     `only single: Allocated heap profile › Hottest functions › Total size › category subsections`,
     `accepted`,
   ],
-  // A diff merges the strings whose values are unknown into one row, which the
-  // column labels.
-  [`only diff: Heap snapshot › Largest strings › Value`, `accepted`],
 ])
 
 const table = (...columns: string[]): string =>
