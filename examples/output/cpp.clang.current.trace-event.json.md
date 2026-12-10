@@ -9,7 +9,7 @@ Recorded 8,829 events over 10.05s.
 
 ## Threads
 
-Threads with the most time in spans. Threads run concurrently, so percentages can sum to more than 100%.
+Threads with the most time in spans.
 
 |      % |   Time | Count | Thread    |
 | -----: | -----: | ----: | --------- |
