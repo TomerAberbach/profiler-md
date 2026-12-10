@@ -164,6 +164,9 @@ export type ProfileToMdOptions = {
    * and source map resolution use the entry's real name and location, except
    * where a diff side merges functions.
    *
+   * Receives an entry at its source-mapped location, except where a diff side
+   * merges functions.
+   *
    * `profileToMd` and `profileToMdAsync` ignore it and log a warning.
    *
    * A call stack profile or call graph diff first pairs entries whose own names
@@ -286,6 +289,13 @@ export type FormattingProfileToMdOptions = AggregationProfileToMdOptions & {
   baseSideBaseURL?: URL
 
   sourceMaps: SourceMapResolver
+
+  /**
+   * Resolves the location a diff pairs an entry by through its source map,
+   * where no entry on the other side has the same own key.
+   * Defaults to the identity.
+   */
+  resolveMatchLocation?: (location: SourceLocation) => SourceLocation
 
   /**
    * Whether a diffed entity's base and current sources are one source.
@@ -570,6 +580,14 @@ type EntryMatchKeys = {
    */
   ownNameAndLocation: string
 }
+
+/** The key built from an entry's own name and location. */
+export const ownEntryMatchKey = (entry: ProfileEntry): string =>
+  nameAndLocationKey(
+    entry,
+    entry.name ?? ``,
+    entry.location && sourceReferenceId(entry.location),
+  )
 
 const entryMatchKeys = (
   entry: ProfileEntry,

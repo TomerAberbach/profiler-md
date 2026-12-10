@@ -1,10 +1,11 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import {
   makeV8CallFrame,
   makeV8CpuProfileRoot,
 } from './formats/v8/cpu-profile/testing.ts'
-import { profileToMd } from './index.ts'
+import { diffProfiles, profileToMd } from './index.ts'
 import type { SourceLocation } from './location.ts'
+import { selfTimeTables } from './modalities/call-stack-profile/testing.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdOptions,
@@ -794,6 +795,146 @@ test(`sourceMaps applies the other sections and warns when a section's mappings 
     `warn: 1 section of the source map for file:///project/dist/a.js ignored because of invalid mappings: Invalid base64 digit: !`,
     `debug: file:///project/dist/a.js is mapped by the source map for file:///project/dist/a.js, which has no mapping for 1 position such as 1:1`,
   ])
+})
+
+describe(`diffs`, () => {
+  /** A profile of same-named functions, one at each column of a generated line. */
+  const bundledCpuProfile = (
+    url: string,
+    hits: [column: number, us: number][],
+  ) =>
+    JSON.stringify({
+      nodes: [
+        makeV8CpuProfileRoot(hits.map((_, index) => index + 2)),
+        ...hits.map(([columnNumber, us], index) => ({
+          id: index + 2,
+          hitCount: us,
+          callFrame: { ...makeV8CallFrame(`render`, url), columnNumber },
+        })),
+      ],
+      startTime: 0,
+      endTime: hits.reduce((sum, [, us]) => sum + us, 0),
+    })
+
+  test(`pair a function whose generated file was renamed`, () => {
+    const md = diffProfiles(
+      bundledCpuProfile(`file:///project/dist/app-abc.js`, [[0, 10_000]]),
+      bundledCpuProfile(`file:///project/dist/app-def.js`, [[0, 12_000]]),
+      {
+        baseURL: null,
+        sourceMaps: {
+          'file:///project/dist/app-abc.js': mapping(),
+          'file:///project/dist/app-def.js': mapping(),
+        },
+      },
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          Change: `+20.0%`,
+          Delta: `+2.00ms`,
+          '%': `100.0%`,
+          Time: `10.0ms → 12.0ms`,
+          Samples: `10,000 → 12,000`,
+          Function: `render`,
+          Location: `/project/src/original.ts:1:1`,
+        },
+      ],
+    ])
+  })
+
+  test(`pass matchEntry the source-mapped location`, () => {
+    const locations = new Set<string>()
+
+    diffProfiles(
+      bundledCpuProfile(`file:///project/dist/app-abc.js`, [[0, 10_000]]),
+      bundledCpuProfile(`file:///project/dist/app-def.js`, [[0, 12_000]]),
+      {
+        baseURL: null,
+        sourceMaps: {
+          'file:///project/dist/app-abc.js': mapping(),
+          'file:///project/dist/app-def.js': mapping(),
+        },
+        matchEntry: ({ location }) => {
+          if (location?.type === `absolute`) {
+            locations.add(location.url.href)
+          }
+          return undefined
+        },
+      },
+    )
+
+    expect([...locations]).toStrictEqual([`file:///project/src/original.ts`])
+  })
+
+  test(`pair same-named functions by their source-mapped positions`, () => {
+    // The base maps columns 0 and 10 to lines 1 and 2, and the current swaps
+    // them.
+    const md = diffProfiles(
+      bundledCpuProfile(`file:///project/dist/app-abc.js`, [
+        [0, 10_000],
+        [10, 20_000],
+      ]),
+      bundledCpuProfile(`file:///project/dist/app-def.js`, [
+        [0, 25_000],
+        [10, 10_000],
+      ]),
+      {
+        baseURL: null,
+        sourceMaps: {
+          'file:///project/dist/app-abc.js': mapping({ mappings: `AAAA,UACA` }),
+          'file:///project/dist/app-def.js': mapping({ mappings: `AACA,UADA` }),
+        },
+      },
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          Change: `+25.0%`,
+          Delta: `+5.00ms`,
+          '%': `66.7% → 71.4%`,
+          Time: `20.0ms → 25.0ms`,
+          Samples: `20,000 → 25,000`,
+          Function: `render`,
+          Location: `/project/src/original.ts:2:1`,
+        },
+      ],
+    ])
+  })
+
+  test(`pair a function by its generated location when both builds share a file name`, () => {
+    // The map is the current build's, so it maps the base's column wrongly.
+    const url = `file:///project/dist/app.js`
+    const md = diffProfiles(
+      bundledCpuProfile(url, [[0, 10_000]]),
+      bundledCpuProfile(url, [[10, 12_000]]),
+      {
+        baseURL: null,
+        sourceMaps: {
+          [url]: mapping({
+            sources: [`/project/src/other.ts`, `/project/src/original.ts`],
+            mappings: `AAAA,UCAA`,
+          }),
+        },
+      },
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          Change: `+20.0%`,
+          Delta: `+2.00ms`,
+          '%': `100.0%`,
+          Time: `10.0ms → 12.0ms`,
+          Samples: `10,000 → 12,000`,
+          Function: `render`,
+          Location: `/project/src/other.ts:1:1 → /project/src/original.ts:1:1`,
+        },
+      ],
+    ])
+  })
 })
 
 test(`sourceMaps logs nothing without source maps`, () => {

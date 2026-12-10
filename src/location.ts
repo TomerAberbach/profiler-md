@@ -382,6 +382,12 @@ type ResolvedSourceLocation = {
   baseURL: URL | undefined
 }
 
+/** Resolves {@link location} to the location the Markdown shows for it. */
+export const resolveSourceLocation = (
+  location: SourceLocation,
+  options: FormattingProfileToMdOptions,
+): SourceLocation => resolve(location, options)!.location
+
 /**
  * Resolves {@link location} through its source map against the base URL it
  * formats relative to: a diff's base side's own base URL for a location below
