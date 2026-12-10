@@ -36,6 +36,7 @@ import {
   selectDiffEntities,
   selectLargestChanges,
   showDiffEntity,
+  shownDiffEntities,
 } from '../format.ts'
 import type { DiffMeasureSectionsArgs } from '../format.ts'
 import { BYTES_METRIC } from '../metrics.ts'
@@ -61,8 +62,10 @@ import {
 import {
   diffRetainerPaths,
   groupConstructorNodes,
+  hasUnknownValue,
   matchConstructorRetainerGroups,
   matchFunctionRetainedNodeGroups,
+  matchStrings,
   mergeStrings,
   RetainerPaths,
   stringValueKey,
@@ -75,6 +78,7 @@ import type {
   DiffedHeapSnapshotEntity,
   DiffedHeapSnapshotFunction,
   DiffRetainerPaths,
+  HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
   RetainerGroup,
@@ -200,15 +204,19 @@ export const formatHeapSnapshotDiff = (
   const sectionOptions = resolveEntryFilter({
     options,
     showsAnyEntry: showEntry =>
-      [diff.constructors, diff.functions, diff.strings].some(entities =>
+      [diff.constructors, diff.functions].some(entities =>
         entities.some((entity: AggregatedHeapSnapshotEntityDiff) =>
           showDiffEntity(entity, diff, showEntry),
         ),
+      ) ||
+      [diff.base, diff.current].some(({ strings, context }) =>
+        strings.some(string => showEntry(string, context)),
       ),
     formatsAnyEntry:
       diff.constructors.length > 0 ||
       diff.functions.length > 0 ||
-      diff.strings.length > 0,
+      diff.base.strings.length > 0 ||
+      diff.current.strings.length > 0,
     entities: `node`,
   })
   const retainerPaths = diffRetainerPaths(diff, sectionOptions)
@@ -884,10 +892,6 @@ const mergeShownStrings = (
   ).values(),
 ]
 
-const hasUnknownValue = ({
-  valueType,
-}: AggregatedHeapSnapshotString): boolean => valueType === `unknown`
-
 const formatDiffConstructors = ({
   diff,
   hasLocation,
@@ -1315,12 +1319,10 @@ const formatDiffStrings = ({
   shownPaths: ShownRetainerPaths
   options: FormattingProfileToMdOptions
 }): RootContent[] => {
-  const categoryOf = (entity: AggregatedHeapSnapshotEntityDiff) =>
-    entity.category
+  const strings = matchStrings(diff, shownPaths.paths, options)
+  const categoryOf = (entity: HeapSnapshotStringDiff) => entity.category
   const categories = subsectionDiffCategories({
-    entries: diff.strings.filter(entity =>
-      showDiffEntity(entity, diff, options.showEntry),
-    ),
+    entries: strings,
     baseSelfValueOf: entity => entity.base?.selfSize ?? 0,
     currentSelfValueOf: entity => entity.current?.selfSize ?? 0,
     categoryOf,
@@ -1328,7 +1330,7 @@ const formatDiffStrings = ({
   })
 
   const ranking = selectDiffEntities(
-    diff.strings.map(entity => ({
+    strings.map(entity => ({
       entity,
       baseValue: entity.base ? entity.base.selfSize : 0,
       currentValue: entity.current ? entity.current.selfSize : 0,
@@ -1338,18 +1340,18 @@ const formatDiffStrings = ({
     { categories, categoryOf },
   )
 
-  const rowOf = ({
-    base,
-    current,
-  }: AggregatedHeapSnapshotEntityDiff<MergedHeapSnapshotString>) => ({
+  const rowOf = ({ base, current }: HeapSnapshotStringDiff) => ({
     base: base && stringRowOf(base, diff.base, shownPaths),
     current: current && stringRowOf(current, diff.current, shownPaths),
   })
 
+  // Resolved across every displayed string, so all the tables share a column.
+  const hasValues = shownDiffEntities(BYTES_METRIC.improvement, ranking).some(
+    ({ base, current = base }) => current!.name !== undefined,
+  )
   return formatDiffEntitySections({
     prose: STRINGS_PROSE,
-    // A diff merges strings with no known value into one row, named for that.
-    columns: stringColumns(true),
+    columns: stringColumns(hasValues),
     ranking,
     rowOf,
   })

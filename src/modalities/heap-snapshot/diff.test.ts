@@ -570,7 +570,7 @@ describe(`diffAggregatedHeapSnapshots`, () => {
     ).toStrictEqual([])
   })
 
-  test(`groups strings by value, merging duplicates and those without a known value`, () => {
+  test(`groups strings by value, merging duplicates`, () => {
     const base = makeAggregatedHeapSnapshot({
       strings: [
         makeAggregatedHeapSnapshotString({ value: `hello`, selfSize: 50 }),
@@ -599,7 +599,7 @@ describe(`diffAggregatedHeapSnapshots`, () => {
           Size: `999 B → 0 B`,
           Instances: `1 → 0`,
           Paths: `1 → 0`,
-          Value: `(unknown value)`,
+          Value: `(unknown)`,
           'Example path': `(unknown) ← (GC root)`,
         },
         {
@@ -610,6 +610,232 @@ describe(`diffAggregatedHeapSnapshots`, () => {
           Instances: `2 → 1`,
           Paths: `1`,
           Value: `hello`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+      ],
+    ])
+  })
+
+  test(`pairs strings without a known value by retainer path and placeholder`, () => {
+    const edge: RetainerPathEdge = { type: `property`, name: `p` }
+    const pathThrough = (name: string) => [{ edge, retainer: { id: 0, name } }]
+    const holder = pathThrough(`Holder`)
+    const other = pathThrough(`Other`)
+    const makeSnapshot = (
+      strings: { placeholder?: string; selfSize: number }[],
+      paths: RetainerPathStep[][],
+    ) => ({
+      ...makeAggregatedHeapSnapshot({
+        strings: strings.map(({ placeholder, selfSize }, id) => ({
+          ...makeAggregatedHeapSnapshotString({ value: placeholder, selfSize }),
+          valueType: `unknown` as const,
+          id,
+        })),
+        heldSize: 200,
+      }),
+      ...makeRetainerHops(paths),
+    })
+    const base = makeSnapshot(
+      [
+        { selfSize: 20 },
+        { selfSize: 10 },
+        { placeholder: `<redacted>`, selfSize: 10 },
+      ],
+      [holder, other, holder],
+    )
+    const current = makeSnapshot(
+      [
+        { selfSize: 30 },
+        { selfSize: 40 },
+        { selfSize: 10 },
+        { placeholder: `<redacted>`, selfSize: 30 },
+      ],
+      [holder, holder, other, holder],
+    )
+
+    const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+250.0%`,
+          Delta: `+50 B`,
+          '%': `10.0% → 35.0%`,
+          Size: `20 B → 70 B`,
+          Instances: `1 → 2`,
+          Paths: `1`,
+          Value: `(unknown)`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+        {
+          Change: `+200.0%`,
+          Delta: `+20 B`,
+          '%': `5.0% → 15.0%`,
+          Size: `10 B → 30 B`,
+          Instances: `1`,
+          Paths: `1`,
+          Value: `<redacted>`,
+          'Example path': `(unknown) ←.p– Holder`,
+        },
+      ],
+    ])
+    expect(rankingTables(md, `Largest strings`, `Improvements`)).toStrictEqual(
+      [],
+    )
+  })
+
+  test(`groups strings without a known value across an array's elements`, () => {
+    const elementPath = (index: number): RetainerPathStep[] => [
+      {
+        edge: { type: `element`, index },
+        retainer: { id: 0, name: `Array` },
+      },
+    ]
+    const makeSnapshot = (indices: number[]) => ({
+      ...makeAggregatedHeapSnapshot({
+        strings: indices.map((_, id) => ({
+          ...makeAggregatedHeapSnapshotString({ selfSize: 10 }),
+          id,
+        })),
+        heldSize: 100,
+      }),
+      ...makeRetainerHops(indices.map(elementPath)),
+    })
+
+    const diff = diffAggregatedHeapSnapshots(
+      makeSnapshot([0]),
+      makeSnapshot([1, 2]),
+      defaultOptions,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+10 B`,
+          '%': `10.0% → 20.0%`,
+          Size: `10 B → 20 B`,
+          Instances: `1 → 2`,
+          Paths: `1 → 2`,
+          'Example path': `(unknown) ←[1]– Array`,
+        },
+      ],
+    ])
+  })
+
+  test(`groups a string without a known value with the one retaining it`, () => {
+    const holderStep: RetainerPathStep = {
+      edge: { type: `property`, name: `p` },
+      retainer: { id: 0, name: `Holder` },
+    }
+    const stringStep: RetainerPathStep = {
+      edge: { type: `property`, name: `first` },
+      retainer: { id: 0, name: `(concatenated string)` },
+    }
+    const makeSnapshot = (
+      paths: RetainerPathStep[][],
+      endOrdinals: (number | undefined)[],
+    ) => ({
+      ...makeAggregatedHeapSnapshot({
+        strings: paths.map((_, id) => ({
+          ...makeAggregatedHeapSnapshotString({ selfSize: 10 }),
+          id,
+        })),
+        heldSize: 100,
+      }),
+      ...makeRetainerHops(paths, endOrdinals),
+    })
+
+    const diff = diffAggregatedHeapSnapshots(
+      makeSnapshot([[holderStep]], []),
+      makeSnapshot([[holderStep], [stringStep]], [undefined, 0]),
+      defaultOptions,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+10 B`,
+          '%': `10.0% → 20.0%`,
+          Size: `10 B → 20 B`,
+          Instances: `1 → 2`,
+          Paths: `1 → 2`,
+          'Example path': `(concatenated string) ←.p– Holder`,
+        },
+      ],
+    ])
+  })
+
+  test(`excludes the strings the entry filter hides from a merged string`, () => {
+    const makeSnapshot = (shownSize: number) =>
+      makeAggregatedHeapSnapshot({
+        strings: [
+          {
+            ...makeAggregatedHeapSnapshotString({ value: `a`, selfSize: 50 }),
+            id: 0,
+          },
+          {
+            ...makeAggregatedHeapSnapshotString({
+              value: `a`,
+              selfSize: shownSize,
+            }),
+            id: 1,
+          },
+        ],
+        heldSize: 100,
+      })
+    const options = resolveProfileToMdOptions({
+      baseURL: null,
+      showEntry: entry => entry.type !== `node` || entry.id !== 0,
+    })
+
+    const diff = diffAggregatedHeapSnapshots(
+      makeSnapshot(10),
+      makeSnapshot(20),
+      options,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, options))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+10 B`,
+          '%': `10.0% → 20.0%`,
+          Size: `10 B → 20 B`,
+          Instances: `1`,
+          Paths: `1`,
+          Value: `a`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+      ],
+    ])
+  })
+
+  test(`omits the value column when no shown string has a value`, () => {
+    const base = makeAggregatedHeapSnapshot({
+      strings: [makeAggregatedHeapSnapshotString({ selfSize: 10 })],
+    })
+    const current = makeAggregatedHeapSnapshot({
+      strings: [makeAggregatedHeapSnapshotString({ selfSize: 20 })],
+    })
+
+    const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+10 B`,
+          '%': `100.0%`,
+          Size: `10 B → 20 B`,
+          Instances: `1`,
+          Paths: `1`,
           'Example path': `(unknown) ← (GC root)`,
         },
       ],

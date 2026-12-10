@@ -85,6 +85,9 @@ export type AggregatedHeapSnapshot = {
    */
   retainerHopOf: (nodeOrdinal: number) => RetainerHop | undefined
 
+  /** The node's immediate dominator's ordinal, or `-1` for an unreachable node. */
+  dominatorOf: (nodeOrdinal: number) => number
+
   /** Whether no path from the GC root reaches the node. */
   isUnreachableNode: (nodeOrdinal: number) => boolean
 
@@ -280,10 +283,13 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       this.#isInternalNode,
     )
 
-  readonly #isUnreachableNode = (nodeOrdinal: number): boolean =>
+  readonly #dominatorOf = (nodeOrdinal: number): number =>
     this.#immediateDominatorGraph.ordinalToImmediateDominatorOrdinal[
       nodeOrdinal
-    ] === -1
+    ]!
+
+  readonly #isUnreachableNode = (nodeOrdinal: number): boolean =>
+    this.#dominatorOf(nodeOrdinal) === -1
 
   /** The location of the function or constructor the node is an instance of. */
   readonly #entityLocationOf = (
@@ -627,6 +633,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
           logLowerBound,
         ),
       retainerHopOf: this.#retainerHopOf,
+      dominatorOf: this.#dominatorOf,
       isUnreachableNode: this.#isUnreachableNode,
       retainerOf: this.#retainerOf,
       nodeOf,

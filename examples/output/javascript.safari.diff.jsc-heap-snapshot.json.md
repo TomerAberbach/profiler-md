@@ -448,6 +448,54 @@ Strings with the largest increase in bytes. Categories account for at least 1.0%
 
 #### String
 
-| Change |  Delta |             % |     Size |       Instances |         Paths | Value             | Example path                                                             |
-| -----: | -----: | ------------: | -------: | --------------: | ------------: | ----------------- | ------------------------------------------------------------------------ |
-|    ~0% | +527 B | 32.6% → 32.5% | 3.39 MiB | 19,395 → 19,426 | 5,522 → 5,529 | `(unknown value)` | `string ←.name– Function ←.register– Object ←(several paths)– (GC root)` |
+|  Change |  Delta |            % |                Size |     Instances |   Paths | Example path                                                                                                                                           |
+| ------: | -----: | -----------: | ------------------: | ------------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|  +33.3% | +220 B |        <0.1% |       660 B → 880 B |       24 → 32 |       1 | `string ←.name– Function ← GetterSetter ←(several paths)– (GC root)`                                                                                   |
+|   +8.8% | +213 B |        <0.1% | 2.38 KiB → 2.58 KiB |     134 → 145 |       1 | `string ←.name– Function ←(several paths)– (GC root)`                                                                                                  |
+|   +9.1% | +174 B |        <0.1% | 1.86 KiB → 2.03 KiB |       78 → 87 |       1 | `string ←.name– Function ← Window ←(several paths)– (GC root)`                                                                                         |
+| +180.0% | +153 B |        <0.1% |        85 B → 238 B |        5 → 14 |       1 | `string ← JSPropertyNameEnumerator ← StructureRareData ← Structure ← (GC root)`                                                                        |
+|     new |  +99 B | 0.0% → <0.1% |          0 B → 99 B |         0 → 3 |   0 → 1 | `string ← GeneratorFunction ←.constructor– GeneratorFunction ← Window ←(several paths)– (GC root)`                                                     |
+| +200.0% |  +72 B |        <0.1% |        36 B → 108 B |         1 → 3 |       1 | `string ← Function ←.FinalizationRegistry– Window ←(several paths)– (GC root)`                                                                         |
+|  +25.3% |  +72 B |        <0.1% |       285 B → 357 B |       11 → 13 | 11 → 13 | `string ←.name– Object ←[0]– Array ←.questions– Object ←[0]– Array ←(several paths)– Object ←(several paths)– (GC root)`                               |
+|     new |  +69 B | 0.0% → <0.1% |          0 B → 69 B |         0 → 3 |   0 → 1 | `string ←.name– Function ←.trimRight– String ← Window ←(several paths)– (GC root)`                                                                     |
+|  +50.0% |  +66 B |        <0.1% |       132 B → 198 B |         4 → 6 |       1 | `string ←.type– Object ←[0]– Array ←.click– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)`       |
+|  +66.7% |  +66 B |        <0.1% |        99 B → 165 B |         3 → 5 |       1 | `string ←.origType– Object ←[0]– Array ←.keydown– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)` |
+|     new |  +66 B | 0.0% → <0.1% |          0 B → 66 B |         0 → 2 |   0 → 1 | `string ← GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                                                                     |
+| +100.0% |  +58 B |        <0.1% |        58 B → 116 B |         2 → 4 |       1 | `string ← AsyncFunction ←.constructor– AsyncFunction ← Window ←(several paths)– (GC root)`                                                             |
+|  +25.7% |  +49 B |        <0.1% |       191 B → 240 B |       11 → 14 |       1 | `string ← Function ←(several paths)– (GC root)`                                                                                                        |
+|  +24.3% |  +41 B |        <0.1% |       169 B → 210 B |         4 → 5 |       1 | `string ← StructureRareData ← Structure ←(several paths)– (GC root)`                                                                                   |
+|     new |  +40 B | 0.0% → <0.1% |          0 B → 40 B |         0 → 2 |   0 → 2 | `string ←[1]– Array ←.thead– Object ←.wrapMap– JSLexicalEnvironment ←(several paths)– (GC root)`                                                       |
+|  +50.0% |  +38 B |        <0.1% |        76 B → 114 B |         2 → 3 |       1 | `string ← AsyncGeneratorFunction ←.constructor– AsyncGeneratorFunction ← Window ←(several paths)– (GC root)`                                           |
+|     ~0% |  +37 B |         2.1% |             222 KiB | 4,904 → 4,906 |       2 | `string ←(several paths)– (GC root)`                                                                                                                   |
+|     new |  +35 B | 0.0% → <0.1% |          0 B → 35 B |         0 → 2 |   0 → 1 | `string ← FunctionCodeBlock ← FunctionExecutable ←(several paths)– (GC root)`                                                                          |
+| +100.0% |  +34 B |        <0.1% |         34 B → 68 B |         2 → 4 |       1 | `string ←.name– Function ←.isView– Function ←.ArrayBuffer– Window ← (GC root)`                                                                         |
+|     new |  +34 B | 0.0% → <0.1% |          0 B → 34 B |         0 → 2 |   0 → 1 | `string ←.name– Function ←.entries– URLSearchParams ←(several paths)– (GC root)`                                                                       |
+
+### Improvements
+
+Strings with the largest decrease in bytes. Categories account for at least 1.0% of self size on the base or the current side.
+
+#### String
+
+|  Change |  Delta |            % |                Size |     Instances |   Paths | Example path                                                                                                                                         |
+| ------: | -----: | -----------: | ------------------: | ------------: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  -25.0% | -220 B |        <0.1% |       880 B → 660 B |       32 → 24 |       1 | `string ←.name– Function ← GetterSetter ← Window ←(several paths)– (GC root)`                                                                        |
+|   -0.4% | -182 B |         0.5% | 49.1 KiB → 48.9 KiB | 1,814 → 1,808 |       1 | `string ← UnlinkedFunctionCodeBlock ← UnlinkedFunctionExecutable ←(several paths)– (GC root)`                                                        |
+|  -25.0% | -153 B |        <0.1% |       612 B → 459 B |       36 → 27 |       1 | `string ← JSPropertyNameEnumerator ← StructureRareData ← Structure ←(several paths)– (GC root)`                                                      |
+|  -51.1% | -117 B |        <0.1% |       229 B → 112 B |        11 → 6 |       1 | `string ← Function ← Window ←(several paths)– (GC root)`                                                                                             |
+|  -60.0% |  -99 B |        <0.1% |        165 B → 66 B |         5 → 2 |       1 | `string ←.name– GeneratorFunction ←.constructor– GeneratorFunction ← Window ←(several paths)– (GC root)`                                             |
+|   -5.9% |  -96 B |        <0.1% | 1.58 KiB → 1.49 KiB |       57 → 52 |       1 | `string ←.name– Function ← Window ← (GC root)`                                                                                                       |
+|  -50.0% |  -72 B |        <0.1% |        144 B → 72 B |         4 → 2 |       1 | `string ←.name– Function ←.FinalizationRegistry– Window ←(several paths)– (GC root)`                                                                 |
+|  -15.8% |  -72 B |        <0.1% |       456 B → 384 B |       13 → 11 | 13 → 11 | `string ←.question– Object ←[0]– Array ←.questions– Object ←[0]– Array ←(several paths)– Object ←(several paths)– (GC root)`                         |
+|  -75.0% |  -69 B |        <0.1% |         92 B → 23 B |         4 → 1 |       1 | `string ←.name– Function ←.trimEnd– String ← Window ←(several paths)– (GC root)`                                                                     |
+|  -33.3% |  -66 B |        <0.1% |       198 B → 132 B |         6 → 4 |       1 | `string ←.type– Object ←[0]– Array ←.keydown– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)`   |
+|  -40.0% |  -66 B |        <0.1% |        165 B → 99 B |         5 → 3 |       1 | `string ←.origType– Object ←[0]– Array ←.click– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)` |
+| removed |  -66 B | <0.1% → 0.0% |          66 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                                                             |
+|  -66.7% |  -58 B |        <0.1% |         87 B → 29 B |         3 → 1 |       1 | `string ←.name– AsyncFunction ←.constructor– AsyncFunction ← Window ←(several paths)– (GC root)`                                                     |
+| removed |  -41 B | <0.1% → 0.0% |          41 B → 0 B |         1 → 0 |   1 → 0 | `string ← StructureRareData ← Structure ← (GC root)`                                                                                                 |
+| removed |  -40 B | <0.1% → 0.0% |          40 B → 0 B |         2 → 0 |   2 → 0 | `string ←[1]– Array ←.colgroup– Object ←.wrapMap– JSLexicalEnvironment ←(several paths)– (GC root)`                                                  |
+|  -33.3% |  -38 B |        <0.1% |        114 B → 76 B |         3 → 2 |       1 | `string ←.name– AsyncGeneratorFunction ←.constructor– AsyncGeneratorFunction ← Window ←(several paths)– (GC root)`                                   |
+|   -9.5% |  -34 B |        <0.1% |       357 B → 323 B |        11 → 9 |       1 | `string ← FunctionCodeBlock ←(several paths)– (GC root)`                                                                                             |
+|  -66.7% |  -34 B |        <0.1% |         51 B → 17 B |         3 → 1 |       1 | `string ←.name– Function ←.String– Window ←(several paths)– (GC root)`                                                                               |
+| removed |  -34 B | <0.1% → 0.0% |          34 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– Function ←.Symbol.iterator– URLSearchParams ←(several paths)– (GC root)`                                                             |
+| removed |  -34 B | <0.1% → 0.0% |          34 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– Function ←.RegExp– Window ←(several paths)– (GC root)`                                                                               |

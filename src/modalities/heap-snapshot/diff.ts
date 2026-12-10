@@ -49,16 +49,6 @@ export type AggregatedHeapSnapshotDiff = {
   nodeCategoryToStats: Map<HeapSnapshotNodeCategory, Diff<NodeStats>>
   constructors: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>[]
   functions: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>[]
-
-  /**
-   * Strings present in either snapshot, matched across the two by value, with
-   * same-valued strings within a side merged together.
-   *
-   * Strings without a known value are merged into one per side, because nothing
-   * pairs them across snapshots. Those with a placeholder are merged into one per
-   * placeholder.
-   */
-  strings: AggregatedHeapSnapshotEntityDiff<MergedHeapSnapshotString>[]
 }
 
 export type DiffedHeapSnapshotConstructor = DiffedHeapSnapshotEntity<
@@ -142,12 +132,6 @@ export const diffAggregatedHeapSnapshots = (
     ),
     constructors,
     functions,
-    strings: entityDiffsFromMatches(
-      matchDiffedMaps(
-        mergeSideStrings(base.strings),
-        mergeSideStrings(current.strings),
-      ).values(),
-    ),
   }
 }
 
@@ -419,17 +403,153 @@ const mergeLinelessEntities = <
   return diffed
 }
 
-const mergeSideStrings = (
-  strings: AggregatedHeapSnapshotString[],
-): Map<string, MergedHeapSnapshotString> => {
-  const keyToMerged = mergeStrings(strings, stringValueKey)
-  for (const merged of keyToMerged.values()) {
-    merged.name ??= UNKNOWN_STRING_VALUE
+export type HeapSnapshotStringDiff = {
+  category: HeapSnapshotNodeCategory
+} & Diff<MergedHeapSnapshotString>
+
+/**
+ * Pairs a diff's shown strings: those with a known value by value, and those
+ * without by retainer path and any placeholder.
+ *
+ * Unlike a single snapshot's, strings without a known value merge whatever their
+ * sizes, because a string whose size changed would otherwise be a removed string
+ * and a new one.
+ */
+export const matchStrings = (
+  { base, current }: AggregatedHeapSnapshotDiff,
+  paths: RetainerPaths,
+  options: FormattingProfileToMdOptions,
+): HeapSnapshotStringDiff[] => {
+  const baseStrings = mergeSideStrings(base, paths, options)
+  const currentStrings = mergeSideStrings(current, paths, options)
+  const diffs: HeapSnapshotStringDiff[] = []
+  const add = (
+    baseString: MergedHeapSnapshotString | undefined,
+    currentString: MergedHeapSnapshotString | undefined,
+  ): void => {
+    const { category } = (currentString ?? baseString)!
+    diffs.push({ category, base: baseString, current: currentString })
   }
-  return keyToMerged
+
+  for (const pair of matchDiffedMaps(
+    baseStrings.valueToString,
+    currentStrings.valueToString,
+  ).values()) {
+    add(pair.base, pair.current)
+  }
+  for (const groups of matchDiffedMaps(
+    baseStrings.placeholderToGroups,
+    currentStrings.placeholderToGroups,
+  ).values()) {
+    for (const pair of matchRetainerGroups(
+      { base: groups.base ?? [], current: groups.current ?? [] },
+      { base, current },
+      paths,
+      options,
+    )) {
+      add(pair.base?.string, pair.current?.string)
+    }
+  }
+  return diffs
 }
 
-const UNKNOWN_STRING_VALUE = `(unknown value)`
+/** One side's strings without a known value that share a placeholder and a path. */
+type UnknownStringGroup = RetainerGroup & { string: MergedHeapSnapshotString }
+
+const mergeSideStrings = (
+  snapshot: AggregatedHeapSnapshot,
+  paths: RetainerPaths,
+  { showEntry }: FormattingProfileToMdOptions,
+): {
+  valueToString: Map<string, MergedHeapSnapshotString>
+  placeholderToGroups: Map<string | undefined, UnknownStringGroup[]>
+} => {
+  const known: AggregatedHeapSnapshotString[] = []
+  const placeholderToUnknown = new Map<
+    string | undefined,
+    AggregatedHeapSnapshotString[]
+  >()
+  for (const string of snapshot.strings) {
+    if (!showEntry(string, snapshot.context)) {
+      continue
+    }
+    if (!hasUnknownValue(string)) {
+      known.push(string)
+      continue
+    }
+    const unknown = placeholderToUnknown.get(string.name)
+    if (unknown) {
+      unknown.push(string)
+    } else {
+      placeholderToUnknown.set(string.name, [string])
+    }
+  }
+
+  const pathOf = unknownStringPathOf(snapshot, paths)
+  const placeholderToGroups = new Map<
+    string | undefined,
+    UnknownStringGroup[]
+  >()
+  for (const [placeholder, unknown] of placeholderToUnknown) {
+    placeholderToGroups.set(
+      placeholder,
+      Array.from(
+        mergeStrings(unknown, ({ id }) => pathOf(id)),
+        ([path, string]) => ({ path, selfSize: string.selfSize, string }),
+      ),
+    )
+  }
+  return {
+    valueToString: mergeStrings(known, stringValueKey),
+    placeholderToGroups,
+  }
+}
+
+/**
+ * Returns the function that interns the path that a string without a known value
+ * merges by: the retainer path of the outermost such string that retains it
+ * through others, with each element edge as any element.
+ *
+ * V8 stores a string built by appending as a chain of concatenated strings, each
+ * retaining the next. An array's elements move between the sides, and one array
+ * can hold most of the strings. Their own paths would all differ.
+ */
+const unknownStringPathOf = (
+  snapshot: AggregatedHeapSnapshot,
+  paths: RetainerPaths,
+): ((nodeOrdinal: number) => number) => {
+  const pathOf = paths.pathOfNodeIn(snapshot)
+  const UNSET = -1
+  const NO_UNKNOWN_STRING = -2
+  const ordinalToPath = new Int32Array(snapshot.nodeCount).fill(
+    NO_UNKNOWN_STRING,
+  )
+  for (const string of snapshot.strings) {
+    if (hasUnknownValue(string)) {
+      ordinalToPath[string.id] = UNSET
+    }
+  }
+  const chain: number[] = []
+  return nodeOrdinal => {
+    let ordinal = nodeOrdinal
+    while (ordinalToPath[ordinal] === UNSET) {
+      chain.push(ordinal)
+      ordinal = snapshot.dominatorOf(ordinal)
+    }
+    const path =
+      ordinalToPath[ordinal]! >= 0
+        ? ordinalToPath[ordinal]!
+        : paths.withAnyElements(pathOf(chain.at(-1)!))
+    while (chain.length > 0) {
+      ordinalToPath[chain.pop()!] = path
+    }
+    return path
+  }
+}
+
+export const hasUnknownValue = ({
+  valueType,
+}: AggregatedHeapSnapshotString): boolean => valueType === `unknown`
 
 /**
  * A key equal strings share.
@@ -437,8 +557,8 @@ const UNKNOWN_STRING_VALUE = `(unknown value)`
  * Strings cut to the same prefix share one only when their sizes are equal too.
  */
 export const stringValueKey = ({
-  name = UNKNOWN_STRING_VALUE,
-  fullValue = name,
+  name,
+  fullValue = name!,
   valueType,
   selfSize,
 }: AggregatedHeapSnapshotString): string =>
@@ -455,11 +575,11 @@ export type MergedHeapSnapshotString = DiffedHeapSnapshotEntity<{
  * its `id`, because same-valued strings differ only in the representation the
  * engine gave each one.
  */
-export const mergeStrings = (
+export const mergeStrings = <Key>(
   strings: AggregatedHeapSnapshotString[],
-  keyOf: (string: AggregatedHeapSnapshotString) => string,
-): Map<string, MergedHeapSnapshotString> => {
-  const keyToMerged = new Map<string, MergedHeapSnapshotString>()
+  keyOf: (string: AggregatedHeapSnapshotString) => Key,
+): Map<Key, MergedHeapSnapshotString> => {
+  const keyToMerged = new Map<Key, MergedHeapSnapshotString>()
   for (const string of strings) {
     const key = keyOf(string)
     const merged = keyToMerged.get(key)
@@ -542,6 +662,12 @@ export class RetainerPaths {
   readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
   readonly #rests: number[] = [-1, -1]
   readonly #stepKeyToPath = new Map<string, number>()
+
+  /** By path ID, the ID of the path with each element edge as any element. */
+  readonly #pathToAnyElements: number[] = [
+    RetainerPaths.ROOT,
+    RetainerPaths.UNREACHABLE,
+  ]
 
   /** By path ID, the ID of the path from its first step with a line. */
   readonly #pathToLocated: number[] = [
@@ -772,6 +898,32 @@ export class RetainerPaths {
   /** Interns {@link path} extended by {@link step} at its outer end. */
   public pathEndingWith(path: number, step: RetainerPathStep): number {
     return this.pathOfSteps([...this.stepsOf(path), step])
+  }
+
+  /** Interns {@link path} with each element edge as any element. */
+  public withAnyElements(path: number): number {
+    const unmerged: number[] = []
+    let merged = this.#pathToAnyElements[path]
+    for (let rest = path; merged === undefined;) {
+      unmerged.push(rest)
+      rest = this.#rests[rest]!
+      merged = this.#pathToAnyElements[rest]
+    }
+    while (unmerged.length > 0) {
+      const unmergedPath = unmerged.pop()!
+      const { edge, retainer } = this.#steps[unmergedPath]!
+      merged =
+        edge.type !== `element` && merged === this.#rests[unmergedPath]
+          ? unmergedPath
+          : this.#intern(
+              edge.type === `element` ? ANY_ELEMENT_EDGE : edge,
+              retainer,
+              merged,
+              formatRetainerLabel(retainer, this.options),
+            )
+      this.#pathToAnyElements[unmergedPath] = merged
+    }
+    return merged
   }
 
   /** The steps of a path, from the node outward. */
