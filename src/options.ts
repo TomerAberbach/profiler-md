@@ -378,7 +378,11 @@ export const normalizeProfileToMdOptions = ({
       }
       return categories
     },
-    showEntry: cacheEntryFunction(showEntry),
+    // Looking up a cached result costs more than the default filter.
+    showEntry:
+      showEntry === defaultShowEntry
+        ? defaultShowEntry
+        : cacheEntryFunction(showEntry),
   }
 }
 
