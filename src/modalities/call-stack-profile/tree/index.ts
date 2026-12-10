@@ -28,8 +28,9 @@ import {
 } from './draw.ts'
 import { formatCallTreeLines } from './lines.ts'
 import type { FormattedCallTree } from './lines.ts'
+import { calleesOf, sidesOf } from './node.ts'
 import type { CallTreeRoot, FunctionNode, TreeFunction } from './node.ts'
-import { isNegligible } from './state.ts'
+import { areNegligible } from './state.ts'
 import type { DrawnCallTree } from './state.ts'
 
 export { calleesOf, undrawnValueOf } from './node.ts'
@@ -108,18 +109,12 @@ export const formatDiffCallTree = ({
 
 /** Whether any node below {@link root} differs in value between the sides. */
 const hasChangedNode = (root: CallTreeRoot): boolean => {
-  // The root's values stay 0 on both sides.
   const pending: CallTreeRoot[] = [root]
   while (pending.length > 0) {
-    const { sideValues, firstCallee, otherCallees } = pending.pop()!
-    const [base, current] = sideValues!
-    if (base!.value !== current!.value) {
-      return true
-    }
-    if (firstCallee !== undefined) {
-      pending.push(firstCallee)
-    }
-    for (const callee of otherCallees?.values() ?? []) {
+    for (const callee of calleesOf(pending.pop()!)) {
+      if (callee.value !== callee.current!.value) {
+        return true
+      }
       pending.push(callee)
     }
   }
@@ -303,7 +298,7 @@ const drawTree = (
   // The root has no line of its own to mark them on as omitted callees.
   if (
     hiddenStacks !== undefined &&
-    !isNegligible(tree, hiddenStacks, `value`)
+    !areNegligible(tree, sidesOf(hiddenStacks, `value`))
   ) {
     draw(hiddenStacks)
   }

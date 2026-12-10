@@ -30,9 +30,9 @@ import type {
 import {
   areNegligible,
   forEachRun,
-  isNegligible,
   magnitudeOf,
   runFrom,
+  sideDifferences,
   summarizedValuesOf,
   undrawnBranchesOf,
 } from './state.ts'
@@ -64,7 +64,7 @@ export const formatCallTreeLines = (tree: DrawnCallTree): FormattedCallTree => {
     joinedRuns: 0,
     summaries: 0,
   }
-  countLines(tree, formatted)
+  formatCallees(tree.root, undefined, ``, tree, formatted)
   return formatted
 }
 
@@ -100,55 +100,24 @@ const holdsMore = (
   )
 }
 
-/**
- * Counts the tree's lines, and formats them into {@link formatted} if given.
- * One walk does both, so a count is the number of lines the tree formats to.
- */
-export const countLines = (
+/** Formats {@link node}'s callees' lines, largest first, then its summary line. */
+const formatCallees = (
+  node: CallTreeRoot,
+  // The function on the line above a line's frame, which the frame's location
+  // is shortened against.
+  namedAbove: TreeFunction | undefined,
+  prefix: string,
   tree: DrawnCallTree,
-  formatted: FormattedCallTree | undefined,
-): number => {
-  let lineCount = 0
-
-  // `namedAbove` is the function on the line above a line's frame,
-  // which the frame's location is shortened against.
-  const formatCallees = (
-    node: CallTreeRoot,
-    namedAbove: TreeFunction | undefined,
-    prefix: string,
-  ): void => {
-    const summarizedValues = summarizedValuesOf(tree, node)
-    if (formatted) {
-      formatCalleeLines(node, namedAbove, prefix, summarizedValues, formatted)
-      return
-    }
-    // A count needs no order, and no line's glyph.
-    for (const callee of node.drawnCallees) {
-      formatBranch(callee, false, namedAbove, prefix)
-    }
-    lineCount += Number(summarizedValues !== undefined)
-  }
-
-  // Formats `node`'s callees' lines in order, then its summary line.
-  const formatCalleeLines = (
-    node: CallTreeRoot,
-    namedAbove: TreeFunction | undefined,
-    prefix: string,
-    summarizedValues: readonly number[] | undefined,
-    formatted: FormattedCallTree,
-  ): void => {
-    const undrawn =
-      summarizedValues === undefined ? undefined : undrawnBranchesOf(tree, node)
-    const lone = undrawn?.count === 1 ? undrawn.hottest : undefined
-    const summary = lone === undefined ? undrawn : undefined
-    const lines = calleeLinesOf(node, lone, tree)
-    for (const [index, line] of lines.entries()) {
-      const last = index === lines.length - 1 && summary === undefined
-      if (line.type === `branch`) {
-        formatBranch(line.callee, last, namedAbove, prefix)
-        continue
-      }
-      lineCount++
+  formatted: FormattedCallTree,
+): void => {
+  const summarizedValues = summarizedValuesOf(tree, node)
+  const undrawn = summarizedValues && undrawnBranchesOf(tree, node)
+  const lone = undrawn?.count === 1 ? undrawn.hottest : undefined
+  const summary = lone === undefined ? undrawn : undefined
+  const lines = calleeLinesOf(node, lone, tree)
+  for (const [index, line] of lines.entries()) {
+    const last = index === lines.length - 1 && summary === undefined
+    if (line.type === `lone`) {
       formatted.lines.push(
         glyph(prefix, last) +
           formatLoneCallee(
@@ -159,52 +128,36 @@ export const countLines = (
             formatted,
           ),
       )
-    }
-    if (summary !== undefined) {
-      lineCount++
-      formatted.summaries++
-      formatted.lines.push(
-        glyph(prefix, true) +
-          formatSummary(
-            node,
-            summary,
-            summarizedValues!,
-            namedAbove,
-            tree,
-            formatted,
-          ),
-      )
-    }
-  }
-
-  // Formats the run from `callee` down to the next frame with a line of its
-  // own, then that frame's callees.
-  const formatBranch = (
-    callee: CallTreeNode,
-    last: boolean,
-    namedAbove: TreeFunction | undefined,
-    prefix: string,
-  ): void => {
-    const run = runFrom(callee, tree)
-    const { deepest } = run
-
-    lineCount++
-    if (formatted) {
-      formatted.lines.push(
-        glyph(prefix, last) + formatFrame(run, namedAbove, tree, formatted),
-      )
+      continue
     }
 
+    const { deepest } = line.run
+    formatted.lines.push(
+      glyph(prefix, last) + formatFrame(line.run, namedAbove, tree, formatted),
+    )
     formatCallees(
       deepest,
       // A placeholder's line has no source to shorten against.
       isFunctionNode(deepest) ? deepest.func : undefined,
       prefix + (last ? BLANK : VERTICAL),
+      tree,
+      formatted,
     )
   }
-
-  formatCallees(tree.root, undefined, ``)
-  return lineCount
+  if (summary !== undefined) {
+    formatted.summaries++
+    formatted.lines.push(
+      glyph(prefix, true) +
+        formatSummary(
+          node,
+          summary,
+          summarizedValues!,
+          namedAbove,
+          tree,
+          formatted,
+        ),
+    )
+  }
 }
 
 const BRANCH = `├── `
@@ -216,11 +169,9 @@ const glyph = (prefix: string, last: boolean): string =>
   prefix + (last ? LAST_BRANCH : BRANCH)
 
 /** A line among a node's callees' lines, which a summary line follows. */
-type CalleeLine = {
-  type: `branch` | `lone`
-  callee: CallTreeNode
-  magnitude: number
-}
+type CalleeLine = { magnitude: number } & (
+  { type: `branch`; run: Run } | { type: `lone`; callee: CallTreeNode }
+)
 
 /**
  * {@link node}'s callees' lines, largest first by the size of the value each states: its
@@ -235,11 +186,14 @@ const calleeLinesOf = (
   lone: CallTreeNode | undefined,
   tree: DrawnCallTree,
 ): CalleeLine[] => {
-  const lines: CalleeLine[] = node.drawnCallees.map(callee => ({
-    type: `branch`,
-    callee,
-    magnitude: magnitudeOf(tree, runFrom(callee, tree).deepest, `value`),
-  }))
+  const lines: CalleeLine[] = node.drawnCallees.map(callee => {
+    const run = runFrom(callee, tree)
+    return {
+      type: `branch`,
+      run,
+      magnitude: magnitudeOf(tree, run.deepest, `value`),
+    }
+  })
   if (lone !== undefined) {
     lines.push({
       type: `lone`,
@@ -261,7 +215,7 @@ const formatFrame = (
   formatted: FormattedCallTree,
 ): string => {
   const { omitted, deepest } = run
-  if (omitted !== undefined) {
+  if (omitted.length > 0) {
     formatted.joinedRuns++
   }
   return formatFrameLine(
@@ -274,7 +228,10 @@ const formatFrame = (
         tree,
       ),
       omitsCallers: runOmitsCallers(run, tree),
-      omitsCallees: !isNegligible(tree, deepest, `hiddenCalleesValue`),
+      omitsCallees: !areNegligible(
+        tree,
+        sidesOf(deepest, `hiddenCalleesValue`),
+      ),
     },
     namedAbove,
     tree,
@@ -372,7 +329,7 @@ const formatSelf = (
   const values = sideFunctionsOf(node.func).map((func, side) =>
     sideSelfValueOf(measures[side]!, func),
   )
-  const elsewhere = values.map((value, side) => value - selfValues[side]!)
+  const elsewhere = sideDifferences(values, selfValues)
   if (!areNegligible(tree, values) && !areNegligible(tree, elsewhere)) {
     self += `, self ${formatShares(values, measures)} globally`
   }
@@ -398,7 +355,7 @@ const nameOf = (func: NodeFunction, formatted: FormattedCallTree): string => {
 const runOmitsCallers = (
   { omitted, deepest }: Run,
   tree: DrawnCallTree,
-): boolean => omitted !== undefined || omitsCallers(deepest, tree)
+): boolean => omitted.length > 0 || omitsCallers(deepest, tree)
 
 /**
  * Whether {@link node}'s line omits callers: when the call stacks skipping
@@ -407,8 +364,10 @@ const runOmitsCallers = (
  */
 const omitsCallers = (node: CallTreeNode, tree: DrawnCallTree): boolean =>
   magnitudeOf(tree, node, `omittedCallersValue`) !== 0 &&
-  (!isNegligible(tree, node, `omittedCallersValue`) ||
-    node.omittedCallersValue === node.value)
+  (!areNegligible(tree, sidesOf(node, `omittedCallersValue`)) ||
+    sideValuesOf(node).every(
+      ({ value, omittedCallersValue }) => omittedCallersValue === value,
+    ))
 
 /**
  * The line of a lone undrawn callee's frame, after its glyphs, stating
@@ -427,7 +386,10 @@ const formatLoneCallee = (
       values: stated,
       self: ``,
       omitsCallers: omitsCallers(node, tree),
-      omitsCallees: !isNegligible(tree, node, `value`, node, `selfValue`),
+      omitsCallees: !areNegligible(
+        tree,
+        sideDifferences(sidesOf(node, `value`), sidesOf(node, `selfValue`)),
+      ),
     },
     namedAbove,
     tree,

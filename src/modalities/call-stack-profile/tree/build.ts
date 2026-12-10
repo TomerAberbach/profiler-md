@@ -1,6 +1,5 @@
 import type { Measure } from '../../function/index.ts'
 import type { AggregatedCallStackProfileFunction } from '../aggregate.ts'
-import { shareOf } from '../measure.ts'
 import { OMITTED_FRAMES_NAME, TRUNCATED_FRAMES_NAME } from '../table.ts'
 import {
   isCallTreeNode,
@@ -75,8 +74,8 @@ export const buildCallTree = (
   nodesOfHottest: FunctionNode[][]
 } => {
   const { measures, functionCount, hottest, forEachCallStack } = input
-  const sideCount = measures.length
-  const root = newCallTreeRoot(sideCount)
+  const isDiff = measures.length > 1
+  const root = newCallTreeRoot(isDiff)
   // Only the hottest functions' nodes are read, so only theirs are collected.
   const nodesOfHottest = hottest.map((): FunctionNode[] => [])
   const nodesByFunction: NodesByFunction = new Array<
@@ -85,13 +84,13 @@ export const buildCallTree = (
   for (const [index, { id }] of hottest.entries()) {
     nodesByFunction[id] = nodesOfHottest[index]
   }
-  const build: TreeBuild = { nodesByFunction, sideCount }
+  const build: TreeBuild = { nodesByFunction, isDiff }
   const path: StackPath = {
     nodes: [],
     positionByFunction: new Int32Array(functionCount).fill(-1),
     omitsCallersAt: new Uint8Array(functionCount),
   }
-  const stack: StackValue = { weight: 0, side: 0, value: 0 }
+  const stack: StackValue = { side: 0, value: 0 }
   let hiddenStacks: CallTreeNode | undefined
 
   forEachCallStack((side, frames, truncated, value) => {
@@ -101,7 +100,6 @@ export const buildCallTree = (
 
     stack.side = side
     stack.value = value
-    stack.weight = sideCount === 1 ? value : shareOf(value, measures[side]!)
     const start = truncated
       ? addPlaceholder(root, TRUNCATED_STACKS, stack, build)
       : root
@@ -143,14 +141,11 @@ type NodesByFunction = (FunctionNode[] | undefined)[]
 type TreeBuild = {
   nodesByFunction: NodesByFunction
 
-  /** How many sides a node records values for, or 1 for a profile's tree. */
-  sideCount: number
+  isDiff: boolean
 }
 
 /** What one call stack adds to the nodes on its path. */
 type StackValue = {
-  /** The value the nodes are drawn by. */
-  weight: number
   side: number
   /** The stack's measure value on {@link side}. */
   value: number
@@ -175,29 +170,24 @@ const addPlaceholder = (
  * name. Building the largest committed input's tree takes about 1.5 times as
  * long when they are written through {@link addTo}'s key.
  */
-const addValue = (node: CallTreeNode, { weight, side, value }: StackValue) => {
-  node.value += weight
-  node.caller.calleesValue += weight
-  if (node.sideValues !== undefined) {
-    node.sideValues[side]!.value += value
-    node.caller.sideValues![side]!.calleesValue += value
+const addValue = (node: CallTreeNode, { side, value }: StackValue) => {
+  if (side === 0) {
+    node.value += value
+    node.caller.calleesValue += value
+  } else {
+    node.current!.value += value
+    node.caller.current!.calleesValue += value
   }
 }
 
-/**
- * Adds {@link stack} to {@link node}'s {@link field}: its weight to the node's,
- * and its value to its side's.
- */
-const addTo = <Field extends keyof SideValues>(
-  node: CallTreeRoot & Record<Field, number>,
-  field: Field,
-  { weight, side, value }: StackValue,
+/** Adds {@link stack} to {@link node}'s {@link field} on its side. */
+const addTo = (
+  node: CallTreeNode,
+  field: keyof SideValues,
+  { side, value }: StackValue,
 ) => {
-  const weights: Record<Field, number> = node
-  weights[field] += weight
-  if (node.sideValues !== undefined) {
-    node.sideValues[side]![field] += value
-  }
+  const values: SideValues = side === 0 ? node : node.current!
+  values[field] += value
 }
 
 /**
@@ -307,7 +297,7 @@ const returnToRecursiveCall = (
 const calleeOf = <Func extends NodeFunction>(
   caller: CallTreeRoot,
   func: Func,
-  { nodesByFunction, sideCount }: TreeBuild,
+  { nodesByFunction, isDiff }: TreeBuild,
 ): CallTreeNode<Func> => {
   const { firstCallee, otherCallees } = caller
   const key = keyOf(func)
@@ -322,7 +312,7 @@ const calleeOf = <Func extends NodeFunction>(
     return found as CallTreeNode<Func>
   }
 
-  const callee = newCallTreeNode(func, caller, sideCount)
+  const callee = newCallTreeNode(func, caller, isDiff)
   if (firstCallee === undefined) {
     caller.firstCallee = callee
   } else if (otherCallees === undefined) {
@@ -336,24 +326,24 @@ const calleeOf = <Func extends NodeFunction>(
   return callee
 }
 
-const newCallTreeRoot = (sideCount: number): CallTreeRoot => ({
+const newCallTreeRoot = (isDiff: boolean): CallTreeRoot => ({
   firstCallee: undefined,
   otherCallees: undefined,
   calleesValue: 0,
   drawnCallees: NO_DRAWN_CALLEES,
-  sideValues: newSideValues(sideCount),
+  current: isDiff ? newSideValues() : undefined,
 })
 
 const newCallTreeNode = <Func extends NodeFunction>(
   func: Func,
   caller: CallTreeRoot,
-  sideCount: number,
+  isDiff: boolean,
 ): CallTreeNode<Func> => ({
   firstCallee: undefined,
   otherCallees: undefined,
   calleesValue: 0,
   drawnCallees: NO_DRAWN_CALLEES,
-  sideValues: newSideValues(sideCount),
+  current: isDiff ? newSideValues() : undefined,
   func,
   caller,
   value: 0,
@@ -363,20 +353,10 @@ const newCallTreeNode = <Func extends NodeFunction>(
   drawn: false,
 })
 
-// A profile's tree has one side, which the node's own values state.
-const newSideValues = (sideCount: number): SideValues[] | undefined => {
-  if (sideCount === 1) {
-    return undefined
-  }
-  const sides = new Array<SideValues>(sideCount)
-  for (let side = 0; side < sideCount; side++) {
-    sides[side] = {
-      value: 0,
-      selfValue: 0,
-      calleesValue: 0,
-      hiddenCalleesValue: 0,
-      omittedCallersValue: 0,
-    }
-  }
-  return sides
-}
+const newSideValues = (): SideValues => ({
+  value: 0,
+  selfValue: 0,
+  calleesValue: 0,
+  hiddenCalleesValue: 0,
+  omittedCallersValue: 0,
+})

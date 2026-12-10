@@ -1,8 +1,8 @@
-import { countLines } from './lines.ts'
-import { isCallTreeNode, NO_DRAWN_CALLEES, sideValuesOf } from './node.ts'
+import { isCallTreeNode, NO_DRAWN_CALLEES } from './node.ts'
 import type { CallTreeNode, CallTreeRoot, FunctionNode } from './node.ts'
 import type { DrawnCallTree, Run, UndrawnBranches } from './state.ts'
 import {
+  countLines,
   forEachRun,
   isBelowResolution,
   magnitudeOf,
@@ -187,39 +187,27 @@ const drawPathIfItFits = (
  * node is chosen by self value.
  */
 const hottestNodeOf = (nodes: FunctionNode[]): FunctionNode | undefined => {
-  let hottest: FunctionNode | undefined
-  let hottestRank: NodeRank | undefined
+  let hottest = nodes[0]
   for (const node of nodes) {
-    const rank = rankOf(node)
+    const difference = rankOf(node, `value`) - rankOf(hottest!, `value`)
     if (
-      hottestRank === undefined ||
-      rank.value > hottestRank.value ||
-      (rank.value === hottestRank.value &&
-        rank.selfValue > hottestRank.selfValue)
+      difference > 0 ||
+      (difference === 0 &&
+        rankOf(node, `selfValue`) > rankOf(hottest!, `selfValue`))
     ) {
       hottest = node
-      hottestRank = rank
     }
   }
   return hottest
 }
 
-type NodeRank = { value: number; selfValue: number }
-
 /**
- * What {@link hottestNodeOf} ranks a node by: its values in a profile, and in
- * a diff, how much each changed between the sides, so a function's path is the
- * one its change is on.
+ * What {@link hottestNodeOf} ranks a node by: its value in a profile, and in a
+ * diff, how much it changed between the sides, so a function's path is the one
+ * its change is on.
  */
-const rankOf = (node: FunctionNode): NodeRank => {
-  const [base, current] = sideValuesOf(node)
-  return current === undefined
-    ? { value: Math.abs(base!.value), selfValue: Math.abs(base!.selfValue) }
-    : {
-        value: Math.abs(current.value - base!.value),
-        selfValue: Math.abs(current.selfValue - base!.selfValue),
-      }
-}
+const rankOf = (node: FunctionNode, field: `value` | `selfValue`): number =>
+  Math.abs((node.current?.[field] ?? 0) - node[field])
 
 /**
  * Draws {@link terminal} and its undrawn callers, and returns them, terminal
@@ -265,14 +253,20 @@ const undrawLast = (node: CallTreeNode): void => {
  * no line.
  */
 export const expandRuns = (tree: DrawnCallTree): void => {
-  const runs = omittingRunsOf(tree).sort(
+  const runs: Run[] = []
+  forEachRun(tree, run => {
+    if (run.omitted.length > 0) {
+      runs.push(run)
+    }
+  })
+  runs.sort(
     (left, right) =>
       magnitudeOf(tree, right.deepest, `value`) -
       magnitudeOf(tree, left.deepest, `value`),
   )
   const partialRuns = runs.filter(({ omitted }) => !nameIfFits(tree, omitted))
   for (const { omitted } of partialRuns) {
-    const linesLeft = tree.lineBudget - countLines(tree, undefined)
+    const linesLeft = tree.lineBudget - countLines(tree)
     const count = Math.min(linesLeft, omitted.length - 2)
     if (count > 0) {
       nameIfFits(tree, omitted.slice(-count))
@@ -299,19 +293,6 @@ const nameIfFits = (
     }
   })
 
-/** The tree's runs that omit frames. */
-const omittingRunsOf = (tree: DrawnCallTree): OmittingRun[] => {
-  const runs: OmittingRun[] = []
-  forEachRun(tree, ({ omitted, deepest }) => {
-    if (omitted !== undefined) {
-      runs.push({ omitted, deepest })
-    }
-  })
-  return runs
-}
-
-type OmittingRun = Run & { omitted: NonNullable<Run[`omitted`]> }
-
 /**
  * Applies {@link change}, and undoes it with the function it returns unless the
  * tree still fits in {@link lineLimit} lines. Returns whether the tree fits.
@@ -322,12 +303,9 @@ const keepIfFits = (
   change: () => () => void,
 ): boolean => {
   const undo = change()
-  if (fitsLines(tree, lineLimit)) {
+  if (countLines(tree) <= lineLimit) {
     return true
   }
   undo()
   return false
 }
-
-const fitsLines = (tree: DrawnCallTree, lineLimit: number): boolean =>
-  countLines(tree, undefined) <= lineLimit

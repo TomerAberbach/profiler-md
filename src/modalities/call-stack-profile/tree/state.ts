@@ -3,7 +3,12 @@ import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import type { Measure } from '../../function/index.ts'
 import { NEGLIGIBLE_SHARE, shareOf } from '../measure.ts'
 import type { CallTreeInput } from './build.ts'
-import { isFunctionNode, sideUndrawnValuesOf, sideValueOf } from './node.ts'
+import {
+  calleesOf,
+  isFunctionNode,
+  sidesOf,
+  sideUndrawnValuesOf,
+} from './node.ts'
 import type {
   CallTreeNode,
   CallTreeRoot,
@@ -31,30 +36,6 @@ export type DrawnCallTree = {
 }
 
 /**
- * Whether {@link node}'s {@link field}, less {@link minus}'s
- * {@link minusField} if given, is less than {@link NEGLIGIBLE_SHARE} of its
- * side's total on every side, so no line states it.
- */
-export const isNegligible = (
-  { measures }: DrawnCallTree,
-  node: CallTreeNode,
-  field: keyof SideValues,
-  minus?: CallTreeNode,
-  minusField = field,
-): boolean => {
-  for (let side = 0; side < measures.length; side++) {
-    let value = sideValueOf(node, side, field)
-    if (minus !== undefined) {
-      value -= sideValueOf(minus, side, minusField)
-    }
-    if (Math.abs(shareOf(value, measures[side]!)) >= NEGLIGIBLE_SHARE) {
-      return false
-    }
-  }
-  return true
-}
-
-/**
  * Whether {@link values}, one per side of the tree, are each less than
  * {@link NEGLIGIBLE_SHARE} of their side's total, so no line states them.
  */
@@ -75,26 +56,20 @@ export const magnitudeOf = (
   { measures }: DrawnCallTree,
   node: CallTreeNode,
   field: keyof SideValues,
-): number => {
-  if (node.sideValues === undefined) {
-    return Math.abs(node[field])
-  }
-  let magnitude = 0
-  for (const [side, values] of node.sideValues.entries()) {
-    magnitude += Math.abs(shareOf(values[field], measures[side]!))
-  }
-  return magnitude
-}
+): number =>
+  node.current === undefined
+    ? Math.abs(node[field])
+    : Math.abs(shareOf(node[field], measures[0]!)) +
+      Math.abs(shareOf(node.current[field], measures[1]!))
 
 /** Whether a line stating {@link node}'s value would state `<0.1%` on every side. */
 export const isBelowResolution = (
   { measures }: DrawnCallTree,
   node: CallTreeNode,
 ): boolean =>
-  measures.every(
-    (measure, side) =>
-      Math.abs(shareOf(sideValueOf(node, side, `value`), measure)) <
-      PERCENT_RESOLUTION,
+  sidesOf(node, `value`).every(
+    (value, side) =>
+      Math.abs(shareOf(value, measures[side]!)) < PERCENT_RESOLUTION,
   )
 
 /**
@@ -107,6 +82,15 @@ export const summarizedValuesOf = (
 ): number[] | undefined => {
   const values = sideUndrawnValuesOf(node)
   return areNegligible(tree, values) ? undefined : values
+}
+
+/** How many lines the tree formats to: one per run, and one per summary. */
+export const countLines = (tree: DrawnCallTree): number => {
+  let lineCount = Number(summarizedValuesOf(tree, tree.root) !== undefined)
+  forEachRun(tree, ({ deepest }) => {
+    lineCount += 1 + Number(summarizedValuesOf(tree, deepest) !== undefined)
+  })
+  return lineCount
 }
 
 /** Calls {@link visit} with each of the tree's runs. */
@@ -132,8 +116,8 @@ export const forEachRun = (
  * however many they are.
  */
 export type Run = {
-  /** At least two callers, since a lone caller is named instead. */
-  omitted: [CallTreeNode, CallTreeNode, ...CallTreeNode[]] | undefined
+  /** Never one caller, since a lone caller is named instead. */
+  omitted: CallTreeNode[]
   deepest: CallTreeNode
 }
 
@@ -151,12 +135,18 @@ export const runFrom = (node: CallTreeNode, tree: DrawnCallTree): Run => {
     isFunctionNode(deepest) &&
     !terminals.has(deepest) &&
     !named.has(deepest) &&
-    isNegligible(tree, deepest, `selfValue`) &&
+    areNegligible(tree, sidesOf(deepest, `selfValue`)) &&
     deepest.drawnCallees.length === 1 &&
     // Each frame's undrawn callees may be too small to state, but the line
     // states only the deepest frame's value, so what the run leaves undrawn
     // must be too small to state in total.
-    isNegligible(tree, node, `value`, deepest.drawnCallees[0])
+    areNegligible(
+      tree,
+      sideDifferences(
+        sidesOf(node, `value`),
+        sidesOf(deepest.drawnCallees[0]!, `value`),
+      ),
+    )
   ) {
     passed.push(deepest)
     deepest = deepest.drawnCallees[0]!
@@ -164,10 +154,14 @@ export const runFrom = (node: CallTreeNode, tree: DrawnCallTree): Run => {
 
   // Hiding one frame saves no line, so it gets its own.
   return passed.length < 2
-    ? { omitted: undefined, deepest: node }
-    : // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-      { omitted: passed as NonNullable<Run[`omitted`]>, deepest }
+    ? { omitted: [], deepest: node }
+    : { omitted: passed, deepest }
 }
+
+export const sideDifferences = (
+  left: readonly number[],
+  right: readonly number[],
+): number[] => left.map((value, side) => value - right[side]!)
 
 /**
  * The callees of a node on no drawn path: how many functions they are, and the
@@ -188,26 +182,20 @@ export const undrawnBranchesOf = (
   let count = 0
   let hottest: CallTreeNode | undefined
   let hottestMagnitude = 0
-  const add = (callee: CallTreeNode): void => {
+  for (const callee of calleesOf(caller)) {
     if (callee.drawn) {
-      return
+      continue
     }
     const magnitude = magnitudeOf(tree, callee, `value`)
     // A recursion collapse can leave a node no stack's path kept, with no value.
     if (magnitude === 0) {
-      return
+      continue
     }
     count++
     if (magnitude > hottestMagnitude) {
       hottest = callee
       hottestMagnitude = magnitude
     }
-  }
-  if (caller.firstCallee !== undefined) {
-    add(caller.firstCallee)
-  }
-  for (const callee of caller.otherCallees?.values() ?? []) {
-    add(callee)
   }
   return hottest && { count, hottest }
 }
