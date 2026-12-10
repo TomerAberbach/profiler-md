@@ -17,6 +17,9 @@
 
 ## Language docs
 
+- Put text above the first section only when it applies to several sections
+  (e.g. a requirement they share). NEVER list the page's tools there. Link a
+  tool where the page first uses it
 - A top-level section is what the profile measures (e.g. `## CPU profiling`,
   `## Memory profiling`), opening with what it records and what it is useful
   for. A tool is never a top-level section: `## perf profiling` states what

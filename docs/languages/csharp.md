@@ -1,9 +1,12 @@
 # C#/F#
 
-.NET profiling (C#, F#, and other CLR languages) uses
-[`dotnet-trace`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace).
+## CPU profiling
 
-Install it as a global tool:
+Periodically samples the call stack. Useful for finding CPU hot spots.
+
+Install
+[`dotnet-trace`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-trace)
+as a global tool:
 
 ```sh
 dotnet tool install --global dotnet-trace
@@ -11,10 +14,6 @@ dotnet tool install --global dotnet-trace
 
 The latest `dotnet-trace` needs a matching .NET runtime. If yours is older,
 install a compatible version with `--version`.
-
-## CPU profiling
-
-Periodically samples the call stack. Useful for finding CPU hot spots.
 
 With no `--profile` or `--providers`, `dotnet-trace collect` enables the
 `dotnet-common` and `dotnet-sampled-thread-time` profiles, sampling thread

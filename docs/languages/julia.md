@@ -1,9 +1,9 @@
 # Julia
 
-Julia profiling uses [PProf.jl](https://github.com/JuliaPerf/PProf.jl), which
-exports profiles collected by Julia's built-in
-[`Profile`](https://docs.julialang.org/en/v1/manual/profile/) standard library
-to the pprof format. `Profile` can also write V8 heap snapshots directly.
+CPU, wall-time, and memory profiling require
+[PProf.jl](https://github.com/JuliaPerf/PProf.jl), which exports the profiles
+that the [`Profile`](https://docs.julialang.org/en/v1/manual/profile/) standard
+library collects.
 
 ## CPU profiling
 

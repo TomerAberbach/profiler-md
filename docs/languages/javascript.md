@@ -1,12 +1,5 @@
 # JavaScript
 
-JavaScript profiling uses the profilers built into Node.js, Deno, Bun, Chrome
-DevTools, and Safari's Web Inspector, which capture CPU profiles, heap profiles,
-and heap snapshots in the V8 and JavaScriptCore formats. Node.js and the
-TypeScript compiler also write traces in the Trace Event Format.
-[Linux `perf`](https://perfwiki.github.io/main/) samples every thread of a
-process, including native ones.
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.

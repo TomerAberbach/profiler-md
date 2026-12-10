@@ -1,10 +1,10 @@
 # Ruby
 
-Ruby profiling uses [rbspy](https://rbspy.github.io).
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
+
+Install [rbspy](https://rbspy.github.io), then record:
 
 ```sh
 # Profile a command (speedscope format)

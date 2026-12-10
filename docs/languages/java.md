@@ -1,10 +1,9 @@
 # Java/Kotlin/Groovy
 
-Java, Kotlin, and Groovy profiling works with any JVM language, using
-[Java Flight Recorder](https://docs.oracle.com/en/java/javase/21/jfapi/) (JFR),
-built into the JDK since JDK 11, or
-[async-profiler](https://github.com/async-profiler/async-profiler), which also
-resolves native frames and works on older JDKs.
+[Java Flight Recorder](https://docs.oracle.com/en/java/javase/21/jfapi/) (JFR)
+is built into the JDK since JDK 11.
+[async-profiler](https://github.com/async-profiler/async-profiler) also resolves
+native frames and works on older JDKs.
 
 JFR keeps only the innermost 64 frames of each stack trace by default, so a
 deeper stack loses its outermost callers. The JFR commands below raise the depth
