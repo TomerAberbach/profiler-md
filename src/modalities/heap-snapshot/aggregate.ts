@@ -16,12 +16,7 @@ import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
 import { nameOrUnnamed } from '../name.ts'
-import {
-  CategoryKeys,
-  EntityCategorizer,
-  NodeCategoryStatsAggregator,
-} from './categorize.ts'
-import type { CategoryResolver } from './categorize.ts'
+import { nodeCategorizer } from './categorize.ts'
 import { computeImmediateDominatorGraph } from './graph.ts'
 import type { ImmediateDominatorGraph, NodeAdjacencyGraph } from './graph.ts'
 import {
@@ -249,10 +244,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     nodeOrdinal: number,
   ) => UnresolvedHeapSnapshotNodeCategory
 
-  #heldSize = 0
-  readonly #unreachableStats: NodeStats = { size: 0, nodeCount: 0 }
-  readonly #categoryKeys = new CategoryKeys()
-  readonly #nodeCategoryStats = new NodeCategoryStatsAggregator()
+  readonly #addedNodeOrdinals: readonly number[]
 
   readonly #immediateDominatorGraph: ImmediateDominatorGraph
   readonly #nodeOrdinalToRetainedSize: Float64Array
@@ -269,8 +261,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
 
   /** The nodes whose entity the origin states, so `aggregate` adds them. */
   readonly #declaredTypeOrdinals: number[] = []
-
-  readonly #entityCategorizer = new EntityCategorizer()
 
   readonly #entries: ProfileEntry[]
 
@@ -320,6 +310,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       unresolvedCategoryOf,
     } = snapshot
     this.#nodeCount = nodeCount
+    this.#addedNodeOrdinals = addedNodeOrdinals
     this.#edgeCount = edgeCount
     this.#nodeAdjacencyGraph = nodeAdjacencyGraph
     this.#selfSizeOf = selfSizeOf
@@ -353,22 +344,18 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
 
     let nodeOrdinal = 0
     for (const node of nodes) {
-      const categoryKey = this.#categoryKeys.keyOf(node)
-      if (!addedNodeOrdinals.includes(nodeOrdinal)) {
-        this.#addCategoryNode(nodeOrdinal, node, categoryKey)
-      }
       switch (node.type) {
         case `constructor`:
-          this.#addConstructorNode(nodeOrdinal, node, categoryKey)
+          this.#addConstructorNode(nodeOrdinal, node)
           break
         case `function`:
           this.#addFunctionNode(nodeOrdinal, node.name, node.location)
           break
         case `string`:
-          this.#addStringNode(nodeOrdinal, node, categoryKey)
+          this.#addStringNode(nodeOrdinal, node)
           break
         case undefined:
-          if (node.declaredType !== undefined) {
+          if (unresolvedCategoryOf(nodeOrdinal).declaredType !== undefined) {
             this.#declaredTypeOrdinals.push(nodeOrdinal)
           }
           break
@@ -386,24 +373,9 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     detector.addAll(this.#entries)
   }
 
-  #addCategoryNode(
-    nodeOrdinal: number,
-    node: HeapSnapshotNode,
-    categoryKey: number,
-  ): void {
-    const selfSize = this.#selfSizeOf(nodeOrdinal)
-    this.#heldSize += selfSize
-    if (this.#isUnreachableNode(nodeOrdinal)) {
-      this.#unreachableStats.size += selfSize
-      this.#unreachableStats.nodeCount++
-    }
-    this.#nodeCategoryStats.add(node, categoryKey, selfSize)
-  }
-
   #addConstructorNode(
     nodeOrdinal: number,
     node: Extract<HeapSnapshotNode, { type: `constructor` }>,
-    categoryKey: number,
   ): void {
     const { location, nameLocation } = node
     const name = nameOrUnnamed(node.name)
@@ -435,11 +407,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     }
 
     constructor.selfSize += selfSize
-    this.#entityCategorizer.addConstructorNode(
-      constructorIndex,
-      categoryKey,
-      selfSize,
-    )
     constructor.instances.push({
       type: `node`,
       id: nodeOrdinal,
@@ -491,7 +458,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   #addStringNode(
     nodeOrdinal: number,
     node: Extract<HeapSnapshotNode, { type: `string` }>,
-    categoryKey: number,
   ): void {
     const selfSize = this.#selfSizeOf(nodeOrdinal)
     this.#strings.push({
@@ -505,7 +471,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       selfSize,
       retainedSize: selfSize,
     })
-    this.#entityCategorizer.addStringNode(categoryKey)
   }
 
   /** Adds each node with a declared type to the entity the origin states. */
@@ -519,23 +484,21 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       return
     }
 
-    // A category key identifies a declared type, of which a snapshot can have
-    // thousands, each with many nodes.
-    const categoryKeyToEntity = new Map<
-      number,
+    // A snapshot can have thousands of declared types, each with many nodes.
+    const declaredTypeToEntity = new Map<
+      string,
       HeapSnapshotDeclaredTypeEntity | undefined
     >()
     const stringOrdinals = new Set<number>()
     for (const nodeOrdinal of this.#declaredTypeOrdinals) {
-      const category = this.#unresolvedCategoryOf(nodeOrdinal)
-      const categoryKey = this.#categoryKeys.keyOf(category)
-      if (!categoryKeyToEntity.has(categoryKey)) {
-        categoryKeyToEntity.set(
-          categoryKey,
-          entityOfDeclaredType(category.declaredType!),
+      const declaredType = this.#unresolvedCategoryOf(nodeOrdinal).declaredType!
+      if (!declaredTypeToEntity.has(declaredType)) {
+        declaredTypeToEntity.set(
+          declaredType,
+          entityOfDeclaredType(declaredType),
         )
       }
-      const entity = categoryKeyToEntity.get(categoryKey)
+      const entity = declaredTypeToEntity.get(declaredType)
       if (!entity) {
         continue
       }
@@ -544,15 +507,14 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       switch (entity.type) {
         case `constructor`: {
           const { type, name = recordedName } = entity
-          const node = { ...category, type, name }
-          this.#addConstructorNode(nodeOrdinal, node, categoryKey)
+          this.#addConstructorNode(nodeOrdinal, { type, name })
           break
         }
         case `string`: {
           const name = formatStringValue(recordedName)
           const fullValue = recordedName === name ? undefined : recordedName
-          const node = { ...category, type: entity.type, name, fullValue }
-          this.#addStringNode(nodeOrdinal, node, categoryKey)
+          const node = { type: entity.type, name, fullValue }
+          this.#addStringNode(nodeOrdinal, node)
           stringOrdinals.add(nodeOrdinal)
           break
         }
@@ -596,12 +558,13 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     )
     this.#assignRetentions(preorder, logLowerBound)
 
-    const categories = this.#categoryKeys.newResolver(context.origin)
-    this.#entityCategorizer.categorize(
+    const categoryOf = nodeCategorizer(
+      context.origin,
       this.#constructors,
-      this.#strings,
-      categories,
+      this.#nodeOrdinalToConstructorIndex,
+      this.#unresolvedCategoryOf,
     )
+    this.#categorizeEntities(categoryOf)
     for (const string of this.#strings) {
       const value = string.fullValue ?? string.name
       if (value !== undefined) {
@@ -609,19 +572,14 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       }
     }
 
-    const categoryOf = this.#newNodeCategorizer(categories)
-    this.#categorizeNodes(categoryOf)
-
     const nodeOf = this.#newNodeBuilder(categoryOf)
 
     return {
       type: `heap-snapshot`,
       context,
-      heldSize: this.#heldSize,
       nodeCount: this.#nodeCount,
       edgeCount: this.#edgeCount,
-      nodeCategoryToStats: this.#nodeCategoryStats.aggregate(categories),
-      unreachableStats: this.#unreachableStats,
+      ...this.#sumNodes(categoryOf),
       constructors: this.#constructors,
       functions: this.#functions,
       strings: this.#strings,
@@ -757,41 +715,62 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     }
   }
 
-  /**
-   * Categorizes a node: the category the origin assigns to the class its
-   * constructor defines, falling back to the node's own category.
-   */
-  #newNodeCategorizer({
-    ofUnresolved,
-    ofConstructor,
-  }: CategoryResolver): (nodeOrdinal: number) => HeapSnapshotNodeCategory {
-    // Resolved per constructor, so a node reads its class's category by index.
-    const constructorIndexToNamedCategory = this.#constructors.map(({ name }) =>
-      ofConstructor(name),
-    )
-    return nodeOrdinal => {
-      const constructorIndex = this.#nodeOrdinalToConstructorIndex[nodeOrdinal]!
-      const namedCategory =
-        constructorIndex === -1
-          ? undefined
-          : constructorIndexToNamedCategory[constructorIndex]
-      return (
-        namedCategory ?? ofUnresolved(this.#unresolvedCategoryOf(nodeOrdinal))
-      )
-    }
-  }
-
-  #categorizeNodes(
+  #categorizeEntities(
     categoryOf: (nodeOrdinal: number) => HeapSnapshotNodeCategory,
   ): void {
     for (const fn of this.#functions) {
       fn.category = categoryOf(fn.id)
     }
-    for (const constructor of this.#constructors) {
-      for (const instance of constructor.instances) {
-        instance.category = categoryOf(instance.id)
-      }
+    for (const string of this.#strings) {
+      string.category = categoryOf(string.id)
     }
+    for (const constructor of this.#constructors) {
+      // One class can have instances of several categories: a DOM wrapper class
+      // exists as both a host-allocated node and a plain object.
+      const categoryToSize = new Map<HeapSnapshotNodeCategory, number>()
+      for (const instance of constructor.instances) {
+        const category = categoryOf(instance.id)
+        instance.category = category
+        categoryToSize.set(
+          category,
+          (categoryToSize.get(category) ?? 0) + instance.selfSize,
+        )
+      }
+      constructor.category = [...categoryToSize].reduce((largest, entry) =>
+        entry[1] > largest[1] ? entry : largest,
+      )[0]
+    }
+  }
+
+  #sumNodes(
+    categoryOf: (nodeOrdinal: number) => HeapSnapshotNodeCategory,
+  ): Pick<
+    AggregatedHeapSnapshot,
+    `heldSize` | `nodeCategoryToStats` | `unreachableStats`
+  > {
+    let heldSize = 0
+    const nodeCategoryToStats = new Map<HeapSnapshotNodeCategory, NodeStats>()
+    const unreachableStats: NodeStats = { size: 0, nodeCount: 0 }
+    for (let ordinal = 0; ordinal < this.#nodeCount; ordinal++) {
+      if (this.#addedNodeOrdinals.includes(ordinal)) {
+        continue
+      }
+      const selfSize = this.#selfSizeOf(ordinal)
+      heldSize += selfSize
+      if (this.#isUnreachableNode(ordinal)) {
+        unreachableStats.size += selfSize
+        unreachableStats.nodeCount++
+      }
+      const category = categoryOf(ordinal)
+      let stats = nodeCategoryToStats.get(category)
+      if (!stats) {
+        stats = { size: 0, nodeCount: 0 }
+        nodeCategoryToStats.set(category, stats)
+      }
+      stats.size += selfSize
+      stats.nodeCount++
+    }
+    return { heldSize, nodeCategoryToStats, unreachableStats }
   }
 
   #newNodeBuilder(

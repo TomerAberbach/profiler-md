@@ -641,12 +641,6 @@ function* v8SnapshotNodes(
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     const nodeIndex = nodeOrdinal * fieldLayout.nodeFieldCount
     const nodeType = nodes[nodeIndex + fieldLayout.nodeTypeOffset]!
-    const { category, declaredType } = unresolvedCategoryOf(
-      nodeOrdinal,
-      tables,
-      fieldLayout,
-    )
-
     switch (nodeType) {
       case fieldLayout.nodeTypeObject:
       case fieldLayout.nodeTypeNative: {
@@ -656,8 +650,6 @@ function* v8SnapshotNodes(
           fieldLayout,
         )
         yield {
-          category,
-          declaredType,
           type: `constructor`,
           name,
           location: nodeOrdinalToLocation[nodeOrdinal],
@@ -667,8 +659,6 @@ function* v8SnapshotNodes(
       }
       case fieldLayout.nodeTypeClosure:
         yield {
-          category,
-          declaredType,
           type: `function`,
           name: nodeName(nodeOrdinal, tables, fieldLayout).name,
           location: nodeOrdinalToLocation[nodeOrdinal],
@@ -680,8 +670,6 @@ function* v8SnapshotNodes(
         const value = nameString(nodeIndex, tables, fieldLayout) ?? ``
         const name = formatStringValue(value)
         yield {
-          category,
-          declaredType,
           type: `string`,
           name,
           fullValue: value === name ? undefined : value,
@@ -689,7 +677,7 @@ function* v8SnapshotNodes(
         break
       }
       default:
-        yield { category, declaredType }
+        yield {}
     }
   }
 }
@@ -704,8 +692,7 @@ const unresolvedCategoryOf = (
       nodeOrdinal * fieldLayout.nodeFieldCount + fieldLayout.nodeTypeOffset
     ]!
   const category = fieldLayout.nodeTypeToCategory[nodeType]
-  // Keep a declared type name that isn't V8's own for an origin to map (see
-  // `HeapSnapshotNode.declaredType`).
+  // Keep a declared type name that isn't V8's own for an origin to map.
   const declaredType = nodeTypes[nodeType]
   return category === undefined && isString(declaredType)
     ? { category, declaredType }

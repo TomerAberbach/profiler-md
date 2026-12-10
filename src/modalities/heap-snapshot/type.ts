@@ -55,47 +55,41 @@ export type HeapSnapshot = {
   isInternalNode: (nodeOrdinal: number) => boolean
 
   /**
-   * The node's category before the origin resolves it, computed from the node
-   * ordinal so formatting can categorize a node again after {@link nodes} is
-   * consumed.
+   * The node's category before the origin resolves it. The origin is detected
+   * only after {@link nodes} is consumed.
    */
   unresolvedCategoryOf: (
     nodeOrdinal: number,
   ) => UnresolvedHeapSnapshotNodeCategory
 }
 
-/**
- * Every node contributes to its category's stats. A node with a `type` also
- * aggregates into that type's entities.
- */
-export type HeapSnapshotNode = UnresolvedHeapSnapshotNodeCategory &
-  (
-    | { type?: undefined }
-    | {
-        type: `constructor`
-        name: string
-        location?: SourceLocation
+/** A node with a `type` aggregates into that type's entities. */
+export type HeapSnapshotNode =
+  | { type?: undefined }
+  | {
+      type: `constructor`
+      name: string
+      location?: SourceLocation
 
-        /**
-         * The file reference the {@link name} parses as, when it is URL-shaped.
-         */
-        nameLocation?: FileReference
-      }
-    | {
-        type: `function`
-        name: string
-        location?: SourceLocation
-      }
-    | {
-        type: `string`
+      /**
+       * The file reference the {@link name} parses as, when it is URL-shaped.
+       */
+      nameLocation?: FileReference
+    }
+  | {
+      type: `function`
+      name: string
+      location?: SourceLocation
+    }
+  | {
+      type: `string`
 
-        /** The (truncated) string value, if known. */
-        name?: string
+      /** The (truncated) string value, if known. */
+      name?: string
 
-        /** The whole string value, where it differs from {@link name}. */
-        fullValue?: string
-      }
-  )
+      /** The whole string value, where it differs from {@link name}. */
+      fullValue?: string
+    }
 
 /**
  * The entity a node with a declared type aggregates into: a constructor, named
@@ -142,7 +136,7 @@ export type UnresolvedHeapSnapshotNodeCategory = {
 export type HeapSnapshotNodeCategory =
   (typeof HEAP_SNAPSHOT_NODE_CATEGORIES)[number]
 
-export const HEAP_SNAPSHOT_NODE_CATEGORIES = [
+const HEAP_SNAPSHOT_NODE_CATEGORIES = [
   `object`,
   `array`,
   `string`,
