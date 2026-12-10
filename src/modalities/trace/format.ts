@@ -6,6 +6,7 @@ import {
   formatMilliseconds,
   formatMillisecondsDelta,
   PERCENT_RESOLUTION,
+  uncapitalizeFirst,
 } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import {
@@ -23,8 +24,8 @@ import {
   subsectionCategories,
 } from '../category.ts'
 import { formatChange } from '../change.ts'
-import { matchDiffedMaps } from '../diff.ts'
-import type { Diff } from '../diff.ts'
+import { mapDiff, matchDiffedMaps } from '../diff.ts'
+import type { Diff, DiffSides } from '../diff.ts'
 import {
   breakdownLimit,
   formatDiffMeasureSections,
@@ -64,7 +65,6 @@ import type {
   AmountRow,
   AttributeValueRow,
   EventRow,
-  NamedBreakdownRow,
   StatsColumnOptions,
 } from './table.ts'
 import type { TraceAttribute, TraceEventCategory } from './type.ts'
@@ -83,18 +83,18 @@ export const formatTrace = (
     entities: `event`,
   })
   const index = indexTrace(trace)
+  const formatEvents = <Event extends AggregatedTraceEntity>(
+    population: EventPopulation<Event>,
+  ) =>
+    formatPopulation(population, trace, index, sectionOptions, headingLevel + 1)
   return [
     heading(headingLevel, `Trace`),
     paragraph(formatSummaryLine(trace)),
     ...formatCategoryTable(trace),
     ...formatThreads(trace, sectionOptions, headingLevel + 1),
-    ...formatLongestSpans(trace, index, sectionOptions, headingLevel + 1),
-    ...formatMostFrequentInstants(
-      trace,
-      index,
-      sectionOptions,
-      headingLevel + 1,
-    ),
+    ...formatEvents(THREAD_SPANS),
+    ...formatEvents(ASYNC_SPANS),
+    ...formatEvents(INSTANTS),
     ...formatGauges(trace, sectionOptions, headingLevel + 1),
   ]
 }
@@ -189,110 +189,106 @@ const compareStats = (
   stats2: AggregatedTraceStats,
 ): number => stats2.time - stats1.time || stats2.count - stats1.count
 
-/**
- * What a section ranks spans by. Each time is in milliseconds, and its `%` is
- * a share of the trace's recorded duration.
- */
-type SpanMeasure = {
+/** The events a section ranks, by each of its measures. */
+type EventPopulation<Event extends AggregatedTraceEntity> = {
   title: string
 
-  /** The measure's name within a sentence. */
-  noun: string
+  /** What the events are, and what a reader needs to read their times. */
+  definition?: string
+  noun: EntityNoun
+  entity: `Span` | `Instant`
+  eventsOf: (trace: AggregatedTrace) => Event[]
+  diffsOf: (diff: AggregatedTraceDiff) => AggregatedTraceEventDiff<Event>[]
 
-  /** What the measure measures of a span, completing a ranking sentence. */
+  /** The value a category's share is of, 0 for an async span. */
+  selfValueOf: (event: Event) => number
+  selfValueNoun: string
+
+  /**
+   * Whether the events' time is their threads', which a `%` of the recorded
+   * duration is of. Async spans overlap, so their summed time is a share of
+   * nothing.
+   */
+  hasThreadTime: boolean
+  measuresOf: (...traces: AggregatedTrace[]) => EventMeasure<Event>[]
+}
+
+/**
+ * What a section ranks events by. Each time is in milliseconds, and its `%` is
+ * a share of the trace's recorded duration.
+ */
+type EventMeasure<Event> = {
+  title: string
+
+  /** What the measure measures of an event, completing a ranking sentence. */
   description: string
 
-  valueOf: (span: AggregatedTraceSpan) => number
+  /** The value that ranks an event, which its breakdowns' rows are shares of. */
+  valueOf: (event: Event) => number
 
   /** The measure's time column, or `undefined` to rank by the count column. */
-  time: SpanMeasureTime | undefined
-  population: SpanPopulation
+  time?: {
+    header: string
 
-  /** The parent and child breakdowns that follow the ranking. */
-  neighbors: readonly Neighbors[]
+    /** The mean and the highest of the time across a span's instances. */
+    distributionOf: (event: Event) => { mean: number; max: number }
+  }
 
-  /** Whether the span's other breakdowns follow the ranking. */
+  /** The breakdowns by thread, parent, or child that follow the ranking. */
+  breakdowns: readonly NamedBreakdown<Event>[]
+
+  /** Whether the event's attributes and instances follow the ranking. */
   hasDetail: boolean
 }
 
-type SpanMeasureTime = {
-  header: string
-
-  /** The mean and the highest of the time across a span's instances. */
-  distributionOf: (span: AggregatedTraceSpan) => { mean: number; max: number }
-}
-
-/** A span's parents or children, each with a share of one of its times. */
-type Neighbors = {
-  entity: `Parent` | `Child`
-  plural: `Parents` | `Children`
-  statsOf: (
-    span: AggregatedTraceSpan,
-  ) => Map<number, AggregatedTraceBreakdownStats>
-
-  /** The span's time the rows are shares of. */
-  totalOf: (span: AggregatedTraceSpan) => number
-}
-
-const SELF_TIME_PARENTS: Neighbors = {
-  entity: `Parent`,
-  plural: `Parents`,
-  statsOf: ({ parentIdToSelfStats }) => parentIdToSelfStats,
-  totalOf: ({ selfTime }) => selfTime,
-}
-
-const PARENTS: Neighbors = {
-  entity: `Parent`,
-  plural: `Parents`,
-  statsOf: ({ parentIdToStats }) => parentIdToStats,
-  totalOf: ({ totalTime }) => totalTime,
-}
-
-const CHILDREN: Neighbors = {
-  entity: `Child`,
-  plural: `Children`,
-  statsOf: ({ childIdToStats }) => childIdToStats,
-  totalOf: ({ totalTime }) => totalTime,
-}
-
-/** The spans a measure ranks, which have a section of their own. */
-type SpanPopulation = {
+/** A breakdown of an event by the threads or spans an ID identifies. */
+type NamedBreakdown<Event> = {
   title: string
-
-  /** What the spans are, and what a reader needs to read their times. */
-  definition: string
-  noun: EntityNoun
-  includes: (span: { async: boolean }) => boolean
-
-  /**
-   * Whether the spans' time is their threads', which a category's share of
-   * self time and a `%` of the recorded duration are of. Async spans overlap,
-   * so their summed time is a share of nothing.
-   */
-  hasThreadTime: boolean
+  rows: string
+  entity: string
+  names: keyof TraceIndex
+  statsOf: (event: Event) => Map<number, AggregatedTraceBreakdownStats>
 }
 
-const THREAD_SPANS: SpanPopulation = {
-  title: `Longest thread spans`,
-  definition: `Spans recorded on one thread. A span's time includes time its thread spent waiting.`,
-  noun: { singular: `thread span`, plural: `Thread spans` },
-  includes: ({ async }) => !async,
-  hasThreadTime: true,
+const THREADS: NamedBreakdown<AggregatedTraceEntity> = {
+  title: `Threads`,
+  rows: `Threads`,
+  entity: `Thread`,
+  names: `threadName`,
+  statsOf: ({ threadIdToStats }) => threadIdToStats,
 }
 
-const ASYNC_SPANS: SpanPopulation = {
-  title: `Longest async spans`,
-  definition: `Spans of operations that stay pending while threads do other work. Async spans overlap one another, so their times can sum to more than the trace's duration.`,
-  noun: { singular: `async span`, plural: `Async spans` },
-  includes: ({ async }) => async,
-  hasThreadTime: false,
+const PARENTS: NamedBreakdown<AggregatedTraceSpan> = {
+  title: `Parents`,
+  rows: `Parent spans`,
+  entity: `Parent`,
+  names: `spanName`,
+  statsOf: ({ parentIdToStats }) => parentIdToStats,
 }
 
-const SPAN_POPULATIONS = [THREAD_SPANS, ASYNC_SPANS]
+const SELF_TIME_PARENTS: NamedBreakdown<AggregatedTraceSpan> = {
+  ...PARENTS,
+  statsOf: ({ parentIdToSelfStats }) => parentIdToSelfStats,
+}
 
-const SELF_TIME: SpanMeasure = {
+const CHILDREN: NamedBreakdown<AggregatedTraceSpan> = {
+  title: `Children`,
+  rows: `Child spans`,
+  entity: `Child`,
+  names: `spanName`,
+  statsOf: ({ childIdToStats }) => childIdToStats,
+}
+
+const COUNT: EventMeasure<AggregatedTraceEntity> = {
+  title: `Count`,
+  description: `occurrences recorded`,
+  valueOf: ({ count }) => count,
+  breakdowns: [],
+  hasDetail: false,
+}
+
+const SELF_TIME: EventMeasure<AggregatedTraceSpan> = {
   title: `Self time`,
-  noun: `self time`,
   description: `time, excluding child spans`,
   valueOf: ({ selfTime }) => selfTime,
   time: {
@@ -302,25 +298,33 @@ const SELF_TIME: SpanMeasure = {
       max: span.maxSelfTime,
     }),
   },
-  population: THREAD_SPANS,
-  neighbors: [SELF_TIME_PARENTS],
+  breakdowns: [SELF_TIME_PARENTS],
   hasDetail: false,
 }
 
-const totalTime = (hasNesting: boolean): SpanMeasure => ({
-  title: `Total time`,
-  noun: `total time`,
-  description: hasNesting ? `time, including child spans` : `time`,
+const ELAPSED_TIME: EventMeasure<AggregatedTraceSpan> = {
+  title: `Elapsed time`,
+  description: `time elapsed from start to end`,
   valueOf: ({ totalTime }) => totalTime,
-  time: { header: `Time`, distributionOf: durationDistributionOf },
-  population: THREAD_SPANS,
-  neighbors: [PARENTS, CHILDREN],
+  time: {
+    header: `Time`,
+    distributionOf: span => ({
+      mean: meanOf(span.totalTime, span.timedCount),
+      max: span.maxTime,
+    }),
+  },
+  breakdowns: [THREADS, PARENTS, CHILDREN],
   hasDetail: true,
+}
+
+const totalTime = (hasNesting: boolean): EventMeasure<AggregatedTraceSpan> => ({
+  ...ELAPSED_TIME,
+  title: `Total time`,
+  description: hasNesting ? `time, including child spans` : `time`,
 })
 
-const SELF_CPU_TIME: SpanMeasure = {
+const SELF_CPU_TIME: EventMeasure<AggregatedTraceSpan> = {
   title: `Self CPU time`,
-  noun: `self CPU time`,
   description: `time on a CPU, excluding child spans`,
   valueOf: ({ selfCpuTime }) => selfCpuTime,
   time: {
@@ -330,14 +334,14 @@ const SELF_CPU_TIME: SpanMeasure = {
       max: span.maxSelfCpuTime,
     }),
   },
-  population: THREAD_SPANS,
-  neighbors: [],
+  breakdowns: [],
   hasDetail: false,
 }
 
-const totalCpuTime = (hasNesting: boolean): SpanMeasure => ({
+const totalCpuTime = (
+  hasNesting: boolean,
+): EventMeasure<AggregatedTraceSpan> => ({
   title: `Total CPU time`,
-  noun: `total CPU time`,
   description: hasNesting
     ? `time on a CPU, including child spans`
     : `time on a CPU`,
@@ -349,146 +353,148 @@ const totalCpuTime = (hasNesting: boolean): SpanMeasure => ({
       max: span.maxCpuTime,
     }),
   },
-  population: THREAD_SPANS,
-  neighbors: [],
+  breakdowns: [],
   hasDetail: false,
 })
 
-/** A span's mean total time, and its longest duration. */
-const durationDistributionOf = (
-  span: AggregatedTraceSpan,
-): { mean: number; max: number } => ({
-  mean: meanOf(span.totalTime, span.timedCount),
-  max: span.maxTime,
-})
-
-const ELAPSED_TIME: SpanMeasure = {
-  title: `Elapsed time`,
-  noun: `elapsed time`,
-  description: `time elapsed from start to end`,
-  valueOf: ({ totalTime }) => totalTime,
-  time: { header: `Time`, distributionOf: durationDistributionOf },
-  population: ASYNC_SPANS,
-  neighbors: [PARENTS, CHILDREN],
-  hasDetail: true,
+const THREAD_SPANS: EventPopulation<AggregatedTraceSpan> = {
+  title: `Longest thread spans`,
+  definition: `Spans recorded on one thread. A span's time includes time its thread spent waiting.`,
+  noun: { singular: `thread span`, plural: `Thread spans` },
+  entity: `Span`,
+  eventsOf: ({ spans }) => spans.filter(({ async }) => !async),
+  diffsOf: ({ spans }) => spans.filter(({ async }) => !async),
+  selfValueOf: ({ selfTime }) => selfTime,
+  selfValueNoun: `self time`,
+  hasThreadTime: true,
+  measuresOf: (...traces) => {
+    const hasNesting = traces.some(trace => trace.hasNesting)
+    const hasCpuTime = traces.every(trace => trace.hasCpuTime)
+    return [
+      ...(hasNesting ? [SELF_TIME] : []),
+      totalTime(hasNesting),
+      ...(hasCpuTime && hasNesting ? [SELF_CPU_TIME] : []),
+      ...(hasCpuTime ? [totalCpuTime(hasNesting)] : []),
+      COUNT,
+    ]
+  },
 }
 
-const COUNT_DESCRIPTION = `occurrences recorded`
-
-const spanCount = (population: SpanPopulation): SpanMeasure => ({
-  title: `Count`,
-  noun: `count`,
-  description: COUNT_DESCRIPTION,
-  valueOf: ({ count }) => count,
-  time: undefined,
-  population,
-  neighbors: [],
-  hasDetail: false,
-})
-
-const timeMeasures = (...traces: AggregatedTrace[]): SpanMeasure[] => {
-  const hasNesting = traces.some(trace => trace.hasNesting)
-  const hasCpuTime = traces.every(trace => trace.hasCpuTime)
-  return [
-    ...(hasNesting ? [SELF_TIME] : []),
-    totalTime(hasNesting),
-    ...(hasCpuTime
-      ? [...(hasNesting ? [SELF_CPU_TIME] : []), totalCpuTime(hasNesting)]
-      : []),
-    ELAPSED_TIME,
-  ]
+const ASYNC_SPANS: EventPopulation<AggregatedTraceSpan> = {
+  ...THREAD_SPANS,
+  title: `Longest async spans`,
+  definition: `Spans of operations that stay pending while threads do other work. Async spans overlap one another, so their times can sum to more than the trace's duration.`,
+  noun: { singular: `async span`, plural: `Async spans` },
+  eventsOf: ({ spans }) => spans.filter(({ async }) => async),
+  diffsOf: ({ spans }) => spans.filter(({ async }) => async),
+  hasThreadTime: false,
+  measuresOf: () => [ELAPSED_TIME, COUNT],
 }
 
-const spanRowOf = (
-  span: AggregatedTraceSpan,
-  measure: SpanMeasure,
+const INSTANTS: EventPopulation<AggregatedTraceInstant> = {
+  title: `Most frequent instants`,
+  noun: { singular: `instant`, plural: `Instants` },
+  entity: `Instant`,
+  eventsOf: ({ instants }) => instants,
+  diffsOf: ({ instants }) => instants,
+  selfValueOf: ({ count }) => count,
+  selfValueNoun: `instants`,
+  hasThreadTime: false,
+  measuresOf: () => [{ ...COUNT, breakdowns: [THREADS], hasDetail: true }],
+}
+
+const populationHeader = (
+  { title, definition }: { title: string; definition?: string },
+  headingLevel: number,
+): RootContent[] => [
+  heading(headingLevel, title),
+  ...(definition === undefined ? [] : [paragraph(definition)]),
+]
+
+const eventRowOf = <Event extends AggregatedTraceEntity>(
+  event: Event,
+  measure: EventMeasure<Event>,
   total: number | undefined,
 ): EventRow => ({
-  name: span.name,
-  value: measure.valueOf(span),
+  name: event.name,
+  value: measure.valueOf(event),
   total,
-  count: span.count,
-  ...(measure.time?.distributionOf(span) ?? { mean: 0, max: 0 }),
+  count: event.count,
+  ...(measure.time?.distributionOf(event) ?? { mean: 0, max: 0 }),
 })
 
-const spanColumns = (
-  measure: SpanMeasure,
+const measureColumns = <Event extends AggregatedTraceEntity>(
+  { entity, hasThreadTime }: EventPopulation<Event>,
+  { time }: EventMeasure<Event>,
   ...traces: AggregatedTrace[]
 ): Table<EventRow> =>
   eventColumns({
-    entity: `Span`,
-    timeHeader: measure.time?.header,
+    entity,
+    timeHeader: time?.header,
     hasPercent:
-      measure.time === undefined ||
-      (measure.population.hasThreadTime &&
-        traces.some(({ duration }) => Boolean(duration))),
+      time === undefined ||
+      (hasThreadTime && traces.some(({ duration }) => Boolean(duration))),
   })
 
 /**
- * What a span's `%` under a measure is a share of: the trace's recorded
- * duration for a time, and its number of spans for the count.
+ * What an event's `%` under a measure is a share of: the trace's recorded
+ * duration for a time, and its number of events for the count.
  */
-const spanTotalOf = (
-  measure: SpanMeasure,
+const measureTotalOf = <Event extends AggregatedTraceEntity>(
+  { eventsOf }: EventPopulation<Event>,
+  { time }: EventMeasure<Event>,
   trace: AggregatedTrace,
 ): number | undefined =>
-  measure.time === undefined
-    ? totalCount(trace.spans.filter(measure.population.includes))
-    : trace.duration
+  time === undefined ? totalCount(eventsOf(trace)) : trace.duration
 
-const formatLongestSpans = (
+const formatPopulation = <Event extends AggregatedTraceEntity>(
+  population: EventPopulation<Event>,
   trace: AggregatedTrace,
   index: TraceIndex,
   options: FormattingProfileToMdOptions,
   headingLevel: number,
 ): RootContent[] => {
-  const shown = trace.spans.filter(span =>
-    options.showEntry(span, trace.context),
-  )
+  const shown = population
+    .eventsOf(trace)
+    .filter(event => options.showEntry(event, trace.context))
   // Resolved once for every ranking, since a category's share comes from the
-  // shown spans' self times whichever measure ranks them.
+  // shown events' self values whichever measure ranks them.
   const categories = subsectionCategories(
     shown,
     options.minCategoryShare,
-    span => span.selfTime,
+    population.selfValueOf,
   )
-  const measures = timeMeasures(trace)
-  return SPAN_POPULATIONS.flatMap(population =>
-    formatSectionGroup(
-      [
-        heading(headingLevel, population.title),
-        paragraph(population.definition),
-      ],
-      [
-        ...measures.filter(measure => measure.population === population),
-        spanCount(population),
-      ].flatMap(measure =>
-        formatSpanMeasure({
-          measure,
-          spans: shown,
-          categories,
-          trace,
-          index,
-          options,
-          headingLevel: headingLevel + 1,
-        }),
-      ),
+  return formatSectionGroup(
+    populationHeader(population, headingLevel),
+    population.measuresOf(trace).flatMap(measure =>
+      formatEventMeasure({
+        population,
+        measure,
+        events: shown,
+        categories,
+        trace,
+        index,
+        options,
+        headingLevel: headingLevel + 1,
+      }),
     ),
   )
 }
 
-/** The ranking of {@link spans} by one measure, then their breakdowns. */
-const formatSpanMeasure = ({
+/** The ranking of {@link events} by one measure, then their breakdowns. */
+const formatEventMeasure = <Event extends AggregatedTraceEntity>({
+  population,
   measure,
-  spans,
+  events,
   categories,
   trace,
   index,
   options,
   headingLevel,
 }: {
-  measure: SpanMeasure
-  spans: AggregatedTraceSpan[]
+  population: EventPopulation<Event>
+  measure: EventMeasure<Event>
+  events: Event[]
   categories: TraceEventCategory[]
   trace: AggregatedTrace
   index: TraceIndex
@@ -496,10 +502,8 @@ const formatSpanMeasure = ({
   headingLevel: number
 }): RootContent[] => {
   const ranking = rankEntities({
-    entities: spans.filter(
-      span => measure.population.includes(span) && measure.valueOf(span) > 0,
-    ),
-    categories: measure.population.hasThreadTime ? categories : [],
+    entities: events.filter(event => measure.valueOf(event) > 0),
+    categories,
     valueOf: measure.valueOf,
     topN: options.topN,
   })
@@ -507,25 +511,24 @@ const formatSpanMeasure = ({
     return []
   }
 
-  const total = spanTotalOf(measure, trace)
+  const total = measureTotalOf(population, measure, trace)
   return [
     heading(headingLevel, measure.title),
-    paragraph(
-      rankingSentence(measure.population.noun.plural, measure.description),
-    ),
+    paragraph(rankingSentence(population.noun.plural, measure.description)),
     ...formatRankingTables({
       ranking,
-      formatEntityTable: rankedSpans =>
+      formatEntityTable: ranked =>
         formatTable(
-          spanColumns(measure, trace),
-          rankedSpans.map(span => spanRowOf(span, measure, total)),
+          measureColumns(population, measure, trace),
+          ranked.map(event => eventRowOf(event, measure, total)),
         ),
       headingLevel: headingLevel + 1,
-      selfValueNoun: `self time`,
+      selfValueNoun: population.selfValueNoun,
       minCategoryShare: options.minCategoryShare,
     }),
-    ...formatSpanBreakdowns({
-      spans: ranking.displayedEntities,
+    ...formatBreakdowns({
+      events: ranking.displayedEntities,
+      population,
       measure,
       trace,
       index,
@@ -546,136 +549,126 @@ const indexTrace = ({ threads, spans }: AggregatedTrace): TraceIndex => ({
   spanName: new Map(spans.map(({ id, name }) => [id, name])),
 })
 
-const eventHeading = (headingLevel: number, { name }: { name: string }) =>
-  heading(headingLevel, [inlineCode(name)])
-
-const formatSpanBreakdowns = ({
-  spans,
+const formatBreakdowns = <Event extends AggregatedTraceEntity>({
+  events,
+  population,
   measure,
   trace,
   index,
   options,
   headingLevel,
 }: {
-  spans: AggregatedTraceSpan[]
-  measure: SpanMeasure
+  events: Event[]
+  population: EventPopulation<Event>
+  measure: EventMeasure<Event>
   trace: AggregatedTrace
   index: TraceIndex
   options: FormattingProfileToMdOptions
   headingLevel: number
-}): RootContent[] => [
-  ...(measure.hasDetail
-    ? [
-        ...formatAttributeSections({
-          events: spans,
-          share: spanShareOf(measure),
-          options,
+}): RootContent[] => {
+  const hasTime = measure.time !== undefined
+  const limit = breakdownLimit(options)
+  const sentence = (rows: string) =>
+    shareSentence(`${rows} with the largest`, population, measure)
+  return [
+    ...(measure.hasDetail
+      ? [
+          ...formatBreakdown({
+            title: `Attribute values`,
+            sentence: sentence(`Attribute values`),
+            events,
+            rowsOf: event =>
+              attributeValueRows(event, measure.valueOf(event), hasTime, limit),
+            formatRows: rows =>
+              formatTable(attributeValueColumns({ hasTime }), rows),
+            headingLevel,
+          }),
+          ...formatBreakdown({
+            title: `Attribute amounts`,
+            sentence: sentence(`Attribute amounts`),
+            events,
+            rowsOf: event =>
+              selectTopN([...event.attributeToAmount], limit, ([, amount]) =>
+                statsValue(amount, hasTime),
+              ).map(([key, amount]) => ({
+                key,
+                amount,
+                total: measure.valueOf(event),
+              })),
+            formatRows: rows => formatTable(amountColumns({ hasTime }), rows),
+            headingLevel,
+          }),
+        ]
+      : []),
+    ...measure.breakdowns.flatMap(({ title, rows, entity, names, statsOf }) =>
+      formatBreakdown({
+        title,
+        sentence: sentence(rows),
+        events,
+        rowsOf: event =>
+          selectTopN([...statsOf(event)], limit, ([, stats]) =>
+            statsValue(stats, hasTime),
+          ).map(([id, stats]) => ({
+            name: index[names].get(id)!,
+            stats,
+            total: measure.valueOf(event),
+          })),
+        formatRows: rows =>
+          formatTable(namedBreakdownColumns(entity, { hasTime }), rows),
+        headingLevel,
+      }),
+    ),
+    ...(measure.hasDetail
+      ? formatBreakdown({
+          title: `Longest instances`,
+          sentence: `Instances of each span with the most time.`,
+          events,
+          rowsOf: event => instanceRowsOf(event, trace, index, limit),
+          formatRows: rows => formatTable(instanceColumnsOf(rows), rows),
           headingLevel,
-        }),
-        ...formatThreadSections({
-          events: spans,
-          share: spanShareOf(measure),
-          index,
-          options,
-          headingLevel,
-        }),
-      ]
-    : []),
-  ...measure.neighbors.flatMap(neighbors =>
-    formatNeighborSections({
-      spans,
-      neighbors,
-      share: spanShareOf(measure),
-      index,
-      options,
-      headingLevel,
+        })
+      : []),
+  ]
+}
+
+const shareSentence = <Event extends AggregatedTraceEntity>(
+  rows: string,
+  { entity }: EventPopulation<Event>,
+  { title }: EventMeasure<Event>,
+): string =>
+  `${rows} contribution to each ${entity.toLowerCase()}'s ${uncapitalizeFirst(title)}.`
+
+/** A section with a table of rows for each of {@link events} that has any. */
+const formatBreakdown = <Event extends { name: string }, Row>({
+  title,
+  sentence,
+  events,
+  rowsOf,
+  formatRows,
+  headingLevel,
+}: {
+  title: string
+  sentence: string
+  events: Event[]
+  rowsOf: (event: Event) => Row[]
+  formatRows: (rows: Row[]) => RootContent
+  headingLevel: number
+}): RootContent[] =>
+  formatSectionGroup(
+    [heading(headingLevel, title), paragraph(sentence)],
+    events.flatMap(event => {
+      const rows = rowsOf(event)
+      return rows.length === 0
+        ? []
+        : [
+            heading(headingLevel + 1, [inlineCode(event.name)]),
+            formatRows(rows),
+          ]
     }),
-  ),
-  ...(measure.hasDetail
-    ? formatInstanceSections({ spans, trace, index, options, headingLevel })
-    : []),
-]
-
-/** What a breakdown's rows are shares of. */
-type EventShare =
-  { event: `span`; of: string } | { event: `instant`; of: `count` }
-
-const spanShareOf = ({ noun }: SpanMeasure): EventShare => ({
-  event: `span`,
-  of: noun,
-})
-
-const INSTANT_SHARE: EventShare = { event: `instant`, of: `count` }
-
-const shareSentence = (rows: string, { event, of }: EventShare): string =>
-  `${rows} contribution to each ${event}'s ${of}.`
-
-/**
- * What an event's breakdown rows are shares of: its spans' time, or its count
- * for an instant and for a span the input never ends.
- */
-const shareOf = (
-  event: AggregatedTraceEntity,
-): { hasTime: boolean; total: number } =>
-  event.type === `span` && event.totalTime > 0
-    ? { hasTime: true, total: event.totalTime }
-    : { hasTime: false, total: event.count }
+  )
 
 const statsValue = (stats: AggregatedTraceStats, hasTime: boolean): number =>
   hasTime ? stats.time : stats.count
-
-const formatAttributeSections = ({
-  events,
-  share,
-  options,
-  headingLevel,
-}: {
-  events: AggregatedTraceEntity[]
-  share: EventShare
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => [
-  ...formatSectionGroup(
-    [
-      heading(headingLevel, `Attribute values`),
-      paragraph(shareSentence(`Attribute values with the largest`, share)),
-    ],
-    events.flatMap(event => {
-      const { hasTime } = shareOf(event)
-      const valueRows = attributeValueRows(event, options)
-      return valueRows.length === 0
-        ? []
-        : [
-            eventHeading(headingLevel + 1, event),
-            formatTable(attributeValueColumns({ hasTime }), valueRows),
-          ]
-    }),
-  ),
-  ...formatSectionGroup(
-    [
-      heading(headingLevel, `Attribute amounts`),
-      paragraph(shareSentence(`Attribute amounts with the largest`, share)),
-    ],
-    events.flatMap(event => {
-      if (event.attributeToAmount.size === 0) {
-        return []
-      }
-
-      const { hasTime, total } = shareOf(event)
-      return [
-        eventHeading(headingLevel + 1, event),
-        formatTable(
-          amountColumns({ hasTime }),
-          selectTopN(
-            [...event.attributeToAmount],
-            breakdownLimit(options),
-            ([, amount]) => statsValue(amount, hasTime),
-          ).map(([key, amount]) => ({ key, amount, total })),
-        ),
-      ]
-    }),
-  ),
-]
 
 /**
  * Each of the event's attributes' values with the largest share, for the
@@ -683,11 +676,11 @@ const formatAttributeSections = ({
  */
 const attributeValueRows = (
   event: AggregatedTraceEntity,
-  options: FormattingProfileToMdOptions,
-): AttributeValueRow[] => {
-  const { hasTime, total } = shareOf(event)
-  const limit = breakdownLimit(options)
-  return selectTopN(
+  total: number,
+  hasTime: boolean,
+  limit: number,
+): AttributeValueRow[] =>
+  selectTopN(
     [...event.attributeToValues].map(([key, values]) =>
       selectTopN([...values], limit, ([, stats]) =>
         statsValue(stats, hasTime),
@@ -696,161 +689,28 @@ const attributeValueRows = (
     limit,
     ([row]) => statsValue(row!.stats, hasTime),
   ).flat()
-}
-
-const formatThreadSections = ({
-  events,
-  share,
-  index,
-  options,
-  headingLevel,
-}: {
-  events: AggregatedTraceEntity[]
-  share: EventShare
-  index: TraceIndex
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [
-      heading(headingLevel, `Threads`),
-      paragraph(shareSentence(`Threads with the largest`, share)),
-    ],
-    events.flatMap(event => {
-      if (event.threadIdToStats.size === 0) {
-        return []
-      }
-      const { hasTime, total } = shareOf(event)
-      return [
-        eventHeading(headingLevel + 1, event),
-        formatTable(
-          namedBreakdownColumns(`Thread`, { hasTime, hasPercent: true }),
-          statsRows({
-            idToStats: event.threadIdToStats,
-            idToName: index.threadName,
-            hasTime,
-            total,
-            options,
-          }),
-        ),
-      ]
-    }),
-  )
-
-const statsRows = ({
-  idToStats,
-  idToName,
-  hasTime,
-  total,
-  options,
-}: {
-  idToStats: Map<number, AggregatedTraceBreakdownStats>
-  idToName: Map<number, string>
-  hasTime: boolean
-  total: number
-  options: FormattingProfileToMdOptions
-}): NamedBreakdownRow[] =>
-  selectTopN([...idToStats], breakdownLimit(options), ([, stats]) =>
-    statsValue(stats, hasTime),
-  ).map(([id, stats]) => ({ name: idToName.get(id)!, stats, total }))
-
-const formatNeighborSections = ({
-  spans,
-  neighbors,
-  share,
-  index,
-  options,
-  headingLevel,
-}: {
-  spans: AggregatedTraceSpan[]
-  neighbors: Neighbors
-  share: EventShare
-  index: TraceIndex
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [
-      heading(headingLevel, neighbors.plural),
-      paragraph(
-        shareSentence(`${neighbors.entity} spans with the largest`, share),
-      ),
-    ],
-    spans.flatMap(span => {
-      const idToStats = neighbors.statsOf(span)
-      if (idToStats.size === 0) {
-        return []
-      }
-      const total = neighbors.totalOf(span)
-      return [
-        eventHeading(headingLevel + 1, span),
-        formatTable(
-          namedBreakdownColumns(neighbors.entity, {
-            hasTime: true,
-            hasPercent: total > 0,
-          }),
-          statsRows({
-            idToStats,
-            idToName: index.spanName,
-            hasTime: true,
-            total,
-            options,
-          }),
-        ),
-      ]
-    }),
-  )
-
-const formatInstanceSections = ({
-  spans,
-  trace,
-  index,
-  options,
-  headingLevel,
-}: {
-  spans: AggregatedTraceSpan[]
-  trace: AggregatedTrace
-  index: TraceIndex
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [
-      heading(headingLevel, `Longest instances`),
-      paragraph(`Instances of each span with the most time.`),
-    ],
-    spans.flatMap(span => {
-      // A lone untimed instance restates its span's row.
-      if (span.instances.length < 2 && trace.duration === undefined) {
-        return []
-      }
-      const rows = instanceRowsOf(span, index, options)
-      if (rows.length === 0) {
-        return []
-      }
-      return [
-        eventHeading(headingLevel + 1, span),
-        formatTable(instanceColumnsOf(rows), rows),
-      ]
-    }),
-  )
 
 const instanceRowsOf = (
-  span: AggregatedTraceSpan,
+  event: AggregatedTraceEntity,
+  trace: AggregatedTrace,
   index: TraceIndex,
-  options: FormattingProfileToMdOptions,
+  limit: number,
 ) =>
-  selectTopN(span.instances, breakdownLimit(options), ({ time }) => time).map(
-    ({ start, time, cpuTime, threadId, attributes }) => ({
-      start,
-      time,
-      cpuTime,
-      total: span.totalTime,
-      thread:
-        threadId === undefined ? undefined : index.threadName.get(threadId),
-      attributes: formatAttributes(attributes),
-    }),
-  )
+  event.type === `instant` ||
+  // A lone untimed instance restates its span's row.
+  (event.instances.length < 2 && trace.duration === undefined)
+    ? []
+    : selectTopN(event.instances, limit, ({ time }) => time).map(
+        ({ start, time, cpuTime, threadId, attributes }) => ({
+          start,
+          time,
+          cpuTime,
+          total: event.totalTime,
+          thread:
+            threadId === undefined ? undefined : index.threadName.get(threadId),
+          attributes: formatAttributes(attributes),
+        }),
+      )
 
 const instanceColumnsOf = (rows: ReturnType<typeof instanceRowsOf>) =>
   instanceColumns({
@@ -873,76 +733,6 @@ const formatAttributes = (
         }`,
     )
     .join(`, `)
-
-const instantRowOf = (
-  instant: AggregatedTraceInstant,
-  total: number,
-): EventRow => ({
-  name: instant.name,
-  value: instant.count,
-  total,
-  count: instant.count,
-  mean: 0,
-  max: 0,
-})
-
-const INSTANT_COLUMNS = eventColumns({
-  entity: `Instant`,
-  timeHeader: undefined,
-  hasPercent: true,
-})
-
-const formatMostFrequentInstants = (
-  trace: AggregatedTrace,
-  index: TraceIndex,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  const shown = trace.instants.filter(instant =>
-    options.showEntry(instant, trace.context),
-  )
-  const valueOf = ({ count }: AggregatedTraceInstant) => count
-  const ranking = rankEntities({
-    entities: shown,
-    categories: subsectionCategories(shown, options.minCategoryShare, valueOf),
-    valueOf,
-    topN: options.topN,
-  })
-  if (ranking.rankedEntities.length === 0) {
-    return []
-  }
-
-  const total = totalCount(trace.instants)
-  return [
-    heading(headingLevel, `Most frequent instants`),
-    heading(headingLevel + 1, `Count`),
-    paragraph(rankingSentence(`Instants`, COUNT_DESCRIPTION)),
-    ...formatRankingTables({
-      ranking,
-      formatEntityTable: instants =>
-        formatTable(
-          INSTANT_COLUMNS,
-          instants.map(instant => instantRowOf(instant, total)),
-        ),
-      headingLevel: headingLevel + 2,
-      selfValueNoun: `instants`,
-      minCategoryShare: options.minCategoryShare,
-    }),
-    ...formatAttributeSections({
-      events: ranking.displayedEntities,
-      share: INSTANT_SHARE,
-      options,
-      headingLevel: headingLevel + 2,
-    }),
-    ...formatThreadSections({
-      events: ranking.displayedEntities,
-      share: INSTANT_SHARE,
-      index,
-      options,
-      headingLevel: headingLevel + 2,
-    }),
-  ]
-}
 
 const totalCount = (events: readonly { count: number }[]): number =>
   events.reduce((sum, { count }) => sum + count, 0)
@@ -1047,13 +837,24 @@ export const formatTraceDiff = (
     base: indexTrace(diff.base),
     current: indexTrace(diff.current),
   }
+  const formatEvents = <Event extends AggregatedTraceEntity>(
+    population: EventPopulation<Event>,
+  ) =>
+    formatDiffPopulation(
+      population,
+      diff,
+      indexes,
+      sectionOptions,
+      headingLevel + 1,
+    )
   return [
     heading(headingLevel, `Trace diff`),
     paragraph(formatDiffSummaryLine(diff)),
     ...formatDiffCategoryTable(diff),
     ...formatDiffThreads(diff, sectionOptions, headingLevel + 1),
-    ...formatDiffSpans(diff, indexes, sectionOptions, headingLevel + 1),
-    ...formatDiffInstants(diff, indexes, sectionOptions, headingLevel + 1),
+    ...formatEvents(THREAD_SPANS),
+    ...formatEvents(ASYNC_SPANS),
+    ...formatEvents(INSTANTS),
     ...formatDiffGauges(diff, sectionOptions, headingLevel + 1),
   ]
 }
@@ -1076,11 +877,8 @@ const formatDiffSummaryLine = ({
   )}${formatChange(base.duration, current.duration, formatMillisecondsDelta)}.`
 }
 
-const formatDiffCategoryTable = ({
-  base,
-  current,
-  categoryToStats,
-}: AggregatedTraceDiff): RootContent[] => {
+const formatDiffCategoryTable = (diff: AggregatedTraceDiff): RootContent[] => {
+  const { base, current, categoryToStats } = diff
   if (categoryToStats.size === 0) {
     return []
   }
@@ -1098,18 +896,13 @@ const formatDiffCategoryTable = ({
           baseTotal: base.eventCount,
           currentTotal: current.eventCount,
         },
-      ]).map(([category, stats]) => ({
-        base: stats.base && {
+      ]).map(([category, stats]) =>
+        mapDiff(stats, (stats, side) => ({
           category,
-          stats: stats.base,
-          total: base.duration,
-        },
-        current: stats.current && {
-          category,
-          stats: stats.current,
-          total: current.duration,
-        },
-      })),
+          stats,
+          total: diff[side].duration,
+        })),
+      ),
     ),
     ...formatConcurrencyNote(base, current),
   ]
@@ -1126,299 +919,163 @@ const timeTotal = (trace: AggregatedTrace): number =>
 const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
 
 const formatDiffThreads = (
-  { base, current, threads }: AggregatedTraceDiff,
+  diff: AggregatedTraceDiff,
   options: FormattingProfileToMdOptions,
   headingLevel: number,
 ): RootContent[] => {
-  if (base.threads.length === 0 && current.threads.length === 0) {
-    return []
-  }
-
-  const columnOptions = summaryColumnOptions(base, current)
-  const changed = selectLargestChanges(threads, options.topN, thread =>
+  const columnOptions = summaryColumnOptions(diff.base, diff.current)
+  const changed = selectLargestChanges(diff.threads, options.topN, thread =>
     statsChange(thread, columnOptions.hasTime),
   )
-  return formatSectionGroup(
-    [
-      heading(headingLevel, `Threads`),
-      paragraph(threadsSentence(`the largest change in`, columnOptions)),
-    ],
-    changed.length === 0
-      ? []
-      : [
-          formatDiffTable(
-            threadColumns(columnOptions),
-            changed.map(thread => ({
-              base: thread.base && {
-                name: thread.base.name,
-                stats: thread.base,
-                total: base.duration,
-              },
-              current: thread.current && {
-                name: thread.current.name,
-                stats: thread.current,
-                total: current.duration,
-              },
+  return changed.length === 0
+    ? []
+    : [
+        heading(headingLevel, `Threads`),
+        paragraph(threadsSentence(`the largest change in`, columnOptions)),
+        formatDiffTable(
+          threadColumns(columnOptions),
+          changed.map(thread =>
+            mapDiff(thread, (stats, side) => ({
+              name: stats.name,
+              stats,
+              total: diff[side].duration,
             })),
           ),
-        ],
-  )
+        ),
+      ]
 }
 
-type SpanDiff = AggregatedTraceEventDiff<AggregatedTraceSpan>
-type InstantDiff = AggregatedTraceEventDiff<AggregatedTraceInstant>
-
-const formatDiffSpans = (
+const formatDiffPopulation = <Event extends AggregatedTraceEntity>(
+  population: EventPopulation<Event>,
   diff: AggregatedTraceDiff,
   indexes: DiffIndexes,
   options: FormattingProfileToMdOptions,
   headingLevel: number,
 ): RootContent[] => {
-  const { base, current, spans } = diff
-  // Resolved once for every ranking, over the spans the diff shows.
+  const events = population.diffsOf(diff)
+  // Resolved once for every ranking, over the events the diff shows.
   const categories = subsectionCategories(
-    spans.filter(span => showDiffEntity(span, diff, options.showEntry)),
+    events.filter(event => showDiffEntity(event, diff, options.showEntry)),
     options.minCategoryShare,
-    span => span.base?.selfTime ?? 0,
-    span => span.current?.selfTime ?? 0,
+    ({ base }) => (base ? population.selfValueOf(base) : 0),
+    ({ current }) => (current ? population.selfValueOf(current) : 0),
   )
-  const measures = timeMeasures(base, current)
-  return SPAN_POPULATIONS.flatMap(population =>
-    formatSectionGroup(
-      [
-        heading(headingLevel, population.title),
-        paragraph(population.definition),
-      ],
-      [
-        ...measures.filter(measure => measure.population === population),
-        spanCount(population),
-      ].flatMap(measure =>
-        formatDiffSpanMeasure({
-          measure,
-          diff,
-          categories,
-          indexes,
-          options,
-          headingLevel: headingLevel + 1,
-        }),
-      ),
-    ),
-  )
-}
-
-/**
- * The spans whose value of one measure changed the most, then their
- * breakdowns.
- */
-const formatDiffSpanMeasure = ({
-  measure,
-  diff,
-  categories,
-  indexes,
-  options,
-  headingLevel,
-}: {
-  measure: SpanMeasure
-  diff: AggregatedTraceDiff
-  categories: TraceEventCategory[]
-  indexes: DiffIndexes
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => {
-  const { base, current, spans } = diff
-  const ranking = selectDiffEntities(
-    spans.filter(measure.population.includes),
-    measure.valueOf,
-    diff,
-    options,
-    measure.population.hasThreadTime ? categories : [],
-  )
-
-  const baseTotal = spanTotalOf(measure, base)
-  const currentTotal = spanTotalOf(measure, current)
-  return formatDiffMeasureSections({
-    headingLevel,
-    entities: measure.population.noun,
-    title: measure.title,
-    description: measure.description,
-    improvement: `decrease`,
-    columns: spanColumns(measure, base, current),
-    ranking,
-    selfValueNoun: `self time`,
-    rowOf: span => ({
-      base: span.base && spanRowOf(span.base, measure, baseTotal),
-      current: span.current && spanRowOf(span.current, measure, currentTotal),
-    }),
-    formatDetailSections: shownSpans =>
-      formatDiffSpanBreakdowns({
-        spans: shownSpans,
-        measure,
-        indexes,
-        options,
+  return formatSectionGroup(
+    populationHeader(population, headingLevel),
+    population.measuresOf(diff.base, diff.current).flatMap(measure => {
+      const totals = {
+        base: measureTotalOf(population, measure, diff.base),
+        current: measureTotalOf(population, measure, diff.current),
+      }
+      return formatDiffMeasureSections({
         headingLevel: headingLevel + 1,
-      }),
-  })
+        entities: population.noun,
+        title: measure.title,
+        description: measure.description,
+        improvement: `decrease`,
+        columns: measureColumns(population, measure, diff.base, diff.current),
+        ranking: selectDiffEntities(
+          events,
+          measure.valueOf,
+          diff,
+          options,
+          categories,
+        ),
+        selfValueNoun: population.selfValueNoun,
+        rowOf: event =>
+          mapDiff(event, (event: Event, side) =>
+            eventRowOf(event, measure, totals[side]),
+          ),
+        formatDetailSections: shown =>
+          formatDiffBreakdowns({
+            events: shown,
+            population,
+            measure,
+            indexes,
+            options,
+            headingLevel: headingLevel + 2,
+          }),
+      })
+    }),
+  )
 }
 
 type DiffIndexes = { base: TraceIndex; current: TraceIndex }
 
-const formatDiffSpanBreakdowns = ({
-  spans,
+const formatDiffBreakdowns = <Event extends AggregatedTraceEntity>({
+  events,
+  population,
   measure,
   indexes,
   options,
   headingLevel,
 }: {
-  spans: SpanDiff[]
-  measure: SpanMeasure
+  events: AggregatedTraceEventDiff<Event>[]
+  population: EventPopulation<Event>
+  measure: EventMeasure<Event>
   indexes: DiffIndexes
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => [
-  ...(measure.hasDetail
-    ? [
-        ...formatDiffAttributeSections({
-          events: spans,
-          share: spanShareOf(measure),
-          options,
-          headingLevel,
-        }),
-        ...formatDiffThreadSections({
-          events: spans,
-          share: spanShareOf(measure),
-          indexes,
-          options,
-          headingLevel,
-        }),
-      ]
-    : []),
-  ...measure.neighbors.flatMap(neighbors =>
-    formatDiffNeighborSections({
-      spans,
-      neighbors,
-      share: spanShareOf(measure),
-      indexes,
-      options,
-      headingLevel,
-    }),
-  ),
-]
-
-const formatDiffNeighborSections = ({
-  spans,
-  neighbors,
-  share,
-  indexes,
-  options,
-  headingLevel,
-}: {
-  spans: SpanDiff[]
-  neighbors: Neighbors
-  share: EventShare
-  indexes: DiffIndexes
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [
-      heading(headingLevel, neighbors.plural),
-      paragraph(
-        shareSentence(
-          `${neighbors.entity} spans with the largest change in`,
-          share,
-        ),
-      ),
-    ],
-    spans.flatMap(span =>
-      formatDiffStatsTable({
-        event: span,
-        entity: neighbors.entity,
-        spanTotalOf: neighbors.totalOf,
-        baseStats:
-          span.base &&
-          namedStats(neighbors.statsOf(span.base), indexes.base.spanName),
-        currentStats:
-          span.current &&
-          namedStats(neighbors.statsOf(span.current), indexes.current.spanName),
-        options,
-        headingLevel: headingLevel + 1,
-      }),
-    ),
-  )
-
-/** The stats of an event's rows on one side, keyed by the name pairing them. */
-const namedStats = (
-  idToStats: Map<number, AggregatedTraceBreakdownStats>,
-  idToName: Map<number, string>,
-): Map<string, AggregatedTraceBreakdownStats> =>
-  new Map(
-    [...idToStats].map(([id, stats]) => [idToName.get(id)!, stats] as const),
-  )
-
-/**
- * Whether a diffed event's breakdown rows are shares of its spans' time on
- * either side, and each side's total.
- */
-const diffShareOf = (
-  { base, current }: Diff<AggregatedTraceEntity>,
-  spanTotalOf: (span: AggregatedTraceSpan) => number = span => span.totalTime,
-): {
-  hasTime: boolean
-  baseTotal: number
-  currentTotal: number
-} => {
-  const baseShare = base && shareOf(base)
-  const currentShare = current && shareOf(current)
-  const hasTime = Boolean(baseShare?.hasTime) || Boolean(currentShare?.hasTime)
-  const totalOf = (event: AggregatedTraceEntity | undefined): number =>
-    event === undefined
-      ? 0
-      : hasTime && event.type === `span`
-        ? spanTotalOf(event)
-        : event.count
-  return { hasTime, baseTotal: totalOf(base), currentTotal: totalOf(current) }
-}
-
-/**
- * One event's table of named rows whose stats changed the most between the
- * sides, under the event's heading.
- */
-const formatDiffStatsTable = ({
-  event,
-  entity,
-  spanTotalOf,
-  baseStats,
-  currentStats,
-  options,
-  headingLevel,
-}: {
-  event: Diff<AggregatedTraceEntity> & { name: string }
-  entity: string
-
-  /** A span's time the rows are shares of, its total time by default. */
-  spanTotalOf?: (span: AggregatedTraceSpan) => number
-  baseStats: Map<string, AggregatedTraceBreakdownStats> | undefined
-  currentStats: Map<string, AggregatedTraceBreakdownStats> | undefined
   options: FormattingProfileToMdOptions
   headingLevel: number
 }): RootContent[] => {
-  const { hasTime, baseTotal, currentTotal } = diffShareOf(event, spanTotalOf)
-  const rows = largestStatsChanges(
-    matchDiffedMaps(baseStats ?? [], currentStats ?? []),
-    hasTime,
-    options,
-  )
-  if (rows.length === 0) {
-    return []
-  }
+  const hasTime = measure.time !== undefined
+  const sentence = (rows: string) =>
+    shareSentence(`${rows} with the largest change in`, population, measure)
+  const totalsOf = ({ base, current }: Diff<Event>) => ({
+    base: base ? measure.valueOf(base) : 0,
+    current: current ? measure.valueOf(current) : 0,
+  })
   return [
-    eventHeading(headingLevel, event),
-    formatDiffTable(
-      namedBreakdownColumns(entity, { hasTime, hasPercent: true }),
-      rows.map(([name, { base, current }]) => ({
-        base: base && { name, stats: base, total: baseTotal },
-        current: current && { name, stats: current, total: currentTotal },
-      })),
+    ...(measure.hasDetail
+      ? [
+          ...formatBreakdown({
+            title: `Attribute values`,
+            sentence: sentence(`Attribute values`),
+            events,
+            rowsOf: event =>
+              diffAttributeValueRows(event, totalsOf(event), hasTime, options),
+            formatRows: rows =>
+              formatDiffTable(attributeValueColumns({ hasTime }), rows),
+            headingLevel,
+          }),
+          ...formatBreakdown({
+            title: `Attribute amounts`,
+            sentence: `Attribute amounts of each ${population.entity.toLowerCase()} with the largest relative change.`,
+            events,
+            rowsOf: event => diffAmountRows(event, totalsOf(event), options),
+            formatRows: rows =>
+              formatDiffTable(amountColumns({ hasTime }), rows),
+            headingLevel,
+          }),
+        ]
+      : []),
+    ...measure.breakdowns.flatMap(({ title, rows, entity, names, statsOf }) =>
+      formatBreakdown({
+        title,
+        sentence: sentence(rows),
+        events,
+        rowsOf: event => {
+          const totals = totalsOf(event)
+          const { base, current } = mapDiff(event, (event: Event, side) =>
+            Iterator.from(statsOf(event)).map(
+              ([id, stats]) => [indexes[side][names].get(id)!, stats] as const,
+            ),
+          )
+          return largestStatsChanges(
+            matchDiffedMaps(base ?? [], current ?? []),
+            hasTime,
+            options,
+          ).map(([name, stats]) =>
+            mapDiff(stats, (stats, side) => ({
+              name,
+              stats,
+              total: totals[side],
+            })),
+          )
+        },
+        formatRows: rows =>
+          formatDiffTable(namedBreakdownColumns(entity, { hasTime }), rows),
+        headingLevel,
+      }),
     ),
   ]
 }
@@ -1439,146 +1096,60 @@ const statsChange = (
   statsValue(current ?? EMPTY_STATS, hasTime) -
   statsValue(base ?? EMPTY_STATS, hasTime)
 
-const formatDiffThreadSections = ({
-  events,
-  share,
-  indexes,
-  options,
-  headingLevel,
-}: {
-  events: (SpanDiff | InstantDiff)[]
-  share: EventShare
-  indexes: DiffIndexes
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [
-      heading(headingLevel, `Threads`),
-      paragraph(shareSentence(`Threads with the largest change in`, share)),
-    ],
-    events.flatMap(event =>
-      formatDiffStatsTable({
-        event,
-        entity: `Thread`,
-        baseStats:
-          event.base &&
-          namedStats(event.base.threadIdToStats, indexes.base.threadName),
-        currentStats:
-          event.current &&
-          namedStats(event.current.threadIdToStats, indexes.current.threadName),
-        options,
-        headingLevel: headingLevel + 1,
-      }),
-    ),
-  )
-
-const formatDiffAttributeSections = ({
-  events,
-  share,
-  options,
-  headingLevel,
-}: {
-  events: (SpanDiff | InstantDiff)[]
-  share: EventShare
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => [
-  ...formatSectionGroup(
-    [
-      heading(headingLevel, `Attribute values`),
-      paragraph(
-        shareSentence(`Attribute values with the largest change in`, share),
-      ),
-    ],
-    events.flatMap(event => {
-      const { hasTime } = diffShareOf(event)
-      const valueRows = diffAttributeValueRows(event, options)
-      return valueRows.length === 0
-        ? []
-        : [
-            eventHeading(headingLevel + 1, event),
-            formatDiffTable(attributeValueColumns({ hasTime }), valueRows),
-          ]
-    }),
-  ),
-  ...formatSectionGroup(
-    [
-      heading(headingLevel, `Attribute amounts`),
-      paragraph(
-        `Attribute amounts of each ${share.event} with the largest relative change.`,
-      ),
-    ],
-    events.flatMap(event => {
-      const { hasTime } = diffShareOf(event)
-      const amountRows = diffAmountRows(event, options)
-      return amountRows.length === 0
-        ? []
-        : [
-            eventHeading(headingLevel + 1, event),
-            formatDiffTable(amountColumns({ hasTime }), amountRows),
-          ]
-    }),
-  ),
-]
-
 /**
  * Each of the event's attributes' values whose share changed the most, for
  * the attributes whose top value's share changed the most.
  */
 const diffAttributeValueRows = (
-  event: SpanDiff | InstantDiff,
+  { base, current }: Diff<AggregatedTraceEntity>,
+  totals: Record<keyof DiffSides, number>,
+  hasTime: boolean,
   options: FormattingProfileToMdOptions,
-): Diff<AttributeValueRow>[] => {
-  const { hasTime, baseTotal, currentTotal } = diffShareOf(event)
-  const keys = new Set([
-    ...(event.base?.attributeToValues.keys() ?? []),
-    ...(event.current?.attributeToValues.keys() ?? []),
-  ])
-  return selectLargestChanges(
-    [...keys]
-      .map(key =>
+): Diff<AttributeValueRow>[] =>
+  selectLargestChanges(
+    [
+      ...matchDiffedMaps(
+        base?.attributeToValues ?? [],
+        current?.attributeToValues ?? [],
+      ),
+    ]
+      .map(([key, values]) =>
         largestStatsChanges(
-          matchDiffedMaps(
-            event.base?.attributeToValues.get(key) ?? [],
-            event.current?.attributeToValues.get(key) ?? [],
-          ),
+          matchDiffedMaps(values.base ?? [], values.current ?? []),
           hasTime,
           options,
-        ).map(([value, { base, current }]) => ({
-          base: base && { key, value, stats: base, total: baseTotal },
-          current: current && {
+        ).map(([value, stats]) =>
+          mapDiff(stats, (stats, side) => ({
             key,
             value,
-            stats: current,
-            total: currentTotal,
-          },
-        })),
+            stats,
+            total: totals[side],
+          })),
+        ),
       )
       .filter(rows => rows.length > 0),
     breakdownLimit(options),
     ([row]) =>
       statsChange(
-        { base: row!.base?.stats, current: row!.current?.stats },
+        mapDiff(row!, ({ stats }) => stats),
         hasTime,
       ),
   ).flat()
-}
 
 /**
  * The event's amounts whose total changed the most relative to its base,
  * paired by key, where both sides measure the same.
  */
 const diffAmountRows = (
-  event: SpanDiff | InstantDiff,
+  { base, current }: Diff<AggregatedTraceEntity>,
+  totals: Record<keyof DiffSides, number>,
   options: FormattingProfileToMdOptions,
-): Diff<AmountRow>[] => {
-  const { baseTotal, currentTotal } = diffShareOf(event)
-  return selectTopN(
+): Diff<AmountRow>[] =>
+  selectTopN(
     [
       ...matchDiffedMaps(
-        event.base?.attributeToAmount ?? [],
-        event.current?.attributeToAmount ?? [],
+        base?.attributeToAmount ?? [],
+        current?.attributeToAmount ?? [],
       ),
     ].filter(
       ([, { base, current }]) =>
@@ -1586,70 +1157,9 @@ const diffAmountRows = (
     ),
     breakdownLimit(options),
     ([, { base, current }]) => relativeChange(base?.total, current?.total),
-  ).map(([key, { base, current }]) => ({
-    base: base && { key, amount: base, total: baseTotal },
-    current: current && { key, amount: current, total: currentTotal },
-  }))
-}
-
-const formatDiffInstants = (
-  diff: AggregatedTraceDiff,
-  indexes: DiffIndexes,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  const { base, current, instants } = diff
-  const categories = subsectionCategories(
-    instants.filter(instant =>
-      showDiffEntity(instant, diff, options.showEntry),
-    ),
-    options.minCategoryShare,
-    instant => instant.base?.count ?? 0,
-    instant => instant.current?.count ?? 0,
+  ).map(([key, amounts]) =>
+    mapDiff(amounts, (amount, side) => ({ key, amount, total: totals[side] })),
   )
-  const ranking = selectDiffEntities(
-    instants,
-    instant => instant.count,
-    diff,
-    options,
-    categories,
-  )
-  const baseTotal = totalCount(base.instants)
-  const currentTotal = totalCount(current.instants)
-
-  return formatSectionGroup(
-    [heading(headingLevel, `Most frequent instants`)],
-    formatDiffMeasureSections({
-      headingLevel: headingLevel + 1,
-      entities: { singular: `instant`, plural: `Instants` },
-      title: `Count`,
-      description: COUNT_DESCRIPTION,
-      improvement: `decrease`,
-      columns: INSTANT_COLUMNS,
-      ranking,
-      selfValueNoun: `instants`,
-      rowOf: instant => ({
-        base: instant.base && instantRowOf(instant.base, baseTotal),
-        current: instant.current && instantRowOf(instant.current, currentTotal),
-      }),
-      formatDetailSections: shown => [
-        ...formatDiffAttributeSections({
-          events: shown,
-          share: INSTANT_SHARE,
-          options,
-          headingLevel: headingLevel + 2,
-        }),
-        ...formatDiffThreadSections({
-          events: shown,
-          share: INSTANT_SHARE,
-          indexes,
-          options,
-          headingLevel: headingLevel + 2,
-        }),
-      ],
-    }),
-  )
-}
 
 const formatDiffGauges = (
   diff: AggregatedTraceDiff,
@@ -1681,13 +1191,10 @@ const formatDiffGauges = (
     ),
     formatDiffTable(
       gaugeColumns({ hasMean }),
-      gauges.map(({ base, current }) => {
-        const name = nameOf((current ?? base)!)
-        const trend = formatDiffTrend({ base, current })
-        return {
-          base: base && { name, gauge: base, trend },
-          current: current && { name, gauge: current, trend },
-        }
+      gauges.map(diff => {
+        const name = nameOf((diff.current ?? diff.base)!)
+        const trend = formatDiffTrend(diff)
+        return mapDiff(diff, gauge => ({ name, gauge, trend }))
       }),
       { missingSide: `empty` },
     ),

@@ -26,6 +26,14 @@ export type Diff<Value> = {
   current?: Value
 }
 
+export const mapDiff = <Value extends object, Mapped>(
+  { base, current }: Diff<Value>,
+  map: (value: Value, side: keyof DiffSides) => Mapped,
+): Diff<Mapped> => ({
+  base: base && map(base, `base`),
+  current: current && map(current, `current`),
+})
+
 /** The two sides of a diff, each stating the context it was aggregated under. */
 export type DiffSides = {
   base: { context: ProfileToMdContext }
