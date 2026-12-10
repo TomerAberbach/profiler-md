@@ -4,12 +4,20 @@ JavaScript profiling uses the profilers built into Node.js, Deno, Bun, Chrome
 DevTools, and Safari's Web Inspector, which capture CPU profiles, heap profiles,
 and heap snapshots in the V8 and JavaScriptCore formats. Node.js and the
 TypeScript compiler also write traces in the Trace Event Format.
+[Linux `perf`](https://perfwiki.github.io/main/) samples every thread of a
+process, including native ones.
 
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
-### CLI
+### Runtime profilers
+
+The profilers built into Node.js, Deno, and Bun sample the JavaScript thread.
+Time that native code spends on other threads, such as an addon's workers, shows
+as idle.
+
+#### CLI
 
 ```sh
 # Node.js
@@ -22,20 +30,7 @@ deno run --cpu-prof script.ts
 bun --cpu-prof script.ts
 ```
 
-#### Flags
-
-| Flag                       | Default   | Description                          |
-| -------------------------- | --------- | ------------------------------------ |
-| `--cpu-prof`               | —         | Write a CPU profile on exit when set |
-| `--cpu-prof-interval=<µs>` | `1000`    | Sampling interval in microseconds    |
-| `--cpu-prof-dir=<dir>`     | `.`       | Directory for the profile            |
-| `--cpu-prof-name=<name>`   | see below | Filename for the profile             |
-
-Node.js names the profile
-`CPU.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.cpuprofile`, and Deno and Bun name it
-`CPU.<timestamp>.<pid>.cpuprofile`.
-
-### Programmatic API
+#### Programmatic API
 
 Profile a section of code rather than the whole process:
 
@@ -54,6 +49,48 @@ await session.post(`Profiler.start`)
 const { profile } = await session.post(`Profiler.stop`)
 writeFileSync(`cpu.cpuprofile`, JSON.stringify(profile))
 ```
+
+### Linux perf
+
+[Linux `perf`](https://perfwiki.github.io/main/) samples every thread of the
+process, so it also records native code. It requires a Linux kernel and a
+`/proc/sys/kernel/perf_event_paranoid` low enough to permit sampling (`1` or
+below for kernel stacks).
+
+```sh
+# Sample a script at 999 Hz, recording call chains
+perf record -F 999 -g -o perf.data -- node script.js
+
+# Or sample a running process for 30 seconds
+perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
+```
+
+The profile contains addresses rather than function names. See
+`profiler-md --help perf` for how to symbolize them. Pass `--perf-basic-prof` to
+Node.js so that `perf script` can name JavaScript functions.
+
+## Runtime profiler CPU flags
+
+| Flag                       | Default   | Description                          |
+| -------------------------- | --------- | ------------------------------------ |
+| `--cpu-prof`               | —         | Write a CPU profile on exit when set |
+| `--cpu-prof-interval=<µs>` | `1000`    | Sampling interval in microseconds    |
+| `--cpu-prof-dir=<dir>`     | `.`       | Directory for the profile            |
+| `--cpu-prof-name=<name>`   | see below | Filename for the profile             |
+
+Node.js names the profile
+`CPU.<yyyymmdd>.<hhmmss>.<pid>.<tid>.<seq>.cpuprofile`, and Deno and Bun name it
+`CPU.<timestamp>.<pid>.cpuprofile`.
+
+## Linux perf CLI flags
+
+| Flag | Default     | Description                                                          |
+| ---- | ----------- | -------------------------------------------------------------------- |
+| `-F` | `4000`      | Samples per second                                                   |
+| `-e` | `cycles`    | Event to sample (`cpu-clock` where no hardware counter is available) |
+| `-g` | off         | Record call chains                                                   |
+| `-o` | `perf.data` | Output path                                                          |
+| `-a` | off         | Sample every CPU on the system rather than one command               |
 
 ## Memory profiling
 
@@ -243,8 +280,8 @@ profiles a section of code rather than the whole process.
 
 ### CPU profiling
 
-Samples wall-clock time across all threads. Useful for finding CPU hot spots and
-time spent waiting.
+Samples the JavaScript thread's wall-clock time. Useful for finding CPU hot
+spots and time spent waiting.
 
 ```js
 import { writeFile } from 'node:fs/promises'

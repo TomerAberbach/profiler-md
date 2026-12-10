@@ -21,6 +21,10 @@ declare -A D3_VERSION=([base]=7.8.5 [current]=7.9.0)
 # on both sides leaves the diff with nothing to report. The sides retain a
 # different number of parsed copies.
 declare -A HEAP_SNAPSHOT_COPIES=([base]=1 [current]=2)
+# Base and current resize an image with consecutive sharp releases. sharp runs
+# libvips, a native library, on threads that a JavaScript profiler doesn't sample.
+declare -A SHARP_VERSION=([base]=0.35.4 [current]=0.35.5)
+PERF_NODE_IMAGE=node:22-bookworm-slim
 ZOD_REPO=https://github.com/colinhacks/zod
 ZOD_TAG=v3.23.8
 
@@ -216,7 +220,47 @@ capture_chrome_heap_snapshot() {
   node "$node_proj/chrome-heap-snapshot.mjs" "$TWITTER_JSON" "$out" >&2
 }
 
+capture_perf() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/javascript-perf-$side"
+  mkdir -p "$dir" || return 1
+  cp "$assets/sharp-workload.mjs" "$dir/" || return 1
+
+  notice "Profiling sharp with perf ($side)"
+
+  # perf_event_open goes to the real kernel, so the container must be
+  # `--privileged` (Docker's default seccomp profile blocks the syscall) and
+  # the platform cannot be emulated. DOCKER_PLATFORM is the host's, so
+  # docker_capture's default already runs natively.
+  DOCKER_IMAGE="$PERF_NODE_IMAGE" docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends linux-perf
+
+      # Kernel stacks need a paranoia level that permits them. Without it
+      # the capture is user-space only rather than failing.
+      sysctl -w kernel.perf_event_paranoid=-1 >/dev/null 2>&1 || true
+
+      mkdir -p /src/resize
+      cd /src/resize
+      cp /out/sharp-workload.mjs ./
+      npm install --no-save --no-audit --no-fund "sharp@$SHARP_VERSION"
+
+      # cpu-clock rather than the default cycles: the VM the container runs in
+      # exposes no PMU, so the hardware counter would fall back anyway.
+      perf record -F 999 -e cpu-clock --call-graph fp -o /out/cpu.perf.data \
+        -- node sharp-workload.mjs
+    ' --privileged -e SHARP_VERSION="${SHARP_VERSION[$side]}" || return 1
+
+  cp "$dir/cpu.perf.data" "$out"
+}
+
+ensure_docker
+
 for side in base current; do
+  try emit "$GENERATED_INPUTS/javascript.perf.cpu.$side.perf.data" \
+    capture_perf "$side"
   try emit "$GENERATED_INPUTS/javascript.node.$side.cpuprofile" \
     capture_node_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node.$side.heapprofile" \
