@@ -1,11 +1,5 @@
 import { expect, test } from 'vitest'
-import {
-  maybeJson,
-  maybeJsonAsync,
-  startsJsonDocument,
-  startsJsonDocumentAsync,
-  startsJsonObject,
-} from './json.ts'
+import { maybeJson, startsJsonDocument, startsJsonObject } from './json.ts'
 
 test.each([
   [`{"a":1}`, true],
@@ -62,18 +56,6 @@ test.each([
 
 test.each([
   [`{"a":1}`, true],
-  [` \n[1]`, true],
-  [`hello`, false],
-  [`${` `.repeat(5000)}not json`, true],
-])(
-  `maybeJsonAsync reports the blob %j as maybe-JSON: %s`,
-  async (input, expected) => {
-    await expect(maybeJsonAsync(new Blob([input]))).resolves.toBe(expected)
-  },
-)
-
-test.each([
-  [`{"a":1}`, true],
   [`[1,2]`, true],
   [` \t\r\n{"a":1}`, true],
   [`"text"`, false],
@@ -83,6 +65,7 @@ test.each([
   [`-42`, false],
   [`hello`, false],
   [``, false],
+  [`${` `.repeat(100)}{"a":1}`, true],
   [`${` `.repeat(5000)}{"a":1}`, false],
 ])(
   `startsJsonDocument reports %j as a JSON document: %s`,
@@ -106,18 +89,6 @@ test.each([
     ])
 
     expect(startsJsonDocument(bytes)).toBe(expected)
-  },
-)
-
-test.each([
-  [`[1]`, true],
-  [`true`, false],
-])(
-  `startsJsonDocumentAsync reports the blob %j as a JSON document: %s`,
-  async (input, expected) => {
-    await expect(startsJsonDocumentAsync(new Blob([input]))).resolves.toBe(
-      expected,
-    )
   },
 )
 

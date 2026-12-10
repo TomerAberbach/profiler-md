@@ -1,9 +1,8 @@
 import { ProfilerMdError } from '../error.ts'
 import {
+  JSON_PREFIX_LENGTH,
   maybeJson,
-  maybeJsonAsync,
   startsJsonDocument,
-  startsJsonDocumentAsync,
 } from '../helpers/json.ts'
 import type { Logger } from '../logger.ts'
 import type { AggregatedInput } from '../modalities/registry.ts'
@@ -32,8 +31,9 @@ import {
   withDecompressedAsync,
 } from './compression.ts'
 import {
-  detectBinaryFormat,
-  detectJsonFormat,
+  binaryFormatSpecs,
+  detectFormatOf,
+  jsonFormatSpecs,
   toUndetectedFormatError,
 } from './detect.ts'
 import type { DetectedInput } from './detect.ts'
@@ -354,8 +354,13 @@ const detectFormat = (
   const detected =
     (json === undefined
       ? undefined
-      : detectJsonFormat(json, rejections, options)) ??
-    detectBinaryFormat(dataToBytes(buffered), rejections, options)
+      : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
+    detectFormatOf(
+      binaryFormatSpecs,
+      dataToBytes(buffered),
+      rejections,
+      options,
+    )
   if (!detected) {
     throw toUndetectedFormatError(rejections, jsonError)
   }
@@ -372,14 +377,15 @@ const detectFormatAsync = async (
 
   let json: unknown
   let jsonError: unknown
-  if (await maybeJsonAsync(buffered)) {
+  const prefix = await buffered.slice(0, JSON_PREFIX_LENGTH).bytes()
+  if (maybeJson(prefix)) {
     try {
       json = await parseJsonAsync(buffered)
     } catch (error: unknown) {
       rethrowInputReadFailure(error)
       // Report unusable JSON only for an input that opens a JSON document,
       // because `maybeJson` also admits text starting like a bare JSON value.
-      jsonError = (await startsJsonDocumentAsync(buffered)) ? error : undefined
+      jsonError = startsJsonDocument(prefix) ? error : undefined
     }
   }
 
@@ -387,8 +393,13 @@ const detectFormatAsync = async (
   const detected =
     (json === undefined
       ? undefined
-      : detectJsonFormat(json, rejections, options)) ??
-    detectBinaryFormat(await buffered.bytes(), rejections, options)
+      : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
+    detectFormatOf(
+      binaryFormatSpecs,
+      await buffered.bytes(),
+      rejections,
+      options,
+    )
   if (!detected) {
     throw toUndetectedFormatError(rejections, jsonError)
   }
