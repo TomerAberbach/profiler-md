@@ -1,52 +1,33 @@
 import type { RootContent } from 'mdast'
-import {
-  capitalizePhrase,
-  conjunctionPhrase,
-  heading,
-  inlineCode,
-  paragraph,
-  phrasing,
-} from '../../helpers/markdown.ts'
-import type { Phrase } from '../../helpers/markdown.ts'
+import { inlineCode, paragraph, phrasing } from '../../helpers/markdown.ts'
+import { formatBlock, section } from '../../helpers/section.ts'
+import type { Block } from '../../helpers/section.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import { functionIdMatcher, lineMatcher } from '../diff.ts'
 import {
   formatBaseURLNote,
-  formatMeasureSections,
   formatTitle,
   formatZeroTotalNote,
-  resolveEntryFilter,
-  showDiffEntity,
 } from '../format.ts'
 import {
   formatCategoryTable,
-  formatDiffCategoryTable,
-  formatDiffFunctions,
   formatHottestFunctions,
-  isZeroDiffTotal,
+  formatMetricTotals,
+  functionMatchers,
   isZeroTotal,
   metricDiffMeasure,
-  metricMeasure,
   totalValueOf,
 } from '../function/index.ts'
-import type {
-  DiffMeasure,
-  FunctionRanking,
-  Measure,
-  Neighbors,
-} from '../function/index.ts'
-import {
-  formatProseChange,
-  formatProseValue,
-  formatProseValueArrow,
-  phraseOf,
-} from '../measure.ts'
+import type { FunctionRanking, Measure, Neighbors } from '../function/index.ts'
+import { phraseOf } from '../measure.ts'
 import { EMPTY } from '../table.ts'
+import { formatMeasures, formatViewTitle, resolveViewFilter } from '../view.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedCallGraph,
   AggregatedCallGraphArcMetrics,
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
+import { currentCallGraph } from './diff.ts'
 import type { AggregatedCallGraphDiff } from './diff.ts'
 import { arcColumnsOf } from './table.ts'
 import type { ArcNotation } from './table.ts'
@@ -54,154 +35,66 @@ import type { ArcNotation } from './table.ts'
 export const formatCallGraph = (
   graph: AggregatedCallGraph,
   options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const measures = measuresOf(graph)
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry: graph.functions.length > 0 && !measures.every(isZeroTotal),
-    showsAnyEntry: showEntry =>
-      graph.functions.some(func => showEntry(func, graph.context)),
-    entities: `function`,
-  })
-  const notation: ArcNotation = { showsRecursive: false }
-  const sections = formatMeasureSections(
-    measures,
-    headingLevel + 1,
-    (measure, sectionHeadingLevel) => {
-      if (isZeroTotal(measure)) {
-        return [formatZeroTotalNote(measure.metric, ``)]
-      }
-
-      return formatHottestFunctions({
-        ranking: FUNCTION_RANKING,
-        functions: graph.functions,
-        context: graph.context,
-        measure,
-        options: sectionOptions,
-        headingLevel: sectionHeadingLevel,
-        neighborColumnsOf: arcColumnsOf(graph.callCountMetric, notation),
-      })
-    },
-  )
-  return [
-    heading(headingLevel, formatTitle(graph.metrics)),
-    paragraph(formatSummaryLine(graph)),
-    ...formatCategoryTable(graph, measures),
-    ...formatBaseURLNote(options),
-    ...formatRecursionNote(notation),
-    ...sections,
-  ]
-}
-
-/**
- * A measure per metric. A call graph has at least one metric, so unlike a call
- * stack profile's measures, these need no count fallback.
- */
-const measuresOf = (graph: AggregatedCallGraph): Measure[] =>
-  graph.metrics.map((metric, index) => metricMeasure(metric, index, graph))
-
-const formatSummaryLine = ({
-  metrics,
-  totalValues,
-}: AggregatedCallGraph): Phrase =>
-  phrasing`${capitalizePhrase(
-    conjunctionPhrase(
-      metrics.map(
-        (metric, index) =>
-          phrasing`${metric.phrases.pastTenseVerb} ${formatProseValue(
-            totalValues[index]!,
-            metric,
-          )}`,
-      ),
-    ),
-  )}.`
-
-const formatRecursionNote = ({ showsRecursive }: ArcNotation): RootContent[] =>
-  showsRecursive
-    ? [
-        paragraph(
-          phrasing`${inlineCode(EMPTY)} stands for a recursive call's cost, which may be overcounted.`,
-        ),
-      ]
-    : []
+): RootContent[] => formatView(`single`, currentCallGraph(graph), options)
 
 export const formatCallGraphDiff = (
   diff: AggregatedCallGraphDiff,
   options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const measures = diffMeasuresOf(diff)
-  const matchLines = lineMatcher(diff)
-  const matchFunctionIds = functionIdMatcher(diff)
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry:
-      diff.functions.length > 0 && !measures.every(isZeroDiffTotal),
-    showsAnyEntry: showEntry =>
-      diff.functions.some(func => showDiffEntity(func, diff, showEntry)),
-    entities: `function`,
-  })
-  const shownFunctions = diff.functions.filter(func =>
-    showDiffEntity(func, diff, sectionOptions.showEntry),
-  )
-  const notation: ArcNotation = { showsRecursive: false }
-  const sections = formatMeasureSections(
-    measures,
-    headingLevel + 1,
-    (measure, sectionHeadingLevel) => {
-      if (isZeroDiffTotal(measure)) {
-        return [formatZeroTotalNote(measure.metric, ``)]
-      }
+): RootContent[] => formatView(`diff`, diff, options)
 
-      return formatDiffFunctions({
-        ranking: FUNCTION_RANKING,
-        diff,
-        shownFunctions,
-        matchLines,
-        measure,
-        options: sectionOptions,
-        headingLevel: sectionHeadingLevel,
-        matchFunctionIds,
-        neighborColumnsOf: arcColumnsOf(diff.callCountMetric, notation),
-      })
+const formatView = (
+  type: View[`type`],
+  diff: AggregatedCallGraphDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => {
+  const { base, current, metrics, functions } = diff
+  const measures = metrics.map(metric =>
+    metricDiffMeasure(metric, base, current, null),
+  )
+  const view = resolveViewFilter(
+    { type, sides: diff, options },
+    {
+      entities: functions,
+      formatsAnyEntity: functions.length > 0 && !measures.every(isZeroTotal),
+      noun: `function`,
     },
   )
-  return [
-    heading(
-      headingLevel,
-      phrasing`${formatTitle(measures.map(({ metric }) => metric))} diff`,
-    ),
-    paragraph(formatDiffSummaryLine(diff)),
-    ...formatDiffCategoryTable(diff, measures),
-    ...formatBaseURLNote(options),
-    ...formatRecursionNote(notation),
-    ...sections,
-  ]
+  const matchers = functionMatchers(type, diff)
+  const notation: ArcNotation = { showsRecursive: false }
+  return formatBlock(
+    section({
+      title: formatViewTitle(
+        view,
+        formatTitle(metrics.map(({ metric }) => metric)),
+      ),
+      children: [
+        paragraph(phrasing`${formatMetricTotals(view, diff)}.`),
+        formatCategoryTable(view, diff, measures),
+        formatBaseURLNote(options),
+        () => formatRecursionNote(notation),
+        formatMeasures(measures, measure =>
+          isZeroTotal(measure)
+            ? formatZeroTotalNote(measure.metric, ``)
+            : formatHottestFunctions(view, {
+                ranking: FUNCTION_RANKING,
+                functions,
+                matchers,
+                measure,
+                neighborColumnsOf: arcColumnsOf(diff.callCountMetric, notation),
+              }),
+        ),
+      ],
+    }),
+    1,
+  )
 }
 
-/** The diffing counterpart to {@link measuresOf}. */
-const diffMeasuresOf = ({
-  base,
-  current,
-  metrics,
-}: AggregatedCallGraphDiff): DiffMeasure[] =>
-  metrics.map(metric => metricDiffMeasure(metric, base, current, null))
-
-const formatDiffSummaryLine = (diff: AggregatedCallGraphDiff): Phrase =>
-  phrasing`${capitalizePhrase(
-    conjunctionPhrase(
-      diff.metrics.map(({ metric, baseIndex, currentIndex }) => {
-        const baseValue = diff.base.totalValues[baseIndex]!
-        const currentValue = diff.current.totalValues[currentIndex]!
-        return phrasing`${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
-          baseValue,
-          currentValue,
-          metric,
-        )}${formatProseChange(baseValue, currentValue, metric)}`
-      }),
-    ),
-  )}.`
+const formatRecursionNote = ({ showsRecursive }: ArcNotation): Block =>
+  showsRecursive
+    ? paragraph(
+        phrasing`${inlineCode(EMPTY)} stands for a recursive call's cost, which may be overcounted.`,
+      )
+    : []
 
 const CALLER_ARCS: Neighbors<AggregatedCallGraphFunction> = {
   entity: `Caller`,

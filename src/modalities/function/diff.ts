@@ -81,10 +81,9 @@ export const diffFunctionInputs = <
     options,
   )
   copyMergedIdentities(matches)
-  const functions = matches.map(({ base, current }) => {
-    const { name, location, category } = (current ?? base)!
-    return { name, location, category, base, current }
-  })
+  const functions = matches.map(({ base, current }) =>
+    functionDiffOf(base, current),
+  )
   return {
     ...match,
     base,
@@ -96,4 +95,37 @@ export const diffFunctionInputs = <
     functions,
     functionIdIndexes: functionIdIndexes(functions),
   }
+}
+
+/**
+ * {@link current} as the current side of a diff whose base side is
+ * {@link emptyBase}, an input with no functions.
+ */
+export const currentFunctionInput = <Input extends FunctionInput>(
+  emptyBase: Input,
+  current: Input,
+): FunctionInputDiff<Input> & { metrics: DiffMetric[] } => {
+  const functions = current.functions.map((func: Input[`functions`][number]) =>
+    functionDiffOf(undefined, func),
+  )
+  return {
+    base: emptyBase,
+    current,
+    metrics: current.metrics.map((metric, index) => ({
+      metric,
+      baseIndex: index,
+      currentIndex: index,
+    })),
+    categoryToMetrics: matchDiffedMaps([], current.categoryToMetrics),
+    functions,
+    functionIdIndexes: functionIdIndexes(functions),
+  }
+}
+
+const functionDiffOf = <Func extends FunctionInput[`functions`][number]>(
+  base: Func | undefined,
+  current: Func | undefined,
+): FunctionDiff<Func> => {
+  const { name, location, category } = (current ?? base)!
+  return { name, location, category, base, current }
 }

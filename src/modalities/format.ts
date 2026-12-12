@@ -1,4 +1,4 @@
-import type { Heading, PhrasingContent, RootContent } from 'mdast'
+import type { PhrasingContent, RootContent } from 'mdast'
 import { formatConjunction, formatPercent } from '../helpers/format.ts'
 import { selectTopN } from '../helpers/heap.ts'
 import {
@@ -7,13 +7,12 @@ import {
   formatSectionGroup,
   heading,
   inlineCode,
-  nameLocationPhrasing,
   paragraph,
   phrasing,
 } from '../helpers/markdown.ts'
 import type { Phrase } from '../helpers/markdown.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
-import { absoluteURLPath, formatSourceLocation } from '../location.ts'
+import { absoluteURLPath } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import { defaultShowEntry } from '../options.ts'
 import type {
@@ -77,29 +76,6 @@ export const formatBaseURLNote = ({
 const formatBaseURL = (baseURL: URL): PhrasingContent =>
   inlineCode(absoluteURLPath(baseURL))
 
-/**
- * Wraps each measure's sections in a heading naming its metric when there are
- * several measures.
- */
-export const formatMeasureSections = <M extends { metric: Metric }>(
-  measures: M[],
-  headingLevel: number,
-  formatSections: (measure: M, headingLevel: number) => RootContent[],
-): RootContent[] =>
-  measures.flatMap(measure =>
-    measures.length === 1
-      ? formatSections(measure, headingLevel)
-      : formatSectionGroup(
-          [
-            heading(
-              headingLevel,
-              capitalizePhrase(phraseOf(measure.metric, `titleNoun`)),
-            ),
-          ],
-          formatSections(measure, headingLevel + 1),
-        ),
-  )
-
 /** The most rows a breakdown shows, a quarter of the top N. */
 export const breakdownLimit = ({
   topN,
@@ -123,19 +99,6 @@ export type NamedFunction = {
   name: string
   location?: SourceLocation
 }
-
-export const formatFunctionHeading = (
-  headingLevel: number,
-  func: NamedFunction,
-  options: FormattingProfileToMdOptions,
-): Heading =>
-  heading(
-    headingLevel,
-    nameLocationPhrasing(
-      func.name,
-      inlineCode(formatSourceLocation(func.location, options)),
-    ),
-  )
 
 type ShowEntry = FormattingProfileToMdOptions[`showEntry`]
 
@@ -193,7 +156,7 @@ type DiffEntityRanking<Entity> = Record<
 }
 
 /** A diffed entity paired with its base and current values for one measure. */
-export type ActiveDiffEntity<Entity> = {
+type ActiveDiffEntity<Entity> = {
   entity: Entity
   category?: EntryCategory
   baseValue: number
@@ -252,7 +215,7 @@ export const showDiffEntity = <
  * {@link categories} additionally selects the top of each category, ranked the
  * same way among that category's own entities.
  */
-export const rankDiffEntities = <Entity>(
+const rankDiffEntities = <Entity>(
   entities: ActiveDiffEntity<Entity>[],
   {
     topN,
@@ -356,7 +319,7 @@ export type DiffMeasureSectionsArgs<Entity, Row> = {
  * side, the section stays, with {@link unchangedSentence}. When no entities are
  * active (the section a non-diff input would have omitted), it is omitted.
  */
-export const formatDiffPartitionSections = ({
+const formatDiffPartitionSections = ({
   headingLevel,
   title,
   improvement,
@@ -480,7 +443,7 @@ type DiffChange = `increase` | `decrease`
  * A heading names the change itself wherever that direction is unknown, so
  * the output never calls a change an improvement it cannot measure as one.
  */
-const diffRankings = (
+export const diffRankings = (
   improvement: MetricImprovement,
 ): [DiffRanking, DiffRanking] => {
   switch (improvement) {

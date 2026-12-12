@@ -1,12 +1,7 @@
 import { phrasing } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import {
-  metricDiffMeasure,
-  metricMeasure,
-  rankedFunctions,
-  selfValueOf,
-} from '../function/index.ts'
+import { metricDiffMeasure, selfValueOf } from '../function/index.ts'
 import type { DiffMeasure, Measure, MeasureColumns } from '../function/index.ts'
 import { proseUnitOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
@@ -19,34 +14,6 @@ import type { AggregatedCallStackProfileDiff } from './diff.ts'
 /** The share of the profile below which a value goes unstated. */
 export const NEGLIGIBLE_SHARE = 0.005
 
-export const firstMeasureWithValue = (
-  measures: readonly Measure[],
-): Measure | undefined => measures.find(({ total }) => total > 0)
-
-/**
- * The {@link Measure}s for a profile: one per metric, or a single count measure
- * when the profile has no metrics.
- *
- * The count is never its own measure beside metrics, since ranking by it would
- * repeat every section for a number the metric tables already contain.
- *
- * A profile with no metrics and no counts has no section to format, so parsing
- * one is a bug in its format's parser.
- */
-export const measuresOf = (profile: AggregatedCallStackProfile): Measure[] => {
-  if (profile.metrics.length > 0) {
-    return profile.metrics.map((metric, index) =>
-      metricMeasure(metric, index, profile),
-    )
-  }
-
-  const { countMetric } = profile
-  if (!countMetric) {
-    throw new Error(`parsed a profile with no metrics and no counts`)
-  }
-  return [countMeasure(countMetric, profile)]
-}
-
 /**
  * The metrics that name a profile: its metrics, or its count metric when it
  * has none, matching its {@link measuresOf}.
@@ -57,8 +24,14 @@ export const namingMetricsOf = ({
 }: CallStackProfileMeasures): Metric[] =>
   metrics.length > 0 || !countMetric ? metrics : [countMetric]
 
-/** The diffing counterpart to {@link measuresOf}. */
-export const diffMeasuresOf = ({
+/**
+ * The measures of a diff's sides: one per metric, or a single count measure
+ * when the diff has no metrics.
+ *
+ * The count is never its own measure beside metrics, since ranking by it would
+ * repeat every section for a number the metric tables already contain.
+ */
+export const measuresOf = ({
   base,
   current,
   metrics,
@@ -71,8 +44,9 @@ export const diffMeasuresOf = ({
   }
 
   if (!countMetric) {
-    // `matchCallStackProfiles` rejects this pairing already.
-    throw new Error(`diffed profiles with no metrics and no shared counts`)
+    // `matchCallStackProfiles` rejects such a pairing, and a parser that
+    // returns such a profile has a bug.
+    throw new Error(`formatted a profile with no metrics and no shared counts`)
   }
   return [
     {
@@ -113,13 +87,10 @@ export const shareOf = (value: number, { total }: Measure): number =>
 export const selfRankedFunctions = (
   { functions, context }: AggregatedCallStackProfile,
   measure: Measure,
-  options: FormattingProfileToMdOptions,
+  { showEntry }: FormattingProfileToMdOptions,
 ): AggregatedCallStackProfile[`functions`] =>
-  rankedFunctions(
-    func => selfValueOf(measure, func),
-    functions,
-    context,
-    options,
+  functions.filter(
+    func => selfValueOf(measure, func) !== 0 && showEntry(func, context),
   )
 
 /**

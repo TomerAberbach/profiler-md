@@ -1,85 +1,72 @@
 import type { RootContent } from 'mdast'
 import {
   capitalizeFirst,
-  formatArrow,
   formatBytes,
   formatMicroseconds,
   formatPercent,
 } from '../../helpers/format.ts'
-import { selectTopN } from '../../helpers/heap.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import {
-  capitalizePhrase,
   conjunctionPhrase,
-  heading,
   paragraph,
   phraseText,
   phrasing,
 } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
+import { formatBlock, section } from '../../helpers/section.ts'
+import type { Block } from '../../helpers/section.ts'
 import { isSyntheticEntry } from '../../options.ts'
-import type {
-  FormattingProfileToMdOptions,
-  ProfileToMdContext,
-} from '../../options.ts'
-import { functionIdMatcher, lineMatcher } from '../diff.ts'
-import type { Diff } from '../diff.ts'
+import type { FormattingProfileToMdOptions } from '../../options.ts'
+import { mapDiff } from '../diff.ts'
+import type { Diff, DiffSides } from '../diff.ts'
 import {
-  diffRankingSentence,
   formatBaseURLNote,
-  formatDiffPartitionSections,
-  formatMeasureSections,
   formatTitle,
   formatZeroTotalNote,
-  rankDiffEntities,
-  rankingSentence,
-  resolveEntryFilter,
-  showDiffEntity,
-  unchangedDiffSentence,
 } from '../format.ts'
-import type { ActiveDiffEntity } from '../format.ts'
 import {
   formatCategoryTable,
-  formatDiffCategoryTable,
-  formatDiffFunctions,
   formatHottestFunctions,
+  formatMetricTotals,
   functionColumns,
-  isZeroDiffTotal,
+  functionMatchers,
   isZeroTotal,
   selfValueOf,
   totalValueOf,
 } from '../function/index.ts'
 import type {
   DiffMeasure,
-  FunctionMetrics,
   FunctionRanking,
   Measure,
   Neighbors,
 } from '../function/index.ts'
 import {
-  formatProseChange,
   formatProseCount,
+  formatProseSides,
   formatProseValue,
   formatProseValueArrow,
   phraseOf,
   proseUnitOf,
 } from '../measure.ts'
 import type { Metric } from '../metric.ts'
-import { formatDiffTable, formatTable } from '../table.ts'
+import { formatRanking } from '../ranking.ts'
+import {
+  formatMeasures,
+  formatRows,
+  formatSides,
+  formatViewTitle,
+  resolveViewFilter,
+  showsEntity,
+} from '../view.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileCallStack,
   AggregatedCallStackProfileFunction,
 } from './aggregate.ts'
+import { currentCallStackProfile } from './diff.ts'
 import type { AggregatedCallStackProfileDiff } from './diff.ts'
-import {
-  diffMeasuresOf,
-  firstMeasureWithValue,
-  measuresOf,
-  namingMetricsOf,
-  NEGLIGIBLE_SHARE,
-  zeroTotalScope,
-} from './measure.ts'
+import { measuresOf, NEGLIGIBLE_SHARE, zeroTotalScope } from './measure.ts'
 import {
   callStackColumns,
   formatCallStack,
@@ -94,77 +81,81 @@ import { formatCallTree, formatDiffCallTree } from './tree/index.ts'
 export const formatCallStackProfile = (
   profile: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const memoizedOptions = memoizeShowEntry(profile, options)
-  const measures = measuresOf(profile)
-  const sectionOptions = resolveEntryFilter({
-    options: memoizedOptions,
-    formatsAnyEntry:
-      profile.functions.length > 0 && !measures.every(isZeroTotal),
-    showsAnyEntry: showEntry =>
-      profile.functions.some(func => showEntry(func, profile.context)),
-    entities: `function`,
-  })
-  const callStacks = mergeShownCallStacks(
-    profile,
-    sectionOptions.showEntry,
-    newCallStackKeyInterner(),
-    func => func.id,
+): RootContent[] =>
+  formatView(
+    `single`,
+    currentCallStackProfile(profile),
+    memoizeShowEntry(profile, options),
   )
-  const functionsById = new Array<AggregatedCallStackProfileFunction>(
-    profile.functions.length,
-  )
-  for (const func of profile.functions) {
-    functionsById[func.id] = func
-  }
-  const notation = newShownFrameNotation()
-  const sections = [
-    ...formatCallTreeSection(
-      profile,
-      measures,
-      sectionOptions,
-      notation,
-      headingLevel + 1,
-    ),
-    ...formatMeasureSections(
-      measures,
-      headingLevel + 1,
-      (measure, sectionHeadingLevel) => {
-        if (isZeroTotal(measure)) {
-          return [formatZeroTotalNote(measure.metric, zeroTotalScope(measure))]
-        }
 
-        return [
-          ...formatHottestFunctions({
-            ranking: FUNCTION_RANKING,
-            functions: profile.functions,
-            context: profile.context,
-            measure,
-            options: sectionOptions,
-            headingLevel: sectionHeadingLevel,
-            neighborColumnsOf: functionColumns,
-          }),
-          ...formatHottestCallStacks({
-            callStacks,
-            functionOf: id => functionsById[id]!,
-            measure,
-            options: sectionOptions,
-            notation,
-            headingLevel: sectionHeadingLevel,
-          }),
-        ]
-      },
-    ),
-  ]
-  return [
-    heading(headingLevel, formatTitle(namingMetricsOf(profile))),
-    ...formatOverallSummary(profile, measures),
-    ...formatBaseURLNote(options),
-    ...formatTruncatedNote(profile, measures),
-    ...formatFrameNotationNote(notation),
-    ...sections,
-  ]
+export const formatCallStackProfileDiff = (
+  diff: AggregatedCallStackProfileDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => formatView(`diff`, diff, options)
+
+const formatView = (
+  type: View[`type`],
+  diff: AggregatedCallStackProfileDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => {
+  const { functions } = diff
+  const measures = measuresOf(diff)
+  const measureWithValue = measures.find(measure => !isZeroTotal(measure))
+  const view = resolveViewFilter(
+    { type, sides: diff, options },
+    {
+      entities: functions,
+      formatsAnyEntity: functions.length > 0 && measureWithValue !== undefined,
+      noun: `function`,
+    },
+  )
+  const matchers = functionMatchers(type, diff)
+  const shownByIndex = functions.map(func => showsEntity(view, func))
+  const callStacks = matchDiffedCallStacks(diff, shownByIndex)
+  const notation = newShownFrameNotation()
+  return formatBlock(
+    section({
+      title: formatViewTitle(
+        view,
+        formatTitle(measures.map(({ metric }) => metric)),
+      ),
+      children: [
+        paragraph(formatSummaryLine(view, diff, measures)),
+        formatCategoryTable(view, diff, measures),
+        formatBaseURLNote(options),
+        formatTruncatedNote(view, diff, measureWithValue),
+        () => formatFrameNotationNote(notation),
+        formatCallTreeSection(
+          view,
+          diff,
+          shownByIndex,
+          measureWithValue,
+          notation,
+        ),
+        formatMeasures(measures, measure =>
+          isZeroTotal(measure)
+            ? formatZeroTotalNote(measure.metric, zeroTotalScope(measure))
+            : [
+                formatHottestFunctions(view, {
+                  ranking: FUNCTION_RANKING,
+                  functions,
+                  matchers,
+                  measure,
+                  neighborColumnsOf: functionColumns,
+                }),
+                formatHottestCallStacks(
+                  view,
+                  callStacks,
+                  functions,
+                  measure,
+                  notation,
+                ),
+              ],
+        ),
+      ],
+    }),
+    1,
+  )
 }
 
 /**
@@ -190,43 +181,83 @@ export const memoizeShowEntry = (
   }
 }
 
-const formatOverallSummary = (
-  profile: AggregatedCallStackProfile,
-  measures: Measure[],
-): RootContent[] => [
-  paragraph(formatSummaryLine(profile, measures)),
-  ...formatCategoryTable(profile, measures),
-]
-
-/**
- * The note stating the share of the first measure with a value that the
- * truncated call stacks account for, where the share is enough to state.
- */
-const formatTruncatedNote = (
-  profile: AggregatedCallStackProfile,
-  measures: Measure[],
-): RootContent[] => {
-  const measure = firstMeasureWithValue(measures)
-  if (measure === undefined) {
-    return []
+const formatSummaryLine = (
+  view: View,
+  diff: AggregatedCallStackProfileDiff,
+  measures: DiffMeasure[],
+): Phrase => {
+  const { type } = view
+  const { base, current, metrics, countMetric } = diff
+  if (metrics.length === 0) {
+    const { metric } = measures[0]!
+    return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${formatProseSides(
+      type,
+      base.totalCount,
+      current.totalCount,
+      metric,
+    )}.`
   }
-  const share = truncatedShareOf(profile, measure)
-  return share < NEGLIGIBLE_SHARE
-    ? []
-    : [truncatedNote(formatPercent(share), measure.metric)]
+
+  const totalsSummary = formatMetricTotals(view, diff)
+  if (!countMetric) {
+    return phrasing`${totalsSummary}.`
+  }
+
+  const counted =
+    type === `single`
+      ? formatProseValue(current.totalCount, countMetric)
+      : formatProseValueArrow(base.totalCount, current.totalCount, countMetric)
+  // Only a count of things has a noun for one of them to state a rate per, and
+  // a view that counted none of them has no rate either.
+  if (
+    countMetric.type !== `count` ||
+    (base.totalCount === 0 && current.totalCount === 0)
+  ) {
+    return phrasing`${totalsSummary} over ${counted}.`
+  }
+
+  const rates = metrics.map(({ metric, baseIndex, currentIndex }) => {
+    const rate = formatSideRate(current, currentIndex, metric)
+    return type === `single`
+      ? rate
+      : formatArrowPhrase(formatSideRate(base, baseIndex, metric), rate)
+  })
+  return phrasing`${totalsSummary} over ${counted} (${conjunctionPhrase(rates)} per ${proseUnitOf(countMetric)}).`
 }
 
 /**
- * The diffing counterpart to {@link formatTruncatedNote}, stating both sides'
- * shares where either side's is enough to state.
+ * One side's rate, or a dash where that side counted nothing to average over,
+ * so the other side's rate still states what it measured.
  */
-const formatDiffTruncatedNote = (
+const formatSideRate = (
+  { totalCount, rates }: AggregatedCallStackProfile,
+  index: number,
+  metric: Metric,
+): Phrase => (totalCount === 0 ? `—` : formatRate(rates[index]!, metric))
+
+const formatArrowPhrase = (left: Phrase, right: Phrase): Phrase =>
+  phraseText(left) === phraseText(right) ? left : phrasing`${left} → ${right}`
+
+const formatRate = (rate: number, metric: Metric): Phrase => {
+  switch (metric.type) {
+    case `time`:
+      return formatMicroseconds(rate * 1000 * metric.milliseconds)
+    case `size`:
+      return formatBytes(rate * metric.bytes)
+    case `count`:
+      return formatProseCount(rate, metric)
+  }
+}
+
+/**
+ * The note stating the share of the first measure with a value that the
+ * truncated call stacks account for, where either side's is enough to state.
+ */
+const formatTruncatedNote = (
+  view: View,
   { base, current }: AggregatedCallStackProfileDiff,
-  measures: DiffMeasure[],
-): RootContent[] => {
-  const measure = measures.find(
-    ({ base, current }) => base.total > 0 || current.total > 0,
-  )
+  measure: DiffMeasure | undefined,
+): Block => {
   if (measure === undefined) {
     return []
   }
@@ -234,12 +265,13 @@ const formatDiffTruncatedNote = (
   const currentShare = truncatedShareOf(current, measure.current)
   return baseShare < NEGLIGIBLE_SHARE && currentShare < NEGLIGIBLE_SHARE
     ? []
-    : [
-        truncatedNote(
-          formatArrow(formatPercent(baseShare), formatPercent(currentShare)),
-          measure.metric,
-        ),
-      ]
+    : paragraph(
+        phrasing`Call stacks missing their outermost callers account for ${formatSides(
+          view,
+          formatPercent(baseShare),
+          formatPercent(currentShare),
+        )} of the ${phraseOf(measure.metric, `pastParticipleVerbPhrase`)}.`,
+      )
 }
 
 /**
@@ -262,95 +294,33 @@ const truncatedShareOf = (
   return truncatedValue / measure.total
 }
 
-const truncatedNote = (share: string, metric: Metric): RootContent =>
-  paragraph(
-    phrasing`Call stacks missing their outermost callers account for ${share} of the ${phraseOf(metric, `pastParticipleVerbPhrase`)}.`,
-  )
-
 const formatCallTreeSection = (
-  profile: AggregatedCallStackProfile,
-  measures: Measure[],
-  options: FormattingProfileToMdOptions,
-  notation: ShownFrameNotation,
-  headingLevel: number,
-): RootContent[] => {
-  const measure = firstMeasureWithValue(measures)
-  return measure === undefined
-    ? []
-    : callTreeSection(
-        formatCallTree({ profile, measure, options, notation }),
-        headingLevel,
-      )
-}
-
-/** The diffing counterpart to {@link formatCallTreeSection}. */
-const formatDiffCallTreeSection = (
+  { type, options }: View,
   diff: AggregatedCallStackProfileDiff,
   shownByIndex: readonly boolean[],
-  measures: DiffMeasure[],
-  options: FormattingProfileToMdOptions,
+  measure: DiffMeasure | undefined,
   notation: ShownFrameNotation,
-  headingLevel: number,
-): RootContent[] => {
-  const measure = measures.find(measure => !isZeroDiffTotal(measure))
-  return measure === undefined
+): Block =>
+  measure === undefined
     ? []
-    : callTreeSection(
-        formatDiffCallTree({ diff, shownByIndex, measure, options, notation }),
-        headingLevel,
-      )
-}
-
-/** {@link callTree} under its heading, or nothing when it draws no path. */
-const callTreeSection = (
-  callTree: RootContent[],
-  headingLevel: number,
-): RootContent[] =>
-  callTree.length === 0 ? [] : [heading(headingLevel, `Call tree`), ...callTree]
-
-const formatSummaryLine = (
-  {
-    metrics,
-    countMetric,
-    totalCount,
-    totalValues,
-    rates,
-  }: AggregatedCallStackProfile,
-  measures: Measure[],
-): Phrase => {
-  if (metrics.length === 0) {
-    const { metric } = measures[0]!
-    return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${formatProseValue(totalCount, metric)}.`
-  }
-
-  const totalsSummary = capitalizePhrase(
-    conjunctionPhrase(
-      metrics.map(
-        (metric, index) =>
-          phrasing`${metric.phrases.pastTenseVerb} ${formatProseValue(
-            totalValues[index]!,
-            metric,
-          )}`,
-      ),
-    ),
-  )
-  if (!countMetric) {
-    return phrasing`${totalsSummary}.`
-  }
-
-  const counted = formatProseValue(totalCount, countMetric)
-  // Only a count of things has a noun for one of them to state a rate per, and
-  // a profile that counted none of them has no rate either.
-  if (countMetric.type !== `count` || totalCount === 0) {
-    return phrasing`${totalsSummary} over ${counted}.`
-  }
-
-  const ratesSummary = phrasing`(${conjunctionPhrase(
-    Array.from(rates, (rate, index) => formatRate(rate, metrics[index]!)),
-  )} per ${proseUnitOf(countMetric)})`
-
-  return phrasing`${totalsSummary} over ${counted} ${ratesSummary}.`
-}
+    : section({
+        title: `Call tree`,
+        children:
+          type === `single`
+            ? formatCallTree({
+                profile: diff.current,
+                measure: measure.current,
+                options,
+                notation,
+              })
+            : formatDiffCallTree({
+                diff,
+                shownByIndex,
+                measure,
+                options,
+                notation,
+              }),
+      })
 
 const SELF_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
   entity: `Caller`,
@@ -412,84 +382,6 @@ const FUNCTION_RANKING: FunctionRanking<AggregatedCallStackProfileFunction> = {
     phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
 }
 
-export const formatCallStackProfileDiff = (
-  diff: AggregatedCallStackProfileDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const measures = diffMeasuresOf(diff)
-  const matchLines = lineMatcher<FunctionMetrics>(diff)
-  const matchFunctionIds = functionIdMatcher(diff)
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry:
-      diff.functions.length > 0 && !measures.every(isZeroDiffTotal),
-    showsAnyEntry: showEntry =>
-      diff.functions.some(func => showDiffEntity(func, diff, showEntry)),
-    entities: `function`,
-  })
-  const shownByIndex = diff.functions.map(func =>
-    showDiffEntity(func, diff, sectionOptions.showEntry),
-  )
-  const shownFunctions = diff.functions.filter(
-    (_, index) => shownByIndex[index],
-  )
-  const callStacks = matchDiffedCallStacks(diff, shownByIndex)
-  const notation = newShownFrameNotation()
-  const sections = [
-    ...formatDiffCallTreeSection(
-      diff,
-      shownByIndex,
-      measures,
-      sectionOptions,
-      notation,
-      headingLevel + 1,
-    ),
-    ...formatMeasureSections(
-      measures,
-      headingLevel + 1,
-      (measure, sectionHeadingLevel) => {
-        if (isZeroDiffTotal(measure)) {
-          return [formatZeroTotalNote(measure.metric, zeroTotalScope(measure))]
-        }
-
-        return [
-          ...formatDiffFunctions({
-            ranking: FUNCTION_RANKING,
-            diff,
-            shownFunctions,
-            matchLines,
-            measure,
-            options: sectionOptions,
-            headingLevel: sectionHeadingLevel,
-            matchFunctionIds,
-            neighborColumnsOf: functionColumns,
-          }),
-          ...formatDiffCallStacks({
-            callStacks,
-            functions: diff.functions,
-            measure,
-            options: sectionOptions,
-            notation,
-            headingLevel: sectionHeadingLevel,
-          }),
-        ]
-      },
-    ),
-  ]
-  return [
-    heading(
-      headingLevel,
-      phrasing`${formatTitle(measures.map(({ metric }) => metric))} diff`,
-    ),
-    ...formatDiffSummary(diff, measures),
-    ...formatBaseURLNote(options),
-    ...formatDiffTruncatedNote(diff, measures),
-    ...formatFrameNotationNote(notation),
-    ...sections,
-  ]
-}
-
 /**
  * A call stack merged on each side by its shown frames and paired across the
  * sides by its {@link CallStackKey}, whose numbers index the diff's functions.
@@ -514,7 +406,7 @@ const matchDiffedCallStacks = (
     const shownById = sideShownById(diff, side, sideIdToIndex, shownByIndex)
     return mergeShownCallStacks(
       diff[side],
-      func => shownById[func.id] === 1,
+      ({ id }) => shownById[id] === 1,
       keys,
       func => sideIdToIndex[func.id]!,
     )
@@ -551,267 +443,73 @@ const sideShownById = (
   return shownById
 }
 
-const formatDiffSummary = (
-  diff: AggregatedCallStackProfileDiff,
-  measures: DiffMeasure[],
-): RootContent[] => [
-  paragraph(formatDiffSummaryLine(diff, measures)),
-  ...formatDiffCategoryTable(diff, measures),
-]
-
-const formatDiffSummaryLine = (
-  { base, current, metrics, countMetric }: AggregatedCallStackProfileDiff,
-  measures: DiffMeasure[],
-): Phrase => {
-  if (metrics.length === 0) {
-    const { metric } = measures[0]!
-    const baseCount = base.totalCount
-    const currentCount = current.totalCount
-    const counted = phrasing`${formatProseValueArrow(
-      baseCount,
-      currentCount,
-      metric,
-    )}${formatProseChange(baseCount, currentCount, metric)}`
-    return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${counted}.`
-  }
-
-  const valueParts = metrics.map(({ metric, baseIndex, currentIndex }) => {
-    const baseValue = base.totalValues[baseIndex]!
-    const currentValue = current.totalValues[currentIndex]!
-    return phrasing`${metric.phrases.pastTenseVerb} ${formatProseValueArrow(
-      baseValue,
-      currentValue,
-      metric,
-    )}${formatProseChange(baseValue, currentValue, metric)}`
-  })
-  const rateParts = metrics.map(({ metric, baseIndex, currentIndex }) =>
-    formatArrowPhrase(
-      formatSideRate(base, baseIndex, metric),
-      formatSideRate(current, currentIndex, metric),
-    ),
-  )
-
-  const totalsSummary = capitalizePhrase(conjunctionPhrase(valueParts))
-  if (!countMetric) {
-    return phrasing`${totalsSummary}.`
-  }
-
-  const counted = formatProseValueArrow(
-    base.totalCount,
-    current.totalCount,
-    countMetric,
-  )
-  // Only a count of things has a noun for one of them to state a rate per, and
-  // sides that both counted none of them have no rate either.
-  return countMetric.type !== `count` ||
-    (base.totalCount === 0 && current.totalCount === 0)
-    ? phrasing`${totalsSummary} over ${counted}.`
-    : phrasing`${totalsSummary} over ${counted} (${conjunctionPhrase(rateParts)} per ${proseUnitOf(countMetric)}).`
-}
-
-/**
- * One side's rate, or a dash where that side counted nothing to average over,
- * so the other side's rate still states what it measured.
- */
-const formatSideRate = (
-  { totalCount, rates }: AggregatedCallStackProfile,
-  index: number,
-  metric: Metric,
-): Phrase => (totalCount === 0 ? `—` : formatRate(rates[index]!, metric))
-
-const formatArrowPhrase = (left: Phrase, right: Phrase): Phrase =>
-  phraseText(left) === phraseText(right) ? left : phrasing`${left} → ${right}`
-
-const formatRate = (rate: number, metric: Metric): Phrase => {
-  switch (metric.type) {
-    case `time`:
-      return formatMicroseconds(rate * 1000 * metric.milliseconds)
-    case `size`:
-      return formatBytes(rate * metric.bytes)
-    case `count`:
-      return formatProseCount(rate, metric)
-  }
-}
-
-const formatHottestCallStacks = ({
-  callStacks,
-  functionOf,
-  measure,
-  options,
-  notation,
-  headingLevel,
-}: {
-  callStacks: ShownCallStack[]
-  functionOf: FunctionOf
-  measure: Measure
-  options: FormattingProfileToMdOptions
-  notation: ShownFrameNotation
-  headingLevel: number
-}): RootContent[] => {
-  const hottestCallStacks = selectTopN(
-    callStacks.filter(callStack => selfValueOf(measure, callStack) !== 0),
-    options.topN,
-    callStack => Math.abs(selfValueOf(measure, callStack)),
-  )
-  if (hottestCallStacks.length === 0) {
-    return []
-  }
-
-  const { metric, total } = measure
-  const commonCallStack = findCommonCallStack(hottestCallStacks, functionOf)
-  recordCallStackNotation(hottestCallStacks, notation)
-  return [
-    heading(headingLevel, `Hottest call stacks`),
-    paragraph(
-      rankingSentence(
-        `Call stacks`,
-        phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} in their leaf frame`,
-      ),
-    ),
-    ...formatCommonCallStack(commonCallStack, options),
-    formatTable(
-      callStackColumns(measure, commonCallStack, options),
-      hottestCallStacks.map(callStack => ({
-        frames: shownFramesOf(callStack.key, functionOf),
-        value: selfValueOf(measure, callStack),
-        count: callStack.selfCount,
-        total,
-      })),
-    ),
-  ]
-}
-
-/**
- * The call stacks whose self value in their leaf frame changed the most, as a
- * ranking per direction of change.
- */
-const formatDiffCallStacks = ({
-  callStacks,
-  functions,
-  measure,
-  options,
-  notation,
-  headingLevel,
-}: {
-  callStacks: DiffedCallStack[]
-  functions: AggregatedCallStackProfileDiff[`functions`]
-  measure: DiffMeasure
-  options: FormattingProfileToMdOptions
-  notation: ShownFrameNotation
-  headingLevel: number
-}): RootContent[] => {
-  const active: ActiveDiffEntity<DiffedCallStack>[] = []
-  for (const callStack of callStacks) {
-    const { base, current } = callStack
-    const baseValue = base ? selfValueOf(measure.base, base) : 0
-    const currentValue = current ? selfValueOf(measure.current, current) : 0
-    if (baseValue !== 0 || currentValue !== 0) {
-      active.push({ entity: callStack, baseValue, currentValue })
-    }
-  }
-
+/** The call stacks ranked by the self value in their leaf frame. */
+const formatHottestCallStacks = (
+  view: View,
+  callStacks: DiffedCallStack[],
+  functions: AggregatedCallStackProfileDiff[`functions`],
+  measure: DiffMeasure,
+  notation: ShownFrameNotation,
+): Block => {
   const { metric } = measure
   const verbPhrase = phraseOf(metric, `pastParticipleVerbPhrase`)
-  const changes = rankDiffEntities(active, options)
-  return formatDiffPartitionSections({
-    headingLevel,
+  return formatRanking(view, {
     title: `Hottest call stacks`,
+    nouns: { singular: `call stack`, plural: `Call stacks` },
+    description: phrasing`${verbPhrase} in their leaf frame`,
+    singularDescription: phrasing`${verbPhrase} in its leaf frame`,
     improvement: metric.improvement,
-    hasActive: changes.hasActive,
-    unchangedSentence: unchangedDiffSentence(
-      `call stack`,
-      phrasing`${verbPhrase} in its leaf frame`,
-    ),
-    formatPartition: ({ change, title }) =>
-      formatDiffCallStackRanking({
-        callStacks: changes[change].rankedEntities,
-        functions,
-        measure,
-        options,
-        notation,
-        headingLevel: headingLevel + 1,
-        title,
-        sentence: diffRankingSentence(
-          `Call stacks`,
-          change,
-          phrasing`${verbPhrase} in their leaf frame`,
-        ),
-      }),
+    entities: callStacks,
+    valueOf: (callStack: ShownCallStack, side) =>
+      selfValueOf(measure[side], callStack),
+    formatEntities: ranked =>
+      formatRankedCallStacks(view, ranked, functions, measure, notation),
   })
 }
 
-const formatDiffCallStackRanking = ({
-  callStacks,
-  functions,
-  measure,
-  options,
-  notation,
-  headingLevel,
-  title,
-  sentence,
-}: {
-  callStacks: ActiveDiffEntity<DiffedCallStack>[]
-  functions: AggregatedCallStackProfileDiff[`functions`]
-  measure: DiffMeasure
-  options: FormattingProfileToMdOptions
-  notation: ShownFrameNotation
-  headingLevel: number
-  title: string
-  sentence: Phrase
-}): RootContent[] => {
-  if (callStacks.length === 0) {
-    return []
-  }
-
+const formatRankedCallStacks = (
+  view: View,
+  callStacks: DiffedCallStack[],
+  functions: AggregatedCallStackProfileDiff[`functions`],
+  measure: DiffMeasure,
+  notation: ShownFrameNotation,
+): Block => {
   const functionOf =
-    (side: keyof Diff<unknown>) =>
-    (index: number): AggregatedCallStackProfileFunction =>
+    (side: keyof DiffSides): FunctionOf =>
+    index =>
       functions[index]![side]!
-  const diffedCallStacks = callStacks.map(({ entity }) => entity)
   const commonCallStack = findCommonCallStack(
-    diffedCallStacks,
-    functionOf(
-      callStacks.some(({ entity }) => entity.current) ? `current` : `base`,
-    ),
+    callStacks,
+    functionOf(callStacks.some(({ current }) => current) ? `current` : `base`),
   )
-  const sideRowOf = (
-    side: Measure,
-    frames: ShownFrame[],
-    callStack: ShownCallStack | undefined,
-    value: number,
-  ) =>
-    callStack && {
-      frames,
-      value,
-      count: callStack.selfCount,
-      total: side.total,
-    }
-  recordCallStackNotation(diffedCallStacks, notation)
+  recordCallStackNotation(callStacks, notation)
   return [
-    heading(headingLevel, title),
-    paragraph(sentence),
-    ...formatCommonCallStack(commonCallStack, options),
-    formatDiffTable(
-      callStackColumns(measure, commonCallStack, options),
-      callStacks.map(
-        ({ entity: { key, base, current }, baseValue, currentValue }) => {
-          // A removed call stack's frames are the base side's functions.
-          const frames = shownFramesOf(
-            key,
-            functionOf(current ? `current` : `base`),
-          )
-          return {
-            base: sideRowOf(measure.base, frames, base, baseValue),
-            current: sideRowOf(measure.current, frames, current, currentValue),
-          }
-        },
-      ),
+    commonCallStack.length > 0
+      ? paragraph(
+          phrasing`Common call stack: ${formatCallStack(commonCallStack, view.options)}`,
+        )
+      : [],
+    formatRows(
+      view,
+      callStackColumns(measure, commonCallStack, view.options),
+      callStacks.map(callStack => {
+        // A removed call stack's frames are the base side's functions.
+        const frames = shownFramesOf(
+          callStack.key,
+          functionOf(callStack.current ? `current` : `base`),
+        )
+        return mapDiff(callStack, (shown: ShownCallStack, side) => ({
+          frames,
+          value: selfValueOf(measure[side], shown),
+          count: shown.selfCount,
+          total: measure[side].total,
+        }))
+      }),
     ),
   ]
 }
 
 type ShownCallStack = {
-  key: CallStackKey
   selfCount: number
   selfValues: Float64Array
 }
@@ -844,14 +542,14 @@ const isTruncatedKey = (key: CallStackKey): boolean =>
  * function's callers.
  */
 const mergeShownCallStacks = (
-  { callStacks, context }: AggregatedCallStackProfile,
-  showEntry: FormattingProfileToMdOptions[`showEntry`],
+  { callStacks }: AggregatedCallStackProfile,
+  isShown: (func: AggregatedCallStackProfileFunction) => boolean,
   keys: HashInterner<CallStackKey, CallStackKey>,
   frameKeyOf: (func: AggregatedCallStackProfileFunction) => number,
 ): ShownCallStack[] => {
   const merged: ShownCallStack[] = []
   for (const callStack of callStacks) {
-    const key = shownCallStackKeyOf(callStack, context, showEntry, frameKeyOf)
+    const key = shownCallStackKeyOf(callStack, isShown, frameKeyOf)
     if (key === null) {
       continue
     }
@@ -862,7 +560,6 @@ const mergeShownCallStacks = (
       addSelfMetrics(mergedCallStack, callStack)
     } else {
       merged[index] = {
-        key: keys.items[index]!,
         selfCount: callStack.selfCount,
         selfValues: new Float64Array(callStack.selfValues),
       }
@@ -883,8 +580,7 @@ const mergeShownCallStacks = (
  */
 const shownCallStackKeyOf = (
   { frames, truncated }: AggregatedCallStackProfileCallStack,
-  context: ProfileToMdContext,
-  showEntry: FormattingProfileToMdOptions[`showEntry`],
+  isShown: (func: AggregatedCallStackProfileFunction) => boolean,
   frameKeyOf: (func: AggregatedCallStackProfileFunction) => number,
 ): number[] | null => {
   const key: number[] = []
@@ -892,7 +588,7 @@ const shownCallStackKeyOf = (
   let hidAnyFrame = false
   let hidAnyFunction = false
   for (const frame of frames) {
-    if (!showEntry(frame, context)) {
+    if (!isShown(frame)) {
       hidAnyFrame = true
       hidAnyFunction ||= !isSyntheticEntry(frame)
       continue
@@ -1015,15 +711,3 @@ const recordCallStackNotation = (
   )
   notation.showsTruncated ||= callStacks.some(({ key }) => isTruncatedKey(key))
 }
-
-const formatCommonCallStack = (
-  commonCallStack: ShownFrame[],
-  options: FormattingProfileToMdOptions,
-): RootContent[] =>
-  commonCallStack.length > 0
-    ? [
-        paragraph(
-          phrasing`Common call stack: ${formatCallStack(commonCallStack, options)}`,
-        ),
-      ]
-    : []

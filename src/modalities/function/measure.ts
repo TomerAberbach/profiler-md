@@ -1,4 +1,12 @@
+import {
+  capitalizePhrase,
+  conjunctionPhrase,
+  phrasing,
+} from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
+import { formatProseSides } from '../measure.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
+import type { View } from '../view.ts'
 
 /**
  * What a function ranking ranks, percentages, and tabulates by, resolved
@@ -51,7 +59,7 @@ type MeasuredInput = {
 }
 
 /** The measure of the metric at {@link index} in {@link input}'s metrics. */
-export const metricMeasure = (
+const metricMeasure = (
   metric: Metric,
   index: number,
   { absoluteTotalValues, countMetric = null }: MeasuredInput,
@@ -77,10 +85,35 @@ export const metricDiffMeasure = (
   current: metricMeasure(metric, currentIndex, current),
 })
 
-export const isZeroTotal = (measure: Measure): boolean => measure.total === 0
-
-export const isZeroDiffTotal = ({ base, current }: DiffMeasure): boolean =>
+export const isZeroTotal = ({ base, current }: DiffMeasure): boolean =>
   base.total === 0 && current.total === 0
+
+/** The clause stating a view's total of each metric. */
+export const formatMetricTotals = (
+  { type }: View,
+  {
+    base,
+    current,
+    metrics,
+  }: {
+    base: { totalValues: Float64Array }
+    current: { totalValues: Float64Array }
+    metrics: DiffMetric[]
+  },
+): Phrase =>
+  capitalizePhrase(
+    conjunctionPhrase(
+      metrics.map(
+        ({ metric, baseIndex, currentIndex }) =>
+          phrasing`${metric.phrases.pastTenseVerb} ${formatProseSides(
+            type,
+            base.totalValues[baseIndex]!,
+            current.totalValues[currentIndex]!,
+            metric,
+          )}`,
+      ),
+    ),
+  )
 
 /** An entity's self value. An input that counts nothing has no counts. */
 export const selfValueOf = (
