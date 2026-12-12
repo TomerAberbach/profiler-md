@@ -24,13 +24,10 @@ assets="$REPO/scripts/inputs/assets/ruby"
 # Each side records once and renders the recording into every format. A
 # partial regeneration records again, so formats emitted by separate runs come
 # from separate recordings.
-declare -A rundir=()
-run_for_side() {
-  local side=$1
-  [[ -n "${rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/ruby-$side"
-  mkdir -p "$dir" || return 1
-
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_rbspy() {
+  local dir=$1 side=$2
   fetch_twitter_json || return 1
   cp "$assets"/* "$TWITTER_JSON" "$dir" || return 1
 
@@ -85,23 +82,14 @@ run_for_side() {
     --cap-add SYS_PTRACE \
     -e RBSPY_URL="$RBSPY_URL" \
     -e RAILS_VERSION="${RAILS_VERSION[$side]}" \
-    -e REQUEST_SECONDS="$REQUEST_SECONDS" || return 1
-
-  rundir[$side]=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=ext (speedscope.json|collapsed|pprof|callgrind)
-copy_ruby_profile() {
-  local out=$1 side=$2 ext=$3
-  run_for_side "$side" || return 1
-  cp "${rundir[$side]}/ruby.$ext" "$out"
+    -e REQUEST_SECONDS="$REQUEST_SECONDS"
 }
 
 ensure_docker
 
 for side in base current; do
   for ext in "${EXTS[@]}"; do
-    try emit "$GENERATED_INPUTS/ruby.rbspy.cpu.$side.$ext" copy_ruby_profile "$side" "$ext"
+    try emit "$GENERATED_INPUTS/ruby.rbspy.cpu.$side.$ext" copy_from_run "ruby.$ext" run_rbspy "$side"
   done
 done
 

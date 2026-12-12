@@ -19,14 +19,9 @@ SYSTING_TAG="v1.13.14"
 CLANG_DOCKER_IMAGE="debian:trixie-slim"
 SILESIA_DICKENS_URL="https://raw.githubusercontent.com/MiloszKrajewski/SilesiaCorpus/3f3fa2cdbbb3795c903b74e774acb309e1360337/dickens.zip"
 
-declare -A rundir=()
-run_for_side() {
-  local side=$1
-  if [[ -n "${rundir[$side]:-}" ]]; then
-    return 0
-  fi
-  local dir="$WORKDIR/c-$side"
-  mkdir -p "$dir"
+# run function for copy_from_run: $1=dir  $2=side
+run_gperftools() {
+  local dir=$1 side=$2
 
   stage_container_pprof "$dir" || return 1
 
@@ -80,27 +75,7 @@ run_for_side() {
       cp "$(ls -1 /out/heap.*.heap | sort | tail -n1)" /out/heap.raw
 
       cp "$ZSTD" /out/binary
-
-      # pprof symbolizes against the files the profiles map, and the runtime
-      # libraries among them exist only in this container. pprof cannot
-      # symbolize the kernel'"'"'s pseudo-mappings, such as [vdso], so the grep
-      # drops its warnings about them. pprof prefers llvm-symbolizer, which
-      # reports an unknown file as empty. addr2line reports `??:?`, which pprof
-      # keeps as a file name (https://github.com/google/pprof/issues/1044).
-      for name in cpu heap; do
-        /out/pprof -proto /out/binary "/out/$name.raw" >"/out/$name.pprof" \
-          2> >(grep -v "Local symbolization failed for \[" >&2 || true)
-      done
-    ' -e SIDE="$side"
-
-  rundir[$side]=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container basename (cpu|heap)
-copy_c_profile() {
-  local out=$1 side=$2 name=$3
-  run_for_side "$side"
-  cp "${rundir[$side]}/$name.pprof" "$out"
+    '"$SYMBOLIZE_GPERFTOOLS_PROFILES"
 }
 
 # systing records through eBPF against the running kernel. The container must
@@ -111,13 +86,10 @@ copy_c_profile() {
 # container shares the host's pid namespace because systing filters samples by
 # the traced command's pid as the kernel numbers it, and a container's own
 # namespace renumbers it, leaving the recording without call stacks.
-systing_rundir=
+#
+# run function for copy_from_run: $1=dir
 run_systing() {
-  if [[ -n "$systing_rundir" ]]; then
-    return 0
-  fi
-  local dir="$WORKDIR/c-systing"
-  mkdir -p "$dir"
+  local dir=$1
 
   # Building systing takes most of the capture's time, so the binary is cached
   # per tag and image. It links against the image's libraries.
@@ -194,15 +166,6 @@ run_systing() {
         [ -s "/out/cpu.$side.systing" ]
       done
     '
-
-  systing_rundir=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side
-copy_systing_profile() {
-  local out=$1 side=$2
-  run_systing
-  cp "$systing_rundir/cpu.$side.systing" "$out"
 }
 
 # capture_fn for emit: $1=out  $2=side
@@ -230,7 +193,7 @@ capture_callgrind() {
       ZSTD=/src/zstd/zstd
       [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
 
-      # Extracted in two steps as in run_for_side, then truncated further and
+      # Extracted in two steps as in run_gperftools, then truncated further and
       # compressed at the default level, because callgrind instruments every
       # instruction, ~50x slower than native.
       mkdir -p /work
@@ -242,7 +205,7 @@ capture_callgrind() {
 
       valgrind --tool=callgrind --callgrind-out-file=/out/callgrind.out \
         "$ZSTD" -3 -T1 -f -q "$INPUT" -o /dev/null
-    ' -e SIDE="$side"
+    ' || return 1
 
   cp "$dir/callgrind.out" "$out"
 }
@@ -279,7 +242,7 @@ capture_perf() {
       ZSTD=/src/zstd/zstd
       [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
 
-      # Extracted in two steps as in run_for_side.
+      # Extracted in two steps as in run_gperftools.
       mkdir -p /work
       INPUT=/work/input.bin
       curl -fsSL --retry 5 -o /work/dickens.zip "'"$SILESIA_DICKENS_URL"'"
@@ -291,7 +254,7 @@ capture_perf() {
       # exposes no PMU, so the hardware counter would fall back anyway.
       perf record -F 999 -e cpu-clock --call-graph fp -o /out/cpu.perf.data \
         -- "$ZSTD" -19 -T1 -f -q "$INPUT" -o /dev/null
-    ' --privileged -e SIDE="$side"
+    ' --privileged || return 1
 
   cp "$dir/cpu.perf.data" "$out"
 }
@@ -342,7 +305,7 @@ capture_simpleperf() {
       ZSTD=/src/zstd/zstd
       [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
 
-      # Extracted in two steps as in run_for_side.
+      # Extracted in two steps as in run_gperftools.
       mkdir -p /work
       INPUT=/work/input.bin
       curl -fsSL --retry 5 -o /work/dickens.zip "'"$SILESIA_DICKENS_URL"'"
@@ -355,7 +318,7 @@ capture_simpleperf() {
       /out/simpleperf record -f 999 -e cpu-clock --call-graph fp \
         -o /out/cpu.perf.data -- "$ZSTD" -19 -T1 -f -q "$INPUT" -o /dev/null
       rm /out/simpleperf
-    ' --privileged -e SIDE="$side" || return 1
+    ' --privileged || return 1
 
   cp "$dir/cpu.perf.data" "$out" || return 1
 }
@@ -389,9 +352,9 @@ capture_clang_time_trace() {
 ensure_docker
 
 for side in base current; do
-  try emit "$GENERATED_INPUTS/c.gperftools.cpu.$side.pprof"  copy_c_profile "$side" cpu
-  try emit "$GENERATED_INPUTS/c.gperftools.heap.$side.pprof" copy_c_profile "$side" heap
-  try emit "$GENERATED_INPUTS/c.systing.cpu.$side.systing"   copy_systing_profile "$side"
+  try emit "$GENERATED_INPUTS/c.gperftools.cpu.$side.pprof"  copy_from_run cpu.pprof run_gperftools "$side"
+  try emit "$GENERATED_INPUTS/c.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
+  try emit "$GENERATED_INPUTS/c.systing.cpu.$side.systing"   copy_from_run "cpu.$side.systing" run_systing
   try emit "$GENERATED_INPUTS/c.valgrind.$side.callgrind"    capture_callgrind "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"

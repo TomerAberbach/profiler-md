@@ -89,38 +89,24 @@ setup_guzzle() {
 
 # Both sides profile the workload from the same paths, so their functions pair
 # across a diff.
-declare -A rundir=()
-run_for_side() {
-  local side=$1 cfg=$2
-  local key="$side.$cfg"
-  [[ -n "${rundir[$key]:-}" ]] && return 0
-
+#
+# run function for copy_from_run: $1=dir  $2=side  $3=config (cpu|wall)
+run_excimer() {
+  local dir=$1 side=$2 cfg=$3
   setup_workload_dir || return 1
   setup_composer "$side" || return 1
   setup_guzzle || return 1
 
-  local dir="$WORKDIR/php-$key"
-  mkdir -p "$dir" || return 1
-
   notice "Profiling composer dump-autoload using excimer ($cfg, $side)"
   php "$WORKLOAD_DIR/profile.php" "$dir" "${cfg%%-*}" "$composer_src" \
-    "$WORKLOAD_DIR" ${MAX_DEPTH[$cfg]:+"${MAX_DEPTH[$cfg]}"} || return 1
-
-  rundir[$key]=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=config (cpu|wall)  $4=ext
-copy_excimer_profile() {
-  local out=$1 side=$2 cfg=$3 ext=$4
-  run_for_side "$side" "$cfg" || return 1
-  cp "${rundir[$side.$cfg]}/php.$ext" "$out"
+    "$WORKLOAD_DIR" ${MAX_DEPTH[$cfg]:+"${MAX_DEPTH[$cfg]}"}
 }
 
 for side in base current; do
   for cfg in "${CONFIGS[@]}"; do
     for ext in "${EXTS[@]}"; do
       out="$GENERATED_INPUTS/php.excimer.$cfg.$side.$ext"
-      try emit "$out" copy_excimer_profile "$side" "$cfg" "$ext"
+      try emit "$out" copy_from_run "php.$ext" run_excimer "$side" "$cfg"
     done
   done
 done

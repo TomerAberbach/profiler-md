@@ -28,12 +28,9 @@ fetch_pydecimal() {
     "$TARGET_URL" "$TARGET_SHA256" "$TARGET"
 }
 
-declare -A rundir=()
-run_for_side() {
-  local side=$1
-  [[ -n "${rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-$side"
-  mkdir -p "$dir"
+# run function for copy_from_run: $1=dir  $2=side
+run_py_spy() {
+  local dir=$1 side=$2
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -73,9 +70,7 @@ run_for_side() {
       cap /out/function.speedscope.json speedscope --function
     ' --cap-add SYS_PTRACE \
     -e PY_SPY_VERSION="$PY_SPY_VERSION" \
-    -e BLACK_VERSION="${BLACK_VERSION[$side]}" || return 1
-
-  rundir[$side]=$dir
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
 # py-spy unwinds native stacks (`--native`) on x86_64 Linux only, and reads a
@@ -87,11 +82,11 @@ run_for_side() {
 # so the captures sample at 10 Hz to record about as many samples as the other
 # py-spy inputs do at 100 Hz. One VM runs both sides' captures, since booting
 # and installing into it takes minutes.
-native_dir=""
+#
+# run function for copy_from_run: $1=dir
 run_native() {
-  [[ -n "$native_dir" ]] && return 0
-  local dir="$WORKDIR/python-native"
-  mkdir -p "$dir/base" "$dir/current"
+  local dir=$1
+  mkdir "$dir/base" "$dir/current" || return 1
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -134,9 +129,7 @@ run_native() {
       done
     ' PY_SPY_VERSION="$PY_SPY_VERSION" \
     BLACK_VERSION_base="${BLACK_VERSION[base]}" \
-    BLACK_VERSION_current="${BLACK_VERSION[current]}" || return 1
-
-  native_dir=$dir
+    BLACK_VERSION_current="${BLACK_VERSION[current]}"
 }
 
 # memray traces every allocation Black makes, in both capture file formats: the
@@ -147,12 +140,10 @@ run_native() {
 # the paths of its own sources instead of an installed package's. That is how a
 # project being worked on appears, and it keeps its code out of the third-party
 # category.
-declare -A memray_rundir=()
-run_memray_for_side() {
-  local side=$1
-  [[ -n "${memray_rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-memray-$side"
-  mkdir -p "$dir"
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_memray() {
+  local dir=$1 side=$2
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -189,21 +180,16 @@ run_memray_for_side() {
       cap /venv13 /out/v13.memray.bin
     ' -e MEMRAY_V12_VERSION="$MEMRAY_V12_VERSION" \
     -e MEMRAY_V13_VERSION="$MEMRAY_V13_VERSION" \
-    -e BLACK_VERSION="${BLACK_VERSION[$side]}" || return 1
-
-  memray_rundir[$side]=$dir
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
 # CPython 3.10 encodes a code object's line table differently from both 3.11
 # and 3.9, so one capture traces Black under the official 3.10 image.
 MEMRAY_PY310_IMAGE="python:3.10.22-slim-bookworm"
 
-declare -A memray_py310_rundir=()
-run_memray_py310_for_side() {
-  local side=$1
-  [[ -n "${memray_py310_rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-memray-py310-$side"
-  mkdir -p "$dir"
+# run function for copy_from_run: $1=dir  $2=side
+run_memray_py310() {
+  local dir=$1 side=$2
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -224,9 +210,7 @@ run_memray_py310_for_side() {
       cp /out/_pydecimal.py /tmp/work.py
       /venv/bin/memray run --force -o /out/py310.memray.bin -m black /tmp/work.py
     ' -e MEMRAY_V13_VERSION="$MEMRAY_V13_VERSION" \
-    -e BLACK_VERSION="${BLACK_VERSION[$side]}" || return 1
-
-  memray_py310_rundir[$side]=$dir
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
 # pyinstrument samples from inside the interpreter and exports speedscope with
@@ -238,12 +222,10 @@ run_memray_py310_for_side() {
 # Black is installed from a checkout for the same reason memray's capture
 # installs one, and because pyinstrument hides installed-package frames by
 # default.
-declare -A pyinstrument_rundir=()
-run_pyinstrument_for_side() {
-  local side=$1
-  [[ -n "${pyinstrument_rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-pyinstrument-$side"
-  mkdir -p "$dir"
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_pyinstrument() {
+  local dir=$1 side=$2
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -271,9 +253,7 @@ run_pyinstrument_for_side() {
       /venv/bin/pyinstrument -r speedscope -o /out/default.speedscope.json \
         /venv/bin/black /tmp/work.py
     ' -e PYINSTRUMENT_VERSION="$PYINSTRUMENT_VERSION" \
-    -e BLACK_VERSION="${BLACK_VERSION[$side]}" || return 1
-
-  pyinstrument_rundir[$side]=$dir
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
 # Tachyon is the sampling profiler CPython 3.15 ships in its standard library.
@@ -299,12 +279,9 @@ TACHYON_BLACK_CONFIGS=(
   "native --native"
 )
 
-declare -A tachyon_rundir=()
-run_tachyon_for_side() {
-  local side=$1
-  [[ -n "${tachyon_rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-tachyon-$side"
-  mkdir -p "$dir"
+# run function for copy_from_run: $1=dir  $2=side
+run_tachyon() {
+  local dir=$1 side=$2
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
@@ -322,9 +299,7 @@ run_tachyon_for_side() {
       done <<<"$TACHYON_CONFIGS"
     ' --cap-add SYS_PTRACE \
     -e BLACK_VERSION="${BLACK_VERSION[$side]}" \
-    -e TACHYON_CONFIGS="$(printf '%s\n' "${TACHYON_BLACK_CONFIGS[@]}")" || return 1
-
-  tachyon_rundir[$side]=$dir
+    -e TACHYON_CONFIGS="$(printf '%s\n' "${TACHYON_BLACK_CONFIGS[@]}")"
 }
 
 # Exception mode keeps a sample only while the thread has an exception in
@@ -334,12 +309,10 @@ run_tachyon_for_side() {
 # Hypothesis's shrink-quality tests instead. Each shrink step re-runs the
 # failing example, and the engine formats its traceback inside the `except`
 # block that caught it.
-declare -A tachyon_exception_rundir=()
-run_tachyon_exception_for_side() {
-  local side=$1
-  [[ -n "${tachyon_exception_rundir[$side]:-}" ]] && return 0
-  local dir="$WORKDIR/python-tachyon-exception-$side"
-  mkdir -p "$dir"
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_tachyon_exception() {
+  local dir=$1 side=$2
 
   notice "Profiling the hypothesis shrink-quality tests with tachyon --mode exception ($side)"
   DOCKER_IMAGE="$TACHYON_PYTHON_IMAGE" docker_capture "$dir" '
@@ -356,95 +329,44 @@ run_tachyon_exception_for_side() {
         -m pytest -q -p no:cacheprovider tests/quality/test_shrink_quality.py
     ' --cap-add SYS_PTRACE \
     -e HYPOTHESIS_VERSION="${HYPOTHESIS_VERSION[$side]}" \
-    -e PYTEST_VERSION="$PYTEST_VERSION" || return 1
-
-  tachyon_exception_rundir[$side]=$dir
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container filename
-copy_python_profile() {
-  local out=$1 side=$2 name=$3
-  run_for_side "$side" || return 1
-  cp "${rundir[$side]}/$name" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-VM filename
-copy_native_profile() {
-  local out=$1 side=$2 name=$3
-  run_native || return 1
-  cp "$native_dir/$side/$name" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container filename
-copy_memray_capture() {
-  local out=$1 side=$2 name=$3
-  run_memray_for_side "$side" || return 1
-  cp "${memray_rundir[$side]}/$name" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side
-copy_memray_py310_capture() {
-  local out=$1 side=$2
-  run_memray_py310_for_side "$side" || return 1
-  cp "${memray_py310_rundir[$side]}/py310.memray.bin" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container filename
-copy_tachyon_profile() {
-  local out=$1 side=$2 name=$3
-  run_tachyon_for_side "$side" || return 1
-  cp "${tachyon_rundir[$side]}/$name" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side
-copy_tachyon_exception_profile() {
-  local out=$1 side=$2
-  run_tachyon_exception_for_side "$side" || return 1
-  cp "${tachyon_exception_rundir[$side]}/exception.collapsed" "$out"
-}
-
-# capture_fn for emit: $1=out  $2=side  $3=in-container filename
-copy_pyinstrument_profile() {
-  local out=$1 side=$2 name=$3
-  run_pyinstrument_for_side "$side" || return 1
-  cp "${pyinstrument_rundir[$side]}/$name" "$out"
+    -e PYTEST_VERSION="$PYTEST_VERSION"
 }
 
 ensure_docker
 
 for side in base current; do
   try emit "$GENERATED_INPUTS/python.py-spy.cpu.$side.collapsed" \
-    copy_python_profile "$side" cpu.collapsed
+    copy_from_run cpu.collapsed run_py_spy "$side"
   try emit "$GENERATED_INPUTS/python.py-spy.cpu.$side.speedscope.json" \
-    copy_python_profile "$side" cpu.speedscope.json
+    copy_from_run cpu.speedscope.json run_py_spy "$side"
   try emit "$GENERATED_INPUTS/python.py-spy.wall.$side.collapsed" \
-    copy_python_profile "$side" wall.collapsed
+    copy_from_run wall.collapsed run_py_spy "$side"
   try emit "$GENERATED_INPUTS/python.py-spy.function.$side.collapsed" \
-    copy_python_profile "$side" function.collapsed
+    copy_from_run function.collapsed run_py_spy "$side"
   try emit "$GENERATED_INPUTS/python.py-spy.function.$side.speedscope.json" \
-    copy_python_profile "$side" function.speedscope.json
+    copy_from_run function.speedscope.json run_py_spy "$side"
   try emit "$GENERATED_INPUTS/python.py-spy.native.$side.collapsed" \
-    copy_native_profile "$side" native.collapsed
+    copy_from_run "$side/native.collapsed" run_native
   try emit "$GENERATED_INPUTS/python.py-spy.native.$side.speedscope.json" \
-    copy_native_profile "$side" native.speedscope.json
+    copy_from_run "$side/native.speedscope.json" run_native
   try emit "$GENERATED_INPUTS/python.memray.$side.memray.bin" \
-    copy_memray_capture "$side" default.memray.bin
+    copy_from_run default.memray.bin run_memray "$side"
   try emit "$GENERATED_INPUTS/python.memray.aggregated.$side.memray.bin" \
-    copy_memray_capture "$side" aggregated.memray.bin
+    copy_from_run aggregated.memray.bin run_memray "$side"
   try emit "$GENERATED_INPUTS/python.memray.native.$side.memray.bin" \
-    copy_memray_capture "$side" native.memray.bin
+    copy_from_run native.memray.bin run_memray "$side"
   try emit "$GENERATED_INPUTS/python.memray.v13.$side.memray.bin" \
-    copy_memray_capture "$side" v13.memray.bin
+    copy_from_run v13.memray.bin run_memray "$side"
   try emit "$GENERATED_INPUTS/python.memray.py310.$side.memray.bin" \
-    copy_memray_py310_capture "$side"
+    copy_from_run py310.memray.bin run_memray_py310 "$side"
   try emit "$GENERATED_INPUTS/python.pyinstrument.$side.speedscope.json" \
-    copy_pyinstrument_profile "$side" default.speedscope.json
+    copy_from_run default.speedscope.json run_pyinstrument "$side"
   for config in "${TACHYON_BLACK_CONFIGS[@]%% *}"; do
     try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.collapsed" \
-      copy_tachyon_profile "$side" "$config.collapsed"
+      copy_from_run "$config.collapsed" run_tachyon "$side"
   done
   try emit "$GENERATED_INPUTS/python.tachyon.exception.$side.collapsed" \
-    copy_tachyon_exception_profile "$side"
+    copy_from_run exception.collapsed run_tachyon_exception "$side"
 done
 
 verify_pairs
