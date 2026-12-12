@@ -294,7 +294,9 @@ const computeNodeAdjacencyGraph = (
     nodeCount,
     nodes,
     edges,
+    strings,
     nodeFieldCount,
+    nodeNameOffset,
     nodeEdgeCountOffset,
     edgeFieldCount,
     edgeTypeOffset,
@@ -311,9 +313,13 @@ const computeNodeAdjacencyGraph = (
   const ordinalToSuccessorCount = new Int32Array(nodeCount)
   let retainingEdgeCount = 0
   let skippedEdgeCount = 0
+  let missingNameCount = 0
   let nodeEdgesStartIndex = 0
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     const nodeIndex = nodeOrdinal * nodeFieldCount
+    if (nodes[nodeIndex + nodeNameOffset]! >= strings.length) {
+      missingNameCount++
+    }
     const nodeEdgeCount = nodes[nodeIndex + nodeEdgeCountOffset]!
     const nodeEdgesEndIndex =
       nodeEdgesStartIndex + nodeEdgeCount * edgeFieldCount
@@ -355,6 +361,11 @@ const computeNodeAdjacencyGraph = (
     )
   }
   recordTally.skipped(`edge`, `pointing at no node`, skippedEdgeCount)
+  recordTally.skipped(
+    `node name`,
+    `referencing a missing string`,
+    missingNameCount,
+  )
   if (retainingEdgeCount < totalEdgeCount) {
     // Weak edges left unused entries at the end, so copy to an exact-size
     // array to free them.

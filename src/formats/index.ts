@@ -39,6 +39,7 @@ import {
   withFallbackRejection,
 } from './detect.ts'
 import type { DetectedInput } from './detect.ts'
+import { FormatParseError } from './error.ts'
 import type { FormatRejectionError } from './error.ts'
 import { formatAggregatedDiff, formatAggregatedInputs } from './format.ts'
 import type { AggregatedInputPair } from './format.ts'
@@ -46,10 +47,12 @@ import {
   dataToBytes,
   parseAsFormat,
   parseAsFormatAsync,
-  parseJson,
-  parseJsonAsync,
+  parseJsonDocument,
+  parseJsonDocumentAsync,
   rethrowInputReadFailure,
 } from './parse.ts'
+import type { DecodedInput } from './parse.ts'
+import { endsBeforeReason } from './record-tally.ts'
 import { formatToSpec } from './registry.ts'
 import type { Format, RegisteredFormatSpec } from './registry.ts'
 
@@ -412,15 +415,13 @@ const detectFormat = (
   buffered: string | Uint8Array,
   options: AggregationProfileToMdOptions,
 ): DetectedInput => {
-  let json: unknown
+  let json: DecodedInput<unknown> | undefined
   let jsonError: unknown
   if (maybeJson(buffered)) {
     try {
-      json = parseJson(buffered)
+      json = parseJsonDocument(buffered)
     } catch (error: unknown) {
-      // Report unusable JSON only for an input that opens a JSON document,
-      // because `maybeJson` also admits text starting like a bare JSON value.
-      jsonError = startsJsonDocument(buffered) ? error : undefined
+      jsonError = error
     }
   }
 
@@ -431,12 +432,15 @@ const detectFormat = (
       : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
     detectFormatOf(
       binaryFormatSpecs,
-      dataToBytes(buffered),
+      { value: dataToBytes(buffered) },
       rejections,
       options,
     )
   if (!detected) {
-    throw toUndetectedFormatError(rejections, jsonError)
+    throw toUndetectedFormatError(
+      rejections,
+      unusableJsonError(buffered, json, jsonError),
+    )
   }
   return detected
 }
@@ -449,17 +453,15 @@ const detectFormatAsync = async (
     return detectFormat(buffered, options)
   }
 
-  let json: unknown
+  let json: DecodedInput<unknown> | undefined
   let jsonError: unknown
   const prefix = await buffered.slice(0, JSON_PREFIX_LENGTH).bytes()
   if (maybeJson(prefix)) {
     try {
-      json = await parseJsonAsync(buffered)
+      json = await parseJsonDocumentAsync(buffered)
     } catch (error: unknown) {
       rethrowInputReadFailure(error)
-      // Report unusable JSON only for an input that opens a JSON document,
-      // because `maybeJson` also admits text starting like a bare JSON value.
-      jsonError = startsJsonDocument(prefix) ? error : undefined
+      jsonError = error
     }
   }
 
@@ -470,14 +472,32 @@ const detectFormatAsync = async (
       : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
     detectFormatOf(
       binaryFormatSpecs,
-      await buffered.bytes(),
+      { value: await buffered.bytes() },
       rejections,
       options,
     )
   if (!detected) {
-    throw toUndetectedFormatError(rejections, jsonError)
+    throw toUndetectedFormatError(
+      rejections,
+      unusableJsonError(prefix, json, jsonError),
+    )
   }
   return detected
+}
+
+/** Why the input is unusable as JSON, when no format recognized it. */
+const unusableJsonError = (
+  prefix: string | Uint8Array,
+  json: DecodedInput<unknown> | undefined,
+  jsonError: unknown,
+): unknown => {
+  // `maybeJson` also admits text starting like a bare JSON value.
+  if (!startsJsonDocument(prefix)) {
+    return undefined
+  }
+  return json?.endsBefore === undefined
+    ? jsonError
+    : new FormatParseError(endsBeforeReason(json.endsBefore))
 }
 
 const logFormat = (

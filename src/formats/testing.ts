@@ -9,7 +9,7 @@ import { aggregatePreparedInputs, prepareParseResult } from './aggregate.ts'
 import { parseExampleFilename } from './examples.ts'
 import { formatAggregatedInputs } from './format.ts'
 import type { Format } from './index.ts'
-import { parseBinaryStream, runParse, runParseAsync } from './parse.ts'
+import { parseBinaryStream, parseDecoded, runParseAsync } from './parse.ts'
 import type { ParseResult } from './parse.ts'
 import type {
   BinaryFormatSpec,
@@ -65,14 +65,14 @@ export const detectionLogs = (filename: string, md: string): unknown[] => {
 
 /**
  * The warnings converting a committed input logs, which only a profiler bug
- * the input reflects causes.
+ * the input reflects or a profiler killed before it finished writing causes.
  */
 export const inputWarnings = (filename: string): readonly string[] =>
   INPUT_WARNINGS.get(filename) ?? []
 
-// V8's sampling heap profiler returns a sample whose node the call tree omits:
-// https://issues.chromium.org/issues/566593637
 const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
+  // V8's sampling heap profiler returns a sample whose node the call tree omits:
+  // https://issues.chromium.org/issues/566593637
   [
     `javascript.chrome.base.heapprofile`,
     [
@@ -84,6 +84,14 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
     [
       `warn: skipped 1 sample referencing a missing node, whose 1.47\u{A0}MiB stay out of the totals`,
     ],
+  ],
+  [
+    `javascript.node.killed.base.trace-event.json`,
+    [`warn: the input ends before the end of its JSON document`],
+  ],
+  [
+    `javascript.node.killed.current.trace-event.json`,
+    [`warn: the input ends before the end of its JSON document`],
   ],
 ])
 
@@ -102,7 +110,7 @@ export const convertJsonToMd = (
 ): string =>
   convertParseResultToMd(
     formatSpec,
-    runParse(formatSpec, recordTally => formatSpec.parse(json, recordTally)),
+    parseDecoded(formatSpec, { value: json }),
     options,
     format,
   )
@@ -114,7 +122,7 @@ export const convertBytesToMd = (
 ): string =>
   convertParseResultToMd(
     formatSpec,
-    runParse(formatSpec, recordTally => formatSpec.parse(bytes, recordTally)),
+    parseDecoded(formatSpec, { value: bytes }),
     options,
   )
 

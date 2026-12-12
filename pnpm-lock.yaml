@@ -40,8 +40,8 @@ importers:
         specifier: ^17.15.0
         version: 17.15.0
       jumbo-json:
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.3.1
+        version: 0.3.1
       mdast-util-from-markdown:
         specifier: ^2.1.0
         version: 2.1.0
@@ -2236,8 +2236,8 @@ packages:
     resolution: {integrity: sha512-ZZow9HBI5O6EPgSJLUb8n2NKgmVWTwCvHGwFuJlMjvLFqlGG6pjirPhtdsseaLZjSibD8eegzmYpUZwoIlj2cQ==}
     engines: {node: '>=4.0'}
 
-  jumbo-json@0.3.0:
-    resolution: {integrity: sha512-A9TkYMrdTMl6G6TkVAzL4xuTkpNYv2XLDZzqQj2UzQ4gFceX6bIfEUWdfMDc48JThutmpVpfiz1E6NXXnsG5hA==}
+  jumbo-json@0.3.1:
+    resolution: {integrity: sha512-g3kEAmaCAveN/4GU3YzuW8CVAKSXg7eo7GamwZh+u1i4EmGzh3HWTqItVbjuo5I3XQ4W6sXKrM8ka81AqVk7QA==}
 
   katex@0.18.10:
     resolution: {integrity: sha512-/B6p9eY9DX7aHBfpkHdpirDTZ5QH9xTwL9y837PWuzuv41O5jFdqNQwVQEQsimY0/iVNkwBY4+4hMfhQ7d4Dbw==}
@@ -5414,7 +5414,7 @@ snapshots:
       object.assign: 4.1.7
       object.values: 1.2.1
 
-  jumbo-json@0.3.0: {}
+  jumbo-json@0.3.1: {}
 
   katex@0.18.10:
     dependencies:

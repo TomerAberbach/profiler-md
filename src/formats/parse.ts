@@ -1,4 +1,5 @@
 import { JumboJSON } from 'jumbo-json'
+import type { PartialResult } from 'jumbo-json'
 import {
   classifyStreamFailures,
   concatUint8Arrays,
@@ -8,7 +9,12 @@ import type { ParsedInput } from '../modalities/registry.ts'
 import type { AsyncProfileData, ProfileData } from '../options.ts'
 import { FormatParseError, toFormatRejectionError } from './error.ts'
 import { RecordTallyCounts } from './record-tally.ts'
-import type { BinaryFormatSpec, FormatSpec, RecordTally } from './spec.ts'
+import type {
+  BinaryFormatSpec,
+  FormatSpec,
+  Parse,
+  RecordTally,
+} from './spec.ts'
 
 export type ParseResult = {
   parsed: ParsedInput[]
@@ -29,18 +35,14 @@ export const parseAsFormat = (
   if (formatSpec.type === `binary`) {
     const bytes = dataToBytes(data)
     try {
-      return runParse(formatSpec, recordTally =>
-        formatSpec.parse(bytes, recordTally),
-      )
+      return parseDecoded(formatSpec, { value: bytes })
     } catch (error: unknown) {
       throw toFormatRejectionError(formatSpec, error)
     }
   }
 
   try {
-    return runParse(formatSpec, recordTally =>
-      formatSpec.parse(parseJson(data), recordTally),
-    )
+    return parseDecoded(formatSpec, parseJsonDocument(data))
   } catch (error: unknown) {
     rethrowInputReadFailure(error)
     throw toFormatRejectionError(formatSpec, error)
@@ -52,15 +54,15 @@ export const parseAsFormatAsync = async (
   data: AsyncProfileData,
 ): Promise<ParseResult> => {
   try {
-    return await runParseAsync(formatSpec, async recordTally =>
-      formatSpec.type === `json`
-        ? formatSpec.parse(await parseJsonAsync(data), recordTally)
-        : parseBinaryStream(
+    return formatSpec.type === `json`
+      ? parseDecoded(formatSpec, await parseJsonDocumentAsync(data))
+      : await runParseAsync(formatSpec, recordTally =>
+          parseBinaryStream(
             formatSpec,
             guardStreamReads(dataToStream(data)),
             recordTally,
           ),
-    )
+        )
   } catch (error: unknown) {
     rethrowInputReadFailure(error)
     throw toFormatRejectionError(formatSpec, error)
@@ -76,14 +78,25 @@ export const parseBinaryStream = async (
     ? formatSpec.parseAsync(stream, recordTally)
     : formatSpec.parse(await streamToUint8Array(stream), recordTally)
 
-export const runParse = (
-  formatSpec: FormatSpec,
-  parse: (recordTally: RecordTally) => ParsedInput[],
+export type DecodedInput<Input> = {
+  value: Input
+
+  /**
+   * What the input ends before, where decoding it found that it is cut short.
+   * {@link DecodedInput.value} is then the part that decoded.
+   */
+  endsBefore?: string
+}
+
+export const parseDecoded = <Input>(
+  formatSpec: FormatSpec & Parse<Input>,
+  { value, endsBefore }: DecodedInput<Input>,
 ): ParseResult => {
-  const recordTally = new RecordTallyCounts(formatSpec)
-  return {
-    parsed: parse(recordTally),
-    recordTally,
+  const recordTally = new RecordTallyCounts(formatSpec, endsBefore)
+  try {
+    return { parsed: formatSpec.parse(value, recordTally), recordTally }
+  } catch (error: unknown) {
+    throw recordTally.explainFailure(error)
   }
 }
 
@@ -92,47 +105,71 @@ export const runParseAsync = async (
   parse: (recordTally: RecordTally) => Promise<ParsedInput[]>,
 ): Promise<ParseResult> => {
   const recordTally = new RecordTallyCounts(formatSpec)
-  return {
-    parsed: await parse(recordTally),
-    recordTally,
+  return { parsed: await parse(recordTally), recordTally }
+}
+
+/**
+ * Decodes JSON text that is complete, wrapping a decoding failure in a
+ * {@link FormatParseError}.
+ */
+export const parseJson = (json: string): unknown => {
+  try {
+    return JumboJSON.parse(json)
+  } catch (error: unknown) {
+    throw toInvalidJsonError(error)
   }
 }
 
 /**
- * Decodes JSON, wrapping a decoding failure in a {@link FormatParseError}.
+ * Decodes an input that is one JSON document, wrapping a decoding failure in a
+ * {@link FormatParseError}. A document cut short decodes to the part before its
+ * end, and one cut before its first value is rejected.
  *
  * A JSON format's parser cannot check anything before decoding succeeds, so a
  * decoding failure is the input's, however the decoder reports it. A failure to
  * read the data propagates as an {@link InputReadError} instead.
  */
-export const parseJson = (
+export const parseJsonDocument = (
   data: string | Uint8Array | Iterable<Uint8Array>,
-): unknown => {
+): DecodedInput<unknown> => {
+  // Reading these cannot fail, and wrapping an array would hide the size
+  // jumbo-json reads to parse it natively.
+  const isBuffered =
+    typeof data === `string` || ArrayBuffer.isView(data) || Array.isArray(data)
   try {
-    return JumboJSON.parse(
-      // Reading an array cannot fail, and the decoder concatenates one up front
-      // instead of streaming it.
-      typeof data === `string` ||
-        ArrayBuffer.isView(data) ||
-        Array.isArray(data)
-        ? data
-        : guardIterableReads(data),
+    return toDecodedJson(
+      JumboJSON.parsePartial(isBuffered ? data : guardIterableReads(data)),
     )
   } catch (error: unknown) {
     throw toInvalidJsonError(error)
   }
 }
 
-export const parseJsonAsync = async (
+export const parseJsonDocumentAsync = async (
   data: Blob | ReadableStream<Uint8Array>,
-): Promise<unknown> => {
+): Promise<DecodedInput<unknown>> => {
   try {
-    return await JumboJSON.parseAsync(guardStreamReads(dataToStream(data)), {
-      sizeHint: data instanceof Blob ? data.size : undefined,
-    })
+    return toDecodedJson(
+      await JumboJSON.parsePartialAsync(guardStreamReads(dataToStream(data)), {
+        sizeHint: data instanceof Blob ? data.size : undefined,
+      }),
+    )
   } catch (error: unknown) {
     throw toInvalidJsonError(error)
   }
+}
+
+const toDecodedJson = ({
+  complete,
+  value,
+}: PartialResult<unknown>): DecodedInput<unknown> => {
+  if (complete) {
+    return { value }
+  }
+  if (value === undefined) {
+    throw new FormatParseError(`the input ends before its JSON document starts`)
+  }
+  return { value, endsBefore: `the end of its JSON document` }
 }
 
 function* guardIterableReads(
@@ -158,7 +195,7 @@ export const rethrowInputReadFailure = (error: unknown): void => {
 }
 
 const toInvalidJsonError = (error: unknown): unknown =>
-  error instanceof InputReadError
+  error instanceof InputReadError || error instanceof FormatParseError
     ? error
     : new FormatParseError(`invalid JSON`, { cause: error })
 
