@@ -1,4 +1,3 @@
-import { decodeUtf8Lines, decodeUtf8LinesAsync } from '../../helpers/bytes.ts'
 import {
   isArray,
   isNumber,
@@ -26,28 +25,6 @@ import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { FormatParseError } from '../error.ts'
 import { parseJson } from '../parse.ts'
 import type { RecordTally } from '../spec.ts'
-
-export const parseSysting = (
-  bytes: Uint8Array,
-  recordTally: RecordTally,
-): CallStackProfile[] => {
-  const builder = new SystingProfileBuilder(recordTally)
-  for (const line of decodeUtf8Lines(bytes)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
-
-export const parseSystingAsync = async (
-  stream: ReadableStream<Uint8Array>,
-  recordTally: RecordTally,
-): Promise<CallStackProfile[]> => {
-  const builder = new SystingProfileBuilder(recordTally)
-  for await (const line of decodeUtf8LinesAsync(stream)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
 
 /**
  * The header object on a systing profile export's first line, typed only in the
@@ -82,7 +59,7 @@ type SystingHeader = Decoded<typeof isSystingHeader>
  * Produces one {@link CallStackProfile} per stack event type present, sharing
  * one frames array.
  */
-class SystingProfileBuilder {
+export class SystingProfileBuilder {
   readonly #recordTally: RecordTally
   readonly #frames: StackFrame[] = []
   /** Export frame id → index into the frames array. */

@@ -1,6 +1,7 @@
+import { lineParsers } from '../lines.ts'
 import type { BinaryFormatSpec } from '../spec.ts'
 import { matchesCollapsed } from './matches.ts'
-import { parseCollapsed, parseCollapsedAsync } from './parse.ts'
+import { CollapsedProfileBuilder } from './parse.ts'
 
 export const collapsedFormatSpec = {
   id: `collapsed`,
@@ -12,6 +13,5 @@ export const collapsedFormatSpec = {
   fallbackOrigin: `unknown`,
   type: `binary`,
   matches: matchesCollapsed,
-  parse: parseCollapsed,
-  parseAsync: parseCollapsedAsync,
+  ...lineParsers(CollapsedProfileBuilder),
 } as const satisfies BinaryFormatSpec

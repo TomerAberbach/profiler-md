@@ -1,4 +1,3 @@
-import { decodeUtf8Lines, decodeUtf8LinesAsync } from '../../helpers/bytes.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -6,28 +5,6 @@ import type {
 import { SAMPLES } from '../../modalities/metrics.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import type { RecordTally } from '../spec.ts'
-
-export const parseCollapsed = (
-  bytes: Uint8Array,
-  recordTally: RecordTally,
-): CallStackProfile[] => {
-  const builder = new CollapsedProfileBuilder(recordTally)
-  for (const line of decodeUtf8Lines(bytes)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
-
-export const parseCollapsedAsync = async (
-  stream: ReadableStream<Uint8Array>,
-  recordTally: RecordTally,
-): Promise<CallStackProfile[]> => {
-  const builder = new CollapsedProfileBuilder(recordTally)
-  for await (const line of decodeUtf8LinesAsync(stream)) {
-    builder.addLine(line)
-  }
-  return builder.build()
-}
 
 /**
  * A stack's text alongside the interned index of each of its frames, in
@@ -41,7 +18,7 @@ type InternedStack = {
   readonly indices: readonly number[]
 }
 
-class CollapsedProfileBuilder {
+export class CollapsedProfileBuilder {
   readonly #recordTally: RecordTally
   readonly #indexByFrame = new Map<string, number>()
   readonly #frames: StackFrame[] = []
