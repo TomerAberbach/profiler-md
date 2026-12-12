@@ -38,7 +38,6 @@ import {
 } from './state.ts'
 import type { DrawnCallTree, Run, UndrawnBranches } from './state.ts'
 
-/** The tree's lines, and the frame notation they use. */
 export type FormattedCallTree = {
   lines: string[]
 
@@ -174,8 +173,8 @@ type CalleeLine = { magnitude: number } & (
 )
 
 /**
- * {@link node}'s callees' lines, largest first by the size of the value each states: its
- * drawn callees' branches, and its {@link lone} undrawn callee's frame.
+ * Returns {@link node}'s callees' lines, largest first by the size of the value
+ * each states.
  *
  * A branch's line states its run's deepest frame's value rather than its own
  * when the line omits callers. A lone undrawn callee's line is a frame's, so it
@@ -204,10 +203,6 @@ const calleeLinesOf = (
   return lines.sort((left, right) => right.magnitude - left.magnitude)
 }
 
-/**
- * The line of a run's deepest frame, stating the callers it omits, after its
- * glyphs.
- */
 const formatFrame = (
   run: Run,
   namedAbove: TreeFunction | undefined,
@@ -273,11 +268,6 @@ const formatFrameLine = (
   )
 }
 
-/**
- * A frame's value and its share of the profile, with {@link self} beside the
- * share, leading the frame's name. A diff's line states each side's value and
- * share.
- */
 const formatMeasured = (
   values: readonly number[],
   measures: readonly Measure[],
@@ -290,7 +280,6 @@ const formatMeasured = (
   return `${stated} (${formatShares(values, measures)}${self}) `
 }
 
-/** Each side's share of its total, joined by arrows. */
 const formatShares = (
   values: readonly number[],
   measures: readonly Measure[],
@@ -337,8 +326,8 @@ const formatSelf = (
 }
 
 /**
- * {@link func}'s name, noting in {@link formatted} the notation of placeholder
- * frames, so the profile section explains it wherever it is named.
+ * Records the notation of a placeholder's name in {@link formatted}, so the
+ * profile section explains it.
  */
 const nameOf = (func: NodeFunction, formatted: FormattedCallTree): string => {
   if (func.type === `placeholder`) {
@@ -369,10 +358,6 @@ const omitsCallers = (node: CallTreeNode, tree: DrawnCallTree): boolean =>
       ({ value, omittedCallersValue }) => omittedCallersValue === value,
     ))
 
-/**
- * The line of a lone undrawn callee's frame, after its glyphs, stating
- * {@link stated} and that its callees are omitted.
- */
 const formatLoneCallee = (
   node: CallTreeNode,
   stated: readonly number[],

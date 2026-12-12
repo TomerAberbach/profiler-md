@@ -95,7 +95,6 @@ export type AggregatedTraceSpan = {
   /** The number of spans, including those the input never ends. */
   count: number
 
-  /** The number of spans with a duration. */
   timedCount: number
 
   cpuTimedCount: number
@@ -134,19 +133,14 @@ export type AggregatedTraceSpan = {
   /** Attribute key to each of its string values' share of the spans. */
   attributeToValues: Map<string, Map<string, AggregatedTraceBreakdownStats>>
 
-  /** Attribute key to the amounts the spans record under it. */
   attributeToAmount: Map<string, AggregatedTraceAmount>
 
-  /** Thread ID to the spans recorded on that thread. */
   threadIdToStats: Map<number, AggregatedTraceBreakdownStats>
 
   /** Parent span ID to the spans nested directly in a span of that name. */
   parentIdToStats: Map<number, AggregatedTraceBreakdownStats>
 
-  /**
-   * Parent span ID to the spans nested directly in a span of that name, with
-   * their self time.
-   */
+  /** Like {@link parentIdToStats}, with the spans' self time. */
   parentIdToSelfStats: Map<number, AggregatedTraceBreakdownStats>
 
   /** Child span ID to the spans of that name nested directly in these. */
@@ -167,7 +161,6 @@ type AggregatedTraceInstance = {
   attributes: readonly TraceAttribute[] | undefined
 }
 
-/** The amounts events record under one attribute key. */
 export type AggregatedTraceAmount = {
   metric: Metric
 
@@ -192,10 +185,8 @@ export type AggregatedTraceInstant = {
   /** Attribute key to the number of instants with each of its string values. */
   attributeToValues: Map<string, Map<string, AggregatedTraceBreakdownStats>>
 
-  /** Attribute key to the amounts the instants record under it. */
   attributeToAmount: Map<string, AggregatedTraceAmount>
 
-  /** Thread ID to the instants recorded on that thread. */
   threadIdToStats: Map<number, AggregatedTraceBreakdownStats>
 }
 
@@ -223,7 +214,6 @@ export type AggregatedTraceGauge = {
   thread: string | undefined
   metric: Metric
 
-  /** The number of readings. */
   count: number
   min: number
   max: number
@@ -651,10 +641,6 @@ class EventsAggregator {
     return stats
   }
 
-  /**
-   * Counts an event toward its entity and thread, with the time its attribute
-   * values and thread account for.
-   */
   #countEvent(
     entity: AggregatedTraceEntity,
     event: TraceEvent,
@@ -857,7 +843,7 @@ class EventsAggregator {
   }
 }
 
-/** A span whose children are still being read, with their summed time. */
+/** A span whose children are still being read. */
 type OpenSpan = {
   span: AggregatedTraceSpan
 
@@ -996,7 +982,6 @@ const extremeIndexes = (
   return { minIndex, maxIndex }
 }
 
-/** The mean of timed readings, each weighted by the time until the next. */
 const timeWeightedMean = (
   times: readonly number[],
   values: readonly number[],

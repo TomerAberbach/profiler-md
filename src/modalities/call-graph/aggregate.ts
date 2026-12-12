@@ -40,18 +40,19 @@ export type AggregatedCallGraph = {
   callCountMetric: Metric | null
 
   /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the whole
-   * input's recorded cost: the sum of every function's self values.
+   * The sum of every function's self values.
+   *
+   * Indexed like {@link metrics}, as is every other array of values in an
+   * aggregated call graph.
    */
   totalValues: Float64Array
 
   /**
-   * For each metric, the summed magnitudes of the functions' self values, which
-   * exceeds {@link totalValues} where one is negative.
+   * The summed magnitudes of the functions' self values, which exceed
+   * {@link totalValues} where one is negative.
    */
   absoluteTotalValues: Float64Array
 
-  /** Function category to the summed self values of that category. */
   categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
   functions: AggregatedCallGraphFunction[]
 }
@@ -64,35 +65,27 @@ export type AggregatedCallGraphFunction = {
 
   name: string
 
-  /** Where the function was defined. */
   location?: SourceLocation
 
   category: FunctionCategory
 
-  /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * directly in the function's body, excluding its callees.
-   */
   selfValues: Float64Array
 
   /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the function's body and all its callees: its self values plus its
-   * outgoing arcs' total values, excluding the arcs to functions in its own
-   * recursion cycle, which re-count the same work.
+   * The function's self values plus its outgoing arcs' total values, excluding
+   * the arcs to functions in its own recursion cycle, which re-count the same
+   * work.
    */
   totalValues: Float64Array
 
-  /** 1-based line number to the self values recorded at that line. */
+  /** Keyed by 1-based line number. */
   lineToMetrics: Map<number, FunctionMetrics>
 
   /** The lines of the code inlined into the function from each other file. */
   inlinedLines: AggregatedCallGraphInlinedLines[]
 
-  /** Direct caller ID to the costs recorded during that caller's calls. */
   callerIdToMetrics: Map<number, AggregatedCallGraphCallerMetrics>
 
-  /** Direct callee ID to the costs recorded during calls to that callee. */
   calleeIdToMetrics: Map<number, AggregatedCallGraphCalleeMetrics>
 }
 
@@ -109,19 +102,13 @@ type AggregatedCallGraphCalleeMetrics = AggregatedCallGraphArcMetrics & {
   callee: AggregatedCallGraphFunction
 }
 
-/** The calls from one function to another. */
 export type AggregatedCallGraphArcMetrics = {
-  /** The number of calls the arc records. */
   callCount: number
 
   /** Whether every call is within a recursion cycle, so none has a cost. */
   isRecursive: boolean
 
-  /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the callee and its callees during the calls, excluding the calls within
-   * a recursion cycle.
-   */
+  /** Excludes the cost of the calls within a recursion cycle. */
   totalValues: Float64Array
 }
 
@@ -157,10 +144,7 @@ class FunctionsAggregator {
   readonly #callCountMetric: Metric | null
   readonly #functions: CallGraphFunction[]
 
-  /**
-   * The normalized frames' functions. A parsed function's index into
-   * {@link CallGraph.functions} is its index into the table.
-   */
+  /** Indexed like {@link CallGraph.functions}. */
   readonly #frameFunctions: StackFrameFunctionTable
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
@@ -251,8 +235,7 @@ class FunctionsAggregator {
       id: this.#keyToFunction.size,
       name,
       location,
-      // `aggregate` assigns categories at the end, in one pass over the full
-      // set of functions.
+      // `aggregate` assigns this in one pass over every function.
       category: `unknown`,
       selfValues: new Float64Array(this.#metrics.length),
       totalValues: new Float64Array(this.#metrics.length),
@@ -266,13 +249,12 @@ class FunctionsAggregator {
   }
 
   /**
-   * A function's outgoing calls are runtime-inserted when they come from its
-   * runtime rather than the profiled program.
+   * Omits the outgoing arcs of a function whose origin marks them
+   * runtime-inserted, so a runtime's arcs cannot join the functions they
+   * intersperse into one cycle.
    *
-   * Only the cycle analysis reads these, so a runtime's arcs cannot join the
-   * functions they intersperse into one cycle. Every other stage reads the
-   * parsed arcs, so the arcs still count toward totals and appear in the
-   * caller/callee metrics.
+   * Only the cycle analysis may read these. The omitted arcs still count toward
+   * totals and appear in the caller and callee metrics.
    */
   #cycleAnalysisArcs(): CallGraphFunction[`arcs`][] {
     const runtimeInserted = new Set<AggregatedCallGraphFunction>()
@@ -332,7 +314,6 @@ class FunctionsAggregator {
     }
   }
 
-  /** The lines inlined into {@link func} from the file at {@link location}. */
   #inlinedLineToMetrics(
     func: AggregatedCallGraphFunction,
     location: SourceLocation,
@@ -514,7 +495,6 @@ class FunctionsAggregator {
   }
 }
 
-/** What a call graph measures. */
 export type CallGraphMeasures = Pick<CallGraph, `metrics` | `callCountMetric`>
 
 /**
@@ -530,8 +510,8 @@ export const callGraphMeasuresOf = (
 })
 
 /**
- * Key for the single shared anonymous function that dropped frames merge
- * into. A symbol so it can never collide with a function identity key.
+ * The key of the function that every dropped frame merges into. A symbol, so it
+ * never collides with a function's identity key.
  */
 const ANONYMOUS_FUNCTION_KEY = Symbol(`anonymous`)
 
@@ -559,7 +539,10 @@ const floorValues = (target: Float64Array, floor: Float64Array): void => {
   }
 }
 
-/** Replaces each value of {@link target} with {@link values}' if that is larger. */
+/**
+ * Replaces each value of {@link target} with {@link values}' where that is
+ * larger in magnitude.
+ */
 const raiseValues = (target: Float64Array, values: ArrayLike<number>): void => {
   for (let i = 0; i < target.length; i++) {
     const value = values[i] ?? 0

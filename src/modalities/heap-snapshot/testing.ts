@@ -31,7 +31,6 @@ import type {
   RetainerNode,
 } from './type.ts'
 
-/** A node of {@link makeHeapSnapshot}. */
 export type HeapSnapshotGraphNode = {
   name: string
   type?: `constructor` | `function`

@@ -50,24 +50,22 @@ export type AggregatedHeapSnapshotDiff = {
 }
 
 /**
- * One side's data for an entity matched across the base and current snapshots.
+ * One side's data for a diffed entity.
  *
- * The `id` is the ordinal of one of the entity's nodes within that side's
- * snapshot, so it never compares across the two snapshots.
+ * The `id` is an ordinal within that side's snapshot, so it never compares
+ * across the two snapshots.
  */
 export type DiffedHeapSnapshotEntity = AggregatedHeapSnapshotRetainingEntity & {
   /**
-   * Whether the entity merges several entities of its side that have no line
-   * and share a match key, so the entry match names and locates it.
+   * Whether the entity merges several entities of its side, so the entry match
+   * names and locates it.
    */
   merged?: boolean
 }
 
 /**
- * An entity matched across the base and current snapshots.
- *
- * The name and location come from the current snapshot when the entity is
- * present in it, and from the base snapshot otherwise.
+ * The name, category, and locations are the current side's, or the base side's
+ * when the current side lacks the entity.
  */
 export type AggregatedHeapSnapshotEntityDiff = {
   name: string
@@ -160,10 +158,8 @@ const assignMergedRetentions = (
 }
 
 /**
- * Pairs the sides' entities by match key and, where several share one, by
- * position, after each side merges its entities with no line that share a
- * match key and that the other side lacks. Each side's entities are keyed
- * under that side's own context, because the origin builds their match keys.
+ * Each side's entities are keyed under that side's own context, because the
+ * origin builds their match keys.
  */
 const matchDiffedEntities = (
   base: AggregatedHeapSnapshot,
@@ -432,11 +428,7 @@ export const hasUnknownValue = ({
   valueType,
 }: AggregatedHeapSnapshotString): boolean => valueType === `unknown`
 
-/**
- * A key equal strings share.
- *
- * Strings cut to the same prefix share one only when their sizes are equal too.
- */
+/** Strings cut to the same prefix share a key only if their sizes are equal. */
 export const stringValueKey = ({
   name,
   fullValue = name!,
@@ -450,11 +442,9 @@ export type MergedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
 }
 
 /**
- * Merges the strings that share a {@link keyOf} key.
- *
- * A merged string takes the category of the first string merged into it, like
- * its `id`, because same-valued strings differ only in the representation the
- * engine gave each one.
+ * A merged string takes the `id` and category of the first string merged into
+ * it, because same-valued strings differ only in the representation the engine
+ * gave each one.
  */
 export const mergeStrings = <Key>(
   strings: AggregatedHeapSnapshotString[],
@@ -483,7 +473,6 @@ export const mergeStrings = <Key>(
   return keyToMerged
 }
 
-/** What a snapshot provides to walk its nodes' retainer paths. */
 export type PathSnapshot = Pick<
   AggregatedHeapSnapshot,
   `nodeCount` | `retainerHopOf` | `isUnreachableNode` | `retainerOf`
@@ -505,7 +494,6 @@ export class RetainerPaths {
   /** The ID of an unreachable node's path, which has no steps. */
   public static readonly UNREACHABLE = 1
 
-  /** The options the paths' steps are formatted and keyed under. */
   public readonly options: FormattingProfileToMdOptions
   readonly #mergesElements: boolean
 
@@ -537,7 +525,6 @@ export class RetainerPaths {
    */
   readonly #keyToId = new Map<string, number>()
 
-  /** By snapshot, the function {@link pathOfNodeIn} returns for it. */
   readonly #snapshotToPathOf = new Map<
     PathSnapshot,
     (nodeOrdinal: number) => number
@@ -753,7 +740,6 @@ export class RetainerPaths {
     return this.pathOfSteps([...this.stepsOf(path), step])
   }
 
-  /** Interns {@link path} with each element edge as any element. */
   public withAnyElements(path: number): number {
     const unmerged: number[] = []
     let merged = this.#pathToAnyElements[path]
@@ -865,10 +851,6 @@ export class RetainerPaths {
     }
   }
 
-  /**
-   * Interns the path of the step through {@link edge}, held by
-   * {@link retainer}, then {@link rest}.
-   */
   #intern(
     edge: RetainerPathEdge,
     retainer: RetainerNode,
@@ -919,8 +901,8 @@ const ANY_ELEMENT_EDGE: RetainerPathEdge = { type: `any-element` }
 const GC_ROOT_RETAINER: RetainerNode = { id: 0, name: GC_ROOT_NAME }
 
 /**
- * The key a retainer edge matches by, with the run-varying identifier the
- * origin strips from a property's name stripped.
+ * Returns a retainer edge's match key, without the run-varying identifier the
+ * origin strips from a property's name.
  */
 export const retainerEdgeMatchKey = (
   edge: RetainerPathEdge,
@@ -931,7 +913,6 @@ export const retainerEdgeMatchKey = (
     ({ name }) => originSpecOf(origin).matchHeapSnapshotEdgeName(name) ?? name,
   )
 
-/** Whether two locations are at one position, or both have no line. */
 const isSamePosition = (
   left: SourceLocation | undefined,
   right: SourceLocation | undefined,
@@ -988,7 +969,6 @@ type DiffedJointlyRetainedNodeGroup = RetainerGroup & {
   retainedSize: number
 }
 
-/** Pairs a constructor's shown retainer groups across a diff's sides. */
 export const matchConstructorRetainerGroups = (
   diff: AggregatedHeapSnapshotDiff,
   constructor: AggregatedHeapSnapshotEntityDiff,
@@ -1017,10 +997,6 @@ export const matchConstructorRetainerGroups = (
     options,
   )
 
-/**
- * Groups a constructor's shown instances in {@link snapshot} by their retainer
- * paths, and its jointly retained nodes by theirs.
- */
 export const groupConstructorNodes = (
   snapshot: PathSnapshot &
     Pick<
@@ -1052,10 +1028,6 @@ export const groupConstructorNodes = (
   ),
 ]
 
-/**
- * Groups an entity's shown jointly retained nodes by their names, categories,
- * locations, and retainer paths.
- */
 const groupJointlyRetainedNodes = (
   snapshot: PathSnapshot &
     Pick<AggregatedHeapSnapshot, `nodeOf` | `context` | `isInternalNode`>,
@@ -1094,7 +1066,6 @@ const groupJointlyRetainedNodes = (
   return [...keyToGroup.values()]
 }
 
-/** Groups {@link instances} by the retainer paths {@link pathOf} interns. */
 const groupInstancesByPath = (
   instances: readonly AggregatedHeapSnapshotNode[],
   pathOf: (nodeOrdinal: number) => number,
@@ -1134,7 +1105,6 @@ export type DiffedRetainedNodeGroup = RetainerGroup & {
   retainedSize: number
 }
 
-/** Pairs a function's shown retained node groups across a diff's sides. */
 export const matchFunctionRetainedNodeGroups = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff,
@@ -1157,11 +1127,6 @@ export const matchFunctionRetainedNodeGroups = (
     options,
   )
 
-/**
- * Groups one side's shown retained nodes of a function by their names,
- * categories, locations, and retainer paths within the instances retaining
- * them. The elements of one array share a path, so they share a group.
- */
 export const groupFunctionRetainedNodes = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff,
@@ -1192,9 +1157,11 @@ export const groupFunctionRetainedNodes = (
 }
 
 /**
- * Returns the function that interns a function's retained node's path within
- * what retains it. A jointly retained node's path ends at the function, through
- * a step recording that every path passes through an instance of it.
+ * Returns the function that interns a retained node's path within what retains
+ * it.
+ *
+ * A jointly retained node's path ends at the function, through a step recording
+ * that every path passes through an instance of it.
  */
 const newRetainedNodePathOf = (
   fn: DiffedHeapSnapshotEntity,
@@ -1218,10 +1185,6 @@ const newRetainedNodePathOf = (
   }
 }
 
-/**
- * Identifies a retainer group among one side's groups by its path and, when it
- * has one, its node's name, category, and location.
- */
 const retainerGroupKey = (
   path: number,
   node: AggregatedHeapSnapshotNode | undefined,
@@ -1235,14 +1198,11 @@ const retainerGroupKey = (
  * paths, and by what their nodes share besides their paths.
  *
  * Groups with the same path and exact node key pair first. The rest pair the
- * way functions do: by keys built from each step's edge and its retainer's
- * match key, which ignore positions, and from their nodes' match keys. Among
- * several groups of one key, they pair by the position of the first step whose
- * position differs among them. When none does, they pair by their nodes'
- * positions if every node has a line. A
- * run of groups whose paths reach into one file then pairs across an edit that
- * moved them. A property edge matches by its name without the run-varying
- * identifier the origin strips from it.
+ * way functions do: by keys that ignore positions, then among several groups of
+ * one key by the position of the first step whose position differs among them.
+ * A run of groups whose paths reach into one file then pairs across an edit
+ * that moved them. When no step's position differs, they pair by their nodes'
+ * positions if every node has a line.
  */
 export const matchRetainerGroups = <Group extends RetainerGroup>(
   groups: Record<`base` | `current`, Group[]>,
@@ -1279,10 +1239,7 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
   return paired
 }
 
-/**
- * Pairs the groups with the same key, keeping each side's leftovers in order.
- * A side has one group per key.
- */
+/** A side has one group per key. */
 const pairGroupsByKey = <Group extends RetainerGroup>(
   baseGroups: Group[],
   currentGroups: Group[],
@@ -1312,7 +1269,6 @@ const pairGroupsByKey = <Group extends RetainerGroup>(
   }
 }
 
-/** One side's groups of nodes sharing a retainer path. */
 type RetainerGroupSide<Group extends RetainerGroup> = {
   groups: Group[]
   context: ProfileToMdContext
@@ -1350,8 +1306,6 @@ const locatedRetainerGroupEntries = <Group extends RetainerGroup>(
       if (!node) {
         return { group, keys: pathKeys }
       }
-      // Nodes match by their category, and by their name and location's own
-      // values first, then by the match key the origin normalizes them to.
       const nodeKeys = options.entryMatchKeys(node, context)
       return {
         group,

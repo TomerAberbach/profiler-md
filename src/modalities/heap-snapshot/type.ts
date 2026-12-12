@@ -2,11 +2,6 @@ import type { FileReference, SourceLocation } from '../../location.ts'
 import type { CategorySet } from '../category-sets.ts'
 import type { NodeAdjacencyGraph } from './graph.ts'
 
-/**
- * A parsed heap snapshot.
- *
- * A format that yields several snapshots returns one of these per snapshot.
- */
 export type HeapSnapshot = {
   type: `heap-snapshot`
 
@@ -27,13 +22,10 @@ export type HeapSnapshot = {
 
   nodeAdjacencyGraph: NodeAdjacencyGraph
 
-  /** Bytes allocated directly for the node. */
+  /** In bytes. */
   selfSizeOf: (nodeOrdinal: number) => number
 
-  /**
-   * One entry per node ordinal, in ordinal order, as a lazily-consumed
-   * iterable.
-   */
+  /** One entry per node ordinal, in ordinal order, consumed lazily. */
   nodes: Iterable<HeapSnapshotNode>
 
   /**
@@ -42,7 +34,6 @@ export type HeapSnapshot = {
    */
   retainerEdgeOf: (retainerOrdinal: number, edgeIndex: number) => RetainerEdge
 
-  /** The node as a retainer path step or a retained node listing shows it. */
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
   /**
@@ -106,12 +97,11 @@ export type HeapSnapshotDeclaredTypeEntity =
 export type HeapSnapshotStringValueType = `whole` | `prefix` | `unknown`
 
 /**
- * What a heap snapshot node holds, as the format categorized it, before the
- * origin resolves it.
+ * A heap snapshot node's category before the origin resolves it.
  *
- * {@link category} is undefined when the format declared a type name this
- * modality's categories don't name, in which case {@link declaredType} holds
- * that name for an origin to map. Julia writes its own type names into V8's
+ * {@link category} is undefined when the format declared a type name that is
+ * none of this modality's categories. {@link declaredType} then holds that name
+ * for an origin to map. Julia writes its own type names into V8's
  * `meta.node_types`, so every node of its snapshots has a {@link declaredType}
  * instead of a category.
  */

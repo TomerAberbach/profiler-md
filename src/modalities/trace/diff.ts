@@ -27,8 +27,6 @@ export type AggregatedTraceDiff = {
 }
 
 /**
- * A span or an instant matched across the base and current traces by name.
- *
  * The name and category come from the current trace when the event is present
  * in it, and from the base trace otherwise.
  */
@@ -131,7 +129,7 @@ const matchGauges = (
       : [diff],
   )
 
-/** Pairs each side's values sharing a key, which is unique within a side. */
+/** Each key must be unique within a side. */
 const matchByKey = <Value>(
   base: readonly Value[],
   current: readonly Value[],

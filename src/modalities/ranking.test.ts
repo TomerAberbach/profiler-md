@@ -201,8 +201,9 @@ describe(`a diff ranking`, () => {
 
     const md = callStackProfileDiffToMd(base, current)
 
-    // FuncA grew (regression); funcC is new (regression); funcB was removed
-    // (improvement). funcA and funcB are leaves, so self and total match.
+    // `funcA` grew and `funcC` is new, so both are regressions. `funcB` was
+    // removed, an improvement. `funcA` and `funcB` are leaves, so self and
+    // total match.
     const expectedRegressions = [
       {
         Change: `+100.0%`,

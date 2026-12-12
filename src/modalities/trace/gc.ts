@@ -10,9 +10,6 @@ import type {
  * Builds the events of one garbage collection from {@link span}, so every
  * parser and origin that recognizes a collection gives it the same category,
  * attribute keys, and gauge names.
- *
- * The span records a `cause` attribute and the bytes it `reclaimed`. The heap's
- * level before and after it are gauge readings, at the span's start and end.
  */
 export const gcEvents = ({
   span,

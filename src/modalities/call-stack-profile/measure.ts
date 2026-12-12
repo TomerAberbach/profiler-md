@@ -15,8 +15,8 @@ import type { AggregatedCallStackProfileDiff } from './diff.ts'
 export const NEGLIGIBLE_SHARE = 0.005
 
 /**
- * The metrics that name a profile: its metrics, or its count metric when it
- * has none, matching its {@link measuresOf}.
+ * The profile's metrics, or its count metric when it has none, matching its
+ * {@link measuresOf}.
  */
 export const namingMetricsOf = ({
   metrics,
@@ -25,11 +25,9 @@ export const namingMetricsOf = ({
   metrics.length > 0 || !countMetric ? metrics : [countMetric]
 
 /**
- * The measures of a diff's sides: one per metric, or a single count measure
- * when the diff has no metrics.
- *
- * The count is never its own measure beside metrics, since ranking by it would
- * repeat every section for a number the metric tables already contain.
+ * The count is a measure only when the diff has no metrics. Ranking by it
+ * beside metrics would repeat every section for a number the metric tables
+ * already contain.
  */
 export const measuresOf = ({
   base,
@@ -70,13 +68,11 @@ const countMeasure = (
   total: profile.absoluteTotalCount,
 })
 
-/** The self value of a diff side's entity, or 0 when the side lacks it. */
 export const sideSelfValueOf = (
   measure: Measure,
   entity: { selfValues: Float64Array; selfCount: number } | undefined,
 ): number => (entity === undefined ? 0 : selfValueOf(measure, entity))
 
-/** {@link value}'s share of the measure's total, or 0 when the total is 0. */
 export const shareOf = (value: number, { total }: Measure): number =>
   total === 0 ? 0 : value / total
 

@@ -9,7 +9,6 @@ export const computeNodeOrdinalToRetainedSize = (
     ordinalToImmediateDominatorOrdinal,
   }: ImmediateDominatorGraph,
 ): Float64Array => {
-  // Sum retained sizes bottom-up through the dominator tree.
   const nodeOrdinalToRetainedSize = new Float64Array(
     ordinalToImmediateDominatorOrdinal.length,
   )
@@ -20,6 +19,8 @@ export const computeNodeOrdinalToRetainedSize = (
   ) {
     nodeOrdinalToRetainedSize[nodeOrdinal] = selfSizeOf(nodeOrdinal)
   }
+  // A node's dominatees have larger DFS indices, so iterating in reverse adds
+  // each node's complete retained size to its dominator's.
   for (let dfsIndex = dfsIndexToOrdinal.length - 1; dfsIndex >= 1; dfsIndex--) {
     const dominateeOrdinal = dfsIndexToOrdinal[dfsIndex]!
     nodeOrdinalToRetainedSize[
@@ -408,10 +409,6 @@ class OutermostNodeFinder {
     return keptCount
   }
 
-  /**
-   * Keeps the candidates that retain the visited predecessor, and returns how
-   * many remain.
-   */
   #keepCandidatesRetaining(
     predecessorPreorderIndex: number,
     candidateCount: number,
@@ -614,10 +611,6 @@ const countOutermostNodesAtOrBefore = (
   return low
 }
 
-/**
- * An {@link OutermostNodeFinder}'s state for searches, allocated on the first
- * one.
- */
 type SearchState = {
   searchNumber: number
   stackSize: number

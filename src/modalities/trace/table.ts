@@ -23,7 +23,6 @@ import type { TraceEventCategory } from './type.ts'
 const timeCell = (milliseconds: number): Cell =>
   metricCell(milliseconds, MILLISECONDS_METRIC)
 
-/** A row stating a number of events and the span time they account for. */
 type StatsRow<Stats extends AggregatedTraceStats = AggregatedTraceStats> = {
   stats: Stats
 
@@ -37,9 +36,8 @@ type StatsRow<Stats extends AggregatedTraceStats = AggregatedTraceStats> = {
 export type StatsColumnOptions = { hasTime: boolean; hasPercent: boolean }
 
 /**
- * The `%`, `Time`, and `Count` columns of a table whose rows each state a
- * number of events. `Time` is omitted for instants, which have none, and `%`
- * where no row has a total to be a share of.
+ * Instants have no time, so their tables omit `Time`. A table omits `%` where
+ * no row has a total to be a share of.
  */
 const statsColumns = <Row extends StatsRow>({
   hasTime,
@@ -54,7 +52,6 @@ const statsColumns = <Row extends StatsRow>({
   })
 
 /**
- * A `%` column, a time column under {@link valueHeader}, and a `Count` column.
  * A diff's change is of the time, or of the count where {@link valueHeader} is
  * `undefined` and the time column is omitted. The `%` is then the count's
  * share.
@@ -114,10 +111,6 @@ const shareColumns = <Row>({
 
 type BreakdownStatsRow = StatsRow<AggregatedTraceBreakdownStats>
 
-/**
- * The columns of {@link statsColumns}, then the mean and the longest time of
- * one of the row's events where the table has a `Time` column.
- */
 const breakdownStatsColumns = <Row extends BreakdownStatsRow>(
   hasTime: boolean,
 ): Table<Row> => [
@@ -130,7 +123,6 @@ const breakdownStatsColumns = <Row extends BreakdownStatsRow>(
     : []),
 ]
 
-/** The mean and the highest time of one of a row's events. */
 const meanAndMaxColumns = <Row>(
   meanTimeOf: (row: Row) => number,
   maxTimeOf: (row: Row) => number,
@@ -171,7 +163,6 @@ export const threadColumns = (
 
 type NamedBreakdownRow = BreakdownStatsRow & { name: string }
 
-/** A table of {@link entity} rows breaking down one event, named last. */
 export const namedBreakdownColumns = (
   entity: string,
   options: { hasTime: boolean },
@@ -206,10 +197,6 @@ export type AmountRow = {
   total: number | undefined
 }
 
-/**
- * The events recording each amount, then the amount. A diff's change is of the
- * amount's total.
- */
 export const amountColumns = ({
   hasTime,
 }: {
@@ -241,7 +228,6 @@ export const amountColumns = ({
   },
 ]
 
-/** A row ranking an event by one measure. */
 export type EventRow = {
   name: string
   value: number
@@ -255,11 +241,7 @@ export type EventRow = {
   max: number
 }
 
-/**
- * The columns ranking spans or instants by one measure: a time under
- * {@link timeHeader} with its mean and highest per instance, or the count
- * where it is `undefined`.
- */
+/** Ranks by the count where {@link timeHeader} is `undefined`. */
 export const eventColumns = ({
   entity,
   timeHeader,

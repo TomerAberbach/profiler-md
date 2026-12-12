@@ -20,9 +20,6 @@ import type { FunctionMetrics, MeasureColumns } from './measure.ts'
 
 export type FunctionMeasureRow = MeasureRow & { func: NamedFunction }
 
-/**
- * The {@link measureColumns} followed by the {@link functionNameColumns}.
- */
 export const functionColumns = (
   measure: MeasureColumns,
   entity: string,
@@ -32,7 +29,6 @@ export const functionColumns = (
   ...functionNameColumns(entity, options),
 ]
 
-/** The function name (headed by {@link entity}) and `Location` columns. */
 export const functionNameColumns = (
   entity: string,
   options: FormattingProfileToMdOptions,
@@ -44,7 +40,6 @@ export const functionNameColumns = (
   },
 ]
 
-/** A function's name and location, as the heading over its breakdown. */
 export const formatFunctionName = (
   { name, location }: NamedFunction,
   options: FormattingProfileToMdOptions,
@@ -54,16 +49,11 @@ export const formatFunctionName = (
     inlineCode(formatSourceLocation(location, options)),
   )
 
-/** A row for one of a function's lines, in the source at {@link location}. */
 type LineRow = MeasureRow & {
   location: SourceLocation | undefined
   line: number
 }
 
-/**
- * The {@link measureColumns} followed by a `Location` column resolving each
- * line against its location.
- */
 export const lineColumns = (
   measure: MeasureColumns,
   options: FormattingProfileToMdOptions,
@@ -90,9 +80,6 @@ export type MeasureRow = {
 }
 
 /**
- * The leading `%`, metric value, and count columns shared by the measure
- * tables.
- *
  * The count is the primary column when the measure ranks by it, and the metric
  * value column is dropped there because the two would repeat one number.
  */
@@ -129,9 +116,8 @@ export const measureColumns = ({
 ]
 
 /**
- * A row of the categories table for one category on one side, reading each
- * metric column through that side's {@link indices} and ranking `%` against
- * that side's {@link total}.
+ * One side's row for a category, because metric indices and totals can differ
+ * between a diff's sides.
  */
 export type CategoryRow = {
   category: FunctionCategory
@@ -141,7 +127,6 @@ export type CategoryRow = {
   total: number
 }
 
-/** The columns of the overall hottest function categories table. */
 export const categoryColumns = (
   metrics: Metric[],
   countMetric: Metric | null,

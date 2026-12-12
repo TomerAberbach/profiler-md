@@ -8,9 +8,7 @@ import type { AggregatedCallGraph, CallGraphMeasures } from './aggregate.ts'
 export type AggregatedCallGraphDiff = FunctionInputDiff<AggregatedCallGraph> &
   CallGraphMatch
 
-/** What a diff of two call graphs compares them by. */
 export type CallGraphMatch = {
-  /** Metrics recorded in both the base and current call graphs. */
   metrics: DiffMetric[]
 
   /**
@@ -21,8 +19,8 @@ export type CallGraphMatch = {
 }
 
 /**
- * Matches the metrics two call graphs share. Call graphs sharing no metric are
- * unmatched, because a call graph has no count to fall back on.
+ * Call graphs sharing no metric are unmatched, because a call graph has no
+ * count to fall back on.
  */
 export const matchCallGraphs = (
   base: CallGraphMeasures,

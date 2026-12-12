@@ -53,7 +53,6 @@ export const WALL_TIME_METRIC: Metric = metricWithPhrases(MICROSECONDS_METRIC, {
   pastParticipleVerbPhrase: `wall time spent`,
 })
 
-/** Time a thread stayed parked. */
 export const THREAD_PARK_TIME_METRIC: Metric = metricWithPhrases(
   NANOSECONDS_METRIC,
   {
@@ -63,7 +62,6 @@ export const THREAD_PARK_TIME_METRIC: Metric = metricWithPhrases(
   },
 )
 
-/** Time spent blocked acquiring a lock. */
 export const LOCK_CONTENTION_TIME_METRIC: Metric = metricWithPhrases(
   NANOSECONDS_METRIC,
   {

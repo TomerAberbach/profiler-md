@@ -14,7 +14,6 @@ import type { FormattingProfileToMdOptions } from '../options.ts'
 import { phraseOf } from './measure.ts'
 import type { Metric } from './metric.ts'
 
-/** The document title for an input with the given metrics. */
 export const formatTitle = (metrics: Metric[]): Phrase =>
   capitalizePhrase(
     metrics.length > 0

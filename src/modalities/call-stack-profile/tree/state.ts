@@ -16,7 +16,6 @@ import type {
   SideValues,
 } from './node.ts'
 
-/** The tree's drawn frames, and what they are drawn against. */
 export type DrawnCallTree = {
   root: CallTreeRoot
 
@@ -93,7 +92,6 @@ export const countLines = (tree: DrawnCallTree): number => {
   return lineCount
 }
 
-/** Calls {@link visit} with each of the tree's runs. */
 export const forEachRun = (
   tree: DrawnCallTree,
   visit: (run: Run) => void,

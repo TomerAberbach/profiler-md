@@ -11,8 +11,7 @@ import {
 import type { Table } from './table.ts'
 
 /**
- * A row carries its own total so a diff's sides compute `%` against their own
- * totals, making base and current `%` cells differ.
+ * Each row has its own total, so a diff's base and current `%` cells differ.
  */
 type Row = { name: string; size: number; count: number; total: number }
 

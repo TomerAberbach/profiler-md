@@ -28,7 +28,6 @@ import { NEGLIGIBLE_SHARE } from './measure.ts'
 import { lineBudgetOf } from './tree/index.ts'
 import type { CallStackProfile } from './type.ts'
 
-/** Aggregates and formats a parsed profile that counts samples by default. */
 export const convertCallStackProfile = (
   profile: Omit<CallStackProfile, `type` | `countMetric`> &
     Partial<Pick<CallStackProfile, `countMetric`>>,
@@ -146,7 +145,6 @@ const makeDefinition = ({
     : undefined
 }
 
-/** Diffs two profiles by the match a diff pairing them would find. */
 export const diffCallStackProfiles = (
   base: AggregatedCallStackProfile,
   current: AggregatedCallStackProfile,
@@ -194,14 +192,13 @@ export const makeMixedProfile = (
     { format: `v8-cpu-profile`, origin: `node` },
   )
 
-/** Formats a profile, with paths relative to `/project` by default. */
+/** Paths are relative to `/project` by default. */
 export const callStackProfileToMd = (
   profile: AggregatedCallStackProfile,
   options: ProfileToMdOptions = {},
 ): string =>
   mdastToMarkdown(formatCallStackProfile(profile, resolveOptions(options)))
 
-/** Formats a diff of two profiles, like {@link callStackProfileToMd}. */
 export const callStackProfileDiffToMd = (
   base: AggregatedCallStackProfile,
   current: AggregatedCallStackProfile,

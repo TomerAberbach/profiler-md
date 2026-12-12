@@ -93,7 +93,6 @@ export const formatHeapSnapshotDiff = (
   options: FormattingProfileToMdOptions,
 ): RootContent[] => formatView(`diff`, diff, options)
 
-/** A view of heap snapshots, with what every section formats from. */
 type HeapSnapshotView = View & {
   sides: AggregatedHeapSnapshotDiff
   hasLocation: boolean
@@ -251,7 +250,6 @@ class ShownRetainerPaths {
     )
   }
 
-  /** Formats the retainer path with the ID {@link path} from {@link node}. */
   public ofPath(node: NodeLabel, path: number): string {
     return path === RetainerPaths.UNREACHABLE
       ? `${formatRetainerName(node, this.#options)} (unreachable)`
@@ -354,7 +352,6 @@ const formatLargestConstructors = (view: HeapSnapshotView): Block => {
   })
 }
 
-/** One constructor size, self or retained. */
 type ConstructorSize = {
   title: string
   description: string
@@ -380,8 +377,8 @@ type ConstructorRetainerGroups = (
 ) => Diff<DiffedConstructorRetainerGroup>[]
 
 /**
- * Returns a function that groups a constructor's nodes by their retainer paths,
- * memoized because both constructor rankings break down the same groups.
+ * Memoizes the groups, because both constructor rankings break down the same
+ * ones.
  */
 const constructorRetainerGroups = ({
   type,
@@ -485,7 +482,7 @@ const retainerGroupLabel = (
   return onlyInstance?.name ? onlyInstance : constructor
 }
 
-/** Whether a group has a {@link size}. Jointly retained nodes lack a self size. */
+/** Jointly retained nodes lack a self size. */
 const hasSize = (
   { node }: DiffedConstructorRetainerGroup,
   size: ConstructorSize,
@@ -513,7 +510,6 @@ const formatLargestFunctions = (view: HeapSnapshotView): Block =>
     formatBreakdowns: shown => formatRetainedNodes(view, shown),
   })
 
-/** A function's row on one side, counting its distinct retainer paths. */
 const functionRowOf = (
   entity: AggregatedHeapSnapshotRetainingEntity,
   snapshot: AggregatedHeapSnapshot,
@@ -539,8 +535,8 @@ const pathCellsOf = (
 })
 
 /**
- * The retained nodes of each function. A diff groups them by what stays the
- * same across its sides, so a group's path ends at the function.
+ * A diff groups the retained nodes by what stays the same across its sides, so
+ * a group's path ends at the function.
  */
 const formatRetainedNodes = (
   view: HeapSnapshotView,

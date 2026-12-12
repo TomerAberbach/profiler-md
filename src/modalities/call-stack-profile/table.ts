@@ -21,18 +21,12 @@ type CallStackRow = MeasureRow & {
   frames: ShownFrame[]
 }
 
-/**
- * A frame of a call stack once the frames `showEntry` hides are removed: a
- * shown function, {@link HIDDEN_FRAMES}, or {@link TRUNCATED_FRAMES}.
- */
 export type ShownFrame =
   | AggregatedCallStackProfileFunction
   | typeof HIDDEN_FRAMES
   | typeof TRUNCATED_FRAMES
 
-/**
- * Stands in for a run of callers of a shown frame that `showEntry` hides.
- */
+/** Stands in for a run of callers of a shown frame that `showEntry` hides. */
 export const HIDDEN_FRAMES = { type: `hidden` } as const
 
 /**
@@ -51,9 +45,9 @@ export const TRUNCATED_FRAMES_NAME = `truncated`
 export const OMITTED_FRAMES_NAME = `…`
 
 /**
- * Whether the call stacks and the call tree a profile section shows use
- * {@link OMITTED_FRAMES_NAME} and {@link TRUNCATED_FRAMES_NAME}, which
- * {@link formatFrameNotationNote} explains.
+ * Which of {@link OMITTED_FRAMES_NAME} and {@link TRUNCATED_FRAMES_NAME} a
+ * profile section shows, so {@link formatFrameNotationNote} explains those
+ * alone.
  */
 export type ShownFrameNotation = {
   omitsFrames: boolean
@@ -65,7 +59,6 @@ export const newShownFrameNotation = (): ShownFrameNotation => ({
   showsTruncated: false,
 })
 
-/** The note explaining the frame notation {@link notation} records. */
 export const formatFrameNotationNote = ({
   omitsFrames,
   showsTruncated,
@@ -83,8 +76,7 @@ export const formatFrameNotationNote = ({
 }
 
 /**
- * The {@link measureColumns} followed by a `Call stack` column, with
- * {@link commonCallStack} trimmed off the frames of each row that is not
+ * Trims {@link commonCallStack} off the frames of each row that is not
  * truncated.
  */
 export const callStackColumns = (
@@ -107,11 +99,7 @@ export const callStackColumns = (
   },
 ]
 
-/**
- * Formats a call stack as a chain of functions, leaf to root, with an ellipsis
- * for each run of hidden callers of a shown frame, and
- * {@link TRUNCATED_FRAMES_NAME} after the root frame of a truncated one.
- */
+/** {@link frames} are in callee to caller order. */
 export const formatCallStack = (
   frames: ShownFrame[],
   options: FormattingProfileToMdOptions,
@@ -138,9 +126,6 @@ export const formatCallStack = (
 }
 
 /**
- * Formats {@link frame}'s location, shortened to its line and column when
- * {@link previousFunction} is in the same source.
- *
  * An ellipsis prints no location, so a shortened location after one still
  * refers to the last printed source.
  */

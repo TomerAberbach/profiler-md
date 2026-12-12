@@ -9,7 +9,6 @@ import type { View } from '../view.ts'
 import type { DiffMeasure, FunctionMetrics } from './measure.ts'
 import { categoryColumns } from './table.ts'
 
-/** The categories, ranked by the first measure. */
 export const formatCategoryTable = (
   view: View,
   {

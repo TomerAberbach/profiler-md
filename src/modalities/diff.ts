@@ -10,17 +10,14 @@ import type {
 import { originSpecOf } from '../origins/index.ts'
 
 /**
- * A diff of matched entries. `byPosition` is true when several entries on
- * either side share the match key that matched it, so its pairing follows
- * their positions.
+ * A diff of matched entries.
+ *
+ * `byPosition` is true when several entries on either side share the match key
+ * that matched it, so its pairing follows their positions.
  */
 export type EntryDiff<Entry> = Diff<Entry> & { byPosition: boolean }
 
-/**
- * A pairing of base and current data for an entity matched across the two
- * sides of a diff. A side is absent if the entity only appears on the other
- * side.
- */
+/** An entity's data on each side, absent on a side that lacks the entity. */
 export type Diff<Value> = {
   base?: Value
   current?: Value
@@ -34,16 +31,11 @@ export const mapDiff = <Value extends object, Mapped>(
   current: current && map(current, `current`),
 })
 
-/** The two sides of a diff, each stating the context it was aggregated under. */
 export type DiffSides = {
   base: { context: ProfileToMdContext }
   current: { context: ProfileToMdContext }
 }
 
-/**
- * Matches the entries {@link entriesOf} reads from two inputs by their match
- * keys under each input's context.
- */
 export const matchDiffedInputEntries = <
   Input extends { context: ProfileToMdContext },
   Entry extends ProfileEntry,
@@ -76,9 +68,10 @@ export const matchLocationOf = ({
   (({ location }) => location && resolveMatchLocation(location))
 
 /**
- * Names and locates the other side of each pair with a merged entry as the
- * merged entry, the current one when both sides merged, so the Markdown shows
- * one name and location for the pair wherever it shows either side.
+ * Names and locates both entries of a pair as its merged entry, so the Markdown
+ * shows one name and location for the pair.
+ *
+ * When both entries are merged, the current one's name and location apply.
  */
 export const copyMergedIdentities = <
   Entry extends {
@@ -105,12 +98,10 @@ export const copyMergedIdentities = <
   }
 }
 
-/** An entry matchable across the two sides of a diff by name and location. */
 type DiffableEntry = {
   location?: DeepReadonly<SourceLocation> | undefined
 }
 
-/** The keys pairing an entry across a diff's two sides. */
 export type DiffedMatchKeys = {
   /** The key built from the entry's own name and location. */
   ownNameAndLocation: string
@@ -120,24 +111,18 @@ export type DiffedMatchKeys = {
 }
 
 /**
- * Matches each side's entries by their own keys, then groups the
- * leftovers by the keys built from their entry matches and matches those.
+ * Pairs each side's entries by their own keys, then pairs the leftovers by the
+ * keys built from their entry matches.
  *
  * An entry match can give distinct entities one key (e.g. Zig generic
- * instantiations whose compiler-assigned IDs it strips). The first pass pairs
- * each entity on both sides with itself, and only the leftovers, whose
- * identifiers changed between the sides, pair by the entry match key. When
- * both sides have leftovers of one own key, the first pass aligned them and
- * rejected every pair between them. They stay unpaired, because pairing them by
- * the entry match key would undo that decision. A leftover whose own key has no
- * leftover on the other side is left over because its side has more entries of
- * that key, and it pairs by the entry match key.
+ * instantiations whose compiler-assigned IDs it strips). Pairing by own keys
+ * first pairs each entity on both sides with itself.
  *
  * The leftovers pair by the positions {@link leftoverLocationOf} returns for
  * them, their own by default.
  *
- * The result keeps the first pass's order, with a leftover pair in its base
- * entry's position, so the second pass reorders nothing it does not pair.
+ * The result has the order of the pairing by own keys, with a leftover pair in
+ * its base entry's position.
  */
 export const matchDiffedEntries = <Entry extends DiffableEntry>(
   baseEntries: Entry[],
@@ -159,6 +144,9 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
     return matchedByOwnKeys
   }
 
+  // When both sides have leftovers of one own key, the first pass aligned them
+  // and rejected every pair between them. Pairing them by the entry match key
+  // would undo that decision.
   const baseOwnKeys = leftovers.base.map(
     entry => baseMatchKeys(entry).ownNameAndLocation,
   )
@@ -196,7 +184,6 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   return spliceLeftoverDiffs(matchedByOwnKeys, leftoverMatched)
 }
 
-/** Collects the entries of each side that the given diffs leave unpaired. */
 const unpairedEntries = <Entry>(
   diffs: Diff<Entry>[],
 ): { base: Entry[]; current: Entry[] } => {
@@ -253,13 +240,11 @@ const spliceLeftoverDiffs = <Entry>(
 }
 
 /**
- * Matches each side's entries by the key {@link baseMatchKey} or
- * {@link currentMatchKey} returns for them.
+ * Matches each side's entries by key.
  *
- * Several entries can share one key (e.g. Julia methods of one function
- * defined at different lines of the same file, whose match key ignores line
- * and column), so {@link pairGroups} pairs same-key groups member by member,
- * using how the keys of one entry per side moved in each file.
+ * Several entries can share one key (e.g. Julia methods of one function defined
+ * at different lines of the same file, whose match key ignores line and
+ * column). {@link pairGroups} pairs those.
  */
 const matchEntryGroups = <Entry extends DiffableEntry>(
   baseEntries: Entry[],
@@ -324,22 +309,16 @@ const positionLineWeight = (entries: DiffableEntry[]): number => {
   return 2 * largestColumn + 1
 }
 
-/**
- * The anchors of each base source reference, by {@link sourceKeyOf}, sorted by
- * base position.
- */
+/** Keyed by {@link sourceKeyOf}, with each list sorted by base position. */
 type FileAnchors = Map<string, Anchor[]>
 
 /**
- * An entry of its file whose key has one entry per side, by its packed position
- * on each side. Its offset states how the edits around it moved it.
+ * The packed position on each side of an entry whose key has one entry per
+ * side. The offset between them is how far the edits around the entry moved it.
  */
 type Anchor = { base: number; current: number }
 
-/**
- * The anchors of the files that have a key with several entries on a side,
- * whose members pair by them.
- */
+/** Covers only {@link filesWithGroups}, because only groups pair by anchors. */
 const fileAnchors = <Entry extends DiffableEntry>(
   baseByKey: Map<string, Entry[]>,
   currentByKey: Map<string, Entry[]>,
@@ -401,34 +380,29 @@ const filesWithGroups = <Entry extends DiffableEntry>(
 }
 
 /**
- * Identifies a source reference by its kind as well as its ID, because a file
- * and a logical reference with one ID are different sources.
+ * Includes the kind of source reference, because a file and a logical reference
+ * with one ID are different sources.
  */
 const sourceKeyOf = (location: DeepReadonly<SourceLocation>): string =>
   `${sourceReferenceKind(location)}\0${sourceReferenceId(location)}`
 
 /**
  * Pairs the members of one key's base and current groups by aligning their
- * positions with {@link alignPositions}, so members that moved together pair
- * even when a member was added or removed among them. Members at one position
- * pair in order, as do members without a line. When one member is left on each
- * side and one of them has no line, they pair, as a group of one member per
- * side does, because the alignment excludes members without a line. Any other
- * surplus members are one-sided.
+ * positions with {@link alignPositions}.
  *
- * The alignment fits how an edit and sampling each change a group:
- * - An edit moves every function after it by the same amount, so the
- *   functions beside a moved function moved with it. The alignment pairs a
- *   run of members at one offset
- * - A member with no counterpart was sampled in one run only, or added or
- *   removed. A run of pairs continues past it at no cost
- * - A member whose offset neither adjacent member shares stays unpaired,
- *   because an edit that moved it would have moved its adjacent members too
- * - A member whose adjacent members in its group went unsampled has none to
- *   move with, but its file's other functions moved with it. A member the
- *   alignment leaves unpaired pairs with the other side's unpaired member at
- *   the offset of a key of one entry per side just before or after it in its
- *   file, which an edit around it moved by the same amount
+ * An edit moves every function after it by the same amount, so the alignment
+ * pairs runs of members at one offset. A run continues at no cost past a member
+ * that was added, removed, or sampled in one run only. A member whose offset
+ * neither adjacent member shares stays unpaired, because an edit that moved it
+ * would have moved its adjacent members too.
+ *
+ * A member whose adjacent members went unsampled has none to move with, but the
+ * rest of its file moved with it. A member the alignment leaves unpaired
+ * therefore pairs at the offset of the anchor just before or after it.
+ *
+ * Members at one position pair in order, as do members without a line. When one
+ * member is left on each side and one of them has no line, they pair, because
+ * the alignment excludes members without a line.
  *
  * Other profilers' diffs pair no functions by position. pprof, Pyroscope,
  * Parca, and async-profiler merge the functions that share a name. The Firefox
@@ -464,12 +438,7 @@ const pairGroups = <Entry extends DiffableEntry>(
   return inGroupOrder(baseGroup, currentGroup, pairs, isPairedCurrent)
 }
 
-/**
- * Groups the indices of a group's entries by their line and column, as strictly
- * increasing positions and the indices at each, and collects the indices of the
- * entries without a line. An entry whose line or column is not a finite number
- * counts as one without a line, so a malformed input's values still convert.
- */
+/** The positions strictly increase, and the indices are grouped by position. */
 const groupByPosition = (
   group: DiffableEntry[],
   lineWeight: number,
@@ -499,6 +468,10 @@ const groupByPosition = (
   return { positions, indices, lineless }
 }
 
+/**
+ * Returns `undefined` for a line or column that is not a finite number, so a
+ * malformed input still converts.
+ */
 const packedPosition = (
   location: DeepReadonly<SourceLocation> | undefined,
   lineWeight: number,
@@ -619,10 +592,7 @@ const anchorOffsetsAt = (
   return offsets
 }
 
-/**
- * The index of the first anchor at or after a base position, or the anchors'
- * length when none is.
- */
+/** Returns the anchors' length when none is at or after the position. */
 const anchorIndexAtOrAfter = (
   anchors: readonly Anchor[],
   position: number,
@@ -740,10 +710,6 @@ export type FunctionIdMatcher = <Value>(
   current: Iterable<readonly [number, Value]> | undefined,
 ) => Diff<Value>[]
 
-/**
- * Returns a function that pairs each side's values keyed by function ID by the
- * function diff each side's ID belongs to.
- */
 export const functionIdMatcher =
   ({
     functions,
@@ -768,10 +734,6 @@ export const functionIdMatcher =
 /** Each side's function IDs mapped to the index of their function diff. */
 export type FunctionIdIndexes = { base: number[]; current: number[] }
 
-/**
- * Maps each side's function IDs to the index in {@link functionDiffs} of the
- * function diff the ID belongs to.
- */
 export const functionIdIndexes = (
   functionDiffs: readonly Diff<{ id: number }>[],
 ): FunctionIdIndexes => {
@@ -789,10 +751,6 @@ export const functionIdIndexes = (
   return { base, current }
 }
 
-/**
- * Joins two keyed collections into a map from key to the base and current
- * values for that key.
- */
 export const matchDiffedMaps = <Key, Value>(
   base: Iterable<readonly [Key, Value]>,
   current: Iterable<readonly [Key, Value]>,
@@ -812,7 +770,6 @@ export const matchDiffedMaps = <Key, Value>(
   return matchedMap
 }
 
-/** A function whose executing lines a diff pairs. */
 type LineDiffableFunction<Metrics> = {
   location?: SourceLocation
   lineToMetrics: ReadonlyMap<number, Metrics>
@@ -826,19 +783,16 @@ type InlinedLines<Metrics> = {
   lineToMetrics: ReadonlyMap<number, Metrics>
 }
 
-/** A diff's two sides, with the functions whose executing lines it pairs. */
 type LineDiffSides<Metrics> = {
   [Side in keyof DiffSides]: DiffSides[Side] & {
     functions: readonly LineDiffableFunction<Metrics>[]
   }
 }
 
-/** Pairs the executing lines of a function matched across a diff's two sides. */
 export type LineMatcher<Metrics> = (
   func: Diff<LineDiffableFunction<Metrics>>,
 ) => Diff<DiffedLine<Metrics>>[]
 
-/** An executing line and its metrics on one side of a diff. */
 export type DiffedLine<Metrics> = {
   /** The location of the function, or of the file the line was inlined from. */
   location: SourceLocation | undefined
@@ -850,29 +804,21 @@ export type DiffedLine<Metrics> = {
  * Returns a function that pairs the executing lines of a function matched
  * across the diff's two sides.
  *
- * When both sides identify the function by its definition line, each line's
- * position is its distance from that line, so an edit above the function that
- * moved it as a whole moves none of its lines, and the function's lines are
- * paired by {@link pairLines}.
+ * When both sides identify the function by its definition line, its lines pair
+ * by their distance from that line, so an edit above the function moves none of
+ * them. A line before the definition line that its distance leaves unpaired
+ * pairs by file instead, because it is outside the function's body and moves
+ * with its own part of the file. V8 records such a line under a caller's frame
+ * when it inlines a callee. Distance applies first, because a profiler can
+ * report a different definition line for one function in each run, as PProf.jl
+ * does for macro-expanded code, and then the function's lines move together by
+ * the difference.
  *
- * When either side has no definition line, an edit anywhere above a line moves
- * it, and one function has too few executing lines to tell an edit's offset
- * from a coincidence. Every executing line of the function's file on each side
- * is then paired by {@link pairLines}, and the function's lines pair where
- * those file lines do. A line before the definition line that its distance
- * from the definition line leaves unpaired pairs the same way, because it is
- * outside the function's body and moves with its own part of the file. V8
- * records such a line under a caller's frame when it inlines a callee. The
- * line's distance pairs it first, because a profiler can report a different
- * definition line for one function in each run, as PProf.jl does for
- * macro-expanded code, and then the function's lines move together by the
- * difference.
- *
- * A function with no source reference has its own lines paired by
- * {@link pairLines}.
- *
- * The lines inlined from a file pair the same way as the lines of a function
- * with no definition line.
+ * When either side has no definition line, the lines pair by file: where
+ * aligning every executing line of the function's file pairs them. One function
+ * has too few executing lines to tell an edit's offset from a coincidence. The
+ * lines inlined from a file pair the same way. A function with no source
+ * reference has only its own lines to align.
  *
  * A line that is not a finite number stays unpaired. The returned diffs list
  * the base lines in order, then the unpaired current lines in order, for the
@@ -920,7 +866,6 @@ export const lineMatcher = <Metrics>(
   ]
 }
 
-/** Pairs the files that code was inlined into a function from. */
 const matchInlinedLines = <Metrics>({
   base,
   current,
@@ -933,9 +878,10 @@ const matchInlinedLines = <Metrics>({
 }
 
 /**
- * Returns a function that pairs each executing line of a base file with the
- * current file's line it aligns with, aligning every executing line of each
- * pair of files once.
+ * Returns a function that maps each executing line of a base file to the
+ * current file's line it aligns with.
+ *
+ * It aligns each pair of files once.
  */
 const fileLineAligner = <Metrics>(
   sides: LineDiffSides<Metrics>,
@@ -971,7 +917,7 @@ const fileLineAligner = <Metrics>(
   }
 }
 
-/** The sorted distinct finite executing lines of each source reference's functions. */
+/** Keyed by {@link sourceKeyOf}, without lines that are not finite numbers. */
 const sortedFileLines = (
   functions: readonly LineDiffableFunction<unknown>[],
 ): Map<string, number[]> => {
@@ -1026,10 +972,6 @@ const sortedLines = <Metrics>(
   return { finite, nonFinite }
 }
 
-/**
- * The lines a function matched across a diff's two sides is defined at, or
- * `undefined` when either side's isn't known.
- */
 const definitionLinesOf = (
   base: LineDiffableFunction<unknown> | undefined,
   current: LineDiffableFunction<unknown> | undefined,
@@ -1043,8 +985,8 @@ const definitionLinesOf = (
 }
 
 /**
- * The line a function is defined at, or `undefined` when its location is its
- * call site or has no finite line.
+ * Returns `undefined` when the function's location is its call site or has no
+ * finite line.
  */
 const definitionLineOf = (
   func: LineDiffableFunction<unknown> | undefined,
@@ -1057,10 +999,6 @@ const definitionLineOf = (
     : undefined
 }
 
-/**
- * Pairs two sides' finite lines by their distance from a line on each side,
- * returning the index of the current line paired with each base line, or `-1`.
- */
 const pairByDistance = (
   base: { lines: SortedLines<unknown>; from: number },
   current: { lines: SortedLines<unknown>; from: number },
@@ -1070,7 +1008,11 @@ const pairByDistance = (
     current.lines.finite.map(({ line }) => line - current.from),
   )
 
-/** Pairs two strictly increasing lists of line positions. */
+/**
+ * Returns the index of the current line paired with each base line, or `-1`.
+ *
+ * Each list must strictly increase.
+ */
 const pairLines = (base: number[], current: number[]): Int32Array =>
   alignPositions(base, current, { offsetChangeCost: LINE_OFFSET_CHANGE_COST })
 
@@ -1095,10 +1037,10 @@ const pairLines = (base: number[], current: number[]): Int32Array =>
 const LINE_OFFSET_CHANGE_COST = 9.5
 
 /**
- * Pairs each finite base line left unpaired before {@link endLine} with the
- * current line its file's alignment pairs it with, where that line is unpaired
- * too, and updates the pairs and the current lines' flags. It aligns the file
- * only when such a line exists.
+ * Pairs each unpaired base line before {@link endLine} with the current line
+ * its file's alignment pairs it with, where that line is unpaired too.
+ *
+ * Updates {@link pairs} and {@link isPairedCurrent} in place.
  */
 const pairByFile = (
   lines: { base: SortedLines<unknown>; current: SortedLines<unknown> },
@@ -1136,11 +1078,6 @@ const pairByFile = (
   }
 }
 
-/**
- * The diffs of a function's lines given {@link pairs}, the index of the current
- * line paired with each finite base line or `-1`, and {@link isPairedCurrent},
- * the flags of the current lines they pair.
- */
 const lineDiffs = <Metrics>(
   baseLines: SortedLines<Metrics>,
   currentLines: SortedLines<Metrics>,

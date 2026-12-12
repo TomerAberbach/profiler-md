@@ -89,10 +89,7 @@ export const nameLoneCallees = (
   }
 }
 
-/**
- * The callees that are the whole of what a summary line stands for, largest
- * first.
- */
+/** Returns the lone callees, largest first. */
 const loneSummarizedCallees = (tree: DrawnCallTree): CallTreeNode[] =>
   summarizedBranchesOf(tree)
     .filter(({ count }) => count === 1)
@@ -274,10 +271,6 @@ export const expandRuns = (tree: DrawnCallTree): void => {
   }
 }
 
-/**
- * Adds {@link nodes} to {@link DrawnCallTree.named} if the tree still fits its
- * line budget with them, and returns whether it does.
- */
 const nameIfFits = (
   tree: DrawnCallTree,
   nodes: readonly CallTreeNode[],
