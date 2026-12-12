@@ -4,7 +4,13 @@ import {
   totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import { expectLogs, profileTitles, summaryLines } from '../../testing.ts'
+import {
+  expectLogs,
+  expectWarnings,
+  ORIGIN_CANDIDATES_LOG,
+  profileTitles,
+  summaryLines,
+} from '../../testing.ts'
 import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { perfFormatSpec } from './index.ts'
 import {
@@ -185,7 +191,7 @@ describe(`origin hint`, () => {
     )
 
     expectLogs([
-      `debug: origin candidates, in priority order: simpleperf, perf`,
+      ORIGIN_CANDIDATES_LOG,
       `info: detected origin: simpleperf`,
       `debug: simpleperf is named by the format's metadata`,
       `warn: skipped 1 feature section running past the end of the input`,
@@ -969,12 +975,6 @@ describe(`convert`, () => {
 })
 
 describe(`malformed recordings`, () => {
-  const originLogs = [
-    `debug: origin candidates, in priority order: simpleperf, perf`,
-    `info: fallback origin: perf`,
-    `debug: no entry marked another origin`,
-  ]
-
   test(`rejects a data section of size 0`, () => {
     expect(() => perfFormatSpec.parse(makePerf(), noopRecordTally)).toThrow(
       `data section size is 0, which perf record leaves when it is not properly terminated`,
@@ -1011,8 +1011,7 @@ describe(`malformed recordings`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 1 sample with an event ID no attribute lists`,
     ])
   })
@@ -1069,7 +1068,7 @@ describe(`malformed recordings`, () => {
       expect(summaryLines(md)).toStrictEqual([
         `Took 1.0ms over 1 sample (1.0ms per sample).`,
       ])
-      expectLogs([...originLogs, `warn: skipped 1 sample ${reason}`])
+      expectWarnings([`warn: skipped 1 sample ${reason}`])
     },
   )
 
@@ -1087,10 +1086,7 @@ describe(`malformed recordings`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([
-      ...originLogs,
-      `warn: skipped 1 sample ending before its event ID`,
-    ])
+    expectWarnings([`warn: skipped 1 sample ending before its event ID`])
   })
 
   test(`skips a sample record ending before its copied user stack, dropping the frames it read`, () => {
@@ -1125,8 +1121,7 @@ describe(`malformed recordings`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 1 sample ending before its copied user stack`,
     ])
   })
@@ -1160,7 +1155,7 @@ describe(`malformed recordings`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([...originLogs, `warn: ${warning}`])
+    expectWarnings([`warn: ${warning}`])
   })
 
   test(`skips trailing bytes that don't form a record, with a warning`, () => {
@@ -1179,6 +1174,6 @@ describe(`malformed recordings`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([...originLogs, `warn: skipped 4 bytes after the last record`])
+    expectWarnings([`warn: skipped 4 bytes after the last record`])
   })
 })

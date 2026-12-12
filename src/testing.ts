@@ -24,6 +24,22 @@ export const expectLogs = (expected: unknown[]): void => {
 }
 
 /**
+ * Asserts the warn and error lines logged since the previous call, and consumes
+ * every line. Use {@link expectLogs} in a test of what the pipeline decided.
+ */
+export const expectWarnings = (expected: unknown[]): void => {
+  expect(takeUnassertedLogs()).toStrictEqual(expected)
+}
+
+/**
+ * Matches the line listing a format's candidate origins. It leaves the list out
+ * because registering an origin for the format extends it.
+ */
+export const ORIGIN_CANDIDATES_LOG: unknown = expect.stringMatching(
+  /^debug: origin candidates, in priority order: /u,
+)
+
+/**
  * Consumes the logged lines a test left unasserted and returns the warn and
  * error lines among them. An info or debug line states a decision the pipeline
  * made, which a test asserts only when that decision is its subject, but a warn

@@ -12,7 +12,7 @@ import {
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
-  expectLogs,
+  expectWarnings,
   linesTables,
   profileTitles,
   summaryLines,
@@ -537,13 +537,8 @@ describe(`convert`, () => {
     await expect(
       convertToMdAsync(jfrFormatSpec, streamOf(bytes), options),
     ).resolves.toBe(md)
-    const conversionLogs = [
-      `debug: origin candidates, in priority order: async-profiler, jdk`,
-      `info: detected origin: async-profiler`,
-      `debug: async-profiler is named by the format's metadata`,
-      `warn: skipped 1 chunk cut off by the end of the input`,
-    ]
-    expectLogs([...conversionLogs, ...conversionLogs])
+    const warning = `warn: skipped 1 chunk cut off by the end of the input`
+    expectWarnings([warning, warning])
   })
 
   test(`rejects a recording whose only chunk is cut off`, async () => {
@@ -652,13 +647,6 @@ describe(`allocation event families`, () => {
   })
 })
 
-/** The lines a recording from {@link makeJfr} logs, which name async-profiler. */
-const ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: async-profiler, jdk`,
-  `info: detected origin: async-profiler`,
-  `debug: async-profiler is named by the format's metadata`,
-]
-
 describe(`malformed recordings`, () => {
   test(`reads constant pools that follow an empty unknown pool`, () => {
     const bytes = makeJfr({
@@ -758,10 +746,7 @@ describe(`malformed recordings`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 event with a field of an unreadable type`,
-    ])
+    expectWarnings([`warn: skipped 1 event with a field of an unreadable type`])
   })
 
   test(`skips an event referencing a missing stack trace, with a warning`, () => {
@@ -777,10 +762,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 event referencing a missing stack trace`,
-    ])
+    expectWarnings([`warn: skipped 1 event referencing a missing stack trace`])
   })
 
   test(`drops a frame referencing a missing method, with a warning`, () => {
@@ -809,10 +791,7 @@ describe(`malformed recordings`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 frame referencing a missing method`,
-    ])
+    expectWarnings([`warn: skipped 1 frame referencing a missing method`])
   })
 
   test(`rejects a recording whose only chunk's metadata offset is outside it`, () => {
@@ -862,8 +841,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 2 samples.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 constant pool entry with a length past its end`,
       `warn: skipped 1 event referencing a missing stack trace`,
     ])
@@ -880,8 +858,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 2,147,483,647 constant pool entries with fields past its end`,
     ])
   })
@@ -902,8 +879,7 @@ describe(`malformed recordings`, () => {
       const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
       expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-      expectLogs([
-        ...ORIGIN_LOGS,
+      expectWarnings([
         `warn: skipped 1 constant pool entry with fields past its end`,
       ])
     },
@@ -920,8 +896,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 19,998 constant pool entries with fields past its end`,
     ])
   })
@@ -940,10 +915,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 event with a field that is not a number`,
-    ])
+    expectWarnings([`warn: skipped 1 event with a field that is not a number`])
   })
 
   test(`skips a constant pool entry whose frames are not an array`, () => {
@@ -986,8 +958,7 @@ describe(`malformed recordings`, () => {
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(summaryLines(md)).toStrictEqual([`Collected 1 sample.`])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 byte from an event with an invalid size to the end of its chunk`,
     ])
   })

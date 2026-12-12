@@ -5,7 +5,7 @@ import {
   selfSizeTables,
 } from '../../modalities/heap-snapshot/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import { categoryTables, expectLogs } from '../../testing.ts'
+import { categoryTables, expectWarnings } from '../../testing.ts'
 import {
   convertBytesToMd,
   convertToMdAsync,
@@ -433,10 +433,7 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: jdk`,
-      `info: fallback origin: jdk`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 1 object record repeating an earlier object ID`,
     ])
   })
@@ -453,23 +450,13 @@ describe(`convert`, () => {
 })
 
 describe(`malformed dumps`, () => {
-  const originLogs = [
-    `debug: origin candidates, in priority order: jdk`,
-    `info: fallback origin: jdk`,
-    `debug: no entry marked another origin`,
-  ]
-
   test(`reads a segmented dump cut before its HEAP DUMP END record, with a warning`, () => {
     const complete = convert(holderGraph)
-    expectLogs(originLogs)
 
     // The HEAP DUMP END record is the last 9 bytes: a tag, a timestamp, and a
     // zero length.
     expect(convert(holderGraph.subarray(0, -9))).toBe(complete)
-    expectLogs([
-      ...originLogs,
-      `warn: the input ends before the HEAP DUMP END record`,
-    ])
+    expectWarnings([`warn: the input ends before the HEAP DUMP END record`])
   })
 
   /**
@@ -502,22 +489,19 @@ describe(`malformed dumps`, () => {
 
   test(`skips the rest of a heap dump record from a sub-record running past it, with a warning`, () => {
     const complete = convert(holderGraph)
-    expectLogs(originLogs)
 
     const md = convert(
       makeHprof({ ...HOLDER_GRAPH, heapSuffix: truncatedSubRecord }),
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 20 bytes from a heap dump sub-record running past its record to that record's end`,
     ])
   })
 
   test(`reads a dump cut inside a heap dump record, with a warning`, () => {
     const complete = convert(holderGraph)
-    expectLogs(originLogs)
 
     const md = convert(
       makeHprof({ ...HOLDER_GRAPH, heapSuffix: truncatedSubRecord }).subarray(
@@ -528,8 +512,7 @@ describe(`malformed dumps`, () => {
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 19 bytes from a heap dump sub-record running past its record to that record's end`,
       `warn: the input ends before the end of its last record`,
     ])
@@ -538,7 +521,6 @@ describe(`malformed dumps`, () => {
   test(`skips a sub-record whose header runs past the end of the input, with a warning`, () => {
     const unsegmented = { ...HOLDER_GRAPH, segmented: false }
     const complete = convert(makeHprof(unsegmented))
-    expectLogs(originLogs)
 
     // An instance dump's tag and the first bytes of its object ID, cut off
     // before the field that sizes it.
@@ -547,8 +529,7 @@ describe(`malformed dumps`, () => {
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 4 bytes from a heap dump sub-record running past its record to that record's end`,
     ])
   })
@@ -615,8 +596,7 @@ describe(`malformed dumps`, () => {
     expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
       [`com.example.Held ←.own– com.example.Derived`],
     ])
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 20 bytes of instance field values whose class or a superclass has no class dump`,
     ])
   })
@@ -659,8 +639,7 @@ describe(`malformed dumps`, () => {
       expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
         [`com.example.Held ←.own– com.example.Derived`],
       ])
-      expectLogs([
-        ...originLogs,
+      expectWarnings([
         `warn: skipped 8 bytes of instance field values whose class or a superclass has no class dump`,
       ])
     },
@@ -702,8 +681,7 @@ describe(`malformed dumps`, () => {
     expect(retainerPaths(md, `com.example.Held`)).toStrictEqual([
       [`com.example.Held ←.held– com.example.Holder`],
     ])
-    expectLogs([
-      ...originLogs,
+    expectWarnings([
       `warn: skipped 1 instance field value missing from the end of its instance's record`,
     ])
   })

@@ -9,7 +9,7 @@ import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
   categoryTables,
-  expectLogs,
+  expectWarnings,
   linesTables,
   profileTitles,
   summaryLines,
@@ -18,13 +18,6 @@ import { FormatParseError } from '../error.ts'
 import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { pprofFormatSpec } from './index.ts'
 import { makePprof } from './testing.ts'
-
-/** The lines a profile from {@link makePprof} logs, which marks no origin. */
-const ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-  `info: fallback origin: unknown`,
-  `debug: no entry marked another origin`,
-]
 
 describe(`parse and matches`, () => {
   test(`accepts a valid pprof`, () => {
@@ -138,10 +131,8 @@ describe(`parse and matches`, () => {
         normalizeProfileToMdOptions(),
       ),
     )
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 sample with fewer values than the profile has sample types`,
-      ...ORIGIN_LOGS,
     ])
   })
 })
@@ -800,8 +791,7 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 location line referencing a missing function`,
     ])
   })
@@ -843,10 +833,7 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 location referencing a missing mapping`,
-    ])
+    expectWarnings([`warn: skipped 1 location referencing a missing mapping`])
   })
 
   test(`names an unsymbolized location by its offset into the mapped file`, () => {
@@ -965,10 +952,7 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 sample referencing a missing location`,
-    ])
+    expectWarnings([`warn: skipped 1 sample referencing a missing location`])
   })
 
   test(`warns once for a skipped sample read by several profiles`, () => {
@@ -995,9 +979,6 @@ describe(`convert`, () => {
       normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 sample referencing a missing location`,
-    ])
+    expectWarnings([`warn: skipped 1 sample referencing a missing location`])
   })
 })

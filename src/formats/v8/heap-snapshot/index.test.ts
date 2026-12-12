@@ -7,7 +7,11 @@ import {
   selfSizeTables,
 } from '../../../modalities/heap-snapshot/testing.ts'
 import { normalizeProfileToMdOptions } from '../../../options.ts'
-import { categoryTables, expectLogs, summaryLines } from '../../../testing.ts'
+import {
+  categoryTables,
+  expectWarnings,
+  summaryLines,
+} from '../../../testing.ts'
 import { convertJsonToMd } from '../../testing.ts'
 import { v8HeapSnapshotFormatSpec } from './index.ts'
 import {
@@ -512,12 +516,6 @@ describe(`convert`, () => {
 })
 
 describe(`malformed snapshots`, () => {
-  const originLogs = [
-    `debug: origin candidates, in priority order: bun, node, chrome, profile-jl`,
-    `info: fallback origin: chrome`,
-    `debug: no entry marked another origin`,
-  ]
-
   // A synthetic root retaining one object.
   const makeSnapshot = ({
     toNode = 6,
@@ -606,7 +604,7 @@ describe(`malformed snapshots`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Held 16\u{A0}B over 2 nodes and 0 edges, including 16\u{A0}B from 1 unreachable node.`,
     ])
-    expectLogs([...originLogs, `warn: skipped 1 edge pointing at no node`])
+    expectWarnings([`warn: skipped 1 edge pointing at no node`])
   })
 
   test(`rejects nodes cut short within a node`, () => {
@@ -693,7 +691,7 @@ describe(`malformed snapshots`, () => {
 
       const md = convert(snapshot)
       expect(md).toBe(convert(makeSnapshot()))
-      expectLogs([...originLogs, warning, ...originLogs])
+      expectWarnings([warning])
     },
   )
 

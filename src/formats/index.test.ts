@@ -4,7 +4,7 @@ import { ProfilerMdError } from '../error.ts'
 import { streamOf } from '../helpers/testing.ts'
 import { selfTimeTables } from '../modalities/call-stack-profile/testing.ts'
 import type { ProfileToMdOptions } from '../options.ts'
-import { expectLogs } from '../testing.ts'
+import { expectLogs, ORIGIN_CANDIDATES_LOG } from '../testing.ts'
 import { unclassifiedParseFailures } from './error.ts'
 import {
   diffProfiles,
@@ -81,11 +81,11 @@ describe.each(INPUTS)(`$scenario data`, ({ format, base, current }) => {
     expect(specified).toBe(detected)
     expectLogs([
       `info: detected format: ${format}`,
-      expect.stringContaining(`debug: origin candidates`),
+      ORIGIN_CANDIDATES_LOG,
       expect.stringContaining(`info: fallback origin`),
       `debug: no entry marked another origin`,
       `info: specified format: ${format}`,
-      expect.stringContaining(`debug: origin candidates`),
+      ORIGIN_CANDIDATES_LOG,
       expect.stringContaining(`info: fallback origin`),
       `debug: no entry marked another origin`,
     ])
@@ -466,7 +466,7 @@ test.each([
 
   expectLogs([
     `info: detected format: collapsed`,
-    expect.stringContaining(`debug: origin candidates`),
+    ORIGIN_CANDIDATES_LOG,
     `info: fallback origin: unknown`,
     `debug: no entry marked another origin`,
     `warn: matchEntry ignored because it pairs entries only across a diff\n  hint: call diffProfiles to compare two profiles`,

@@ -5,7 +5,7 @@ import {
   selfSizeTables,
 } from '../../modalities/heap-snapshot/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import { categoryTables, expectLogs, summaryLines } from '../../testing.ts'
+import { categoryTables, expectWarnings, summaryLines } from '../../testing.ts'
 import { convertJsonToMd } from '../testing.ts'
 import { jscHeapSnapshotFormatSpec } from './index.ts'
 import {
@@ -290,12 +290,8 @@ describe(`malformed snapshots`, () => {
   test(`reads a class name that is not a string as a missing one`, () => {
     convert({ ...snapshot, nodeClassNames: [`<root>`, 5] })
 
-    expectLogs([
-      `debug: origin candidates, in priority order: bun, safari`,
-      `info: fallback origin: safari`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 1 class name reference matching no entry in nodeClassNames`,
-      `info: default entry filter ignored because it hides every node, so all nodes are shown`,
     ])
   })
 
@@ -338,10 +334,7 @@ describe(`malformed snapshots`, () => {
     expect(selfSizeTables(md)).toStrictEqual([
       [{ '%': `25.0%`, Size: `16 B`, Instances: `1`, Constructor: `Foo` }],
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: bun, safari`,
-      `info: fallback origin: safari`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 1 class name reference matching no entry in nodeClassNames`,
     ])
   })
@@ -379,11 +372,6 @@ describe(`malformed snapshots`, () => {
     expect(selfSizeRetainerPathTables(md, `Foo`)).toStrictEqual([
       [{ '%': `100.0%`, Size: `16 B`, Nodes: `1`, Path: `Foo ← (GC root)` }],
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: bun, safari`,
-      `info: fallback origin: safari`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 edges referencing a missing node`,
-    ])
+    expectWarnings([`warn: skipped 2 edges referencing a missing node`])
   })
 })

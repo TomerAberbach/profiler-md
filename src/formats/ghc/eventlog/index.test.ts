@@ -4,7 +4,7 @@ import {
   selfTimeTables,
 } from '../../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../../options.ts'
-import { expectLogs, summaryLines } from '../../../testing.ts'
+import { expectWarnings, summaryLines } from '../../../testing.ts'
 import { convertBytesToMd, noopRecordTally } from '../../testing.ts'
 import { ghcEventlogFormatSpec } from './index.ts'
 import { makeGhcEventlog, undeclaredEvent } from './testing.ts'
@@ -25,13 +25,6 @@ const COST_CENTRES = [
     srcLoc: `src/Parse.hs:(20,1)-(28,17)`,
   },
   { id: 3, label: `GC`, module: `GC`, srcLoc: `<built-in>` },
-]
-
-/** The lines every conversion of a log logs about its origin. */
-const ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: ghc`,
-  `info: fallback origin: ghc`,
-  `debug: no entry marked another origin`,
 ]
 
 describe(`matches`, () => {
@@ -83,8 +76,7 @@ describe(`parse`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 2 samples referencing a missing cost centre`,
     ])
   })
@@ -103,8 +95,7 @@ describe(`parse`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 2 samples whose event ends before its stack`,
     ])
   })
@@ -164,10 +155,7 @@ describe(`parse`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 4.0ms over 4 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: the input ends before the end-of-data marker`,
-    ])
+    expectWarnings([`warn: the input ends before the end-of-data marker`])
   })
 
   test(`rejects a log cut short before its first sample as cut short`, () => {

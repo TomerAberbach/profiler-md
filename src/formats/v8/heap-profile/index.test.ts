@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { selfSizeTables } from '../../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../../options.ts'
-import { callersTables, expectLogs, summaryLines } from '../../../testing.ts'
+import {
+  callersTables,
+  expectWarnings,
+  summaryLines,
+} from '../../../testing.ts'
 import { convertJsonToMd } from '../../testing.ts'
 import { v8HeapProfileFormatSpec } from './index.ts'
 import type { V8HeapProfileNode } from './parse.ts'
@@ -142,12 +146,6 @@ describe(`convert`, () => {
 })
 
 describe(`malformed profiles`, () => {
-  const originLogs = [
-    `debug: origin candidates, in priority order: node, chrome`,
-    `info: fallback origin: chrome`,
-    `debug: no entry marked another origin`,
-  ]
-
   const foo = makeNode(2, `foo`, { url: `file:///project/a.js` })
   const sample = { size: 100, nodeId: 2, ordinal: 1 }
 
@@ -190,7 +188,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Recorded 100\u{A0}B over 1 sample (100\u{A0}B per sample).`,
     ])
-    expectLogs([...originLogs, `warn: ${warning}`])
+    expectWarnings([`warn: ${warning}`])
   })
 
   test(`skips nodes of another shape, with a warning`, () => {
@@ -211,6 +209,6 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Recorded 100\u{A0}B over 1 sample (100\u{A0}B per sample).`,
     ])
-    expectLogs([...originLogs, `warn: skipped 2 nodes of another shape`])
+    expectWarnings([`warn: skipped 2 nodes of another shape`])
   })
 })

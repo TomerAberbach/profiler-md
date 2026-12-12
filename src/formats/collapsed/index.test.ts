@@ -7,7 +7,7 @@ import {
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
-  expectLogs,
+  expectWarnings,
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
@@ -74,10 +74,7 @@ describe(`lines without a numeric count`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([`Collected 5 samples.`])
-    expectLogs([
-      `debug: origin candidates, in priority order: py-spy, tachyon, async-profiler, eflambe, nix, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 1 line with an invalid sample count`,
       `warn: skipped 1 line without a sample count`,
     ])

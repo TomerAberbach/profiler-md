@@ -4,7 +4,13 @@ import {
   totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import { expectLogs, profileTitles, summaryLines } from '../../testing.ts'
+import {
+  expectLogs,
+  expectWarnings,
+  ORIGIN_CANDIDATES_LOG,
+  profileTitles,
+  summaryLines,
+} from '../../testing.ts'
 import { convertJsonToMd } from '../testing.ts'
 import { speedscopeFormatSpec } from './index.ts'
 import {
@@ -208,7 +214,7 @@ describe(`convert`, () => {
     )
 
     expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
+      ORIGIN_CANDIDATES_LOG,
       `info: detected origin: py-spy`,
       `debug: py-spy is named by the format's metadata`,
     ])
@@ -318,12 +324,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 1 sample (2.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 samples referencing a missing frame`,
-    ])
+    expectWarnings([`warn: skipped 2 samples referencing a missing frame`])
   })
 
   test(`skips samples without a weight, with a warning`, () => {
@@ -337,12 +338,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 1 sample (2.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 samples without a weight`,
-    ])
+    expectWarnings([`warn: skipped 2 samples without a weight`])
   })
 
   test(`shows a frame of another shape as anonymous, with a warning`, () => {
@@ -376,12 +372,7 @@ describe(`malformed profiles`, () => {
         },
       ],
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 1 frame of another shape`,
-    ])
+    expectWarnings([`warn: skipped 1 frame of another shape`])
   })
 
   test.each([
@@ -411,12 +402,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 1 sample (2.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-      `warn: ${warning}`,
-    ])
+    expectWarnings([`warn: ${warning}`])
   })
 
   test(`skips a profile of another shape, with a warning`, () => {
@@ -437,12 +423,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 1 sample (2.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: pyinstrument, py-spy, dotnet-trace, rbspy, excimer`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 profiles of another shape`,
-    ])
+    expectWarnings([`warn: skipped 2 profiles of another shape`])
   })
 
   test.each([

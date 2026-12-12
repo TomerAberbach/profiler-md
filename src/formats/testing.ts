@@ -4,6 +4,7 @@ import { expect, inject } from 'vitest'
 import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
 import { SAMPLES } from '../modalities/metrics.ts'
 import type { NormalizedProfileToMdOptions } from '../options.ts'
+import { ORIGIN_CANDIDATES_LOG } from '../testing.ts'
 import { aggregatePreparedInputs, prepareParseResult } from './aggregate.ts'
 import { parseExampleFilename } from './examples.ts'
 import { formatAggregatedInputs } from './format.ts'
@@ -52,7 +53,7 @@ export const detectionLogs = (filename: string, md: string): unknown[] => {
   const logs: unknown[] = [`info: detected format: ${format}`]
   if (!md.startsWith(`No profiles were recorded.`)) {
     logs.push(
-      expect.stringMatching(/^debug: origin candidates, in priority order: /u),
+      ORIGIN_CANDIDATES_LOG,
       expect.stringMatching(
         new RegExp(`^info: (?:detected|fallback) origin: ${origin}$`, `u`),
       ),
