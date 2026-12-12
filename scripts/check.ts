@@ -50,13 +50,19 @@ type StepResult = {
 type StopReason = `interrupted` | `timed out`
 
 const main = async (): Promise<void> => {
-  const parsed = parseCheckArgs()
-  if (!parsed) {
-    process.exitCode = 2
-    return
+  const {
+    positionals: groupNames,
+    values: { 'timeout-minutes': timeoutMinutes },
+  } = parseArgs({
+    options: { 'timeout-minutes': { type: `string` } },
+    allowPositionals: true,
+  })
+  if (timeoutMinutes !== undefined && !(Number(timeoutMinutes) > 0)) {
+    throw new Error(
+      `--timeout-minutes must be a positive number, got: ${timeoutMinutes}`,
+    )
   }
-
-  const { groups, timeoutMinutes } = parsed
+  const groups = selectGroups(groupNames)
   installStopHandlers(timeoutMinutes)
 
   const logDirectory = mkdtempSync(join(tmpdir(), `profiler-md-check-`))
@@ -68,74 +74,33 @@ const main = async (): Promise<void> => {
   reportResults(groups, groupResults, logDirectory)
 }
 
-/** Writes the problem and returns `undefined` when the arguments are invalid. */
-const parseCheckArgs = ():
-  { groups: Group[]; timeoutMinutes: number | undefined } | undefined => {
-  let parsed
-  try {
-    parsed = parseArgs({
-      options: { 'timeout-minutes': { type: `string` } },
-      allowPositionals: true,
-    })
-  } catch (error) {
-    process.stderr.write(`${(error as Error).message}\n`)
-    return undefined
-  }
-
-  const timeout = parsed.values[`timeout-minutes`]
-  const timeoutMinutes =
-    timeout === undefined ? undefined : parseTimeoutMinutes(timeout)
-  if (timeoutMinutes === null) {
-    return undefined
-  }
-
-  const groups = selectGroups(parsed.positionals)
-  return groups && { groups, timeoutMinutes }
-}
-
-/** Writes the problem and returns `null` when the value is invalid. */
-const parseTimeoutMinutes = (value: string): number | null => {
-  const minutes = Number(value)
-  if (Number.isFinite(minutes) && minutes > 0) {
-    return minutes
-  }
-
-  process.stderr.write(
-    `invalid --timeout-minutes, expected a positive number, got: ${value}\n`,
+const selectGroups = (names: string[]): Group[] => {
+  const unknownNames = names.filter(
+    name => !GROUPS.some(group => group.name === name),
   )
-  return null
+  if (unknownNames.length > 0) {
+    throw new Error(
+      `unknown check group, got: ${unknownNames.join(`, `)}\n  hint: pass one of ${GROUPS.map(({ name }) => name).join(`, `)}`,
+    )
+  }
+  return names.length === 0
+    ? GROUPS
+    : GROUPS.filter(({ name }) => names.includes(name))
 }
 
-/** Writes the problem and returns `undefined` when a name is unknown. */
-const selectGroups = (names: string[]): Group[] | undefined => {
-  if (names.length === 0) {
-    return GROUPS
-  }
-
-  const groups: Group[] = []
-  for (const name of new Set(names)) {
-    const group = GROUPS.find(group => group.name === name)
-    if (!group) {
-      process.stderr.write(
-        `unknown check group, got: ${name}\n  hint: pass one of ${GROUPS.map(({ name }) => name).join(`, `)}\n`,
-      )
-      return undefined
-    }
-    groups.push(group)
-  }
-  return groups
-}
-
-const installStopHandlers = (timeoutMinutes: number | undefined): void => {
+const installStopHandlers = (timeoutMinutes: string | undefined): void => {
   process.on(`SIGINT`, () => stop(`interrupted`))
   process.on(`SIGTERM`, () => stop(`interrupted`))
   if (timeoutMinutes !== undefined) {
-    setTimeout(() => {
-      process.stderr.write(
-        `Timed out after ${timeoutMinutes} minutes, stopping the running checks\n`,
-      )
-      stop(`timed out`)
-    }, timeoutMinutes * 60_000).unref()
+    setTimeout(
+      () => {
+        process.stderr.write(
+          `Timed out after ${timeoutMinutes} minutes, stopping the running checks\n`,
+        )
+        stop(`timed out`)
+      },
+      Number(timeoutMinutes) * 60_000,
+    ).unref()
   }
   // A reader such as `head` that exits early closes the pipe.
   process.stderr.on(`error`, () => {

@@ -267,27 +267,23 @@ const fenceLength = (markdown: string): number =>
 const excerptFence = `\``.repeat(fenceLength(excerpt))
 
 const original = readFileSync(`readme.md`, `utf8`)
+const sections = {
+  EXAMPLE_OUTPUT: `${excerptFence}md\n${excerpt}\n${excerptFence}`,
+  CLI_EXAMPLES: `\`\`\`sh\n${formatUsageExamples()}\`\`\``,
+  CLI_HELP: `\`\`\`sh\n$ profiler-md --help\n${help.trimEnd()}\n\`\`\``,
+  LANGUAGE_MATRIX: languageMatrix(),
+}
 let readme = original
-
-readme = readme.replace(
-  /<!-- EXAMPLE_OUTPUT START -->[\s\S]*?<!-- EXAMPLE_OUTPUT END -->/u,
-  `<!-- EXAMPLE_OUTPUT START -->\n\n${excerptFence}md\n${excerpt}\n${excerptFence}\n\n<!-- EXAMPLE_OUTPUT END -->`,
-)
-
-readme = readme.replace(
-  /<!-- CLI_EXAMPLES START -->[\s\S]*?<!-- CLI_EXAMPLES END -->/u,
-  `<!-- CLI_EXAMPLES START -->\n\n\`\`\`sh\n${formatUsageExamples()}\`\`\`\n\n<!-- CLI_EXAMPLES END -->`,
-)
-
-readme = readme.replace(
-  /<!-- CLI_HELP START -->[\s\S]*?<!-- CLI_HELP END -->/u,
-  `<!-- CLI_HELP START -->\n\n\`\`\`sh\n$ profiler-md --help\n${help.trimEnd()}\n\`\`\`\n\n<!-- CLI_HELP END -->`,
-)
-
-readme = readme.replace(
-  /<!-- LANGUAGE_MATRIX START -->[\s\S]*?<!-- LANGUAGE_MATRIX END -->/u,
-  `<!-- LANGUAGE_MATRIX START -->\n\n${languageMatrix()}\n\n<!-- LANGUAGE_MATRIX END -->`,
-)
+for (const [name, content] of Object.entries(sections)) {
+  readme = readme.replace(
+    new RegExp(
+      String.raw`(?<=<!-- ${name} START -->\n)[\s\S]*?(?=\n<!-- ${name} END -->)`,
+      `u`,
+    ),
+    // A function, because a string's `$` sequences are replaced
+    () => `\n${content}\n`,
+  )
+}
 
 if (check) {
   if (original !== readme) {
