@@ -4,12 +4,13 @@ import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import type { Diff, FunctionIdMatcher } from '../diff.ts'
-import { breakdownLimit, selectLargestChanges } from '../format.ts'
 import type { NamedFunction } from '../format.ts'
 import {
+  breakdownLimit,
   breakdownSentence,
   formatBreakdown,
   selectLargest,
+  selectLargestChanges,
 } from '../ranking.ts'
 import type { AggregatedProfileEntry } from '../registry.ts'
 import type { Table } from '../table.ts'

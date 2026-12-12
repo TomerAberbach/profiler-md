@@ -111,6 +111,30 @@ export const diffAggregatedHeapSnapshots = (
   }
 }
 
+/** {@link snapshot} as the current side of a diff with an empty base side. */
+export const currentHeapSnapshot = (
+  snapshot: AggregatedHeapSnapshot,
+): AggregatedHeapSnapshotDiff => ({
+  base: {
+    ...snapshot,
+    heldSize: 0,
+    edgeCount: 0,
+    nodeCategoryToStats: new Map(),
+    unreachableStats: { size: 0, nodeCount: 0 },
+    constructors: [],
+    functions: [],
+    strings: [],
+  },
+  current: snapshot,
+  nodeCategoryToStats: matchDiffedMaps([], snapshot.nodeCategoryToStats),
+  constructors: snapshot.constructors.map(current =>
+    entityDiffOf(undefined, current),
+  ),
+  functions: snapshot.functions.map(current =>
+    entityDiffOf(undefined, current),
+  ),
+})
+
 /**
  * Assigns a side's merged entities' retentions from one pass, so they count the
  * nodes their unmerged entities retain only together.
@@ -170,10 +194,15 @@ const matchDiffedEntities = (
     matchLocationOf(options),
   )
   copyMergedIdentities(matches)
-  return matches.map(({ base, current }) => {
-    const { name, nameLocation, location, category } = (current ?? base)!
-    return { name, nameLocation, location, category, base, current }
-  })
+  return matches.map(({ base, current }) => entityDiffOf(base, current))
+}
+
+const entityDiffOf = (
+  base: DiffedHeapSnapshotEntity | undefined,
+  current: DiffedHeapSnapshotEntity | undefined,
+): AggregatedHeapSnapshotEntityDiff => {
+  const { name, nameLocation, location, category } = (current ?? base)!
+  return { name, nameLocation, location, category, base, current }
 }
 
 const linelessOwnKeys = (

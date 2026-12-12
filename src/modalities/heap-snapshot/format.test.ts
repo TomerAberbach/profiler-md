@@ -312,6 +312,54 @@ describe(`formatHeapSnapshot`, () => {
     ])
   })
 
+  test(`lists retainer paths of 0 bytes in the order recorded`, () => {
+    const edge: RetainerPathEdge = { type: `property`, name: `p` }
+    const first = { id: 0, name: `First` }
+    const second = { id: 0, name: `Second` }
+    const selfSizes = [0, 0, 0]
+    const constructor = makeAggregatedHeapSnapshotConstructor({
+      name: `Widget`,
+      selfSize: 0,
+      retainedSize: 0,
+      instanceCount: selfSizes.length,
+    })
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        constructors: [constructor],
+        instanceSizes: selfSizes,
+      }),
+      ...makeRetainerHops([
+        [{ edge, retainer: first }],
+        [{ edge, retainer: second }],
+        [{ edge, retainer: second }],
+      ]),
+    }
+
+    const md = mdastToMarkdown(
+      formatHeapSnapshot(
+        snapshot,
+        resolveProfileToMdOptions({ baseURL: `/project`, topN: 8 }),
+      ),
+    )
+
+    expect(selfSizeRetainerPathTables(md, `Widget`)).toStrictEqual([
+      [
+        {
+          '%': `0.0%`,
+          Size: `0 B`,
+          Nodes: `1`,
+          Path: `Widget ←.p– First`,
+        },
+        {
+          '%': `0.0%`,
+          Size: `0 B`,
+          Nodes: `2`,
+          Path: `Widget ←.p– Second`,
+        },
+      ],
+    ])
+  })
+
   describe(`retainer path notes`, () => {
     /** A snapshot of {@link entities}, whose node 0 is retained by {@link edge}. */
     const snapshotOf = (

@@ -17,16 +17,16 @@ import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
 import { mapDiff, matchDiffedMaps } from '../diff.ts'
 import type { Diff, DiffSides } from '../diff.ts'
-import { breakdownLimit } from '../format.ts'
-import type { EntityNoun } from '../format.ts'
 import { formatProseValue } from '../measure.ts'
 import { metricsEqual } from '../metric.ts'
 import {
+  breakdownLimit,
   breakdownSentence,
   formatBreakdown,
   formatRanking,
   selectLargest,
 } from '../ranking.ts'
+import type { EntityNoun } from '../ranking.ts'
 import { formatTable } from '../table.ts'
 import type { Table } from '../table.ts'
 import {
@@ -511,8 +511,7 @@ const formatPopulation = <Event extends AggregatedTraceEntity>(
   const categories = subsectionCategories(
     events,
     view.options.minCategoryShare,
-    ({ base }) => (base ? selfValueOf(base) : 0),
-    ({ current }) => (current ? selfValueOf(current) : 0),
+    event => selfValueOf(event),
   )
   return section({
     title,

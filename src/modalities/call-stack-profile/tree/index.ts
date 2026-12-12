@@ -3,10 +3,10 @@ import { selectTopN } from '../../../helpers/heap.ts'
 import { code, paragraph } from '../../../helpers/markdown.ts'
 import { isSyntheticEntry } from '../../../options.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
-import { selectLargestChanges, unchangedDiffSentence } from '../../format.ts'
 import { selfValueOf } from '../../function/index.ts'
 import type { DiffMeasure, Measure } from '../../function/index.ts'
 import { phraseOf } from '../../measure.ts'
+import { selectLargestChanges, unchangedDiffSentence } from '../../ranking.ts'
 import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileFunction,
