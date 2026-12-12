@@ -11,6 +11,8 @@ modalities
 ├── metric.ts             # Recorded metric types, constructors, and equality
 ├── metrics.ts            # The named metric constants, and parsing of an input's unit/name strings to them
 ├── measure.ts            # Metric phrasing and cell formatting shared across modalities
+├── view.ts               # The View a section takes: a single input or a diff, its sides, and its entry filter
+├── ranking.ts            # Formats a ranking and a breakdown for either type of view
 ├── change.ts             # Diff notation: a change's sign, its percentage, and `new` and `removed`
 ├── <modality>/           # One per modality (e.g. heap-snapshot): aggregate.ts, diff.ts, table.ts, format.ts, and modality.ts, its registered ModalitySpec
 └── trace/gc.ts           # A shared trace event constructor: one per event several formats record, so each names its category, attributes, and gauges alike
@@ -28,6 +30,10 @@ modalities
 
 ## Formatting
 
+- Build a section with `section()` in `src/helpers/section.ts` and nest the
+  sections it contains in its `children`. The nesting sets each heading's level,
+  and a section whose children format as nothing is omitted, so NEVER pass a
+  heading level or check for an empty section
 - Select a ranking's top N with a heap instead of fully sorting its rows
 - Rank a call stack profile's or call graph's rows by the magnitude of their
   values, and drop only a row whose value is 0, because a profile made by
@@ -59,13 +65,13 @@ modalities
   heading is one of these. NEVER name a heading after what its rows are grouped
   by
 
-  | Role           | Names                                                | Examples                                                           |
-  | -------------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
-  | Entity section | The rows, with the ranking's direction               | `Hottest functions`, `Largest constructors`, `Longest async spans` |
-  | Measure        | What ranks the rows                                  | `Self time`, `Retained size`, `Elapsed time`                       |
-  | Partition      | A subset of the same rows                            | `Categories` › `Ours`, `Regressions`                               |
-  | Breakdown      | The breakdown's rows, then the entity it breaks down | `Lines`, `Callers`, `Retainer paths`, `Attribute values`           |
-  | View           | The form the section shows the whole profile in      | `Call tree`                                                        |
+  | Role               | Names                                                | Examples                                                           |
+  | ------------------ | ---------------------------------------------------- | ------------------------------------------------------------------ |
+  | Entity section     | The rows, with the ranking's direction               | `Hottest functions`, `Largest constructors`, `Longest async spans` |
+  | Measure            | What ranks the rows                                  | `Self time`, `Retained size`, `Elapsed time`                       |
+  | Partition          | A subset of the same rows                            | `Categories` › `Ours`, `Regressions`                               |
+  | Breakdown          | The breakdown's rows, then the entity it breaks down | `Lines`, `Callers`, `Retainer paths`, `Attribute values`           |
+  | Whole-profile form | The form the section shows the whole profile in      | `Call tree`                                                        |
 
 - Open an entity section with a definition of its rows only where its heading
   uses a term the reader has not met (`Longest async spans`). State what the
@@ -89,10 +95,13 @@ modalities
 
 ## Diffing
 
+- One function formats a section of a single input and of a diff, because a
+  single input is the current side of a diff whose base side has no entities.
+  NEVER write a `formatDiffX` beside a `formatX`. Check `view.type` only where
+  the two outputs differ in what they show
 - A diff shows every section, column, filter, and label that a single input
-  shows. Change the single input's output and the diff's in one commit, or file
-  an issue for the one left out. `/port-to-diff` describes what a diff adds.
-  `src/example-outputs/parity.test.ts` fails when an example's sections or
+  shows. File an issue for one left out. `/port-to-diff` describes what a diff
+  adds. `src/example-outputs/parity.test.ts` fails when an example's sections or
   columns differ. Add an exception there as `accepted` or `todo`, with a comment
   above it explaining why the two should differ, or linking the issue that
   removes the difference
