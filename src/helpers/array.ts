@@ -14,11 +14,9 @@ type TypedArray =
 type TypedArrayConstructor<T extends TypedArray> = new (length: number) => T
 
 /**
- * A {@link TypedArray} wrapper that's growable.
- *
- * It's useful when the maximum length is unknown, whether because the indices
- * are sequential IDs that arrive out of order, or because the elements are
- * appended one batch at a time.
+ * A growable {@link TypedArray}, for when the maximum length is unknown,
+ * whether because the indices are sequential IDs that arrive out of order, or
+ * because the elements are appended one batch at a time.
  */
 export class DynamicTypedArray<T extends TypedArray> {
   #array: T

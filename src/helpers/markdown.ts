@@ -158,7 +158,6 @@ export const headingNameLocationKey = (heading: Heading): string | null => {
 export const nameLocationKey = (name: string, location: string): string =>
   `${name} (${location})`
 
-/** The text content of a phrase. */
 export const phraseText = (phrase: Phrase): string =>
   typeof phrase === `string` ? phrase : phrase.map(nodeText).join(``)
 
@@ -173,7 +172,6 @@ export const capitalizePhrase = (phrase: Phrase): Phrase => {
     : phrase
 }
 
-/** Joins phrases like {@link formatConjunction}. */
 export const conjunctionPhrase = (phrases: Phrase[]): PhrasingContent[] => {
   let index = 0
   return conjunctionParts(phrases.map(phraseText)).flatMap(({ type, value }) =>
@@ -181,7 +179,6 @@ export const conjunctionPhrase = (phrases: Phrase[]): PhrasingContent[] => {
   )
 }
 
-/** The concatenated text content of a node's subtree. */
 export const nodeText = (node: Nodes): string => {
   if (`value` in node) {
     return node.value

@@ -1,7 +1,6 @@
 import { DynamicTypedArray } from './array.ts'
 import { ByteQueue, concatUint8Arrays, SizeLimitError } from './bytes.ts'
 
-/** The little-endian magic that begins an LZ4 frame. */
 const FRAME_MAGIC = 0x18_4d_22_04
 
 /** The first and last of the 16 magics reserved for skippable frames. */

@@ -1,9 +1,8 @@
 /**
- * Returns how many bits of {@link mask} are set.
+ * Counts up to the 53 bits a number holds exactly, because it divides rather
+ * than shifting. A bitwise operator works on 32 bits alone.
  *
- * Divides rather than shifting, so a mask wider than the 32 bits a bitwise
- * operator works on is counted too, up to the 53 bits a number holds exactly.
- * A negative mask counts nothing.
+ * Returns 0 for a negative mask.
  */
 export const bitCount = (mask: number): number => {
   let count = 0
