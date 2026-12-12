@@ -604,34 +604,6 @@ export const mergeStrings = <Key>(
   return keyToMerged
 }
 
-/**
- * A diff's retainer paths, and its retainer paths within a node's dominator
- * with each side's function interning a node's path within one.
- */
-export type DiffRetainerPaths = {
-  paths: RetainerPaths
-  within: Record<
-    `base` | `current`,
-    (nodeOrdinal: number, dominatorOrdinal: number) => number
-  > & { paths: RetainerPaths }
-}
-
-export const diffRetainerPaths = (
-  diff: AggregatedHeapSnapshotDiff,
-  options: FormattingProfileToMdOptions,
-): DiffRetainerPaths => {
-  const paths = new RetainerPaths(options)
-  const withinPaths = new RetainerPaths(options, { isWithinDominator: true })
-  return {
-    paths,
-    within: {
-      paths: withinPaths,
-      base: withinPaths.pathWithinNodeIn(diff.base),
-      current: withinPaths.pathWithinNodeIn(diff.current),
-    },
-  }
-}
-
 /** What a snapshot provides to walk its nodes' retainer paths. */
 export type PathSnapshot = Pick<
   AggregatedHeapSnapshot,
@@ -656,7 +628,7 @@ export class RetainerPaths {
 
   /** The options the paths' steps are formatted and keyed under. */
   public readonly options: FormattingProfileToMdOptions
-  readonly #isWithinDominator: boolean
+  readonly #mergesElements: boolean
 
   /** By path ID, each path's first step and the ID of the rest. */
   readonly #steps: (RetainerPathStep | undefined)[] = [undefined, undefined]
@@ -693,15 +665,15 @@ export class RetainerPaths {
   >()
 
   /**
-   * Paths within a dominator end at the dominator, and record each element
-   * edge as any element, so the elements of one array share a path.
+   * Merging elements records each element edge as any element, so the elements
+   * of one array share a path.
    */
   public constructor(
     options: FormattingProfileToMdOptions,
-    { isWithinDominator = false }: { isWithinDominator?: boolean } = {},
+    { mergesElements = false }: { mergesElements?: boolean } = {},
   ) {
     this.options = options
-    this.#isWithinDominator = isWithinDominator
+    this.#mergesElements = mergesElements
   }
 
   /**
@@ -725,6 +697,7 @@ export class RetainerPaths {
       (ordinal, path) => {
         ordinalToPath![ordinal] = path
       },
+      false,
     )
     return nodeOrdinal => {
       ordinalToPath ??= new Int32Array(snapshot.nodeCount).fill(-1)
@@ -752,6 +725,7 @@ export class RetainerPaths {
       (ordinal, path) => {
         ordinalToPath.set(ordinal, path)
       },
+      true,
     )
     return (nodeOrdinal, withinOrdinal) => {
       if (withinOrdinal !== dominatorOrdinal) {
@@ -772,6 +746,7 @@ export class RetainerPaths {
     snapshot: PathSnapshot,
     memoizedPathOf: (nodeOrdinal: number) => number,
     memoizePath: (nodeOrdinal: number, path: number) => void,
+    isWithinDominator: boolean,
   ): (nodeOrdinal: number) => number {
     // Sparse, since a path reaches few of the nodes.
     const ordinalToRetainer: RetainerNode[] = []
@@ -802,8 +777,7 @@ export class RetainerPaths {
         // bookkeeping that never points to user code. A path within a
         // dominator ends before the internal nodes near the GC root, so it
         // keeps every step.
-        const isRestEmpty =
-          path === RetainerPaths.ROOT && !this.#isWithinDominator
+        const isRestEmpty = path === RetainerPaths.ROOT && !isWithinDominator
         if (!(isRestEmpty && internal)) {
           // A dominator retains many nodes, so it's read and its label
           // formatted once. Formats name the GC root differently or not at
@@ -976,7 +950,7 @@ export class RetainerPaths {
     index: number | undefined,
   ): SourceLocation | undefined {
     if (index === undefined) {
-      return this.#steps[this.#locatedPathOf(path)]?.retainer.location
+      return this.#steps[this.#pathToLocated[path]!]?.retainer.location
     }
     for (let skipped = 0; skipped < index; skipped++) {
       path = this.#rests[path]!
@@ -1023,15 +997,18 @@ export class RetainerPaths {
     retainerLabel: string,
   ): number {
     const pathEdge =
-      this.#isWithinDominator && edge.type === `element`
-        ? ANY_ELEMENT_EDGE
-        : edge
+      this.#mergesElements && edge.type === `element` ? ANY_ELEMENT_EDGE : edge
     const key = `${rest}\0${formatRetainerEdgeLabel(pathEdge, this.options)}\0${retainerLabel}`
     let path = this.#stepKeyToPath.get(key)
     if (path === undefined) {
       path = this.#steps.length
       this.#steps.push({ edge: pathEdge, retainer })
       this.#rests.push(rest)
+      this.#pathToLocated.push(
+        retainer.location?.line === undefined
+          ? this.#pathToLocated[rest]!
+          : path,
+      )
       this.#stepKeyToPath.set(key, path)
     }
     return path
@@ -1055,25 +1032,6 @@ export class RetainerPaths {
       this.#keyToId.set(key, id)
     }
     return id
-  }
-
-  #locatedPathOf(path: number): number {
-    const unlocated: number[] = []
-    let located = this.#pathToLocated[path]
-    while (located === undefined) {
-      if (this.#steps[path]!.retainer.location?.line !== undefined) {
-        located = path
-        break
-      }
-      unlocated.push(path)
-      path = this.#rests[path]!
-      located = this.#pathToLocated[path]
-    }
-    this.#pathToLocated[path] = located
-    for (const unlocatedPath of unlocated) {
-      this.#pathToLocated[unlocatedPath] = located
-    }
-    return located
   }
 }
 
@@ -1154,7 +1112,7 @@ type DiffedJointlyRetainedNodeGroup = RetainerGroup & {
 export const matchConstructorRetainerGroups = (
   diff: AggregatedHeapSnapshotDiff,
   constructor: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
-  retainerPaths: DiffRetainerPaths,
+  paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<DiffedConstructorRetainerGroup>[] =>
   matchRetainerGroups(
@@ -1163,19 +1121,19 @@ export const matchConstructorRetainerGroups = (
         diff.base,
         constructor.base,
         formatRetainerName(constructor, options),
-        retainerPaths.paths,
+        paths,
         options,
       ),
       current: groupConstructorNodes(
         diff.current,
         constructor.current,
         formatRetainerName(constructor, options),
-        retainerPaths.paths,
+        paths,
         options,
       ),
     },
     diff,
-    retainerPaths.paths,
+    paths,
     options,
   )
 
@@ -1297,28 +1255,22 @@ export type DiffedRetainedNodeGroup = RetainerGroup & {
 export const matchFunctionRetainedNodeGroups = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
-  retainerPaths: DiffRetainerPaths,
+  withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<DiffedRetainedNodeGroup>[] =>
   matchRetainerGroups(
     {
-      base: groupFunctionRetainedNodes(
-        diff,
-        fn,
-        `base`,
-        retainerPaths,
-        options,
-      ),
+      base: groupFunctionRetainedNodes(diff, fn, `base`, withinPaths, options),
       current: groupFunctionRetainedNodes(
         diff,
         fn,
         `current`,
-        retainerPaths,
+        withinPaths,
         options,
       ),
     },
     diff,
-    retainerPaths.within.paths,
+    withinPaths,
     options,
   )
 
@@ -1331,14 +1283,14 @@ export const groupFunctionRetainedNodes = (
   diff: AggregatedHeapSnapshotDiff,
   fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
   side: `base` | `current`,
-  retainerPaths: DiffRetainerPaths,
+  withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): DiffedRetainedNodeGroup[] => {
   const entity = fn[side]
   if (!entity) {
     return []
   }
-  const pathOf = newRetainedNodePathOf(entity, side, retainerPaths, options)
+  const pathOf = newRetainedNodePathOf(entity, diff[side], withinPaths, options)
   const keyToGroup = new Map<number | string, DiffedRetainedNodeGroup>()
   for (const retainedNode of shownRetainedNodes(entity, diff[side], options)) {
     const { node } = retainedNode
@@ -1363,11 +1315,11 @@ export const groupFunctionRetainedNodes = (
  */
 const newRetainedNodePathOf = (
   fn: DiffedHeapSnapshotFunction,
-  side: `base` | `current`,
-  { within }: DiffRetainerPaths,
+  snapshot: PathSnapshot,
+  withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): ((retainedNode: ShownRetainedNode) => number) => {
-  const pathWithin = within[side]
+  const pathWithin = withinPaths.pathWithinNodeIn(snapshot)
   const stepToFunction: RetainerPathStep = {
     edge: {
       type: `several-instance-paths`,
@@ -1378,7 +1330,7 @@ const newRetainedNodePathOf = (
   return ({ node, retainingOrdinal, isJointlyRetained }) => {
     const path = pathWithin(node.id, retainingOrdinal)
     return isJointlyRetained
-      ? within.paths.pathEndingWith(path, stepToFunction)
+      ? withinPaths.pathEndingWith(path, stepToFunction)
       : path
   }
 }

@@ -8,17 +8,16 @@ import type {
 import { formatRetainerName } from '../../src/modalities/heap-snapshot/aggregate.ts'
 import {
   diffAggregatedHeapSnapshots,
-  diffRetainerPaths,
   groupConstructorNodes,
   groupFunctionRetainedNodes,
   matchRetainerGroups,
   retainerEdgeMatchKey,
+  RetainerPaths,
 } from '../../src/modalities/heap-snapshot/diff.ts'
 import type {
   DiffedConstructorRetainerGroup,
   DiffedRetainedNodeGroup,
   RetainerGroup,
-  RetainerPaths,
 } from '../../src/modalities/heap-snapshot/diff.ts'
 import type {
   FormattingProfileToMdOptions,
@@ -60,7 +59,8 @@ export const retainerGroupInputs = (
   retainedNodeGroups: RetainerGroupInput<DiffedRetainedNodeGroup>
 } => {
   const diff = diffAggregatedHeapSnapshots(base, current, options)
-  const retainerPaths = diffRetainerPaths(diff, options)
+  const paths = new RetainerPaths(options)
+  const withinPaths = new RetainerPaths(options, { mergesElements: true })
 
   /** Each entity both sides have, with its groups of each side. */
   const setsOf = <Entity extends { base?: unknown; current?: unknown }, Group>(
@@ -78,13 +78,13 @@ export const retainerGroupInputs = (
     instanceGroups: {
       base,
       current,
-      paths: retainerPaths.paths,
+      paths,
       sets: setsOf(diff.constructors, (constructor, side) =>
         groupConstructorNodes(
           diff[side],
           constructor[side],
           formatRetainerName(constructor, options),
-          retainerPaths.paths,
+          paths,
           options,
         ),
       ),
@@ -92,9 +92,9 @@ export const retainerGroupInputs = (
     retainedNodeGroups: {
       base,
       current,
-      paths: retainerPaths.within.paths,
+      paths: withinPaths,
       sets: setsOf(diff.functions, (fn, side) =>
-        groupFunctionRetainedNodes(diff, fn, side, retainerPaths, options),
+        groupFunctionRetainedNodes(diff, fn, side, withinPaths, options),
       ),
     },
   }

@@ -25,6 +25,7 @@ import {
   subsectionCategories,
 } from '../category.ts'
 import { formatChange } from '../change.ts'
+import { mapDiff } from '../diff.ts'
 import type { EntryDiff } from '../diff.ts'
 import {
   breakdownLimit,
@@ -59,7 +60,6 @@ import {
   shownRetainedNodes,
 } from './aggregate.ts'
 import {
-  diffRetainerPaths,
   groupConstructorNodes,
   hasUnknownValue,
   matchConstructorRetainerGroups,
@@ -76,7 +76,6 @@ import type {
   DiffedHeapSnapshotConstructor,
   DiffedHeapSnapshotEntity,
   DiffedHeapSnapshotFunction,
-  DiffRetainerPaths,
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
@@ -97,7 +96,6 @@ export const formatHeapSnapshot = (
   snapshot: AggregatedHeapSnapshot,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
-  const hasLocation = hasAnyLocation(snapshot)
   const sectionOptions = resolveEntryFilter({
     options,
     formatsAnyEntry:
@@ -112,35 +110,41 @@ export const formatHeapSnapshot = (
       snapshot.strings.some(string => showEntry(string, snapshot.context)),
     entities: `node`,
   })
-  const { result: sections, edgeTypes } = ShownRetainerPaths.record(
-    new RetainerPaths(sectionOptions),
-    shownPaths => [
-      ...formatLargestConstructors({
-        snapshot,
-        hasLocation,
-        shownPaths,
-        options: sectionOptions,
-      }),
-      ...formatLargestFunctions({
-        snapshot,
-        hasLocation,
-        shownPaths,
-        options: sectionOptions,
-      }),
-      ...formatLargestStrings({
-        snapshot,
-        shownPaths,
-        options: sectionOptions,
-      }),
-    ],
-  )
+  const shownPaths = new ShownRetainerPaths(new RetainerPaths(sectionOptions))
+  const section = {
+    snapshot,
+    hasLocation: hasAnyLocation(snapshot),
+    shownPaths,
+    options: sectionOptions,
+  }
+  const sections = [
+    ...formatLargestConstructors(section),
+    ...formatLargestFunctions(section),
+    ...formatLargestStrings(section),
+  ]
   return [
     heading(1, `Heap snapshot`),
     ...formatOverallSummary(snapshot),
     ...formatBaseURLNote(options),
-    ...formatSeveralPathsNote(edgeTypes),
+    ...formatSeveralPathsNote(shownPaths),
     ...sections,
   ]
+}
+
+/** What every section of a heap snapshot formats from. */
+type SnapshotSection = {
+  snapshot: AggregatedHeapSnapshot
+  hasLocation: boolean
+  shownPaths: ShownRetainerPaths
+  options: FormattingProfileToMdOptions
+}
+
+/** What every section of a heap snapshot diff formats from. */
+type DiffSection = {
+  diff: AggregatedHeapSnapshotDiff
+  hasLocation: boolean
+  shownPaths: ShownRetainerPaths
+  options: FormattingProfileToMdOptions
 }
 
 /** The nodes the snapshot records, which excludes the nodes the parser added. */
@@ -199,7 +203,6 @@ export const formatHeapSnapshotDiff = (
   diff: AggregatedHeapSnapshotDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
-  const hasLocation = hasAnyLocation(diff)
   const sectionOptions = resolveEntryFilter({
     options,
     showsAnyEntry: showEntry =>
@@ -218,32 +221,23 @@ export const formatHeapSnapshotDiff = (
       diff.current.strings.length > 0,
     entities: `node`,
   })
-  const retainerPaths = diffRetainerPaths(diff, sectionOptions)
-  const { result: sections, edgeTypes } = ShownRetainerPaths.record(
-    retainerPaths.paths,
-    shownPaths => [
-      ...formatDiffConstructors({
-        diff,
-        hasLocation,
-        retainerPaths,
-        shownPaths,
-        options: sectionOptions,
-      }),
-      ...formatDiffFunctions({
-        diff,
-        hasLocation,
-        retainerPaths,
-        shownPaths,
-        options: sectionOptions,
-      }),
-      ...formatDiffStrings({ diff, shownPaths, options: sectionOptions }),
-    ],
-  )
+  const shownPaths = new ShownRetainerPaths(new RetainerPaths(sectionOptions))
+  const section = {
+    diff,
+    hasLocation: hasAnyLocation(diff),
+    shownPaths,
+    options: sectionOptions,
+  }
+  const sections = [
+    ...formatDiffConstructors(section),
+    ...formatDiffFunctions(section),
+    ...formatDiffStrings(section),
+  ]
   return [
     heading(1, `Heap snapshot diff`),
     ...formatDiffSummary(diff),
     ...formatBaseURLNote(options),
-    ...formatSeveralPathsNote(edgeTypes),
+    ...formatSeveralPathsNote(shownPaths),
     ...sections,
   ]
 }
@@ -299,28 +293,24 @@ const formatDiffCategoryTable = (
     return []
   }
 
-  const baseTotal = base.heldSize
-  const currentTotal = current.heldSize
   const categories = sortDiffCategories(nodeCategoryToStats, [
-    { valueOf: ({ size }) => size, baseTotal, currentTotal },
+    {
+      valueOf: ({ size }) => size,
+      baseTotal: base.heldSize,
+      currentTotal: current.heldSize,
+    },
   ])
   return [
     formatDiffTable(
       categoryColumns,
-      categories.map(([category, { base, current }]) => ({
-        base: base && {
+      categories.map(([category, stats]) =>
+        mapDiff(stats, ({ size, nodeCount }, side) => ({
           category,
-          size: base.size,
-          nodeCount: base.nodeCount,
-          total: baseTotal,
-        },
-        current: current && {
-          category,
-          size: current.size,
-          nodeCount: current.nodeCount,
-          total: currentTotal,
-        },
-      })),
+          size,
+          nodeCount,
+          total: diff[side].heldSize,
+        })),
+      ),
     ),
   ]
 }
@@ -335,58 +325,19 @@ const hasAnyLocation = ({
   constructors.some(constructor => constructor.location) ||
   functions.some(fn => fn.location)
 
-/** A built value, and the edge types of the paths formatted to build it. */
-type RecordedRetainerPaths<Result> = {
-  result: Result
-  edgeTypes: ReadonlySet<RetainerPathEdgeType>
-}
-
-type RetainerPathEdgeType = RetainerPathEdge[`type`]
-
 /**
  * Formats the retainer paths a document shows, recording the types of their
  * edges so the document explains the notation it shows. Path text comes only
- * from here, and only while a recording runs.
+ * from here.
  */
 class ShownRetainerPaths {
+  public readonly paths: RetainerPaths
+  public readonly edgeTypes = new Set<RetainerPathEdge[`type`]>()
   readonly #options: FormattingProfileToMdOptions
-  readonly #paths: RetainerPaths
-  readonly #recordings: Set<RetainerPathEdgeType>[] = []
 
-  private constructor(paths: RetainerPaths) {
+  public constructor(paths: RetainerPaths) {
+    this.paths = paths
     this.#options = paths.options
-    this.#paths = paths
-  }
-
-  public get paths(): RetainerPaths {
-    return this.#paths
-  }
-
-  /**
-   * Runs {@link build} with a new instance reading nodes' paths from
-   * {@link paths} and formatting them under its options, as {@link record}
-   * does.
-   */
-  public static record<Result>(
-    paths: RetainerPaths,
-    build: (paths: ShownRetainerPaths) => Result,
-  ): RecordedRetainerPaths<Result> {
-    const shownPaths = new ShownRetainerPaths(paths)
-    return shownPaths.record(() => build(shownPaths))
-  }
-
-  /**
-   * Runs {@link build}, recording the edge types of the paths it formats. A
-   * path formatted in a nested recording is recorded in every enclosing one.
-   */
-  public record<Result>(build: () => Result): RecordedRetainerPaths<Result> {
-    const edgeTypes = new Set<RetainerPathEdgeType>()
-    this.#recordings.push(edgeTypes)
-    try {
-      return { result: build(), edgeTypes }
-    } finally {
-      this.#recordings.pop()
-    }
   }
 
   /**
@@ -394,7 +345,7 @@ class ShownRetainerPaths {
    * {@link snapshot}, the path {@link ofNode} formats.
    */
   public pathOf(snapshot: PathSnapshot): (nodeOrdinal: number) => number {
-    return this.#paths.pathOfNodeIn(snapshot)
+    return this.paths.pathOfNodeIn(snapshot)
   }
 
   public ofNode(snapshot: PathSnapshot, nodeOrdinal: number): string {
@@ -408,7 +359,7 @@ class ShownRetainerPaths {
   public ofPath(node: NodeLabel, path: number): string {
     return path === RetainerPaths.UNREACHABLE
       ? `${formatRetainerName(node, this.#options)} (unreachable)`
-      : this.ofSteps(node, this.#paths.stepsOf(path))
+      : this.ofSteps(node, this.paths.stepsOf(path))
   }
 
   /**
@@ -423,7 +374,7 @@ class ShownRetainerPaths {
     return isJointlyRetained
       ? this.ofPath(
           snapshot.retainerOf(node.id),
-          this.#paths.pathThroughJointlyRetainedNodeIn(
+          this.paths.pathThroughJointlyRetainedNodeIn(
             snapshot,
             node.id,
             retainingOrdinal,
@@ -439,17 +390,11 @@ class ShownRetainerPaths {
    * has a label, inside the arrow to its retainer (e.g. `Entry ←.value– Item`).
    */
   public ofSteps(node: NodeLabel, steps: readonly RetainerPathStep[]): string {
-    if (this.#recordings.length === 0) {
-      throw new Error(`retainer path formatted outside a recording`)
-    }
-
     const nodeName = formatRetainerName(node, this.#options)
     return steps.length === 0
       ? `${nodeName} ← ${GC_ROOT_NAME}`
       : steps.reduce((path, { edge, retainer }) => {
-          for (const edgeTypes of this.#recordings) {
-            edgeTypes.add(edge.type)
-          }
+          this.edgeTypes.add(edge.type)
           const edgeLabel = formatRetainerEdgeLabel(edge, this.#options)
           return `${path} ${edgeLabel ? `←${edgeLabel}–` : `←`} ${formatRetainerLabel(retainer, this.#options)}`
         }, nodeName)
@@ -460,9 +405,9 @@ class ShownRetainerPaths {
  * The note explaining the several retainers and several instance paths steps,
  * which any section showing retainer paths can contain.
  */
-const formatSeveralPathsNote = (
-  edgeTypes: ReadonlySet<RetainerPathEdgeType>,
-): RootContent[] =>
+const formatSeveralPathsNote = ({
+  edgeTypes,
+}: ShownRetainerPaths): RootContent[] =>
   edgeTypes.has(`several-retainers`) || edgeTypes.has(`several-instance-paths`)
     ? [
         paragraph(
@@ -471,17 +416,8 @@ const formatSeveralPathsNote = (
       ]
     : []
 
-const formatLargestConstructors = ({
-  snapshot,
-  hasLocation,
-  shownPaths,
-  options,
-}: {
-  snapshot: AggregatedHeapSnapshot
-  hasLocation: boolean
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatLargestConstructors = (section: SnapshotSection): RootContent[] => {
+  const { snapshot, options } = section
   // Resolved once for both rankings: a category qualifies for a subsection by
   // its share of the shown constructors' summed self size, which the ranking it
   // appears under doesn't change.
@@ -495,24 +431,9 @@ const formatLargestConstructors = ({
 
   return formatSectionGroup(
     [heading(2, `Largest constructors`)],
-    [
-      ...formatLargestSizeConstructors({
-        snapshot,
-        hasLocation,
-        categories,
-        shownPaths,
-        options,
-        size: SELF_SIZE,
-      }),
-      ...formatLargestSizeConstructors({
-        snapshot,
-        hasLocation,
-        categories,
-        shownPaths,
-        options,
-        size: RETAINED_SIZE,
-      }),
-    ],
+    [SELF_SIZE, RETAINED_SIZE].flatMap(size =>
+      formatLargestSizeConstructors(section, categories, size),
+    ),
   )
 }
 
@@ -607,21 +528,12 @@ const retainedNodesHeader = (
   ),
 ]
 
-const formatLargestSizeConstructors = ({
-  snapshot,
-  hasLocation,
-  categories,
-  shownPaths,
-  options,
-  size,
-}: {
-  snapshot: AggregatedHeapSnapshot
-  hasLocation: boolean
-  categories: HeapSnapshotNodeCategory[]
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-  size: ConstructorSize
-}): RootContent[] => {
+const formatLargestSizeConstructors = (
+  section: SnapshotSection,
+  categories: HeapSnapshotNodeCategory[],
+  size: ConstructorSize,
+): RootContent[] => {
+  const { snapshot, hasLocation, options } = section
   const { sizeOf, prose } = size
   const { heldSize, constructors, context } = snapshot
 
@@ -639,14 +551,7 @@ const formatLargestSizeConstructors = ({
 
   const largestInstanceSections = ranking.displayedEntities.flatMap(
     constructor =>
-      formatLargestConstructorInstances({
-        constructor,
-        snapshot,
-        size,
-        shownPaths,
-        hasLocation,
-        options,
-      }),
+      formatLargestConstructorInstances(section, constructor, size),
   )
 
   return [
@@ -674,21 +579,11 @@ const formatLargestSizeConstructors = ({
   ]
 }
 
-const formatLargestConstructorInstances = ({
-  constructor,
-  snapshot,
-  size,
-  shownPaths,
-  hasLocation,
-  options,
-}: {
-  constructor: AggregatedHeapSnapshotConstructor
-  snapshot: AggregatedHeapSnapshot
-  size: ConstructorSize
-  shownPaths: ShownRetainerPaths
-  hasLocation: boolean
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatLargestConstructorInstances = (
+  { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
+  constructor: AggregatedHeapSnapshotConstructor,
+  size: ConstructorSize,
+): RootContent[] => {
   const { sizeOf } = size
   const largestRetainerGroups = selectTopN(
     constructorRetainerGroups(constructor, snapshot, size, shownPaths, options),
@@ -738,17 +633,8 @@ const constructorRetainerGroups = (
     options,
   )
 
-const formatLargestFunctions = ({
-  snapshot,
-  hasLocation,
-  shownPaths,
-  options,
-}: {
-  snapshot: AggregatedHeapSnapshot
-  hasLocation: boolean
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatLargestFunctions = (section: SnapshotSection): RootContent[] => {
+  const { snapshot, hasLocation, shownPaths, options } = section
   const { functions, context } = snapshot
 
   const largestFunctions = selectTopN(
@@ -761,13 +647,7 @@ const formatLargestFunctions = ({
   }
 
   const retainedSections = largestFunctions.flatMap(fn =>
-    formatFunctionRetainedNodes({
-      fn,
-      snapshot,
-      shownPaths,
-      hasLocation,
-      options,
-    }),
+    formatFunctionRetainedNodes(section, fn),
   )
 
   return [
@@ -783,19 +663,10 @@ const formatLargestFunctions = ({
   ]
 }
 
-const formatFunctionRetainedNodes = ({
-  fn,
-  snapshot,
-  shownPaths,
-  hasLocation,
-  options,
-}: {
-  fn: AggregatedHeapSnapshotFunction
-  snapshot: AggregatedHeapSnapshot
-  shownPaths: ShownRetainerPaths
-  hasLocation: boolean
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatFunctionRetainedNodes = (
+  { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
+  fn: AggregatedHeapSnapshotFunction,
+): RootContent[] => {
   const retainedNodes = selectTopN(
     [...shownRetainedNodes(fn, snapshot, options)],
     breakdownLimit(options),
@@ -825,11 +696,7 @@ const formatLargestStrings = ({
   snapshot,
   shownPaths,
   options,
-}: {
-  snapshot: AggregatedHeapSnapshot
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+}: SnapshotSection): RootContent[] => {
   const { strings, context } = snapshot
   const mergedStrings = mergeShownStrings(
     strings.filter(string => options.showEntry(string, context)),
@@ -889,19 +756,8 @@ const mergeShownStrings = (
   ).values(),
 ]
 
-const formatDiffConstructors = ({
-  diff,
-  hasLocation,
-  retainerPaths,
-  shownPaths,
-  options,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  hasLocation: boolean
-  retainerPaths: DiffRetainerPaths
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatDiffConstructors = (section: DiffSection): RootContent[] => {
+  const { diff, shownPaths, options } = section
   // Resolved once for both rankings: a category qualifies for a subsection by
   // its share of the shown constructors' summed self size, which the ranking it
   // appears under doesn't change.
@@ -914,34 +770,35 @@ const formatDiffConstructors = ({
     entity => entity.current?.selfSize ?? 0,
   )
 
-  const constructorRetainerGroupDiffs = memoizeConstructorRetainerGroupDiffs(
-    diff,
-    retainerPaths,
-    options,
-  )
+  // Both rankings break down the same groups.
+  const constructorToGroupDiffs = new Map<
+    AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
+    EntryDiff<DiffedConstructorRetainerGroup>[]
+  >()
+  const retainerGroupDiffsOf: ConstructorRetainerGroupDiffs = constructor => {
+    let groupDiffs = constructorToGroupDiffs.get(constructor)
+    if (!groupDiffs) {
+      groupDiffs = matchConstructorRetainerGroups(
+        diff,
+        constructor,
+        shownPaths.paths,
+        options,
+      )
+      constructorToGroupDiffs.set(constructor, groupDiffs)
+    }
+    return groupDiffs
+  }
 
   return formatSectionGroup(
     [heading(2, `Largest constructors`)],
-    [
-      ...formatDiffSizeConstructors({
-        diff,
-        hasLocation,
+    [SELF_SIZE, RETAINED_SIZE].flatMap(size =>
+      formatDiffSizeConstructors(
+        section,
         categories,
-        constructorRetainerGroupDiffs,
-        shownPaths,
-        options,
-        size: SELF_SIZE,
-      }),
-      ...formatDiffSizeConstructors({
-        diff,
-        hasLocation,
-        categories,
-        constructorRetainerGroupDiffs,
-        shownPaths,
-        options,
-        size: RETAINED_SIZE,
-      }),
-    ],
+        retainerGroupDiffsOf,
+        size,
+      ),
+    ),
   )
 }
 
@@ -949,51 +806,13 @@ type ConstructorRetainerGroupDiffs = (
   constructor: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
 ) => EntryDiff<DiffedConstructorRetainerGroup>[]
 
-/**
- * Pairs each constructor's retainer groups once, because both rankings break
- * down the same groups.
- */
-const memoizeConstructorRetainerGroupDiffs = (
-  diff: AggregatedHeapSnapshotDiff,
-  retainerPaths: DiffRetainerPaths,
-  options: FormattingProfileToMdOptions,
-): ConstructorRetainerGroupDiffs => {
-  const constructorToRetainerGroupDiffs = new Map<
-    AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>,
-    EntryDiff<DiffedConstructorRetainerGroup>[]
-  >()
-  return constructor => {
-    let groupDiffs = constructorToRetainerGroupDiffs.get(constructor)
-    if (!groupDiffs) {
-      groupDiffs = matchConstructorRetainerGroups(
-        diff,
-        constructor,
-        retainerPaths,
-        options,
-      )
-      constructorToRetainerGroupDiffs.set(constructor, groupDiffs)
-    }
-    return groupDiffs
-  }
-}
-
-const formatDiffSizeConstructors = ({
-  diff,
-  hasLocation,
-  categories,
-  constructorRetainerGroupDiffs,
-  shownPaths,
-  options,
-  size,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  hasLocation: boolean
-  categories: HeapSnapshotNodeCategory[]
-  constructorRetainerGroupDiffs: ConstructorRetainerGroupDiffs
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-  size: ConstructorSize
-}): RootContent[] => {
+const formatDiffSizeConstructors = (
+  section: DiffSection,
+  categories: HeapSnapshotNodeCategory[],
+  retainerGroupDiffsOf: ConstructorRetainerGroupDiffs,
+  size: ConstructorSize,
+): RootContent[] => {
+  const { diff, hasLocation, shownPaths, options } = section
   const { sizeOf, prose } = size
   const ranking = selectDiffEntities(
     diff.constructors,
@@ -1003,17 +822,13 @@ const formatDiffSizeConstructors = ({
     categories,
   )
 
-  const sideRowOf = (total: number, entity?: DiffedHeapSnapshotEntity) =>
-    entity && {
+  const rowOf = (constructor: AggregatedHeapSnapshotEntityDiff) =>
+    mapDiff(constructor, (entity, side) => ({
       entity,
       size: sizeOf(entity),
-      total,
+      total: diff[side].heldSize,
       instanceCount: entity.instanceCount,
-    }
-  const rowOf = ({ base, current }: AggregatedHeapSnapshotEntityDiff) => ({
-    base: sideRowOf(diff.base.heldSize, base),
-    current: sideRowOf(diff.current.heldSize, current),
-  })
+    }))
 
   return formatDiffEntitySections({
     prose,
@@ -1024,14 +839,24 @@ const formatDiffSizeConstructors = ({
       formatSectionGroup(
         retainerPathsHeader(size, `with the largest change in`),
         constructors.flatMap(constructor =>
-          formatDiffConstructorInstances({
-            diff,
-            constructor,
-            groupDiffs: constructorRetainerGroupDiffs(constructor),
+          formatDiffEntityGroups({
+            section,
+            entity: constructor,
+            groupDiffs: retainerGroupDiffsOf(constructor),
             sizeOf,
-            shownPaths,
-            hasLocation,
-            options,
+            countOf: group => group.nodeCount,
+            totalOf: sizeOf,
+            headingLevel: 5,
+            columns: constructorRetainerGroupColumns,
+            rowOf: (group, size, total, side) => ({
+              size,
+              total,
+              nodeCount: group.nodeCount,
+              retainerPath: shownPaths.ofPath(
+                retainerGroupLabel(group, diff[side], constructor),
+                group.path,
+              ),
+            }),
           }),
         ),
       ),
@@ -1059,57 +884,8 @@ const retainerGroupLabel = (
   return onlyInstance?.name ? onlyInstance : constructor
 }
 
-const formatDiffConstructorInstances = ({
-  diff,
-  constructor,
-  groupDiffs,
-  sizeOf,
-  shownPaths,
-  hasLocation,
-  options,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  constructor: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotConstructor>
-  groupDiffs: EntryDiff<DiffedConstructorRetainerGroup>[]
-  sizeOf: ConstructorSize[`sizeOf`]
-  shownPaths: ShownRetainerPaths
-  hasLocation: boolean
-  options: FormattingProfileToMdOptions
-}): RootContent[] =>
-  formatDiffEntityGroups({
-    entity: constructor,
-    groupDiffs,
-    sizeOf,
-    countOf: group => group.nodeCount,
-    totalOf: sizeOf,
-    headingLevel: 5,
-    columns: constructorRetainerGroupColumns,
-    rowOf: (group, size, total, side) => ({
-      size,
-      total,
-      nodeCount: group.nodeCount,
-      retainerPath: shownPaths.ofPath(
-        retainerGroupLabel(group, diff[side], constructor),
-        group.path,
-      ),
-    }),
-    hasLocation,
-    options,
-  })
-
-const formatDiffFunctions = ({
-  diff,
-  hasLocation,
-  retainerPaths,
-  shownPaths,
-  options,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  hasLocation: boolean
-  retainerPaths: DiffRetainerPaths
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+const formatDiffFunctions = (section: DiffSection): RootContent[] => {
+  const { diff, hasLocation, shownPaths, options } = section
   const ranking = selectDiffEntities(
     diff.functions,
     fn => fn.retainedSize,
@@ -1117,13 +893,10 @@ const formatDiffFunctions = ({
     options,
   )
 
-  const rowOf = ({
-    base,
-    current,
-  }: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>) => ({
-    base: base && functionRowOf(base, diff.base, shownPaths),
-    current: current && functionRowOf(current, diff.current, shownPaths),
-  })
+  const rowOf = (
+    fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
+  ) =>
+    mapDiff(fn, (entity, side) => functionRowOf(entity, diff[side], shownPaths))
 
   return formatDiffEntitySections({
     prose: FUNCTIONS_PROSE,
@@ -1131,26 +904,19 @@ const formatDiffFunctions = ({
     ranking,
     rowOf,
     formatDetailSections: functions => {
-      const retained = shownPaths.record(() =>
-        functions.flatMap(fn =>
-          formatDiffFunctionRetainedNodes({
-            diff,
-            fn,
-            retainerPaths,
-            shownPaths,
-            hasLocation,
-            options,
-          }),
-        ),
+      const withinPaths = new RetainerPaths(options, { mergesElements: true })
+      const sections = functions.flatMap(fn =>
+        formatDiffFunctionRetainedNodes(section, fn, withinPaths),
       )
       return formatSectionGroup(
         retainedNodesHeader(
           `with the largest change in`,
-          retained.edgeTypes.has(`any-element`)
+          // Only a path within a dominator groups an array's elements.
+          shownPaths.edgeTypes.has(`any-element`)
             ? phrasing` ${inlineCode(`[]`)} stands for any element of an array.`
             : [],
         ),
-        retained.result,
+        sections,
       )
     },
   })
@@ -1179,29 +945,16 @@ const pathCellsOf = (
   examplePath: shownPaths.ofNode(snapshot, id),
 })
 
-const formatDiffFunctionRetainedNodes = ({
-  diff,
-  fn,
-  retainerPaths,
-  shownPaths,
-  hasLocation,
-  options,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>
-  retainerPaths: DiffRetainerPaths
-  shownPaths: ShownRetainerPaths
-  hasLocation: boolean
-  options: FormattingProfileToMdOptions
-}): RootContent[] =>
-  formatDiffEntityGroups({
+const formatDiffFunctionRetainedNodes = (
+  section: DiffSection,
+  fn: AggregatedHeapSnapshotEntityDiff<DiffedHeapSnapshotFunction>,
+  withinPaths: RetainerPaths,
+): RootContent[] => {
+  const { diff, hasLocation, shownPaths, options } = section
+  return formatDiffEntityGroups({
+    section,
     entity: fn,
-    groupDiffs: matchFunctionRetainedNodeGroups(
-      diff,
-      fn,
-      retainerPaths,
-      options,
-    ),
+    groupDiffs: matchFunctionRetainedNodeGroups(diff, fn, withinPaths, options),
     sizeOf: group => group.selfSize,
     totalOf: side => side.retainedSize,
     headingLevel: 4,
@@ -1209,16 +962,12 @@ const formatDiffFunctionRetainedNodes = ({
     rowOf: (group, size, total) => ({
       entity: group.node,
       retainedSize: group.retainedSize,
-      path: shownPaths.ofSteps(
-        group.node,
-        retainerPaths.within.paths.stepsOf(group.path),
-      ),
+      path: shownPaths.ofSteps(group.node, withinPaths.stepsOf(group.path)),
       size,
       total,
     }),
-    hasLocation,
-    options,
   })
+}
 
 /**
  * An entity's groups whose size changed the most either way, paired across the
@@ -1232,6 +981,7 @@ const formatDiffEntityGroups = <
   Group extends RetainerGroup,
   Row,
 >({
+  section: { hasLocation, options },
   entity,
   groupDiffs,
   sizeOf,
@@ -1240,9 +990,8 @@ const formatDiffEntityGroups = <
   headingLevel,
   columns,
   rowOf,
-  hasLocation,
-  options,
 }: {
+  section: DiffSection
   entity: AggregatedHeapSnapshotEntityDiff<Entity>
   groupDiffs: EntryDiff<Group>[]
   sizeOf: (group: Group) => number
@@ -1263,8 +1012,6 @@ const formatDiffEntityGroups = <
     total: number,
     side: `base` | `current`,
   ) => Row
-  hasLocation: boolean
-  options: FormattingProfileToMdOptions
 }): RootContent[] => {
   const changedGroups = selectLargestChanges(
     groupDiffs,
@@ -1280,22 +1027,16 @@ const formatDiffEntityGroups = <
     return []
   }
 
-  const sideRowOf = (side: `base` | `current`, group: Group | undefined) => {
-    const sideEntity = entity[side]
-    return (
-      sideEntity &&
-      group &&
-      rowOf(group, sizeOf(group), totalOf(sideEntity), side)
-    )
-  }
   return [
     formatEntityHeading(headingLevel, entity, hasLocation, options),
     formatDiffTable(
       columns,
-      changedGroups.map(({ base, current }) => ({
-        base: sideRowOf(`base`, base),
-        current: sideRowOf(`current`, current),
-      })),
+      changedGroups.map(groupDiff =>
+        mapDiff(groupDiff, (group, side) =>
+          // Only an entity a side has groups nodes on it.
+          rowOf(group, sizeOf(group), totalOf(entity[side]!), side),
+        ),
+      ),
     ),
   ]
 }
@@ -1304,11 +1045,7 @@ const formatDiffStrings = ({
   diff,
   shownPaths,
   options,
-}: {
-  diff: AggregatedHeapSnapshotDiff
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}): RootContent[] => {
+}: DiffSection): RootContent[] => {
   const strings = matchStrings(diff, shownPaths.paths, options)
   const categories = subsectionCategories(
     strings,
@@ -1325,10 +1062,10 @@ const formatDiffStrings = ({
     categories,
   )
 
-  const rowOf = ({ base, current }: HeapSnapshotStringDiff) => ({
-    base: base && stringRowOf(base, diff.base, shownPaths),
-    current: current && stringRowOf(current, diff.current, shownPaths),
-  })
+  const rowOf = (string: HeapSnapshotStringDiff) =>
+    mapDiff(string, (merged, side) =>
+      stringRowOf(merged, diff[side], shownPaths),
+    )
 
   // Resolved across every displayed string, so all the tables share a column.
   const hasValues = shownDiffEntities(BYTES_METRIC.improvement, ranking).some(
