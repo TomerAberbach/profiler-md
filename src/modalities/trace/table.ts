@@ -119,10 +119,10 @@ type BreakdownStatsRow = StatsRow<AggregatedTraceBreakdownStats>
  * one of the row's events where the table has a `Time` column.
  */
 const breakdownStatsColumns = <Row extends BreakdownStatsRow>(
-  options: StatsColumnOptions,
+  hasTime: boolean,
 ): Table<Row> => [
-  ...statsColumns<Row>(options),
-  ...(options.hasTime
+  ...statsColumns<Row>({ hasTime, hasPercent: true }),
+  ...(hasTime
     ? meanAndMaxColumns<Row>(
         ({ stats }) => meanOf(stats.time, stats.count),
         ({ stats }) => stats.max,
@@ -169,14 +169,14 @@ export const threadColumns = (
   { header: `Thread`, cellOf: ({ name }) => codeCell(name) },
 ]
 
-export type NamedBreakdownRow = BreakdownStatsRow & { name: string }
+type NamedBreakdownRow = BreakdownStatsRow & { name: string }
 
 /** A table of {@link entity} rows breaking down one event, named last. */
 export const namedBreakdownColumns = (
   entity: string,
-  options: StatsColumnOptions,
+  options: { hasTime: boolean },
 ): Table<NamedBreakdownRow> => [
-  ...breakdownStatsColumns<NamedBreakdownRow>(options),
+  ...breakdownStatsColumns<NamedBreakdownRow>(options.hasTime),
   { header: entity, cellOf: ({ name }) => codeCell(name) },
 ]
 
@@ -190,7 +190,7 @@ export const attributeValueColumns = ({
 }: {
   hasTime: boolean
 }): Table<AttributeValueRow> => [
-  ...breakdownStatsColumns<AttributeValueRow>({ hasTime, hasPercent: true }),
+  ...breakdownStatsColumns<AttributeValueRow>(hasTime),
   { header: `Attribute`, cellOf: ({ key }) => codeCell(key) },
   {
     header: `Value`,
