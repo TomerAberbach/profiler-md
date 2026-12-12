@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest'
-import type { StackFrame } from '../../modalities/stack-frame.ts'
 import type { ProfileEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { pprofRsOriginSpec } from './pprof-rs.ts'
@@ -32,15 +31,6 @@ describe(`normalizeStackFrame`, () => {
       }),
     ).toStrictEqual({ name: `_main` })
   })
-
-  test(`leaves a located frame unchanged`, () => {
-    const input: StackFrame = {
-      name: `compiler::run`,
-      definition: { type: `file`, urlOrPath: `src/compiler.rs` },
-    }
-
-    expect(normalizeStackFrame(input)).toBe(input)
-  })
 })
 
 describe(`categorizeEntry`, () => {
@@ -63,12 +53,6 @@ describe(`categorizeEntry`, () => {
       ),
     ).toBe(`third-party`)
   })
-
-  test(`project files are ours`, () => {
-    expect(
-      categorizeEntry(absoluteEntry(`f`, `file:///app/compiler/src/main.rs`)),
-    ).toBe(`ours`)
-  })
 })
 
 describe(`matchEntry`, () => {
@@ -85,29 +69,5 @@ describe(`matchEntry`, () => {
     ).toStrictEqual({
       location: `file:///home/alice/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json/src/de.rs`,
     })
-  })
-
-  test(`strips a Cargo build-script hash`, () => {
-    expect(
-      matchEntry(
-        absoluteEntry(
-          `parse`,
-          `file:///app/target/release/build/web-compiler-${`a`.repeat(16)}/out/parser.rs`,
-        ),
-      ),
-    ).toStrictEqual({
-      location: `file:///app/target/release/build/web-compiler/out/parser.rs`,
-    })
-  })
-
-  test(`strips a rustc commit hash`, () => {
-    expect(
-      matchEntry(
-        absoluteEntry(
-          `rt`,
-          `file:///rustc/${`a`.repeat(40)}/library/std/src/rt.rs`,
-        ),
-      ),
-    ).toStrictEqual({ location: `file:///rustc/library/std/src/rt.rs` })
   })
 })

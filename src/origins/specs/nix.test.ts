@@ -91,6 +91,7 @@ describe(`normalizeStackFrame`, () => {
       name: `binaryMerge`,
       definition: { type: `file`, urlOrPath: `${NIXPKGS}/lib/attrsets.nix` },
     }
+
     expect(normalizeStackFrame(input)).toBe(input)
   })
 })

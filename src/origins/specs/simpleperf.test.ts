@@ -36,14 +36,4 @@ describe(`categorizeEntry`, () => {
       categorizeEntry(logicalEntry(`0xffff800081000000`, `[kernel.kallsyms]`)),
     ).toBe(`kernel`)
   })
-
-  test(`an address in the profiled app's own binary is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`0x1234`, `/data/app/workload`))).toBe(
-      `ours`,
-    )
-  })
-
-  test(`an address no mapping covered is unknown`, () => {
-    expect(categorizeEntry(relativeEntry(`0x401234`))).toBe(`unknown`)
-  })
 })

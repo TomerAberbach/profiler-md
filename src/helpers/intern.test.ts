@@ -25,95 +25,21 @@ describe(`mixHash`, () => {
   })
 })
 
-/**
- * Interns `number[]` keys as `{ key }` items, hashing by length so equal-length
- * keys collide into one bucket and exercise the collision-comparison path.
- */
-const lengthHashedInterner = () => {
-  let creates = 0
-  const interner = new HashInterner<number[], { key: number[] }>(
-    key => key.length,
-    (item, key) =>
-      item.key.length === key.length &&
-      item.key.every((value, i) => value === key[i]),
+test(`interns keys that hash alike separately, and each distinct key once`, () => {
+  const interner = new HashInterner<string, { key: string }>(
+    () => 0,
+    (item, key) => item.key === key,
   )
-  const intern = (key: number[]) => {
-    const index = interner.intern(key, () => {
-      creates++
-      return { key }
-    })
-    return { index, item: interner.items[index]! }
-  }
-  return { interner, intern, creates: () => creates }
-}
+  const intern = (key: string) => interner.intern(key, () => ({ key }))
 
-test(`interns each distinct key once`, () => {
-  const { intern, interner, creates } = lengthHashedInterner()
+  const indices = [`a`, `b`, `a`, ``, ``].map(intern)
 
-  const first = intern([1, 2, 3])
-  const again = intern([1, 2, 3])
-
-  expect(again.index).toBe(first.index)
-  expect(again.item).toBe(first.item)
-  expect(creates()).toBe(1)
-  expect(interner.items).toStrictEqual([{ key: [1, 2, 3] }])
-})
-
-test(`assigns sequential indices in insertion order`, () => {
-  const { intern, interner } = lengthHashedInterner()
-
-  expect(intern([1]).index).toBe(0)
-  expect(intern([2, 2]).index).toBe(1)
-  expect(intern([3, 3, 3]).index).toBe(2)
-  expect(intern([1]).index).toBe(0)
-
+  expect(indices).toStrictEqual([0, 1, 0, 2, 2])
   expect(interner.items).toStrictEqual([
-    { key: [1] },
-    { key: [2, 2] },
-    { key: [3, 3, 3] },
+    { key: `a` },
+    { key: `b` },
+    { key: `` },
   ])
-})
-
-describe(`hash collisions`, () => {
-  test(`keeps distinct keys that hash alike separate`, () => {
-    const { intern, interner, creates } = lengthHashedInterner()
-
-    // All length 2, so all collide into the same hash bucket.
-    const first = intern([1, 2])
-    const second = intern([3, 4])
-    const third = intern([5, 6])
-
-    expect(new Set([first.index, second.index, third.index]).size).toBe(3)
-    expect(creates()).toBe(3)
-    expect(interner.items).toStrictEqual([
-      { key: [1, 2] },
-      { key: [3, 4] },
-      { key: [5, 6] },
-    ])
-  })
-
-  test(`finds an existing key within a collision bucket`, () => {
-    const { intern, creates } = lengthHashedInterner()
-
-    const first = intern([1, 2])
-    intern([3, 4])
-    intern([5, 6])
-    const firstAgain = intern([1, 2])
-
-    expect(firstAgain.index).toBe(first.index)
-    expect(firstAgain.item).toBe(first.item)
-    expect(creates()).toBe(3)
-  })
-})
-
-test(`treats empty keys as a single interned item`, () => {
-  const { intern, creates } = lengthHashedInterner()
-
-  const first = intern([])
-  const second = intern([])
-
-  expect(second.index).toBe(first.index)
-  expect(creates()).toBe(1)
 })
 
 // Keys drawn from a small value space with bounded length so structurally

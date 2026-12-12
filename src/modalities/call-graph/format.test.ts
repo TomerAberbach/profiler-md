@@ -1,0 +1,262 @@
+import { describe, expect, test } from 'vitest'
+import { mdastToMarkdown } from '../../helpers/markdown.ts'
+import { resolveProfileToMdOptions } from '../../options.ts'
+import {
+  categorySubsectionTables,
+  paragraphsUnderTitle,
+  profileTitles,
+  summaryLines,
+  totalCallersTables,
+} from '../../testing.ts'
+import { BYTES_METRIC } from '../metrics.ts'
+import { formatCallGraph, formatCallGraphDiff } from './format.ts'
+import {
+  diffCallGraphs,
+  INSTRUCTIONS,
+  makeAggregatedCallGraph,
+  selfValuesTables,
+} from './testing.ts'
+
+const options = resolveProfileToMdOptions({ baseURL: `/project` })
+
+const RECURSION_NOTE = `\`—\` stands for a recursive call's cost, which may be overcounted.`
+
+test(`ranks functions by each metric under one title`, () => {
+  const graph = makeAggregatedCallGraph(
+    [{ name: `main`, selfValues: [150, 40] }],
+    { metrics: [INSTRUCTIONS, BYTES_METRIC] },
+  )
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(profileTitles(md)).toStrictEqual([`Instruction and heap profile`])
+  expect(summaryLines(md)).toStrictEqual([
+    `Recorded 150 instructions and allocated 40\u{A0}B.`,
+  ])
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `150`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(selfValuesTables(md, `size`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Size: `40 B`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`splits the self and total rankings into the same category subsections`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [600],
+      arcs: [{ callee: 1, callCount: 1, totalValues: [400] }],
+    },
+    {
+      name: `malloc`,
+      url: `file:///usr/lib/libc.so`,
+      selfValues: [400],
+    },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  const nativeRows = [
+    {
+      '%': `40.0%`,
+      Instructions: `400`,
+      Function: `malloc`,
+      Location: `/usr/lib/libc.so`,
+    },
+  ]
+  expect(categorySubsectionTables(md, `Self instructions`)).toStrictEqual({
+    Ours: [
+      {
+        '%': `60.0%`,
+        Instructions: `600`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+    Native: nativeRows,
+  })
+  expect(categorySubsectionTables(md, `Total instructions`)).toStrictEqual({
+    Ours: [
+      {
+        '%': `100.0%`,
+        Instructions: `1,000`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+    Native: nativeRows,
+  })
+})
+
+describe(`recursion cycles`, () => {
+  /** `main` calls `ping`, and `ping` and `pong` call each other. */
+  const makeCyclicGraph = ({
+    pingCalls = 3,
+    pongCalls = 2,
+    pingSelf = 30,
+  }: {
+    pingCalls?: number
+    pongCalls?: number
+    pingSelf?: number
+  } = {}) =>
+    makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [10],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [60 + pingSelf] }],
+      },
+      {
+        name: `ping`,
+        selfValues: [pingSelf],
+        arcs: [{ callee: 2, callCount: pingCalls, totalValues: [60] }],
+      },
+      {
+        name: `pong`,
+        selfValues: [60],
+        arcs: [{ callee: 1, callCount: pongCalls, totalValues: [25] }],
+      },
+    ])
+
+  test(`shows a recursive call without its cost, below the calls with one`, () => {
+    const md = mdastToMarkdown(formatCallGraph(makeCyclicGraph(), options))
+
+    expect(paragraphsUnderTitle(md)).toContain(RECURSION_NOTE)
+    expect(totalCallersTables(md, `ping`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Instructions: `90`,
+          Calls: `1`,
+          Caller: `main`,
+          Location: `./src/a.c`,
+        },
+        {
+          '%': `—`,
+          Instructions: `—`,
+          Calls: `2`,
+          Caller: `pong`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`shows a recursive arc that records no calls`, () => {
+    const md = mdastToMarkdown(
+      formatCallGraph(makeCyclicGraph({ pingCalls: 0 }), options),
+    )
+
+    expect(totalCallersTables(md, `pong`)).toStrictEqual([
+      [
+        {
+          '%': `—`,
+          Instructions: `—`,
+          Calls: `0`,
+          Caller: `ping`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`omits the note on recursive calls when there are none`, () => {
+    const graph = makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [10],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+      },
+      { name: `work`, selfValues: [90] },
+    ])
+
+    const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+    expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
+  })
+
+  test(`diffs a recursive call by its call count alone`, () => {
+    const diff = diffCallGraphs(
+      makeCyclicGraph({ pongCalls: 2, pingSelf: 32 }),
+      makeCyclicGraph({ pongCalls: 4, pingSelf: 34 }),
+      options,
+    )
+
+    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+
+    expect(paragraphsUnderTitle(md)).toContain(RECURSION_NOTE)
+    expect(totalCallersTables(md, `ping`)).toStrictEqual([
+      [
+        {
+          Change: `+2.2%`,
+          Delta: `+2`,
+          '%': `100.0%`,
+          Instructions: `92 → 94`,
+          Calls: `1`,
+          Caller: `main`,
+          Location: `./src/a.c`,
+        },
+        {
+          Change: `—`,
+          Delta: `—`,
+          '%': `—`,
+          Instructions: `—`,
+          Calls: `2 → 4`,
+          Caller: `pong`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`diffs a call that is recursive on one side by its call count alone`, () => {
+    const acyclicGraph = makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [10],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+      },
+      {
+        name: `ping`,
+        selfValues: [40],
+        arcs: [{ callee: 2, callCount: 4, totalValues: [50] }],
+      },
+      { name: `pong`, selfValues: [50] },
+    ])
+    const diff = diffCallGraphs(
+      acyclicGraph,
+      makeCyclicGraph({ pingCalls: 3 }),
+      options,
+    )
+
+    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+
+    expect(totalCallersTables(md, `pong`)).toStrictEqual([
+      [
+        {
+          Change: `—`,
+          Delta: `—`,
+          '%': `100.0% → —`,
+          Instructions: `50 → —`,
+          Calls: `4 → 3`,
+          Caller: `ping`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+})

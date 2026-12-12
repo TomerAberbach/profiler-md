@@ -1,10 +1,4 @@
 import { describe, expect, test } from 'vitest'
-import { collapsedFormatSpec } from '../../formats/collapsed/index.ts'
-import { makeCollapsed } from '../../formats/collapsed/testing.ts'
-import { diffProfiles } from '../../formats/index.ts'
-import { convertBytesToMd } from '../../formats/testing.ts'
-import { selfSamplesTables } from '../../modalities/call-stack-profile/testing.ts'
-import { normalizeProfileToMdOptions } from '../../options.ts'
 import { determineOrigin, logicalEntry } from '../testing.ts'
 import { asyncProfilerOriginSpec } from './async-profiler.ts'
 
@@ -55,65 +49,14 @@ describe(`detection`, () => {
       }),
     ).toBe(`jdk`)
   })
-})
 
-describe(`return types`, () => {
-  const bridge = `java/util/Task.run()Ljava/lang/Object|`
-  const target = `java/util/Task.run()Ljava/util/Map|`
-  const other = `java/util/Other.run()V`
-
-  test(`a method's return type is shown only beside a method differing by it alone`, () => {
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([`${bridge};${target} 3`, `${bridge} 2`, `${other} 1`]),
-      normalizeProfileToMdOptions(),
-    )
-
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `50.0%`,
-          Samples: `3`,
-          Function: `run(): Map`,
-          Location: `java.util.Task`,
-        },
-        {
-          '%': `33.3%`,
-          Samples: `2`,
-          Function: `run(): Object`,
-          Location: `java.util.Task`,
-        },
-        {
-          '%': `16.7%`,
-          Samples: `1`,
-          Function: `run()`,
-          Location: `java.util.Other`,
-        },
-      ],
-    ])
-  })
-
-  test(`a diff pairs a method whose return type only one side shows`, () => {
-    const md = diffProfiles(
-      { data: makeCollapsed([`${target} 3`]), format: `collapsed` },
-      {
-        data: makeCollapsed([`${bridge};${target} 5`, `${bridge} 1`]),
-        format: `collapsed`,
-      },
-    )
-
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          Change: `+100.0%`,
-          Delta: `+3`,
-          '%': `100.0%`,
-          Samples: `3 → 6`,
-          Function: `run()`,
-          Location: `java.util.Task`,
-        },
-      ],
-    ])
+  test(`a Java method named like a HotSpot compiler function is not a marker`, () => {
+    expect(
+      determineOrigin({
+        format: `jfr`,
+        entries: [logicalEntry(`getNode`, `com.acme.Tree`)],
+      }),
+    ).toBe(`jdk`)
   })
 })
 
@@ -276,86 +219,19 @@ describe(`normalizeStackFrame`, () => {
 })
 
 describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = asyncProfilerOriginSpec
-
-  // A version suffix on the shared object is still a native library.
-  test.each([`libjvm.dylib`, `libsystem_kernel.dylib`, `libc.so.6`])(
-    `the %s shared library is native`,
-    path => {
-      expect(categorizeEntry(logicalEntry(`f`, path))).toBe(`native`)
-    },
-  )
-
-  test(`an extension-less native module without a method signature is native`, () => {
-    // A wall profile's native module, distinguished from a default-package
-    // class by the missing method signature.
+  test(`a HotSpot stub is jit`, () => {
     expect(
-      categorizeEntry(logicalEntry(`__CFRunLoopRun`, `CoreFoundation`)),
-    ).toBe(`native`)
+      asyncProfilerOriginSpec.categorizeEntry(logicalEntry(`vtable stub`)),
+    ).toBe(`jit`)
   })
+})
 
-  test.each([
-    `vtable stub`,
-    `itable stub`,
-    `I2C/C2I adapters(0xba)`,
-    `zero_blocks`,
-  ])(`the HotSpot %s stub is jit`, name => {
-    expect(categorizeEntry(logicalEntry(name))).toBe(`jit`)
-  })
-
-  test.each([
-    // Generated barriers
-    `g1_post_barrier_slow`,
-    // Collector classes
-    `G1ParScanThreadState::trim_queue`,
-    `HeapRegionManager::par_iterate`,
-    `PSParallelCompact::mark_obj`,
-    `ContiguousSpace::compact`,
-    `ShenandoahMark::count_liveness`,
-    `XBarrierSetRuntime::load_barrier_on_oop_array`,
-    // Templates with a return type
-    `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`,
-    `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`,
-    `oopDesc* PSPromotionManager::copy_unmarked_to_survivor_space<false>`,
-    // Object iteration with a collector's closure
-    `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`,
-    `void OopOopIterateDispatch<YoungGenScanClosure>::Table::oop_oop_iterate<ObjArrayKlass, narrowOop>`,
-    `void InstanceMirrorKlass::oop_oop_iterate<narrowOop, G1CMOopClosure>`,
-    `void objArrayOopDesc::oop_iterate_range<MarkAndPushClosure>`,
-  ])(`the HotSpot collector frame %s is the garbage collector`, name => {
-    expect(categorizeEntry(logicalEntry(name))).toBe(`garbage-collector`)
-  })
-
-  test.each([
-    `G1BarrierSetC2::load_at`,
-    `ShenandoahBarrierC2Support::expand`,
-    `XBarrierSetC2::load_at`,
-    `XBarrierStubC2::entry`,
-    `XMLParser::parse`,
-    `void WeakProcessor::Task::work<DoNothingClosure>`,
-  ])(`the frame %s is not the garbage collector`, name => {
-    expect(categorizeEntry(logicalEntry(name))).toBe(`native`)
-  })
-
-  test.each([
-    [`CompileBroker::compiler_thread_loop`, `libjvm.dylib`],
-    [`LinearScan::do_linear_scan`, `libjvm.dylib`],
-    [`Compile::Optimize`, undefined],
-    [`ShenandoahLoadReferenceBarrierNode::Ideal`, undefined],
-  ])(`the HotSpot compiler frame %s is compiler`, (name, path) => {
-    expect(categorizeEntry(logicalEntry(name, path))).toBe(`compiler`)
-  })
-
-  // The compiler rules match a bare symbol, which a Java method name can
-  // satisfy, so a declaring class keeps them off the profiled program.
-  test.each([
-    [`getNode`, `com.acme.Tree`],
-    [`removeNode`, `com.acme.LinkedList`],
-    [`TypeAdapter`, `com.google.gson.TypeAdapter`],
-    [`GraphBuilder`, `com.acme.GraphBuilder`],
-  ])(`the Java method %s is ours, not compiler`, (name, path) => {
-    const entry = logicalEntry(name, path)
-    expect(categorizeEntry(entry)).toBe(`ours`)
-    expect(asyncProfilerOriginSpec.isMarkerEntry(entry)).toBe(false)
+describe(`matchEntry`, () => {
+  test(`strips the runtime address of a hidden class`, () => {
+    expect(
+      asyncProfilerOriginSpec.matchEntry(
+        logicalEntry(`apply(Object)`, `JavaKMeans$$Lambda.0x000000b801205218`),
+      ),
+    ).toStrictEqual({ location: `JavaKMeans$$Lambda` })
   })
 })

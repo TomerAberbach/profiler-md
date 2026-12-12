@@ -117,9 +117,11 @@ test.prop([graphWithEntities, fc.nat({ max: 200 })])(
     const retentions = entityRetentionsOf(graph, new WorkBudget(workLimit))
 
     const exactRetainedSizes = bruteForceRetainedSizes(graph)
-    for (const [entityIndex, { retainedSize }] of retentions.entries()) {
-      expect(retainedSize).toBeLessThanOrEqual(exactRetainedSizes[entityIndex]!)
-    }
+    const overcounts = retentions.filter(
+      ({ retainedSize }, entityIndex) =>
+        retainedSize > exactRetainedSizes[entityIndex]!,
+    )
+    expect(overcounts).toStrictEqual([])
   },
 )
 
@@ -136,7 +138,6 @@ test(`computeEntityRetentions counts each instance's own retained size past the 
     nodeOrdinalToEntityIndex: [-1, 0, 0, -1],
     selfSizes: [0, 1, 2, 4],
   }
-
   const budget = new WorkBudget(0)
 
   const retentions = entityRetentionsOf(graph, budget)
@@ -150,7 +151,6 @@ test(`computeEntityRetentions counts each instance's own retained size past the 
 test(`computeEntityRetentions repeats no long search for an entity a path avoids`, () => {
   const searchedNodeCount = 2000
   const graph = makeRepeatedSearchGraph(searchedNodeCount)
-
   const budget = new WorkBudget(8 * (graph.nodeCount + graph.edges.length))
 
   const retentions = entityRetentionsOf(graph, budget)

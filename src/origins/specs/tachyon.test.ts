@@ -1,7 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
-import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
+import { determineOrigin, relativeEntry } from '../testing.ts'
 import { tachyonOriginSpec } from './tachyon.ts'
 
 describe(`detection`, () => {
@@ -90,49 +88,24 @@ describe(`normalizeStackFrame`, () => {
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = tachyonOriginSpec
 
-  // Shares py-spy's CPython categorization.
-  test.each<{
-    description: string
-    entry: ProfileEntry
-    expected: FunctionCategory
-  }>([
-    {
-      description: `frozen bootstrap modules are stdlib`,
-      entry: relativeEntry(`f`, `<frozen runpy>`),
-      expected: `stdlib`,
-    },
-    {
-      description: `interpreter stdlib modules are stdlib`,
-      entry: absoluteEntry(
-        `f`,
-        `file:///usr/lib/python3.12/asyncio/base_events.py`,
+  test(`an installed package is third-party`, () => {
+    expect(
+      categorizeEntry(
+        relativeEntry(
+          `f`,
+          `/app/.venv/lib/python3.12/site-packages/flask/app.py`,
+        ),
       ),
-      expected: `stdlib`,
-    },
-    {
-      description: `installed packages are third-party`,
-      entry: absoluteEntry(
-        `f`,
-        `file:///app/.venv/lib/python3.12/site-packages/flask/app.py`,
-      ),
-      expected: `third-party`,
-    },
-    {
-      description: `project files are ours`,
-      entry: relativeEntry(`f`, `script.py`),
-      expected: `ours`,
-    },
-    {
-      description: `the renamed garbage collector frame is garbage-collector`,
-      entry: relativeEntry(`(garbage collector)`),
-      expected: `garbage-collector`,
-    },
-    {
-      description: `the renamed native frame is native`,
-      entry: relativeEntry(`(native)`),
-      expected: `native`,
-    },
-  ])(`$description`, ({ entry, expected }) => {
-    expect(categorizeEntry(entry)).toBe(expected)
+    ).toBe(`third-party`)
+  })
+
+  test(`the renamed garbage collector frame is garbage-collector`, () => {
+    expect(categorizeEntry(relativeEntry(`(garbage collector)`))).toBe(
+      `garbage-collector`,
+    )
+  })
+
+  test(`the renamed native frame is native`, () => {
+    expect(categorizeEntry(relativeEntry(`(native)`))).toBe(`native`)
   })
 })

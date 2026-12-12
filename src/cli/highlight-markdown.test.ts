@@ -18,18 +18,18 @@ beforeAll(async () => {
   vi.unstubAllEnvs()
 })
 
+beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
+
 afterEach(() => vi.unstubAllEnvs())
 
 describe(`ANSI rendering`, () => {
-  beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
-
   test(`plain text is wrapped in foreground color tags`, async () => {
     const highlighted = await highlight(`hello`)
 
     expect(highlighted).toMatch(/<fg:\d+,\d+,\d+>hello<\/fg>/u)
   })
 
-  test(`two input lines produce exactly one newline in output`, async () => {
+  test(`keeps the input's line breaks`, async () => {
     const highlighted = await highlight(`line one\nline two`)
 
     expect(highlighted.split(`\n`)).toHaveLength(2)
@@ -43,8 +43,6 @@ describe(`ANSI rendering`, () => {
 })
 
 describe(`markdown syntax highlighting`, () => {
-  beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
-
   test(`headings are highlighted`, async () => {
     const highlighted = await highlight(`# Hello`)
 
@@ -75,8 +73,6 @@ describe(`markdown syntax highlighting`, () => {
 })
 
 describe(`heat intensity`, () => {
-  beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
-
   test(`unthemed table data rows have no heat tinting`, async () => {
     const markdown = [
       `| Name | Value |`,
@@ -89,7 +85,7 @@ describe(`heat intensity`, () => {
     expect(maxRed(highlighted, 2)).toBe(defaultRowRed)
   })
 
-  test(`top-level themed table (H3 + % + Location)`, async () => {
+  test(`a table's rows are tinted by their percentage, and its header is untinted`, async () => {
     const markdown = [
       `### Functions`,
       ``,
@@ -132,24 +128,12 @@ describe(`heat intensity`, () => {
       expect(maxRed(highlighted, 6)).toBe(246)
     })
 
-    test(`H5 without inline code gets no intensity`, async () => {
-      const markdown = `${baseMarkdown}\n##### Plain heading (a.ts)`
-
-      const highlighted = await highlight(markdown)
-
-      expect(maxRed(highlighted, 6)).toBe(defaultHeadingRed)
-    })
-
-    test(`H5 with inline code but missing parens gets no intensity`, async () => {
-      const markdown = `${baseMarkdown}\n##### \`high\` a.ts`
-
-      const highlighted = await highlight(markdown)
-
-      expect(maxRed(highlighted, 6)).toBe(defaultHeadingRed)
-    })
-
-    test(`H5 with inline code not in table gets no intensity`, async () => {
-      const markdown = `${baseMarkdown}\n##### \`missing\` (x.ts)`
+    test.each([
+      { scenario: `without inline code`, name: `Plain heading (a.ts)` },
+      { scenario: `missing parens around its location`, name: `\`high\` a.ts` },
+      { scenario: `naming no row of the table`, name: `\`missing\` (x.ts)` },
+    ])(`H5 $scenario gets no intensity`, async ({ name }) => {
+      const markdown = `${baseMarkdown}\n##### ${name}`
 
       const highlighted = await highlight(markdown)
 
@@ -183,59 +167,30 @@ describe(`heat intensity`, () => {
   })
 
   describe(`heading state resets`, () => {
-    test(`H1 clears previous heading sections so subsequent H5 lookup finds nothing`, async () => {
-      const markdown = [
-        `### Functions`,
-        ``,
-        `| Name   | %   | Location |`,
-        `| ------ | --- | -------- |`,
-        `| \`func\` | 75% | a.ts     |`,
-        ``,
-        `# Reset`,
-        ``,
-        `##### \`func\` (a.ts)`,
-      ].join(`\n`)
+    test.each([
+      { level: `H1`, reset: `# Reset` },
+      { level: `H2`, reset: `## Reset` },
+      { level: `a second H3`, reset: `### Reset` },
+    ])(
+      `$level clears previous heading sections so subsequent H5 lookup finds nothing`,
+      async ({ reset }) => {
+        const markdown = [
+          `### Functions`,
+          ``,
+          `| Name   | %   | Location |`,
+          `| ------ | --- | -------- |`,
+          `| \`func\` | 75% | a.ts     |`,
+          ``,
+          reset,
+          ``,
+          `##### \`func\` (a.ts)`,
+        ].join(`\n`)
 
-      const highlighted = await highlight(markdown)
+        const highlighted = await highlight(markdown)
 
-      expect(maxRed(highlighted, 8)).toBe(defaultHeadingRed)
-    })
-
-    test(`H2 clears previous heading sections so subsequent H5 lookup finds nothing`, async () => {
-      const markdown = [
-        `### Functions`,
-        ``,
-        `| Name   | %   | Location |`,
-        `| ------ | --- | -------- |`,
-        `| \`func\` | 75% | a.ts     |`,
-        ``,
-        `## Reset`,
-        ``,
-        `##### \`func\` (a.ts)`,
-      ].join(`\n`)
-
-      const highlighted = await highlight(markdown)
-
-      expect(maxRed(highlighted, 8)).toBe(defaultHeadingRed)
-    })
-
-    test(`second H3 clears previous heading sections so first section's entries don't bleed`, async () => {
-      const markdown = [
-        `### First`,
-        ``,
-        `| Name   | %    | Location |`,
-        `| ------ | ---- | -------- |`,
-        `| \`func\` | 100% | a.ts     |`,
-        ``,
-        `### Second`,
-        ``,
-        `##### \`func\` (a.ts)`,
-      ].join(`\n`)
-
-      const highlighted = await highlight(markdown)
-
-      expect(maxRed(highlighted, 8)).toBe(defaultHeadingRed)
-    })
+        expect(maxRed(highlighted, 8)).toBe(defaultHeadingRed)
+      },
+    )
 
     test(`a closed section's names stay available to a following sibling`, async () => {
       const markdown = [
@@ -308,7 +263,7 @@ describe(`heat intensity`, () => {
     })
   })
 
-  test(`table with % but no Location after H3 is themed`, async () => {
+  test(`a table without a Location column is tinted by its percentage`, async () => {
     const markdown = [
       `### Functions`,
       ``,
@@ -366,8 +321,6 @@ describe(`heat intensity`, () => {
 })
 
 describe(`diff table intensity`, () => {
-  beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
-
   // Diff tables always have `Change` and `%` columns alongside `Delta`, like
   // real output. Together they recover the profile total: `|Delta ÷ Change|`
   // is the base value, and dividing it by the base share in `%` yields the
@@ -663,8 +616,6 @@ describe(`diff table intensity`, () => {
 })
 
 describe(`Markdown escaping resilience`, () => {
-  beforeEach(() => vi.stubEnv(`FORCE_COLOR`, `3`))
-
   test(`escaped pipe in a name cell doesn't shift the % column`, async () => {
     const markdown = [
       `### Functions`,

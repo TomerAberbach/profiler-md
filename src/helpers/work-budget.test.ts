@@ -14,14 +14,14 @@ test(`run stops a computation once it spends more than the limit`, () => {
   const spentWork: number[] = []
 
   budget.run(() => {
-    for (let work = 1; work <= 3; work++) {
-      budget.spend(work)
-      spentWork.push(work)
-    }
+    budget.spend(3)
+    spentWork.push(3)
+    budget.spend(1)
+    spentWork.push(1)
   })
 
   expect(budget.isExhausted).toBe(true)
-  expect(spentWork).toStrictEqual([1, 2])
+  expect(spentWork).toStrictEqual([3])
 })
 
 test(`run skips a computation once the budget is exhausted`, () => {

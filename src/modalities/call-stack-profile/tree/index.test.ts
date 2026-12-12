@@ -1,23 +1,24 @@
+import type { RootContent } from 'mdast'
 import { describe, expect, test } from 'vitest'
 import { mdastToMarkdown } from '../../../helpers/markdown.ts'
-import { resolveProfileToMdOptions } from '../../../options.ts'
+import { nodesUnderHeading, parseMd } from '../../../helpers/testing.ts'
 import type { ProfileToMdOptions } from '../../../options.ts'
 import { expectLogs } from '../../../testing.ts'
 import { countMetricOf } from '../../metric.ts'
 import { BYTES_METRIC, MICROSECONDS_METRIC } from '../../metrics.ts'
-import { formatCallStackProfile } from '../format.ts'
-import { callTreeLines, makeAggregatedCallStackProfile } from '../testing.ts'
+import {
+  callStackProfileDiffToMd,
+  callStackProfileToMd,
+  callTreeLines,
+  makeAggregatedCallStackProfile,
+  makeFunction,
+} from '../testing.ts'
 
 const markdownUnder = (
   options: ProfileToMdOptions,
   ...args: Parameters<typeof makeAggregatedCallStackProfile>
 ): string =>
-  mdastToMarkdown(
-    formatCallStackProfile(
-      makeAggregatedCallStackProfile(...args),
-      resolveProfileToMdOptions({ baseURL: `/project`, ...options }),
-    ),
-  )
+  callStackProfileToMd(makeAggregatedCallStackProfile(...args), options)
 
 const treesUnder = (
   options: ProfileToMdOptions,
@@ -181,26 +182,6 @@ describe(`call tree`, () => {
     ])
   })
 
-  test(`names a lone caller rather than spending a line to omit it`, () => {
-    // Main → mid → leaf, where mid was never recorded executing.
-    expect(
-      treesOf(
-        [MICROSECONDS_METRIC],
-        [
-          executing(`main`, `main.ts`, 1, 1),
-          passThrough(`mid`, 10),
-          executing(`leaf`, `leaf.ts`, 5, 99, [2, 1, 0]),
-        ],
-      ),
-    ).toStrictEqual([
-      [
-        `└── 100.0ms (100.0%, self 1.0%) main at ./src/main.ts:1`,
-        `    └── 99.0ms (99.0%) mid at 10`,
-        `        └── 99.0ms (99.0%) leaf at ./src/leaf.ts:5`,
-      ],
-    ])
-  })
-
   test(`omits a frame the entry filter hides between its caller and callee`, () => {
     // Main → (module) → leaf, where the profiler's synthetic `(module)` frame
     // is one the entry filter hides.
@@ -217,6 +198,47 @@ describe(`call tree`, () => {
       [
         `└── 100.0ms (100.0%, self 1.0%) main at ./src/main.ts:1`,
         `    └── … 99.0ms (99.0%) leaf at ./src/leaf.ts:5`,
+      ],
+    ])
+  })
+
+  test(`marks the callers omitted above a frame whose whole value is negligible`, () => {
+    // Main → hot, and main → (module) → tiny, where the entry filter hides
+    // `(module)` and tiny holds 0.3%.
+    expect(
+      treesOf(
+        [MICROSECONDS_METRIC],
+        [
+          passThrough(`main`, 1),
+          executing(`hot`, `hot.ts`, 1, 997, [1, 0]),
+          passThrough(`(module)`, 5),
+          executing(`tiny`, `tiny.ts`, 1, 3, [3, 2, 0]),
+        ],
+      ),
+    ).toStrictEqual([
+      [
+        `└── 1.00s (100.0%) main at ./src/main.ts:1`,
+        `    ├── 997.0ms (99.7%) hot at ./src/hot.ts:1`,
+        `    └── … 3.0ms (0.3%) tiny at ./src/tiny.ts:1`,
+      ],
+    ])
+  })
+
+  test(`totals the root frames the line budget has no room for`, () => {
+    expect(
+      treesUnder(
+        { topN: 1 },
+        [MICROSECONDS_METRIC],
+        [
+          executing(`a`, `a.ts`, 1, 5),
+          executing(`b`, `b.ts`, 1, 3),
+          executing(`c`, `c.ts`, 1, 2),
+        ],
+      ),
+    ).toStrictEqual([
+      [
+        `├── 5.0ms (50.0%) a at ./src/a.ts:1`,
+        `└── 5.0ms (50.0%) 2 more root frames, led by (30.0%) b at ./src/b.ts:1`,
       ],
     ])
   })
@@ -924,10 +946,270 @@ describe(`call tree`, () => {
       ],
     ])
   })
+})
 
-  test(`shows the one frame of a profile with no nested call stacks`, () => {
-    expect(
-      treesOf([MICROSECONDS_METRIC], [executing(`only`, `only.ts`, 1, 1)]),
-    ).toStrictEqual([[`└── 1.0ms (100.0%) only at ./src/only.ts:1`]])
+describe(`call tree of a diff`, () => {
+  const formatDiff = (
+    base: ReturnType<typeof makeFunction>[],
+    current: ReturnType<typeof makeFunction>[],
+    options?: ProfileToMdOptions,
+  ) =>
+    callStackProfileDiffToMd(
+      makeAggregatedCallStackProfile([MICROSECONDS_METRIC], base),
+      makeAggregatedCallStackProfile([MICROSECONDS_METRIC], current),
+      options,
+    )
+
+  const callTreeSection = (md: string) =>
+    mdastToMarkdown(
+      nodesUnderHeading(parseMd(md), `Call tree`) as RootContent[],
+    )
+
+  test(`pairs each node across the sides by its function`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`leaf`, 4, { stack: [1, 0] }),
+        makeFunction(`gone`, 1, { stack: [2, 0] }),
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`leaf`, 6, { stack: [1, 0] }),
+        makeFunction(`other`, 2, { stack: [2, 0] }),
+      ],
+    )
+
+    expect(callTreeSection(md)).toBe(
+      [
+        `Call paths to the hottest and most changed functions.`,
+        ``,
+        `\`\`\``,
+        `└── 5.0µs → 8.0µs (100.0%) main at ./src/main.ts:1`,
+        `    ├── 4.0µs → 6.0µs (80.0% → 75.0%) leaf at ./src/leaf.ts:1`,
+        `    ├── 0ms → 2.0µs (0.0% → 25.0%) other at ./src/other.ts:1`,
+        `    └── 1.0µs → 0ms (20.0% → 0.0%) gone at ./src/gone.ts:1`,
+        `\`\`\``,
+        ``,
+      ].join(`\n`),
+    )
+  })
+
+  test(`states an unchanged node's value once, and each side's location`, () => {
+    const md = formatDiff(
+      [makeFunction(`main`, 0), makeFunction(`leaf`, 4, { stack: [1, 0] })],
+      [
+        makeFunction(`main`, 0, { line: 2 }),
+        makeFunction(`leaf`, 4, { stack: [1, 0], line: 7 }),
+        makeFunction(`other`, 1, { stack: [2, 0] }),
+      ],
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 4.0µs → 5.0µs (100.0%) main at ./src/main.ts:1 → 2`,
+        `    ├── 4.0µs (100.0% → 80.0%) leaf at ./src/leaf.ts:1 → 7`,
+        `    └── 0ms → 1.0µs (0.0% → 20.0%) other at ./src/other.ts:1`,
+      ],
+    ])
+  })
+
+  test(`orders a callee whose value changes sign by its size on each side`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`small`, 1, { stack: [1, 0] }),
+        {
+          ...makeFunction(`flipped`, 1, { stack: [2, 0] }),
+          selfValues: [-4],
+        },
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`small`, 1, { stack: [1, 0] }),
+        makeFunction(`flipped`, 4, { stack: [2, 0] }),
+      ],
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── -3.0µs → 5.0µs (-60.0% → 100.0%) main at ./src/main.ts:1`,
+        `    ├── -4.0µs → 4.0µs (-80.0% → 80.0%) flipped at ./src/flipped.ts:1`,
+        `    └── 1.0µs (20.0%) small at ./src/small.ts:1`,
+      ],
+    ])
+  })
+
+  test(`states each side's self share of a frame with callees`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`mid`, 2, { stack: [1, 0] }),
+        makeFunction(`leaf`, 4, { stack: [2, 1, 0] }),
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`mid`, 1, { stack: [1, 0] }),
+        makeFunction(`leaf`, 6, { stack: [2, 1, 0] }),
+      ],
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 6.0µs → 7.0µs (100.0%) main at ./src/main.ts:1`,
+        `    └── 6.0µs → 7.0µs (100.0%, self 33.3% → 14.3%) mid at ./src/mid.ts:1`,
+        `        └── 4.0µs → 6.0µs (66.7% → 85.7%) leaf at ./src/leaf.ts:1`,
+      ],
+    ])
+  })
+
+  test(`states that no call path differed when every node is unchanged`, () => {
+    const profile = [
+      makeFunction(`main`, 0),
+      makeFunction(`leaf`, 4, { stack: [1, 0] }),
+    ]
+
+    expect(callTreeSection(formatDiff(profile, profile))).toBe(
+      `No call path differed in time spent.\n`,
+    )
+  })
+
+  test(`omits a frame the entry filter hides on both sides`, () => {
+    const options: ProfileToMdOptions = {
+      showEntry: entry => entry.name !== `middle`,
+    }
+
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`middle`, 0),
+        makeFunction(`leaf`, 4, { stack: [2, 1, 0] }),
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`middle`, 0),
+        makeFunction(`leaf`, 6, { stack: [2, 1, 0] }),
+      ],
+      options,
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 4.0µs → 6.0µs (100.0%) main at ./src/main.ts:1`,
+        `    └── … 4.0µs → 6.0µs (100.0%) leaf at ./src/leaf.ts:1`,
+      ],
+    ])
+  })
+
+  test.each([
+    { side: `base`, hiddenLine: 1 },
+    { side: `current`, hiddenLine: 5 },
+  ])(
+    `draws a frame the filter hides on the $side side only`,
+    ({ hiddenLine }) => {
+      const options: ProfileToMdOptions = {
+        showEntry: entry =>
+          entry.name !== `middle` || entry.location?.line !== hiddenLine,
+      }
+
+      const md = formatDiff(
+        [
+          makeFunction(`main`, 0),
+          makeFunction(`middle`, 0),
+          makeFunction(`leaf`, 4, { stack: [2, 1, 0] }),
+        ],
+        [
+          makeFunction(`main`, 0),
+          makeFunction(`middle`, 0, { line: 5 }),
+          makeFunction(`leaf`, 6, { stack: [2, 1, 0] }),
+        ],
+        options,
+      )
+
+      expect(callTreeLines(md)).toStrictEqual([
+        [
+          `└── 4.0µs → 6.0µs (100.0%) main at ./src/main.ts:1`,
+          `    └── 4.0µs → 6.0µs (100.0%) middle at ./src/middle.ts:1 → 5`,
+          `        └── 4.0µs → 6.0µs (100.0%) leaf at ./src/leaf.ts:1`,
+        ],
+      ])
+    },
+  )
+
+  test(`draws the path a function's change is on over a larger unchanged path`, () => {
+    // Main → a → f holds 40µs on both sides, and main → b → f grows from 1µs
+    // to 10µs.
+    const fOn = (count: number, stack: number[]) => ({
+      ...makeFunction(`f`, count),
+      callStack: stack,
+    })
+    const side = (fOnB: number) => [
+      makeFunction(`main`, 0),
+      makeFunction(`a`, 0, { stack: [1, 0] }),
+      makeFunction(`b`, 0, { stack: [2, 0] }),
+      fOn(40, [3, 1, 0]),
+      fOn(fOnB, [3, 2, 0]),
+      makeFunction(`c`, 59, { stack: [5, 0] }),
+    ]
+
+    const md = formatDiff(side(1), side(10), { topN: 2 })
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 0.1ms (100.0%) main at ./src/main.ts:1`,
+        `    ├── 1.0µs → 10.0µs (1.0% → 9.2%) b at ./src/b.ts:1`,
+        `    │   └── 1.0µs → 10.0µs (1.0% → 9.2%, self 41.0% → 45.9% globally) f at ./src/f.ts:1`,
+        `    └── 0.1ms (99.0% → 90.8%) 2 more callees, led by (59.0% → 54.1%) c at ./src/c.ts:1`,
+      ],
+    ])
+  })
+
+  test(`leaves to the rankings a path stating less than 0.1% on each side`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`big`, 9997, { stack: [1, 0] }),
+        makeFunction(`tiny`, 3, { stack: [2, 0] }),
+      ],
+      [
+        makeFunction(`main`, 0),
+        makeFunction(`big`, 9996, { stack: [1, 0] }),
+        makeFunction(`tiny`, 4, { stack: [2, 0] }),
+      ],
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 10.0ms (100.0%) main at ./src/main.ts:1`,
+        `    └── 10.0ms (100.0%) big at ./src/big.ts:1`,
+      ],
+    ])
+  })
+
+  test(`states both sides' locations when one side's is in the source of the line above`, () => {
+    const options: ProfileToMdOptions = {
+      matchEntry: ({ name }) =>
+        name === `inner` ? { location: `` } : undefined,
+    }
+    const outer = makeFunction(`outer`, 0)
+
+    const md = formatDiff(
+      [
+        outer,
+        {
+          ...makeFunction(`inner`, 4, { stack: [1, 0] }),
+          url: outer.url,
+          line: undefined,
+        },
+      ],
+      [outer, makeFunction(`inner`, 6, { stack: [1, 0], line: 3 })],
+      options,
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 4.0µs → 6.0µs (100.0%) outer at ./src/outer.ts:1`,
+        `    └── 4.0µs → 6.0µs (100.0%) inner at ./src/outer.ts → ./src/inner.ts:3`,
+      ],
+    ])
   })
 })

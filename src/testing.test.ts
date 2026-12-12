@@ -1,11 +1,33 @@
 import dedent from 'dedent'
 import { describe, expect, test } from 'vitest'
 import {
+  calleesTables,
+  callersTables,
   categoryTables,
+  expectLogs,
+  linesTables,
   profileTitles,
   rankingTables,
+  recordLog,
   summaryLines,
+  totalCallersTables,
 } from './testing.ts'
+
+describe(`expectLogs`, () => {
+  test(`passes on the lines logged since its previous call`, () => {
+    recordLog(`info`, `first`)
+    expectLogs([`info: first`])
+    recordLog(`warn`, `second`)
+
+    expectLogs([`warn: second`])
+  })
+
+  test(`fails on a line the expectation omits`, () => {
+    recordLog(`info`, `first`)
+
+    expect(() => expectLogs([])).toThrow(`to strictly equal []`)
+  })
+})
 
 describe(`profileTitles`, () => {
   test(`returns [] for empty string`, () => {
@@ -263,4 +285,84 @@ describe(`rankingTables`, () => {
 
     expect(tables).toStrictEqual([[{ Function: `foo`, Delta: `-1ms` }]])
   })
+})
+
+describe(`function breakdown tables`, () => {
+  const md = dedent`
+    ## Self time
+
+    ### Lines
+
+    #### foo (file.ts:1)
+
+    | Line | Time |
+    | --- | --- |
+    | 10 | 1ms |
+
+    ### Callers
+
+    #### foo (file.ts:1)
+
+    | Caller | Time |
+    | --- | --- |
+    | a | 1ms |
+
+    ## Total time
+
+    ### Callers
+
+    #### foo (file.ts:1)
+
+    | Caller | Time |
+    | --- | --- |
+    | b | 2ms |
+
+    ### Callees
+
+    #### foo (file.ts:1)
+
+    | Callee | Time |
+    | --- | --- |
+    | c | 2ms |
+  `
+
+  test.each([
+    {
+      breakdown: `lines`,
+      tablesOf: linesTables,
+      expected: [{ Line: `10`, Time: `1ms` }],
+    },
+    {
+      breakdown: `callers of its self value`,
+      tablesOf: callersTables,
+      expected: [{ Caller: `a`, Time: `1ms` }],
+    },
+    {
+      breakdown: `callers of its total value`,
+      tablesOf: totalCallersTables,
+      expected: [{ Caller: `b`, Time: `2ms` }],
+    },
+    {
+      breakdown: `callees`,
+      tablesOf: calleesTables,
+      expected: [{ Callee: `c`, Time: `2ms` }],
+    },
+  ])(`return only the function's $breakdown`, ({ tablesOf, expected }) => {
+    expect(tablesOf(md, `foo`)).toStrictEqual([expected])
+    expect(tablesOf(md, `bar`)).toStrictEqual([])
+  })
+
+  test.each([
+    { breakdown: `lines`, tablesOf: linesTables },
+    { breakdown: `callers of its self value`, tablesOf: callersTables },
+    { breakdown: `callers of its total value`, tablesOf: totalCallersTables },
+    { breakdown: `callees`, tablesOf: calleesTables },
+  ])(
+    `return [] for a function's $breakdown when the section is absent`,
+    ({ tablesOf }) => {
+      const tables = tablesOf(`## Self time\n\n## Total time\n`, `foo`)
+
+      expect(tables).toStrictEqual([])
+    },
+  )
 })

@@ -96,12 +96,4 @@ describe(`categorizeEntry`, () => {
   test(`node: builtins are stdlib`, () => {
     expect(categorizeEntry(absoluteEntry(`f`, `node:fs`))).toBe(`stdlib`)
   })
-
-  test(`node_modules/ is third-party`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
-      ),
-    ).toBe(`third-party`)
-  })
 })

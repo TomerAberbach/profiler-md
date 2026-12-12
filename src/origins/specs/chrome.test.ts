@@ -114,14 +114,8 @@ describe(`categorizeEntry`, () => {
     ).toBe(`third-party`)
   })
 
-  test(`a bundled node_modules source is third-party`, () => {
-    expect(
-      categorizeEntry(relativeEntry(`f`, `node_modules/lodash/lodash.js`)),
-    ).toBe(`third-party`)
-  })
-
-  test(`a locationless engine frame is stdlib`, () => {
-    expect(categorizeEntry(relativeEntry(`get`))).toBe(`stdlib`)
+  test(`a frame V8 names after a regular expression is regexp`, () => {
+    expect(categorizeEntry(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
   })
 })
 

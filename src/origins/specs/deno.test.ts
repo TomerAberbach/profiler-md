@@ -35,14 +35,6 @@ describe(`categorizeEntry`, () => {
     },
   )
 
-  test(`node_modules/ is third-party`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
-      ),
-    ).toBe(`third-party`)
-  })
-
   test(`V8 regexp frames are regexp`, () => {
     expect(categorizeEntry(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
   })

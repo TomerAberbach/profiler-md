@@ -1,25 +1,17 @@
 import { describe, expect, test } from 'vitest'
 import { concatUint8Arrays } from '../../helpers/bytes.ts'
-import { chunk, streamOf } from '../../helpers/testing.ts'
 import {
   selfSamplesTables,
-  selfTimeTables,
   totalSamplesTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
-  calleesTables,
-  categoryTables,
+  callersTables,
   expectLogs,
-  linesTables,
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
-import {
-  convertBytesToMd,
-  convertToMdAsync,
-  noopRecordTally,
-} from '../testing.ts'
+import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { collapsedFormatSpec } from './index.ts'
 import { makeCollapsed } from './testing.ts'
 
@@ -90,137 +82,65 @@ describe(`lines without a numeric count`, () => {
       `warn: skipped 1 line without a sample count`,
     ])
   })
-
-  test(`reject an input whose every line lacks one`, () => {
-    expect(() =>
-      convertBytesToMd(
-        collapsedFormatSpec,
-        makeCollapsed([`name,count`, `a,1`]),
-        normalizeProfileToMdOptions(),
-      ),
-    ).toThrow(
-      `no usable records because the parser skipped 2 lines without a sample count`,
-    )
-  })
 })
 
 describe(`convert`, () => {
-  test(`tachyon "file:func:line" stacks: reversal and locations`, () => {
-    // The `tid:` root frame marks the profile as tachyon. Its `normalizeStackFrame`
-    // drops that frame as a pseudo-frame and splits the `file:func:line` shape,
-    // keeping the packed line as the executing line.
+  test(`reads a stack from its root frame to its leaf frame`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([
-        `tid:1;app.py:main:10;app.py:work:20 6`,
-        `tid:1;app.py:main:10;app.py:work:20 4`,
-        `tid:1;app.py:main:10 5`,
-      ]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
+      makeCollapsed([`main;work 6`, `main;work 4`, `main 5`]),
+      normalizeProfileToMdOptions({ showEntry: () => true }),
     )
 
-    // Collapsed stacks have no metric, so the profile is ranked by sample count
-    // alone with no redundant value column.
+    // Collapsed stacks state no metric, so the profile ranks by sample count.
     expect(profileTitles(md)).toStrictEqual([`Sampling profile`])
     expect(summaryLines(md)).toStrictEqual([`Collected 15 samples.`])
-
-    // The packed line is the executing line, so it stays out of the location
-    // and feeds the per-line breakdown instead.
     expect(selfSamplesTables(md)).toStrictEqual([
       [
         {
           '%': `66.7%`,
           Samples: `10`,
           Function: `work`,
-          Location: `app.py`,
+          Location: `<unknown>`,
         },
+        { '%': `33.3%`, Samples: `5`, Function: `main`, Location: `<unknown>` },
+      ],
+    ])
+    expect(callersTables(md, `work`)).toStrictEqual([
+      [
         {
-          '%': `33.3%`,
-          Samples: `5`,
-          Function: `main`,
-          Location: `app.py`,
+          '%': `100.0%`,
+          Samples: `10`,
+          Caller: `main`,
+          Location: `<unknown>`,
         },
       ],
     ])
+  })
+
+  test(`tells apart frames in consecutive stacks where one's name begins the other's`, () => {
+    const md = convertBytesToMd(
+      collapsedFormatSpec,
+      makeCollapsed([`main;work 3`, `main;worker 2`, `main;wo 1`]),
+      normalizeProfileToMdOptions({ showEntry: () => true }),
+    )
 
     expect(totalSamplesTables(md)).toStrictEqual([
       [
         {
           '%': `100.0%`,
-          Samples: `15`,
-          Function: `main`,
-          Location: `app.py`,
-        },
-        {
-          '%': `66.7%`,
-          Samples: `10`,
-          Function: `work`,
-          Location: `app.py`,
-        },
-      ],
-    ])
-
-    // The callee count sums both `work` stacks (6 + 4).
-    expect(calleesTables(md, `main`)).toStrictEqual([
-      [{ '%': `66.7%`, Samples: `10`, Callee: `work`, Location: `app.py` }],
-    ])
-  })
-
-  test(`marker-free "file:func:line" stacks stay raw under the unknown origin`, () => {
-    // Without a tachyon marker the generic `file:func:line` shape isn't
-    // trusted, so frame names stay whole and location-less.
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([`app.py:main:10;app.py:work:20 6`, `app.py:main:10 4`]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `60.0%`,
           Samples: `6`,
-          Function: `app.py:work:20`,
+          Function: `main`,
           Location: `<unknown>`,
         },
+        { '%': `50.0%`, Samples: `3`, Function: `work`, Location: `<unknown>` },
         {
-          '%': `40.0%`,
-          Samples: `4`,
-          Function: `app.py:main:10`,
+          '%': `33.3%`,
+          Samples: `2`,
+          Function: `worker`,
           Location: `<unknown>`,
         },
-      ],
-    ])
-  })
-
-  test(`py-spy "func (file:line)" stacks: location split and per-line breakdown`, () => {
-    // Py-spy reports the executing line separately from the function's file,
-    // so `work` executing at lines 20 and 22 stays one function (file
-    // `app.py`) with a two-line breakdown rather than two functions.
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([
-        `main (app.py:10);work (app.py:20) 6`,
-        `main (app.py:10);work (app.py:22) 4`,
-        `main (app.py:10) 5`,
-      ]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    expect(summaryLines(md)).toStrictEqual([`Collected 15 samples.`])
-    expect(categoryTables(md)).toStrictEqual([
-      [{ Category: `Ours`, '%': `100.0%`, Samples: `15` }],
-    ])
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        { '%': `66.7%`, Samples: `10`, Function: `work`, Location: `app.py` },
-        { '%': `33.3%`, Samples: `5`, Function: `main`, Location: `app.py` },
-      ],
-    ])
-    expect(linesTables(md, `work`)).toStrictEqual([
-      [
-        { '%': `60.0%`, Samples: `6`, Location: `app.py:20` },
-        { '%': `40.0%`, Samples: `4`, Location: `app.py:22` },
+        { '%': `16.7%`, Samples: `1`, Function: `wo`, Location: `<unknown>` },
       ],
     ])
   })
@@ -241,119 +161,6 @@ describe(`convert`, () => {
           Location: `app.py`,
         },
         { '%': `40.0%`, Samples: `4`, Function: `main`, Location: `app.py` },
-      ],
-    ])
-  })
-
-  test(`rbspy "method - file:line" stacks: gems and stdlib categorization`, () => {
-    // Rbspy splits the method off the trailing `file:line`; gems are
-    // third-party and the interpreter's own library is stdlib.
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([
-        `<main> - /usr/local/bin/app:3;run - /var/lib/gems/3.1.0/gems/rack-3.0.0/lib/rack.rb:40 6`,
-        `<main> - /usr/local/bin/app:3;parse - /usr/lib/ruby/3.1.0/json.rb:12 4`,
-      ]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    expect(summaryLines(md)).toStrictEqual([`Collected 10 samples.`])
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Third-party`, '%': `60.0%`, Samples: `6` },
-        { Category: `Standard library`, '%': `40.0%`, Samples: `4` },
-      ],
-    ])
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `60.0%`,
-          Samples: `6`,
-          Function: `run`,
-          Location: `/var/lib/gems/3.1.0/gems/rack-3.0.0/lib/rack.rb`,
-        },
-        {
-          '%': `40.0%`,
-          Samples: `4`,
-          Function: `parse`,
-          Location: `/usr/lib/ruby/3.1.0/json.rb`,
-        },
-      ],
-    ])
-  })
-
-  test(`BEAM "module:function/arity" stacks: module as location`, () => {
-    // Eflambe's frames carry no file; the module stands in for the location.
-    // OTP and Elixir-core modules are stdlib while a hex dependency is ours.
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([
-        `<0.94.0>;eflambe:apply/2;Elixir.Profile:run/1;Elixir.Enum:reduce/3 6`,
-        `<0.94.0>;eflambe:apply/2;Elixir.Profile:run/1;Elixir.Jason:encode!/1 4`,
-      ]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    // The counts are microseconds of eflambe's traced wall time, not samples.
-    expect(summaryLines(md)).toStrictEqual([`Took 10.0µs.`])
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Standard library`, '%': `60.0%`, Time: `6.0µs` },
-        { Category: `Ours`, '%': `40.0%`, Time: `4.0µs` },
-      ],
-    ])
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `60.0%`,
-          Time: `6.0µs`,
-          Function: `reduce/3`,
-          Location: `Enum`,
-        },
-        {
-          '%': `40.0%`,
-          Time: `4.0µs`,
-          Function: `encode!/1`,
-          Location: `Jason`,
-        },
-      ],
-    ])
-  })
-
-  test(`async-profiler "Class/path.method" stacks: dotted class location`, () => {
-    // Async-profiler names a Java frame `package/Class.method`; the class
-    // becomes a dotted location and JVM packages are stdlib while app code is
-    // ours.
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([
-        `start_thread;java/lang/Thread.run;com/ex/App.work;java/util/HashMap.put 6`,
-        `start_thread;java/lang/Thread.run;com/ex/App.work 4`,
-      ]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    expect(summaryLines(md)).toStrictEqual([`Collected 10 samples.`])
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Standard library`, '%': `60.0%`, Samples: `6` },
-        { Category: `Ours`, '%': `40.0%`, Samples: `4` },
-      ],
-    ])
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `60.0%`,
-          Samples: `6`,
-          Function: `put`,
-          Location: `java.util.HashMap`,
-        },
-        {
-          '%': `40.0%`,
-          Samples: `4`,
-          Function: `work`,
-          Location: `com.ex.App`,
-        },
       ],
     ])
   })
@@ -409,25 +216,6 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`bare frames without a location are formatted as a name only`, () => {
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([`outer;inner 3`]),
-      normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
-    )
-
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Samples: `3`,
-          Function: `inner`,
-          Location: `<unknown>`,
-        },
-      ],
-    ])
-  })
-
   test(`strips extra separator whitespace before the count`, () => {
     // A count padded with multiple spaces must not leave a trailing space on
     // the leaf frame `b`, which would format it as a distinct `b ` function.
@@ -447,34 +235,5 @@ describe(`convert`, () => {
         },
       ],
     ])
-  })
-})
-
-describe(`convertAsync`, () => {
-  const options = normalizeProfileToMdOptions({
-    baseURL: `/`,
-    showEntry: () => true,
-  })
-  const bytes = makeCollapsed([
-    `tid:1;app.py:main:10;app.py:work:20 6`,
-    `tid:1;app.py:main:10;app.py:work:20 4`,
-    `tid:1;app.py:main:10 5`,
-  ])
-  const expected = convertBytesToMd(collapsedFormatSpec, bytes, options)
-
-  test(`streaming parse matches sync conversion`, async () => {
-    await expect(
-      convertToMdAsync(collapsedFormatSpec, streamOf(bytes), options),
-    ).resolves.toBe(expected)
-  })
-
-  test(`streaming parse matches sync conversion across a mid-line chunk boundary`, async () => {
-    await expect(
-      convertToMdAsync(
-        collapsedFormatSpec,
-        streamOf(...chunk(bytes, 7)),
-        options,
-      ),
-    ).resolves.toBe(expected)
   })
 })

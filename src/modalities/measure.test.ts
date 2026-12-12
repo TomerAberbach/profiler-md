@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { mdastToMarkdown } from '../helpers/markdown.ts'
+import { parseMd } from '../helpers/testing.ts'
 import { resolveProfileToMdOptions } from '../options.ts'
 import { categoryTables } from '../testing.ts'
 import {
@@ -16,6 +17,7 @@ import {
   ALLOCATED_HEAP_METRIC,
   parseMetric,
   RETAINED_HEAP_METRIC,
+  WALL_TIME_METRIC,
 } from './metrics.ts'
 
 describe(`metricColumnNouns`, () => {
@@ -23,6 +25,15 @@ describe(`metricColumnNouns`, () => {
     expect(
       metricColumnNouns([ALLOCATED_HEAP_METRIC, RETAINED_HEAP_METRIC]),
     ).toStrictEqual([`Allocated`, `Retained`])
+  })
+
+  test(`heads metrics sharing a noun and a verb by their titles`, () => {
+    const cpuTime = parseMetric({ name: `cpu`, unit: `nanoseconds` })
+
+    expect(metricColumnNouns([cpuTime, WALL_TIME_METRIC])).toStrictEqual([
+      `CPU`,
+      `Wall time`,
+    ])
   })
 
   test(`heads a metric by its verb when only a metric headed by its noun shares the verb`, () => {
@@ -80,6 +91,15 @@ describe(`a metric named by the profiler`, () => {
 
       expect(md).toContain(`per sample).`)
       expect(md).not.toContain(`\`${unit}\``)
+    },
+  )
+
+  test.each([`x\n+\n+ a`, `x\n-\n- a`, `x\n1.\n1. a`])(
+    `does not start a list where it contains line endings: %j`,
+    unit => {
+      const md = formatUnitProfile(unit)
+
+      expect(parseMd(md).children.map(({ type }) => type)).not.toContain(`list`)
     },
   )
 

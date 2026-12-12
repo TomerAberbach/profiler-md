@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'vitest'
-import type { ProfileEntry } from '../../options.ts'
 import { determineOrigin, relativeEntry } from '../testing.ts'
 import { ghcOriginSpec } from './ghc.ts'
 
@@ -26,18 +25,13 @@ describe(`detection`, () => {
   })
 })
 
-const located = (name: string, path: string): ProfileEntry => ({
-  name,
-  location: { type: `relative`, path },
-})
-
-const named = (name: string): ProfileEntry => ({ name })
-
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = ghcOriginSpec
 
   test(`a cost centre with a source is ours`, () => {
-    expect(categorizeEntry(located(`summarize`, `Profile.hs`))).toBe(`ours`)
+    expect(categorizeEntry(relativeEntry(`summarize`, `Profile.hs`))).toBe(
+      `ours`,
+    )
   })
 
   test.each([
@@ -46,25 +40,25 @@ describe(`categorizeEntry`, () => {
     [`Main.CAF:main1`, `ours`],
     [`GHC.Internal.IO.Handle.FD.CAF`, `stdlib`],
   ])(`a module's CAF %s is %s`, (name, expected) => {
-    expect(categorizeEntry(named(name))).toBe(expected)
+    expect(categorizeEntry(relativeEntry(name))).toBe(expected)
   })
 
   test(`a cost centre with a placeholder source is native`, () => {
-    expect(categorizeEntry(named(`MAIN.MAIN`))).toBe(`native`)
+    expect(categorizeEntry(relativeEntry(`MAIN.MAIN`))).toBe(`native`)
   })
 
   test(`the runtime's collector is its own category`, () => {
-    expect(categorizeEntry(named(`GC.GC`))).toBe(`garbage-collector`)
+    expect(categorizeEntry(relativeEntry(`GC.GC`))).toBe(`garbage-collector`)
   })
 
   test(`the runtime's idle centre is its own category`, () => {
-    expect(categorizeEntry(named(`IDLE.IDLE`))).toBe(`idle`)
+    expect(categorizeEntry(relativeEntry(`IDLE.IDLE`))).toBe(`idle`)
   })
 
   test(`a boot library GHC ships is stdlib`, () => {
     expect(
       categorizeEntry(
-        located(`Data.Text.pack`, `libraries/text/src/Data/Text.hs`),
+        relativeEntry(`Data.Text.pack`, `libraries/text/src/Data/Text.hs`),
       ),
     ).toBe(`stdlib`)
   })
@@ -74,12 +68,12 @@ describe(`categorizeEntry`, () => {
     // nothing separates aeson's modules from the program's.
     expect(
       categorizeEntry(
-        located(`Data.Aeson.KeyMap.fromList`, `src/Data/Aeson/KeyMap.hs`),
+        relativeEntry(`Data.Aeson.KeyMap.fromList`, `src/Data/Aeson/KeyMap.hs`),
       ),
     ).toBe(`ours`)
   })
 
   test(`a binding of the program's named GC is not the collector`, () => {
-    expect(categorizeEntry(located(`GC`, `src/Gc.hs`))).toBe(`ours`)
+    expect(categorizeEntry(relativeEntry(`GC`, `src/Gc.hs`))).toBe(`ours`)
   })
 })

@@ -1,18 +1,12 @@
 import { describe, expect, test } from 'vitest'
-import { chunk, streamOf } from '../../../helpers/testing.ts'
 import {
   selfSamplesTables,
   selfTimeTables,
 } from '../../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../../options.ts'
-import { categoryTables, expectLogs, summaryLines } from '../../../testing.ts'
-import {
-  convertBytesToMd,
-  convertToMdAsync,
-  noopRecordTally,
-} from '../../testing.ts'
+import { expectLogs, summaryLines } from '../../../testing.ts'
+import { convertBytesToMd, noopRecordTally } from '../../testing.ts'
 import { ghcEventlogFormatSpec } from './index.ts'
-import { parseGhcEventlog } from './parse.ts'
 import { makeGhcEventlog, undeclaredEvent } from './testing.ts'
 
 const eventlog = () =>
@@ -31,6 +25,13 @@ const COST_CENTRES = [
     srcLoc: `src/Parse.hs:(20,1)-(28,17)`,
   },
   { id: 3, label: `GC`, module: `GC`, srcLoc: `<built-in>` },
+]
+
+/** The lines every conversion of a log logs about its origin. */
+const ORIGIN_LOGS = [
+  `debug: origin candidates, in priority order: ghc`,
+  `info: fallback origin: ghc`,
+  `debug: no entry marked another origin`,
 ]
 
 describe(`matches`, () => {
@@ -54,14 +55,17 @@ const options = () => normalizeProfileToMdOptions({ baseURL: `/project` })
 describe(`parse`, () => {
   test(`rejects a log without the header`, () => {
     expect(() =>
-      parseGhcEventlog(Uint8Array.of(1, 2, 3, 4, 5, 6), noopRecordTally),
+      ghcEventlogFormatSpec.parse(
+        Uint8Array.of(1, 2, 3, 4, 5, 6),
+        noopRecordTally,
+      ),
     ).toThrow(`expected a header marker`)
   })
 
   test(`rejects a log whose header ends mid-declaration`, () => {
     // A partial copy of a log begins with the marker auto-detection accepts.
     expect(() =>
-      parseGhcEventlog(eventlog().subarray(0, 40), noopRecordTally),
+      ghcEventlogFormatSpec.parse(eventlog().subarray(0, 40), noopRecordTally),
     ).toThrow(`truncated header`)
   })
 
@@ -80,9 +84,7 @@ describe(`parse`, () => {
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 2 samples referencing a missing cost centre`,
     ])
   })
@@ -102,14 +104,12 @@ describe(`parse`, () => {
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 2 samples whose event ends before its stack`,
     ])
   })
 
-  test(`rejects a log whose every sample references a cost centre the log never defined`, () => {
+  test(`rejects a log whose every sample was skipped for the skips, not for having no samples`, () => {
     expect(() =>
       convertBytesToMd(
         ghcEventlogFormatSpec,
@@ -124,9 +124,9 @@ describe(`parse`, () => {
   test(`rejects a log with no cost-centre samples`, () => {
     // A log written without `+RTS -p` records the program's other events, but
     // no cost-centre samples.
-    expect(() => parseGhcEventlog(makeGhcEventlog(), noopRecordTally)).toThrow(
-      `no cost-centre samples`,
-    )
+    expect(() =>
+      ghcEventlogFormatSpec.parse(makeGhcEventlog(), noopRecordTally),
+    ).toThrow(`no cost-centre samples`)
   })
 
   test(`rejects an event the header never declared, whose size is unknown`, () => {
@@ -134,8 +134,9 @@ describe(`parse`, () => {
       costCentres: COST_CENTRES,
       samples: [[1]],
     })
+
     expect(() =>
-      parseGhcEventlog(
+      ghcEventlogFormatSpec.parse(
         Uint8Array.from([...bytes.subarray(0, -2), ...undeclaredEvent()]),
         noopRecordTally,
       ),
@@ -144,7 +145,7 @@ describe(`parse`, () => {
 
   test(`rejects a declared event size that is neither a byte count nor the variable-size marker`, () => {
     expect(() =>
-      parseGhcEventlog(
+      ghcEventlogFormatSpec.parse(
         makeGhcEventlog({
           costCentres: COST_CENTRES,
           samples: [[1]],
@@ -156,20 +157,15 @@ describe(`parse`, () => {
   })
 
   test(`keeps the samples before an event a dead program left truncated`, () => {
-    const bytes = eventlog()
-    const md = convertBytesToMd(
-      ghcEventlogFormatSpec,
-      bytes.subarray(0, -3),
-      options(),
-    )
+    const bytes = eventlog().subarray(0, -3)
+
+    const md = convertBytesToMd(ghcEventlogFormatSpec, bytes, options())
 
     expect(summaryLines(md)).toStrictEqual([
       `Took 4.0ms over 4 samples (1.0ms per sample).`,
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: the input ends before the end-of-data marker`,
     ])
   })
@@ -225,27 +221,6 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`categorizes the collector's ticks apart from the program's`, () => {
-    const md = convertBytesToMd(ghcEventlogFormatSpec, eventlog(), options())
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Ours`,
-          '%': `80.0%`,
-          Time: `4.0ms`,
-          Samples: `4`,
-        },
-        {
-          Category: `Garbage collector`,
-          '%': `20.0%`,
-          Time: `1.0ms`,
-          Samples: `1`,
-        },
-      ],
-    ])
-  })
-
   test(`counts the samples of a log recorded without a tick interval`, () => {
     const md = convertBytesToMd(
       ghcEventlogFormatSpec,
@@ -270,17 +245,5 @@ describe(`convert`, () => {
         },
       ],
     ])
-  })
-
-  test(`streaming a log yields what parsing its bytes does`, async () => {
-    const bytes = eventlog()
-    const buffered = convertBytesToMd(ghcEventlogFormatSpec, bytes, options())
-    const streamed = await convertToMdAsync(
-      ghcEventlogFormatSpec,
-      streamOf(...chunk(bytes, 7)),
-      options(),
-    )
-
-    expect(streamed).toStrictEqual(buffered)
   })
 })

@@ -5,6 +5,7 @@ import {
   formatSourceLocationDiff,
   makeFileReference,
   makeSourceLocation,
+  withSourceReferenceId,
 } from './location.ts'
 import type { SourceLocation } from './location.ts'
 import { resolveProfileToMdOptions } from './options.ts'
@@ -25,153 +26,182 @@ const format = ({
     resolveProfileToMdOptions({ baseURL }),
   )
 
-test(`file URL relative to baseURL in same directory`, () => {
-  expect(format({ url: `file:///project/file.ts`, baseURL: `/project` })).toBe(
+test.each<
+  [scenario: string, url: string, baseURL: string | null, expected: string]
+>([
+  [`in its directory`, `file:///project/file.ts`, `/project`, `./file.ts`],
+  [
+    `in a subdirectory`,
+    `file:///project/src/file.ts`,
+    `/project`,
+    `./src/file.ts`,
+  ],
+  [
+    `in its parent directory`,
+    `file:///project/file.ts`,
+    `/project/src`,
+    `../file.ts`,
+  ],
+  [
+    `in a sibling directory`,
+    `file:///project/dist/file.ts`,
+    `/project/src`,
+    `../dist/file.ts`,
+  ],
+  [`two levels up`, `file:///a/b/file.ts`, `/a/b/c/d`, `../../file.ts`],
+  [
+    `on the same Windows drive`,
+    `file:///C:/project/lib/file.ts`,
+    `file:///C:/project/src/`,
+    `../lib/file.ts`,
+  ],
+  [
+    `at percent-escapes`,
+    `file:///project/my src/a b.ts`,
+    `/project`,
+    `./my src/a b.ts`,
+  ],
+  [
+    `at the same HTTP origin`,
+    `https://example.com/src/file.ts`,
+    `https://example.com/project`,
+    `../src/file.ts`,
+  ],
+  [
+    `at an HTTP URL with a query`,
+    `https://example.com/w/load.php?modules=startup`,
+    `https://example.com/w/`,
+    `./load.php?modules=startup`,
+  ],
+  [
+    `at an HTTP URL sharing only the root`,
+    `http://localhost/x/y.js`,
+    `http://localhost/a/`,
+    `../x/y.js`,
+  ],
+  [
+    `in the same webpack bundle`,
+    `webpack://my-app/src/file.ts`,
+    `webpack://my-app/src/`,
     `./file.ts`,
-  )
-})
+  ],
+])(
+  `a URL formats relative to a baseURL when it is %s: %s`,
+  (_, url, baseURL, expected) => {
+    expect(format({ url, baseURL })).toBe(expected)
+  },
+)
 
-test(`file URL relative to baseURL in subdirectory`, () => {
-  expect(
-    format({ url: `file:///project/src/file.ts`, baseURL: `/project` }),
-  ).toBe(`./src/file.ts`)
-})
-
-test(`file URL relative to baseURL in parent directory`, () => {
-  expect(
-    format({ url: `file:///project/file.ts`, baseURL: `/project/src` }),
-  ).toBe(`../file.ts`)
-})
-
-test(`file URL relative to baseURL in sibling directory`, () => {
-  expect(
-    format({ url: `file:///project/dist/file.ts`, baseURL: `/project/src` }),
-  ).toBe(`../dist/file.ts`)
-})
-
-test(`file URL multiple levels up from baseURL`, () => {
-  expect(format({ url: `file:///a/x/y.ts`, baseURL: `/a/b/c` })).toBe(
-    `../../x/y.ts`,
-  )
-})
-
-test(`file URL sharing only the root with baseURL formats as absolute`, () => {
-  expect(format({ url: `file:///other/file.ts`, baseURL: `/project` })).toBe(
+test.each<
+  [scenario: string, url: string, baseURL: string | null, expected: string]
+>([
+  [
+    `a file URL sharing only the root with baseURL`,
+    `file:///other/file.ts`,
+    `/project`,
     `/other/file.ts`,
-  )
-})
-
-test(`file URL under the root baseURL formats as absolute`, () => {
-  expect(format({ url: `file:///project/file.ts`, baseURL: `/` })).toBe(
+  ],
+  [
+    `a file URL under the root baseURL`,
+    `file:///project/file.ts`,
+    `/`,
     `/project/file.ts`,
-  )
-})
-
-test(`Windows file URL sharing only the drive with baseURL formats as absolute`, () => {
-  expect(
-    format({
-      url: `file:///C:/Windows/System32/ntdll.dll`,
-      baseURL: `file:///C:/project/`,
-    }),
-  ).toBe(`C:/Windows/System32/ntdll.dll`)
-})
-
-test(`Windows file URL on another drive than baseURL formats as absolute`, () => {
-  expect(
-    format({ url: `file:///D:/file.ts`, baseURL: `file:///C:/project/` }),
-  ).toBe(`D:/file.ts`)
-})
-
-test(`Windows file URL relative to baseURL on the same drive`, () => {
-  expect(
-    format({
-      url: `file:///C:/project/lib/file.ts`,
-      baseURL: `file:///C:/project/src/`,
-    }),
-  ).toBe(`../lib/file.ts`)
-})
-
-test(`UNC file URL sharing only the share with baseURL formats as absolute`, () => {
-  expect(
-    format({
-      url: `file://server/share/b/file.ts`,
-      baseURL: `file://server/share/a/`,
-    }),
-  ).toBe(`//server/share/b/file.ts`)
-})
-
-test(`file URL formatted as absolute keeps its query`, () => {
-  expect(
-    format({ url: `file:///srv/load.php?modules=a`, baseURL: `/project` }),
-  ).toBe(`/srv/load.php?modules=a`)
-})
-
-test(`http URL going up more than two levels formats as absolute`, () => {
-  expect(
-    format({
-      url: `http://localhost/x.js`,
-      baseURL: `http://localhost/a/b/c/`,
-    }),
-  ).toBe(`http://localhost/x.js`)
-})
-
-test(`http URL sharing only the root with baseURL stays relative`, () => {
-  expect(
-    format({ url: `http://localhost/x/y.js`, baseURL: `http://localhost/a/` }),
-  ).toBe(`../x/y.js`)
-})
-
-test(`file URL going up at most two levels stays relative`, () => {
-  expect(format({ url: `file:///a/b/file.ts`, baseURL: `/a/b/c/d` })).toBe(
-    `../../file.ts`,
-  )
-})
-
-test(`file URL going up more than two levels formats as absolute`, () => {
-  expect(format({ url: `file:///a/file.ts`, baseURL: `/a/b/c/d` })).toBe(
+  ],
+  [
+    `a file URL more than two levels up from baseURL`,
+    `file:///a/file.ts`,
+    `/a/b/c/d`,
     `/a/file.ts`,
-  )
+  ],
+  [
+    `a file URL with a query`,
+    `file:///srv/load.php?modules=a`,
+    `/project`,
+    `/srv/load.php?modules=a`,
+  ],
+  [
+    `a Windows file URL sharing only the drive with baseURL`,
+    `file:///C:/Windows/System32/ntdll.dll`,
+    `file:///C:/project/`,
+    `C:/Windows/System32/ntdll.dll`,
+  ],
+  [
+    `a Windows file URL on another drive than baseURL`,
+    `file:///D:/file.ts`,
+    `file:///C:/project/`,
+    `D:/file.ts`,
+  ],
+  [
+    `a UNC file URL sharing only the share with baseURL`,
+    `file://server/share/b/file.ts`,
+    `file://server/share/a/`,
+    `//server/share/b/file.ts`,
+  ],
+  [
+    `a file URL without a baseURL`,
+    `file:///project/src/file.ts`,
+    null,
+    `/project/src/file.ts`,
+  ],
+  [
+    `a file URL with percent-escapes`,
+    `file:///project/<compiler-generated>`,
+    null,
+    `/project/<compiler-generated>`,
+  ],
+  [
+    `a file URL with an invalid percent-escape`,
+    `file:///project/a%zz.ts`,
+    null,
+    `/project/a%zz.ts`,
+  ],
+  [
+    `an HTTP URL without a baseURL`,
+    `https://example.com/src/file.ts`,
+    null,
+    `https://example.com/src/file.ts`,
+  ],
+  [
+    `an HTTP URL more than two levels up from baseURL`,
+    `http://localhost/x.js`,
+    `http://localhost/a/b/c/`,
+    `http://localhost/x.js`,
+  ],
+  [
+    `an HTTP URL at another origin than baseURL`,
+    `https://other.com/src/file.ts`,
+    `https://example.com/project`,
+    `https://other.com/src/file.ts`,
+  ],
+  [
+    `a webpack URL in another bundle than baseURL`,
+    `webpack://other-app/src/file.ts`,
+    `webpack://my-app/src/`,
+    `webpack://other-app/src/file.ts`,
+  ],
+  [`a node: URL`, `node:fs/promises`, `/project`, `node:fs/promises`],
+  [`a wasm: URL`, `wasm://wasm/009f676a`, `/project`, `wasm://wasm/009f676a`],
+])(`%s formats as absolute: %s`, (_, url, baseURL, expected) => {
+  expect(format({ url, baseURL })).toBe(expected)
 })
 
-test(`appends line and column`, () => {
+test.each<
+  [
+    scenario: string,
+    position: { line?: number; column?: number },
+    expected: string,
+  ]
+>([
+  [`line and column`, { line: 10, column: 5 }, `./file.ts:10:5`],
+  [`line without a column`, { line: 10 }, `./file.ts:10`],
+])(`a URL's location appends its %s`, (_, position, expected) => {
   expect(
     format({
       url: `file:///project/file.ts`,
-      line: 10,
-      column: 5,
       baseURL: `/project`,
+      ...position,
     }),
-  ).toBe(`./file.ts:10:5`)
-})
-
-test(`appends line without column`, () => {
-  expect(
-    format({ url: `file:///project/file.ts`, line: 10, baseURL: `/project` }),
-  ).toBe(`./file.ts:10`)
-})
-
-test(`baseURL: null shows absolute pathname for file URLs`, () => {
-  expect(format({ url: `file:///project/src/file.ts`, baseURL: null })).toBe(
-    `/project/src/file.ts`,
-  )
-})
-
-test(`decodes the percent-escapes of an absolute file path`, () => {
-  expect(
-    format({ url: `file:///project/<compiler-generated>`, baseURL: null }),
-  ).toBe(`/project/<compiler-generated>`)
-})
-
-test(`decodes the percent-escapes of a path relative to baseURL`, () => {
-  expect(
-    format({ url: `file:///project/my src/a b.ts`, baseURL: `/project` }),
-  ).toBe(`./my src/a b.ts`)
-})
-
-test(`leaves a path with an invalid percent-escape alone`, () => {
-  expect(format({ url: `file:///project/a%zz.ts`, baseURL: null })).toBe(
-    `/project/a%zz.ts`,
-  )
+  ).toBe(expected)
 })
 
 const formatPath = ({
@@ -248,74 +278,6 @@ test(`file path with empty segments under baseURL formats relative to it`, () =>
   ).toBe(`./common/bitstream.h`)
 })
 
-test(`baseURL: null shows full href for HTTP URLs`, () => {
-  expect(
-    format({ url: `https://example.com/src/file.ts`, baseURL: null }),
-  ).toBe(`https://example.com/src/file.ts`)
-})
-
-test(`HTTP URL relative to same-origin HTTP baseURL`, () => {
-  expect(
-    format({
-      url: `https://example.com/src/file.ts`,
-      baseURL: `https://example.com/project`,
-    }),
-  ).toBe(`../src/file.ts`)
-})
-
-test(`HTTP URL relative to same-origin HTTP baseURL keeps the query string`, () => {
-  expect(
-    format({
-      url: `https://example.com/w/load.php?modules=startup`,
-      baseURL: `https://example.com/w/`,
-    }),
-  ).toBe(`./load.php?modules=startup`)
-})
-
-test(`HTTP URL shows full href when origin differs from baseURL`, () => {
-  expect(
-    format({
-      url: `https://other.com/src/file.ts`,
-      baseURL: `https://example.com/project`,
-    }),
-  ).toBe(`https://other.com/src/file.ts`)
-})
-
-test(`webpack URL relative to same-bundle webpack baseURL`, () => {
-  expect(
-    format({
-      url: `webpack://my-app/src/file.ts`,
-      baseURL: `webpack://my-app/src/`,
-    }),
-  ).toBe(`./file.ts`)
-})
-
-test(`webpack URL shows full href when bundle differs from baseURL`, () => {
-  expect(
-    format({
-      url: `webpack://other-app/src/file.ts`,
-      baseURL: `webpack://my-app/src/`,
-    }),
-  ).toBe(`webpack://other-app/src/file.ts`)
-})
-
-test(`node: URL shows full href when baseURL is file`, () => {
-  expect(format({ url: `node:fs/promises`, baseURL: `/project` })).toBe(
-    `node:fs/promises`,
-  )
-})
-
-test(`wasm: URL shows full href when baseURL is file`, () => {
-  expect(
-    format({
-      url: `wasm://wasm/009f676a`,
-      line: 1,
-      column: 42,
-      baseURL: `/project`,
-    }),
-  ).toBe(`wasm://wasm/009f676a:1:42`)
-})
-
 test(`undefined location returns <unknown>`, () => {
   expect(
     formatSourceLocation(
@@ -325,46 +287,21 @@ test(`undefined location returns <unknown>`, () => {
   ).toBe(`<unknown>`)
 })
 
-test(`formatSourceLocation with relative reference displays the path`, () => {
+test.each<[location: SourceLocation, expected: string]>([
+  [{ type: `relative`, path: `src/index.js` }, `src/index.js`],
+  [
+    { type: `relative`, path: `src/index.js`, line: 10, column: 5 },
+    `src/index.js:10:5`,
+  ],
+  [{ type: `logical`, name: `java.util.HashMap` }, `java.util.HashMap`],
+  [{ type: `logical`, name: `Enum`, line: 10, column: 5 }, `Enum:10:5`],
+])(`%o formats as it is, whatever the baseURL: %s`, (location, expected) => {
   expect(
     formatSourceLocation(
-      { type: `relative`, path: `src/index.js` },
+      location,
       resolveProfileToMdOptions({ baseURL: `/project` }),
     ),
-  ).toBe(`src/index.js`)
-})
-
-test(`formatSourceLocation with relative reference appends line and column`, () => {
-  expect(
-    formatSourceLocation(
-      { type: `relative`, path: `src/index.js`, line: 10, column: 5 },
-      resolveProfileToMdOptions({ baseURL: `/project` }),
-    ),
-  ).toBe(`src/index.js:10:5`)
-})
-
-test(`formatSourceLocation with logical reference displays the name verbatim regardless of baseURL`, () => {
-  expect(
-    formatSourceLocation(
-      { type: `logical`, name: `java.util.HashMap` },
-      resolveProfileToMdOptions({ baseURL: `/project` }),
-    ),
-  ).toBe(`java.util.HashMap`)
-  expect(
-    formatSourceLocation(
-      { type: `logical`, name: `java.util.HashMap` },
-      resolveProfileToMdOptions({ baseURL: null }),
-    ),
-  ).toBe(`java.util.HashMap`)
-})
-
-test(`formatSourceLocation with logical reference appends line and column`, () => {
-  expect(
-    formatSourceLocation(
-      { type: `logical`, name: `Enum`, line: 10, column: 5 },
-      resolveProfileToMdOptions({ baseURL: `/project` }),
-    ),
-  ).toBe(`Enum:10:5`)
+  ).toBe(expected)
 })
 
 describe(`makeFileReference`, () => {
@@ -435,6 +372,13 @@ describe(`makeFileReference`, () => {
       })
     },
   )
+
+  test(`a name with a colon that is no URL becomes a relative reference`, () => {
+    expect(makeFileReference(`<built-in>:1`)).toStrictEqual({
+      type: `relative`,
+      path: `<built-in>:1`,
+    })
+  })
 
   test(`returns undefined for an empty string`, () => {
     expect(makeFileReference(``)).toBeUndefined()
@@ -507,6 +451,48 @@ describe(`makeSourceLocation`, () => {
       })
     },
   )
+})
+
+describe(`withSourceReferenceId`, () => {
+  test.each<[location: SourceLocation, id: string, expected: SourceLocation]>([
+    [
+      { type: `absolute`, url: new URL(`file:///app/a.1.js`), line: 3 },
+      `/app/a.js`,
+      {
+        type: `absolute`,
+        url: new URL(`file:///app/a.js`),
+        line: 3,
+        column: undefined,
+      },
+    ],
+    [
+      { type: `relative`, path: `app/a.1.js`, line: 3, column: 5 },
+      `app/a.js`,
+      { type: `relative`, path: `app/a.js`, line: 3, column: 5 },
+    ],
+    [
+      { type: `logical`, name: `Main$$Lambda.0x1`, line: 3, column: 5 },
+      `Main$$Lambda`,
+      { type: `logical`, name: `Main$$Lambda`, line: 3, column: 5 },
+    ],
+  ])(
+    `replaces the source reference of %o with %s, keeping its position`,
+    (location, id, expected) => {
+      expect(withSourceReferenceId(location, id)).toStrictEqual(expected)
+    },
+  )
+
+  test(`returns the location when the id is its own`, () => {
+    const location: SourceLocation = { type: `logical`, name: `Main`, line: 3 }
+
+    expect(withSourceReferenceId(location, `Main`)).toBe(location)
+  })
+
+  test.each([undefined, ``])(`returns undefined for the id %j`, id => {
+    expect(
+      withSourceReferenceId({ type: `logical`, name: `Main` }, id),
+    ).toBeUndefined()
+  })
 })
 
 describe(`commonAncestorDirectoryURL`, () => {

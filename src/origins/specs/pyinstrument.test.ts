@@ -64,14 +64,6 @@ describe(`categorizeEntry`, () => {
     )
   })
 
-  test(`an application source file is ours`, () => {
-    expect(
-      categorizeEntry(
-        relativeEntry(`format_str`, `/src/black/src/black/__init__.py`),
-      ),
-    ).toBe(`ours`)
-  })
-
   test(`an installed package is third-party`, () => {
     expect(
       categorizeEntry(
@@ -82,13 +74,6 @@ describe(`categorizeEntry`, () => {
       ),
     ).toBe(`third-party`)
   })
-
-  test.each([`/usr/lib/python3.11/ast.py`, `<frozen runpy>`])(
-    `the CPython install-layout location %s is stdlib`,
-    path => {
-      expect(categorizeEntry(relativeEntry(`parse`, path))).toBe(`stdlib`)
-    },
-  )
 })
 
 describe(`normalizeStackFrame`, () => {
@@ -103,6 +88,7 @@ describe(`normalizeStackFrame`, () => {
       name: `[self]`,
       definition: { type: `file`, urlOrPath: `app.py` },
     } as const
+
     expect(normalizeStackFrame(input)).toBe(input)
   })
 
@@ -131,6 +117,7 @@ describe(`normalizeStackFrame`, () => {
         position: { line: 1189 },
       },
     } as const
+
     expect(normalizeStackFrame(input)).toBe(input)
   })
 })

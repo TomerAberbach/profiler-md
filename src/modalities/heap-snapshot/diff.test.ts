@@ -17,11 +17,14 @@ import type {
 import { diffAggregatedHeapSnapshots } from './diff.ts'
 import { formatHeapSnapshotDiff } from './format.ts'
 import {
+  aggregateHeapSnapshot,
   fixedRetentions,
   makeAggregatedHeapSnapshot,
   makeAggregatedHeapSnapshotConstructor,
   makeAggregatedHeapSnapshotFunction,
   makeAggregatedHeapSnapshotString,
+  makeHeapSnapshot,
+  makeJointlyRetainedHeapSnapshot,
   makeRetainerHops,
   makeSourceLocation,
   retainedNodeTables,
@@ -29,7 +32,7 @@ import {
   selfSizeRetainerPathTables,
   SEVERAL_PATHS_NOTE,
 } from './testing.ts'
-import type { HeapSnapshotNodeCategory } from './type.ts'
+import type { HeapSnapshot, HeapSnapshotNodeCategory } from './type.ts'
 
 const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
 
@@ -44,68 +47,6 @@ const jdkLambda = (address: string, selfSize: number) =>
   })
 
 describe(`diffAggregatedHeapSnapshots`, () => {
-  test(`reports a constructor only in base as removed`, () => {
-    const base = makeAggregatedHeapSnapshot({
-      constructors: [
-        makeAggregatedHeapSnapshotConstructor({
-          name: `MyClass`,
-          selfSize: 200,
-          retainedSize: 250,
-          instanceCount: 2,
-        }),
-      ],
-    })
-    const current = makeAggregatedHeapSnapshot()
-
-    const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
-
-    expect(rankingTables(md, `Self size`, `Regressions`)).toStrictEqual([])
-    expect(rankingTables(md, `Self size`, `Improvements`)).toStrictEqual([
-      [
-        {
-          Change: `removed`,
-          Delta: `-200 B`,
-          '%': `100.0% → 0.0%`,
-          Size: `200 B → 0 B`,
-          Instances: `2 → 0`,
-          Constructor: `MyClass`,
-        },
-      ],
-    ])
-  })
-
-  test(`reports a constructor only in current as new`, () => {
-    const base = makeAggregatedHeapSnapshot()
-    const current = makeAggregatedHeapSnapshot({
-      constructors: [
-        makeAggregatedHeapSnapshotConstructor({
-          name: `MyClass`,
-          selfSize: 200,
-          retainedSize: 250,
-          instanceCount: 2,
-        }),
-      ],
-    })
-
-    const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
-
-    expect(rankingTables(md, `Self size`, `Regressions`)).toStrictEqual([
-      [
-        {
-          Change: `new`,
-          Delta: `+200 B`,
-          '%': `0.0% → 100.0%`,
-          Size: `0 B → 200 B`,
-          Instances: `0 → 2`,
-          Constructor: `MyClass`,
-        },
-      ],
-    ])
-    expect(rankingTables(md, `Self size`, `Improvements`)).toStrictEqual([])
-  })
-
   test(`matches constructors whose definition shifted between builds`, () => {
     const base = makeAggregatedHeapSnapshot({
       constructors: [
@@ -525,28 +466,34 @@ describe(`diffAggregatedHeapSnapshots`, () => {
     },
   )
 
-  test(`matches functions without locations by name`, () => {
-    const base = makeAggregatedHeapSnapshot({
-      functions: [
-        makeAggregatedHeapSnapshotFunction({
-          name: `myFn`,
-          selfSize: 64,
-          retainedSize: 100,
-        }),
-      ],
+  test(`matches functions whose locations the entry match makes equal`, () => {
+    const options = resolveProfileToMdOptions({
+      baseURL: `/project`,
+      matchEntry: () => ({ location: `src/a.ts` }),
     })
-    const current = makeAggregatedHeapSnapshot({
-      functions: [
-        makeAggregatedHeapSnapshotFunction({
-          name: `myFn`,
-          selfSize: 128,
-          retainedSize: 200,
-        }),
-      ],
-    })
+    const snapshotOf = (buildHash: string, retainedSize: number) =>
+      makeAggregatedHeapSnapshot({
+        functions: [
+          makeAggregatedHeapSnapshotFunction({
+            name: `myFn`,
+            location: makeSourceLocation(
+              `file:///project/src/a-${buildHash}.ts`,
+              6,
+              11,
+            ),
+            selfSize: 64,
+            retainedSize,
+          }),
+        ],
+        heldSize: 400,
+      })
 
-    const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const diff = diffAggregatedHeapSnapshots(
+      snapshotOf(`111`, 100),
+      snapshotOf(`222`, 200),
+      options,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, options))
 
     expect(rankingTables(md, `Largest functions`, `Regressions`)).toStrictEqual(
       [
@@ -554,20 +501,144 @@ describe(`diffAggregatedHeapSnapshots`, () => {
           {
             Change: `+100.0%`,
             Delta: `+100 B`,
-            '%': `156.3%`,
+            '%': `25.0% → 50.0%`,
             Retained: `100 B → 200 B`,
-            Self: `64 B → 128 B`,
+            Self: `64 B`,
             Instances: `1`,
             Paths: `1`,
             Name: `myFn`,
+            Location: `./src/a-111.ts:6:11 → ./src/a-222.ts:6:11`,
             'Example path': `(unknown) ← (GC root)`,
           },
         ],
       ],
     )
-    expect(
-      rankingTables(md, `Largest functions`, `Improvements`),
-    ).toStrictEqual([])
+  })
+
+  test.each([
+    {
+      type: `constructor`,
+      section: `Retained size`,
+      row: {
+        Change: `+94.3%`,
+        Delta: `+800 B`,
+        '%': `100.0%`,
+        Size: `848 B → 1.61 KiB`,
+        Instances: `2`,
+        Constructor: `Foo`,
+      },
+    },
+    {
+      type: `function`,
+      section: `Largest functions`,
+      row: {
+        Change: `+94.3%`,
+        Delta: `+800 B`,
+        '%': `100.0%`,
+        Retained: `848 B → 1.61 KiB`,
+        Self: `48 B`,
+        Instances: `2`,
+        Paths: `2`,
+        Name: `Foo`,
+        'Example path': `Foo<3> ← (GC root)`,
+      },
+    },
+  ] as const)(
+    `counts the nodes a merged $type's unmerged entities retain once`,
+    ({ type, section, row }) => {
+      const options = resolveProfileToMdOptions({
+        baseURL: `/project`,
+        matchEntry: ({ name = `` }) => ({ name: name.replace(/<\d>$/u, ``) }),
+      })
+      // The outer node retains the inner one, which retains the array.
+      const snapshotOf = (outer: string, inner: string, arraySize: number) =>
+        aggregateHeapSnapshot(
+          makeHeapSnapshot({
+            nodes: [
+              { name: outer, type, selfSize: 24 },
+              { name: inner, type, selfSize: 24 },
+              { name: `(array)`, isInternal: true, selfSize: arraySize },
+            ],
+            edges: [
+              [0, 1],
+              [1, 2, `next`],
+              [2, 3, `next`],
+            ],
+          }),
+          options,
+        )
+
+      const diff = diffAggregatedHeapSnapshots(
+        snapshotOf(`Foo<1>`, `Foo<2>`, 800),
+        snapshotOf(`Foo<3>`, `Foo<4>`, 1600),
+        options,
+      )
+      const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, options))
+
+      expect(rankingTables(md, section, `Regressions`)).toStrictEqual([[row]])
+    },
+  )
+
+  test.each([
+    {
+      scenario: `whose values share only the start that the Markdown shows`,
+      base: { selfSize: 10, fullValue: `ab`, valueType: `whole` },
+      current: { selfSize: 20, fullValue: `ac`, valueType: `whole` },
+    },
+    {
+      scenario: `of different sizes whose values are known only to a shared prefix`,
+      base: { selfSize: 10, fullValue: `a`, valueType: `prefix` },
+      current: { selfSize: 20, fullValue: `a`, valueType: `prefix` },
+    },
+  ] as const)(`leaves strings unpaired $scenario`, ({ base, current }) => {
+    const snapshotOf = (string: typeof base | typeof current) =>
+      makeAggregatedHeapSnapshot({
+        strings: [
+          {
+            ...makeAggregatedHeapSnapshotString({
+              value: `a…`,
+              selfSize: string.selfSize,
+            }),
+            ...string,
+          },
+        ],
+      })
+
+    const diff = diffAggregatedHeapSnapshots(
+      snapshotOf(base),
+      snapshotOf(current),
+      defaultOptions,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `new`,
+          Delta: `+20 B`,
+          '%': `0.0% → 100.0%`,
+          Size: `0 B → 20 B`,
+          Instances: `0 → 1`,
+          Paths: `0 → 1`,
+          Value: `a…`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+      ],
+    ])
+    expect(rankingTables(md, `Largest strings`, `Improvements`)).toStrictEqual([
+      [
+        {
+          Change: `removed`,
+          Delta: `-10 B`,
+          '%': `100.0% → 0.0%`,
+          Size: `10 B → 0 B`,
+          Instances: `1 → 0`,
+          Paths: `1 → 0`,
+          Value: `a…`,
+          'Example path': `(unknown) ← (GC root)`,
+        },
+      ],
+    ])
   })
 
   test(`groups strings by value, merging duplicates`, () => {
@@ -1166,6 +1237,118 @@ describe(`formatHeapSnapshotDiff instances`, () => {
           Size: `10 B → 30 B`,
           Nodes: `1`,
           Path: `Foo ←.jQuery37102850593049792911– HTMLElement`,
+        },
+      ],
+    ])
+  })
+})
+
+describe(`formatHeapSnapshotDiff nodes an entity's instances retain only together`, () => {
+  const diffToMd = (base: HeapSnapshot, current: HeapSnapshot): string =>
+    mdastToMarkdown(
+      formatHeapSnapshotDiff(
+        diffAggregatedHeapSnapshots(
+          aggregateHeapSnapshot(base, defaultOptions),
+          aggregateHeapSnapshot(current, defaultOptions),
+          defaultOptions,
+        ),
+        defaultOptions,
+      ),
+    )
+
+  test(`are paired in the retainer paths of a constructor's retained size`, () => {
+    const md = diffToMd(
+      makeJointlyRetainedHeapSnapshot(800),
+      makeJointlyRetainedHeapSnapshot(1600),
+    )
+
+    expect(retainedSizeRetainerPathTables(md, `Owner`)).toStrictEqual([
+      [
+        {
+          Change: `+98.0%`,
+          Delta: `+800 B`,
+          '%': `94.4% → 97.1%`,
+          Size: `816 B → 1.58 KiB`,
+          Nodes: `1`,
+          Path: `Joint ←(several Owner paths)– (GC root)`,
+        },
+      ],
+    ])
+  })
+
+  test(`are summed where they share a name and a retainer path`, () => {
+    const snapshotOf = (jointSize: number) =>
+      makeHeapSnapshot({
+        nodes: [
+          { name: `Owner`, selfSize: 24 },
+          { name: `Owner`, selfSize: 24 },
+          { name: `Joint`, selfSize: jointSize },
+          { name: `Joint`, selfSize: jointSize },
+        ],
+        edges: [
+          [0, 1],
+          [0, 2],
+          [1, 3],
+          [2, 3],
+          [1, 4],
+          [2, 4],
+        ],
+      })
+
+    const md = diffToMd(snapshotOf(100), snapshotOf(200))
+
+    expect(retainedSizeRetainerPathTables(md, `Owner`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+200 B`,
+          '%': `80.6% → 89.3%`,
+          Size: `200 B → 400 B`,
+          Nodes: `2`,
+          Path: `Joint ←(several Owner paths)– (GC root)`,
+        },
+      ],
+    ])
+  })
+
+  test(`are left out of the retainer paths of a constructor's self size`, () => {
+    const singleOwner = makeHeapSnapshot({
+      nodes: [{ name: `Owner`, selfSize: 24 }],
+      edges: [[0, 1]],
+    })
+
+    const md = diffToMd(singleOwner, makeJointlyRetainedHeapSnapshot(800))
+
+    expect(selfSizeRetainerPathTables(md, `Owner`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+24 B`,
+          '%': `100.0%`,
+          Size: `24 B → 48 B`,
+          Nodes: `1 → 2`,
+          Path: `Owner ← (GC root)`,
+        },
+      ],
+    ])
+  })
+
+  test(`are paired in a function's retained nodes`, () => {
+    const md = diffToMd(
+      makeJointlyRetainedHeapSnapshot(800, `function`),
+      makeJointlyRetainedHeapSnapshot(1600, `function`),
+    )
+
+    expect(retainedNodeTables(md, `Owner`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+800 B`,
+          '%': `92.6% → 96.2%`,
+          Self: `800 B → 1.56 KiB`,
+          Retained: `800 B → 1.56 KiB`,
+          Name: `Array`,
+          'Path to function': `Array ←.data– Joint ←(several Owner paths)– Owner`,
         },
       ],
     ])

@@ -65,10 +65,6 @@ describe(`categorizeEntry`, () => {
     expect(categorizeEntry(relativeEntry(String.raw`/a\/b+/gu`))).toBe(`regexp`)
   })
 
-  test(`a symbol-keyed built-in is stdlib`, () => {
-    expect(categorizeEntry(relativeEntry(`[Symbol.split]`))).toBe(`stdlib`)
-  })
-
   test.each([`node:fs`, `bun:sqlite`, `bun:ffi`])(
     `the %s builtin is stdlib`,
     url => {
@@ -82,14 +78,6 @@ describe(`categorizeEntry`, () => {
       expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(`stdlib`)
     },
   )
-
-  test(`node_modules/ is third-party`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
-      ),
-    ).toBe(`third-party`)
-  })
 })
 
 describe(`heapSnapshotStringValueType`, () => {

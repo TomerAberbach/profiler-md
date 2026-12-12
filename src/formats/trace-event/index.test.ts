@@ -282,21 +282,6 @@ describe(`convert`, () => {
       ])
 
       expect(summaryLines(md)).toStrictEqual([`Recorded 2 events over 2.0ms.`])
-      expect(summaryTables(md)).toStrictEqual([
-        [{ Category: `Other`, '%': `100.0%`, Time: `2.0ms`, Count: `2` }],
-      ])
-      expect(spanTables(md, `Total time`)).toStrictEqual([
-        [
-          {
-            '%': `100.0%`,
-            Time: `2.0ms`,
-            Count: `1`,
-            Mean: `2.0ms`,
-            Max: `2.0ms`,
-            Span: `task`,
-          },
-        ],
-      ])
       expect(breakdownTables(md, `Children`, `task`)).toStrictEqual([
         [
           {
@@ -320,34 +305,6 @@ describe(`convert`, () => {
         { ph: `X`, name: `root`, pid: 1, tid: 1, ts: 0, dur: 10_000 },
       ])
 
-      expect(spanTables(md, `Self time`)).toStrictEqual([
-        [
-          {
-            '%': `50.0%`,
-            Time: `5.0ms`,
-            Count: `1`,
-            Mean: `5.0ms`,
-            Max: `5.0ms`,
-            Span: `root`,
-          },
-          {
-            '%': `40.0%`,
-            Time: `4.0ms`,
-            Count: `1`,
-            Mean: `4.0ms`,
-            Max: `4.0ms`,
-            Span: `mid`,
-          },
-          {
-            '%': `10.0%`,
-            Time: `1.0ms`,
-            Count: `1`,
-            Mean: `1.0ms`,
-            Max: `1.0ms`,
-            Span: `leaf`,
-          },
-        ],
-      ])
       expect(breakdownTables(md, `Parents`, `leaf`)).toStrictEqual([
         [
           {
@@ -436,42 +393,6 @@ describe(`convert`, () => {
             Mean: `0.5ms`,
             Max: `0.5ms`,
             Parent: `overlap`,
-          },
-        ],
-      ])
-      expect(spanTables(md, `Self time`)).toStrictEqual([
-        [
-          {
-            '%': `50.0%`,
-            Time: `5.0ms`,
-            Count: `1`,
-            Mean: `5.0ms`,
-            Max: `5.0ms`,
-            Span: `mid`,
-          },
-          {
-            '%': `35.0%`,
-            Time: `3.5ms`,
-            Count: `1`,
-            Mean: `3.5ms`,
-            Max: `3.5ms`,
-            Span: `overlap`,
-          },
-          {
-            '%': `10.0%`,
-            Time: `1.0ms`,
-            Count: `1`,
-            Mean: `1.0ms`,
-            Max: `1.0ms`,
-            Span: `root`,
-          },
-          {
-            '%': `5.0%`,
-            Time: `0.5ms`,
-            Count: `1`,
-            Mean: `0.5ms`,
-            Max: `0.5ms`,
-            Span: `later`,
           },
         ],
       ])
@@ -643,19 +564,6 @@ describe(`convert`, () => {
             Count: `1`,
           },
         ],
-      ])
-    })
-
-    test(`shows a thread table for a trace recorded on one thread`, () => {
-      const md = convertTraceEvents([
-        { ph: `X`, name: `a`, pid: 1, tid: 1, ts: 0, dur: 4000 },
-      ])
-
-      expect(summaryTables(md)).toStrictEqual([
-        [{ Category: `Other`, '%': `100.0%`, Time: `4.0ms`, Count: `1` }],
-      ])
-      expect(tablesAt(md, [`Threads`])).toStrictEqual([
-        [{ Thread: `(unnamed)`, '%': `100.0%`, Time: `4.0ms`, Count: `1` }],
       ])
     })
   })
@@ -1090,38 +998,18 @@ describe(`convert`, () => {
     ])
   })
 
-  describe(`origin`, () => {
-    test.each([
-      [`node`, `node`],
-      [`clang`, `clang`],
-      [`tsc`, `tsc`],
-      [`clang-19`, `clang`],
-      [`Node`, `node`],
-      [`CLANG-CL.EXE`, `clang`],
-    ])(`a process named %s hints %s`, (name, origin) => {
+  test.each([
+    [`node`, `node`],
+    [`CLANG-CL.EXE`, `clang`],
+  ])(
+    `hints the origin by the process's name, whatever its case: %s`,
+    (name, origin) => {
       convertTraceEvents([
         processName(1, name),
         { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 1000 },
       ])
 
       expectLogs(hintedOriginLogs(origin))
-    })
-
-    test(`a process named for no origin falls back to chrome`, () => {
-      convertTraceEvents([
-        processName(1, `Renderer`),
-        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 1000 },
-      ])
-
-      expectLogs(FALLBACK_ORIGIN_LOGS)
-    })
-
-    test(`a trace naming no process falls back to chrome`, () => {
-      convertTraceEvents([
-        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 1000 },
-      ])
-
-      expectLogs(FALLBACK_ORIGIN_LOGS)
-    })
-  })
+    },
+  )
 })

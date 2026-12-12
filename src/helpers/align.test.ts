@@ -283,23 +283,10 @@ test.each([
 })
 
 test(`alignPositions pairs each shared position with its own when the band stops widening`, () => {
-  // Irregular gaps, as between real functions, so no other offset lines the
-  // positions up as well as the edit does. Each side drops a different fifth
-  // of them, so proving the alignment the cheapest would take a band wider
-  // than its limit.
-  let seed = 1
-  const random = () => {
-    seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648
-    return seed / 2_147_483_648
-  }
-  const all: number[] = []
-  for (
-    let position = 0;
-    all.length < 2000;
-    position += 5 + Math.floor(random() * 40)
-  ) {
-    all.push(position)
-  }
+  // Each side drops a different fifth of the positions, so proving the
+  // alignment the cheapest would take a band wider than its limit.
+  const random = seededRandom(1)
+  const all = irregularPositions(2000, random)
   const moved = (position: number) =>
     position > all[1000]! ? position + 7 : position
   const base = all.filter(() => random() >= 0.2)
@@ -316,6 +303,25 @@ test(`alignPositions pairs each shared position with its own when the band stops
     }),
   )
 })
+
+const seededRandom = (seed: number) => (): number => {
+  seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648
+  return seed / 2_147_483_648
+}
+
+/**
+ * Positions with irregular gaps, as between real functions, so no offset but an
+ * edit's own lines the positions up as well.
+ */
+const irregularPositions = (length: number, random: () => number): number[] => {
+  const positions: number[] = []
+  let position = 0
+  while (positions.length < length) {
+    positions.push(position)
+    position += 5 + Math.floor(random() * 40)
+  }
+  return positions
+}
 
 test(`alignPositions pairs only equal positions when its first band would exceed the limit`, () => {
   // The band spans the length difference, so the first pass pairs each base

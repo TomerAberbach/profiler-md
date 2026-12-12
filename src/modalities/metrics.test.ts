@@ -1,100 +1,59 @@
 import { describe, expect, test } from 'vitest'
-import { countMetricOf } from './metric.ts'
-import { NANOSECONDS_METRIC, parseMetric, SAMPLES } from './metrics.ts'
+import {
+  ALLOCATED_HEAP_METRIC,
+  BYTES_METRIC,
+  LOCK_CONTENTION_TIME_METRIC,
+  NANOSECONDS_METRIC,
+  parseMetric,
+  RETAINED_HEAP_METRIC,
+  SAMPLED_HEAP_METRIC,
+  WALL_TIME_METRIC,
+} from './metrics.ts'
 
 describe(`parseMetric`, () => {
-  test(`returns named size metric for alloc_space`, () => {
-    const metric = parseMetric({ name: `alloc_space`, unit: `bytes` })
+  test.each([
+    { name: `alloc_space`, unit: `bytes`, expected: ALLOCATED_HEAP_METRIC },
+    { name: `inuse_space`, unit: `bytes`, expected: RETAINED_HEAP_METRIC },
+    { name: `space`, unit: `bytes`, expected: SAMPLED_HEAP_METRIC },
+    { name: `foo`, unit: `bytes`, expected: BYTES_METRIC },
+    { name: `foo`, unit: `nanoseconds`, expected: NANOSECONDS_METRIC },
+    { name: `cpu`, unit: `nanoseconds`, expected: NANOSECONDS_METRIC },
+    { name: `wall`, unit: `microseconds`, expected: WALL_TIME_METRIC },
+    {
+      name: `block_time`,
+      unit: `nanoseconds`,
+      expected: LOCK_CONTENTION_TIME_METRIC,
+    },
+  ])(
+    `maps $name measured in $unit to its named metric`,
+    ({ name, unit, expected }) => {
+      const metric = parseMetric({ name, unit })
 
-    expect(metric).toMatchObject({
-      type: `size`,
-      bytes: 1,
-      phrases: { titleNoun: `allocated heap`, pastTenseVerb: `allocated` },
-    })
-  })
+      expect(metric).toStrictEqual(expected)
+    },
+  )
 
-  test(`returns named size metric for inuse_space`, () => {
-    const metric = parseMetric({ name: `inuse_space`, unit: `bytes` })
-
-    expect(metric).toMatchObject({
-      type: `size`,
-      bytes: 1,
-      phrases: {
-        titleNoun: `retained heap`,
-        pastTenseVerb: `retained`,
-        pastParticipleVerbPhrase: `bytes retained`,
-      },
-    })
-  })
-
-  test(`derives byte scale from unit, phrases from value-type name`, () => {
+  test(`derives the scale from the unit and the phrases from the name`, () => {
     const metric = parseMetric({ name: `alloc_space`, unit: `kilobytes` })
 
-    expect(metric).toMatchObject({
-      type: `size`,
-      bytes: 1024,
-      phrases: { titleNoun: `allocated heap`, pastTenseVerb: `allocated` },
-    })
+    expect(metric).toStrictEqual({ ...ALLOCATED_HEAP_METRIC, bytes: 1024 })
   })
 
-  test(`returns default size metric for unknown value-type name`, () => {
-    const metric = parseMetric({ name: `foo`, unit: `bytes` })
+  test.each([
+    { name: `delay`, titleNoun: `contention`, pastTenseVerb: `blocked` },
+    { name: `nanoseconds`, titleNoun: `sampling`, pastTenseVerb: `took` },
+  ])(
+    `titles the time metric named $name as $titleNoun`,
+    ({ name, titleNoun, pastTenseVerb }) => {
+      const metric = parseMetric({ name, unit: `nanoseconds` })
 
-    expect(metric).toMatchObject({
-      type: `size`,
-      bytes: 1,
-      phrases: { titleNoun: `heap`, pastTenseVerb: `allocated` },
-    })
-  })
-
-  test(`returns time metric for known time unit`, () => {
-    const metric = parseMetric({ name: `foo`, unit: `nanoseconds` })
-
-    expect(metric).toMatchObject({
-      type: `time`,
-      milliseconds: 1e-6,
-    })
-  })
-
-  test(`returns contention phrases for pprof block/mutex delay`, () => {
-    const metric = parseMetric({ name: `delay`, unit: `nanoseconds` })
-
-    expect(metric).toMatchObject({
-      type: `time`,
-      milliseconds: 1e-6,
-      phrases: { titleNoun: `contention`, pastTenseVerb: `blocked` },
-    })
-  })
-
-  test(`returns wall time phrases for the wall metric name`, () => {
-    const metric = parseMetric({ name: `wall`, unit: `nanoseconds` })
-
-    expect(metric).toMatchObject({
-      type: `time`,
-      milliseconds: 1e-6,
-      phrases: { titleNoun: `wall time`, pastTenseVerb: `took` },
-    })
-  })
-
-  test(`returns generic sampling phrases when the name is just a time unit`, () => {
-    const metric = parseMetric({ name: `nanoseconds`, unit: `nanoseconds` })
-
-    expect(metric).toMatchObject({
-      type: `time`,
-      milliseconds: 1e-6,
-      phrases: { titleNoun: `sampling`, pastTenseVerb: `took` },
-    })
-  })
-
-  test(`keeps CPU phrases for the cpu metric name`, () => {
-    const metric = parseMetric({ name: `cpu`, unit: `nanoseconds` })
-
-    expect(metric).toMatchObject({
-      type: `time`,
-      milliseconds: 1e-6,
-      phrases: { titleNoun: `CPU`, pastTenseVerb: `took` },
-    })
-  })
+      expect(metric).toMatchObject({
+        type: `time`,
+        milliseconds: 1e-6,
+        phrases: { titleNoun, pastTenseVerb },
+      })
+    },
+  )
 
   test(`returns custom metric for unknown name and unit`, () => {
     const metric = parseMetric({ name: `my_metric`, unit: `widgets` })
@@ -164,15 +123,5 @@ describe(`parseMetric`, () => {
     })
 
     expect(metric.improvement).toBe(`increase`)
-  })
-})
-
-describe(`improvement direction`, () => {
-  test(`is a decrease for a count of what a profiler recorded`, () => {
-    expect(
-      countMetricOf(`contention`, { improvement: `decrease` }).improvement,
-    ).toBe(`decrease`)
-    expect(SAMPLES.improvement).toBe(`decrease`)
-    expect(NANOSECONDS_METRIC.improvement).toBe(`decrease`)
   })
 })

@@ -1,6 +1,7 @@
 import type { JSCHeapSnapshot } from './parse.ts'
 
 export const NODE_INTERNAL = 0b0001
+export const NODE_ELEMENT = 0b0100
 
 export const EDGE_INTERNAL = 0
 export const EDGE_PROPERTY = 1

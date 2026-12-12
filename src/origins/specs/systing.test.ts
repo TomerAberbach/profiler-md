@@ -84,6 +84,16 @@ describe(`normalizeStackFrame`, () => {
     },
   )
 
+  test.each([
+    [`unknown (libc.so.6) <0x7f95bfdb6e12>`, `0x7f95bfdb6e12 (libc.so.6)`],
+    [`unknown ([exited]) <0x7f95bfdb6e12>`, `unknown ([exited])`],
+  ])(
+    `names the unsymbolized %s frame by its address only in a binary`,
+    (name, expected) => {
+      expect(normalizeStackFrame({ name })).toStrictEqual({ name: expected })
+    },
+  )
+
   test(`keeps function names containing parentheses intact`, () => {
     expect(
       normalizeStackFrame({
@@ -150,44 +160,16 @@ describe(`categorizeEntry`, () => {
     ).toBe(`kernel`)
   })
 
-  // Pystack frames follow the shared CPython path rules.
+  // Both paths are in a system directory, whose files are native otherwise.
   test.each<[string, FunctionCategory]>([
-    [
-      `file:///opt/venv/lib/python3.11/site-packages/django/core/handlers/base.py`,
-      `third-party`,
-    ],
-    [
-      `file:///root/.pyenv/versions/3.11.4/lib/python3.11/json/decoder.py`,
-      `stdlib`,
-    ],
-  ])(`the pystack source %s is %s`, (url, expected) => {
-    expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(expected)
-  })
-
-  test(`a frozen bootstrap pystack module is stdlib`, () => {
-    expect(
-      categorizeEntry(relativeEntry(`f`, `<frozen importlib._bootstrap>`)),
-    ).toBe(`stdlib`)
+    [`/usr/lib/python3/dist-packages/yaml/loader.py`, `third-party`],
+    [`/usr/lib/python3.11/json/decoder.py`, `stdlib`],
+  ])(`the pystack source %s is %s`, (path, expected) => {
+    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(expected)
   })
 
   // A system profiler samples plenty of app code with no debug info, so a
   // missing source location doesn't imply a runtime internal.
-  test(`keeps the address of an unsymbolized frame in a binary`, () => {
-    expect(
-      systingOriginSpec.normalizeStackFrame({
-        name: `unknown (libc.so.6) <0x7f95bfdb6e12>`,
-      }),
-    ).toStrictEqual({ name: `0x7f95bfdb6e12 (libc.so.6)` })
-    expect(
-      systingOriginSpec.normalizeStackFrame({
-        name: `unknown ([exited]) <0x7f95bfdb6e12>`,
-      }),
-    ).toStrictEqual({ name: `unknown ([exited])` })
-    expect(
-      systingOriginSpec.matchEntry(relativeEntry(`0x7f95bfdb6e12 (libc.so.6)`)),
-    ).toStrictEqual({ name: `unknown (libc.so.6)` })
-  })
-
   test.each([`unknown ([exited])`, `memcpy (libc.so.6)`, `0x7f95bfdb6e12`])(
     `the source-less %s frame is native, not stdlib`,
     name => {
@@ -210,8 +192,12 @@ describe(`categorizeEntry`, () => {
       ),
     ).toBe(`stdlib`)
   })
+})
 
-  test(`a project source is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`f`, `nested.c`))).toBe(`ours`)
+describe(`matchEntry`, () => {
+  test(`strips the address that names an unsymbolized frame`, () => {
+    expect(
+      systingOriginSpec.matchEntry(relativeEntry(`0x7f95bfdb6e12 (libc.so.6)`)),
+    ).toStrictEqual({ name: `unknown (libc.so.6)` })
   })
 })

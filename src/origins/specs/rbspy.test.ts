@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Format } from '../../formats/registry.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
 import { determineOrigin, relativeEntry } from '../testing.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
 
@@ -37,6 +36,16 @@ describe(`detection`, () => {
         format: `callgrind`,
         entries: [relativeEntry(`realtime`)],
         hint: `rbspy`,
+      }),
+    ).toBe(`rbspy`)
+  })
+
+  test(`detects rbspy by its versioned exporter origin hint in speedscope`, () => {
+    expect(
+      determineOrigin({
+        format: `speedscope`,
+        entries: [relativeEntry(`realtime`)],
+        hint: `rbspy@0.51.0`,
       }),
     ).toBe(`rbspy`)
   })
@@ -113,23 +122,12 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({ name: `(unknown) [c function]` })
   })
 
-  test(`drops a placeholder speedscope path`, () => {
-    expect(
-      normalizeStackFrame(
-        {
-          name: `(unknown) [c function]`,
-          definition: { type: `file`, urlOrPath: `(unknown)` },
-        },
-        `speedscope`,
-      ),
-    ).toStrictEqual({ name: `(unknown) [c function]` })
-  })
-
   test(`keeps an internal Ruby source path`, () => {
     const input: StackFrame = {
       name: `<internal:gem_prelude>`,
       definition: { type: `file`, urlOrPath: `<internal:gem_prelude>` },
     }
+
     expect(normalizeStackFrame(input, `pprof`)).toBe(input)
   })
 
@@ -160,35 +158,7 @@ describe(`normalizeStackFrame`, () => {
       executing: { line: 12 },
     })
   })
-
-  test(`leaves a located pprof frame's definition line in place`, () => {
-    // Pprof's `Function.start_line` is a genuine definition line.
-    const input: StackFrame = {
-      name: `parse`,
-      definition: {
-        type: `file`,
-        urlOrPath: `/app/lib/foo.rb`,
-        position: { line: 12 },
-      },
-    }
-    expect(normalizeStackFrame(input, `pprof`)).toBe(input)
-  })
-
-  test(`leaves a located speedscope frame without a line unchanged`, () => {
-    const input: StackFrame = {
-      name: `parse - x`,
-      definition: { type: `file`, urlOrPath: `x.rb` },
-    }
-    expect(normalizeStackFrame(input, `speedscope`)).toBe(input)
-  })
 })
-
-const located = (name: string, path: string): ProfileEntry => ({
-  name,
-  location: { type: `relative`, path },
-})
-
-const named = (name: string): ProfileEntry => ({ name })
 
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = rbspyOriginSpec
@@ -196,7 +166,7 @@ describe(`categorizeEntry`, () => {
   test(`installed gems are third-party`, () => {
     expect(
       categorizeEntry(
-        located(
+        relativeEntry(
           `parse`,
           `/var/lib/gems/3.1.0/gems/rubocop-1.65.1/lib/rubocop/cli.rb`,
         ),
@@ -209,17 +179,19 @@ describe(`categorizeEntry`, () => {
     [`activate`, `/usr/lib/ruby/vendor_ruby/rubygems.rb`],
     [`tap`, `<internal:kernel>`],
   ])(`the standard-library %s method at %s is stdlib`, (name, path) => {
-    expect(categorizeEntry(located(name, path))).toBe(`stdlib`)
+    expect(categorizeEntry(relativeEntry(name, path))).toBe(`stdlib`)
   })
 
   test(`native [c function] frames are native`, () => {
-    expect(categorizeEntry(named(`(unknown) [c function]`))).toBe(`native`)
+    expect(categorizeEntry(relativeEntry(`(unknown) [c function]`))).toBe(
+      `native`,
+    )
   })
 
   test(`application code is ours`, () => {
-    expect(categorizeEntry(located(`<main>`, `/usr/local/bin/rubocop`))).toBe(
-      `ours`,
-    )
+    expect(
+      categorizeEntry(relativeEntry(`<main>`, `/usr/local/bin/rubocop`)),
+    ).toBe(`ours`)
   })
 })
 
@@ -235,7 +207,7 @@ describe(`matchEntry`, () => {
       `#<Object>.call`,
     ],
   ])(`strips the heap address of %s`, (_description, name, expected) => {
-    expect(matchEntry(located(name, `/app/lib/foo.rb`))).toStrictEqual({
+    expect(matchEntry(relativeEntry(name, `/app/lib/foo.rb`))).toStrictEqual({
       name: expected,
     })
   })
@@ -264,7 +236,7 @@ describe(`matchEntry`, () => {
   ])(
     `strips the hash and object id of a compiled template with %s`,
     (_description, name, expected) => {
-      expect(matchEntry(named(name))).toStrictEqual({
+      expect(matchEntry(relativeEntry(name))).toStrictEqual({
         name: expected,
       })
     },
@@ -292,7 +264,7 @@ describe(`matchEntry`, () => {
       `/usr/local/lib/ruby/gems/3.4.0/gems/rack/lib/rack.rb`,
     ],
   ])(`strips the version of %s`, (_description, path, expected) => {
-    expect(matchEntry(located(`call`, path))).toStrictEqual({
+    expect(matchEntry(relativeEntry(`call`, path))).toStrictEqual({
       location: expected,
     })
   })
@@ -301,6 +273,6 @@ describe(`matchEntry`, () => {
     [`a constant-named owner`, `Gem::Specification.each_spec`],
     [`a method name ending in digits`, `Digest::SHA2#update_1_2`],
   ])(`%s matches by its own name`, (_description, name) => {
-    expect(matchEntry(located(name, `/app/lib/foo.rb`))).toBeUndefined()
+    expect(matchEntry(relativeEntry(name, `/app/lib/foo.rb`))).toBeUndefined()
   })
 })

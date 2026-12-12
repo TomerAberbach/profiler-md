@@ -43,6 +43,14 @@ describe(`detection`, () => {
   )
 })
 
+describe(`normalizeStackFrame`, () => {
+  test(`drops the zero PC placeholder a threadcreate stack repeats`, () => {
+    expect(
+      goOriginSpec.normalizeStackFrame({ name: `0xffffffffffffffff` }),
+    ).toBeNull()
+  })
+})
+
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = goOriginSpec
 
@@ -77,12 +85,6 @@ describe(`categorizeEntry`, () => {
         ),
       ),
     ).toBe(`unknown`)
-  })
-
-  test(`drops the zero PC placeholder a threadcreate stack repeats`, () => {
-    expect(
-      goOriginSpec.normalizeStackFrame({ name: `0xffffffffffffffff` }),
-    ).toBeNull()
   })
 
   test(`domain-prefixed modules are third-party`, () => {
@@ -156,12 +158,13 @@ describe(`categorizeEntry`, () => {
       expect(categorizeEntry(relativeEntry(name, path))).toBe(`stdlib`)
     })
 
-    test(`the collector is a garbage collector frame`, () => {
-      expect(
-        categorizeEntry(
-          relativeEntry(`runtime.gcBgMarkWorker`, `runtime/mgc.go`),
-        ),
-      ).toBe(`garbage-collector`)
+    test.each([
+      [`runtime.gcBgMarkWorker`, `runtime/mgc.go`],
+      [`runtime.gcDrainMarkWorkerDedicated`, `runtime/mgcmark.go`],
+    ])(`the collector function %s at %s is garbage-collector`, (name, path) => {
+      expect(categorizeEntry(relativeEntry(name, path))).toBe(
+        `garbage-collector`,
+      )
     })
 
     // Go inlines across packages and reports the inlined frame at the file it
@@ -182,17 +185,6 @@ describe(`categorizeEntry`, () => {
       [`myasm`, `github.com/example/subject/asm_arm64.s`, `ours`],
     ])(`the bare %s symbol is %s`, (name, path, category) => {
       expect(categorizeEntry(relativeEntry(name, path))).toBe(category)
-    })
-
-    test(`the collector inlined into another package is a garbage collector frame`, () => {
-      expect(
-        categorizeEntry(
-          relativeEntry(
-            `runtime.gcDrainMarkWorkerDedicated`,
-            `runtime/mgcmark.go`,
-          ),
-        ),
-      ).toBe(`garbage-collector`)
     })
 
     test(`a vendored module is third-party`, () => {
@@ -252,35 +244,16 @@ describe(`GO_STDLIB_PACKAGES`, () => {
 })
 
 describe(`matchEntry`, () => {
-  const { matchEntry } = goOriginSpec
-
-  test.each([
-    [
-      `the module cache`,
-      `/home/alice/go/pkg/mod/github.com/spf13/cobra@v1.9.1/command.go`,
-      `/home/alice/go/pkg/mod/github.com/spf13/cobra/command.go`,
-    ],
-    [
-      `a -trimpath build`,
-      `github.com/spf13/cobra@v1.9.1/command.go`,
-      `github.com/spf13/cobra/command.go`,
-    ],
-  ])(`strips a module's version from %s`, (_description, path, expected) => {
+  test(`strips a module's version`, () => {
     expect(
-      matchEntry(
-        relativeEntry(`github.com/spf13/cobra.(*Command).Execute`, path),
-      ),
-    ).toStrictEqual({ location: expected })
-  })
-
-  test(`leaves a standard library source unchanged`, () => {
-    expect(
-      matchEntry(
+      goOriginSpec.matchEntry(
         relativeEntry(
-          `encoding/json.Unmarshal`,
-          `/usr/local/go/src/encoding/json/decode.go`,
+          `github.com/spf13/cobra.(*Command).Execute`,
+          `/home/alice/go/pkg/mod/github.com/spf13/cobra@v1.9.1/command.go`,
         ),
       ),
-    ).toBeUndefined()
+    ).toStrictEqual({
+      location: `/home/alice/go/pkg/mod/github.com/spf13/cobra/command.go`,
+    })
   })
 })

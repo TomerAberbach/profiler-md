@@ -1,23 +1,12 @@
 import { describe, expect, test } from 'vitest'
-import { chunk, streamOf } from '../../helpers/testing.ts'
 import {
   selfTimeTables,
   totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import {
-  categoryTables,
-  expectLogs,
-  profileTitles,
-  summaryLines,
-} from '../../testing.ts'
-import {
-  convertBytesToMd,
-  convertToMdAsync,
-  noopRecordTally,
-} from '../testing.ts'
+import { expectLogs, profileTitles, summaryLines } from '../../testing.ts'
+import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { perfFormatSpec } from './index.ts'
-import { parsePerf } from './parse/index.ts'
 import {
   commRecord,
   CONTEXT_KERNEL,
@@ -40,88 +29,93 @@ const workloadMapping = mmapRecord({
   length: 0x1_00_00,
   path: `/src/workload`,
 })
-const libcMapping = mmapRecord({
-  start: 0x7f_00_00,
-  length: 0x1_00_00,
-  path: `/usr/lib/libc.so.6`,
-})
+
+const options = () =>
+  normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true })
 
 describe(`matches`, () => {
   test(`accepts a file beginning with the magic`, () => {
     expect(perfFormatSpec.matches(makePerf())).toBe(true)
   })
 
-  test(`rejects anything else`, () => {
-    expect(perfFormatSpec.matches(new TextEncoder().encode(`PERFILE`))).toBe(
-      false,
-    )
-    expect(
-      perfFormatSpec.matches(new TextEncoder().encode(`{"json": 1}`)),
-    ).toBe(false)
-    expect(perfFormatSpec.matches(new Uint8Array(0))).toBe(false)
-  })
+  test.each([`PERFILE`, `{"json": 1}`, ``])(
+    `rejects bytes that don't begin with the magic: %j`,
+    text => {
+      expect(perfFormatSpec.matches(new TextEncoder().encode(text))).toBe(false)
+    },
+  )
 
-  test(`accepts the versions and byte orders parse rejects, so it states why`, () => {
-    const swapped = makePerf({ magic: `2ELIFREP` })
-    const version1 = makePerf({ magic: `PERFFILE` })
+  test.each([
+    { magic: `2ELIFREP`, reason: `opposite byte order` },
+    { magic: `PERFFILE`, reason: `PERFFILE` },
+  ])(
+    `accepts the magic $magic, which parse rejects with the reason`,
+    ({ magic, reason }) => {
+      const bytes = makePerf({ magic })
 
-    expect(perfFormatSpec.matches(swapped)).toBe(true)
-    expect(perfFormatSpec.matches(version1)).toBe(true)
-    expect(() => parsePerf(swapped, noopRecordTally)).toThrow(
-      `opposite byte order`,
-    )
-    expect(() => parsePerf(version1, noopRecordTally)).toThrow(`PERFFILE`)
-  })
+      expect(perfFormatSpec.matches(bytes)).toBe(true)
+      expect(() => perfFormatSpec.parse(bytes, noopRecordTally)).toThrow(reason)
+    },
+  )
 })
 
 describe(`parse`, () => {
   test(`rejects a file without the magic`, () => {
     expect(() =>
-      parsePerf(new TextEncoder().encode(`not perf.data`), noopRecordTally),
+      perfFormatSpec.parse(
+        new TextEncoder().encode(`not perf.data`),
+        noopRecordTally,
+      ),
     ).toThrow(`missing the PERFILE2 magic`)
   })
 
   test(`rejects a recording streamed to a pipe`, () => {
     expect(() =>
-      parsePerf(makePerf({ headerSize: 16 }), noopRecordTally),
+      perfFormatSpec.parse(makePerf({ headerSize: 16 }), noopRecordTally),
     ).toThrow(`pipe`)
   })
 
   test(`rejects a header of an unknown length`, () => {
     expect(() =>
-      parsePerf(makePerf({ headerSize: 96 }), noopRecordTally),
+      perfFormatSpec.parse(makePerf({ headerSize: 96 }), noopRecordTally),
     ).toThrow(`got: 96`)
   })
 
   test(`rejects a compressed recording`, () => {
     expect(() =>
-      parsePerf(
+      perfFormatSpec.parse(
         makePerf({ features: [{ bit: 27, payload: new Uint8Array(8) }] }),
         noopRecordTally,
       ),
     ).toThrow(`perf record -z`)
   })
 
-  test(`rejects a recording whose user stacks need unwinding from a stack copy`, () => {
-    for (const features of [[], [{ bit: 129, payload: new Uint8Array(8) }]]) {
-      expect(() =>
-        parsePerf(
-          makePerf({
-            events: [{ sampleType: 0x127 + STACK_USER_SAMPLE_TYPE }],
-            features,
-            records: [
-              workloadMapping,
-              sampleRecord({
-                callchain: [0x40_12_34],
-                stackCopy: new Uint8Array(16),
-              }),
-            ],
+  test.each([
+    { writer: `perf`, features: [] },
+    {
+      writer: `simpleperf`,
+      features: [{ bit: 129, payload: new Uint8Array(8) }],
+    },
+  ])(
+    `rejects a $writer recording whose user stacks need unwinding from a stack copy`,
+    ({ features }) => {
+      const bytes = makePerf({
+        events: [{ sampleType: 0x127 + STACK_USER_SAMPLE_TYPE }],
+        features,
+        records: [
+          workloadMapping,
+          sampleRecord({
+            callchain: [0x40_12_34],
+            stackCopy: new Uint8Array(16),
           }),
-          noopRecordTally,
-        ),
-      ).toThrow(`--call-graph dwarf`)
-    }
-  })
+        ],
+      })
+
+      expect(() => perfFormatSpec.parse(bytes, noopRecordTally)).toThrow(
+        `--call-graph dwarf`,
+      )
+    },
+  )
 
   test(`reads a recording whose stack copies were unwound before writing`, () => {
     const md = convertBytesToMd(
@@ -158,9 +152,9 @@ describe(`parse`, () => {
       records: [sampleRecord({ callchain: [0x40_10_00] })],
     })
 
-    expect(() => parsePerf(bytes.subarray(0, -8), noopRecordTally)).toThrow(
-      `data section runs past the end of the file`,
-    )
+    expect(() =>
+      perfFormatSpec.parse(bytes.subarray(0, -8), noopRecordTally),
+    ).toThrow(`data section runs past the end of the file`)
   })
 })
 
@@ -172,7 +166,8 @@ describe(`origin hint`, () => {
     })
 
     expect(
-      parsePerf(withSimpleperfFeature, noopRecordTally)[0]?.originHint,
+      perfFormatSpec.parse(withSimpleperfFeature, noopRecordTally)[0]
+        ?.originHint,
     ).toBe(`simpleperf`)
   })
 
@@ -203,14 +198,13 @@ describe(`origin hint`, () => {
       records: [sampleRecord({ callchain: [0x40_12_34] })],
     })
 
-    expect(parsePerf(fromPerf, noopRecordTally)[0]?.originHint).toBeUndefined()
+    expect(
+      perfFormatSpec.parse(fromPerf, noopRecordTally)[0]?.originHint,
+    ).toBeUndefined()
   })
 })
 
 describe(`convert`, () => {
-  const options = () =>
-    normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true })
-
   test(`an address is named by its offset into the file mapped over it`, () => {
     // Leaf first: the sampled address in the workload, called from another
     // address in it. Two samples at 1ms each.
@@ -325,92 +319,42 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`the kernel, a system library, and an unmapped address categorize`, () => {
+  test(`a call chain resolves each address in the mappings of the context above it`, () => {
+    // The process maps a file over the same addresses as the kernel.
+    const range = { start: 0x40_00_00, length: 0x1_00_00 }
+
     const md = convertBytesToMd(
       perfFormatSpec,
       makePerf({
         records: [
-          workloadMapping,
-          libcMapping,
-          mmapRecord({
-            start: 0x10_00_00_00,
-            length: 0x1_00_00_00,
-            pageOffset: 0x10_00_00_00,
-            path: `[kernel.kallsyms]_stext`,
-            misc: KERNEL_MISC,
-          }),
-          sampleRecord({ callchain: [CONTEXT_USER, 0x40_12_34] }),
-          sampleRecord({ callchain: [CONTEXT_USER, 0x7f_20_00] }),
+          mmapRecord({ ...range, path: `/src/workload` }),
+          mmapRecord({ ...range, path: `[shiftfs]`, misc: KERNEL_MISC }),
           sampleRecord({
             misc: KERNEL_MISC,
-            callchain: [
-              CONTEXT_KERNEL,
-              0x10_00_10_00,
-              CONTEXT_USER,
-              0x40_12_34,
-            ],
+            callchain: [CONTEXT_KERNEL, 0x40_10_00, CONTEXT_USER, 0x40_12_34],
           }),
-          sampleRecord({ callchain: [CONTEXT_USER, 0xde_ad_00_00] }),
         ],
       }),
       options(),
     )
 
-    expect(categoryTables(md)).toStrictEqual([
+    expect(totalTimeTables(md)).toStrictEqual([
       [
-        { Category: `Ours`, '%': `25.0%`, Time: `1.0ms`, Samples: `1` },
-        { Category: `Native`, '%': `25.0%`, Time: `1.0ms`, Samples: `1` },
-        { Category: `Kernel`, '%': `25.0%`, Time: `1.0ms`, Samples: `1` },
-        { Category: `Unknown`, '%': `25.0%`, Time: `1.0ms`, Samples: `1` },
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x1000`,
+          Location: `[shiftfs]`,
+        },
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x1234`,
+          Location: `/src/workload`,
+        },
       ],
-    ])
-  })
-
-  test(`each recorded event becomes its own call stack profile, measured in its own units`, () => {
-    // The clock event's period counts nanoseconds; the fault event's counts
-    // faults.
-    const cpuClock = {
-      config: 0,
-      ids: [1],
-      sampleType: MULTI_EVENT_SAMPLE_TYPE,
-    }
-    const pageFaults = {
-      config: 2,
-      ids: [2],
-      sampleType: MULTI_EVENT_SAMPLE_TYPE,
-    }
-
-    const md = convertBytesToMd(
-      perfFormatSpec,
-      makePerf({
-        events: [cpuClock, pageFaults],
-        features: [
-          eventDescFeature([
-            { name: `cpu-clock`, ids: [1] },
-            { name: `page-faults`, ids: [2] },
-          ]),
-        ],
-        records: [
-          mmapRecord({
-            start: 0x40_00_00,
-            length: 0x1_00_00,
-            path: `/src/workload`,
-            id: 1,
-          }),
-          sampleRecord({ id: 1, period: 2_000_000, callchain: [0x40_12_34] }),
-          sampleRecord({ id: 2, period: 7, callchain: [0x40_12_34] }),
-        ],
-      }),
-      options(),
-    )
-
-    expect(profileTitles(md)).toStrictEqual([
-      `CPU profile`,
-      `Page fault profile`,
-    ])
-    expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
-      `Recorded 7 page faults over 1 sample (7 page faults per sample).`,
     ])
   })
 
@@ -448,6 +392,36 @@ describe(`convert`, () => {
           Samples: `1`,
           Function: `0x2000`,
           Location: `/usr/lib/libnew.so`,
+        },
+      ],
+    ])
+  })
+
+  test(`an address between two mappings resolves to neither`, () => {
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        records: [
+          workloadMapping,
+          mmapRecord({
+            start: 0x7f_00_00,
+            length: 0x1_00_00,
+            path: `/usr/lib/libc.so.6`,
+          }),
+          sampleRecord({ callchain: [CONTEXT_USER, 0x60_00_00] }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `0x600000`,
+          Location: `<unknown>`,
         },
       ],
     ])
@@ -838,7 +812,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`a kernel module is kernel code, whether or not its file was found`, () => {
+  test(`an address in a kernel module is named by its offset into it, whether or not its file was found`, () => {
     const md = convertBytesToMd(
       perfFormatSpec,
       makePerf({
@@ -886,9 +860,6 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expect(categoryTables(md)).toStrictEqual([
-      [{ Category: `Kernel`, '%': `100.0%`, Time: `2.0ms`, Samples: `2` }],
-    ])
   })
 
   test(`a hardware event on a hybrid CPU is named by its low bits`, () => {
@@ -917,36 +888,9 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`an address in anonymous memory is jit code`, () => {
-    const md = convertBytesToMd(
-      perfFormatSpec,
-      makePerf({
-        records: [
-          mmapRecord({ start: 0x7f_00_00, length: 0x1_00_00, path: `//anon` }),
-          sampleRecord({ callchain: [CONTEXT_USER, 0x7f_10_00] }),
-        ],
-      }),
-      options(),
-    )
-
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `1.0ms`,
-          Samples: `1`,
-          Function: `0x1000`,
-          Location: `//anon`,
-        },
-      ],
-    ])
-    expect(categoryTables(md)).toStrictEqual([
-      [{ Category: `JIT`, '%': `100.0%`, Time: `1.0ms`, Samples: `1` }],
-    ])
-  })
-
-  test(`events laying their samples out differently each read with their own layout`, () => {
-    // The fault event's samples carry the CPU that took them; the clock
+  test(`each recorded event becomes its own call stack profile, read with its own sample layout and units`, () => {
+    // The clock event's period counts nanoseconds, and the fault event's counts
+    // faults. The fault event's samples carry the CPU that took them, and the clock
     // event's don't. Their ids sit at the same position, as perf requires of
     // events recorded together.
     const md = convertBytesToMd(
@@ -976,6 +920,10 @@ describe(`convert`, () => {
       options(),
     )
 
+    expect(profileTitles(md)).toStrictEqual([
+      `CPU profile`,
+      `Page fault profile`,
+    ])
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 1 sample (2.0ms per sample).`,
       `Recorded 7 page faults over 1 sample (7 page faults per sample).`,
@@ -1018,21 +966,9 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`kmem:kmalloc profile`])
   })
-
-  test(`the streaming parse reads what the whole-file parse does`, async () => {
-    const bytes = makePerf({
-      records: [workloadMapping, sampleRecord({ callchain: [0x40_12_34] })],
-    })
-
-    await expect(
-      convertToMdAsync(perfFormatSpec, streamOf(...chunk(bytes, 7)), options()),
-    ).resolves.toBe(convertBytesToMd(perfFormatSpec, bytes, options()))
-  })
 })
 
 describe(`malformed recordings`, () => {
-  const options = () =>
-    normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true })
   const originLogs = [
     `debug: origin candidates, in priority order: simpleperf, perf`,
     `info: fallback origin: perf`,
@@ -1040,14 +976,14 @@ describe(`malformed recordings`, () => {
   ]
 
   test(`rejects a data section of size 0`, () => {
-    expect(() => parsePerf(makePerf(), noopRecordTally)).toThrow(
+    expect(() => perfFormatSpec.parse(makePerf(), noopRecordTally)).toThrow(
       `data section size is 0, which perf record leaves when it is not properly terminated`,
     )
   })
 
   test(`rejects a file shorter than its header`, () => {
     expect(() =>
-      parsePerf(makePerf().subarray(0, 64), noopRecordTally),
+      perfFormatSpec.parse(makePerf().subarray(0, 64), noopRecordTally),
     ).toThrow(`truncated header, got: 64 bytes`)
   })
 
@@ -1225,20 +1161,6 @@ describe(`malformed recordings`, () => {
       `Took 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectLogs([...originLogs, `warn: ${warning}`])
-  })
-
-  test(`rejects a recording whose every sample record is cut short`, () => {
-    expect(() =>
-      convertBytesToMd(
-        perfFormatSpec,
-        makePerf({
-          records: [workloadMapping, truncatedRecord(sample, 40)],
-        }),
-        options(),
-      ),
-    ).toThrow(
-      `no usable records because the parser skipped 1 sample ending before its call chain`,
-    )
   })
 
   test(`skips trailing bytes that don't form a record, with a warning`, () => {

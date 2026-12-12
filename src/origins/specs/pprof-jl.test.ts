@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { StackFrame } from '../../modalities/stack-frame.ts'
 import type { ProfileEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { pprofJlOriginSpec } from './pprof-jl.ts'
@@ -28,6 +27,9 @@ describe(`normalizeStackFrame`, () => {
     // `{UInt8}` is a Julia type parameter.
     // eslint-disable-next-line unicorn/no-incorrect-template-string-interpolation
     expect(normalizeStackFrame({ name: `Alloc: Vector{UInt8}` })).toBeNull()
+  })
+
+  test(`drops the allocation profiler's own recording function`, () => {
     expect(
       normalizeStackFrame({ name: `maybe_record_alloc_to_profile` }),
     ).toBeNull()
@@ -44,15 +46,6 @@ describe(`normalizeStackFrame`, () => {
         },
       }),
     ).toStrictEqual({ name: `#defaultminimum##0` })
-  })
-
-  test(`leaves a regular frame unchanged`, () => {
-    const input: StackFrame = {
-      name: `+`,
-      definition: { type: `file`, urlOrPath: `int.jl` },
-    }
-
-    expect(normalizeStackFrame(input)).toBe(input)
   })
 })
 

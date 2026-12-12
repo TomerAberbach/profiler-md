@@ -9,10 +9,20 @@ import {
 import { bytesOf, chunk, lz4FrameOf, streamOf } from './testing.ts'
 
 describe(`isLz4Frame`, () => {
-  test(`recognizes the frame magic alone`, () => {
-    expect(isLz4Frame(lz4FrameOf([]))).toBe(true)
-    expect(isLz4Frame(Uint8Array.from([0x04, 0x22, 0x4d]))).toBe(false)
-    expect(isLz4Frame(new TextEncoder().encode(`not lz4`))).toBe(false)
+  test.each([
+    { scenario: `a frame`, bytes: lz4FrameOf([]), expected: true },
+    {
+      scenario: `a truncated frame magic`,
+      bytes: Uint8Array.from([0x04, 0x22, 0x4d]),
+      expected: false,
+    },
+    {
+      scenario: `other bytes`,
+      bytes: new TextEncoder().encode(`not lz4`),
+      expected: false,
+    },
+  ])(`returns $expected for $scenario`, ({ bytes, expected }) => {
+    expect(isLz4Frame(bytes)).toBe(expected)
   })
 })
 
@@ -41,6 +51,7 @@ describe(`decompressLz4Frame`, () => {
     // A literal length of 15 means one or more extension bytes follow, summing
     // to the rest of the length.
     const literals = codes(`abcdefghijklmnopq`)
+
     expect(
       text(decompressLz4Frame(lz4FrameOf([[0xf0, 0x02, ...literals]]))),
     ).toBe(`abcdefghijklmnopq`)
@@ -131,6 +142,7 @@ describe(`decompressLz4Frame`, () => {
 
   test(`rejects a block running past the end of the input`, () => {
     const compressed = lz4FrameOf([[0x40, ...codes(`abcd`)]])
+
     expect(() => decompressLz4Frame(compressed.subarray(0, 12))).toThrow(
       `truncated LZ4 block`,
     )
@@ -138,6 +150,7 @@ describe(`decompressLz4Frame`, () => {
 
   test(`rejects an input ending before the end mark`, () => {
     const compressed = lz4FrameOf([[0x40, ...codes(`abcd`)]])
+
     expect(() => decompressLz4Frame(compressed.subarray(0, 16))).toThrow(
       `truncated LZ4 frame`,
     )
@@ -207,6 +220,7 @@ describe(`decompressLz4FrameStream`, () => {
     // eslint-disable-next-line unicorn/no-array-fill-with-reference-type
     const blocks = new Array<number[]>(2 ** 15).fill(block)
     const lastBlock = [0x0f, 0xff, 0xff, 0xf1] // A match 65535 bytes back
+
     const bytes = await bytesOf(
       decompressLz4FrameStream(
         streamOf(...chunk(lz4FrameOf([...blocks, lastBlock]), 777)),

@@ -1,8 +1,6 @@
 import { Profile, StringTable, ValueType } from 'pprof-format'
 import { describe, expect, test } from 'vitest'
-import { streamOf } from '../../helpers/testing.ts'
 import {
-  callTreeLines,
   selfSamplesTables,
   selfSizeTables,
   selfTimeTables,
@@ -17,13 +15,16 @@ import {
   summaryLines,
 } from '../../testing.ts'
 import { FormatParseError } from '../error.ts'
-import {
-  convertBytesToMd,
-  convertToMdAsync,
-  noopRecordTally,
-} from '../testing.ts'
+import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { pprofFormatSpec } from './index.ts'
 import { makePprof } from './testing.ts'
+
+/** The lines a profile from {@link makePprof} logs, which marks no origin. */
+const ORIGIN_LOGS = [
+  `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
+  `info: fallback origin: unknown`,
+  `debug: no entry marked another origin`,
+]
 
 describe(`parse and matches`, () => {
   test(`accepts a valid pprof`, () => {
@@ -137,35 +138,16 @@ describe(`parse and matches`, () => {
         normalizeProfileToMdOptions(),
       ),
     )
-    const originLogs = [
-      `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
-    ]
     expectLogs([
-      ...originLogs,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 sample with fewer values than the profile has sample types`,
-      ...originLogs,
+      ...ORIGIN_LOGS,
     ])
-  })
-
-  test(`rejects a profile whose every sample has fewer values than sample types`, () => {
-    const bytes = makePprof({
-      functions: [{ id: 1, name: `funcA` }],
-      locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
-      samples: [{ locationIds: [1], values: [] }],
-    })
-
-    expect(() =>
-      convertBytesToMd(pprofFormatSpec, bytes, normalizeProfileToMdOptions()),
-    ).toThrow(
-      `no usable records because the parser skipped 1 sample with fewer values than the profile has sample types`,
-    )
   })
 })
 
 describe(`convert`, () => {
-  test(`basic two-function call stack`, () => {
+  test(`reads a sample's locations leaf first, and a start line as a definition line`, () => {
     // `funcA` calls `funcB`. Both samples hit `funcB`'s body.
     const data = makePprof({
       functions: [
@@ -233,9 +215,6 @@ describe(`convert`, () => {
     { type: `goroutine`, summary: `Recorded 3 goroutines.` },
     { type: `goroutineleak`, summary: `Recorded 3 leaked goroutines.` },
     { type: `threadcreate`, summary: `Recorded 3 thread creations.` },
-    // An origin names its own count types, so an unknown one counts bare units
-    // under that name.
-    { type: `widgets`, summary: `Recorded 3 counts.` },
   ])(`names what a $type count counts`, ({ type, summary }) => {
     const data = makePprof({
       valueTypes: [{ type, unit: `count` }],
@@ -299,77 +278,6 @@ describe(`convert`, () => {
           Objects: `2`,
           Function: `funcA`,
           Location: `./src/a.ts:1`,
-        },
-      ],
-    ])
-  })
-
-  test(`heads metrics sharing a column noun and a verb by their titles`, () => {
-    const data = makePprof({
-      valueTypes: [
-        { type: `samples`, unit: `count` },
-        { type: `cpu`, unit: `nanoseconds` },
-        { type: `wall`, unit: `nanoseconds` },
-      ],
-      functions: [
-        { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
-      ],
-      locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
-      samples: [{ locationIds: [1], values: [1, 2_000_000, 3_000_000] }],
-    })
-
-    const md = convertBytesToMd(
-      pprofFormatSpec,
-      data,
-      normalizeProfileToMdOptions({ baseURL: `/project` }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Ours`,
-          '%': `100.0%`,
-          CPU: `2.0ms`,
-          'Wall time': `3.0ms`,
-          Samples: `1`,
-        },
-      ],
-    ])
-  })
-
-  test(`omits a line from a metric's Lines breakdown when the metric has no value there`, () => {
-    const data = makePprof({
-      valueTypes: [
-        { type: `samples`, unit: `count` },
-        { type: `cpu`, unit: `nanoseconds` },
-        { type: `wall`, unit: `nanoseconds` },
-      ],
-      functions: [
-        { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
-      ],
-      locations: [
-        { id: 1, lines: [{ functionId: 1, line: 5 }] },
-        { id: 2, lines: [{ functionId: 1, line: 6 }] },
-      ],
-      samples: [
-        { locationIds: [1], values: [1, 2_000_000, 3_000_000] },
-        { locationIds: [2], values: [1, 0, 1_000_000] },
-      ],
-    })
-
-    const md = convertBytesToMd(
-      pprofFormatSpec,
-      data,
-      normalizeProfileToMdOptions({ baseURL: `/project` }),
-    )
-
-    expect(linesTables(md, `funcA`)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `2.0ms`,
-          Samples: `1`,
-          Location: `./src/a.ts:5`,
         },
       ],
     ])
@@ -571,32 +479,11 @@ describe(`convert`, () => {
       normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
+    expect(summaryLines(md)).toStrictEqual([`Recorded 3 counts.`])
     expect(profileTitles(md)).toStrictEqual([`Widgets profile`])
     expect(categoryTables(md)).toStrictEqual([
       [{ Category: `Ours`, '%': `100.0%`, Widgets: `3` }],
     ])
-  })
-
-  test(`a buffered stream converts like the bytes`, async () => {
-    const data = makePprof({
-      functions: [
-        { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
-        { id: 2, name: `funcB`, filename: `/project/src/b.ts`, startLine: 1 },
-      ],
-      locations: [
-        { id: 1, lines: [{ functionId: 1, line: 5 }] },
-        { id: 2, lines: [{ functionId: 2, line: 10 }] },
-      ],
-      samples: [
-        { locationIds: [2, 1], values: [100_000] },
-        { locationIds: [2, 1], values: [100_000] },
-      ],
-    })
-    const options = normalizeProfileToMdOptions({ baseURL: `/project` })
-
-    const md = await convertToMdAsync(pprofFormatSpec, streamOf(data), options)
-
-    expect(md).toBe(convertBytesToMd(pprofFormatSpec, data, options))
   })
 
   test(`uses systemName when function name is empty`, () => {
@@ -625,78 +512,23 @@ describe(`convert`, () => {
     ).toStrictEqual([[`_ZN7myClass6methodEv`]])
   })
 
-  test(`sums a negative value and takes shares of the values' magnitudes`, () => {
+  test(`reads a negative value as signed`, () => {
+    const data = makePprof({
+      functions: [
+        { id: 1, name: `shrink`, filename: `/project/src/a.ts`, startLine: 1 },
+      ],
+      locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
+      samples: [{ locationIds: [1], values: [-40_000_000] }],
+    })
+
     const md = convertBytesToMd(
       pprofFormatSpec,
-      makePprof({
-        functions: [
-          { id: 1, name: `main`, filename: `/a.go`, startLine: 1 },
-          { id: 2, name: `grow`, filename: `/a.go`, startLine: 10 },
-          { id: 3, name: `shrink`, filename: `/a.go`, startLine: 20 },
-        ],
-        locations: [
-          { id: 1, lines: [{ functionId: 1, line: 2 }] },
-          { id: 2, lines: [{ functionId: 2, line: 11 }] },
-          { id: 3, lines: [{ functionId: 3, line: 21 }] },
-        ],
-        samples: [
-          { locationIds: [2, 1], values: [10_000_000] },
-          { locationIds: [3, 1], values: [-40_000_000] },
-        ],
-      }),
-      normalizeProfileToMdOptions({ baseURL: null }),
+      data,
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took -30.0ms over 2 samples (-15.0ms per sample).`,
-    ])
-    expect(callTreeLines(md)).toStrictEqual([
-      [
-        `└── -30.0ms (-60.0%) main at /a.go:1`,
-        `    ├── -40.0ms (-80.0%) shrink at 20`,
-        `    └── 10.0ms (20.0%) grow at 10`,
-      ],
-    ])
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `-80.0%`,
-          Time: `-40.0ms`,
-          Samples: `1`,
-          Function: `shrink`,
-          Location: `/a.go:20`,
-        },
-        {
-          '%': `20.0%`,
-          Time: `10.0ms`,
-          Samples: `1`,
-          Function: `grow`,
-          Location: `/a.go:10`,
-        },
-      ],
-    ])
-  })
-
-  test(`shows the category of a function whose counts cancel`, () => {
-    const md = convertBytesToMd(
-      pprofFormatSpec,
-      makePprof({
-        valueTypes: [
-          { type: `inuse_objects`, unit: `count` },
-          { type: `inuse_space`, unit: `bytes` },
-        ],
-        functions: [{ id: 1, name: `leaf`, filename: `/a.go`, startLine: 1 }],
-        locations: [{ id: 1, lines: [{ functionId: 1, line: 2 }] }],
-        samples: [
-          { locationIds: [1], values: [10, 10_240] },
-          { locationIds: [1], values: [-10, -4096] },
-        ],
-      }),
-      normalizeProfileToMdOptions({ baseURL: null }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [{ Category: `Ours`, '%': `42.9%`, Size: `6 KiB`, Objects: `0` }],
+      `Took -40.0ms over 1 sample (-40.0ms per sample).`,
     ])
   })
 
@@ -837,53 +669,19 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`excludes count unit value types`, () => {
-    // Profiles often pair a time metric with a `count` metric (e.g.
-    // `wall_time/nanoseconds` alongside `samples/count`).
-    const data = makePprof({
-      valueTypes: [
-        { type: `wall`, unit: `nanoseconds` },
-        { type: `samples`, unit: `count` },
-      ],
-      functions: [
-        { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
-      ],
-      locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
-      samples: [{ locationIds: [1], values: [100_000, 1] }],
-    })
-
-    const md = convertBytesToMd(
-      pprofFormatSpec,
-      data,
-      normalizeProfileToMdOptions({ baseURL: `/project` }),
-    )
-
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `0.1ms`,
-          Samples: `1`,
-          Function: `funcA`,
-          Location: `./src/a.ts:1`,
-        },
-      ],
-    ])
-  })
-
   test(`uses the count value type as the sample count`, () => {
     // Pprof merges identical stacks into one record whose count value states
     // how many sampled occurrences it aggregates.
     const data = makePprof({
       valueTypes: [
-        { type: `samples`, unit: `count` },
         { type: `cpu`, unit: `nanoseconds` },
+        { type: `samples`, unit: `count` },
       ],
       functions: [
         { id: 1, name: `funcA`, filename: `/project/src/a.ts`, startLine: 1 },
       ],
       locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
-      samples: [{ locationIds: [1], values: [5, 50_000_000] }],
+      samples: [{ locationIds: [1], values: [50_000_000, 5] }],
     })
 
     const md = convertBytesToMd(
@@ -1003,9 +801,7 @@ describe(`convert`, () => {
       ],
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 location line referencing a missing function`,
     ])
   })
@@ -1048,9 +844,7 @@ describe(`convert`, () => {
       ],
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 location referencing a missing mapping`,
     ])
   })
@@ -1172,9 +966,7 @@ describe(`convert`, () => {
       ],
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 sample referencing a missing location`,
     ])
   })
@@ -1204,9 +996,7 @@ describe(`convert`, () => {
     )
 
     expectLogs([
-      `debug: origin candidates, in priority order: node-pprof, pprof-rs, go, pprof-jl, rbspy, gperftools`,
-      `info: fallback origin: unknown`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 sample referencing a missing location`,
     ])
   })

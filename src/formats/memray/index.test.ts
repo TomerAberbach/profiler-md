@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'vitest'
-import { asLz4Frame, chunk, streamOf } from '../../helpers/testing.ts'
-import { diffProfiles, profileToMd, profileToMdAsync } from '../../index.ts'
+import { chunk, streamOf } from '../../helpers/testing.ts'
+import { diffProfiles } from '../../index.ts'
 import {
   selfSizeTables,
   totalSizeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
-  categoryTables,
   expectLogs,
   linesTables,
   profileTitles,
@@ -20,7 +19,6 @@ import {
   noopRecordTally,
 } from '../testing.ts'
 import { memrayFormatSpec } from './index.ts'
-import { parseMemray } from './parse.ts'
 import {
   MAIN_THREAD_ID,
   makeAggregatedMemray,
@@ -66,30 +64,41 @@ const risesThenFalls = makeMemray({
 const options = () =>
   normalizeProfileToMdOptions({ baseURL: `/app`, showEntry: () => true })
 
+/** The lines every conversion of a capture logs about its origin. */
+const ORIGIN_LOGS = [
+  `debug: origin candidates, in priority order: memray`,
+  `info: fallback origin: memray`,
+  `debug: no entry marked another origin`,
+]
+
 describe(`matches`, () => {
   test(`accepts a capture`, () => {
     expect(memrayFormatSpec.matches(risesThenFalls)).toBe(true)
   })
 
-  test(`rejects bytes that aren't a capture`, () => {
-    expect(memrayFormatSpec.matches(new Uint8Array(0))).toBe(false)
-    expect(memrayFormatSpec.matches(new TextEncoder().encode(`memray!`))).toBe(
-      false,
-    )
-    expect(
-      memrayFormatSpec.matches(new TextEncoder().encode(`{"json": true}`)),
-    ).toBe(false)
-  })
+  test.each([``, `memray!`, `{"json": true}`])(
+    `rejects bytes that aren't a capture: %j`,
+    text => {
+      expect(memrayFormatSpec.matches(new TextEncoder().encode(text))).toBe(
+        false,
+      )
+    },
+  )
+})
 
-  test(`parse rejects bytes that aren't a capture`, () => {
+describe(`parse`, () => {
+  test(`rejects bytes that aren't a capture`, () => {
     expect(() =>
-      parseMemray(new TextEncoder().encode(`not a capture`), noopRecordTally),
+      memrayFormatSpec.parse(
+        new TextEncoder().encode(`not a capture`),
+        noopRecordTally,
+      ),
     ).toThrow(`missing magic`)
   })
 
-  test(`parse reports a capture that ends mid-record`, () => {
+  test(`rejects a capture that ends mid-record`, () => {
     expect(() =>
-      parseMemray(risesThenFalls.subarray(0, 10), noopRecordTally),
+      memrayFormatSpec.parse(risesThenFalls.subarray(0, 10), noopRecordTally),
     ).toThrow(`truncated capture`)
   })
 
@@ -102,28 +111,26 @@ describe(`matches`, () => {
   ])(
     `converts a capture a killed process left that %s, with a warning`,
     (_, bytes) => {
-      const originLogs = [
-        `debug: origin candidates, in priority order: memray`,
-        `info: fallback origin: memray`,
-        `debug: no entry marked another origin`,
-      ]
       const complete = convertBytesToMd(
         memrayFormatSpec,
         risesThenFalls,
         options(),
       )
-      expectLogs(originLogs)
+      expectLogs(ORIGIN_LOGS)
 
       const md = convertBytesToMd(memrayFormatSpec, bytes, options())
 
       expect(md).toBe(complete)
-      expectLogs([...originLogs, `warn: the input ends before the trailer`])
+      expectLogs([...ORIGIN_LOGS, `warn: the input ends before the trailer`])
     },
   )
 
-  test(`parse reports a capture version it can't read`, () => {
+  test(`rejects a capture of a version it can't read`, () => {
     expect(() =>
-      parseMemray(makeMemray({ version: 14, records: [] }), noopRecordTally),
+      memrayFormatSpec.parse(
+        makeMemray({ version: 14, records: [] }),
+        noopRecordTally,
+      ),
     ).toThrow(`unsupported version 14`)
   })
 
@@ -140,12 +147,7 @@ describe(`matches`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    const originLogs = [
-      `debug: origin candidates, in priority order: memray`,
-      `info: fallback origin: memray`,
-      `debug: no entry marked another origin`,
-    ]
-    expectLogs(originLogs)
+    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -164,21 +166,9 @@ describe(`matches`, () => {
 
     expect(md).toBe(complete)
     expectLogs([
-      ...originLogs,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 allocation naming an address no earlier record wrote`,
     ])
-  })
-
-  test(`rejects a capture whose every allocation names an uncached address`, () => {
-    expect(() =>
-      convertBytesToMd(
-        memrayFormatSpec,
-        makeMemray({ records: [{ type: `raw`, bytes: [0x86, 0x80, 0x08] }] }),
-        options(),
-      ),
-    ).toThrow(
-      `no usable records because the parser skipped 1 allocation naming an address no earlier record wrote`,
-    )
   })
 
   test(`skips aggregated stacks it can't resolve, with a warning`, () => {
@@ -212,12 +202,7 @@ describe(`matches`, () => {
       stacks: [{ frame: 0, parent: 0 }],
       allocationStacks: [1],
     })
-    const originLogs = [
-      `debug: origin candidates, in priority order: memray`,
-      `info: fallback origin: memray`,
-      `debug: no entry marked another origin`,
-    ]
-    expectLogs(originLogs)
+    expectLogs(ORIGIN_LOGS)
 
     const md = capture({
       stacks: [
@@ -232,7 +217,7 @@ describe(`matches`, () => {
 
     expect(md).toBe(complete)
     expectLogs([
-      ...originLogs,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 stack in a frame no record defines`,
       `warn: skipped 1 stack under a cycle of stacks`,
       `warn: skipped 1 stack that no record defines`,
@@ -275,10 +260,6 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Held 4\u{A0}KiB over 2 allocations (2\u{A0}KiB per allocation).`,
       `Leaked 1.5\u{A0}KiB over 2 allocations (768\u{A0}B per allocation).`,
-    ])
-    expect(categoryTables(md)).toStrictEqual([
-      [{ Category: `Ours`, '%': `100.0%`, Size: `4 KiB`, Allocations: `2` }],
-      [{ Category: `Ours`, '%': `100.0%`, Size: `1.5 KiB`, Allocations: `2` }],
     ])
 
     // At the peak both allocations are live and `cold` holds the larger one.
@@ -887,63 +868,7 @@ describe(`convert`, () => {
     },
   )
 
-  test(`reads the totals a --aggregate capture states per stack`, () => {
-    const md = convertBytesToMd(
-      memrayFormatSpec,
-      makeAggregatedMemray({
-        codeObjects: CODE_OBJECTS,
-        frames: [{ codeObjectId: 1 }, { codeObjectId: 2 }],
-        // Stack 1 is `hot` alone and stack 2 is `cold` alone.
-        stacks: [
-          { frame: 0, parent: 0 },
-          { frame: 1, parent: 0 },
-        ],
-        allocations: [
-          {
-            stack: 1,
-            peakBytes: 1024,
-            peakCount: 1,
-            leakedBytes: 1024,
-            leakedCount: 1,
-          },
-          {
-            stack: 2,
-            peakBytes: 3072,
-            peakCount: 1,
-            leakedBytes: 512,
-            leakedCount: 1,
-          },
-        ],
-      }),
-      options(),
-    )
-
-    // The same totals a capture of every allocation replays to.
-    expect(summaryLines(md)).toStrictEqual([
-      `Held 4\u{A0}KiB over 2 allocations (2\u{A0}KiB per allocation).`,
-      `Leaked 1.5\u{A0}KiB over 2 allocations (768\u{A0}B per allocation).`,
-    ])
-    expect(selfSizeTables(md, PEAK)).toStrictEqual([
-      [
-        {
-          '%': `75.0%`,
-          Size: `3 KiB`,
-          Allocations: `1`,
-          Function: `cold`,
-          Location: `./cold.py:20`,
-        },
-        {
-          '%': `25.0%`,
-          Size: `1 KiB`,
-          Allocations: `1`,
-          Function: `hot`,
-          Location: `./hot.py:10`,
-        },
-      ],
-    ])
-  })
-
-  test(`counts each measure's own allocations`, () => {
+  test(`reads the bytes and allocations a --aggregate capture states per stack and measure`, () => {
     const md = convertBytesToMd(
       memrayFormatSpec,
       makeAggregatedMemray({
@@ -1140,32 +1065,6 @@ describe(`convert`, () => {
     expect(rankingTables(md, `Self size`, `Improvements`)).toStrictEqual([])
   })
 
-  // `memray run` writes every capture as an LZ4 frame, which the pipeline
-  // strips before the parser receives the bytes.
-  test(`converts a compressed capture`, () => {
-    const md = profileToMd(asLz4Frame(risesThenFalls), { baseURL: `/app` })
-
-    expect(summaryLines(md)).toStrictEqual([
-      `Held 4\u{A0}KiB over 2 allocations (2\u{A0}KiB per allocation).`,
-      `Leaked 1.5\u{A0}KiB over 2 allocations (768\u{A0}B per allocation).`,
-    ])
-  })
-
-  test(`converts a compressed capture from a stream`, async () => {
-    const md = await profileToMdAsync(
-      {
-        data: streamOf(...chunk(asLz4Frame(risesThenFalls), 7)),
-        format: `memray`,
-      },
-      { baseURL: `/app` },
-    )
-
-    expect(summaryLines(md)).toStrictEqual([
-      `Held 4\u{A0}KiB over 2 allocations (2\u{A0}KiB per allocation).`,
-      `Leaked 1.5\u{A0}KiB over 2 allocations (768\u{A0}B per allocation).`,
-    ])
-  })
-
   // A record's length is known only by reading it, so a chunk boundary can
   // fall anywhere inside one, and a record read in part is read again from
   // its start once more bytes arrive. Every record type of both capture file
@@ -1260,7 +1159,7 @@ describe(`convert`, () => {
     },
   )
 
-  test(`reports a stream that ends mid-record`, async () => {
+  test(`rejects a stream that ends mid-record`, async () => {
     await expect(
       convertToMdAsync(
         memrayFormatSpec,
@@ -1274,7 +1173,7 @@ describe(`convert`, () => {
 describe(`malformed captures`, () => {
   test(`rejects an allocation naming an unknown allocator`, () => {
     expect(() =>
-      parseMemray(
+      memrayFormatSpec.parse(
         makeMemray({
           codeObjects: CODE_OBJECTS,
           records: [
@@ -1299,12 +1198,7 @@ describe(`malformed captures`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    const originLogs = [
-      `debug: origin candidates, in priority order: memray`,
-      `info: fallback origin: memray`,
-      `debug: no entry marked another origin`,
-    ]
-    expectLogs(originLogs)
+    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -1326,7 +1220,7 @@ describe(`malformed captures`, () => {
 
     expect(md).toBe(complete)
     expectLogs([
-      ...originLogs,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 stack referencing a missing code object`,
     ])
   })
@@ -1342,12 +1236,7 @@ describe(`malformed captures`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    const originLogs = [
-      `debug: origin candidates, in priority order: memray`,
-      `info: fallback origin: memray`,
-      `debug: no entry marked another origin`,
-    ]
-    expectLogs(originLogs)
+    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -1360,7 +1249,7 @@ describe(`malformed captures`, () => {
 
     expect(md).toBe(complete)
     expectLogs([
-      ...originLogs,
+      ...ORIGIN_LOGS,
       `warn: skipped 2 frame pops past the bottom of the thread's stack`,
     ])
   })

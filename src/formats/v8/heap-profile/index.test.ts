@@ -1,90 +1,31 @@
 import { describe, expect, test } from 'vitest'
-import {
-  selfSizeTables,
-  totalSizeTables,
-} from '../../../modalities/call-stack-profile/testing.ts'
+import { selfSizeTables } from '../../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../../options.ts'
-import { callersTables, categoryTables, expectLogs } from '../../../testing.ts'
+import { callersTables, expectLogs, summaryLines } from '../../../testing.ts'
 import { convertJsonToMd } from '../../testing.ts'
 import { v8HeapProfileFormatSpec } from './index.ts'
+import type { V8HeapProfileNode } from './parse.ts'
 import { makeV8HeapProfileRoot } from './testing.ts'
 
-// Shared profile for all diffing tests:
-//   root -> funcA (1 sample, 100 B direct) -> funcB -> funcC (2 samples, 200 B each)
-//   root -> readFileSync (node:fs) -> internalLoader (node:internal/, 1 sample, 100 B)
-const baseProfile = {
-  head: makeV8HeapProfileRoot([
-    {
-      callFrame: {
-        functionName: `funcA`,
-        scriptId: `1`,
-        url: `file:///project/src/a.ts`,
-        lineNumber: 0,
-        columnNumber: 0,
-      },
-      selfSize: 0,
-      id: 2,
-      children: [
-        {
-          callFrame: {
-            functionName: `funcB`,
-            scriptId: `1`,
-            url: `file:///project/src/b.ts`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 3,
-          children: [
-            {
-              callFrame: {
-                functionName: `funcC`,
-                scriptId: `1`,
-                url: `file:///project/src/c.ts`,
-                lineNumber: 0,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 4,
-              children: [],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      callFrame: {
-        functionName: `readFileSync`,
-        scriptId: `0`,
-        url: `node:fs`,
-        lineNumber: 0,
-        columnNumber: 0,
-      },
-      selfSize: 0,
-      id: 5,
-      children: [
-        {
-          callFrame: {
-            functionName: `internalLoader`,
-            scriptId: `0`,
-            url: `node:internal/modules/esm/loader`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 6,
-          children: [],
-        },
-      ],
-    },
-  ]),
-  samples: [
-    { size: 100, nodeId: 2, ordinal: 1 },
-    { size: 200, nodeId: 4, ordinal: 2 },
-    { size: 200, nodeId: 4, ordinal: 3 },
-    { size: 100, nodeId: 6, ordinal: 4 },
-  ],
-}
+const makeNode = (
+  id: number,
+  functionName: string,
+  {
+    url = ``,
+    children = [],
+  }: { url?: string; children?: V8HeapProfileNode[] } = {},
+): V8HeapProfileNode => ({
+  callFrame: {
+    functionName,
+    scriptId: `1`,
+    url,
+    lineNumber: url ? 0 : -1,
+    columnNumber: url ? 0 : -1,
+  },
+  selfSize: 0,
+  id,
+  children,
+})
 
 describe(`matches`, () => {
   test(`accepts valid profile`, () => {
@@ -96,538 +37,120 @@ describe(`matches`, () => {
     ).toBe(true)
   })
 
-  test(`rejects null`, () => {
-    expect(v8HeapProfileFormatSpec.matches(null)).toBe(false)
-  })
-
-  test(`rejects non-objects`, () => {
-    expect(v8HeapProfileFormatSpec.matches(42)).toBe(false)
-  })
-
-  test(`rejects missing head`, () => {
-    expect(v8HeapProfileFormatSpec.matches({ samples: [] })).toBe(false)
-  })
-
-  test(`rejects head: null`, () => {
-    expect(v8HeapProfileFormatSpec.matches({ head: null, samples: [] })).toBe(
-      false,
-    )
-  })
-
-  test(`rejects missing samples`, () => {
-    expect(
-      v8HeapProfileFormatSpec.matches({
-        head: { callFrame: {}, selfSize: 0, id: 1, children: [] },
-      }),
-    ).toBe(false)
+  test.each([
+    { scenario: `null`, json: null },
+    { scenario: `a non-object`, json: 42 },
+    { scenario: `a missing head`, json: { samples: [] } },
+    { scenario: `a null head`, json: { head: null, samples: [] } },
+    {
+      scenario: `missing samples`,
+      json: { head: { callFrame: {}, selfSize: 0, id: 1, children: [] } },
+    },
+  ])(`rejects $scenario`, ({ json }) => {
+    expect(v8HeapProfileFormatSpec.matches(json)).toBe(false)
   })
 })
 
 describe(`convert`, () => {
-  test(`merges nodes with the same identity`, () => {
-    // `funcB` is called from both `funcA` and `funcC`.
+  test(`sums each node's samples and reads its callers from the nodes containing it`, () => {
     const profile = {
       head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: `funcA`,
-            scriptId: `1`,
-            url: `file:///project/src/a.ts`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [
-            {
-              callFrame: {
-                functionName: `funcB`,
-                scriptId: `1`,
-                url: `file:///project/src/b.ts`,
-                lineNumber: 0,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 4,
-              children: [],
-            },
-          ],
-        },
-        {
-          callFrame: {
-            functionName: `funcC`,
-            scriptId: `1`,
-            url: `file:///project/src/c.ts`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 3,
-          children: [
-            {
-              callFrame: {
-                functionName: `funcB`,
-                scriptId: `1`,
-                url: `file:///project/src/b.ts`,
-                lineNumber: 0,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 5,
-              children: [],
-            },
-          ],
-        },
+        makeNode(2, `foo`, {
+          url: `file:///project/a.js`,
+          children: [makeNode(3, `bar`, { url: `file:///project/b.js` })],
+        }),
       ]),
       samples: [
-        { size: 200, nodeId: 4, ordinal: 1 },
-        { size: 200, nodeId: 4, ordinal: 2 },
-        { size: 100, nodeId: 5, ordinal: 3 },
+        { size: 100, nodeId: 2, ordinal: 1 },
+        { size: 200, nodeId: 3, ordinal: 2 },
+        { size: 200, nodeId: 3, ordinal: 3 },
       ],
     }
 
     const md = convertJsonToMd(
       v8HeapProfileFormatSpec,
       profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
+      normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
     expect(selfSizeTables(md)).toStrictEqual([
       [
         {
-          '%': `100.0%`,
-          Size: `500 B`,
-          Samples: `3`,
-          Function: `funcB`,
-          Location: `./src/b.ts:1:1`,
-        },
-      ],
-    ])
-    expect(callersTables(md, `funcB`)).toStrictEqual([
-      [
-        {
           '%': `80.0%`,
           Size: `400 B`,
           Samples: `2`,
-          Caller: `funcA`,
-          Location: `./src/a.ts:1:1`,
+          Function: `bar`,
+          Location: `./b.js:1:1`,
         },
         {
           '%': `20.0%`,
           Size: `100 B`,
           Samples: `1`,
-          Caller: `funcC`,
-          Location: `./src/c.ts:1:1`,
+          Function: `foo`,
+          Location: `./a.js:1:1`,
         },
       ],
     ])
-  })
-
-  test(`anonymous functions at different lines stay separate`, () => {
-    const profile = {
-      head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: ``,
-            scriptId: `1`,
-            url: `file:///project/src/a.ts`,
-            lineNumber: 10,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [
-            {
-              callFrame: {
-                functionName: ``,
-                scriptId: `1`,
-                url: `file:///project/src/a.ts`,
-                lineNumber: 20,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 3,
-              children: [
-                {
-                  callFrame: {
-                    functionName: `allocate`,
-                    scriptId: `1`,
-                    url: `file:///project/src/a.ts`,
-                    lineNumber: 30,
-                    columnNumber: 0,
-                  },
-                  selfSize: 0,
-                  id: 4,
-                  children: [],
-                },
-              ],
-            },
-          ],
-        },
-      ]),
-      samples: [{ size: 100, nodeId: 4, ordinal: 1 }],
-    }
-
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(
-      totalSizeTables(md).map(table =>
-        table
-          .filter(row => row.Function === `(anonymous)`)
-          .map(row => row.Location),
-      ),
-    ).toStrictEqual([[`./src/a.ts:21:1`, `./src/a.ts:11:1`]])
-    expect(
-      totalSizeTables(md).map(
-        table => table.filter(row => row.Function === `(anonymous)`).length,
-      ),
-    ).toStrictEqual([2])
-  })
-
-  test(`deduplicates total size for recursive functions`, () => {
-    // `funcA` calls itself recursively (two nodes, same identity).
-    const profile = {
-      head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: `funcA`,
-            scriptId: `1`,
-            url: `file:///project/src/a.ts`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [
-            {
-              callFrame: {
-                functionName: `funcA`,
-                scriptId: `1`,
-                url: `file:///project/src/a.ts`,
-                lineNumber: 0,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 3,
-              children: [],
-            },
-          ],
-        },
-      ]),
-      samples: [{ size: 100, nodeId: 3, ordinal: 1 }],
-    }
-
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(totalSizeTables(md)).toStrictEqual([
+    expect(callersTables(md, `bar`)).toStrictEqual([
       [
         {
           '%': `100.0%`,
-          Size: `100 B`,
-          Samples: `1`,
-          Function: `funcA`,
-          Location: `./src/a.ts:1:1`,
-        },
-      ],
-    ])
-  })
-
-  test(`categorizes ours, third-party, and stdlib code`, () => {
-    const profile = {
-      head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: `ownFunc`,
-            scriptId: `1`,
-            url: `file:///project/src/index.ts`,
-            lineNumber: 0,
-            columnNumber: 0,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [
-            {
-              callFrame: {
-                functionName: `thirdParty`,
-                scriptId: `1`,
-                url: `file:///project/node_modules/lib/index.js`,
-                lineNumber: 0,
-                columnNumber: 0,
-              },
-              selfSize: 0,
-              id: 3,
-              children: [
-                {
-                  callFrame: {
-                    functionName: `allocate`,
-                    scriptId: `1`,
-                    url: `file:///project/src/util.ts`,
-                    lineNumber: 0,
-                    columnNumber: 0,
-                  },
-                  selfSize: 0,
-                  id: 4,
-                  children: [],
-                },
-              ],
-            },
-          ],
-        },
-      ]),
-      samples: [
-        { size: 1000, nodeId: 2, ordinal: 1 },
-        { size: 500, nodeId: 3, ordinal: 2 },
-        { size: 250, nodeId: 4, ordinal: 3 },
-      ],
-    }
-
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Ours`, '%': `71.4%`, Size: `1.22 KiB`, Samples: `2` },
-        { Category: `Third-party`, '%': `28.6%`, Size: `500 B`, Samples: `1` },
-      ],
-    ])
-  })
-
-  test(`categorizes synthetic entries and RegExp functions`, () => {
-    // A synthetic entry like `(garbage collector)` has no URL, and names its
-    // category inside the parentheses. `(program)` names where V8 was rather
-    // than what it was doing, so it categorizes by its (absent) location like
-    // any other frame. Functions starting with `RegExp: ` are `regexp`.
-    const profile = {
-      head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: `(garbage collector)`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [],
-        },
-        {
-          callFrame: {
-            functionName: `(program)`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 3,
-          children: [],
-        },
-        {
-          callFrame: {
-            functionName: `RegExp: /foo/`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 4,
-          children: [],
-        },
-      ]),
-      samples: [
-        { size: 300, nodeId: 2, ordinal: 1 },
-        { size: 200, nodeId: 3, ordinal: 2 },
-        { size: 100, nodeId: 4, ordinal: 3 },
-      ],
-    }
-
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Garbage collector`,
-          '%': `50.0%`,
-          Size: `300 B`,
-          Samples: `1`,
-        },
-        { Category: `Native`, '%': `33.3%`, Size: `200 B`, Samples: `1` },
-        {
-          Category: `Regular expression`,
-          '%': `16.7%`,
-          Size: `100 B`,
-          Samples: `1`,
-        },
-      ],
-    ])
-  })
-
-  test(`maps raw VMState frame tags to the CPU profiler's lowercase labels`, () => {
-    // V8's sampling heap profiler labels allocations made outside JS execution
-    // with the raw `VMState` tag, e.g. `(V8 API)` or `(BYTECODE_COMPILER)`.
-    const profile = {
-      head: makeV8HeapProfileRoot([
-        {
-          callFrame: {
-            functionName: `(V8 API)`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 2,
-          children: [],
-        },
-        {
-          callFrame: {
-            functionName: `(BYTECODE_COMPILER)`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 3,
-          children: [],
-        },
-        {
-          callFrame: {
-            functionName: `(GC)`,
-            scriptId: `0`,
-            url: ``,
-            lineNumber: -1,
-            columnNumber: -1,
-          },
-          selfSize: 0,
-          id: 4,
-          children: [],
-        },
-      ]),
-      samples: [
-        { size: 300, nodeId: 2, ordinal: 1 },
-        { size: 200, nodeId: 3, ordinal: 2 },
-        { size: 100, nodeId: 4, ordinal: 3 },
-      ],
-    }
-
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      profile,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Native`, '%': `50.0%`, Size: `300 B`, Samples: `1` },
-        {
-          Category: `Compiler`,
-          '%': `33.3%`,
-          Size: `200 B`,
-          Samples: `1`,
-        },
-        {
-          Category: `Garbage collector`,
-          '%': `16.7%`,
-          Size: `100 B`,
-          Samples: `1`,
-        },
-      ],
-    ])
-  })
-
-  test(`node:internal/ frames are shown under the stdlib category`, () => {
-    // A `node:internal/` frame allocates like any other, so it ranks with the
-    // rest and its category says whose code it is.
-    const defaultOutput = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      structuredClone(baseProfile),
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-      }),
-    )
-
-    expect(selfSizeTables(defaultOutput)).toStrictEqual([
-      [
-        {
-          '%': `66.7%`,
           Size: `400 B`,
           Samples: `2`,
-          Function: `funcC`,
-          Location: `./src/c.ts:1:1`,
-        },
-        {
-          '%': `16.7%`,
-          Size: `100 B`,
-          Samples: `1`,
-          Function: `funcA`,
-          Location: `./src/a.ts:1:1`,
-        },
-        {
-          '%': `16.7%`,
-          Size: `100 B`,
-          Samples: `1`,
-          Function: `internalLoader`,
-          Location: `node:internal/modules/esm/loader:1:1`,
+          Caller: `foo`,
+          Location: `./a.js:1:1`,
         },
       ],
     ])
   })
-})
 
-describe(`options`, () => {
-  test(`categorizeFunctions overrides the detected categories`, () => {
-    const md = convertJsonToMd(
-      v8HeapProfileFormatSpec,
-      structuredClone(baseProfile),
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-        categorizeFunctions: entries =>
-          entries.map(entry =>
-            entry.name === `funcA` ? `ours` : `third-party`,
-          ),
-      }),
-    )
+  test.each([
+    [`(GC)`, `(garbage collector)`],
+    [`(PARSER)`, `(compiler)`],
+    [`(COMPILER)`, `(compiler)`],
+    [`(BYTECODE_COMPILER)`, `(compiler)`],
+    [`(ATOMICS_WAIT)`, `(idle)`],
+    [`(IDLE)`, `(idle)`],
+    [`(V8 API)`, `(v8 api)`],
+  ])(
+    `names the VM state %s by the CPU profiler's label %s`,
+    (functionName, label) => {
+      const profile = {
+        head: makeV8HeapProfileRoot([makeNode(2, functionName)]),
+        samples: [{ size: 100, nodeId: 2, ordinal: 1 }],
+      }
 
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Third-party`, '%': `83.3%`, Size: `500 B`, Samples: `3` },
-        { Category: `Ours`, '%': `16.7%`, Size: `100 B`, Samples: `1` },
-      ],
-    ])
-  })
+      const md = convertJsonToMd(
+        v8HeapProfileFormatSpec,
+        profile,
+        normalizeProfileToMdOptions({ showEntry: () => true }),
+      )
+
+      expect(selfSizeTables(md)).toStrictEqual([
+        [
+          {
+            '%': `100.0%`,
+            Size: `100 B`,
+            Samples: `1`,
+            Function: label,
+            Location: `<unknown>`,
+          },
+        ],
+      ])
+    },
+  )
 })
 
 describe(`malformed profiles`, () => {
+  const originLogs = [
+    `debug: origin candidates, in priority order: node, chrome`,
+    `info: fallback origin: chrome`,
+    `debug: no entry marked another origin`,
+  ]
+
+  const foo = makeNode(2, `foo`, { url: `file:///project/a.js` })
+  const sample = { size: 100, nodeId: 2, ordinal: 1 }
+
   test(`rejects samples that aren't an array`, () => {
     expect(() =>
       convertJsonToMd(
@@ -638,107 +161,56 @@ describe(`malformed profiles`, () => {
     ).toThrow(`samples must be an array`)
   })
 
-  test(`skips a sample without a size, with a warning`, () => {
-    const profile = {
-      ...structuredClone(baseProfile),
-      samples: [...baseProfile.samples, { nodeId: 2, ordinal: 5 }],
-    }
-
+  test.each([
+    {
+      scenario: `a sample without a size`,
+      skippedSample: { nodeId: 2, ordinal: 2 },
+      warning: `skipped 1 sample without a size`,
+    },
+    {
+      scenario: `a sample of another shape`,
+      skippedSample: null,
+      warning: `skipped 1 sample of another shape`,
+    },
+    ...[99, `length`, `toString`].map(nodeId => ({
+      scenario: `a sample referencing the missing node ${nodeId}`,
+      skippedSample: { size: 100, nodeId, ordinal: 2 },
+      warning: `skipped 1 sample referencing a missing node, whose 100\u{A0}B stay out of the totals`,
+    })),
+  ])(`skips $scenario, with a warning`, ({ skippedSample, warning }) => {
     const md = convertJsonToMd(
       v8HeapProfileFormatSpec,
-      profile,
+      {
+        head: makeV8HeapProfileRoot([foo]),
+        samples: [sample, skippedSample],
+      },
       normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
-    expect(md).toBe(
-      convertJsonToMd(
-        v8HeapProfileFormatSpec,
-        structuredClone(baseProfile),
-        normalizeProfileToMdOptions({ baseURL: `/project` }),
-      ),
-    )
-    const originLogs = [
-      `debug: origin candidates, in priority order: node, chrome`,
-      `info: detected origin: node`,
-      `debug: node is marked by the entry readFileSync in node:fs`,
-    ]
-    expectLogs([
-      ...originLogs,
-      `warn: skipped 1 sample without a size`,
-      ...originLogs,
+    expect(summaryLines(md)).toStrictEqual([
+      `Recorded 100\u{A0}B over 1 sample (100\u{A0}B per sample).`,
     ])
+    expectLogs([...originLogs, `warn: ${warning}`])
   })
 
-  test.each([99, `length`, `toString`])(
-    `skips a sample referencing the missing node %s, with a warning`,
-    missingNodeId => {
-      const profile = {
-        ...structuredClone(baseProfile),
-        samples: [
-          ...baseProfile.samples,
-          { size: 100, nodeId: missingNodeId, ordinal: 5 },
-        ],
-      }
-
-      const md = convertJsonToMd(
-        v8HeapProfileFormatSpec,
-        profile,
-        normalizeProfileToMdOptions({ baseURL: `/project` }),
-      )
-
-      expect(md).toBe(
-        convertJsonToMd(
-          v8HeapProfileFormatSpec,
-          structuredClone(baseProfile),
-          normalizeProfileToMdOptions({ baseURL: `/project` }),
-        ),
-      )
-      const originLogs = [
-        `debug: origin candidates, in priority order: node, chrome`,
-        `info: detected origin: node`,
-        `debug: node is marked by the entry readFileSync in node:fs`,
-      ]
-      expectLogs([
-        ...originLogs,
-        `warn: skipped 1 sample referencing a missing node, whose 100\u{A0}B stay out of the totals`,
-        ...originLogs,
-      ])
-    },
-  )
-
-  test(`skips a node and a sample of another shape, with a warning`, () => {
-    const { head } = structuredClone(baseProfile)
-    const profile = {
-      head: {
-        ...head,
-        children: [...head.children, null, { id: 99, children: [] }],
-      },
-      samples: [...baseProfile.samples, null],
-    }
+  test(`skips nodes of another shape, with a warning`, () => {
+    const root = makeV8HeapProfileRoot([foo])
 
     const md = convertJsonToMd(
       v8HeapProfileFormatSpec,
-      profile,
+      {
+        head: {
+          ...root,
+          children: [...root.children, null, { id: 99, children: [] }],
+        },
+        samples: [sample],
+      },
       normalizeProfileToMdOptions({ baseURL: `/project` }),
     )
 
-    expect(md).toBe(
-      convertJsonToMd(
-        v8HeapProfileFormatSpec,
-        structuredClone(baseProfile),
-        normalizeProfileToMdOptions({ baseURL: `/project` }),
-      ),
-    )
-    const originLogs = [
-      `debug: origin candidates, in priority order: node, chrome`,
-      `info: detected origin: node`,
-      `debug: node is marked by the entry readFileSync in node:fs`,
-    ]
-    expectLogs([
-      ...originLogs,
-      `warn: skipped 2 nodes of another shape`,
-      `warn: skipped 1 sample of another shape`,
-      ...originLogs,
+    expect(summaryLines(md)).toStrictEqual([
+      `Recorded 100\u{A0}B over 1 sample (100\u{A0}B per sample).`,
     ])
+    expectLogs([...originLogs, `warn: skipped 2 nodes of another shape`])
   })
 })

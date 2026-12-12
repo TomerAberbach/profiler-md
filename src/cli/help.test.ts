@@ -90,12 +90,11 @@ test(`getHelpText opens with the description, synopsis, and examples`, () => {
     `       profiler-md --help [TOPIC]`,
     ``,
     `Examples:`,
-    ``,
+    usageExamples
+      .map(({ description, command }) => `  # ${description}\n  $ ${command}\n`)
+      .join(`\n`),
   ].join(`\n`)
   expect(help.slice(0, opening.length)).toBe(opening)
-  for (const { description, command } of usageExamples) {
-    expect(help).toContain(`  # ${description}\n  $ ${command}\n`)
-  }
 })
 
 test(`getHelpText lists the flags the runner adds and the project URLs`, () => {
@@ -125,7 +124,6 @@ test(`getHelpText colors only the styling, leaving the layout intact`, () => {
   const colored = getHelpText({ colors: true })
 
   expect(colored).not.toBe(plain)
-
   expect(ansis.strip(colored)).toBe(
     // Inline code loses its backticks when colored
     plain.replaceAll(`\``, ``),
@@ -133,32 +131,28 @@ test(`getHelpText colors only the styling, leaving the layout intact`, () => {
 })
 
 test(`getSections keeps every option in a titled section`, () => {
-  const sections = getSections()
+  const untitledOptions = getSections()
+    .filter(section => section.title === undefined)
+    .flatMap(section => section.entries)
+    .filter(entry => entry.term.type === `option`)
 
-  expect(
-    sections
-      .filter(section => section.title === undefined)
-      .flatMap(section => section.entries)
-      .filter(entry => entry.term.type === `option`),
-  ).toStrictEqual([])
-  expect(
-    sections
-      .filter(section => section.title !== undefined)
-      .flatMap(section => section.entries)
-      .flatMap(entry => (entry.term.type === `option` ? entry.term.names : [])),
-  ).toStrictEqual(expect.arrayContaining([`--version`, `--completion`]))
+  expect(untitledOptions).toStrictEqual([])
 })
 
-test(`getBriefHelpText has the examples and points at the full help`, () => {
+test(`getBriefHelpText is the full help's opening and a pointer at the rest`, () => {
   setStdoutColumns(80)
 
   const brief = getBriefHelpText()
 
-  expect(brief).toMatch(/^Converts /u)
-  expect(brief).toContain(`\nUsage: profiler-md [OPTIONS] [FILE]\n`)
-  expect(brief).toContain(`\nExamples:\n`)
-  expect(brief).not.toContain(`\nOutput:\n`)
-  expect(brief).toContain(`Run \`profiler-md --help\` for every flag`)
+  const { opening, pointer } = /^(?<opening>.*\n)\n(?<pointer>Run .*)$/su.exec(
+    brief,
+  )!.groups!
+  expect(opening).toContain(`\nExamples:\n`)
+  expect(opening).not.toContain(`\nOutput:\n`)
+  expect(getHelpText().startsWith(opening!.trimEnd())).toBe(true)
+  expect(pointer!.replaceAll(/\s+/gu, ` `).trim()).toBe(
+    `Run \`profiler-md --help\` for every flag, \`profiler-md --help <language>\` for how to profile a language, and \`profiler-md --help <format>\` for what a format contains.`,
+  )
   expect(brief.split(`\n`).filter(line => line.length > 80)).toStrictEqual([])
 })
 

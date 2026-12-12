@@ -15,113 +15,63 @@ const text = fc.string({
   unit: fc.constantFrom(`\n`, `\r`, `a`, ` `, `é`, `→`, `𝟙`),
 })
 
-const lines = (text: string, chunkSize?: number): string[] => [
-  ...decodeUtf8Lines(new TextEncoder().encode(text), chunkSize),
-]
-
-// The lines `decodeUtf8Lines` must yield at any chunk size
+// The lines a decoder must yield at any chunk size
 const splitLines = (text: string): string[] =>
   text.split(`\n`).map(line => (line.endsWith(`\r`) ? line.slice(0, -1) : line))
 
-describe(`decodeUtf8Lines`, () => {
-  test(`yields newline-delimited lines`, () => {
-    expect(lines(`a\nbb\nccc`)).toStrictEqual([`a`, `bb`, `ccc`])
-  })
+const encode = (text: string): Uint8Array => new TextEncoder().encode(text)
 
-  test(`strips a trailing carriage return`, () => {
-    expect(lines(`a\r\nb\r\nc`)).toStrictEqual([`a`, `b`, `c`])
-  })
-
-  test(`yields a trailing empty line when input ends with a newline`, () => {
-    expect(lines(`a\nb\n`)).toStrictEqual([`a`, `b`, ``])
-  })
-
-  test(`yields a single empty line for empty input`, () => {
-    expect(lines(``)).toStrictEqual([``])
+describe.each([
+  {
+    name: `decodeUtf8Lines`,
+    decode: (bytes: Uint8Array, chunkSize?: number) =>
+      Promise.resolve([...decodeUtf8Lines(bytes, chunkSize)]),
+  },
+  {
+    name: `decodeUtf8LinesAsync`,
+    decode: (bytes: Uint8Array, chunkSize = Infinity): Promise<string[]> =>
+      Array.fromAsync(
+        decodeUtf8LinesAsync(streamOf(...chunk(bytes, chunkSize))),
+      ),
+  },
+])(`$name`, ({ decode }) => {
+  test.each([
+    {
+      scenario: `yields newline-delimited lines`,
+      text: `a\nbb\nccc`,
+      expected: [`a`, `bb`, `ccc`],
+    },
+    {
+      scenario: `strips a trailing carriage return`,
+      text: `a\r\nb\r\nc`,
+      expected: [`a`, `b`, `c`],
+    },
+    {
+      scenario: `yields a trailing empty line when input ends with a newline`,
+      text: `a\nb\n`,
+      expected: [`a`, `b`, ``],
+    },
+    {
+      scenario: `yields a single empty line for empty input`,
+      text: ``,
+      expected: [``],
+    },
+  ])(`$scenario`, async ({ text, expected }) => {
+    await expect(decode(encode(text))).resolves.toStrictEqual(expected)
   })
 
   test.prop([text, fc.integer({ min: 1 })])(
     `roundtrips text through encode, chunked decode, and concat for any chunk size`,
-    (text, chunkSize) => {
-      expect(lines(text, chunkSize)).toStrictEqual(splitLines(text))
-    },
-  )
-
-  test(`decodes a multi-byte sequence split across a chunk boundary`, () => {
-    // `→` is 3 bytes, so a chunk size of 2 cuts it apart
-    expect(lines(`a→b\n→`, 2)).toStrictEqual([`a→b`, `→`])
-  })
-
-  test(`replaces invalid UTF-8, keeping the surrounding text`, () => {
-    expect([
-      ...decodeUtf8Lines(new Uint8Array([0x61, 0xff, 0x62])),
-    ]).toStrictEqual([`a\u{FFFD}b`])
-  })
-
-  test(`replaces a truncated trailing sequence`, () => {
-    // The first two bytes of `→` with the third missing.
-    expect([...decodeUtf8Lines(new Uint8Array([0xe2, 0x86]))]).toStrictEqual([
-      `\u{FFFD}`,
-    ])
-  })
-})
-
-const asyncTextLines = (
-  text: string,
-  chunkSize?: number,
-): Promise<string[]> => {
-  const bytes = new TextEncoder().encode(text)
-  return asyncLines(chunkSize === undefined ? [bytes] : chunk(bytes, chunkSize))
-}
-
-const asyncLines = async (chunks: Uint8Array[]): Promise<string[]> => {
-  const lines: string[] = await Array.fromAsync(
-    decodeUtf8LinesAsync(streamOf(...chunks)),
-  )
-  return lines
-}
-
-describe(`decodeUtf8LinesAsync`, () => {
-  test(`yields newline-delimited lines`, async () => {
-    await expect(asyncTextLines(`a\nbb\nccc`)).resolves.toStrictEqual([
-      `a`,
-      `bb`,
-      `ccc`,
-    ])
-  })
-
-  test(`strips a trailing carriage return`, async () => {
-    await expect(asyncTextLines(`a\r\nb\r\nc`)).resolves.toStrictEqual([
-      `a`,
-      `b`,
-      `c`,
-    ])
-  })
-
-  test(`yields a trailing empty line when input ends with a newline`, async () => {
-    await expect(asyncTextLines(`a\nb\n`)).resolves.toStrictEqual([
-      `a`,
-      `b`,
-      ``,
-    ])
-  })
-
-  test(`yields a single empty line for empty input`, async () => {
-    await expect(asyncTextLines(``)).resolves.toStrictEqual([``])
-  })
-
-  test.prop([text, fc.integer({ min: 1 })])(
-    `roundtrips text through encode, chunked stream decode, and concat for any chunk size`,
     async (text, chunkSize) => {
-      await expect(asyncTextLines(text, chunkSize)).resolves.toStrictEqual(
+      await expect(decode(encode(text), chunkSize)).resolves.toStrictEqual(
         splitLines(text),
       )
     },
   )
 
-  test(`decodes a multi-byte sequence split across a stream chunk boundary`, async () => {
-    // `→` is 3 bytes, so a chunk size of 2 cuts it across two stream chunks
-    await expect(asyncTextLines(`a→b\n→`, 2)).resolves.toStrictEqual([
+  test(`decodes a multi-byte sequence split across a chunk boundary`, async () => {
+    // `→` is 3 bytes, so a chunk size of 2 cuts it apart
+    await expect(decode(encode(`a→b\n→`), 2)).resolves.toStrictEqual([
       `a→b`,
       `→`,
     ])
@@ -129,15 +79,15 @@ describe(`decodeUtf8LinesAsync`, () => {
 
   test(`replaces invalid UTF-8, keeping the surrounding text`, async () => {
     await expect(
-      asyncLines([new Uint8Array([0x61, 0xff, 0x62])]),
+      decode(new Uint8Array([0x61, 0xff, 0x62])),
     ).resolves.toStrictEqual([`a\u{FFFD}b`])
   })
 
   test(`replaces a truncated trailing sequence`, async () => {
     // The first two bytes of `→` with the third missing.
-    await expect(
-      asyncLines([new Uint8Array([0xe2, 0x86])]),
-    ).resolves.toStrictEqual([`\u{FFFD}`])
+    await expect(decode(new Uint8Array([0xe2, 0x86]))).resolves.toStrictEqual([
+      `\u{FFFD}`,
+    ])
   })
 })
 
@@ -173,6 +123,15 @@ const queueOf = (...parts: Uint8Array[]): ByteQueue => {
     queue.push(part)
   }
   return queue
+}
+
+/** Takes {@link size} bytes at a time until the queue is empty. */
+const drain = (queue: ByteQueue, size: number): number[] => {
+  const taken: number[] = []
+  while (queue.length > 0) {
+    taken.push(...queue.take(Math.min(size, queue.length)))
+  }
+  return taken
 }
 
 const bytes = (...values: number[]): Uint8Array => new Uint8Array(values)
@@ -219,23 +178,30 @@ describe(`ByteQueue`, () => {
 
   test(`take removes and returns the first bytes, splitting a part`, () => {
     const queue = queueOf(bytes(1, 2, 3, 4))
-    expect([...queue.take(2)]).toStrictEqual([1, 2])
+
+    const taken = queue.take(2)
+
+    expect([...taken]).toStrictEqual([1, 2])
     expect(queue).toHaveLength(2)
-    expect([...queue.take(2)]).toStrictEqual([3, 4])
-    expect(queue).toHaveLength(0)
   })
 
   test(`take returns a view of a part that holds the whole chunk`, () => {
     const part = bytes(1, 2, 3)
     const queue = queueOf(part)
-    expect(queue.take(2).buffer).toBe(part.buffer)
-    expect(queue.take(1).buffer).toBe(part.buffer)
-    expect(queue).toHaveLength(0)
+
+    const first = queue.take(2)
+    const rest = queue.take(1)
+
+    expect(first.buffer).toBe(part.buffer)
+    expect(rest.buffer).toBe(part.buffer)
   })
 
   test(`take drains across multiple parts`, () => {
     const queue = queueOf(bytes(1), bytes(2, 3), bytes(4))
-    expect([...queue.take(4)]).toStrictEqual([1, 2, 3, 4])
+
+    const taken = queue.take(4)
+
+    expect([...taken]).toStrictEqual([1, 2, 3, 4])
     expect(queue).toHaveLength(0)
   })
 
@@ -243,10 +209,9 @@ describe(`ByteQueue`, () => {
     `take reconstructs the pushed bytes for any part and take sizes`,
     (data, partSize) => {
       const queue = queueOf(...chunk(data, partSize))
-      const taken: number[] = []
-      while (queue.length > 0) {
-        taken.push(...queue.take(Math.min(partSize, queue.length)))
-      }
+
+      const taken = drain(queue, partSize)
+
       expect(taken).toStrictEqual([...data])
     },
   )
@@ -256,6 +221,7 @@ describe(`ByteQueue`, () => {
     (data, partSize) => {
       const view = new DataView(data.buffer, data.byteOffset, data.byteLength)
       const queue = queueOf(...chunk(data, partSize))
+
       expect(queue.uint32(0)).toBe(view.getUint32(0))
       expect(queue.int64(0)).toBe(Number(view.getBigInt64(0)))
     },
