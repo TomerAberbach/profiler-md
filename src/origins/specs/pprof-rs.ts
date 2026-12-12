@@ -31,7 +31,6 @@ export const pprofRsOriginSpec = {
   normalizeStackFrame: placeholderPathNormalizer(UNKNOWN_PATHS),
 } as const satisfies OriginSpec
 
-/** Categorizes Rust standard-library (`std`/`core`/`alloc`) frames as `stdlib`. */
 const rustStdlibCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, RUST_STDLIB_PATH)
 
@@ -50,7 +49,6 @@ const isRustName = ({ name }: DeepReadonly<ProfileEntry>): boolean =>
   name !== undefined &&
   (name.includes(`{{closure}}`) || /::\{closure#\d/u.test(name))
 
-/** Categorizes frames from Cargo's dependency registry as `third-party`. */
 const cargoRegistryCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, CARGO_REGISTRY_SOURCE)
 

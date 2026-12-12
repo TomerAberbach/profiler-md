@@ -81,5 +81,4 @@ export const nodePprofOriginSpec = {
 const garbageCollectionCategory: CategoryRule = ({ name }) =>
   name === `Garbage Collection` ? `garbage-collector` : undefined
 
-/** `dd-trace` packed anonymous frame name, e.g. `(anonymous:L#122135:C#9)`. */
 const PACKED_ANONYMOUS = /^\(anonymous:L#(?<line>\d+)(?::C#(?<column>\d+))?\)$/u

@@ -50,10 +50,7 @@ const ZIG_TOOLCHAIN_SOURCE =
 const COMPILER_ASSIGNED_ID_REGEX =
   /(?<kept>__(?:anon|struct|union|enum|opaque))_\d+/gu
 
-/**
- * The rule strips a suffix that occurs only in names the Zig compiler
- * generates.
- */
+/** Strips a suffix that occurs only in names the Zig compiler generates. */
 export const ZIG_NAME_MATCH_RULES: readonly EntryMatchRule[] = [
   [COMPILER_ASSIGNED_ID_REGEX, `$<kept>`],
 ]

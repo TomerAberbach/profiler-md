@@ -74,9 +74,7 @@ const BEAM_PROCESS_ID = /^<\d+\.\d+\.\d+>$/u
 const ERLANG_MFA = /^[a-z]\w*:.+\/\d+$/u
 
 /**
- * Categorizes eflambe's `sleep` marker as `idle`.
- *
- * Eflambe appends it as the leaf when the process was scheduled out, so it
+ * Eflambe appends `sleep` as the leaf when the process was scheduled out, so it
  * marks no function and the time under it is time the process ran no code. A
  * module-qualified `sleep` (`timer:sleep/1`) is a real function and keeps its
  * module, so only the bare name matches.
@@ -87,13 +85,10 @@ const sleepCategory: CategoryRule = ({ name }) =>
 const SCHEDULED_OUT_FRAME = `sleep`
 
 /**
- * Categorizes a frame by its BEAM module (the location lifted out by
- * `normalizeStackFrame`): OTP and Elixir-core modules, plus the `eflambe` profiler's
- * own frames, are `stdlib`; any other module is `ours`. A frame located in a
- * file instead carries a path, which says nothing about a module, so it falls
- * through.
+ * The `eflambe` profiler's own frames are `stdlib`. A frame located in a file
+ * has a path, which says nothing about a module, so it falls through.
  *
- * Hex dependencies (e.g. `Elixir.Jason`) carry no marker distinguishing them
+ * Hex dependencies (e.g. `Elixir.Jason`) have no marker distinguishing them
  * from application modules, so they fall to `ours`.
  */
 const beamModuleCategory: CategoryRule = ({ location }) => {
@@ -164,5 +159,4 @@ const ELIXIR_CORE_MODULES = new Set([
   `Integer`,
 ])
 
-/** The atom prefix the Elixir compiler adds to every Elixir module. */
 const ELIXIR_MODULE_PREFIX = `Elixir.`

@@ -14,7 +14,6 @@ export const denoOriginSpec = {
     `ours`,
 } as const satisfies OriginSpec
 
-/** The Deno-only specifiers whose presence identifies a Deno profile. */
 const DENO_DETECT_PROTOCOLS = [`ext:`, `deno:`]
 
 const DENO_STDLIB_PROTOCOLS = [`ext:`, `deno:`, ...NODE_PROTOCOLS]

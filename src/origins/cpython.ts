@@ -26,9 +26,5 @@ export const categorizeCPythonEntry = (
 export const pythonThirdPartyCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, /\/(?:site|dist)-packages\//u)
 
-/**
- * Categorizes CPython standard-library frames, frozen bootstrap modules
- * (`<frozen ...>`) and the interpreter's `lib/pythonX.Y/` sources, as `stdlib`.
- */
 export const pythonStdlibCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, /^<frozen |\/lib\/python\d/u)

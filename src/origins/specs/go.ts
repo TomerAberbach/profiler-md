@@ -73,16 +73,14 @@ const GO_COLLECTOR =
   /^runtime\.(?:gc(?!WriteBarrier)[A-Z]|gcstopm|bgsweep|sweepone|\(\*sweepLocked\)\.sweep)/u
 
 /**
- * Categorizes a frame resolved from a dependency as `third-party`.
- *
  * The location categorizes a dependency, because the profiled program's own
  * import paths may resemble a dependency's. `go get` writes a downloaded module
  * to `$GOPATH/pkg/mod/`, in a directory whose name ends with `@version`. A
- * `-trimpath` build strips the prefix and leaves the `@version` segment, and the
- * profiled program's own packages keep their domain-like module path, so only
- * that segment separates the two. `go mod vendor` instead copies a dependency
- * into the profiled program's own `vendor/` directory, a path with neither the
- * prefix nor the `@version` segment.
+ * `-trimpath` build strips the prefix and leaves the `@version` segment, and
+ * the profiled program's own packages keep their domain-like module path, so
+ * only that segment separates the two. `go mod vendor` instead copies a
+ * dependency into the profiled program's own `vendor/` directory, a path with
+ * neither the prefix nor the `@version` segment.
  *
  * A `GO111MODULE=off` build resolves a dependency and the profiled program's
  * own packages alike under `$GOPATH/src/`, under equally domain-like import
@@ -111,9 +109,6 @@ const goDependencyCategory: CategoryRule = ({ location }) => {
  */
 const MODULE_CACHE_VERSION = /@v\d/u
 
-/**
- * Categorizes a located frame by the import path embedded in its function name.
- */
 const goPackageCategory = ({
   name,
   location,
@@ -191,7 +186,6 @@ const isStdlibLocated = (
   )
 }
 
-/** The extensions of the source files the Go compiler and assembler read. */
 const GO_SOURCE_EXTENSION = /\.(?:go|s)$/u
 
 /**

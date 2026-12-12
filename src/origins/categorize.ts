@@ -10,8 +10,8 @@ export type CategoryRule = (
 ) => FunctionCategory | undefined
 
 /**
- * The categorization for origins with no runtime-specific conventions: only
- * the universal rules that hold regardless of which profiler wrote the input.
+ * Applies only the rules that hold whichever profiler wrote the input, for an
+ * origin with no runtime-specific conventions.
  */
 export const categorizeGenericEntry = (
   entry: DeepReadonly<ProfileEntry>,
@@ -74,16 +74,12 @@ const SYNTHETIC_FRAME_LABEL_CATEGORIES: ReadonlyMap<string, FunctionCategory> =
   ])
 
 /**
- * Categorizes frames whose sources are in OS system directories: toolchain
- * headers (`/usr/include/`) as `stdlib`, and installed system libraries
- * (`/usr/lib/`, `/usr/local/lib/`, `/usr/libexec/`) as `native`.
+ * Categorizes frames whose sources are in OS system directories, which native
+ * profilers (e.g. gperftools) record for any language.
  *
- * OS-level rather than runtime-specific: native profilers (e.g. gperftools)
- * record libstdc++/libc sources by these installed paths regardless of the
- * language or runtime being observed. Only the header directories are the
- * standard library's own sources. A shared library under `/usr/lib/` may be the
- * C standard library, the dynamic loader, or any installed dependency, and the
- * path alone doesn't distinguish them.
+ * Only the header directories are the standard library's own sources. A shared
+ * library under `/usr/lib/` may be the C standard library, the dynamic loader,
+ * or any installed dependency, and the path alone doesn't distinguish them.
  */
 export const systemDirectoryCategory: CategoryRule = ({ location }) => {
   if (!location) {
@@ -105,14 +101,13 @@ const SYSTEM_LIBRARY_DIRECTORY = /^\/usr\/(?:local\/)?(?:lib|lib64|libexec)\//u
  * the profiler gave it no name either.
  *
  * Across every runtime, a sampled frame the profiler attributed to no source
- * file is compiled code rather than code the profiled language defines. A frame with neither a name nor a location is one
- * the profiler recorded nothing about, the weaker claim `unknown` makes. An
- * empty name parses to `(anonymous)`, and a real anonymous function is named
+ * file is compiled code rather than code the profiled language defines. The
+ * profiler recorded nothing about a frame with neither a name nor a location.
+ * An empty name parses to `(anonymous)`, and a real anonymous function is named
  * `(anonymous)` too, so the missing location separates the two.
  *
- * An origin whose profiler distinguishes compiled code from a frame it could
- * not attribute, for a *named* frame, draws that line itself before reaching
- * this rule.
+ * An origin whose profiler distinguishes compiled code from a named frame it
+ * could not attribute must categorize that frame before this rule.
  */
 export const locationlessCategory: CategoryRule = ({ name, location }) => {
   if (location) {
@@ -128,20 +123,18 @@ export const STACKLESS_FUNCTION_NAME = `(no call stack)`
 export const ANONYMOUS_FUNCTION_NAME = `(anonymous)`
 
 /**
- * Categorizes a frame whose location is a shared library as `native`. A
- * profiler that walks native stacks reports the library (e.g. `libjvm.dylib`,
+ * A profiler that walks native stacks reports the library (e.g. `libjvm.dylib`,
  * `libsystem_kernel.dylib`, or a versioned `libc.so.6`) as the location of a
  * frame it symbolicated to no source file.
  */
 export const nativeLibraryCategory: CategoryRule = entry =>
   pathCategory(entry, `native`, NATIVE_LIBRARY)
 
-/** A shared-library path or file name. */
 export const NATIVE_LIBRARY = /\.(?:dylib|so|dll)[\d.]*$/u
 
 /**
- * Categorizes an entry as {@link category} when its file reference's path, or
- * its logical reference's name, matches {@link pattern}.
+ * Matches {@link pattern} against a file reference's path, or a logical
+ * reference's name.
  */
 export const pathCategory = (
   { location }: DeepReadonly<ProfileEntry>,
@@ -152,10 +145,6 @@ export const pathCategory = (
     ? category
     : undefined
 
-/**
- * Categorizes an entry as {@link category} when its location
- * is an absolute URL with one of {@link protocols}.
- */
 export const protocolCategory = (
   { location }: DeepReadonly<ProfileEntry>,
   category: FunctionCategory,
@@ -164,10 +153,9 @@ export const protocolCategory = (
   hasProtocol(location, protocols) ? category : undefined
 
 /**
- * Categorizes an entry with a location as `ours` and one without as `unknown`,
- * as a profiler's last rule. Use it only for a profiler that locates every
- * frame it identifies, after the rules that categorize its location-less
- * frames, so a frame left without one is code the profiler could not locate.
+ * Use this as the last rule of a profiler that locates every frame it
+ * identifies, after the rules that categorize its location-less frames. A frame
+ * left without a location is then code the profiler could not locate.
  */
 export const oursIfLocatedCategory = ({
   location,

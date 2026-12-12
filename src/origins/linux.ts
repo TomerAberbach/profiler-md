@@ -10,7 +10,6 @@ import {
 } from './categorize.ts'
 import { nodeModulesCategory } from './javascript.ts'
 
-/** Categorizes an entry a `perf.data` recording resolved to a mapped file. */
 export const categorizeLinuxEntry = (
   entry: DeepReadonly<ProfileEntry>,
 ): FunctionCategory =>

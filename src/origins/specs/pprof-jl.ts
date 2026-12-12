@@ -57,32 +57,25 @@ export const pprofJlOriginSpec = {
       : dropPlaceholderPath(input),
 } as const satisfies OriginSpec
 
-/** The function in Julia's runtime that records a sampled allocation. */
 const ALLOCATION_RECORDING_HOOK = `maybe_record_alloc_to_profile`
 
-/**
- * Categorizes frames from the Julia install's `share/julia/` tree (`Base`,
- * the standard library, and the compiler) as `stdlib`.
- */
+/** Covers `Base`, the standard library, and the compiler. */
 const juliaInstallCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, JULIA_INSTALL_SOURCE)
 
-/** The runtime sources a Julia install lays out under `share/julia/`. */
 const JULIA_INSTALL_SOURCE = /\/share\/julia\//u
 
 /**
- * Categorizes Julia sources from a depot's package store
- * (`<depot>/packages/<Name>/<slug>/src/...`), where the package manager
- * installs dependencies, as `third-party`.
+ * A depot's package store (`<depot>/packages/<Name>/<slug>/src/...`) is where
+ * the package manager installs dependencies.
  */
 const juliaDepotPackageCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, /\/packages\/.*\.jl$/u)
 
 /**
- * Categorizes the runtime's own native frames — C/C++ sources from the Julia
- * build (`gc-alloc.c`, `interpreter.c`) and shared libraries (`sys.dylib`) —
- * as `native`. User code is always `.jl`, so a non-Julia source in a Julia
- * profile is runtime internals.
+ * Categorizes C/C++ sources from the Julia build (`gc-alloc.c`,
+ * `interpreter.c`) and shared libraries (`sys.dylib`) as `native`. User code is
+ * always `.jl`, so a non-Julia source in a Julia profile is runtime internals.
  */
 const juliaRuntimeNativeCategory: CategoryRule = entry =>
   pathCategory(entry, `native`, JULIA_NATIVE_SOURCE)

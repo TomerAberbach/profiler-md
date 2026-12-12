@@ -68,7 +68,6 @@ const SPECIAL_FRAME_LABELS: ReadonlyMap<string, string> = new Map([
   [`<native>`, `(native)`],
 ])
 
-/** Drops the `-1` line tachyon writes for a frame whose line it could not resolve. */
 const dropUnresolvedLine = (input: StackFrame): StackFrame => {
   if (input.executing === undefined || input.executing.line >= 0) {
     return input

@@ -10,24 +10,19 @@ import type { CategoryRule } from './categorize.ts'
 import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
 
 /**
- * The categorization rules shared by the origins that observe V8 running
- * JavaScript. Compose an origin's own rules (module-specifier protocols) after
- * it with `??`.
+ * Compose an origin's own rules (module-specifier protocols) after it with
+ * `??`.
  */
 export const v8JavaScriptCategory: CategoryRule = entry =>
   v8RegExpCategory(entry) ?? javaScriptCategory(entry)
 
-/**
- * The categorization rules shared by the origins that observe any JavaScript
- * engine. Compose an origin's own rules after it with `??`.
- */
+/** Compose an origin's own rules after it with `??`. */
 export const javaScriptCategory: CategoryRule = entry =>
   syntheticFrameCategory(entry) ??
   ecmaScriptBuiltinCategory(entry) ??
   locationlessCategory(entry) ??
   nodeModulesCategory(entry)
 
-/** The module specifiers Node resolves to runtime builtins. */
 export const NODE_PROTOCOLS = [`node:`]
 
 const v8RegExpCategory: CategoryRule = ({ name }) =>
@@ -116,11 +111,8 @@ const ITERATORS = [
 ]
 
 /**
- * Categorizes a frame resolved from a `node_modules/` directory as
- * `third-party`.
- *
- * Specific to the npm package ecosystem, whose package managers install only
- * dependencies there, including native libraries.
+ * The npm ecosystem's package managers install only dependencies in
+ * `node_modules/`, including native libraries.
  */
 export const nodeModulesCategory: CategoryRule = ({ location }) =>
   hasNodeModulesPath(location) ? `third-party` : undefined
@@ -136,25 +128,20 @@ export const hasNodeModulesPath = (
 }
 
 /**
- * The heap snapshot category of a constructor named {@link name} under
- * JavaScript's own conventions: the classes the language specifies whose
- * instances a format types as plain objects.
+ * Covers the classes the JavaScript language specifies whose category the
+ * format gets wrong: an `Array` instance is an `array` though every format
+ * types it as an object.
  *
  * An engine names these classes after the language, not its own internals, so
  * the same names appear whichever snapshot format it writes. Engine classes
  * (JSC's `FunctionExecutable`, V8's `system / Context`) are the engine's own
  * and categorize in the format's code instead.
  *
- * Covers only the classes whose category the format gets wrong: an `Array`
- * instance is an `array` though every format types it as an object. A class the
- * host implements natively is left to the format, since a name alone can't
- * establish that the host allocated a node. A program may define a class named
- * `Cache` or `Range` as readily as the web platform does. V8 states host
- * allocation in the `native` node type. JavaScriptCore states nothing, so a
- * Safari snapshot reports the DOM as ordinary objects.
- *
- * Returns `undefined` for every other name, leaving the format's category in
- * place.
+ * A class the host implements natively is left to the format, since a name
+ * alone can't establish that the host allocated a node. A program may define a
+ * class named `Cache` or `Range` as readily as the web platform does. V8 states
+ * host allocation in the `native` node type. JavaScriptCore states nothing, so
+ * a Safari snapshot reports the DOM as ordinary objects.
  */
 export const javaScriptConstructorCategory = (
   name: string,
@@ -175,7 +162,6 @@ const getConstructorNameToCategory = (): Map<
   return constructorNameToCategory
 }
 
-/** The classes JavaScript defines, by the category they belong to. */
 const CATEGORY_CLASS_NAMES: readonly (readonly [
   HeapSnapshotNodeCategory,
   readonly string[],

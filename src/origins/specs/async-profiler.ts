@@ -24,8 +24,8 @@ export const asyncProfilerOriginSpec = {
   categorizeEntry: categorizeJvmEntry,
   matchEntry: jvmMatchEntry,
   normalizeStackFrame: input => {
-    // A sourced (JFR) frame already carries its declaring class; only
-    // collapsed names need splitting.
+    // A sourced (JFR) frame already has its declaring class. Only collapsed
+    // names need splitting.
     if (input.definition) {
       return isAllocationHook(input) ? null : input
     }
