@@ -6,7 +6,7 @@ import {
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
-  expectLogs,
+  expectWarnings,
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
@@ -261,12 +261,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 2 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: systing`,
-      `info: fallback origin: systing`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 records with an unknown tag`,
-    ])
+    expectWarnings([`warn: skipped 2 records with an unknown tag`])
   })
 
   test.each([
@@ -319,12 +314,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 2 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: systing`,
-      `info: fallback origin: systing`,
-      `debug: no entry marked another origin`,
-      warning,
-    ])
+    expectWarnings([warning])
   })
 
   test(`skips the samples of a stack referencing a missing frame, with one warning`, () => {
@@ -344,10 +334,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 2 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: systing`,
-      `info: fallback origin: systing`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 3 samples of a stack referencing a missing frame`,
     ])
   })
@@ -369,10 +356,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 2 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: systing`,
-      `info: fallback origin: systing`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 3 samples of a stack referencing a missing frame`,
     ])
   })
@@ -401,12 +385,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 2.0ms over 2 samples (1.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: systing`,
-      `info: fallback origin: systing`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 5 samples of an unknown event type`,
-    ])
+    expectWarnings([`warn: skipped 5 samples of an unknown event type`])
   })
 
   test(`a header without a legend uses systing's own event type ids`, () => {

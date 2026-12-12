@@ -3,7 +3,7 @@ import { selfTimeTables } from '../../../modalities/call-stack-profile/testing.t
 import { normalizeProfileToMdOptions } from '../../../options.ts'
 import {
   callersTables,
-  expectLogs,
+  expectWarnings,
   linesTables,
   summaryLines,
 } from '../../../testing.ts'
@@ -286,10 +286,7 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 5.0µs over 1 sample (5.0µs per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-      `info: fallback origin: chrome`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 2 nodes of another shape`,
       `warn: skipped 1 child reference to a missing node`,
     ])
@@ -319,12 +316,7 @@ describe(`malformed profiles`, () => {
     expect(linesTables(md, `foo`)).toStrictEqual([
       [{ '%': `33.3%`, Time: `1.0µs`, Samples: `1`, Location: `./a.js:3` }],
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-      `info: fallback origin: chrome`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 position ticks of another shape`,
-    ])
+    expectWarnings([`warn: skipped 2 position ticks of another shape`])
   })
 
   test.each([
@@ -367,12 +359,7 @@ describe(`malformed profiles`, () => {
           },
         ],
       ])
-      expectLogs([
-        `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-        `info: fallback origin: chrome`,
-        `debug: no entry marked another origin`,
-        `warn: skipped 1 position tick on a node with no hits`,
-      ])
+      expectWarnings([`warn: skipped 1 position tick on a node with no hits`])
     },
   )
 
@@ -407,12 +394,8 @@ describe(`malformed profiles`, () => {
       )
 
       expect(summaryLines(md)).toStrictEqual([summary])
-      expectLogs([
-        `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-        `info: fallback origin: chrome`,
-        `debug: no entry marked another origin`,
+      expectWarnings([
         `warn: skipped 1 child reference making a node its own ancestor`,
-        `info: default entry filter ignored because it hides every function, so all functions are shown`,
       ])
     },
   )
@@ -439,16 +422,7 @@ describe(`malformed profiles`, () => {
         normalizeProfileToMdOptions(),
       ),
     )
-    const originLogs = [
-      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-      `info: fallback origin: chrome`,
-      `debug: no entry marked another origin`,
-    ]
-    expectLogs([
-      ...originLogs,
-      `warn: skipped 1 child reference to a missing node`,
-      ...originLogs,
-    ])
+    expectWarnings([`warn: skipped 1 child reference to a missing node`])
   })
 })
 
@@ -502,11 +476,6 @@ describe(`a profile whose nodes state no hit count`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 4.0ms over 1 sample (4.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: deno, bun, node, chrome`,
-      `info: fallback origin: chrome`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 samples referencing a missing node`,
-    ])
+    expectWarnings([`warn: skipped 2 samples referencing a missing node`])
   })
 })

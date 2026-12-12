@@ -4,7 +4,7 @@ import { selfValuesTables } from '../../modalities/call-graph/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   calleesTables,
-  expectLogs,
+  expectWarnings,
   linesTables,
   profileTitles,
   summaryLines,
@@ -16,12 +16,6 @@ import {
 } from '../testing.ts'
 import { callgrindFormatSpec } from './index.ts'
 import { makeCallgrind } from './testing.ts'
-
-const callgrindOriginLogs = [
-  `debug: origin candidates, in priority order: rbspy, valgrind`,
-  `info: fallback origin: valgrind`,
-  `debug: no entry marked another origin`,
-]
 
 const options = normalizeProfileToMdOptions({
   baseURL: `/`,
@@ -293,10 +287,7 @@ describe(`calls without a cost line`, () => {
 
     // The costs after each skipped call stay self costs, not arcs to `missing`.
     expect(summaryLines(md)).toStrictEqual([`Recorded 40 instructions.`])
-    expectLogs([
-      ...callgrindOriginLogs,
-      `warn: skipped 3 calls without a cost line`,
-    ])
+    expectWarnings([`warn: skipped 3 calls without a cost line`])
   })
 
   test(`are skipped with a warning before another calls=`, () => {
@@ -328,10 +319,7 @@ describe(`calls without a cost line`, () => {
         },
       ],
     ])
-    expectLogs([
-      ...callgrindOriginLogs,
-      `warn: skipped 1 call without a cost line`,
-    ])
+    expectWarnings([`warn: skipped 1 call without a cost line`])
   })
 })
 
@@ -359,8 +347,7 @@ describe(`unreadable cost lines and calls`, () => {
 
     // The skipped calls' costs are neither arcs nor self costs.
     expect(summaryLines(md)).toStrictEqual([`Recorded 80 instructions.`])
-    expectLogs([
-      ...callgrindOriginLogs,
+    expectWarnings([
       `warn: skipped 1 cost line with more values than events`,
       `warn: skipped 1 cost line with an invalid cost`,
       `warn: skipped 1 call with an invalid call count`,
@@ -384,10 +371,7 @@ describe(`unreadable cost lines and calls`, () => {
 
     // The skipped call's cost line is not read as a self cost.
     expect(summaryLines(md)).toStrictEqual([`Recorded 20 instructions.`])
-    expectLogs([
-      ...callgrindOriginLogs,
-      `warn: skipped 1 call without a preceding cfn= line`,
-    ])
+    expectWarnings([`warn: skipped 1 call without a preceding cfn= line`])
   })
 })
 
@@ -411,8 +395,7 @@ describe(`cost lines with a subposition before position 0`, () => {
 
     // The call whose cost line is skipped adds no arc to `work`.
     expect(summaryLines(md)).toStrictEqual([`Recorded 60 instructions.`])
-    expectLogs([
-      ...callgrindOriginLogs,
+    expectWarnings([
       `warn: skipped 1 cost line with a subposition before position 0`,
       `warn: skipped 1 call with a subposition before position 0`,
     ])

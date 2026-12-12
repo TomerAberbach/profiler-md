@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { summaryTables, tablesAt } from '../../modalities/trace/testing.ts'
-import { expectLogs, summaryLines } from '../../testing.ts'
+import {
+  expectLogs,
+  expectWarnings,
+  ORIGIN_CANDIDATES_LOG,
+  summaryLines,
+} from '../../testing.ts'
 import { traceEventFormatSpec } from './index.ts'
 import {
   breakdownTables,
@@ -12,16 +17,9 @@ import {
   threadName,
 } from './testing.ts'
 
-/** The lines logged when no entry or hint selects an origin. */
-const FALLBACK_ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: node, chrome, clang, tsc`,
-  `info: fallback origin: chrome`,
-  `debug: no entry marked another origin`,
-]
-
 /** The lines logged when the `process_name` metadata selects {@link origin}. */
 const hintedOriginLogs = (origin: string) => [
-  `debug: origin candidates, in priority order: node, chrome, clang, tsc`,
+  ORIGIN_CANDIDATES_LOG,
   `info: detected origin: ${origin}`,
   `debug: ${origin} is named by the format's metadata`,
 ]
@@ -207,10 +205,7 @@ describe(`convert`, () => {
           },
         ],
       ])
-      expectLogs([
-        ...FALLBACK_ORIGIN_LOGS,
-        `warn: skipped 2 end events ending nothing begun`,
-      ])
+      expectWarnings([`warn: skipped 2 end events ending nothing begun`])
     })
 
     test(`skips an event of another shape, with a warning`, () => {
@@ -233,10 +228,7 @@ describe(`convert`, () => {
           },
         ],
       ])
-      expectLogs([
-        ...FALLBACK_ORIGIN_LOGS,
-        `warn: skipped 3 events of another shape`,
-      ])
+      expectWarnings([`warn: skipped 3 events of another shape`])
     })
 
     test.each([
@@ -840,10 +832,7 @@ describe(`convert`, () => {
           },
         ],
       ])
-      expectLogs([
-        ...FALLBACK_ORIGIN_LOGS,
-        `warn: skipped 1 end event ending nothing begun`,
-      ])
+      expectWarnings([`warn: skipped 1 end event ending nothing begun`])
     })
 
     test(`reads the legacy S and F events as an async span`, () => {
@@ -888,8 +877,7 @@ describe(`convert`, () => {
     ])
 
     expect(summaryLines(md)).toStrictEqual([`Recorded 1 event over 2.0ms.`])
-    expectLogs([
-      ...FALLBACK_ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 4 events in a phase this format's parser leaves unread`,
     ])
   })

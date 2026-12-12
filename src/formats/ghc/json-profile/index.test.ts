@@ -6,7 +6,7 @@ import {
 import { normalizeProfileToMdOptions } from '../../../options.ts'
 import {
   callersTables,
-  expectLogs,
+  expectWarnings,
   profileTitles,
   rankingTables,
   summaryLines,
@@ -53,13 +53,6 @@ const profile = () =>
       ],
     }),
   })
-
-/** The lines every conversion of a profile logs about its origin. */
-const ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: ghc`,
-  `info: fallback origin: ghc`,
-  `debug: no entry marked another origin`,
-]
 
 describe(`matches`, () => {
   test(`accepts a profile`, () => {
@@ -390,8 +383,7 @@ describe(`malformed profiles`, () => {
       `Took 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 7 samples of a stack referencing a missing cost centre`,
       `warn: skipped 2 cost-centre stacks referencing a missing cost centre`,
     ])
@@ -453,8 +445,7 @@ describe(`malformed profiles`, () => {
       `Took 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 cost centre of another shape`,
       `warn: skipped 2 cost-centre stacks of another shape`,
     ])

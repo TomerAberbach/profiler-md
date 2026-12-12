@@ -7,7 +7,7 @@ import {
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
-  expectLogs,
+  expectWarnings,
   linesTables,
   profileTitles,
   rankingTables,
@@ -64,13 +64,6 @@ const risesThenFalls = makeMemray({
 const options = () =>
   normalizeProfileToMdOptions({ baseURL: `/app`, showEntry: () => true })
 
-/** The lines every conversion of a capture logs about its origin. */
-const ORIGIN_LOGS = [
-  `debug: origin candidates, in priority order: memray`,
-  `info: fallback origin: memray`,
-  `debug: no entry marked another origin`,
-]
-
 describe(`matches`, () => {
   test(`accepts a capture`, () => {
     expect(memrayFormatSpec.matches(risesThenFalls)).toBe(true)
@@ -116,12 +109,11 @@ describe(`parse`, () => {
         risesThenFalls,
         options(),
       )
-      expectLogs(ORIGIN_LOGS)
 
       const md = convertBytesToMd(memrayFormatSpec, bytes, options())
 
       expect(md).toBe(complete)
-      expectLogs([...ORIGIN_LOGS, `warn: the input ends before the trailer`])
+      expectWarnings([`warn: the input ends before the trailer`])
     },
   )
 
@@ -147,7 +139,6 @@ describe(`parse`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -165,8 +156,7 @@ describe(`parse`, () => {
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 allocation naming an address no earlier record wrote`,
     ])
   })
@@ -202,7 +192,6 @@ describe(`parse`, () => {
       stacks: [{ frame: 0, parent: 0 }],
       allocationStacks: [1],
     })
-    expectLogs(ORIGIN_LOGS)
 
     const md = capture({
       stacks: [
@@ -216,8 +205,7 @@ describe(`parse`, () => {
     })
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 1 stack in a frame no record defines`,
       `warn: skipped 1 stack under a cycle of stacks`,
       `warn: skipped 1 stack that no record defines`,
@@ -1198,7 +1186,6 @@ describe(`malformed captures`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -1219,10 +1206,7 @@ describe(`malformed captures`, () => {
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...ORIGIN_LOGS,
-      `warn: skipped 1 stack referencing a missing code object`,
-    ])
+    expectWarnings([`warn: skipped 1 stack referencing a missing code object`])
   })
 
   test(`records the frame pops past the bottom of a stack, with a warning`, () => {
@@ -1236,7 +1220,6 @@ describe(`malformed captures`, () => {
       makeMemray({ codeObjects: CODE_OBJECTS, records: [...records] }),
       options(),
     )
-    expectLogs(ORIGIN_LOGS)
 
     const md = convertBytesToMd(
       memrayFormatSpec,
@@ -1248,8 +1231,7 @@ describe(`malformed captures`, () => {
     )
 
     expect(md).toBe(complete)
-    expectLogs([
-      ...ORIGIN_LOGS,
+    expectWarnings([
       `warn: skipped 2 frame pops past the bottom of the thread's stack`,
     ])
   })

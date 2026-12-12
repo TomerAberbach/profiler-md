@@ -269,13 +269,16 @@ Follow the requirements in `security.md` in every change.
   or an option would change the outcome (e.g. a source map that matched no
   generated file). The test: the caller changes an option or an input after
   reading it
-- Assert logged lines with `expectLogs()` in `src/testing.ts`, which records
-  every line a conversion logs, whatever logger options the test passed.
-  `src/test-setup.ts` fails a test that ends with a `warn` or `error` line
-  `expectLogs()` did not consume, so a new warning fails every test whose
-  conversion emits it until they assert it. Call `expectLogs()` in a test whose
-  subject is what the pipeline decided (e.g. the format it detected). An
-  unasserted `info` or `debug` line fails nothing
+- Assert logged lines with the helpers in `src/testing.ts`, which record every
+  line a conversion logs, whatever logger options the test passed.
+  `src/test-setup.ts` fails a test that ends with a `warn` or `error` line no
+  helper consumed, so a new warning fails every test whose conversion emits it
+  until they assert it. An unasserted `info` or `debug` line fails nothing
+- Call `expectWarnings()` in a test of a condition the conversion warns about
+  (e.g. a skipped record). Call `expectLogs()`, which asserts every line, only
+  in a test whose subject is what the pipeline decided (e.g. the format it
+  detected). Match the line listing the candidate origins with
+  `ORIGIN_CANDIDATES_LOG`, because registering an origin changes the list
 - `info` for one line per decision the pipeline made on the caller's behalf
   (e.g. the detected format). At most a few lines per input. State the decision
   alone, with how it was made in the prefix (`detected origin: node`,

@@ -4,7 +4,7 @@ import {
   totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import { expectLogs, linesTables, summaryLines } from '../../testing.ts'
+import { expectWarnings, linesTables, summaryLines } from '../../testing.ts'
 import { convertJsonToMd } from '../testing.ts'
 import { webkitTimelineRecordingFormatSpec } from './index.ts'
 import { makeWebKitRecording, makeWebKitStackFrame } from './testing.ts'
@@ -251,12 +251,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 100.0ms over 2 samples (50.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: safari`,
-      `info: fallback origin: safari`,
-      `debug: no entry marked another origin`,
-      `warn: skipped 2 samples without a duration`,
-    ])
+    expectWarnings([`warn: skipped 2 samples without a duration`])
   })
 
   test(`skips a target and a sample of another shape, with a warning`, () => {
@@ -291,10 +286,7 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 50.0ms over 1 sample (50.0ms per sample).`,
     ])
-    expectLogs([
-      `debug: origin candidates, in priority order: safari`,
-      `info: fallback origin: safari`,
-      `debug: no entry marked another origin`,
+    expectWarnings([
       `warn: skipped 1 target of another shape`,
       `warn: skipped 1 sample without a duration`,
       `warn: skipped 2 samples of another shape`,

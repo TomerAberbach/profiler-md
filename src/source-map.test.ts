@@ -12,7 +12,7 @@ import type {
 } from './options.ts'
 import { resolveProfileToMdOptions } from './options.ts'
 import type { SourceMap } from './source-map.ts'
-import { expectLogs } from './testing.ts'
+import { expectLogs, ORIGIN_CANDIDATES_LOG } from './testing.ts'
 
 const LOCATION = {
   type: `absolute`,
@@ -357,7 +357,7 @@ const cpuProfile = JSON.stringify({
 
 const DETECTION_LOGS = [
   `info: detected format: v8-cpu-profile`,
-  `debug: origin candidates, in priority order: deno, bun, node, chrome`,
+  ORIGIN_CANDIDATES_LOG,
   `info: fallback origin: chrome`,
   `debug: no entry marked another origin`,
 ]

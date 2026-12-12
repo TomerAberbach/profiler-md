@@ -5,6 +5,7 @@ import {
   callersTables,
   categoryTables,
   expectLogs,
+  expectWarnings,
   linesTables,
   profileTitles,
   rankingTables,
@@ -26,6 +27,31 @@ describe(`expectLogs`, () => {
     recordLog(`info`, `first`)
 
     expect(() => expectLogs([])).toThrow(`to strictly equal []`)
+  })
+})
+
+describe(`expectWarnings`, () => {
+  test(`passes on the warn and error lines, ignoring the rest`, () => {
+    recordLog(`info`, `decision`)
+    recordLog(`warn`, `condition`)
+    recordLog(`debug`, `reason`)
+    recordLog(`error`, `failure`)
+
+    expectWarnings([`warn: condition`, `error: failure`])
+  })
+
+  test(`fails on a warn line the expectation omits`, () => {
+    recordLog(`warn`, `condition`)
+
+    expect(() => expectWarnings([])).toThrow(`to strictly equal []`)
+  })
+
+  test(`consumes the lines it ignores`, () => {
+    recordLog(`info`, `decision`)
+
+    expectWarnings([])
+
+    expectLogs([])
   })
 })
 

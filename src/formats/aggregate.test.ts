@@ -3,7 +3,7 @@ import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts
 import { selfSamplesTables } from '../modalities/call-stack-profile/testing.ts'
 import { SAMPLES } from '../modalities/metrics.ts'
 import { normalizeProfileToMdOptions } from '../options.ts'
-import { expectLogs, profileTitles } from '../testing.ts'
+import { expectLogs, ORIGIN_CANDIDATES_LOG, profileTitles } from '../testing.ts'
 import { diffProfiles, profileToMd } from './index.ts'
 import { makeJfr } from './jfr/testing.ts'
 import type { JsonFormatSpec } from './spec.ts'
@@ -13,8 +13,6 @@ import {
   makeV8Snapshot,
   NODE_TYPE_SYNTHETIC,
 } from './v8/heap-snapshot/testing.ts'
-
-const COLLAPSED_CANDIDATES_LOG = `debug: origin candidates, in priority order: py-spy, tachyon, async-profiler, eflambe, nix, rbspy, excimer`
 
 describe(`origin detection`, () => {
   test(`resolves one origin for all parsed inputs from any parsed input's marker entry`, () => {
@@ -74,12 +72,25 @@ describe(`origin detection`, () => {
     ])
   })
 
+  test(`logs the format's candidate origins in priority order`, () => {
+    profileToMd({ data: `main 1\n`, format: `collapsed` })
+
+    // Other origins can be registered anywhere in the list.
+    const tachyonBeforeRbspy = /: (?:.+, )?tachyon, (?:.+, )?rbspy(?:, |$)/u
+    expectLogs([
+      `info: specified format: collapsed`,
+      expect.stringMatching(tachyonBeforeRbspy),
+      `info: fallback origin: unknown`,
+      `debug: no entry marked another origin`,
+    ])
+  })
+
   test(`logs the entry that marks the detected origin`, () => {
     profileToMd({ data: `java/util/HashMap.put 1\n`, format: `collapsed` })
 
     expectLogs([
       `info: specified format: collapsed`,
-      COLLAPSED_CANDIDATES_LOG,
+      ORIGIN_CANDIDATES_LOG,
       `info: detected origin: async-profiler`,
       `debug: async-profiler is marked by the entry java/util/HashMap.put`,
     ])
@@ -90,7 +101,7 @@ describe(`origin detection`, () => {
 
     expectLogs([
       `info: specified format: collapsed`,
-      COLLAPSED_CANDIDATES_LOG,
+      ORIGIN_CANDIDATES_LOG,
       `info: fallback origin: unknown`,
       `debug: no entry marked another origin`,
     ])
@@ -116,11 +127,11 @@ describe(`pairing a diff's profiles`, () => {
     expect(profileTitles(md)).toStrictEqual([`Sampling profile diff`])
     expectLogs([
       `info: detected format: jfr`,
-      `debug: origin candidates, in priority order: async-profiler, jdk`,
+      ORIGIN_CANDIDATES_LOG,
       `info: detected origin: async-profiler`,
       `debug: async-profiler is named by the format's metadata`,
       `info: detected format: jfr`,
-      `debug: origin candidates, in priority order: async-profiler, jdk`,
+      ORIGIN_CANDIDATES_LOG,
       `info: detected origin: async-profiler`,
       `debug: async-profiler is named by the format's metadata`,
       `debug: the base sampling profile and the current allocated heap profile do not pair: cannot diff profiles with no metrics in common`,
