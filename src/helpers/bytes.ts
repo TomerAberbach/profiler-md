@@ -120,8 +120,6 @@ export const classifyStreamFailures = (
  *
  * Replaces an invalid sequence, including a truncated trailing one, with
  * U+FFFD.
- *
- * Only tests need to pass {@link chunkSize}.
  */
 export function* decodeUtf8Lines(
   bytes: Uint8Array,
@@ -235,7 +233,7 @@ export class ByteQueue {
     }
   }
 
-  /** Reads the byte at `offset`. Requires `length > offset`. */
+  /** Requires `length > offset`. */
   public uint8(offset: number): number {
     return this.#head(offset + 1)[offset]!
   }

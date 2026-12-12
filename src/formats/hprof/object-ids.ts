@@ -25,7 +25,6 @@ export class ObjectIdToOrdinal {
     this.#mask = capacity - 1
   }
 
-  /** Assigns {@link ordinal} to {@link objectId}. */
   public set(objectId: number, ordinal: number): void {
     let slot = hashObjectId(objectId) & this.#mask
     while (this.#objectIds[slot] !== 0) {

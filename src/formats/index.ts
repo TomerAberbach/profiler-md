@@ -213,10 +213,8 @@ const aggregatePreparedSides = (
   }))
 }
 
-/** A raw input's prepared inputs, with the input's name for its errors. */
 type PreparedSide = { name: string | undefined; prepared: PreparedInputs }
 
-/** Keeps the inputs at {@link indexes}, in their order. */
 const selectInputs = (side: PreparedSide, indexes: number[]): PreparedSide => ({
   ...side,
   prepared: {

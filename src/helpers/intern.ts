@@ -46,17 +46,12 @@ export class HashInterner<Key, Value> {
   }
 
   /**
-   * The interned items in insertion order; index `i` is what {@link intern}
-   * returned.
+   * In insertion order, so an item's index is the one {@link intern} returned.
    */
   public get items(): Value[] {
     return this.#values
   }
 
-  /**
-   * Returns the index of the item already interned for {@link key}, or appends
-   * a fresh one from {@link create} and returns its index when none matches.
-   */
   public intern(key: Key, create: () => Value): number {
     const hash = this.#hash(key) >>> 0
     const bucket = this.#indicesByHash.get(hash)

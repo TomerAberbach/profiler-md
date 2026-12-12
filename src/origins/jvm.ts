@@ -70,7 +70,7 @@ export const categorizeJvmEntry = (
   unresolvedFrameCategory(entry) ??
   nativeLibraryCategory(entry) ??
   nativeModuleCategory(entry) ??
-  // JFR and collapsed both carry a Java frame's declaring class as its
+  // JFR and collapsed both record a Java frame's declaring class as its
   // location, so a frame with no location is a native symbol (JVM C++
   // internals, malloc, unresolved native code) rather than Java code.
   locationlessCategory(entry) ??
@@ -292,7 +292,6 @@ const HOTSPOT_COMPILER =
 const unresolvedFrameCategory: CategoryRule = ({ name }) =>
   name !== undefined && UNRESOLVED_FRAME.has(name) ? `unknown` : undefined
 
-/** Async-profiler's markers for a stack entry it could not resolve. */
 const UNRESOLVED_FRAME: ReadonlySet<string> = new Set([
   `[unknown]`,
   `[stale_jmethodID]`,
@@ -344,9 +343,8 @@ export const isNativeLibraryStackFrame = ({
   !name.includes(`(`)
 
 /**
- * The heap snapshot category of a constructor named {@link name} under the
- * JVM's conventions: the classes the Java platform defines whose instances a
- * dump reports as ordinary objects.
+ * Covers the classes the Java platform defines whose instances a dump reports
+ * as ordinary objects.
  *
  * A JVM heap holds no primitive nodes, so the platform's classes are how a
  * string, a number, or a compiled pattern exists in it. A class the profiled
@@ -424,7 +422,6 @@ export const jvmMethodFrame = (
   }
 }
 
-/** Parses a run of JVM field descriptors into Java source type names. */
 const parseDescriptorTypes = (descriptors: string): string[] => {
   const types: string[] = []
   let i = 0
@@ -459,7 +456,6 @@ const parseDescriptorTypes = (descriptors: string): string[] => {
 const simpleClassName = (internalName: string): string =>
   internalName.slice(internalName.lastIndexOf(`/`) + 1)
 
-/** The Java name of each JVM primitive field descriptor code. */
 export const JVM_PRIMITIVE_DESCRIPTOR_NAMES: ReadonlyMap<string, string> =
   new Map([
     [`B`, `byte`],

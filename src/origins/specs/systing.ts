@@ -70,7 +70,6 @@ const labelModuleCategory: CategoryRule = ({ name }) => {
   return label.startsWith(`jit:`) ? `jit` : undefined
 }
 
-/** A frame name ending in a bracketed label module, e.g. `… ([kernel])`. */
 const LABEL_MODULE = /\(\[(?<label>[^\][]+)\]\)$/u
 
 const unpackStackFrame = (input: StackFrame): StackFrame => {
@@ -131,7 +130,6 @@ const unpackStackFrame = (input: StackFrame): StackFrame => {
 const NATIVE_FRAME =
   /^(?<func>.+) \((?<inner>[^()]*[^()\s])\) <(?<address>0x[0-9a-f]+)>$/u
 
-/** What systing names a frame it could not symbolize. */
 const UNSYMBOLIZED_NAME = `unknown`
 
 const MODULE_LOCATION_LINE =

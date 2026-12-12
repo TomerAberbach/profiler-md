@@ -73,7 +73,6 @@ export const kindlingTerminalTheme: TerminalTheme = {
 
 type Styler = (text: string) => string
 
-/** The Kindling colors for the CLI's own help lines and log labels. */
 export type KindlingPalette = {
   label: Styler
   punctuation: Styler

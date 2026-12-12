@@ -14,7 +14,6 @@ declare -A RAILS_VERSION=([base]="8.1.3.1" [current]="8.1.4")
 RBSPY_VERSION="0.53.0"
 RBSPY_URL="https://github.com/rbspy/rbspy/releases/download/v$RBSPY_VERSION/rbspy-aarch64-unknown-linux-musl.tar.gz"
 
-# Seconds the workload serves requests for.
 REQUEST_SECONDS=15
 
 EXTS=(speedscope.json collapsed pprof callgrind)

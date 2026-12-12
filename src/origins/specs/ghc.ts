@@ -89,5 +89,4 @@ const MODULE_CAF = /\.CAF(?::.*)?$/u
 const bootLibraryCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, BOOT_LIBRARY_SOURCE)
 
-/** A path under a boot library's directory in GHC's source tree. */
 const BOOT_LIBRARY_SOURCE = /^libraries\/[^/]+\//u

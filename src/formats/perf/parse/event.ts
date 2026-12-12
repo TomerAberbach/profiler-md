@@ -6,7 +6,6 @@ import {
   parseMetric,
 } from '../../../modalities/metrics.ts'
 
-/** One recorded event. */
 export type EventAttr = {
   /** The `PERF_TYPE_*` class of event: hardware, software, tracepoint, etc. */
   type: number

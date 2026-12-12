@@ -41,7 +41,6 @@ import {
 
 export type CLIArgs = InferValue<typeof program.parser>
 
-/** A flag rule assigning functions matching a regex to a category. */
 export type RegexCategory = readonly [RegExp, FunctionCategory]
 
 /**
@@ -109,7 +108,6 @@ const regexReplacement = (): ValueParser<`sync`, RegexReplacement> => ({
   format: formatRegexRule,
 })
 
-/** Formats a flag rule as its `REGEX=VALUE` flag value. */
 export const formatRegexRule = ([regex, value]: readonly [
   RegExp,
   string,

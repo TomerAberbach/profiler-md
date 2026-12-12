@@ -99,12 +99,10 @@ const isDotnetTraceStackFrame = (name: string | undefined): boolean =>
 const ASSEMBLY_BANG_METHOD = /^[\w.]+!\S[^\s(]*\(.*\)$/u
 
 /**
- * Categorizes a frame by its declaring type (the location lifted out by
- * `normalizeStackFrame`): .NET runtime and framework namespaces are `stdlib`; any
- * other namespace is `ours`. A frame located in a file instead carries a path,
- * which says nothing about a namespace, so it falls through.
+ * A frame located in a file has a path, which says nothing about a namespace,
+ * so it falls through.
  *
- * NuGet dependencies (e.g. `Newtonsoft.Json`) carry no marker distinguishing
+ * NuGet dependencies (e.g. `Newtonsoft.Json`) have no marker distinguishing
  * them from application namespaces, so they fall to `ours`.
  */
 const dotnetNamespaceCategory: CategoryRule = ({ location }) => {
@@ -124,8 +122,6 @@ const dotnetNamespaceCategory: CategoryRule = ({ location }) => {
 const DOTNET_STDLIB_NAMESPACE = /^(?:System|Microsoft|Internal)(?:[.+`]|$)/u
 
 /**
- * Categorizes TraceEvent's unknown-assembly frame as `unknown`.
- *
  * A `?!?` frame is TraceEvent reporting that it resolved neither the assembly
  * nor the method, so it records nothing about what the code is.
  * `UNMANAGED_CODE_TIME`, also location-less, does record something: time in
@@ -135,7 +131,6 @@ const DOTNET_STDLIB_NAMESPACE = /^(?:System|Microsoft|Internal)(?:[.+`]|$)/u
 const unknownAssemblyCategory: CategoryRule = ({ name }) =>
   name?.startsWith(UNKNOWN_ASSEMBLY_PREFIX) === true ? `unknown` : undefined
 
-/** TraceEvent's marker for an assembly it could not resolve. */
 const UNKNOWN_ASSEMBLY_PREFIX = `?!`
 
 /**

@@ -10,7 +10,6 @@ export type SourceLocation = SourceReference & {
   column?: number
 }
 
-/** A reference to where a function is defined. */
 export type SourceReference = FileReference | LogicalReference
 
 export type SourceReferenceNormalizer = (
@@ -64,10 +63,6 @@ export const sourceReferenceKind = (
 ): `file` | `logical` =>
   sourceReference.type === `logical` ? `logical` : `file`
 
-/**
- * A source reference as the parser records it, before resolution to a
- * {@link SourceReference}.
- */
 export type UnresolvedSourceReference =
   | {
       type: `file`
@@ -76,9 +71,6 @@ export type UnresolvedSourceReference =
   | {
       type: `logical`
 
-      /**
-       * The name of a class, module, namespace, assembly, or native library.
-       */
       name: string
     }
 
@@ -296,10 +288,6 @@ export const sourceReferenceToSourceLocation = (
   { line, column }: Partial<SourcePosition> = {},
 ): SourceLocation => ({ ...sourceReference, line, column })
 
-/**
- * Rewrites {@link location}'s source reference with {@link normalize}, keeping
- * its position.
- */
 export const normalizeSourceLocation = (
   location: SourceLocation,
   normalize: SourceReferenceNormalizer,
@@ -316,7 +304,7 @@ export const isBaseURLInferableLocation = (
 ): location is SourceLocation & { type: `absolute` } =>
   location?.type === `absolute` && location.url.pathname.startsWith(`/`)
 
-/** Formats a location as a plain string, falling back to `<unknown>`. */
+/** Returns `<unknown>` for a missing location. */
 export const formatSourceLocation = (
   location: SourceLocation | undefined,
   options: FormattingProfileToMdOptions,
@@ -376,7 +364,6 @@ const joinFormattedSourceLocation = ({
 }: FormattedSourceLocation): string =>
   (position === undefined ? path : `${path}:${position}`) || `<unknown>`
 
-/** A location after source map resolution, and the base URL it formats relative to. */
 type ResolvedSourceLocation = {
   location: SourceLocation
   baseURL: URL | undefined
@@ -389,9 +376,8 @@ export const resolveSourceLocation = (
 ): SourceLocation => resolve(location, options)!.location
 
 /**
- * Resolves {@link location} through its source map against the base URL it
- * formats relative to: a diff's base side's own base URL for a location below
- * it, and otherwise the base URL.
+ * A location below a diff's base side's own base URL formats relative to that
+ * base URL. Any other location formats relative to the base URL.
  */
 const resolve = (
   location: SourceLocation | undefined,
@@ -426,7 +412,6 @@ const formatResolvedSourceLocationParts = (
   }
 }
 
-/** Whether {@link location} is an absolute location below {@link url}. */
 export const isBelowURL = (
   location: DeepReadonly<SourceLocation> | undefined,
   url: URL,
@@ -435,9 +420,8 @@ export const isBelowURL = (
   relativeURLPath(url, location.url)?.levelsUp === 0
 
 /**
- * Formats a location's line and column. A line or column that is not a finite
- * number formats as absent, so a malformed input's location reads as one
- * without that part.
+ * A line or column that is not a finite number formats as absent, so a
+ * malformed input's location reads as one without that part.
  */
 export const formatPosition = ({
   line,
@@ -449,10 +433,6 @@ export const formatPosition = ({
   return Number.isFinite(column) ? `${line}:${column}` : String(line)
 }
 
-/**
- * Formats {@link url} relative to {@link baseURL} when it is near the base URL,
- * and otherwise as absolute.
- */
 const formatURLPath = (url: URL, baseURL: URL | undefined): string => {
   if (baseURL === undefined) {
     return absoluteURLPath(url)
@@ -506,8 +486,8 @@ export const absoluteURLPath = (url: URL): string => {
 const WINDOWS_DRIVE_PATHNAME = /^\/[a-z]:(?:\/|$)/iu
 
 /**
- * Decodes {@link pathname} and appends {@link url}'s query, so scripts
- * distinguished only by it (e.g. `load.php?modules=...`) stay distinct.
+ * Keeps {@link url}'s query, so scripts distinguished only by it (e.g.
+ * `load.php?modules=...`) stay distinct.
  */
 const decodedPathWithQuery = (pathname: string, url: URL): string =>
   decodePathname(pathname) + url.search
@@ -526,8 +506,7 @@ const isSameOrigin = (url1: URL, url2: URL): boolean => {
 }
 
 /**
- * Decodes the percent-escapes in a pathname, keeping an invalid escape as part
- * of the path.
+ * Keeps an invalid escape as part of the path.
  *
  * `new URL` escapes every character outside the path's allowed set, so without
  * decoding, a path with a space, a non-ASCII letter, or angle brackets reads as

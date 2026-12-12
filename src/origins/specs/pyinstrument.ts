@@ -59,5 +59,4 @@ const builtInCategory: CategoryRule = ({ location }) =>
     ? `native`
     : undefined
 
-/** Pyinstrument's synthetic file for a frame executing a C function. */
 const BUILT_IN_FILE = `<built-in>`

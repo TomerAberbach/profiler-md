@@ -81,7 +81,6 @@ export type SpeedscopeEventedProfile = Decoded<typeof isEventedProfile>
 export type SpeedscopeValueUnit =
   `nanoseconds` | `microseconds` | `milliseconds` | `seconds` | `bytes` | `none`
 
-/** A frame open or close event. */
 const isSpeedscopeEvent = object({
   /** Open or close. */
   type: literal(`O`, `C`),

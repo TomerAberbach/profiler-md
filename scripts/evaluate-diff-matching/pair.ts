@@ -24,7 +24,6 @@ export type PairEvaluation = {
   /** Each evaluation and the name of the score table it counts toward. */
   evaluations: [table: TableName, evaluation: Evaluation][]
 
-  /** The upgraded projects' files the pair's base inputs profile. */
   profiledFiles: ProfiledFile[]
 
   /** The profiled files that the ground truth has no current file diff of. */

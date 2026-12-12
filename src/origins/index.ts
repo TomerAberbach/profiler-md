@@ -8,23 +8,17 @@ import type { OriginSpec } from './spec.ts'
 import { originSpecs } from './specs/index.ts'
 
 /**
- * The profiler tool or runtime that wrote an input (e.g. `node` for
- * Node's native V8 profiler, `node-pprof` for the `pprof` npm package,
- * `async-profiler` for async-profiler's JFR and collapsed output).
- *
- * Auto-detected from a profile's entries via {@link OriginDetector}, or
- * specified explicitly.
+ * The profiler tool or runtime that wrote an input (e.g. `node` for Node's
+ * native V8 profiler, and `node-pprof` for the `pprof` npm package).
  */
 export type Origin = RegisteredOriginSpec[`id`]
 
-/** The spec of {@link origin}. */
 export const originSpecOf = (origin: Origin): ResolvedOriginSpec =>
   originToSpec.get(origin)!
 
 /**
- * What one unit of an input's count measures: the origin's answer where the
- * format's origins disagree, and {@link parsed}, the format's answer,
- * otherwise.
+ * The origin's answer where the format's origins disagree, and {@link parsed},
+ * the format's answer, otherwise.
  */
 export const resolveCountMetric = (
   parsed: Metric | null,
@@ -58,23 +52,18 @@ const originSourceKey = (
   sourceReferenceId(location)
 
 /**
- * Determines the origin of an input from its entries.
- *
- * Resolves to the origin a parser's origin hint names, or else tries each
- * origin that can emit the format in priority order, resolving to the
- * highest-priority one with a marker entry among the added entries, and
- * falling back to the format's fallback origin when none match.
- *
- * An explicit origin skips detection.
+ * Resolves an input to the origin the caller specified, or else the one a
+ * parser's origin hint names. Without either, it resolves to the
+ * highest-priority origin with a marker entry among the added entries, or to
+ * the format's fallback origin when none match.
  */
 export class OriginDetector {
   readonly #format: Format
   readonly #candidates: readonly ResolvedOriginSpec[]
   readonly #fallback: ResolvedOriginSpec
   /**
-   * Whether the fallback is unconditional: no candidate, or a single candidate
-   * that is already the fallback (e.g. a single-runtime format), so no entry
-   * can change the outcome.
+   * Whether no entry can change the outcome, because the only candidate, if
+   * any, is already the fallback.
    */
   readonly #fallbackDecided: boolean
 
@@ -146,10 +135,6 @@ export class OriginDetector {
   }
 
   /**
-   * Applies an origin hint set by a parser: format-level metadata (e.g. a
-   * recorder's own event types or a writer's self-identification field)
-   * pointing at an origin whose entries carry no marker.
-   *
    * A hint outranks every marker entry, because it is the writer identifying
    * itself. A specified origin and an earlier hint ignore it, and so does a
    * hint no candidate for the format accepts.
@@ -175,7 +160,6 @@ export class OriginDetector {
     }
   }
 
-  /** Resolves the detected origin from every entry added so far. */
   public resolve(): Origin {
     const match = this.#match
     switch (match.type) {
@@ -189,7 +173,6 @@ export class OriginDetector {
     }
   }
 
-  /** The origin evidence {@link resolve} selects the origin by. */
   public get evidence(): OriginEvidence {
     const match = this.#match
     switch (match.type) {
@@ -202,7 +185,7 @@ export class OriginDetector {
     }
   }
 
-  /** The IDs of the origins that can emit the format, in priority order. */
+  /** In priority order. */
   public get candidates(): Origin[] {
     return this.#candidates.map(candidate => candidate.id)
   }
@@ -214,11 +197,6 @@ export type OriginEvidence =
   | { type: `hint` }
   | { type: `fallback` }
 
-/**
- * The highest-priority match an {@link OriginDetector} records: its origin
- * evidence, with the specified or hinted origin, or the candidate index a
- * marker entry matched.
- */
 type OriginMatch =
   | { type: `specified`; origin: Origin }
   | { type: `hint`; origin: Origin }
@@ -226,13 +204,12 @@ type OriginMatch =
   | { type: `fallback` }
 
 /**
- * The index of the candidate a marker entry matched, or `Infinity` when none
- * matched yet, so any candidate outranks it.
+ * Returns `Infinity` when no marker entry matched yet, so any candidate
+ * outranks it.
  */
 const matchedIndex = (match: OriginMatch): number =>
   match.type === `marker` ? match.index : Infinity
 
-/** One of the concrete origin specs, with its literal {@link Origin} ID. */
 type RegisteredOriginSpec = (typeof originSpecs)[number]
 
 export const origins: Origin[] = originSpecs

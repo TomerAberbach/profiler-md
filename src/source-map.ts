@@ -15,7 +15,6 @@ import type { Logger } from './logger.ts'
 /** A source map, or an indexed one made of sections. */
 export type SourceMap = RawSourceMapInput | RawIndexMap
 
-/** The caller's source maps, each keyed by the generated file it maps. */
 export type NormalizedSourceMaps = readonly NormalizedSourceMap[]
 
 type NormalizedSourceMap = {
@@ -150,10 +149,8 @@ const isIndexMap = (sourceMap: SourceMap): sourceMap is RawIndexMap =>
 
 type GeneratedFileOutcome = UnmappedGeneratedFile | MappedGeneratedFile
 
-/** A generated file no source map matched. */
 type UnmappedGeneratedFile = { type: `unmapped` }
 
-/** A generated file a source map matched, and what the map did to its locations. */
 type MappedGeneratedFile = {
   type: `mapped`
   sourceMap: NormalizedSourceMap
@@ -190,12 +187,10 @@ export class SourceMapResolver {
   }
 
   /**
-   * Applies the matching source map, if any, to {@link location}.
-   *
-   * A mapped source that is a relative path resolves against the resolved
-   * `baseURL`, including one inferred by `baseURL: 'auto'`. The resolved source
-   * may then be outside the inferred directory and format with `../`
-   * segments. Without a base URL the location stays unmapped.
+   * Resolves a mapped source that is a relative path against `baseURL`,
+   * including one inferred by `baseURL: 'auto'`. The resolved source may then
+   * be outside the inferred directory and format with `../` segments. Without a
+   * base URL the location stays unmapped.
    */
   public resolve(
     location: SourceLocation,

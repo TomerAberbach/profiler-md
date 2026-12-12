@@ -315,7 +315,6 @@ type CaptureFrame = {
   instructionOffset: number
 }
 
-/** A stack, and the allocations attributed to it, while a capture is read. */
 type StackUsage = {
   peakBytes: number
   peakCount: number
@@ -440,7 +439,6 @@ class Capture {
     ]
   }
 
-  /** Reads a record of a capture written without `--aggregate`. */
   #readAllocationsRecord(
     reader: ByteReader,
     token: number,
@@ -963,7 +961,6 @@ class StackTree {
     return reason ?? undefined
   }
 
-  /** The stack extending {@link parent} with the given frame. */
   public extend(
     parent: number,
     codeObjectId: number,
@@ -1478,7 +1475,6 @@ class ByteReader {
     return this.#offset
   }
 
-  /** The buffered bytes not yet read. */
   public get remaining(): number {
     return this.#bytes.length - this.#offset
   }
@@ -1576,7 +1572,6 @@ class ByteReader {
   }
 }
 
-/** Thrown by a read past the bytes buffered so far. */
 class InputExhaustedError extends Error {
   public constructor() {
     super(`input exhausted`)

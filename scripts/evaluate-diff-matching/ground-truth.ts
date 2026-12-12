@@ -117,7 +117,6 @@ const serializeGroundTruth = (groundTruth: GroundTruth): string => {
   return `{\n${projects.join(`,\n`)}\n}\n`
 }
 
-/** Returns the {@link staleProjects} as a problem, and the {@link pinProblems}. */
 export const groundTruthProblems = (
   profiledFiles: ProfiledFile[],
 ): string[] => {

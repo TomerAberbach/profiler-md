@@ -21,7 +21,6 @@ type MetadataEvent = {
   args: { name: string }
 }
 
-/** A `thread_name` metadata event. */
 export const threadName = (
   pid: number,
   tid: number,
@@ -34,7 +33,6 @@ export const threadName = (
   args: { name },
 })
 
-/** A `process_name` metadata event. */
 export const processName = (pid: number, name: string): MetadataEvent => ({
   ph: `M`,
   name: `process_name`,

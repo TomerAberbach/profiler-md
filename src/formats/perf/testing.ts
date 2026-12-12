@@ -22,7 +22,6 @@ export const NO_IP_SAMPLE_TYPE = 0x126
 /** The `PERF_SAMPLE_STACK_USER` bit `perf record --call-graph dwarf` sets. */
 export const STACK_USER_SAMPLE_TYPE = 0x2000
 
-/** One recorded event, as a built file describes it. */
 type PerfEvent = {
   type?: number
   config?: number
@@ -263,7 +262,6 @@ export const truncatedRecord = (
 export const CONTEXT_USER = [0xff_ff_ff_ff, 0xff_ff_fe_00] as const
 export const CONTEXT_KERNEL = [0xff_ff_ff_ff, 0xff_ff_ff_80] as const
 
-/** Builds a feature section listing one name per recorded event. */
 export const eventDescFeature = (
   events: { name: string; ids: number[] }[],
 ): PerfFeature => {

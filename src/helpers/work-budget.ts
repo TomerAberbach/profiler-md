@@ -10,7 +10,6 @@ export class WorkBudget {
     this.#limit = limit
   }
 
-  /** Whether a computation spent more than the limit. */
   public get isExhausted(): boolean {
     return this.#spent > this.#limit
   }

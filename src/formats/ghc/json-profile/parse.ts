@@ -28,7 +28,6 @@ import { costCentreStackFrame } from '../cost-centre.ts'
  * @see https://downloads.haskell.org/ghc/latest/docs/users_guide/profiling.html
  */
 const isGhcJsonProfile = object({
-  /** The profiled program's name. */
   program: isUnknown,
 
   arguments: isUnknown,
@@ -60,7 +59,6 @@ const isGhcJsonProfile = object({
 
 export type GhcJsonProfile = Decoded<typeof isGhcJsonProfile>
 
-/** A cost centre's definition within a {@link GhcJsonProfile}. */
 const isGhcJsonCostCentre = object({
   /** The ID a {@link GhcJsonProfileNode} references the cost centre by. */
   id: isNumber,
@@ -92,7 +90,6 @@ const isGhcJsonProfileNode = object({
   /** The number of times the program entered this cost-centre stack. */
   entries: isNumber,
 
-  /** The ticks sampled in this cost-centre stack. */
   ticks: isNumber,
 
   /** The bytes allocated in this cost-centre stack. */

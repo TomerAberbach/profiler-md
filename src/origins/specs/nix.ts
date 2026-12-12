@@ -78,7 +78,6 @@ const NIX_FILE_POSITION = /^[^:]+\.nix:\d+:\d+(?::|$)/u
 const primopCategory: CategoryRule = ({ name }) =>
   name?.startsWith(PRIMOP_PREFIX) ? `native` : undefined
 
-/** The prefix the evaluator writes on every builtin's frame name. */
 const PRIMOP_PREFIX = `primop `
 
 /**
@@ -97,7 +96,6 @@ const evaluatorSourceCategory: CategoryRule = ({ location }) => {
     : undefined
 }
 
-/** The directory the evaluator reports for the Nix sources compiled into it. */
 const EVALUATOR_SOURCE_DIRECTORY = `«nix-internal»`
 
 /**

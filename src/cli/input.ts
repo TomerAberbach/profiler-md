@@ -40,7 +40,6 @@ export const openInputAsBlob = async (
   }
 }
 
-/** The name reported with a failure the input causes. */
 export const inputName = (filePath: string | undefined): string =>
   !filePath || STDIN_PATHS.has(filePath) ? `stdin` : toOneLine(filePath)
 

@@ -250,7 +250,6 @@ const buildShowEntry = (
   }
 }
 
-/** A flag's rules, and which of them matched during the conversion. */
 type FlagRules<Rule> = {
   flag: string
   rules: readonly Rule[]

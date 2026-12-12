@@ -120,10 +120,8 @@ const FILE_SCOPE_FRAME = /^\/.*\.php$/su
 const TRUNCATION_FRAME = `excimer_truncated`
 
 /**
- * Categorizes a frame under Composer's `vendor/` as `third-party`.
- *
- * A collapsed frame is located by its declaring class or namespace instead of
- * a file. Neither contains an install directory, so only file-scope and closure
+ * A collapsed frame is located by its declaring class or namespace instead of a
+ * file. Neither contains an install directory, so only file-scope and closure
  * frames can match this rule.
  */
 const vendorCategory: CategoryRule = entry =>

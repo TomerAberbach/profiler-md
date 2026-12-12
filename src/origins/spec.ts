@@ -18,16 +18,13 @@ import type {
 import type { EntryMatch, ProfileEntry } from '../options.ts'
 
 /**
- * The internal spec of an origin: a distinct profiler tool or runtime that
- * writes inputs (e.g. `node` for Node's native V8 profiler, `node-pprof` for
- * the `pprof` npm package, `async-profiler` for async-profiler's JFR and
- * collapsed output).
+ * The internal spec of an origin: a profiler tool or runtime that writes
+ * inputs.
  *
- * One origin per profiler, always; origins sharing runtime conventions share
- * helper modules, never a spec. An origin whose inputs carry no
- * marker entries still registers, with `isMarkerEntry: () => false`;
- * its inputs resolve to the format's fallback origin unless the origin is
- * specified explicitly.
+ * Origins sharing runtime conventions share helper modules, never a spec. An
+ * origin whose inputs contain no marker entries still registers, with
+ * `isMarkerEntry: () => false`. Its inputs resolve to the format's fallback
+ * origin unless an origin hint names the origin or the caller specifies it.
  */
 export type OriginSpec = {
   id: string
@@ -41,30 +38,24 @@ export type OriginSpec = {
   formats: Format[]
 
   /**
-   * Returns whether {@link entry} is a discriminating marker of this origin,
-   * not a coincidental lookalike. The detector feeds entries one at a time and
-   * treats the origin as matched once any entry satisfies this.
+   * Returns whether {@link entry} is a discriminating marker of this origin.
+   * The detector treats the origin as matched once any entry satisfies this, so
+   * be strict to avoid false positives.
    *
-   * Match on the profile's **data** (frame names and locations), never its
-   * format: a profile can be converted between formats but keeps its original
-   * profiler's markers. The format only narrows which origins are tried, and is
-   * the fallback when no entry matches any origin.
+   * Match on the entry's name and location, never on the input's format. An
+   * input converted to another format keeps its original profiler's markers.
    *
-   * The marker must be **origin-level, not language-level**: a convention of
-   * this profiler or runtime (a synthetic frame name it invents, a runtime's
-   * install-layout path, its packed-name shape), never one any
-   * profiler observing the same language would produce (a `.rb`/`.py` file
-   * extension, idiomatic function names).
+   * The marker must be origin-level: a convention of this profiler or runtime
+   * (a synthetic frame name it invents, a runtime's install-layout path, its
+   * packed-name shape). A shape any profiler observing the same language would
+   * produce (a `.rb` or `.py` file extension, idiomatic function names) is
+   * language-level.
    *
    * When no entry is an origin-level marker but the format's own metadata
    * identifies the writer (a recorder's event-type definitions, a
-   * self-identification field), the format's parser sets a
-   * `CallStackProfile.originHint` instead, which outranks every marker entry.
-   * Converting the input to another format drops the hint, so it supplements
-   * markers rather than replacing them.
-   *
-   * Used only for origin auto-detection (skipped when the user specifies an
-   * origin), so be strict to avoid false positives.
+   * self-identification field), set `CallStackProfile.originHint` in the
+   * format's parser instead. Converting the input to another format drops the
+   * hint, so it supplements markers rather than replacing them.
    */
   isMarkerEntry: (entry: DeepReadonly<ProfileEntry>) => boolean
 
@@ -81,11 +72,8 @@ export type OriginSpec = {
 
   /**
    * Returns the category of {@link entry} under this origin's runtime
-   * conventions.
-   *
-   * For example, which module specifiers denote builtins (`stdlib`) versus
-   * external dependencies (`third-party`), and which frame names are the
-   * profiler's synthetic ones.
+   * conventions, e.g. which module specifiers denote builtins (`stdlib`) and
+   * which denote external dependencies (`third-party`).
    */
   categorizeEntry: (entry: DeepReadonly<ProfileEntry>) => FunctionCategory
 
@@ -147,15 +135,10 @@ export type OriginSpec = {
   /**
    * Returns an entry match, the name and location to match {@link entry} by
    * across diffed profiles, with this origin's run-varying identifiers (build
-   * hashes, runtime addresses embedded in names or paths) stripped so the same
-   * entity matches across runs and builds.
+   * hashes, runtime addresses embedded in names or paths) stripped.
    *
-   * MUST return `undefined` for an entry carrying none of the origin's
-   * markers, so unmarked entries match by their own name and location.
-   *
-   * Unlike {@link OriginSpec.isMarkerEntry}, which *detects* the origin from an
-   * entry, this builds the entry match of an entry whose origin is already
-   * resolved.
+   * MUST return `undefined` for an entry with none of the origin's markers, so
+   * unmarked entries match by their own name and location.
    */
   matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
 
@@ -291,7 +274,6 @@ export type OriginSpec = {
   normalizeTraceEvent?: (input: TraceEvent) => NormalizedTraceEvent
 }
 
-/** A trace event, alone or with the gauge readings its arguments record. */
 export type NormalizedTraceEvent = TraceEvent | TraceEventWithReadings | null
 
 /**
@@ -310,8 +292,8 @@ export type NormalizedTraceEvent = TraceEvent | TraceEventWithReadings | null
 export const packedLocationNormalizer =
   (...regexes: RegExp[]) =>
   (input: StackFrame): StackFrame => {
-    // A sourced frame carries its source separately, so its name can't be
-    // packed; matching it anyway could corrupt a coincidentally-shaped name.
+    // A frame with a source has none packed into its name, and splitting the
+    // name would corrupt one that only looks packed.
     if (input.definition) {
       return input
     }
@@ -354,17 +336,16 @@ export const placeholderPathNormalizer =
       : input
 
 /**
- * A single entry match rule: a pattern for a run-varying identifier and the
- * replacement that strips it (typically re-inserting named groups).
+ * A pattern for a run-varying identifier, and the replacement that strips it.
  */
 export type EntryMatchRule = readonly [RegExp, string]
 
 /**
- * Builds an {@link OriginSpec.matchEntry} from rules over an entry's
- * name and its location's URL/path string.
+ * Builds an {@link OriginSpec.matchEntry} from rules over an entry's name and
+ * its location's URL or path string.
  *
- * The result includes a field only when a rule changed it; when nothing
- * changed, the whole result is `undefined`.
+ * The result contains only the fields a rule changed, and is `undefined` when
+ * no rule changed any.
  */
 export const matchEntryFromRules =
   ({

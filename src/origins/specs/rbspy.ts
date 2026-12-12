@@ -146,16 +146,13 @@ const SEPARATOR = ` - `
 const FILE_LINE = /^(?<file>.+):(?<line>\d+)$/u
 
 /**
- * Categorizes rbspy's native `[c function]` frames as `native`.
- *
- * The marker means the method's body is compiled C with no Ruby source. That is
- * all rbspy records, so the method may belong to core Ruby or to a gem's
- * extension.
+ * Rbspy's marker means the method's body is compiled C with no Ruby source.
+ * That is all rbspy records, so the method may belong to core Ruby or to a
+ * gem's extension.
  */
 const cFunctionCategory: CategoryRule = ({ name }) =>
   name?.includes(C_FUNCTION) ? `native` : undefined
 
-/** Rbspy's marker for a native (C) method, which carries no Ruby location. */
 const C_FUNCTION = `[c function]`
 
 /** An installed gem's source, e.g. `…/gems/rake-13.0.6/lib/rake.rb`. */

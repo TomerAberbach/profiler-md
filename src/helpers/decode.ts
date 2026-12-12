@@ -5,7 +5,6 @@
  */
 export type Decoder<Value> = (value: unknown) => value is Value
 
-/** The type a {@link Decoder} narrows a value to. */
 export type Decoded<Type> = Type extends Decoder<infer Value> ? Value : never
 
 export const isString: Decoder<string> = value => typeof value === `string`

@@ -4,10 +4,6 @@ import type { Origin } from '../origins/index.ts'
 import { formats, formatToSpec } from './registry.ts'
 import type { Format } from './registry.ts'
 
-/**
- * An `examples/output/` or `examples/input/` filename parsed into its canonical
- * parts.
- */
 export type Example = {
   /** Language or alias ID (e.g. `cpp`, `kotlin`). */
   language: string
@@ -75,7 +71,6 @@ for (const format of formats) {
 const isOrigin = (token: string): token is Origin =>
   (origins as string[]).includes(token)
 
-/** A base input and the current input it is diffed against. */
 export type ExampleDiffPair = {
   name: string
   ext: string

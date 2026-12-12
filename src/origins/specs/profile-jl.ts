@@ -43,12 +43,10 @@ export const profileJlOriginSpec = {
 const VALUE_NAMED_TYPES = new Set([`jl_sym_t`, `jl_module_t`, `jl_datatype_t`])
 
 /**
- * The category of a node whose declared Julia type is {@link declaredType}.
- *
- * Julia writes the concrete type of every node into V8's `meta.node_types`,
- * so the table holds thousands of names built from the program's own types
- * rather than the fifteen V8 defines. The rules match the type constructors
- * Julia's runtime and standard library define.
+ * Julia writes the concrete type of every node into V8's `meta.node_types`, so
+ * the table holds thousands of names built from the program's own types rather
+ * than the fifteen V8 defines. The rules match the type constructors Julia's
+ * runtime and standard library define.
  */
 const juliaTypeCategory = (
   declaredType: string,

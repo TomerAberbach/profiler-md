@@ -51,7 +51,6 @@ export const openPager = async (
 
 type PagerProcess = ChildProcessByStdio<Writable, null, null>
 
-/** Spawns the user's pager, or `less` when it's unset or fails to spawn. */
 const spawnPager = async (
   raw: string | undefined,
 ): Promise<{ command: string; child: PagerProcess } | null> => {
