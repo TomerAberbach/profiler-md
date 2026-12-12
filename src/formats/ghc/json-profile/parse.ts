@@ -11,7 +11,7 @@ import type {
   CallStackProfile,
   Observation,
 } from '../../../modalities/call-stack-profile/index.ts'
-import type { Metric } from '../../../modalities/metric.ts'
+import { countMetricOf, metricWithPhrases } from '../../../modalities/metric.ts'
 import {
   parseMetric,
   SAMPLES,
@@ -168,18 +168,10 @@ const ALLOCATED_BYTES = parseMetric({
  * The times the program entered a cost-centre stack, which the runtime counts
  * exactly.
  */
-const ENTRIES: Metric = {
-  type: `count`,
-  proseUnit: `entry`,
-  improvement: `decrease`,
-  phrases: {
-    titleNoun: `entries`,
-    columnNoun: `entries`,
-    proseNoun: `entries`,
-    pastTenseVerb: `recorded`,
-    pastParticipleVerbPhrase: `entries recorded`,
-  },
-}
+const ENTRIES = metricWithPhrases(
+  countMetricOf(`entry`, { improvement: `decrease` }),
+  { titleNoun: `entries` },
+)
 
 const costCentreFrames = (
   costCentres: readonly unknown[],

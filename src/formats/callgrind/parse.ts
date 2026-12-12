@@ -742,13 +742,14 @@ const SYSTEM_CPU_TIME_EVENT = `sysCpuTime`
  * other setting is read as the `yes`/`msec` default's milliseconds. That
  * misreads an explicit `--collect-systime=usec` by a factor of 1000.
  */
-const SYSTEM_TIME_PHRASES: ReadonlyMap<string, MetricPhrases> = new Map([
+const SYSTEM_TIME_PHRASES: ReadonlyMap<
+  string,
+  Partial<MetricPhrases>
+> = new Map([
   [
     `sysTime`,
     {
       titleNoun: `system call`,
-      columnNoun: `time`,
-      proseNoun: `time`,
       pastTenseVerb: `spent`,
       pastParticipleVerbPhrase: `time spent in system calls`,
     },
@@ -757,8 +758,6 @@ const SYSTEM_TIME_PHRASES: ReadonlyMap<string, MetricPhrases> = new Map([
     SYSTEM_CPU_TIME_EVENT,
     {
       titleNoun: `system call CPU`,
-      columnNoun: `time`,
-      proseNoun: `time`,
       pastTenseVerb: `spent`,
       pastParticipleVerbPhrase: `CPU time spent in system calls`,
     },

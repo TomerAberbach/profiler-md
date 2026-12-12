@@ -1,4 +1,4 @@
-import { metricWithPhrases } from './metric.ts'
+import { countMetricOf, metricWithPhrases } from './metric.ts'
 import type {
   CountMetric,
   Metric,
@@ -8,18 +8,14 @@ import type {
 import { nameOrUnnamed } from './name.ts'
 
 /** What one count measures for a profiler that samples the call stack. */
-export const SAMPLES: CountMetric = {
-  type: `count`,
-  proseUnit: `sample`,
-  improvement: `decrease`,
-  phrases: {
+export const SAMPLES: CountMetric = metricWithPhrases(
+  countMetricOf(`sample`, { improvement: `decrease` }),
+  {
     titleNoun: `sampling`,
-    columnNoun: `samples`,
-    proseNoun: `samples`,
     pastTenseVerb: `collected`,
     pastParticipleVerbPhrase: `samples collected`,
   },
-}
+)
 
 /**
  * Samples of one kind among several a profiler takes (e.g. `wall clock`),
@@ -27,67 +23,33 @@ export const SAMPLES: CountMetric = {
  */
 export const qualifiedSamples = (qualifier: string): CountMetric =>
   metricWithPhrases(SAMPLES, {
-    ...SAMPLES.phrases,
     titleNoun: `${qualifier} sample`,
     columnNoun: `${qualifier} samples`,
-    proseNoun: SAMPLES.phrases.proseNoun,
   })
 
-const CPU_TIME_PHRASES: MetricPhrases = {
-  titleNoun: `CPU`,
-  columnNoun: `time`,
-  proseNoun: `time`,
-  pastTenseVerb: `took`,
-  pastParticipleVerbPhrase: `time spent`,
-}
-const SAMPLING_TIME_PHRASES: MetricPhrases = {
-  titleNoun: `sampling`,
-  columnNoun: `time`,
-  proseNoun: `time`,
-  pastTenseVerb: `took`,
-  pastParticipleVerbPhrase: `time spent`,
-}
-const HEAP_PHRASES: MetricPhrases = {
-  titleNoun: `heap`,
-  columnNoun: `size`,
-  proseNoun: `size`,
-  pastTenseVerb: `allocated`,
-  pastParticipleVerbPhrase: `bytes allocated`,
-}
+const timeMetric = (milliseconds: number): Metric => ({
+  type: `time`,
+  milliseconds,
+  improvement: `decrease`,
+  phrases: {
+    titleNoun: `CPU`,
+    columnNoun: `time`,
+    proseNoun: `time`,
+    pastTenseVerb: `took`,
+    pastParticipleVerbPhrase: `time spent`,
+  },
+})
 
-export const NANOSECONDS_METRIC: Metric = {
-  type: `time`,
-  milliseconds: 1e-6,
-  improvement: `decrease`,
-  phrases: CPU_TIME_PHRASES,
-}
-export const MICROSECONDS_METRIC: Metric = {
-  type: `time`,
-  milliseconds: 0.001,
-  improvement: `decrease`,
-  phrases: CPU_TIME_PHRASES,
-}
-export const MILLISECONDS_METRIC: Metric = {
-  type: `time`,
-  milliseconds: 1,
-  improvement: `decrease`,
-  phrases: CPU_TIME_PHRASES,
-}
-export const SECONDS_METRIC: Metric = {
-  type: `time`,
-  milliseconds: 1000,
-  improvement: `decrease`,
-  phrases: CPU_TIME_PHRASES,
-}
+export const NANOSECONDS_METRIC = timeMetric(1e-6)
+export const MICROSECONDS_METRIC = timeMetric(0.001)
+export const MILLISECONDS_METRIC = timeMetric(1)
+export const SECONDS_METRIC = timeMetric(1000)
 
 /**
  * Wall-clock time, named because a bare time unit titles a profile `sampling`.
  */
 export const WALL_TIME_METRIC: Metric = metricWithPhrases(MICROSECONDS_METRIC, {
   titleNoun: `wall time`,
-  columnNoun: `time`,
-  proseNoun: `time`,
-  pastTenseVerb: `took`,
   pastParticipleVerbPhrase: `wall time spent`,
 })
 
@@ -96,8 +58,6 @@ export const THREAD_PARK_TIME_METRIC: Metric = metricWithPhrases(
   NANOSECONDS_METRIC,
   {
     titleNoun: `thread park`,
-    columnNoun: `time`,
-    proseNoun: `time`,
     pastTenseVerb: `parked`,
     pastParticipleVerbPhrase: `time parked`,
   },
@@ -108,8 +68,6 @@ export const LOCK_CONTENTION_TIME_METRIC: Metric = metricWithPhrases(
   NANOSECONDS_METRIC,
   {
     titleNoun: `lock contention`,
-    columnNoun: `time`,
-    proseNoun: `time`,
     pastTenseVerb: `blocked`,
     pastParticipleVerbPhrase: `time blocked`,
   },
@@ -118,44 +76,31 @@ export const LOCK_CONTENTION_TIME_METRIC: Metric = metricWithPhrases(
 /** Time spent blocked in contention, as Go's block and mutex profiles record. */
 const CONTENTION_TIME_METRIC: Metric = metricWithPhrases(NANOSECONDS_METRIC, {
   titleNoun: `contention`,
-  columnNoun: `time`,
-  proseNoun: `time`,
   pastTenseVerb: `blocked`,
   pastParticipleVerbPhrase: `time blocked`,
 })
 
-export const BYTES_METRIC: Metric = {
+const sizeMetric = (bytes: number): Metric => ({
   type: `size`,
-  bytes: 1,
+  bytes,
   improvement: `decrease`,
-  phrases: HEAP_PHRASES,
-}
-const KILOBYTES_METRIC: Metric = {
-  type: `size`,
-  bytes: 1 << 10,
-  improvement: `decrease`,
-  phrases: HEAP_PHRASES,
-}
-export const MEGABYTES_METRIC: Metric = {
-  type: `size`,
-  bytes: 1 << 20,
-  improvement: `decrease`,
-  phrases: HEAP_PHRASES,
-}
-const GIGABYTES_METRIC: Metric = {
-  type: `size`,
-  bytes: 1 << 30,
-  improvement: `decrease`,
-  phrases: HEAP_PHRASES,
-}
+  phrases: {
+    titleNoun: `heap`,
+    columnNoun: `size`,
+    proseNoun: `size`,
+    pastTenseVerb: `allocated`,
+    pastParticipleVerbPhrase: `bytes allocated`,
+  },
+})
+
+export const BYTES_METRIC = sizeMetric(1)
+const KILOBYTES_METRIC = sizeMetric(1 << 10)
+export const MEGABYTES_METRIC = sizeMetric(1 << 20)
+const GIGABYTES_METRIC = sizeMetric(1 << 30)
 
 /** Bytes allocated over the profile. */
 export const ALLOCATED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `allocated heap`,
-  columnNoun: `size`,
-  proseNoun: `size`,
-  pastTenseVerb: `allocated`,
-  pastParticipleVerbPhrase: `bytes allocated`,
 })
 
 /**
@@ -163,9 +108,6 @@ export const ALLOCATED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
  * still alive, by options the profile does not record.
  */
 export const SAMPLED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
-  titleNoun: `heap`,
-  columnNoun: `size`,
-  proseNoun: `size`,
   pastTenseVerb: `recorded`,
   pastParticipleVerbPhrase: `bytes recorded`,
 })
@@ -173,8 +115,6 @@ export const SAMPLED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
 /** Bytes allocated and still retained when the profile was captured. */
 export const RETAINED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `retained heap`,
-  columnNoun: `size`,
-  proseNoun: `size`,
   pastTenseVerb: `retained`,
   pastParticipleVerbPhrase: `bytes retained`,
 })
@@ -184,9 +124,6 @@ export const ALLOCATED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
   BYTES_METRIC,
   {
     titleNoun: `allocated native memory`,
-    columnNoun: `size`,
-    proseNoun: `size`,
-    pastTenseVerb: `allocated`,
     pastParticipleVerbPhrase: `native bytes allocated`,
   },
 )
@@ -194,8 +131,6 @@ export const ALLOCATED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
 /** Bytes live at the moment the profile's total memory was highest. */
 export const PEAK_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `peak memory`,
-  columnNoun: `size`,
-  proseNoun: `size`,
   pastTenseVerb: `held`,
   pastParticipleVerbPhrase: `bytes held at peak memory`,
 })
@@ -203,8 +138,6 @@ export const PEAK_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
 /** Bytes still live when the profile ended. */
 export const LEAKED_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `leaked memory`,
-  columnNoun: `size`,
-  proseNoun: `size`,
   pastTenseVerb: `leaked`,
   pastParticipleVerbPhrase: `bytes never freed`,
 })
@@ -241,18 +174,13 @@ export const UNINTERRUPTIBLE_SLEEPS_METRIC: CountMetric = {
 }
 
 /** Threads entering interruptible sleep, counted per entry. */
-export const INTERRUPTIBLE_SLEEPS_METRIC: CountMetric = {
-  type: `count`,
-  proseUnit: `time`,
-  improvement: `decrease`,
-  phrases: {
+export const INTERRUPTIBLE_SLEEPS_METRIC: CountMetric = metricWithPhrases(
+  UNINTERRUPTIBLE_SLEEPS_METRIC,
+  {
     titleNoun: `interruptible sleep`,
-    columnNoun: `sleeps`,
-    proseNoun: `sleeps`,
-    pastTenseVerb: `slept`,
     pastParticipleVerbPhrase: `interruptible sleeps entered`,
   },
-}
+)
 
 /**
  * The metric for the name and unit a profiler writes for its values.
@@ -299,20 +227,12 @@ export const parseMetric = ({
 }
 
 /** A count of occurrences the profiler leaves unnamed, speedscope's `none`. */
-const OCCURRENCES_METRIC: CountMetric = {
-  type: `count`,
-  proseUnit: `occurrence`,
+const OCCURRENCES_METRIC: CountMetric = metricWithPhrases(
   // A profiler stating its values have no unit states nothing about what they
   // measure, so a diff ranks neither direction of change as better or worse.
-  improvement: `unknown`,
-  phrases: {
-    titleNoun: `count`,
-    columnNoun: `occurrences`,
-    proseNoun: `occurrences`,
-    pastTenseVerb: `recorded`,
-    pastParticipleVerbPhrase: `occurrences recorded`,
-  },
-}
+  countMetricOf(`occurrence`, { improvement: `unknown` }),
+  { titleNoun: `count` },
+)
 
 /**
  * The metric, with its default phrases, for each spelling of a unit that a
@@ -377,16 +297,16 @@ const UNIT_METRICS: ReadonlyMap<string, Metric> = new Map<string, Metric>([
  */
 const NAME_PHRASES: ReadonlyMap<
   Metric[`type`],
-  ReadonlyMap<string, MetricPhrases>
+  ReadonlyMap<string, Partial<MetricPhrases>>
 > = new Map([
   [
     `time`,
-    new Map<string, MetricPhrases>([
+    new Map<string, Partial<MetricPhrases>>([
       // A name that is only a time unit states nothing about what was
       // measured, so call it a "sampling" profile.
       ...[...UNIT_METRICS]
         .filter(([, metric]) => metric.type === `time`)
-        .map(([alias]) => [alias, SAMPLING_TIME_PHRASES] as const),
+        .map(([alias]) => [alias, { titleNoun: `sampling` }] as const),
       [`block_time`, LOCK_CONTENTION_TIME_METRIC.phrases],
       [`delay`, CONTENTION_TIME_METRIC.phrases],
       [`wall`, WALL_TIME_METRIC.phrases],
@@ -394,7 +314,7 @@ const NAME_PHRASES: ReadonlyMap<
   ],
   [
     `size`,
-    new Map<string, MetricPhrases>([
+    new Map<string, Partial<MetricPhrases>>([
       [`alloc_space`, ALLOCATED_HEAP_METRIC.phrases],
       [`inuse_space`, RETAINED_HEAP_METRIC.phrases],
       [`space`, SAMPLED_HEAP_METRIC.phrases],
