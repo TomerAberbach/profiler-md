@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-# Pretty-print a path relative to the repo root.
 rel() { echo "${1#"$REPO"/}"; }
 
 # Writes to the controlling terminal, so a notice stays visible when
@@ -323,7 +322,6 @@ fresh_run_dir() {
 status=0
 try() { "$@" || status=1; }
 
-# Diffs every example pair `emit` handled.
 verify_pairs() {
   local base
   for base in ${_emitted_bases[@]+"${_emitted_bases[@]}"}; do

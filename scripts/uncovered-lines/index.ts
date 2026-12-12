@@ -61,7 +61,6 @@ const readUncoveredLines = (
   )
 }
 
-/** Converts every example in a process that records coverage. */
 const collectCoverage = (): ThreadsByPath => {
   const directory = mkdtempSync(join(tmpdir(), `profiler-md-coverage-`))
   try {
