@@ -54,6 +54,7 @@ of any modality.
 | **Instance**            | One of the individual things an entity aggregates: a node of a constructor, function, or string, or one span of an event | object                              |
 | **Ranking**             | A list of entities ordered by one measure, shown as tables truncated to the top N                                        | leaderboard                         |
 | **Profile section**     | The Markdown section, under one H1 heading, for one parsed input                                                         | —                                   |
+| **View**                | What a profile section shows: a single input or a diff                                                                   | mode                                |
 | **Entity section**      | A heading over a ranking's rows, naming them with the ranking's direction                                                | —                                   |
 | **Partition**           | A heading over a subset of a ranking's rows (e.g. a category subsection, `Regressions`)                                  | —                                   |
 | **Breakdown**           | A table under an entity's heading that splits its value by lines, callers, callees, or retainer paths                    | —                                   |
@@ -327,6 +328,9 @@ of any modality.
   sizes**
 - A constructor or function **entity** has exactly one **entity retention**
 - At least two **instances** are on the paths to a **jointly retained node**
+- A **profile section** formats exactly one **view**. A **view** of a single
+  **input** is the **current** **side** of a **diff** whose **base** **side**
+  has no **entities**
 - A **ranking** shows **entities** under an **entity section**, split into
   **partitions**, with **breakdowns** under each **entity**
 - A **diff** pairs each parsed **input** of one **side** with at most one of the

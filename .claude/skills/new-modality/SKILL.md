@@ -49,14 +49,15 @@ $ARGUMENTS
      - A `<Name>Aggregator` class implementing `InputAggregator<Aggregated>`
        from `src/modalities/aggregator.ts`
    - `diff.ts`: aggregated diffing over `src/modalities/diff.ts` primitives
-   - `format.ts`: aggregated form and diff to Markdown, building tables with
+   - `format.ts`: one function formatting a single input and a diff as a `View`
+     (see `src/modalities/trace/format.ts`), building tables with
      `src/modalities/table.ts` in a colocated `table.ts` like the other
      modalities, following the formatting principles in
      `src/modalities/CLAUDE.md`. If the modality's tables or headings diverge,
      update `src/cli/highlight-markdown.ts`
      - When the entities are functions, format the `Hottest functions` section
-       with `formatHottestFunctions` and `formatDiffFunctions` from
-       `src/modalities/function/`, declaring the self and total directions
+       with `formatHottestFunctions` from `src/modalities/function/`, declaring
+       the self and total directions
    - `modality.ts`: the `<name>ModalitySpec` satisfying `ModalitySpec` from
      `src/modalities/spec.ts`, modeled on
      `src/modalities/call-graph/modality.ts`:
@@ -79,7 +80,7 @@ $ARGUMENTS
      `HEAP_SNAPSHOT_NODE_CATEGORY_SET`. `CATEGORY_SETS` derives the set from the
      registry, and `--help` lists it under its title
    - Give each new category a display name in `CATEGORY_NAMES` in
-     `src/modalities/format.ts`
+     `src/modalities/category.ts`
    - `src/categories.test.ts` assigns each `examples/output/` file to a category
      set by its H1 heading, so add the modality's heading there. List each
      category no example reaches in `UNEMITTED_CATEGORIES`, with the reason

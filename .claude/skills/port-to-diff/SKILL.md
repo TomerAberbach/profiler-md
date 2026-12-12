@@ -18,17 +18,20 @@ $ARGUMENTS
 
 # Principles
 
-- A diff shows every section a non-diff input shows, under the same headings, at
-  the same granularity, with the same row semantics and filters. It adds only
-  what comparing two sides requires: pairing, `Change` and `Delta` columns,
-  partitions by direction of change, and a sentence for a section where nothing
-  changed
+- One function formats a section of a single input and of a diff. A single input
+  is the current side of a diff whose base side has no entities
+  (`current<Modality>` in `<modality>/diff.ts`), and the `View` each section
+  takes (`src/modalities/view.ts`) states which of the two it shows. NEVER write
+  a `formatDiffX` beside a `formatX`
 
-- Share what diff and non-diff output have in common: column definitions, row
-  builders, prose, and per-direction objects. Give the section function that
-  selects and orders rows a `formatDiffX` twin beside `formatX` in the same
-  file. Pass a header builder the varying phrase as an argument (e.g.
-  `retainerPathsHeader` in `src/modalities/heap-snapshot/format.ts`)
+- Format through `formatRanking`, `formatBreakdown`, and `formatRows`, which
+  already contain what a diff adds: `Change` and `Delta` columns, partitions by
+  direction of change, and the sentences. Porting a feature is then pairing its
+  rows and deleting the check that limits it to a single input
+
+- Check `view.type` in a section only where the two outputs differ in what they
+  show (e.g. a trace ranks gauges by readings, and a diff by relative change),
+  and state why in a comment where the reason isn't evident
 
 - Pair anything derived from an entity through the entity's diff, never by
   re-keying it per side. Entities pair once, in `<modality>/diff.ts`. A
@@ -45,19 +48,18 @@ $ARGUMENTS
   depends on which instance retains it and on how the function is retained, and
   a change there must not unpair the group
 
+- Pair a single input's rows without a key where two of its rows can share one
+  (e.g. two threads' name), because pairing by key would merge them
+
 - Take a paired row's text from the current side, falling back to the base side
 
-- Decide a direction of change only through the metric's improvement direction.
-  Pass the metric's `improvement` to `formatDiffMeasureSections` or
-  `formatDiffPartitionSections` in `src/modalities/format.ts`, which head the
-  partitions `Regressions` and `Improvements`, or `Increases` and `Decreases`
-  when the direction is unknown. NEVER write either pair of headings by hand
+- Decide a direction of change only through the metric's improvement direction,
+  by passing the metric's `improvement` to `formatRanking`. NEVER write
+  `Regressions`, `Improvements`, `Increases`, or `Decreases` by hand
 
-- Let a row or category through a non-diff filter or threshold when either side
-  passes it. A row shows when either side's entry passes `showEntry`
-  (`showDiffEntity`). A category qualifies and sorts by the larger side's share
-  (`subsectionCategories`, passed a function per side, and `sortDiffCategories`
-  in `src/modalities/category.ts`). A missing side counts as `0`
+- Let a row or category through a filter or threshold when either side passes it
+  (`showsEntity`, `subsectionCategories`, and `sortDiffCategories`). A missing
+  side counts as `0`
 
 - Show a column, measure, or metric only when both sides record it, as
   `measuresOf` in `src/modalities/trace/format.ts` does for CPU time. A side
@@ -66,24 +68,12 @@ $ARGUMENTS
 
 # Workflow
 
-## Understand the feature
+1. Find the section function in `src/modalities/<modality>/format.ts`, its
+   columns in `table.ts`, its tests, and its Markdown in
+   `examples/output/*.base.*.md` and `*.diff.*.md`. If the diff output already
+   shows the feature, tell the user and stop
 
-1. Find the feature's non-diff implementation: its section function in
-   `src/modalities/<modality>/format.ts`, its columns in `table.ts`, its tests,
-   and its Markdown in `examples/output/*.base.*.md`. Then read the diff entry
-   point (`format<Modality>Diff`) and `examples/output/*.diff.*.md` for the same
-   examples. If the diff output already shows the feature, tell the user and
-   stop
-
-2. Check whether another modality already has a diff version of the same feature
-   (e.g. `Lines` and `Callers` exist in both call stack profile and call graph
-   diffs). If one does, generalize its helper into `src/modalities/function/`
-   when both rank functions, and otherwise into `src/modalities/format.ts` or
-   `src/modalities/diff.ts`, and use it from both, instead of copying it
-
-3. Decide, and state to the user before writing code:
-   - Whether the feature is a ranking or a breakdown (see "Rankings and
-     breakdowns")
+2. Decide, and state to the user before writing code:
    - What each row pairs by: the entity diff, the function diff its function ID
      belongs to (`functionIdMatcher`), a map key (`matchDiffedMaps`), or
      position (`lineMatcher`)
@@ -92,104 +82,46 @@ $ARGUMENTS
      shown entities when it depends on them
    - Whether `pnpm evaluate-diff-matching` must score the pairing (see "Scoring
      the pairing")
-   - Which notes the feature's text can require, and the diff wording of its
-     sentences (see "Wording")
 
-## Prepare the non-diff code
+3. Implement the pairing. Represent each paired row as `Diff<Row>`,
+   `{ base?, current? }`, with an absent side meaning the row is new or removed.
+   Build each side's row with `mapDiff` from one row builder, so it holds its
+   side's entity. Render a location as a `locationCell` rather than a text cell,
+   so the diff table shows `base → current`
 
-4. Extract what the non-diff section inlines and the diff twin needs: row
-   builders, prose, and the per-direction objects (see `FunctionDirection` in
-   `src/modalities/function/ranking.ts`, and `Neighbors` in
-   `src/modalities/function/neighbors.ts`). Generalize the row type so it holds
-   its side's entity, and render a location as a `locationCell` rather than a
-   text cell, so the diff table shows `base → current`
+4. Format the rows for both types of view, and delete the check that limited the
+   feature to a single input. Mark the column that measures the change `primary`
+   and the column `Change` and `Delta` precede `changeDeltaBefore`
 
-5. Run `pnpm check-examples` and the feature's existing tests to verify the
-   refactor changed no output. If either fails, fix the refactor before
-   continuing
-
-## Implement the diff
-
-6. Implement the pairing. At the top of `format<Modality>Diff`, build a matcher
-   that pairs rows across the sides once, and pass it down with the other
-   per-diff arguments (e.g. `DiffSection` in
-   `src/modalities/heap-snapshot/format.ts`). Represent each paired row as
-   `Diff<Row>`, `{ base?, current? }`, with an absent side meaning the row is
-   new or removed
-
-7. Implement the twin `formatDiffX`. Build each `Diff<Row>` from a per-side row
-   builder and render it with `formatDiffTable` in `src/modalities/table.ts`,
-   which inserts `Change` and `Delta` from the column marked `primary` at the
-   column marked `changeDeltaBefore`. Build the breakdowns under ranked entities
-   in the `formatDetailSections` passed to `formatDiffMeasureSections`, which
-   receives the entities the ranking shows
-
-8. Where the diff formats the feature's text, record any notation the text uses,
-   as the non-diff path does (e.g. `ShownRetainerPaths` in
-   `src/modalities/heap-snapshot/format.ts`), so the diff prints the same notes
-
-9. If the feature adds a column header or a ranking heading that
+5. If the feature adds a column header or a ranking heading that
    `src/cli/highlight-markdown.ts` does not recognize, or changes what a tint
    measures, update `highlight-markdown.ts` and its test
 
-## Test, regenerate, and finish
+6. Test the diff through its Markdown, alongside the modality's existing diff
+   tests: `src/modalities/<modality>/diff.test.ts`, or
+   `src/formats/callgrind/index.test.ts` for the call graph. Assert whole tables
+   with `toStrictEqual` using `rankingTables`, `diffRankingTable`, and
+   `categoryRankingTables` from `src/testing.ts`. Add a test helper for a new
+   heading to the modality's `testing.ts`, and use it in diff and non-diff
+   tests. Cover:
+   - A row paired across the sides
+   - A row only on the base side (`removed`) and one only on the current side
+     (`new`)
+   - An unchanged row, which a breakdown drops
+   - `showEntry` hiding the entry on one side only
 
-10. Test the diff through its Markdown, alongside the modality's existing diff
-    tests: `src/modalities/<modality>/diff.test.ts`, or
-    `src/formats/callgrind/index.test.ts` for the call graph. Build both sides
-    with the makers in `src/modalities/<modality>/testing.ts`, run
-    `diffAggregated<Modality>s` then `format<Modality>Diff`, and assert whole
-    tables with `toStrictEqual` using `rankingTables`, `diffRankingTable`, and
-    `categoryRankingTables` from `src/testing.ts`. Add a test helper for a new
-    heading to the modality's `testing.ts`, and use it in diff and non-diff
-    tests. Cover:
-    - A row paired across the sides
-    - A row only on the base side (`removed`) and one only on the current side
-      (`new`)
-    - An unchanged row, which a breakdown drops
-    - The "No <entity> differed" sentence, when a section has rows on either
-      side but none changed
-    - `Increases` and `Decreases` for a metric whose improvement direction is
-      unknown, when the feature's measure can be such a metric
-    - `showEntry` hiding the entry on one side only
-    - The `topN` cap
+7. Run `pnpm update-examples`. Read the regenerated `*.diff.*.md` sections the
+   feature adds, and confirm no `*.base.*.md` or `*.current.*.md` file changed.
+   Remove the feature's exception from `src/example-outputs/parity.test.ts`
 
-11. Run `pnpm update-examples`. Read the regenerated `*.diff.*.md` sections the
-    feature adds, and confirm no `*.base.*.md` or `*.current.*.md` file changed.
-    If one did, the refactor in step 4 changed non-diff behavior. Find the
-    change with `jj diff`, restore the non-diff output, and return to step 5
+8. If step 2 decided the pairing needs scoring, add it to
+   `scripts/evaluate-diff-matching/`. Add a `glossary.md` entry for any term the
+   feature introduces
 
-12. If step 3 decided the pairing needs scoring, add it to
-    `scripts/evaluate-diff-matching/` (see "Scoring the pairing")
-
-13. Add a `glossary.md` entry for any term the feature introduces
-
-14. Run `pnpm check`. If `check-demo` fails, run `pnpm update-demo`, which
-    requires `vhs` and `gifsicle`. If `check-diff-matching` fails, the change
-    altered which entities pair, though no step of this skill requires that.
-    Find the edit responsible and revert it instead of updating the scores
-
-# Rankings and breakdowns
-
-A feature is a ranking when it lists entities or call stacks under a measure
-heading, and a breakdown when it splits one entity's value under the entity's
-heading.
-
-- A ranking splits into two partitions by the metric's `improvement`, each with
-  the top N increases or decreases. Select them with `selectDiffEntities`, which
-  keeps entities active on either side and shown on either side, and format them
-  with `formatDiffMeasureSections` in `src/modalities/format.ts`. Where a
-  partition is more than a table and its category subsections (e.g. the call
-  stack ranking's common call stack), pass its formatter to
-  `formatDiffPartitionSections` instead. Category subsections repeat each
-  partition's ranking within each category. `formatOverallTable` drops a table a
-  category subsection repeats
-- A breakdown stays one table of at most `Math.ceil(topN / 4)` rows, the same
-  cap as non-diff output. `selectLargestChanges` ranks its rows by the size of
-  the change in either direction and drops unchanged rows. Each `%` cell reads
-  `base% → current%`, each a share of that side's entity value
-- Omit a section a non-diff input would omit. In a section with rows on either
-  side but no change, print `unchangedDiffSentence` in place of the partitions
+9. Run `pnpm check`. If `check-demo` fails, run `pnpm update-demo`, which
+   requires `vhs` and `gifsicle`. If `check-diff-matching` fails, the change
+   altered which entities pair, though no step of this skill requires that. Find
+   the edit responsible and revert it instead of updating the scores
 
 # Scoring the pairing
 
@@ -225,24 +157,12 @@ To score a pairing:
   counts for more
 - Describe the new tables in the module comment of `index.ts`, and commit their
   scores with `pnpm update-diff-matching`. The diff of `scores.txt` must only
-  add rows. Treat a changed or removed row as a failure of step 14
-
-# Wording
-
-- A ranking's opening sentence changes from `rankingSentence`
-  (`<Rows> with the most <amount>.`) to `diffRankingSentence`
-  (`<Rows> with the largest <increase|decrease> in <amount>.`), under each
-  partition heading rather than the measure heading
-- A breakdown's `<Rows> with the largest <contribution>` becomes
-  `<Rows> with the largest change in <contribution>`
-- Keep the non-diff headings (`Hottest functions`, `Lines`, `Retainer paths`)
-- Share a sentence between diff and non-diff output by passing the varying
-  phrase, not by writing the template twice
+  add rows. Treat a changed or removed row as a failure of step 9
 
 # Fixing mistakes
 
 - A row shows as both `removed` and `new` where the sides have the same row: the
   rows paired by a key built per side. Pair them through the entity diff instead
-- A section heads its partitions with `Regressions` for a metric whose
-  improvement direction is unknown: the code bypassed
-  `formatDiffPartitionSections`
+- A single input's output changed: a row of it was merged by key, dropped for a
+  value of 0, or reordered among ties. Keep the order the input recorded, and
+  see `selectLargest` in `src/modalities/ranking.ts` for rows of 0
