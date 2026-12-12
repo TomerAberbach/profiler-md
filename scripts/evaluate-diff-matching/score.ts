@@ -3,6 +3,7 @@ import {
   lineMatcher,
   matchDiffedInputEntries,
 } from '../../src/modalities/diff.ts'
+import type { FunctionMetrics } from '../../src/modalities/function/index.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
 import type { Func, FunctionInput } from './inputs.ts'
 import {
@@ -66,7 +67,10 @@ export const evaluate = (
   const currentBySourceReference =
     sourceReferenceMap && functionsBySourceReference(current, options)
   const inputTotal = totalOf(base)
-  const matchLines = lineMatcher<LineMetrics>({ base, current })
+  const matchLines = lineMatcher<FunctionMetrics>({
+    base,
+    current,
+  })
 
   /**
    * The current functions the ground truth pairs a base function with, the
@@ -250,13 +254,8 @@ export const sourceReferenceKey = (
 const totalOf = (entity: Func | FunctionInput): number =>
   `totalCount` in entity ? entity.totalCount : (entity.totalValues[0] ?? 0)
 
-type LineMetrics =
-  Func[`lineToMetrics`] extends ReadonlyMap<number, infer Metrics>
-    ? Metrics
-    : never
-
-const lineTotalOf = (metrics: LineMetrics): number =>
-  `count` in metrics ? metrics.count : (metrics[0] ?? 0)
+const lineTotalOf = ({ count, values }: FunctionMetrics): number =>
+  count ?? values[0] ?? 0
 
 /**
  * The outcome of the diff pairing a base entity with {@link current}, given

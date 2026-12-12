@@ -1,12 +1,12 @@
 import { formatProfileName } from '../format.ts'
-import { functionEntities } from '../function/index.ts'
+import { diffFunctionInputs, functionEntities } from '../function/index.ts'
 import type { ModalitySpec } from '../spec.ts'
 import { CallGraphAggregator, callGraphMeasuresOf } from './aggregate.ts'
 import type {
   AggregatedCallGraph,
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
-import { diffAggregatedCallGraphs, matchCallGraphs } from './diff.ts'
+import { matchCallGraphs } from './diff.ts'
 import type { CallGraphMatch } from './diff.ts'
 import { formatCallGraph, formatCallGraphDiff } from './format.ts'
 import type { CallGraph } from './type.ts'
@@ -26,7 +26,7 @@ export const callGraphModalitySpec = {
     ),
   formatDiff: (base, current, match, options) =>
     formatCallGraphDiff(
-      diffAggregatedCallGraphs(base, current, match, options),
+      diffFunctionInputs(base, current, match, options),
       options,
     ),
   ...functionEntities<AggregatedCallGraphFunction>(),

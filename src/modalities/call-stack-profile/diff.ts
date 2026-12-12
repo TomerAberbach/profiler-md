@@ -1,33 +1,18 @@
 import { toOneLine } from '../../helpers/format.ts'
-import type {
-  FormattingProfileToMdOptions,
-  FunctionCategory,
-} from '../../options.ts'
-import type { Diff, FunctionIdIndexes } from '../diff.ts'
-import {
-  copyMergedIdentities,
-  functionIdIndexes,
-  matchDiffedInputEntries,
-  matchDiffedMaps,
-} from '../diff.ts'
+import type { FunctionInputDiff } from '../function/index.ts'
+import { matchDiffedMetric, matchDiffedMetrics } from '../metric.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
-import {
-  matchDiffedMetric,
-  matchDiffedMetrics,
-  warnUnmatchedMetrics,
-} from '../metric.ts'
 import type { DiffInputMatch } from '../spec.ts'
 import type {
   AggregatedCallStackProfile,
-  AggregatedCallStackProfileCategoryMetrics,
-  AggregatedCallStackProfileFunction,
   CallStackProfileMeasures,
 } from './aggregate.ts'
 
-export type AggregatedCallStackProfileDiff = {
-  base: AggregatedCallStackProfile
-  current: AggregatedCallStackProfile
+export type AggregatedCallStackProfileDiff =
+  FunctionInputDiff<AggregatedCallStackProfile> & CallStackProfileMatch
 
+/** What a diff of two call stack profiles compares them by. */
+export type CallStackProfileMatch = {
   /** Metrics recorded in both the base and current profiles. */
   metrics: DiffMetric[]
 
@@ -37,45 +22,7 @@ export type AggregatedCallStackProfileDiff = {
    * diff pairs inputs written in any two formats.
    */
   countMetric: Metric | null
-
-  /**
-   * Function category to that category's metrics in each profile. Each side's
-   * values are indexed like {@link AggregatedCallStackProfileFunctionDiff}'s.
-   */
-  categoryToMetrics: Map<
-    FunctionCategory,
-    Diff<AggregatedCallStackProfileCategoryMetrics>
-  >
-
-  /** Functions called in either profile, matched across the two. */
-  functions: AggregatedCallStackProfileFunctionDiff[]
-
-  /** Each side's function IDs mapped to their index in {@link functions}. */
-  functionIdIndexes: FunctionIdIndexes
 }
-
-/**
- * A function matched across the base and current profiles by name and location,
- * ignoring line and column.
- *
- * The name, location, and category come from the current profile when the
- * function is present in it, and from the base profile otherwise.
- *
- * Each side's values are indexed by that side's profile's
- * {@link AggregatedCallStackProfile.metrics}; read them using
- * {@link DiffMetric.baseIndex} and {@link DiffMetric.currentIndex}.
- */
-export type AggregatedCallStackProfileFunctionDiff = Pick<
-  AggregatedCallStackProfileFunction,
-  `name` | `location` | `category`
-> &
-  Diff<AggregatedCallStackProfileFunction>
-
-/** What a diff of two call stack profiles compares them by. */
-export type CallStackProfileMatch = Pick<
-  AggregatedCallStackProfileDiff,
-  `metrics` | `countMetric`
->
 
 /**
  * Matches the metrics two profiles share, and what one count of both measures.
@@ -105,40 +52,6 @@ export const matchCallStackProfiles = (
     }
   }
   return { type: `matched`, match: { metrics, countMetric } }
-}
-
-export const diffAggregatedCallStackProfiles = (
-  base: AggregatedCallStackProfile,
-  current: AggregatedCallStackProfile,
-  { metrics, countMetric }: CallStackProfileMatch,
-  options: FormattingProfileToMdOptions,
-): AggregatedCallStackProfileDiff => {
-  warnUnmatchedMetrics(base.metrics, current.metrics, metrics, options.logger)
-
-  const matches = matchDiffedInputEntries(
-    base,
-    current,
-    ({ functions }) => functions,
-    options,
-  )
-  copyMergedIdentities(matches)
-  const functions = matches.map(({ base: baseFunc, current: currentFunc }) => {
-    const { name, location, category } = (currentFunc ?? baseFunc)!
-    return { name, location, category, base: baseFunc, current: currentFunc }
-  })
-
-  return {
-    base,
-    current,
-    metrics,
-    countMetric,
-    categoryToMetrics: matchDiffedMaps(
-      base.categoryToMetrics,
-      current.categoryToMetrics,
-    ),
-    functions,
-    functionIdIndexes: functionIdIndexes(functions),
-  }
 }
 
 // A count metric's column noun names the counted thing ("samples", "objects").

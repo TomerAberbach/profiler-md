@@ -41,7 +41,6 @@ import {
   measuresOf,
   NEGLIGIBLE_SHARE,
   selfRankedFunctions,
-  selfValueOf,
 } from '../../src/modalities/call-stack-profile/measure.ts'
 import {
   calleesOf,
@@ -52,6 +51,7 @@ import type {
   CallTree,
   CallTreeRoot,
 } from '../../src/modalities/call-stack-profile/tree/index.ts'
+import { selfValueOf } from '../../src/modalities/function/index.ts'
 import type { Measure } from '../../src/modalities/function/index.ts'
 import { resolveProfileToMdOptions } from '../../src/options.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'

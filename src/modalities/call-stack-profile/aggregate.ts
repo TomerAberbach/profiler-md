@@ -181,7 +181,7 @@ const otherSideFunctionKeys = ({
  * An aggregation of data from every observation of functions with a given
  * category within a profile.
  */
-export type AggregatedCallStackProfileCategoryMetrics = {
+type AggregatedCallStackProfileCategoryMetrics = {
   /** The number of observations recorded for functions with this category. */
   count: number
 
@@ -261,7 +261,7 @@ export type AggregatedCallStackProfileFunction = {
  * An aggregation of observations recorded at a given line within a function's
  * body.
  */
-export type AggregatedCallStackProfileLineMetrics = {
+type AggregatedCallStackProfileLineMetrics = {
   /**
    * The number of observations recorded directly within the function's body at
    * this line.

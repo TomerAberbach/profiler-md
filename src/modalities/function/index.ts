@@ -1,4 +1,7 @@
 export * from './entities.ts'
 export * from './measure.ts'
+export * from './neighbors.ts'
+export * from './category-table.ts'
+export * from './diff.ts'
 export * from './table.ts'
 export * from './ranking.ts'

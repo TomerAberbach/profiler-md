@@ -11,7 +11,7 @@ import { metricCell, metricColumnNouns, phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import { codeCell, locationCell, shareCell, textCell } from '../table.ts'
 import type { Column, Table } from '../table.ts'
-import type { MeasureColumns } from './measure.ts'
+import type { FunctionMetrics, MeasureColumns } from './measure.ts'
 
 export type FunctionMeasureRow = MeasureRow & { func: NamedFunction }
 
@@ -120,7 +120,7 @@ export const measureColumns = ({
  */
 export type CategoryRow = {
   category: FunctionCategory
-  stats: { values: Float64Array; count: number }
+  stats: FunctionMetrics
   /** Maps each metric column to its index in {@link stats}. */
   indices: number[]
   total: number
@@ -133,7 +133,9 @@ export const categoryColumns = (
 ): Table<CategoryRow> => {
   const columnNouns = metricColumnNouns(metrics)
   const primaryValueOf = (row: CategoryRow): number =>
-    metrics.length === 0 ? row.stats.count : row.stats.values[row.indices[0]!]!
+    metrics.length === 0
+      ? (row.stats.count ?? 0)
+      : row.stats.values[row.indices[0]!]!
 
   return [
     {
@@ -156,7 +158,7 @@ export const categoryColumns = (
             header: metricHeader(countMetric),
             primary: metrics.length === 0,
             cellOf: (row: CategoryRow) =>
-              metricCell(row.stats.count, countMetric),
+              metricCell(row.stats.count ?? 0, countMetric),
           } satisfies Column<CategoryRow>,
         ]
       : []),

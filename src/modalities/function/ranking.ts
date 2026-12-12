@@ -21,7 +21,13 @@ import {
   subsectionCategories,
   subsectionDiffCategories,
 } from '../category.ts'
-import type { Diff, DiffedLine, DiffSides, LineMatcher } from '../diff.ts'
+import type {
+  Diff,
+  DiffedLine,
+  DiffSides,
+  FunctionIdMatcher,
+  LineMatcher,
+} from '../diff.ts'
 import {
   breakdownLimit,
   formatDiffMeasureSections,
@@ -36,64 +42,38 @@ import { phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import type { AggregatedProfileEntry } from '../registry.ts'
 import { formatDiffTable, formatTable } from '../table.ts'
-import type { DiffMeasure, Measure } from './measure.ts'
+import { selfValueOf, totalValueOf } from './measure.ts'
+import type { DiffMeasure, FunctionMetrics, Measure } from './measure.ts'
+import { formatDiffNeighbors, formatHottestNeighbors } from './neighbors.ts'
+import type { NeighborColumnsOf, Neighbors } from './neighbors.ts'
 import { functionColumns, lineColumns } from './table.ts'
 
-/**
- * How a modality's functions are ranked: its self and total directions, and
- * how to read the metrics it records per line.
- */
-export type FunctionRanking<
-  Func,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
-> = {
-  self: Direction & { type: `self` }
-  total: Direction & { type: `total` }
+/** What a modality's rankings of functions by self and total value show. */
+export type FunctionRanking<Func> = {
+  /** The neighbors each function's self value is attributed to. */
+  selfNeighbors: readonly Neighbors<Func>[]
 
-  /** A line's values, indexed like the input's metrics. */
-  lineValuesOf: (metrics: LineMetrics) => Float64Array
+  /** The neighbors each function's total value is attributed to. */
+  totalNeighbors: readonly Neighbors<Func>[]
 
-  /** A line's count, or 0 when the input counts nothing. */
-  lineCountOf: (metrics: LineMetrics) => number
-}
-
-/** The value accessors and phrasing of a self or total function ranking. */
-export type FunctionDirection<Func> = {
-  type: `self` | `total`
-  valueOf: (measure: Measure, func: Func) => number
-
-  /** The function's count, or 0 when the input counts nothing. */
-  countOf: (func: Func) => number
-
-  /** What a value of {@link metric} measures in this direction. */
-  descriptionOf: (metric: Metric) => Phrase
-}
-
-/** What a ranking passes to the breakdowns of the functions it shows. */
-type Breakdown<Direction, Func, RankingMeasure> = {
-  direction: Direction
-  funcs: Func[]
-  measure: RankingMeasure
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}
-
-/** What a single input's ranking passes to its breakdowns. */
-type HottestBreakdown<Direction, Func> = Breakdown<Direction, Func, Measure> & {
-  context: ProfileToMdContext
+  /** What a total value of {@link metric} measures. */
+  totalDescriptionOf: (metric: Metric) => Phrase
 }
 
 /** A function a {@link FunctionRanking} ranks. */
-type RankedFunction<LineMetrics> = DeepReadonly<AggregatedProfileEntry> &
+type RankedFunction = DeepReadonly<AggregatedProfileEntry> &
   NamedFunction & {
     category: FunctionCategory
-    lineToMetrics: ReadonlyMap<number, LineMetrics>
+    selfValues: Float64Array
+    selfCount?: number
+    totalValues: Float64Array
+    totalCount?: number
+    lineToMetrics: ReadonlyMap<number, FunctionMetrics>
 
     /** The lines of the code inlined into the function from each other file. */
     inlinedLines?: readonly {
       location: SourceLocation
-      lineToMetrics: ReadonlyMap<number, LineMetrics>
+      lineToMetrics: ReadonlyMap<number, FunctionMetrics>
     }[]
   }
 
@@ -105,48 +85,40 @@ type RankedFunctionDiff<Func> = NamedFunction & {
 /**
  * The `Hottest functions` section: a ranking by self value, then one by total
  * value, each followed by its breakdowns. The self ranking's breakdowns open
- * with `Lines`, followed by those {@link formatBreakdowns} returns.
+ * with `Lines`, followed by its neighbors.
  */
-export const formatHottestFunctions = <
-  Func extends RankedFunction<LineMetrics>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
+export const formatHottestFunctions = <Func extends RankedFunction>({
   ranking,
   functions,
   context,
   measure,
   options,
   headingLevel,
-  formatBreakdowns,
+  neighborColumnsOf,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
+  ranking: FunctionRanking<Func>
   functions: readonly Func[]
   context: ProfileToMdContext
   measure: Measure
   options: FormattingProfileToMdOptions
   headingLevel: number
 
-  /** The breakdowns of the functions a direction's ranking shows. */
-  formatBreakdowns: (
-    breakdown: HottestBreakdown<Direction, Func>,
-  ) => RootContent[]
+  neighborColumnsOf: NeighborColumnsOf<Func>
 }): RootContent[] => {
   // Resolved once for both rankings: a category earns a subsection by its
   // share of the shown functions' self value, which the ranking it appears
   // under doesn't change.
   const categories = subsectionCategories({
     entries: functions.filter(func => options.showEntry(func, context)),
-    selfValueOf: func => ranking.self.valueOf(measure, func),
+    selfValueOf: func => selfValueOf(measure, func),
     categoryOf: func => func.category,
     minCategoryShare: options.minCategoryShare,
   })
 
   return formatSectionGroup(
     [heading(headingLevel, `Hottest functions`)],
-    [ranking.self, ranking.total].flatMap(direction =>
+    directionsOf(ranking).flatMap(direction =>
       formatDirectionFunctions({
-        ranking,
         direction,
         functions,
         context,
@@ -154,18 +126,33 @@ export const formatHottestFunctions = <
         categories,
         options,
         headingLevel: headingLevel + 1,
-        formatBreakdowns,
+        neighborColumnsOf,
       }),
     ),
   )
 }
 
-const formatDirectionFunctions = <
-  Func extends RankedFunction<LineMetrics>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
-  ranking,
+/** The phrasing and breakdowns of a self or total function ranking. */
+type FunctionDirection<Func> = {
+  type: `self` | `total`
+  descriptionOf: (metric: Metric) => Phrase
+  neighbors: readonly Neighbors<Func>[]
+}
+
+const directionsOf = <Func>({
+  selfNeighbors,
+  totalNeighbors,
+  totalDescriptionOf,
+}: FunctionRanking<Func>): FunctionDirection<Func>[] => [
+  { type: `self`, descriptionOf: selfDescriptionOf, neighbors: selfNeighbors },
+  {
+    type: `total`,
+    descriptionOf: totalDescriptionOf,
+    neighbors: totalNeighbors,
+  },
+]
+
+const formatDirectionFunctions = <Func extends RankedFunction>({
   direction,
   functions,
   context,
@@ -173,29 +160,20 @@ const formatDirectionFunctions = <
   categories,
   options,
   headingLevel,
-  formatBreakdowns,
+  neighborColumnsOf,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
-  direction: Direction
+  direction: FunctionDirection<Func>
   functions: readonly Func[]
   context: ProfileToMdContext
   measure: Measure
   categories: FunctionCategory[]
   options: FormattingProfileToMdOptions
   headingLevel: number
-  formatBreakdowns: (
-    breakdown: HottestBreakdown<Direction, Func>,
-  ) => RootContent[]
+  neighborColumnsOf: NeighborColumnsOf<Func>
 }): RootContent[] => {
-  const valueOf = (func: Func) => direction.valueOf(measure, func)
+  const valueOf = (func: Func) => directionValueOf(direction, measure, func)
   const entityRanking = rankEntities({
-    entities: rankedFunctions(
-      direction.valueOf,
-      functions,
-      measure,
-      context,
-      options,
-    ),
+    entities: rankedFunctions(valueOf, functions, context, options),
     categories,
     valueOf,
     topN: options.topN,
@@ -217,7 +195,7 @@ const formatDirectionFunctions = <
           funcs.map(func => ({
             func,
             value: valueOf(func),
-            count: direction.countOf(func),
+            count: directionCountOf(direction, func),
             total: measure.total,
           })),
         ),
@@ -227,15 +205,16 @@ const formatDirectionFunctions = <
     }),
     ...(direction.type === `self`
       ? formatHottestLines({
-          ranking,
           funcs: displayedEntities,
           measure,
           options,
           headingLevel: headingLevel + 1,
         })
       : []),
-    ...formatBreakdowns({
-      direction,
+    ...formatHottestNeighbors({
+      direction: direction.type,
+      neighbors: direction.neighbors,
+      columnsOf: neighborColumnsOf,
       funcs: displayedEntities,
       measure,
       context,
@@ -245,6 +224,20 @@ const formatDirectionFunctions = <
   ]
 }
 
+const directionValueOf = (
+  { type }: Pick<FunctionDirection<never>, `type`>,
+  measure: Measure,
+  func: RankedFunction | undefined,
+): number =>
+  func === undefined
+    ? 0
+    : (type === `self` ? selfValueOf : totalValueOf)(measure, func)
+
+const directionCountOf = (
+  { type }: Pick<FunctionDirection<never>, `type`>,
+  { selfCount = 0, totalCount = 0 }: RankedFunction,
+): number => (type === `self` ? selfCount : totalCount)
+
 /**
  * The functions a direction's ranking ranks: those the entry filter shows that
  * have a value in the direction.
@@ -252,29 +245,20 @@ const formatDirectionFunctions = <
 export const rankedFunctions = <
   Func extends DeepReadonly<AggregatedProfileEntry>,
 >(
-  valueOf: FunctionDirection<Func>[`valueOf`],
+  valueOf: (func: Func) => number,
   functions: readonly Func[],
-  measure: Measure,
   context: ProfileToMdContext,
   { showEntry }: FormattingProfileToMdOptions,
 ): Func[] =>
-  functions.filter(
-    func => valueOf(measure, func) !== 0 && showEntry(func, context),
-  )
+  functions.filter(func => valueOf(func) !== 0 && showEntry(func, context))
 
-const formatHottestLines = <
-  Func extends RankedFunction<LineMetrics>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
-  ranking,
+const formatHottestLines = ({
   funcs,
   measure,
   options,
   headingLevel,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
-  funcs: Func[]
+  funcs: RankedFunction[]
   measure: Measure
   options: FormattingProfileToMdOptions
   headingLevel: number
@@ -288,12 +272,12 @@ const formatHottestLines = <
       ),
     ],
     funcs.flatMap(func => {
-      const hottestLines = selectHottestLines(ranking, func, measure, options)
+      const hottestLines = selectHottestLines(func, measure, options)
       if (hottestLines.length === 0) {
         return []
       }
 
-      const selfValue = ranking.self.valueOf(measure, func)
+      const selfValue = selfValueOf(measure, func)
       return [
         formatFunctionHeading(headingLevel + 1, func, options),
         formatTable(
@@ -309,13 +293,8 @@ const formatHottestLines = <
  * The lines with the largest values among {@link func}'s, at most a quarter of
  * the top N.
  */
-const selectHottestLines = <
-  Func extends RankedFunction<LineMetrics>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->(
-  ranking: FunctionRanking<Func, LineMetrics, Direction>,
-  func: Func,
+const selectHottestLines = (
+  func: RankedFunction,
   measure: Measure,
   options: FormattingProfileToMdOptions,
 ): HottestLine[] => {
@@ -325,8 +304,8 @@ const selectHottestLines = <
     ...(func.inlinedLines ?? []),
   ]) {
     for (const [line, metrics] of lineToMetrics) {
-      const count = ranking.lineCountOf(metrics)
-      const value = measure.valueOf(ranking.lineValuesOf(metrics), count)
+      const count = metrics.count ?? 0
+      const value = measure.valueOf(metrics.values, count)
       if (value !== 0) {
         lines.push({ location, line, value, count })
       }
@@ -346,12 +325,7 @@ type HottestLine = {
 }
 
 /** The diffing counterpart to {@link formatHottestFunctions}. */
-export const formatDiffFunctions = <
-  Func extends RankedFunction<LineMetrics>,
-  FuncDiff extends RankedFunctionDiff<Func>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
+export const formatDiffFunctions = <Func extends RankedFunction>({
   ranking,
   diff,
   shownFunctions,
@@ -359,38 +333,37 @@ export const formatDiffFunctions = <
   measure,
   options,
   headingLevel,
-  formatDiffBreakdowns,
+  matchFunctionIds,
+  neighborColumnsOf,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
-  diff: DiffSides & { functions: readonly FuncDiff[] }
+  ranking: FunctionRanking<Func>
+  diff: DiffSides & { functions: readonly RankedFunctionDiff<Func>[] }
 
   /** The diff's functions the entry filter shows. */
-  shownFunctions: readonly FuncDiff[]
-  matchLines: LineMatcher<LineMetrics>
+  shownFunctions: readonly RankedFunctionDiff<Func>[]
+  matchLines: LineMatcher<FunctionMetrics>
   measure: DiffMeasure
   options: FormattingProfileToMdOptions
   headingLevel: number
 
-  /** The breakdowns of the functions a direction's rankings show. */
-  formatDiffBreakdowns: (
-    breakdown: Breakdown<Direction, FuncDiff, DiffMeasure>,
-  ) => RootContent[]
+  matchFunctionIds: FunctionIdMatcher
+  neighborColumnsOf: NeighborColumnsOf<Func>
 }): RootContent[] => {
   // Resolved once for both rankings, as in `formatHottestFunctions`.
   const categories = subsectionDiffCategories({
     entries: shownFunctions,
-    baseSelfValueOf: func => sideValueOf(ranking.self, measure.base, func.base),
+    baseSelfValueOf: func =>
+      directionValueOf({ type: `self` }, measure.base, func.base),
     currentSelfValueOf: func =>
-      sideValueOf(ranking.self, measure.current, func.current),
+      directionValueOf({ type: `self` }, measure.current, func.current),
     categoryOf: func => func.category,
     minCategoryShare: options.minCategoryShare,
   })
 
   return formatSectionGroup(
     [heading(headingLevel, `Hottest functions`)],
-    [ranking.self, ranking.total].flatMap(direction =>
+    directionsOf(ranking).flatMap(direction =>
       formatDiffDirectionFunctions({
-        ranking,
         direction,
         diff,
         matchLines,
@@ -398,19 +371,14 @@ export const formatDiffFunctions = <
         categories,
         options,
         headingLevel: headingLevel + 1,
-        formatDiffBreakdowns,
+        matchFunctionIds,
+        neighborColumnsOf,
       }),
     ),
   )
 }
 
-const formatDiffDirectionFunctions = <
-  Func extends RankedFunction<LineMetrics>,
-  FuncDiff extends RankedFunctionDiff<Func>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
-  ranking,
+const formatDiffDirectionFunctions = <Func extends RankedFunction>({
   direction,
   diff,
   matchLines,
@@ -418,27 +386,26 @@ const formatDiffDirectionFunctions = <
   categories,
   options,
   headingLevel,
-  formatDiffBreakdowns,
+  matchFunctionIds,
+  neighborColumnsOf,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
-  direction: Direction
-  diff: DiffSides & { functions: readonly FuncDiff[] }
-  matchLines: LineMatcher<LineMetrics>
+  direction: FunctionDirection<Func>
+  diff: DiffSides & { functions: readonly RankedFunctionDiff<Func>[] }
+  matchLines: LineMatcher<FunctionMetrics>
   measure: DiffMeasure
   categories: FunctionCategory[]
   options: FormattingProfileToMdOptions
   headingLevel: number
-  formatDiffBreakdowns: (
-    breakdown: Breakdown<Direction, FuncDiff, DiffMeasure>,
-  ) => RootContent[]
+  matchFunctionIds: FunctionIdMatcher
+  neighborColumnsOf: NeighborColumnsOf<Func>
 }): RootContent[] => {
   const { metric } = measure
 
   const sideRowOf = (side: Measure, func: Func | undefined) =>
     func && {
       func,
-      value: direction.valueOf(side, func),
-      count: direction.countOf(func),
+      value: directionValueOf(direction, side, func),
+      count: directionCountOf(direction, func),
       total: side.total,
     }
   return formatDiffMeasureSections({
@@ -451,8 +418,12 @@ const formatDiffDirectionFunctions = <
     ranking: selectDiffEntities(
       diff.functions.map(func => ({
         entity: func,
-        baseValue: sideValueOf(direction, measure.base, func.base),
-        currentValue: sideValueOf(direction, measure.current, func.current),
+        baseValue: directionValueOf(direction, measure.base, func.base),
+        currentValue: directionValueOf(
+          direction,
+          measure.current,
+          func.current,
+        ),
       })),
       diff,
       options,
@@ -466,7 +437,6 @@ const formatDiffDirectionFunctions = <
     formatDetailSections: funcs => [
       ...(direction.type === `self`
         ? formatDiffLines({
-            ranking,
             funcs,
             matchLines,
             measure,
@@ -474,8 +444,12 @@ const formatDiffDirectionFunctions = <
             headingLevel: headingLevel + 1,
           })
         : []),
-      ...formatDiffBreakdowns({
-        direction,
+      ...formatDiffNeighbors({
+        direction: direction.type,
+        neighbors: direction.neighbors,
+        columnsOf: neighborColumnsOf,
+        matchFunctionIds,
+        sides: diff,
         funcs,
         measure,
         options,
@@ -485,43 +459,34 @@ const formatDiffDirectionFunctions = <
   })
 }
 
-const formatDiffLines = <
-  Func extends RankedFunction<LineMetrics>,
-  LineMetrics,
-  Direction extends FunctionDirection<Func>,
->({
-  ranking,
+const formatDiffLines = <Func extends RankedFunction>({
   funcs,
   matchLines,
   measure,
   options,
   headingLevel,
 }: {
-  ranking: FunctionRanking<Func, LineMetrics, Direction>
   funcs: RankedFunctionDiff<Func>[]
-  matchLines: LineMatcher<LineMetrics>
+  matchLines: LineMatcher<FunctionMetrics>
   measure: DiffMeasure
   options: FormattingProfileToMdOptions
   headingLevel: number
 }): RootContent[] => {
   const columns = lineColumns(measure, options)
-  const lineValueOf = (side: Measure, line: DiffedLine<LineMetrics>) =>
-    side.valueOf(
-      ranking.lineValuesOf(line.metrics),
-      ranking.lineCountOf(line.metrics),
-    )
+  const lineValueOf = (side: Measure, line: DiffedLine<FunctionMetrics>) =>
+    side.valueOf(line.metrics.values, line.metrics.count ?? 0)
   const sideRowOf = (
     side: Measure,
     func: Func | undefined,
-    line: DiffedLine<LineMetrics> | undefined,
+    line: DiffedLine<FunctionMetrics> | undefined,
   ) =>
     func &&
     line && {
       location: line.location,
       line: line.line,
       value: lineValueOf(side, line),
-      count: ranking.lineCountOf(line.metrics),
-      total: ranking.self.valueOf(side, func),
+      count: line.metrics.count ?? 0,
+      total: selfValueOf(side, func),
     }
   return formatSectionGroup(
     [
@@ -559,12 +524,12 @@ const formatDiffLines = <
  * The paired lines whose values changed the most either way, at most a quarter
  * of the top N.
  */
-const selectChangedLines = <LineMetrics>(
-  lines: Diff<DiffedLine<LineMetrics>>[],
-  lineValueOf: (side: Measure, line: DiffedLine<LineMetrics>) => number,
+const selectChangedLines = (
+  lines: Diff<DiffedLine<FunctionMetrics>>[],
+  lineValueOf: (side: Measure, line: DiffedLine<FunctionMetrics>) => number,
   measure: DiffMeasure,
   options: FormattingProfileToMdOptions,
-): Diff<DiffedLine<LineMetrics>>[] =>
+): Diff<DiffedLine<FunctionMetrics>>[] =>
   selectLargestChanges(
     lines.map(line => ({
       ...line,
@@ -576,15 +541,8 @@ const selectChangedLines = <LineMetrics>(
     ({ change }) => change,
   )
 
-/** {@link func}'s value on one side of a diff, or 0 when the side lacks it. */
-const sideValueOf = <Func>(
-  direction: FunctionDirection<Func>,
-  side: Measure,
-  func: Func | undefined,
-): number => (func === undefined ? 0 : direction.valueOf(side, func))
-
 /** What a self value of {@link metric} measures. */
-export const selfDescriptionOf = (metric: Metric): Phrase =>
+const selfDescriptionOf = (metric: Metric): Phrase =>
   phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function body, excluding callees`
 
 const directionTitle = (type: `self` | `total`, metric: Metric): Phrase =>

@@ -16,6 +16,7 @@ import type {
 import { originSpecOf, resolveCountMetric } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
+import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
   ANONYMOUS_STACK_FRAME_FUNCTION,
@@ -54,7 +55,7 @@ export type AggregatedCallGraph = {
   functions: AggregatedCallGraphFunction[]
 }
 
-export type AggregatedCallGraphCategoryMetrics = {
+type AggregatedCallGraphCategoryMetrics = {
   /**
    * For each metric in {@link AggregatedCallGraph.metrics}, the summed self
    * values of functions with this category.
@@ -90,7 +91,7 @@ export type AggregatedCallGraphFunction = {
   totalValues: Float64Array
 
   /** 1-based line number to the self values recorded at that line. */
-  lineToMetrics: Map<number, Float64Array>
+  lineToMetrics: Map<number, FunctionMetrics>
 
   /** The lines of the code inlined into the function from each other file. */
   inlinedLines: AggregatedCallGraphInlinedLines[]
@@ -104,31 +105,19 @@ export type AggregatedCallGraphFunction = {
 
 type AggregatedCallGraphInlinedLines = {
   location: SourceLocation
-  lineToMetrics: Map<number, Float64Array>
+  lineToMetrics: Map<number, FunctionMetrics>
 }
 
-/** One function's recorded costs during calls from a given direct caller. */
-type AggregatedCallGraphCallerMetrics = {
+type AggregatedCallGraphCallerMetrics = AggregatedCallGraphArcMetrics & {
   caller: AggregatedCallGraphFunction
-
-  /** The number of calls the arc records. */
-  callCount: number
-
-  /** Whether every call is within a recursion cycle, so none has a cost. */
-  isRecursive: boolean
-
-  /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the function and its callees during calls from this caller, excluding
-   * the calls within a recursion cycle.
-   */
-  totalValues: Float64Array
 }
 
-/** One function's recorded costs during its calls to a given direct callee. */
-type AggregatedCallGraphCalleeMetrics = {
+type AggregatedCallGraphCalleeMetrics = AggregatedCallGraphArcMetrics & {
   callee: AggregatedCallGraphFunction
+}
 
+/** The calls from one function to another. */
+export type AggregatedCallGraphArcMetrics = {
   /** The number of calls the arc records. */
   callCount: number
 
@@ -137,8 +126,8 @@ type AggregatedCallGraphCalleeMetrics = {
 
   /**
    * For each metric in {@link AggregatedCallGraph.metrics}, the cost recorded
-   * in the callee and its callees during this function's calls to it, excluding
-   * the calls within a recursion cycle.
+   * in the callee and its callees during the calls, excluding the calls within
+   * a recursion cycle.
    */
   totalValues: Float64Array
 }
@@ -350,7 +339,7 @@ class FunctionsAggregator {
   #inlinedLineToMetrics(
     func: AggregatedCallGraphFunction,
     location: SourceLocation,
-  ): Map<number, Float64Array> {
+  ): Map<number, FunctionMetrics> {
     const key = `${func.id}\0${sourceReferenceId(location)}`
     let inlined = this.#keyToInlinedLines.get(key)
     if (!inlined) {
@@ -372,16 +361,16 @@ class FunctionsAggregator {
   }
 
   #aggregateLineCosts(
-    lineToMetrics: Map<number, Float64Array>,
+    lineToMetrics: Map<number, FunctionMetrics>,
     lineToValues: CallGraphFunction[`lineToValues`],
   ): void {
     for (const [line, values] of lineToValues) {
       let lineMetrics = lineToMetrics.get(line)
       if (!lineMetrics) {
-        lineMetrics = new Float64Array(this.#metrics.length)
+        lineMetrics = { values: new Float64Array(this.#metrics.length) }
         lineToMetrics.set(line, lineMetrics)
       }
-      addValues(lineMetrics, values)
+      addValues(lineMetrics.values, values)
     }
   }
 

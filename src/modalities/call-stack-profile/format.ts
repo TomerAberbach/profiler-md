@@ -11,7 +11,6 @@ import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import {
   capitalizePhrase,
   conjunctionPhrase,
-  formatSectionGroup,
   heading,
   paragraph,
   phraseText,
@@ -23,41 +22,39 @@ import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
 } from '../../options.ts'
-import { sortDiffCategories } from '../category.ts'
 import { functionIdMatcher, lineMatcher } from '../diff.ts'
-import type { Diff, FunctionIdMatcher } from '../diff.ts'
+import type { Diff } from '../diff.ts'
 import {
-  breakdownLimit,
   diffRankingSentence,
   formatBaseURLNote,
   formatDiffPartitionSections,
-  formatFunctionHeading,
   formatMeasureSections,
   formatTitle,
   formatZeroTotalNote,
   rankDiffEntities,
   rankingSentence,
   resolveEntryFilter,
-  selectLargestChanges,
   showDiffEntity,
   unchangedDiffSentence,
 } from '../format.ts'
 import type { ActiveDiffEntity } from '../format.ts'
 import {
-  categoryColumns,
+  formatCategoryTable,
+  formatDiffCategoryTable,
   formatDiffFunctions,
   formatHottestFunctions,
   functionColumns,
   isZeroDiffTotal,
   isZeroTotal,
-  selfDescriptionOf,
+  selfValueOf,
+  totalValueOf,
 } from '../function/index.ts'
 import type {
   DiffMeasure,
-  FunctionDirection,
-  FunctionMeasureRow,
+  FunctionMetrics,
   FunctionRanking,
   Measure,
+  Neighbors,
 } from '../function/index.ts'
 import {
   formatProseChange,
@@ -73,20 +70,14 @@ import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileCallStack,
   AggregatedCallStackProfileFunction,
-  AggregatedCallStackProfileLineMetrics,
 } from './aggregate.ts'
-import type {
-  AggregatedCallStackProfileDiff,
-  AggregatedCallStackProfileFunctionDiff,
-} from './diff.ts'
+import type { AggregatedCallStackProfileDiff } from './diff.ts'
 import {
   diffMeasuresOf,
   firstMeasureWithValue,
   measuresOf,
   namingMetricsOf,
   NEGLIGIBLE_SHARE,
-  selfValueOf,
-  totalValueOf,
   zeroTotalScope,
 } from './measure.ts'
 import {
@@ -152,7 +143,7 @@ export const formatCallStackProfile = (
             measure,
             options: sectionOptions,
             headingLevel: sectionHeadingLevel,
-            formatBreakdowns: formatHottestNeighbors,
+            neighborColumnsOf: functionColumns,
           }),
           ...formatHottestCallStacks({
             callStacks,
@@ -361,253 +352,64 @@ const formatSummaryLine = (
   return phrasing`${totalsSummary} over ${counted} ${ratesSummary}.`
 }
 
-const formatCategoryTable = (
-  profile: AggregatedCallStackProfile,
-  measures: Measure[],
-): RootContent[] => {
-  const { metrics, countMetric, categoryToMetrics } = profile
-  const primaryMeasure = measures[0]!
-  const hottestCategories = [...categoryToMetrics].sort(
-    ([, metrics1], [, metrics2]) =>
-      Math.abs(primaryMeasure.valueOf(metrics2.values, metrics2.count)) -
-      Math.abs(primaryMeasure.valueOf(metrics1.values, metrics1.count)),
-  )
-  if (hottestCategories.length === 0) {
-    return []
-  }
-
-  const metricIndices = metrics.map((_, index) => index)
-  const firstTotal = primaryMeasure.total
-  return [
-    formatTable(
-      categoryColumns(metrics, countMetric),
-      hottestCategories.map(([category, stats]) => ({
-        category,
-        stats,
-        indices: metricIndices,
-        total: firstTotal,
-      })),
-    ),
-  ]
-}
-
-const formatHottestNeighbors = ({
-  measure,
-  funcs,
-  context,
-  direction,
-  options,
-  headingLevel,
-}: {
-  measure: Measure
-  funcs: AggregatedCallStackProfileFunction[]
-  context: ProfileToMdContext
-  direction: CallStackProfileDirection
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] =>
-  formatNeighborSections({
-    direction,
-    metric: measure.metric,
-    ranking: `the largest`,
-    headingLevel,
-    formatNeighbors: neighbors =>
-      funcs.flatMap(func =>
-        formatFunctionHottestNeighbors({
-          measure,
-          func,
-          context,
-          neighbors,
-          options,
-          headingLevel: headingLevel + 1,
-        }),
-      ),
-  })
-
-const formatFunctionHottestNeighbors = ({
-  measure,
-  func,
-  context,
-  neighbors,
-  options,
-  headingLevel,
-}: {
-  measure: Measure
-  func: AggregatedCallStackProfileFunction
-  context: ProfileToMdContext
-  neighbors: Neighbors
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => {
-  const hottestRows = selectTopN(
-    Array.from(
-      neighborRowsOf(measure, func, neighbors),
-      ([, row]) => row,
-    ).filter(row => options.showEntry(row.func, context) && row.value !== 0),
-    breakdownLimit(options),
-    row => Math.abs(row.value),
-  )
-  if (hottestRows.length === 0) {
-    return []
-  }
-
-  return [
-    formatFunctionHeading(headingLevel, func, options),
-    formatTable(
-      functionColumns(measure, neighbors.entity, options),
-      hottestRows,
-    ),
-  ]
-}
-
-/**
- * A section per kind of neighbor a direction has, each opened by a sentence
- * stating the {@link ranking} of the neighbors' contributions.
- */
-const formatNeighborSections = ({
-  direction,
-  metric,
-  ranking,
-  headingLevel,
-  formatNeighbors,
-}: {
-  direction: CallStackProfileDirection
-  metric: Metric
-  ranking: `the largest` | `the largest change in`
-  headingLevel: number
-  formatNeighbors: (neighbors: Neighbors) => RootContent[]
-}): RootContent[] =>
-  direction.neighbors.flatMap(neighbors => {
-    const { entity, share } = neighbors
-    return formatSectionGroup(
-      [
-        heading(headingLevel, `${entity}s`),
-        paragraph(
-          phrasing`${entity}s with ${ranking} contribution to each function's ${share} ${phraseOf(metric, `proseNoun`)}. Inlining can make ${entity.toLowerCase()} attribution imprecise${
-            // One observation counts toward each frame pair its call stack
-            // repeats the function in.
-            share === `total`
-              ? `, and percentages can sum to more than 100% for recursive calls`
-              : ``
-          }.`,
-        ),
-      ],
-      formatNeighbors(neighbors),
-    )
-  })
-
-/** A function ranking direction, with the neighbors it breaks values down by. */
-type CallStackProfileDirection =
-  FunctionDirection<AggregatedCallStackProfileFunction> & {
-    /** The neighbors each function's value is attributed to. */
-    neighbors: readonly Neighbors[]
-  }
-
-/**
- * A function's callers or callees, each measured over the frame pairs it
- * shares with the function.
- */
-type Neighbors = {
-  entity: `Caller` | `Callee`
-
-  /** Which of the function's values the neighbors' values are shares of. */
-  share: `self` | `total`
-  metricsOf: (
-    func: AggregatedCallStackProfileFunction,
-  ) => Iterable<readonly [id: number, metrics: NeighborMetrics]>
-}
-
-/**
- * A caller or callee, measured over the frame pairs it shares with the
- * function.
- */
-type NeighborMetrics = {
-  func: AggregatedCallStackProfileFunction
-  values: Float64Array
-  count: number
-}
-
-const SELF_CALLERS: Neighbors = {
+const SELF_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
   entity: `Caller`,
-  share: `self`,
-  metricsOf: func =>
-    func.callerIdToMetrics
-      .entries()
-      .map(([id, { caller, selfValues, selfCount }]) => [
-        id,
-        { func: caller, values: selfValues, count: selfCount },
-      ]),
+  caveat: ``,
+  rowsOf: (func, measure) =>
+    func.callerIdToMetrics.entries().map(([id, metrics]) => [
+      id,
+      {
+        func: metrics.caller,
+        value: selfValueOf(measure, metrics),
+        count: metrics.selfCount,
+        total: selfValueOf(measure, func),
+      },
+    ]),
 }
 
-const TOTAL_CALLERS: Neighbors = {
+// One observation counts toward each frame pair its call stack repeats the
+// function in.
+const TOTAL_CAVEAT = `, and percentages can sum to more than 100% for recursive calls`
+
+const TOTAL_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
   entity: `Caller`,
-  share: `total`,
-  metricsOf: func =>
+  caveat: TOTAL_CAVEAT,
+  rowsOf: (func, measure) =>
     func.callerIdToMetrics.entries().map(([id, { caller }]) => {
       // The caller's callee metrics aggregate the same frame pairs.
-      const { totalValues, totalCount } = caller.calleeIdToMetrics.get(func.id)!
-      return [id, { func: caller, values: totalValues, count: totalCount }]
+      const metrics = caller.calleeIdToMetrics.get(func.id)!
+      return [
+        id,
+        {
+          func: caller,
+          value: totalValueOf(measure, metrics),
+          count: metrics.totalCount,
+          total: totalValueOf(measure, func),
+        },
+      ]
     }),
 }
 
-const CALLEES: Neighbors = {
+const CALLEES: Neighbors<AggregatedCallStackProfileFunction> = {
   entity: `Callee`,
-  share: `total`,
-  metricsOf: func =>
-    func.calleeIdToMetrics
-      .entries()
-      .map(([id, { callee, totalValues, totalCount }]) => [
-        id,
-        { func: callee, values: totalValues, count: totalCount },
-      ]),
+  caveat: TOTAL_CAVEAT,
+  rowsOf: (func, measure) =>
+    func.calleeIdToMetrics.entries().map(([id, metrics]) => [
+      id,
+      {
+        func: metrics.callee,
+        value: totalValueOf(measure, metrics),
+        count: metrics.totalCount,
+        total: totalValueOf(measure, func),
+      },
+    ]),
 }
 
-const FUNCTION_RANKING: FunctionRanking<
-  AggregatedCallStackProfileFunction,
-  AggregatedCallStackProfileLineMetrics,
-  CallStackProfileDirection
-> = {
-  self: {
-    type: `self`,
-    valueOf: selfValueOf,
-    countOf: func => func.selfCount,
-    descriptionOf: selfDescriptionOf,
-    neighbors: [SELF_CALLERS],
-  },
-  total: {
-    type: `total`,
-    valueOf: totalValueOf,
-    countOf: func => func.totalCount,
-    descriptionOf: metric =>
-      phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
-    neighbors: [TOTAL_CALLERS, CALLEES],
-  },
-  lineValuesOf: metrics => metrics.values,
-  lineCountOf: metrics => metrics.count,
-}
-
-/** A caller's or callee's row in a function's table. */
-type NeighborRow = FunctionMeasureRow & {
-  func: AggregatedCallStackProfileFunction
-}
-
-/**
- * The function's caller or callee rows keyed by each neighbor's ID, each a
- * share of the function's self or total value.
- */
-const neighborRowsOf = (
-  measure: Measure,
-  func: AggregatedCallStackProfileFunction,
-  { share, metricsOf }: Neighbors,
-): Iterable<readonly [id: number, row: NeighborRow]> => {
-  const total = (share === `self` ? selfValueOf : totalValueOf)(measure, func)
-  return Iterator.from(metricsOf(func)).map(
-    ([id, { func, values, count }]) =>
-      [
-        id,
-        { func, value: measure.valueOf(values, count), count, total },
-      ] as const,
-  )
+const FUNCTION_RANKING: FunctionRanking<AggregatedCallStackProfileFunction> = {
+  selfNeighbors: [SELF_CALLERS],
+  totalNeighbors: [TOTAL_CALLERS, CALLEES],
+  totalDescriptionOf: metric =>
+    phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees`,
 }
 
 export const formatCallStackProfileDiff = (
@@ -616,7 +418,7 @@ export const formatCallStackProfileDiff = (
 ): RootContent[] => {
   const headingLevel = 1
   const measures = diffMeasuresOf(diff)
-  const matchLines = lineMatcher(diff)
+  const matchLines = lineMatcher<FunctionMetrics>(diff)
   const matchFunctionIds = functionIdMatcher(diff)
   const sectionOptions = resolveEntryFilter({
     options,
@@ -660,8 +462,8 @@ export const formatCallStackProfileDiff = (
             measure,
             options: sectionOptions,
             headingLevel: sectionHeadingLevel,
-            formatDiffBreakdowns: breakdown =>
-              formatDiffNeighbors({ ...breakdown, diff, matchFunctionIds }),
+            matchFunctionIds,
+            neighborColumnsOf: functionColumns,
           }),
           ...formatDiffCallStacks({
             callStacks,
@@ -830,145 +632,6 @@ const formatRate = (rate: number, metric: Metric): Phrase => {
       return formatProseCount(rate, metric)
   }
 }
-
-const formatDiffCategoryTable = (
-  diff: AggregatedCallStackProfileDiff,
-  measures: DiffMeasure[],
-): RootContent[] => {
-  if (diff.categoryToMetrics.size === 0) {
-    return []
-  }
-
-  const metrics = diff.metrics.map(({ metric }) => metric)
-  const primaryMeasure = measures[0]!
-  const baseIndices = diff.metrics.map(metric => metric.baseIndex)
-  const currentIndices = diff.metrics.map(metric => metric.currentIndex)
-  const baseTotal = primaryMeasure.base.total
-  const currentTotal = primaryMeasure.current.total
-  const categories = sortDiffCategories(diff.categoryToMetrics, [
-    {
-      valueOf: ({ values, count }, side) =>
-        primaryMeasure[side].valueOf(values, count),
-      baseTotal,
-      currentTotal,
-    },
-  ])
-  return [
-    formatDiffTable(
-      categoryColumns(metrics, diff.countMetric),
-      categories.map(([category, { base, current }]) => ({
-        base: base && {
-          category,
-          stats: base,
-          indices: baseIndices,
-          total: baseTotal,
-        },
-        current: current && {
-          category,
-          stats: current,
-          indices: currentIndices,
-          total: currentTotal,
-        },
-      })),
-    ),
-  ]
-}
-
-type DiffDetailArgs = {
-  diff: AggregatedCallStackProfileDiff
-  matchFunctionIds: FunctionIdMatcher
-  measure: DiffMeasure
-  direction: CallStackProfileDirection
-  funcs: AggregatedCallStackProfileFunctionDiff[]
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}
-
-const formatDiffNeighbors = (args: DiffDetailArgs): RootContent[] => {
-  const { measure, direction, funcs, headingLevel } = args
-  return formatNeighborSections({
-    direction,
-    metric: measure.metric,
-    ranking: `the largest change in`,
-    headingLevel,
-    formatNeighbors: neighbors =>
-      funcs.flatMap(func =>
-        formatDiffFunctionNeighbors({
-          ...args,
-          func,
-          neighbors,
-          headingLevel: headingLevel + 1,
-        }),
-      ),
-  })
-}
-
-const formatDiffFunctionNeighbors = ({
-  diff,
-  matchFunctionIds,
-  measure,
-  func,
-  neighbors,
-  options,
-  headingLevel,
-}: DiffDetailArgs & {
-  func: AggregatedCallStackProfileFunctionDiff
-  neighbors: Neighbors
-}): RootContent[] => {
-  const changedRows = selectChangedNeighborRows({
-    diff,
-    matchFunctionIds,
-    measure,
-    func,
-    neighbors,
-    options,
-  })
-  if (changedRows.length === 0) {
-    return []
-  }
-
-  return [
-    formatFunctionHeading(headingLevel, func, options),
-    formatDiffTable(
-      functionColumns(measure, neighbors.entity, options),
-      changedRows,
-    ),
-  ]
-}
-
-/**
- * The function's caller or callee rows whose value changed the most either
- * way, among those the entry filter shows on either side.
- */
-const selectChangedNeighborRows = ({
-  diff,
-  matchFunctionIds,
-  measure,
-  func,
-  neighbors,
-  options,
-}: {
-  diff: AggregatedCallStackProfileDiff
-  matchFunctionIds: FunctionIdMatcher
-  measure: DiffMeasure
-  func: AggregatedCallStackProfileFunctionDiff
-  neighbors: Neighbors
-  options: FormattingProfileToMdOptions
-}): Diff<NeighborRow>[] =>
-  selectLargestChanges(
-    matchFunctionIds(
-      func.base && neighborRowsOf(measure.base, func.base, neighbors),
-      func.current && neighborRowsOf(measure.current, func.current, neighbors),
-    ).filter(({ base, current }) =>
-      showDiffEntity(
-        { base: base?.func, current: current?.func },
-        diff,
-        options.showEntry,
-      ),
-    ),
-    breakdownLimit(options),
-    ({ base, current }) => (current?.value ?? 0) - (base?.value ?? 0),
-  )
 
 const formatHottestCallStacks = ({
   callStacks,

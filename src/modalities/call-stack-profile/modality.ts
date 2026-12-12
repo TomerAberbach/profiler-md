@@ -1,5 +1,5 @@
 import { formatProfileName } from '../format.ts'
-import { functionEntities } from '../function/index.ts'
+import { diffFunctionInputs, functionEntities } from '../function/index.ts'
 import type { ModalitySpec } from '../spec.ts'
 import {
   CallStackProfileAggregator,
@@ -9,10 +9,7 @@ import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileFunction,
 } from './aggregate.ts'
-import {
-  diffAggregatedCallStackProfiles,
-  matchCallStackProfiles,
-} from './diff.ts'
+import { matchCallStackProfiles } from './diff.ts'
 import type { CallStackProfileMatch } from './diff.ts'
 import { formatCallStackProfile, formatCallStackProfileDiff } from './format.ts'
 import { namingMetricsOf } from './measure.ts'
@@ -40,7 +37,7 @@ export const callStackProfileModalitySpec = {
     ),
   formatDiff: (base, current, match, options) =>
     formatCallStackProfileDiff(
-      diffAggregatedCallStackProfiles(base, current, match, options),
+      diffFunctionInputs(base, current, match, options),
       options,
     ),
   ...functionEntities<AggregatedCallStackProfileFunction>(),
