@@ -252,29 +252,12 @@ export class ByteQueue {
   }
 
   /**
-   * Reads a signed 64-bit integer at `offset` as a number, big-endian by
-   * default. Requires `length >= offset + 8`.
-   */
-  public int64(offset: number, littleEndian = false): number {
-    return Number(
-      new DataView(this.#head(offset + 8).buffer).getBigInt64(
-        offset,
-        littleEndian,
-      ),
-    )
-  }
-
-  /**
-   * Reads an unsigned 64-bit integer at `offset` as a number, big-endian by
-   * default. A value above 2^53 is rounded to the nearest number. Requires
+   * Reads a big-endian signed 64-bit integer at `offset` as a number. Requires
    * `length >= offset + 8`.
    */
-  public uint64(offset: number, littleEndian = false): number {
+  public int64(offset: number): number {
     return Number(
-      new DataView(this.#head(offset + 8).buffer).getBigUint64(
-        offset,
-        littleEndian,
-      ),
+      new DataView(this.#head(offset + 8).buffer).getBigInt64(offset),
     )
   }
 
