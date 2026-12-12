@@ -94,7 +94,7 @@ const isV8HeapSnapshot = object({
 
 type V8HeapSnapshot = Decoded<typeof isV8HeapSnapshot>
 
-type SnapshotTables = {
+type SnapshotTables = FieldLayout & {
   nodeCount: number
   nodes: readonly number[]
   edges: readonly number[]
@@ -135,18 +135,16 @@ export const parseV8HeapSnapshot = (
   // DevTools derives the node count from the array rather than reading it, so
   // the parser does too.
   const nodeCount = nodes.length / fieldLayout.nodeFieldCount
-  const tables = { nodeCount, nodes, edges, strings, nodeTypes }
+  const tables = { ...fieldLayout, nodeCount, nodes, edges, strings, nodeTypes }
 
   const { nodeAdjacencyGraph, edgeCount } = computeNodeAdjacencyGraph(
     tables,
-    fieldLayout,
     recordTally,
   )
   const nodeOrdinalToLocation = computeNodeOrdinalToLocation(
     tables,
     readLocations(snapshot, recordTally),
     nodeAdjacencyGraph,
-    fieldLayout,
   )
 
   return [
@@ -156,28 +154,18 @@ export const parseV8HeapSnapshot = (
       edgeCount,
       nodeAdjacencyGraph,
       selfSizeOf: nodeOrdinal =>
-        nodes[
-          nodeOrdinal * fieldLayout.nodeFieldCount +
-            fieldLayout.nodeSelfSizeOffset
-        ]!,
-      nodes: v8SnapshotNodes(tables, fieldLayout, nodeOrdinalToLocation),
-      retainerEdgeOf: (_, edgeIndex) =>
-        retainerEdge(edgeIndex, tables, fieldLayout),
+        nodes[nodeOrdinal * tables.nodeFieldCount + tables.nodeSelfSizeOffset]!,
+      nodes: v8SnapshotNodes(tables, nodeOrdinalToLocation),
+      retainerEdgeOf: (_, edgeIndex) => retainerEdge(edgeIndex, tables),
       retainerOf: nodeOrdinal => ({
         id: nodeOrdinal,
-        ...nodeName(nodeOrdinal, tables, fieldLayout),
+        ...nodeName(nodeOrdinal, tables),
         location: nodeOrdinalToLocation[nodeOrdinal],
       }),
-      recordedNameOf: nodeOrdinal =>
-        nameString(
-          nodeOrdinal * fieldLayout.nodeFieldCount,
-          tables,
-          fieldLayout,
-        ) ?? ``,
-      isInternalNode: nodeOrdinal =>
-        isInternalNode(nodeOrdinal, tables, fieldLayout),
+      recordedNameOf: nodeOrdinal => nameString(nodeOrdinal, tables) ?? ``,
+      isInternalNode: nodeOrdinal => isInternalNode(nodeOrdinal, tables),
       unresolvedCategoryOf: nodeOrdinal =>
-        unresolvedCategoryOf(nodeOrdinal, tables, fieldLayout),
+        unresolvedCategoryOf(nodeOrdinal, tables),
     },
   ]
 }
@@ -228,29 +216,6 @@ type FieldLayout = {
    * excluded from retainer path analysis.
    */
   edgeTypeWeak: number | undefined
-
-  /** V8 internal node not visible in JS (e.g. hidden class, map). */
-  nodeTypeHidden: number | undefined
-
-  nodeTypeString: number | undefined
-  nodeTypeObject: number | undefined
-  nodeTypeClosure: number | undefined
-
-  /** Node allocated by native (C++) code, e.g. a DOM node. */
-  nodeTypeNative: number | undefined
-
-  /**
-   * Synthetic root node that V8 uses as a GC entry-point super-node.
-   *
-   * Not a real heap node.
-   */
-  nodeTypeSynthetic: number | undefined
-
-  /** String formed by concatenating two other strings (lazy, not yet flattened). */
-  nodeTypeConcatenatedString: number | undefined
-
-  /** String formed by slicing another string (lazy, shares backing store). */
-  nodeTypeSlicedString: number | undefined
 }
 
 const computeFieldLayout = (
@@ -259,7 +224,6 @@ const computeFieldLayout = (
 ): FieldLayout => {
   const { node_fields: nodeFields, edge_fields: edgeFields } = meta
   const nodeFieldToIndex = valueToIndex(nodeFields)
-  const nodeTypeToIndex = valueToIndex(nodeTypes)
   const edgeFieldToIndex = valueToIndex(edgeFields)
   const edgeTypeToIndex = valueToIndex(typeNames(meta.edge_types))
 
@@ -282,15 +246,6 @@ const computeFieldLayout = (
     edgeNameOrIndexOffset: edgeOffset(`name_or_index`),
     edgeToNodeOffset: edgeOffset(`to_node`),
     edgeFieldCount: edgeFields.length,
-
-    nodeTypeHidden: nodeTypeToIndex.get(`hidden`),
-    nodeTypeString: nodeTypeToIndex.get(`string`),
-    nodeTypeObject: nodeTypeToIndex.get(`object`),
-    nodeTypeClosure: nodeTypeToIndex.get(`closure`),
-    nodeTypeNative: nodeTypeToIndex.get(`native`),
-    nodeTypeSynthetic: nodeTypeToIndex.get(`synthetic`),
-    nodeTypeConcatenatedString: nodeTypeToIndex.get(`concatenated string`),
-    nodeTypeSlicedString: nodeTypeToIndex.get(`sliced string`),
 
     edgeTypeElement: edgeTypeToIndex.get(`element`),
     edgeTypeHidden: edgeTypeToIndex.get(`hidden`),
@@ -338,13 +293,19 @@ const V8_NODE_TYPE_TO_CATEGORY = new Map<unknown, HeapSnapshotNodeCategory>([
 ])
 
 const computeNodeAdjacencyGraph = (
-  { nodeCount, nodes, edges }: SnapshotTables,
-  fieldLayout: FieldLayout,
+  {
+    nodeCount,
+    nodes,
+    edges,
+    nodeFieldCount,
+    nodeEdgeCountOffset,
+    edgeFieldCount,
+    edgeTypeOffset,
+    edgeToNodeOffset,
+    edgeTypeWeak,
+  }: SnapshotTables,
   recordTally: RecordTally,
 ): { nodeAdjacencyGraph: NodeAdjacencyGraph; edgeCount: number } => {
-  const { nodeFieldCount, nodeEdgeCountOffset, edgeFieldCount } = fieldLayout
-  const { edgeTypeOffset, edgeToNodeOffset, edgeTypeWeak } = fieldLayout
-
   // Discovery order groups edges by their node, so these arrays are the
   // successor CSR lists.
   const totalEdgeCount = edges.length / edgeFieldCount
@@ -491,7 +452,6 @@ const computeNodeOrdinalToLocation = (
   tables: SnapshotTables,
   locations: Locations | undefined,
   nodeAdjacencyGraph: NodeAdjacencyGraph,
-  fieldLayout: FieldLayout,
 ): SourceLocation[] => {
   const nodeOrdinalToLocation = new Array<SourceLocation>(tables.nodeCount)
   if (!locations) {
@@ -509,30 +469,19 @@ const computeNodeOrdinalToLocation = (
   // This must be fully resolved before assigning node locations because it's
   // possible a file location is reachable from one node, but not another, even
   // though they share the same script ID.
-  const scriptIdToFileLocation = computeScriptIdToFileLocation(
+  const scriptIdToFileReference = computeScriptIdToFileReference(
     tables,
     locations,
     nodeAdjacencyGraph,
-    fieldLayout,
   )
 
-  const fileLocationToRef = new Map<string, FileReference | null>()
   for (
     let locationIndex = 0;
     locationIndex < records.length;
     locationIndex += fieldCount
   ) {
     const scriptId = records[locationIndex + scriptIdOffset]!
-    const fileLocation = scriptIdToFileLocation.get(scriptId)
-    if (!fileLocation) {
-      continue
-    }
-
-    let fileReference = fileLocationToRef.get(fileLocation)
-    if (fileReference === undefined) {
-      fileReference = makeFileReference(fileLocation)
-      fileLocationToRef.set(fileLocation, fileReference ?? null)
-    }
+    const fileReference = scriptIdToFileReference.get(scriptId)
     if (!fileReference) {
       continue
     }
@@ -540,7 +489,7 @@ const computeNodeOrdinalToLocation = (
     const nodeIndex = records[locationIndex + objectIndexOffset]!
     const line = records[locationIndex + lineOffset]!
     const column = records[locationIndex + columnOffset]!
-    nodeOrdinalToLocation[nodeIndex / fieldLayout.nodeFieldCount] =
+    nodeOrdinalToLocation[nodeIndex / tables.nodeFieldCount] =
       sourceReferenceToSourceLocation(fileReference, {
         line: line + 1,
         column: column + 1,
@@ -555,22 +504,24 @@ const computeNodeOrdinalToLocation = (
  * its closures' "shared" (`SharedFunctionInfo`), then "script" (`Script`),
  * then "name" (`URL`) edges.
  */
-const computeScriptIdToFileLocation = (
-  { nodes, edges, strings }: SnapshotTables,
+const computeScriptIdToFileReference = (
+  {
+    nodes,
+    edges,
+    strings,
+    nodeTypes,
+    nodeFieldCount,
+    nodeTypeOffset,
+    nodeNameOffset,
+    edgeNameOrIndexOffset,
+    edgeToNodeOffset,
+  }: SnapshotTables,
   { records, fieldCount, scriptIdOffset, objectIndexOffset }: Locations,
   {
     ordinalToSuccessorStartOffset,
     offsetToSuccessorEdgeIndex,
   }: NodeAdjacencyGraph,
-  {
-    nodeFieldCount,
-    nodeTypeOffset,
-    nodeNameOffset,
-    nodeTypeClosure,
-    edgeNameOrIndexOffset,
-    edgeToNodeOffset,
-  }: FieldLayout,
-): Map<number, string> => {
+): Map<number, FileReference> => {
   const namedEdgeToNodeIndex = (
     nodeIndex: number,
     targetEdgeName: string,
@@ -592,20 +543,20 @@ const computeScriptIdToFileLocation = (
     return undefined
   }
 
-  const scriptIdToFileLocation = new Map<number, string>()
+  const scriptIdToFileReference = new Map<number, FileReference>()
   for (
     let locationIndex = 0;
     locationIndex < records.length;
     locationIndex += fieldCount
   ) {
     const scriptId = records[locationIndex + scriptIdOffset]!
-    if (scriptIdToFileLocation.has(scriptId)) {
+    if (scriptIdToFileReference.has(scriptId)) {
       continue
     }
 
     const nodeIndex = records[locationIndex + objectIndexOffset]!
     const nodeType = nodes[nodeIndex + nodeTypeOffset]
-    if (nodeType !== nodeTypeClosure) {
+    if (nodeType === undefined || nodeTypes[nodeType] !== `closure`) {
       continue
     }
 
@@ -622,33 +573,27 @@ const computeScriptIdToFileLocation = (
       continue
     }
     const location = strings[nodes[locationNodeIndex + nodeNameOffset]!]
-    if (!isString(location) || !location) {
-      continue
+    const fileReference = isString(location)
+      ? makeFileReference(location)
+      : undefined
+    if (fileReference) {
+      scriptIdToFileReference.set(scriptId, fileReference)
     }
-
-    scriptIdToFileLocation.set(scriptId, location)
   }
 
-  return scriptIdToFileLocation
+  return scriptIdToFileReference
 }
 
 function* v8SnapshotNodes(
   tables: SnapshotTables,
-  fieldLayout: FieldLayout,
   nodeOrdinalToLocation: SourceLocation[],
 ): Iterable<HeapSnapshotNode> {
-  const { nodeCount, nodes } = tables
+  const { nodeCount } = tables
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
-    const nodeIndex = nodeOrdinal * fieldLayout.nodeFieldCount
-    const nodeType = nodes[nodeIndex + fieldLayout.nodeTypeOffset]!
-    switch (nodeType) {
-      case fieldLayout.nodeTypeObject:
-      case fieldLayout.nodeTypeNative: {
-        const { name, nameLocation } = nodeName(
-          nodeOrdinal,
-          tables,
-          fieldLayout,
-        )
+    switch (declaredTypeOf(nodeOrdinal, tables)) {
+      case `object`:
+      case `native`: {
+        const { name, nameLocation } = nodeName(nodeOrdinal, tables)
         yield {
           type: `constructor`,
           name,
@@ -657,17 +602,17 @@ function* v8SnapshotNodes(
         }
         break
       }
-      case fieldLayout.nodeTypeClosure:
+      case `closure`:
         yield {
           type: `function`,
-          name: nodeName(nodeOrdinal, tables, fieldLayout).name,
+          name: nodeName(nodeOrdinal, tables).name,
           location: nodeOrdinalToLocation[nodeOrdinal],
         }
         break
-      case fieldLayout.nodeTypeString:
-      case fieldLayout.nodeTypeSlicedString:
-      case fieldLayout.nodeTypeConcatenatedString: {
-        const value = nameString(nodeIndex, tables, fieldLayout) ?? ``
+      case `string`:
+      case `sliced string`:
+      case `concatenated string`: {
+        const value = nameString(nodeOrdinal, tables) ?? ``
         const name = formatStringValue(value)
         yield {
           type: `string`,
@@ -684,29 +629,32 @@ function* v8SnapshotNodes(
 
 const unresolvedCategoryOf = (
   nodeOrdinal: number,
-  { nodes, nodeTypes }: SnapshotTables,
-  fieldLayout: FieldLayout,
+  tables: SnapshotTables,
 ): UnresolvedHeapSnapshotNodeCategory => {
-  const nodeType =
-    nodes[
-      nodeOrdinal * fieldLayout.nodeFieldCount + fieldLayout.nodeTypeOffset
-    ]!
-  const category = fieldLayout.nodeTypeToCategory[nodeType]
+  const category = tables.nodeTypeToCategory[nodeTypeOf(nodeOrdinal, tables)]
   // Keep a declared type name that isn't V8's own for an origin to map.
-  const declaredType = nodeTypes[nodeType]
+  const declaredType = declaredTypeOf(nodeOrdinal, tables)
   return category === undefined && isString(declaredType)
     ? { category, declaredType }
     : { category }
 }
 
+const declaredTypeOf = (nodeOrdinal: number, tables: SnapshotTables): unknown =>
+  tables.nodeTypes[nodeTypeOf(nodeOrdinal, tables)]
+
+const nodeTypeOf = (
+  nodeOrdinal: number,
+  { nodes, nodeFieldCount, nodeTypeOffset }: SnapshotTables,
+): number => nodes[nodeOrdinal * nodeFieldCount + nodeTypeOffset]!
+
 const retainerEdge = (
   edgeIndex: number,
-  { edges, strings }: SnapshotTables,
-  fieldLayout: FieldLayout,
+  tables: SnapshotTables,
 ): RetainerEdge => {
-  const edgeType = edges[edgeIndex + fieldLayout.edgeTypeOffset]!
-  const edgeNameOrIndex = edges[edgeIndex + fieldLayout.edgeNameOrIndexOffset]!
-  if (edgeType === fieldLayout.edgeTypeElement) {
+  const { edges, strings } = tables
+  const edgeType = edges[edgeIndex + tables.edgeTypeOffset]!
+  const edgeNameOrIndex = edges[edgeIndex + tables.edgeNameOrIndexOffset]!
+  if (edgeType === tables.edgeTypeElement) {
     // Julia's snapshot writer stores the index as a `size_t` and writes `-1`,
     // read back as 2^64, for a slot outside the array's element data:
     // https://github.com/JuliaLang/julia/issues/63443
@@ -720,7 +668,7 @@ const retainerEdge = (
 
   // A hidden edge's field holds an index, like an element's, rather than the
   // index of a string. The index has no meaning a reader could use.
-  if (edgeType === fieldLayout.edgeTypeHidden) {
+  if (edgeType === tables.edgeTypeHidden) {
     return { type: `unlabeled` }
   }
 
@@ -749,22 +697,19 @@ const retainerEdge = (
 const nodeName = (
   nodeOrdinal: number,
   tables: SnapshotTables,
-  fieldLayout: FieldLayout,
 ): { name: string; nameLocation?: FileReference } => {
-  const { nodes, nodeTypes } = tables
-  const nodeIndex = nodeOrdinal * fieldLayout.nodeFieldCount
-  const nodeType = nodes[nodeIndex + fieldLayout.nodeTypeOffset]!
-  const value = nameString(nodeIndex, tables, fieldLayout)
-  switch (nodeType) {
-    case fieldLayout.nodeTypeString:
-    case fieldLayout.nodeTypeSlicedString:
-    case fieldLayout.nodeTypeConcatenatedString:
+  const value = nameString(nodeOrdinal, tables)
+  const declaredType = declaredTypeOf(nodeOrdinal, tables)
+  switch (declaredType) {
+    case `string`:
+    case `sliced string`:
+    case `concatenated string`:
       return { name: formatStringValue(value ?? ``) }
-    case fieldLayout.nodeTypeClosure:
+    case `closure`:
       return { name: value ?? `(anonymous)` }
     default: {
-      const typeName = nodeTypes[nodeType]
-      const name = value ?? (isString(typeName) ? typeName : `(unknown)`)
+      const name =
+        value ?? (isString(declaredType) ? declaredType : `(unknown)`)
       return {
         name,
         nameLocation: CPP_QUALIFIED_NAME.test(name)
@@ -777,11 +722,10 @@ const nodeName = (
 
 /** The string a node's name field indexes, unless it is missing or empty. */
 const nameString = (
-  nodeIndex: number,
-  { nodes, strings }: SnapshotTables,
-  { nodeNameOffset }: FieldLayout,
+  nodeOrdinal: number,
+  { nodes, strings, nodeFieldCount, nodeNameOffset }: SnapshotTables,
 ): string | undefined => {
-  const value = strings[nodes[nodeIndex + nodeNameOffset]!]
+  const value = strings[nodes[nodeOrdinal * nodeFieldCount + nodeNameOffset]!]
   return isString(value) && value ? value : undefined
 }
 
@@ -793,13 +737,8 @@ const CPP_QUALIFIED_NAME = /^[^/]*::/u
 
 const isInternalNode = (
   nodeOrdinal: number,
-  { nodes }: SnapshotTables,
-  fieldLayout: FieldLayout,
+  tables: SnapshotTables,
 ): boolean => {
-  const nodeIndex = nodeOrdinal * fieldLayout.nodeFieldCount
-  const nodeType = nodes[nodeIndex + fieldLayout.nodeTypeOffset]!
-  return (
-    nodeType === fieldLayout.nodeTypeHidden ||
-    nodeType === fieldLayout.nodeTypeSynthetic
-  )
+  const declaredType = declaredTypeOf(nodeOrdinal, tables)
+  return declaredType === `hidden` || declaredType === `synthetic`
 }
