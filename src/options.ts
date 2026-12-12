@@ -242,7 +242,6 @@ export type EntryMatch = {
   location?: string
 }
 
-/** {@link ProfileToMdOptions} with defaults applied. */
 export type NormalizedProfileToMdOptions = {
   topN: number
   minCategoryShare: number
@@ -307,7 +306,6 @@ export type FormattingProfileToMdOptions = AggregationProfileToMdOptions & {
   ) => boolean
 }
 
-/** A single entry in a formatted profile. */
 export type ProfileEntry = {
   /** The name of the entity corresponding to this entry (e.g. a function name). */
   name?: string
@@ -432,10 +430,8 @@ export const defaultShowEntry = (
 ): boolean => !isSyntheticEntry(entry)
 
 /**
- * Returns true if the entry is synthetic.
- *
- * The profiler invents these entries; they correspond to nothing that exists
- * in code or at runtime (e.g. a synthetic `(root)` node for heap snapshots).
+ * Returns whether the profiler invented the entry, so that it corresponds to
+ * nothing in code or at runtime (e.g. a heap snapshot's `(root)` node).
  *
  * A heap snapshot node holding text takes the text as its name, so a string
  * whose value equals a synthetic name is not a synthetic entry.
@@ -585,7 +581,6 @@ type EntryMatchKeys = {
   ownNameAndLocation: string
 }
 
-/** The key built from an entry's own name and location. */
 export const ownEntryMatchKey = (entry: ProfileEntry): string =>
   nameAndLocationKey(
     entry,

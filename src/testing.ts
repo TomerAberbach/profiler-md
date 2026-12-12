@@ -13,7 +13,6 @@ import type { Table } from './helpers/testing.ts'
 
 const emittedLogs: { level: string; line: string }[] = []
 
-/** Records a line the library logged, for {@link expectLogs} to assert. */
 export const recordLog = (level: string, message: string): void => {
   emittedLogs.push({ level, line: `${level}: ${message}` })
 }

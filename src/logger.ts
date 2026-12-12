@@ -14,7 +14,7 @@ export type Logger = Partial<
  */
 export type LogLevel = (typeof LOG_LEVELS)[number]
 
-/** Every {@link LogLevel}, least to most verbose. */
+/** Least to most verbose. */
 export const LOG_LEVELS = [`none`, `error`, `warn`, `info`, `debug`] as const
 
 declare const normalizedBrand: unique symbol

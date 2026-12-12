@@ -71,7 +71,6 @@ const emittedCategoriesByModality = (): Map<string, Map<string, string>> => {
 
 const OUTPUT_DIRECTORY = `examples/output`
 
-/** The categories {@link output} emits, by their displayed name. */
 const emittedCategories = (output: string): string[] => {
   const categories: string[] = []
   let inCategoryTable = false
