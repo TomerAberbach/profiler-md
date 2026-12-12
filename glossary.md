@@ -256,6 +256,18 @@ of any modality.
 | **File diff**        | A source file's line diff, or a minified file's character diff, between an upgraded project's base and current versions | diff                  |
 | **Position map**     | A function from a base position to its current position, or to nothing when the position was deleted or is unknown      | —                     |
 
+## Reading evaluation
+
+| Term                 | Definition                                                                                              | Aliases to avoid                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Scenario**         | A question about the Markdown of some inputs, and what settles its correct answer                       | task, test                             |
+| **Synthetic change** | A change a script makes to a copy of an input, so the correct answer about the diff of the two is known | planted regression, synthetic slowdown |
+| **Case**             | A scenario's question about one input, or about one copy of it with a synthetic change                  | —                                      |
+| **Answer key**       | The correct answer to a case's question, and what an answer must contain to be correct                  | expected answer                        |
+| **Trial**            | One model run over a case's Markdown, with its graded answer and the turns and cost it took             | reading, run, attempt                  |
+| **Misread**          | A trial that gave a wrong answer                                                                        | failure, error                         |
+| **Interview**        | A follow-up that asks a model for the evidence for its answer in a misread                              | account, transcript                    |
+
 ## Relationships
 
 - A **language** spans one or more **origins**, and an **origin** emits one or
@@ -386,3 +398,7 @@ of any modality.
 - Each committed **input** comes from exactly one **capture** of a **workload**
 - **Ground truth** is one of **same code**, **version change**, or **synthetic
   edits**, and contains a **position map** per **example pair**
+- A **scenario** has one or more **cases**. A **case** has exactly one **answer
+  key** and zero or more **trials** per **side**
+- A **misread** has exactly one **interview**. A **trial** that gives the
+  correct answer has none
