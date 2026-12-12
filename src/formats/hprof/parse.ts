@@ -587,8 +587,8 @@ const readReferences = (
   nodes: Nodes,
   recordTally: RecordTally,
 ): References => {
-  const { readId } = dump
-  const { nodeCount, rootTags, ordinalOf, recordOffsets } = nodes
+  const { bytes } = dump
+  const { nodeCount, rootTags, recordOffsets } = nodes
 
   const successorOrdinals = new DynamicTypedArray(new Int32Array(1 << 16))
   const successorEdgeIndices = new DynamicTypedArray(new Int32Array(1 << 16))
@@ -613,66 +613,35 @@ const readReferences = (
     referenceCount++
     successorCounts[nodeOrdinal]!++
   }
-  const startNode = (ordinal: number): void => {
-    nodeOrdinal = ordinal
-    nodeEdgeIndex = 0
-  }
-
   for (let ordinal = 1; ordinal < nodeCount; ordinal++) {
     if (rootTags[ordinal] !== 0) {
       addReference(ordinal)
     }
   }
 
-  /**
-   * The ordinal of the node the record at {@link body} was read into, or -1
-   * for a record whose object ID a preceding record already defined, whose
-   * references were read from that record.
-   *
-   * Records are visited in the order their nodes were assigned ordinals, which
-   * is the order the successor arrays must be written in.
-   */
-  const ordinalOfRecord = (body: number): number => {
-    const ordinal = ordinalOf.get(readId(body))
-    return recordOffsets[ordinal] === body ? ordinal : -1
-  }
-
-  forEachSubRecord(dump, (tag, body) => {
-    switch (tag) {
-      case HPROF_GC_CLASS_DUMP: {
-        const ordinal = ordinalOfRecord(body)
-        if (ordinal !== -1) {
-          startNode(ordinal)
-          addClassReferences(nodes, ordinal, addReference)
-        }
+  for (nodeOrdinal = 1; nodeOrdinal < nodeCount; nodeOrdinal++) {
+    nodeEdgeIndex = 0
+    const body = recordOffsets[nodeOrdinal]!
+    switch (bytes[body - 1]!) {
+      case HPROF_GC_CLASS_DUMP:
+        addClassReferences(nodes, nodeOrdinal, addReference)
         break
-      }
-      case HPROF_GC_INSTANCE_DUMP: {
-        const ordinal = ordinalOfRecord(body)
-        if (ordinal !== -1) {
-          startNode(ordinal)
-          unreadFieldBytes += addInstanceReferences(
-            dump,
-            nodes,
-            body,
-            addReference,
-            recordTally,
-          )
-        }
+      case HPROF_GC_INSTANCE_DUMP:
+        unreadFieldBytes += addInstanceReferences(
+          dump,
+          nodes,
+          body,
+          addReference,
+          recordTally,
+        )
         break
-      }
-      case HPROF_GC_OBJECT_ARRAY_DUMP: {
-        const ordinal = ordinalOfRecord(body)
-        if (ordinal !== -1) {
-          startNode(ordinal)
-          addArrayReferences(dump, nodes, body, addReference)
-        }
+      case HPROF_GC_OBJECT_ARRAY_DUMP:
+        addArrayReferences(dump, nodes, body, addReference)
         break
-      }
       default:
         break
     }
-  })
+  }
 
   recordTally.skipped(
     `byte`,
