@@ -3,4 +3,5 @@
 docs/** linguist-documentation
 examples/** linguist-generated
 examples/input/** -diff
+scripts/evaluate-diff-matching/ground-truth.json linguist-generated
 scripts/evaluate-reading/scenarios/**/*.js linguist-generated
