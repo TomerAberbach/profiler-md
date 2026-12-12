@@ -20,7 +20,7 @@ import {
   noopRecordTally,
 } from '../testing.ts'
 import { memrayFormatSpec } from './index.ts'
-import { MINIMUM_COMPACTION_LENGTH, parseMemray } from './parse.ts'
+import { parseMemray } from './parse.ts'
 import {
   MAIN_THREAD_ID,
   makeAggregatedMemray,
@@ -31,7 +31,6 @@ import {
   MEMRAY_MMAP,
   MEMRAY_MUNMAP,
 } from './testing.ts'
-import type { MemrayTestRecord } from './testing.ts'
 
 const CODE_OBJECTS = [
   { id: 1, functionName: `hot`, filename: `/app/hot.py`, firstLineNumber: 10 },
@@ -323,11 +322,10 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`keeps the allocations live at a peak once most are freed`, () => {
-    // Enough short-lived allocations to fill the log to where a peak compacts
-    // it, all freed before the peak, then the peak itself and a free and an
-    // allocation after it.
-    const churn = new Array<number>(MINIMUM_COMPACTION_LENGTH)
+  test(`keeps the allocations live at a peak after many are freed`, () => {
+    // Enough allocations to grow the table of live ones, all freed before the
+    // peak, then the peak itself and a free and an allocation after it.
+    const churn = new Array<number>(4096)
       .fill(0)
       .map((_, index) => 0x1_00_00 + index * 8)
     const md = convertBytesToMd(
@@ -421,25 +419,9 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`keeps the allocations live at the peak once most since are freed`, () => {
-    // A mapping and an allocation make the peak, the allocation is freed, and
-    // then short-lived allocations below the peak fill the log to where it
-    // compacts, twice over, so the second compaction moves what the first
-    // kept. The mapping is unmapped in the middle between the two, and one of
-    // the parts that leaves after the second, by the index the compaction
-    // gave it.
-    const churn = (from: number) =>
-      new Array<number>(MINIMUM_COMPACTION_LENGTH)
-        .fill(0)
-        .flatMap((_, index): MemrayTestRecord[] => [
-          {
-            type: `alloc`,
-            allocator: MEMRAY_MALLOC,
-            address: from + index * 8,
-            size: 1,
-          },
-          { type: `alloc`, allocator: MEMRAY_FREE, address: from + index * 8 },
-        ])
+  test(`keeps a mapping live at the peak that is later unmapped in parts`, () => {
+    // A mapping and an allocation make the peak, then the allocation and two
+    // parts of the mapping are freed.
     const md = convertBytesToMd(
       memrayFormatSpec,
       makeMemray({
@@ -462,14 +444,12 @@ describe(`convert`, () => {
           { type: `alloc`, allocator: MEMRAY_FREE, address: 0x1000 },
           { type: `pop` },
           { type: `push`, codeObjectId: 2 },
-          ...churn(0x2_00_00),
           {
             type: `alloc`,
             allocator: MEMRAY_MUNMAP,
             address: 0x10_08_00,
             size: 4096,
           },
-          ...churn(0x3_00_00),
           {
             type: `alloc`,
             allocator: MEMRAY_MUNMAP,

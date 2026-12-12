@@ -1,4 +1,3 @@
-import { DynamicTypedArray } from '../../helpers/array.ts'
 import { concatUint8Arrays } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import type {
@@ -36,8 +35,8 @@ export const parseMemray = (
 
 /**
  * The async analogue of {@link parseMemray}, reading the capture a chunk at a
- * time. Memory is bounded by the allocations live at the peak and the ones
- * live now, however long the capture.
+ * time. Memory is bounded by the live allocations and the distinct stacks,
+ * however long the capture.
  */
 export const parseMemrayAsync = async (
   stream: ReadableStream<Uint8Array>,
@@ -331,7 +330,18 @@ type StackUsage = {
   peakCount: number
   leakedBytes: number
   leakedCount: number
+
+  /** The peak the usage at the peak was last copied for. */
+  copiedPeak: number
 }
+
+const emptyUsage = (copiedPeak: number): StackUsage => ({
+  peakBytes: 0,
+  peakCount: 0,
+  leakedBytes: 0,
+  leakedCount: 0,
+  copiedPeak,
+})
 
 /**
  * The state a capture is read into: the code objects and frames its records
@@ -376,7 +386,7 @@ class Capture {
   #lastDataPointer = 0
   #lastFirstLineNumber = 0
 
-  readonly #heap = new HeapHistory()
+  readonly #heap = new HeapHistory(this.#usageByStack)
 
   readonly #recordTally: RecordTally
 
@@ -413,8 +423,7 @@ class Capture {
       this.#unfilledCacheSlotAllocations,
     )
     if (this.#header.fileFormat !== `aggregated`) {
-      this.#heap.visitPeak(this.#addToUsage(`peak`))
-      this.#heap.visitLeaked(this.#addToUsage(`leaked`))
+      this.#heap.end()
     }
 
     const stackFrames = this.#stackTree.frames.map(frame =>
@@ -673,34 +682,15 @@ class Capture {
       this.#mainThreadStacks.add(stack)
     }
 
-    const usage = this.#usageOf(stack)
+    let usage = this.#usageByStack.get(stack)
+    if (!usage) {
+      usage = emptyUsage(0)
+      this.#usageByStack.set(stack, usage)
+    }
     usage.peakCount += peakCount
     usage.leakedCount += leakedCount
     usage.peakBytes += peakBytes
     usage.leakedBytes += leakedBytes
-  }
-
-  /** A visitor adding each allocation to its stack's {@link measure} totals. */
-  #addToUsage(
-    measure: `peak` | `leaked`,
-  ): (size: number, stack: number) => void {
-    const bytesKey = measure === `peak` ? `peakBytes` : `leakedBytes`
-    const countKey = measure === `peak` ? `peakCount` : `leakedCount`
-
-    return (size, stack) => {
-      const usage = this.#usageOf(stack)
-      usage[bytesKey] += size
-      usage[countKey] += 1
-    }
-  }
-
-  #usageOf(stack: number): StackUsage {
-    let usage = this.#usageByStack.get(stack)
-    if (!usage) {
-      usage = { peakBytes: 0, peakCount: 0, leakedBytes: 0, leakedCount: 0 }
-      this.#usageByStack.set(stack, usage)
-    }
-    return usage
   }
 
   #pushFrame(codeObjectId: number, instructionOffset: number): void {
@@ -766,6 +756,9 @@ class Capture {
     const stacks: AllocatingStack[] = []
     const skippedByReason = new Map<string, number>()
     for (const [id, usage] of this.#usageByStack) {
+      if (usage.peakCount === 0 && usage.leakedCount === 0) {
+        continue
+      }
       const resolved = this.#resolveStack(id, frames)
       if (resolved.type === `frames`) {
         stacks.push({ id, usage, frameIndices: resolved.frames })
@@ -1015,48 +1008,32 @@ class StackTree {
 }
 
 /**
- * The memory a capture's allocation records leave live, as they are applied
- * in order: what is live now, and what was live at the peak.
+ * The memory each stack has live as a capture's allocation records are applied
+ * in order, and what each had live at the peak.
  *
  * Which record left memory at its highest is known only once every record is
- * applied, so the allocations are logged as they arrive, each with the record
- * that freed it, and the ones live at the peak are read back from the log at
- * the end. The log is compacted to the allocations live at the peak and the
- * ones live now once the rest outnumber them, so it holds at most twice those
- * however long the capture.
+ * applied, and copying every stack's usage at each new peak would cost a pass
+ * per record. A stack's usage at the last peak is its live usage until its
+ * next change instead, so the change copies it first.
  *
- * A mapping is logged like an allocation. A `munmap` frees every mapping it
- * covers and logs the parts of them it leaves, so a mapping unmapped in part
- * is live before the `munmap` as one entry and after it as its parts.
+ * @see https://github.com/bloomberg/memray/blob/main/src/memray/_memray/snapshot.cpp
  */
 class HeapHistory {
-  /** The logged allocations' sizes, stacks, and the ordinal that freed each. */
-  readonly #sizes = new DynamicTypedArray(new Float64Array(1 << 12))
-  readonly #stacks = new DynamicTypedArray(new Int32Array(1 << 12))
-  readonly #freedAt = new DynamicTypedArray(new Float64Array(1 << 12))
-  #logLength = 0
+  readonly #usageByStack: Map<number, StackUsage>
+  readonly #allocations = new LiveAllocations()
 
-  /** The live allocations, by address, as indices into the log. */
-  readonly #live = new LiveAllocations()
-
-  /** The live mappings, by address range, as indices into the log. */
-  readonly #ranges = new LiveRanges({
-    free: index => this.#free(index),
-    split: (index, size) => this.#log(size, this.#stacks.array[index]!),
-  })
+  /** The live mappings' disjoint address ranges, by start address. */
+  readonly #ranges: LiveRange[] = []
 
   #bytes = 0
-
-  /** The ordinal of the allocation record applied next. */
-  #ordinal = 0
-
-  /** The record after which the most memory was live, and how much. */
-  #peakOrdinal = 0
   #peakBytes = 0
-  /** The log's length after the peak record: the allocations made by then. */
-  #peakLogLength = 0
-  /** How many allocations were live after the peak record. */
-  #peakLiveCount = 0
+
+  /** How many times memory has reached a new peak. */
+  #peaks = 0
+
+  public constructor(usageByStack: Map<number, StackUsage>) {
+    this.#usageByStack = usageByStack
+  }
 
   /**
    * Applies an allocation or deallocation to the live memory.
@@ -1073,258 +1050,121 @@ class HeapHistory {
     switch (allocator) {
       case ALLOCATOR_FREE:
       case ALLOCATOR_PYMALLOC_FREE:
-        this.#free(this.#live.remove(address))
+        this.#free(address)
         break
       case ALLOCATOR_MMAP:
         // A mapping over live ones frees the span it covers before taking it.
-        this.#ranges.remove(address, size)
-        this.#ranges.add(address, size, this.#log(size, stack))
+        this.#ranges.splice(this.#unmap(address, address + size), 0, {
+          start: address,
+          end: address + size,
+          stack,
+        })
+        this.#change(stack, size, 1)
         break
       case ALLOCATOR_MUNMAP:
-        this.#ranges.remove(address, size)
+        this.#unmap(address, address + size)
         break
       default:
         // An allocation over a live one replaces it, freeing it.
-        this.#free(this.#live.set(address, this.#log(size, stack)))
+        this.#free(address)
+        this.#allocations.add(address, size, stack)
+        this.#change(stack, size, 1)
     }
 
     if (this.#bytes >= this.#peakBytes) {
       this.#peakBytes = this.#bytes
-      this.#peakOrdinal = this.#ordinal
-      this.#peakLogLength = this.#logLength
-      this.#peakLiveCount = this.#liveCount
-    }
-    this.#compactIfMostlyFreed()
-    this.#ordinal++
-  }
-
-  /** Calls {@link visit} with the size and stack of every allocation live at the peak. */
-  public visitPeak(visit: (size: number, stack: number) => void): void {
-    const sizes = this.#sizes.array
-    const stacks = this.#stacks.array
-    const freedAt = this.#freedAt.array
-    for (let index = 0; index < this.#peakLogLength; index++) {
-      if (freedAt[index]! > this.#peakOrdinal) {
-        visit(sizes[index]!, stacks[index]!)
-      }
+      this.#peaks++
     }
   }
 
-  /** Calls {@link visit} with the size and stack of every allocation still live. */
-  public visitLeaked(visit: (size: number, stack: number) => void): void {
-    const sizes = this.#sizes.array
-    const stacks = this.#stacks.array
-    const freedAt = this.#freedAt.array
-    for (let index = 0; index < this.#logLength; index++) {
-      if (freedAt[index] === NEVER_FREED) {
-        visit(sizes[index]!, stacks[index]!)
-      }
+  /** Copies every stack unchanged since the peak, once all records are applied. */
+  public end(): void {
+    for (const usage of this.#usageByStack.values()) {
+      this.#copyPeak(usage)
     }
   }
 
-  get #liveCount(): number {
-    return this.#live.count + this.#ranges.count
-  }
-
-  /** Logs an allocation the record being applied made, and returns its index. */
-  #log(size: number, stack: number): number {
-    const index = this.#logLength++
-    this.#sizes.ensureCapacity(this.#logLength)[index] = size
-    this.#stacks.ensureCapacity(this.#logLength)[index] = stack
-    this.#freedAt.ensureCapacity(this.#logLength)[index] = NEVER_FREED
-    this.#bytes += size
-    return index
-  }
-
-  /** Frees the logged allocation at {@link index}, if there is one. */
-  #free(index: number): void {
-    if (index === NO_ALLOCATION) {
-      return
-    }
-    this.#bytes -= this.#sizes.array[index]!
-    this.#freedAt.array[index] = this.#ordinal
-  }
-
-  /**
-   * Drops from the log the allocations neither live at the peak nor live now,
-   * once they may outnumber the rest. Compacting only then keeps the total
-   * cost proportional to the allocations logged.
-   */
-  #compactIfMostlyFreed(): void {
-    const keptAtMost = this.#peakLiveCount + this.#liveCount
-    if (
-      this.#logLength < MINIMUM_COMPACTION_LENGTH ||
-      this.#logLength < keptAtMost * 2
-    ) {
-      return
-    }
-
-    // The log is in order, so the allocations made by the peak stay a prefix
-    // of it. Of those, the ones live after the peak record stay, and of the
-    // rest, the ones live after the record being applied.
-    const peakLogLength = this.#peakLogLength
-    const newIndices = new Int32Array(this.#logLength)
-    this.#peakLogLength = this.#keep(
-      0,
-      peakLogLength,
-      this.#peakOrdinal,
-      newIndices,
-      0,
-    )
-    this.#logLength = this.#keep(
-      peakLogLength,
-      this.#logLength,
-      this.#ordinal,
-      newIndices,
-      this.#peakLogLength,
-    )
-    this.#live.reindex(newIndices)
-    this.#ranges.reindex(newIndices)
-  }
-
-  /**
-   * Moves the logged allocations in `[from, to)` live after the record
-   * {@link liveAfter} down to {@link length} on, recording each one's new
-   * index in {@link newIndices}, and returns the length after them.
-   */
-  #keep(
-    from: number,
-    to: number,
-    liveAfter: number,
-    newIndices: Int32Array,
-    length: number,
-  ): number {
-    const sizes = this.#sizes.array
-    const stacks = this.#stacks.array
-    const freedAt = this.#freedAt.array
-    for (let index = from; index < to; index++) {
-      const freed = freedAt[index]!
-      if (freed > liveAfter) {
-        sizes[length] = sizes[index]!
-        stacks[length] = stacks[index]!
-        freedAt[length] = freed
-        newIndices[index] = length++
-      } else {
-        newIndices[index] = NO_ALLOCATION
-      }
-    }
-    return length
-  }
-}
-
-/** The `freedAt` of a logged allocation nothing has freed. */
-const NEVER_FREED = Infinity
-
-/** The log below which compaction is not worth its pass. */
-export const MINIMUM_COMPACTION_LENGTH = 1 << 12
-
-/** What the log the mappings are in does when a `munmap` frees one in part. */
-type RangeLog = {
-  /** Frees the logged mapping at `index`. */
-  free: (index: number) => void
-
-  /**
-   * Logs the part of the mapping at `index` a `munmap` left, of `size` bytes,
-   * and returns its index.
-   */
-  split: (index: number, size: number) => number
-}
-
-/**
- * The address ranges live mappings cover, ordered by start address, each an
- * index into the allocation log.
- */
-class LiveRanges {
-  readonly #ranges: LiveRange[] = []
-  readonly #log: RangeLog
-
-  public constructor(log: RangeLog) {
-    this.#log = log
-  }
-
-  public get count(): number {
-    return this.#ranges.length
-  }
-
-  /**
-   * Adds the range of the logged mapping at {@link index}. It must cover no
-   * live range.
-   */
-  public add(start: number, size: number, index: number): void {
-    const range = { start, end: start + size, index }
-    const position = lowerBound(this.#ranges, start)
-    if (position === this.#ranges.length) {
-      this.#ranges.push(range)
-    } else {
-      this.#ranges.splice(position, 0, range)
+  #free(address: number): void {
+    const slot = this.#allocations.find(address)
+    if (slot !== -1) {
+      this.#change(
+        this.#allocations.stackAt(slot),
+        -this.#allocations.sizeAt(slot),
+        -1,
+      )
+      this.#allocations.remove(slot)
     }
   }
 
   /**
-   * Frees the part of every live range that `[start, start + size)` covers,
-   * removing a range it covers entirely, shortening one it covers an end of,
-   * and splitting one it covers the middle of. Each part a range keeps is
-   * logged as a mapping of its own.
+   * Frees the part of every live mapping in `[start, end)`, leaving the parts
+   * outside it as mappings of their own, and returns the position in the
+   * ranges a mapping of that span takes.
    */
-  public remove(start: number, size: number): void {
-    const end = start + size
+  #unmap(start: number, end: number): number {
     const ranges = this.#ranges
-
-    // A range starting before `start` may still reach into the freed span, so
-    // the scan begins one before the first range starting at or after it.
-    let position = Math.max(0, lowerBound(ranges, start) - 1)
+    let position = firstEndingAfter(ranges, start)
+    if (start >= end) {
+      return position
+    }
     while (position < ranges.length && ranges[position]!.start < end) {
       const range = ranges[position]!
-      const overlapStart = Math.max(range.start, start)
-      const overlapEnd = Math.min(range.end, end)
-      if (overlapStart >= overlapEnd) {
-        position++
-        continue
+      const { stack } = range
+      const kept: LiveRange[] = []
+      if (range.start < start) {
+        kept.push({ start: range.start, end: start, stack })
       }
-
-      const { index } = range
-      this.#log.free(index)
-      if (overlapStart === range.start && overlapEnd === range.end) {
-        ranges.splice(position, 1)
-      } else if (overlapStart === range.start) {
-        range.start = overlapEnd
-        range.index = this.#log.split(index, range.end - range.start)
+      if (range.end > end) {
+        kept.push({ start: end, end: range.end, stack })
+      }
+      ranges.splice(position, 1, ...kept)
+      this.#change(
+        stack,
+        Math.max(range.start, start) - Math.min(range.end, end),
+        kept.length - 1,
+      )
+      if (range.start < start) {
         position++
-      } else if (overlapEnd === range.end) {
-        range.end = overlapStart
-        range.index = this.#log.split(index, range.end - range.start)
-        position++
-      } else {
-        const tailEnd = range.end
-        range.end = overlapStart
-        range.index = this.#log.split(index, range.end - range.start)
-        ranges.splice(position + 1, 0, {
-          start: overlapEnd,
-          end: tailEnd,
-          index: this.#log.split(index, tailEnd - overlapEnd),
-        })
-        position += 2
+      }
+      if (range.end > end) {
+        break
       }
     }
+    return position
   }
 
-  public reindex(newIndices: Int32Array): void {
-    for (const range of this.#ranges) {
-      range.index = newIndices[range.index]!
+  #change(stack: number, bytes: number, count: number): void {
+    let usage = this.#usageByStack.get(stack)
+    if (usage) {
+      this.#copyPeak(usage)
+    } else {
+      usage = emptyUsage(this.#peaks)
+      this.#usageByStack.set(stack, usage)
+    }
+    usage.leakedBytes += bytes
+    usage.leakedCount += count
+    this.#bytes += bytes
+  }
+
+  #copyPeak(usage: StackUsage): void {
+    if (usage.copiedPeak !== this.#peaks) {
+      usage.copiedPeak = this.#peaks
+      usage.peakBytes = usage.leakedBytes
+      usage.peakCount = usage.leakedCount
     }
   }
 }
 
-/** A live address range, which a partial `munmap` can shrink or split. */
-type LiveRange = { start: number; end: number; index: number }
+/** A live mapping's address range, which a partial `munmap` shrinks or splits. */
+type LiveRange = { start: number; end: number; stack: number }
 
-/** The index of the first range starting at or after {@link start}. */
-const lowerBound = (ranges: LiveRange[], start: number): number => {
+/** The position of the first range ending after {@link address}. */
+const firstEndingAfter = (ranges: LiveRange[], address: number): number => {
   let low = 0
   let high = ranges.length
   while (low < high) {
     const middle = (low + high) >>> 1
-    if (ranges[middle]!.start < start) {
+    if (ranges[middle]!.end <= address) {
       low = middle + 1
     } else {
       high = middle
@@ -1334,109 +1174,50 @@ const lowerBound = (ranges: LiveRange[], start: number): number => {
 }
 
 /**
- * The allocations live at a point in a replay, by address, each an index into
- * the allocation log.
+ * The live allocations' sizes and stacks, by address.
  *
  * An open-addressed table over typed arrays rather than a `Map`, because the
- * replay does a lookup per allocation record over addresses scattered across
+ * parser does a lookup per allocation record over addresses scattered across
  * the traced process's whole address space. A `Map` keyed by those addresses
  * handles that an order of magnitude slower.
  *
- * Each operation is keyed by address and hashes it once, so a slot never
- * escapes the table it indexes.
+ * A slot is valid until the next add or remove.
  */
 class LiveAllocations {
   /** One less than the capacity, which is a power of two, to wrap a probe. */
-  #mask: number
+  #mask = INITIAL_TABLE_CAPACITY - 1
 
   /** Each slot's address, or `0` when the slot is free. */
-  #addresses: Float64Array
+  #addresses = new Float64Array(INITIAL_TABLE_CAPACITY)
 
-  #indices: Int32Array
+  #sizes = new Float64Array(INITIAL_TABLE_CAPACITY)
+  #stacks = new Int32Array(INITIAL_TABLE_CAPACITY)
   #count = 0
 
-  public constructor(capacity = MINIMUM_TABLE_CAPACITY) {
-    this.#mask = capacity - 1
-    this.#addresses = new Float64Array(capacity)
-    this.#indices = new Int32Array(capacity)
-  }
-
-  public get count(): number {
-    return this.#count
-  }
-
-  /**
-   * Records the allocation at {@link address}, replacing any live there, and
-   * returns the index it replaced, or {@link NO_ALLOCATION} when nothing was
-   * live there.
-   */
-  public set(address: number, index: number): number {
+  /** The slot of the allocation at {@link address}, or -1 for none. */
+  public find(address: number): number {
     const slot = this.#slotOf(address)
-    const replaced =
-      this.#addresses[slot] === 0 ? NO_ALLOCATION : this.#indices[slot]!
-    this.#fill(slot, address, index)
-    return replaced
+    return this.#addresses[slot] === 0 ? -1 : slot
   }
 
-  /**
-   * Removes the allocation at {@link address} and returns its index, or
-   * {@link NO_ALLOCATION} when nothing is live there.
-   */
-  public remove(address: number): number {
+  public sizeAt(slot: number): number {
+    return this.#sizes[slot]!
+  }
+
+  public stackAt(slot: number): number {
+    return this.#stacks[slot]!
+  }
+
+  /** Adds an allocation at {@link address}, where none must be live. */
+  public add(address: number, size: number, stack: number): void {
     const slot = this.#slotOf(address)
-    if (this.#addresses[slot] === 0) {
-      return NO_ALLOCATION
-    }
-
-    const index = this.#indices[slot]!
-    this.#empty(slot)
-    return index
-  }
-
-  /**
-   * Replaces each allocation's index with `newIndices[index]`, in a smaller
-   * table when far fewer allocations are live than the table grew for, so a
-   * pass over it costs what is live rather than what once was.
-   */
-  public reindex(newIndices: Int32Array): void {
-    const capacity = tableCapacityFor(this.#count)
-    if (capacity < this.#addresses.length) {
-      this.#rehash(capacity, newIndices)
-      return
-    }
-
-    for (let slot = 0; slot <= this.#mask; slot++) {
-      if (this.#addresses[slot] !== 0) {
-        this.#indices[slot] = newIndices[this.#indices[slot]!]!
-      }
-    }
-  }
-
-  /**
-   * The slot {@link address} occupies, or the free slot it would take. No
-   * allocation is ever at address `0`, so a zero address marks a free slot.
-   */
-  #slotOf(address: number): number {
-    let slot = hashAddress(address) & this.#mask
-    while (true) {
-      const occupant = this.#addresses[slot]!
-      if (occupant === 0 || occupant === address) {
-        return slot
-      }
-      slot = (slot + 1) & this.#mask
-    }
-  }
-
-  #fill(slot: number, address: number, index: number): void {
-    if (this.#addresses[slot] === 0) {
-      this.#addresses[slot] = address
-      this.#count++
-    }
-    this.#indices[slot] = index
+    this.#addresses[slot] = address
+    this.#sizes[slot] = size
+    this.#stacks[slot] = stack
 
     // Probes stay short only while the table is under half full.
-    if (this.#count * 2 > this.#mask) {
-      this.#rehash((this.#mask + 1) * 2)
+    if (++this.#count * 2 > this.#mask) {
+      this.#grow()
     }
   }
 
@@ -1444,7 +1225,7 @@ class LiveAllocations {
    * Empties {@link slot}, pulling later entries of its probe chain back over
    * the hole so every remaining entry stays reachable from its own slot.
    */
-  #empty(slot: number): void {
+  public remove(slot: number): void {
     this.#addresses[slot] = 0
     this.#count--
 
@@ -1457,13 +1238,14 @@ class LiveAllocations {
         return
       }
 
-      const home = hashAddress(address) & this.#mask
+      const home = hashAddress(address, this.#mask)
       if (
         ((candidate - home) & this.#mask) >=
         ((candidate - hole) & this.#mask)
       ) {
         this.#addresses[hole] = address
-        this.#indices[hole] = this.#indices[candidate]!
+        this.#sizes[hole] = this.#sizes[candidate]!
+        this.#stacks[hole] = this.#stacks[candidate]!
         this.#addresses[candidate] = 0
         hole = candidate
       }
@@ -1471,51 +1253,50 @@ class LiveAllocations {
   }
 
   /**
-   * Moves every allocation into a new table of {@link capacity} slots,
-   * replacing each one's index with `newIndices[index]` when given.
+   * The slot {@link address} occupies, or the free slot it would take. No
+   * allocation is ever at address `0`, so a zero address marks a free slot.
    */
-  #rehash(capacity: number, newIndices?: Int32Array): void {
-    const addresses = this.#addresses
-    const indices = this.#indices
+  #slotOf(address: number): number {
+    let slot = hashAddress(address, this.#mask)
+    while (true) {
+      const occupant = this.#addresses[slot]!
+      if (occupant === 0 || occupant === address) {
+        return slot
+      }
+      slot = (slot + 1) & this.#mask
+    }
+  }
 
+  #grow(): void {
+    const addresses = this.#addresses
+    const sizes = this.#sizes
+    const stacks = this.#stacks
+
+    const capacity = addresses.length * 2
     this.#mask = capacity - 1
     this.#addresses = new Float64Array(capacity)
-    this.#indices = new Int32Array(capacity)
+    this.#sizes = new Float64Array(capacity)
+    this.#stacks = new Int32Array(capacity)
     this.#count = 0
 
     for (let slot = 0; slot < addresses.length; slot++) {
-      const address = addresses[slot]!
-      if (address !== 0) {
-        const index = indices[slot]!
-        this.#fill(
-          this.#slotOf(address),
-          address,
-          newIndices ? newIndices[index]! : index,
-        )
+      if (addresses[slot] !== 0) {
+        this.add(addresses[slot]!, sizes[slot]!, stacks[slot]!)
       }
     }
   }
 }
 
-/** The index {@link LiveAllocations} returns for an address nothing is live at. */
-const NO_ALLOCATION = -1
-
-const MINIMUM_TABLE_CAPACITY = 1 << 12
+const INITIAL_TABLE_CAPACITY = 1 << 12
 
 /**
- * The smallest table at most a quarter full at {@link count} allocations, so
- * that it grows again only once they double.
+ * Hashes an address's low 32 bits into a slot of at most {@link mask}. The bits
+ * above them are the same across a process's allocations, and the three below
+ * are zero for an aligned one.
  */
-const tableCapacityFor = (count: number): number =>
-  Math.max(MINIMUM_TABLE_CAPACITY, 2 ** Math.ceil(Math.log2(count * 4 || 1)))
-
-/**
- * Hashes an address's low 32 bits into a slot index. The bits above them
- * are the same across a process's allocations, and the three below are zero
- * for an aligned one.
- */
-const hashAddress = (address: number): number =>
-  Math.imul(address >>> 0, 0x9e_37_79_b1) >>> 0
+const hashAddress = (address: number, mask: number): number =>
+  // The product's high bits depend on more of the address than its low bits.
+  Math.imul(address >>> 0, 0x9e_37_79_b1) >>> Math.clz32(mask)
 
 /**
  * Memray hooks the allocator, so a stack's count is the number of allocations
