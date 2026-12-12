@@ -16,7 +16,6 @@ export const isTTY = (stream: NodeJS.WriteStream): boolean =>
   Boolean(stream.isTTY)
 
 type MakeAnsisOptions = {
-  /** Whether the stream the styled text is written to is a TTY. */
   isTTY: boolean
 }
 

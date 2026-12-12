@@ -2,7 +2,6 @@ import packageJson from '../../package.json' with { type: 'json' }
 import { ProfilerMdError } from '../error.ts'
 import { toOneLine } from '../helpers/format.ts'
 
-/** Each status the CLI exits with, and what it means. */
 export const EXIT_STATUSES = {
   0: `Success`,
   1: `The input or a file could not be read, converted, or written, or ${packageJson.name} failed with a bug`,
@@ -67,7 +66,6 @@ const FILE_ERROR_REASONS: Record<
 export const isClosedReaderError = (error: NodeJS.ErrnoException): boolean =>
   error.code === `EPIPE` || error.code === `ENOTCONN`
 
-/** The `code` a Node.js system error states, if any. */
 export const errorCodeOf = (error: unknown): string | undefined =>
   error instanceof Error && `code` in error && typeof error.code === `string`
     ? error.code

@@ -112,11 +112,9 @@ export const getHelpText = ({
   ].join(``)
 }
 
-/** The parser's sections in display order. */
 export const getDocSections = (): DocSection[] =>
   getSections().sort(sectionOrder)
 
-/** The parser's sections, with the flags the runner adds in the `Help` section. */
 export const getSections = (): DocSection[] =>
   getDocPage(program.parser)!.sections.map(section =>
     section.title === RUNNER_SECTION
@@ -124,7 +122,6 @@ export const getSections = (): DocSection[] =>
       : section,
   )
 
-/** The section the flags the runner adds to the parser are listed under. */
 const RUNNER_SECTION = `Help`
 
 /** The flags the runner adds to the parser, which its doc page lacks. */

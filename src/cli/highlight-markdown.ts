@@ -92,7 +92,6 @@ const getHighlighter = (
  */
 const languagesToHighlighter = new Map<string, Promise<HighlighterCore>>()
 
-/** The sorted languages of {@link markdown}'s code fences that have a grammar. */
 const fenceLanguagesOf = (markdown: string): string[] => {
   const languages = new Set<string>()
   for (const { groups } of markdown.matchAll(FENCE_LANGUAGE)) {
