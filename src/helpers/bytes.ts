@@ -1,23 +1,30 @@
 export const streamToUint8Array = async (
   stream: ReadableStream<Uint8Array>,
 ): Promise<Uint8Array> => {
-  const chunks: Uint8Array[] = []
+  const chunks: Uint8Array[] = await Array.fromAsync(streamChunks(stream))
+  return concatUint8Arrays(chunks)
+}
 
+/**
+ * Yields {@link stream}'s chunks, releasing the stream without canceling it.
+ *
+ * Some browsers' streams are not async iterable.
+ */
+export async function* streamChunks(
+  stream: ReadableStream<Uint8Array>,
+): AsyncGenerator<Uint8Array> {
   const reader = stream.getReader()
   try {
     while (true) {
       const { done, value } = await reader.read()
       if (done) {
-        break
+        return
       }
-
-      chunks.push(value)
+      yield value
     }
   } finally {
     reader.releaseLock()
   }
-
-  return concatUint8Arrays(chunks)
 }
 
 export const concatUint8Arrays = (arrays: Iterable<Uint8Array>): Uint8Array => {
@@ -143,20 +150,9 @@ export async function* decodeUtf8LinesAsync(
   stream: ReadableStream<Uint8Array>,
 ): AsyncGenerator<string> {
   const decoder = new Utf8LineDecoder()
-  const reader = stream.getReader()
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) {
-        break
-      }
-
-      yield* decoder.push(value)
-    }
-  } finally {
-    reader.releaseLock()
+  for await (const chunk of streamChunks(stream)) {
+    yield* decoder.push(chunk)
   }
-
   yield* decoder.flush()
 }
 

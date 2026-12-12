@@ -5,6 +5,7 @@ import {
   limitStreamSize,
   SizeLimitError,
   startsWith,
+  streamChunks,
   streamToUint8Array,
 } from '../helpers/bytes.ts'
 import {
@@ -411,18 +412,12 @@ const peekStream = async (
 ): Promise<{ head: Uint8Array; chunks: Uint8Array[] }> => {
   const chunks: Uint8Array[] = []
   let read = 0
-  const reader = stream.getReader()
-  try {
-    while (read < length) {
-      const { done, value } = await reader.read()
-      if (done) {
-        break
-      }
-      chunks.push(value)
-      read += value.length
+  for await (const chunk of streamChunks(stream)) {
+    chunks.push(chunk)
+    read += chunk.length
+    if (read >= length) {
+      break
     }
-  } finally {
-    reader.releaseLock()
   }
   return { head: headOf(chunks, length), chunks }
 }
