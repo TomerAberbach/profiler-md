@@ -60,8 +60,8 @@ export type AggregatedHeapSnapshot = {
   /** The unreachable nodes, which {@link heldSize} counts too. */
   unreachableStats: NodeStats
 
-  constructors: AggregatedHeapSnapshotConstructor[]
-  functions: AggregatedHeapSnapshotFunction[]
+  constructors: AggregatedHeapSnapshotRetainingEntity[]
+  functions: AggregatedHeapSnapshotRetainingEntity[]
   strings: AggregatedHeapSnapshotString[]
 
   /**
@@ -94,6 +94,9 @@ export type AggregatedHeapSnapshot = {
     options: FormattingProfileToMdOptions,
   ) => AggregatedHeapSnapshotNode
 
+  /** A constructor's instance, named by the constructor. */
+  instanceOf: (nodeOrdinal: number) => AggregatedHeapSnapshotNode
+
   /** The nodes the node dominates. */
   retainedNodesOf: (
     nodeOrdinal: number,
@@ -110,30 +113,23 @@ export type NodeStats = {
   nodeCount: number
 }
 
-export type AggregatedHeapSnapshotConstructor = AggregatedHeapSnapshotEntity & {
-  name: string
+/** A constructor or function. */
+export type AggregatedHeapSnapshotRetainingEntity =
+  AggregatedHeapSnapshotEntity & {
+    /**
+     * The ordinal of a constructor's first instance, or of the function
+     * instance with the largest retained size, which the function's rows show.
+     */
+    id: number
+    name: string
 
-  /**
-   * What this constructor's instances hold: the category the origin assigns to
-   * its class, falling back to the category holding the most of their self
-   * size.
-   */
-  category: HeapSnapshotNodeCategory
-  instances: AggregatedHeapSnapshotNode[]
-} & EntityRetention
-
-export type AggregatedHeapSnapshotFunction = AggregatedHeapSnapshotEntity & {
-  /**
-   * The ordinal of the instance with the largest individual retained size,
-   * which is the instance the function's rows show.
-   */
-  id: number
-  name: string
-
-  /** What this function holds, taken from the instance {@link id} identifies. */
-  category: HeapSnapshotNodeCategory
-  instanceOrdinals: number[]
-} & EntityRetention
+    /**
+     * The category holding the most of a constructor's instances' self size, or
+     * that of the function instance {@link id} identifies.
+     */
+    category: HeapSnapshotNodeCategory
+    instanceOrdinals: number[]
+  } & EntityRetention
 
 export type AggregatedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
   /** The whole string value, where it differs from the name. */
@@ -249,11 +245,11 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   readonly #immediateDominatorGraph: ImmediateDominatorGraph
   readonly #nodeOrdinalToRetainedSize: Float64Array
 
-  readonly #constructors: AggregatedHeapSnapshotConstructor[] = []
+  readonly #constructors: AggregatedHeapSnapshotRetainingEntity[] = []
   readonly #keyToConstructorIndex = new Map<string, number>()
   readonly #nodeOrdinalToConstructorIndex: Int32Array
 
-  readonly #functions: AggregatedHeapSnapshotFunction[] = []
+  readonly #functions: AggregatedHeapSnapshotRetainingEntity[] = []
   readonly #keyToFunctionIndex = new Map<string, number>()
   readonly #nodeOrdinalToFunctionIndex: Int32Array
 
@@ -379,14 +375,11 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   ): void {
     const { location, nameLocation } = node
     const name = nameOrUnnamed(node.name)
-    const selfSize = this.#selfSizeOf(nodeOrdinal)
-    const retainedSize = this.#nodeOrdinalToRetainedSize[nodeOrdinal]!
     const key = nodeKey(name, location)
     let constructorIndex = this.#keyToConstructorIndex.get(key)
-    let constructor: AggregatedHeapSnapshotConstructor
     if (constructorIndex === undefined) {
       constructorIndex = this.#constructors.length
-      constructor = {
+      this.#constructors.push({
         type: `node`,
         id: nodeOrdinal,
         name,
@@ -396,27 +389,16 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
         category: `object`,
         selfSize: 0,
         retainedSize: 0,
-        instances: [],
+        instanceOrdinals: [],
         outermostInstanceOrdinals: [],
         jointlyRetainedOrdinals: [],
-      }
-      this.#constructors.push(constructor)
+      })
       this.#keyToConstructorIndex.set(key, constructorIndex)
-    } else {
-      constructor = this.#constructors[constructorIndex]!
     }
 
-    constructor.selfSize += selfSize
-    constructor.instances.push({
-      type: `node`,
-      id: nodeOrdinal,
-      name,
-      // `aggregate` assigns this once the origin is known.
-      category: `object`,
-      selfSize,
-      retainedSize,
-      location,
-    })
+    const constructor = this.#constructors[constructorIndex]!
+    constructor.selfSize += this.#selfSizeOf(nodeOrdinal)
+    constructor.instanceOrdinals.push(nodeOrdinal)
     this.#nodeOrdinalToConstructorIndex[nodeOrdinal] = constructorIndex
   }
 
@@ -572,7 +554,22 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       }
     }
 
-    const nodeOf = this.#newNodeBuilder(categoryOf)
+    const namedNodeOf = (
+      ordinal: number,
+      name: string,
+    ): AggregatedHeapSnapshotNode => ({
+      type: `node`,
+      id: ordinal,
+      name,
+      category: categoryOf(ordinal),
+      selfSize: this.#selfSizeOf(ordinal),
+      retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
+      location: this.#entityLocationOf(ordinal),
+    })
+    const nodeOf: AggregatedHeapSnapshot[`nodeOf`] = (ordinal, options) => {
+      const { name, nameLocation } = this.#retainerOf(ordinal)
+      return namedNodeOf(ordinal, formatName(name, nameLocation, options))
+    }
 
     return {
       type: `heap-snapshot`,
@@ -595,6 +592,12 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       isUnreachableNode: this.#isUnreachableNode,
       retainerOf: this.#retainerOf,
       nodeOf,
+      instanceOf: ordinal =>
+        namedNodeOf(
+          ordinal,
+          this.#constructors[this.#nodeOrdinalToConstructorIndex[ordinal]!]!
+            .name,
+        ),
       retainedNodesOf: (nodeOrdinal, options) =>
         computeRetainedNodes(
           nodeOrdinal,
@@ -605,27 +608,12 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     }
   }
 
-  /**
-   * Normalizes the constructors' and functions' locations. An instance shares
-   * its constructor's location, because a constructor groups nodes by name and
-   * location.
-   */
   #normalizeLocations(
     normalizeLocation: (location: SourceLocation) => SourceLocation,
   ): void {
-    for (const fn of this.#functions) {
-      if (fn.location) {
-        fn.location = normalizeLocation(fn.location)
-      }
-    }
-    for (const constructor of this.#constructors) {
-      if (!constructor.location) {
-        continue
-      }
-      const location = normalizeLocation(constructor.location)
-      constructor.location = location
-      for (const instance of constructor.instances) {
-        instance.location = location
+    for (const entity of [...this.#constructors, ...this.#functions]) {
+      if (entity.location) {
+        entity.location = normalizeLocation(entity.location)
       }
     }
   }
@@ -728,12 +716,11 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       // One class can have instances of several categories: a DOM wrapper class
       // exists as both a host-allocated node and a plain object.
       const categoryToSize = new Map<HeapSnapshotNodeCategory, number>()
-      for (const instance of constructor.instances) {
-        const category = categoryOf(instance.id)
-        instance.category = category
+      for (const ordinal of constructor.instanceOrdinals) {
+        const category = categoryOf(ordinal)
         categoryToSize.set(
           category,
-          (categoryToSize.get(category) ?? 0) + instance.selfSize,
+          (categoryToSize.get(category) ?? 0) + this.#selfSizeOf(ordinal),
         )
       }
       constructor.category = [...categoryToSize].reduce((largest, entry) =>
@@ -771,23 +758,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       stats.nodeCount++
     }
     return { heldSize, nodeCategoryToStats, unreachableStats }
-  }
-
-  #newNodeBuilder(
-    categoryOf: (nodeOrdinal: number) => HeapSnapshotNodeCategory,
-  ): AggregatedHeapSnapshot[`nodeOf`] {
-    return (ordinal, options) => {
-      const { name, nameLocation } = this.#retainerOf(ordinal)
-      return {
-        type: `node`,
-        id: ordinal,
-        name: formatName(name, nameLocation, options),
-        category: categoryOf(ordinal),
-        selfSize: this.#selfSizeOf(ordinal),
-        retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
-        location: this.#entityLocationOf(ordinal),
-      }
-    }
   }
 }
 

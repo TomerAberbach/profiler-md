@@ -949,18 +949,13 @@ describe(`formatHeapSnapshotDiff instances`, () => {
       name: `Foo`,
       selfSize: instances.reduce((sum, { size }) => sum + size, 0),
       retainedSize: instances.reduce((sum, { size }) => sum + size, 0),
-      instanceCount: 0,
+      instanceCount: instances.length,
     })
-    constructor.instances = instances.map(({ size }, id) => ({
-      type: `node`,
-      id,
-      name: `Foo`,
-      category: `object`,
-      selfSize: size,
-      retainedSize: size,
-    }))
     return {
-      ...makeAggregatedHeapSnapshot({ constructors: [constructor] }),
+      ...makeAggregatedHeapSnapshot({
+        constructors: [constructor],
+        instanceSizes: instances.map(({ size }) => size),
+      }),
       ...makeRetainerHops(instances.map(({ steps }) => steps)),
     }
   }

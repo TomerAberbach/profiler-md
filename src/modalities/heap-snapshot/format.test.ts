@@ -274,21 +274,17 @@ describe(`formatHeapSnapshot`, () => {
     const other = { id: 0, name: `Other` }
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
     const selfSizes = [50, 10, 10, 30]
-    const constructor = {
-      ...makeAggregatedHeapSnapshotConstructor({
-        name: `Widget`,
-        selfSize: 100,
-        retainedSize: 100,
-        instanceCount: selfSizes.length,
-      }),
-    }
-    constructor.instances = constructor.instances.map((instance, index) => ({
-      ...instance,
-      selfSize: selfSizes[index]!,
-      retainedSize: selfSizes[index]!,
-    }))
+    const constructor = makeAggregatedHeapSnapshotConstructor({
+      name: `Widget`,
+      selfSize: 100,
+      retainedSize: 100,
+      instanceCount: selfSizes.length,
+    })
     const snapshot = {
-      ...makeAggregatedHeapSnapshot({ constructors: [constructor] }),
+      ...makeAggregatedHeapSnapshot({
+        constructors: [constructor],
+        instanceSizes: selfSizes,
+      }),
       ...makeRetainerHops([
         [{ edge, retainer: holder }],
         [{ edge, retainer: holder }],
