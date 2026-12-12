@@ -6,82 +6,51 @@ import type { FormatRejectionError } from './error.ts'
 import { runParse } from './parse.ts'
 import type { ParseResult } from './parse.ts'
 import { formats, formatSpecs } from './registry.ts'
-import type { Format, RegisteredFormatSpec } from './registry.ts'
-import type {
-  BinaryFormatSpec,
-  Detect,
-  FormatSpec,
-  JsonFormatSpec,
-  Parse,
-} from './spec.ts'
+import type { Format } from './registry.ts'
+import type { Detect, FormatSpec, Parse } from './spec.ts'
 
 /** An input a format recognized and parsed during auto-detection. */
 export type DetectedInput = ParseResult & { format: Format }
 
-export const detectJsonFormat = (
-  json: unknown,
-  rejections: FormatRejectionError[],
-  options: AggregationProfileToMdOptions,
-): DetectedInput | undefined => {
-  for (const formatSpec of jsonFormatSpecs) {
-    const result = detectWithFormatSpec(formatSpec, json, rejections, options)
-    if (result) {
-      return { ...result, format: formatSpec.id }
-    }
-  }
-  return undefined
-}
-
-export const detectBinaryFormat = (
-  bytes: Uint8Array,
-  rejections: FormatRejectionError[],
-  options: AggregationProfileToMdOptions,
-): DetectedInput | undefined => {
-  for (const formatSpec of binaryFormatSpecs) {
-    const result = detectWithFormatSpec(formatSpec, bytes, rejections, options)
-    if (result) {
-      return { ...result, format: formatSpec.id }
-    }
-  }
-  return undefined
-}
-
-const jsonFormatSpecs = formatSpecs.filter(
-  (formatSpec): formatSpec is Extract<RegisteredFormatSpec, JsonFormatSpec> =>
-    formatSpec.type === `json`,
-)
-
-const binaryFormatSpecs = formatSpecs.filter(
-  (formatSpec): formatSpec is Extract<RegisteredFormatSpec, BinaryFormatSpec> =>
-    formatSpec.type === `binary`,
-)
-
 /**
- * Runs a format spec's detection and parse, recording a rejection instead of
- * throwing when the input matches the format but fails to parse.
+ * Detects and parses {@link input} with the first of {@link formatSpecs} that
+ * accepts it, recording a rejection for each that matches it but fails to
+ * parse it.
  */
-const detectWithFormatSpec = <Input>(
-  formatSpec: FormatSpec & Detect<Input> & Parse<Input>,
+export const detectFormatOf = <Input>(
+  formatSpecs: readonly (Detect<Input> &
+    Parse<Input> &
+    FormatSpec & { id: Format })[],
   input: Input,
   rejections: FormatRejectionError[],
   { logger }: AggregationProfileToMdOptions,
-): ParseResult | undefined => {
-  if (!formatSpec.matches(input)) {
-    return undefined
+): DetectedInput | undefined => {
+  for (const formatSpec of formatSpecs) {
+    if (!formatSpec.matches(input)) {
+      continue
+    }
+    try {
+      const result = runParse(formatSpec, recordTally =>
+        formatSpec.parse(input, recordTally),
+      )
+      return { ...result, format: formatSpec.id }
+    } catch (error: unknown) {
+      logger.debug?.(
+        `${formatSpec.id} recognized the input but rejected it: ${reasonOf(error)}`,
+      )
+      rejections.push(toFormatRejectionError(formatSpec, error))
+    }
   }
-
-  try {
-    return runParse(formatSpec, recordTally =>
-      formatSpec.parse(input, recordTally),
-    )
-  } catch (error: unknown) {
-    logger.debug?.(
-      `${formatSpec.id} recognized the input but rejected it: ${reasonOf(error)}`,
-    )
-    rejections.push(toFormatRejectionError(formatSpec, error))
-    return undefined
-  }
+  return undefined
 }
+
+export const jsonFormatSpecs = formatSpecs.filter(
+  formatSpec => formatSpec.type === `json`,
+)
+
+export const binaryFormatSpecs = formatSpecs.filter(
+  formatSpec => formatSpec.type === `binary`,
+)
 
 /**
  * Reports why auto-detection resolved no format.

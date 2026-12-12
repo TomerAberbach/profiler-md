@@ -10,7 +10,7 @@
  * possible-JSON so the parser makes the call.
  */
 export const maybeJson = (data: string | Uint8Array): boolean => {
-  const code = firstNonWhitespaceCode(data, MAYBE_JSON_PREFIX_LENGTH)
+  const code = firstNonWhitespaceCode(data)
   switch (code) {
     case undefined:
     case 0x7b: // {
@@ -27,13 +27,8 @@ export const maybeJson = (data: string | Uint8Array): boolean => {
   }
 }
 
-/** {@link maybeJson} for a `Blob`, reading only the scanned prefix. */
-export const maybeJsonAsync = async (data: Blob): Promise<boolean> =>
-  maybeJson(
-    new Uint8Array(await data.slice(0, MAYBE_JSON_PREFIX_LENGTH).arrayBuffer()),
-  )
-
-const MAYBE_JSON_PREFIX_LENGTH = 1024
+/** The most of an input {@link maybeJson} and {@link startsJsonDocument} read. */
+export const JSON_PREFIX_LENGTH = 1024
 
 /**
  * Whether the input opens a JSON object or array, the only shapes a profile in
@@ -44,19 +39,9 @@ const MAYBE_JSON_PREFIX_LENGTH = 1024
  * failed JSON parse is worth reporting as the reason the input was unusable.
  */
 export const startsJsonDocument = (data: string | Uint8Array): boolean => {
-  const code = firstNonWhitespaceCode(data, START_JSON_DOCUMENT_PREFIX_LENGTH)
+  const code = firstNonWhitespaceCode(data)
   return code === 0x7b || code === 0x5b // { or [
 }
-
-/** {@link startsJsonDocument} for a `Blob`, reading only the scanned prefix. */
-export const startsJsonDocumentAsync = async (data: Blob): Promise<boolean> =>
-  startsJsonDocument(
-    new Uint8Array(
-      await data.slice(0, START_JSON_DOCUMENT_PREFIX_LENGTH).arrayBuffer(),
-    ),
-  )
-
-const START_JSON_DOCUMENT_PREFIX_LENGTH = 16
 
 /**
  * Whether the input opens a JSON object with a key, or an array of them.
@@ -76,15 +61,14 @@ const START_JSON_OBJECT_PREFIX_LENGTH = 64
 
 /**
  * The code of {@link data}'s first character that isn't JSON whitespace,
- * within its first {@link prefixLength} characters after any byte order mark,
+ * within its first {@link JSON_PREFIX_LENGTH} characters after any byte order mark,
  * or `undefined` when they are all whitespace.
  */
 const firstNonWhitespaceCode = (
   data: string | Uint8Array,
-  prefixLength: number,
 ): number | undefined => {
   const start = byteOrderMarkLength(data)
-  const end = Math.min(data.length, start + prefixLength)
+  const end = Math.min(data.length, start + JSON_PREFIX_LENGTH)
   for (let i = start; i < end; i++) {
     // Code units, not code points: the loop only advances past ASCII
     // whitespace, so it never steps into the middle of a surrogate pair.
