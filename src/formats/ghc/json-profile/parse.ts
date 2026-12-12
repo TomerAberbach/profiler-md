@@ -312,59 +312,35 @@ type CostCentreStack = {
  * call stack it represents.
  *
  * The walk is iterative, so a deeply recursive program's tree cannot overflow
- * the stack. Because it stores one root-to-node path at a time, memory stays
- * proportional to the tree's depth rather than its size.
+ * the stack.
  */
 function* costCentreStacks(
   root: unknown,
   idToFrameIndex: Map<number, number>,
   onUndecodedNode: () => void,
 ): Iterable<CostCentreStack> {
-  if (!isGhcJsonProfileNode(root)) {
-    onUndecodedNode()
-    return
-  }
-
   const path: number[] = []
-  // The path entries that resolve to no frame. A node below one represents a
-  // stack containing the undefined cost centre too.
-  let missingFrameCount = 0
-  const stack: {
-    node: GhcJsonProfileNode
-    visited: boolean
-    childIndex: number
-  }[] = [{ node: root, visited: false, childIndex: 0 }]
+  const pending: { node: unknown; depth: number; resolved: boolean }[] = [
+    { node: root, depth: 0, resolved: true },
+  ]
   let id = 0
-
-  while (stack.length > 0) {
-    const top = stack.at(-1)!
-
-    if (!top.visited) {
-      top.visited = true
-      const frameIndex = idToFrameIndex.get(top.node.id)
-      if (frameIndex === undefined) {
-        missingFrameCount++
-        path.push(MISSING_FRAME)
-      } else {
-        path.push(frameIndex)
-      }
-      yield { node: top.node, id, path, resolved: missingFrameCount === 0 }
-      id++
+  for (let next = pending.pop(); next; next = pending.pop()) {
+    const { node, depth } = next
+    if (!isGhcJsonProfileNode(node)) {
+      onUndecodedNode()
+      continue
     }
 
-    const { children } = top.node
-    if (children && top.childIndex < children.length) {
-      const child = children[top.childIndex++]
-      if (isGhcJsonProfileNode(child)) {
-        stack.push({ node: child, visited: false, childIndex: 0 })
-      } else {
-        onUndecodedNode()
-      }
-    } else {
-      stack.pop()
-      if (path.pop() === MISSING_FRAME) {
-        missingFrameCount--
-      }
+    const frameIndex = idToFrameIndex.get(node.id)
+    // A node below a missing cost centre represents a stack containing it too.
+    const resolved = next.resolved && frameIndex !== undefined
+    path.length = depth
+    path.push(frameIndex ?? MISSING_FRAME)
+    yield { node, id: id++, path, resolved }
+
+    const children = node.children ?? []
+    for (let index = children.length - 1; index >= 0; index--) {
+      pending.push({ node: children[index], depth: depth + 1, resolved })
     }
   }
 }
