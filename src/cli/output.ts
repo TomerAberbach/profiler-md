@@ -4,7 +4,12 @@ import { dirname } from 'node:path'
 import { toOneLine } from '../helpers/format.ts'
 import type { NormalizedLogger } from '../logger.ts'
 import { isTTY } from './ansis.ts'
-import { CliError, errorCodeOf, isClosedReaderError } from './error.ts'
+import {
+  CliError,
+  errorCodeOf,
+  fileError,
+  isClosedReaderError,
+} from './error.ts'
 import { openPager } from './pager.ts'
 
 export type WriteOutputOptions = {
@@ -43,12 +48,12 @@ export const checkOutputPath = async (outputPath: string): Promise<void> => {
     await access(outputPath, constants.W_OK)
   } catch (error) {
     if (errorCodeOf(error) !== `ENOENT`) {
-      throw writeError(outputPath, error)
+      throw fileError(`write`, outputPath, error)
     }
     try {
       await access(dirname(outputPath), constants.W_OK)
     } catch (directoryError) {
-      throw writeError(outputPath, directoryError)
+      throw fileError(`write`, outputPath, directoryError)
     }
     return
   }
@@ -90,33 +95,16 @@ const openOutput = async (outputPath: string): Promise<Output> => {
   await new Promise<void>((resolve, reject) => {
     stream
       .once(`open`, () => resolve())
-      .once(`error`, error => reject(writeError(outputPath, error)))
+      .once(`error`, error => reject(fileError(`write`, outputPath, error)))
   })
   return {
     write: text =>
       new Promise((resolve, reject) => {
         stream.write(text, error =>
-          error ? reject(writeError(outputPath, error)) : stream.end(resolve),
+          error
+            ? reject(fileError(`write`, outputPath, error))
+            : stream.end(resolve),
         )
       }),
   }
 }
-
-const writeError = (outputPath: string, error: unknown): CliError => {
-  const reason = WRITE_ERROR_REASONS.get(errorCodeOf(error))
-  return new CliError(
-    reason
-      ? `cannot write ${toOneLine(outputPath)}: ${reason}`
-      : `cannot write ${toOneLine(outputPath)}`,
-    1,
-    { cause: error },
-  )
-}
-
-const WRITE_ERROR_REASONS: ReadonlyMap<string | undefined, string> = new Map([
-  [`ENOENT`, `no such directory`],
-  [`ENOTDIR`, `no such directory`],
-  [`EISDIR`, `is a directory`],
-  [`EACCES`, `permission denied`],
-  [`EPERM`, `permission denied`],
-])

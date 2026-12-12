@@ -20,20 +20,10 @@ try {
     output: outputPath,
     format,
     origin,
-    topN,
-    minCategoryShare,
-    baseURL,
-    matchName,
-    matchLocation,
-    category,
-    hide,
-    show,
-    hideCategory,
-    showCategory,
-    sourceMaps,
     logLevel: logLevelFlag,
     pager,
     input,
+    ...flags
   } = parseArgs()
   logLevel = logLevelFlag
   warnInvalidLogLevelEnv(logger, logLevel)
@@ -70,17 +60,7 @@ try {
     filePath: string | undefined,
   ): ProfileInput<Data> => ({ data, format, origin, name: inputName(filePath) })
   const builtOptionsPromise = buildOptions({
-    topN,
-    minCategoryShare,
-    baseURL,
-    matchName,
-    matchLocation,
-    category,
-    hide,
-    show,
-    hideCategory,
-    showCategory,
-    sourceMaps,
+    ...flags,
     logger,
     logLevel,
     diff: currentPath !== undefined,
