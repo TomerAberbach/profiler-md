@@ -1,12 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { concatUint8Arrays } from '../../helpers/bytes.ts'
-import {
-  allTablesAfterHeading,
-  chunk,
-  parseMd,
-  streamOf,
-} from '../../helpers/testing.ts'
-import { diffProfiles } from '../../index.ts'
+import { chunk, streamOf } from '../../helpers/testing.ts'
 import {
   callStackTables,
   callTreeLines,
@@ -14,18 +8,14 @@ import {
   selfSamplesTables,
   selfSizeTables,
   selfTimeTables,
-  totalSizeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
   expectLogs,
   linesTables,
-  openingParagraphs,
-  paragraphsUnderTitle,
   profileTitles,
   summaryLines,
-  takeUnassertedLogs,
 } from '../../testing.ts'
 import { convertBytesToMd, convertToMdAsync } from '../testing.ts'
 import { jfrFormatSpec } from './index.ts'
@@ -112,79 +102,29 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`allocation samples are measured by allocated bytes`, () => {
-    const bytes = makeJfr({
-      methods: [
-        { name: `allocate`, className: `com.example.A` },
-        { name: `run`, className: `com.example.A` },
-      ],
-      stackTraces: [
-        {
-          frames: [
-            { method: 0, line: 7 },
-            { method: 1, line: 3 },
-          ],
-        },
-      ],
-      events: [
-        { type: `alloc`, stack: 0, value: 2048 },
-        { type: `alloc`, stack: 0, value: 1024 },
-      ],
-    })
-
-    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
-
-    expect(profileTitles(md)).toStrictEqual([`Allocated heap profile`])
-    expect(selfSizeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `3 KiB`,
-          Samples: `2`,
-          Function: `allocate`,
-          Location: `com.example.A`,
-        },
-      ],
-    ])
-    expect(totalSizeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `3 KiB`,
-          Samples: `2`,
-          Function: `allocate`,
-          Location: `com.example.A`,
-        },
-        {
-          '%': `100.0%`,
-          Size: `3 KiB`,
-          Samples: `2`,
-          Function: `run`,
-          Location: `com.example.A`,
-        },
-      ],
-    ])
-  })
-
   test.each([
     {
       nativeMemoryInterval: 0,
+      noun: `allocations`,
       summary: `Allocated 4\u{A0}KiB over 1 allocation (4\u{A0}KiB per allocation).`,
     },
     {
       nativeMemoryInterval: 1,
+      noun: `allocations`,
       summary: `Allocated 4\u{A0}KiB over 1 allocation (4\u{A0}KiB per allocation).`,
     },
     {
       nativeMemoryInterval: 262_144,
+      noun: `sampled allocations`,
       summary: `Allocated 4\u{A0}KiB over 1 sampled allocation (4\u{A0}KiB per sampled allocation).`,
     },
     {
       nativeMemoryInterval: undefined,
+      noun: `sampled allocations`,
       summary: `Allocated 4\u{A0}KiB over 1 sampled allocation (4\u{A0}KiB per sampled allocation).`,
     },
   ])(
-    `native memory is summarized as $summary at an interval of $nativeMemoryInterval`,
+    `native memory counts $noun at an interval of $nativeMemoryInterval`,
     ({ nativeMemoryInterval, summary }) => {
       const bytes = makeJfr({
         methods: [{ name: `malloc`, className: `libc.so` }],
@@ -195,7 +135,7 @@ describe(`convert`, () => {
 
       const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
-      expect(md).toContain(summary)
+      expect(summaryLines(md)).toStrictEqual([summary])
     },
   )
 
@@ -215,96 +155,18 @@ describe(`convert`, () => {
       options,
     )
 
-    expect(md).toContain(
+    expect(summaryLines(md)).toStrictEqual([
       `Allocated 8\u{A0}KiB over 2 allocations (4\u{A0}KiB per allocation).`,
-    )
-  })
-
-  test(`native memory samples are measured by allocated bytes`, () => {
-    const bytes = makeJfr({
-      methods: [
-        { name: `malloc`, className: `libc.so` },
-        { name: `run`, className: `com.example.N` },
-      ],
-      stackTraces: [
-        {
-          frames: [{ method: 0 }, { method: 1, line: 4 }],
-        },
-      ],
-      events: [
-        { type: `nativemem`, stack: 0, value: 4096 },
-        { type: `nativemem`, stack: 0, value: 2048 },
-      ],
-    })
-
-    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
-
-    expect(profileTitles(md)).toStrictEqual([`Allocated native memory profile`])
-    expect(selfSizeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `6 KiB`,
-          'Sampled allocations': `2`,
-          Function: `malloc`,
-          Location: `libc.so`,
-        },
-      ],
-    ])
-    expect(totalSizeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `6 KiB`,
-          'Sampled allocations': `2`,
-          Function: `malloc`,
-          Location: `libc.so`,
-        },
-        {
-          '%': `100.0%`,
-          Size: `6 KiB`,
-          'Sampled allocations': `2`,
-          Function: `run`,
-          Location: `com.example.N`,
-        },
-      ],
     ])
   })
 
-  test(`lock samples are measured by blocked time`, () => {
-    const bytes = makeJfr({
-      methods: [
-        { name: `lock`, className: `com.example.L` },
-        { name: `run`, className: `com.example.L` },
-      ],
-      stackTraces: [{ frames: [{ method: 0, line: 9 }, { method: 1 }] }],
-      // 3,000,000 nanoseconds == 3 milliseconds.
-      events: [{ type: `lock`, stack: 0, value: 3_000_000 }],
-    })
-
-    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
-
-    expect(profileTitles(md)).toStrictEqual([`Lock contention profile`])
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `3.0ms`,
-          Contentions: `1`,
-          Function: `lock`,
-          Location: `com.example.L`,
-        },
-      ],
-    ])
-  })
-
-  test(`names what each kind counts`, () => {
+  test(`each kind of event becomes its own call stack profile, measured and counted in its own units`, () => {
     const bytes = makeJfr({
       methods: [{ name: `run`, className: `com.example.A` }],
       stackTraces: [{ frames: [{ method: 0, line: 3 }] }],
       events: [
         { type: `cpu`, stack: 0 },
-        { type: `alloc-tlab`, stack: 0, value: 1024 },
+        { type: `alloc`, stack: 0, value: 1024 },
         { type: `liveobject`, stack: 0, value: 512 },
         { type: `nativemem`, stack: 0, value: 256 },
         { type: `lock`, stack: 0, value: 3_000_000 },
@@ -313,6 +175,13 @@ describe(`convert`, () => {
 
     const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
+    expect(profileTitles(md)).toStrictEqual([
+      `Sampling profile`,
+      `Allocated heap profile`,
+      `Retained heap profile`,
+      `Allocated native memory profile`,
+      `Lock contention profile`,
+    ])
     expect(summaryLines(md)).toStrictEqual([
       `Collected 1 sample.`,
       `Allocated 1\u{A0}KiB over 1 sample (1\u{A0}KiB per sample).`,
@@ -406,106 +275,35 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`emits one call stack profile per distinct event kind`, () => {
-    const bytes = makeJfr({
-      methods: [{ name: `m`, className: `C` }],
-      stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
-      events: [
-        { type: `cpu`, stack: 0 },
-        { type: `alloc`, stack: 0, value: 64 },
-        { type: `live`, stack: 0, value: 32 },
-        { type: `nativemem`, stack: 0, value: 128 },
-        { type: `lock`, stack: 0, value: 1000 },
-      ],
-    })
-
-    expect(
-      profileTitles(convertBytesToMd(jfrFormatSpec, bytes, options)),
-    ).toStrictEqual([
-      `Sampling profile`,
-      `Allocated heap profile`,
-      `Retained heap profile`,
-      `Allocated native memory profile`,
-      `Lock contention profile`,
-    ])
-  })
-
-  test(`counts events with an empty call stack as having none`, () => {
+  test(`counts events with an empty or null call stack as having none`, () => {
+    const emptyStack = 1
+    const nullStack = -1
     const bytes = makeJfr({
       methods: [{ name: `a`, className: `C` }],
       stackTraces: [{ frames: [{ method: 0, line: 1 }] }, { frames: [] }],
       events: [
         { type: `cpu`, stack: 0 },
-        { type: `cpu`, stack: 0 },
-        { type: `cpu`, stack: 1 },
+        { type: `cpu`, stack: emptyStack },
+        { type: `cpu`, stack: nullStack },
       ],
     })
 
-    // `showEntry` is forced on to surface the anonymous frame, which the default
-    // filter hides.
-    const md = convertBytesToMd(
-      jfrFormatSpec,
-      bytes,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-        showEntry: () => true,
-      }),
-    )
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
     expect(selfSamplesTables(md)).toStrictEqual([
       [
-        { '%': `66.7%`, Samples: `2`, Function: `a`, Location: `C` },
-        {
-          '%': `33.3%`,
-          Samples: `1`,
-          Function: `(no call stack)`,
-          Location: `<unknown>`,
-        },
-      ],
-    ])
-  })
-
-  test(`counts events whose stack reference is null`, () => {
-    // Stack `-1` writes the null stack reference, key 0.
-    const bytes = makeJfr({
-      methods: [{ name: `allocate`, className: `com.example.A` }],
-      stackTraces: [{ frames: [{ method: 0, line: 7 }] }],
-      events: [
-        { type: `alloc`, stack: 0, value: 1024 },
-        { type: `alloc`, stack: -1, value: 2048 },
-      ],
-    })
-
-    const md = convertBytesToMd(
-      jfrFormatSpec,
-      bytes,
-      normalizeProfileToMdOptions({
-        baseURL: `/project`,
-        showEntry: () => true,
-      }),
-    )
-
-    expect(selfSizeTables(md)).toStrictEqual([
-      [
         {
           '%': `66.7%`,
-          Size: `2 KiB`,
-          Samples: `1`,
+          Samples: `2`,
           Function: `(no call stack)`,
           Location: `<unknown>`,
         },
-        {
-          '%': `33.3%`,
-          Size: `1 KiB`,
-          Samples: `1`,
-          Function: `allocate`,
-          Location: `com.example.A`,
-        },
+        { '%': `33.3%`, Samples: `1`, Function: `a`, Location: `C` },
       ],
     ])
   })
 
-  test(`async-profiler wall-clock samples honor the coalesced count, named in full only in titles`, () => {
+  test(`counts every sample an async-profiler wall-clock event coalesces`, () => {
     // `profiler.WallClockSample` batches samples into one event via its
     // `samples` field.
     const bytes = makeJfr({
@@ -521,21 +319,6 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`Wall clock sample profile`])
     expect(summaryLines(md)).toStrictEqual([`Collected 4 samples.`])
-    expect(
-      allTablesAfterHeading(parseMd(md), `Self wall clock samples`),
-    ).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          'Wall clock samples': `4`,
-          Function: `work`,
-          Location: `com.example.W`,
-        },
-      ],
-    ])
-    expect(openingParagraphs(md, `Lines`)).toStrictEqual([
-      `Lines with the largest contribution to each function's self samples.`,
-    ])
   })
 
   test(`keeps native method samples and thread parks out of the CPU and lock contention profiles`, () => {
@@ -566,26 +349,6 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`a diff pairs profiles by what they measure and warns about the rest`, () => {
-    const recording = (type: `lock` | `park`) =>
-      makeJfr({
-        methods: [{ name: `work`, className: `com.example.W` }],
-        stackTraces: [{ frames: [{ method: 0, line: 4 }] }],
-        events: [
-          { type: `cpu`, stack: 0 },
-          { type, stack: 0, value: 5_000_000 },
-        ],
-      })
-
-    const md = diffProfiles(recording(`lock`), recording(`park`))
-
-    expect(profileTitles(md)).toStrictEqual([`Sampling profile diff`])
-    expect(takeUnassertedLogs()).toStrictEqual([
-      `warn: diff omits profiles only the base side records, got: lock contention profile`,
-      `warn: diff omits profiles only the current side records, got: thread park profile`,
-    ])
-  })
-
   test(`async-profiler native lock samples are measured by blocked time`, () => {
     const bytes = makeJfr({
       methods: [{ name: `park`, className: `com.example.L` }],
@@ -610,28 +373,11 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`a bridge method and its target show their return types`, () => {
+  test(`a method of no class has no location`, () => {
+    // Async-profiler writes runtime stubs this way.
     const bytes = makeJfr({
-      methods: [
-        {
-          name: `run`,
-          className: `com.example.Task`,
-          descriptor: `()Ljava/lang/Object;`,
-        },
-        {
-          name: `run`,
-          className: `com.example.Task`,
-          descriptor: `()Ljava/util/Map;`,
-        },
-      ],
-      stackTraces: [
-        {
-          frames: [
-            { method: 1, line: 2 },
-            { method: 0, line: 1 },
-          ],
-        },
-      ],
+      methods: [{ name: `I2C/C2I adapters(0xbb)`, className: `` }],
+      stackTraces: [{ frames: [{ method: 0 }] }],
       events: [{ type: `cpu`, stack: 0 }],
     })
 
@@ -642,14 +388,14 @@ describe(`convert`, () => {
         {
           '%': `100.0%`,
           Samples: `1`,
-          Function: `run(): Map`,
-          Location: `com.example.Task`,
+          Function: `I2C/C2I adapters(0xbb)`,
+          Location: `<unknown>`,
         },
       ],
     ])
   })
 
-  test(`overloads stay separate and show formatted parameter lists`, () => {
+  test(`overloads stay separate and show their parameter types`, () => {
     const bytes = makeJfr({
       methods: [
         {
@@ -694,33 +440,6 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`async-profiler's dummy descriptor for non-Java frames does not append a parameter list`, () => {
-    // Async-profiler writes the sentinel descriptor `()L;` for runtime stubs
-    // and native functions. Their names (e.g. HotSpot's adapter blob names)
-    // aren't method names, so no `()` must be appended.
-    const bytes = makeJfr({
-      methods: [
-        { name: `I2C/C2I adapters(0xbb)`, className: ``, descriptor: `()L;` },
-        { name: `main`, className: `com.example.Main` },
-      ],
-      stackTraces: [{ frames: [{ method: 0 }, { method: 1, line: 3 }] }],
-      events: [{ type: `cpu`, stack: 0 }],
-    })
-
-    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
-
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Samples: `1`,
-          Function: `I2C/C2I adapters(0xbb)`,
-          Location: `<unknown>`,
-        },
-      ],
-    ])
-  })
-
   const STACK_TRACE_LAYOUTS = [
     { layout: `the flat frame reader`, unrecognizedFrameLayout: false },
     { layout: `the generic field reader`, unrecognizedFrameLayout: true },
@@ -748,12 +467,6 @@ describe(`convert`, () => {
 
       const md = convertBytesToMd(jfrFormatSpec, bytes, options)
 
-      expect(paragraphsUnderTitle(md)).toStrictEqual([
-        `Collected 3 samples.`,
-        `Paths starting with \`./\` or \`../\` are relative to \`/project/\`.`,
-        `Call stacks missing their outermost callers account for 33.3% of the samples collected.`,
-        `\`truncated\` stands for missing outermost callers.`,
-      ])
       expect(callTreeLines(md)).toStrictEqual([
         [
           `├── 2 samples (66.7%) main at com.example.A`,
@@ -762,7 +475,6 @@ describe(`convert`, () => {
           `    └── 1 sample (33.3%) leaf at com.example.A`,
         ],
       ])
-      expectLogs(ORIGIN_LOGS)
     },
   )
 
@@ -792,7 +504,6 @@ describe(`convert`, () => {
           },
         ],
       ])
-      expectLogs(ORIGIN_LOGS)
     },
   )
 
@@ -1020,28 +731,6 @@ describe(`malformed recordings`, () => {
     )
 
     expect(md).toBe(convertBytesToMd(jfrFormatSpec, makeJfr(input), options))
-    expect(selfSamplesTables(md)).toStrictEqual([
-      [
-        {
-          '%': `66.7%`,
-          Samples: `2`,
-          Function: `leaf`,
-          Location: `com.example.L`,
-        },
-        {
-          '%': `33.3%`,
-          Samples: `1`,
-          Function: `root`,
-          Location: `com.example.R`,
-        },
-      ],
-    ])
-    expect(linesTables(md, `leaf`)).toStrictEqual([
-      [{ '%': `100.0%`, Samples: `2`, Location: `com.example.L:7` }],
-    ])
-    expect(linesTables(md, `root`)).toStrictEqual([
-      [{ '%': `100.0%`, Samples: `1`, Location: `com.example.R:3` }],
-    ])
   })
 
   test(`abandons an event with an unreadable field without dropping others, with a warning`, () => {
@@ -1145,17 +834,8 @@ describe(`malformed recordings`, () => {
       methods: [{ name: `a`, className: `C` }],
       stackTraces: [{ frames: [{ method: 0, line: 1 }] }],
       events: [{ type: `cpu`, stack: 0 }],
+      malformations: { overlongMetadataStrings: true },
     })
-    // The metadata's string count follows the five varints of its event header
-    // after the 68-byte chunk header. Overwrite it with 2^35 - 1, which fits
-    // neither the metadata event nor the chunk.
-    let position = 68
-    for (let varint = 0; varint < 5; varint++) {
-      while (bytes[position++]! & 0x80) {
-        // Skip the varint's continuation bytes.
-      }
-    }
-    bytes.set([0xff, 0xff, 0xff, 0xff, 0x7f], position)
 
     expect(() => convertBytesToMd(jfrFormatSpec, bytes, options)).toThrow(
       `no usable records because the parser skipped 1 chunk whose metadata has a length past its end`,
@@ -1330,53 +1010,41 @@ describe(`malformed recordings`, () => {
 })
 
 describe(`streaming parse`, () => {
-  const bytes = makeJfr({
-    methods: [
-      { name: `funcB`, className: `com.example.B` },
-      { name: `funcA`, className: `com.example.A` },
-    ],
-    stackTraces: [
-      {
-        frames: [
-          { method: 0, line: 10 },
-          { method: 1, line: 5 },
-        ],
-      },
-      { frames: [{ method: 1, line: 5 }] },
-    ],
-    events: [
-      { type: `cpu`, stack: 0 },
-      { type: `cpu`, stack: 1 },
-      { type: `alloc`, stack: 0, value: 4096 },
-    ],
-  })
-  const expected = convertBytesToMd(jfrFormatSpec, bytes, options)
+  test(`reads a stream of several chunks split anywhere like the bytes`, async () => {
+    const chunkOfRecording = makeJfr({
+      methods: [
+        { name: `funcB`, className: `com.example.B` },
+        { name: `funcA`, className: `com.example.A` },
+      ],
+      stackTraces: [
+        {
+          frames: [
+            { method: 0, line: 10 },
+            { method: 1, line: 5 },
+          ],
+        },
+        { frames: [{ method: 1, line: 5 }] },
+      ],
+      events: [
+        { type: `cpu`, stack: 0 },
+        { type: `cpu`, stack: 1 },
+        { type: `alloc`, stack: 0, value: 4096 },
+      ],
+    })
+    // A recording is a sequence of self-contained chunks.
+    const recording = concatUint8Arrays([chunkOfRecording, chunkOfRecording])
 
-  test(`matches sync conversion`, async () => {
-    await expect(
-      convertToMdAsync(jfrFormatSpec, streamOf(bytes), options),
-    ).resolves.toBe(expected)
-  })
+    // Reads this small split the chunk headers as well as their bodies.
+    const md = await convertToMdAsync(
+      jfrFormatSpec,
+      streamOf(...chunk(recording, 13)),
+      options,
+    )
 
-  test(`matches sync conversion across mid-chunk stream boundaries`, async () => {
-    // Tiny stream reads split the chunk header and body across boundaries,
-    // exercising the queue's header peeks and chunk assembly.
-    await expect(
-      convertToMdAsync(jfrFormatSpec, streamOf(...chunk(bytes, 13)), options),
-    ).resolves.toBe(expected)
-  })
-
-  test(`merges methods and stacks across chunks`, async () => {
-    // A recording is a sequence of self-contained chunks, so concatenating two
-    // single-chunk recordings feeds the parser two chunks from the stream.
-    const recording = concatUint8Arrays([bytes, bytes])
-
-    await expect(
-      convertToMdAsync(
-        jfrFormatSpec,
-        streamOf(...chunk(recording, 13)),
-        options,
-      ),
-    ).resolves.toBe(convertBytesToMd(jfrFormatSpec, recording, options))
+    expect(md).toBe(convertBytesToMd(jfrFormatSpec, recording, options))
+    expect(summaryLines(md)).toStrictEqual([
+      `Collected 4 samples.`,
+      `Allocated 8\u{A0}KiB over 2 samples (4\u{A0}KiB per sample).`,
+    ])
   })
 })

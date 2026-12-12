@@ -64,6 +64,16 @@ describe(`v8TraceEventCategory`, () => {
     },
   )
 
+  test(`a statistics instant in the collector's category is no pause`, () => {
+    expect(
+      v8TraceEventCategory({
+        type: `instant`,
+        name: `V8.GC_Heap_Stats`,
+        declaredCategories: [`disabled-by-default-v8.gc`],
+      }),
+    ).toBe(`garbage-collection`)
+  })
+
   test(`a deoptimization is compilation`, () => {
     expect(
       v8TraceEventCategory({
@@ -197,16 +207,6 @@ describe(`normalizeV8TraceEvent`, () => {
         { gauge: `Heap used after collection`, time: undefined },
       ],
     })
-  })
-
-  test(`a statistics instant in the collector's category is no pause`, () => {
-    expect(
-      v8TraceEventCategory({
-        type: `instant`,
-        name: `V8.GC_Heap_Stats`,
-        declaredCategories: [`disabled-by-default-v8.gc`],
-      }),
-    ).toBe(`garbage-collection`)
   })
 
   test(`the heap statistics instant loses its JSON document argument`, () => {

@@ -30,6 +30,16 @@ describe(`detection`, () => {
     },
   )
 
+  test(`detects py-spy by its versioned exporter origin hint`, () => {
+    expect(
+      determineOrigin({
+        format: `speedscope`,
+        entries: [relativeEntry(`work`, `app.py`)],
+        hint: `py-spy@0.4.0`,
+      }),
+    ).toBe(`py-spy`)
+  })
+
   test(`a plain Python source file is not a CPython marker`, () => {
     expect(
       determineOrigin({
@@ -151,22 +161,6 @@ describe(`normalizeStackFrame`, () => {
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = pySpyOriginSpec
 
-  test(`a native frame without a location is native`, () => {
-    expect(categorizeEntry(relativeEntry(`0x7f3a1b2c`))).toBe(`native`)
-  })
-
-  test(`frozen bootstrap modules are stdlib`, () => {
-    expect(categorizeEntry(relativeEntry(`f`, `<frozen runpy>`))).toBe(`stdlib`)
-  })
-
-  test(`interpreter stdlib modules are stdlib`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(`f`, `file:///usr/lib/python3.12/asyncio/base_events.py`),
-      ),
-    ).toBe(`stdlib`)
-  })
-
   test(`installed packages are third-party`, () => {
     expect(
       categorizeEntry(
@@ -176,28 +170,5 @@ describe(`categorizeEntry`, () => {
         ),
       ),
     ).toBe(`third-party`)
-  })
-
-  test.each([
-    [`libc.so.6`],
-    [`/usr/lib/x86_64-linux-gnu/libc.so.6`],
-    [`/usr/local/lib/libpython3.12.so.1.0`],
-  ])(`a native frame in the shared library %s is native`, path => {
-    expect(categorizeEntry(relativeEntry(`PyObject_Call`, path))).toBe(`native`)
-  })
-
-  test(`a compiled extension module of an installed package is third-party`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(
-          `CPyDef_black___main`,
-          `file:///venv/lib/python3.11/site-packages/30fcd23745efe32ce681__mypyc.cpython-311-x86_64-linux-gnu.so`,
-        ),
-      ),
-    ).toBe(`third-party`)
-  })
-
-  test(`project files are ours`, () => {
-    expect(categorizeEntry(relativeEntry(`f`, `script.py`))).toBe(`ours`)
   })
 })

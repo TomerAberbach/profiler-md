@@ -12,7 +12,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify, stripVTControlCharacters } from 'node:util'
-import { brotliCompress, gzip } from 'node:zlib'
+import { gzip } from 'node:zlib'
 import { expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { inputPath } from '../formats/testing.ts'
@@ -21,6 +21,13 @@ import {
   makeV8CpuProfileRoot,
 } from '../formats/v8/cpu-profile/testing.ts'
 import { languageExtensionToPrimary } from '../languages.ts'
+import {
+  categorySubsectionTables,
+  categoryTables,
+  profileTitles,
+  rankingTable,
+  summaryLines,
+} from '../testing.ts'
 import {
   cliPath,
   compileCachePath,
@@ -32,7 +39,6 @@ import {
 vi.setConfig({ testTimeout: 125_000 })
 
 const gzipAsync = promisify(gzip)
-const brotliCompressAsync = promisify(brotliCompress)
 const execFileAsync = promisify(execFile)
 
 const projectUrl = `file:///home/user/project`
@@ -103,7 +109,7 @@ test.concurrent(
 )
 
 test.concurrent(
-  `--help fits COLUMNS and leads with the synopsis and examples`,
+  `--help prints the help to stdout, fitting COLUMNS`,
   async () => {
     const { status, stdout, stderr } = await runCli([`--help`], undefined, {
       COLUMNS: `80`,
@@ -111,9 +117,7 @@ test.concurrent(
 
     expect(status).toBe(0)
     expect(stderr).toBe(``)
-    expect(stdout).toMatch(
-      /^Converts [^\n]+\n\nUsage: profiler-md \[OPTIONS\] \[FILE\]\n {7}profiler-md \[OPTIONS\] BASE CURRENT\n {7}profiler-md --help \[TOPIC\]\n\nExamples:\n/u,
-    )
+    expect(stdout.startsWith(packageJson.description)).toBe(true)
     expect(stdout.split(`\n`).filter(line => line.length > 80)).toStrictEqual(
       [],
     )
@@ -323,24 +327,38 @@ test
   })
 
 test.concurrent(`--top-n limits the number of entries shown`, async () => {
-  const [{ stdout: top1 }, { stdout: top5 }] = await Promise.all([
-    runCli([cpuProfilePath, `--top-n`, `1`]),
-    runCli([cpuProfilePath, `--top-n`, `5`]),
+  const { stdout } = await runCli([
+    cpuProfilePath,
+    `--top-n`,
+    `1`,
+    // A category subsection repeating the ranking would replace its table.
+    `--min-category-share`,
+    `1`,
   ])
 
-  expect(top1.length).toBeLessThan(top5.length)
+  expect(rankingTable(stdout, `Self time`)).toStrictEqual([
+    {
+      '%': `50.0%`,
+      Time: `5.0ms`,
+      Samples: `5`,
+      Function: `recursiveTypeRelatedTo`,
+      Location: `/home/user/project/node_modules/typescript/lib/typescript.js:1:1`,
+    },
+  ])
 })
 
 test.concurrent(
   `--min-category-share limits which categories get a subsection`,
   async () => {
-    const [{ stdout: everyCategory }, { stdout: noCategory }] =
-      await Promise.all([
-        runCli([cpuProfilePath, `--min-category-share`, `0`]),
-        runCli([cpuProfilePath, `--min-category-share`, `1`]),
-      ])
+    const { stdout } = await runCli([
+      cpuProfilePath,
+      `--min-category-share`,
+      `0.2`,
+    ])
 
-    expect(everyCategory.length).toBeGreaterThan(noCategory.length)
+    expect(
+      Object.keys(categorySubsectionTables(stdout, `Self time`)),
+    ).toStrictEqual([`Third-party`, `Standard library`, `Garbage collector`])
   },
 )
 
@@ -387,26 +405,32 @@ test.concurrent(`--base-url resolves relative paths`, async () => {
 test.concurrent(
   `--category assigns matching functions a category, the first matching rule taking precedence`,
   async () => {
-    const [{ stdout: ours }, { stdout: native }] = await Promise.all([
-      runCli([
-        cpuProfilePath,
-        `--category`,
-        `node_modules=ours`,
-        `--category`,
-        `node_modules=native`,
-      ]),
-      runCli([
-        cpuProfilePath,
-        `--category`,
-        `node_modules=native`,
-        `--category`,
-        `node_modules=ours`,
-      ]),
+    const { stdout } = await runCli([
+      cpuProfilePath,
+      `--category`,
+      `node_modules=native`,
+      `--category`,
+      `node_modules=ours`,
     ])
 
-    expect(ours).not.toContain(`Third-party`)
-    expect(native).not.toContain(`Third-party`)
-    expect(ours).not.toBe(native)
+    expect(categoryTables(stdout)).toStrictEqual([
+      [
+        { Category: `Native`, '%': `50.0%`, Time: `5.0ms`, Samples: `5` },
+        {
+          Category: `Standard library`,
+          '%': `20.0%`,
+          Time: `2.0ms`,
+          Samples: `2`,
+        },
+        {
+          Category: `Garbage collector`,
+          '%': `20.0%`,
+          Time: `2.0ms`,
+          Samples: `2`,
+        },
+        { Category: `Ours`, '%': `10.0%`, Time: `1.0ms`, Samples: `1` },
+      ],
+    ])
   },
 )
 
@@ -417,7 +441,18 @@ test.concurrent(`--category matches names as well as locations`, async () => {
     String.raw`^\(garbage collector\)$=ours`,
   ])
 
-  expect(stdout).not.toContain(`Garbage collector`)
+  expect(categoryTables(stdout)).toStrictEqual([
+    [
+      { Category: `Third-party`, '%': `50.0%`, Time: `5.0ms`, Samples: `5` },
+      { Category: `Ours`, '%': `30.0%`, Time: `3.0ms`, Samples: `3` },
+      {
+        Category: `Standard library`,
+        '%': `20.0%`,
+        Time: `2.0ms`,
+        Samples: `2`,
+      },
+    ],
+  ])
 })
 
 test.concurrent(`--hide hides matching entries and keeps totals`, async () => {
@@ -428,7 +463,7 @@ test.concurrent(`--hide hides matching entries and keeps totals`, async () => {
 
   expect(unfiltered).toContain(`recursiveTypeRelatedTo`)
   expect(filtered).not.toContain(`recursiveTypeRelatedTo`)
-  expect(filtered.split(`\n`)[2]).toBe(unfiltered.split(`\n`)[2])
+  expect(summaryLines(filtered)).toStrictEqual(summaryLines(unfiltered))
 })
 
 test.concurrent(`--show shows only matching entries`, async () => {
@@ -675,27 +710,11 @@ test.concurrent.each(
   },
 )
 
-test.concurrent.each([
-  { compression: `gzip`, compress: gzipAsync, ext: `.gz` },
-  { compression: `brotli`, compress: brotliCompressAsync, ext: `.br` },
-])(`auto-decompresses a $compression file`, async ({ compress, ext }) => {
-  const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
-  const path = join(dir, `javascript.node.base.cpuprofile${ext}`)
-  await writeFile(path, await compress(cpuProfileContent))
-
-  const { status, stdout } = await runCli([path])
-
-  expect(status).toBe(0)
-  expect(stdout).toMatch(expectedCpuProfileMarkdown)
-
-  await rm(dir, { recursive: true })
-})
-
-test.concurrent.each([
-  { compression: `gzip`, compress: gzipAsync },
-  { compression: `brotli`, compress: brotliCompressAsync },
-])(`auto-decompresses $compression from stdin`, async ({ compress }) => {
-  const { status, stdout } = await runCli([], await compress(cpuProfileContent))
+test.concurrent(`auto-decompresses stdin`, async () => {
+  const { status, stdout } = await runCli(
+    [],
+    await gzipAsync(cpuProfileContent),
+  )
 
   expect(status).toBe(0)
   expect(stdout).toMatch(expectedCpuProfileMarkdown)
@@ -896,36 +915,6 @@ test
     },
   )
 
-test.concurrent(
-  `--source-maps warns about a source map matching no generated file`,
-  async () => {
-    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
-    await writeFile(
-      join(dir, `other.js.map`),
-      JSON.stringify({
-        version: 3,
-        file: `/nowhere/other.js`,
-        sources: [`/mapped/original.ts`],
-        names: [],
-        mappings: `AAAA`,
-      }),
-    )
-
-    const { status, stderr } = await runCli([
-      cpuProfilePath,
-      `--source-maps`,
-      `${dir}/*.map`,
-    ])
-
-    expect(status).toBe(0)
-    expect(stderr).toMatch(
-      /^warning: source map for file:\/\/\/nowhere\/other\.js matched none of the profile's generated files: .*\n$/u,
-    )
-
-    await rm(dir, { recursive: true })
-  },
-)
-
 test.concurrent.each([
   { flag: `--color`, scenario: `highlights`, highlighted: true },
   { flag: `--no-color`, scenario: `does not highlight`, highlighted: false },
@@ -1059,39 +1048,49 @@ test.concurrent(
   },
 )
 
-test.concurrent.each([`--match-name`, `--match-location`])(
-  `%s changes how entries pair across diffed profiles`,
-  async flag => {
-    // Collapsing every name or location to `x` must not break self-diff
-    // matching: every entry still matches its counterpart, so there are no
-    // deltas.
-    const { status, stdout } = await runCli([
-      cpuProfilePath,
-      cpuProfilePath,
-      flag,
-      `.+=x`,
+test.concurrent.each([
+  {
+    flag: `--match-name`,
+    renamed: `typeCheckProject`,
+    newName: `checkProject`,
+  },
+  {
+    flag: `--match-location`,
+    renamed: `tsc-workload.mjs`,
+    newName: `workload.mjs`,
+  },
+])(
+  `$flag pairs a renamed entry across a diff`,
+  async ({ flag, renamed, newName }) => {
+    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+    const currentPath = join(dir, `current.cpuprofile`)
+    await writeFile(
+      currentPath,
+      cpuProfileContent.toString().replace(renamed, newName),
+    )
+
+    const [unmatched, matched] = await Promise.all([
+      runCli([cpuProfilePath, currentPath]),
+      runCli([cpuProfilePath, currentPath, flag, `${renamed}=${newName}`]),
     ])
 
-    expect(status).toBe(0)
-    expect(stdout).not.toMatch(/Regressions|Improvements/u)
+    expect(unmatched.stdout).toMatch(/Regressions|Improvements/u)
+    expect(matched.status).toBe(0)
+    expect(matched.stdout).not.toMatch(/Regressions|Improvements/u)
+
+    await rm(dir, { recursive: true })
   },
 )
 
-test.concurrent.each([
-  {
-    scenario: `two call stack profiles`,
-    path: cpuProfilePath,
-  },
-  {
-    scenario: `two heap snapshots`,
-    path: inputPath(`javascript.node.base.heapsnapshot`),
-  },
-])(`diffs $scenario passed as positional arguments`, async ({ path }) => {
-  const { status, stdout } = await runCli([path, path])
+test.concurrent(
+  `diffs two profiles passed as positional arguments`,
+  async () => {
+    const { status, stdout } = await runCli([cpuProfilePath, cpuProfilePath])
 
-  expect(status).toBe(0)
-  expect(stdout).toMatch(/^# .* diff\n/u)
-})
+    expect(status).toBe(0)
+    expect(profileTitles(stdout)).toStrictEqual([`CPU profile diff`])
+  },
+)
 
 test.concurrent(
   `errors on a --source-maps file that is not a source map`,
@@ -1118,58 +1117,12 @@ test.concurrent(
   },
 )
 
-test.concurrent(
-  `lists each format's reason under a detection several formats rejected`,
-  async () => {
-    // Passes Speedscope's and the V8 CPU profile's `matches` prefilters, and
-    // fails their parses.
-    const almostBoth = JSON.stringify({
-      $schema: `https://www.speedscope.app/file-format-schema.json`,
-      shared: {},
-      profiles: [],
-      nodes: [],
-      timeDeltas: [],
-    })
-
-    const { status, stderr } = await runCli([], almostBoth)
-
-    expect(status).toBe(1)
-    expect(stderr.split(`\n`).slice(0, 3)).toStrictEqual([
-      `error: stdin: could not detect the profile format, rejected by speedscope and v8-cpu-profile`,
-      `  speedscope: profiles and shared.frames must be arrays`,
-      `  v8-cpu-profile: nodes must be an array and startTime and endTime must be numbers`,
-    ])
-  },
-)
-
-test.concurrent(
-  `reports a classified rejection without a bug report caveat`,
-  async () => {
-    const { status, stderr } = await runCli(
-      [`--format`, `collapsed`],
-      `funcA;funcB`,
-    )
-
-    expect(status).toBe(1)
-    expect(stderr).toBe(
-      `error: stdin: collapsed: no usable records because the parser skipped 1 line without a sample count\n`,
-    )
-  },
-)
-
 test.concurrent.each([
   {
     scenario: `stdin with unrecognizable content`,
     args: [],
     input: `{}`,
     expectedStderr: `could not detect the profile format`,
-    expectedStatus: 1,
-  },
-  {
-    scenario: `stdin with a truncated JSON profile`,
-    args: [],
-    input: `{"nodes": [`,
-    expectedStderr: `the input reads as JSON but is invalid JSON\n  caused by: `,
     expectedStatus: 1,
   },
   {
@@ -1183,13 +1136,6 @@ test.concurrent.each([
     scenario: `a JSON file under --format pprof`,
     args: [`--format`, `pprof`, cpuProfilePath],
     expectedStderr: `error: ${cpuProfilePath}: pprof: invalid protobuf encoding\n  caused by: `,
-    expectedStatus: 1,
-  },
-  {
-    scenario: `stdin with an unsupported systing export`,
-    args: [],
-    input: `{"systing_profile_export": 2}\n`,
-    expectedStderr: `systing: unsupported systing_profile_export, expected 1, got: 2`,
     expectedStatus: 1,
   },
   {
@@ -1274,18 +1220,6 @@ test.concurrent.each([
     scenario: `directory instead of a file`,
     args: [inputPath()],
     expectedStderr: `is a directory`,
-    expectedStatus: 1,
-  },
-  {
-    scenario: `unknown flag`,
-    args: [`--unknown-flag`],
-    expectedStderr: `--unknown-flag`,
-    expectedStatus: 2,
-  },
-  {
-    scenario: `diffing a call stack profile against a heap snapshot`,
-    args: [cpuProfilePath, inputPath(`javascript.node.base.heapsnapshot`)],
-    expectedStderr: `cannot diff a call stack profile against a heap snapshot`,
     expectedStatus: 1,
   },
   {

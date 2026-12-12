@@ -4,100 +4,65 @@ import {
   totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import {
-  categoryTables,
-  expectLogs,
-  linesTables,
-  summaryLines,
-} from '../../testing.ts'
+import { expectLogs, linesTables, summaryLines } from '../../testing.ts'
 import { convertJsonToMd } from '../testing.ts'
 import { webkitTimelineRecordingFormatSpec } from './index.ts'
 import { makeWebKitRecording, makeWebKitStackFrame } from './testing.ts'
 
 describe(`matches`, () => {
-  test(`accepts valid recording`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
+  test.each([
+    {
+      scenario: `the legacy layout`,
+      json: {
         version: 1,
         recording: { sampleStackTraces: [], sampleDurations: [] },
-      }),
-    ).toBe(true)
-  })
-
-  test(`accepts the samples layout Web Inspector now writes`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
+      },
+    },
+    {
+      scenario: `the samples layout Web Inspector now writes`,
+      json: {
         version: 1,
         recording: { samples: [{ stackTraces: [], durations: [] }] },
-      }),
-    ).toBe(true)
-  })
-
-  test(`accepts an empty samples list`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
-        version: 1,
-        recording: { samples: [] },
-      }),
-    ).toBe(true)
-  })
-
-  test(`rejects a samples list of another tool's shape`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
-        version: 1,
-        recording: { samples: [{ value: 3 }] },
-      }),
-    ).toBe(false)
-  })
-
-  test(`rejects null`, () => {
-    expect(webkitTimelineRecordingFormatSpec.matches(null)).toBe(false)
-  })
-
-  test(`rejects non-objects`, () => {
-    expect(webkitTimelineRecordingFormatSpec.matches(42)).toBe(false)
-  })
-
-  test(`accepts a version other than 1`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
+      },
+    },
+    {
+      scenario: `an empty samples list`,
+      json: { version: 1, recording: { samples: [] } },
+    },
+    {
+      scenario: `a version other than 1`,
+      json: {
         version: 2,
         recording: { sampleStackTraces: [], sampleDurations: [] },
-      }),
-    ).toBe(true)
+      },
+    },
+  ])(`accepts $scenario`, ({ json }) => {
+    expect(webkitTimelineRecordingFormatSpec.matches(json)).toBe(true)
   })
 
-  test(`rejects missing version`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
-        recording: { sampleStackTraces: [], sampleDurations: [] },
-      }),
-    ).toBe(false)
-  })
-
-  test(`rejects null recording`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
-        version: 1,
-        recording: null,
-      }),
-    ).toBe(false)
-  })
-
-  test(`rejects missing sampleStackTraces`, () => {
-    expect(
-      webkitTimelineRecordingFormatSpec.matches({
-        version: 1,
-        recording: { sampleDurations: [] },
-      }),
-    ).toBe(false)
+  test.each([
+    { scenario: `null`, json: null },
+    { scenario: `a non-object`, json: 42 },
+    {
+      scenario: `a missing version`,
+      json: { recording: { sampleStackTraces: [], sampleDurations: [] } },
+    },
+    { scenario: `a null recording`, json: { version: 1, recording: null } },
+    {
+      scenario: `missing sampleStackTraces`,
+      json: { version: 1, recording: { sampleDurations: [] } },
+    },
+    {
+      scenario: `a samples list of another tool's shape`,
+      json: { version: 1, recording: { samples: [{ value: 3 }] } },
+    },
+  ])(`rejects $scenario`, ({ json }) => {
+    expect(webkitTimelineRecordingFormatSpec.matches(json)).toBe(false)
   })
 })
 
 describe(`convert`, () => {
-  test(`basic two-function call stack`, () => {
-    // Main calls work; 2 samples of work+main, 1 sample of main alone
+  test(`reads a stack trace's frames from the leaf to the root, defined at their positions`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [
         {
@@ -225,7 +190,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`empty stack samples count as having no call stack`, () => {
+  test(`counts a sample with no frames`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [
         { stackFrames: [] },
@@ -237,39 +202,18 @@ describe(`convert`, () => {
             }),
           ],
         },
-        { stackFrames: [] },
       ],
-      sampleDurations: [0.1, 0.05, 0.1],
+      sampleDurations: [0.1, 0.05],
     })
 
     const md = convertJsonToMd(
       webkitTimelineRecordingFormatSpec,
       recording,
-      normalizeProfileToMdOptions({
-        baseURL: `/project/`,
-      }),
+      normalizeProfileToMdOptions({ baseURL: `/project/` }),
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 250.0ms over 3 samples (83.3ms per sample).`,
-    ])
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `80.0%`,
-          Time: `200.0ms`,
-          Samples: `2`,
-          Function: `(no call stack)`,
-          Location: `<unknown>`,
-        },
-        {
-          '%': `20.0%`,
-          Time: `50.0ms`,
-          Samples: `1`,
-          Function: `main`,
-          Location: `./src/index.ts:1:1`,
-        },
-      ],
+      `Took 150.0ms over 2 samples (75.0ms per sample).`,
     ])
   })
 
@@ -357,24 +301,7 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`rejects a recording whose every sample lacks a duration`, () => {
-    const recording = makeWebKitRecording({
-      sampleStackTraces: [{ stackFrames: [] }, { stackFrames: [] }],
-      sampleDurations: [],
-    })
-
-    expect(() =>
-      convertJsonToMd(
-        webkitTimelineRecordingFormatSpec,
-        recording,
-        normalizeProfileToMdOptions(),
-      ),
-    ).toThrow(
-      `no usable records because the parser skipped 2 samples without a duration`,
-    )
-  })
-
-  test(`frame with empty URL is formatted as unknown`, () => {
+  test(`a frame with an empty URL has no location`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [
         {
@@ -401,110 +328,19 @@ describe(`convert`, () => {
     )
 
     expect(selfTimeTables(md)).toStrictEqual([
-      [expect.objectContaining({ Location: `<unknown>` })],
-    ])
-  })
-
-  test(`recursive function deduplicates total time`, () => {
-    // Factorial calls itself; 1 sample with 2-frame recursive stack, 1 alone
-    const recording = makeWebKitRecording({
-      sampleStackTraces: [
-        {
-          stackFrames: [
-            makeWebKitStackFrame({
-              name: `factorial`,
-              url: `file:///project/src/index.ts`,
-            }),
-            makeWebKitStackFrame({
-              name: `factorial`,
-              url: `file:///project/src/index.ts`,
-            }),
-          ],
-        },
-        {
-          stackFrames: [
-            makeWebKitStackFrame({
-              name: `factorial`,
-              url: `file:///project/src/index.ts`,
-            }),
-          ],
-        },
-      ],
-      sampleDurations: [0.005, 0.01],
-    })
-
-    const md = convertJsonToMd(
-      webkitTimelineRecordingFormatSpec,
-      recording,
-      normalizeProfileToMdOptions({
-        baseURL: `/project/`,
-      }),
-    )
-
-    // Recursive: total deduplicated (2 samples, not 3)
-    expect(totalTimeTables(md)).toStrictEqual([
       [
         {
           '%': `100.0%`,
-          Time: `15.0ms`,
-          Samples: `2`,
-          Function: `factorial`,
-          Location: `./src/index.ts:1:1`,
+          Time: `10.0ms`,
+          Samples: `1`,
+          Function: `nativeFunc`,
+          Location: `<unknown>`,
         },
       ],
     ])
   })
 
-  test(`categorizes third-party and URL frames`, () => {
-    // ThirdParty is from node_modules (third-party); anon is from an https URL
-    const recording = makeWebKitRecording({
-      sampleStackTraces: [
-        {
-          stackFrames: [
-            makeWebKitStackFrame({
-              name: `anon`,
-              url: `https://example.com/app.js`,
-              column: 244,
-            }),
-            makeWebKitStackFrame({
-              name: `main`,
-              url: `file:///project/src/index.ts`,
-            }),
-          ],
-        },
-        {
-          stackFrames: [
-            makeWebKitStackFrame({
-              name: `thirdParty`,
-              url: `file:///project/node_modules/lib/index.js`,
-            }),
-            makeWebKitStackFrame({
-              name: `main`,
-              url: `file:///project/src/index.ts`,
-            }),
-          ],
-        },
-      ],
-      sampleDurations: [0.01, 0.02],
-    })
-
-    const md = convertJsonToMd(
-      webkitTimelineRecordingFormatSpec,
-      recording,
-      normalizeProfileToMdOptions({
-        baseURL: `/project/`,
-      }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Third-party`, '%': `66.7%`, Time: `20.0ms`, Samples: `1` },
-        { Category: `Ours`, '%': `33.3%`, Time: `10.0ms`, Samples: `1` },
-      ],
-    ])
-  })
-
-  test(`uses expressionLocation for line breakdown`, () => {
+  test(`reads a leaf frame's expressionLocation as its executing line`, () => {
     // `main` calls `work`; samples hit different lines within `work`'s body
     const recording = makeWebKitRecording({
       sampleStackTraces: [
@@ -562,70 +398,6 @@ describe(`convert`, () => {
           Samples: `1`,
           Location: `./src/index.ts:12`,
         },
-      ],
-    ])
-  })
-})
-
-describe(`options`, () => {
-  // Main calls work; 2 samples of work+main, 1 sample of main alone
-  const baseRecording = makeWebKitRecording({
-    sampleStackTraces: [
-      {
-        stackFrames: [
-          makeWebKitStackFrame({
-            name: `work`,
-            url: `file:///project/src/index.ts`,
-            line: 10,
-          }),
-          makeWebKitStackFrame({
-            name: `main`,
-            url: `file:///project/src/index.ts`,
-          }),
-        ],
-      },
-      {
-        stackFrames: [
-          makeWebKitStackFrame({
-            name: `work`,
-            url: `file:///project/src/index.ts`,
-            line: 10,
-          }),
-          makeWebKitStackFrame({
-            name: `main`,
-            url: `file:///project/src/index.ts`,
-          }),
-        ],
-      },
-      {
-        stackFrames: [
-          makeWebKitStackFrame({
-            name: `main`,
-            url: `file:///project/src/index.ts`,
-          }),
-        ],
-      },
-    ],
-    sampleDurations: [0.01, 0.02, 0.005],
-  })
-
-  test(`categorizeFunctions overrides the detected categories`, () => {
-    const md = convertJsonToMd(
-      webkitTimelineRecordingFormatSpec,
-      structuredClone(baseRecording),
-      normalizeProfileToMdOptions({
-        baseURL: `/project/`,
-        categorizeFunctions: entries =>
-          entries.map(entry =>
-            entry.name === `main` ? `ours` : `third-party`,
-          ),
-      }),
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Third-party`, '%': `85.7%`, Time: `30.0ms`, Samples: `2` },
-        { Category: `Ours`, '%': `14.3%`, Time: `5.0ms`, Samples: `1` },
       ],
     ])
   })

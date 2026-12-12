@@ -1,0 +1,431 @@
+import { expect, test } from 'vitest'
+import { mdastToMarkdown } from '../../helpers/markdown.ts'
+import { resolveProfileToMdOptions } from '../../options.ts'
+import {
+  calleesTables,
+  linesTables,
+  totalCallersTables,
+} from '../../testing.ts'
+import { formatCallGraph } from './format.ts'
+import {
+  makeAggregatedCallGraph,
+  selfValuesTables,
+  totalValuesTables,
+} from './testing.ts'
+
+const options = resolveProfileToMdOptions({ baseURL: `/project` })
+
+test(`attributes to each caller of a shared callee the calls it made`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `rootA`,
+      selfValues: [10],
+      arcs: [{ callee: 2, callCount: 1, totalValues: [30] }],
+    },
+    {
+      name: `rootB`,
+      url: `file:///project/src/b.c`,
+      selfValues: [20],
+      arcs: [{ callee: 2, callCount: 2, totalValues: [60] }],
+    },
+    { name: `shared`, selfValues: [90] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalCallersTables(md, `shared`)).toStrictEqual([
+    [
+      {
+        '%': `66.7%`,
+        Instructions: `60`,
+        Calls: `2`,
+        Caller: `rootB`,
+        Location: `./src/b.c`,
+      },
+      {
+        '%': `33.3%`,
+        Instructions: `30`,
+        Calls: `1`,
+        Caller: `rootA`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`leaves a function's calls to itself out of its total`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `recur`,
+      selfValues: [100],
+      arcs: [{ callee: 0, callCount: 3, totalValues: [80] }],
+    },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `recur`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`totals the function a recursion cycle is entered through by the calls entering it`, () => {
+  // `parse` and `parseExpr` call each other, and `parseExpr` also calls `lex`,
+  // which is outside the cycle. Without the call entering the cycle, `parse`
+  // would total its self 20.
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [10],
+      arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+    },
+    {
+      name: `parse`,
+      selfValues: [20],
+      arcs: [{ callee: 2, callCount: 1, totalValues: [70] }],
+    },
+    {
+      name: `parseExpr`,
+      selfValues: [20],
+      arcs: [
+        { callee: 3, callCount: 1, totalValues: [50] },
+        { callee: 1, callCount: 1, totalValues: [15] },
+      ],
+    },
+    { name: `lex`, selfValues: [50] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `90.0%`,
+        Instructions: `90`,
+        Function: `parse`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `70.0%`,
+        Instructions: `70`,
+        Function: `parseExpr`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `50.0%`,
+        Instructions: `50`,
+        Function: `lex`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`leaves the calls of a runtime-inserted arc out of those entering a recursion cycle`, () => {
+  // The trampoline's 75 is nested in the 90 `main` spent in the cycle.
+  const graph = makeAggregatedCallGraph(
+    [
+      {
+        name: `main`,
+        selfValues: [10],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+      },
+      {
+        name: `ping`,
+        selfValues: [30],
+        arcs: [{ callee: 2, callCount: 3, totalValues: [60] }],
+      },
+      {
+        name: `pong`,
+        selfValues: [55],
+        arcs: [
+          { callee: 1, callCount: 2, totalValues: [25] },
+          { callee: 3, callCount: 1, totalValues: [80] },
+        ],
+      },
+      {
+        name: `_dl_runtime_resolve_xsave`,
+        selfValues: [5],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [75] }],
+      },
+    ],
+    { origin: `valgrind` },
+  )
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `135.0%`,
+        Instructions: `135`,
+        Function: `pong`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `90.0%`,
+        Instructions: `90`,
+        Function: `ping`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `80.0%`,
+        Instructions: `80`,
+        Function: `_dl_runtime_resolve_xsave`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`joins no functions into a recursion cycle through a runtime-inserted arc`, () => {
+  // The dynamic linker resolves each callee on its first call, so the
+  // trampoline is between `main` and `work` and again between `work` and
+  // `helper`. Walking its arcs would join it and `work` into one cycle, cutting
+  // `work` to its self 200.
+  const graph = makeAggregatedCallGraph(
+    [
+      {
+        name: `main`,
+        selfValues: [100],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [300] }],
+      },
+      {
+        name: `_dl_runtime_resolve_xsavec`,
+        selfValues: [20],
+        arcs: [
+          { callee: 2, callCount: 1, totalValues: [290] },
+          { callee: 3, callCount: 1, totalValues: [80] },
+        ],
+      },
+      {
+        name: `work`,
+        selfValues: [200],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+      },
+      { name: `helper`, selfValues: [80] },
+    ],
+    { origin: `valgrind` },
+  )
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `400`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `97.5%`,
+        Instructions: `390`,
+        Function: `_dl_runtime_resolve_xsavec`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `72.5%`,
+        Instructions: `290`,
+        Function: `work`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `20.0%`,
+        Instructions: `80`,
+        Function: `helper`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(calleesTables(md, `_dl_runtime_resolve_xsavec`)).toStrictEqual([
+    [
+      {
+        '%': `74.4%`,
+        Instructions: `290`,
+        Calls: `1`,
+        Callee: `work`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `20.5%`,
+        Instructions: `80`,
+        Calls: `1`,
+        Callee: `helper`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`merges functions sharing a name and a location, totalling the largest one's total`, () => {
+  // The inner `work` is a recursion level whose 50 is already in the outer
+  // one's arc.
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [10],
+      arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+    },
+    {
+      name: `work`,
+      selfValues: [40],
+      arcs: [{ callee: 2, callCount: 1, totalValues: [50] }],
+    },
+    { name: `work`, selfValues: [50] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `90.0%`,
+        Instructions: `90`,
+        Function: `work`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `10.0%`,
+        Instructions: `10`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `90.0%`,
+        Instructions: `90`,
+        Function: `work`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`sums the calls to merged functions, totalling them at least their summed self values`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [10],
+      arcs: [
+        { callee: 1, callCount: 1, totalValues: [60] },
+        { callee: 2, callCount: 2, totalValues: [30] },
+      ],
+    },
+    { name: `work`, selfValues: [60] },
+    { name: `work`, selfValues: [30] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `main`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `90.0%`,
+        Instructions: `90`,
+        Function: `work`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(totalCallersTables(md, `work`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `90`,
+        Calls: `3`,
+        Caller: `main`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`takes the shares of negative values from the values' summed magnitudes`, () => {
+  const graph = makeAggregatedCallGraph([
+    { name: `grow`, selfValues: [10] },
+    { name: `shrink`, selfValues: [-40] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  const rows = [
+    {
+      '%': `-80.0%`,
+      Instructions: `-40`,
+      Function: `shrink`,
+      Location: `./src/a.c`,
+    },
+    {
+      '%': `20.0%`,
+      Instructions: `10`,
+      Function: `grow`,
+      Location: `./src/a.c`,
+    },
+  ]
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([rows])
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([rows])
+})
+
+test(`locates inlined lines in the file they were inlined from`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `main`,
+      selfValues: [175],
+      lineToValues: new Map([
+        [1, [100]],
+        [2, [25]],
+      ]),
+      inlinedLines: [
+        {
+          source: { type: `file`, urlOrPath: `file:///project/src/inline.h` },
+          lineToValues: new Map([[900, [50]]]),
+        },
+      ],
+    },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(linesTables(md, `main`)).toStrictEqual([
+    [
+      { '%': `57.1%`, Instructions: `100`, Location: `./src/a.c:1` },
+      { '%': `28.6%`, Instructions: `50`, Location: `./src/inline.h:900` },
+      { '%': `14.3%`, Instructions: `25`, Location: `./src/a.c:2` },
+    ],
+  ])
+})

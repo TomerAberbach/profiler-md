@@ -1,0 +1,372 @@
+import { describe, expect, test } from 'vitest'
+import type { SpeedscopeFrame } from '../formats/speedscope/parse.ts'
+import {
+  makeSampledProfile,
+  makeSpeedscopeProfile,
+} from '../formats/speedscope/testing.ts'
+import { diffProfiles } from '../index.ts'
+import { callersTables, rankingTables } from '../testing.ts'
+import {
+  convertCallStackProfile,
+  selfSamplesTables,
+  selfTimeTables,
+} from './call-stack-profile/testing.ts'
+import { MICROSECONDS_METRIC } from './metrics.ts'
+
+test(`frames sharing a name and a definition are one function`, () => {
+  const md = convertCallStackProfile({
+    frames: [
+      {
+        name: `parse`,
+        definition: {
+          type: `file`,
+          urlOrPath: `/project/src/parse.ts`,
+          position: { line: 1, column: 1 },
+        },
+      },
+      {
+        name: `parse`,
+        definition: {
+          type: `file`,
+          urlOrPath: `/project/src/parse.ts`,
+          position: { line: 1, column: 1 },
+        },
+      },
+      { name: `load` },
+      { name: `reload` },
+    ],
+    metrics: [MICROSECONDS_METRIC],
+    observations: [
+      { values: [200], frameIndices: [0, 2] },
+      { values: [100], frameIndices: [1, 3] },
+    ],
+  })
+
+  expect(selfTimeTables(md)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Time: `0.3ms`,
+        Samples: `2`,
+        Function: `parse`,
+        Location: `./src/parse.ts:1:1`,
+      },
+    ],
+  ])
+  expect(callersTables(md, `parse`)).toStrictEqual([
+    [
+      {
+        '%': `66.7%`,
+        Time: `0.2ms`,
+        Samples: `1`,
+        Caller: `load`,
+        Location: `<unknown>`,
+      },
+      {
+        '%': `33.3%`,
+        Time: `0.1ms`,
+        Samples: `1`,
+        Caller: `reload`,
+        Location: `<unknown>`,
+      },
+    ],
+  ])
+})
+
+test(`frames with no name defined at different lines of a file are different anonymous functions`, () => {
+  const md = convertCallStackProfile({
+    frames: [
+      {
+        name: ``,
+        definition: {
+          type: `file`,
+          urlOrPath: `/project/src/a.ts`,
+          position: { line: 11 },
+        },
+      },
+      {
+        name: ``,
+        definition: {
+          type: `file`,
+          urlOrPath: `/project/src/a.ts`,
+          position: { line: 21 },
+        },
+      },
+    ],
+    metrics: [MICROSECONDS_METRIC],
+    observations: [
+      { values: [100], frameIndices: [0] },
+      { values: [300], frameIndices: [1] },
+    ],
+  })
+
+  expect(selfTimeTables(md)).toStrictEqual([
+    [
+      {
+        '%': `75.0%`,
+        Time: `0.3ms`,
+        Samples: `1`,
+        Function: `(anonymous)`,
+        Location: `./src/a.ts:21`,
+      },
+      {
+        '%': `25.0%`,
+        Time: `0.1ms`,
+        Samples: `1`,
+        Function: `(anonymous)`,
+        Location: `./src/a.ts:11`,
+      },
+    ],
+  ])
+})
+
+test(`a frame named with its own file reference is an anonymous function`, () => {
+  const md = convertCallStackProfile({
+    frames: [
+      {
+        name: `/project/src/a.ts`,
+        definition: { type: `file`, urlOrPath: `/project/src/a.ts` },
+      },
+    ],
+    metrics: [MICROSECONDS_METRIC],
+    observations: [{ values: [100], frameIndices: [0] }],
+  })
+
+  expect(selfTimeTables(md)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Time: `0.1ms`,
+        Samples: `1`,
+        Function: `(anonymous)`,
+        Location: `./src/a.ts`,
+      },
+    ],
+  ])
+})
+
+test(`functions differing only by their distinguisher end their names with it`, () => {
+  const md = convertCallStackProfile({
+    frames: [
+      { name: `run`, distinguisher: `: Object` },
+      { name: `run`, distinguisher: `: Map` },
+      { name: `close`, distinguisher: `: void` },
+    ],
+    metrics: [],
+    observations: [
+      { values: [], count: 5, frameIndices: [0] },
+      { values: [], count: 3, frameIndices: [1] },
+      { values: [], count: 2, frameIndices: [2] },
+    ],
+  })
+
+  expect(selfSamplesTables(md)).toStrictEqual([
+    [
+      {
+        '%': `50.0%`,
+        Samples: `5`,
+        Function: `run: Object`,
+        Location: `<unknown>`,
+      },
+      {
+        '%': `30.0%`,
+        Samples: `3`,
+        Function: `run: Map`,
+        Location: `<unknown>`,
+      },
+      { '%': `20.0%`, Samples: `2`, Function: `close`, Location: `<unknown>` },
+    ],
+  ])
+})
+
+describe(`functions with no line on a diff side`, () => {
+  const speedscopeInput = (frames: SpeedscopeFrame[]) => ({
+    data: JSON.stringify(
+      makeSpeedscopeProfile({
+        frames,
+        profiles: [
+          makeSampledProfile({
+            samples: frames.map((_, index) => [index]),
+            weights: frames.map(() => 5),
+          }),
+        ],
+      }),
+    ),
+    format: `speedscope` as const,
+  })
+
+  test(`merge where they share a match key, taking the entry match's name once`, () => {
+    const base = speedscopeInput([{ name: `v4_v2_call` }])
+    const current = speedscopeInput([
+      { name: `v1_v2_call` },
+      { name: `v3_v2_call` },
+    ])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: ({ name }) => ({ name: name?.replace(/^v\d+_/u, ``) }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `100.0%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `v2_call`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
+  test(`merge at the entry match's absolute file path`, () => {
+    const base = speedscopeInput([{ name: `call`, file: `/app/chunk.3.js` }])
+    const current = speedscopeInput([
+      { name: `call`, file: `/app/chunk.1.js` },
+      { name: `call`, file: `/app/chunk.2.js` },
+    ])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: () => ({ location: `/app/chunk.js` }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `100.0%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `call`,
+          Location: `/app/chunk.js`,
+        },
+      ],
+    ])
+  })
+
+  test(`merge with no location where the entry match pairs by name alone`, () => {
+    const base = speedscopeInput([{ name: `call`, file: `/app/chunk.3.js` }])
+    const current = speedscopeInput([
+      { name: `call`, file: `/app/chunk.1.js` },
+      { name: `call`, file: `/app/chunk.2.js` },
+    ])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: () => ({ location: `` }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `100.0%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `call`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
+  test(`keep their own name when several frames record one function`, () => {
+    const base = speedscopeInput([{ name: `call_1` }])
+    const current = speedscopeInput([{ name: `call_2` }, { name: `call_2` }])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: ({ name }) => ({ name: name?.replace(/_\d+$/u, ``) }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `100.0%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `call_2`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
+  test(`pair with themselves where both sides have them, though others share their match key`, () => {
+    const base = speedscopeInput([{ name: `call_1` }, { name: `call_2` }])
+    const current = speedscopeInput([
+      { name: `call_1` },
+      { name: `call_1` },
+      { name: `call_2` },
+    ])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: ({ name }) => ({ name: name?.replace(/_\d+$/u, ``) }),
+    })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `50.0% → 66.7%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `call_1`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+})
+
+test(`a distinguisher ends the name of only the functions that share a name and a location`, () => {
+  const task = { type: `logical`, name: `java.util.Task` } as const
+  const other = { type: `logical`, name: `java.util.Other` } as const
+
+  const md = convertCallStackProfile({
+    frames: [
+      { name: `run()`, distinguisher: `: Map`, definition: task },
+      { name: `run()`, distinguisher: `: Object`, definition: task },
+      { name: `run()`, distinguisher: `: void`, definition: other },
+    ],
+    metrics: [],
+    observations: [
+      { values: [], count: 3, frameIndices: [0] },
+      { values: [], count: 2, frameIndices: [1] },
+      { values: [], count: 1, frameIndices: [2] },
+    ],
+  })
+
+  expect(selfSamplesTables(md)).toStrictEqual([
+    [
+      {
+        '%': `50.0%`,
+        Samples: `3`,
+        Function: `run(): Map`,
+        Location: `java.util.Task`,
+      },
+      {
+        '%': `33.3%`,
+        Samples: `2`,
+        Function: `run(): Object`,
+        Location: `java.util.Task`,
+      },
+      {
+        '%': `16.7%`,
+        Samples: `1`,
+        Function: `run()`,
+        Location: `java.util.Other`,
+      },
+    ],
+  ])
+})

@@ -13,7 +13,6 @@ import {
 } from '../../../testing.ts'
 import { convertJsonToMd, noopRecordTally } from '../../testing.ts'
 import { ghcJsonProfileFormatSpec } from './index.ts'
-import { parseGhcJsonProfile } from './parse.ts'
 import {
   makeGhcCostCentre,
   makeGhcJsonProfile,
@@ -54,6 +53,13 @@ const profile = () =>
       ],
     }),
   })
+
+/** The lines every conversion of a profile logs about its origin. */
+const ORIGIN_LOGS = [
+  `debug: origin candidates, in priority order: ghc`,
+  `info: fallback origin: ghc`,
+  `debug: no entry marked another origin`,
+]
 
 describe(`matches`, () => {
   test(`accepts a profile`, () => {
@@ -311,21 +317,17 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`a tree deeper than the call stack limit parses`, () => {
+  test(`parses a tree deeper than the call stack limit`, () => {
     // The walk is iterative, so a program whose recursion the profiler
     // followed cannot overflow the stack.
     const depth = 200_000
-    let node = makeGhcProfileNode({ id: 1, ticks: 1 })
-    for (let remaining = depth; remaining > 0; remaining--) {
-      node = makeGhcProfileNode({ id: 1, children: [node] })
-    }
 
-    const [timeProfile] = parseGhcJsonProfile(
+    const [timeProfile] = ghcJsonProfileFormatSpec.parse(
       makeGhcJsonProfile({
         costCentres: [
           makeGhcCostCentre({ id: 1, label: `loop`, module: `Main` }),
         ],
-        profile: node,
+        profile: recursiveTree(depth),
       }),
       noopRecordTally,
     )
@@ -340,6 +342,15 @@ describe(`convert`, () => {
     ])
   })
 })
+
+/** A tree of one cost centre calling itself {@link depth} times. */
+const recursiveTree = (depth: number) => {
+  let node = makeGhcProfileNode({ id: 1, ticks: 1 })
+  for (let remaining = depth; remaining > 0; remaining--) {
+    node = makeGhcProfileNode({ id: 1, children: [node] })
+  }
+  return node
+}
 
 describe(`malformed profiles`, () => {
   const convert = (json: unknown) =>
@@ -380,15 +391,13 @@ describe(`malformed profiles`, () => {
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 7 samples of a stack referencing a missing cost centre`,
       `warn: skipped 2 cost-centre stacks referencing a missing cost centre`,
     ])
   })
 
-  test(`skips a branch whose cost centre the profile never defined without a warning when it recorded nothing`, () => {
+  test(`does not warn about a branch that recorded nothing, whose cost centre the profile never defined`, () => {
     const md = convert(
       makeGhcJsonProfile({
         costCentres: COST_CENTRES,
@@ -408,11 +417,6 @@ describe(`malformed profiles`, () => {
     expect(summaryLines(md)).toStrictEqual([
       `Took 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
-    ])
-    expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
     ])
   })
 
@@ -450,9 +454,7 @@ describe(`malformed profiles`, () => {
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
     expectLogs([
-      `debug: origin candidates, in priority order: ghc`,
-      `info: fallback origin: ghc`,
-      `debug: no entry marked another origin`,
+      ...ORIGIN_LOGS,
       `warn: skipped 1 cost centre of another shape`,
       `warn: skipped 2 cost-centre stacks of another shape`,
     ])

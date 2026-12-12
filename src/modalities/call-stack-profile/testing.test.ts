@@ -1,379 +1,82 @@
 import dedent from 'dedent'
 import { describe, expect, test } from 'vitest'
-import {
-  calleesTables,
-  callersTables,
-  linesTables,
-  totalCallersTables,
-} from '../../testing.ts'
-import { selfTimeTables } from './testing.ts'
+import { callTreeViolations } from './testing.ts'
 
-describe(`selfTimeTables`, () => {
-  test(`returns [] when heading is absent`, () => {
-    const tables = selfTimeTables(dedent`
-      # CallStackProfile
+/** A profile section whose call tree has {@link lines}. */
+const callTreeMd = (lines: string) =>
+  [`# Profile`, `## Call tree`, `\`\`\``, lines, `\`\`\``].join(`\n`)
 
-      No table.
+describe(`callTreeViolations`, () => {
+  test(`returns [] for a well-formed tree`, () => {
+    const md = callTreeMd(dedent`
+      ├── 9.0ms (90.0%) main at ./src/main.ts:1
+      │   ├── 6.0ms (60.0%) leaf at 5
+      │   └── 3.0ms (30.0%) 2 more callees, led by (20.0%) other at 9
+      └── 1.0ms (10.0%) truncated
     `)
 
-    expect(tables).toStrictEqual([])
+    const violations = callTreeViolations(md)
+
+    expect(violations).toStrictEqual([])
   })
 
-  test(`returns parsed rows when heading is present`, () => {
-    const tables = selfTimeTables(dedent`
-      ## Self time
-
-      | Function | Value |
-      | --- | --- |
-      | foo | 100ms |
-    `)
-
-    expect(tables).toStrictEqual([[{ Function: `foo`, Value: `100ms` }]])
-  })
-
-  test(`returns one table per matching heading`, () => {
-    const tables = selfTimeTables(dedent`
-      # CallStackProfile 1
-
-      ## Self time
-
-      | Function | Value |
-      | --- | --- |
-      | foo | 100ms |
-
-      # CallStackProfile 2
-
-      ## Self time
-
-      | Function | Value |
-      | --- | --- |
-      | bar | 200ms |
-    `)
-
-    expect(tables).toStrictEqual([
-      [{ Function: `foo`, Value: `100ms` }],
-      [{ Function: `bar`, Value: `200ms` }],
-    ])
-  })
-})
-
-describe(`callersTables`, () => {
-  test(`returns [] when Callers heading is absent`, () => {
-    const tables = callersTables(
-      dedent`
-        ## Callees
-
-        ### foo
-
-        | Callee | Time |
-        | --- | --- |
-        | bar | 1ms |
+  test.each([
+    {
+      property: `a line that states no share`,
+      lines: `└── main`,
+      violation: `line 1 is no tree line: └── main`,
+    },
+    {
+      property: `a line deeper than its caller's callees`,
+      lines: dedent`
+        └── 1.0ms (100.0%) main
+                └── 1.0ms (100.0%) leaf
       `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns [] when no sub-heading contains the function name`, () => {
-    const tables = callersTables(
-      dedent`
-        ## Callers
-
-        ### bar
-
-        | Caller | Time |
-        | --- | --- |
-        | baz | 1ms |
+      violation: `line 2 skips a level`,
+    },
+    {
+      property: `a last line with a sibling glyph`,
+      lines: `├── 1.0ms (100.0%) main`,
+      violation: `line 1 has a sibling glyph but is last`,
+    },
+    {
+      property: `a line after its last sibling`,
+      lines: dedent`
+        └── 2.0ms (50.0%) a
+        └── 2.0ms (50.0%) b
       `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns parsed rows when sub-heading contains the function name`, () => {
-    const tables = callersTables(
-      dedent`
-        ## Callers
-
-        ### foo (file.ts:1)
-
-        | Caller | Time |
-        | --- | --- |
-        | bar | 10ms |
+      violation: `line 2 follows line 1, its last sibling`,
+    },
+    {
+      property: `a frame larger than the sibling above it`,
+      lines: dedent`
+        ├── 1.0ms (20.0%) a
+        └── 4.0ms (80.0%) b
       `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([[{ Caller: `bar`, Time: `10ms` }]])
-  })
-
-  test(`does not return tables from the Callees section`, () => {
-    const tables = callersTables(
-      dedent`
-        ## Callers
-
-        ### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | a | 1ms |
-
-        ## Callees
-
-        ### foo
-
-        | Callee | Time |
-        | --- | --- |
-        | b | 2ms |
+      violation: `line 2 states more than its sibling above it on line 1`,
+    },
+    {
+      property: `callees that add up to more than their caller`,
+      lines: dedent`
+        └── 5.0ms (50.0%) main
+            ├── 4.0ms (40.0%) a
+            └── 4.0ms (40.0%) b
       `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([[{ Caller: `a`, Time: `1ms` }]])
-  })
-
-  test(`returns the tables under the self ranking`, () => {
-    expect(callersTables(BOTH_RANKINGS_MD, `foo`)).toStrictEqual([
-      [{ Caller: `a`, Time: `1ms` }],
-    ])
-  })
-
-  test(`returns [] when only the total ranking has a Callers section`, () => {
-    const tables = callersTables(
-      dedent`
-        ## Self time
-
-        ## Total time
-
-        ### Callers
-
-        #### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | b | 2ms |
+      violation: `the callees of line 1 state more than it`,
+    },
+    {
+      property: `a summary line that totals a negligible share`,
+      lines: dedent`
+        └── 1.0ms (100.0%) main
+            └── 0ms (<0.1%) 2 more callees, led by (<0.1%) a
       `,
-      `foo`,
-    )
+      violation: `line 2 totals less than 0.5%`,
+    },
+  ])(`reports $property`, ({ lines, violation }) => {
+    const md = callTreeMd(lines)
 
-    expect(tables).toStrictEqual([])
-  })
-})
+    const violations = callTreeViolations(md)
 
-describe(`totalCallersTables`, () => {
-  test(`returns the tables under the total ranking`, () => {
-    expect(totalCallersTables(BOTH_RANKINGS_MD, `foo`)).toStrictEqual([
-      [{ Caller: `b`, Time: `2ms` }],
-    ])
-  })
-
-  test(`returns [] when no total ranking is present`, () => {
-    const tables = totalCallersTables(
-      dedent`
-        ## Callers
-
-        ### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | a | 1ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-})
-
-const BOTH_RANKINGS_MD = dedent`
-  ## Self time
-
-  ### Callers
-
-  #### foo
-
-  | Caller | Time |
-  | --- | --- |
-  | a | 1ms |
-
-  ## Total time
-
-  ### Callers
-
-  #### foo
-
-  | Caller | Time |
-  | --- | --- |
-  | b | 2ms |
-`
-
-describe(`calleesTables`, () => {
-  test(`returns [] when Callees heading is absent`, () => {
-    const tables = calleesTables(
-      dedent`
-        ## Callers
-
-        ### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | bar | 1ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns [] when no sub-heading contains the function name`, () => {
-    const tables = calleesTables(
-      dedent`
-        ## Callees
-
-        ### bar
-
-        | Callee | Time |
-        | --- | --- |
-        | baz | 1ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns parsed rows when sub-heading contains the function name`, () => {
-    const tables = calleesTables(
-      dedent`
-        ## Callees
-
-        ### foo (file.ts:5)
-
-        | Callee | Time |
-        | --- | --- |
-        | baz | 5ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([[{ Callee: `baz`, Time: `5ms` }]])
-  })
-
-  test(`does not return tables from the Callers section`, () => {
-    const tables = calleesTables(
-      dedent`
-        ## Callers
-
-        ### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | a | 1ms |
-
-        ## Callees
-
-        ### foo
-
-        | Callee | Time |
-        | --- | --- |
-        | b | 2ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([[{ Callee: `b`, Time: `2ms` }]])
-  })
-})
-
-describe(`linesTables`, () => {
-  test(`returns [] when Lines heading is absent`, () => {
-    const tables = linesTables(
-      dedent`
-        ## Callers
-
-        ### foo
-
-        | Caller | Time |
-        | --- | --- |
-        | bar | 1ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns [] when no sub-heading contains the function name`, () => {
-    const tables = linesTables(
-      dedent`
-        ## Lines
-
-        ### bar
-
-        | Line | Time |
-        | --- | --- |
-        | 1 | 1ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns parsed rows when sub-heading contains the function name`, () => {
-    const tables = linesTables(
-      dedent`
-        ## Lines
-
-        ### foo (file.ts:1)
-
-        | Line | Time |
-        | --- | --- |
-        | 10 | 3ms |
-      `,
-      `foo`,
-    )
-
-    expect(tables).toStrictEqual([[{ Line: `10`, Time: `3ms` }]])
-  })
-})
-
-describe(`row parsing`, () => {
-  test(`header row becomes keys and data rows become values`, () => {
-    const tables = selfTimeTables(dedent`
-      ## Self time
-
-      | Fn | Time | Pct |
-      | --- | --- | --- |
-      | foo | 10ms | 50% |
-    `)
-
-    expect(tables).toStrictEqual([[{ Fn: `foo`, Time: `10ms`, Pct: `50%` }]])
-  })
-
-  test(`non-breaking spaces are replaced with regular spaces`, () => {
-    const tables = selfTimeTables(dedent`
-      ## Self time
-
-      | Function | Value |
-      | --- | --- |
-      | foo\u00A0bar | 100ms |
-    `)
-
-    expect(tables).toStrictEqual([[{ Function: `foo bar`, Value: `100ms` }]])
-  })
-
-  test(`values are trimmed of whitespace`, () => {
-    const tables = selfTimeTables(dedent`
-      ## Self time
-
-      | Function | Value |
-      | --- | --- |
-      |  foo  |  100ms  |
-    `)
-
-    expect(tables).toStrictEqual([[{ Function: `foo`, Value: `100ms` }]])
+    expect(violations).toStrictEqual([`tree 1: ${violation}`])
   })
 })

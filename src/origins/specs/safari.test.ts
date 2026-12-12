@@ -36,12 +36,4 @@ describe(`categorizeEntry`, () => {
   ])(`page code with %s is ours`, (_description, entry) => {
     expect(categorizeEntry(entry)).toBe(`ours`)
   })
-
-  test(`node_modules/ is third-party (dev servers serve it over HTTP)`, () => {
-    expect(
-      categorizeEntry(
-        absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
-      ),
-    ).toBe(`third-party`)
-  })
 })

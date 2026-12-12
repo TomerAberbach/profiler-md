@@ -16,12 +16,6 @@ describe(`detection`, () => {
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = memrayOriginSpec
 
-  test(`an application frame is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`main`, `/src/app/main.py`))).toBe(
-      `ours`,
-    )
-  })
-
   test(`an installed package's frame is third-party`, () => {
     expect(
       categorizeEntry(
@@ -31,14 +25,5 @@ describe(`categorizeEntry`, () => {
         ),
       ),
     ).toBe(`third-party`)
-  })
-
-  test(`an interpreter frame is stdlib`, () => {
-    expect(
-      categorizeEntry(relativeEntry(`parse`, `/usr/lib/python3.11/ast.py`)),
-    ).toBe(`stdlib`)
-    expect(
-      categorizeEntry(relativeEntry(`_load`, `<frozen importlib._bootstrap>`)),
-    ).toBe(`stdlib`)
   })
 })

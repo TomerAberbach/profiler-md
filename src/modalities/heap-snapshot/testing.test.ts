@@ -1,51 +1,6 @@
 import dedent from 'dedent'
 import { describe, expect, test } from 'vitest'
-import { selfSizeRetainerPathTables, selfSizeTables } from './testing.ts'
-
-describe(`selfSizeTables`, () => {
-  test(`returns [] when heading is absent`, () => {
-    const tables = selfSizeTables(`# Snapshot\n`)
-
-    expect(tables).toStrictEqual([])
-  })
-
-  test(`returns parsed rows when heading is present`, () => {
-    const tables = selfSizeTables(dedent`
-      ## Self size
-
-      | Type | Bytes |
-      | --- | --- |
-      | Object | 64 |
-    `)
-
-    expect(tables).toStrictEqual([[{ Type: `Object`, Bytes: `64` }]])
-  })
-
-  test(`returns one table per matching heading`, () => {
-    const tables = selfSizeTables(dedent`
-      # Snapshot 1
-
-      ## Self size
-
-      | Type | Bytes |
-      | --- | --- |
-      | Object | 64 |
-
-      # Snapshot 2
-
-      ## Self size
-
-      | Type | Bytes |
-      | --- | --- |
-      | Array | 128 |
-    `)
-
-    expect(tables).toStrictEqual([
-      [{ Type: `Object`, Bytes: `64` }],
-      [{ Type: `Array`, Bytes: `128` }],
-    ])
-  })
-})
+import { selfSizeRetainerPathTables } from './testing.ts'
 
 describe(`selfSizeRetainerPathTables`, () => {
   test(`returns [] when no match at any level`, () => {

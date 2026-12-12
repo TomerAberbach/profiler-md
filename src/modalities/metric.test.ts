@@ -13,17 +13,12 @@ import {
 describe(`metricsEqual`, () => {
   test.each([
     {
-      scenario: `identical metrics`,
-      left: NANOSECONDS_METRIC,
-      right: NANOSECONDS_METRIC,
-    },
-    {
-      scenario: `distinct objects with the same type, unit, and phrases`,
+      scenario: `distinct size metrics with the same scale and phrases`,
       left: ALLOCATED_HEAP_METRIC,
-      right: ALLOCATED_HEAP_METRIC,
+      right: structuredClone(ALLOCATED_HEAP_METRIC),
     },
     {
-      scenario: `custom metrics with the same unit and phrases`,
+      scenario: `distinct count metrics with the same unit and phrases`,
       left: countMetricOf(`widget`, { improvement: `decrease` }),
       right: countMetricOf(`widget`, { improvement: `decrease` }),
     },

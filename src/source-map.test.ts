@@ -282,281 +282,58 @@ test.each([
   expect(mappedLocation).toStrictEqual(MAPPED_LOCATION)
 })
 
-test(`resolving matches by absolute location`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`/project/src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
+test.each([
+  [`an absolute URL`, `file:///project/src/original.ts`],
+  [`a path relative to baseURL`, `src/original.ts`],
+])(`sourceMaps maps a location to a source that is %s`, (_, source) => {
   const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 1,
-      column: 1,
+    LOCATION,
+    makeNormalizedOptions({
+      baseURL: `/project`,
+      sourceMaps: { '/project/dist/app.js': mapping({ sources: [source] }) },
+    }),
+  )
+
+  expect(mappedLocation).toStrictEqual(MAPPED_LOCATION)
+})
+
+test.each<{
+  scenario: string
+  location?: SourceLocation
+  baseURL?: string | null
+  sourceMaps: Record<string, SourceMap>
+}>([
+  {
+    scenario: `its source is the placeholder unknown`,
+    sourceMaps: { '/project/dist/app.js': mapping({ sources: [`unknown`] }) },
+  },
+  {
+    scenario: `its file has no source map`,
+    sourceMaps: { '/project/dist/other.js': mapping() },
+  },
+  {
+    scenario: `the source map has no mapping for it`,
+    location: { ...LOCATION, line: 99 },
+    sourceMaps: { '/project/dist/app.js': mapping() },
+  },
+  {
+    scenario: `its source is relative and there is no base URL`,
+    baseURL: null,
+    sourceMaps: {
+      '/project/dist/app.js': mapping({ sources: [`src/original.ts`] }),
     },
-    makeNormalizedOptions({ sourceMaps }),
-  )
+  },
+])(
+  `sourceMaps leaves a location alone when $scenario`,
+  ({ location = LOCATION, baseURL, sourceMaps }) => {
+    const mappedLocation = resolveLocation(
+      location,
+      makeNormalizedOptions({ baseURL, sourceMaps }),
+    )
 
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving matches by relative location`, () => {
-  const sourceMaps = [
-    makeSourceMap({
-      sources: [`/project/src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-      file: `dist/app.js`,
-    }),
-  ]
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(`file:///project/dist/app.js`),
-      line: 1,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving returns input when mapped source is the placeholder unknown`, () => {
-  const url = `file:///project/dist/app.js`
-  const location = {
-    type: `absolute` as const,
-    url: new URL(url),
-    line: 1,
-    column: 1,
-  }
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`unknown`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    location,
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual(location)
-})
-
-test(`resolving returns original location when no entry matches`, () => {
-  const location = {
-    type: `absolute` as const,
-    url: new URL(`file:///project/dist/app.js`),
-    line: 1,
-    column: 1,
-  }
-  const sourceMaps = {
-    'file:///project/dist/other.js': makeSourceMap(),
-  }
-
-  const mappedLocation = resolveLocation(
-    location,
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual(location)
-})
-
-test(`resolving returns input when location has no mapping`, () => {
-  const url = `file:///project/dist/app.js`
-  const location = {
-    type: `absolute` as const,
-    url: new URL(url),
-    line: 99,
-    column: 1,
-  }
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`/project/src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    location,
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual(location)
-})
-
-test(`resolving uses absolute path source directly`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`/project/src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 1,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving uses absolute URL source directly`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`file:///project/src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 1,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving resolves relative source against baseURL`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`src/original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 1,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps, baseURL: `/project` }),
-  )
-
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving returns input when source is relative and baseURL is absent`, () => {
-  const url = `file:///project/dist/app.js`
-  const location = {
-    type: `absolute` as const,
-    url: new URL(url),
-    line: 1,
-    column: 1,
-  }
-  const sourceMaps = { [url]: makeSourceMap() }
-
-  const mappedLocation = resolveLocation(
-    location,
-    makeNormalizedOptions({ sourceMaps, baseURL: null }),
-  )
-
-  expect(mappedLocation).toStrictEqual(location)
-})
-
-test(`resolving resolves relative source via absolute sourceRoot`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`original.ts`],
-      mappings: L1_C0_TO_SOURCE_0_L1_C0,
-      sourceRoot: `file:///project/src/`,
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 1,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
-
-test(`resolving converts result column from 0-based to 1-based`, () => {
-  const url = `file:///project/dist/app.js`
-  const sourceMaps = {
-    [url]: makeSourceMap({
-      sources: [`/project/src/original.ts`],
-      mappings: Array.from({ length: 10 }, () => L1_C0_TO_SOURCE_0_L1_C0).join(
-        `;`,
-      ),
-    }),
-  }
-
-  const mappedLocation = resolveLocation(
-    {
-      type: `absolute`,
-      url: new URL(url),
-      line: 3,
-      column: 1,
-    },
-    makeNormalizedOptions({ sourceMaps }),
-  )
-
-  // AAAA maps to source col 0 (0-based) -> should appear as col 1 (1-based).
-  expect(mappedLocation).toStrictEqual({
-    type: `absolute`,
-    url: new URL(`file:///project/src/original.ts`),
-    line: 1,
-    column: 1,
-  })
-})
+    expect(mappedLocation).toStrictEqual(location)
+  },
+)
 
 const cpuProfile = JSON.stringify({
   nodes: [

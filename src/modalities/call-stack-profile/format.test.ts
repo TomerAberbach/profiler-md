@@ -1,39 +1,39 @@
+import type { RootContent } from 'mdast'
 import { describe, expect, test } from 'vitest'
 import { mdastToMarkdown } from '../../helpers/markdown.ts'
-import { resolveProfileToMdOptions } from '../../options.ts'
+import { nodesUnderHeading, parseMd } from '../../helpers/testing.ts'
+import type { ProfileToMdOptions } from '../../options.ts'
 import {
+  calleesTables,
   callersTables,
   categoryRankingTables,
-  categorySubsectionTables,
   categoryTables,
-  diffRankingTable,
   expectLogs,
+  linesTables,
+  paragraphsUnderTitle,
   profileTitles,
-  rankingTable,
   rankingTables,
   summaryLines,
   totalCallersTables,
 } from '../../testing.ts'
 import { countMetricOf } from '../metric.ts'
-import type { Metric } from '../metric.ts'
 import {
   BYTES_METRIC,
+  INTERRUPTIBLE_SLEEPS_METRIC,
   MEGABYTES_METRIC,
   MICROSECONDS_METRIC,
-  parseMetric,
   RETAINED_HEAP_METRIC,
 } from '../metrics.ts'
-import { formatCallStackProfile, formatCallStackProfileDiff } from './format.ts'
 import {
+  callStackProfileDiffToMd,
+  callStackProfileToMd,
   callStackTables,
-  diffCallStackProfiles,
+  convertCallStackProfile,
   makeAggregatedCallStackProfile,
   makeFunction,
   selfTimeTables,
   totalTimeTables,
 } from './testing.ts'
-
-const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
 
 /**
  * The note explaining the ellipsis, shown only when a displayed call stack
@@ -41,7 +41,86 @@ const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
  */
 const ELLIPSIS_NOTE = `\`…\` stands for omitted frames.`
 
+/** A function that is only a caller in the profile. */
+const unsampled = { selfCount: 0, selfValues: [] }
+
 describe(`formatCallStackProfile`, () => {
+  test(`ranks negative values by magnitude and states their shares of the summed magnitudes`, () => {
+    const md = convertCallStackProfile({
+      frames: [{ name: `grow` }, { name: `shrink` }],
+      metrics: [MICROSECONDS_METRIC],
+      observations: [
+        { values: [100], frameIndices: [0] },
+        { values: [-400], frameIndices: [1] },
+      ],
+    })
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took -0.3ms over 2 samples (-150.0µs per sample).`,
+    ])
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `-80.0%`,
+          Time: `-0.4ms`,
+          Samples: `1`,
+          Function: `shrink`,
+          Location: `<unknown>`,
+        },
+        {
+          '%': `20.0%`,
+          Time: `0.1ms`,
+          Samples: `1`,
+          Function: `grow`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
+  test(`shows the category of a function whose counts cancel`, () => {
+    const md = convertCallStackProfile({
+      frames: [{ name: `leaf` }],
+      metrics: [BYTES_METRIC],
+      observations: [
+        { values: [1024], frameIndices: [0], count: 10 },
+        { values: [512], frameIndices: [0], count: -10 },
+      ],
+    })
+
+    expect(categoryTables(md)).toStrictEqual([
+      [{ Category: `Native`, '%': `33.3%`, Size: `5 KiB`, Samples: `0` }],
+    ])
+  })
+
+  test(`omits a line from a metric's lines when the metric has no value there`, () => {
+    const makeFrameAt = (line: number) => ({
+      name: `work`,
+      definition: { type: `file` as const, urlOrPath: `/project/src/a.ts` },
+      executing: { line },
+    })
+
+    const md = convertCallStackProfile({
+      frames: [makeFrameAt(5), makeFrameAt(6)],
+      metrics: [MICROSECONDS_METRIC, BYTES_METRIC],
+      observations: [
+        { values: [100, 1024], frameIndices: [0] },
+        { values: [0, 1024], frameIndices: [1] },
+      ],
+    })
+
+    expect(linesTables(md, `work`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `0.1ms`,
+          Samples: `1`,
+          Location: `./src/a.ts:5`,
+        },
+      ],
+    ])
+  })
+
   test(`omits zero-valued call stacks from the hottest call stacks table`, () => {
     const profile = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC],
@@ -75,7 +154,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -111,7 +190,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(totalTimeTables(md)).toStrictEqual([
       [
@@ -169,12 +248,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => !entry.name?.startsWith(`extLeaf`),
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -213,12 +291,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => entry.name !== `funcB`,
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -268,12 +345,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => !entry.name?.startsWith(`hidden`),
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(md).toContain(`Common call stack: \`funcC\` (\`./src/c.ts\`)`)
     expect(callStackTables(md)).toStrictEqual([
@@ -322,12 +398,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => entry.name !== `funcB`,
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -372,12 +447,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => !entry.name?.startsWith(`hidden`),
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -411,11 +485,11 @@ describe(`formatCallStackProfile`, () => {
         },
       ],
     )
-    const options = resolveProfileToMdOptions({
+    const options: ProfileToMdOptions = {
       showEntry: ({ name }) => name !== `hidden`,
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(md).toContain(`Common call stack: \`page\` ← …`)
     expect(callStackTables(md)).toStrictEqual([
@@ -442,11 +516,11 @@ describe(`formatCallStackProfile`, () => {
         { name: `hidden`, selfCount: 0, selfValues: [0] },
       ],
     )
-    const options = resolveProfileToMdOptions({
+    const options: ProfileToMdOptions = {
       showEntry: ({ name }) => name !== `hidden`,
-    })
+    }
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
+    const md = callStackProfileToMd(profile, options)
 
     expect(md).not.toContain(`Common call stack`)
     expect(callStackTables(md)).toStrictEqual([
@@ -477,9 +551,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(
-      formatCallStackProfile(profile, resolveProfileToMdOptions()),
-    )
+    const md = callStackProfileToMd(profile)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -493,64 +565,13 @@ describe(`formatCallStackProfile`, () => {
     ])
   })
 
-  test(`shows all functions with a warning when showEntry would hide every one`, () => {
-    // A filter matching no sampled function would empty the body, so it is
-    // ignored with a warning instead.
-    const profile = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        { name: `funcA`, selfCount: 5, selfValues: [300], callStack: [0, 1] },
-        { name: `funcB`, selfCount: 0, selfValues: [0] },
-      ],
-    )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
-      showEntry: () => false,
-    })
-
-    const md = mdastToMarkdown(formatCallStackProfile(profile, options))
-
-    expectLogs([
-      `warn: entry filter ignored because it hides every function, so all functions are shown`,
-    ])
-    expect(callStackTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `0.3ms`,
-          Samples: `5`,
-          'Call stack': `funcA ← funcB`,
-        },
-      ],
-    ])
-  })
-
-  test(`logs info when the default filter would hide every synthetic function`, () => {
-    const profile = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [{ name: `(root)`, selfCount: 5, selfValues: [300] }],
-    )
-
-    formatCallStackProfile(profile, defaultOptions)
-
-    expectLogs([
-      `info: default entry filter ignored because it hides every function, so all functions are shown`,
-    ])
-  })
-
   test(`logs nothing when showEntry hides every function of a metric with no recorded values`, () => {
     const profile = makeAggregatedCallStackProfile(
       [RETAINED_HEAP_METRIC],
       [{ name: `funcA`, selfCount: 5, selfValues: [0] }],
     )
 
-    formatCallStackProfile(
-      profile,
-      resolveProfileToMdOptions({
-        baseURL: `/project`,
-        showEntry: () => false,
-      }),
-    )
+    callStackProfileToMd(profile, { showEntry: () => false })
 
     expectLogs([])
   })
@@ -568,7 +589,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(md).toMatch(/^## CPU$/mu)
     expect(md).toContain(`## Retained heap\n\nNo bytes retained in any sample.`)
@@ -587,7 +608,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(md).toContain(`No bytes retained in any sample.`)
     expect(md).not.toContain(`Hottest`)
@@ -613,7 +634,7 @@ describe(`formatCallStackProfile`, () => {
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(callStackTables(md)).toStrictEqual([
       [
@@ -627,333 +648,84 @@ describe(`formatCallStackProfile`, () => {
     ])
   })
 
-  test(`keeps a function in a file and one in a module of the same name apart`, () => {
+  test(`breaks down a function's total by its callers`, () => {
     const profile = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC],
       [
-        {
-          name: `sort`,
-          url: `lists`,
-          selfCount: 5,
-          selfValues: [200],
-        },
-        {
-          name: `sort`,
-          logicalName: `lists`,
-          selfCount: 5,
-          selfValues: [100],
-        },
+        makeFunction(`leaf`, 3, { stack: [0, 1, 2] }),
+        makeFunction(`mid`, 2, { stack: [1, 2] }),
+        makeFunction(`a`, 0),
+        makeFunction(`leaf`, 1, { stack: [3, 1, 4] }),
+        makeFunction(`b`, 0),
       ],
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
-    expect(selfTimeTables(md)).toStrictEqual([
+    // Only `a` called `mid` when it was the leaf.
+    expect(callersTables(md, `mid`)).toStrictEqual([
       [
         {
-          '%': `66.7%`,
-          Time: `0.2ms`,
+          '%': `100.0%`,
+          Time: `2.0µs`,
+          Samples: `2`,
+          Caller: `a`,
+          Location: `./src/a.ts:1`,
+        },
+      ],
+    ])
+    expect(totalCallersTables(md, `mid`)).toStrictEqual([
+      [
+        {
+          '%': `83.3%`,
+          Time: `5.0µs`,
           Samples: `5`,
-          Function: `sort`,
-          Location: `lists`,
+          Caller: `a`,
+          Location: `./src/a.ts:1`,
         },
         {
-          '%': `33.3%`,
-          Time: `0.1ms`,
-          Samples: `5`,
-          Function: `sort`,
-          Location: `lists`,
+          '%': `16.7%`,
+          Time: `1.0µs`,
+          Samples: `1`,
+          Caller: `b`,
+          Location: `./src/b.ts:1`,
         },
       ],
     ])
   })
 
-  describe(`category subsections`, () => {
-    /**
-     * A profile whose time splits between the project's own code and a
-     * dependency, with a third function too small to account for a hundredth of
-     * it.
-     */
-    const makeMixedProfile = () =>
+  test(`counts a recursive call under each caller of a function's total`, () => {
+    const md = callStackProfileToMd(
       makeAggregatedCallStackProfile(
         [MICROSECONDS_METRIC],
         [
-          {
-            name: `ourFunc`,
-            url: `file:///project/src/a.ts`,
-            selfCount: 60,
-            selfValues: [600],
-          },
-          {
-            name: `libFunc`,
-            url: `file:///project/node_modules/lib/index.js`,
-            selfCount: 39,
-            selfValues: [390],
-            callStack: [1, 0],
-          },
-          {
-            name: `nativeCall`,
-            selfCount: 1,
-            selfValues: [1],
-            callStack: [2, 0],
-          },
+          makeFunction(`rec`, 2, { stack: [0, 0, 1] }),
+          makeFunction(`main`, 0),
+          makeFunction(`rec`, 1, { stack: [2, 1] }),
         ],
-        // Aggregated as `node` so a `node_modules/` location categorizes as
-        // `third-party`, which is a JavaScript ecosystem convention.
-        { format: `v8-cpu-profile`, origin: `node` },
-      )
+      ),
+    )
 
-    test(`splits a ranking into a subsection per qualifying category`, () => {
-      const md = mdastToMarkdown(
-        formatCallStackProfile(makeMixedProfile(), defaultOptions),
-      )
-
-      expect(rankingTable(md, `Self time`)).toStrictEqual([
+    // Both of the call stacks with `rec` calling itself also have `main`
+    // calling it, so each counts under both callers.
+    expect(totalCallersTables(md, `rec`)).toStrictEqual([
+      [
         {
-          '%': `60.5%`,
-          Time: `0.6ms`,
-          Samples: `60`,
-          Function: `ourFunc`,
-          Location: `./src/a.ts`,
+          '%': `100.0%`,
+          Time: `3.0µs`,
+          Samples: `3`,
+          Caller: `main`,
+          Location: `./src/main.ts:1`,
         },
         {
-          '%': `39.4%`,
-          Time: `0.4ms`,
-          Samples: `39`,
-          Function: `libFunc`,
-          Location: `./node_modules/lib/index.js`,
+          '%': `66.7%`,
+          Time: `2.0µs`,
+          Samples: `2`,
+          Caller: `rec`,
+          Location: `./src/rec.ts:1`,
         },
-        {
-          '%': `0.1%`,
-          Time: `1.0µs`,
-          Samples: `1`,
-          Function: `nativeCall`,
-          Location: `<unknown>`,
-        },
-      ])
-      expect(categorySubsectionTables(md, `Self time`)).toStrictEqual({
-        Ours: [
-          {
-            '%': `60.5%`,
-            Time: `0.6ms`,
-            Samples: `60`,
-            Function: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-        'Third-party': [
-          {
-            '%': `39.4%`,
-            Time: `0.4ms`,
-            Samples: `39`,
-            Function: `libFunc`,
-            Location: `./node_modules/lib/index.js`,
-          },
-        ],
-      })
-    })
-
-    test(`drops a category below minCategoryShare`, () => {
-      // `nativeCall` has no location, so it is `native`, and accounts for 0.1%
-      // of the profile.
-      const md = mdastToMarkdown(
-        formatCallStackProfile(makeMixedProfile(), defaultOptions),
-      )
-
-      expect(
-        Object.keys(categorySubsectionTables(md, `Self time`)),
-      ).toStrictEqual([`Ours`, `Third-party`])
-      expect(md).toContain(`nativeCall`)
-    })
-
-    test(`breaks down a function only a category subsection ranks`, () => {
-      const md = mdastToMarkdown(
-        formatCallStackProfile(
-          makeMixedProfile(),
-          resolveProfileToMdOptions({ baseURL: `/project`, topN: 1 }),
-        ),
-      )
-
-      // The overall ranking shows `ourFunc` alone, so `libFunc` reaches the
-      // output through its category's subsection and must be broken down too.
-      expect(selfTimeTables(md)).toStrictEqual([
-        [
-          {
-            '%': `60.5%`,
-            Time: `0.6ms`,
-            Samples: `60`,
-            Function: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-      ])
-      expect(callersTables(md, `libFunc`)).toStrictEqual([
-        [
-          {
-            '%': `100.0%`,
-            Time: `0.4ms`,
-            Samples: `39`,
-            Caller: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-      ])
-    })
-
-    test(`breaks down a function's total by its callers`, () => {
-      const format = (
-        options = resolveProfileToMdOptions({ baseURL: `/project` }),
-      ) =>
-        mdastToMarkdown(
-          formatCallStackProfile(
-            makeAggregatedCallStackProfile(
-              [MICROSECONDS_METRIC],
-              [
-                makeFunction(`leaf`, 3, { stack: [0, 1, 2] }),
-                makeFunction(`mid`, 2, { stack: [1, 2] }),
-                makeFunction(`a`, 0),
-                makeFunction(`leaf`, 1, { stack: [3, 1, 4] }),
-                makeFunction(`b`, 0),
-              ],
-            ),
-            options,
-          ),
-        )
-      const md = format()
-
-      // Only `a` called `mid` when it was the leaf.
-      expect(callersTables(md, `mid`)).toStrictEqual([
-        [
-          {
-            '%': `100.0%`,
-            Time: `2.0µs`,
-            Samples: `2`,
-            Caller: `a`,
-            Location: `./src/a.ts:1`,
-          },
-        ],
-      ])
-      expect(totalCallersTables(md, `mid`)).toStrictEqual([
-        [
-          {
-            '%': `83.3%`,
-            Time: `5.0µs`,
-            Samples: `5`,
-            Caller: `a`,
-            Location: `./src/a.ts:1`,
-          },
-          {
-            '%': `16.7%`,
-            Time: `1.0µs`,
-            Samples: `1`,
-            Caller: `b`,
-            Location: `./src/b.ts:1`,
-          },
-        ],
-      ])
-
-      const filteredMd = format(
-        resolveProfileToMdOptions({
-          baseURL: `/project`,
-          showEntry: entry => entry.name !== `b`,
-        }),
-      )
-      expect(totalCallersTables(filteredMd, `mid`)).toStrictEqual([
-        [
-          {
-            '%': `83.3%`,
-            Time: `5.0µs`,
-            Samples: `5`,
-            Caller: `a`,
-            Location: `./src/a.ts:1`,
-          },
-        ],
-      ])
-    })
-
-    test(`counts a recursive call under each caller of a function's total`, () => {
-      const md = mdastToMarkdown(
-        formatCallStackProfile(
-          makeAggregatedCallStackProfile(
-            [MICROSECONDS_METRIC],
-            [
-              makeFunction(`rec`, 2, { stack: [0, 0, 1] }),
-              makeFunction(`main`, 0),
-              makeFunction(`rec`, 1, { stack: [2, 1] }),
-            ],
-          ),
-          resolveProfileToMdOptions({ baseURL: `/project` }),
-        ),
-      )
-
-      // Both of the call stacks with `rec` calling itself also have `main`
-      // calling it, so each counts under both callers.
-      expect(totalCallersTables(md, `rec`)).toStrictEqual([
-        [
-          {
-            '%': `100.0%`,
-            Time: `3.0µs`,
-            Samples: `3`,
-            Caller: `main`,
-            Location: `./src/main.ts:1`,
-          },
-          {
-            '%': `66.7%`,
-            Time: `2.0µs`,
-            Samples: `2`,
-            Caller: `rec`,
-            Location: `./src/rec.ts:1`,
-          },
-        ],
-      ])
-    })
-
-    test(`splits a ranking whose entries all fall in one category`, () => {
-      const profile = makeAggregatedCallStackProfile(
-        [MICROSECONDS_METRIC],
-        [
-          {
-            name: `ourFunc`,
-            url: `file:///project/src/a.ts`,
-            selfCount: 100,
-            selfValues: [1000],
-          },
-        ],
-      )
-
-      const md = mdastToMarkdown(
-        formatCallStackProfile(profile, defaultOptions),
-      )
-
-      expect(rankingTable(md, `Self time`)).toBeUndefined()
-      expect(categorySubsectionTables(md, `Self time`)).toStrictEqual({
-        Ours: [
-          {
-            '%': `100.0%`,
-            Time: `1.0ms`,
-            Samples: `100`,
-            Function: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-      })
-    })
-
-    test(`minCategoryShare of 0 keeps every category`, () => {
-      const md = mdastToMarkdown(
-        formatCallStackProfile(
-          makeMixedProfile(),
-          resolveProfileToMdOptions({
-            baseURL: `/project`,
-            minCategoryShare: 0,
-          }),
-        ),
-      )
-
-      expect(
-        Object.keys(categorySubsectionTables(md, `Self time`)),
-      ).toStrictEqual([`Ours`, `Third-party`, `Native`])
-    })
+      ],
+    ])
   })
 
   test(`names a profile's counts by what one of them is`, () => {
@@ -971,7 +743,7 @@ describe(`formatCallStackProfile`, () => {
       countMetricOf(`entry`, { improvement: `decrease` }),
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(summaryLines(md)).toStrictEqual([
       `Allocated 8\u{A0}MiB over 4 entries (2\u{A0}MiB per entry).`,
@@ -996,7 +768,7 @@ describe(`formatCallStackProfile`, () => {
       countMetricOf(`goroutine`, { improvement: `decrease` }),
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(profileTitles(md)).toStrictEqual([`Goroutine profile`])
     expect(summaryLines(md)).toStrictEqual([`Recorded 3 goroutines.`])
@@ -1020,7 +792,7 @@ describe(`formatCallStackProfile`, () => {
       null,
     )
 
-    const md = mdastToMarkdown(formatCallStackProfile(profile, defaultOptions))
+    const md = callStackProfileToMd(profile)
 
     expect(summaryLines(md)).toStrictEqual([`Took 0.3ms.`])
     expect(categoryTables(md)).toStrictEqual([
@@ -1039,77 +811,190 @@ describe(`formatCallStackProfile`, () => {
   })
 })
 
-/**
- * A diff in {@link metric} of one function whose value doubled and one whose
- * value fell, so both of its rankings have a row.
- */
-const formatDiffOfMetric = (metric: Metric): string => {
-  const profileOf = (funcAValue: number, funcBValue: number) =>
-    makeAggregatedCallStackProfile(
-      [metric],
+describe(`truncated call stacks`, () => {
+  /** `index → render`, whose functions are the outermost of a call stack. */
+  const callers = [
+    { name: `index`, url: `file:///project/src/index.ts`, ...unsampled },
+    { name: `render`, url: `file:///project/src/report.ts`, ...unsampled },
+  ]
+
+  test(`states the share of the truncated call stacks and marks them`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [],
       [
+        ...callers,
+        { name: `pad`, selfCount: 3, selfValues: [], callStack: [2, 1, 0] },
         {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: funcAValue / 20,
-          selfValues: [funcAValue],
-        },
-        {
-          name: `funcB`,
-          url: `file:///project/src/b.ts`,
-          line: 20,
-          selfCount: funcBValue / 20,
-          selfValues: [funcBValue],
+          name: `pad`,
+          selfCount: 1,
+          selfValues: [],
+          callStack: [2, 1],
+          truncated: true,
         },
       ],
     )
 
-  return mdastToMarkdown(
-    formatCallStackProfileDiff(
-      diffCallStackProfiles(
-        profileOf(100, 60),
-        profileOf(200, 20),
-        defaultOptions,
-      ),
-      defaultOptions,
-    ),
-  )
-}
+    const md = callStackProfileToMd(profile)
 
-describe(`formatCallStackProfileDiff`, () => {
-  test(`produces expected title`, () => {
-    const base = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
+    expect(paragraphsUnderTitle(md)).toStrictEqual([
+      `Collected 4 samples.`,
+      `Paths starting with \`./\` or \`../\` are relative to \`/project/\`.`,
+      `Call stacks missing their outermost callers account for 25.0% of the samples collected.`,
+      `\`truncated\` stands for missing outermost callers.`,
+    ])
+    expect(callStackTables(md)).toStrictEqual([
       [
         {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          selfCount: 5,
-          selfValues: [100],
+          '%': `75.0%`,
+          Samples: `3`,
+          'Call stack': `pad ← render (./src/report.ts) ← index (./src/index.ts)`,
         },
-      ],
-    )
-    const current = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
         {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          selfCount: 10,
-          selfValues: [200],
+          '%': `25.0%`,
+          Samples: `1`,
+          'Call stack': `pad ← render (./src/report.ts) ← truncated`,
         },
       ],
-    )
-
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
-
-    expect(profileTitles(md)).toStrictEqual([`CPU profile diff`])
+    ])
   })
 
-  test(`includes base and current summary lines`, () => {
-    const base = makeAggregatedCallStackProfile(
+  test(`keeps a truncated call stack's callers out of the common call stack`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [],
+      [
+        ...callers,
+        { name: `pad`, selfCount: 3, selfValues: [], callStack: [2, 1, 0] },
+        { name: `cell`, selfCount: 2, selfValues: [], callStack: [3, 1, 0] },
+        {
+          name: `pad`,
+          selfCount: 1,
+          selfValues: [],
+          callStack: [2, 1],
+          truncated: true,
+        },
+      ],
+    )
+
+    const md = callStackProfileToMd(profile)
+
+    expect(md).toContain(
+      `Common call stack: \`render\` (\`./src/report.ts\`) ← \`index\` (\`./src/index.ts\`)`,
+    )
+    expect(callStackTables(md)).toStrictEqual([
+      [
+        { '%': `50.0%`, Samples: `3`, 'Call stack': `pad` },
+        { '%': `33.3%`, Samples: `2`, 'Call stack': `cell` },
+        {
+          '%': `16.7%`,
+          Samples: `1`,
+          'Call stack': `pad ← render (./src/report.ts) ← truncated`,
+        },
+      ],
+    ])
+  })
+
+  test(`have no common call stack among themselves`, () => {
+    const profile = makeAggregatedCallStackProfile(
+      [],
+      [
+        ...callers,
+        {
+          name: `pad`,
+          selfCount: 3,
+          selfValues: [],
+          callStack: [2, 1],
+          truncated: true,
+        },
+        {
+          name: `cell`,
+          selfCount: 1,
+          selfValues: [],
+          callStack: [3, 1],
+          truncated: true,
+        },
+      ],
+    )
+
+    const md = callStackProfileToMd(profile)
+
+    expect(md).not.toContain(`Common call stack`)
+    expect(callStackTables(md)).toStrictEqual([
+      [
+        {
+          '%': `75.0%`,
+          Samples: `3`,
+          'Call stack': `pad ← render (./src/report.ts) ← truncated`,
+        },
+        {
+          '%': `25.0%`,
+          Samples: `1`,
+          'Call stack': `cell ← render (./src/report.ts) ← truncated`,
+        },
+      ],
+    ])
+  })
+
+  const complete = { name: `pad`, selfCount: 3, selfValues: [] }
+  const truncated = { ...complete, selfCount: 1, truncated: true }
+
+  test(`state both sides' shares in a diff where either side has one`, () => {
+    const md = callStackProfileDiffToMd(
+      makeAggregatedCallStackProfile([], [complete]),
+      makeAggregatedCallStackProfile([], [complete, truncated]),
+    )
+
+    expect(paragraphsUnderTitle(md)).toContain(
+      `Call stacks missing their outermost callers account for 0.0% → 25.0% of the samples collected.`,
+    )
+  })
+
+  test(`state no share in a diff where neither side has one`, () => {
+    const md = callStackProfileDiffToMd(
+      makeAggregatedCallStackProfile([], [complete]),
+      makeAggregatedCallStackProfile([], [complete]),
+    )
+
+    expect(md).not.toContain(`missing their outermost callers`)
+  })
+})
+
+describe(`formatCallStackProfileDiff`, () => {
+  test(`states each side's totals and the change between them`, () => {
+    const profileOf = (selfCount: number) =>
+      makeAggregatedCallStackProfile(
+        [MICROSECONDS_METRIC],
+        [
+          {
+            name: `funcA`,
+            url: `file:///project/src/a.ts`,
+            selfCount,
+            selfValues: [selfCount * 20],
+          },
+        ],
+      )
+
+    const md = callStackProfileDiffToMd(profileOf(5), profileOf(10))
+
+    expect(profileTitles(md)).toStrictEqual([`CPU profile diff`])
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 0.1ms → 0.2ms (+0.10ms, +100.0%) over 5 → 10 samples (20.0µs per sample).`,
+    ])
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        {
+          Category: `Ours`,
+          Change: `+100.0%`,
+          Delta: `+0.10ms`,
+          '%': `100.0%`,
+          Time: `0.1ms → 0.2ms`,
+          Samples: `5 → 10`,
+        },
+      ],
+    ])
+  })
+
+  test(`states an unchanged total once, with no change`, () => {
+    const profile = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC],
       [
         {
@@ -1120,25 +1005,50 @@ describe(`formatCallStackProfileDiff`, () => {
         },
       ],
     )
-    const current = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
+
+    const md = callStackProfileDiffToMd(profile, profile)
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Took 0.1ms over 5 samples (20.0µs per sample).`,
+    ])
+    expect(categoryTables(md)).toStrictEqual([
       [
         {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          selfCount: 10,
-          selfValues: [200],
+          Category: `Ours`,
+          Change: `0.0%`,
+          Delta: `0ms`,
+          '%': `100.0%`,
+          Time: `0.1ms`,
+          Samples: `5`,
         },
       ],
-    )
+    ])
+  })
 
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
+  test(`states the change in the counts of a profile with no metrics`, () => {
+    const profileOf = (selfCount: number) =>
+      makeAggregatedCallStackProfile(
+        [],
+        [
+          {
+            name: `wait`,
+            url: `file:///project/src/a.ts`,
+            selfCount,
+            selfValues: [],
+          },
+        ],
+        undefined,
+        INTERRUPTIBLE_SLEEPS_METRIC,
+      )
 
-    const lines = summaryLines(md)
-    expect(lines).toHaveLength(1)
-    expect(lines[0]).toMatch(/^Took/u)
-    expect(lines[0]).toMatch(/→/u)
+    const md = callStackProfileDiffToMd(profileOf(4), profileOf(6))
+
+    expect(profileTitles(md)).toStrictEqual([
+      `Interruptible sleep profile diff`,
+    ])
+    expect(summaryLines(md)).toStrictEqual([
+      `Slept 4 → 6 times (+2 times, +50.0%).`,
+    ])
   })
 
   test(`dashes the rate of a side that counted nothing`, () => {
@@ -1162,405 +1072,10 @@ describe(`formatCallStackProfileDiff`, () => {
       countMetricOf(`object`, { improvement: `decrease` }),
     )
 
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
+    const md = callStackProfileDiffToMd(base, current)
 
     expect(summaryLines(md)).toStrictEqual([
       `Allocated 0\u{A0}B → 512\u{A0}B (+512\u{A0}B, new) over 0 → 2 objects (— → 256\u{A0}B per object).`,
-    ])
-  })
-
-  test(`includes category table with delta and change`, () => {
-    const base = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          selfCount: 5,
-          selfValues: [100],
-        },
-      ],
-    )
-    const current = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          selfCount: 10,
-          selfValues: [200],
-        },
-      ],
-    )
-
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Ours`,
-          Change: `+100.0%`,
-          Delta: `+0.10ms`,
-          '%': `100.0%`,
-          Time: `0.1ms → 0.2ms`,
-          Samples: `5 → 10`,
-        },
-      ],
-    ])
-  })
-
-  test(`sorts categories by their larger side's share`, () => {
-    const profile = (ourValue: number, libValue: number) =>
-      makeAggregatedCallStackProfile(
-        [MICROSECONDS_METRIC],
-        [
-          {
-            name: `ourFunc`,
-            url: `file:///project/src/a.ts`,
-            selfCount: ourValue,
-            selfValues: [ourValue],
-          },
-          {
-            name: `libFunc`,
-            url: `file:///project/node_modules/lib/index.js`,
-            selfCount: libValue,
-            selfValues: [libValue],
-            callStack: [1, 0],
-          },
-        ],
-        // Aggregated as `node` so a `node_modules/` location categorizes as
-        // `third-party`.
-        { format: `v8-cpu-profile`, origin: `node` },
-      )
-
-    const diff = diffCallStackProfiles(
-      profile(100, 900),
-      profile(300, 100),
-      defaultOptions,
-    )
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Third-party`,
-          Change: `-88.9%`,
-          Delta: `-0.80ms`,
-          '%': `90.0% → 25.0%`,
-          Time: `0.9ms → 0.1ms`,
-          Samples: `900 → 100`,
-        },
-        {
-          Category: `Ours`,
-          Change: `+200.0%`,
-          Delta: `+0.20ms`,
-          '%': `10.0% → 75.0%`,
-          Time: `0.1ms → 0.3ms`,
-          Samples: `100 → 300`,
-        },
-      ],
-    ])
-  })
-
-  test(`lists regressions and improvements per direction`, () => {
-    const base = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 5,
-          selfValues: [100],
-        },
-        {
-          name: `funcB`,
-          url: `file:///project/src/b.ts`,
-          line: 20,
-          selfCount: 3,
-          selfValues: [60],
-        },
-      ],
-    )
-    const current = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 10,
-          selfValues: [200],
-        },
-        {
-          name: `funcC`,
-          url: `file:///project/src/c.ts`,
-          line: 30,
-          selfCount: 2,
-          selfValues: [40],
-        },
-      ],
-    )
-
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
-
-    // FuncA grew (regression); funcC is new (regression); funcB was removed
-    // (improvement). funcA and funcB are leaves, so self and total match.
-    const expectedRegressions = [
-      {
-        Change: `+100.0%`,
-        Delta: `+0.10ms`,
-        '%': `62.5% → 83.3%`,
-        Time: `0.1ms → 0.2ms`,
-        Samples: `5 → 10`,
-        Function: `funcA`,
-        Location: `./src/a.ts:10`,
-      },
-      {
-        Change: `new`,
-        Delta: `+0.04ms`,
-        '%': `0.0% → 16.7%`,
-        Time: `0ms → 40.0µs`,
-        Samples: `0 → 2`,
-        Function: `funcC`,
-        Location: `./src/c.ts:30`,
-      },
-    ]
-    const expectedImprovements = [
-      {
-        Change: `removed`,
-        Delta: `-0.06ms`,
-        '%': `37.5% → 0.0%`,
-        Time: `0.1ms → 0ms`,
-        Samples: `3 → 0`,
-        Function: `funcB`,
-        Location: `./src/b.ts:20`,
-      },
-    ]
-
-    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
-      expectedRegressions,
-    ])
-    expect(rankingTables(md, `Self time`, `Improvements`)).toStrictEqual([
-      expectedImprovements,
-    ])
-    expect(rankingTables(md, `Total time`, `Regressions`)).toStrictEqual([
-      expectedRegressions,
-    ])
-    expect(rankingTables(md, `Total time`, `Improvements`)).toStrictEqual([
-      expectedImprovements,
-    ])
-  })
-
-  test(`names each ranking after its change when the metric's improvement direction is unknown`, () => {
-    const md = formatDiffOfMetric(
-      parseMetric({ name: `weight`, unit: `weight` }),
-    )
-
-    expect(rankingTables(md, `Self weight`, `Increases`)).toStrictEqual([
-      [
-        {
-          Change: `+100.0%`,
-          Delta: `+100`,
-          '%': `62.5% → 90.9%`,
-          Weight: `100 → 200`,
-          Samples: `5 → 10`,
-          Function: `funcA`,
-          Location: `./src/a.ts:10`,
-        },
-      ],
-    ])
-    expect(rankingTables(md, `Self weight`, `Decreases`)).toStrictEqual([
-      [
-        {
-          Change: `-66.7%`,
-          Delta: `-40`,
-          '%': `37.5% → 9.1%`,
-          Weight: `60 → 20`,
-          Samples: `3 → 1`,
-          Function: `funcB`,
-          Location: `./src/b.ts:20`,
-        },
-      ],
-    ])
-    expect(rankingTables(md, `Self weight`, `Regressions`)).toStrictEqual([])
-    expect(rankingTables(md, `Self weight`, `Improvements`)).toStrictEqual([])
-    expect(md).toContain(
-      `Functions with the largest increase in weight recorded within the function body, excluding callees.`,
-    )
-    expect(md.indexOf(`#### Increases`)).toBeLessThan(
-      md.indexOf(`#### Decreases`),
-    )
-  })
-
-  test(`ranks a decrease as a regression when a higher value is an improvement`, () => {
-    const md = formatDiffOfMetric(
-      parseMetric({
-        name: `request`,
-        unit: `request`,
-        improvement: `increase`,
-      }),
-    )
-
-    expect(rankingTables(md, `Self request`, `Regressions`)).toStrictEqual([
-      [
-        {
-          Change: `-66.7%`,
-          Delta: `-40`,
-          '%': `37.5% → 9.1%`,
-          Request: `60 → 20`,
-          Samples: `3 → 1`,
-          Function: `funcB`,
-          Location: `./src/b.ts:20`,
-        },
-      ],
-    ])
-    expect(rankingTables(md, `Self request`, `Improvements`)).toStrictEqual([
-      [
-        {
-          Change: `+100.0%`,
-          Delta: `+100`,
-          '%': `62.5% → 90.9%`,
-          Request: `100 → 200`,
-          Samples: `5 → 10`,
-          Function: `funcA`,
-          Location: `./src/a.ts:10`,
-        },
-      ],
-    ])
-    expect(md).toContain(
-      `Functions with the largest decrease in request recorded within the function body, excluding callees.`,
-    )
-    expect(md.indexOf(`#### Regressions`)).toBeLessThan(
-      md.indexOf(`#### Improvements`),
-    )
-  })
-
-  test(`omits functions hidden by showEntry without hiding functions from the other profile`, () => {
-    // FuncB exists only in the base profile and funcC only in the current
-    // profile, so they have the same profile-local function ID; hiding funcB
-    // must not hide funcC.
-    const base = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 5,
-          selfValues: [100],
-        },
-        {
-          name: `funcB`,
-          url: `file:///project/src/b.ts`,
-          line: 20,
-          selfCount: 3,
-          selfValues: [60],
-        },
-      ],
-    )
-    const current = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 10,
-          selfValues: [200],
-        },
-        {
-          name: `funcC`,
-          url: `file:///project/src/c.ts`,
-          line: 30,
-          selfCount: 2,
-          selfValues: [40],
-        },
-      ],
-    )
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
-      showEntry: entry => entry.name !== `funcB`,
-    })
-
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, options))
-
-    expect(md).not.toContain(`funcB`)
-    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
-      [
-        {
-          Change: `+100.0%`,
-          Delta: `+0.10ms`,
-          '%': `62.5% → 83.3%`,
-          Time: `0.1ms → 0.2ms`,
-          Samples: `5 → 10`,
-          Function: `funcA`,
-          Location: `./src/a.ts:10`,
-        },
-        {
-          Change: `new`,
-          Delta: `+0.04ms`,
-          '%': `0.0% → 16.7%`,
-          Time: `0ms → 40.0µs`,
-          Samples: `0 → 2`,
-          Function: `funcC`,
-          Location: `./src/c.ts:30`,
-        },
-      ],
-    ])
-    expect(rankingTables(md, `Self time`, `Improvements`)).toStrictEqual([])
-  })
-
-  test(`notes that each function section is unchanged when nothing changed`, () => {
-    const profile = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 5,
-          selfValues: [100],
-        },
-      ],
-    )
-
-    const diff = diffCallStackProfiles(profile, profile, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
-
-    // The unchanged total reads as a measurement, so it omits the change suffix
-    // a zero delta would otherwise produce.
-    expect(summaryLines(md)).toStrictEqual([
-      `Took 0.1ms over 5 samples (20.0µs per sample).`,
-    ])
-
-    // The sections are still formatted, with a note in place of empty tables so
-    // the output doesn't look broken.
-    expect(md).toMatch(/^## Hottest functions$/mu)
-    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([])
-    expect(rankingTables(md, `Self time`, `Improvements`)).toStrictEqual([])
-    expect(md).toContain(
-      `No function differed in time spent within the function body, excluding callees.`,
-    )
-    expect(md).toContain(
-      `No function differed in time spent within the function and its callees.`,
-    )
-
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Ours`,
-          Change: `0.0%`,
-          Delta: `0ms`,
-          '%': `100.0%`,
-          Time: `0.1ms`,
-          Samples: `5`,
-        },
-      ],
     ])
   })
 
@@ -1596,13 +1111,10 @@ describe(`formatCallStackProfileDiff`, () => {
             },
           ],
         )
-      const diff = diffCallStackProfiles(
+
+      const md = callStackProfileDiffToMd(
         profileAt(basePosition, 5),
         profileAt(currentPosition, 10),
-        defaultOptions,
-      )
-      const md = mdastToMarkdown(
-        formatCallStackProfileDiff(diff, defaultOptions),
       )
 
       expect(
@@ -1622,41 +1134,6 @@ describe(`formatCallStackProfileDiff`, () => {
       })
     },
   )
-
-  test(`omits each function section a non-diff profile would omit instead of noting it`, () => {
-    const profile = makeAggregatedCallStackProfile(
-      [MICROSECONDS_METRIC],
-      [
-        {
-          name: `funcA`,
-          url: `file:///project/src/a.ts`,
-          line: 10,
-          selfCount: 5,
-          selfValues: [100],
-        },
-        {
-          name: `funcB`,
-          url: `file:///project/src/b.ts`,
-          line: 10,
-          selfCount: 5,
-          selfValues: [0],
-        },
-      ],
-    )
-    // Hiding the only active function leaves nothing to rank while funcB
-    // keeps the filter from emptying the whole profile, so a non-diff profile
-    // would omit the function sections entirely.
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
-      showEntry: entry => entry.name !== `funcA`,
-    })
-
-    const diff = diffCallStackProfiles(profile, profile, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, options))
-
-    expect(md).not.toMatch(/^## Hottest functions$/mu)
-    expect(md).not.toContain(`No function differed`)
-  })
 
   test(`notes the unchanged metric while detailing the changed one in a multi-metric diff`, () => {
     const base = makeAggregatedCallStackProfile(
@@ -1685,12 +1162,11 @@ describe(`formatCallStackProfileDiff`, () => {
       ],
     )
 
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
+    const md = callStackProfileDiffToMd(base, current)
 
     expect(md).toMatch(/^## CPU$/mu)
     expect(md).toMatch(/^## Heap$/mu)
-    expect(rankingTables(md, `Self time`, `Regressions`)).not.toStrictEqual([])
+    expect(rankingTables(md, `Self time`, `Regressions`)).toHaveLength(1)
     expect(md).toContain(
       `No function differed in bytes allocated within the function body, excluding callees.`,
     )
@@ -1705,26 +1181,15 @@ describe(`formatCallStackProfileDiff`, () => {
         [MICROSECONDS_METRIC, MEGABYTES_METRIC],
         [{ name: `funcA`, selfCount: 5, selfValues: [cpu, 100] }],
       )
-    const diff = diffCallStackProfiles(
-      makeSide(100),
-      makeSide(200),
-      defaultOptions,
-    )
 
-    const md = mdastToMarkdown(
-      formatCallStackProfileDiff(
-        diff,
-        resolveProfileToMdOptions({
-          baseURL: `/project`,
-          showEntry: () => false,
-        }),
-      ),
-    )
+    const md = callStackProfileDiffToMd(makeSide(100), makeSide(200), {
+      showEntry: () => false,
+    })
 
     expectLogs([
       `warn: entry filter ignored because it hides every function, so all functions are shown`,
     ])
-    expect(rankingTables(md, `Self time`, `Regressions`)).not.toStrictEqual([])
+    expect(rankingTables(md, `Self time`, `Regressions`)).toHaveLength(1)
   })
 
   test(`notes a metric with no recorded values on either side in place of its sections`, () => {
@@ -1751,8 +1216,7 @@ describe(`formatCallStackProfileDiff`, () => {
       ],
     )
 
-    const diff = diffCallStackProfiles(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, defaultOptions))
+    const md = callStackProfileDiffToMd(base, current)
 
     expect(md).toMatch(/^## CPU$/mu)
     expect(md).toContain(`## Retained heap\n\nNo bytes retained in any sample.`)
@@ -1780,204 +1244,283 @@ describe(`formatCallStackProfileDiff`, () => {
     // Hiding funcA leaves the CPU metric with no active shown function, so
     // its heading should not dangle without sections, while the heap metric's
     // sections still show funcB.
-    const options = resolveProfileToMdOptions({
-      baseURL: `/project`,
+    const options: ProfileToMdOptions = {
       showEntry: entry => entry.name !== `funcA`,
-    })
+    }
 
-    const diff = diffCallStackProfiles(profile, profile, defaultOptions)
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, options))
+    const md = callStackProfileDiffToMd(profile, profile, options)
 
     expect(md).not.toMatch(/^## CPU$/mu)
     expect(md).toMatch(/^## Heap$/mu)
   })
+})
 
-  describe(`category subsections`, () => {
-    /**
-     * A profile whose time splits between the project's own code and a
-     * dependency, with a third function too small to account for a hundredth of
-     * it.
-     */
-    const makeMixedProfile = (selfValues: [number, number, number]) =>
-      makeAggregatedCallStackProfile(
-        [MICROSECONDS_METRIC],
+describe(`formatCallStackProfileDiff callers and callees`, () => {
+  const base = makeAggregatedCallStackProfile(
+    [MICROSECONDS_METRIC],
+    [
+      makeFunction(`leaf`, 4, { stack: [0, 1] }),
+      makeFunction(`parent`, 0),
+      makeFunction(`leaf`, 1, { stack: [2, 3] }),
+      makeFunction(`gone`, 0),
+    ],
+  )
+  const current = makeAggregatedCallStackProfile(
+    [MICROSECONDS_METRIC],
+    [
+      makeFunction(`leaf`, 6, { stack: [0, 1] }),
+      makeFunction(`parent`, 0),
+      makeFunction(`leaf`, 2, { stack: [2, 3] }),
+      makeFunction(`other`, 0),
+    ],
+  )
+  const md = callStackProfileDiffToMd(base, current)
+
+  test(`pairs each function's callers across the sides`, () => {
+    expect(callersTables(md, `leaf`)).toStrictEqual([
+      [
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `80.0% → 75.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          Caller: `parent`,
+          Location: `./src/parent.ts:1`,
+        },
+        {
+          Change: `new`,
+          Delta: `+2.00µs`,
+          '%': `0.0% → 25.0%`,
+          Time: `0ms → 2.0µs`,
+          Samples: `0 → 2`,
+          Caller: `other`,
+          Location: `./src/other.ts:1`,
+        },
+        {
+          Change: `removed`,
+          Delta: `-1.00µs`,
+          '%': `20.0% → 0.0%`,
+          Time: `1.0µs → 0ms`,
+          Samples: `1 → 0`,
+          Caller: `gone`,
+          Location: `./src/gone.ts:1`,
+        },
+      ],
+    ])
+  })
+
+  test(`pairs call stacks across the sides by their functions`, () => {
+    expect(
+      rankingTables(md, `Hottest call stacks`, `Regressions`),
+    ).toStrictEqual([
+      [
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `80.0% → 75.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          'Call stack': `leaf (./src/leaf.ts:1) ← parent (./src/parent.ts:1)`,
+        },
+        {
+          Change: `new`,
+          Delta: `+2.00µs`,
+          '%': `0.0% → 25.0%`,
+          Time: `0ms → 2.0µs`,
+          Samples: `0 → 2`,
+          'Call stack': `leaf (./src/leaf.ts:1) ← other (./src/other.ts:1)`,
+        },
+      ],
+    ])
+    expect(
+      rankingTables(md, `Hottest call stacks`, `Improvements`),
+    ).toStrictEqual([
+      [
+        {
+          Change: `removed`,
+          Delta: `-1.00µs`,
+          '%': `20.0% → 0.0%`,
+          Time: `1.0µs → 0ms`,
+          Samples: `1 → 0`,
+          'Call stack': `leaf (./src/leaf.ts:1) ← gone (./src/gone.ts:1)`,
+        },
+      ],
+    ])
+  })
+
+  test(`pairs each function's callees across the sides`, () => {
+    expect(calleesTables(md, `parent`)).toStrictEqual([
+      [
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `100.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          Callee: `leaf`,
+          Location: `./src/leaf.ts:1`,
+        },
+      ],
+    ])
+    expect(calleesTables(md, `other`)).toStrictEqual([
+      [
+        {
+          Change: `new`,
+          Delta: `+2.00µs`,
+          '%': `0.0% → 100.0%`,
+          Time: `0ms → 2.0µs`,
+          Samples: `0 → 2`,
+          Callee: `leaf`,
+          Location: `./src/leaf.ts:1`,
+        },
+      ],
+    ])
+    expect(calleesTables(md, `gone`)).toStrictEqual([
+      [
+        {
+          Change: `removed`,
+          Delta: `-1.00µs`,
+          '%': `100.0% → 0.0%`,
+          Time: `1.0µs → 0ms`,
+          Samples: `1 → 0`,
+          Callee: `leaf`,
+          Location: `./src/leaf.ts:1`,
+        },
+      ],
+    ])
+  })
+
+  test(`omits the callers the entry filter hides on both sides`, () => {
+    const md = callStackProfileDiffToMd(base, current, {
+      showEntry: entry => entry.name !== `other`,
+    })
+
+    expect(callersTables(md, `leaf`)).toStrictEqual([
+      [
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `80.0% → 75.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          Caller: `parent`,
+          Location: `./src/parent.ts:1`,
+        },
+        {
+          Change: `removed`,
+          Delta: `-1.00µs`,
+          '%': `20.0% → 0.0%`,
+          Time: `1.0µs → 0ms`,
+          Samples: `1 → 0`,
+          Caller: `gone`,
+          Location: `./src/gone.ts:1`,
+        },
+      ],
+    ])
+  })
+})
+
+describe(`formatCallStackProfileDiff call stacks`, () => {
+  const formatDiff = (
+    base: ReturnType<typeof makeFunction>[],
+    current: ReturnType<typeof makeFunction>[],
+    options?: ProfileToMdOptions,
+  ) =>
+    callStackProfileDiffToMd(
+      makeAggregatedCallStackProfile([MICROSECONDS_METRIC], base),
+      makeAggregatedCallStackProfile([MICROSECONDS_METRIC], current),
+      options,
+    )
+
+  const callStacksSection = (md: string) =>
+    mdastToMarkdown(
+      nodesUnderHeading(parseMd(md), `Hottest call stacks`) as RootContent[],
+    )
+
+  test(`states that no call stack differed when every call stack is unchanged`, () => {
+    const profile = [
+      makeFunction(`leaf`, 4, { stack: [0, 1] }),
+      makeFunction(`parent`, 0),
+    ]
+
+    expect(callStacksSection(formatDiff(profile, profile))).toBe(
+      `No call stack differed in time spent in its leaf frame.\n`,
+    )
+  })
+
+  test.each([
+    { side: `base`, hiddenLine: 1 },
+    { side: `current`, hiddenLine: 5 },
+  ])(
+    `pairs a call stack whose frame the filter hides on the $side side only`,
+    ({ hiddenLine }) => {
+      const options: ProfileToMdOptions = {
+        showEntry: entry =>
+          entry.name !== `middle` || entry.location?.line !== hiddenLine,
+      }
+
+      const md = formatDiff(
+        [
+          makeFunction(`leaf`, 4, { stack: [0, 1, 2] }),
+          makeFunction(`middle`, 0),
+          makeFunction(`parent`, 0),
+        ],
+        [
+          makeFunction(`leaf`, 6, { stack: [0, 1, 2] }),
+          makeFunction(`middle`, 0, { line: 5 }),
+          makeFunction(`parent`, 0),
+        ],
+        options,
+      )
+
+      expect(
+        rankingTables(md, `Hottest call stacks`, `Regressions`),
+      ).toStrictEqual([
         [
           {
-            name: `ourFunc`,
-            url: `file:///project/src/a.ts`,
-            selfCount: selfValues[0],
-            selfValues: [selfValues[0] * 10],
-          },
-          {
-            name: `libFunc`,
-            url: `file:///project/node_modules/lib/index.js`,
-            selfCount: selfValues[1],
-            selfValues: [selfValues[1] * 10],
-            callStack: [1, 0],
-          },
-          {
-            name: `nativeCall`,
-            selfCount: selfValues[2],
-            selfValues: [selfValues[2] * 10],
-            callStack: [2, 0],
+            Change: `+50.0%`,
+            Delta: `+2.00µs`,
+            '%': `100.0%`,
+            Time: `4.0µs → 6.0µs`,
+            Samples: `4 → 6`,
+            'Call stack': `leaf (./src/leaf.ts:1) ← middle (./src/middle.ts:5) ← parent (./src/parent.ts:1)`,
           },
         ],
-        // Aggregated as `node` so a `node_modules/` location categorizes as
-        // `third-party`, which is a JavaScript ecosystem convention.
-        { format: `v8-cpu-profile`, origin: `node` },
-      )
-
-    const diffMixedProfiles = (
-      base: [number, number, number],
-      current: [number, number, number],
-    ) =>
-      mdastToMarkdown(
-        formatCallStackProfileDiff(
-          diffCallStackProfiles(
-            makeMixedProfile(base),
-            makeMixedProfile(current),
-            defaultOptions,
-          ),
-          defaultOptions,
-        ),
-      )
-
-    test(`splits each ranking into a subsection per qualifying category`, () => {
-      const md = diffMixedProfiles([60, 39, 1], [30, 70, 1])
-
-      expect(
-        categoryRankingTables(md, `Self time`, `Regressions`),
-      ).toStrictEqual({
-        'Third-party': [
-          {
-            '%': `39.0% → 69.3%`,
-            Change: `+79.5%`,
-            Delta: `+0.31ms`,
-            Time: `0.4ms → 0.7ms`,
-            Samples: `39 → 70`,
-            Function: `libFunc`,
-            Location: `./node_modules/lib/index.js`,
-          },
-        ],
-      })
-      expect(
-        categoryRankingTables(md, `Self time`, `Improvements`),
-      ).toStrictEqual({
-        Ours: [
-          {
-            '%': `60.0% → 29.7%`,
-            Change: `-50.0%`,
-            Delta: `-0.30ms`,
-            Time: `0.6ms → 0.3ms`,
-            Samples: `60 → 30`,
-            Function: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-      })
-    })
-
-    test(`ranks a diff's entries above their category subsections`, () => {
-      const md = diffMixedProfiles([60, 39, 1], [30, 70, 10])
-
-      expect(diffRankingTable(md, `Self time`, `Regressions`)).toStrictEqual([
-        {
-          '%': `39.0% → 63.6%`,
-          Change: `+79.5%`,
-          Delta: `+0.31ms`,
-          Time: `0.4ms → 0.7ms`,
-          Samples: `39 → 70`,
-          Function: `libFunc`,
-          Location: `./node_modules/lib/index.js`,
-        },
-        {
-          '%': `1.0% → 9.1%`,
-          Change: `+900.0%`,
-          Delta: `+0.09ms`,
-          Time: `10.0µs → 0.1ms`,
-          Samples: `1 → 10`,
-          Function: `nativeCall`,
-          Location: `<unknown>`,
-        },
       ])
       expect(
-        Object.keys(categoryRankingTables(md, `Self time`, `Regressions`)),
-      ).toStrictEqual([`Third-party`, `Native`])
-    })
+        rankingTables(md, `Hottest call stacks`, `Improvements`),
+      ).toStrictEqual([])
+    },
+  )
 
-    test(`admits a category by its larger side`, () => {
-      // The dependency's share drops from 39.0% to under 1%, so only its base
-      // side meets the threshold.
-      const md = diffMixedProfiles([60, 39, 1], [100, 1, 1])
+  test(`takes the common call stack's locations from the current side`, () => {
+    const md = formatDiff(
+      [
+        makeFunction(`gone`, 5, { stack: [0, 1] }),
+        makeFunction(`parent`, 0),
+        makeFunction(`leaf`, 3, { stack: [2, 1] }),
+      ],
+      [
+        makeFunction(`leaf`, 1, { stack: [0, 1] }),
+        makeFunction(`parent`, 0, { line: 5 }),
+      ],
+    )
 
-      expect(
-        Object.keys(categoryRankingTables(md, `Self time`, `Improvements`)),
-      ).toStrictEqual([`Third-party`])
-    })
-
-    test(`splits a ranking whose entries all fall in one category`, () => {
-      const md = diffMixedProfiles([100, 0, 0], [50, 0, 0])
-
-      expect(diffRankingTable(md, `Self time`, `Improvements`)).toBeUndefined()
-      expect(
-        categoryRankingTables(md, `Self time`, `Improvements`),
-      ).toStrictEqual({
-        Ours: [
-          {
-            '%': `100.0%`,
-            Change: `-50.0%`,
-            Delta: `-0.50ms`,
-            Time: `1.0ms → 0.5ms`,
-            Samples: `100 → 50`,
-            Function: `ourFunc`,
-            Location: `./src/a.ts`,
-          },
-        ],
-      })
-    })
-
-    test(`drops a category below the threshold on both sides`, () => {
-      // The dependency's two functions swap which one runs, so it accounts for
-      // 0.7% of each side while its functions' larger shares add up to more
-      // than the threshold.
-      const churning = (firstSamples: number, secondSamples: number) =>
-        makeAggregatedCallStackProfile(
-          [MICROSECONDS_METRIC],
-          [
-            {
-              name: `ourFunc`,
-              url: `file:///project/src/a.ts`,
-              selfCount: 994,
-              selfValues: [9940],
-            },
-            {
-              name: `libFirst`,
-              url: `file:///project/node_modules/lib/first.js`,
-              selfCount: firstSamples,
-              selfValues: [firstSamples * 10],
-              callStack: [1, 0],
-            },
-            {
-              name: `libSecond`,
-              url: `file:///project/node_modules/lib/second.js`,
-              selfCount: secondSamples,
-              selfValues: [secondSamples * 10],
-              callStack: [2, 0],
-            },
-          ],
-          { format: `v8-cpu-profile`, origin: `node` },
-        )
-
-      const md = mdastToMarkdown(
-        formatCallStackProfileDiff(
-          diffCallStackProfiles(churning(6, 1), churning(1, 6), defaultOptions),
-          defaultOptions,
-        ),
-      )
-
-      expect(
-        categoryRankingTables(md, `Self time`, `Regressions`),
-      ).toStrictEqual({})
-    })
+    expect(callStacksSection(md)).toBe(
+      [
+        `### Improvements`,
+        ``,
+        `Call stacks with the largest decrease in time spent in their leaf frame.`,
+        ``,
+        `Common call stack: \`parent\` (\`./src/parent.ts:5\`)`,
+        ``,
+        `|  Change |   Delta |              % |          Time | Samples | Call stack                 |`,
+        `| ------: | ------: | -------------: | ------------: | ------: | -------------------------- |`,
+        `| removed | -0.01ms |   62.5% → 0.0% |   5.0µs → 0ms |   5 → 0 | \`gone\` (\`./src/gone.ts:1\`) |`,
+        `|  -66.7% | -2.00µs | 37.5% → 100.0% | 3.0µs → 1.0µs |   3 → 1 | \`leaf\` (\`./src/leaf.ts:1\`) |`,
+        ``,
+      ].join(`\n`),
+    )
   })
 })

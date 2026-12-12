@@ -13,7 +13,6 @@ test.prop([fc.array(fc.nat()), fc.nat(), fc.func(fc.integer())], {
         (entry1, entry2) =>
           entry2.key - entry1.key || entry1.index - entry2.index,
       )
-
       .slice(0, topN)
       .map(({ value }) => value)
 

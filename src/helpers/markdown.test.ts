@@ -1,5 +1,6 @@
-import type { Heading } from 'mdast'
-import { expect, test } from 'vitest'
+import { fc, test } from '@fast-check/vitest'
+import type { Heading, Table as MdastTable } from 'mdast'
+import { expect } from 'vitest'
 import {
   heading,
   inlineCode,
@@ -11,7 +12,7 @@ import {
   table,
   text,
 } from './markdown.ts'
-import { parseMd } from './testing.ts'
+import { parseMd, rowsFromTable } from './testing.ts'
 
 test.each([
   [`plain pipe`, text(`a|b`)],
@@ -54,6 +55,42 @@ test.each([
   const [node] = parseMd(md).children
   expect(nodeText(node!)).toBe(value)
 })
+
+const codeSpanInTable = (value: string) =>
+  rowsFromTable(
+    parseMd(mdastToMarkdown([table([`Function`], [[[inlineCode(value)]]])]))
+      .children[0] as MdastTable,
+  )
+
+// A code span strips the spaces around its value, and a table cell cannot
+// represent a backslash before a pipe. See
+// https://github.com/syntax-tree/mdast-util-gfm-table/issues/7.
+const tableCellCode = fc
+  .string({ minLength: 1, maxLength: 30 })
+  .map(value => value.trim())
+  .filter(value => value.length > 0 && !value.includes(String.raw`\|`))
+
+test.prop([tableCellCode], { numRuns: 1000 })(
+  `a code span in a table cell round-trips printable text`,
+  value => {
+    expect(codeSpanInTable(value)).toStrictEqual([{ Function: value }])
+  },
+)
+
+test.each([
+  [`a line ending`, `evil\nname`, `evil name`],
+  [`a line ending before a list marker`, `x\n+\n+ a`, `x + + a`],
+  [
+    `a backslash before a pipe`,
+    String.raw`RegExp: a\|b`,
+    String.raw`RegExp: a\ |b`,
+  ],
+])(
+  `a code span in a table cell separates %s with a space`,
+  (_, value, expected) => {
+    expect(codeSpanInTable(value)).toStrictEqual([{ Function: expected }])
+  },
+)
 
 test.each([
   [`text in a paragraph`, (value: string) => paragraph([text(value)])],
@@ -126,7 +163,7 @@ test(`phrasing splices strings, nodes, and node arrays into text`, () => {
   expect(md).toBe(`Common call stack: \`foo\` ← \`bar\` (8 frames)\n`)
 })
 
-test(`heading renders at the given depth`, () => {
+test(`heading formats at the given depth`, () => {
   const md = mdastToMarkdown([heading(3, `Self time`)])
 
   expect(md).toBe(`### Self time\n`)

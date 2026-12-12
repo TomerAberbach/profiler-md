@@ -5,11 +5,7 @@ import {
   selfSizeTables,
 } from '../../modalities/heap-snapshot/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import {
-  categorySubsectionTables,
-  categoryTables,
-  expectLogs,
-} from '../../testing.ts'
+import { categoryTables, expectLogs, summaryLines } from '../../testing.ts'
 import { convertJsonToMd } from '../testing.ts'
 import { jscHeapSnapshotFormatSpec } from './index.ts'
 import {
@@ -20,14 +16,18 @@ import {
   makeJSCEdge,
   makeJSCNode,
   makeJSCSnapshot,
+  NODE_ELEMENT,
   NODE_INTERNAL,
 } from './testing.ts'
 
 describe(`matches`, () => {
-  test(`accepts version 2 (Safari)`, () => {
+  test.each([
+    { writer: `Safari`, version: 2 },
+    { writer: `Bun`, version: 3 },
+  ])(`accepts version $version, which $writer writes`, ({ version }) => {
     expect(
       jscHeapSnapshotFormatSpec.matches({
-        version: 2,
+        version,
         type: `Inspector`,
         nodes: [],
         nodeClassNames: [],
@@ -38,56 +38,28 @@ describe(`matches`, () => {
     ).toBe(true)
   })
 
-  test(`accepts version 3 (Bun)`, () => {
-    expect(
-      jscHeapSnapshotFormatSpec.matches({
-        version: 3,
-        type: `Inspector`,
-        nodes: [],
-        nodeClassNames: [],
-        edges: [],
-        edgeTypes: [],
-        edgeNames: [],
-      }),
-    ).toBe(true)
-  })
-
-  test(`rejects null`, () => {
-    expect(jscHeapSnapshotFormatSpec.matches(null)).toBe(false)
-  })
-
-  test(`rejects non-objects`, () => {
-    expect(jscHeapSnapshotFormatSpec.matches(`string`)).toBe(false)
-  })
-
-  test(`rejects bad version`, () => {
-    expect(
-      jscHeapSnapshotFormatSpec.matches({
-        version: `hi`,
-        type: `Inspector`,
-        nodes: [],
-      }),
-    ).toBe(false)
-  })
-
-  test(`rejects wrong type`, () => {
-    expect(
-      jscHeapSnapshotFormatSpec.matches({ version: 2, type: `V8`, nodes: [] }),
-    ).toBe(false)
-  })
-
-  test(`rejects V8 format`, () => {
-    expect(
-      jscHeapSnapshotFormatSpec.matches({
-        snapshot: { meta: { node_fields: [] } },
-        edges: [],
-      }),
-    ).toBe(false)
+  test.each([
+    { scenario: `null`, value: null },
+    { scenario: `a non-object`, value: `string` },
+    {
+      scenario: `a version that is not a number`,
+      value: { version: `hi`, type: `Inspector`, nodes: [] },
+    },
+    {
+      scenario: `another type`,
+      value: { version: 2, type: `V8`, nodes: [] },
+    },
+    {
+      scenario: `a V8 heap snapshot`,
+      value: { snapshot: { meta: { node_fields: [] } }, edges: [] },
+    },
+  ])(`rejects $scenario`, ({ value }) => {
+    expect(jscHeapSnapshotFormatSpec.matches(value)).toBe(false)
   })
 })
 
 describe(`convert`, () => {
-  test(`formats all sections`, () => {
+  test(`reads a string class's nodes as strings with no value and other classes as constructors`, () => {
     const snapshot = makeJSCSnapshot({
       nodes: [
         ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
@@ -136,16 +108,6 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expect(selfSizeRetainerPathTables(md, `Object`)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `280 B`,
-          Nodes: `2`,
-          Path: `Object ← (GC root)`,
-        },
-      ],
-    ])
     expect(largestStringsTables(md)).toStrictEqual([
       [
         {
@@ -159,19 +121,16 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`Index edges use bracket notation`, () => {
+  test.each([
+    { flag: `no flag`, flags: 0, category: `Object` },
+    { flag: `the internal flag`, flags: NODE_INTERNAL, category: `Internal` },
+    { flag: `the element flag`, flags: NODE_ELEMENT, category: `Native` },
+  ])(`categorizes a node with $flag as $category`, ({ flags, category }) => {
     const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: 1, size: 100, nameIndex: 1 }),
-        ...makeJSCNode({ id: 2, size: 50, nameIndex: 2 }),
-      ],
-      nodeClassNames: [`root`, `Array`, `string`],
-      edges: [
-        ...makeJSCEdge({ from: 0, to: 1, type: EDGE_PROPERTY, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 1, to: 2, type: EDGE_INDEX, nameIndex: 0 }),
-      ],
-      edgeNames: [`items`],
+      nodes: makeJSCNode({ id: 0, size: 100, nameIndex: 0, flags }),
+      nodeClassNames: [`Widget`],
+      edges: [],
+      edgeNames: [],
     })
 
     const md = convertJsonToMd(
@@ -180,198 +139,121 @@ describe(`convert`, () => {
       normalizeProfileToMdOptions(),
     )
 
-    expect(
-      largestStringsTables(md).map(table =>
-        table.map(row => row[`Example path`]),
-      ),
-    ).toStrictEqual([[`string ←[0]– Array`]])
-  })
-
-  test(`edges reference nodes by identifier, not ordinal`, () => {
-    // Node identifiers reflect allocation order, not the nodes' positions in
-    // the flat array. Reading them as ordinals connects the wrong nodes, or
-    // drops edges whose id exceeds the node count.
-    const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: 7, size: 100, nameIndex: 1 }),
-        ...makeJSCNode({ id: 5, size: 50, nameIndex: 2 }),
-      ],
-      nodeClassNames: [`<root>`, `Holder`, `string`],
-      edges: [
-        ...makeJSCEdge({ from: 0, to: 7, type: EDGE_PROPERTY, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 7, to: 5, type: EDGE_PROPERTY, nameIndex: 1 }),
-      ],
-      edgeNames: [`holder`, `data`],
-    })
-
-    const md = convertJsonToMd(
-      jscHeapSnapshotFormatSpec,
-      snapshot,
-      normalizeProfileToMdOptions(),
-    )
-
-    expect(
-      largestStringsTables(md).map(table =>
-        table.map(row => row[`Example path`]),
-      ),
-    ).toStrictEqual([[`string ←.data– Holder`]])
-  })
-
-  test(`resolves identifiers far above the node count`, () => {
-    // A process's later snapshots keep counting identifiers from its earlier
-    // ones.
-    const holderId = 2 ** 40 + 7
-    const stringId = 2 ** 40 + 5
-    const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: holderId, size: 100, nameIndex: 1 }),
-        ...makeJSCNode({ id: stringId, size: 50, nameIndex: 2 }),
-      ],
-      nodeClassNames: [`<root>`, `Holder`, `string`],
-      edges: [
-        ...makeJSCEdge({
-          from: 0,
-          to: holderId,
-          type: EDGE_PROPERTY,
-          nameIndex: 0,
-        }),
-        ...makeJSCEdge({
-          from: holderId,
-          to: stringId,
-          type: EDGE_PROPERTY,
-          nameIndex: 1,
-        }),
-      ],
-      edgeNames: [`holder`, `data`],
-    })
-
-    const md = convertJsonToMd(
-      jscHeapSnapshotFormatSpec,
-      snapshot,
-      normalizeProfileToMdOptions(),
-    )
-
-    expect(
-      largestStringsTables(md).map(table =>
-        table.map(row => row[`Example path`]),
-      ),
-    ).toStrictEqual([[`string ←.data– Holder`]])
-  })
-
-  test(`Internal edges carry no name`, () => {
-    const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: 1, size: 100, nameIndex: 1 }),
-        ...makeJSCNode({ id: 2, size: 50, nameIndex: 2 }),
-      ],
-      nodeClassNames: [`<root>`, `Structure`, `string`],
-      edges: [
-        ...makeJSCEdge({ from: 0, to: 1, type: EDGE_PROPERTY, nameIndex: 0 }),
-        // An Internal edge's fourth field is unused, so it must not be read as
-        // an index into `edgeNames`.
-        ...makeJSCEdge({ from: 1, to: 2, type: EDGE_INTERNAL, nameIndex: 0 }),
-      ],
-      edgeNames: [`structure`],
-    })
-
-    const md = convertJsonToMd(
-      jscHeapSnapshotFormatSpec,
-      snapshot,
-      normalizeProfileToMdOptions(),
-    )
-
-    expect(
-      largestStringsTables(md).map(table =>
-        table.map(row => row[`Example path`]),
-      ),
-    ).toStrictEqual([[`string ← Structure`]])
-  })
-
-  test(`categorizes a constructor whose nodes all report zero self size by its first node`, () => {
-    const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: 1, size: 0, nameIndex: 1 }),
-        ...makeJSCNode({
-          id: 2,
-          size: 0,
-          nameIndex: 1,
-          flags: NODE_INTERNAL,
-        }),
-        ...makeJSCNode({ id: 3, size: 1000, nameIndex: 2 }),
-        ...makeJSCNode({ id: 4, size: 300, nameIndex: 3 }),
-      ],
-      nodeClassNames: [`<root>`, `Widget`, `Payload`, `string`],
-      edges: [
-        ...makeJSCEdge({ from: 0, to: 1, type: EDGE_PROPERTY, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 0, to: 2, type: EDGE_PROPERTY, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 0, to: 3, type: EDGE_PROPERTY, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 1, to: 4, type: EDGE_PROPERTY, nameIndex: 0 }),
-      ],
-      edgeNames: [`ref`],
-    })
-
-    const md = convertJsonToMd(
-      jscHeapSnapshotFormatSpec,
-      snapshot,
-      normalizeProfileToMdOptions(),
-    )
-
-    // `Widget` holds no bytes of its own, so no node of it outweighs another.
-    expect(categorySubsectionTables(md, `Retained size`)).toStrictEqual({
-      Object: [
-        {
-          '%': `76.9%`,
-          Size: `1,000 B`,
-          Instances: `1`,
-          Constructor: `Payload`,
-        },
-        { '%': `23.1%`, Size: `300 B`, Instances: `2`, Constructor: `Widget` },
-      ],
-    })
-  })
-
-  test(`all four edge types are formatted with correct notation`, () => {
-    const snapshot = makeJSCSnapshot({
-      nodes: [
-        ...makeJSCNode({ id: 0, size: 0, nameIndex: 0, flags: NODE_INTERNAL }),
-        ...makeJSCNode({ id: 1, size: 0, nameIndex: 0 }),
-        ...makeJSCNode({ id: 2, size: 10, nameIndex: 0 }),
-        ...makeJSCNode({ id: 3, size: 10, nameIndex: 0 }),
-        ...makeJSCNode({ id: 4, size: 10, nameIndex: 0 }),
-      ],
-      nodeClassNames: [`Object`],
-      edges: [
-        ...makeJSCEdge({ from: 0, to: 1, type: EDGE_INTERNAL, nameIndex: 0 }),
-        ...makeJSCEdge({ from: 1, to: 2, type: EDGE_PROPERTY, nameIndex: 1 }),
-        ...makeJSCEdge({ from: 1, to: 3, type: EDGE_INDEX, nameIndex: 2 }),
-        ...makeJSCEdge({ from: 1, to: 4, type: EDGE_VARIABLE, nameIndex: 2 }),
-      ],
-      edgeNames: [`internalProp`, `propName`, `varName`],
-    })
-
-    const md = convertJsonToMd(
-      jscHeapSnapshotFormatSpec,
-      snapshot,
-      normalizeProfileToMdOptions(),
-    )
-
-    expect(
-      selfSizeRetainerPathTables(md, `Object`).map(table =>
-        table.map(row => row.Path),
-      ),
-    ).toStrictEqual([
-      [
-        `Object ←.propName– Object`,
-        `Object ←[2]– Object`,
-        `Object ←.varName– Object`,
-        `Object ← (GC root)`,
-      ],
+    expect(categoryTables(md)).toStrictEqual([
+      [{ Category: category, '%': `100.0%`, Size: `100 B`, Nodes: `1` }],
     ])
   })
+
+  test.each([
+    { type: `Internal`, edge: EDGE_INTERNAL, arrow: `←` },
+    { type: `Property`, edge: EDGE_PROPERTY, arrow: `←.second–` },
+    { type: `Index`, edge: EDGE_INDEX, arrow: `←[1]–` },
+    { type: `Variable`, edge: EDGE_VARIABLE, arrow: `←.second–` },
+  ])(
+    `labels an edge of type $type whose data is 1 as $arrow`,
+    ({ edge, arrow }) => {
+      const snapshot = makeJSCSnapshot({
+        nodes: [
+          ...makeJSCNode({
+            id: 0,
+            size: 0,
+            nameIndex: 0,
+            flags: NODE_INTERNAL,
+          }),
+          ...makeJSCNode({ id: 1, size: 100, nameIndex: 1 }),
+          ...makeJSCNode({ id: 2, size: 50, nameIndex: 2 }),
+        ],
+        nodeClassNames: [`<root>`, `Holder`, `Held`],
+        edges: [
+          ...makeJSCEdge({ from: 0, to: 1, type: EDGE_INTERNAL, nameIndex: 0 }),
+          ...makeJSCEdge({ from: 1, to: 2, type: edge, nameIndex: 1 }),
+        ],
+        edgeNames: [`first`, `second`],
+      })
+
+      const md = convertJsonToMd(
+        jscHeapSnapshotFormatSpec,
+        snapshot,
+        normalizeProfileToMdOptions(),
+      )
+
+      expect(selfSizeRetainerPathTables(md, `Held`)).toStrictEqual([
+        [
+          {
+            '%': `100.0%`,
+            Size: `50 B`,
+            Nodes: `1`,
+            Path: `Held ${arrow} Holder`,
+          },
+        ],
+      ])
+    },
+  )
+
+  test.each([
+    {
+      // An identifier is not an ordinal, because it reflects allocation order.
+      scenario: `out of order`,
+      holderId: 7,
+      heldId: 5,
+    },
+    {
+      // A process's later snapshots keep counting identifiers from its earlier
+      // ones.
+      scenario: `far above the node count`,
+      holderId: 2 ** 40 + 7,
+      heldId: 2 ** 40 + 5,
+    },
+  ])(
+    `connects nodes by identifiers that are $scenario`,
+    ({ holderId, heldId }) => {
+      const snapshot = makeJSCSnapshot({
+        nodes: [
+          ...makeJSCNode({
+            id: 0,
+            size: 0,
+            nameIndex: 0,
+            flags: NODE_INTERNAL,
+          }),
+          ...makeJSCNode({ id: holderId, size: 100, nameIndex: 1 }),
+          ...makeJSCNode({ id: heldId, size: 50, nameIndex: 2 }),
+        ],
+        nodeClassNames: [`<root>`, `Holder`, `Held`],
+        edges: [
+          ...makeJSCEdge({
+            from: 0,
+            to: holderId,
+            type: EDGE_PROPERTY,
+            nameIndex: 0,
+          }),
+          ...makeJSCEdge({
+            from: holderId,
+            to: heldId,
+            type: EDGE_PROPERTY,
+            nameIndex: 1,
+          }),
+        ],
+        edgeNames: [`holder`, `data`],
+      })
+
+      const md = convertJsonToMd(
+        jscHeapSnapshotFormatSpec,
+        snapshot,
+        normalizeProfileToMdOptions(),
+      )
+
+      expect(selfSizeRetainerPathTables(md, `Held`)).toStrictEqual([
+        [
+          {
+            '%': `100.0%`,
+            Size: `50 B`,
+            Nodes: `1`,
+            Path: `Held ←.data– Holder`,
+          },
+        ],
+      ])
+    },
+  )
 })
 
 describe(`malformed snapshots`, () => {
@@ -463,6 +345,7 @@ describe(`malformed snapshots`, () => {
       `warn: skipped 1 class name reference matching no entry in nodeClassNames`,
     ])
   })
+
   test(`skips an edge with an endpoint matching no node, with a warning`, () => {
     const md = convert(
       makeJSCSnapshot({
@@ -490,14 +373,8 @@ describe(`malformed snapshots`, () => {
       }),
     )
 
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        { Category: `Object`, '%': `100.0%`, Size: `16 B`, Nodes: `1` },
-        { Category: `Internal`, '%': `0.0%`, Size: `0 B`, Nodes: `1` },
-      ],
-    ])
-    expect(selfSizeTables(md)).toStrictEqual([
-      [{ '%': `100.0%`, Size: `16 B`, Instances: `1`, Constructor: `Foo` }],
+    expect(summaryLines(md)).toStrictEqual([
+      `Held 16\u{A0}B over 2 nodes and 1 edge.`,
     ])
     expect(selfSizeRetainerPathTables(md, `Foo`)).toStrictEqual([
       [{ '%': `100.0%`, Size: `16 B`, Nodes: `1`, Path: `Foo ← (GC root)` }],

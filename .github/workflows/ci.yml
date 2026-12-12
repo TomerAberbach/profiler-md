@@ -100,10 +100,8 @@ jobs:
           sparse-checkout: |
             /*
             !/examples/*/*
-            /examples/input/javascript.deno.base.cpuprofile
             /examples/input/javascript.node.base.cpuprofile
             /examples/input/javascript.node.base.heapsnapshot
-            /examples/input/python.py-spy.cpu.base.collapsed
             /examples/input/rust.pprof-rs.cpu.base.pprof
 
       - uses: ./.github/actions/setup

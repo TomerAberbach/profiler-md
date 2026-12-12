@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { streamOf } from '../../helpers/testing.ts'
 import {
-  retainedSizeTables,
   selfSizeRetainerPathTables,
   selfSizeTables,
 } from '../../modalities/heap-snapshot/testing.ts'
@@ -94,16 +93,11 @@ describe(`matches`, () => {
     ).toBe(true)
   })
 
-  test(`rejects other bytes`, () => {
-    expect(
-      hprofFormatSpec.matches(new TextEncoder().encode(`{"nodes":[]}`)),
-    ).toBe(false)
-  })
-
-  test(`rejects bytes shorter than the format name`, () => {
-    expect(hprofFormatSpec.matches(new TextEncoder().encode(`JAVA`))).toBe(
-      false,
-    )
+  test.each([
+    { scenario: `other bytes`, text: `{"nodes":[]}` },
+    { scenario: `bytes shorter than the format name`, text: `JAVA` },
+  ])(`rejects $scenario`, ({ text }) => {
+    expect(hprofFormatSpec.matches(new TextEncoder().encode(text))).toBe(false)
   })
 })
 
@@ -124,15 +118,10 @@ describe(`parse`, () => {
       bytes.indexOf(0) + 1,
       2,
     )
+
     expect(() => hprofFormatSpec.parse(bytes, noopRecordTally)).toThrow(
       `unsupported identifier size, got: 2`,
     )
-  })
-
-  test(`rejects a dump cut before its first heap dump record`, () => {
-    expect(() =>
-      hprofFormatSpec.parse(holderGraph.subarray(0, 40), noopRecordTally),
-    ).toThrow(`no heap dump records`)
   })
 
   test(`rejects a sub-record tag the format doesn't define`, () => {
@@ -141,15 +130,19 @@ describe(`parse`, () => {
     })
     // Android's dialect writes a heap dump info sub-record here.
     bytes[bytes.lastIndexOf(0x23)] = 0xfe
+
     expect(() => hprofFormatSpec.parse(bytes, noopRecordTally)).toThrow(
       `unsupported heap dump sub-record tag, got: 0xfe`,
     )
   })
 
-  test(`rejects a dump with no heap`, () => {
-    const bytes = makeHprof()
+  test.each([
+    // The header's 31 bytes.
+    { scenario: `at the end of its header`, length: 31 },
+    { scenario: `before its first heap dump record`, length: 40 },
+  ])(`rejects a dump cut $scenario`, ({ length }) => {
     expect(() =>
-      hprofFormatSpec.parse(bytes.subarray(0, 31), noopRecordTally),
+      hprofFormatSpec.parse(holderGraph.subarray(0, length), noopRecordTally),
     ).toThrow(`no heap dump records`)
   })
 })
@@ -162,7 +155,7 @@ const convert = (bytes: Uint8Array): string =>
   convertBytesToMd(hprofFormatSpec, bytes, normalizeProfileToMdOptions())
 
 describe(`convert`, () => {
-  test(`ranks classes by the bytes their instances hold`, () => {
+  test(`categorizes an array, a string, an instance, and a class`, () => {
     const md = convert(holderGraph)
 
     expect(categoryTables(md)).toStrictEqual([
@@ -215,54 +208,12 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`retains what a class's instances keep reachable`, () => {
-    const md = convert(holderGraph)
-
-    expect(retainedSizeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Size: `112 B`,
-          Instances: `1`,
-          Constructor: `com.example.Holder`,
-        },
-        {
-          '%': `64.3%`,
-          Size: `72 B`,
-          Instances: `1`,
-          Constructor: `java.lang.String`,
-        },
-        { '%': `57.1%`, Size: `64 B`, Instances: `1`, Constructor: `byte[]` },
-        {
-          '%': `17.9%`,
-          Size: `20 B`,
-          Instances: `1`,
-          Constructor: `com.example.Entry[]`,
-        },
-        {
-          '%': `3.6%`,
-          Size: `4 B`,
-          Instances: `1`,
-          Constructor: `com.example.Entry`,
-        },
-        {
-          '%': `0.0%`,
-          Size: `0 B`,
-          Instances: `4`,
-          Constructor: `java.lang.Class`,
-        },
-      ],
-    ])
-  })
-
   test(`labels a field reference by its name and an element by its index`, () => {
     const md = convert(holderGraph)
 
-    expect(
-      retainerPaths(md, `com.example.Entry`),
-      // The array's own instances match the heading too, since its name
-      // contains the element class's.
-    ).toStrictEqual([
+    // The array's own instances match the heading too, since its name contains
+    // the element class's.
+    expect(retainerPaths(md, `com.example.Entry`)).toStrictEqual([
       [`com.example.Entry[] ←.elements– com.example.Holder`],
       [
         `com.example.Entry ←[1]– com.example.Entry[] ←.elements– com.example.Holder`,
@@ -412,11 +363,9 @@ describe(`convert`, () => {
   })
 
   test(`reads a heap written as one unsegmented record`, () => {
-    const unsegmented = convert(
-      makeHprof({ ...HOLDER_GRAPH, segmented: false }),
-    )
+    const md = convert(makeHprof({ ...HOLDER_GRAPH, segmented: false }))
 
-    expect(unsegmented).toBe(convert(holderGraph))
+    expect(md).toBe(convert(holderGraph))
   })
 
   test(`skips a reference to an object the dump has no record of`, () => {

@@ -1,5 +1,22 @@
 import { describe, expect, test } from 'vitest'
-import { jscConstructorCategory } from './jsc.ts'
+import { jscConstructorCategory, jscRegExpCategory } from './jsc.ts'
+import { relativeEntry } from './testing.ts'
+
+describe(`jscRegExpCategory`, () => {
+  test.each([String.raw`/a\/b+/gu`, `/a/`])(
+    `the regular expression literal %s is regexp`,
+    name => {
+      expect(jscRegExpCategory(relativeEntry(name))).toBe(`regexp`)
+    },
+  )
+
+  test.each([
+    [`a function's name`, relativeEntry(`parse`)],
+    [`a located literal`, relativeEntry(`/a/`, `src/index.js`)],
+  ])(`%s is left to the origin`, (_description, entry) => {
+    expect(jscRegExpCategory(entry)).toBeUndefined()
+  })
+})
 
 describe(`jscConstructorCategory`, () => {
   test.each([

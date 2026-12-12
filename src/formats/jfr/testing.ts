@@ -150,6 +150,9 @@ type JfrMalformations = {
 
   /** Bytes appended to the chunk after its last event. */
   trailingBytes?: number[]
+
+  /** Declares more metadata strings than the chunk has bytes. */
+  overlongMetadataStrings?: boolean
 }
 
 /** Builds a single-chunk JFR recording from synthetic methods, stacks, events. */
@@ -168,6 +171,7 @@ export const makeJfr = ({
     nonArrayFrames = false,
     stringWeights = false,
     trailingBytes = [],
+    overlongMetadataStrings = false,
   } = {},
   eventTypesWithoutValueField = [],
   unrecognizedFrameLayout = false,
@@ -382,6 +386,7 @@ export const makeJfr = ({
     doublingTypes,
     nonArrayFrames,
     stringWeights,
+    overlongMetadataStrings,
   )
   const constantPool = sizedEvent(CONSTANT_POOL_EVENT, pool)
 
@@ -449,6 +454,7 @@ const makeMetadata = (
   doublingTypes: JfrMalformations[`doublingTypes`],
   nonArrayFrames: boolean,
   stringWeights: boolean,
+  overlongMetadataStrings: boolean,
 ): ByteWriter => {
   const strings = new StringTable()
 
@@ -621,7 +627,7 @@ const makeMetadata = (
   body.varint(0) // Duration
   body.varint(0) // Metadata ID
 
-  body.varint(strings.list.length)
+  body.varint(overlongMetadataStrings ? 2 ** 35 - 1 : strings.list.length)
   for (const string of strings.list) {
     body.string(string)
   }

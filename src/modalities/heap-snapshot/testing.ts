@@ -8,7 +8,11 @@ import {
 import type { Table } from '../../helpers/testing.ts'
 import { makeFileReference } from '../../location.ts'
 import type { FileReference, SourceLocation } from '../../location.ts'
-import type { ProfileToMdContext } from '../../options.ts'
+import type {
+  AggregationProfileToMdOptions,
+  ProfileToMdContext,
+} from '../../options.ts'
+import { HeapSnapshotAggregator } from './aggregate.ts'
 import type {
   AggregatedHeapSnapshot,
   AggregatedHeapSnapshotRetainingEntity,
@@ -20,7 +24,107 @@ import type {
 import type { PathSnapshot } from './diff.ts'
 import { computeStartOffsets } from './graph.ts'
 import type { NodeAdjacencyGraph } from './graph.ts'
-import type { HeapSnapshotNodeCategory, RetainerNode } from './type.ts'
+import type {
+  HeapSnapshot,
+  HeapSnapshotNodeCategory,
+  RetainerEdge,
+  RetainerNode,
+} from './type.ts'
+
+/** A node of {@link makeHeapSnapshot}. */
+export type HeapSnapshotGraphNode = {
+  name: string
+  type?: `constructor` | `function`
+  category?: HeapSnapshotNodeCategory
+  selfSize?: number
+
+  /** Whether the node is a bookkeeping node, which belongs to no entity. */
+  isInternal?: boolean
+}
+
+/** The ordinals an edge connects, and the property it is named by, if any. */
+export type HeapSnapshotGraphEdge = readonly [
+  fromOrdinal: number,
+  toOrdinal: number,
+  edge?: string | RetainerEdge,
+]
+
+/**
+ * Builds a parsed heap snapshot of a GC root at ordinal 0 followed by
+ * {@link nodes}, so the first of them is at ordinal 1.
+ */
+export const makeHeapSnapshot = ({
+  nodes,
+  edges,
+}: {
+  nodes: readonly HeapSnapshotGraphNode[]
+  edges: readonly HeapSnapshotGraphEdge[]
+}): HeapSnapshot => {
+  const allNodes: readonly HeapSnapshotGraphNode[] = [
+    { name: `(root)`, category: `synthetic`, isInternal: true },
+    ...nodes,
+  ]
+  return {
+    type: `heap-snapshot`,
+    nodeCount: allNodes.length,
+    edgeCount: edges.length,
+    nodeAdjacencyGraph: makeNodeAdjacencyGraph(
+      allNodes.length,
+      edges.map(([fromOrdinal, toOrdinal]) => [fromOrdinal, toOrdinal]),
+    ),
+    selfSizeOf: ordinal => allNodes[ordinal]!.selfSize ?? 0,
+    nodes: allNodes.map(({ name, type = `constructor`, isInternal }) =>
+      isInternal ? {} : { type, name },
+    ),
+    retainerEdgeOf: (_, edgeIndex) => {
+      const edge = edges[edgeIndex]![2] ?? { type: `unlabeled` }
+      return typeof edge === `string` ? { type: `property`, name: edge } : edge
+    },
+    retainerOf: ordinal => ({ id: ordinal, name: allNodes[ordinal]!.name }),
+    isInternalNode: ordinal => allNodes[ordinal]!.isInternal ?? false,
+    unresolvedCategoryOf: ordinal => {
+      const { type, category } = allNodes[ordinal]!
+      return {
+        category: category ?? (type === `function` ? `function` : `object`),
+      }
+    },
+  }
+}
+
+export const aggregateHeapSnapshot = (
+  snapshot: HeapSnapshot,
+  options: AggregationProfileToMdOptions,
+): AggregatedHeapSnapshot =>
+  new HeapSnapshotAggregator(snapshot).aggregate(options, {
+    format: `v8-heap-snapshot`,
+    origin: `node`,
+  })
+
+/**
+ * Builds a parsed heap snapshot of two `Owner` nodes of 24 B, which both hold an
+ * edge to one `Joint` node of 16 B holding an `Array` node of {@link arraySize}
+ * bytes. Neither `Owner` dominates the `Joint` node, though only the two keep it
+ * reachable.
+ */
+export const makeJointlyRetainedHeapSnapshot = (
+  arraySize: number,
+  ownerType: HeapSnapshotGraphNode[`type`] = `constructor`,
+): HeapSnapshot =>
+  makeHeapSnapshot({
+    nodes: [
+      { name: `Owner`, type: ownerType, selfSize: 24 },
+      { name: `Owner`, type: ownerType, selfSize: 24 },
+      { name: `Joint`, selfSize: 16 },
+      { name: `Array`, selfSize: arraySize },
+    ],
+    edges: [
+      [0, 1],
+      [0, 2],
+      [1, 3, `joint`],
+      [2, 3, `joint`],
+      [3, 4, `data`],
+    ],
+  })
 
 /**
  * Builds a node adjacency graph from `[fromOrdinal, toOrdinal]` edges. A node's

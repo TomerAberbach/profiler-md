@@ -6,6 +6,7 @@ import { normalizeProfileToMdOptions } from '../options.ts'
 import type { NormalizedProfileToMdOptions } from '../options.ts'
 import { OriginDetector, origins, originSpecOf } from './index.ts'
 import type { Origin } from './index.ts'
+import { relativeEntry } from './testing.ts'
 
 vi.setConfig({ testTimeout: 125_000 })
 
@@ -25,17 +26,23 @@ describe(`origin threading`, () => {
   const nodeInput = (): Uint8Array =>
     readInput(`javascript.node.base.cpuprofile`)
 
-  test(`an explicit origin overrides detection and reaches categorizeFunctions`, () => {
-    const detectedOrigins: Origin[] = []
-    aggregateInput(nodeInput(), recordOriginOptions(detectedOrigins))
-    expect(detectedOrigins).toStrictEqual([`node`])
+  test(`a detected origin reaches categorizeFunctions`, () => {
+    const origins: Origin[] = []
 
-    const specifiedOrigins: Origin[] = []
+    aggregateInput(nodeInput(), recordOriginOptions(origins))
+
+    expect(origins).toStrictEqual([`node`])
+  })
+
+  test(`a specified origin reaches categorizeFunctions in place of the detected one`, () => {
+    const origins: Origin[] = []
+
     aggregateInput(
       { data: nodeInput(), origin: `deno` },
-      recordOriginOptions(specifiedOrigins),
+      recordOriginOptions(origins),
     )
-    expect(specifiedOrigins).toStrictEqual([`deno`])
+
+    expect(origins).toStrictEqual([`deno`])
   })
 })
 
@@ -83,44 +90,50 @@ test.each(formatSpecs)(`$id falls back to a registered origin`, spec => {
 describe(`origin hints`, () => {
   test(`a hint resolves an origin no entry marks`, () => {
     const detector = new OriginDetector(formatToSpec.pprof)
+
     detector.hint(`gperftools`)
+
     expect(detector.resolve()).toBe(`gperftools`)
   })
 
   test(`a specified origin ignores the hint`, () => {
     const detector = new OriginDetector(formatToSpec.pprof, `go`)
+
     detector.hint(`gperftools`)
+
     expect(detector.resolve()).toBe(`go`)
   })
 
-  test.each([`hint first`, `marker entry first`])(
-    `a hint outranks a marker entry of a higher-priority origin, $0`,
-    order => {
-      const detector = new OriginDetector(formatToSpec.pprof)
-      const addRustEntry = () =>
-        detector.add({
-          name: `core::ptr::drop_in_place`,
-          location: {
-            type: `relative`,
-            path: `/rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/ptr/mod.rs`,
-          },
-        })
+  describe(`beside a marker entry of a higher-priority origin`, () => {
+    const rustEntry = relativeEntry(
+      `core::ptr::drop_in_place`,
+      `/rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/ptr/mod.rs`,
+    )
 
-      if (order === `marker entry first`) {
-        addRustEntry()
-        detector.hint(`gperftools`)
-      } else {
-        detector.hint(`gperftools`)
-        addRustEntry()
-      }
+    test(`a hint before the marker entry outranks it`, () => {
+      const detector = new OriginDetector(formatToSpec.pprof)
+
+      detector.hint(`gperftools`)
+      detector.add(rustEntry)
 
       expect(detector.resolve()).toBe(`gperftools`)
-    },
-  )
+    })
+
+    test(`a hint after the marker entry outranks it`, () => {
+      const detector = new OriginDetector(formatToSpec.pprof)
+
+      detector.add(rustEntry)
+      detector.hint(`gperftools`)
+
+      expect(detector.resolve()).toBe(`gperftools`)
+    })
+  })
 
   test(`an origin that can't emit the format is ignored`, () => {
     const detector = new OriginDetector(formatToSpec.pprof)
+
     detector.hint(`excimer`)
+
     expect(detector.resolve()).toBe(`unknown`)
   })
 })

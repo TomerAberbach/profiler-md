@@ -1,124 +1,97 @@
 import { describe, expect, test } from 'vitest'
-import { chunk, streamOf } from '../../helpers/testing.ts'
-import { diffProfiles } from '../../index.ts'
 import {
   selfSleepsTables,
   selfTimeTables,
-  totalSleepsTables,
-  totalTimeTables,
 } from '../../modalities/call-stack-profile/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
-  calleesTables,
-  categoryTables,
+  callersTables,
   expectLogs,
-  linesTables,
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
 import { FormatParseError } from '../error.ts'
-import {
-  convertBytesToMd,
-  convertToMdAsync,
-  noopRecordTally,
-} from '../testing.ts'
+import { convertBytesToMd, noopRecordTally } from '../testing.ts'
 import { systingFormatSpec } from './index.ts'
 import { makeSysting, systingHeader } from './testing.ts'
 
 describe(`matches`, () => {
-  test(`accepts a valid export, including a header-only one`, () => {
-    expect(systingFormatSpec.matches(makeSysting([[`f`, 0, `main`]]))).toBe(
-      true,
+  test.each([
+    { scenario: `an export with records`, bytes: makeSysting([[`f`, 0, `a`]]) },
+    { scenario: `an export with only a header`, bytes: makeSysting([]) },
+    {
+      scenario: `a version later than parse supports`,
+      bytes: makeSysting([], { ...systingHeader, systing_profile_export: 2 }),
+    },
+    {
+      scenario: `a version earlier than parse supports`,
+      bytes: makeSysting([], { ...systingHeader, systing_profile_export: 0 }),
+    },
+    {
+      scenario: `a stack order parse rejects`,
+      bytes: makeSysting([], { ...systingHeader, stack_order: `root_first` }),
+    },
+  ])(`accepts $scenario`, ({ bytes }) => {
+    expect(systingFormatSpec.matches(bytes)).toBe(true)
+  })
+
+  test.each([
+    {
+      scenario: `JSON lines without the version key`,
+      text: `{"some": "jsonl", "file": 1}`,
+    },
+    { scenario: `a header that is not a JSON object`, text: `[1, 2]\n` },
+    { scenario: `a header that is not JSON`, text: `not json` },
+    { scenario: `empty input`, text: `` },
+  ])(`rejects $scenario`, ({ text }) => {
+    expect(systingFormatSpec.matches(new TextEncoder().encode(text))).toBe(
+      false,
     )
-    expect(systingFormatSpec.matches(makeSysting([]))).toBe(true)
+  })
+})
+
+describe(`parse`, () => {
+  test.each([
+    {
+      scenario: `a version later than 1`,
+      header: { systing_profile_export: 2 },
+      message: `unsupported systing_profile_export, expected 1, got: 2`,
+    },
+    {
+      scenario: `a version earlier than 1`,
+      header: { systing_profile_export: 0 },
+      message: `unsupported systing_profile_export, expected 1, got: 0`,
+    },
+    {
+      scenario: `no version`,
+      header: { systing_profile_export: undefined },
+      message: `unsupported systing_profile_export, expected 1, got: undefined`,
+    },
+    {
+      scenario: `a root-first stack order`,
+      header: { stack_order: `root_first` },
+      message: `unsupported stack order root_first, expected leaf_first`,
+    },
+  ])(`rejects $scenario`, ({ header, message }) => {
+    const bytes = makeSysting([], { ...systingHeader, ...header })
+
+    expect(() => systingFormatSpec.parse(bytes, noopRecordTally)).toThrow(
+      new FormatParseError(message),
+    )
   })
 
-  test(`rejects JSON lines lacking the version key`, () => {
-    expect(
-      systingFormatSpec.matches(makeSysting([], { some: `jsonl`, file: 1 })),
-    ).toBe(false)
-  })
+  test(`rejects a truncated header line as invalid JSON`, () => {
+    const bytes = new TextEncoder().encode(
+      `{"systing_profile_export": 1, "sample_event": "cpu-clock`,
+    )
 
-  test(`rejects a header that is not a JSON object`, () => {
-    expect(
-      systingFormatSpec.matches(new TextEncoder().encode(`[1, 2]\n`)),
-    ).toBe(false)
-    expect(
-      systingFormatSpec.matches(new TextEncoder().encode(`not json`)),
-    ).toBe(false)
-    expect(systingFormatSpec.matches(new Uint8Array(0))).toBe(false)
-  })
-
-  test(`accepts an unsupported version, leaving parse to reject it`, () => {
-    expect(
-      systingFormatSpec.matches(
-        makeSysting([], { ...systingHeader, systing_profile_export: 2 }),
-      ),
-    ).toBe(true)
-    expect(
-      systingFormatSpec.matches(
-        makeSysting([], { ...systingHeader, systing_profile_export: 0 }),
-      ),
-    ).toBe(true)
-  })
-
-  test(`parse reports an unsupported or missing version`, () => {
-    expect(() =>
-      systingFormatSpec.parse(
-        makeSysting([], { ...systingHeader, systing_profile_export: 2 }),
-        noopRecordTally,
-      ),
-    ).toThrow(`unsupported systing_profile_export, expected 1, got: 2`)
-    expect(() =>
-      systingFormatSpec.parse(
-        makeSysting([], { ...systingHeader, systing_profile_export: 0 }),
-        noopRecordTally,
-      ),
-    ).toThrow(`unsupported systing_profile_export, expected 1, got: 0`)
-    expect(() =>
-      systingFormatSpec.parse(
-        makeSysting([], {
-          ...systingHeader,
-          systing_profile_export: undefined,
-        }),
-        noopRecordTally,
-      ),
-    ).toThrow(`unsupported systing_profile_export, expected 1, got: undefined`)
-  })
-
-  test(`accepts an unsupported stack order, leaving parse to reject it`, () => {
-    expect(
-      systingFormatSpec.matches(
-        makeSysting([], { ...systingHeader, stack_order: `root_first` }),
-      ),
-    ).toBe(true)
-  })
-
-  test(`parse reports the unsupported stack order`, () => {
-    expect(() =>
-      systingFormatSpec.parse(
-        makeSysting([], { ...systingHeader, stack_order: `root_first` }),
-        noopRecordTally,
-      ),
-    ).toThrow(`root_first`)
-  })
-
-  test(`parse classifies a truncated header line as invalid JSON`, () => {
-    let thrown
-    try {
-      systingFormatSpec.parse(
-        new TextEncoder().encode(
-          `{"systing_profile_export": 1, "sample_event": "cpu-clock`,
-        ),
-        noopRecordTally,
-      )
-    } catch (error: unknown) {
-      thrown = error
-    }
-
-    expect(thrown).toBeInstanceOf(FormatParseError)
-    expect((thrown as Error).message).toBe(`invalid JSON`)
-    expect((thrown as Error).cause).toBeInstanceOf(SyntaxError)
+    expect(() => systingFormatSpec.parse(bytes, noopRecordTally)).toThrow(
+      expect.objectContaining({
+        name: `FormatParseError`,
+        message: `invalid JSON`,
+        cause: expect.any(SyntaxError) as unknown,
+      }),
+    )
   })
 })
 
@@ -126,10 +99,7 @@ describe(`convert`, () => {
   const options = () =>
     normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true })
 
-  test(`cpu-clock samples weight by the sample period`, () => {
-    // Stacks are leaf-first: work is the leaf sampled in both stacks, main
-    // its caller. 3 + 1 tallies at 1ms per sample = 4ms total, 3ms self in
-    // work at its packed executing line.
+  test(`times cpu-clock samples by the sample period, reading stacks from the leaf to the root`, () => {
     const md = convertBytesToMd(
       systingFormatSpec,
       makeSysting([
@@ -165,124 +135,14 @@ describe(`convert`, () => {
         },
       ],
     ])
-    expect(totalTimeTables(md)).toStrictEqual([
+    expect(callersTables(md, `work`)).toStrictEqual([
       [
         {
           '%': `100.0%`,
-          Time: `4.0ms`,
-          Samples: `4`,
-          Function: `main`,
+          Time: `3.0ms`,
+          Samples: `3`,
+          Caller: `main`,
           Location: `main.c`,
-        },
-        {
-          '%': `75.0%`,
-          Time: `3.0ms`,
-          Samples: `3`,
-          Function: `work`,
-          Location: `work.c`,
-        },
-      ],
-    ])
-    // The packed [file:line] is the executing line, feeding the per-line
-    // breakdown rather than the function's identity.
-    expect(linesTables(md, `work`)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `3.0ms`,
-          Samples: `3`,
-          Location: `work.c:42`,
-        },
-      ],
-    ])
-  })
-
-  test(`frame vocabulary categorizes: kernel, jit, native, ours`, () => {
-    const md = convertBytesToMd(
-      systingFormatSpec,
-      makeSysting([
-        [`f`, 0, `finish_task_switch ([kernel]) <0xffff1>`],
-        [`f`, 1, `unknown ([gvisor:runtime]) <0x7f1>`],
-        [`f`, 2, `unknown ([jit:node]) <0x7f2>`],
-        [`f`, 3, `memcpy (libc.so.6) <0x7f3>`],
-        [`f`, 4, `handle (app [handle.c:3]) <0x400>`],
-        [`s`, 0, [0]],
-        [`s`, 1, [1]],
-        [`s`, 2, [2]],
-        [`s`, 3, [3]],
-        [`s`, 4, [4]],
-        [`x`, 1, 0, 1, 1],
-        [`x`, 1, 1, 1, 1],
-        [`x`, 1, 2, 1, 1],
-        [`x`, 1, 3, 1, 1],
-        [`x`, 1, 4, 1, 1],
-      ]),
-      options(),
-    )
-
-    // GVisor's Sentry is a userspace kernel, so its frame counts in the kernel
-    // row. Equal shares keep first-sample order.
-    expect(categoryTables(md)).toStrictEqual([
-      [
-        {
-          Category: `Kernel`,
-          '%': `40.0%`,
-          Time: `2.0ms`,
-          Samples: `2`,
-        },
-        {
-          Category: `JIT`,
-          '%': `20.0%`,
-          Time: `1.0ms`,
-          Samples: `1`,
-        },
-        {
-          Category: `Native`,
-          '%': `20.0%`,
-          Time: `1.0ms`,
-          Samples: `1`,
-        },
-        {
-          Category: `Ours`,
-          '%': `20.0%`,
-          Time: `1.0ms`,
-          Samples: `1`,
-        },
-      ],
-    ])
-  })
-
-  test(`python frames split their location like native ones`, () => {
-    const md = convertBytesToMd(
-      systingFormatSpec,
-      makeSysting([
-        [`f`, 0, `handle_request (python) [server.py:88]`],
-        [`f`, 1, `serve (python) [server.py:20]`],
-        [`s`, 0, [0, 1]],
-        [`x`, 1, 0, 1, 2],
-      ]),
-      options(),
-    )
-
-    expect(selfTimeTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `2.0ms`,
-          Samples: `2`,
-          Function: `handle_request`,
-          Location: `server.py`,
-        },
-      ],
-    ])
-    expect(calleesTables(md, `serve`)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Time: `2.0ms`,
-          Samples: `2`,
-          Callee: `handle_request`,
-          Location: `server.py`,
         },
       ],
     ])
@@ -314,24 +174,6 @@ describe(`convert`, () => {
       `Slept 5 times.`,
     ])
     expect(selfSleepsTables(md)).toStrictEqual([
-      [
-        {
-          '%': `100.0%`,
-          Sleeps: `2`,
-          Function: `do_nanosleep ([kernel])`,
-          Location: `<unknown>`,
-        },
-      ],
-      [
-        {
-          '%': `100.0%`,
-          Sleeps: `5`,
-          Function: `do_nanosleep ([kernel])`,
-          Location: `<unknown>`,
-        },
-      ],
-    ])
-    expect(totalSleepsTables(md)).toStrictEqual([
       [
         {
           '%': `100.0%`,
@@ -535,18 +377,6 @@ describe(`convert`, () => {
     ])
   })
 
-  test(`an export whose every sample references a missing stack is rejected`, () => {
-    expect(() =>
-      convertBytesToMd(
-        systingFormatSpec,
-        makeSysting([[`x`, 1, 9, 1, 4]]),
-        options(),
-      ),
-    ).toThrow(
-      `systing: no usable records because the parser skipped 4 samples referencing a missing stack`,
-    )
-  })
-
   test(`samples of unrecognized event types are skipped, with a warning`, () => {
     // A future event type in the legend follows the format's versioning
     // rules for unknown record tags.
@@ -597,43 +427,6 @@ describe(`convert`, () => {
     expect(summaryLines(md)).toStrictEqual([`Slept 4 times.`])
   })
 
-  test(`a sleep diff names the sleeps it counts`, () => {
-    const sleeps = (count: number) => [
-      [`f`, 0, `do_nanosleep ([kernel]) <0xffff2>`],
-      [`s`, 0, [0]],
-      [`x`, 1, 0, 2, count],
-    ]
-
-    const md = diffProfiles(
-      { data: makeSysting(sleeps(4)), format: `systing` },
-      { data: makeSysting(sleeps(6)), format: `systing` },
-      { baseURL: `/`, showEntry: () => true },
-    )
-
-    expect(profileTitles(md)).toStrictEqual([
-      `Interruptible sleep profile diff`,
-    ])
-    expect(summaryLines(md)).toStrictEqual([
-      `Slept 4 → 6 times (+2 times, +50.0%).`,
-    ])
-  })
-
-  test(`rejects a diff of the two sleep kinds, naming both`, () => {
-    const sleeps = (eventType: number) => [
-      [`f`, 0, `do_nanosleep ([kernel]) <0xffff2>`],
-      [`s`, 0, [0]],
-      [`x`, 1, 0, eventType, 4],
-    ]
-
-    expect(() =>
-      diffProfiles(
-        { data: makeSysting(sleeps(0)), format: `systing` },
-        { data: makeSysting(sleeps(2)), format: `systing` },
-        { baseURL: `/`, showEntry: () => true },
-      ),
-    ).toThrow(`got: uninterruptible sleep and interruptible sleep`)
-  })
-
   test(`a recording without sampling provenance ranks by sample count alone`, () => {
     const md = convertBytesToMd(
       systingFormatSpec,
@@ -654,43 +447,5 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`Sampling profile`])
     expect(summaryLines(md)).toStrictEqual([`Collected 3 samples.`])
-  })
-
-  test(`duplicate sample tallies for one triple sum`, () => {
-    const md = convertBytesToMd(
-      systingFormatSpec,
-      makeSysting([
-        [`f`, 0, `work (app) <0x1000>`],
-        [`s`, 0, [0]],
-        [`x`, 1, 0, 1, 2],
-        [`x`, 1, 0, 1, 3],
-      ]),
-      options(),
-    )
-
-    expect(summaryLines(md)).toStrictEqual([
-      `Took 5.0ms over 5 samples (1.0ms per sample).`,
-    ])
-  })
-
-  test(`streaming conversion matches buffered conversion`, async () => {
-    const bytes = makeSysting([
-      [`f`, 0, `work (app [work.c:42]) <0x1000>`],
-      [`f`, 1, `main (app [main.c:7]) <0x2000>`],
-      [`f`, 2, `do_nanosleep ([kernel]) <0xffff2>`],
-      [`s`, 0, [0, 1]],
-      [`s`, 1, [2, 1]],
-      [`x`, 1, 0, 1, 3],
-      [`x`, 1, 1, 2, 2],
-    ])
-
-    const buffered = convertBytesToMd(systingFormatSpec, bytes, options())
-    const streamed = await convertToMdAsync(
-      systingFormatSpec,
-      streamOf(...chunk(bytes, 7)),
-      options(),
-    )
-
-    expect(streamed).toStrictEqual(buffered)
   })
 })

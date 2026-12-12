@@ -1,18 +1,18 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import packageJson from '../../package.json' with { type: 'json' }
 import { ProfilerMdError } from '../error.ts'
-import { profileToMd } from '../formats/index.ts'
-import { parserCrashes } from '../formats/testing.ts'
-import { v8CpuProfileFormatSpec } from '../formats/v8/cpu-profile/index.ts'
-import { expectLogs, takeUnassertedLogs } from '../testing.ts'
+import {
+  FormatDetectError,
+  FormatParseError,
+  FormatRejectionError,
+} from '../formats/error.ts'
+import { expectLogs } from '../testing.ts'
 import { CliError } from './error.ts'
 import { getUsageHint } from './help.ts'
 import { makeCliLogger } from './log.ts'
 import { reportError } from './report-error.ts'
 
 const EXIT = `process.exit`
-
-const format = v8CpuProfileFormatSpec.id
 
 const exit = vi.spyOn(process, `exit`).mockImplementation(() => {
   throw new Error(EXIT)
@@ -53,25 +53,24 @@ test(`reports a plain error as a bug, with its trace`, () => {
   expectLogs([`error: the invariant broke`])
 })
 
-test.each(
-  parserCrashes.flatMap(({ scenario, parse }) => [
-    { scenario, parse, detection: `an explicit format`, format },
-    { scenario, parse, detection: `auto-detection`, format: undefined },
-  ]),
-)(
-  `reports a parser crash as unusable input, with a bug report caveat, thrown $scenario under $detection`,
-  ({ parse, format }) => {
-    vi.spyOn(v8CpuProfileFormatSpec, `parse`).mockImplementationOnce(parse)
-    const data = JSON.stringify({ nodes: [], startTime: 0, endTime: 1 })
-    let thrown: unknown
-    try {
-      profileToMd({ data, format })
-    } catch (error: unknown) {
-      thrown = error
-    }
-    takeUnassertedLogs()
+const parserCrash = new FormatRejectionError(
+  `v8-cpu-profile`,
+  `failed to parse the input`,
+  { cause: new TypeError(`parser crash`) },
+)
 
-    expect(() => report(thrown)).toThrow(EXIT)
+test.each([
+  { detection: `an explicit format`, error: parserCrash },
+  {
+    detection: `auto-detection`,
+    error: new FormatDetectError(parserCrash.message, [parserCrash], {
+      cause: parserCrash,
+    }),
+  },
+])(
+  `reports a parser crash under $detection as unusable input, with a bug report caveat`,
+  ({ error }) => {
+    expect(() => report(error)).toThrow(EXIT)
 
     const [errorLine, causeLine, ...caveatLines] = stderr.join(``).split(`\n`)
     expect(errorLine).toBe(`error: v8-cpu-profile: failed to parse the input`)
@@ -93,6 +92,45 @@ test.each(
     ])
   },
 )
+
+test(`reports a classified rejection without a bug report caveat`, () => {
+  const error = new FormatRejectionError(`collapsed`, `no usable records`, {
+    cause: new FormatParseError(`no usable records`),
+  })
+
+  expect(() => report(error)).toThrow(EXIT)
+
+  expect(stderr.join(``)).toBe(`error: collapsed: no usable records\n`)
+  expect(exit).toHaveBeenCalledExactlyOnceWith(1)
+  expectLogs([`error: collapsed: no usable records`])
+})
+
+test(`lists each format's reason under a detection several formats rejected`, () => {
+  const error = new FormatDetectError(
+    `could not detect the profile format, rejected by speedscope and pprof`,
+    [
+      new FormatRejectionError(`speedscope`, `profiles must be an array`, {
+        cause: new FormatParseError(`profiles must be an array`),
+      }),
+      new FormatRejectionError(`pprof`, `invalid protobuf encoding`, {
+        cause: new FormatParseError(`invalid protobuf encoding`, {
+          cause: new RangeError(`index out of range`),
+        }),
+      }),
+    ],
+  )
+
+  expect(() => report(error)).toThrow(EXIT)
+
+  const expected = [
+    `error: could not detect the profile format, rejected by speedscope and pprof`,
+    `  speedscope: profiles must be an array`,
+    `  pprof: invalid protobuf encoding`,
+    `    caused by: index out of range`,
+  ].join(`\n`)
+  expect(stderr.join(``)).toBe(`${expected}\n`)
+  expectLogs([expected])
+})
 
 test(`replaces control characters in a bug report's trace`, () => {
   expect(() => report(new Error(`a\u{1B}[2Kb`))).toThrow(EXIT)

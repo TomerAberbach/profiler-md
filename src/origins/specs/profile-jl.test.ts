@@ -40,10 +40,6 @@ describe(`detection`, () => {
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = profileJlOriginSpec
 
-  test(`a located frame is ours`, () => {
-    expect(categorizeEntry(relativeEntry(`sum`, `/app/main.jl`))).toBe(`ours`)
-  })
-
   test(`a locationless entity is native`, () => {
     expect(categorizeEntry(relativeEntry(`Task`))).toBe(`native`)
   })

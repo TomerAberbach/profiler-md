@@ -253,7 +253,9 @@ describe(`longest spans`, () => {
     ])
 
   test(`ranks each time measure, then the count`, () => {
-    expect(headings(traceDiffMd(base(), current()), 3)).toStrictEqual([
+    const md = traceDiffMd(base(), current())
+
+    expect(headings(md, 3)).toStrictEqual([
       `# Trace diff`,
       `## Longest thread spans`,
       `### Self time`,
@@ -1017,6 +1019,7 @@ describe(`gauges`, () => {
       ],
     ])
   })
+
   test(`ranks a gauge only one side records above a change in level`, () => {
     const md = traceDiffMd(
       makeAggregatedTrace([reading(`heap`, 100), reading(`stack`, 0)]),

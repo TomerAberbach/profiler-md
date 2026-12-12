@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'vitest'
+import type { LogLevel } from './logger.ts'
 import { makeAggregatedCallStackProfile } from './modalities/call-stack-profile/testing.ts'
-import { makeAggregatedHeapSnapshotConstructor } from './modalities/heap-snapshot/testing.ts'
+import {
+  makeAggregatedHeapSnapshotConstructor,
+  makeAggregatedHeapSnapshotString,
+} from './modalities/heap-snapshot/testing.ts'
 import {
   defaultShowEntry,
   isSyntheticEntry,
@@ -116,6 +120,64 @@ describe(`normalizeProfileToMdOptions`, () => {
     )
   })
 
+  describe(`logLevel`, () => {
+    test.each<{
+      scenario: string
+      logLevel: LogLevel | undefined
+      expected: string[]
+    }>([
+      { scenario: `by default`, logLevel: undefined, expected: [] },
+      { scenario: `at warn`, logLevel: `warn`, expected: [] },
+      { scenario: `at info`, logLevel: `info`, expected: [`info line`] },
+    ])(
+      `passes the logger an info line only where the level enables it, $scenario`,
+      ({ logLevel, expected }) => {
+        const received: string[] = []
+        const options = normalizeProfileToMdOptions({
+          logLevel,
+          logger: {
+            info: message => received.push(message),
+          },
+        })
+
+        options.logger.info?.(`info line`)
+
+        expect(received).toStrictEqual(expected)
+      },
+    )
+
+    test(`throws for an unknown level`, () => {
+      expect(() =>
+        normalizeProfileToMdOptions({ logLevel: `loud` as `debug` }),
+      ).toThrow(
+        `logLevel must be one of none, error, warn, info, debug, got: loud`,
+      )
+    })
+  })
+
+  test(`matchEntry tells apart entries with no location by the location it returns`, () => {
+    const { entryMatchKeys } = normalizeProfileToMdOptions({
+      matchEntry: ({ name }) => ({ name: `f`, location: name }),
+    })
+
+    const keysA = entryMatchKeys({ name: `a` }, nodeContext)
+    const keysB = entryMatchKeys({ name: `b` }, nodeContext)
+
+    expect(keysA.nameAndLocation).not.toBe(keysB.nameAndLocation)
+  })
+
+  test(`throws when categorizeFunctions returns a category count other than the entry count`, () => {
+    const { categorizeFunctions } = normalizeProfileToMdOptions({
+      categorizeFunctions: () => [`ours`],
+    })
+
+    expect(() =>
+      categorizeFunctions([{ name: `a` }, { name: `b` }], nodeContext),
+    ).toThrow(
+      `categorizeFunctions must return one category per entry, aligned by index, got: 1 categories for 2 entries`,
+    )
+  })
+
   describe(`baseURL`, () => {
     test.each<[string, string | URL, URL]>([
       [`an absolute path`, `/project/src`, new URL(`file:///project/src/`)],
@@ -198,6 +260,15 @@ describe(`isSyntheticEntry`, () => {
       expect(isSyntheticEntry(makeSnapshotNode(name))).toBe(false)
     },
   )
+
+  test(`returns false for a string whose value is a synthetic entry's name`, () => {
+    const string = makeAggregatedHeapSnapshotString({
+      value: `(module)`,
+      selfSize: 0,
+    })
+
+    expect(isSyntheticEntry(string)).toBe(false)
+  })
 })
 
 /**

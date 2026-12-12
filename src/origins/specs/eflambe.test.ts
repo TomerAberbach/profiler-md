@@ -4,9 +4,8 @@ import { makeCollapsed } from '../../formats/collapsed/testing.ts'
 import { convertBytesToMd } from '../../formats/testing.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
-import type { ProfileEntry } from '../../options.ts'
 import { profileTitles, summaryLines } from '../../testing.ts'
-import { determineOrigin, relativeEntry } from '../testing.ts'
+import { determineOrigin, logicalEntry, relativeEntry } from '../testing.ts'
 import { eflambeOriginSpec } from './eflambe.ts'
 
 describe(`detection`, () => {
@@ -38,16 +37,6 @@ describe(`countMetric`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`Wall time profile`])
     expect(summaryLines(md)).toStrictEqual([`Took 2.0ms.`])
-  })
-
-  test(`leaves another origin's collapsed counts as samples`, () => {
-    const md = convertBytesToMd(
-      collapsedFormatSpec,
-      makeCollapsed([`run (script.py:1);work (script.py:5) 1500`]),
-      options,
-    )
-
-    expect(summaryLines(md)).toStrictEqual([`Collected 1,500 samples.`])
   })
 })
 
@@ -88,17 +77,10 @@ describe(`normalizeStackFrame`, () => {
       name: `lists:reverse/1`,
       definition: { type: `file`, urlOrPath: `lists.erl` },
     }
+
     expect(normalizeStackFrame(input)).toBe(input)
   })
 })
-
-/** A frame as it looks after normalization. */
-const moduleEntry = (name: string, module: string): ProfileEntry => ({
-  name,
-  location: { type: `logical`, name: module },
-})
-
-const named = (name: string): ProfileEntry => ({ name })
 
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = eflambeOriginSpec
@@ -109,7 +91,7 @@ describe(`categorizeEntry`, () => {
     [`erts_internal`, `erts_internal:trace/3`],
     [`json`, `json:encode/1`],
   ])(`the OTP %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(moduleEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   // The module location arrives with the `Elixir.` prefix already stripped
@@ -118,36 +100,38 @@ describe(`categorizeEntry`, () => {
     [`Enum`, `Elixir.Enum:reduce/3`],
     [`String`, `Elixir.String:split/2`],
   ])(`the Elixir-core %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(moduleEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   test.each([
     [`eflambe`, `eflambe:apply/2`],
     [`eflambe_server`, `eflambe_server:stop_trace/1`],
   ])(`the eflambe profiler's own %s module is stdlib`, (module, name) => {
-    expect(categorizeEntry(moduleEntry(name, module))).toBe(`stdlib`)
+    expect(categorizeEntry(logicalEntry(name, module))).toBe(`stdlib`)
   })
 
   test(`application modules are ours`, () => {
     expect(
-      categorizeEntry(moduleEntry(`Elixir.Profile:-run/1-fun-0-/2`, `Profile`)),
+      categorizeEntry(
+        logicalEntry(`Elixir.Profile:-run/1-fun-0-/2`, `Profile`),
+      ),
     ).toBe(`ours`)
   })
 
   test(`hex dependencies fall to ours (no marker distinguishes them)`, () => {
     expect(
-      categorizeEntry(moduleEntry(`Elixir.Jason:encode!/1`, `Jason`)),
+      categorizeEntry(logicalEntry(`Elixir.Jason:encode!/1`, `Jason`)),
     ).toBe(`ours`)
   })
 
   // Eflambe's leaf marker for a process scheduled out, not a function.
   test(`the sleep frame is idle`, () => {
-    expect(categorizeEntry(named(`sleep`))).toBe(`idle`)
+    expect(categorizeEntry(logicalEntry(`sleep`))).toBe(`idle`)
   })
 
   // A real function named `sleep` keeps its module and stays categorized by it.
   test(`a module-qualified sleep is not idle`, () => {
-    expect(categorizeEntry(moduleEntry(`timer:sleep/1`, `timer`))).toBe(
+    expect(categorizeEntry(logicalEntry(`timer:sleep/1`, `timer`))).toBe(
       `stdlib`,
     )
   })

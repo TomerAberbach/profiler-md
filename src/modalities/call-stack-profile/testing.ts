@@ -1,4 +1,5 @@
 import { PERCENT_RESOLUTION } from '../../helpers/format.ts'
+import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import {
   allCodeBlocksAfterHeading,
   allTablesAfterHeading,
@@ -11,18 +12,46 @@ import type { Table } from '../../helpers/testing.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
+  ProfileToMdOptions,
 } from '../../options.ts'
 import { DEFAULT_TOP_N, resolveProfileToMdOptions } from '../../options.ts'
 import { diffFunctionInputs } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
-import { SAMPLES } from '../metrics.ts'
+import { MICROSECONDS_METRIC, SAMPLES } from '../metrics.ts'
 import type { StackFrame } from '../stack-frame.ts'
 import { CallStackProfileAggregator } from './aggregate.ts'
 import type { AggregatedCallStackProfile } from './aggregate.ts'
 import { matchCallStackProfiles } from './diff.ts'
 import type { AggregatedCallStackProfileDiff } from './diff.ts'
+import { formatCallStackProfile, formatCallStackProfileDiff } from './format.ts'
 import { NEGLIGIBLE_SHARE } from './measure.ts'
 import { lineBudgetOf } from './tree/index.ts'
+import type { CallStackProfile } from './type.ts'
+
+/** Aggregates and formats a parsed profile that counts samples by default. */
+export const convertCallStackProfile = (
+  profile: Omit<CallStackProfile, `type` | `countMetric`> &
+    Partial<Pick<CallStackProfile, `countMetric`>>,
+  {
+    context = { format: `v8-cpu-profile`, origin: `unknown` },
+    ...options
+  }: ProfileToMdOptions & { context?: ProfileToMdContext } = {},
+): string => {
+  const resolvedOptions = resolveProfileToMdOptions({
+    baseURL: `/project`,
+    ...options,
+  })
+  return mdastToMarkdown(
+    formatCallStackProfile(
+      new CallStackProfileAggregator({
+        type: `call-stack-profile`,
+        countMetric: SAMPLES,
+        ...profile,
+      }).aggregate(resolvedOptions, context),
+      resolvedOptions,
+    ),
+  )
+}
 
 export const makeAggregatedCallStackProfile = (
   metrics: Metric[],
@@ -131,6 +160,66 @@ export const diffCallStackProfiles = (
 }
 
 /**
+ * A profile with {@link samples} at 10µs each of the project's own code, a
+ * dependency, and a native function.
+ */
+export const makeMixedProfile = (
+  samples: [ours: number, library: number, native: number],
+): AggregatedCallStackProfile =>
+  makeAggregatedCallStackProfile(
+    [MICROSECONDS_METRIC],
+    [
+      {
+        name: `ourFunc`,
+        url: `file:///project/src/a.ts`,
+        selfCount: samples[0],
+        selfValues: [samples[0] * 10],
+      },
+      {
+        name: `libFunc`,
+        url: `file:///project/node_modules/lib/index.js`,
+        selfCount: samples[1],
+        selfValues: [samples[1] * 10],
+        callStack: [1, 0],
+      },
+      {
+        name: `nativeCall`,
+        selfCount: samples[2],
+        selfValues: [samples[2] * 10],
+        callStack: [2, 0],
+      },
+    ],
+    // Only a JavaScript origin categorizes a `node_modules/` location as
+    // `third-party`.
+    { format: `v8-cpu-profile`, origin: `node` },
+  )
+
+/** Formats a profile, with paths relative to `/project` by default. */
+export const callStackProfileToMd = (
+  profile: AggregatedCallStackProfile,
+  options: ProfileToMdOptions = {},
+): string =>
+  mdastToMarkdown(formatCallStackProfile(profile, resolveOptions(options)))
+
+/** Formats a diff of two profiles, like {@link callStackProfileToMd}. */
+export const callStackProfileDiffToMd = (
+  base: AggregatedCallStackProfile,
+  current: AggregatedCallStackProfile,
+  options: ProfileToMdOptions = {},
+): string => {
+  const resolvedOptions = resolveOptions(options)
+  return mdastToMarkdown(
+    formatCallStackProfileDiff(
+      diffCallStackProfiles(base, current, resolvedOptions),
+      resolvedOptions,
+    ),
+  )
+}
+
+const resolveOptions = (options: ProfileToMdOptions) =>
+  resolveProfileToMdOptions({ baseURL: `/project`, ...options })
+
+/**
  * A function in `./src/<name>.ts` at line 1 by default, for
  * {@link makeAggregatedCallStackProfile}.
  */
@@ -161,9 +250,6 @@ export const totalSamplesTables = (md: string): Table[] =>
 
 export const selfSleepsTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self sleeps`)
-
-export const totalSleepsTables = (md: string): Table[] =>
-  allTablesAfterHeading(parseMd(md), `Total sleeps`)
 
 export const selfSampledObjectsTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self sampled objects`)

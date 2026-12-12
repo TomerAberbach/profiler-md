@@ -579,9 +579,18 @@ describe(`longest spans`, () => {
       ]),
     )
 
-    expect(
-      spanRanking(md, `Total time`)[0]!.map(({ Span }) => Span),
-    ).toStrictEqual([`done`])
+    expect(spanRanking(md, `Total time`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `10.0ms`,
+          Count: `1`,
+          Mean: `10.0ms`,
+          Max: `10.0ms`,
+          Span: `done`,
+        },
+      ],
+    ])
   })
 
   test(`ranks CPU time where spans record a thread clock`, () => {

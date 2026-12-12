@@ -72,27 +72,28 @@ test.skipIf(isWindows)(
   },
 )
 
-test.skipIf(isWindows)(
-  `defaults LESS to case-insensitive search and keeps the user's LESS`,
-  async () => {
-    const received = join(dir, `less.txt`)
-    vi.stubEnv(
-      `PAGER`,
-      await pagerScript(
-        `less-pager`,
-        `printf '%s' "$LESS" > "${received}"; cat > /dev/null`,
-      ),
-    )
-
-    vi.stubEnv(`LESS`, undefined)
-    await page(``)
-    await expect(readFile(received, `utf8`)).resolves.toBe(`FIRSX -#6`)
-
-    vi.stubEnv(`LESS`, `R`)
-    await page(``)
-    await expect(readFile(received, `utf8`)).resolves.toBe(`R`)
+test.skipIf(isWindows).each([
+  {
+    scenario: `defaults LESS to case-insensitive search`,
+    less: undefined,
+    expected: `FIRSX -#6`,
   },
-)
+  { scenario: `keeps the user's LESS`, less: `R`, expected: `R` },
+])(`$scenario`, async ({ less, expected }) => {
+  const received = join(dir, `less.txt`)
+  vi.stubEnv(
+    `PAGER`,
+    await pagerScript(
+      `less-pager`,
+      `printf '%s' "$LESS" > "${received}"; cat > /dev/null`,
+    ),
+  )
+  vi.stubEnv(`LESS`, less)
+
+  await page(``)
+
+  await expect(readFile(received, `utf8`)).resolves.toBe(expected)
+})
 
 test.skipIf(isWindows)(
   `falls back to the output and warns when the pager exits non-zero`,

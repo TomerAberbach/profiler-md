@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
-import { determineOrigin, relativeEntry } from '../testing.ts'
+import { determineOrigin, logicalEntry, relativeEntry } from '../testing.ts'
 import { dotnetTraceOriginSpec } from './dotnet-trace.ts'
 
 describe(`detection`, () => {
@@ -13,6 +12,16 @@ describe(`detection`, () => {
       determineOrigin({
         format: `speedscope`,
         entries: [relativeEntry(name)],
+      }),
+    ).toBe(`dotnet-trace`)
+  })
+
+  test(`detects dotnet-trace by the TraceEvent library's exporter origin hint`, () => {
+    expect(
+      determineOrigin({
+        format: `speedscope`,
+        entries: [relativeEntry(`main()`)],
+        hint: `Microsoft.Diagnostics.Tracing.TraceEvent@3.0.7.0`,
       }),
     ).toBe(`dotnet-trace`)
   })
@@ -152,14 +161,6 @@ describe(`normalizeStackFrame`, () => {
   })
 })
 
-const named = (name: string): ProfileEntry => ({ name })
-
-/** A frame as it looks after normalization. */
-const typeEntry = (name: string, type: string): ProfileEntry => ({
-  name,
-  location: { type: `logical`, name: type },
-})
-
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = dotnetTraceOriginSpec
 
@@ -168,34 +169,36 @@ describe(`categorizeEntry`, () => {
     `System.Collections.Generic.Dictionary\`2[System.__Canon,System.__Canon]`,
     `Microsoft.FSharp.Collections.SeqModule`,
   ])(`the runtime/framework %s type is stdlib`, type => {
-    expect(categorizeEntry(typeEntry(`f`, type))).toBe(`stdlib`)
+    expect(categorizeEntry(logicalEntry(`f`, type))).toBe(`stdlib`)
   })
 
   test(`application namespaces are ours`, () => {
-    expect(categorizeEntry(typeEntry(`Main`, `Profile.Program`))).toBe(`ours`)
+    expect(categorizeEntry(logicalEntry(`Main`, `Profile.Program`))).toBe(
+      `ours`,
+    )
   })
 
   test(`NuGet dependencies fall to ours (no marker distinguishes them)`, () => {
     expect(
       categorizeEntry(
-        typeEntry(`ParseValue`, `Newtonsoft.Json.JsonTextReader`),
+        logicalEntry(`ParseValue`, `Newtonsoft.Json.JsonTextReader`),
       ),
     ).toBe(`ours`)
   })
 
   test(`a framework-prefix lookalike type is not stdlib`, () => {
-    expect(categorizeEntry(typeEntry(`Run`, `SystemUtils`))).toBe(`ours`)
+    expect(categorizeEntry(logicalEntry(`Run`, `SystemUtils`))).toBe(`ours`)
   })
 
   // CoreCLR's own compiled code, outside the managed stack.
   test(`the location-less UNMANAGED_CODE_TIME frame is native`, () => {
-    expect(categorizeEntry(named(`UNMANAGED_CODE_TIME`))).toBe(`native`)
+    expect(categorizeEntry(logicalEntry(`UNMANAGED_CODE_TIME`))).toBe(`native`)
   })
 
   // TraceEvent resolved neither the assembly nor the method, which says
   // nothing about what the code is.
   test(`the unknown-assembly ?!? frame is unknown`, () => {
-    expect(categorizeEntry(named(`?!?`))).toBe(`unknown`)
+    expect(categorizeEntry(logicalEntry(`?!?`))).toBe(`unknown`)
   })
 })
 
@@ -205,7 +208,7 @@ describe(`matchEntry`, () => {
   test(`strips the method table addresses from a signature`, () => {
     expect(
       matchEntry(
-        typeEntry(
+        logicalEntry(
           `Regex2_Scan(pMT: 0x105526b78, pMT: 0x104f4f7f0<wchar>)`,
           `dynamicClass`,
         ),
@@ -215,7 +218,7 @@ describe(`matchEntry`, () => {
 
   test(`an entry without an address has no entry match`, () => {
     expect(
-      matchEntry(typeEntry(`Main(String[])`, `Profile.Program`)),
+      matchEntry(logicalEntry(`Main(String[])`, `Profile.Program`)),
     ).toBeUndefined()
   })
 })

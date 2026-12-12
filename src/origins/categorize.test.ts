@@ -1,43 +1,121 @@
 import { describe, expect, test } from 'vitest'
-import type { ProfileEntry } from '../options.ts'
+import { categorizeGenericEntry } from './categorize.ts'
 import { origins, originSpecOf } from './index.ts'
 import type { Origin } from './index.ts'
+import { absoluteEntry, relativeEntry } from './testing.ts'
 
-const located = (url: string): ProfileEntry => ({
-  name: `f`,
-  location: { type: `absolute`, url: new URL(url) },
+describe(`categorizeGenericEntry`, () => {
+  test.each([
+    [`(garbage collector)`, `garbage-collector`],
+    [`(compiler)`, `compiler`],
+    [`(idle)`, `idle`],
+    [`(unknown)`, `unknown`],
+  ])(`the synthetic frame %s is %s`, (name, category) => {
+    expect(categorizeGenericEntry(relativeEntry(name))).toBe(category)
+  })
+
+  // A Julia closure's name is itself parenthesized.
+  test(`a parenthesized closure name is not a synthetic frame label`, () => {
+    expect(
+      categorizeGenericEntry(
+        relativeEntry(
+          `(::JSON3.var"#defaultminimum##2#defaultminimum##3")(::Pair{Symbol, Any})`,
+        ),
+      ),
+    ).toBe(`native`)
+  })
+
+  test(`a source in a system include directory is stdlib`, () => {
+    expect(
+      categorizeGenericEntry(
+        relativeEntry(`std::string::size`, `/usr/include/c++/12/string`),
+      ),
+    ).toBe(`stdlib`)
+  })
+
+  test(`a source in a system library directory is native`, () => {
+    expect(
+      categorizeGenericEntry(
+        relativeEntry(`malloc`, `/usr/lib/system/libsystem_malloc.dylib`),
+      ),
+    ).toBe(`native`)
+  })
+
+  test(`a project directory named like a system one is ours`, () => {
+    expect(
+      categorizeGenericEntry(
+        absoluteEntry(`f`, `file:///home/u/app/usr/include/x.h`),
+      ),
+    ).toBe(`ours`)
+  })
+
+  test.each([`crtstuff.c`, `swift/stdlib/Bridging.o`])(
+    `a function the symbolizer attributed to %s is native`,
+    path => {
+      expect(categorizeGenericEntry(relativeEntry(`frame_dummy`, path))).toBe(
+        `native`,
+      )
+    },
+  )
 })
-
-const relative = (path: string): ProfileEntry => ({
-  name: `f`,
-  location: { type: `relative`, path },
-})
-
-const named = (name: string): ProfileEntry => ({ name })
 
 describe(`every origin`, () => {
-  test.each(origins)(`%s`, origin => {
+  // A profiler may record only that it could not attribute the frame.
+  test.each(origins)(
+    `%s categorizes a named frame with no location as native or unknown`,
+    origin => {
+      expect(
+        originSpecOf(origin).categorizeEntry(relativeEntry(`native`)),
+      ).toBeOneOf([`native`, `unknown`])
+    },
+  )
+
+  test.each(origins)(
+    `%s categorizes a frame with neither a name nor a location as unknown`,
+    origin => {
+      expect(
+        originSpecOf(origin).categorizeEntry(relativeEntry(`(anonymous)`)),
+      ).toBe(`unknown`)
+    },
+  )
+
+  test.each(origins)(`%s categorizes a project source as ours`, origin => {
     const { categorizeEntry } = originSpecOf(origin)
-    // A frame with no location is compiled code, except where the profiler
-    // says only that it could not attribute the frame.
-    expect(categorizeEntry(named(`native`))).toBeOneOf([`native`, `unknown`])
-    // A frame the profiler neither named nor located is unknown everywhere.
-    expect(categorizeEntry(named(`(anonymous)`))).toBe(`unknown`)
-    expect(categorizeEntry(located(`file:///app/src/index.ts`))).toBe(`ours`)
-    expect(categorizeEntry(relative(`src/index.ts`))).toBe(`ours`)
+
+    expect(
+      categorizeEntry(absoluteEntry(`f`, `file:///app/src/index.ts`)),
+    ).toBe(`ours`)
+    expect(categorizeEntry(relativeEntry(`f`, `src/index.ts`))).toBe(`ours`)
   })
 })
 
-describe(`synthetic frames (JavaScript runtimes)`, () => {
-  const jsEngineOrigins: Origin[] = [`node`, `deno`, `bun`, `safari`]
-  test.each(jsEngineOrigins)(`%s`, origin => {
-    const { categorizeEntry } = originSpecOf(origin)
-    expect(categorizeEntry(named(`(garbage collector)`))).toBe(
-      `garbage-collector`,
-    )
-    expect(categorizeEntry(named(`(idle)`))).toBe(`idle`)
-    // Anonymous functions are real frames, not synthetic ones, so the label
-    // names no category and the frame categorizes by its (absent) location.
-    expect(categorizeEntry(named(`(anonymous function)`))).toBe(`native`)
-  })
+describe(`every origin observing a JavaScript engine`, () => {
+  const javaScriptOrigins: Origin[] = [
+    `node`,
+    `node-pprof`,
+    `deno`,
+    `bun`,
+    `chrome`,
+    `safari`,
+  ]
+
+  test.each(javaScriptOrigins)(
+    `%s categorizes a synthetic frame by its label`,
+    origin => {
+      expect(
+        originSpecOf(origin).categorizeEntry(relativeEntry(`(idle)`)),
+      ).toBe(`idle`)
+    },
+  )
+
+  test.each(javaScriptOrigins)(
+    `%s categorizes a node_modules source as third-party`,
+    origin => {
+      expect(
+        originSpecOf(origin).categorizeEntry(
+          absoluteEntry(`f`, `file:///app/node_modules/x/index.js`),
+        ),
+      ).toBe(`third-party`)
+    },
+  )
 })

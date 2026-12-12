@@ -12,30 +12,39 @@ import {
 } from './decode.ts'
 
 test.each([
-  { decoder: isString, name: `isString`, accepted: [``, `a`] },
-  { decoder: isNumber, name: `isNumber`, accepted: [0, -1.5] },
-  { decoder: isArray, name: `isArray`, accepted: [[], [1, `a`]] },
-])(`$name accepts only its own values`, ({ decoder, accepted }) => {
-  const others = [
-    undefined,
-    null,
-    true,
-    {},
-    { length: 1 },
-    NaN,
-    Infinity,
-    JSON.parse(`1e999`) as unknown,
-  ]
-  const samples = [`text`, 1, [1]].filter(
-    sample => typeof sample !== typeof accepted[0],
-  )
+  { value: ``, accepted: true },
+  { value: `a`, accepted: true },
+  { value: undefined, accepted: false },
+  { value: null, accepted: false },
+  { value: 1, accepted: false },
+  { value: [`a`], accepted: false },
+])(`isString decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(isString(value)).toBe(accepted)
+})
 
-  expect(accepted.map(value => decoder(value))).toStrictEqual(
-    accepted.map(() => true),
-  )
-  expect([...others, ...samples].filter(value => decoder(value))).toStrictEqual(
-    [],
-  )
+test.each([
+  { value: 0, accepted: true },
+  { value: -1.5, accepted: true },
+  { value: undefined, accepted: false },
+  { value: null, accepted: false },
+  { value: true, accepted: false },
+  { value: `1`, accepted: false },
+  { value: NaN, accepted: false },
+  // `JSON.parse` returns this for a number such as 1e999.
+  { value: Infinity, accepted: false },
+])(`isNumber decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(isNumber(value)).toBe(accepted)
+})
+
+test.each([
+  { value: [], accepted: true },
+  { value: [1, `a`], accepted: true },
+  { value: undefined, accepted: false },
+  { value: null, accepted: false },
+  { value: `text`, accepted: false },
+  { value: { length: 1 }, accepted: false },
+])(`isArray decodes $value: $accepted`, ({ value, accepted }) => {
+  expect(isArray(value)).toBe(accepted)
 })
 
 test.each([
