@@ -1,3 +1,4 @@
+import { currentFunctionInput } from '../function/index.ts'
 import type { FunctionInputDiff } from '../function/index.ts'
 import { matchDiffedMetric, matchDiffedMetrics } from '../metric.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
@@ -43,5 +44,25 @@ export const matchCallGraphs = (
         current.callCountMetric,
       ),
     },
+  }
+}
+
+/** {@link graph} as the current side of a diff with an empty base side. */
+export const currentCallGraph = (
+  graph: AggregatedCallGraph,
+): AggregatedCallGraphDiff => {
+  const zeros = new Float64Array(graph.metrics.length)
+  return {
+    ...currentFunctionInput(
+      {
+        ...graph,
+        totalValues: zeros,
+        absoluteTotalValues: zeros,
+        categoryToMetrics: new Map(),
+        functions: [],
+      },
+      graph,
+    ),
+    callCountMetric: graph.callCountMetric,
   }
 }

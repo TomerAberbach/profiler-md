@@ -120,8 +120,22 @@ export const formatProseValueArrow = (
     ? formatProseCountArrow(base, current, metric)
     : formatArrow(formatValue(base, metric), formatValue(current, metric))
 
+/**
+ * A diff's base and current values in prose with the change between them, or a
+ * single input's value.
+ */
+export const formatProseSides = (
+  type: `single` | `diff`,
+  base: number,
+  current: number,
+  metric: Metric,
+): Phrase =>
+  type === `single`
+    ? formatProseValue(current, metric)
+    : phrasing`${formatProseValueArrow(base, current, metric)}${formatProseChange(base, current, metric)}`
+
 /** The {@link formatChange} suffix, with a count's unit after its delta. */
-export const formatProseChange = (
+const formatProseChange = (
   base: number,
   current: number,
   metric: Metric,

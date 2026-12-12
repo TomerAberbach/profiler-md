@@ -850,6 +850,44 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`shows a recursion-cycle arc that records no calls`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `1 10`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `1 90`,
+        `fn=ping`,
+        `5 30`,
+        `cfn=pong`,
+        `calls=0 8`,
+        `5 60`,
+        `fn=pong`,
+        `8 60`,
+        `cfn=ping`,
+        `calls=1 5`,
+        `8 25`,
+      ]),
+      options,
+    )
+
+    expect(totalCallersTables(md, `pong`)).toStrictEqual([
+      [
+        {
+          '%': `—`,
+          Instructions: `—`,
+          Calls: `0`,
+          Caller: `ping`,
+          Location: `/app/a.c`,
+        },
+      ],
+    ])
+  })
+
   test(`totals the function a cycle is entered through by the calls entering it`, () => {
     // `parse` and `parseExpr` call each other and `parseExpr` also calls
     // `lex`, which is outside the cycle. Only `main` calls into the cycle, so

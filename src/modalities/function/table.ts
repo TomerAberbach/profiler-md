@@ -1,5 +1,10 @@
-import { capitalizePhrase } from '../../helpers/markdown.ts'
-import type { Header } from '../../helpers/markdown.ts'
+import {
+  capitalizePhrase,
+  inlineCode,
+  nameLocationPhrasing,
+} from '../../helpers/markdown.ts'
+import type { Header, Phrase } from '../../helpers/markdown.ts'
+import { formatSourceLocation } from '../../location.ts'
 import type { SourceLocation } from '../../location.ts'
 import type {
   FormattingProfileToMdOptions,
@@ -38,6 +43,16 @@ export const functionNameColumns = (
     cellOf: row => locationCell(row.func.location, options),
   },
 ]
+
+/** A function's name and location, as the heading over its breakdown. */
+export const formatFunctionName = (
+  { name, location }: NamedFunction,
+  options: FormattingProfileToMdOptions,
+): Phrase =>
+  nameLocationPhrasing(
+    name,
+    inlineCode(formatSourceLocation(location, options)),
+  )
 
 /** A row for one of a function's lines, in the source at {@link location}. */
 type LineRow = MeasureRow & {

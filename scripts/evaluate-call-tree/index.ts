@@ -36,6 +36,7 @@ import { parseArgs } from 'node:util'
 import { parseExampleFilename } from '../../src/formats/examples.ts'
 import { aggregateInput } from '../../src/formats/index.ts'
 import type { AggregatedCallStackProfile } from '../../src/modalities/call-stack-profile/aggregate.ts'
+import { currentCallStackProfile } from '../../src/modalities/call-stack-profile/diff.ts'
 import { memoizeShowEntry } from '../../src/modalities/call-stack-profile/format.ts'
 import {
   measuresOf,
@@ -138,7 +139,7 @@ const scoreProfile = (
   profile: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
 ): Scores | undefined => {
-  const measure = measuresOf(profile)[0]!
+  const measure = measuresOf(currentCallStackProfile(profile))[0]!.current
   const start = performance.now()
   const tree = drawCallTree({ profile, measure, options })
   const milliseconds = performance.now() - start

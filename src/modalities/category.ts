@@ -141,22 +141,23 @@ export const formatRankingTables = <Entity>({
   ),
 ]
 
-/**
- * The table of a ranking's entities. A category subsection ranking exactly those
- * entities repeats the table, which then shows once, under the heading naming
- * that category.
- */
+/** The table of a ranking's entities, unless {@link repeatsRanking}. */
 export const formatOverallTable = <Entity>(
-  { rankedEntities, categoryRankings }: EntityRanking<Entity>,
+  ranking: EntityRanking<Entity>,
   formatEntityTable: (entities: Entity[]) => RootContent,
 ): RootContent[] =>
+  repeatsRanking(ranking) ? [] : [formatEntityTable(ranking.rankedEntities)]
+
+/** Whether a category's ranking shows exactly the overall ranking's entities. */
+export const repeatsRanking = <Entity>({
+  rankedEntities,
+  categoryRankings,
+}: EntityRanking<Entity>): boolean =>
   categoryRankings.some(
     ({ entities }) =>
       entities.length === rankedEntities.length &&
       entities.every((entity, index) => entity === rankedEntities[index]),
   )
-    ? []
-    : [formatEntityTable(rankedEntities)]
 
 export const formatCategoryTables = <Entity>(
   { categoryRankings }: EntityRanking<Entity>,
