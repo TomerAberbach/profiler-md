@@ -21,7 +21,6 @@ import {
   rankEntities,
   sortDiffCategories,
   subsectionCategories,
-  subsectionDiffCategories,
 } from '../category.ts'
 import { formatChange } from '../change.ts'
 import { matchDiffedMaps } from '../diff.ts'
@@ -448,12 +447,11 @@ const formatLongestSpans = (
   )
   // Resolved once for every ranking, since a category's share comes from the
   // shown spans' self times whichever measure ranks them.
-  const categories = subsectionCategories({
-    entries: shown,
-    selfValueOf: span => span.selfTime,
-    categoryOf: span => span.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+  const categories = subsectionCategories(
+    shown,
+    options.minCategoryShare,
+    span => span.selfTime,
+  )
   const measures = timeMeasures(trace)
   return SPAN_POPULATIONS.flatMap(population =>
     formatSectionGroup(
@@ -906,12 +904,7 @@ const formatMostFrequentInstants = (
   const valueOf = ({ count }: AggregatedTraceInstant) => count
   const ranking = rankEntities({
     entities: shown,
-    categories: subsectionCategories({
-      entries: shown,
-      selfValueOf: valueOf,
-      categoryOf: instant => instant.category,
-      minCategoryShare: options.minCategoryShare,
-    }),
+    categories: subsectionCategories(shown, options.minCategoryShare, valueOf),
     valueOf,
     topN: options.topN,
   })
@@ -1183,15 +1176,12 @@ const formatDiffSpans = (
 ): RootContent[] => {
   const { base, current, spans } = diff
   // Resolved once for every ranking, over the spans the diff shows.
-  const categories = subsectionDiffCategories({
-    entries: spans.filter(span =>
-      showDiffEntity(span, diff, options.showEntry),
-    ),
-    baseSelfValueOf: span => span.base?.selfTime ?? 0,
-    currentSelfValueOf: span => span.current?.selfTime ?? 0,
-    categoryOf: span => span.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+  const categories = subsectionCategories(
+    spans.filter(span => showDiffEntity(span, diff, options.showEntry)),
+    options.minCategoryShare,
+    span => span.base?.selfTime ?? 0,
+    span => span.current?.selfTime ?? 0,
+  )
   const measures = timeMeasures(base, current)
   return SPAN_POPULATIONS.flatMap(population =>
     formatSectionGroup(
@@ -1236,20 +1226,12 @@ const formatDiffSpanMeasure = ({
   headingLevel: number
 }): RootContent[] => {
   const { base, current, spans } = diff
-  const valueOf = (span: AggregatedTraceSpan | undefined): number =>
-    span === undefined ? 0 : measure.valueOf(span)
   const ranking = selectDiffEntities(
-    spans.filter(measure.population.includes).map(span => ({
-      entity: span,
-      baseValue: valueOf(span.base),
-      currentValue: valueOf(span.current),
-    })),
+    spans.filter(measure.population.includes),
+    measure.valueOf,
     diff,
     options,
-    {
-      categories: measure.population.hasThreadTime ? categories : [],
-      categoryOf: span => span.category,
-    },
+    measure.population.hasThreadTime ? categories : [],
   )
 
   const baseTotal = spanTotalOf(measure, base)
@@ -1617,24 +1599,20 @@ const formatDiffInstants = (
   headingLevel: number,
 ): RootContent[] => {
   const { base, current, instants } = diff
-  const categories = subsectionDiffCategories({
-    entries: instants.filter(instant =>
+  const categories = subsectionCategories(
+    instants.filter(instant =>
       showDiffEntity(instant, diff, options.showEntry),
     ),
-    baseSelfValueOf: instant => instant.base?.count ?? 0,
-    currentSelfValueOf: instant => instant.current?.count ?? 0,
-    categoryOf: instant => instant.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+    options.minCategoryShare,
+    instant => instant.base?.count ?? 0,
+    instant => instant.current?.count ?? 0,
+  )
   const ranking = selectDiffEntities(
-    instants.map(instant => ({
-      entity: instant,
-      baseValue: instant.base?.count ?? 0,
-      currentValue: instant.current?.count ?? 0,
-    })),
+    instants,
+    instant => instant.count,
     diff,
     options,
-    { categories, categoryOf: instant => instant.category },
+    categories,
   )
   const baseTotal = totalCount(base.instants)
   const currentTotal = totalCount(current.instants)

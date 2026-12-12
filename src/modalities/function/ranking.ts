@@ -19,7 +19,6 @@ import {
   formatRankingTables,
   rankEntities,
   subsectionCategories,
-  subsectionDiffCategories,
 } from '../category.ts'
 import type {
   Diff,
@@ -108,12 +107,11 @@ export const formatHottestFunctions = <Func extends RankedFunction>({
   // Resolved once for both rankings: a category earns a subsection by its
   // share of the shown functions' self value, which the ranking it appears
   // under doesn't change.
-  const categories = subsectionCategories({
-    entries: functions.filter(func => options.showEntry(func, context)),
-    selfValueOf: func => selfValueOf(measure, func),
-    categoryOf: func => func.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+  const categories = subsectionCategories(
+    functions.filter(func => options.showEntry(func, context)),
+    options.minCategoryShare,
+    func => selfValueOf(measure, func),
+  )
 
   return formatSectionGroup(
     [heading(headingLevel, `Hottest functions`)],
@@ -227,11 +225,8 @@ const formatDirectionFunctions = <Func extends RankedFunction>({
 const directionValueOf = (
   { type }: Pick<FunctionDirection<never>, `type`>,
   measure: Measure,
-  func: RankedFunction | undefined,
-): number =>
-  func === undefined
-    ? 0
-    : (type === `self` ? selfValueOf : totalValueOf)(measure, func)
+  func: RankedFunction,
+): number => (type === `self` ? selfValueOf : totalValueOf)(measure, func)
 
 const directionCountOf = (
   { type }: Pick<FunctionDirection<never>, `type`>,
@@ -350,15 +345,12 @@ export const formatDiffFunctions = <Func extends RankedFunction>({
   neighborColumnsOf: NeighborColumnsOf<Func>
 }): RootContent[] => {
   // Resolved once for both rankings, as in `formatHottestFunctions`.
-  const categories = subsectionDiffCategories({
-    entries: shownFunctions,
-    baseSelfValueOf: func =>
-      directionValueOf({ type: `self` }, measure.base, func.base),
-    currentSelfValueOf: func =>
-      directionValueOf({ type: `self` }, measure.current, func.current),
-    categoryOf: func => func.category,
-    minCategoryShare: options.minCategoryShare,
-  })
+  const categories = subsectionCategories(
+    shownFunctions,
+    options.minCategoryShare,
+    ({ base }) => (base ? selfValueOf(measure.base, base) : 0),
+    ({ current }) => (current ? selfValueOf(measure.current, current) : 0),
+  )
 
   return formatSectionGroup(
     [heading(headingLevel, `Hottest functions`)],
@@ -416,18 +408,11 @@ const formatDiffDirectionFunctions = <Func extends RankedFunction>({
     improvement: metric.improvement,
     columns: functionColumns(measure, `Function`, options),
     ranking: selectDiffEntities(
-      diff.functions.map(func => ({
-        entity: func,
-        baseValue: directionValueOf(direction, measure.base, func.base),
-        currentValue: directionValueOf(
-          direction,
-          measure.current,
-          func.current,
-        ),
-      })),
+      diff.functions,
+      (func: Func, side) => directionValueOf(direction, measure[side], func),
       diff,
       options,
-      { categories, categoryOf: func => func.category },
+      categories,
     ),
     selfValueNoun: phrasing`self ${phraseOf(metric, `proseNoun`)}`,
     rowOf: ({ base, current }) => ({

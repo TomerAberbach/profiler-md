@@ -1,6 +1,6 @@
 import { parseDocument } from '../helpers/document.ts'
 import type { Block, Section } from '../helpers/document.ts'
-import { formatCategory } from '../modalities/format.ts'
+import { formatCategory } from '../modalities/category.ts'
 import { CATEGORY_SETS } from '../modalities/registry.ts'
 
 /**
