@@ -4,7 +4,7 @@ import type {
   ThemedToken,
 } from '@shikijs/core'
 import type { Ansis } from 'ansis'
-import type { Heading, Parent, Root, RootContent, Table, TableRow } from 'mdast'
+import type { Heading, Root, RootContent, Table, TableRow } from 'mdast'
 import { parseRgb } from '../helpers/color.ts'
 import type { Rgb } from '../helpers/color.ts'
 import {
@@ -33,7 +33,7 @@ export const highlightMarkdown = async (
     loadShiki(),
     parseMarkdown(markdown),
   ])
-  const highlighter = getHighlighter(fenceLanguagesOf(root), shiki)
+  const highlighter = getHighlighter(fenceLanguagesOf(markdown), shiki)
   const lineToIntensity = computeLineToIntensity(root)
   const { tokens, fg } = (await highlighter).codeToTokens(markdown, {
     lang: `markdown`,
@@ -63,15 +63,14 @@ const parseMarkdown = async (markdown: string): Promise<Root> => {
 }
 
 /**
- * A highlighter for the Markdown parsed into {@link root}, with the `kindling`
- * theme and the grammar of each code fence language in it that
- * {@link FENCE_LANGUAGES} lists. A fence in another language is highlighted as
- * plain code.
+ * A highlighter for {@link markdown}, with the `kindling` theme and the grammar
+ * of each code fence language in it that {@link FENCE_LANGUAGES} lists. A fence
+ * in another language is highlighted as plain code.
  */
 export const getMarkdownHighlighter = async (
-  root: Root,
+  markdown: string,
 ): Promise<HighlighterCore> =>
-  getHighlighter(fenceLanguagesOf(root), await loadShiki())
+  getHighlighter(fenceLanguagesOf(markdown), await loadShiki())
 
 const getHighlighter = (
   fenceLanguages: readonly string[],
@@ -93,32 +92,19 @@ const getHighlighter = (
  */
 const languagesToHighlighter = new Map<string, Promise<HighlighterCore>>()
 
-/** The sorted languages of {@link root}'s code fences that have a grammar. */
-const fenceLanguagesOf = (root: Root): string[] => {
+/** The sorted languages of {@link markdown}'s code fences that have a grammar. */
+const fenceLanguagesOf = (markdown: string): string[] => {
   const languages = new Set<string>()
-  const visit = (node: RootContent | Root): void => {
-    if (node.type === `code`) {
-      if (node.lang && FENCE_LANGUAGES.has(node.lang)) {
-        languages.add(node.lang)
-      }
-    } else if (FENCE_CONTAINER_TYPES.has(node.type)) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-      for (const child of (node as Parent).children) {
-        visit(child)
-      }
+  for (const { groups } of markdown.matchAll(FENCE_LANGUAGE)) {
+    if (FENCE_LANGUAGES.has(groups!.language!)) {
+      languages.add(groups!.language!)
     }
   }
-  visit(root)
   return [...languages].sort()
 }
 
-/** The node types that can contain a code fence. */
-const FENCE_CONTAINER_TYPES: ReadonlySet<string> = new Set([
-  `root`,
-  `blockquote`,
-  `list`,
-  `listItem`,
-])
+/** The language of a code fence, which a list or a blockquote can contain. */
+const FENCE_LANGUAGE = /^[ \t>*+-]*`{3,}[ \t]*(?<language>\w+)/gmu
 
 /**
  * Loads the modules every highlighter requires, so the load can start before
@@ -250,21 +236,83 @@ const fenceRule = (language: string, scopeName: string): GrammarRule => ({
  */
 const computeLineToIntensity = (root: Root): Map<number, number> => {
   const lineToIntensity = new Map<number, number>()
-  const sections: HeadingSection[] = []
-  const unranked: UnrankedDiffRows = { rows: [], increaseSign: null }
-  for (const node of root.children) {
-    if (node.type === `heading`) {
-      visitHeading(node, sections, unranked, lineToIntensity)
-    } else if (node.type === `table`) {
-      // Tables cannot cross heading boundaries, so the innermost section is
-      // still current when the table is reached.
-      visitTable(node, sections, unranked, lineToIntensity)
+  for (const nodes of splitProfileSections(root)) {
+    let increaseSign = increaseSignOf(nodes, 0)
+    const sections: HeadingSection[] = []
+    for (const [index, node] of nodes.entries()) {
+      if (node.type === `heading`) {
+        if (RANKING_REGRESSION_SIGNS.has(nodeText(node))) {
+          increaseSign = increaseSignOf(nodes, index)
+        }
+        visitHeading(node, sections, lineToIntensity)
+      } else if (node.type === `table`) {
+        // Tables cannot cross heading boundaries, so the innermost section is
+        // still current when the table is reached.
+        visitTable(node, sections, increaseSign, lineToIntensity)
+      }
     }
   }
-  tintHeldRows(unranked, lineToIntensity)
-
   return lineToIntensity
 }
+
+const splitProfileSections = ({ children }: Root): RootContent[][] => {
+  const profileSections: RootContent[][] = [[]]
+  for (const node of children) {
+    if (node.type === `heading` && node.depth === 1) {
+      profileSections.push([])
+    }
+    profileSections.at(-1)!.push(node)
+  }
+  return profileSections
+}
+
+/**
+ * What an increase is in the metric of the first ranking in {@link nodes} at or
+ * after {@link start}: the delta sign a `Regressions` heading covers is the
+ * sign a regression has.
+ */
+const increaseSignOf = (
+  nodes: readonly RootContent[],
+  start: number,
+): RegressionSign => {
+  let rankingSign: RegressionSign | undefined
+  for (let index = start; index < nodes.length; index++) {
+    const node = nodes[index]!
+    if (node.type === `heading`) {
+      rankingSign = RANKING_REGRESSION_SIGNS.get(nodeText(node)) ?? rankingSign
+      if (rankingSign === 0) {
+        return 0
+      }
+    } else if (node.type === `table` && rankingSign !== undefined) {
+      const delta = firstDelta(node)
+      if (delta !== undefined) {
+        return delta > 0 === rankingSign > 0 ? 1 : -1
+      }
+    }
+  }
+  return DEFAULT_INCREASE_SIGN
+}
+
+const firstDelta = ({
+  children: [headerRow, ...dataRows],
+}: Table): number | undefined => {
+  const column = headerRow!.children.map(nodeText).indexOf(`Delta`)
+  for (const { children } of dataRows) {
+    const cell = children[column]
+    const delta = cell && parseDelta(nodeText(cell))
+    if (delta) {
+      return delta
+    }
+  }
+  return undefined
+}
+
+/**
+ * What an increase is in a profile section whose rankings have no rows to
+ * state one with. A profiler records what a program consumed, so an increase
+ * is a regression.
+ */
+const DEFAULT_INCREASE_SIGN: RegressionSign = 1
 
 type HeadingSection = {
   level: Heading[`depth`]
@@ -304,50 +352,18 @@ type NameIntensity = {
 }
 
 /**
- * The diff rows no ranking heading covers, which is every summary table, held
- * until the profile section's rankings state what an increase in it is. A
- * summary table precedes the rankings measuring the same thing, so its rows are
- * tinted once those rankings are reached.
- */
-type UnrankedDiffRows = {
-  rows: RelativeDiffRow[]
-
-  /** The regression sign of an increase, null until a ranking states it. */
-  increaseSign: RegressionSign | null
-}
-
-/**
  * What a diff row's change is: `1` where it is a regression, `-1` where it is
  * an improvement, and `0` where its metric's improvement direction is unknown,
  * so the ranking covering it calls it neither.
  */
 type RegressionSign = 1 | -1 | 0
 
-/**
- * One diff row's line and its delta as a share of the profile section's total.
- */
-type RelativeDiffRow = { lineIndex: number; relativeDelta: number }
-
 const visitHeading = (
   heading: Heading,
   sections: HeadingSection[],
-  unranked: UnrankedDiffRows,
   lineToIntensity: Map<number, number>,
 ): void => {
   closeDeeperSections(sections, heading.depth)
-
-  const rankingSign = RANKING_REGRESSION_SIGNS.get(nodeText(heading))
-  if (heading.depth === PROFILE_HEADING_DEPTH) {
-    // Each profile section's rankings state what an increase is in its own
-    // metric, so the rows held for the profile section above take what its
-    // rankings stated.
-    tintHeldRows(unranked, lineToIntensity)
-    unranked.increaseSign = null
-  } else if (rankingSign === 0) {
-    // A ranking naming the change itself states that the metric's improvement
-    // direction is unknown, whatever rows it covers.
-    stateIncreaseSign(unranked, 0, lineToIntensity)
-  }
 
   const key = headingNameLocationKey(heading)
   const intensity = key === null ? null : lookupAncestorIntensity(sections, key)
@@ -357,7 +373,10 @@ const visitHeading = (
     isFunction: key !== null,
     profileTotal: null,
     nameLocationToIntensity: new Map(),
-    regressionSign: rankingSign ?? sections.at(-1)?.regressionSign ?? null,
+    regressionSign:
+      RANKING_REGRESSION_SIGNS.get(nodeText(heading)) ??
+      sections.at(-1)?.regressionSign ??
+      null,
   })
   if (intensity !== null) {
     // ATX headings, the only kind the serializer emits, are single-line.
@@ -375,9 +394,6 @@ const RANKING_REGRESSION_SIGNS: ReadonlyMap<string, RegressionSign> = new Map([
   [`Increases`, 0],
   [`Decreases`, 0],
 ])
-
-/** The heading level opening one profile section of the output. */
-const PROFILE_HEADING_DEPTH = 1
 
 const closeDeeperSections = (
   sections: HeadingSection[],
@@ -441,7 +457,7 @@ const lookupAncestorIntensity = (
 const visitTable = (
   table: Table,
   sections: HeadingSection[],
-  unranked: UnrankedDiffRows,
+  increaseSign: RegressionSign,
   lineToIntensity: Map<number, number>,
 ): void => {
   const headingSection = sections.at(-1)
@@ -464,7 +480,7 @@ const visitTable = (
         percent: percentColumnIndex,
       },
       sections,
-      unranked,
+      increaseSign,
       lineToIntensity,
     )
   } else if (percentColumnIndex !== -1) {
@@ -490,114 +506,33 @@ type DiffColumnIndexes = {
  *
  * A row is tinted red where its change is a regression and green where it is an
  * improvement, which {@link HeadingSection.regressionSign} states for the rows
- * a ranking heading covers. Where a ranking calls a change neither, the rows
- * stay untinted. Rows no ranking covers are held until a ranking states what an
- * increase is, which its own rows reveal: the delta sign a `Regressions`
- * heading covers is the sign a regression has throughout the profile section.
+ * a ranking heading covers, and {@link increaseSign} for the others, such as a
+ * summary table's. Where a ranking calls a change neither, the rows stay
+ * untinted.
  */
 const visitDiffTable = (
   dataRows: Table[`children`],
   columnIndexes: DiffColumnIndexes,
   sections: HeadingSection[],
-  unranked: UnrankedDiffRows,
+  increaseSign: RegressionSign,
   lineToIntensity: Map<number, number>,
 ): void => {
   const diffRows = dataRows.flatMap(
     row => parseDiffRow(row, columnIndexes) ?? [],
   )
   const total = profileTotalOf(diffRows, sections)
+  if (total === null) {
+    return
+  }
+
   const regressionSign = sections.at(-1)?.regressionSign ?? null
-  if (regressionSign === 0 || total === null) {
-    return
+  for (const { lineIndex, delta } of diffRows) {
+    const intensity =
+      regressionSign === null
+        ? increaseSign * (delta / total)
+        : regressionSign * Math.abs(delta / total)
+    lineToIntensity.set(lineIndex, Math.max(-1, Math.min(1, intensity)))
   }
-
-  const rows = diffRows.flatMap(({ lineIndex, delta }) =>
-    delta === 0 ? [] : { lineIndex, relativeDelta: delta / total },
-  )
-  if (regressionSign === null) {
-    holdRows(unranked, rows, lineToIntensity)
-    return
-  }
-
-  stateIncreaseSign(
-    unranked,
-    statedIncreaseSign(rows, regressionSign),
-    lineToIntensity,
-  )
-  for (const { lineIndex, relativeDelta } of rows) {
-    setIntensity(
-      lineToIntensity,
-      lineIndex,
-      regressionSign * Math.abs(relativeDelta),
-    )
-  }
-}
-
-const holdRows = (
-  unranked: UnrankedDiffRows,
-  rows: RelativeDiffRow[],
-  lineToIntensity: Map<number, number>,
-): void => {
-  unranked.rows.push(...rows)
-  if (unranked.increaseSign !== null) {
-    tintHeldRows(unranked, lineToIntensity)
-  }
-}
-
-const stateIncreaseSign = (
-  unranked: UnrankedDiffRows,
-  increaseSign: RegressionSign | null,
-  lineToIntensity: Map<number, number>,
-): void => {
-  if (increaseSign === null) {
-    return
-  }
-  unranked.increaseSign = increaseSign
-  tintHeldRows(unranked, lineToIntensity)
-}
-
-/**
- * What a ranking's rows state an increase is: a regression where the ranking
- * calls a positive delta one, or null where the ranking has no changed row to
- * state it with.
- */
-const statedIncreaseSign = (
-  rows: readonly RelativeDiffRow[],
-  regressionSign: 1 | -1,
-): RegressionSign | null => {
-  const row = rows.find(({ relativeDelta }) => relativeDelta !== 0)
-  if (row === undefined) {
-    return null
-  }
-  return row.relativeDelta > 0 === regressionSign > 0 ? 1 : -1
-}
-
-const tintHeldRows = (
-  unranked: UnrankedDiffRows,
-  lineToIntensity: Map<number, number>,
-): void => {
-  const increaseSign = unranked.increaseSign ?? DEFAULT_INCREASE_SIGN
-  if (increaseSign !== 0) {
-    for (const { lineIndex, relativeDelta } of unranked.rows) {
-      setIntensity(lineToIntensity, lineIndex, increaseSign * relativeDelta)
-    }
-  }
-  unranked.rows.length = 0
-}
-
-/**
- * What an increase is in a profile section whose rankings have no rows to
- * state one with. A profiler records what a program consumed, so an increase
- * is a regression.
- */
-const DEFAULT_INCREASE_SIGN: RegressionSign = 1
-
-const setIntensity = (
-  lineToIntensity: Map<number, number>,
-  lineIndex: number,
-  intensity: number,
-): void => {
-  lineToIntensity.set(lineIndex, Math.max(-1, Math.min(1, intensity)))
 }
 
 type DiffRow = {
