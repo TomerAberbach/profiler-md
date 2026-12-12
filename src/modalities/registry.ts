@@ -15,10 +15,8 @@ type RegisteredModalitySpec = (typeof modalitySpecs)[number]
 
 export type Modality = RegisteredModalitySpec[`id`]
 
-/** One input a format's parser produced, in its modality's parsed form. */
 export type ParsedInput = Parameters<RegisteredModalitySpec[`aggregator`]>[0]
 
-/** One input aggregated in its modality's form. */
 export type AggregatedInput = Parameters<RegisteredModalitySpec[`format`]>[0]
 
 /** An entry of an aggregated input, which `showEntry` filters. */
@@ -32,7 +30,6 @@ export const CATEGORY_SETS: readonly RegisteredModalitySpec[`categorySet`][] = [
   ...new Set(modalitySpecs.map(modalitySpec => modalitySpec.categorySet)),
 ]
 
-/** A category from any of {@link CATEGORY_SETS}. */
 export type EntryCategory =
   RegisteredModalitySpec[`categorySet`][`categories`][number]
 
@@ -54,10 +51,8 @@ const modalityToSpec: ReadonlyMap<Modality, AnyModalitySpec> = new Map(
 )
 
 /**
- * The spec of {@link input}'s modality.
- *
- * Its functions accept any modality's inputs, so pass them only inputs of
- * {@link input}'s `type`.
+ * The spec's functions accept any modality's inputs, so pass them only inputs
+ * of {@link input}'s `type`.
  */
 export const modalitySpecOf = (
   input: ParsedInput | AggregatedInput,

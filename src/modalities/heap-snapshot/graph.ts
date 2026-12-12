@@ -122,8 +122,7 @@ export type ImmediateDominatorGraph = {
 }
 
 /**
- * Computes the immediate dominator of every node reachable from node 0, the GC
- * root.
+ * Node 0 must be the GC root.
  *
  * @see https://en.wikipedia.org/wiki/Dominator_(graph_theory)
  */

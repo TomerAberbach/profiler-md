@@ -13,7 +13,6 @@ import type { Column, Table } from '../table.ts'
 import { formatRetainerName } from './aggregate.ts'
 import type { HeapSnapshotNodeCategory } from './type.ts'
 
-/** A category's row on one side. */
 export type CategoryRow = SizeRow & {
   category: HeapSnapshotNodeCategory
   nodeCount: number
@@ -55,7 +54,6 @@ const examplePathColumn: Column<{ examplePath: string }> = {
   cellOf: row => codeCell(row.examplePath),
 }
 
-/** The columns of the overall largest node categories table. */
 export const categoryColumns: Table<CategoryRow> = [
   {
     header: `Category`,
@@ -68,13 +66,11 @@ export const categoryColumns: Table<CategoryRow> = [
   },
 ]
 
-/** A constructor's row on one side. */
 type ConstructorRow = SizeRow & {
   entity: LabeledEntity
   instanceCount: number
 }
 
-/** The columns of the largest constructors table. */
 export const constructorColumns = (
   hasLocation: boolean,
   options: FormattingProfileToMdOptions,
@@ -100,7 +96,6 @@ export const constructorRetainerGroupColumns: Table<ConstructorRetainerGroupRow>
     { header: `Path`, cellOf: row => codeCell(row.retainerPath) },
   ]
 
-/** A function's row on one side. */
 export type FunctionRow = SizeRow & {
   entity: LabeledEntity
   selfSize: number
@@ -109,7 +104,6 @@ export type FunctionRow = SizeRow & {
   examplePath: string
 }
 
-/** The columns of the largest functions table. */
 export const functionColumns = (
   hasLocation: boolean,
   options: FormattingProfileToMdOptions,
@@ -132,10 +126,6 @@ export type RetainedRow = SizeRow & {
   path: string
 }
 
-/**
- * The columns of a function's largest retained nodes table, whose path column
- * is headed {@link pathHeader}.
- */
 export const retainedColumns = (
   pathHeader: string,
   hasLocation: boolean,
@@ -157,7 +147,6 @@ export type StringRow = SizeRow & {
   examplePath: string
 }
 
-/** The columns of the largest strings table. */
 export const stringColumns = (hasValues: boolean): Table<StringRow> => [
   ...sizeColumns(`Size`),
   instancesColumn,

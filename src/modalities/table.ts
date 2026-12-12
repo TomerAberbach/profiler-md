@@ -14,12 +14,11 @@ import type { FormattingProfileToMdOptions } from '../options.ts'
 import { formatPercentChange, formatSigned } from './change.ts'
 import type { Diff } from './diff.ts'
 
-/** A table's columns over a shared row type. */
 export type Table<Row> = Column<Row>[]
 
 /**
- * A table column: a header and how a row produces the column's cell,
- * so the two can't become mismatched across parallel header and row builders.
+ * Pairs a header with its cells, so the two can't become mismatched across
+ * parallel header and row builders.
  */
 export type Column<Row> = {
   header: Header
@@ -36,7 +35,6 @@ export type Column<Row> = {
   cellOf: (row: Row) => Cell
 }
 
-/** A single table cell, already resolved to a value and a formatter. */
 export type Cell =
   | {
       type: `number`
@@ -82,8 +80,8 @@ export const emptyCell: Cell = { type: `empty` }
 export const EMPTY = `—`
 
 /**
- * A location cell, which a diff formats from both sides' locations because a
- * diff pairs entities whose positions may differ.
+ * A diff formats the cell from both sides' locations, because it pairs entities
+ * whose positions may differ.
  */
 export const locationCell = (
   location: SourceLocation | undefined,
@@ -113,15 +111,13 @@ const formatCell = (cell: Cell): PhrasingContent[] => {
 }
 
 /**
- * Formats {@link rows} as a diff table, inserting `Change` and `Delta` columns
- * derived from the {@link Column.primary} column at the
- * {@link Column.changeDeltaBefore} column.
+ * Inserts `Change` and `Delta` columns derived from the {@link Column.primary}
+ * column at the {@link Column.changeDeltaBefore} column.
  *
- * The two sides' cells line up by column, so each numeric cell formats its own
- * `base → current` arrow, with `—` for a side whose cell is empty. A location
- * cell formats both sides' locations, and a text cell takes the present side's
- * content, with a preference for current. `Change` reads `new` or `removed` for
- * a row only one side has.
+ * Each numeric cell formats its own `base → current` arrow, with `—` for a side
+ * whose cell is empty. A location cell formats both sides' locations, and a
+ * text cell takes the present side's content, with a preference for current.
+ * `Change` reads `new` or `removed` for a row only one side has.
  */
 export const formatDiffTable = <Row>(
   columns: Table<Row>,
@@ -227,7 +223,7 @@ const formatDiffRow = <Row>(
   ]
 }
 
-/** Formats a column's cells from both sides, at least one of them present. */
+/** At least one of the sides must be present. */
 const formatDiffCell = (
   base: Cell | undefined,
   current: Cell | undefined,

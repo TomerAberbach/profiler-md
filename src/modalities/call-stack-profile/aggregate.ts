@@ -26,19 +26,16 @@ import type {
   ObservationLineMetrics,
 } from './type.ts'
 
-/** An aggregation of all observations within a call stack profile. */
 export type AggregatedCallStackProfile = {
   type: `call-stack-profile`
 
   /**
-   * The context (format and resolved origin) this profile was aggregated under.
    * Match keys vary by origin, so build each diffed side's keys under that
    * side's own context. Sides that resolved different origins can normalize
    * match keys differently and miss matches.
    */
   context: ProfileToMdContext
 
-  /** Metrics recorded in this profile. */
   metrics: Metric[]
 
   /**
@@ -46,53 +43,41 @@ export type AggregatedCallStackProfile = {
    * the call stack, an entry into a function, an allocated object, a
    * microsecond of traced time.
    *
-   * With a count metric, the output formats the count as a count and states a
-   * rate per one of the things counted. With a time or size metric, the output
-   * formats the count as that quantity and states no rate, since a quantity
-   * has no unit to state a rate per.
-   *
-   * `null` when the counts measure nothing, so the profile reports its metrics
-   * alone.
+   * A time or size metric makes the count a quantity, which has no unit to
+   * state a rate per. `null` when the counts measure nothing, so the profile
+   * reports its metrics alone.
    */
   countMetric: Metric | null
 
-  /** The number of counted units recorded within this profile. */
   totalCount: number
 
   /** The summed magnitudes of the observations' counts. */
   absoluteTotalCount: number
 
   /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded within this profile.
+   * Indexed like {@link metrics}, as is every other array of values in an
+   * aggregated profile.
    */
   totalValues: Float64Array
 
   /**
-   * For each metric, the summed magnitudes of the observations' values, which
-   * exceeds {@link totalValues} where an observation's value is negative.
+   * The summed magnitudes of the observations' values, which exceed
+   * {@link totalValues} where a value is negative.
    */
   absoluteTotalValues: Float64Array
 
   /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the average
-   * metric value per counted unit (total value ÷ total count).
+   * The average metric value per counted unit.
    *
    * Meaningless, and unreported, for a profile whose counts measure nothing or
    * that counted nothing.
    */
   rates: Float64Array
 
-  /**
-   * Function category to values and count for calls of functions with
-   * that category.
-   */
   categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
 
-  /** Aggregated data for all functions called in this profile. */
   functions: AggregatedCallStackProfileFunction[]
 
-  /** Aggregated data for all call stacks encountered in this profile. */
   callStacks: AggregatedCallStackProfileCallStack[]
 }
 
@@ -110,7 +95,6 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
     StackFrameTable.for(this.#profile.frames).addToDetector(detector)
   }
 
-  /** The identity keys of the input's functions with no line. */
   public linelessFunctionKeys(
     context: ProfileToMdContext,
   ): ReadonlySet<string> {
@@ -149,7 +133,6 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
   }
 }
 
-/** What a profile measures. */
 export type CallStackProfileMeasures = Pick<
   CallStackProfile,
   `metrics` | `countMetric`
@@ -164,10 +147,7 @@ export const callStackProfileMeasuresOf = (
   countMetric: resolveCountMetric(countMetric, context),
 })
 
-/**
- * The identity keys of the other side's functions with no line, or none when
- * the other side's input is another modality's.
- */
+/** Returns none when the other side's input is another modality's. */
 const otherSideFunctionKeys = ({
   aggregator,
   context,
@@ -176,10 +156,6 @@ const otherSideFunctionKeys = ({
     ? aggregator.linelessFunctionKeys(context)
     : new Set()
 
-/**
- * An aggregation of data from every observation involving a given function
- * within a profile.
- */
 export type AggregatedCallStackProfileFunction = {
   type: `function`
 
@@ -188,147 +164,77 @@ export type AggregatedCallStackProfileFunction = {
 
   name: string
 
-  /** Where the function was defined, if known. */
   location?: SourceLocation
 
   /**
-   * Whether the function merges several functions of a diff side that have no
-   * line and share a match key, so the entry match names and locates it.
+   * Whether the function merges several functions of a diff side, so the entry
+   * match names and locates it.
    */
   merged?: boolean
 
   category: FunctionCategory
 
-  /**
-   * The number of observations recorded directly within the function's body,
-   * excluding its callees.
-   */
   selfCount: number
 
-  /**
-   * The number of observations recorded directly within the function's body
-   * _and_ all its callees.
-   */
+  /** An observation whose call stack repeats the function counts once. */
   totalCount: number
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded directly within the function's body,
-   * excluding its callees.
-   */
   selfValues: Float64Array
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded directly within the function's body _and_
-   * all its callees.
-   */
   totalValues: Float64Array
 
-  /** 1-based line number to values and count for that line. */
+  /** Keyed by 1-based line number. */
   lineToMetrics: Map<number, AggregatedCallStackProfileLineMetrics>
 
-  /**
-   * Direct caller id to values and count with that caller's calls to
-   * this function.
-   */
   callerIdToMetrics: Map<number, AggregatedCallStackProfileCallerMetrics>
 
-  /**
-   * Direct callee id to values and count for that callee's calls where
-   * this function was a direct or transitive caller.
-   */
   calleeIdToMetrics: Map<number, AggregatedCallStackProfileCalleeMetrics>
 }
 
-/**
- * An aggregation of observations recorded at a given line within a function's
- * body.
- */
 type AggregatedCallStackProfileLineMetrics = {
-  /**
-   * The number of observations recorded directly within the function's body at
-   * this line.
-   */
   count: number
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded directly within the function's body at
-   * this line.
-   */
   values: Float64Array
 }
 
 /**
- * An aggregation of observations recorded directly within a function's body
- * with a given direct caller.
+ * The observations whose leaf frame is a function that {@link caller} called.
  */
 type AggregatedCallStackProfileCallerMetrics = {
-  /** The caller corresponding to the ID. */
   caller: AggregatedCallStackProfileFunction
 
-  /**
-   * The number of observations recorded directly within the function's body
-   * with this caller.
-   */
   selfCount: number
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded directly within the function's body with
-   * this caller.
-   */
   selfValues: Float64Array
 }
 
 /**
- * An aggregation of observations recorded within a function's body, _and_ all
- * its callees, with a given direct callee.
+ * The observations whose call stacks contain the function's call to
+ * {@link callee}.
  */
 type AggregatedCallStackProfileCalleeMetrics = {
-  /** The callee corresponding to the ID. */
   callee: AggregatedCallStackProfileFunction
 
-  /**
-   * The number of observations recorded directly within the function's body,
-   * _and_ all its callees, with this callee.
-   */
   totalCount: number
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded directly within the function's body,
-   * _and_ all its callees, with this callee.
-   */
   totalValues: Float64Array
 
   /**
-   * Internal aggregation bookkeeping: the epoch of the most recent call stack
-   * whose total this frame pair was counted into, so one that recurs within
-   * one call stack is counted just once.
+   * The epoch of the last call stack counted into the totals, so a frame pair
+   * that recurs within one call stack counts once.
    */
   lastSeenEpoch: number
 }
 
-/**
- * An aggregation of data from every observation involving a given function call
- * stack within a profile.
- */
 export type AggregatedCallStackProfileCallStack = {
-  /** The functions on the call stack in callee to caller order. */
+  /** In callee to caller order. */
   frames: AggregatedCallStackProfileFunction[]
 
   /** @see {@link Observation.truncated} */
   truncated: boolean
 
-  /** The number of observations recorded with this exact call stack. */
   selfCount: number
 
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded with this exact call stack.
-   */
   selfValues: Float64Array
 }
 
@@ -336,10 +242,7 @@ class ObservationsAggregator {
   readonly #metrics: Metric[]
   readonly #countMetric: Metric | null
 
-  /**
-   * The normalized distinct frames' functions. {@link Observation.frameIndices} are
-   * indices into the table.
-   */
+  /** Indexed by {@link Observation.frameIndices}. */
   readonly #functions: StackFrameFunctionTable
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
@@ -385,14 +288,11 @@ class ObservationsAggregator {
   readonly #functionMerger: FunctionMerger
 
   public constructor(
-    /** @see {@link AggregatedCallStackProfile.metrics} */
     metrics: Metric[],
-    /** @see {@link AggregatedCallStackProfile.countMetric} */
     countMetric: Metric | null,
     functions: StackFrameFunctionTable,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    /** @see {@link FunctionMerger} */
     otherSideKeys: ReadonlySet<string> | undefined,
   ) {
     this.#metrics = metrics
@@ -412,12 +312,10 @@ class ObservationsAggregator {
   }
 
   /**
-   * Adds {@link Observation.count} occurrences (default `1`) of one
-   * observation. An empty {@link Observation.frameIndices} is a stackless
-   * observation, attributed to {@link STACKLESS_FUNCTION}.
+   * An empty {@link Observation.frameIndices} is a stackless observation,
+   * attributed to {@link STACKLESS_FUNCTION}.
    *
-   * Passing a count is equivalent to calling this once per occurrence, but runs
-   * in time independent of the count.
+   * Runs in time independent of {@link Observation.count}.
    */
   public addObservation({
     id,
@@ -498,10 +396,8 @@ class ObservationsAggregator {
     truncated: boolean,
     id: number | undefined,
   ): AggregatedCallStackProfileCallStack {
-    // A stable call stack ID lets repeat call stacks (the common case, since a
-    // profile has far fewer unique call stacks than observations) skip
-    // resolving frames and the hash-keyed lookup, becoming a single
-    // sparse-array index.
+    // Most observations repeat a call stack, and a call stack ID lets those
+    // skip resolving frames and the hash-keyed lookup.
     if (id !== undefined) {
       const cached = this.#idToCallStack[id]
       if (cached) {
@@ -603,8 +499,7 @@ class ObservationsAggregator {
       id: this.#keyToFunction.size,
       name,
       location,
-      // Categories are assigned at the end of `aggregate`, in one pass over the
-      // full set of functions.
+      // `aggregate` assigns this in one pass over every function.
       category: `unknown`,
       selfCount: 0,
       totalCount: 0,
@@ -776,10 +671,5 @@ const sameStackFrameIds = (
   return true
 }
 
-/**
- * Key for {@link STACKLESS_FUNCTION}, which stackless observations (empty
- * {@link Observation.frameIndices}) are attributed to. A symbol so it
- * can never collide with a {@link StackFrameFunction.key}. All stackless
- * observations merge into one bucket because nothing distinguishes them.
- */
+/** A symbol, so it never collides with a {@link StackFrameFunction.key}. */
 const STACKLESS_FUNCTION_KEY = Symbol(`stackless`)

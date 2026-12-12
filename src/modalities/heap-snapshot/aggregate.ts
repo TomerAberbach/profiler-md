@@ -43,8 +43,8 @@ export type AggregatedHeapSnapshot = {
   type: `heap-snapshot`
 
   /**
-   * The context this snapshot was aggregated under. Diffed sides that resolved
-   * different origins can normalize match keys differently and miss matches.
+   * Diffed sides that resolved different origins can normalize match keys
+   * differently and miss matches.
    */
   context: ProfileToMdContext
 
@@ -83,10 +83,8 @@ export type AggregatedHeapSnapshot = {
   /** The node's immediate dominator's ordinal, or `-1` for an unreachable node. */
   dominatorOf: (nodeOrdinal: number) => number
 
-  /** Whether no path from the GC root reaches the node. */
   isUnreachableNode: (nodeOrdinal: number) => boolean
 
-  /** The node as a retainer path step shows it. */
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
   nodeOf: (
@@ -137,11 +135,9 @@ export type AggregatedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
 
   valueType: HeapSnapshotStringValueType
 
-  /** What this string holds: its representation in the heap. */
   category: HeapSnapshotNodeCategory
 }
 
-/** A constructor, function, or string, aggregating the nodes it identifies. */
 export type AggregatedHeapSnapshotEntity = {
   type: `node`
 
@@ -156,15 +152,13 @@ export type AggregatedHeapSnapshotEntity = {
    */
   nameLocation?: FileReference
 
-  /** Bytes allocated directly for the entity's nodes. */
   selfSize: number
 
   category: HeapSnapshotNodeCategory
 
   /**
-   * Bytes allocated for the entity's nodes, as well as all nodes that would be
-   * freed if they were garbage collected. A lower bound on a graph that exhausts
-   * the budget of {@link computeEntityRetentions}.
+   * A lower bound on a graph that exhausts the budget of
+   * {@link computeEntityRetentions}.
    */
   retainedSize: number
 
@@ -181,15 +175,10 @@ export type AggregatedHeapSnapshotNode = {
   /** The node's label, which for an instance is its constructor's name. */
   name: string
 
-  /** Bytes allocated directly for this node. */
   selfSize: number
 
   category: HeapSnapshotNodeCategory
 
-  /**
-   * Bytes allocated for this node, as well as all nodes that would be freed if
-   * the node were garbage collected.
-   */
   retainedSize: number
 
   /** The location of the constructor or function the node is an instance of. */
@@ -219,11 +208,8 @@ export type RetainerPathEdge =
   | { type: `several-instance-paths`; entityName: string }
 
 /**
- * Aggregates one {@link HeapSnapshot}.
- *
  * The constructor computes everything that needs no origin, including the
- * entries origin detection reads. {@link aggregate} normalizes locations and
- * categorizes under the resolved origin.
+ * entries origin detection reads.
  */
 export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSnapshot> {
   readonly #nodeCount: number
@@ -277,7 +263,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   readonly #isUnreachableNode = (nodeOrdinal: number): boolean =>
     this.#dominatorOf(nodeOrdinal) === -1
 
-  /** The location of the function or constructor the node is an instance of. */
   readonly #entityLocationOf = (
     nodeOrdinal: number,
   ): SourceLocation | undefined => {
@@ -455,7 +440,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     })
   }
 
-  /** Adds each node with a declared type to the entity the origin states. */
   #addDeclaredTypeNodes(
     entityOfDeclaredType: (
       declaredType: string,
@@ -761,7 +745,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   }
 }
 
-/** A node's immediate dominator, and the dominator's edge to the node. */
 export type RetainerHop = {
   dominatorOrdinal: number
   edge: RetainerPathEdge
@@ -822,7 +805,6 @@ const computeRetainerHop = (
   }
 }
 
-/** Wraps {@link retainerOf} to normalize each retainer's location. */
 const normalizedRetainerOf =
   (
     retainerOf: HeapSnapshot[`retainerOf`],
@@ -851,7 +833,6 @@ export const entityLocation = ({
 }: Pick<AggregatedHeapSnapshotEntity, `location` | `nameLocation`>):
   SourceLocation | undefined => location ?? nameLocation
 
-/** Identifies a node by its name and location. */
 export const nodeKey = (
   name: string,
   location: SourceLocation | undefined,
@@ -959,7 +940,6 @@ export type ShownRetainedNode = {
 
   retainingOrdinal: number
 
-  /** Whether {@link retainingOrdinal} is a jointly retained node. */
   isJointlyRetained: boolean
 }
 
@@ -1004,10 +984,6 @@ type ShownNodeSnapshot = Pick<
   `isInternalNode` | `context`
 >
 
-/**
- * Whether a listing of the nodes an entity retains shows {@link node}: one the
- * entry filter keeps, other than an internal node.
- */
 export const isShownRetainedNode = (
   node: AggregatedHeapSnapshotNode,
   { isInternalNode, context }: ShownNodeSnapshot,

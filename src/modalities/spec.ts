@@ -8,29 +8,20 @@ import type {
 import type { InputAggregator } from './aggregator.ts'
 import type { CategorySet } from './category-sets.ts'
 
-/**
- * A modality's registered logic: aggregation of its parsed inputs, and
- * formatting of its aggregated inputs, whose entries are {@link Entry}. A diff
- * compares two inputs by the {@link Match} it found between them.
- */
 export type ModalitySpec<
   Parsed extends { type: string },
   Aggregated extends { type: Parsed[`type`]; context: ProfileToMdContext },
   Entry extends ProfileEntry,
   Match = undefined,
 > = {
-  /**
-   * The modality's ID: the `type` of its parsed and aggregated inputs. Must be
-   * unique across modalities.
-   */
+  /** Must be unique across modalities. */
   id: Parsed[`type`]
 
-  /** The closed set the modality's entities are categorized from. */
   categorySet: CategorySet
 
   /**
-   * Returns the input's aggregator, which reads each lazily consumed iterable
-   * of the input through {@link reader}.
+   * Returns the input's aggregator, which must read each lazily consumed
+   * iterable of the input through {@link reader}.
    */
   aggregator: (
     input: Parsed,
@@ -47,17 +38,14 @@ export type ModalitySpec<
 
   /**
    * Matches what two inputs measure, or states why a diff can't compare them.
-   * Called on candidate pairs, so it logs nothing.
+   *
+   * Must not log, because the pipeline calls it on candidate pairs.
    */
   matchDiffed: (
     base: DiffedInput<Parsed>,
     current: DiffedInput<Parsed>,
   ) => DiffInputMatch<Match>
 
-  /**
-   * Diffs {@link base} against {@link current} by the {@link match}
-   * {@link matchDiffed} found between them, returning the differences.
-   */
   formatDiff: (
     base: Aggregated,
     current: Aggregated,
@@ -65,10 +53,6 @@ export type ModalitySpec<
     options: FormattingProfileToMdOptions,
   ) => RootContent[]
 
-  /**
-   * Yields the location of each entity, and whether the location may
-   * contribute to base URL inference.
-   */
   locations: (input: Aggregated) => Iterable<EntityLocation>
 
   /** The entries a diff pairs by match key. */
@@ -78,16 +62,11 @@ export type ModalitySpec<
   categories: (input: Aggregated) => Iterable<string>
 }
 
-/**
- * A parsed input on one side of a diff, under the context its raw input's
- * origin detection resolved.
- */
 export type DiffedInput<Parsed> = {
   input: Parsed
   context: ProfileToMdContext
 }
 
-/** What a diff of two inputs compares, or why it can't compare them. */
 export type DiffInputMatch<Match> =
   { type: `matched`; match: Match } | { type: `unmatched`; reason: string }
 
@@ -108,4 +87,5 @@ export type RecordReader = {
   parsed: (count: number) => void
 }
 
+/** `inferable` is whether the location may contribute to base URL inference. */
 export type EntityLocation = { location: SourceLocation; inferable: boolean }

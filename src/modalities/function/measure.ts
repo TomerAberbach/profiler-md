@@ -10,8 +10,7 @@ import type { View } from '../view.ts'
 
 /**
  * What a function ranking ranks, percentages, and tabulates by, resolved
- * against one input so reading a value or the total needs no metric-index
- * bookkeeping.
+ * against one input.
  */
 export type Measure = MeasureColumns & {
   /** The value an entity contributes: its metric value, or its count. */
@@ -29,10 +28,8 @@ export type Measure = MeasureColumns & {
  * what the input it was resolved against counts.
  */
 export type MeasureColumns = {
-  /** Whether this measure uses the input's count or one of its metric values. */
   type: `count` | `metric`
 
-  /** The metric this measure's values are in. */
   metric: Metric
 
   /**
@@ -42,23 +39,20 @@ export type MeasureColumns = {
   countMetric: Metric | null
 }
 
-/** A measure resolved against each side of a diff. */
 export type DiffMeasure = MeasureColumns & {
   base: Measure
   current: Measure
 }
 
 /**
- * An input a measure is resolved against: its absolute totals, indexed like its
- * metrics, and what one unit of its count measures, which an input that counts
- * nothing lacks.
+ * The absolute totals are indexed like the input's metrics. An input that
+ * counts nothing lacks a count metric.
  */
 type MeasuredInput = {
   absoluteTotalValues: Float64Array
   countMetric?: Metric | null
 }
 
-/** The measure of the metric at {@link index} in {@link input}'s metrics. */
 const metricMeasure = (
   metric: Metric,
   index: number,
@@ -71,7 +65,6 @@ const metricMeasure = (
   total: absoluteTotalValues[index]!,
 })
 
-/** The diffing counterpart to {@link metricMeasure}. */
 export const metricDiffMeasure = (
   { metric, baseIndex, currentIndex }: DiffMetric,
   base: MeasuredInput,
@@ -88,7 +81,6 @@ export const metricDiffMeasure = (
 export const isZeroTotal = ({ base, current }: DiffMeasure): boolean =>
   base.total === 0 && current.total === 0
 
-/** The clause stating a view's total of each metric. */
 export const formatMetricTotals = (
   { type }: View,
   {
@@ -115,7 +107,7 @@ export const formatMetricTotals = (
     ),
   )
 
-/** An entity's self value. An input that counts nothing has no counts. */
+/** An input that counts nothing has no counts, which read as 0. */
 export const selfValueOf = (
   measure: Measure,
   entity: { selfValues: Float64Array; selfCount?: number },

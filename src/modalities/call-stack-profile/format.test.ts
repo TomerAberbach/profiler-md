@@ -1148,7 +1148,7 @@ describe(`formatCallStackProfileDiff`, () => {
         },
       ],
     )
-    // Only the CPU metric changes; the heap metric is identical on both sides.
+    // Only the CPU metric changes. The heap metric is identical on both sides.
     const current = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC, MEGABYTES_METRIC],
       [

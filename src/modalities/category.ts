@@ -2,26 +2,20 @@ import type { Diff, DiffSides } from './diff.ts'
 import type { EntryCategory } from './registry.ts'
 
 /**
- * The categories {@link entities} break down into, ordered by descending share
- * of the total.
+ * The categories accounting for at least {@link minCategoryShare} of the summed
+ * self value of {@link entities}, ordered by descending share.
  *
- * A category qualifies by accounting for at least {@link minCategoryShare}
- * of the summed self value across {@link entities}. Self values are used because
- * they are disjoint, so each category's share is its part of that sum: a total
- * value includes a function's callees, so summing totals counts a call in both
- * the caller's total and the callee's, and the shares add up to more than 1.
+ * Shares are of self values because those are disjoint. A total value includes
+ * a function's callees, so shares of totals would add up to more than 1.
  *
- * A single qualifying category still breaks the ranking down, since its
+ * A single qualifying category still breaks the ranking down, because its
  * subsection ranks that category's own entities rather than the whole
  * ranking's.
  *
- * In a diff, a category's share is the larger of its two sides' shares. Taking
- * the larger admits a category large enough on either side, so a category the
- * current side replaced or introduced qualifies by the side it exists on.
- * Summing the entities of each side rather than each entity's larger share
- * keeps {@link minCategoryShare} meaning the same as for a single input: a
- * category small on both sides, whose value moved from one of its entities to
- * another, would otherwise add up to a share neither side has.
+ * In a diff, a category's share is the larger of its two sides' shares, so a
+ * category the current side replaced or introduced qualifies by the side it
+ * exists on. Summing each entity's larger share instead would admit a category
+ * small on both sides whose value moved from one of its entities to another.
  */
 export const subsectionCategories = <Entry, Category extends EntryCategory>(
   entities: readonly (Diff<Entry> & { category: Category })[],
@@ -64,10 +58,10 @@ type DiffCategoryMeasure<Stats> = {
 }
 
 /**
- * Sorts a diff's categories by the larger of the two parts of its side's total
- * each accounts for, as {@link subsectionCategories} qualifies categories,
- * so a category that shrank or vanished sorts by its base side. Each measure
- * after the first breaks ties of the ones before it.
+ * Sorts by the larger of a category's two side shares, as
+ * {@link subsectionCategories} qualifies categories, so a category that shrank
+ * or vanished sorts by its base side. Each measure after the first breaks ties
+ * of the ones before it.
  */
 export const sortDiffCategories = <Category, Stats>(
   categoryToStats: Map<Category, Diff<Stats>>,
@@ -110,18 +104,14 @@ const largerShare = (
 ): number =>
   Math.max(shareOf(baseValue, baseTotal), shareOf(currentValue, currentTotal))
 
-// A side where every entry's value is zero has no shares, which leaves that
-// side out of the comparison rather than dividing by zero.
+// A side where every entry's value is zero has no shares, so the comparison
+// leaves it out.
 const shareOf = (value: number, total: number): number =>
   total > 0 ? Math.abs(value) / total : 0
 
 /**
- * The name displayed for {@link category}, from any modality's set of
- * categories.
- *
- * A category's value is an identifier, so its displayed name capitalizes it and
- * spells out the abbreviations and run-together words a reader would otherwise
- * expand. Categories both modalities define share a name.
+ * Spells out the abbreviations and run-together words a reader would otherwise
+ * expand. Categories that several modalities define share a name.
  */
 export const formatCategory = (category: EntryCategory): string =>
   CATEGORY_NAMES[category]

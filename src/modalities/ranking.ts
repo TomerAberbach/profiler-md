@@ -32,7 +32,6 @@ export const FUNCTION_NOUN: EntityNoun = {
   plural: `Functions`,
 }
 
-/** A ranking's words, and how the entities it shows format. */
 type RankingSection<Entity> = {
   title: Phrase
   nouns: EntityNoun
@@ -206,13 +205,11 @@ const entitiesOf = <Entity>(
   valued: Iterable<ChangedEntity<Entity>>,
 ): Entity[] => Array.from(valued, ({ entity }) => entity)
 
-/** One of a diff's two rankings: the change it ranks, and its heading. */
 type DiffRanking = {
   change: DiffChange
   title: string
 }
 
-/** A direction of change between a diff's two sides. */
 type DiffChange = `increase` | `decrease`
 
 /**
@@ -303,7 +300,6 @@ const formatOverall = <Entity>(
 ): Block =>
   repeatsRanking(ranking) ? [] : formatEntities(ranking.rankedEntities)
 
-/** Whether a category's ranking shows exactly the overall ranking's entities. */
 const repeatsRanking = <Entity>({
   rankedEntities,
   categoryRankings,
@@ -327,7 +323,6 @@ const formatCategories = <Entity>(
       }),
     )
 
-/** A section with a table under each of {@link entities} that has rows. */
 export const formatBreakdown = <Entity, Row>(
   view: View,
   {
@@ -362,9 +357,8 @@ export const formatBreakdown = <Entity, Row>(
   })
 
 /**
- * What ranks a breakdown's rows: their part of the entity's value that
- * {@link whole} names, e.g. "each function's self time", or in a diff the
- * change in it.
+ * The sentence stating what ranks a breakdown's rows: their part of the
+ * entity's value that {@link whole} names, e.g. "each function's self time".
  */
 export const breakdownSentence = (
   { type }: View,
@@ -388,8 +382,8 @@ export const selectLargest = <Row>(
     : selectLargestChanges(rows, limit, changeOf)
 
 /**
- * Selects at most {@link limit} of {@link items}, ranked by the size of their
- * change either way. An item whose value did not change is left out.
+ * Ranks {@link items} by the size of their change in either direction, and
+ * leaves out an item whose value did not change.
  */
 export const selectLargestChanges = <Item>(
   items: Item[],
@@ -402,7 +396,6 @@ export const selectLargestChanges = <Item>(
     item => Math.abs(changeOf(item)),
   )
 
-/** The most rows a breakdown shows, a quarter of the top N. */
 export const breakdownLimit = ({
   topN,
 }: Pick<FormattingProfileToMdOptions, `topN`>): number => Math.ceil(topN / 4)

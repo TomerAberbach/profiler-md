@@ -1,35 +1,24 @@
 import type { Metric } from '../metric.ts'
 import type { StackFrame } from '../stack-frame.ts'
 
-/**
- * A profile parsed into the uniform structure containing the distinct frame
- * records and the observations that reference them.
- *
- * A format that yields several profiles returns one of these per profile,
- * typically sharing the same {@link CallStackProfile.frames} array reference.
- */
+/** Several profiles of one input can share one {@link frames} array. */
 export type CallStackProfile = {
   type: `call-stack-profile`
 
   /**
    * The name the format's own metadata gives the writer (e.g. a recorder's
-   * event-type definitions or a writer's self-identification field), set by a
-   * parser when that metadata identifies one. It is an origin's ID or a name
-   * the origin's {@link OriginSpec.isOriginHint} accepts.
+   * event-type definitions or a writer's self-identification field). It is an
+   * origin's ID or a name the origin's {@link OriginSpec.isOriginHint} accepts.
    *
-   * Detection resolves to the origin it names over any marker entry, because the
-   * metadata is the writer identifying itself. A specified origin ignores it.
+   * Detection resolves to the origin it names over any marker entry, because
+   * the metadata is the writer identifying itself. A specified origin ignores
+   * it.
    */
   originHint?: string
 
-  /**
-   * The distinct frame records the observations reference.
-   *
-   * A {@link Observation.frameIndices} entry is an index into this list.
-   */
+  /** The distinct frame records {@link Observation.frameIndices} index. */
   frames: StackFrame[]
 
-  /** @see {@link AggregatedCallStackProfile.metrics} */
   metrics: Metric[]
 
   /**
@@ -42,7 +31,7 @@ export type CallStackProfile = {
    */
   countMetric: Metric | null
 
-  /** The observations as a lazily-consumed iterable. */
+  /** Consumed lazily. */
   observations: Iterable<Observation>
 
   /**
@@ -52,20 +41,23 @@ export type CallStackProfile = {
   lineMetrics?: Iterable<ObservationLineMetrics>
 }
 
-/** A call stack, a value per metric, and how many occurrences it stands for. */
 export type Observation = {
   /**
-   * An identifier for this observation's call stack, if the caller has one
-   * (e.g. a format that references call stacks by a constant-pool index).
+   * Identifies the observation's call stack, if the format does (e.g. by a
+   * constant-pool index).
    *
-   * When provided, the aggregator memoizes the resolved call stack by this ID.
+   * Observations with one ID must have one call stack, because the aggregator
+   * resolves the call stack once per ID.
    */
   id?: number
 
-  /** The values recorded for each metric. */
+  /** Indexed like {@link CallStackProfile.metrics}. */
   values: number[]
 
-  /** The call stack as indices into {@link CallStackProfile.frames}. */
+  /**
+   * The call stack in callee to caller order, as indices into
+   * {@link CallStackProfile.frames}.
+   */
   frameIndices: number[]
 
   /**
@@ -83,20 +75,17 @@ export type Observation = {
   truncated?: boolean
 
   /**
-   * How many identical occurrences this observation stands for, defaulting to
-   * `1`.
+   * How many occurrences this observation stands for, defaulting to `1`.
    *
    * {@link CallStackProfile.countMetric} states what one of them is.
    */
   count?: number
 }
 
-/** Per-line metrics for one frame. */
 export type ObservationLineMetrics = {
   /** The frame's index into {@link CallStackProfile.frames}. */
   frame: number
 
-  /** The lines recorded within the frame's function body. */
   lines: {
     line: number
     count: number

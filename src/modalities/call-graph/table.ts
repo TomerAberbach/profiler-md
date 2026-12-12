@@ -4,10 +4,8 @@ import type { Metric } from '../metric.ts'
 import { emptyCell } from '../table.ts'
 import type { AggregatedCallGraphFunction } from './aggregate.ts'
 
-/** The notation the Callers and Callees tables use. */
 export type ArcNotation = { showsRecursive: boolean }
 
-/** The columns of a Callers or Callees table, whose count is the call count. */
 export const arcColumnsOf =
   (
     callCountMetric: Metric | null,

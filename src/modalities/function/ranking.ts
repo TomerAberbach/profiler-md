@@ -35,7 +35,6 @@ import { formatNeighbors } from './neighbors.ts'
 import type { NeighborColumnsOf, Neighbors } from './neighbors.ts'
 import { formatFunctionName, functionColumns, lineColumns } from './table.ts'
 
-/** What a modality's rankings of functions by self and total value show. */
 export type FunctionRanking<Func> = {
   /** The neighbors each function's self value is attributed to. */
   selfNeighbors: readonly Neighbors<Func>[]
@@ -47,7 +46,6 @@ export type FunctionRanking<Func> = {
   totalDescriptionOf: (metric: Metric) => Phrase
 }
 
-/** A function a {@link FunctionRanking} ranks. */
 type RankedFunction = DeepReadonly<AggregatedProfileEntry> &
   NamedFunction & {
     category: FunctionCategory
@@ -64,7 +62,6 @@ type RankedFunction = DeepReadonly<AggregatedProfileEntry> &
     }[]
   }
 
-/** A function matched across a view's sides. */
 type RankedFunctionDiff<Func> = NamedFunction & {
   category: FunctionCategory
 } & Diff<Func>
@@ -77,7 +74,6 @@ type FunctionSection<Func> = {
   neighborColumnsOf: NeighborColumnsOf<Func>
 }
 
-/** Pairs what breaks functions down across a view's sides. */
 type FunctionMatchers = {
   matchLines: LineMatcher<FunctionMetrics>
   matchFunctionIds: FunctionIdMatcher
@@ -92,7 +88,6 @@ export const functionMatchers = (
   matchFunctionIds: functionIdMatcher(diff),
 })
 
-/** The lines of a single input's function, in the order it recorded them. */
 const currentLines: LineMatcher<FunctionMetrics> = ({ current }) =>
   (current ? [current, ...(current.inlinedLines ?? [])] : []).flatMap(
     ({ location, lineToMetrics }) =>
@@ -101,11 +96,6 @@ const currentLines: LineMatcher<FunctionMetrics> = ({ current }) =>
       })),
   )
 
-/**
- * The `Hottest functions` section: a ranking by self value, then one by total
- * value, each followed by its breakdowns. The self ranking's breakdowns open
- * with `Lines`, followed by its neighbors.
- */
 export const formatHottestFunctions = <Func extends RankedFunction>(
   view: View,
   functionSection: FunctionSection<Func>,
@@ -135,7 +125,6 @@ export const formatHottestFunctions = <Func extends RankedFunction>(
   })
 }
 
-/** What differs between the rankings by self and by total value. */
 type FunctionDirection<Func> = {
   type: `self` | `total`
   descriptionOf: (metric: Metric) => Phrase
@@ -213,7 +202,6 @@ const formatDirectionFunctions = <Func extends RankedFunction>(
   })
 }
 
-/** The lines with the largest part of each function's self value. */
 const formatLines = <Func extends RankedFunction>(
   view: View,
   {
@@ -257,6 +245,5 @@ const formatLines = <Func extends RankedFunction>(
   })
 }
 
-/** What a self value of {@link metric} measures. */
 const selfDescriptionOf = (metric: Metric): Phrase =>
   phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function body, excluding callees`

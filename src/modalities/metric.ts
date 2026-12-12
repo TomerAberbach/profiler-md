@@ -35,7 +35,6 @@ export type Metric = (
   improvement: MetricImprovement
 }
 
-/** A metric formatted as a bare count. */
 export type CountMetric = Extract<Metric, { type: `count` }>
 
 /**
@@ -72,11 +71,9 @@ export type MetricPhrases = {
 
 type CountMetricOptions = {
   /**
-   * Which direction of change in the count is an improvement.
-   *
-   * What one occurrence is decides it: an occurrence the profiled program
-   * incurs is a cost, so fewer of them is an improvement, while an occurrence
-   * it achieves (a cache hit, a completed request) improves as it grows.
+   * An occurrence the profiled program incurs is a cost, so fewer of them is an
+   * improvement. An occurrence it achieves (a cache hit, a completed request)
+   * improves as it grows.
    */
   improvement: MetricImprovement
 }
@@ -108,23 +105,17 @@ export const countMetricOf = (
   }
 }
 
-/**
- * Returns {@link metric} with {@link phrases} in place of its own, keeping its
- * type and unit.
- */
 export const metricWithPhrases = <M extends Metric>(
   metric: M,
   phrases: Partial<MetricPhrases>,
 ): M => ({ ...metric, phrases: { ...metric.phrases, ...phrases } })
 
-/** A metric measured on both sides of a diff. */
 export type DiffMetric = {
   metric: Metric
   baseIndex: number
   currentIndex: number
 }
 
-/** Returns the metrics both sides of a diff measure. */
 export const matchDiffedMetrics = (
   baseMetrics: Metric[],
   currentMetrics: Metric[],
@@ -151,7 +142,6 @@ export const matchDiffedMetrics = (
   return matchedMetrics
 }
 
-/** Warns about each metric only one side of a diff measures. */
 export const warnUnmatchedMetrics = (
   baseMetrics: Metric[],
   currentMetrics: Metric[],
@@ -192,10 +182,6 @@ const warnSideUnmatchedMetrics = (
   }
 }
 
-/**
- * The metric both sides of a diff share, or `null` when either side lacks one
- * or the two differ.
- */
 export const matchDiffedMetric = (
   base: Metric | null,
   current: Metric | null,
@@ -203,12 +189,9 @@ export const matchDiffedMetric = (
   base && current && metricsEqual(base, current) ? base : null
 
 /**
- * Returns whether two metrics measure the same thing in the same unit, and rank
- * a change in it the same way.
- *
- * Two metrics disagreeing on which direction is an improvement measure
- * different things, whatever their units, since a diff pairing them would rank
- * every change by one side's direction alone.
+ * Metrics that disagree on which direction is an improvement are unequal
+ * whatever their units, because a diff pairing them would rank every change by
+ * one side's direction alone.
  */
 export const metricsEqual = (left: Metric, right: Metric): boolean => {
   if (

@@ -74,7 +74,6 @@ const PLAIN_NAME = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N} _-]*[\p{L}\p{N}])?)?$/u
 /** GitHub links a commit hash and an issue key. */
 const LINKED_REFERENCE = /\b(?:[\da-f]{7,}|GH-\d+)\b/iu
 
-/** The phrases {@link selectPhrase} returns for exactly one of {@link metrics}. */
 const uniquePhrases = (
   metrics: Metric[],
   selectPhrase: (phrases: MetricPhrases) => string,
@@ -107,10 +106,7 @@ export const formatProseValue = (value: number, metric: Metric): Phrase =>
     ? formatProseCount(value, metric)
     : formatValue(value, metric)
 
-/**
- * A diff's base and current values in prose, joined by an arrow. A count
- * states its unit once, after the current count.
- */
+/** A count states its unit once, after the current count. */
 export const formatProseValueArrow = (
   base: number,
   current: number,
@@ -120,10 +116,6 @@ export const formatProseValueArrow = (
     ? formatProseCountArrow(base, current, metric)
     : formatArrow(formatValue(base, metric), formatValue(current, metric))
 
-/**
- * A diff's base and current values in prose with the change between them, or a
- * single input's value.
- */
 export const formatProseSides = (
   type: `single` | `diff`,
   base: number,
@@ -134,7 +126,6 @@ export const formatProseSides = (
     ? formatProseValue(current, metric)
     : phrasing`${formatProseValueArrow(base, current, metric)}${formatProseChange(base, current, metric)}`
 
-/** The {@link formatChange} suffix, with a count's unit after its delta. */
 const formatProseChange = (
   base: number,
   current: number,
@@ -150,7 +141,6 @@ const formatProseChange = (
   )}, ${formatPercentChange(base, current)})`
 }
 
-/** The delta-precision counterpart to {@link formatProseValue}. */
 const formatProseValueDelta = (value: number, metric: Metric): Phrase =>
   metric.type === `count`
     ? formatProseCount(value, metric)
@@ -171,7 +161,6 @@ const formatProseCountArrow = (
 export const proseUnitOf = ({ proseUnit }: CountMetric): Phrase =>
   codeUnlessPlain(proseUnit)
 
-/** A count followed by its unit. */
 export const formatProseCount = (
   count: number,
   metric: CountMetric,

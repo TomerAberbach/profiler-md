@@ -27,7 +27,6 @@ export type CallTreeRoot = {
   current: SideValues | undefined
 }
 
-/** A node's values on one side of its tree. */
 export type SideValues = {
   value: number
   selfValue: number
@@ -46,7 +45,6 @@ export type TreeFunction = { type: `function`; id: number; name: string }
 export const NO_DRAWN_CALLEES: CallTreeNode[] = []
 Object.freeze(NO_DRAWN_CALLEES)
 
-/** What a node stands for: a function, or frames no function stands for. */
 export type NodeFunction = TreeFunction | PlaceholderFrames
 
 /**
@@ -105,11 +103,9 @@ export const keyOf = (func: NodeFunction): number =>
 export const isFunctionNode = (node: CallTreeNode): node is FunctionNode =>
   node.func.type === `function`
 
-/** {@link node}'s values on each side of its tree. */
 export const sideValuesOf = (node: CallTreeNode): readonly SideValues[] =>
   node.current === undefined ? [node] : [node, node.current]
 
-/** {@link node}'s {@link field} on each side of its tree. */
 export const sidesOf = (
   node: CallTreeNode,
   field: keyof SideValues,

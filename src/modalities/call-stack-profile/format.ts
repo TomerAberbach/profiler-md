@@ -249,10 +249,6 @@ const formatRate = (rate: number, metric: Metric): Phrase => {
   }
 }
 
-/**
- * The note stating the share of the first measure with a value that the
- * truncated call stacks account for, where either side's is enough to state.
- */
 const formatTruncatedNote = (
   view: View,
   { base, current }: AggregatedCallStackProfileDiff,
@@ -274,10 +270,6 @@ const formatTruncatedNote = (
       )
 }
 
-/**
- * The share of {@link measure} that {@link profile}'s truncated call stacks
- * account for.
- */
 const truncatedShareOf = (
   { callStacks }: AggregatedCallStackProfile,
   measure: Measure,
@@ -443,7 +435,6 @@ const sideShownById = (
   return shownById
 }
 
-/** The call stacks ranked by the self value in their leaf frame. */
 const formatHottestCallStacks = (
   view: View,
   callStacks: DiffedCallStack[],
@@ -625,10 +616,8 @@ const addSelfMetrics = (
 }
 
 /**
- * An interner of call stack keys.
- *
- * It hashes the keys' numbers directly because building and hashing a key
- * string per call stack dominated the merge's runtime.
+ * Hashes the keys' numbers directly, because building and hashing a key string
+ * per call stack dominated the merge's runtime.
  */
 const newCallStackKeyInterner = (): HashInterner<CallStackKey, CallStackKey> =>
   new HashInterner(
@@ -698,10 +687,6 @@ const shownFramesOf = (
         : functionOf(frameKey),
   )
 
-/**
- * Records in {@link notation} whether any of {@link callStacks} hides a frame
- * or is truncated.
- */
 const recordCallStackNotation = (
   callStacks: { key: CallStackKey }[],
   notation: ShownFrameNotation,

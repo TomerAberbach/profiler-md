@@ -12,9 +12,7 @@ import type {
 export type AggregatedCallStackProfileDiff =
   FunctionInputDiff<AggregatedCallStackProfile> & CallStackProfileMatch
 
-/** What a diff of two call stack profiles compares them by. */
 export type CallStackProfileMatch = {
-  /** Metrics recorded in both the base and current profiles. */
   metrics: DiffMetric[]
 
   /**
@@ -26,7 +24,6 @@ export type CallStackProfileMatch = {
 }
 
 /**
- * Matches the metrics two profiles share, and what one count of both measures.
  * Profiles sharing no metric are unmatched, unless neither has metrics and the
  * two count the same thing, because the diff would then have nothing to rank.
  */

@@ -76,7 +76,6 @@ export const formatTraceDiff = (
   options: FormattingProfileToMdOptions,
 ): RootContent[] => formatView(`diff`, diff, options)
 
-/** A view of traces, with each side's thread and span names. */
 type TraceView = View & {
   sides: Record<keyof DiffSides, AggregatedTrace>
   indexes: Record<keyof DiffSides, TraceIndex>
@@ -191,7 +190,6 @@ const sortCategories = (
 const timeTotal = (trace: AggregatedTrace): number =>
   trace.duration ?? categoriesTime(trace)
 
-/** The note explaining percentages that sum to more than 100%. */
 const formatConcurrencyNote = (...traces: AggregatedTrace[]): Block =>
   traces.some(
     trace =>
@@ -258,7 +256,6 @@ const summaryColumnOptions = (
   }
 }
 
-/** The events a section ranks, by each of its measures. */
 type EventPopulation<Event extends AggregatedTraceEntity> = {
   title: string
 
@@ -302,14 +299,12 @@ type EventMeasure<Event> = {
     distributionOf: (event: Event) => { mean: number; max: number }
   }
 
-  /** The breakdowns by thread, parent, or child that follow the ranking. */
   breakdowns: readonly NamedBreakdown<Event>[]
 
   /** Whether the event's attributes and instances follow the ranking. */
   hasDetail: boolean
 }
 
-/** A breakdown of an event by the threads or spans an ID identifies. */
 type NamedBreakdown<Event> = {
   title: string
   rows: string
@@ -531,7 +526,6 @@ const formatPopulation = <Event extends AggregatedTraceEntity>(
   })
 }
 
-/** The ranking of {@link events} by one measure, then their breakdowns. */
 const formatEventMeasure = <Event extends AggregatedTraceEntity>(
   view: TraceView,
   population: EventPopulation<Event>,

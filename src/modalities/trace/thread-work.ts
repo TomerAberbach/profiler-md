@@ -61,7 +61,6 @@ export const forEachAsyncWork = (
   }
 }
 
-/** A thread's intervals that started and have not ended. */
 class OpenIntervals {
   readonly #open = new Set<ThreadInterval>()
   #exclusiveCount = 0

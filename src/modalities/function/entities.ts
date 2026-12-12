@@ -23,10 +23,6 @@ export const functionEntities = <Func extends CategorizedFunction>() =>
       functions.map(func => func.category),
   }) as const
 
-/**
- * Yields the location of each of {@link functions}, which may contribute to
- * base URL inference only when the function is categorized as ours.
- */
 function* functionLocations(
   functions: readonly CategorizedFunction[],
 ): Iterable<EntityLocation> {

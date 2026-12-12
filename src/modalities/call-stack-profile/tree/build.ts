@@ -51,7 +51,7 @@ export type CallTreeInput = {
     ) => void,
   ) => void
 
-  /** The function each side records for {@link func}, if any. */
+  /** The function each side records, indexed like {@link measures}. */
   sideFunctionsOf: (
     func: TreeFunction,
   ) => readonly (AggregatedCallStackProfileFunction | undefined)[]
@@ -134,24 +134,23 @@ const HIDDEN_STACKS: PlaceholderFrames = {
   notation: `omitsFrames`,
 }
 
-/** The nodes of the functions whose nodes are collected, indexed by ID. */
+/**
+ * Indexed by function ID, `undefined` for a function whose nodes aren't
+ * collected.
+ */
 type NodesByFunction = (FunctionNode[] | undefined)[]
 
-/** What building a tree reads besides the call stack it merges. */
 type TreeBuild = {
   nodesByFunction: NodesByFunction
 
   isDiff: boolean
 }
 
-/** What one call stack adds to the nodes on its path. */
 type StackValue = {
   side: number
-  /** The stack's measure value on {@link side}. */
   value: number
 }
 
-/** Adds {@link stack} to {@link root}'s node for {@link frames}, and returns it. */
 const addPlaceholder = (
   root: CallTreeRoot,
   frames: PlaceholderFrames,
@@ -164,10 +163,8 @@ const addPlaceholder = (
 }
 
 /**
- * Adds {@link stack} to {@link node}'s value and its caller's callees' value.
- *
- * It runs for every frame of every call stack, so it writes the fields by
- * name. Building the largest committed input's tree takes about 1.5 times as
+ * Writes the fields by name, because it runs for every frame of every call
+ * stack. Building the largest committed input's tree takes about 1.5 times as
  * long when they are written through {@link addTo}'s key.
  */
 const addValue = (node: CallTreeNode, { side, value }: StackValue) => {
@@ -180,7 +177,6 @@ const addValue = (node: CallTreeNode, { side, value }: StackValue) => {
   }
 }
 
-/** Adds {@link stack} to {@link node}'s {@link field} on its side. */
 const addTo = (
   node: CallTreeNode,
   field: keyof SideValues,
@@ -290,10 +286,6 @@ const returnToRecursiveCall = (
   return nodes[position]!
 }
 
-/**
- * {@link caller}'s node for {@link func}, created on first reach and indexed in
- * {@link TreeBuild.nodesByFunction} if the function is.
- */
 const calleeOf = <Func extends NodeFunction>(
   caller: CallTreeRoot,
   func: Func,

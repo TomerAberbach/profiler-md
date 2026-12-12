@@ -31,11 +31,11 @@ export type View = {
 }
 
 /**
- * {@link view} with the options its sections format with. When the entry filter
- * would hide every entity the sections can show, it is ignored so the body is
- * shown rather than vanishes. When `defaultShowEntry` would show an entity, the
- * caller's filter hid them, which logs a warning. Otherwise the default filter
- * hid them, which logs an info line.
+ * Returns {@link view} with a filter that shows every entity when its own would
+ * hide every entity the sections can show, so the body never vanishes.
+ *
+ * Ignoring the caller's filter logs a warning. Ignoring the default filter logs
+ * an info line.
  */
 export const resolveViewFilter = <V extends View>(
   view: V,
@@ -85,14 +85,12 @@ export const showsEntity = (
 export const formatViewTitle = ({ type }: View, title: Phrase): Phrase =>
   type === `single` ? title : phrasing`${title} diff`
 
-/** Both sides' text joined by an arrow, or a single input's own. */
 export const formatSides = (
   { type }: View,
   base: string,
   current: string,
 ): string => (type === `single` ? current : formatArrow(base, current))
 
-/** {@link formatSides} for counts of {@link unit}. */
 export const formatCountSides = (
   { type }: View,
   base: number,
@@ -117,7 +115,6 @@ export const formatRows = <Row>(
       )
     : formatDiffTable(columns, rows, options)
 
-/** Each measure's contents, in a section of its own when there are several. */
 export const formatMeasures = <M extends { metric: Metric }>(
   measures: readonly M[],
   formatContents: (measure: M) => Block,

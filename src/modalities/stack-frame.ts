@@ -23,30 +23,25 @@ import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
 
 /**
- * A frame record: a parser's record of one function reference, with each
- * position the profiler recorded stored under its semantic.
+ * A frame record: a parser's record of one function reference.
  *
- * Its {@link name} and {@link definition} identify the function, so frame
- * records sharing them are the same function. {@link executing} is never part
- * of the identity, and the leaf frame's executing line feeds its function's
- * per-line breakdown.
+ * Frame records that share a {@link name} and {@link definition} are the same
+ * function, whatever their {@link executing} position.
  *
- * A parser fills each slot from what the profiler records there, per the
- * profiler's own source or spec, and leaves a slot the profiler doesn't record
- * empty. It NEVER infers one position from another. The resolved origin's
- * `normalizeStackFrame` then splits out the source and positions for variants
- * that pack them into the frame string. It also moves a position that a
- * profiler records under a different semantic into its slot.
+ * A parser stores each position in the slot for what the profiler recorded, per
+ * the profiler's own source or specification. It leaves a slot the profiler
+ * doesn't record empty, and NEVER infers one position from another. The
+ * origin's `normalizeStackFrame` then fills the slots from a source or position
+ * packed into the name, and moves a position the profiler records under a
+ * different semantic into its slot.
  */
 export type StackFrame = {
   name?: string
 
   /**
-   * Where the function is defined, if known: the source it is in and, when
-   * the profiler records it, the position within that source.
+   * Where the function is defined, if known.
    *
-   * The position is inside the definition because it is a position within
-   * that source, so it can't exist without one.
+   * The position is within the source, so it can't exist without one.
    */
   definition?: UnresolvedSourceReference & {
     position?: SourcePosition
@@ -55,8 +50,8 @@ export type StackFrame = {
   /**
    * The position this frame was at when recorded, if known.
    *
-   * It is meaningful without a {@link definition}, because the line is still a
-   * line of the function.
+   * It can exist without a {@link definition}, because the line is still a line
+   * of the function.
    */
   executing?: SourcePosition
 
@@ -80,18 +75,13 @@ export type StackFrame = {
   callSite?: UnresolvedSourceReference & { position: SourcePosition }
 }
 
-/** A frame's parsed name and location, the unit functions aggregate by. */
 export type StackFrameFunction = {
-  /** @see {@link StackFrame.name} */
   name: string
 
-  /** The function's parsed identifying source and position. */
+  /** The definition, or the call site under `call-site` identity. */
   location: SourceLocation | undefined
 
-  /**
-   * The function's identity key, built from its name and identifying location.
-   * Two frames that parse to the same key are the same function.
-   */
+  /** The identity key. Frames that parse to the same key are one function. */
   key: string
 }
 
@@ -104,19 +94,15 @@ export type StackFrameFunction = {
 export type FunctionIdentity = `definition` | `call-site`
 
 /**
- * An input's distinct frame records, owning everything derived from them:
- * origin detection over the raw frame records and, once the context is
- * resolved, the {@link StackFrameFunctionTable} the frame records resolve to.
+ * An input's distinct frame records and everything derived from them.
  *
- * One table exists per frames array. Formats that yield multiple inputs
- * sometimes share the frames; the table shares the derived data
- * so each computation runs once, not once per input.
+ * One table exists per frames array, so inputs of one format that share their
+ * frames also share the derived data.
  */
 export class StackFrameTable {
   /**
-   * A `WeakMap` rather than per-input state so sharing needs no extra
-   * parameter passed through the pipeline: each table is reclaimed with its
-   * frames array.
+   * A `WeakMap`, so sharing needs no extra parameter passed through the
+   * pipeline, and each table is reclaimed with its frames array.
    */
   static readonly #tables = new WeakMap<StackFrame[], StackFrameTable>()
 
@@ -144,7 +130,7 @@ export class StackFrameTable {
     )
   }
 
-  /** Adds the raw frames to {@link detector}, once, until decided. */
+  /** Does nothing after the first call, because inputs can share a table. */
   public addToDetector(detector: OriginDetector): void {
     if (this.#detected) {
       return
@@ -158,15 +144,9 @@ export class StackFrameTable {
     }
   }
 
-  /**
-   * Returns the {@link StackFrameFunctionTable} the frames resolve to under
-   * {@link context}, normalizing them with the resolved origin on first call.
-   *
-   * Memoized without keying on the context: a frames array comes from one raw
-   * input and is parsed fresh each conversion, so it is never resolved under
-   * another context.
-   */
   public resolve(context: ProfileToMdContext): StackFrameFunctionTable {
+    // Ignores a later call's context. A frames array comes from one raw input
+    // and is parsed fresh each conversion, so its context never changes.
     this.#functionTable ??= this.#normalize(context)
     return this.#functionTable
   }
@@ -197,12 +177,13 @@ export class StackFrameTable {
 }
 
 /**
- * Drops the name of {@link normalized} when {@link frame}, the frame before
- * normalization, is named with its own file reference and normalization kept
- * that name, because such a frame has no function name. Unrelated profilers independently converged on this
- * idiom (e.g. Excimer, rbspy), so it applies to every origin and format. Only a
- * file reference qualifies, because a function can share its logical
- * reference's name, like a method named after its class or module.
+ * Drops the name of a frame named with its own file reference, unless
+ * normalization changed the name, because such a frame has no function name.
+ *
+ * Unrelated profilers converged on this idiom (e.g. Excimer, rbspy), so it
+ * applies to every origin and format. Only a file reference qualifies, because
+ * a function can share its logical reference's name, like a method named after
+ * its class or module.
  */
 const dropLocationName = (
   frame: StackFrame,
@@ -249,14 +230,9 @@ const distinguishFunctions = (
       )
 }
 
-/**
- * An input's distinct frames normalized by the resolved origin, resolving a
- * frame index to its {@link StackFrameFunction}.
- */
 export class StackFrameFunctionTable {
   /**
-   * A `null` slot is a frame the origin dropped (a pseudo-frame, not a
-   * function), removed from every call stack.
+   * A `null` slot is a pseudo-frame the origin dropped from every call stack.
    */
   readonly #frames: (StackFrame | null)[]
 
@@ -282,7 +258,6 @@ export class StackFrameFunctionTable {
     return this.#functions.get(index)
   }
 
-  /** The identity keys of the table's functions with no definition line. */
   public linelessFunctionKeys(): ReadonlySet<string> {
     if (!this.#linelessFunctionKeys) {
       this.#linelessFunctionKeys = new Set()
@@ -300,16 +275,11 @@ export class StackFrameFunctionTable {
     return this.#frames[index]?.executing?.line
   }
 
-  /**
-   * Whether the frame is the origin's truncation marker
-   * (`OriginSpec.isTruncationMarker`).
-   */
   public isTruncationMarker(index: number): boolean {
     return this.#isTruncationMarker(index)
   }
 }
 
-/** The function stackless observations are attributed to. */
 export const STACKLESS_FUNCTION: StackFrameFunction = {
   name: STACKLESS_FUNCTION_NAME,
   location: undefined,
@@ -324,8 +294,10 @@ export const ANONYMOUS_STACK_FRAME_FUNCTION: StackFrameFunction = {
 }
 
 /**
- * Each frame's function, memoized per frame index. Frames sharing an identity
- * key resolve to one function, so each distinct location is resolved once.
+ * Each frame's function, memoized per frame index.
+ *
+ * Frames sharing an identity key resolve to one function, so each distinct
+ * location is resolved once.
  */
 class StackFrameFunctions {
   readonly #frames: readonly (StackFrame | null)[]
@@ -345,7 +317,6 @@ class StackFrameFunctions {
     this.#normalizeSourceReference = normalizeSourceReference
   }
 
-  /** Returns the frame's function, or `undefined` for a dropped frame. */
   public get(index: number): StackFrameFunction | undefined {
     let func = this.#functions[index]
     if (!func) {
@@ -394,26 +365,27 @@ const makeStackFrameFunction = (
 }
 
 /**
- * Resolves each frame's function to the aggregated function it adds to. A diff
- * side merges the functions with no definition line that share a match key and
- * whose identity keys are absent from the other side, because the diff has no
- * position to pair them by (e.g. the lambdas of one JVM class, whose names
- * differ only by a runtime address). A function the other side has pairs with
- * itself instead. A merged function takes the entry match's name and location
- * once a second function merges into it, and a function alone with its match
- * key keeps its own.
+ * Resolves each frame's function to the aggregated function it adds to.
+ *
+ * A diff side merges the functions with no definition line that share a match
+ * key and whose identity keys are absent from the other side, because the diff
+ * has no position to pair them by (e.g. the lambdas of one JVM class, whose
+ * names differ only by a runtime address). A function the other side has pairs
+ * with itself instead.
+ *
+ * A merged function takes the entry match's name and location once a second
+ * function merges into it. A function alone with its match key keeps its own.
  */
 export class FunctionMerger {
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
 
   /**
-   * On a diff side, the identity keys of the other side's functions with no
-   * line.
+   * The identity keys of the other side's functions with no line, or
+   * `undefined` outside a diff.
    */
   readonly #otherSideKeys: ReadonlySet<string> | undefined
 
-  /** Each function's own key to its match. */
   readonly #ownKeyToMatch = new Map<string, FunctionMatch>()
 
   /** Each merged function's key to the own key of its first function. */
@@ -462,10 +434,6 @@ export class FunctionMerger {
     return func
   }
 
-  /**
-   * The match of {@link func} on a diff side when it has no line and the other
-   * side lacks its identity key.
-   */
   #matchOf(func: StackFrameFunction): FunctionMatch | undefined {
     const otherSideKeys = this.#otherSideKeys
     if (
@@ -494,18 +462,13 @@ export class FunctionMerger {
   }
 }
 
-/** An aggregated function a {@link FunctionMerger} can merge into. */
 type MergeableFunction = {
   name: string
   location?: SourceLocation
   merged?: boolean
 }
 
-/**
- * The key a function with no line merges by, and the name and location it
- * takes once merged. An entry match that pairs by name alone leaves it no
- * location.
- */
+/** An entry match that pairs by name alone leaves the function no location. */
 type FunctionMatch = {
   key: string
   name: string

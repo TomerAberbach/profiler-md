@@ -54,7 +54,6 @@ export const makeAggregatedCallGraph = (
     origin,
   })
 
-/** Diffs two call graphs by the match a diff pairing them would find. */
 export const diffCallGraphs = (
   base: AggregatedCallGraph,
   current: AggregatedCallGraph,

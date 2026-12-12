@@ -20,7 +20,6 @@ import type { DiffMeasure, Measure, MeasureColumns } from './measure.ts'
 import { formatFunctionName } from './table.ts'
 import type { MeasureRow } from './table.ts'
 
-/** A function's callers or callees. */
 export type Neighbors<Func> = {
   entity: `Caller` | `Callee`
 
@@ -41,14 +40,12 @@ export type NeighborRow<Func> = MeasureRow & {
   isRecursive?: boolean
 }
 
-/** The columns of a Callers or Callees table. */
 export type NeighborColumnsOf<Func> = (
   measure: MeasureColumns,
   entity: Neighbors<Func>[`entity`],
   options: FormattingProfileToMdOptions,
 ) => Table<NeighborRow<Func>>
 
-/** The neighbors with the largest part of each function's value. */
 export const formatNeighbors = <
   Func extends NamedFunction & DeepReadonly<AggregatedProfileEntry>,
 >(

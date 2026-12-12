@@ -41,9 +41,8 @@ export type { CallTreeRoot } from './node.ts'
 export const lineBudgetOf = ({ topN }: { topN: number }): number => 2 * topN
 
 /**
- * The profile's largest branches and the paths to its hottest functions,
- * merged into one tree of callers, or nothing when no path is drawn. Records
- * the frame notation the tree uses in {@link notation}.
+ * Formats nothing when no path is drawn. Records the frame notation the tree
+ * uses in {@link notation}.
  */
 export const formatCallTree = ({
   profile,
@@ -104,7 +103,6 @@ export const formatDiffCallTree = ({
   )
 }
 
-/** Whether any node below {@link root} differs in value between the sides. */
 const hasChangedNode = (root: CallTreeRoot): boolean => {
   const pending: CallTreeRoot[] = [root]
   while (pending.length > 0) {
@@ -118,10 +116,6 @@ const hasChangedNode = (root: CallTreeRoot): boolean => {
   return false
 }
 
-/**
- * The tree's sentence and code block, opening with the paths it draws to
- * {@link terminals}, or nothing when no path is drawn.
- */
 const formatDrawnCallTree = (
   formatted: FormattedCallTree,
   terminals: string,
@@ -142,10 +136,6 @@ export type CallTree = {
   formatted: FormattedCallTree
 }
 
-/**
- * Builds the profile's call tree and draws its largest branches and the paths
- * to its hottest functions.
- */
 export const drawCallTree = ({
   profile,
   measure,
@@ -186,7 +176,6 @@ export const drawCallTree = ({
   )
 }
 
-/** The functions the tree draws a path to, hottest by self value first. */
 const hottestFunctions = (
   profile: AggregatedCallStackProfile,
   measure: Measure,
@@ -201,8 +190,8 @@ const hottestFunctions = (
   )
 
 /**
- * The tree input of a diff, whose tree functions stand for its function diffs,
- * with each function diff's index as its ID.
+ * Each tree function stands for a function diff, with the function diff's index
+ * as its ID.
  */
 const diffCallTreeInput = (
   diff: AggregatedCallStackProfileDiff,
@@ -254,10 +243,6 @@ const diffCallTreeInput = (
   }
 }
 
-/**
- * The tree functions whose function diffs' self value changed the most in
- * either direction, largest change first, as the diff's rankings rank them.
- */
 const largestSelfChanges = (
   { functions }: AggregatedCallStackProfileDiff,
   treeFunctions: TreeFunction[],
@@ -272,10 +257,6 @@ const largestSelfChanges = (
     )
   })
 
-/**
- * Builds the tree of {@link input}'s call stacks and draws its largest branches
- * and the paths to its hottest functions.
- */
 const drawTree = (
   input: CallTreeInput,
   options: FormattingProfileToMdOptions,

@@ -29,8 +29,6 @@ type FunctionInput = {
 }
 
 /**
- * Two inputs' functions and categories, matched across the two.
- *
  * Each side's values are indexed by that side's input's metrics. Read them
  * using {@link DiffMetric.baseIndex} and {@link DiffMetric.currentIndex}.
  */
@@ -39,7 +37,6 @@ export type FunctionInputDiff<Input extends FunctionInput> = {
   current: Input
   categoryToMetrics: Map<FunctionCategory, Diff<FunctionMetrics>>
 
-  /** Functions called in either input, matched across the two. */
   functions: FunctionDiff<Input[`functions`][number]>[]
 
   /** Each side's function IDs mapped to their index in {@link functions}. */
@@ -47,8 +44,6 @@ export type FunctionInputDiff<Input extends FunctionInput> = {
 }
 
 /**
- * A function matched across the base and current inputs.
- *
  * The name, location, and category come from the current input when the
  * function is present in it, and from the base input otherwise.
  */

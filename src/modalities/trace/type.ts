@@ -1,12 +1,6 @@
 import type { CategorySet } from '../category-sets.ts'
 import type { Metric } from '../metric.ts'
 
-/**
- * An input parsed as a trace: a chronological record of events, each a span
- * with a duration or an instant with none, and of gauge readings.
- *
- * A format that yields several traces returns one of these per trace.
- */
 export type Trace = {
   type: `trace`
 
@@ -67,7 +61,6 @@ type TraceEventFields = {
   arguments?: Readonly<Record<string, unknown>>
 }
 
-/** A named event with a duration. */
 export type TraceSpan = TraceEventFields & {
   type: `span`
 
@@ -102,7 +95,6 @@ export type TraceSpan = TraceEventFields & {
   parent?: number
 }
 
-/** A named event at a moment, with no duration. */
 export type TraceInstant = TraceEventFields & {
   type: `instant`
 
@@ -110,7 +102,6 @@ export type TraceInstant = TraceEventFields & {
   time?: number
 }
 
-/** One recorded value of a gauge, a named quantity whose level varies. */
 export type TraceReading = {
   type: `reading`
 
