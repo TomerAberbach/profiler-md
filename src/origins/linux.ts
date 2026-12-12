@@ -3,15 +3,20 @@ import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { ProfileEntry } from '../options.ts'
 import type { CategoryRule } from './categorize.ts'
-import { oursIfLocatedCategory, systemDirectoryCategory } from './categorize.ts'
+import {
+  oursIfLocatedCategory,
+  pathCategory,
+  systemDirectoryCategory,
+} from './categorize.ts'
 import { nodeModulesCategory } from './javascript.ts'
 
 /** Categorizes an entry a `perf.data` recording resolved to a mapped file. */
 export const categorizeLinuxEntry = (
   entry: DeepReadonly<ProfileEntry>,
 ): FunctionCategory =>
-  kernelMappingCategory(entry) ??
+  // The kernel also brackets the names of a process's own memory.
   anonymousMappingCategory(entry) ??
+  kernelMappingCategory(entry) ??
   // A global npm install is in a system directory.
   nodeModulesCategory(entry) ??
   systemDirectoryCategory(entry) ??
@@ -28,36 +33,18 @@ export const categorizeLinuxEntry = (
  * a module by the object file it was loaded from, or by its name in brackets
  * when it found no such file.
  */
-const kernelMappingCategory: CategoryRule = ({ location }) => {
-  if (!location) {
-    return undefined
-  }
-  const pathOrName = sourceReferencePathOrName(location)
-  return KERNEL_MAPPING_NAMES.has(pathOrName) ||
-    KERNEL_MODULE_FILE.test(pathOrName) ||
-    isKernelModuleName(pathOrName)
-    ? `kernel`
-    : undefined
-}
+const kernelMappingCategory: CategoryRule = entry =>
+  pathCategory(entry, `kernel`, KERNEL_MAPPING)
 
 /**
- * A kernel module's object file, `ext4.ko`, which the kernel may store
- * compressed under `/lib/modules/<release>/`.
- */
-const KERNEL_MODULE_FILE = /\.ko(?:\.(?:gz|xz|zst))?$/u
-
-/**
- * Returns whether a bracketed mapping name is a kernel module's. `perf` names a
- * module whose object file it did not find by the module's name in brackets,
- * and reads every bracketed name but the kernel's, the vDSO's, and the ones the
- * kernel gives a process's own memory as a module (`kmod_path__parse` in
+ * A bracketed mapping name, or a kernel module's object file, `ext4.ko`, which
+ * the kernel may store compressed under `/lib/modules/<release>/`.
+ *
+ * `perf` reads every bracketed name but the kernel's, the vDSO's, and the ones
+ * the kernel gives a process's own memory as a module (`kmod_path__parse` in
  * `tools/perf/util/dso.c`).
  */
-const isKernelModuleName = (name: string): boolean =>
-  name.startsWith(`[`) &&
-  name.endsWith(`]`) &&
-  !KERNEL_MAPPING_NAMES.has(name) &&
-  !isAnonymousMapping(name)
+const KERNEL_MAPPING = /^\[.*\]$|\.ko(?:\.(?:gz|xz|zst))?$/u
 
 /**
  * The name the kernel's own mappings share, whatever section each covers,
@@ -72,20 +59,6 @@ export const KERNEL_MAPPING_NAME = `[kernel.kallsyms]`
  */
 export const isKernelMapping = (path: string): boolean =>
   path === KERNEL_MAPPING_NAME || path.startsWith(`${KERNEL_MAPPING_NAME}_`)
-
-/**
- * The names of the mappings the kernel provides rather than a file: its own
- * text, a guest's, and the page it maps into every process so a system call
- * can run without leaving user mode.
- */
-const KERNEL_MAPPING_NAMES: ReadonlySet<string> = new Set([
-  KERNEL_MAPPING_NAME,
-  `[guest.kernel.kallsyms]`,
-  `[vdso]`,
-  `[vdso32]`,
-  `[vdsox32]`,
-  `[vsyscall]`,
-])
 
 /**
  * Categorizes an address in memory a program obtained without a file, under
