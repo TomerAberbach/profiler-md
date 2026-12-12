@@ -3,7 +3,6 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { Metric } from '../modalities/metric.ts'
-import type { TraceEventCategory } from '../modalities/trace/type.ts'
 import type { ProfileEntry, ProfileToMdContext } from '../options.ts'
 import type { OriginSpec } from './spec.ts'
 import { originSpecs } from './specs/index.ts'
@@ -240,50 +239,40 @@ export const origins: Origin[] = originSpecs
   .map(originSpec => originSpec.id)
   .sort()
 
-/** An {@link OriginSpec} with every optional field set to its default. */
-export type ResolvedOriginSpec = Required<
-  Omit<
-    OriginSpec,
-    `isThreadWork` | `id` | `categorizeTraceEvent` | `matchHeapSnapshotEdgeName`
-  >
-> &
-  Pick<OriginSpec, `isThreadWork`> & {
-    id: Origin
-    categorizeTraceEvent: (
-      ...args: Parameters<NonNullable<OriginSpec[`categorizeTraceEvent`]>>
-    ) => TraceEventCategory
-    matchHeapSnapshotEdgeName: (
-      ...args: Parameters<NonNullable<OriginSpec[`matchHeapSnapshotEdgeName`]>>
-    ) => string
-  }
+/** An {@link OriginSpec} with its optional fields set to their defaults. */
+export type ResolvedOriginSpec = OriginSpec &
+  Required<
+    Pick<
+      OriginSpec,
+      keyof typeof ORIGIN_SPEC_DEFAULTS | `title` | `isOriginHint`
+    >
+  > & { id: Origin }
+
+const ORIGIN_SPEC_DEFAULTS = {
+  categorizeHeapSnapshotConstructor: () => undefined,
+  categorizeHeapSnapshotDeclaredType: () => undefined,
+  heapSnapshotDeclaredTypeEntity: () => undefined,
+  heapSnapshotStringValueType: () => `whole`,
+  countMetric: () => undefined,
+  hasRuntimeInsertedArcs: () => false,
+  matchEntry: () => undefined,
+  matchHeapSnapshotEdgeName: () => undefined,
+  normalizeSourceReference: reference => reference,
+  normalizeStackFrame: frame => frame,
+  isTruncationMarker: () => false,
+  functionIdentity: `definition`,
+  categorizeTraceEvent: () => undefined,
+  normalizeTraceEvent: event => event,
+} as const satisfies Partial<OriginSpec>
 
 const resolveOriginSpec = (
   spec: OriginSpec & { id: Origin },
 ): ResolvedOriginSpec => ({
+  title: spec.id,
+  ...ORIGIN_SPEC_DEFAULTS,
   ...spec,
-  title: spec.title ?? spec.id,
-  categorizeHeapSnapshotConstructor:
-    spec.categorizeHeapSnapshotConstructor ?? (() => undefined),
-  categorizeHeapSnapshotDeclaredType:
-    spec.categorizeHeapSnapshotDeclaredType ?? (() => undefined),
-  heapSnapshotDeclaredTypeEntity:
-    spec.heapSnapshotDeclaredTypeEntity ?? (() => undefined),
-  heapSnapshotStringValueType:
-    spec.heapSnapshotStringValueType ?? (() => `whole`),
-  countMetric: spec.countMetric ?? (() => undefined),
-  hasRuntimeInsertedArcs: spec.hasRuntimeInsertedArcs ?? (() => false),
-  matchEntry: spec.matchEntry ?? (() => undefined),
-  normalizeSourceReference:
-    spec.normalizeSourceReference ?? (reference => reference),
-  normalizeStackFrame: spec.normalizeStackFrame ?? (frame => frame),
-  isTruncationMarker: spec.isTruncationMarker ?? (() => false),
   isOriginHint: (hint, format) =>
     hint === spec.id || (spec.isOriginHint?.(hint, format) ?? false),
-  functionIdentity: spec.functionIdentity ?? `definition`,
-  normalizeTraceEvent: spec.normalizeTraceEvent ?? (event => event),
-  categorizeTraceEvent: event => spec.categorizeTraceEvent?.(event) ?? `other`,
-  matchHeapSnapshotEdgeName: name =>
-    spec.matchHeapSnapshotEdgeName?.(name) ?? name,
 })
 
 const resolvedOriginSpecs = originSpecs.map(resolveOriginSpec)
