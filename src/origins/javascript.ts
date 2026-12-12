@@ -2,12 +2,11 @@ import globals from 'globals'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
-import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type {
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
-import type { ProfileEntry } from '../options.ts'
+import type { CategoryRule } from './categorize.ts'
 import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
 
 /**
@@ -15,18 +14,14 @@ import { locationlessCategory, syntheticFrameCategory } from './categorize.ts'
  * JavaScript. Compose an origin's own rules (module-specifier protocols) after
  * it with `??`.
  */
-export const v8JavaScriptCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+export const v8JavaScriptCategory: CategoryRule = entry =>
   v8RegExpCategory(entry) ?? javaScriptCategory(entry)
 
 /**
  * The categorization rules shared by the origins that observe any JavaScript
  * engine. Compose an origin's own rules after it with `??`.
  */
-export const javaScriptCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+export const javaScriptCategory: CategoryRule = entry =>
   syntheticFrameCategory(entry) ??
   ecmaScriptBuiltinCategory(entry) ??
   locationlessCategory(entry) ??
@@ -35,9 +30,7 @@ export const javaScriptCategory = (
 /** The module specifiers Node resolves to runtime builtins. */
 export const NODE_PROTOCOLS = [`node:`]
 
-const v8RegExpCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const v8RegExpCategory: CategoryRule = ({ name }) =>
   name?.startsWith(`RegExp: `) ? `regexp` : undefined
 
 /**
@@ -55,10 +48,7 @@ const v8RegExpCategory = ({
  * `stdlib` (Bun's module `resolve`, rather than `Promise.resolve`). The name is
  * the only evidence for either, and both are library code the runtime ships.
  */
-const ecmaScriptBuiltinCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const ecmaScriptBuiltinCategory: CategoryRule = ({ name, location }) =>
   !location && name !== undefined && getBuiltinNames().has(name)
     ? `stdlib`
     : undefined
@@ -132,9 +122,7 @@ const ITERATORS = [
  * Specific to the npm package ecosystem, whose package managers install only
  * dependencies there, including native libraries.
  */
-export const nodeModulesCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+export const nodeModulesCategory: CategoryRule = ({ location }) =>
   hasNodeModulesPath(location) ? `third-party` : undefined
 
 export const hasNodeModulesPath = (

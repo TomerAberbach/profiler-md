@@ -1,8 +1,6 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { oursIfLocatedCategory } from '../categorize.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
@@ -77,9 +75,7 @@ const NIX_FILE_POSITION = /^[^:]+\.nix:\d+:\d+(?::|$)/u
  * own. The position in its frame is where Nix code called it, so this rule
  * precedes the path rules.
  */
-const primopCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const primopCategory: CategoryRule = ({ name }) =>
   name?.startsWith(PRIMOP_PREFIX) ? `native` : undefined
 
 /** The prefix the evaluator writes on every builtin's frame name. */
@@ -90,9 +86,7 @@ const PRIMOP_PREFIX = `primop `
  * `derivation` function in `«nix-internal»/derivation-internal.nix`, and the
  * `<nix/fetchurl.nix>` builtin fetcher.
  */
-const evaluatorSourceCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const evaluatorSourceCategory: CategoryRule = ({ location }) => {
   if (!location) {
     return undefined
   }

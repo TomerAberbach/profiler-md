@@ -2,6 +2,7 @@ import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import { GO_LOCATION_MATCH_RULES } from '../go.ts'
 import { matchEntryFromRules } from '../spec.ts'
@@ -43,10 +44,7 @@ const ZERO_PC_PLACEHOLDER = `0xffffffffffffffff`
  * Categorizes the runtime's stand-ins for a stack it did not record, such as
  * `runtime._LostContendedRuntimeLock`, as `unknown`.
  */
-const lostStackCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const lostStackCategory: CategoryRule = ({ name, location }) =>
   name?.startsWith(`runtime._Lost`) && isStdlibLocated(location)
     ? `unknown`
     : undefined
@@ -64,10 +62,7 @@ const lostStackCategory = ({
  * The standard-library guard keeps a package of the profiled program named
  * `runtime` from matching, since only the location distinguishes them.
  */
-const goCollectorCategory = ({
-  name,
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const goCollectorCategory: CategoryRule = ({ name, location }) =>
   name !== undefined &&
   GO_COLLECTOR.test(name) &&
   (location === undefined || isStdlibLocated(location))
@@ -96,9 +91,7 @@ const GO_COLLECTOR =
  * The standard library vendors packages of its own, so the standard-library
  * check runs first.
  */
-const goDependencyCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const goDependencyCategory: CategoryRule = ({ location }) => {
   if (!location || isStdlibLocated(location)) {
     return undefined
   }

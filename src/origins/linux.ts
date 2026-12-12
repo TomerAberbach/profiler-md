@@ -2,6 +2,7 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { ProfileEntry } from '../options.ts'
+import type { CategoryRule } from './categorize.ts'
 import { oursIfLocatedCategory, systemDirectoryCategory } from './categorize.ts'
 import { nodeModulesCategory } from './javascript.ts'
 
@@ -27,9 +28,7 @@ export const categorizeLinuxEntry = (
  * a module by the object file it was loaded from, or by its name in brackets
  * when it found no such file.
  */
-const kernelMappingCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
+const kernelMappingCategory: CategoryRule = ({ location }) => {
   if (!location) {
     return undefined
   }
@@ -94,9 +93,7 @@ const KERNEL_MAPPING_NAMES: ReadonlySet<string> = new Set([
  * at run time: `perf` treats these mappings as a JIT's, and looks their
  * addresses up in the `/tmp/perf-<pid>.map` a JIT writes rather than on disk.
  */
-const anonymousMappingCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const anonymousMappingCategory: CategoryRule = ({ location }) =>
   location && isAnonymousMapping(sourceReferencePathOrName(location))
     ? `jit`
     : undefined

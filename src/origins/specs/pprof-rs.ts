@@ -1,6 +1,6 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
 import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory, pathCategory } from '../categorize.ts'
 import { RUST_LOCATION_MATCH_RULES, RUSTC_COMMIT_HASH_PATH } from '../rust.ts'
 import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
@@ -32,9 +32,7 @@ export const pprofRsOriginSpec = {
 } as const satisfies OriginSpec
 
 /** Categorizes Rust standard-library (`std`/`core`/`alloc`) frames as `stdlib`. */
-const rustStdlibCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const rustStdlibCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, RUST_STDLIB_PATH)
 
 /**
@@ -53,9 +51,7 @@ const isRustName = ({ name }: DeepReadonly<ProfileEntry>): boolean =>
   (name.includes(`{{closure}}`) || /::\{closure#\d/u.test(name))
 
 /** Categorizes frames from Cargo's dependency registry as `third-party`. */
-const cargoRegistryCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+const cargoRegistryCategory: CategoryRule = entry =>
   pathCategory(entry, `third-party`, CARGO_REGISTRY_SOURCE)
 
 /** A crate Cargo unpacked from a registry, e.g. `…/registry/src/index…/serde-1.0.0/`. */

@@ -1,11 +1,7 @@
-import type { DeepReadonly } from '../helpers/types.ts'
-import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { ProfileEntry } from '../options.ts'
+import type { CategoryRule } from './categorize.ts'
 import { placeholderPathNormalizer } from './spec.ts'
 
-export const swiftStdlibCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+export const swiftStdlibCategory: CategoryRule = ({ name }) =>
   name && SWIFT_STDLIB_MANGLED_NAME.test(name) ? `stdlib` : undefined
 
 /**

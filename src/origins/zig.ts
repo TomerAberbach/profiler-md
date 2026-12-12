@@ -3,9 +3,7 @@
  * native binary like any other language.
  */
 
-import type { DeepReadonly } from '../helpers/types.ts'
-import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { ProfileEntry } from '../options.ts'
+import type { CategoryRule } from './categorize.ts'
 import { pathCategory } from './categorize.ts'
 import type { EntryMatchRule } from './spec.ts'
 
@@ -18,9 +16,7 @@ import type { EntryMatchRule } from './spec.ts'
  * executable's own mapping. Only the source path distinguishes them from user
  * code.
  */
-export const zigStdlibCategory = (
-  entry: DeepReadonly<ProfileEntry>,
-): FunctionCategory | undefined =>
+export const zigStdlibCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, ZIG_TOOLCHAIN_SOURCE)
 
 /**

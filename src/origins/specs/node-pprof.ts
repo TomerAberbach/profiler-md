@@ -1,6 +1,4 @@
-import type { DeepReadonly } from '../../helpers/types.ts'
-import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { CategoryRule } from '../categorize.ts'
 import {
   ANONYMOUS_FUNCTION_NAME,
   hasProtocol,
@@ -80,9 +78,7 @@ export const nodePprofOriginSpec = {
   },
 } as const satisfies OriginSpec
 
-const garbageCollectionCategory = ({
-  name,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined =>
+const garbageCollectionCategory: CategoryRule = ({ name }) =>
   name === `Garbage Collection` ? `garbage-collector` : undefined
 
 /** `dd-trace` packed anonymous frame name, e.g. `(anonymous:L#122135:C#9)`. */

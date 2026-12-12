@@ -1,8 +1,12 @@
 import type { DeepReadonly } from '../helpers/types.ts'
-import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { ProfileEntry } from '../options.ts'
-import { locationlessCategory, nativeLibraryCategory } from './categorize.ts'
+import type { CategoryRule } from './categorize.ts'
+import {
+  locationlessCategory,
+  nativeLibraryCategory,
+  pathCategory,
+} from './categorize.ts'
 
 /**
  * A compiled extension module keeps its package's category, so the
@@ -19,30 +23,12 @@ export const categorizeCPythonEntry = (
   locationlessCategory(entry) ??
   `ours`
 
-export const pythonThirdPartyCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
-  if (!location) {
-    return undefined
-  }
-  const path = sourceReferencePathOrName(location)
-  return path.includes(`/site-packages/`) || path.includes(`/dist-packages/`)
-    ? `third-party`
-    : undefined
-}
+export const pythonThirdPartyCategory: CategoryRule = entry =>
+  pathCategory(entry, `third-party`, /\/(?:site|dist)-packages\//u)
 
 /**
  * Categorizes CPython standard-library frames, frozen bootstrap modules
  * (`<frozen ...>`) and the interpreter's `lib/pythonX.Y/` sources, as `stdlib`.
  */
-export const pythonStdlibCategory = ({
-  location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory | undefined => {
-  if (!location) {
-    return undefined
-  }
-  const path = sourceReferencePathOrName(location)
-  return path.startsWith(`<frozen `) || /\/lib\/python\d/u.test(path)
-    ? `stdlib`
-    : undefined
-}
+export const pythonStdlibCategory: CategoryRule = entry =>
+  pathCategory(entry, `stdlib`, /^<frozen |\/lib\/python\d/u)
