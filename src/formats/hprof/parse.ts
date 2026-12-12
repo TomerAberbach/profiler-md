@@ -1051,33 +1051,19 @@ function* heapSnapshotNodes(
   const { bytes, idSize, readId } = dump
   const { nodeCount, recordOffsets, ordinalOf } = nodes
 
-  yield unresolvedCategoryOf(GC_ROOT_ORDINAL, dump, nodes)
+  yield {}
 
   for (let ordinal = 1; ordinal < nodeCount; ordinal++) {
-    const { category } = unresolvedCategoryOf(ordinal, dump, nodes)
     const body = recordOffsets[ordinal]!
-    switch (bytes[body - 1]!) {
-      case HPROF_GC_CLASS_DUMP:
-        yield {
-          category,
-          type: `constructor`,
-          name: CLASS_CONSTRUCTOR_NAME,
-        }
-        break
-      case HPROF_GC_INSTANCE_DUMP:
-        yield {
-          category,
-          type: `constructor`,
-          name: names.classNameOf(ordinalOf.get(readId(body + idSize + 4))),
-        }
-        break
-      default:
-        yield {
-          category,
-          type: `constructor`,
-          name: names.labelOf(ordinal),
-        }
-        break
+    const tag = bytes[body - 1]!
+    yield {
+      type: `constructor`,
+      name:
+        tag === HPROF_GC_CLASS_DUMP
+          ? CLASS_CONSTRUCTOR_NAME
+          : tag === HPROF_GC_INSTANCE_DUMP
+            ? names.classNameOf(ordinalOf.get(readId(body + idSize + 4)))
+            : names.labelOf(ordinal),
     }
   }
 }

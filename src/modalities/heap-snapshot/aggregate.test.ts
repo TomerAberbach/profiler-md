@@ -20,11 +20,7 @@ test(`labels a constructor, a retainer, and a property edge with no name`, () =>
       [1, 2],
     ]),
     selfSizeOf: nodeOrdinal => [0, 4, 12][nodeOrdinal]!,
-    nodes: [
-      { category: `synthetic` },
-      { category: `native` },
-      { category: `object`, type: `constructor`, name: `` },
-    ],
+    nodes: [{}, {}, { type: `constructor`, name: `` }],
     retainerEdgeOf: () => ({ type: `property`, name: `` }),
     retainerOf: nodeOrdinal => ({
       id: nodeOrdinal,

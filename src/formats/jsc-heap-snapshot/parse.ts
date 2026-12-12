@@ -305,17 +305,16 @@ function* jscSnapshotNodes(
   for (let nodeOrdinal = 0; nodeOrdinal < nodeCount; nodeOrdinal++) {
     const nodeIndex = nodeOrdinal * NODE_FIELD_COUNT
     const classNameIndex = nodes[nodeIndex + NODE_CLASS_OFFSET]!
-    const flags = nodes[nodeIndex + NODE_FLAGS_OFFSET]!
 
     const name = nodeClassNames[classNameIndex]
     if (!isString(name)) {
       missingClassNameCount++
     }
     yield classNameIndex === stringClassNameIndex
-      ? { category: `string`, type: `string` }
+      ? { type: `string` }
       : isString(name)
-        ? { category: categorizeNode(flags), type: `constructor`, name }
-        : { category: categorizeNode(flags) }
+        ? { type: `constructor`, name }
+        : {}
   }
   recordTally.skipped(
     `class name reference`,
