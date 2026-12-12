@@ -9,37 +9,33 @@ import {
   uncapitalizeFirst,
 } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
-import {
-  formatSectionGroup,
-  heading,
-  inlineCode,
-  paragraph,
-  phraseText,
-} from '../../helpers/markdown.ts'
+import { inlineCode, paragraph, phraseText } from '../../helpers/markdown.ts'
+import { formatBlock, section } from '../../helpers/section.ts'
+import type { Block } from '../../helpers/section.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import {
-  formatRankingTables,
-  rankEntities,
-  sortDiffCategories,
-  subsectionCategories,
-} from '../category.ts'
+import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
 import { mapDiff, matchDiffedMaps } from '../diff.ts'
 import type { Diff, DiffSides } from '../diff.ts'
-import {
-  breakdownLimit,
-  formatDiffMeasureSections,
-  rankingSentence,
-  resolveEntryFilter,
-  selectDiffEntities,
-  selectLargestChanges,
-  showDiffEntity,
-} from '../format.ts'
+import { breakdownLimit } from '../format.ts'
 import type { EntityNoun } from '../format.ts'
 import { formatProseValue } from '../measure.ts'
 import { metricsEqual } from '../metric.ts'
-import { formatDiffTable, formatTable } from '../table.ts'
+import {
+  breakdownSentence,
+  formatBreakdown,
+  formatRanking,
+  selectLargest,
+} from '../ranking.ts'
+import { formatTable } from '../table.ts'
 import type { Table } from '../table.ts'
+import {
+  formatRows,
+  formatViewTitle,
+  resolveViewFilter,
+  showsEntity,
+} from '../view.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedTrace,
   AggregatedTraceBreakdownStats,
@@ -49,6 +45,7 @@ import type {
   AggregatedTraceSpan,
   AggregatedTraceStats,
 } from './aggregate.ts'
+import { currentTrace } from './diff.ts'
 import type { AggregatedTraceDiff, AggregatedTraceEventDiff } from './diff.ts'
 import {
   amountColumns,
@@ -72,99 +69,176 @@ import type { TraceAttribute, TraceEventCategory } from './type.ts'
 export const formatTrace = (
   trace: AggregatedTrace,
   options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const events = [...trace.spans, ...trace.instants]
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry: events.length > 0,
-    showsAnyEntry: showEntry =>
-      events.some(event => showEntry(event, trace.context)),
-    entities: `event`,
-  })
-  const index = indexTrace(trace)
-  const formatEvents = <Event extends AggregatedTraceEntity>(
-    population: EventPopulation<Event>,
-  ) =>
-    formatPopulation(population, trace, index, sectionOptions, headingLevel + 1)
-  return [
-    heading(headingLevel, `Trace`),
-    paragraph(formatSummaryLine(trace)),
-    ...formatCategoryTable(trace),
-    ...formatThreads(trace, sectionOptions, headingLevel + 1),
-    ...formatEvents(THREAD_SPANS),
-    ...formatEvents(ASYNC_SPANS),
-    ...formatEvents(INSTANTS),
-    ...formatGauges(trace, sectionOptions, headingLevel + 1),
-  ]
+): RootContent[] => formatView(`single`, currentTrace(trace), options)
+
+export const formatTraceDiff = (
+  diff: AggregatedTraceDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => formatView(`diff`, diff, options)
+
+/** A view of traces, with each side's thread and span names. */
+type TraceView = View & {
+  sides: Record<keyof DiffSides, AggregatedTrace>
+  indexes: Record<keyof DiffSides, TraceIndex>
 }
 
-const formatSummaryLine = ({ eventCount, duration }: AggregatedTrace): string =>
-  `Recorded ${formatCount(eventCount, `event`)}${
-    duration === undefined ? `` : ` over ${formatMilliseconds(duration)}`
-  }.`
-
-const formatCategoryTable = (trace: AggregatedTrace): RootContent[] => {
-  const categories = [...trace.categoryToStats].sort(([, stats1], [, stats2]) =>
-    compareStats(stats1, stats2),
+const formatView = (
+  type: View[`type`],
+  diff: AggregatedTraceDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => {
+  const view = resolveViewFilter<TraceView>(
+    {
+      type,
+      sides: diff,
+      options,
+      indexes: {
+        base: indexTrace(diff.base),
+        current: indexTrace(diff.current),
+      },
+    },
+    { entities: [...diff.spans, ...diff.instants], noun: `event` },
   )
-  if (categories.length === 0) {
+  return formatBlock(
+    section({
+      title: formatViewTitle(view, `Trace`),
+      children: [
+        paragraph(formatSummaryLine(view)),
+        formatCategoryTable(view, diff),
+        formatThreads(view, diff),
+        formatPopulation(view, THREAD_SPANS, diff),
+        formatPopulation(view, ASYNC_SPANS, diff),
+        formatPopulation(view, INSTANTS, diff),
+        formatGauges(view, diff),
+      ],
+    }),
+    1,
+  )
+}
+
+const formatSummaryLine = ({
+  type,
+  sides: { base, current },
+}: TraceView): string => {
+  const isSingle = type === `single`
+  const events = isSingle
+    ? formatCount(current.eventCount, `event`)
+    : `${formatCountArrow(base.eventCount, current.eventCount, `event`)}${formatChange(base.eventCount, current.eventCount, formatCount)}`
+  if (base.duration === undefined || current.duration === undefined) {
+    return `Recorded ${events}.`
+  }
+  return `Recorded ${events} over ${formatArrow(
+    formatMilliseconds(base.duration),
+    formatMilliseconds(current.duration),
+  )}${formatChange(base.duration, current.duration, formatMillisecondsDelta)}.`
+}
+
+const formatCategoryTable = (
+  view: TraceView,
+  { categoryToStats }: AggregatedTraceDiff,
+): Block => {
+  if (categoryToStats.size === 0) {
     return []
   }
+  const { base, current } = view.sides
   return [
-    formatTable(
-      categoryColumns(summaryColumnOptions(trace)),
-      categories.map(([category, stats]) => ({
-        category,
-        stats,
-        total: trace.duration,
-      })),
+    formatRows(
+      view,
+      categoryColumns(summaryColumnOptions(base, current)),
+      sortCategories(view, categoryToStats).map(([category, stats]) =>
+        mapDiff(stats, (stats, side) => ({
+          category,
+          stats,
+          total: view.sides[side].duration,
+        })),
+      ),
     ),
-    ...formatConcurrencyNote(trace),
+    formatConcurrencyNote(base, current),
   ]
 }
 
+/**
+ * The categories by time, then by count. A diff compares each side's shares of
+ * them, because its sides can differ in duration.
+ */
+const sortCategories = (
+  { type, sides: { base, current } }: TraceView,
+  categoryToStats: AggregatedTraceDiff[`categoryToStats`],
+): [TraceEventCategory, Diff<AggregatedTraceStats>][] =>
+  type === `single`
+    ? [...categoryToStats].sort(
+        ([, { current: left }], [, { current: right }]) =>
+          right!.time - left!.time || right!.count - left!.count,
+      )
+    : sortDiffCategories(categoryToStats, [
+        {
+          valueOf: ({ time }) => time,
+          baseTotal: timeTotal(base),
+          currentTotal: timeTotal(current),
+        },
+        {
+          valueOf: ({ count }) => count,
+          baseTotal: base.eventCount,
+          currentTotal: current.eventCount,
+        },
+      ])
+
+/**
+ * The time a category's share of a trace's time is of: the recorded duration,
+ * which the `%` column divides by, or the categories' summed time when the
+ * trace times no event's start.
+ */
+const timeTotal = (trace: AggregatedTrace): number =>
+  trace.duration ?? categoriesTime(trace)
+
 /** The note explaining percentages that sum to more than 100%. */
-const formatConcurrencyNote = (...traces: AggregatedTrace[]): RootContent[] =>
+const formatConcurrencyNote = (...traces: AggregatedTrace[]): Block =>
   traces.some(
     trace =>
       trace.duration !== undefined &&
       categoriesTime(trace) > trace.duration * (1 + PERCENT_RESOLUTION),
   )
-    ? [
-        paragraph(
-          `Threads run concurrently, so percentages can sum to more than 100%.`,
-        ),
-      ]
+    ? paragraph(
+        `Threads run concurrently, so percentages can sum to more than 100%.`,
+      )
     : []
 
 const categoriesTime = ({ categoryToStats }: AggregatedTrace): number =>
   categoryToStats.values().reduce((sum, { time }) => sum + time, 0)
 
 const formatThreads = (
-  trace: AggregatedTrace,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  if (trace.threads.length === 0) {
-    return []
-  }
-
-  const columnOptions = summaryColumnOptions(trace)
-  return [
-    heading(headingLevel, `Threads`),
-    paragraph(threadsSentence(`the most`, columnOptions)),
-    formatTable(
-      threadColumns(columnOptions),
-      selectTopN(trace.threads, options.topN, thread =>
-        statsValue(thread, columnOptions.hasTime),
-      ).map(thread => ({
-        name: thread.name,
-        stats: thread,
-        total: trace.duration,
-      })),
-    ),
-  ]
+  view: TraceView,
+  { threads }: AggregatedTraceDiff,
+): Block => {
+  const { base, current } = view.sides
+  const columnOptions = summaryColumnOptions(base, current)
+  const largest = selectLargest(view, threads, view.options.topN, thread =>
+    statsChange(thread, columnOptions.hasTime),
+  )
+  return largest.length === 0
+    ? []
+    : section({
+        title: `Threads`,
+        children: [
+          paragraph(
+            threadsSentence(
+              view.type === `single` ? `the most` : `the largest change in`,
+              columnOptions,
+            ),
+          ),
+          formatRows(
+            view,
+            threadColumns(columnOptions),
+            largest.map(thread =>
+              mapDiff(thread, (stats, side) => ({
+                name: stats.name,
+                stats,
+                total: view.sides[side].duration,
+              })),
+            ),
+          ),
+        ],
+      })
 }
 
 const threadsSentence = (
@@ -184,11 +258,6 @@ const summaryColumnOptions = (
   }
 }
 
-const compareStats = (
-  stats1: AggregatedTraceStats,
-  stats2: AggregatedTraceStats,
-): number => stats2.time - stats1.time || stats2.count - stats1.count
-
 /** The events a section ranks, by each of its measures. */
 type EventPopulation<Event extends AggregatedTraceEntity> = {
   title: string
@@ -197,7 +266,6 @@ type EventPopulation<Event extends AggregatedTraceEntity> = {
   definition?: string
   noun: EntityNoun
   entity: `Span` | `Instant`
-  eventsOf: (trace: AggregatedTrace) => Event[]
   diffsOf: (diff: AggregatedTraceDiff) => AggregatedTraceEventDiff<Event>[]
 
   /** The value a category's share is of, 0 for an async span. */
@@ -362,7 +430,6 @@ const THREAD_SPANS: EventPopulation<AggregatedTraceSpan> = {
   definition: `Spans recorded on one thread. A span's time includes time its thread spent waiting.`,
   noun: { singular: `thread span`, plural: `Thread spans` },
   entity: `Span`,
-  eventsOf: ({ spans }) => spans.filter(({ async }) => !async),
   diffsOf: ({ spans }) => spans.filter(({ async }) => !async),
   selfValueOf: ({ selfTime }) => selfTime,
   selfValueNoun: `self time`,
@@ -385,7 +452,6 @@ const ASYNC_SPANS: EventPopulation<AggregatedTraceSpan> = {
   title: `Longest async spans`,
   definition: `Spans of operations that stay pending while threads do other work. Async spans overlap one another, so their times can sum to more than the trace's duration.`,
   noun: { singular: `async span`, plural: `Async spans` },
-  eventsOf: ({ spans }) => spans.filter(({ async }) => async),
   diffsOf: ({ spans }) => spans.filter(({ async }) => async),
   hasThreadTime: false,
   measuresOf: () => [ELAPSED_TIME, COUNT],
@@ -395,21 +461,12 @@ const INSTANTS: EventPopulation<AggregatedTraceInstant> = {
   title: `Most frequent instants`,
   noun: { singular: `instant`, plural: `Instants` },
   entity: `Instant`,
-  eventsOf: ({ instants }) => instants,
   diffsOf: ({ instants }) => instants,
   selfValueOf: ({ count }) => count,
   selfValueNoun: `instants`,
   hasThreadTime: false,
   measuresOf: () => [{ ...COUNT, breakdowns: [THREADS], hasDetail: true }],
 }
-
-const populationHeader = (
-  { title, definition }: { title: string; definition?: string },
-  headingLevel: number,
-): RootContent[] => [
-  heading(headingLevel, title),
-  ...(definition === undefined ? [] : [paragraph(definition)]),
-]
 
 const eventRowOf = <Event extends AggregatedTraceEntity>(
   event: Event,
@@ -436,106 +493,87 @@ const measureColumns = <Event extends AggregatedTraceEntity>(
       (hasThreadTime && traces.some(({ duration }) => Boolean(duration))),
   })
 
-/**
- * What an event's `%` under a measure is a share of: the trace's recorded
- * duration for a time, and its number of events for the count.
- */
-const measureTotalOf = <Event extends AggregatedTraceEntity>(
-  { eventsOf }: EventPopulation<Event>,
-  { time }: EventMeasure<Event>,
-  trace: AggregatedTrace,
-): number | undefined =>
-  time === undefined ? totalCount(eventsOf(trace)) : trace.duration
-
 const formatPopulation = <Event extends AggregatedTraceEntity>(
+  view: TraceView,
   population: EventPopulation<Event>,
-  trace: AggregatedTrace,
-  index: TraceIndex,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  const shown = population
-    .eventsOf(trace)
-    .filter(event => options.showEntry(event, trace.context))
+  diff: AggregatedTraceDiff,
+): Block => {
+  const { title, definition, selfValueOf } = population
+  const { base, current } = view.sides
+  const allEvents = population.diffsOf(diff)
+  const events = allEvents.filter(event => showsEntity(view, event))
+  const counts = {
+    base: totalCount(allEvents, `base`),
+    current: totalCount(allEvents, `current`),
+  }
   // Resolved once for every ranking, since a category's share comes from the
   // shown events' self values whichever measure ranks them.
   const categories = subsectionCategories(
-    shown,
-    options.minCategoryShare,
-    population.selfValueOf,
+    events,
+    view.options.minCategoryShare,
+    ({ base }) => (base ? selfValueOf(base) : 0),
+    ({ current }) => (current ? selfValueOf(current) : 0),
   )
-  return formatSectionGroup(
-    populationHeader(population, headingLevel),
-    population.measuresOf(trace).flatMap(measure =>
-      formatEventMeasure({
-        population,
-        measure,
-        events: shown,
-        categories,
-        trace,
-        index,
-        options,
-        headingLevel: headingLevel + 1,
-      }),
-    ),
-  )
+  return section({
+    title,
+    intro: definition === undefined ? [] : paragraph(definition),
+    children: population
+      .measuresOf(base, current)
+      .map(measure =>
+        formatEventMeasure(
+          view,
+          population,
+          measure,
+          events,
+          counts,
+          categories,
+        ),
+      ),
+  })
 }
 
 /** The ranking of {@link events} by one measure, then their breakdowns. */
-const formatEventMeasure = <Event extends AggregatedTraceEntity>({
-  population,
-  measure,
-  events,
-  categories,
-  trace,
-  index,
-  options,
-  headingLevel,
-}: {
-  population: EventPopulation<Event>
-  measure: EventMeasure<Event>
-  events: Event[]
-  categories: TraceEventCategory[]
-  trace: AggregatedTrace
-  index: TraceIndex
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => {
-  const ranking = rankEntities({
-    entities: events.filter(event => measure.valueOf(event) > 0),
+const formatEventMeasure = <Event extends AggregatedTraceEntity>(
+  view: TraceView,
+  population: EventPopulation<Event>,
+  measure: EventMeasure<Event>,
+  events: AggregatedTraceEventDiff<Event>[],
+  counts: Record<keyof DiffSides, number>,
+  categories: TraceEventCategory[],
+): Block => {
+  const { base, current } = view.sides
+  const columns = measureColumns(population, measure, base, current)
+  const totals =
+    measure.time === undefined
+      ? counts
+      : { base: base.duration, current: current.duration }
+  return formatRanking(view, {
+    title: measure.title,
+    nouns: population.noun,
+    description: measure.description,
+    improvement: `decrease`,
+    // A span that ends before it starts has a negative time, which is no time
+    // to rank it by. A diff still ranks the change in it.
+    entities:
+      view.type === `single`
+        ? events.filter(({ current }) => measure.valueOf(current!) > 0)
+        : events,
+    valueOf: (event: Event) => measure.valueOf(event),
     categories,
-    valueOf: measure.valueOf,
-    topN: options.topN,
-  })
-  if (ranking.rankedEntities.length === 0) {
-    return []
-  }
-
-  const total = measureTotalOf(population, measure, trace)
-  return [
-    heading(headingLevel, measure.title),
-    paragraph(rankingSentence(population.noun.plural, measure.description)),
-    ...formatRankingTables({
-      ranking,
-      formatEntityTable: ranked =>
-        formatTable(
-          measureColumns(population, measure, trace),
-          ranked.map(event => eventRowOf(event, measure, total)),
+    selfValueNoun: population.selfValueNoun,
+    formatEntities: ranked =>
+      formatRows(
+        view,
+        columns,
+        ranked.map(event =>
+          mapDiff(event, (event: Event, side) =>
+            eventRowOf(event, measure, totals[side]),
+          ),
         ),
-      headingLevel: headingLevel + 1,
-      selfValueNoun: population.selfValueNoun,
-      minCategoryShare: options.minCategoryShare,
-    }),
-    ...formatBreakdowns({
-      events: ranking.displayedEntities,
-      population,
-      measure,
-      trace,
-      index,
-      options,
-      headingLevel: headingLevel + 1,
-    }),
-  ]
+      ),
+    formatBreakdowns: ranked =>
+      formatBreakdowns(view, population, measure, ranked),
+  })
 }
 
 /** A trace's thread and span names by ID. */
@@ -549,146 +587,201 @@ const indexTrace = ({ threads, spans }: AggregatedTrace): TraceIndex => ({
   spanName: new Map(spans.map(({ id, name }) => [id, name])),
 })
 
-const formatBreakdowns = <Event extends AggregatedTraceEntity>({
-  events,
-  population,
-  measure,
-  trace,
-  index,
-  options,
-  headingLevel,
-}: {
-  events: Event[]
-  population: EventPopulation<Event>
-  measure: EventMeasure<Event>
-  trace: AggregatedTrace
-  index: TraceIndex
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => {
+const formatBreakdowns = <Event extends AggregatedTraceEntity>(
+  view: TraceView,
+  { entity }: EventPopulation<Event>,
+  measure: EventMeasure<Event>,
+  events: AggregatedTraceEventDiff<Event>[],
+): Block => {
   const hasTime = measure.time !== undefined
-  const limit = breakdownLimit(options)
-  const sentence = (rows: string) =>
-    shareSentence(`${rows} with the largest`, population, measure)
+  const entityNoun = entity.toLowerCase()
+  const whole = `each ${entityNoun}'s ${uncapitalizeFirst(measure.title)}`
+  const nameOf = ({ name }: { name: string }) => [inlineCode(name)]
+  const totalsOf = ({ base, current }: Diff<Event>) => ({
+    base: base ? measure.valueOf(base) : 0,
+    current: current ? measure.valueOf(current) : 0,
+  })
   return [
-    ...(measure.hasDetail
+    measure.hasDetail
       ? [
-          ...formatBreakdown({
+          formatBreakdown(view, {
             title: `Attribute values`,
-            sentence: sentence(`Attribute values`),
-            events,
+            sentence: breakdownSentence(view, `Attribute values`, whole),
+            entities: events,
+            nameOf,
             rowsOf: event =>
-              attributeValueRows(event, measure.valueOf(event), hasTime, limit),
-            formatRows: rows =>
-              formatTable(attributeValueColumns({ hasTime }), rows),
-            headingLevel,
+              attributeValueRows(view, event, totalsOf(event), hasTime),
+            columns: attributeValueColumns({ hasTime }),
           }),
-          ...formatBreakdown({
+          formatBreakdown(view, {
             title: `Attribute amounts`,
-            sentence: sentence(`Attribute amounts`),
-            events,
-            rowsOf: event =>
-              selectTopN([...event.attributeToAmount], limit, ([, amount]) =>
-                statsValue(amount, hasTime),
-              ).map(([key, amount]) => ({
-                key,
-                amount,
-                total: measure.valueOf(event),
-              })),
-            formatRows: rows => formatTable(amountColumns({ hasTime }), rows),
-            headingLevel,
+            sentence:
+              view.type === `single`
+                ? breakdownSentence(view, `Attribute amounts`, whole)
+                : `Attribute amounts of each ${entityNoun} with the largest relative change.`,
+            entities: events,
+            nameOf,
+            rowsOf: event => amountRows(view, event, totalsOf(event), hasTime),
+            columns: amountColumns({ hasTime }),
           }),
         ]
-      : []),
-    ...measure.breakdowns.flatMap(({ title, rows, entity, names, statsOf }) =>
-      formatBreakdown({
+      : [],
+    measure.breakdowns.map(({ title, rows, entity, names, statsOf }) =>
+      formatBreakdown(view, {
         title,
-        sentence: sentence(rows),
-        events,
-        rowsOf: event =>
-          selectTopN([...statsOf(event)], limit, ([, stats]) =>
-            statsValue(stats, hasTime),
-          ).map(([id, stats]) => ({
-            name: index[names].get(id)!,
-            stats,
-            total: measure.valueOf(event),
-          })),
-        formatRows: rows =>
-          formatTable(namedBreakdownColumns(entity, { hasTime }), rows),
-        headingLevel,
+        sentence: breakdownSentence(view, rows, whole),
+        entities: events,
+        nameOf,
+        rowsOf: event => {
+          const totals = totalsOf(event)
+          const { base, current } = mapDiff(event, (event: Event, side) =>
+            Iterator.from(statsOf(event)).map(
+              ([id, stats]) =>
+                [view.indexes[side][names].get(id)!, stats] as const,
+            ),
+          )
+          return selectLargestStats(
+            view,
+            pairByKey(view, base, current),
+            hasTime,
+          ).map(([name, stats]) =>
+            mapDiff(stats, (stats, side) => ({
+              name,
+              stats,
+              total: totals[side],
+            })),
+          )
+        },
+        columns: namedBreakdownColumns(entity, { hasTime }),
       }),
     ),
-    ...(measure.hasDetail
-      ? formatBreakdown({
-          title: `Longest instances`,
-          sentence: `Instances of each span with the most time.`,
-          events,
-          rowsOf: event => instanceRowsOf(event, trace, index, limit),
-          formatRows: rows => formatTable(instanceColumnsOf(rows), rows),
-          headingLevel,
-        })
-      : []),
+    // A diff pairs no instances.
+    measure.hasDetail && view.type === `single`
+      ? formatInstances(
+          view,
+          events.map(({ current }) => current!),
+        )
+      : [],
   ]
 }
 
-const shareSentence = <Event extends AggregatedTraceEntity>(
-  rows: string,
-  { entity }: EventPopulation<Event>,
-  { title }: EventMeasure<Event>,
-): string =>
-  `${rows} contribution to each ${entity.toLowerCase()}'s ${uncapitalizeFirst(title)}.`
-
-/** A section with a table of rows for each of {@link events} that has any. */
-const formatBreakdown = <Event extends { name: string }, Row>({
-  title,
-  sentence,
-  events,
-  rowsOf,
-  formatRows,
-  headingLevel,
-}: {
-  title: string
-  sentence: string
-  events: Event[]
-  rowsOf: (event: Event) => Row[]
-  formatRows: (rows: Row[]) => RootContent
-  headingLevel: number
-}): RootContent[] =>
-  formatSectionGroup(
-    [heading(headingLevel, title), paragraph(sentence)],
-    events.flatMap(event => {
-      const rows = rowsOf(event)
+const formatInstances = (
+  { sides, indexes, options }: TraceView,
+  events: AggregatedTraceEntity[],
+): Block =>
+  section({
+    title: `Longest instances`,
+    intro: paragraph(`Instances of each span with the most time.`),
+    children: events.map(event => {
+      const rows = instanceRowsOf(
+        event,
+        sides.current,
+        indexes.current,
+        breakdownLimit(options),
+      )
       return rows.length === 0
         ? []
-        : [
-            heading(headingLevel + 1, [inlineCode(event.name)]),
-            formatRows(rows),
-          ]
+        : section({
+            title: [inlineCode(event.name)],
+            children: formatTable(instanceColumnsOf(rows), rows),
+          })
     }),
+  })
+
+/**
+ * Each side's values by the key they share. A single input's values stay apart
+ * even where they share a key, such as two threads' name.
+ */
+const pairByKey = <Value>(
+  { type }: View,
+  base: Iterable<readonly [string, Value]> = [],
+  current: Iterable<readonly [string, Value]> = [],
+): [string, Diff<Value>][] =>
+  type === `single`
+    ? Array.from(current, ([key, current]) => [key, { current }])
+    : [...matchDiffedMaps(base, current)]
+
+const selectLargestStats = <Stats extends AggregatedTraceStats>(
+  view: View,
+  keyedStats: [key: string, stats: Diff<Stats>][],
+  hasTime: boolean,
+): [key: string, stats: Diff<Stats>][] =>
+  selectLargest(view, keyedStats, breakdownLimit(view.options), ([, stats]) =>
+    statsChange(stats, hasTime),
   )
+
+const statsChange = (
+  { base, current }: Diff<AggregatedTraceStats>,
+  hasTime: boolean,
+): number =>
+  statsValue(current ?? EMPTY_STATS, hasTime) -
+  statsValue(base ?? EMPTY_STATS, hasTime)
+
+const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
 
 const statsValue = (stats: AggregatedTraceStats, hasTime: boolean): number =>
   hasTime ? stats.time : stats.count
 
 /**
- * Each of the event's attributes' values with the largest share, for the
- * attributes whose top value has the largest share.
+ * Each of the event's attributes' values with the largest share, or the largest
+ * change in a diff, for the attributes whose top value ranks highest.
  */
 const attributeValueRows = (
-  event: AggregatedTraceEntity,
-  total: number,
+  view: View,
+  { base, current }: Diff<AggregatedTraceEntity>,
+  totals: Record<keyof DiffSides, number>,
   hasTime: boolean,
-  limit: number,
-): AttributeValueRow[] =>
-  selectTopN(
-    [...event.attributeToValues].map(([key, values]) =>
-      selectTopN([...values], limit, ([, stats]) =>
-        statsValue(stats, hasTime),
-      ).map(([value, stats]) => ({ key, value, stats, total })),
-    ),
-    limit,
-    ([row]) => statsValue(row!.stats, hasTime),
+): Diff<AttributeValueRow>[] =>
+  selectLargest(
+    view,
+    pairByKey(view, base?.attributeToValues, current?.attributeToValues)
+      .map(([key, values]) =>
+        selectLargestStats(
+          view,
+          pairByKey(view, values.base, values.current),
+          hasTime,
+        ).map(([value, stats]) =>
+          mapDiff(stats, (stats, side) => ({
+            key,
+            value,
+            stats,
+            total: totals[side],
+          })),
+        ),
+      )
+      .filter(rows => rows.length > 0),
+    breakdownLimit(view.options),
+    ([row]) =>
+      statsChange(
+        mapDiff(row!, ({ stats }) => stats),
+        hasTime,
+      ),
   ).flat()
+
+/**
+ * The event's amounts with the largest share. A diff's amounts are those whose
+ * total changed the most relative to its base, paired by key, where both sides
+ * measure the same.
+ */
+const amountRows = (
+  view: View,
+  { base, current }: Diff<AggregatedTraceEntity>,
+  totals: Record<keyof DiffSides, number>,
+  hasTime: boolean,
+): Diff<AmountRow>[] =>
+  selectTopN(
+    pairByKey(view, base?.attributeToAmount, current?.attributeToAmount).filter(
+      ([, { base, current }]) =>
+        !base || !current || metricsEqual(base.metric, current.metric),
+    ),
+    breakdownLimit(view.options),
+    ([, amounts]) =>
+      view.type === `single`
+        ? statsChange(amounts, hasTime)
+        : relativeChange(amounts.base?.total, amounts.current?.total),
+  ).map(([key, amounts]) =>
+    mapDiff(amounts, (amount, side) => ({ key, amount, total: totals[side] })),
+  )
 
 const instanceRowsOf = (
   event: AggregatedTraceEntity,
@@ -734,33 +827,64 @@ const formatAttributes = (
     )
     .join(`, `)
 
-const totalCount = (events: readonly { count: number }[]): number =>
-  events.reduce((sum, { count }) => sum + count, 0)
+const totalCount = (
+  events: readonly Diff<AggregatedTraceEntity>[],
+  side: keyof DiffSides,
+): number => events.reduce((sum, event) => sum + (event[side]?.count ?? 0), 0)
 
 const formatGauges = (
-  trace: AggregatedTrace,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  if (trace.gauges.length === 0) {
+  view: TraceView,
+  { base, current, gauges }: AggregatedTraceDiff,
+): Block => {
+  if (gauges.length === 0) {
     return []
   }
-  const gauges = selectTopN(trace.gauges, options.topN, ({ count }) => count)
-  const hasTiming = gauges.some(({ timing }) => timing !== undefined)
-  const nameOf = gaugeNamer(trace.gauges)
-  return [
-    heading(headingLevel, `Gauges`),
-    paragraph(gaugeSentence(`Gauges with the most readings.`, hasTiming)),
-    formatTable(
-      gaugeColumns({ hasMean: hasTiming }),
-      gauges.map(gauge => ({
-        name: nameOf(gauge),
-        gauge,
-        trend: formatTrend(gauge.trend, gauge.min, gauge.max),
-      })),
-    ),
-  ]
+  const isSingle = view.type === `single`
+  const largest = selectTopN(
+    gauges,
+    view.options.topN,
+    isSingle ? ({ current }) => current!.count : lastReadingChange,
+  )
+  const hasMean = largest.some(
+    ({ base, current }) =>
+      base?.timing !== undefined || current?.timing !== undefined,
+  )
+  const nameOf = gaugeNamer(base.gauges, current.gauges)
+  return section({
+    title: `Gauges`,
+    children: [
+      paragraph(
+        gaugeSentence(
+          isSingle
+            ? `Gauges with the most readings.`
+            : `Gauges with the largest relative change in their last reading.`,
+          hasMean,
+        ),
+      ),
+      formatRows(
+        view,
+        gaugeColumns({ hasMean }),
+        largest.map(diff => {
+          const name = nameOf((diff.current ?? diff.base)!)
+          const trend = formatTrends(diff)
+          return mapDiff(diff, gauge => ({ name, gauge, trend }))
+        }),
+        { missingSide: `empty` },
+      ),
+    ],
+  })
 }
+
+/**
+ * How far a gauge's last reading moved relative to its base. A gauge one side
+ * lacks has no level to change from or to, so it ranks above every change in
+ * level.
+ */
+const lastReadingChange = ({
+  base,
+  current,
+}: Diff<AggregatedTraceGauge>): number =>
+  base && current ? relativeChange(base.last, current.last) : Number.MAX_VALUE
 
 /**
  * Names a gauge as a table shows it: with its thread's name where the gauges
@@ -817,395 +941,11 @@ const TREND_BARS = `▁▂▃▄▅▆▇█`
 /** The bar of a gauge whose every reading is the same. */
 const FLAT_TREND_BAR = 3
 
-export const formatTraceDiff = (
-  diff: AggregatedTraceDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const headingLevel = 1
-  const events: Diff<AggregatedTraceEntity>[] = [
-    ...diff.spans,
-    ...diff.instants,
-  ]
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry: events.length > 0,
-    showsAnyEntry: showEntry =>
-      events.some(event => showDiffEntity(event, diff, showEntry)),
-    entities: `event`,
-  })
-  const indexes = {
-    base: indexTrace(diff.base),
-    current: indexTrace(diff.current),
-  }
-  const formatEvents = <Event extends AggregatedTraceEntity>(
-    population: EventPopulation<Event>,
-  ) =>
-    formatDiffPopulation(
-      population,
-      diff,
-      indexes,
-      sectionOptions,
-      headingLevel + 1,
-    )
-  return [
-    heading(headingLevel, `Trace diff`),
-    paragraph(formatDiffSummaryLine(diff)),
-    ...formatDiffCategoryTable(diff),
-    ...formatDiffThreads(diff, sectionOptions, headingLevel + 1),
-    ...formatEvents(THREAD_SPANS),
-    ...formatEvents(ASYNC_SPANS),
-    ...formatEvents(INSTANTS),
-    ...formatDiffGauges(diff, sectionOptions, headingLevel + 1),
-  ]
-}
-
-const formatDiffSummaryLine = ({
-  base,
-  current,
-}: AggregatedTraceDiff): string => {
-  const events = `${formatCountArrow(
-    base.eventCount,
-    current.eventCount,
-    `event`,
-  )}${formatChange(base.eventCount, current.eventCount, formatCount)}`
-  if (base.duration === undefined || current.duration === undefined) {
-    return `Recorded ${events}.`
-  }
-  return `Recorded ${events} over ${formatArrow(
-    formatMilliseconds(base.duration),
-    formatMilliseconds(current.duration),
-  )}${formatChange(base.duration, current.duration, formatMillisecondsDelta)}.`
-}
-
-const formatDiffCategoryTable = (diff: AggregatedTraceDiff): RootContent[] => {
-  const { base, current, categoryToStats } = diff
-  if (categoryToStats.size === 0) {
-    return []
-  }
-  return [
-    formatDiffTable(
-      categoryColumns(summaryColumnOptions(base, current)),
-      sortDiffCategories(categoryToStats, [
-        {
-          valueOf: ({ time }) => time,
-          baseTotal: timeTotal(base),
-          currentTotal: timeTotal(current),
-        },
-        {
-          valueOf: ({ count }) => count,
-          baseTotal: base.eventCount,
-          currentTotal: current.eventCount,
-        },
-      ]).map(([category, stats]) =>
-        mapDiff(stats, (stats, side) => ({
-          category,
-          stats,
-          total: diff[side].duration,
-        })),
-      ),
-    ),
-    ...formatConcurrencyNote(base, current),
-  ]
-}
-
-/**
- * The time a category's share of a trace's time is of: the recorded duration,
- * which the `%` column divides by, or the categories' summed time when the
- * trace times no event's start.
- */
-const timeTotal = (trace: AggregatedTrace): number =>
-  trace.duration ?? categoriesTime(trace)
-
-const EMPTY_STATS: AggregatedTraceStats = { time: 0, count: 0 }
-
-const formatDiffThreads = (
-  diff: AggregatedTraceDiff,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  const columnOptions = summaryColumnOptions(diff.base, diff.current)
-  const changed = selectLargestChanges(diff.threads, options.topN, thread =>
-    statsChange(thread, columnOptions.hasTime),
-  )
-  return changed.length === 0
-    ? []
-    : [
-        heading(headingLevel, `Threads`),
-        paragraph(threadsSentence(`the largest change in`, columnOptions)),
-        formatDiffTable(
-          threadColumns(columnOptions),
-          changed.map(thread =>
-            mapDiff(thread, (stats, side) => ({
-              name: stats.name,
-              stats,
-              total: diff[side].duration,
-            })),
-          ),
-        ),
-      ]
-}
-
-const formatDiffPopulation = <Event extends AggregatedTraceEntity>(
-  population: EventPopulation<Event>,
-  diff: AggregatedTraceDiff,
-  indexes: DiffIndexes,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  const events = population.diffsOf(diff)
-  // Resolved once for every ranking, over the events the diff shows.
-  const categories = subsectionCategories(
-    events.filter(event => showDiffEntity(event, diff, options.showEntry)),
-    options.minCategoryShare,
-    ({ base }) => (base ? population.selfValueOf(base) : 0),
-    ({ current }) => (current ? population.selfValueOf(current) : 0),
-  )
-  return formatSectionGroup(
-    populationHeader(population, headingLevel),
-    population.measuresOf(diff.base, diff.current).flatMap(measure => {
-      const totals = {
-        base: measureTotalOf(population, measure, diff.base),
-        current: measureTotalOf(population, measure, diff.current),
-      }
-      return formatDiffMeasureSections({
-        headingLevel: headingLevel + 1,
-        entities: population.noun,
-        title: measure.title,
-        description: measure.description,
-        improvement: `decrease`,
-        columns: measureColumns(population, measure, diff.base, diff.current),
-        ranking: selectDiffEntities(
-          events,
-          measure.valueOf,
-          diff,
-          options,
-          categories,
-        ),
-        selfValueNoun: population.selfValueNoun,
-        rowOf: event =>
-          mapDiff(event, (event: Event, side) =>
-            eventRowOf(event, measure, totals[side]),
-          ),
-        formatDetailSections: shown =>
-          formatDiffBreakdowns({
-            events: shown,
-            population,
-            measure,
-            indexes,
-            options,
-            headingLevel: headingLevel + 2,
-          }),
-      })
-    }),
-  )
-}
-
-type DiffIndexes = { base: TraceIndex; current: TraceIndex }
-
-const formatDiffBreakdowns = <Event extends AggregatedTraceEntity>({
-  events,
-  population,
-  measure,
-  indexes,
-  options,
-  headingLevel,
-}: {
-  events: AggregatedTraceEventDiff<Event>[]
-  population: EventPopulation<Event>
-  measure: EventMeasure<Event>
-  indexes: DiffIndexes
-  options: FormattingProfileToMdOptions
-  headingLevel: number
-}): RootContent[] => {
-  const hasTime = measure.time !== undefined
-  const sentence = (rows: string) =>
-    shareSentence(`${rows} with the largest change in`, population, measure)
-  const totalsOf = ({ base, current }: Diff<Event>) => ({
-    base: base ? measure.valueOf(base) : 0,
-    current: current ? measure.valueOf(current) : 0,
-  })
-  return [
-    ...(measure.hasDetail
-      ? [
-          ...formatBreakdown({
-            title: `Attribute values`,
-            sentence: sentence(`Attribute values`),
-            events,
-            rowsOf: event =>
-              diffAttributeValueRows(event, totalsOf(event), hasTime, options),
-            formatRows: rows =>
-              formatDiffTable(attributeValueColumns({ hasTime }), rows),
-            headingLevel,
-          }),
-          ...formatBreakdown({
-            title: `Attribute amounts`,
-            sentence: `Attribute amounts of each ${population.entity.toLowerCase()} with the largest relative change.`,
-            events,
-            rowsOf: event => diffAmountRows(event, totalsOf(event), options),
-            formatRows: rows =>
-              formatDiffTable(amountColumns({ hasTime }), rows),
-            headingLevel,
-          }),
-        ]
-      : []),
-    ...measure.breakdowns.flatMap(({ title, rows, entity, names, statsOf }) =>
-      formatBreakdown({
-        title,
-        sentence: sentence(rows),
-        events,
-        rowsOf: event => {
-          const totals = totalsOf(event)
-          const { base, current } = mapDiff(event, (event: Event, side) =>
-            Iterator.from(statsOf(event)).map(
-              ([id, stats]) => [indexes[side][names].get(id)!, stats] as const,
-            ),
-          )
-          return largestStatsChanges(
-            matchDiffedMaps(base ?? [], current ?? []),
-            hasTime,
-            options,
-          ).map(([name, stats]) =>
-            mapDiff(stats, (stats, side) => ({
-              name,
-              stats,
-              total: totals[side],
-            })),
-          )
-        },
-        formatRows: rows =>
-          formatDiffTable(namedBreakdownColumns(entity, { hasTime }), rows),
-        headingLevel,
-      }),
-    ),
-  ]
-}
-
-const largestStatsChanges = <Stats extends AggregatedTraceStats>(
-  keyToStats: Map<string, Diff<Stats>>,
-  hasTime: boolean,
-  options: FormattingProfileToMdOptions,
-): [key: string, stats: Diff<Stats>][] =>
-  selectLargestChanges([...keyToStats], breakdownLimit(options), ([, stats]) =>
-    statsChange(stats, hasTime),
-  )
-
-const statsChange = (
-  { base, current }: Diff<AggregatedTraceStats>,
-  hasTime: boolean,
-): number =>
-  statsValue(current ?? EMPTY_STATS, hasTime) -
-  statsValue(base ?? EMPTY_STATS, hasTime)
-
-/**
- * Each of the event's attributes' values whose share changed the most, for
- * the attributes whose top value's share changed the most.
- */
-const diffAttributeValueRows = (
-  { base, current }: Diff<AggregatedTraceEntity>,
-  totals: Record<keyof DiffSides, number>,
-  hasTime: boolean,
-  options: FormattingProfileToMdOptions,
-): Diff<AttributeValueRow>[] =>
-  selectLargestChanges(
-    [
-      ...matchDiffedMaps(
-        base?.attributeToValues ?? [],
-        current?.attributeToValues ?? [],
-      ),
-    ]
-      .map(([key, values]) =>
-        largestStatsChanges(
-          matchDiffedMaps(values.base ?? [], values.current ?? []),
-          hasTime,
-          options,
-        ).map(([value, stats]) =>
-          mapDiff(stats, (stats, side) => ({
-            key,
-            value,
-            stats,
-            total: totals[side],
-          })),
-        ),
-      )
-      .filter(rows => rows.length > 0),
-    breakdownLimit(options),
-    ([row]) =>
-      statsChange(
-        mapDiff(row!, ({ stats }) => stats),
-        hasTime,
-      ),
-  ).flat()
-
-/**
- * The event's amounts whose total changed the most relative to its base,
- * paired by key, where both sides measure the same.
- */
-const diffAmountRows = (
-  { base, current }: Diff<AggregatedTraceEntity>,
-  totals: Record<keyof DiffSides, number>,
-  options: FormattingProfileToMdOptions,
-): Diff<AmountRow>[] =>
-  selectTopN(
-    [
-      ...matchDiffedMaps(
-        base?.attributeToAmount ?? [],
-        current?.attributeToAmount ?? [],
-      ),
-    ].filter(
-      ([, { base, current }]) =>
-        !base || !current || metricsEqual(base.metric, current.metric),
-    ),
-    breakdownLimit(options),
-    ([, { base, current }]) => relativeChange(base?.total, current?.total),
-  ).map(([key, amounts]) =>
-    mapDiff(amounts, (amount, side) => ({ key, amount, total: totals[side] })),
-  )
-
-const formatDiffGauges = (
-  diff: AggregatedTraceDiff,
-  options: FormattingProfileToMdOptions,
-  headingLevel: number,
-): RootContent[] => {
-  if (diff.gauges.length === 0) {
-    return []
-  }
-  // A gauge one side lacks has no level to change from or to, so it ranks
-  // above every change in level.
-  const gauges = selectTopN(diff.gauges, options.topN, ({ base, current }) =>
-    base && current
-      ? relativeChange(base.last, current.last)
-      : Number.MAX_VALUE,
-  )
-  const hasMean = gauges.some(
-    ({ base, current }) =>
-      base?.timing !== undefined || current?.timing !== undefined,
-  )
-  const nameOf = gaugeNamer(diff.base.gauges, diff.current.gauges)
-  return [
-    heading(headingLevel, `Gauges`),
-    paragraph(
-      gaugeSentence(
-        `Gauges with the largest relative change in their last reading.`,
-        hasMean,
-      ),
-    ),
-    formatDiffTable(
-      gaugeColumns({ hasMean }),
-      gauges.map(diff => {
-        const name = nameOf((diff.current ?? diff.base)!)
-        const trend = formatDiffTrend(diff)
-        return mapDiff(diff, gauge => ({ name, gauge, trend }))
-      }),
-      { missingSide: `empty` },
-    ),
-  ]
-}
-
 /**
  * Draws each side's trend on one scale, so a level is the same height on
  * both.
  */
-const formatDiffTrend = ({
+const formatTrends = ({
   base,
   current,
 }: Diff<AggregatedTraceGauge>): string => {

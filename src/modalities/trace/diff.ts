@@ -64,6 +64,25 @@ export const diffAggregatedTraces = (
   gauges: matchGauges(base.gauges, current.gauges),
 })
 
+/** {@link trace} as the current side of a diff with an empty base side. */
+export const currentTrace = (trace: AggregatedTrace): AggregatedTraceDiff => ({
+  base: {
+    ...trace,
+    eventCount: 0,
+    threads: [],
+    categoryToStats: new Map(),
+    spans: [],
+    instants: [],
+    gauges: [],
+  },
+  current: trace,
+  categoryToStats: matchDiffedMaps([], trace.categoryToStats),
+  threads: trace.threads.map(current => ({ current })),
+  spans: trace.spans.map(span => eventDiffOf(undefined, span)),
+  instants: trace.instants.map(instant => eventDiffOf(undefined, instant)),
+  gauges: trace.gauges.map(current => ({ current })),
+})
+
 const matchEvents = <
   Event extends AggregatedTraceSpan | AggregatedTraceInstant,
 >(
@@ -73,17 +92,24 @@ const matchEvents = <
   options: FormattingProfileToMdOptions,
 ): AggregatedTraceEventDiff<Event>[] =>
   matchDiffedInputEntries(base, current, eventsOf, options).map(
-    ({ base: baseEvent, current: currentEvent }) => {
-      const event = (currentEvent ?? baseEvent)!
-      return {
-        name: event.name,
-        category: event.category,
-        async: event.type === `span` && event.async,
-        base: baseEvent,
-        current: currentEvent,
-      }
-    },
+    ({ base, current }) => eventDiffOf(base, current),
   )
+
+const eventDiffOf = <
+  Event extends AggregatedTraceSpan | AggregatedTraceInstant,
+>(
+  base: Event | undefined,
+  current: Event | undefined,
+): AggregatedTraceEventDiff<Event> => {
+  const event = (current ?? base)!
+  return {
+    name: event.name,
+    category: event.category,
+    async: event.type === `span` && event.async,
+    base,
+    current,
+  }
+}
 
 /**
  * A gauge measuring different things on each side stays unpaired, since an

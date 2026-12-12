@@ -166,6 +166,25 @@ describe(`summary`, () => {
     ])
   })
 
+  test(`categories are sorted by time when the recorded duration is 0`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`slow`, { duration: 5, category: `compilation` }),
+        span(`fast`, { duration: 1, category: `script` }),
+        span(`fast`, { duration: 1, category: `script` }),
+        instant(`mark`, { time: 7, category: `other` }),
+      ]),
+    )
+
+    expect(summaryTables(md)).toStrictEqual([
+      [
+        { Category: `Compilation`, Time: `5.0ms`, Count: `1` },
+        { Category: `Script`, Time: `2.0ms`, Count: `2` },
+        { Category: `Other`, Time: `0ms`, Count: `1` },
+      ],
+    ])
+  })
+
   test(`a trace of instants alone counts each category`, () => {
     const md = traceMd(
       makeAggregatedTrace([
@@ -550,6 +569,19 @@ describe(`longest spans`, () => {
         },
       ],
     ])
+  })
+
+  test(`a span that ends before it starts has no time to rank`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`done`, { start: 0, duration: 10 }),
+        span(`skewed`, { start: 5, duration: -20 }),
+      ]),
+    )
+
+    expect(
+      spanRanking(md, `Total time`)[0]!.map(({ Span }) => Span),
+    ).toStrictEqual([`done`])
   })
 
   test(`ranks CPU time where spans record a thread clock`, () => {
