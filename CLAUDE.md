@@ -55,10 +55,8 @@ pnpm update-diff-matching # scores of how diffs pair entities, and their ground 
 # Run the CLI from source (Node runs the TypeScript directly)
 node src/cli/index.ts ./examples/input/javascript.node.base.cpuprofile
 
-# Report which categories the examples emit, and which none emits
-pnpm categories
 # Report the function names a candidate rule matches, by their category today
-pnpm categories --rule '^LinearScan'
+pnpm categories '^LinearScan'
 
 # Report the lines changed since a revision (`@-` by default) that no committed
 # input executes. Run before handing back a change to `src/formats/*/`,
