@@ -16,6 +16,7 @@ import type {
 import { originSpecOf, resolveCountMetric } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator } from '../aggregator.ts'
+import { assignCategories } from '../function/index.ts'
 import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
@@ -51,16 +52,8 @@ export type AggregatedCallGraph = {
   absoluteTotalValues: Float64Array
 
   /** Function category to the summed self values of that category. */
-  categoryToMetrics: Map<FunctionCategory, AggregatedCallGraphCategoryMetrics>
+  categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
   functions: AggregatedCallGraphFunction[]
-}
-
-type AggregatedCallGraphCategoryMetrics = {
-  /**
-   * For each metric in {@link AggregatedCallGraph.metrics}, the summed self
-   * values of functions with this category.
-   */
-  values: Float64Array
 }
 
 export type AggregatedCallGraphFunction = {
@@ -306,7 +299,11 @@ class FunctionsAggregator {
       callCountMetric: this.#callCountMetric,
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
-      categoryToMetrics: this.#categorize(functions),
+      categoryToMetrics: assignCategories(
+        functions,
+        // Runs last, because the option receives every function.
+        this.#options.categorizeFunctions(functions, this.#context),
+      ),
       functions,
     }
   }
@@ -514,44 +511,6 @@ class FunctionsAggregator {
       }
     }
     return totalValues
-  }
-
-  /**
-   * Assigns each function's category and builds the graph's category metrics
-   * from the functions' self values. It runs at the end so
-   * {@link ProfileToMdOptions.categorizeFunctions} receives the full set of
-   * functions. Skips a function with no recorded self cost so it can't
-   * introduce an otherwise-empty category.
-   */
-  #categorize(
-    functions: AggregatedCallGraphFunction[],
-  ): Map<FunctionCategory, AggregatedCallGraphCategoryMetrics> {
-    const categories = this.#options.categorizeFunctions(
-      functions,
-      this.#context,
-    )
-    const categoryToMetrics = new Map<
-      FunctionCategory,
-      AggregatedCallGraphCategoryMetrics
-    >()
-
-    for (const [index, func] of functions.entries()) {
-      const category = categories[index]!
-      func.category = category
-
-      if (!func.selfValues.some(value => value !== 0)) {
-        continue
-      }
-
-      let metrics = categoryToMetrics.get(category)
-      if (!metrics) {
-        metrics = { values: new Float64Array(this.#metrics.length) }
-        categoryToMetrics.set(category, metrics)
-      }
-      addValues(metrics.values, func.selfValues)
-    }
-
-    return categoryToMetrics
   }
 }
 

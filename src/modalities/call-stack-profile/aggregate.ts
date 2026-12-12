@@ -8,6 +8,8 @@ import type {
 import { resolveCountMetric } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
 import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
+import { assignCategories } from '../function/index.ts'
+import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
   FunctionMerger,
@@ -85,10 +87,7 @@ export type AggregatedCallStackProfile = {
    * Function category to values and count for calls of functions with
    * that category.
    */
-  categoryToMetrics: Map<
-    FunctionCategory,
-    AggregatedCallStackProfileCategoryMetrics
-  >
+  categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
 
   /** Aggregated data for all functions called in this profile. */
   functions: AggregatedCallStackProfileFunction[]
@@ -176,21 +175,6 @@ const otherSideFunctionKeys = ({
   aggregator instanceof CallStackProfileAggregator
     ? aggregator.linelessFunctionKeys(context)
     : new Set()
-
-/**
- * An aggregation of data from every observation of functions with a given
- * category within a profile.
- */
-type AggregatedCallStackProfileCategoryMetrics = {
-  /** The number of observations recorded for functions with this category. */
-  count: number
-
-  /**
-   * For each metric in {@link AggregatedCallStackProfile.metrics}, the sum of
-   * values from observations recorded for functions with this category.
-   */
-  values: Float64Array
-}
 
 /**
  * An aggregation of data from every observation involving a given function
@@ -657,7 +641,11 @@ class ObservationsAggregator {
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
       rates,
-      categoryToMetrics: this.#categorize(functions),
+      categoryToMetrics: assignCategories(
+        functions,
+        // Runs last, because the option receives every function.
+        this.#options.categorizeFunctions(functions, this.#context),
+      ),
       functions,
       callStacks,
     }
@@ -770,59 +758,6 @@ class ObservationsAggregator {
         }
       }
     }
-  }
-
-  /**
-   * Assigns each function's category and builds the profile's category metrics.
-   *
-   * Categorization runs here, at the end of aggregation, so it sees the full
-   * set of functions, from which {@link ProfileToMdOptions.categorizeFunctions}
-   * can determine the origin (when the context's origin is `null`) before
-   * categorizing.
-   *
-   * The category metrics are built from each function's self metrics rather
-   * than aggregated per observation: a self observation's leaf is exactly its
-   * function, so summing self values over the functions of a category
-   * reproduces the per-observation total losslessly, in time linear in the
-   * function count rather than the observation count.
-   */
-  #categorize(
-    functions: AggregatedCallStackProfileFunction[],
-  ): Map<FunctionCategory, AggregatedCallStackProfileCategoryMetrics> {
-    const categories = this.#options.categorizeFunctions(
-      functions,
-      this.#context,
-    )
-    const categoryToMetrics = new Map<
-      FunctionCategory,
-      AggregatedCallStackProfileCategoryMetrics
-    >()
-
-    for (let i = 0; i < functions.length; i++) {
-      const func = functions[i]!
-      const category = categories[i]!
-      func.category = category
-
-      // A function that was never a leaf would add an empty category.
-      if (func.selfCount === 0) {
-        continue
-      }
-
-      let metric = categoryToMetrics.get(category)
-      if (!metric) {
-        metric = {
-          count: 0,
-          values: new Float64Array(this.#metrics.length),
-        }
-        categoryToMetrics.set(category, metric)
-      }
-      metric.count += func.selfCount
-      for (let i = 0; i < func.selfValues.length; i++) {
-        metric.values[i]! += func.selfValues[i]!
-      }
-    }
-
-    return categoryToMetrics
   }
 }
 

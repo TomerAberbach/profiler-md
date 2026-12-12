@@ -1,3 +1,4 @@
+export * from './categorize.ts'
 export * from './entities.ts'
 export * from './measure.ts'
 export * from './neighbors.ts'
