@@ -29,7 +29,6 @@ export const parseHprof = (
   return [buildHeapSnapshot(dump, nodes, recordTally)]
 }
 
-/** A parsed dump's header and the records read from a single pass over it. */
 type Dump = {
   bytes: Uint8Array
   view: DataView
@@ -384,7 +383,6 @@ const readNodes = (dump: Dump, recordTally: RecordTally): Nodes => {
   }
 }
 
-/** A class dumped in the heap, describing the layout of its instances. */
 type DumpedClass = {
   superObjectId: number
   loaderObjectId: number
@@ -422,7 +420,6 @@ type FlattenedFields = {
   complete: boolean
 }
 
-/** Reads a class dump's super class, loader, and field descriptors. */
 const readClass = (dump: Dump, body: number): DumpedClass => {
   const { bytes, view, idSize, readId, typeSizes } = dump
 
@@ -919,7 +916,6 @@ class NodeNames {
     return name
   }
 
-  /** The label of a node in a retainer path or a retained node listing. */
   public labelOf(nodeOrdinal: number): string {
     const { bytes, idSize, readId } = this.#dump
     const body = this.#nodes.recordOffsets[nodeOrdinal]!
@@ -941,7 +937,6 @@ class NodeNames {
     }
   }
 
-  /** The name of a field, static field, or class, by its string ID. */
   public stringOf(stringId: number): string {
     const { bytes, view, idSize, stringRecordOffsets } = this.#dump
     const body = stringRecordOffsets.get(stringId)
@@ -1037,7 +1032,6 @@ function* heapSnapshotNodes(
   }
 }
 
-/** Classifies a node by the heap dump record that declares it. */
 const unresolvedCategoryOf = (
   nodeOrdinal: number,
   { bytes }: Dump,

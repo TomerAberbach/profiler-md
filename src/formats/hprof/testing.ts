@@ -285,7 +285,6 @@ class ByteWriter {
     }
   }
 
-  /** Writes a value at the width of its basic type. */
   public value(type: number, value: number): void {
     switch (typeSize(type, this.#idSize)) {
       case 1:
@@ -311,7 +310,6 @@ class ByteWriter {
     this.#buffer.bytes(bytes)
   }
 
-  /** Writes a top-level record, measuring its body's length for its header. */
   public record(tag: number, writeBody: (body: ByteWriter) => void): void {
     const body = new ByteWriter(this.#idSize)
     writeBody(body)

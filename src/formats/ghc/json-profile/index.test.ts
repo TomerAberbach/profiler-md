@@ -336,7 +336,6 @@ describe(`convert`, () => {
   })
 })
 
-/** A tree of one cost centre calling itself {@link depth} times. */
 const recursiveTree = (depth: number) => {
   let node = makeGhcProfileNode({ id: 1, ticks: 1 })
   for (let remaining = depth; remaining > 0; remaining--) {

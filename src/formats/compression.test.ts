@@ -40,7 +40,6 @@ const readText = (data: ProfileData): string => {
   return decoded
 }
 
-/** A one-shot iterable of {@link bytes} in small chunks. */
 function* oneShot(bytes: Uint8Array): Iterable<Uint8Array> {
   yield* chunk(bytes, 3)
 }

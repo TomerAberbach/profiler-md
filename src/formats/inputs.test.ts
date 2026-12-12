@@ -29,7 +29,6 @@ test.each(baseInputs)(
     const md = diffProfiles(content, content, { baseURL: null })
 
     expect(md).toMatch(MARKDOWN_DIFF_REGEX)
-    // No regressions or improvements when diffing an input against itself.
     expect(md).not.toMatch(/Regressions|Improvements/u)
     expectLogs([
       ...detectionLogs(filename, md),

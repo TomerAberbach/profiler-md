@@ -5,7 +5,6 @@ import { SAMPLES } from '../modalities/metrics.ts'
 import { lineParsers } from './lines.ts'
 import { noopRecordTally } from './testing.ts'
 
-/** Builds a profile with a frame named after each line. */
 class FramePerLineBuilder {
   readonly #lines: string[] = []
 

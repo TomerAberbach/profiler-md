@@ -80,7 +80,6 @@ export const pairPreparedSides = (
   { logger }: AggregationProfileToMdOptions,
 ): PairedInputs => {
   const candidates: InputPair[] = []
-  /** A base input and a current input a diff can't compare, and why. */
   type UnmatchedInputs = {
     baseIndex: number
     currentIndex: number
@@ -142,7 +141,6 @@ export const pairPreparedSides = (
   return { type: `paired`, pairs }
 }
 
-/** The inputs a diff pairs, or why it can pair none. */
 type PairedInputs =
   | { type: `paired`; pairs: InputPair[] }
   | { type: `unpaired`; error: ProfilerMdError }

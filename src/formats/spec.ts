@@ -29,7 +29,6 @@ type FormatMeta = {
    */
   id: string
 
-  /** The format's display name. */
   title: string
 
   /**

@@ -70,7 +70,6 @@ class PendingCallSlot {
     this.#call = call
   }
 
-  /** Removes and returns the call the current cost line completes. */
   public take(): PendingCall | undefined {
     const call = this.#call
     this.#call = undefined
@@ -269,7 +268,6 @@ export class CallgrindProfileBuilder {
     }
   }
 
-  /** Maps the part's cost-line value positions onto global event indices. */
   #setPartEvents(rest: string): void {
     const names = rest.split(/\s+/u).filter(name => name.length > 0)
     this.#partEventIndices = names.map(name => this.#eventIndex(name))
@@ -302,7 +300,6 @@ export class CallgrindProfileBuilder {
     }
   }
 
-  /** Declares the subposition columns cost lines start with. */
   #setPositions(rest: string): void {
     const columns = rest.split(/\s+/u).filter(name => name.length > 0)
     this.#subpositionCount = columns.length
@@ -435,7 +432,6 @@ export class CallgrindProfileBuilder {
     return values
   }
 
-  /** Adds a pending `calls=` and its inclusive cost to the arc. */
   #addCallCost(
     caller: CallgrindFunction,
     pendingCall: ReadCall,

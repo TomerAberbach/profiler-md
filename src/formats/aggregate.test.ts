@@ -225,7 +225,6 @@ describe(`pairing a diff's profiles`, () => {
   })
 })
 
-/** A JFR recording with one event of each of {@link types}, all in one method. */
 const jfrRecording = (types: (`cpu` | `lock` | `alloc` | `live`)[]) =>
   makeJfr({
     methods: [{ name: `work`, className: `com.example.W` }],

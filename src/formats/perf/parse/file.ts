@@ -32,7 +32,6 @@ import type { Mapping, ProcessMaps } from './mapping.ts'
  */
 type FileSection = { offset: number; size: number }
 
-/** One record of the data section. */
 type PerfRecord = {
   type: number
   misc: number
@@ -664,7 +663,6 @@ export class PerfFile {
     return file
   }
 
-  /** Notes that a process replaced its address space by an `execve`. */
   #addExec(record: PerfRecord, processes: RecordedProcesses): void {
     const { payload, payloadEnd } = record
     if (payload + 4 > payloadEnd) {

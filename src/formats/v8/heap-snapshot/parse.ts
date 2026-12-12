@@ -26,7 +26,6 @@ import type {
 import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
 
-/** Describes the structure/encoding of the flat arrays. */
 const isV8HeapSnapshotMeta = object({
   /** Names for each field in a node record. */
   node_fields: isArray,
@@ -57,10 +56,8 @@ const isV8HeapSnapshot = object({
   snapshot: object({
     meta: isV8HeapSnapshotMeta,
 
-    /** Number of nodes encoded in `nodes`. */
     node_count: isUnknown,
 
-    /** Number of edges encoded in `edges`. */
     edge_count: isUnknown,
   }),
 

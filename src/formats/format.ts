@@ -43,7 +43,6 @@ export type AggregatedInputPair = {
   match: unknown
 }
 
-/** Diffs each of {@link pairs}, returning the differences as Markdown. */
 export const formatAggregatedDiff = (
   pairs: AggregatedInputPair[],
   options: NormalizedProfileToMdOptions,
@@ -171,7 +170,6 @@ const makeDiffFormattingProfileToMdOptions = (
   return { ...options, baseURL: shared.inferred?.url, sourceMaps }
 }
 
-/** Resolves the formatting options for {@link inputs}. */
 const makeFormattingProfileToMdOptions = (
   options: NormalizedProfileToMdOptions,
   inputs: AggregatedInput[],

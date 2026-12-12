@@ -9,7 +9,6 @@ import { formats, formatSpecs } from './registry.ts'
 import type { Format } from './registry.ts'
 import type { Detect, FormatSpec, Parse } from './spec.ts'
 
-/** An input a format recognized and parsed during auto-detection. */
 export type DetectedInput = ParseResult & { format: Format }
 
 /**

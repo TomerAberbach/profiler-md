@@ -186,7 +186,6 @@ const cancelUnread = async (data: AsyncProfileData): Promise<void> => {
  */
 type Decompressed<Data> = { data: Data; compressed: boolean }
 
-/** Strips the compression the magic bytes identify. */
 export const decompressIdentified = (
   bytes: Uint8Array,
   maxSize: number = Number.POSITIVE_INFINITY,
@@ -422,7 +421,6 @@ const peekStream = async (
   return { head: headOf(chunks, length), chunks }
 }
 
-/** The first {@link length} bytes of {@link chunks}. */
 const headOf = (chunks: Uint8Array[], length: number): Uint8Array =>
   chunks.length === 1
     ? chunks[0]!.subarray(0, length)

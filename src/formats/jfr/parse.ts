@@ -591,7 +591,6 @@ class JfrParser {
     this.#resolve(pools, stackPool, rawEvents)
   }
 
-  /** Returns the recording accumulated from every parsed chunk. */
   public finish(): Jfr {
     const byteCount = this.#bytesAfterChunks ?? this.#queue.length
     if (
