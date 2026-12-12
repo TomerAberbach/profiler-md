@@ -56,11 +56,11 @@ $ARGUMENTS
 - Let a row or category through a non-diff filter or threshold when either side
   passes it. A row shows when either side's entry passes `showEntry`
   (`showDiffEntity`). A category qualifies and sorts by the larger side's share
-  (`subsectionDiffCategories` and `largerSideShare` in
-  `src/modalities/category.ts`). A missing side counts as `0`
+  (`subsectionCategories`, passed a function per side, and `sortDiffCategories`
+  in `src/modalities/category.ts`). A missing side counts as `0`
 
 - Show a column, measure, or metric only when both sides record it, as
-  `timeMeasures` in `src/modalities/trace/format.ts` does for CPU time. A side
+  `measuresOf` in `src/modalities/trace/format.ts` does for CPU time. A side
   that records none would read as `0`, a value nothing measured. Rows and
   categories, which both sides can record, follow the either-side rule above
 
@@ -77,8 +77,9 @@ $ARGUMENTS
 
 2. Check whether another modality already has a diff version of the same feature
    (e.g. `Lines` and `Callers` exist in both call stack profile and call graph
-   diffs). If one does, generalize its helper into `src/modalities/format.ts` or
-   `src/modalities/diff.ts` and use it from both, instead of copying it
+   diffs). If one does, generalize its helper into `src/modalities/function/`
+   when both rank functions, and otherwise into `src/modalities/format.ts` or
+   `src/modalities/diff.ts`, and use it from both, instead of copying it
 
 3. Decide, and state to the user before writing code:
    - Whether the feature is a ranking or a breakdown (see "Rankings and
@@ -98,8 +99,8 @@ $ARGUMENTS
 
 4. Extract what the non-diff section inlines and the diff twin needs: row
    builders, prose, and the per-direction objects (see `FunctionDirection` in
-   `src/modalities/call-stack-profile/format.ts`, and `CALLER_ARCS` in
-   `src/modalities/call-graph/format.ts`). Generalize the row type so it holds
+   `src/modalities/function/ranking.ts`, and `Neighbors` in
+   `src/modalities/function/neighbors.ts`). Generalize the row type so it holds
    its side's entity, and render a location as a `locationCell` rather than a
    text cell, so the diff table shows `base → current`
 
@@ -111,16 +112,17 @@ $ARGUMENTS
 
 6. Implement the pairing. At the top of `format<Modality>Diff`, build a matcher
    that pairs rows across the sides once, and pass it down with the other
-   per-diff arguments (`DiffDetailArgs`). Represent each paired row as
+   per-diff arguments (e.g. `DiffSection` in
+   `src/modalities/heap-snapshot/format.ts`). Represent each paired row as
    `Diff<Row>`, `{ base?, current? }`, with an absent side meaning the row is
    new or removed
 
 7. Implement the twin `formatDiffX`. Build each `Diff<Row>` from a per-side row
    builder and render it with `formatDiffTable` in `src/modalities/table.ts`,
    which inserts `Change` and `Delta` from the column marked `primary` at the
-   column marked `changeDeltaBefore`. Build a breakdown under ranked functions
-   for each entity `shownDiffEntities` returns, and pass it to
-   `formatDiffMeasureSections` as `detailSections`
+   column marked `changeDeltaBefore`. Build the breakdowns under ranked entities
+   in the `formatDetailSections` passed to `formatDiffMeasureSections`, which
+   receives the entities the ranking shows
 
 8. Where the diff formats the feature's text, record any notation the text uses,
    as the non-diff path does (e.g. `ShownRetainerPaths` in
@@ -180,8 +182,8 @@ heading.
   partition is more than a table and its category subsections (e.g. the call
   stack ranking's common call stack), pass its formatter to
   `formatDiffPartitionSections` instead. Category subsections repeat each
-  partition's ranking within each category. `isRepeatedByCategory` drops a table
-  a category subsection repeats
+  partition's ranking within each category. `formatOverallTable` drops a table a
+  category subsection repeats
 - A breakdown stays one table of at most `Math.ceil(topN / 4)` rows, the same
   cap as non-diff output. `selectLargestChanges` ranks its rows by the size of
   the change in either direction and drops unchanged rows. Each `%` cell reads
@@ -214,9 +216,9 @@ To score a pairing:
 - Find each base row's counterpart by mapping its positions through the ground
   truth's `PositionMap` and `SourceReferenceMap` in `position.ts`, and add a
   table per kind of ground truth: same code, version change, and synthetic edits
-  (`TableName` in `table.ts`, `groupTables` in `index.ts`, and `evaluateInputs`
-  in `pair.ts`). Leave a row unscored when a position it is keyed by has no
-  known counterpart
+  (`TableName` in `table.ts`, `groupTables` in `index.ts`, and `evaluatePair` in
+  `pair.ts`). Leave a row unscored when a position it is keyed by has no known
+  counterpart
 - Apply the synthetic edits to the rows' positions too, and score only the rows
   with a position in the edited source reference
 - Weight each row by its share of its input's total, so a mistake on a large row

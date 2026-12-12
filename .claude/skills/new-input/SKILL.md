@@ -41,7 +41,8 @@ If loaded from `/new-format`, skip step 1 and return to that workflow after step
    language (`<lang>.sh`, sharing the `_common.sh` helpers), then run
    `pnpm generate-inputs <langs>`:
    - Write each output through `try emit <out> <capture_fn>`, and end with
-     `verify_pairs`
+     `verify_pairs`. Pass `copy_from_run` as the `capture_fn` of a run that
+     writes several inputs
    - Put the workload's own source files in `scripts/inputs/assets/<lang>/`.
      NEVER reorder the lines of an existing one, because committed inputs record
      their line numbers
