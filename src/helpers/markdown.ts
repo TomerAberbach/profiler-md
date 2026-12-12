@@ -189,11 +189,6 @@ export const nodeText = (node: Nodes): string => {
   return `children` in node ? node.children.map(nodeText).join(``) : ``
 }
 
-export const formatSectionGroup = (
-  header: RootContent[],
-  sections: RootContent[],
-): RootContent[] => (sections.length === 0 ? [] : [...header, ...sections])
-
 export type Header = string | { content: Phrase; align: `left` | `right` }
 
 export const table = (

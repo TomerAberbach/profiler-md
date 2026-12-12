@@ -15,18 +15,16 @@ import type {
   FunctionIdMatcher,
   LineMatcher,
 } from '../diff.ts'
-import {
-  breakdownLimit,
-  FUNCTION_NOUN,
-  selectLargestChanges,
-} from '../format.ts'
 import type { NamedFunction } from '../format.ts'
 import { phraseOf } from '../measure.ts'
 import type { Metric } from '../metric.ts'
 import {
+  breakdownLimit,
   breakdownSentence,
   formatBreakdown,
   formatRanking,
+  FUNCTION_NOUN,
+  selectLargestChanges,
 } from '../ranking.ts'
 import type { AggregatedProfileEntry } from '../registry.ts'
 import { formatRows, showsEntity } from '../view.ts'
@@ -122,8 +120,7 @@ export const formatHottestFunctions = <Func extends RankedFunction>(
   const categories = subsectionCategories(
     functions,
     view.options.minCategoryShare,
-    ({ base }) => (base ? selfValueOf(measure.base, base) : 0),
-    ({ current }) => (current ? selfValueOf(measure.current, current) : 0),
+    (fn, side) => selfValueOf(measure[side], fn),
   )
   return section({
     title: `Hottest functions`,

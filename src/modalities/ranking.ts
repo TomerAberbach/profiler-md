@@ -4,17 +4,9 @@ import { paragraph, phrasing } from '../helpers/markdown.ts'
 import type { Phrase } from '../helpers/markdown.ts'
 import { section } from '../helpers/section.ts'
 import type { Block } from '../helpers/section.ts'
-import { formatCategory, rankEntities, repeatsRanking } from './category.ts'
-import type { EntityRanking } from './category.ts'
+import type { FormattingProfileToMdOptions } from '../options.ts'
+import { formatCategory } from './category.ts'
 import type { Diff, DiffSides } from './diff.ts'
-import {
-  diffRankings,
-  diffRankingSentence,
-  rankingSentence,
-  selectLargestChanges,
-  unchangedDiffSentence,
-} from './format.ts'
-import type { EntityNoun } from './format.ts'
 import type { MetricImprovement } from './metric.ts'
 import type { EntryCategory } from './registry.ts'
 import type { Table } from './table.ts'
@@ -24,8 +16,24 @@ import type { View } from './view.ts'
 /** An entity a view ranks, which the entry filter shows. */
 type RankedEntity<Entry> = Diff<Entry> & { category?: EntryCategory }
 
-/** What a section ranks entities by, and how its rows format. */
-type Ranking<Entry, Entity extends RankedEntity<Entry>> = {
+type Ranking<Entry, Entity> = RankingSection<Entity> & {
+  entities: readonly Entity[]
+  valueOf: (entry: Entry, side: keyof DiffSides) => number
+
+  /** Whether a single input ranks an entity whose recorded value is 0. */
+  ranksZeros?: boolean
+}
+
+/** The noun for a kind of entity, as a sentence about a ranking states it. */
+export type EntityNoun = { singular: string; plural: string }
+
+export const FUNCTION_NOUN: EntityNoun = {
+  singular: `function`,
+  plural: `Functions`,
+}
+
+/** A ranking's words, and how the entities it shows format. */
+type RankingSection<Entity> = {
   title: Phrase
   nouns: EntityNoun
 
@@ -35,111 +43,89 @@ type Ranking<Entry, Entity extends RankedEntity<Entry>> = {
   /** {@link description} for a single entity, where the two differ. */
   singularDescription?: Phrase
   improvement: MetricImprovement
-  entities: readonly Entity[]
-  valueOf: (entry: Entry, side: keyof DiffSides) => number
 
   /** The categories with a ranking of their own. */
   categories?: readonly EntryCategory[]
 
   /** The self value a category's share is of, e.g. "self samples". */
   selfValueNoun?: Phrase
-  formatEntities: (entities: Entity[]) => Block
+
+  /** Formats some of {@link shownEntities}, all that the rankings show. */
+  formatEntities: (entities: Entity[], shownEntities: Entity[]) => Block
 
   /** The sections breaking down the distinct entities the rankings show. */
-  formatBreakdowns?: (entities: Entity[]) => Block
+  formatBreakdowns?: (shownEntities: Entity[]) => Block
 }
 
 /**
  * The entities with the largest values, or in a diff the largest change in each
  * direction, overall and within each category. An entity with no value on
- * either side is left out.
+ * either side is left out, unless {@link Ranking.ranksZeros}.
  */
 export const formatRanking = <Entry, Entity extends RankedEntity<Entry>>(
   view: View,
   ranking: Ranking<Entry, Entity>,
 ): Block => {
-  const { valueOf, formatEntities } = ranking
-  const valued = ranking.entities
-    .map((entity): ValuedEntity<Entity> => ({
-      entity,
-      category: entity.category,
-      baseValue: entity.base ? valueOf(entity.base, `base`) : 0,
-      currentValue: entity.current ? valueOf(entity.current, `current`) : 0,
-    }))
-    .filter(
-      ({ baseValue, currentValue }) => baseValue !== 0 || currentValue !== 0,
-    )
+  const keepsZeros = view.type === `single` && ranking.ranksZeros === true
+  const valued = ranking.entities.flatMap((entity): ChangedEntity<Entity>[] => {
+    const base = entity.base ? ranking.valueOf(entity.base, `base`) : 0
+    const current = entity.current
+      ? ranking.valueOf(entity.current, `current`)
+      : 0
+    return keepsZeros || base !== 0 || current !== 0
+      ? [{ entity, category: entity.category, change: current - base }]
+      : []
+  })
   if (valued.length === 0) {
     return []
   }
-
-  const contents: RankingContents<Entity> = {
-    ...ranking,
+  return (view.type === `single` ? formatLargestValues : formatLargestChanges)(
+    view,
     valued,
-    formatValued: valued => formatEntities(valued.map(({ entity }) => entity)),
-  }
-  return view.type === `single`
-    ? formatLargestValues(view, contents)
-    : formatLargestChanges(view, contents)
+    ranking,
+  )
 }
 
-type ValuedEntity<Entity> = {
+type ChangedEntity<Entity> = {
   entity: Entity
   category: EntryCategory | undefined
-  baseValue: number
-  currentValue: number
-}
-
-const changeOf = ({ baseValue, currentValue }: ValuedEntity<unknown>): number =>
-  currentValue - baseValue
-
-type RankingContents<Entity> = Pick<
-  Ranking<never, Entity & RankedEntity<never>>,
-  | `title`
-  | `nouns`
-  | `description`
-  | `singularDescription`
-  | `improvement`
-  | `categories`
-  | `selfValueNoun`
-> & {
-  valued: ValuedEntity<Entity>[]
-  formatValued: (valued: ValuedEntity<Entity>[]) => Block
-  formatBreakdowns?: (entities: Entity[]) => Block
+  change: number
 }
 
 const formatLargestValues = <Entity>(
   { options: { topN, minCategoryShare } }: View,
+  valued: ChangedEntity<Entity>[],
   {
     title,
     nouns,
     description,
-    valued,
     categories = [],
     selfValueNoun = ``,
-    formatValued,
+    formatEntities,
     formatBreakdowns = () => [],
-  }: RankingContents<Entity>,
+  }: RankingSection<Entity>,
 ): Block => {
-  const ranking = rankEntities({
-    entities: valued,
-    categories,
-    valueOf: changeOf,
-    topN,
-  })
+  const ranking = rankEntities(valued, categories, topN)
+  const shownEntities = entitiesOf(
+    [...distinctEntities([ranking])].sort(
+      (left, right) => Math.abs(right.change) - Math.abs(left.change),
+    ),
+  )
+  const formatRanked = (ranked: ChangedEntity<Entity>[]) =>
+    formatEntities(entitiesOf(ranked), shownEntities)
   return section({
     title,
     intro: paragraph(rankingSentence(nouns.plural, description)),
     children: [
-      formatOverall(ranking, formatValued),
+      formatOverall(ranking, formatRanked),
       section({
         title: `Categories`,
         intro: paragraph(
           phrasing`Categories accounting for at least ${formatPercent(minCategoryShare)} of ${selfValueNoun}.`,
         ),
-        children: formatCategories(ranking, formatValued),
+        children: formatCategories(ranking, formatRanked),
       }),
-      formatBreakdowns(ranking.displayedEntities.map(({ entity }) => entity)),
+      formatBreakdowns(shownEntities),
     ],
   })
 }
@@ -150,31 +136,30 @@ const formatLargestValues = <Entity>(
  */
 const formatLargestChanges = <Entity>(
   { options: { topN, minCategoryShare } }: View,
+  valued: ChangedEntity<Entity>[],
   {
     title,
     nouns,
     description,
     singularDescription = description,
     improvement,
-    valued,
     categories = [],
     selfValueNoun = ``,
-    formatValued,
+    formatEntities,
     formatBreakdowns = () => [],
-  }: RankingContents<Entity>,
+  }: RankingSection<Entity>,
 ): Block => {
   const partitions = diffRankings(improvement)
     .map(({ change, title }) => ({
       change,
       title,
-      ranking: rankEntities({
-        entities: valued.filter(entity =>
-          change === `increase` ? changeOf(entity) > 0 : changeOf(entity) < 0,
+      ranking: rankEntities(
+        valued.filter(entity =>
+          change === `increase` ? entity.change > 0 : entity.change < 0,
         ),
         categories,
-        valueOf: changeOf,
         topN,
-      }),
+      ),
     }))
     .filter(({ ranking }) => ranking.rankedEntities.length > 0)
   if (partitions.length === 0) {
@@ -186,12 +171,11 @@ const formatLargestChanges = <Entity>(
     })
   }
 
-  const shownEntities = new Set(
-    partitions.flatMap(({ ranking }) => [
-      ...ranking.rankedEntities,
-      ...ranking.categoryRankings.flatMap(({ entities }) => entities),
-    ]),
+  const shownEntities = entitiesOf(
+    distinctEntities(partitions.map(({ ranking }) => ranking)),
   )
+  const formatRanked = (ranked: ChangedEntity<Entity>[]) =>
+    formatEntities(entitiesOf(ranked), shownEntities)
   return section({
     title,
     children: [
@@ -208,15 +192,106 @@ const formatLargestChanges = <Entity>(
               : sentence,
           ),
           children: [
-            formatOverall(ranking, formatValued),
-            formatCategories(ranking, formatValued),
+            formatOverall(ranking, formatRanked),
+            formatCategories(ranking, formatRanked),
           ],
         })
       }),
-      formatBreakdowns(Array.from(shownEntities, ({ entity }) => entity)),
+      formatBreakdowns(shownEntities),
     ],
   })
 }
+
+const entitiesOf = <Entity>(
+  valued: Iterable<ChangedEntity<Entity>>,
+): Entity[] => Array.from(valued, ({ entity }) => entity)
+
+/** One of a diff's two rankings: the change it ranks, and its heading. */
+type DiffRanking = {
+  change: DiffChange
+  title: string
+}
+
+/** A direction of change between a diff's two sides. */
+type DiffChange = `increase` | `decrease`
+
+/**
+ * The two rankings a diff shows for a measure in {@link improvement}'s metric,
+ * in the order they are shown: what the metric's improvement direction calls
+ * worse first, or the increases first where that direction is unknown.
+ *
+ * A heading names the change itself wherever that direction is unknown, so
+ * the output never calls a change an improvement it cannot measure as one.
+ */
+const diffRankings = (
+  improvement: MetricImprovement,
+): [DiffRanking, DiffRanking] => {
+  switch (improvement) {
+    case `decrease`:
+      return [
+        { change: `increase`, title: `Regressions` },
+        { change: `decrease`, title: `Improvements` },
+      ]
+    case `increase`:
+      return [
+        { change: `decrease`, title: `Regressions` },
+        { change: `increase`, title: `Improvements` },
+      ]
+    case `unknown`:
+      return [
+        { change: `increase`, title: `Increases` },
+        { change: `decrease`, title: `Decreases` },
+      ]
+  }
+}
+
+const rankingSentence = (plural: string, description: Phrase): Phrase =>
+  phrasing`${plural} with the most ${description}.`
+
+const diffRankingSentence = (
+  plural: string,
+  change: DiffChange,
+  description: Phrase,
+): Phrase => phrasing`${plural} with the largest ${change} in ${description}.`
+
+/** The sentence standing in for a diff ranking where nothing changed. */
+export const unchangedDiffSentence = (
+  singular: string,
+  description: Phrase,
+): Phrase => phrasing`No ${singular} differed in ${description}.`
+
+type EntityRanking<Entity> = {
+  rankedEntities: Entity[]
+  categoryRankings: { category: EntryCategory; entities: Entity[] }[]
+}
+
+const rankEntities = <Entity>(
+  entities: ChangedEntity<Entity>[],
+  categories: readonly EntryCategory[],
+  topN: number,
+): EntityRanking<ChangedEntity<Entity>> => {
+  const sizeOf = (entity: ChangedEntity<Entity>) => Math.abs(entity.change)
+  const rankedEntities = selectTopN(entities, topN, sizeOf)
+  const categoryRankings = categories.map(category => ({
+    category,
+    entities: selectTopN(
+      entities.filter(entity => entity.category === category),
+      topN,
+      sizeOf,
+    ),
+  }))
+  return { rankedEntities, categoryRankings }
+}
+
+const distinctEntities = <Entity>(
+  rankings: readonly EntityRanking<Entity>[],
+): Set<Entity> =>
+  new Set(
+    rankings.flatMap(({ rankedEntities, categoryRankings }) => [
+      ...rankedEntities,
+      ...categoryRankings.flatMap(({ entities }) => entities),
+    ]),
+  )
 
 /**
  * A ranking's entities. A category subsection ranking exactly those entities
@@ -227,6 +302,17 @@ const formatOverall = <Entity>(
   formatEntities: (entities: Entity[]) => Block,
 ): Block =>
   repeatsRanking(ranking) ? [] : formatEntities(ranking.rankedEntities)
+
+/** Whether a category's ranking shows exactly the overall ranking's entities. */
+const repeatsRanking = <Entity>({
+  rankedEntities,
+  categoryRankings,
+}: EntityRanking<Entity>): boolean =>
+  categoryRankings.some(
+    ({ entities }) =>
+      entities.length === rankedEntities.length &&
+      entities.every((entity, index) => entity === rankedEntities[index]),
+  )
 
 const formatCategories = <Entity>(
   { categoryRankings }: EntityRanking<Entity>,
@@ -300,3 +386,23 @@ export const selectLargest = <Row>(
   type === `single`
     ? selectTopN(rows, limit, changeOf)
     : selectLargestChanges(rows, limit, changeOf)
+
+/**
+ * Selects at most {@link limit} of {@link items}, ranked by the size of their
+ * change either way. An item whose value did not change is left out.
+ */
+export const selectLargestChanges = <Item>(
+  items: Item[],
+  limit: number,
+  changeOf: (item: Item) => number,
+): Item[] =>
+  selectTopN(
+    items.filter(item => changeOf(item) !== 0),
+    limit,
+    item => Math.abs(changeOf(item)),
+  )
+
+/** The most rows a breakdown shows, a quarter of the top N. */
+export const breakdownLimit = ({
+  topN,
+}: Pick<FormattingProfileToMdOptions, `topN`>): number => Math.ceil(topN / 4)

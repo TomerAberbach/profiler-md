@@ -1,51 +1,45 @@
-import type { Heading, PhrasingContent, RootContent } from 'mdast'
-import {
-  formatArrow,
-  formatBytes,
-  formatBytesDelta,
-  formatCount,
-  formatCountArrow,
-} from '../../helpers/format.ts'
+import type { RootContent } from 'mdast'
+import { formatBytes, formatBytesDelta } from '../../helpers/format.ts'
 import { selectTopN } from '../../helpers/heap.ts'
 import {
-  formatSectionGroup,
-  heading,
   inlineCode,
   nameLocationPhrasing,
   paragraph,
   phrasing,
 } from '../../helpers/markdown.ts'
+import type { Phrase } from '../../helpers/markdown.ts'
+import { formatBlock, section } from '../../helpers/section.ts'
+import type { Block } from '../../helpers/section.ts'
 import { formatSourceLocation } from '../../location.ts'
 import type { FileReference, SourceLocation } from '../../location.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
-import {
-  formatRankingTables,
-  rankEntities,
-  sortDiffCategories,
-  subsectionCategories,
-} from '../category.ts'
+import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
 import { mapDiff } from '../diff.ts'
-import type { EntryDiff } from '../diff.ts'
+import type { Diff } from '../diff.ts'
+import { formatBaseURLNote } from '../format.ts'
+import { BYTES_METRIC } from '../metrics.ts'
 import {
   breakdownLimit,
-  formatBaseURLNote,
-  formatDiffMeasureSections,
-  rankingSentence,
-  resolveEntryFilter,
-  selectDiffEntities,
+  breakdownSentence,
+  formatBreakdown,
+  formatRanking,
+  FUNCTION_NOUN,
+  selectLargest,
   selectLargestChanges,
-  showDiffEntity,
-  shownDiffEntities,
-} from '../format.ts'
-import type { DiffMeasureSectionsArgs } from '../format.ts'
-import { BYTES_METRIC } from '../metrics.ts'
-import { formatDiffTable, formatTable } from '../table.ts'
-import type { Table } from '../table.ts'
+} from '../ranking.ts'
+import {
+  formatCountSides,
+  formatRows,
+  formatSides,
+  formatViewTitle,
+  resolveViewFilter,
+  showsEntity,
+} from '../view.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedHeapSnapshot,
   AggregatedHeapSnapshotRetainingEntity,
-  AggregatedHeapSnapshotString,
   NodeStats,
   RetainerPathEdge,
   RetainerPathStep,
@@ -59,6 +53,7 @@ import {
   shownRetainedNodes,
 } from './aggregate.ts'
 import {
+  currentHeapSnapshot,
   groupConstructorNodes,
   hasUnknownValue,
   matchConstructorRetainerGroups,
@@ -76,7 +71,6 @@ import type {
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
-  RetainerGroup,
 } from './diff.ts'
 import {
   categoryColumns,
@@ -86,62 +80,93 @@ import {
   retainedColumns,
   stringColumns,
 } from './table.ts'
-import type { FunctionRow, StringRow } from './table.ts'
-import type { HeapSnapshotNodeCategory, NodeLabel } from './type.ts'
+import type { FunctionRow, RetainedRow, StringRow } from './table.ts'
+import type { NodeLabel } from './type.ts'
 
 export const formatHeapSnapshot = (
   snapshot: AggregatedHeapSnapshot,
   options: FormattingProfileToMdOptions,
+): RootContent[] => formatView(`single`, currentHeapSnapshot(snapshot), options)
+
+export const formatHeapSnapshotDiff = (
+  diff: AggregatedHeapSnapshotDiff,
+  options: FormattingProfileToMdOptions,
+): RootContent[] => formatView(`diff`, diff, options)
+
+/** A view of heap snapshots, with what every section formats from. */
+type HeapSnapshotView = View & {
+  sides: AggregatedHeapSnapshotDiff
+  hasLocation: boolean
+  shownPaths: ShownRetainerPaths
+}
+
+const formatView = (
+  type: View[`type`],
+  diff: AggregatedHeapSnapshotDiff,
+  options: FormattingProfileToMdOptions,
 ): RootContent[] => {
-  const sectionOptions = resolveEntryFilter({
-    options,
-    formatsAnyEntry:
-      snapshot.constructors.length > 0 ||
-      snapshot.functions.length > 0 ||
-      snapshot.strings.length > 0,
-    showsAnyEntry: showEntry =>
-      snapshot.constructors.some(constructor =>
-        showEntry(constructor, snapshot.context),
-      ) ||
-      snapshot.functions.some(fn => showEntry(fn, snapshot.context)) ||
-      snapshot.strings.some(string => showEntry(string, snapshot.context)),
-    entities: `node`,
-  })
-  const shownPaths = new ShownRetainerPaths(new RetainerPaths(sectionOptions))
-  const section = {
-    snapshot,
-    hasLocation: hasAnyLocation(snapshot),
+  const filteredView = resolveViewFilter(
+    { type, sides: diff, options },
+    {
+      entities: [
+        ...diff.constructors,
+        ...diff.functions,
+        ...diff.base.strings.map(base => ({ base })),
+        ...diff.current.strings.map(current => ({ current })),
+      ],
+      noun: `node`,
+    },
+  )
+  const shownPaths = new ShownRetainerPaths(
+    new RetainerPaths(filteredView.options),
+  )
+  const view: HeapSnapshotView = {
+    ...filteredView,
+    hasLocation: hasAnyLocation(diff),
     shownPaths,
-    options: sectionOptions,
   }
-  const sections = [
-    ...formatLargestConstructors(section),
-    ...formatLargestFunctions(section),
-    ...formatLargestStrings(section),
-  ]
-  return [
-    heading(1, `Heap snapshot`),
-    ...formatOverallSummary(snapshot),
-    ...formatBaseURLNote(options),
-    ...formatSeveralPathsNote(shownPaths),
-    ...sections,
-  ]
+  return formatBlock(
+    section({
+      title: formatViewTitle(view, `Heap snapshot`),
+      children: [
+        formatSummary(view),
+        formatBaseURLNote(options),
+        () => formatSeveralPathsNote(shownPaths),
+        formatLargestConstructors(view),
+        formatLargestFunctions(view),
+        formatLargestStrings(view),
+      ],
+    }),
+    1,
+  )
 }
 
-/** What every section of a heap snapshot formats from. */
-type SnapshotSection = {
-  snapshot: AggregatedHeapSnapshot
-  hasLocation: boolean
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
-}
-
-/** What every section of a heap snapshot diff formats from. */
-type DiffSection = {
-  diff: AggregatedHeapSnapshotDiff
-  hasLocation: boolean
-  shownPaths: ShownRetainerPaths
-  options: FormattingProfileToMdOptions
+const formatSummary = (view: HeapSnapshotView): Block => {
+  const { base, current, nodeCategoryToStats } = view.sides
+  const categoryTable =
+    nodeCategoryToStats.size === 0
+      ? []
+      : formatRows(
+          view,
+          categoryColumns,
+          sortDiffCategories(nodeCategoryToStats, [
+            {
+              valueOf: ({ size }) => size,
+              baseTotal: base.heldSize,
+              currentTotal: current.heldSize,
+            },
+          ]).map(([category, stats]) =>
+            mapDiff(stats, ({ size, nodeCount }, side) => ({
+              category,
+              size,
+              nodeCount,
+              total: view.sides[side].heldSize,
+            })),
+          ),
+        )
+  return view.type === `single` && nodeCategoryToStats.size === 0
+    ? []
+    : [paragraph(formatSummaryLine(view)), categoryTable]
 }
 
 /** The nodes the snapshot records, which excludes the nodes the parser added. */
@@ -152,164 +177,46 @@ const recordedNodeCount = ({
     .values()
     .reduce((sum, { nodeCount }) => sum + nodeCount, 0)
 
-const formatOverallSummary = (
-  snapshot: AggregatedHeapSnapshot,
-): RootContent[] => {
-  const { heldSize, edgeCount, nodeCategoryToStats, unreachableStats } =
-    snapshot
-  const largestNodeCategories = [...nodeCategoryToStats].sort(
-    ([, stats1], [, stats2]) => stats2.size - stats1.size,
-  )
-  if (largestNodeCategories.length === 0) {
-    return []
-  }
-
-  return [
-    paragraph(
-      `Held ${formatBytes(heldSize)} over ${formatCount(
-        recordedNodeCount(snapshot),
-        `node`,
-      )} and ${formatCount(edgeCount, `edge`)}${formatUnreachable(
-        unreachableStats,
-      )}.`,
-    ),
-    formatTable(
-      categoryColumns,
-      largestNodeCategories.map(([category, stats]) => ({
-        category,
-        size: stats.size,
-        nodeCount: stats.nodeCount,
-        total: heldSize,
-      })),
-    ),
-  ]
-}
-
-const formatUnreachable = ({ size, nodeCount }: NodeStats): string => {
-  if (nodeCount === 0) {
-    return ``
-  }
-
-  const nodes = formatCount(nodeCount, `unreachable node`)
-  return size === 0
-    ? `, including ${nodes}`
-    : `, including ${formatBytes(size)} from ${nodes}`
-}
-
-export const formatHeapSnapshotDiff = (
-  diff: AggregatedHeapSnapshotDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => {
-  const sectionOptions = resolveEntryFilter({
-    options,
-    showsAnyEntry: showEntry =>
-      [diff.constructors, diff.functions].some(entities =>
-        entities.some((entity: AggregatedHeapSnapshotEntityDiff) =>
-          showDiffEntity(entity, diff, showEntry),
-        ),
-      ) ||
-      [diff.base, diff.current].some(({ strings, context }) =>
-        strings.some(string => showEntry(string, context)),
-      ),
-    formatsAnyEntry:
-      diff.constructors.length > 0 ||
-      diff.functions.length > 0 ||
-      diff.base.strings.length > 0 ||
-      diff.current.strings.length > 0,
-    entities: `node`,
-  })
-  const shownPaths = new ShownRetainerPaths(new RetainerPaths(sectionOptions))
-  const section = {
-    diff,
-    hasLocation: hasAnyLocation(diff),
-    shownPaths,
-    options: sectionOptions,
-  }
-  const sections = [
-    ...formatDiffConstructors(section),
-    ...formatDiffFunctions(section),
-    ...formatDiffStrings(section),
-  ]
-  return [
-    heading(1, `Heap snapshot diff`),
-    ...formatDiffSummary(diff),
-    ...formatBaseURLNote(options),
-    ...formatSeveralPathsNote(shownPaths),
-    ...sections,
-  ]
-}
-
-const formatDiffSummary = (diff: AggregatedHeapSnapshotDiff): RootContent[] => [
-  paragraph(formatDiffSummaryLine(diff)),
-  ...formatDiffCategoryTable(diff),
-]
-
-const formatDiffSummaryLine = ({
-  base,
-  current,
-}: AggregatedHeapSnapshotDiff): string =>
-  `Held ${formatArrow(
+const formatSummaryLine = (view: HeapSnapshotView): string => {
+  const { base, current } = view.sides
+  const heldChange =
+    view.type === `single`
+      ? ``
+      : formatChange(base.heldSize, current.heldSize, formatBytesDelta)
+  return `Held ${formatSides(
+    view,
     formatBytes(base.heldSize),
     formatBytes(current.heldSize),
-  )}${formatChange(
-    base.heldSize,
-    current.heldSize,
-    formatBytesDelta,
-  )} over ${formatCountArrow(
+  )}${heldChange} over ${formatCountSides(
+    view,
     recordedNodeCount(base),
     recordedNodeCount(current),
     `node`,
-  )} and ${formatCountArrow(base.edgeCount, current.edgeCount, `edge`)}${formatDiffUnreachable(
+  )} and ${formatCountSides(view, base.edgeCount, current.edgeCount, `edge`)}${formatUnreachable(
+    view,
     base.unreachableStats,
     current.unreachableStats,
   )}.`
+}
 
-const formatDiffUnreachable = (base: NodeStats, current: NodeStats): string => {
+const formatUnreachable = (
+  view: View,
+  base: NodeStats,
+  current: NodeStats,
+): string => {
   if (base.nodeCount === 0 && current.nodeCount === 0) {
     return ``
   }
 
-  const nodes = formatCountArrow(
+  const nodes = formatCountSides(
+    view,
     base.nodeCount,
     current.nodeCount,
     `unreachable node`,
   )
   return base.size === 0 && current.size === 0
     ? `, including ${nodes}`
-    : `, including ${formatArrow(
-        formatBytes(base.size),
-        formatBytes(current.size),
-      )} from ${nodes}`
-}
-
-const formatDiffCategoryTable = (
-  diff: AggregatedHeapSnapshotDiff,
-): RootContent[] => {
-  const { nodeCategoryToStats, base, current } = diff
-  if (nodeCategoryToStats.size === 0) {
-    return []
-  }
-
-  const categories = sortDiffCategories(nodeCategoryToStats, [
-    {
-      valueOf: ({ size }) => size,
-      baseTotal: base.heldSize,
-      currentTotal: current.heldSize,
-    },
-  ])
-  return [
-    formatDiffTable(
-      categoryColumns,
-      categories.map(([category, stats]) =>
-        mapDiff(stats, ({ size, nodeCount }, side) => ({
-          category,
-          size,
-          nodeCount,
-          total: diff[side].heldSize,
-        })),
-      ),
-    ),
-  ]
+    : `, including ${formatSides(view, formatBytes(base.size), formatBytes(current.size))} from ${nodes}`
 }
 
 const hasAnyLocation = ({
@@ -394,450 +301,168 @@ class ShownRetainerPaths {
  * The note explaining the several retainers and several instance paths steps,
  * which any section showing retainer paths can contain.
  */
-const formatSeveralPathsNote = ({
-  edgeTypes,
-}: ShownRetainerPaths): RootContent[] =>
+const formatSeveralPathsNote = ({ edgeTypes }: ShownRetainerPaths): Block =>
   edgeTypes.has(`several-retainers`) || edgeTypes.has(`several-instance-paths`)
-    ? [
-        paragraph(
-          phrasing`${inlineCode(`B ←(several paths)– A`)} means ${inlineCode(`A`)} retains ${inlineCode(`B`)} only through other nodes, and ${inlineCode(`(several C paths)`)} means every path passes through an instance of ${inlineCode(`C`)}, though no single instance retains ${inlineCode(`B`)}.`,
-        ),
-      ]
+    ? paragraph(
+        phrasing`${inlineCode(`B ←(several paths)– A`)} means ${inlineCode(`A`)} retains ${inlineCode(`B`)} only through other nodes, and ${inlineCode(`(several C paths)`)} means every path passes through an instance of ${inlineCode(`C`)}, though no single instance retains ${inlineCode(`B`)}.`,
+      )
     : []
 
-const formatLargestConstructors = (section: SnapshotSection): RootContent[] => {
-  const { snapshot, options } = section
+const formatLargestConstructors = (view: HeapSnapshotView): Block => {
+  const constructors = view.sides.constructors.filter(constructor =>
+    showsEntity(view, constructor),
+  )
   // Resolved once for both rankings: a category qualifies for a subsection by
   // its share of the shown constructors' summed self size, which the ranking it
   // appears under doesn't change.
   const categories = subsectionCategories(
-    snapshot.constructors.filter(constructor =>
-      options.showEntry(constructor, snapshot.context),
-    ),
-    options.minCategoryShare,
-    constructor => constructor.selfSize,
+    constructors,
+    view.options.minCategoryShare,
+    ({ selfSize }) => selfSize,
   )
-
-  return formatSectionGroup(
-    [heading(2, `Largest constructors`)],
-    [SELF_SIZE, RETAINED_SIZE].flatMap(size =>
-      formatLargestSizeConstructors(section, categories, size),
+  const retainerGroupsOf = constructorRetainerGroups(view)
+  return section({
+    title: `Largest constructors`,
+    children: [SELF_SIZE, RETAINED_SIZE].map(size =>
+      formatRanking(view, {
+        title: size.title,
+        nouns: { singular: `constructor`, plural: `Constructors` },
+        description: size.description,
+        improvement: BYTES_METRIC.improvement,
+        entities: constructors,
+        valueOf: size.sizeOf,
+        ranksZeros: true,
+        categories,
+        selfValueNoun: `self size`,
+        formatEntities: ranked =>
+          formatRows(
+            view,
+            constructorColumns(view.hasLocation, view.options),
+            ranked.map(constructor =>
+              mapDiff(constructor, (entity, side) => ({
+                entity,
+                size: size.sizeOf(entity),
+                total: view.sides[side].heldSize,
+                instanceCount: entity.instanceOrdinals.length,
+              })),
+            ),
+          ),
+        formatBreakdowns: shown =>
+          formatRetainerPaths(view, shown, size, retainerGroupsOf),
+      }),
     ),
-  )
+  })
 }
 
 /** One constructor size, self or retained. */
 type ConstructorSize = {
-  sizeOf: (node: { selfSize: number; retainedSize: number }) => number
-  prose: RankingProse
-}
-
-/** A ranking's heading, and the prose naming what it ranks and by what. */
-type RankingProse = {
-  headingLevel: number
   title: string
-  plural: string
-  singular: string
-
-  /** What ranks the entities, e.g. "instance bytes, excluding referenced nodes". */
   description: string
+  sizeOf: (node: { selfSize: number; retainedSize: number }) => number
 }
 
 const RETAINED_DESCRIPTION = `instance bytes, including nodes only the instances keep alive`
 
 const SELF_SIZE: ConstructorSize = {
-  sizeOf: node => node.selfSize,
-  prose: {
-    headingLevel: 3,
-    title: `Self size`,
-    plural: `Constructors`,
-    singular: `constructor`,
-    description: `instance bytes, excluding referenced nodes`,
-  },
+  title: `Self size`,
+  description: `instance bytes, excluding referenced nodes`,
+  sizeOf: ({ selfSize }) => selfSize,
 }
 
 const RETAINED_SIZE: ConstructorSize = {
-  sizeOf: node => node.retainedSize,
-  prose: {
-    headingLevel: 3,
-    title: `Retained size`,
-    plural: `Constructors`,
-    singular: `constructor`,
-    description: RETAINED_DESCRIPTION,
-  },
-}
-
-const FUNCTIONS_PROSE: RankingProse = {
-  headingLevel: 2,
-  title: `Largest functions`,
-  plural: `Functions`,
-  singular: `function`,
+  title: `Retained size`,
   description: RETAINED_DESCRIPTION,
+  sizeOf: ({ retainedSize }) => retainedSize,
 }
 
-const STRINGS_PROSE: RankingProse = {
-  headingLevel: 2,
-  title: `Largest strings`,
-  plural: `Strings`,
-  singular: `string`,
-  description: `bytes`,
-}
-
-/** A ranking's heading, followed by its ranking sentence. */
-const formatRankingHeader = (prose: RankingProse): RootContent[] => [
-  heading(prose.headingLevel, prose.title),
-  paragraph(rankingSentence(prose.plural, prose.description)),
-]
-
-/**
- * The heading and sentence opening the retainer paths of a constructor
- * ranking.
- */
-const retainerPathsHeader = (
-  size: ConstructorSize,
-  ranking: `with the largest` | `with the largest change in`,
-): RootContent[] => [
-  heading(4, `Retainer paths`),
-  paragraph(
-    `Retainer paths ${ranking} contribution to each constructor's ${size.prose.title.toLowerCase()}.`,
-  ),
-]
-
-/**
- * The heading and sentence opening the retained nodes of a function ranking,
- * followed by {@link notes}.
- */
-const retainedNodesHeader = (
-  ranking: `with the largest` | `with the largest change in`,
-  notes: PhrasingContent[] = [],
-): RootContent[] => [
-  heading(3, `Retained nodes`),
-  paragraph(
-    phrasing`Retained nodes ${ranking} contribution to each function's retained size.${notes}`,
-  ),
-]
-
-const formatLargestSizeConstructors = (
-  section: SnapshotSection,
-  categories: HeapSnapshotNodeCategory[],
-  size: ConstructorSize,
-): RootContent[] => {
-  const { snapshot, hasLocation, options } = section
-  const { sizeOf, prose } = size
-  const { heldSize, constructors, context } = snapshot
-
-  const ranking = rankEntities({
-    entities: constructors.filter(constructor =>
-      options.showEntry(constructor, context),
-    ),
-    categories,
-    valueOf: sizeOf,
-    topN: options.topN,
-  })
-  if (ranking.rankedEntities.length === 0) {
-    return []
-  }
-
-  const largestInstanceSections = ranking.displayedEntities.flatMap(
-    constructor =>
-      formatLargestConstructorInstances(section, constructor, size),
-  )
-
-  return [
-    ...formatRankingHeader(prose),
-    ...formatRankingTables({
-      ranking,
-      formatEntityTable: entities =>
-        formatTable(
-          constructorColumns(hasLocation, options),
-          entities.map(constructor => ({
-            entity: constructor,
-            size: sizeOf(constructor),
-            total: heldSize,
-            instanceCount: constructor.instanceOrdinals.length,
-          })),
-        ),
-      headingLevel: 4,
-      selfValueNoun: `self size`,
-      minCategoryShare: options.minCategoryShare,
-    }),
-    ...formatSectionGroup(
-      retainerPathsHeader(size, `with the largest`),
-      largestInstanceSections,
-    ),
-  ]
-}
-
-const formatLargestConstructorInstances = (
-  { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
-  constructor: AggregatedHeapSnapshotRetainingEntity,
-  size: ConstructorSize,
-): RootContent[] => {
-  const { sizeOf } = size
-  const largestRetainerGroups = selectTopN(
-    groupConstructorNodes(
-      snapshot,
-      constructor,
-      formatRetainerName(constructor, options),
-      shownPaths.paths,
-      options,
-    ).filter(group => hasSize(group, size)),
-    breakdownLimit(options),
-    sizeOf,
-  )
-  if (largestRetainerGroups.length === 0) {
-    return []
-  }
-
-  const constructorSize = sizeOf(constructor)
-  return [
-    formatEntityHeading(5, constructor, hasLocation, options),
-    formatTable(
-      constructorRetainerGroupColumns,
-      largestRetainerGroups.map(group => ({
-        size: sizeOf(group),
-        total: constructorSize,
-        nodeCount: group.nodeCount,
-        retainerPath: shownPaths.ofPath(
-          retainerGroupLabel(group, snapshot, constructor),
-          group.path,
-        ),
-      })),
-    ),
-  ]
-}
-
-const formatLargestFunctions = (section: SnapshotSection): RootContent[] => {
-  const { snapshot, hasLocation, shownPaths, options } = section
-  const { functions, context } = snapshot
-
-  const largestFunctions = selectTopN(
-    functions.filter(fn => options.showEntry(fn, context)),
-    options.topN,
-    fn => fn.retainedSize,
-  )
-  if (largestFunctions.length === 0) {
-    return []
-  }
-
-  const retainedSections = largestFunctions.flatMap(fn =>
-    formatFunctionRetainedNodes(section, fn),
-  )
-
-  return [
-    ...formatRankingHeader(FUNCTIONS_PROSE),
-    formatTable(
-      functionColumns(hasLocation, options),
-      largestFunctions.map(fn => functionRowOf(fn, snapshot, shownPaths)),
-    ),
-    ...formatSectionGroup(
-      retainedNodesHeader(`with the largest`),
-      retainedSections,
-    ),
-  ]
-}
-
-const formatFunctionRetainedNodes = (
-  { snapshot, hasLocation, shownPaths, options }: SnapshotSection,
-  fn: AggregatedHeapSnapshotRetainingEntity,
-): RootContent[] => {
-  const retainedNodes = selectTopN(
-    [...shownRetainedNodes(fn, snapshot, options)],
-    breakdownLimit(options),
-    ({ node }) => node.selfSize,
-  )
-  if (retainedNodes.length === 0) {
-    return []
-  }
-
-  const functionName = formatRetainerName(fn, options)
-  return [
-    formatEntityHeading(4, fn, hasLocation, options),
-    formatTable(
-      retainedColumns(`Path`, hasLocation, options),
-      retainedNodes.map(retainedNode => ({
-        entity: retainedNode.node,
-        size: retainedNode.node.selfSize,
-        retainedSize: retainedNode.node.retainedSize,
-        total: fn.retainedSize,
-        path: shownPaths.ofRetainedNode(snapshot, retainedNode, functionName),
-      })),
-    ),
-  ]
-}
-
-const formatLargestStrings = ({
-  snapshot,
-  shownPaths,
-  options,
-}: SnapshotSection): RootContent[] => {
-  const { strings, context } = snapshot
-  const mergedStrings = mergeShownStrings(
-    strings.filter(string => options.showEntry(string, context)),
-    shownPaths.paths.pathOfNodeIn(snapshot),
-  )
-  const selfSizeOf = (string: MergedHeapSnapshotString) => string.selfSize
-  const ranking = rankEntities({
-    entities: mergedStrings,
-    categories: subsectionCategories(
-      mergedStrings,
-      options.minCategoryShare,
-      selfSizeOf,
-    ),
-    valueOf: selfSizeOf,
-    topN: options.topN,
-  })
-  if (ranking.rankedEntities.length === 0) {
-    return []
-  }
-
-  // Resolved across every displayed string, so all the tables share a column.
-  const hasValues = ranking.displayedEntities.some(
-    string => string.name !== undefined,
-  )
-  return [
-    ...formatRankingHeader(STRINGS_PROSE),
-    ...formatRankingTables({
-      ranking,
-      formatEntityTable: entities =>
-        formatTable(
-          stringColumns(hasValues),
-          entities.map(string => stringRowOf(string, snapshot, shownPaths)),
-        ),
-      headingLevel: 3,
-      selfValueNoun: `self size`,
-      minCategoryShare: options.minCategoryShare,
-    }),
-  ]
-}
-
-/**
- * Merges the strings that share a value. Merges those without a known value only
- * when they share a size, a retainer path, and any placeholder, or they would all
- * be one row.
- */
-const mergeShownStrings = (
-  strings: AggregatedHeapSnapshotString[],
-  pathOf: (nodeOrdinal: number) => number,
-): MergedHeapSnapshotString[] => [
-  ...mergeStrings(
-    strings.filter(string => !hasUnknownValue(string)),
-    stringValueKey,
-  ).values(),
-  ...mergeStrings(
-    strings.filter(hasUnknownValue),
-    ({ id, name, selfSize }) => `${selfSize}:${pathOf(id)}:${name}`,
-  ).values(),
-]
-
-const formatDiffConstructors = (section: DiffSection): RootContent[] => {
-  const { diff, shownPaths, options } = section
-  // Resolved once for both rankings: a category qualifies for a subsection by
-  // its share of the shown constructors' summed self size, which the ranking it
-  // appears under doesn't change.
-  const categories = subsectionCategories(
-    diff.constructors.filter(entity =>
-      showDiffEntity(entity, diff, options.showEntry),
-    ),
-    options.minCategoryShare,
-    entity => entity.base?.selfSize ?? 0,
-    entity => entity.current?.selfSize ?? 0,
-  )
-
-  // Both rankings break down the same groups.
-  const constructorToGroupDiffs = new Map<
-    AggregatedHeapSnapshotEntityDiff,
-    EntryDiff<DiffedConstructorRetainerGroup>[]
-  >()
-  const retainerGroupDiffsOf: ConstructorRetainerGroupDiffs = constructor => {
-    let groupDiffs = constructorToGroupDiffs.get(constructor)
-    if (!groupDiffs) {
-      groupDiffs = matchConstructorRetainerGroups(
-        diff,
-        constructor,
-        shownPaths.paths,
-        options,
-      )
-      constructorToGroupDiffs.set(constructor, groupDiffs)
-    }
-    return groupDiffs
-  }
-
-  return formatSectionGroup(
-    [heading(2, `Largest constructors`)],
-    [SELF_SIZE, RETAINED_SIZE].flatMap(size =>
-      formatDiffSizeConstructors(
-        section,
-        categories,
-        retainerGroupDiffsOf,
-        size,
-      ),
-    ),
-  )
-}
-
-type ConstructorRetainerGroupDiffs = (
+type ConstructorRetainerGroups = (
   constructor: AggregatedHeapSnapshotEntityDiff,
-) => EntryDiff<DiffedConstructorRetainerGroup>[]
+) => Diff<DiffedConstructorRetainerGroup>[]
 
-const formatDiffSizeConstructors = (
-  section: DiffSection,
-  categories: HeapSnapshotNodeCategory[],
-  retainerGroupDiffsOf: ConstructorRetainerGroupDiffs,
-  size: ConstructorSize,
-): RootContent[] => {
-  const { diff, hasLocation, shownPaths, options } = section
-  const { sizeOf, prose } = size
-  const ranking = selectDiffEntities(
-    diff.constructors,
-    sizeOf,
-    diff,
-    options,
-    categories,
-  )
-
-  const rowOf = (constructor: AggregatedHeapSnapshotEntityDiff) =>
-    mapDiff(constructor, (entity, side) => ({
-      entity,
-      size: sizeOf(entity),
-      total: diff[side].heldSize,
-      instanceCount: entity.instanceOrdinals.length,
-    }))
-
-  return formatDiffEntitySections({
-    prose,
-    columns: constructorColumns(hasLocation, options),
-    ranking,
-    rowOf,
-    formatDetailSections: constructors =>
-      formatSectionGroup(
-        retainerPathsHeader(size, `with the largest change in`),
-        constructors.flatMap(constructor =>
-          formatDiffEntityGroups({
-            section,
-            entity: constructor,
-            groupDiffs: retainerGroupDiffsOf(constructor).filter(
-              ({ base, current = base }) => hasSize(current!, size),
-            ),
-            sizeOf,
-            countOf: group => group.nodeCount,
-            totalOf: sizeOf,
-            headingLevel: 5,
-            columns: constructorRetainerGroupColumns,
-            rowOf: (group, size, total, side) => ({
-              size,
-              total,
-              nodeCount: group.nodeCount,
-              retainerPath: shownPaths.ofPath(
-                retainerGroupLabel(group, diff[side], constructor),
-                group.path,
-              ),
-            }),
-          }),
-        ),
-      ),
-  })
+/**
+ * Returns a function that groups a constructor's nodes by their retainer paths,
+ * memoized because both constructor rankings break down the same groups.
+ */
+const constructorRetainerGroups = ({
+  type,
+  sides,
+  shownPaths: { paths },
+  options,
+}: HeapSnapshotView): ConstructorRetainerGroups => {
+  const constructorToGroups = new Map<
+    AggregatedHeapSnapshotEntityDiff,
+    Diff<DiffedConstructorRetainerGroup>[]
+  >()
+  return constructor => {
+    let groups = constructorToGroups.get(constructor)
+    if (!groups) {
+      groups =
+        type === `single`
+          ? groupConstructorNodes(
+              sides.current,
+              constructor.current,
+              formatRetainerName(constructor, options),
+              paths,
+              options,
+            ).map(current => ({ current }))
+          : matchConstructorRetainerGroups(sides, constructor, paths, options)
+      constructorToGroups.set(constructor, groups)
+    }
+    return groups
+  }
 }
+
+const formatRetainerPaths = (
+  view: HeapSnapshotView,
+  constructors: AggregatedHeapSnapshotEntityDiff[],
+  size: ConstructorSize,
+  retainerGroupsOf: ConstructorRetainerGroups,
+): Block =>
+  formatBreakdown(view, {
+    title: `Retainer paths`,
+    sentence: breakdownSentence(
+      view,
+      `Retainer paths`,
+      `each constructor's ${size.title.toLowerCase()}`,
+    ),
+    entities: constructors,
+    nameOf: constructor => formatEntityName(view, constructor),
+    rowsOf: constructor =>
+      selectLargest(
+        view,
+        retainerGroupsOf(constructor).filter(({ base, current = base }) =>
+          hasSize(current!, size),
+        ),
+        breakdownLimit(view.options),
+        // A snapshot's groups of 0 B keep the order it records them in.
+        view.type === `single`
+          ? ({ current }) => size.sizeOf(current!)
+          : group => groupChange(group, size),
+      ).map(group =>
+        mapDiff(group, (group, side) => ({
+          size: size.sizeOf(group),
+          // Only a constructor a side has groups nodes on it.
+          total: size.sizeOf(constructor[side]!),
+          nodeCount: group.nodeCount,
+          retainerPath: view.shownPaths.ofPath(
+            retainerGroupLabel(group, view.sides[side], constructor),
+            group.path,
+          ),
+        })),
+      ),
+    columns: constructorRetainerGroupColumns,
+  })
+
+/**
+ * The change in a group's size, or in its nodes where the size did not change,
+ * scaled so it ranks below any change in size, which is at least 1 B.
+ */
+const groupChange = (
+  { base, current }: Diff<DiffedConstructorRetainerGroup>,
+  { sizeOf }: ConstructorSize,
+): number =>
+  (current ? sizeOf(current) : 0) - (base ? sizeOf(base) : 0) ||
+  Number.EPSILON * ((current?.nodeCount ?? 0) - (base?.nodeCount ?? 0))
 
 /**
  * The label a constructor's retainer group's path starts from: a jointly
@@ -866,41 +491,27 @@ const hasSize = (
   size: ConstructorSize,
 ): boolean => size === RETAINED_SIZE || node === undefined
 
-const formatDiffFunctions = (section: DiffSection): RootContent[] => {
-  const { diff, hasLocation, shownPaths, options } = section
-  const ranking = selectDiffEntities(
-    diff.functions,
-    fn => fn.retainedSize,
-    diff,
-    options,
-  )
-
-  const rowOf = (fn: AggregatedHeapSnapshotEntityDiff) =>
-    mapDiff(fn, (entity, side) => functionRowOf(entity, diff[side], shownPaths))
-
-  return formatDiffEntitySections({
-    prose: FUNCTIONS_PROSE,
-    columns: functionColumns(hasLocation, options),
-    ranking,
-    rowOf,
-    formatDetailSections: functions => {
-      const withinPaths = new RetainerPaths(options, { mergesElements: true })
-      const sections = functions.flatMap(fn =>
-        formatDiffFunctionRetainedNodes(section, fn, withinPaths),
-      )
-      return formatSectionGroup(
-        retainedNodesHeader(
-          `with the largest change in`,
-          // Only a path within a dominator groups an array's elements.
-          shownPaths.edgeTypes.has(`any-element`)
-            ? phrasing` ${inlineCode(`[]`)} stands for any element of an array.`
-            : [],
+const formatLargestFunctions = (view: HeapSnapshotView): Block =>
+  formatRanking(view, {
+    title: `Largest functions`,
+    nouns: FUNCTION_NOUN,
+    description: RETAINED_DESCRIPTION,
+    improvement: BYTES_METRIC.improvement,
+    entities: view.sides.functions.filter(fn => showsEntity(view, fn)),
+    valueOf: (fn: DiffedHeapSnapshotEntity) => fn.retainedSize,
+    ranksZeros: true,
+    formatEntities: ranked =>
+      formatRows(
+        view,
+        functionColumns(view.hasLocation, view.options),
+        ranked.map(fn =>
+          mapDiff(fn, (entity, side) =>
+            functionRowOf(entity, view.sides[side], view.shownPaths),
+          ),
         ),
-        sections,
-      )
-    },
+      ),
+    formatBreakdowns: shown => formatRetainedNodes(view, shown),
   })
-}
 
 /** A function's row on one side, counting its distinct retainer paths. */
 const functionRowOf = (
@@ -927,134 +538,145 @@ const pathCellsOf = (
   examplePath: shownPaths.ofNode(snapshot, id),
 })
 
-const formatDiffFunctionRetainedNodes = (
-  section: DiffSection,
+/**
+ * The retained nodes of each function. A diff groups them by what stays the
+ * same across its sides, so a group's path ends at the function.
+ */
+const formatRetainedNodes = (
+  view: HeapSnapshotView,
+  functions: AggregatedHeapSnapshotEntityDiff[],
+): Block => {
+  const { type, hasLocation, shownPaths, options } = view
+  const sentence = breakdownSentence(
+    view,
+    `Retained nodes`,
+    `each function's retained size`,
+  )
+  const withinPaths = new RetainerPaths(options, { mergesElements: true })
+  return formatBreakdown(view, {
+    title: `Retained nodes`,
+    // Only a path within a dominator groups an array's elements.
+    sentence: () =>
+      shownPaths.edgeTypes.has(`any-element`)
+        ? phrasing`${sentence} ${inlineCode(`[]`)} stands for any element of an array.`
+        : sentence,
+    entities: functions,
+    nameOf: fn => formatEntityName(view, fn),
+    rowsOf: fn =>
+      type === `single`
+        ? retainedNodeRows(view, fn.current!)
+        : retainedNodeGroupRows(view, fn, withinPaths),
+    columns: retainedColumns(
+      type === `single` ? `Path` : `Path to function`,
+      hasLocation,
+      options,
+    ),
+  })
+}
+
+const retainedNodeRows = (
+  { sides: { current: snapshot }, shownPaths, options }: HeapSnapshotView,
+  fn: AggregatedHeapSnapshotRetainingEntity,
+): Diff<RetainedRow>[] => {
+  const functionName = formatRetainerName(fn, options)
+  return selectTopN(
+    [...shownRetainedNodes(fn, snapshot, options)],
+    breakdownLimit(options),
+    ({ node }) => node.selfSize,
+  ).map(retainedNode => ({
+    current: {
+      entity: retainedNode.node,
+      size: retainedNode.node.selfSize,
+      retainedSize: retainedNode.node.retainedSize,
+      total: fn.retainedSize,
+      path: shownPaths.ofRetainedNode(snapshot, retainedNode, functionName),
+    },
+  }))
+}
+
+const retainedNodeGroupRows = (
+  { sides, shownPaths, options }: HeapSnapshotView,
   fn: AggregatedHeapSnapshotEntityDiff,
   withinPaths: RetainerPaths,
-): RootContent[] => {
-  const { diff, hasLocation, shownPaths, options } = section
-  return formatDiffEntityGroups({
-    section,
-    entity: fn,
-    groupDiffs: matchFunctionRetainedNodeGroups(diff, fn, withinPaths, options),
-    sizeOf: group => group.selfSize,
-    totalOf: side => side.retainedSize,
-    headingLevel: 4,
-    columns: retainedColumns(`Path to function`, hasLocation, options),
-    rowOf: (group, size, total) => ({
-      entity: group.node,
-      retainedSize: group.retainedSize,
-      path: shownPaths.ofSteps(group.node, withinPaths.stepsOf(group.path)),
-      size,
-      total,
-    }),
+): Diff<RetainedRow>[] =>
+  selectLargestChanges(
+    matchFunctionRetainedNodeGroups(sides, fn, withinPaths, options),
+    breakdownLimit(options),
+    ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
+  ).map(group =>
+    mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
+      entity: node,
+      size: selfSize,
+      retainedSize,
+      // Only a function a side has groups nodes on it.
+      total: fn[side]!.retainedSize,
+      path: shownPaths.ofSteps(node, withinPaths.stepsOf(path)),
+    })),
+  )
+
+const formatLargestStrings = (view: HeapSnapshotView): Block => {
+  const { type, sides, shownPaths, options } = view
+  const strings =
+    type === `single`
+      ? mergeShownStrings(view).map((current): HeapSnapshotStringDiff => ({
+          category: current.category,
+          current,
+        }))
+      : matchStrings(sides, shownPaths.paths, options)
+  return formatRanking(view, {
+    title: `Largest strings`,
+    nouns: { singular: `string`, plural: `Strings` },
+    description: `bytes`,
+    improvement: BYTES_METRIC.improvement,
+    entities: strings,
+    valueOf: (string: MergedHeapSnapshotString) => string.selfSize,
+    ranksZeros: true,
+    categories: subsectionCategories(
+      strings,
+      options.minCategoryShare,
+      ({ selfSize }) => selfSize,
+    ),
+    selfValueNoun: `self size`,
+    formatEntities: (ranked, shown) =>
+      formatRows(
+        view,
+        // Resolved across every shown string, so all the tables share a column.
+        stringColumns(
+          shown.some(({ base, current = base }) => current!.name !== undefined),
+        ),
+        ranked.map(string =>
+          mapDiff(string, (merged, side) =>
+            stringRowOf(merged, sides[side], shownPaths),
+          ),
+        ),
+      ),
   })
 }
 
 /**
- * An entity's groups whose size changed the most either way, paired across the
- * sides.
- *
- * It groups every shown node, because a group's change needs its whole
- * size on both sides. It formats only the paths of the groups it shows.
+ * Merges the strings that share a value. Merges those without a known value only
+ * when they share a size, a retainer path, and any placeholder, or they would all
+ * be one row.
  */
-const formatDiffEntityGroups = <Group extends RetainerGroup, Row>({
-  section: { hasLocation, options },
-  entity,
-  groupDiffs,
-  sizeOf,
-  countOf = () => 0,
-  totalOf,
-  headingLevel,
-  columns,
-  rowOf,
-}: {
-  section: DiffSection
-  entity: AggregatedHeapSnapshotEntityDiff
-  groupDiffs: EntryDiff<Group>[]
-  sizeOf: (group: Group) => number
-
-  /**
-   * The group's instances, which rank a group whose size did not change below
-   * every group whose size did.
-   */
-  countOf?: (group: Group) => number
-
-  /** The size a group's share is of. */
-  totalOf: (entity: DiffedHeapSnapshotEntity) => number
-  headingLevel: Heading[`depth`]
-  columns: Table<Row>
-  rowOf: (
-    group: Group,
-    size: number,
-    total: number,
-    side: `base` | `current`,
-  ) => Row
-}): RootContent[] => {
-  const changedGroups = selectLargestChanges(
-    groupDiffs,
-    breakdownLimit(options),
-    ({ base, current }) =>
-      // Falls back to the change in instances where the size did not change,
-      // scaled so it ranks below any change in size, which is at least 1 B.
-      (current ? sizeOf(current) : 0) - (base ? sizeOf(base) : 0) ||
-      Number.EPSILON *
-        ((current ? countOf(current) : 0) - (base ? countOf(base) : 0)),
-  )
-  if (changedGroups.length === 0) {
-    return []
-  }
-
-  return [
-    formatEntityHeading(headingLevel, entity, hasLocation, options),
-    formatDiffTable(
-      columns,
-      changedGroups.map(groupDiff =>
-        mapDiff(groupDiff, (group, side) =>
-          // Only an entity a side has groups nodes on it.
-          rowOf(group, sizeOf(group), totalOf(entity[side]!), side),
-        ),
-      ),
-    ),
-  ]
-}
-
-const formatDiffStrings = ({
-  diff,
+const mergeShownStrings = ({
+  sides: { current: snapshot },
   shownPaths,
-  options,
-}: DiffSection): RootContent[] => {
-  const strings = matchStrings(diff, shownPaths.paths, options)
-  const categories = subsectionCategories(
-    strings,
-    options.minCategoryShare,
-    entity => entity.base?.selfSize ?? 0,
-    entity => entity.current?.selfSize ?? 0,
+  options: { showEntry },
+}: HeapSnapshotView): MergedHeapSnapshotString[] => {
+  const strings = snapshot.strings.filter(string =>
+    showEntry(string, snapshot.context),
   )
-
-  const ranking = selectDiffEntities(
-    strings,
-    string => string.selfSize,
-    diff,
-    options,
-    categories,
-  )
-
-  const rowOf = (string: HeapSnapshotStringDiff) =>
-    mapDiff(string, (merged, side) =>
-      stringRowOf(merged, diff[side], shownPaths),
-    )
-
-  // Resolved across every displayed string, so all the tables share a column.
-  const hasValues = shownDiffEntities(BYTES_METRIC.improvement, ranking).some(
-    ({ base, current = base }) => current!.name !== undefined,
-  )
-  return formatDiffEntitySections({
-    prose: STRINGS_PROSE,
-    columns: stringColumns(hasValues),
-    ranking,
-    rowOf,
-  })
+  const pathOf = shownPaths.paths.pathOfNodeIn(snapshot)
+  return [
+    ...mergeStrings(
+      strings.filter(string => !hasUnknownValue(string)),
+      stringValueKey,
+    ).values(),
+    ...mergeStrings(
+      strings.filter(hasUnknownValue),
+      ({ id, name, selfSize }) => `${selfSize}:${pathOf(id)}:${name}`,
+    ).values(),
+  ]
 }
 
 const stringRowOf = (
@@ -1068,47 +690,19 @@ const stringRowOf = (
   ...pathCellsOf(entity, snapshot, shownPaths),
 })
 
-/**
- * Formats one diffed entity ranking under its {@link RankingProse}.
- *
- * Every heap snapshot ranking measures bytes, so a decrease is an improvement
- * in all of them.
- */
-const formatDiffEntitySections = <Entity, Row>({
-  prose,
-  ...args
-}: { prose: RankingProse } & Pick<
-  DiffMeasureSectionsArgs<Entity, Row>,
-  `columns` | `ranking` | `rowOf` | `formatDetailSections`
->): RootContent[] =>
-  formatDiffMeasureSections({
-    ...args,
-    headingLevel: prose.headingLevel,
-    title: prose.title,
-    description: prose.description,
-    entities: { singular: prose.singular, plural: prose.plural },
-    improvement: BYTES_METRIC.improvement,
-    selfValueNoun: `self size`,
-  })
-
-type NamedEntity = {
-  name: string
-  nameLocation?: FileReference
-  location?: SourceLocation
+const formatEntityName = (
+  { hasLocation, options }: HeapSnapshotView,
+  entity: {
+    name: string
+    nameLocation?: FileReference
+    location?: SourceLocation
+  },
+): Phrase => {
+  const name = formatRetainerName(entity, options)
+  return hasLocation
+    ? nameLocationPhrasing(
+        name,
+        inlineCode(formatSourceLocation(entity.location, options)),
+      )
+    : [inlineCode(name)]
 }
-
-const formatEntityHeading = (
-  headingLevel: number,
-  entity: NamedEntity,
-  hasLocation: boolean,
-  options: FormattingProfileToMdOptions,
-): Heading =>
-  heading(
-    headingLevel,
-    hasLocation
-      ? nameLocationPhrasing(
-          formatRetainerName(entity, options),
-          inlineCode(formatSourceLocation(entity.location, options)),
-        )
-      : [inlineCode(formatRetainerName(entity, options))],
-  )

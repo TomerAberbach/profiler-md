@@ -126,7 +126,7 @@ export const functionColumns = (
 ]
 
 /** A retained node's row, located at its function or constructor. */
-type RetainedRow = SizeRow & {
+export type RetainedRow = SizeRow & {
   entity: LabeledEntity
   retainedSize: number
   path: string
