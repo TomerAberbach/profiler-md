@@ -32,7 +32,7 @@ of any modality.
 | **Parse**           | Convert raw input bytes to a parsed input                                                                                | deserialize                   |
 | **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                               | row, item                     |
 | **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                               | skip count                    |
-| **Rejection**       | A format's failure to parse an input it was specified for or recognized during detection                                 | refusal                       |
+| **Rejection**       | A format's failure to parse an input it was specified for, recognized, or was the fallback format for                    | refusal                       |
 | **Placeholder**     | A value a profiler writes in a frame's or node's field to mean the information is unknown                                | sentinel, dummy               |
 | **Detect**          | Infer an input's format or origin when the user doesn't specify one                                                      | sniff, guess                  |
 | **Marker entry**    | An entry carrying evidence unique to an origin; the unit of detection                                                    | signature, signal             |
@@ -40,6 +40,7 @@ of any modality.
 | **Origin evidence** | What detection resolved an input's origin by: a specified origin, a marker entry, an origin hint, or the fallback origin | forced origin (for specified) |
 | **Entry**           | A name + location pair; the unit of filtering                                                                            | —                             |
 | **Category**        | A classification of an entity in an input, drawn from a closed set per entity type                                       | type, group                   |
+| **Fallback format** | The format an input's name states, which the input is parsed as when no format accepts its content                       | —                             |
 | **Fallback origin** | The origin a format resolves to when no specific origin matches any entry                                                | default origin                |
 | **Normalize**       | An origin's rewrite of a raw stack frame (split packed names, move misfiled positions, drop pseudo-frames)               | clean, fix up                 |
 | **Prepare**         | Create a raw input's aggregators and detect its origin, the step before aggregating                                      | —                             |

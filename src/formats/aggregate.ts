@@ -31,6 +31,9 @@ export type PreparedInputs = {
   aggregators: InputAggregator<AggregatedInput>[]
   context: ProfileToMdContext
   recordTally: ParseResult[`recordTally`]
+
+  /** Why no format accepted the content, when the format is the fallback format. */
+  detectError?: unknown
 }
 
 /** Creates each parsed input's aggregator and detects the origin across them. */

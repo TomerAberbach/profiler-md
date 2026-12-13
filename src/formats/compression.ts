@@ -93,22 +93,34 @@ export const withBufferedDecompressed = <Result>(
   data: ProfileData,
   attempt: (data: string | Uint8Array) => Result,
   maxSize: number = Number.POSITIVE_INFINITY,
-): Result => {
-  if (typeof data === `string`) {
-    return attempt(data)
-  }
+): Result =>
+  attemptBuffered(bufferDecompressed(data, maxSize), attempt, maxSize)
 
-  const { data: bytes, compressed } = decompressIdentified(
-    dataToBytes(data),
-    maxSize,
-  )
+/**
+ * Strips the compression {@link data}'s magic bytes identify, and buffers the
+ * rest so that several calls of {@link attemptBuffered} can read it.
+ */
+export const bufferDecompressed = (
+  data: ProfileData,
+  maxSize: number,
+): Decompressed<string | Uint8Array> =>
+  typeof data === `string`
+    ? { data, compressed: false }
+    : decompressIdentified(dataToBytes(data), maxSize)
+
+/** Runs {@link attempt}, retrying it on the data decoded as brotli. */
+export const attemptBuffered = <Result>(
+  { data, compressed }: Decompressed<string | Uint8Array>,
+  attempt: (data: string | Uint8Array) => Result,
+  maxSize: number,
+): Result => {
   try {
-    return attempt(bytes)
+    return attempt(data)
   } catch (error: unknown) {
-    if (compressed) {
+    if (compressed || typeof data === `string`) {
       throw error
     }
-    return retryAsBrotli(bytes, error, attempt, maxSize)
+    return retryAsBrotli(data, error, attempt, maxSize)
   }
 }
 
@@ -117,8 +129,8 @@ export const withBufferedDecompressed = <Result>(
  * the decoder.
  *
  * A brotli retry re-reads the data, so it runs only for an uncompressed
- * `Blob`. Use {@link withBufferedDecompressedAsync} where the attempt itself
- * reads the data several times.
+ * `Blob`. Use {@link bufferDecompressedAsync} where the attempt itself reads
+ * the data several times.
  */
 export const withDecompressedAsync = async <Result>(
   data: AsyncProfileData,
@@ -141,29 +153,39 @@ export const withDecompressedAsync = async <Result>(
 }
 
 /**
- * The {@link withDecompressedAsync} version for an attempt that reads the
- * data several times, buffering a stream so every read returns the same bytes.
+ * The async version of {@link bufferDecompressed}. A `Blob` is left unread,
+ * because it can be read several times.
  */
-export const withBufferedDecompressedAsync = async <Result>(
+export const bufferDecompressedAsync = async (
   data: AsyncProfileData,
-  attempt: (data: Blob | Uint8Array) => Promise<Result>,
-  maxSize: number = Number.POSITIVE_INFINITY,
-): Promise<Result> => {
+  maxSize: number,
+): Promise<Decompressed<Blob | Uint8Array>> => {
   const { data: decompressed, compressed } = await decompressIdentifiedAsync(
     data,
     maxSize,
   )
-  const buffered =
-    decompressed instanceof Blob
-      ? decompressed
-      : await streamToUint8Array(decompressed)
+  return {
+    data:
+      decompressed instanceof Blob
+        ? decompressed
+        : await streamToUint8Array(decompressed),
+    compressed,
+  }
+}
+
+/** The async version of {@link attemptBuffered}. */
+export const attemptBufferedAsync = async <Result>(
+  { data, compressed }: Decompressed<Blob | Uint8Array>,
+  attempt: (data: Blob | Uint8Array) => Promise<Result>,
+  maxSize: number,
+): Promise<Result> => {
   try {
-    return await attempt(buffered)
+    return await attempt(data)
   } catch (error: unknown) {
     if (compressed) {
       throw error
     }
-    return await retryAsBrotliAsync(buffered, error, attempt, maxSize)
+    return await retryAsBrotliAsync(data, error, attempt, maxSize)
   }
 }
 
@@ -184,7 +206,7 @@ const cancelUnread = async (data: AsyncProfileData): Promise<void> => {
  * `compressed` states whether a codec was stripped, so an attempt that fails
  * on data known to be gzip or LZ4 skips the brotli retry.
  */
-type Decompressed<Data> = { data: Data; compressed: boolean }
+export type Decompressed<Data> = { data: Data; compressed: boolean }
 
 export const decompressIdentified = (
   bytes: Uint8Array,
@@ -371,6 +393,10 @@ const tryDecompressBrotliAsync = async (
   }
   return decompressed.size > 0 ? decompressed : undefined
 }
+
+/** {@link filename} without the extension of a codec this package strips. */
+export const stripCompressionExtension = (filename: string): string =>
+  filename.replace(/\.(?:br|gz|lz4)$/iu, ``)
 
 const isGzip = (bytes: Uint8Array): boolean => startsWith(bytes, GZIP_MAGIC)
 

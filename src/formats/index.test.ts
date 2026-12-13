@@ -4,7 +4,11 @@ import { ProfilerMdError } from '../error.ts'
 import { streamOf } from '../helpers/testing.ts'
 import { selfTimeTables } from '../modalities/call-stack-profile/testing.ts'
 import type { ProfileToMdOptions } from '../options.ts'
-import { expectLogs, ORIGIN_CANDIDATES_LOG } from '../testing.ts'
+import {
+  expectLogs,
+  expectWarnings,
+  ORIGIN_CANDIDATES_LOG,
+} from '../testing.ts'
 import { unclassifiedParseFailures } from './error.ts'
 import {
   diffProfiles,
@@ -191,6 +195,10 @@ describe(`compressed inputs`, () => {
   })
 })
 
+/** Passes the format's `matches` and fails its `parse`. */
+const almostV8CpuProfile = { nodes: [], timeDeltas: [] }
+const V8_CPU_PROFILE_REASON = `nodes must be an array and startTime and endTime must be numbers`
+
 describe(`inputs no format accepts`, () => {
   // Each passes a format's cheap `matches` and fails its `parse`.
   const almostSpeedscope = {
@@ -198,9 +206,7 @@ describe(`inputs no format accepts`, () => {
     shared: {},
     profiles: [],
   }
-  const almostV8CpuProfile = { nodes: [], timeDeltas: [] }
   const SPEEDSCOPE_REASON = `profiles and shared.frames must be arrays`
-  const V8_CPU_PROFILE_REASON = `nodes must be an array and startTime and endTime must be numbers`
 
   test.each([
     { scenario: `JSON`, data: `{}` },
@@ -389,6 +395,12 @@ describe(`a failure to read the data escapes unwrapped`, () => {
       profileToMdAsync({ data: failingStream(), format }),
     ).rejects.toThrow(readError)
   })
+
+  test(`from a stream named like a format's files`, async () => {
+    await expect(
+      profileToMdAsync({ data: failingStream(), name: `example.pprof` }),
+    ).rejects.toThrow(readError)
+  })
 })
 
 test.each(INPUTS)(
@@ -411,9 +423,9 @@ describe(`named inputs`, () => {
   const unusable = `{"nodes": [`
 
   test(`report their name with a failure they cause`, () => {
-    expect(() =>
-      profileToMd({ data: unusable, name: `example.cpuprofile` }),
-    ).toThrow(/^example\.cpuprofile: could not detect the profile format, /u)
+    expect(() => profileToMd({ data: unusable, name: `example` })).toThrow(
+      /^example: could not detect the profile format, /u,
+    )
   })
 
   test.each([
@@ -433,6 +445,185 @@ describe(`named inputs`, () => {
   test(`leave an unnamed input's failure alone`, () => {
     expect(() => profileToMd(unusable)).toThrow(
       /^could not detect the profile format, /u,
+    )
+  })
+})
+
+describe(`inputs named like a format's files`, () => {
+  const name = `/tmp/profile.collapsed`
+  // Detection recognizes collapsed stacks by their first line.
+  const undetectable = `Sampling the process\nmain;work 5\n`
+  const bytes = new TextEncoder().encode(undetectable)
+  const SKIPPED_LINE_LOG = `warn: skipped 1 line with an invalid sample count`
+
+  test.each([
+    {
+      scenario: `a string`,
+      convert: () => profileToMd({ data: undetectable, name }),
+    },
+    {
+      scenario: `a one-shot iterable`,
+      convert: () =>
+        profileToMd({
+          data: [bytes.subarray(0, 9), bytes.subarray(9)].values(),
+          name,
+        }),
+    },
+    {
+      scenario: `a Blob`,
+      convert: () => profileToMdAsync({ data: new Blob([bytes]), name }),
+    },
+    {
+      scenario: `a ReadableStream`,
+      convert: () =>
+        profileToMdAsync({
+          data: streamOf(bytes.subarray(0, 9), bytes.subarray(9)),
+          name,
+        }),
+    },
+    {
+      scenario: `gzipped bytes`,
+      convert: () => profileToMd({ data: gzipSync(bytes), name: `${name}.gz` }),
+    },
+    {
+      scenario: `a gzipped Blob`,
+      convert: () =>
+        profileToMdAsync({
+          data: new Blob([gzipSync(bytes)]),
+          name: `${name}.gz`,
+        }),
+    },
+  ])(
+    `convert from $scenario as that format when no format accepts them`,
+    async ({ convert }) => {
+      const md = await convert()
+
+      expectLogs([
+        `info: fallback format: collapsed`,
+        ORIGIN_CANDIDATES_LOG,
+        `info: fallback origin: unknown`,
+        `debug: no entry marked another origin`,
+        SKIPPED_LINE_LOG,
+      ])
+      expect(md).toBe(profileToMd({ data: undetectable, format: `collapsed` }))
+      expectWarnings([SKIPPED_LINE_LOG])
+    },
+  )
+
+  test(`convert as the format their content identifies when it is another`, () => {
+    const data = speedscopeProfile(5)
+
+    const md = profileToMd({ data, name })
+
+    expect(md).toBe(profileToMd(data))
+  })
+
+  test.each([
+    {
+      scenario: `a brotlied string of another format`,
+      data: speedscopeProfile(5),
+    },
+    {
+      scenario: `brotlied collapsed stacks`,
+      data: `main;work 5\n`.repeat(100),
+    },
+  ])(`convert $scenario as its decompressed content`, ({ data }) => {
+    const md = profileToMd({ data: brotliCompressSync(data), name })
+
+    expect(md).toBe(profileToMd(data))
+  })
+
+  test(`report that format's reason for rejecting them`, async () => {
+    const data = `{"nodes": [`
+    const name = `example.cpuprofile`
+    const message = `example.cpuprofile: v8-cpu-profile: invalid JSON`
+
+    expect(() => profileToMd({ data, name })).toThrow(message)
+    await expect(
+      profileToMdAsync({ data: new Blob([data]), name }),
+    ).rejects.toThrow(message)
+  })
+
+  test.each([
+    {
+      scenario: `parsing`,
+      format: `v8-heap-profile`,
+      extension: `heapprofile`,
+    },
+    {
+      scenario: `reading their records`,
+      format: `collapsed`,
+      extension: `collapsed`,
+    },
+  ])(
+    `report that format beside the one that recognized them when $scenario fails`,
+    ({ format, extension }) => {
+      const data = JSON.stringify(almostV8CpuProfile)
+
+      expect(() => profileToMd({ data, name: `example.${extension}` })).toThrow(
+        `could not detect the profile format, rejected by v8-cpu-profile and ${format}`,
+      )
+    },
+  )
+
+  test(`report that format once when it recognized them`, () => {
+    const data = JSON.stringify(almostV8CpuProfile)
+
+    expect(() => profileToMd({ data, name: `example.cpuprofile` })).toThrow(
+      `example.cpuprofile: v8-cpu-profile: ${V8_CPU_PROFILE_REASON}`,
+    )
+  })
+
+  test.each([`example.pprof`, `example.collapsed`])(
+    `report invalid JSON named %s as invalid JSON`,
+    name => {
+      expect(() => profileToMd({ data: `{"nodes": [`, name })).toThrow(
+        `the input reads as JSON but is invalid JSON`,
+      )
+    },
+  )
+
+  test(`are not detected when they are empty`, async () => {
+    const message = /could not detect the profile format, expected one of: /u
+
+    expect(() => profileToMd({ data: ``, name })).toThrow(message)
+    await expect(
+      profileToMdAsync({ data: new Blob([]), name }),
+    ).rejects.toThrow(message)
+  })
+
+  test(`convert from the rest of a partly read stream`, async () => {
+    const stream = streamOf(
+      new TextEncoder().encode(`# read\n`),
+      new TextEncoder().encode(`main;work 5\n`),
+    )
+    const reader = stream.getReader()
+    await reader.read()
+    reader.releaseLock()
+
+    const md = await profileToMdAsync({ data: stream, name })
+
+    expect(md).toBe(profileToMd(`main;work 5\n`))
+  })
+
+  test(`stop reading a compressed stream past maxDecompressedSize`, async () => {
+    const endless = new ReadableStream<Uint8Array>({
+      start: controller => controller.enqueue(gzipSync(new Uint8Array(1e6))),
+      pull: controller => controller.enqueue(new Uint8Array(1000)),
+    })
+
+    await expect(
+      profileToMdAsync({ data: endless, name }, { maxDecompressedSize: 1000 }),
+    ).rejects.toThrow(`must be at most maxDecompressedSize bytes`)
+  })
+
+  test(`report decompressing past maxDecompressedSize`, () => {
+    const data = gzipSync(bytes)
+
+    expect(() =>
+      profileToMd({ data, name }, { maxDecompressedSize: 5 }),
+    ).toThrow(
+      `the decompressed input must be at most maxDecompressedSize bytes`,
     )
   })
 })

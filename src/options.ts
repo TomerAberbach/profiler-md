@@ -33,7 +33,8 @@ export type AsyncProfileData = Blob | ReadableStream<Uint8Array>
  *
  * The format and origin are auto-detected if not specified. The name is
  * reported with a failure the input causes, so a diff states which of its two
- * inputs failed.
+ * inputs failed. Pass a filename or a path as the name to have data whose
+ * content identifies no format parsed as the format the filename states.
  */
 export type ProfileInput<Data> =
   Data | { data: Data; format?: Format; origin?: Origin; name?: string }

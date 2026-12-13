@@ -32,12 +32,21 @@ type FormatMeta = {
   title: string
 
   /**
-   * The filename extension of the format's `examples/input/` files.
+   * The filename extension of the format's `examples/input/` files. Detection
+   * parses an input no format accepts as the format whose extension its name
+   * ends with.
    *
    * Multi-segment extensions (e.g. `speedscope.json`) are allowed. Must be
    * unique across formats.
    */
   extension: string
+
+  /**
+   * Matches the other filenames the format's files commonly have, in lowercase
+   * and without a directory or a compression extension. Omit a name that other kinds of files
+   * have too (e.g. one ending in `.json`).
+   */
+  filenamePattern?: RegExp
 
   /** The languages whose profilers emit this format. */
   languages: readonly LanguageId[]
