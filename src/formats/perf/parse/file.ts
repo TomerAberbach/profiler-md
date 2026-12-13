@@ -64,6 +64,10 @@ export class PerfFile {
   /** The distinct addresses the samples record, in discovery order. */
   readonly #frames: StackFrame[] = []
 
+  /** When the first and the last sample of any event were taken, in nanoseconds. */
+  #firstSampleTime = Infinity
+  #lastSampleTime = -Infinity
+
   /** Each sampled event's samples, decoded once for all of them. */
   readonly #samples = new Map<EventAttr, EventSamples>()
 
@@ -254,6 +258,11 @@ export class PerfFile {
       this.#requireUnwoundStack(offset, payloadEnd, attr)
     }
     samples.finish(period)
+    samples.includesIdle ||= pid === IDLE_PID
+    if (layout.timeOffset !== undefined) {
+      this.#firstSampleTime = Math.min(this.#firstSampleTime, time)
+      this.#lastSampleTime = Math.max(this.#lastSampleTime, time)
+    }
   }
 
   /** Returns the offset past a counter read embedded in a sample. */
@@ -468,7 +477,7 @@ export class PerfFile {
   }
 
   #toProfile(attr: EventAttr, samples: EventSamples): CallStackProfile {
-    const metric = eventMetric(attr)
+    const metric = eventMetric(attr, samples.includesIdle)
     return {
       type: `call-stack-profile`,
       ...(this.#originHint === undefined
@@ -477,6 +486,9 @@ export class PerfFile {
       frames: this.#frames,
       metrics: metric ? [metric] : [],
       countMetric: SAMPLES,
+      // No record states when perf started or stopped. This is not finite when
+      // no sample states its time.
+      duration: (this.#lastSampleTime - this.#firstSampleTime) / 1e6,
       observations: {
         [Symbol.iterator]: () => samples.observations(metric !== undefined),
       },
@@ -975,6 +987,9 @@ const RECORD_MMAP2 = 10
 const RECORD_AUXTRACE = 71
 const RECORD_COMPRESSED = 81
 
+/** The process ID of every CPU's idle task. */
+const IDLE_PID = 0
+
 /** A `PERF_FORMAT_*` bit, describing what a counter read in a sample holds. */
 const FORMAT_TOTAL_TIME_ENABLED = 0x1
 const FORMAT_TOTAL_TIME_RUNNING = 0x2
@@ -1094,6 +1109,12 @@ class EventSamples {
   readonly #offsets = new DynamicTypedArray(new Int32Array(1024))
   readonly #periods = new DynamicTypedArray(new Float64Array(1024))
   #count = 0
+
+  /**
+   * Whether any sample may have been taken while its CPU was idle, which a
+   * sample that records no process ID leaves unknown.
+   */
+  public includesIdle = false
 
   public get count(): number {
     return this.#count

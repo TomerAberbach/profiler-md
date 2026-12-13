@@ -2,6 +2,7 @@ import { countMetricOf } from '../../../modalities/metric.ts'
 import type { Metric } from '../../../modalities/metric.ts'
 import {
   CPU_CYCLES_METRIC,
+  CPU_TIME_METRIC,
   NANOSECONDS_METRIC,
   parseMetric,
 } from '../../../modalities/metrics.ts'
@@ -144,7 +145,10 @@ export const BRANCH_ENTRY_SIZE = 24
  * hold it, needs the period each sample carries. Without it a sample stands for
  * an unknown number of units, and the profile counts samples alone.
  */
-export const eventMetric = (attr: EventAttr): Metric | undefined => {
+export const eventMetric = (
+  attr: EventAttr,
+  includesIdle: boolean,
+): Metric | undefined => {
   const name =
     attr.name === undefined ? eventName(attr) : bareEventName(attr, attr.name)
   if (name === undefined || (!(attr.sampleType & SAMPLE_PERIOD) && attr.freq)) {
@@ -155,7 +159,9 @@ export const eventMetric = (attr: EventAttr): Metric | undefined => {
     attr.type === TYPE_SOFTWARE &&
     (attr.config === SW_CPU_CLOCK || attr.config === SW_TASK_CLOCK)
   ) {
-    return NANOSECONDS_METRIC
+    // The `cpu-clock` event of a whole CPU also counts the time it is idle:
+    // https://github.com/torvalds/linux/blob/master/kernel/events/core.c
+    return includesIdle ? NANOSECONDS_METRIC : CPU_TIME_METRIC
   }
   if (attr.type === TYPE_HARDWARE && eventId(attr) === HW_CPU_CYCLES) {
     return CPU_CYCLES_METRIC
