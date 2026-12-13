@@ -11,6 +11,7 @@ import type {
 import type {
   AggregationProfileToMdOptions,
   FunctionCategory,
+  ProfileEntryModule,
   ProfileToMdContext,
 } from '../../options.ts'
 import { originSpecOf, resolveCountMetric } from '../../origins/index.ts'
@@ -66,6 +67,8 @@ export type AggregatedCallGraphFunction = {
   name: string
 
   location?: SourceLocation
+
+  module?: ProfileEntryModule
 
   category: FunctionCategory
 
@@ -228,13 +231,14 @@ class FunctionsAggregator {
 
   #registerFunction(
     key: string | symbol,
-    { name, location }: StackFrameFunction,
+    { name, location, module }: StackFrameFunction,
   ): AggregatedCallGraphFunction {
     const func: AggregatedCallGraphFunction = {
       type: `function`,
       id: this.#keyToFunction.size,
       name,
       location,
+      module,
       // `aggregate` assigns this in one pass over every function.
       category: `unknown`,
       selfValues: new Float64Array(this.#metrics.length),

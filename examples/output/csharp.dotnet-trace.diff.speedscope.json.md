@@ -4,9 +4,10 @@ Spent 4.73s → 4.76s (+36.80ms, +0.8%).
 
 | Category         |  Change |    Delta |             % |              Time |
 | ---------------- | ------: | -------: | ------------: | ----------------: |
-| Ours             |   +0.3% |  +9.38ms | 72.6% → 72.2% |     3.43s → 3.44s |
+| Third-party      |   +0.3% |  +9.38ms | 72.6% → 72.2% |     3.43s → 3.44s |
 | Standard library |   +0.7% |  +8.23ms |         25.1% |             1.19s |
 | Native           |  +17.4% | +19.19ms |   2.3% → 2.7% | 110.6ms → 129.7ms |
+| Ours             | +132.9% |  +3.11µs |         <0.1% |     2.3µs → 5.4µs |
 | Unknown          | +212.7% | +<0.01µs |         <0.1% |            <0.1µs |
 
 `…` stands for omitted frames.
@@ -89,7 +90,7 @@ Functions with the largest increase in time spent within the function body, excl
 |  +43.6% |   +4.09ms |   0.2% → 0.3% |    9.4ms → 13.5ms | `Deserialize(JsonReader, Type, bool)`                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`                            |
 |     new |   +3.98ms |   0.0% → 0.1% |       0ms → 4.0ms | `Push(JsonContainerType)`                                 | `Newtonsoft.Json.JsonReader`                                                            |
 
-##### Ours
+##### Third-party
 
 |  Change |     Delta |             % |              Time | Function                                                  | Location                                                     |
 | ------: | --------: | ------------: | ----------------: | --------------------------------------------------------- | ------------------------------------------------------------ |
@@ -172,7 +173,7 @@ Functions with the largest decrease in time spent within the function body, excl
 |  -66.4% |  -5.39ms |  0.2% → 0.1% |     8.1ms → 2.7ms | `RoundNumber(NumberBuffer&, int32, bool)`                                                                        | `System.Number`                                                            |
 |  -13.7% |  -5.00ms |  0.8% → 0.7% |   36.6ms → 31.6ms | `Read()`                                                                                                         | `Newtonsoft.Json.JsonTextReader`                                           |
 
-##### Ours
+##### Third-party
 
 |  Change |    Delta |            % |              Time | Function                                                                                                                       | Location                                                     |
 | ------: | -------: | -----------: | ----------------: | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -794,7 +795,7 @@ Functions with the largest increase in time spent within the function and its ca
 |  +5.5% |   +8.23ms |   3.2% → 3.3% | 149.5ms → 157.7ms | `ParseProperty()`                                                                                                | `Newtonsoft.Json.JsonTextReader`                                                     |
 | +81.3% |   +7.63ms |   0.2% → 0.4% |    9.4ms → 17.0ms | `Append(wchar&, int32)`                                                                                          | `System.Text.StringBuilder`                                                          |
 
-##### Ours
+##### Third-party
 
 |  Change |     Delta |             % |              Time | Function                                                                                                         | Location                                                     |
 | ------: | --------: | ------------: | ----------------: | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -805,7 +806,6 @@ Functions with the largest increase in time spent within the function and its ca
 |   +2.6% |  +94.34ms | 77.7% → 79.1% |     3.67s → 3.77s | `CreateValueInternal(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |   +2.2% |  +81.79ms | 77.2% → 78.3% |     3.65s → 3.73s | `PopulateObject(Object, JsonReader, JsonObjectContract, JsonProperty, String)`                                   | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |   +2.9% |  +66.04ms | 48.1% → 49.1% |     2.27s → 2.34s | `ReadForType(JsonContract, bool)`                                                                                | `Newtonsoft.Json.JsonReader`                                 |
-|   +0.7% |  +35.25ms |         99.6% |     4.71s → 4.74s | `Main()`                                                                                                         | `Profile.Program`                                            |
 |   +1.5% |  +31.98ms | 45.0% → 45.3% |     2.13s → 2.16s | `CreateList(JsonReader, Type, JsonContract, JsonProperty, Object, String)`                                       | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 |     new |  +20.52ms |   0.0% → 0.4% |      0ms → 20.5ms | `GetValue(Object)`                                                                                               | `Newtonsoft.Json.Serialization.DynamicValueProvider`         |
 |  +11.3% |  +19.02ms |   3.6% → 3.9% | 168.2ms → 187.2ms | `ParseObject()`                                                                                                  | `Newtonsoft.Json.JsonTextReader`                             |
@@ -818,6 +818,7 @@ Functions with the largest increase in time spent within the function and its ca
 |   +4.4% |   +7.58ms |   3.7% → 3.8% | 173.5ms → 181.0ms | `ReadNumberValue(ReadType)`                                                                                      | `Newtonsoft.Json.JsonTextReader`                             |
 | +250.7% |   +6.74ms |   0.1% → 0.2% |     2.7ms → 9.4ms | `Int32TryParse(wchar[], int32, int32, int32&)`                                                                   | `Newtonsoft.Json.Utilities.ConvertUtils`                     |
 |   +6.4% |   +6.51ms |   2.2% → 2.3% | 101.6ms → 108.1ms | `ReadAsInt32()`                                                                                                  | `Newtonsoft.Json.JsonTextReader`                             |
+|     new |   +5.55ms |   0.0% → 0.1% |       0ms → 5.5ms | `ValidateEnd(JsonToken)`                                                                                         | `Newtonsoft.Json.JsonReader`                                 |
 
 ##### Standard library
 
@@ -877,7 +878,7 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -60.2% | -12.17ms |   0.4% → 0.2% |    20.2ms → 8.0ms | ``NumberToString(ValueListBuilder`1<!!0>&, NumberBuffer&, wchar, int32, NumberFormatInfo)``                      | `System.Number`                                                            |
 |  -64.0% | -12.07ms |   0.4% → 0.1% |    18.9ms → 6.8ms | `EnsureType(JsonReader, Object, CultureInfo, JsonContract, Type)`                                                | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader`               |
 
-##### Ours
+##### Third-party
 
 |  Change |    Delta |             % |              Time | Function                                                                                                         | Location                                                                       |
 | ------: | -------: | ------------: | ----------------: | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -1084,6 +1085,13 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |   Delta |      % |              Time | Caller                            | Location                     |
 | -----: | ------: | -----: | ----------------: | --------------------------------- | ---------------------------- |
 |  +6.4% | +6.51ms | 100.0% | 101.6ms → 108.1ms | `ReadForType(JsonContract, bool)` | `Newtonsoft.Json.JsonReader` |
+
+##### `ValidateEnd(JsonToken)` (`Newtonsoft.Json.JsonReader`)
+
+| Change |   Delta |            % |        Time | Caller                              | Location                         |
+| -----: | ------: | -----------: | ----------: | ----------------------------------- | -------------------------------- |
+|    new | +2.82ms | 0.0% → 50.7% | 0ms → 2.8ms | `SetToken(JsonToken, Object, bool)` | `Newtonsoft.Json.JsonReader`     |
+|    new | +2.73ms | 0.0% → 49.3% | 0ms → 2.7ms | `ParsePostValue(bool)`              | `Newtonsoft.Json.JsonTextReader` |
 
 ##### `Memmove(unsigned int8&, unsigned int8&, unsigned int)` (`System.Buffer`)
 
@@ -1629,6 +1637,12 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |   Delta |           % |          Time | Callee                      | Location                         |
 | -----: | ------: | ----------: | ------------: | --------------------------- | -------------------------------- |
 | -23.8% | -1.59ms | 6.6% → 4.7% | 6.7ms → 5.1ms | `ReadNumberValue(ReadType)` | `Newtonsoft.Json.JsonTextReader` |
+
+##### `ValidateEnd(JsonToken)` (`Newtonsoft.Json.JsonReader`)
+
+| Change |   Delta |            % |        Time | Callee  | Location                     |
+| -----: | ------: | -----------: | ----------: | ------- | ---------------------------- |
+|    new | +1.40ms | 0.0% → 25.2% | 0ms → 1.4ms | `Pop()` | `Newtonsoft.Json.JsonReader` |
 
 ##### `ToString()` (``System.ReadOnlySpan`1[System.Char]``)
 

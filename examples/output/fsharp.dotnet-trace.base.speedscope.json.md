@@ -7,7 +7,8 @@ Spent 11.17s.
 | Native           | 99.1% | 11.07s |
 | Standard library |  0.5% | 53.8ms |
 | Unknown          |  0.4% | 47.4ms |
-| Ours             | <0.1% |  1.3ms |
+| Third-party      | <0.1% |  1.3ms |
+| Ours             | <0.1% | <0.1µs |
 
 `…` stands for omitted frames.
 

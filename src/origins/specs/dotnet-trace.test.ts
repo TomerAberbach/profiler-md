@@ -1,5 +1,14 @@
 import { describe, expect, test } from 'vitest'
+import { speedscopeFormatSpec } from '../../formats/speedscope/index.ts'
+import type { SpeedscopeProfile } from '../../formats/speedscope/parse.ts'
+import {
+  makeSampledProfile,
+  makeSpeedscopeProfile,
+} from '../../formats/speedscope/testing.ts'
+import { convertJsonToMd } from '../../formats/testing.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
+import { normalizeProfileToMdOptions } from '../../options.ts'
+import { categoryTables } from '../../testing.ts'
 import { determineOrigin, logicalEntry, relativeEntry } from '../testing.ts'
 import { dotnetTraceOriginSpec } from './dotnet-trace.ts'
 
@@ -47,6 +56,7 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({
       name: `Setup(wchar**, wchar**, int32)`,
       definition: { type: `logical`, name: `System.AppContext` },
+      module: `system.private.corelib`,
     })
   })
 
@@ -58,6 +68,7 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({
       name: `Setup(wchar**, wchar**, int32)`,
       definition: { type: `logical`, name: `System.AppContext` },
+      module: `system.private.corelib`,
     })
   })
 
@@ -69,6 +80,7 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({
       name: `Concat(String, String)`,
       definition: { type: `logical`, name: `System.String` },
+      module: `system.private.corelib`,
     })
   })
 
@@ -80,6 +92,7 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({
       name: `Wait(int32, CancellationToken)`,
       definition: { type: `logical`, name: `System.Threading.Tasks.Task` },
+      module: `system.private.corelib`,
     })
   })
 
@@ -94,6 +107,7 @@ describe(`normalizeStackFrame`, () => {
         type: `logical`,
         name: `System.Collections.Generic.Dictionary\`2[System.__Canon,System.__Canon]`,
       },
+      module: `system.private.corelib`,
     })
   })
 
@@ -108,6 +122,7 @@ describe(`normalizeStackFrame`, () => {
         type: `logical`,
         name: `System.Diagnostics.Tracing.NativeRuntimeEventSource`,
       },
+      module: `system.private.corelib`,
     })
   })
 
@@ -119,6 +134,7 @@ describe(`normalizeStackFrame`, () => {
     ).toStrictEqual({
       name: `<get_Out>g__EnsureInitialized|26_0()`,
       definition: { type: `logical`, name: `System.Console` },
+      module: `system.console`,
     })
   })
 
@@ -148,6 +164,7 @@ describe(`normalizeStackFrame`, () => {
     expect(normalizeStackFrame({ name: `Profile!main()` })).toStrictEqual({
       name: `main()`,
       definition: { type: `logical`, name: `profile` },
+      module: `profile`,
     })
   })
 
@@ -178,11 +195,12 @@ describe(`categorizeEntry`, () => {
     )
   })
 
-  test(`NuGet dependencies fall to ours (no marker distinguishes them)`, () => {
+  test(`a type of an uncategorized assembly outside the framework's namespaces is ours`, () => {
     expect(
-      categorizeEntry(
-        logicalEntry(`ParseValue`, `Newtonsoft.Json.JsonTextReader`),
-      ),
+      categorizeEntry({
+        ...logicalEntry(`ParseValue`, `Newtonsoft.Json.JsonTextReader`),
+        module: { name: `newtonsoft.json` },
+      }),
     ).toBe(`ours`)
   })
 
@@ -201,6 +219,162 @@ describe(`categorizeEntry`, () => {
     expect(categorizeEntry(logicalEntry(`?!?`))).toBe(`unknown`)
   })
 })
+
+describe(`categorizeModules`, () => {
+  const options = normalizeProfileToMdOptions({ baseURL: `/project` })
+
+  test.each([
+    `Contoso.Web!Contoso.Web.Program.Main()`,
+    `Contoso.Web!Contoso.Web.Program.Main(class System.String[])`,
+    `Contoso.Web!Program.<Main>$(class System.String[])`,
+    `Contoso.Web!Contoso.Web.Program.<Main>(class System.String[])`,
+    `Contoso.Web!Program.main(class System.String[])`,
+    `Contoso.Web!<StartupCode$Contoso-Web>.$Program.main@()`,
+  ])(`categorizes assemblies by the entry point %s`, entryPoint => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      makeThreads([
+        [entryPoint],
+        [entryPoint, `contoso.data!Contoso.Data.Store.Load()`],
+        [entryPoint, `Newtonsoft.Json!Newtonsoft.Json.JsonConvert.Parse()`],
+        [entryPoint, `FSharp.Core!<StartupCode$FSharp-Core>.Prim.Run()`],
+      ]),
+      options,
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        { Category: `Ours`, '%': `50.0%`, Samples: `2`, Time: `2.0ms` },
+        { Category: `Third-party`, '%': `25.0%`, Samples: `1`, Time: `1.0ms` },
+        {
+          Category: `Standard library`,
+          '%': `25.0%`,
+          Samples: `1`,
+          Time: `1.0ms`,
+        },
+      ],
+    ])
+  })
+
+  test(`categorizes a framework namespace as stdlib in an assembly named unlike the framework's`, () => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      makeThreads([
+        [
+          `Contoso.App!Contoso.App.Program.Main()`,
+          `WindowsBase!System.Windows.Threading.Dispatcher.Run()`,
+        ],
+      ]),
+      options,
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        {
+          Category: `Standard library`,
+          '%': `100.0%`,
+          Samples: `1`,
+          Time: `1.0ms`,
+        },
+      ],
+    ])
+  })
+
+  test(`categorizes a thread's assemblies by the entry point of another thread`, () => {
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      makeThreads(
+        [[`Contoso.Web!Program.Main()`]],
+        [
+          [
+            `System.Private.CoreLib!System.Threading.Thread.StartCallback()`,
+            `Newtonsoft.Json!Newtonsoft.Json.JsonConvert.Parse()`,
+          ],
+        ],
+      ),
+      options,
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [{ Category: `Ours`, '%': `100.0%`, Samples: `1`, Time: `1.0ms` }],
+      [{ Category: `Third-party`, '%': `100.0%`, Samples: `1`, Time: `1.0ms` }],
+    ])
+  })
+
+  test.each([
+    {
+      scenario: `no entry point`,
+      roots: [`System.Private.CoreLib!System.Threading.Thread.StartCallback()`],
+    },
+    {
+      scenario: `the entry point of a test host`,
+      roots: [
+        `testhost!Microsoft.VisualStudio.TestPlatform.TestHost.Program.Main(class System.String[])`,
+      ],
+    },
+    {
+      scenario: `the entry point of the xUnit console runner`,
+      roots: [
+        `xunit.console!Xunit.ConsoleClient.Program.Main(class System.String[])`,
+      ],
+    },
+    {
+      scenario: `the entry point of the NUnit console runner`,
+      roots: [
+        `nunit4-console!NUnit.ConsoleRunner.Program.Main(class System.String[])`,
+      ],
+    },
+    {
+      scenario: `the entry point BenchmarkDotNet generates`,
+      roots: [
+        `Job-ABCDEF!BenchmarkDotNet.Autogenerated.UniqueProgramName.Main(class System.String[])`,
+      ],
+    },
+    {
+      scenario: `entry points in unrelated assemblies`,
+      roots: [`Contoso.Web!Program.Main()`, `Fabrikam!Program.Main()`],
+    },
+  ])(
+    `categorizes every other assembly as ours given $scenario`,
+    ({ roots }) => {
+      const md = convertJsonToMd(
+        speedscopeFormatSpec,
+        makeThreads([
+          [...roots, `Contoso.Data!Contoso.Data.Store.Load()`],
+          [...roots, `Newtonsoft.Json!Newtonsoft.Json.JsonConvert.Parse()`],
+        ]),
+        options,
+      )
+
+      expect(categoryTables(md)).toStrictEqual([
+        [{ Category: `Ours`, '%': `100.0%`, Samples: `2`, Time: `2.0ms` }],
+      ])
+    },
+  )
+})
+
+/**
+ * Makes a speedscope input with a profile per thread. Each thread's call stacks
+ * are in caller to callee order and take one millisecond each.
+ */
+const makeThreads = (...threads: string[][][]): SpeedscopeProfile => {
+  const names = [...new Set(threads.flat(2))]
+  return {
+    ...makeSpeedscopeProfile({
+      frames: names.map(name => ({ name })),
+      profiles: threads.map((callStacks, index) =>
+        makeSampledProfile({
+          name: `Thread (${index})`,
+          samples: callStacks.map(callStack =>
+            callStack.map(name => names.indexOf(name)),
+          ),
+          weights: callStacks.map(() => 1),
+        }),
+      ),
+    }),
+    exporter: `Microsoft.Diagnostics.Tracing.TraceEvent@3.0.7.0`,
+  }
+}
 
 describe(`matchEntry`, () => {
   const { matchEntry } = dotnetTraceOriginSpec

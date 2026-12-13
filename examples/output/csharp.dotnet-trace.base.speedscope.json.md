@@ -4,9 +4,10 @@ Spent 4.73s.
 
 | Category         |     % |    Time |
 | ---------------- | ----: | ------: |
-| Ours             | 72.6% |   3.43s |
+| Third-party      | 72.6% |   3.43s |
 | Standard library | 25.1% |   1.19s |
 | Native           |  2.3% | 110.6ms |
+| Ours             | <0.1% |   2.3µs |
 | Unknown          | <0.1% |  <0.1µs |
 
 `…` stands for omitted frames.
@@ -91,7 +92,7 @@ Functions with the most time spent within the function body, excluding callees.
 
 Categories accounting for at least 1.0% of self time.
 
-##### Ours
+##### Third-party
 
 |     % |    Time | Function                                                                                                                       | Location                                                     |
 | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -459,11 +460,10 @@ Functions with the most time spent within the function and its callees.
 
 Categories accounting for at least 1.0% of self time.
 
-##### Ours
+##### Third-party
 
 |     % |    Time | Function                                                                                                         | Location                                                     |
 | ----: | ------: | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 99.6% |   4.71s | `Main()`                                                                                                         | `Profile.Program`                                            |
 | 79.1% |   3.74s | `DeserializeObject(String, Type, JsonSerializerSettings)`                                                        | `Newtonsoft.Json.JsonConvert`                                |
 | 78.9% |   3.73s | `DeserializeInternal(JsonReader, Type)`                                                                          | `Newtonsoft.Json.JsonSerializer`                             |
 | 78.8% |   3.72s | `Deserialize(JsonReader, Type, bool)`                                                                            | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
@@ -483,6 +483,7 @@ Categories accounting for at least 1.0% of self time.
 |  5.1% | 240.0ms | `WriteValue(JsonWriter, PrimitiveTypeCode, Object)`                                                              | `Newtonsoft.Json.JsonWriter`                                 |
 |  4.8% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                |
 |  4.8% | 226.0ms | `DeserializeObject(String)`                                                                                      | `Newtonsoft.Json.JsonConvert`                                |
+|  3.8% | 178.5ms | `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)`         | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### Standard library
 
@@ -650,6 +651,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Caller   | Location          |
 | -----: | ------: | -------- | ----------------- |
 | 100.0% | 226.0ms | `Main()` | `Profile.Program` |
+
+##### `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
+
+|      % |    Time | Caller                                                                         | Location                                                     |
+| -----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| 100.0% | 178.5ms | `PopulateObject(Object, JsonReader, JsonObjectContract, JsonProperty, String)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### `UNMANAGED_CODE_TIME` (`<unknown>`)
 
@@ -960,6 +967,15 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Callee                                              | Location                      |
 | -----: | ------: | --------------------------------------------------- | ----------------------------- |
 | 100.0% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
+
+##### `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
+
+|     % |    Time | Callee                                                                                                                                                         | Location                                                     |
+| ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 97.8% | 174.6ms | `CreateValueInternal(JsonReader, Type, JsonContract, JsonProperty, JsonContainerContract, JsonProperty, Object)`                                               | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  2.2% |   3.9ms | `CalculatePropertyDetails(JsonProperty, JsonConverter&, JsonContainerContract, JsonProperty, JsonReader, Object, bool&, Object&, JsonContract&, bool&, bool&)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
+|  1.5% |   2.7ms | `SetValue(Object, Object)`                                                                                                                                     | `Newtonsoft.Json.Serialization.ExpressionValueProvider`      |
+|  0.8% |   1.4ms | `UNMANAGED_CODE_TIME`                                                                                                                                          | `<unknown>`                                                  |
 
 ##### `FormatDouble(float64, String, NumberFormatInfo)` (`System.Number`)
 

@@ -3,6 +3,7 @@ import type { SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   FunctionCategory,
+  ProfileEntryModule,
   ProfileToMdContext,
 } from '../../options.ts'
 import { resolveCountMetric } from '../../origins/index.ts'
@@ -169,6 +170,8 @@ export type AggregatedCallStackProfileFunction = {
   name: string
 
   location?: SourceLocation
+
+  module?: ProfileEntryModule
 
   /**
    * Whether the function merges several functions of a diff side, so the entry
@@ -499,13 +502,14 @@ class ObservationsAggregator {
 
   #registerFunction(
     key: number | string | symbol,
-    { name, location }: StackFrameFunction,
+    { name, location, module }: StackFrameFunction,
   ): AggregatedCallStackProfileFunction {
     const func: AggregatedCallStackProfileFunction = {
       type: `function`,
       id: this.#keyToFunction.size,
       name,
       location,
+      module,
       // `aggregate` assigns this in one pass over every function.
       category: `unknown`,
       selfCount: 0,

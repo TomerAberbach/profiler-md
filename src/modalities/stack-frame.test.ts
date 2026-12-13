@@ -276,6 +276,35 @@ describe(`functions with no line on a diff side`, () => {
     ])
   })
 
+  test(`merge by a match key built from their module`, () => {
+    const base = speedscopeInput([
+      { name: `Lib!Lib.A.Run()` },
+      { name: `Lib!Lib.B.Run()` },
+      { name: `App!App.C.Run()` },
+    ])
+    const current = speedscopeInput([{ name: `App!App.C.Run()` }])
+
+    const md = diffProfiles(base, current, {
+      baseURL: null,
+      matchEntry: ({ module }) =>
+        module?.name === `lib` ? { name: `lib`, location: `` } : undefined,
+    })
+
+    expect(rankingTables(md, `Self time`, `Improvements`)).toStrictEqual([
+      [
+        {
+          Change: `removed`,
+          Delta: `-10.00ms`,
+          '%': `66.7% → 0.0%`,
+          Time: `10.0ms → 0ms`,
+          Samples: `2 → 0`,
+          Function: `lib`,
+          Location: `<unknown>`,
+        },
+      ],
+    ])
+  })
+
   test(`keep their own name when several frames record one function`, () => {
     const base = speedscopeInput([{ name: `call_1` }])
     const current = speedscopeInput([{ name: `call_2` }, { name: `call_2` }])
