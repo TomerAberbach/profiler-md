@@ -16,8 +16,8 @@ import type {
 import type { CountMetric, Metric } from '../../modalities/metric.ts'
 import {
   CPU_CYCLES_METRIC,
+  CPU_TIME_METRIC,
   INTERRUPTIBLE_SLEEPS_METRIC,
-  NANOSECONDS_METRIC,
   SAMPLES,
   UNINTERRUPTIBLE_SLEEPS_METRIC,
 } from '../../modalities/metrics.ts'
@@ -48,6 +48,12 @@ const isSystingHeader = object({
 
   /** Order of frame ids within `s` record stacks, always `leaf_first`. */
   stack_order: optional(isString),
+
+  /** The first sample's timestamp in nanoseconds, on the clock `end_ts` reads. */
+  start_ts: isUnknown,
+
+  /** The last sample's timestamp. */
+  end_ts: isUnknown,
 })
 
 type SystingHeader = Decoded<typeof isSystingHeader>
@@ -237,6 +243,9 @@ export class SystingProfileBuilder {
       this.#unknownEventTypeSampleCount,
     )
 
+    const { start_ts: start, end_ts: end } = this.#header
+    const duration =
+      isNumber(start) && isNumber(end) ? (end - start) / 1e6 : undefined
     const profiles: CallStackProfile[] = []
     for (const kind of EVENT_KINDS) {
       const observations = this.#observations.get(kind)
@@ -251,6 +260,7 @@ export class SystingProfileBuilder {
         frames: this.#frames,
         metrics: metric ? [metric] : [],
         countMetric: SLEEP_COUNT_METRICS.get(kind) ?? SAMPLES,
+        duration,
         observations,
       })
     }
@@ -331,7 +341,7 @@ const isEventKind = literal(...EVENT_KINDS)
  */
 const cpuMetric = (header: SystingHeader): Metric | undefined => {
   if (header.sample_event === `cpu-clock`) {
-    return NANOSECONDS_METRIC
+    return CPU_TIME_METRIC
   }
   return header.sample_event === `cpu-cycles` ? CPU_CYCLES_METRIC : undefined
 }
