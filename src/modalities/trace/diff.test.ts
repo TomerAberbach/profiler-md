@@ -362,16 +362,6 @@ describe(`longest spans`, () => {
     expect(spanRanking(md, `Self time`, `Improvements`)).toStrictEqual([
       [
         {
-          Change: `-20.0%`,
-          Delta: `-10.00ms`,
-          '%': `50.0% → 33.3%`,
-          Time: `50.0ms → 40.0ms`,
-          Count: `1`,
-          Mean: `50.0ms → 40.0ms`,
-          Max: `50.0ms → 40.0ms`,
-          Span: `outer`,
-        },
-        {
           Change: `removed`,
           Delta: `-10.00ms`,
           '%': `10.0% → 0.0%`,
@@ -380,6 +370,16 @@ describe(`longest spans`, () => {
           Mean: `10.0ms → 0ms`,
           Max: `10.0ms → 0ms`,
           Span: `gone`,
+        },
+        {
+          Change: `-20.0%`,
+          Delta: `-10.00ms`,
+          '%': `50.0% → 33.3%`,
+          Time: `50.0ms → 40.0ms`,
+          Count: `1`,
+          Mean: `50.0ms → 40.0ms`,
+          Max: `50.0ms → 40.0ms`,
+          Span: `outer`,
         },
       ],
     ])

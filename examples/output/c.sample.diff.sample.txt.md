@@ -54,10 +54,10 @@ Functions with the largest increase in samples collected within the function bod
 |   +4.1% |   +76 | 20.6% → 21.3% |      1,863 → 1,939 | `ZSTD_btGetAllMatches_noDict_3` | `./lib/compress/zstd_opt.c`                |
 |   +0.9% |   +63 |         75.0% |      6,765 → 6,828 | `__psynch_cvwait`               | `/usr/lib/system/libsystem_kernel.dylib`   |
 |     new |    +2 |  0.0% → <0.1% |              0 → 2 | `HIST_count_parallel_wksp`      | `./lib/compress/hist.c`                    |
-| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`          | `./lib/compress/huf_compress.c`            |
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `FSE_normalizeCount`            | `./lib/compress/fse_compress.c`            |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `_platform_memset`              | `/usr/lib/system/libsystem_platform.dylib` |
+| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`          | `./lib/compress/huf_compress.c`            |
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_splitBlock`               | `./lib/compress/zstd_preSplit.c`           |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `_platform_memset`              | `/usr/lib/system/libsystem_platform.dylib` |
 
 ##### Idle
 
@@ -71,8 +71,8 @@ Functions with the largest increase in samples collected within the function bod
 | ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
 |   +4.1% |   +76 | 20.6% → 21.3% |      1,863 → 1,939 | `ZSTD_btGetAllMatches_noDict_3` | `./lib/compress/zstd_opt.c`      |
 |     new |    +2 |  0.0% → <0.1% |              0 → 2 | `HIST_count_parallel_wksp`      | `./lib/compress/hist.c`          |
-| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`          | `./lib/compress/huf_compress.c`  |
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `FSE_normalizeCount`            | `./lib/compress/fse_compress.c`  |
+| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`          | `./lib/compress/huf_compress.c`  |
 |     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_splitBlock`               | `./lib/compress/zstd_preSplit.c` |
 
 #### Improvements
@@ -85,11 +85,11 @@ Functions with the largest decrease in samples collected within the function bod
 |  -72.7% |    -8 | 0.1% → <0.1% |             11 → 3 | `ZSTD_insertBt1`                                     | `./lib/compress/zstd_opt.c`                |
 |  -80.0% |    -4 | 0.1% → <0.1% |              5 → 1 | `ZSTD_encodeSequences`                               | `./lib/compress/zstd_compress_sequences.c` |
 |  -75.0% |    -3 |        <0.1% |              4 → 1 | `ZSTD_buildSequencesStatistics`                      | `./lib/compress/zstd_compress.c`           |
-| removed |    -2 | <0.1% → 0.0% |              2 → 0 | `_pthread_cond_wait`                                 | `/usr/lib/system/libsystem_pthread.dylib`  |
 | removed |    -2 | <0.1% → 0.0% |              2 → 0 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c`           |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove`                                  | `/usr/lib/system/libsystem_platform.dylib` |
+| removed |    -2 | <0.1% → 0.0% |              2 → 0 | `_pthread_cond_wait`                                 | `/usr/lib/system/libsystem_pthread.dylib`  |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `FSE_writeNCount_generic`                            | `./lib/compress/fse_compress.c`            |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `HIST_count_wksp`                                    | `./lib/compress/hist.c`                    |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove`                                  | `/usr/lib/system/libsystem_platform.dylib` |
 
 ##### Ours
 
@@ -120,19 +120,19 @@ Lines with the largest change in contribution to each function's self samples.
 |    new |    +1 | 0.0% → 50.0% |              0 → 1 | `./lib/compress/hist.c:111` |
 |    new |    +1 | 0.0% → 50.0% |              0 → 1 | `./lib/compress/hist.c:117` |
 
-##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
-
-|  Change | Delta |             % | Wall clock samples | Location                            |
-| ------: | ----: | ------------: | -----------------: | ----------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `./lib/compress/huf_compress.c:782` |
-|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `./lib/compress/huf_compress.c:778` |
-|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `./lib/compress/huf_compress.c:788` |
-
 ##### `FSE_normalizeCount` (`./lib/compress/fse_compress.c`)
 
 | Change | Delta |             % | Wall clock samples | Location                            |
 | -----: | ----: | ------------: | -----------------: | ----------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `./lib/compress/fse_compress.c:473` |
+
+##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
+
+|  Change | Delta |             % | Wall clock samples | Location                            |
+| ------: | ----: | ------------: | -----------------: | ----------------------------------- |
+|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `./lib/compress/huf_compress.c:778` |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `./lib/compress/huf_compress.c:782` |
+|     new |    +1 |  0.0% → 50.0% |              0 → 1 | `./lib/compress/huf_compress.c:788` |
 
 ##### `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`)
 
@@ -153,8 +153,8 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | -----------------: | ------------------------------- |
 | removed |    -6 |  54.5% → 0.0% |              6 → 0 | `./lib/compress/zstd_opt.c:552` |
 |  -66.7% |    -2 | 27.3% → 33.3% |              3 → 1 | `./lib/compress/zstd_opt.c:518` |
-| removed |    -1 |   9.1% → 0.0% |              1 → 0 | `./lib/compress/zstd_opt.c:538` |
 |     new |    +1 |  0.0% → 33.3% |              0 → 1 | `./lib/compress/zstd_opt.c:491` |
+| removed |    -1 |   9.1% → 0.0% |              1 → 0 | `./lib/compress/zstd_opt.c:538` |
 
 ##### `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`)
 
@@ -203,29 +203,29 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |              0 → 2 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
 
-##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
-
-|  Change | Delta |      % | Wall clock samples | Caller                | Location                        |
-| ------: | ----: | -----: | -----------------: | --------------------- | ------------------------------- |
-| +100.0% |    +1 | 100.0% |              1 → 2 | `HUF_optimalTableLog` | `./lib/compress/huf_compress.c` |
-
 ##### `FSE_normalizeCount` (`./lib/compress/fse_compress.c`)
 
 | Change | Delta |             % | Wall clock samples | Caller                 | Location                        |
 | -----: | ----: | ------------: | -----------------: | ---------------------- | ------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_writeCTable_wksp` | `./lib/compress/huf_compress.c` |
 
-##### `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`)
+##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
 
-| Change | Delta |             % | Wall clock samples | Caller                     | Location                         |
-| -----: | ----: | ------------: | -----------------: | -------------------------- | -------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_recordFingerprint_1` | `./lib/compress/zstd_preSplit.c` |
+|  Change | Delta |      % | Wall clock samples | Caller                | Location                        |
+| ------: | ----: | -----: | -----------------: | --------------------- | ------------------------------- |
+| +100.0% |    +1 | 100.0% |              1 → 2 | `HUF_optimalTableLog` | `./lib/compress/huf_compress.c` |
 
 ##### `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`)
 
 | Change | Delta |             % | Wall clock samples | Caller                           | Location                         |
 | -----: | ----: | ------------: | -----------------: | -------------------------------- | -------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
+
+##### `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`)
+
+| Change | Delta |             % | Wall clock samples | Caller                     | Location                         |
+| -----: | ----: | ------------: | -----------------: | -------------------------- | -------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_recordFingerprint_1` | `./lib/compress/zstd_preSplit.c` |
 
 ##### `ZSTD_compressBlock_opt2` (`./lib/compress/zstd_opt.c`)
 
@@ -254,24 +254,18 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -1 |  25.0% → 0.0% |              1 → 0 | `ZSTD_buildBlockEntropyStats`           | `./lib/compress/zstd_compress.c` |
 |     new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
 
-##### `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`)
-
-|  Change | Delta |            % | Wall clock samples | Caller                          | Location                           |
-| ------: | ----: | -----------: | -----------------: | ------------------------------- | ---------------------------------- |
-| removed |    -1 | 50.0% → 0.0% |              1 → 0 | `ZSTDMT_compressStream_generic` | `./lib/compress/zstdmt_compress.c` |
-| removed |    -1 | 50.0% → 0.0% |              1 → 0 | `POOL_thread`                   | `./lib/common/pool.c`              |
-
 ##### `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`./lib/compress/zstd_compress.c`)
 
 |  Change | Delta |             % | Wall clock samples | Caller                                               | Location                         |
 | ------: | ----: | ------------: | -----------------: | ---------------------------------------------------- | -------------------------------- |
 | removed |    -2 | 100.0% → 0.0% |              2 → 0 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c` |
 
-##### `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`)
+##### `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`)
 
-|  Change | Delta |             % | Wall clock samples | Caller       | Location                            |
-| ------: | ----: | ------------: | -----------------: | ------------ | ----------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `__sfvwrite` | `/usr/lib/system/libsystem_c.dylib` |
+|  Change | Delta |            % | Wall clock samples | Caller                          | Location                           |
+| ------: | ----: | -----------: | -----------------: | ------------------------------- | ---------------------------------- |
+| removed |    -1 | 50.0% → 0.0% |              1 → 0 | `POOL_thread`                   | `./lib/common/pool.c`              |
+| removed |    -1 | 50.0% → 0.0% |              1 → 0 | `ZSTDMT_compressStream_generic` | `./lib/compress/zstdmt_compress.c` |
 
 ##### `FSE_writeNCount_generic` (`./lib/compress/fse_compress.c`)
 
@@ -284,6 +278,12 @@ Callers with the largest change in contribution to each function's self samples.
 |  Change | Delta |             % | Wall clock samples | Caller                        | Location                         |
 | ------: | ----: | ------------: | -----------------: | ----------------------------- | -------------------------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_buildBlockEntropyStats` | `./lib/compress/zstd_compress.c` |
+
+##### `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller       | Location                            |
+| ------: | ----: | ------------: | -----------------: | ------------ | ----------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `__sfvwrite` | `/usr/lib/system/libsystem_c.dylib` |
 
 ### Total wall clock samples
 
@@ -300,19 +300,19 @@ Functions with the largest increase in samples collected within the function and
 |   +0.9% |   +60 |         75.0% |      6,768 → 6,828 | `_pthread_start`                        | `/usr/lib/system/libsystem_pthread.dylib` |
 |   +0.9% |   +60 |         75.0% |      6,768 → 6,828 | `thread_start`                          | `/usr/lib/system/libsystem_pthread.dylib` |
 |   +1.2% |   +26 | 24.8% → 24.9% |      2,239 → 2,265 | `ZSTD_compressBlock_opt2`               | `./lib/compress/zstd_opt.c`               |
-|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2`           | `./lib/compress/zstd_opt.c`               |
 |   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_buildSeqStore`                    | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic`         | `./lib/compress/zstdmt_compress.c`        |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`                     |
+|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2`           | `./lib/compress/zstd_opt.c`               |
 |   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename`                  | `./programs/fileio.c`                     |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`                     |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic`         | `./lib/compress/zstdmt_compress.c`        |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob`                 | `./lib/compress/zstdmt_compress.c`        |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`          |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
 |   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `main`                                  | `./programs/zstdcli.c`                    |
 |   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `start`                                 | `/usr/lib/dyld`                           |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob`                 | `./lib/compress/zstdmt_compress.c`        |
 |     new |    +3 |  0.0% → <0.1% |              0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`          |
-| +200.0% |    +2 |         <0.1% |              1 → 3 | `HUF_optimalTableLog`                   | `./lib/compress/huf_compress.c`           |
 |     new |    +2 |  0.0% → <0.1% |              0 → 2 | `HIST_count_parallel_wksp`              | `./lib/compress/hist.c`                   |
+| +200.0% |    +2 |         <0.1% |              1 → 3 | `HUF_optimalTableLog`                   | `./lib/compress/huf_compress.c`           |
 
 ##### Idle
 
@@ -322,28 +322,28 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Ours
 
-|  Change | Delta |             % | Wall clock samples | Function                                | Location                                  |
-| ------: | ----: | ------------: | -----------------: | --------------------------------------- | ----------------------------------------- |
-|   +3.6% |   +68 | 20.8% → 21.3% |      1,874 → 1,942 | `ZSTD_btGetAllMatches_noDict_3`         | `./lib/compress/zstd_opt.c`               |
-|   +0.9% |   +60 |         75.0% |      6,768 → 6,828 | `POOL_thread`                           | `./lib/common/pool.c`                     |
-|   +1.2% |   +26 | 24.8% → 24.9% |      2,239 → 2,265 | `ZSTD_compressBlock_opt2`               | `./lib/compress/zstd_opt.c`               |
-|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2`           | `./lib/compress/zstd_opt.c`               |
-|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_buildSeqStore`                    | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic`         | `./lib/compress/zstdmt_compress.c`        |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`                     |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename`                  | `./programs/fileio.c`                     |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `main`                                  | `./programs/zstdcli.c`                    |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`          |
-|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob`                 | `./lib/compress/zstdmt_compress.c`        |
-|     new |    +3 |  0.0% → <0.1% |              0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`          |
-| +200.0% |    +2 |         <0.1% |              1 → 3 | `HUF_optimalTableLog`                   | `./lib/compress/huf_compress.c`           |
-|     new |    +2 |  0.0% → <0.1% |              0 → 2 | `HIST_count_parallel_wksp`              | `./lib/compress/hist.c`                   |
-|     new |    +2 |  0.0% → <0.1% |              0 → 2 | `ZSTD_splitBlock`                       | `./lib/compress/zstd_preSplit.c`          |
-| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`                  | `./lib/compress/huf_compress.c`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_compress_internal`                 | `./lib/compress/huf_compress.c`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_compress4X_repeat`                 | `./lib/compress/huf_compress.c`           |
-|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_compressLiterals`                 | `./lib/compress/zstd_compress_literals.c` |
+|  Change | Delta |             % | Wall clock samples | Function                                | Location                           |
+| ------: | ----: | ------------: | -----------------: | --------------------------------------- | ---------------------------------- |
+|   +3.6% |   +68 | 20.8% → 21.3% |      1,874 → 1,942 | `ZSTD_btGetAllMatches_noDict_3`         | `./lib/compress/zstd_opt.c`        |
+|   +0.9% |   +60 |         75.0% |      6,768 → 6,828 | `POOL_thread`                           | `./lib/common/pool.c`              |
+|   +1.2% |   +26 | 24.8% → 24.9% |      2,239 → 2,265 | `ZSTD_compressBlock_opt2`               | `./lib/compress/zstd_opt.c`        |
+|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_buildSeqStore`                    | `./lib/compress/zstd_compress.c`   |
+|   +1.1% |   +25 | 24.8% → 24.9% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2`           | `./lib/compress/zstd_opt.c`        |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename`                  | `./programs/fileio.c`              |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`              |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic`         | `./lib/compress/zstdmt_compress.c` |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob`                 | `./lib/compress/zstdmt_compress.c` |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`   |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`   |
+|   +0.9% |   +20 |         25.0% |      2,256 → 2,276 | `main`                                  | `./programs/zstdcli.c`             |
+|     new |    +3 |  0.0% → <0.1% |              0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`   |
+|     new |    +2 |  0.0% → <0.1% |              0 → 2 | `HIST_count_parallel_wksp`              | `./lib/compress/hist.c`            |
+| +200.0% |    +2 |         <0.1% |              1 → 3 | `HUF_optimalTableLog`                   | `./lib/compress/huf_compress.c`    |
+|     new |    +2 |  0.0% → <0.1% |              0 → 2 | `ZSTD_splitBlock`                       | `./lib/compress/zstd_preSplit.c`   |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `FSE_normalizeCount`                    | `./lib/compress/fse_compress.c`    |
+| +100.0% |    +1 |         <0.1% |              1 → 2 | `HUF_buildCTable_wksp`                  | `./lib/compress/huf_compress.c`    |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_compress4X_repeat`                 | `./lib/compress/huf_compress.c`    |
+|     new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_compress_internal`                 | `./lib/compress/huf_compress.c`    |
 
 #### Improvements
 
@@ -352,38 +352,38 @@ Functions with the largest decrease in samples collected within the function and
 |  Change | Delta |            % | Wall clock samples | Function                                             | Location                                   |
 | ------: | ----: | -----------: | -----------------: | ---------------------------------------------------- | ------------------------------------------ |
 |  -72.7% |    -8 | 0.1% → <0.1% |             11 → 3 | `ZSTD_insertBt1`                                     | `./lib/compress/zstd_opt.c`                |
-|  -80.0% |    -4 | 0.1% → <0.1% |              5 → 1 | `ZSTD_encodeSequences`                               | `./lib/compress/zstd_compress_sequences.c` |
 |  -50.0% |    -4 | 0.1% → <0.1% |              8 → 4 | `ZSTD_compressSeqStore_singleBlock`                  | `./lib/compress/zstd_compress.c`           |
-| removed |    -3 | <0.1% → 0.0% |              3 → 0 | `ZSTD_entropyCompressSeqStore`                       | `./lib/compress/zstd_compress.c`           |
+|  -80.0% |    -4 | 0.1% → <0.1% |              5 → 1 | `ZSTD_encodeSequences`                               | `./lib/compress/zstd_compress_sequences.c` |
 |  -50.0% |    -3 | 0.1% → <0.1% |              6 → 3 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c`           |
 |  -50.0% |    -3 | 0.1% → <0.1% |              6 → 3 | `ZSTD_deriveBlockSplitsHelper`                       | `./lib/compress/zstd_compress.c`           |
+| removed |    -3 | <0.1% → 0.0% |              3 → 0 | `ZSTD_entropyCompressSeqStore`                       | `./lib/compress/zstd_compress.c`           |
 |  -40.0% |    -2 | 0.1% → <0.1% |              5 → 3 | `ZSTD_buildSequencesStatistics`                      | `./lib/compress/zstd_compress.c`           |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove`                                  | `/usr/lib/system/libsystem_platform.dylib` |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `__sfvwrite`                                         | `/usr/lib/system/libsystem_c.dylib`        |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `fwrite`                                             | `/usr/lib/system/libsystem_c.dylib`        |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `AIO_WritePool_executeWriteJob`                      | `./programs/fileio_asyncio.c`              |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `0x3`                                                | `<unknown>`                                |
-|  -25.0% |    -1 |        <0.1% |              4 → 3 | `ZSTD_buildBlockEntropyStats`                        | `./lib/compress/zstd_compress.c`           |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `AIO_WritePool_executeWriteJob`                      | `./programs/fileio_asyncio.c`              |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `FSE_writeNCount_generic`                            | `./lib/compress/fse_compress.c`            |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType`                            | `./lib/compress/zstd_compress_sequences.c` |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `HIST_count_wksp`                                    | `./lib/compress/hist.c`                    |
+|  -25.0% |    -1 |        <0.1% |              4 → 3 | `ZSTD_buildBlockEntropyStats`                        | `./lib/compress/zstd_compress.c`           |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType`                            | `./lib/compress/zstd_compress_sequences.c` |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `__sfvwrite`                                         | `/usr/lib/system/libsystem_c.dylib`        |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove`                                  | `/usr/lib/system/libsystem_platform.dylib` |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `fwrite`                                             | `/usr/lib/system/libsystem_c.dylib`        |
 
 ##### Ours
 
 |  Change | Delta |            % | Wall clock samples | Function                                             | Location                                   |
 | ------: | ----: | -----------: | -----------------: | ---------------------------------------------------- | ------------------------------------------ |
 |  -72.7% |    -8 | 0.1% → <0.1% |             11 → 3 | `ZSTD_insertBt1`                                     | `./lib/compress/zstd_opt.c`                |
-|  -80.0% |    -4 | 0.1% → <0.1% |              5 → 1 | `ZSTD_encodeSequences`                               | `./lib/compress/zstd_compress_sequences.c` |
 |  -50.0% |    -4 | 0.1% → <0.1% |              8 → 4 | `ZSTD_compressSeqStore_singleBlock`                  | `./lib/compress/zstd_compress.c`           |
-| removed |    -3 | <0.1% → 0.0% |              3 → 0 | `ZSTD_entropyCompressSeqStore`                       | `./lib/compress/zstd_compress.c`           |
+|  -80.0% |    -4 | 0.1% → <0.1% |              5 → 1 | `ZSTD_encodeSequences`                               | `./lib/compress/zstd_compress_sequences.c` |
 |  -50.0% |    -3 | 0.1% → <0.1% |              6 → 3 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c`           |
 |  -50.0% |    -3 | 0.1% → <0.1% |              6 → 3 | `ZSTD_deriveBlockSplitsHelper`                       | `./lib/compress/zstd_compress.c`           |
+| removed |    -3 | <0.1% → 0.0% |              3 → 0 | `ZSTD_entropyCompressSeqStore`                       | `./lib/compress/zstd_compress.c`           |
 |  -40.0% |    -2 | 0.1% → <0.1% |              5 → 3 | `ZSTD_buildSequencesStatistics`                      | `./lib/compress/zstd_compress.c`           |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `AIO_WritePool_executeWriteJob`                      | `./programs/fileio_asyncio.c`              |
-|  -25.0% |    -1 |        <0.1% |              4 → 3 | `ZSTD_buildBlockEntropyStats`                        | `./lib/compress/zstd_compress.c`           |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `FSE_writeNCount_generic`                            | `./lib/compress/fse_compress.c`            |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType`                            | `./lib/compress/zstd_compress_sequences.c` |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `HIST_count_wksp`                                    | `./lib/compress/hist.c`                    |
+|  -25.0% |    -1 |        <0.1% |              4 → 3 | `ZSTD_buildBlockEntropyStats`                        | `./lib/compress/zstd_compress.c`           |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType`                            | `./lib/compress/zstd_compress_sequences.c` |
 
 #### Callers
 
@@ -427,35 +427,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ----------------------------- | --------------------------- |
 |  +1.2% |   +26 | 100.0% |      2,239 → 2,265 | `ZSTD_compressBlock_btultra2` | `./lib/compress/zstd_opt.c` |
 
-##### `ZSTD_compressBlock_btultra2` (`./lib/compress/zstd_opt.c`)
-
-| Change | Delta |      % | Wall clock samples | Caller               | Location                         |
-| -----: | ----: | -----: | -----------------: | -------------------- | -------------------------------- |
-|  +1.1% |   +25 | 100.0% |      2,242 → 2,267 | `ZSTD_buildSeqStore` | `./lib/compress/zstd_compress.c` |
-
 ##### `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`)
 
 | Change | Delta |      % | Wall clock samples | Caller                           | Location                         |
 | -----: | ----: | -----: | -----------------: | -------------------------------- | -------------------------------- |
 |  +1.1% |   +25 | 100.0% |      2,242 → 2,267 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
-##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
+##### `ZSTD_compressBlock_btultra2` (`./lib/compress/zstd_opt.c`)
 
-| Change | Delta |      % | Wall clock samples | Caller                 | Location                         |
-| -----: | ----: | -----: | -----------------: | ---------------------- | -------------------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % | Wall clock samples | Caller                         | Location              |
-| -----: | ----: | -----: | -----------------: | ------------------------------ | --------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
-
-| Change | Delta |      % | Wall clock samples | Caller                 | Location              |
-| -----: | ----: | -----: | -----------------: | ---------------------- | --------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename` | `./programs/fileio.c` |
+| Change | Delta |      % | Wall clock samples | Caller               | Location                         |
+| -----: | ----: | -----: | -----------------: | -------------------- | -------------------------------- |
+|  +1.1% |   +25 | 100.0% |      2,242 → 2,267 | `ZSTD_buildSeqStore` | `./lib/compress/zstd_compress.c` |
 
 ##### `FIO_compressFilename` (`./programs/fileio.c`)
 
@@ -463,17 +445,17 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ------ | ---------------------- |
 |  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `main` | `./programs/zstdcli.c` |
 
-##### `main` (`./programs/zstdcli.c`)
+##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
 
-| Change | Delta |      % | Wall clock samples | Caller  | Location        |
-| -----: | ----: | -----: | -----------------: | ------- | --------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `start` | `/usr/lib/dyld` |
+| Change | Delta |      % | Wall clock samples | Caller                 | Location              |
+| -----: | ----: | -----: | -----------------: | ---------------------- | --------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename` | `./programs/fileio.c` |
 
-##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
+##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
 
-| Change | Delta |      % | Wall clock samples | Caller                  | Location                           |
-| -----: | ----: | -----: | -----------------: | ----------------------- | ---------------------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
+| Change | Delta |      % | Wall clock samples | Caller                 | Location                         |
+| -----: | ----: | -----: | -----------------: | ---------------------- | -------------------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
@@ -481,18 +463,29 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ------------- | --------------------- |
 |  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `POOL_thread` | `./lib/common/pool.c` |
 
+##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % | Wall clock samples | Caller                  | Location                           |
+| -----: | ----: | -----: | -----------------: | ----------------------- | ---------------------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
+
+##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % | Wall clock samples | Caller                         | Location              |
+| -----: | ----: | -----: | -----------------: | ------------------------------ | --------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+##### `main` (`./programs/zstdcli.c`)
+
+| Change | Delta |      % | Wall clock samples | Caller  | Location        |
+| -----: | ----: | -----: | -----------------: | ------- | --------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `start` | `/usr/lib/dyld` |
+
 ##### `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`)
 
 | Change | Delta |             % | Wall clock samples | Caller                              | Location                         |
 | -----: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
 |    new |    +3 | 0.0% → 100.0% |              0 → 3 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
-
-##### `HUF_optimalTableLog` (`./lib/compress/huf_compress.c`)
-
-|  Change | Delta |              % | Wall clock samples | Caller                        | Location                         |
-| ------: | ----: | -------------: | -----------------: | ----------------------------- | -------------------------------- |
-| +100.0% |    +1 | 100.0% → 66.7% |              1 → 2 | `ZSTD_buildBlockEntropyStats` | `./lib/compress/zstd_compress.c` |
-|     new |    +1 |   0.0% → 33.3% |              0 → 1 | `HUF_compress_internal`       | `./lib/compress/huf_compress.c`  |
 
 ##### `HIST_count_parallel_wksp` (`./lib/compress/hist.c`)
 
@@ -500,11 +493,24 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |              0 → 2 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
 
+##### `HUF_optimalTableLog` (`./lib/compress/huf_compress.c`)
+
+|  Change | Delta |              % | Wall clock samples | Caller                        | Location                         |
+| ------: | ----: | -------------: | -----------------: | ----------------------------- | -------------------------------- |
+|     new |    +1 |   0.0% → 33.3% |              0 → 1 | `HUF_compress_internal`       | `./lib/compress/huf_compress.c`  |
+| +100.0% |    +1 | 100.0% → 66.7% |              1 → 2 | `ZSTD_buildBlockEntropyStats` | `./lib/compress/zstd_compress.c` |
+
 ##### `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`)
 
 | Change | Delta |             % | Wall clock samples | Caller                           | Location                         |
 | -----: | ----: | ------------: | -----------------: | -------------------------------- | -------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |              0 → 2 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
+
+##### `FSE_normalizeCount` (`./lib/compress/fse_compress.c`)
+
+| Change | Delta |             % | Wall clock samples | Caller                 | Location                        |
+| -----: | ----: | ------------: | -----------------: | ---------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_writeCTable_wksp` | `./lib/compress/huf_compress.c` |
 
 ##### `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`)
 
@@ -512,23 +518,17 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | -----------------: | --------------------- | ------------------------------- |
 | +100.0% |    +1 | 100.0% |              1 → 2 | `HUF_optimalTableLog` | `./lib/compress/huf_compress.c` |
 
-##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
-
-| Change | Delta |             % | Wall clock samples | Caller                  | Location                        |
-| -----: | ----: | ------------: | -----------------: | ----------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c` |
-
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
 | Change | Delta |             % | Wall clock samples | Caller                  | Location                                  |
 | -----: | ----: | ------------: | -----------------: | ----------------------- | ----------------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
 
-##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
+##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
 
-| Change | Delta |             % | Wall clock samples | Caller                                  | Location                         |
-| -----: | ----: | ------------: | -----------------: | --------------------------------------- | -------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
+| Change | Delta |             % | Wall clock samples | Caller                  | Location                        |
+| -----: | ----: | ------------: | -----------------: | ----------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c` |
 
 ##### `ZSTD_insertBt1` (`./lib/compress/zstd_opt.c`)
 
@@ -536,24 +536,18 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ------------------------------- | --------------------------- |
 | -72.7% |    -8 | 100.0% |             11 → 3 | `ZSTD_btGetAllMatches_noDict_3` | `./lib/compress/zstd_opt.c` |
 
-##### `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`)
-
-|  Change | Delta |              % | Wall clock samples | Caller                              | Location                         |
-| ------: | ----: | -------------: | -----------------: | ----------------------------------- | -------------------------------- |
-|  -75.0% |    -3 | 80.0% → 100.0% |              4 → 1 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
-| removed |    -1 |   20.0% → 0.0% |              1 → 0 | `0x3`                               | `<unknown>`                      |
-
 ##### `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`)
 
 | Change | Delta |      % | Wall clock samples | Caller                           | Location                         |
 | -----: | ----: | -----: | -----------------: | -------------------------------- | -------------------------------- |
 | -50.0% |    -4 | 100.0% |              8 → 4 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
-##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
+##### `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`)
 
-|  Change | Delta |             % | Wall clock samples | Caller                              | Location                         |
-| ------: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
-| removed |    -3 | 100.0% → 0.0% |              3 → 0 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
+|  Change | Delta |              % | Wall clock samples | Caller                              | Location                         |
+| ------: | ----: | -------------: | -----------------: | ----------------------------------- | -------------------------------- |
+|  -75.0% |    -3 | 80.0% → 100.0% |              4 → 1 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
+| removed |    -1 |   20.0% → 0.0% |              1 → 0 | `0x3`                               | `<unknown>`                      |
 
 ##### `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`./lib/compress/zstd_compress.c`)
 
@@ -568,6 +562,12 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | -------------------------------- | -------------------------------- |
 | -50.0% |    -3 | 100.0% |              6 → 3 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
+##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                              | Location                         |
+| ------: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
+| removed |    -3 | 100.0% → 0.0% |              3 → 0 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
+
 ##### `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`)
 
 |  Change | Delta |             % | Wall clock samples | Caller                                  | Location                         |
@@ -576,23 +576,11 @@ Callers with the largest change in contribution to each function's total samples
 |     new |    +2 |  0.0% → 66.7% |              0 → 2 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
 |  -50.0% |    -1 | 40.0% → 33.3% |              2 → 1 | `ZSTD_buildBlockEntropyStats`           | `./lib/compress/zstd_compress.c` |
 
-##### `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`)
+##### `0x3` (`<unknown>`)
 
-|  Change | Delta |             % | Wall clock samples | Caller       | Location                            |
-| ------: | ----: | ------------: | -----------------: | ------------ | ----------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `__sfvwrite` | `/usr/lib/system/libsystem_c.dylib` |
-
-##### `__sfvwrite` (`/usr/lib/system/libsystem_c.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller   | Location                            |
-| ------: | ----: | ------------: | -----------------: | -------- | ----------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `fwrite` | `/usr/lib/system/libsystem_c.dylib` |
-
-##### `fwrite` (`/usr/lib/system/libsystem_c.dylib`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                          | Location                      |
-| ------: | ----: | ------------: | -----------------: | ------------------------------- | ----------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `AIO_WritePool_executeWriteJob` | `./programs/fileio_asyncio.c` |
+|  Change | Delta |             % | Wall clock samples | Caller                              | Location                         |
+| ------: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
 
 ##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
 
@@ -600,11 +588,17 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | -----------------: | ------------- | --------------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `POOL_thread` | `./lib/common/pool.c` |
 
-##### `0x3` (`<unknown>`)
+##### `FSE_writeNCount_generic` (`./lib/compress/fse_compress.c`)
 
-|  Change | Delta |             % | Wall clock samples | Caller                              | Location                         |
-| ------: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
+|  Change | Delta |             % | Wall clock samples | Caller                    | Location                                   |
+| ------: | ----: | ------------: | -----------------: | ------------------------- | ------------------------------------------ |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType` | `./lib/compress/zstd_compress_sequences.c` |
+
+##### `HIST_count_wksp` (`./lib/compress/hist.c`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                        | Location                         |
+| ------: | ----: | ------------: | -----------------: | ----------------------------- | -------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_buildBlockEntropyStats` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_buildBlockEntropyStats` (`./lib/compress/zstd_compress.c`)
 
@@ -612,23 +606,29 @@ Callers with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ---------------------------------------------------- | -------------------------------- |
 | -25.0% |    -1 | 100.0% |              4 → 3 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c` |
 
-##### `FSE_writeNCount_generic` (`./lib/compress/fse_compress.c`)
-
-|  Change | Delta |             % | Wall clock samples | Caller                    | Location                                   |
-| ------: | ----: | ------------: | -----------------: | ------------------------- | ------------------------------------------ |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType` | `./lib/compress/zstd_compress_sequences.c` |
-
 ##### `ZSTD_selectEncodingType` (`./lib/compress/zstd_compress_sequences.c`)
 
 |  Change | Delta |             % | Wall clock samples | Caller                          | Location                         |
 | ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
 
-##### `HIST_count_wksp` (`./lib/compress/hist.c`)
+##### `__sfvwrite` (`/usr/lib/system/libsystem_c.dylib`)
 
-|  Change | Delta |             % | Wall clock samples | Caller                        | Location                         |
-| ------: | ----: | ------------: | -----------------: | ----------------------------- | -------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_buildBlockEntropyStats` | `./lib/compress/zstd_compress.c` |
+|  Change | Delta |             % | Wall clock samples | Caller   | Location                            |
+| ------: | ----: | ------------: | -----------------: | -------- | ----------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `fwrite` | `/usr/lib/system/libsystem_c.dylib` |
+
+##### `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller       | Location                            |
+| ------: | ----: | ------------: | -----------------: | ------------ | ----------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `__sfvwrite` | `/usr/lib/system/libsystem_c.dylib` |
+
+##### `fwrite` (`/usr/lib/system/libsystem_c.dylib`)
+
+|  Change | Delta |             % | Wall clock samples | Caller                          | Location                      |
+| ------: | ----: | ------------: | -----------------: | ------------------------------- | ----------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `AIO_WritePool_executeWriteJob` | `./programs/fileio_asyncio.c` |
 
 #### Callees
 
@@ -638,8 +638,8 @@ Callees with the largest change in contribution to each function's total samples
 
 | Change | Delta |           % | Wall clock samples | Callee                          | Location                    |
 | -----: | ----: | ----------: | -----------------: | ------------------------------- | --------------------------- |
-| -72.7% |    -8 | 0.6% → 0.2% |             11 → 3 | `ZSTD_insertBt1`                | `./lib/compress/zstd_opt.c` |
 | -72.7% |    -8 | 0.6% → 0.2% |             11 → 3 | `ZSTD_btGetAllMatches_noDict_3` | `./lib/compress/zstd_opt.c` |
+| -72.7% |    -8 | 0.6% → 0.2% |             11 → 3 | `ZSTD_insertBt1`                | `./lib/compress/zstd_opt.c` |
 
 ##### `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`)
 
@@ -674,6 +674,12 @@ Callees with the largest change in contribution to each function's total samples
 |  +3.6% |   +68 | 83.6% → 85.7% |      1,872 → 1,940 | `ZSTD_btGetAllMatches_noDict_3`     | `./lib/compress/zstd_opt.c` |
 |    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_optLdm_processMatchCandidate` | `./lib/compress/zstd_opt.c` |
 
+##### `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % | Wall clock samples | Callee                        | Location                    |
+| -----: | ----: | -----: | -----------------: | ----------------------------- | --------------------------- |
+|  +1.1% |   +25 | 100.0% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2` | `./lib/compress/zstd_opt.c` |
+
 ##### `ZSTD_compressBlock_btultra2` (`./lib/compress/zstd_opt.c`)
 
 |  Change | Delta |            % | Wall clock samples | Callee                              | Location                    |
@@ -681,23 +687,11 @@ Callees with the largest change in contribution to each function's total samples
 |   +1.2% |   +26 |        99.9% |      2,239 → 2,265 | `ZSTD_compressBlock_opt2`           | `./lib/compress/zstd_opt.c` |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_optLdm_processMatchCandidate` | `./lib/compress/zstd_opt.c` |
 
-##### `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`)
+##### `FIO_compressFilename` (`./programs/fileio.c`)
 
-| Change | Delta |      % | Wall clock samples | Callee                        | Location                    |
-| -----: | ----: | -----: | -----------------: | ----------------------------- | --------------------------- |
-|  +1.1% |   +25 | 100.0% |      2,242 → 2,267 | `ZSTD_compressBlock_btultra2` | `./lib/compress/zstd_opt.c` |
-
-##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
-
-| Change | Delta |      % | Wall clock samples | Callee               | Location                                  |
-| -----: | ----: | -----: | -----------------: | -------------------- | ----------------------------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `_pthread_cond_wait` | `/usr/lib/system/libsystem_pthread.dylib` |
-
-##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |      % | Wall clock samples | Callee                          | Location                           |
-| -----: | ----: | -----: | -----------------: | ------------------------------- | ---------------------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic` | `./lib/compress/zstdmt_compress.c` |
+| Change | Delta |      % | Wall clock samples | Callee                         | Location              |
+| -----: | ----: | -----: | -----------------: | ------------------------------ | --------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
 
@@ -705,11 +699,32 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ---------------------- | -------------------------------- |
 |  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
 
-##### `FIO_compressFilename` (`./programs/fileio.c`)
+##### `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`)
 
-| Change | Delta |      % | Wall clock samples | Callee                         | Location              |
-| -----: | ----: | -----: | -----------------: | ------------------------------ | --------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+| Change | Delta |      % | Wall clock samples | Callee               | Location                                  |
+| -----: | ----: | -----: | -----------------: | -------------------- | ----------------------------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `_pthread_cond_wait` | `/usr/lib/system/libsystem_pthread.dylib` |
+
+##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
+
+| Change | Delta |      % | Wall clock samples | Callee                           | Location                         |
+| -----: | ----: | -----: | -----------------: | -------------------------------- | -------------------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |             % | Wall clock samples | Callee                              | Location                         |
+| -----: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
+|  +1.1% |   +25 | 99.4% → 99.6% |      2,242 → 2,267 | `ZSTD_buildSeqStore`                | `./lib/compress/zstd_compress.c` |
+| -50.0% |    -4 |   0.4% → 0.2% |              8 → 4 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
+| -50.0% |    -3 |   0.3% → 0.1% |              6 → 3 | `ZSTD_deriveBlockSplitsHelper`      | `./lib/compress/zstd_compress.c` |
+|    new |    +2 |   0.0% → 0.1% |              0 → 2 | `ZSTD_splitBlock`                   | `./lib/compress/zstd_preSplit.c` |
+
+##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+
+| Change | Delta |      % | Wall clock samples | Callee                          | Location                           |
+| -----: | ----: | -----: | -----------------: | ------------------------------- | ---------------------------------- |
+|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTDMT_compressStream_generic` | `./lib/compress/zstdmt_compress.c` |
 
 ##### `main` (`./programs/zstdcli.c`)
 
@@ -722,21 +737,6 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |      % | Wall clock samples | Callee | Location               |
 | -----: | ----: | -----: | -----------------: | ------ | ---------------------- |
 |  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `main` | `./programs/zstdcli.c` |
-
-##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
-
-| Change | Delta |             % | Wall clock samples | Callee                              | Location                         |
-| -----: | ----: | ------------: | -----------------: | ----------------------------------- | -------------------------------- |
-|  +1.1% |   +25 | 99.4% → 99.6% |      2,242 → 2,267 | `ZSTD_buildSeqStore`                | `./lib/compress/zstd_compress.c` |
-| -50.0% |    -4 |   0.4% → 0.2% |              8 → 4 | `ZSTD_compressSeqStore_singleBlock` | `./lib/compress/zstd_compress.c` |
-| -50.0% |    -3 |   0.3% → 0.1% |              6 → 3 | `ZSTD_deriveBlockSplitsHelper`      | `./lib/compress/zstd_compress.c` |
-|    new |    +2 |   0.0% → 0.1% |              0 → 2 | `ZSTD_splitBlock`                   | `./lib/compress/zstd_preSplit.c` |
-
-##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
-
-| Change | Delta |      % | Wall clock samples | Callee                           | Location                         |
-| -----: | ----: | -----: | -----------------: | -------------------------------- | -------------------------------- |
-|  +0.9% |   +20 | 100.0% |      2,256 → 2,276 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`)
 
@@ -758,23 +758,17 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----------: | -----------------: | -------------------------- | -------------------------------- |
 |    new |    +1 | 0.0% → 50.0% |              0 → 1 | `ZSTD_recordFingerprint_1` | `./lib/compress/zstd_preSplit.c` |
 
-##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
-
-| Change | Delta |             % | Wall clock samples | Callee                | Location                        |
-| -----: | ----: | ------------: | -----------------: | --------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_optimalTableLog` | `./lib/compress/huf_compress.c` |
-
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
 | Change | Delta |             % | Wall clock samples | Callee                  | Location                        |
 | -----: | ----: | ------------: | -----------------: | ----------------------- | ------------------------------- |
 |    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_compress_internal` | `./lib/compress/huf_compress.c` |
 
-##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
+##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
 
-| Change | Delta |             % | Wall clock samples | Callee                  | Location                        |
-| -----: | ----: | ------------: | -----------------: | ----------------------- | ------------------------------- |
-|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c` |
+| Change | Delta |             % | Wall clock samples | Callee                | Location                        |
+| -----: | ----: | ------------: | -----------------: | --------------------- | ------------------------------- |
+|    new |    +1 | 0.0% → 100.0% |              0 → 1 | `HUF_optimalTableLog` | `./lib/compress/huf_compress.c` |
 
 ##### `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`)
 
@@ -784,12 +778,6 @@ Callees with the largest change in contribution to each function's total samples
 | removed |    -3 |  37.5% → 0.0% |              3 → 0 | `ZSTD_entropyCompressSeqStore`          | `./lib/compress/zstd_compress.c`           |
 |     new |    +3 |  0.0% → 75.0% |              0 → 3 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`           |
 | removed |    -1 |  12.5% → 0.0% |              1 → 0 | `0x3`                                   | `<unknown>`                                |
-
-##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
-
-|  Change | Delta |             % | Wall clock samples | Callee                          | Location                         |
-| ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
-| removed |    -3 | 100.0% → 0.0% |              3 → 0 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`./lib/compress/zstd_compress.c`)
 
@@ -804,12 +792,44 @@ Callees with the largest change in contribution to each function's total samples
 | -----: | ----: | -----: | -----------------: | ---------------------------------------------------- | -------------------------------- |
 | -50.0% |    -3 | 100.0% |              6 → 3 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `./lib/compress/zstd_compress.c` |
 
+##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
+
+|  Change | Delta |             % | Wall clock samples | Callee                          | Location                         |
+| ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
+| removed |    -3 | 100.0% → 0.0% |              3 → 0 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
+
 ##### `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`)
 
 |  Change | Delta |            % | Wall clock samples | Callee                     | Location                                   |
 | ------: | ----: | -----------: | -----------------: | -------------------------- | ------------------------------------------ |
 |     new |    +2 | 0.0% → 66.7% |              0 → 2 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c`                    |
 | removed |    -1 | 20.0% → 0.0% |              1 → 0 | `ZSTD_selectEncodingType`  | `./lib/compress/zstd_compress_sequences.c` |
+
+##### `0x3` (`<unknown>`)
+
+|  Change | Delta |             % | Wall clock samples | Callee                 | Location                                   |
+| ------: | ----: | ------------: | -----------------: | ---------------------- | ------------------------------------------ |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_encodeSequences` | `./lib/compress/zstd_compress_sequences.c` |
+
+##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
+
+|  Change | Delta |             % | Wall clock samples | Callee   | Location                            |
+| ------: | ----: | ------------: | -----------------: | -------- | ----------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `fwrite` | `/usr/lib/system/libsystem_c.dylib` |
+
+##### `ZSTD_buildBlockEntropyStats` (`./lib/compress/zstd_compress.c`)
+
+|  Change | Delta |             % | Wall clock samples | Callee                          | Location                         |
+| ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
+| removed |    -1 |  25.0% → 0.0% |              1 → 0 | `HIST_count_wksp`               | `./lib/compress/hist.c`          |
+| +100.0% |    +1 | 25.0% → 66.7% |              1 → 2 | `HUF_optimalTableLog`           | `./lib/compress/huf_compress.c`  |
+|  -50.0% |    -1 | 50.0% → 33.3% |              2 → 1 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_selectEncodingType` (`./lib/compress/zstd_compress_sequences.c`)
+
+|  Change | Delta |             % | Wall clock samples | Callee                    | Location                        |
+| ------: | ----: | ------------: | -----------------: | ------------------------- | ------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `FSE_writeNCount_generic` | `./lib/compress/fse_compress.c` |
 
 ##### `__sfvwrite` (`/usr/lib/system/libsystem_c.dylib`)
 
@@ -823,32 +843,6 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | ------------: | -----------------: | ------------ | ----------------------------------- |
 | removed |    -1 | 100.0% → 0.0% |              1 → 0 | `__sfvwrite` | `/usr/lib/system/libsystem_c.dylib` |
 
-##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
-
-|  Change | Delta |             % | Wall clock samples | Callee   | Location                            |
-| ------: | ----: | ------------: | -----------------: | -------- | ----------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `fwrite` | `/usr/lib/system/libsystem_c.dylib` |
-
-##### `0x3` (`<unknown>`)
-
-|  Change | Delta |             % | Wall clock samples | Callee                 | Location                                   |
-| ------: | ----: | ------------: | -----------------: | ---------------------- | ------------------------------------------ |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `ZSTD_encodeSequences` | `./lib/compress/zstd_compress_sequences.c` |
-
-##### `ZSTD_buildBlockEntropyStats` (`./lib/compress/zstd_compress.c`)
-
-|  Change | Delta |             % | Wall clock samples | Callee                          | Location                         |
-| ------: | ----: | ------------: | -----------------: | ------------------------------- | -------------------------------- |
-|  -50.0% |    -1 | 50.0% → 33.3% |              2 → 1 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c` |
-| +100.0% |    +1 | 25.0% → 66.7% |              1 → 2 | `HUF_optimalTableLog`           | `./lib/compress/huf_compress.c`  |
-| removed |    -1 |  25.0% → 0.0% |              1 → 0 | `HIST_count_wksp`               | `./lib/compress/hist.c`          |
-
-##### `ZSTD_selectEncodingType` (`./lib/compress/zstd_compress_sequences.c`)
-
-|  Change | Delta |             % | Wall clock samples | Callee                    | Location                        |
-| ------: | ----: | ------------: | -----------------: | ------------------------- | ------------------------------- |
-| removed |    -1 | 100.0% → 0.0% |              1 → 0 | `FSE_writeNCount_generic` | `./lib/compress/fse_compress.c` |
-
 ## Hottest call stacks
 
 ### Regressions
@@ -860,14 +854,14 @@ Call stacks with the largest increase in samples collected in their leaf frame.
 |  +4.1% |   +76 | 20.6% → 21.3% |      1,861 → 1,937 | `ZSTD_btGetAllMatches_noDict_3` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                           |
 |  +0.9% |   +42 |         50.0% |      4,510 → 4,552 | `__psynch_cvwait` (`/usr/lib/system/libsystem_kernel.dylib`) ← `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                 |
 |  +0.9% |   +21 |         25.0% |      2,255 → 2,276 | `__psynch_cvwait` (`/usr/lib/system/libsystem_kernel.dylib`) ← `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`) ← `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`) ← `start` (`/usr/lib/dyld`)                                                                                                                                      |
-|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_optLdm_processMatchCandidate` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                       |
-|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                            |
-|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `HIST_count_parallel_wksp` (`./lib/compress/hist.c`) ← `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                     |
-|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`) ← `HUF_optimalTableLog` ← `HUF_compress_internal` ← `HUF_compress4X_repeat` ← `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start` |
 |    new |    +1 |  0.0% → <0.1% |              0 → 1 | `FSE_normalizeCount` (`./lib/compress/fse_compress.c`) ← `HUF_writeCTable_wksp` (`./lib/compress/huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                          |
 |    new |    +1 |  0.0% → <0.1% |              0 → 1 | `HIST_count_parallel_wksp` (`./lib/compress/hist.c`) ← `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                             |
-|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`) ← `ZSTD_recordFingerprint_1` (`./lib/compress/zstd_preSplit.c`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`) ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                        |
+|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `HIST_count_parallel_wksp` (`./lib/compress/hist.c`) ← `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                     |
+|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `HUF_buildCTable_wksp` (`./lib/compress/huf_compress.c`) ← `HUF_optimalTableLog` ← `HUF_compress_internal` ← `HUF_compress4X_repeat` ← `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start` |
+|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                            |
+|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_optLdm_processMatchCandidate` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                       |
 |    new |    +1 |  0.0% → <0.1% |              0 → 1 | `ZSTD_splitBlock` (`./lib/compress/zstd_preSplit.c`) ← `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`) ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                       |
+|    new |    +1 |  0.0% → <0.1% |              0 → 1 | `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`) ← `ZSTD_recordFingerprint_1` (`./lib/compress/zstd_preSplit.c`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`) ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                        |
 
 ### Improvements
 
@@ -877,14 +871,14 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 | ------: | ----: | -----------: | -----------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  -11.7% |   -43 |  4.1% → 3.6% |          367 → 324 | `ZSTD_compressBlock_opt2` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                 |
 |  -72.7% |    -8 | 0.1% → <0.1% |             11 → 3 | `ZSTD_insertBt1` (`./lib/compress/zstd_opt.c`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                          |
-|  -75.0% |    -3 |        <0.1% |              4 → 1 | `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`) ← `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                      |
 | removed |    -3 | <0.1% → 0.0% |              3 → 0 | `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                         |
+|  -75.0% |    -3 |        <0.1% |              4 → 1 | `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`) ← `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                      |
 | removed |    -2 | <0.1% → 0.0% |              2 → 0 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                   |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`) ← `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`) ← `start` (`/usr/lib/dyld`)                                                                                                                                                                                                         |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                    |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`) ← `__sfvwrite` (`/usr/lib/system/libsystem_c.dylib`) ← `fwrite` ← `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                  |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_optLdm_processMatchCandidate` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                       |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`) ← `0x3` ← `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                              |
-| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                        |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `FSE_writeNCount_generic` (`./lib/compress/fse_compress.c`) ← `ZSTD_selectEncodingType` (`./lib/compress/zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start` |
 | removed |    -1 | <0.1% → 0.0% |              1 → 0 | `HIST_count_wksp` (`./lib/compress/hist.c`) ← `ZSTD_buildBlockEntropyStats` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                            |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_buildSequencesStatistics` (`./lib/compress/zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                        |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_encodeSequences` (`./lib/compress/zstd_compress_sequences.c`) ← `0x3` ← `ZSTD_compressSeqStore_singleBlock` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                              |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `ZSTD_optLdm_processMatchCandidate` (`./lib/compress/zstd_opt.c`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                       |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_platform_memmove` (`/usr/lib/system/libsystem_platform.dylib`) ← `__sfvwrite` (`/usr/lib/system/libsystem_c.dylib`) ← `fwrite` ← `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                  |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `POOL_thread` (`./lib/common/pool.c`) ← `_pthread_start` (`/usr/lib/system/libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                    |
+| removed |    -1 | <0.1% → 0.0% |              1 → 0 | `_pthread_cond_wait` (`/usr/lib/system/libsystem_pthread.dylib`) ← `ZSTDMT_compressStream_generic` (`./lib/compress/zstdmt_compress.c`) ← `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`) ← `start` (`/usr/lib/dyld`)                                                                                                                                                                                                         |

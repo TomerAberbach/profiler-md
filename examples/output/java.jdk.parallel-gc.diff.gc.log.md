@@ -223,8 +223,8 @@ Attribute amounts of each span with the largest relative change.
 |      % |              Time | Count | Attribute         | Change |    Delta |             Total |              Mean |               Max |
 | -----: | ----------------: | ----: | ----------------- | -----: | -------: | ----------------: | ----------------: | ----------------: |
 | 100.0% | 167.1ms → 312.1ms |     1 | `user CPU time`   |  -4.8% | -20.00ms | 420.0ms → 400.0ms | 420.0ms → 400.0ms | 420.0ms → 400.0ms |
-| 100.0% | 167.1ms → 312.1ms |     1 | `system CPU time` |   0.0% |      0ms |            10.0ms |            10.0ms |            10.0ms |
 | 100.0% | 167.1ms → 312.1ms |     1 | `reclaimed`       |      — |      0 B |               0 B |               0 B |               0 B |
+| 100.0% | 167.1ms → 312.1ms |     1 | `system CPU time` |   0.0% |      0ms |            10.0ms |            10.0ms |            10.0ms |
 
 #### Parents
 

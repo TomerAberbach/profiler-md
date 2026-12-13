@@ -101,12 +101,12 @@ Functions with the most bytes allocated within the function and its callees. Eve
 | -----: | ------: | ------: | -------------------------------------------------------- | ------------------------------------------------- |
 | 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alignedAlloc`                           | `/opt/zig/lib/std/heap.zig:157`                   |
 | 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alloc`                                  | `/opt/zig/lib/std/heap.zig:202`                   |
-| 100.0% | 809 MiB | 242,715 | `mem.Allocator.rawAlloc`                                 | `/opt/zig/lib/std/mem/Allocator.zig:128`          |
 | 100.0% | 809 MiB | 242,715 | `mem.Allocator.allocAdvancedWithRetAddr`                 | `/opt/zig/lib/std/mem/Allocator.zig:248`          |
+| 100.0% | 809 MiB | 242,715 | `mem.Allocator.rawAlloc`                                 | `/opt/zig/lib/std/mem/Allocator.zig:128`          |
 |  97.7% | 791 MiB | 238,110 | `profile.main`                                           | `./profile.zig:12`                                |
+|  97.3% | 788 MiB | 237,255 | `main`                                                   | `/opt/zig/lib/std/start.zig:590`                  |
 |  97.3% | 788 MiB | 237,255 | `start.callMain`                                         | `/opt/zig/lib/std/start.zig:613`                  |
 |  97.3% | 788 MiB | 237,255 | `start.callMainWithArgs`                                 | `/opt/zig/lib/std/start.zig:580`                  |
-|  97.3% | 788 MiB | 237,255 | `main`                                                   | `/opt/zig/lib/std/start.zig:590`                  |
 |  97.3% | 787 MiB | 236,565 | `0x27743`                                                | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |  95.8% | 776 MiB | 235,065 | `__libc_start_main`                                      | `<unknown>`                                       |
 |  95.6% | 774 MiB | 233,760 | `_start`                                                 | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
@@ -117,8 +117,8 @@ Functions with the most bytes allocated within the function and its callees. Eve
 |  63.5% | 514 MiB | 194,655 | `zig.Ast.render`                                         | `/opt/zig/lib/std/zig/Ast.zig:217`                |
 |  63.5% | 514 MiB | 194,655 | `zig.Ast.renderAlloc`                                    | `/opt/zig/lib/std/zig/Ast.zig:206`                |
 |  63.4% | 513 MiB | 193,215 | `zig.Ast.Render.renderMembers`                           | `/opt/zig/lib/std/zig/Ast/Render.zig:122`         |
-|  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` | `/opt/zig/lib/std/array_list.zig:1213`            |
 |  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacity`        | `/opt/zig/lib/std/array_list.zig:1205`            |
+|  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` | `/opt/zig/lib/std/array_list.zig:1213`            |
 
 #### Categories
 
@@ -130,11 +130,11 @@ Categories accounting for at least 1.0% of self size.
 | -----: | ------: | ------: | -------------------------------------------------------- | ------------------------------------------------- |
 | 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alignedAlloc`                           | `/opt/zig/lib/std/heap.zig:157`                   |
 | 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alloc`                                  | `/opt/zig/lib/std/heap.zig:202`                   |
-| 100.0% | 809 MiB | 242,715 | `mem.Allocator.rawAlloc`                                 | `/opt/zig/lib/std/mem/Allocator.zig:128`          |
 | 100.0% | 809 MiB | 242,715 | `mem.Allocator.allocAdvancedWithRetAddr`                 | `/opt/zig/lib/std/mem/Allocator.zig:248`          |
+| 100.0% | 809 MiB | 242,715 | `mem.Allocator.rawAlloc`                                 | `/opt/zig/lib/std/mem/Allocator.zig:128`          |
+|  97.3% | 788 MiB | 237,255 | `main`                                                   | `/opt/zig/lib/std/start.zig:590`                  |
 |  97.3% | 788 MiB | 237,255 | `start.callMain`                                         | `/opt/zig/lib/std/start.zig:613`                  |
 |  97.3% | 788 MiB | 237,255 | `start.callMainWithArgs`                                 | `/opt/zig/lib/std/start.zig:580`                  |
-|  97.3% | 788 MiB | 237,255 | `main`                                                   | `/opt/zig/lib/std/start.zig:590`                  |
 |  95.6% | 774 MiB | 233,760 | `_start`                                                 | `/opt/zig/lib/libc/glibc/sysdeps/aarch64/start.S` |
 |  87.3% | 707 MiB | 166,320 | `mem.Allocator.allocBytesWithAlignment__anon_14770`      | `/opt/zig/lib/std/mem/Allocator.zig:272`          |
 |  87.0% | 704 MiB | 148,005 | `mem.Allocator.allocWithSizeAndAlignment__anon_9289`     | `/opt/zig/lib/std/mem/Allocator.zig:261`          |
@@ -143,8 +143,8 @@ Categories accounting for at least 1.0% of self size.
 |  63.5% | 514 MiB | 194,655 | `zig.Ast.render`                                         | `/opt/zig/lib/std/zig/Ast.zig:217`                |
 |  63.5% | 514 MiB | 194,655 | `zig.Ast.renderAlloc`                                    | `/opt/zig/lib/std/zig/Ast.zig:206`                |
 |  63.4% | 513 MiB | 193,215 | `zig.Ast.Render.renderMembers`                           | `/opt/zig/lib/std/zig/Ast/Render.zig:122`         |
-|  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` | `/opt/zig/lib/std/array_list.zig:1213`            |
 |  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacity`        | `/opt/zig/lib/std/array_list.zig:1205`            |
+|  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` | `/opt/zig/lib/std/array_list.zig:1213`            |
 |  61.5% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureUnusedCapacity`       | `/opt/zig/lib/std/array_list.zig:1241`            |
 |  61.5% | 498 MiB | 105,915 | `Io.Writer.Allocating.drain`                             | `/opt/zig/lib/std/Io/Writer.zig:2625`             |
 |  58.8% | 476 MiB | 183,390 | `zig.Ast.Render.renderExpression`                        | `/opt/zig/lib/std/zig/Ast/Render.zig:314`         |
@@ -165,14 +165,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------------ | ---------------------------------------- |
 | 100.0% | 809 MiB | 242,715 | `mem.Allocator.rawAlloc` | `/opt/zig/lib/std/mem/Allocator.zig:128` |
 
-##### `mem.Allocator.rawAlloc` (`/opt/zig/lib/std/mem/Allocator.zig:128`)
-
-|     % |     Size | Objects | Caller                                              | Location                                 |
-| ----: | -------: | ------: | --------------------------------------------------- | ---------------------------------------- |
-| 87.3% |  707 MiB | 166,320 | `mem.Allocator.allocBytesWithAlignment__anon_14770` | `/opt/zig/lib/std/mem/Allocator.zig:272` |
-|  9.1% | 74.1 MiB |  36,660 | `mem.Allocator.allocBytesWithAlignment__anon_14962` | `/opt/zig/lib/std/mem/Allocator.zig:272` |
-|  3.6% | 28.8 MiB |  39,735 | `mem.Allocator.allocBytesWithAlignment__anon_8052`  | `/opt/zig/lib/std/mem/Allocator.zig:272` |
-
 ##### `mem.Allocator.allocAdvancedWithRetAddr` (`/opt/zig/lib/std/mem/Allocator.zig:248`)
 
 |     % |     Size | Objects | Caller                                   | Location                                 |
@@ -183,11 +175,25 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  1.4% | 11.7 MiB |     225 | `mem.Allocator.alignedAlloc__anon_6613`  | `/opt/zig/lib/std/mem/Allocator.zig:238` |
 |  0.7% | 5.29 MiB |  13,305 | `mem.Allocator.alignedAlloc__anon_26111` | `/opt/zig/lib/std/mem/Allocator.zig:238` |
 
+##### `mem.Allocator.rawAlloc` (`/opt/zig/lib/std/mem/Allocator.zig:128`)
+
+|     % |     Size | Objects | Caller                                              | Location                                 |
+| ----: | -------: | ------: | --------------------------------------------------- | ---------------------------------------- |
+| 87.3% |  707 MiB | 166,320 | `mem.Allocator.allocBytesWithAlignment__anon_14770` | `/opt/zig/lib/std/mem/Allocator.zig:272` |
+|  9.1% | 74.1 MiB |  36,660 | `mem.Allocator.allocBytesWithAlignment__anon_14962` | `/opt/zig/lib/std/mem/Allocator.zig:272` |
+|  3.6% | 28.8 MiB |  39,735 | `mem.Allocator.allocBytesWithAlignment__anon_8052`  | `/opt/zig/lib/std/mem/Allocator.zig:272` |
+
 ##### `profile.main` (`./profile.zig:12`)
 
 |     % |    Size | Objects | Caller           | Location                         |
 | ----: | ------: | ------: | ---------------- | -------------------------------- |
 | 99.6% | 788 MiB | 237,255 | `start.callMain` | `/opt/zig/lib/std/start.zig:613` |
+
+##### `main` (`/opt/zig/lib/std/start.zig:590`)
+
+|     % |    Size | Objects | Caller    | Location                               |
+| ----: | ------: | ------: | --------- | -------------------------------------- |
+| 99.9% | 787 MiB | 236,565 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `start.callMain` (`/opt/zig/lib/std/start.zig:613`)
 
@@ -200,12 +206,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |    Size | Objects | Caller | Location                         |
 | -----: | ------: | ------: | ------ | -------------------------------- |
 | 100.0% | 788 MiB | 237,255 | `main` | `/opt/zig/lib/std/start.zig:590` |
-
-##### `main` (`/opt/zig/lib/std/start.zig:590`)
-
-|     % |    Size | Objects | Caller    | Location                               |
-| ----: | ------: | ------: | --------- | -------------------------------------- |
-| 99.9% | 787 MiB | 236,565 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -263,17 +263,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | --------------------------- | ---------------------------------------- |
 | 100.0% | 513 MiB | 193,215 | `zig.Ast.Render.renderTree` | `/opt/zig/lib/std/zig/Ast/Render.zig:86` |
 
-##### `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` (`/opt/zig/lib/std/array_list.zig:1213`)
-
-|      % |    Size | Objects | Caller                                            | Location                               |
-| -----: | ------: | ------: | ------------------------------------------------- | -------------------------------------- |
-| 100.0% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacity` | `/opt/zig/lib/std/array_list.zig:1205` |
-
 ##### `array_list.Aligned(u8,null).ensureTotalCapacity` (`/opt/zig/lib/std/array_list.zig:1205`)
 
 |      % |    Size | Objects | Caller                                             | Location                               |
 | -----: | ------: | ------: | -------------------------------------------------- | -------------------------------------- |
 | 100.0% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureUnusedCapacity` | `/opt/zig/lib/std/array_list.zig:1241` |
+
+##### `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` (`/opt/zig/lib/std/array_list.zig:1213`)
+
+|      % |    Size | Objects | Caller                                            | Location                               |
+| -----: | ------: | ------: | ------------------------------------------------- | -------------------------------------- |
+| 100.0% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacity` | `/opt/zig/lib/std/array_list.zig:1205` |
 
 ##### `array_list.Aligned(u8,null).ensureUnusedCapacity` (`/opt/zig/lib/std/array_list.zig:1241`)
 
@@ -310,12 +310,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------: | ------------------------------ | ------------------------------- |
 | 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alignedAlloc` | `/opt/zig/lib/std/heap.zig:157` |
 
-##### `mem.Allocator.rawAlloc` (`/opt/zig/lib/std/mem/Allocator.zig:128`)
-
-|      % |    Size | Objects | Callee                  | Location                        |
-| -----: | ------: | ------: | ----------------------- | ------------------------------- |
-| 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alloc` | `/opt/zig/lib/std/heap.zig:202` |
-
 ##### `mem.Allocator.allocAdvancedWithRetAddr` (`/opt/zig/lib/std/mem/Allocator.zig:248`)
 
 |     % |     Size | Objects | Callee                                                | Location                                 |
@@ -326,6 +320,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  1.4% | 11.7 MiB |     225 | `mem.Allocator.allocWithSizeAndAlignment__anon_10800` | `/opt/zig/lib/std/mem/Allocator.zig:261` |
 |  0.3% | 2.24 MiB |  18,315 | `mem.Allocator.allocWithSizeAndAlignment__anon_28172` | `/opt/zig/lib/std/mem/Allocator.zig:261` |
 
+##### `mem.Allocator.rawAlloc` (`/opt/zig/lib/std/mem/Allocator.zig:128`)
+
+|      % |    Size | Objects | Callee                  | Location                        |
+| -----: | ------: | ------: | ----------------------- | ------------------------------- |
+| 100.0% | 809 MiB | 242,715 | `heap.CAllocator.alloc` | `/opt/zig/lib/std/heap.zig:202` |
+
 ##### `profile.main` (`./profile.zig:12`)
 
 |     % |    Size | Objects | Callee                                   | Location                           |
@@ -334,6 +334,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 26.0% | 206 MiB |   8,100 | `fs.Dir.readFileAllocOptions__anon_2384` | `/opt/zig/lib/std/fs/Dir.zig:1997` |
 |  9.0% |  71 MiB |  35,295 | `zig.Ast.parse`                          | `/opt/zig/lib/std/zig/Ast.zig:145` |
 | <0.1% | 203 KiB |      60 | `fs.Dir.Walker.next`                     | `/opt/zig/lib/std/fs/Dir.zig:689`  |
+
+##### `main` (`/opt/zig/lib/std/start.zig:590`)
+
+|      % |    Size | Objects | Callee                   | Location                         |
+| -----: | ------: | ------: | ------------------------ | -------------------------------- |
+| 100.0% | 788 MiB | 237,255 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580` |
 
 ##### `start.callMain` (`/opt/zig/lib/std/start.zig:613`)
 
@@ -346,12 +352,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |    Size | Objects | Callee           | Location                         |
 | -----: | ------: | ------: | ---------------- | -------------------------------- |
 | 100.0% | 788 MiB | 237,255 | `start.callMain` | `/opt/zig/lib/std/start.zig:613` |
-
-##### `main` (`/opt/zig/lib/std/start.zig:590`)
-
-|      % |    Size | Objects | Callee                   | Location                         |
-| -----: | ------: | ------: | ------------------------ | -------------------------------- |
-| 100.0% | 788 MiB | 237,255 | `start.callMainWithArgs` | `/opt/zig/lib/std/start.zig:580` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -417,17 +417,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 82.7% |  425 MiB | 173,610 | `zig.Ast.Render.renderMember`     | `/opt/zig/lib/std/zig/Ast/Render.zig:141` |
 | 17.3% | 88.6 MiB |  19,605 | `zig.Ast.Render.renderExpression` | `/opt/zig/lib/std/zig/Ast/Render.zig:314` |
 
-##### `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` (`/opt/zig/lib/std/array_list.zig:1213`)
-
-|      % |    Size | Objects | Callee                                  | Location                                 |
-| -----: | ------: | ------: | --------------------------------------- | ---------------------------------------- |
-| 100.0% | 498 MiB | 105,930 | `mem.Allocator.alignedAlloc__anon_6559` | `/opt/zig/lib/std/mem/Allocator.zig:238` |
-
 ##### `array_list.Aligned(u8,null).ensureTotalCapacity` (`/opt/zig/lib/std/array_list.zig:1205`)
 
 |      % |    Size | Objects | Callee                                                   | Location                               |
 | -----: | ------: | ------: | -------------------------------------------------------- | -------------------------------------- |
 | 100.0% | 498 MiB | 105,930 | `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` | `/opt/zig/lib/std/array_list.zig:1213` |
+
+##### `array_list.Aligned(u8,null).ensureTotalCapacityPrecise` (`/opt/zig/lib/std/array_list.zig:1213`)
+
+|      % |    Size | Objects | Callee                                  | Location                                 |
+| -----: | ------: | ------: | --------------------------------------- | ---------------------------------------- |
+| 100.0% | 498 MiB | 105,930 | `mem.Allocator.alignedAlloc__anon_6559` | `/opt/zig/lib/std/mem/Allocator.zig:238` |
 
 ##### `array_list.Aligned(u8,null).ensureUnusedCapacity` (`/opt/zig/lib/std/array_list.zig:1241`)
 

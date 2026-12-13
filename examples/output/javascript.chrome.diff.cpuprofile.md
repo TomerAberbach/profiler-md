@@ -116,7 +116,7 @@ Functions with the largest increase in time spent within the function body, excl
 | +298.8% |  +3.78ms |  <0.1% → 0.1% |     1.3ms → 5.0ms |     1 → 4 | `v`           | `./node_modules/d3/dist/d3.min.js:2:223794 → 2:223843` |
 |  +74.5% |  +3.77ms |   0.1% → 0.2% |     5.1ms → 8.8ms |     4 → 7 | `Yf`          | `./node_modules/d3/dist/d3.min.js:2:112830 → 2:112811` |
 |  +59.5% |  +3.77ms |   0.1% → 0.2% |    6.3ms → 10.1ms |     5 → 8 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78542 → 2:78541`   |
-|     new |  +2.52ms |   0.0% → 0.1% |       0ms → 2.5ms |     0 → 2 | `G`           | `./node_modules/d3/dist/d3.min.js:2:6258`              |
+|     new |  +2.52ms |   0.0% → 0.1% |       0ms → 2.5ms |     0 → 2 | `Ag.l.domain` | `./node_modules/d3/dist/d3.min.js:2:155179`            |
 
 ##### Garbage collector
 
@@ -163,8 +163,8 @@ Functions with the largest decrease in time spent within the function body, excl
 | -13.9% |  -3.87ms |   0.7% → 0.6% |   27.8ms → 24.0ms |   22 → 19 | `(program)`       | `<unknown>`                                            |
 | -23.3% |  -3.83ms |   0.4% → 0.3% |   16.4ms → 12.6ms |   13 → 10 | `l`               | `./node_modules/d3/dist/d3.min.js:2:232102 → 2:232151` |
 | -23.3% |  -3.83ms |   0.4% → 0.3% |   16.4ms → 12.6ms |   13 → 10 | `point`           | `./node_modules/d3/dist/d3.min.js:2:131561 → 2:131542` |
-| -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `r`               | `./node_modules/d3/dist/d3.min.js:2:109041 → 2:109022` |
 | -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `attr`            | `./node_modules/d3/dist/d3.min.js:2:25709`             |
+| -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `r`               | `./node_modules/d3/dist/d3.min.js:2:109041 → 2:109022` |
 | -75.1% |  -3.80ms |  0.1% → <0.1% |     5.1ms → 1.3ms |     4 → 1 | `(anonymous)`     | `./workload.mjs:82:7`                                  |
 | -75.1% |  -3.80ms |  0.1% → <0.1% |     5.1ms → 1.3ms |     4 → 1 | `chartBreakdowns` | `./workload.mjs:39:27`                                 |
 
@@ -186,12 +186,12 @@ Functions with the largest decrease in time spent within the function body, excl
 |  -80.1% |  -5.06ms |  0.1% → <0.1% |     6.3ms → 1.3ms |     5 → 1 | `h`             | `./node_modules/d3/dist/d3.min.js:2:232366 → 2:232415` |
 |  -23.3% |  -3.83ms |   0.4% → 0.3% |   16.4ms → 12.6ms |   13 → 10 | `l`             | `./node_modules/d3/dist/d3.min.js:2:232102 → 2:232151` |
 |  -23.3% |  -3.83ms |   0.4% → 0.3% |   16.4ms → 12.6ms |   13 → 10 | `point`         | `./node_modules/d3/dist/d3.min.js:2:131561 → 2:131542` |
-|  -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `r`             | `./node_modules/d3/dist/d3.min.js:2:109041 → 2:109022` |
 |  -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `attr`          | `./node_modules/d3/dist/d3.min.js:2:25709`             |
+|  -60.1% |  -3.80ms |          0.1% |     6.3ms → 2.5ms |     5 → 2 | `r`             | `./node_modules/d3/dist/d3.min.js:2:109041 → 2:109022` |
 | removed |  -3.79ms |   0.1% → 0.0% |       3.8ms → 0ms |     3 → 0 | `M`             | `./node_modules/d3/dist/d3.min.js:2:109958 → 2:109939` |
 | removed |  -3.79ms |   0.1% → 0.0% |       3.8ms → 0ms |     3 → 0 | `f`             | `./node_modules/d3/dist/d3.min.js:2:218177 → 2:218226` |
 |  -40.2% |  -2.54ms |          0.1% |     6.3ms → 3.8ms |     5 → 3 | `(anonymous)`   | `./node_modules/d3/dist/d3.min.js:2:16765`             |
-|  -50.1% |  -2.54ms |          0.1% |     5.1ms → 2.5ms |     4 → 2 | `select`        | `./node_modules/d3/dist/d3.min.js:2:22328`             |
+|  -50.1% |  -2.54ms |          0.1% |     5.1ms → 2.5ms |     4 → 2 | `get`           | `./node_modules/d3/dist/d3.min.js:2:3756`              |
 
 ##### Native
 
@@ -210,8 +210,8 @@ Functions with the largest decrease in time spent within the function body, excl
 |  -75.1% | -3.80ms | 0.1% → <0.1% | 5.1ms → 1.3ms |   4 → 1 | `(anonymous)`                  | `./workload.mjs:82:7`   |
 |  -75.1% | -3.80ms | 0.1% → <0.1% | 5.1ms → 1.3ms |   4 → 1 | `chartBreakdowns`              | `./workload.mjs:39:27`  |
 |  -25.2% | -1.28ms |         0.1% | 5.1ms → 3.8ms |   4 → 3 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`   |
-|  -50.1% | -1.27ms | 0.1% → <0.1% | 2.5ms → 1.3ms |   2 → 1 | `(anonymous)`                  | `./workload.mjs:157:29` |
 |  -50.1% | -1.27ms | 0.1% → <0.1% | 2.5ms → 1.3ms |   2 → 1 | `(anonymous)`                  | `./workload.mjs:139:12` |
+|  -50.1% | -1.27ms | 0.1% → <0.1% | 2.5ms → 1.3ms |   2 → 1 | `(anonymous)`                  | `./workload.mjs:157:29` |
 | removed | -1.26ms | <0.1% → 0.0% |   1.3ms → 0ms |   1 → 0 | `(anonymous)`                  | `./workload.mjs:100:10` |
 | removed | -1.26ms | <0.1% → 0.0% |   1.3ms → 0ms |   1 → 0 | `(anonymous)`                  | `./workload.mjs:123:12` |
 | removed | -1.26ms | <0.1% → 0.0% |   1.3ms → 0ms |   1 → 0 | `(anonymous)`                  | `./workload.mjs:221:13` |
@@ -336,7 +336,7 @@ Lines with the largest change in contribution to each function's self time.
 | -----: | ------: | -----: | -------------: | ------: | ------------------------------------ |
 | +59.5% | +3.77ms | 100.0% | 6.3ms → 10.1ms |   5 → 8 | `./node_modules/d3/dist/d3.min.js:2` |
 
-##### `G` (`./node_modules/d3/dist/d3.min.js:2:6258`)
+##### `Ag.l.domain` (`./node_modules/d3/dist/d3.min.js:2:155179`)
 
 | Change |   Delta |             % |        Time | Samples | Location                             |
 | -----: | ------: | ------------: | ----------: | ------: | ------------------------------------ |
@@ -479,13 +479,13 @@ Lines with the largest change in contribution to each function's self time.
 | -----: | ------: | -----: | --------------: | ------: | ------------------------------------ |
 | -23.3% | -3.83ms | 100.0% | 16.4ms → 12.6ms | 13 → 10 | `./node_modules/d3/dist/d3.min.js:2` |
 
-##### `r` (`./node_modules/d3/dist/d3.min.js:2:109022`)
+##### `attr` (`./node_modules/d3/dist/d3.min.js:2:25709`)
 
 | Change |   Delta |      % |          Time | Samples | Location                             |
 | -----: | ------: | -----: | ------------: | ------: | ------------------------------------ |
 | -60.1% | -3.80ms | 100.0% | 6.3ms → 2.5ms |   5 → 2 | `./node_modules/d3/dist/d3.min.js:2` |
 
-##### `attr` (`./node_modules/d3/dist/d3.min.js:2:25709`)
+##### `r` (`./node_modules/d3/dist/d3.min.js:2:109022`)
 
 | Change |   Delta |      % |          Time | Samples | Location                             |
 | -----: | ------: | -----: | ------------: | ------: | ------------------------------------ |
@@ -524,7 +524,7 @@ Lines with the largest change in contribution to each function's self time.
 | -----: | ------: | -----: | ------------: | ------: | ------------------------------------ |
 | -40.2% | -2.54ms | 100.0% | 6.3ms → 3.8ms |   5 → 3 | `./node_modules/d3/dist/d3.min.js:2` |
 
-##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
+##### `get` (`./node_modules/d3/dist/d3.min.js:2:3756`)
 
 | Change |   Delta |      % |          Time | Samples | Location                             |
 | -----: | ------: | -----: | ------------: | ------: | ------------------------------------ |
@@ -557,17 +557,17 @@ Lines with the largest change in contribution to each function's self time.
 |     new | +1.26ms |  0.0% → 33.3% |   0ms → 1.3ms |   0 → 1 | `./workload.mjs:211` |
 |   -0.3% | -3.72µs | 25.0% → 33.3% |         1.3ms |       1 | `./workload.mjs:222` |
 
-##### `(anonymous)` (`./workload.mjs:157:29`)
-
-| Change |   Delta |      % |          Time | Samples | Location             |
-| -----: | ------: | -----: | ------------: | ------: | -------------------- |
-| -50.1% | -1.27ms | 100.0% | 2.5ms → 1.3ms |   2 → 1 | `./workload.mjs:157` |
-
 ##### `(anonymous)` (`./workload.mjs:139:12`)
 
 | Change |   Delta |      % |          Time | Samples | Location             |
 | -----: | ------: | -----: | ------------: | ------: | -------------------- |
 | -50.1% | -1.27ms | 100.0% | 2.5ms → 1.3ms |   2 → 1 | `./workload.mjs:139` |
+
+##### `(anonymous)` (`./workload.mjs:157:29`)
+
+| Change |   Delta |      % |          Time | Samples | Location             |
+| -----: | ------: | -----: | ------------: | ------: | -------------------- |
+| -50.1% | -1.27ms | 100.0% | 2.5ms → 1.3ms |   2 → 1 | `./workload.mjs:157` |
 
 ##### `(anonymous)` (`./workload.mjs:100:10`)
 
@@ -668,8 +668,8 @@ Callers with the largest change in contribution to each function's self time. In
 
 | Change |   Delta |            % |        Time | Samples | Caller      | Location                                    |
 | -----: | ------: | -----------: | ----------: | ------: | ----------- | ------------------------------------------- |
-|    new | +2.52ms | 0.0% → 40.0% | 0ms → 2.5ms |   0 → 2 | `kc`        | `./node_modules/d3/dist/d3.min.js:2:101394` |
 |    new | +2.52ms | 0.0% → 40.0% | 0ms → 2.5ms |   0 → 2 | `Fc.addAll` | `./node_modules/d3/dist/d3.min.js:2:103087` |
+|    new | +2.52ms | 0.0% → 40.0% | 0ms → 2.5ms |   0 → 2 | `kc`        | `./node_modules/d3/dist/d3.min.js:2:101394` |
 
 ##### `Gc` (`./node_modules/d3/dist/d3.min.js:2:106669`)
 
@@ -730,12 +730,12 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | -------------: | ------: | ------ | ---------------------------------------------------- |
 | +59.5% | +3.77ms | 100.0% | 6.3ms → 10.1ms |   5 → 8 | `u`    | `./node_modules/d3/dist/d3.min.js:2:78515 → 2:78514` |
 
-##### `G` (`./node_modules/d3/dist/d3.min.js:2:6258`)
+##### `Ag.l.domain` (`./node_modules/d3/dist/d3.min.js:2:155179`)
 
-| Change |   Delta |            % |        Time | Samples | Caller         | Location                                  |
-| -----: | ------: | -----------: | ----------: | ------: | -------------- | ----------------------------------------- |
-|    new | +1.26ms | 0.0% → 50.0% | 0ms → 1.3ms |   0 → 1 | `r`            | `./node_modules/d3/dist/d3.min.js:2:7022` |
-|    new | +1.26ms | 0.0% → 50.0% | 0ms → 1.3ms |   0 → 1 | `chartLayouts` | `./workload.mjs:116:24`                   |
+| Change |   Delta |            % |        Time | Samples | Caller            | Location                                    |
+| -----: | ------: | -----------: | ----------: | ------: | ----------------- | ------------------------------------------- |
+|    new | +1.26ms | 0.0% → 50.0% | 0ms → 1.3ms |   0 → 1 | `Fg.e.domain`     | `./node_modules/d3/dist/d3.min.js:2:157329` |
+|    new | +1.26ms | 0.0% → 50.0% | 0ms → 1.3ms |   0 → 1 | `chartBreakdowns` | `./workload.mjs:39:27`                      |
 
 ##### `removeChild` (`<unknown>`)
 
@@ -871,18 +871,18 @@ Callers with the largest change in contribution to each function's self time. In
 |    new | +2.52ms |  0.0% → 20.0% |    0ms → 2.5ms |   0 → 2 | `MultiPolygon` | `./node_modules/d3/dist/d3.min.js:2:112551 → 2:112532` |
 | -33.5% | -1.27ms | 23.1% → 20.0% |  3.8ms → 2.5ms |   3 → 2 | `Bf`           | `./node_modules/d3/dist/d3.min.js:2:112719 → 2:112700` |
 
-##### `r` (`./node_modules/d3/dist/d3.min.js:2:109022`)
-
-| Change |   Delta |      % |          Time | Samples | Caller | Location                                               |
-| -----: | ------: | -----: | ------------: | ------: | ------ | ------------------------------------------------------ |
-| -60.1% | -3.80ms | 100.0% | 6.3ms → 2.5ms |   5 → 2 | `M`    | `./node_modules/d3/dist/d3.min.js:2:109958 → 2:109939` |
-
 ##### `attr` (`./node_modules/d3/dist/d3.min.js:2:25709`)
 
 |  Change |   Delta |              % |          Time | Samples | Caller         | Location                |
 | ------: | ------: | -------------: | ------------: | ------: | -------------- | ----------------------- |
 |  -50.1% | -2.54ms | 80.0% → 100.0% | 5.1ms → 2.5ms |   4 → 2 | `chartLayouts` | `./workload.mjs:116:24` |
 | removed | -1.26ms |   20.0% → 0.0% |   1.3ms → 0ms |   1 → 0 | `(anonymous)`  | `./workload.mjs:195:13` |
+
+##### `r` (`./node_modules/d3/dist/d3.min.js:2:109022`)
+
+| Change |   Delta |      % |          Time | Samples | Caller | Location                                               |
+| -----: | ------: | -----: | ------------: | ------: | ------ | ------------------------------------------------------ |
+| -60.1% | -3.80ms | 100.0% | 6.3ms → 2.5ms |   5 → 2 | `M`    | `./node_modules/d3/dist/d3.min.js:2:109958 → 2:109939` |
 
 ##### `(anonymous)` (`./workload.mjs:82:7`)
 
@@ -915,13 +915,12 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | ------------: | ------: | ----------- | ------------------------------------------ |
 | -40.2% | -2.54ms | 100.0% | 6.3ms → 3.8ms |   5 → 3 | `selectAll` | `./node_modules/d3/dist/d3.min.js:2:22626` |
 
-##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
+##### `get` (`./node_modules/d3/dist/d3.min.js:2:3756`)
 
-|  Change |   Delta |              % |        Time | Samples | Caller        | Location                                   |
-| ------: | ------: | -------------: | ----------: | ------: | ------------- | ------------------------------------------ |
-| removed | -1.26ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `(anonymous)` | `./workload.mjs:201:13`                    |
-| removed | -1.26ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `h`           | `./node_modules/d3/dist/d3.min.js:2:12208` |
-|   -0.3% | -7.44µs | 50.0% → 100.0% |       2.5ms |       2 | `append`      | `./node_modules/d3/dist/d3.min.js:2:26726` |
+|  Change |   Delta |              % |          Time | Samples | Caller | Location                                    |
+| ------: | ------: | -------------: | ------------: | ------: | ------ | ------------------------------------------- |
+|  -33.5% | -1.27ms | 75.0% → 100.0% | 3.8ms → 2.5ms |   3 → 2 | `t`    | `./node_modules/d3/dist/d3.min.js:2:4909`   |
+| removed | -1.26ms |   25.0% → 0.0% |   1.3ms → 0ms |   1 → 0 | `i`    | `./node_modules/d3/dist/d3.min.js:2:152428` |
 
 ##### `insertBefore` (`<unknown>`)
 
@@ -949,13 +948,13 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | ------------: | ------: | ------------- | --------------- |
 | -25.2% | -1.28ms | 100.0% | 5.1ms → 3.8ms |   4 → 3 | `(anonymous)` | `./run.mjs:1:1` |
 
-##### `(anonymous)` (`./workload.mjs:157:29`)
+##### `(anonymous)` (`./workload.mjs:139:12`)
 
 | Change |   Delta |      % |          Time | Samples | Caller         | Location                |
 | -----: | ------: | -----: | ------------: | ------: | -------------- | ----------------------- |
 | -50.1% | -1.27ms | 100.0% | 2.5ms → 1.3ms |   2 → 1 | `chartLayouts` | `./workload.mjs:116:24` |
 
-##### `(anonymous)` (`./workload.mjs:139:12`)
+##### `(anonymous)` (`./workload.mjs:157:29`)
 
 | Change |   Delta |      % |          Time | Samples | Caller         | Location                |
 | -----: | ------: | -----: | ------------: | ------: | -------------- | ----------------------- |
@@ -1151,8 +1150,8 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed | -1.26ms |  <0.1% → 0.0% |     1.3ms → 0ms |         1 → 0 | `(anonymous)`                  | `./workload.mjs:123:12` |
 |   -0.3% | -7.44µs |          0.1% |           2.5ms |             2 | `(anonymous)`                  | `./workload.mjs:124:13` |
 |   -0.3% | -3.72µs |         <0.1% |           1.3ms |             1 | `(anonymous)`                  | `./workload.mjs:11:29`  |
-|   -0.3% | -3.72µs |         <0.1% |           1.3ms |             1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 |   -0.3% | -3.72µs |         <0.1% |           1.3ms |             1 | `(anonymous)`                  | `./workload.mjs:133:22` |
+|   -0.3% | -3.72µs |         <0.1% |           1.3ms |             1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 
 #### Callers
 
@@ -1210,10 +1209,10 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |   Delta |             % |            Time | Samples | Caller            | Location                                   |
 | -----: | ------: | ------------: | --------------: | ------: | ----------------- | ------------------------------------------ |
 | +22.7% | +7.47ms | 37.1% → 40.0% | 32.9ms → 40.4ms | 26 → 32 | `(anonymous)`     | `./workload.mjs:185:13`                    |
-| +49.6% | +3.76ms |  8.6% → 11.2% |  7.6ms → 11.4ms |   6 → 9 | `h`               | `./node_modules/d3/dist/d3.min.js:2:12208` |
-| -40.2% | -2.54ms |   7.1% → 3.7% |   6.3ms → 3.8ms |   5 → 3 | `chartLayouts`    | `./workload.mjs:116:24`                    |
+| +49.6% | +3.76ms |  8.6% → 11.3% |  7.6ms → 11.4ms |   6 → 9 | `h`               | `./node_modules/d3/dist/d3.min.js:2:12208` |
+| -40.2% | -2.54ms |   7.1% → 3.8% |   6.3ms → 3.8ms |   5 → 3 | `chartLayouts`    | `./workload.mjs:116:24`                    |
 |  +5.9% | +2.40ms | 45.7% → 42.5% | 40.5ms → 42.9ms | 32 → 34 | `join`            | `./node_modules/d3/dist/d3.min.js:2:24162` |
-|    new | +1.26ms |   0.0% → 1.2% |     0ms → 1.3ms |   0 → 1 | `chartBreakdowns` | `./workload.mjs:39:27`                     |
+|    new | +1.26ms |   0.0% → 1.3% |     0ms → 1.3ms |   0 → 1 | `chartBreakdowns` | `./workload.mjs:39:27`                     |
 
 ##### `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103087`)
 
@@ -1585,13 +1584,13 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ----: | ------: | ------------------------------ | --------------------- |
 |  -0.3% | -3.72µs | 100.0% | 1.3ms |       1 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
+##### `(anonymous)` (`./workload.mjs:133:22`)
 
 | Change |   Delta |      % |  Time | Samples | Caller        | Location                                   |
 | -----: | ------: | -----: | ----: | ------: | ------------- | ------------------------------------------ |
 |  -0.3% | -3.72µs | 100.0% | 1.3ms |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
-##### `(anonymous)` (`./workload.mjs:133:22`)
+##### `(anonymous)` (`./workload.mjs:199:25`)
 
 | Change |   Delta |      % |  Time | Samples | Caller        | Location                                   |
 | -----: | ------: | -----: | ----: | ------: | ------------- | ------------------------------------------ |
@@ -1697,8 +1696,8 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ------------: | ------: | -------------- | ---------------------------------------------------- |
 |    new | +2.52ms |  0.0% → 16.7% |   0ms → 2.5ms |   0 → 2 | `Cu`           | `./node_modules/d3/dist/d3.min.js:2:86467`           |
 | +99.4% | +2.52ms | 50.0% → 33.3% | 2.5ms → 5.0ms |   2 → 4 | `_legalize`    | `./node_modules/d3/dist/d3.min.js:2:85298 → 2:85279` |
-|    new | +1.26ms |   0.0% → 8.3% |   0ms → 1.3ms |   0 → 1 | `_hashKey`     | `./node_modules/d3/dist/d3.min.js:2:85119`           |
 |    new | +1.26ms |   0.0% → 8.3% |   0ms → 1.3ms |   0 → 1 | `_addTriangle` | `./node_modules/d3/dist/d3.min.js:2:85935`           |
+|    new | +1.26ms |   0.0% → 8.3% |   0ms → 1.3ms |   0 → 1 | `_hashKey`     | `./node_modules/d3/dist/d3.min.js:2:85119`           |
 
 ##### `data` (`./node_modules/d3/dist/d3.min.js:2:23459`)
 
@@ -1857,7 +1856,7 @@ Callees with the largest change in contribution to each function's total time. I
 
 |  Change |   Delta |              % |            Time | Samples | Callee   | Location                                   |
 | ------: | ------: | -------------: | --------------: | ------: | -------- | ------------------------------------------ |
-|  -26.9% | -5.10ms | 93.7% → 100.0% | 19.0ms → 13.9ms | 15 → 11 | `attr`   | `./node_modules/d3/dist/d3.min.js:2:25709` |
+|  -26.9% | -5.10ms | 93.8% → 100.0% | 19.0ms → 13.9ms | 15 → 11 | `attr`   | `./node_modules/d3/dist/d3.min.js:2:25709` |
 | removed | -1.26ms |    6.3% → 0.0% |     1.3ms → 0ms |   1 → 0 | `select` | `./node_modules/d3/dist/d3.min.js:2:22328` |
 
 ##### `D` (`./node_modules/d3/dist/d3.min.js:2:4759`)
@@ -1901,8 +1900,8 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |    Delta |             % |          Time | Samples | Callee        | Location                                  |
 | ------: | -------: | ------------: | ------------: | ------: | ------------- | ----------------------------------------- |
 |  -50.1% |  -3.81ms | 33.3% → 21.4% | 7.6ms → 3.8ms |   6 → 3 | `(anonymous)` | `./workload.mjs:82:7`                     |
-| removed |  -1.26ms |   5.6% → 0.0% |   1.3ms → 0ms |   1 → 0 | `t`           | `./node_modules/d3/dist/d3.min.js:2:4909` |
 | removed |  -1.26ms |   5.6% → 0.0% |   1.3ms → 0ms |   1 → 0 | `InternMap`   | `./node_modules/d3/dist/d3.min.js:2:3622` |
+| removed |  -1.26ms |   5.6% → 0.0% |   1.3ms → 0ms |   1 → 0 | `t`           | `./node_modules/d3/dist/d3.min.js:2:4909` |
 |     new |  +1.26ms |   0.0% → 7.1% |   0ms → 1.3ms |   0 → 1 | `(anonymous)` | `./workload.mjs:120:25`                   |
 |   -0.3% | -11.15µs | 16.7% → 21.4% |         3.8ms |       3 | `get`         | `./node_modules/d3/dist/d3.min.js:2:3756` |
 
@@ -1994,15 +1993,15 @@ Common call stack: `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `(
 | +124.3% |  +6.29ms |   0.1% → 0.3% |    5.1ms → 11.4ms |     4 → 9 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:2114`) ← `g` (2:1758) ← `(anonymous)` (2:1144) ← `h` (2:223199) ← `d` (2:223550) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                  |
 |  +49.6% |  +6.27ms |   0.3% → 0.4% |   12.6ms → 18.9ms |   10 → 15 | `Jh` (`./node_modules/d3/dist/d3.min.js:2:131218`) ← `point` (2:131542) ← `MultiPolygon` (2:112532) ← `a` (2:244493) ← `(anonymous)` (2:18176) ← `attr` (2:25709) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                    |
 |     new |  +5.04ms |   0.0% → 0.1% |       0ms → 5.0ms |     0 → 4 | `h` (`./node_modules/d3/dist/d3.min.js:2:223199`) ← `d` (2:223550) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                                                                                   |
-|     new |  +5.04ms |   0.0% → 0.1% |       0ms → 5.0ms |     0 → 4 | `v` (`./node_modules/d3/dist/d3.min.js:2:223843`) ← `y` (2:223816) ← `g` (2:223789) ← `p` (2:223741) ← `(anonymous)` (2:223701) ← `d` (2:223550) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                     |
 |     new |  +5.04ms |   0.0% → 0.1% |       0ms → 5.0ms |     0 → 4 | `l` (`./node_modules/d3/dist/d3.min.js:2:269888`) ← `eachBefore` (2:141754) ← `s` (2:269797) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                                                         |
+|     new |  +5.04ms |   0.0% → 0.1% |       0ms → 5.0ms |     0 → 4 | `v` (`./node_modules/d3/dist/d3.min.js:2:223843`) ← `y` (2:223816) ← `g` (2:223789) ← `p` (2:223741) ← `(anonymous)` (2:223701) ← `d` (2:223550) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                     |
 | +398.5% |  +5.04ms |  <0.1% → 0.1% |     1.3ms → 6.3ms |     1 → 5 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:18176`) ← `each` (2:25558) ← `attr` (2:25709) ← `chartBreakdowns` (`./workload.mjs:39:27`)                                                                                                                                                                   |
 | +398.5% |  +5.04ms |  <0.1% → 0.1% |     1.3ms → 6.3ms |     1 → 5 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:142159`) ← `eachBefore` (2:141754) ← `sort` (2:142123) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                                            |
 | +199.1% |  +5.04ms |   0.1% → 0.2% |     2.5ms → 7.6ms |     2 → 6 | `g` (`./node_modules/d3/dist/d3.min.js:2:108341`) ← `M` (2:109939) ← `(anonymous)` (`./workload.mjs:205:13`) ← `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:19664`) ← `each` (2:25558) ← `text` (2:26408) ← `(anonymous)` (`./workload.mjs:201:13`) ← `call` (`./node_modules/d3/dist/d3.min.js:2:25192`) |
 |  +66.2% |  +5.02ms |   0.2% → 0.3% |    7.6ms → 12.6ms |    6 → 10 | `g` (`./node_modules/d3/dist/d3.min.js:2:108341`) ← `M` (2:109939) ← `(anonymous)` (`./workload.mjs:205:13`) ← `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:19664`) ← `text` (2:26408) ← `(anonymous)` (`./workload.mjs:201:13`) ← `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)                    |
 |  +44.0% |  +5.01ms |   0.3% → 0.4% |   11.4ms → 16.4ms |    9 → 13 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:18042`) ← `attr` (2:25709) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                                                                                                |
 |  +19.6% |  +4.97ms |   0.6% → 0.7% |   25.3ms → 30.3ms |   20 → 24 | `createElementNS` ← `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `append` (2:26726) ← `join` (2:24162) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                |
-|     new |  +3.78ms |   0.0% → 0.1% |       0ms → 3.8ms |     0 → 3 | `Fc.addAll` (`./node_modules/d3/dist/d3.min.js:2:103087`) ← `f` (2:233501) ← `(anonymous)` (2:235751) ← `h` (2:235656) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                               |
+|     new |  +3.78ms |   0.0% → 0.1% |       0ms → 3.8ms |     0 → 3 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:26793`) ← `select` (2:22328) ← `append` (2:26726) ← `(anonymous)` (`./workload.mjs:185:13`) ← `join` (`./node_modules/d3/dist/d3.min.js:2:24162`)                                                                                                            |
 
 ### Improvements
 
@@ -2027,8 +2026,8 @@ Common call stack: `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `(
 |   -2.0% |  -5.90ms |   6.9% → 6.7% | 290.9ms → 285.0ms | 230 → 226 | `g` (`./node_modules/d3/dist/d3.min.js:2:231215`) ← `Fc.visit` (2:105681) ← `a` (2:231054) ← `(anonymous)` (2:235751) ← `h` (2:235656) ← `chartLayouts` (`./workload.mjs:116:24`)                                                       |
 |   -0.9% |  -5.52ms | 14.0% → 13.8% | 589.5ms → 584.0ms | 466 → 463 | `h` (`./node_modules/d3/dist/d3.min.js:2:233933`) ← `Fc.visit` (2:105681) ← `f` (2:233501) ← `(anonymous)` (2:235751) ← `h` (2:235656) ← `chartLayouts` (`./workload.mjs:116:24`)                                                       |
 |   -8.1% |  -5.23ms |   1.5% → 1.4% |   64.5ms → 59.3ms |   51 → 47 | `g` (`./node_modules/d3/dist/d3.min.js:2:1758`) ← `(anonymous)` (2:1144) ← `h` (2:223199) ← `d` (2:223550) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                   |
-|  -57.3% |  -5.07ms |   0.2% → 0.1% |     8.9ms → 3.8ms |     7 → 3 | `createElementNS` ← `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `h` (2:12208) ← `call` (2:25192)                                                                        |
 |  -57.3% |  -5.07ms |   0.2% → 0.1% |     8.9ms → 3.8ms |     7 → 3 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:18176`) ← `attr` (2:25709) ← `(anonymous)` (`./workload.mjs:195:13`) ← `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)                                                           |
+|  -57.3% |  -5.07ms |   0.2% → 0.1% |     8.9ms → 3.8ms |     7 → 3 | `createElementNS` ← `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `h` (2:12208) ← `call` (2:25192)                                                                        |
 |  -80.1% |  -5.06ms |  0.1% → <0.1% |     6.3ms → 1.3ms |     5 → 1 | `h` (`./node_modules/d3/dist/d3.min.js:2:232415`) ← `l.initialize` (2:233050) ← `p` (2:236133) ← `force` (2:236745) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                          |
 | removed |  -5.06ms |   0.1% → 0.0% |       5.1ms → 0ms |     4 → 0 | `(anonymous)` (`./workload.mjs:82:7`) ← `t` (`./node_modules/d3/dist/d3.min.js:2:4909`) ← `F` (2:4882) ← `D` (2:4759) ← `chartBreakdowns` (`./workload.mjs:39:27`)                                                                      |
 |  -13.3% |  -3.87ms |   0.7% → 0.6% |   29.1ms → 25.2ms |   23 → 20 | `Jh` (`./node_modules/d3/dist/d3.min.js:2:131218`) ← `point` (2:131542) ← `Yf` (2:112811) ← `Lf` (2:112904) ← `a` (2:244493) ← `(anonymous)` (2:18176) ← `each` (2:25558) ← `attr` (2:25709) ← `chartLayouts` (`./workload.mjs:116:24`) |

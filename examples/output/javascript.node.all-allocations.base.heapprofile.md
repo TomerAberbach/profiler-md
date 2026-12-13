@@ -212,8 +212,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 69.3% |  61 MiB |     122 | `resolveObjectTypeMembers`      | `./node_modules/typescript/lib/typescript.js:59210:36` |
 | 15.9% |  14 MiB |      28 | `createInstantiatedSymbolTable` | `./node_modules/typescript/lib/typescript.js:59020:41` |
 |  6.2% | 5.5 MiB |      11 | `instantiateSignature`          | `./node_modules/typescript/lib/typescript.js:64733:32` |
-|  2.8% | 2.5 MiB |       5 | `resolveAnonymousTypeMembers`   | `./node_modules/typescript/lib/typescript.js:59723:39` |
 |  2.8% | 2.5 MiB |       5 | `instantiateSignatures`         | `./node_modules/typescript/lib/typescript.js:64643:33` |
+|  2.8% | 2.5 MiB |       5 | `resolveAnonymousTypeMembers`   | `./node_modules/typescript/lib/typescript.js:59723:39` |
 
 ##### `Map` (`<unknown>`)
 
@@ -296,7 +296,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 14.8% |   4 MiB |       8 | `arrayFrom`              | `./node_modules/typescript/lib/typescript.js:3174:19`  |
 | 13.0% | 3.5 MiB |       7 | `parseUnionTypeOrHigher` | `./node_modules/typescript/lib/typescript.js:34017:34` |
 |  5.6% | 1.5 MiB |       3 | `getSignaturesOfSymbol`  | `./node_modules/typescript/lib/typescript.js:61114:33` |
-|  3.7% |   1 MiB |       2 | `pushTypeResolution`     | `./node_modules/typescript/lib/typescript.js:57184:30` |
+|  3.7% |   1 MiB |       2 | `invokeOnce`             | `./node_modules/typescript/lib/typescript.js:70091:24` |
 
 ##### `isDeeplyNestedType` (`./node_modules/typescript/lib/typescript.js:68771:30`)
 
@@ -312,8 +312,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | -------: | ------: | ------------------------ | ------------------------------------------------------ |
 | 75.0% | 19.5 MiB |      39 | `createIdentifier`       | `./node_modules/typescript/lib/typescript.js:23941:28` |
 | 17.3% |  4.5 MiB |       9 | `parseIdentifier`        | `./node_modules/typescript/lib/typescript.js:32321:27` |
-|  3.8% |    1 MiB |       2 | `parsePrimaryExpression` | `./node_modules/typescript/lib/typescript.js:35282:34` |
 |  3.8% |    1 MiB |       2 | `parseBindingIdentifier` | `./node_modules/typescript/lib/typescript.js:32313:34` |
+|  3.8% |    1 MiB |       2 | `parsePrimaryExpression` | `./node_modules/typescript/lib/typescript.js:35282:34` |
 
 ##### `instantiateTypes` (`./node_modules/typescript/lib/typescript.js:64640:28`)
 
@@ -334,8 +334,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | ----: | ------: | ------: | ----------------------- | ------------------------------------------------------ |
 | 90.9% |  20 MiB |      40 | `checkTypeRelatedTo`    | `./node_modules/typescript/lib/typescript.js:66185:30` |
 |  4.5% |   1 MiB |       2 | `isRelatedToWorker2`    | `./node_modules/typescript/lib/typescript.js:68378:34` |
-|  2.3% | 512 KiB |       1 | `typeRelatedToSomeType` | `./node_modules/typescript/lib/typescript.js:66827:35` |
 |  2.3% | 512 KiB |       1 | `eachTypeRelatedToType` | `./node_modules/typescript/lib/typescript.js:66935:35` |
+|  2.3% | 512 KiB |       1 | `typeRelatedToSomeType` | `./node_modules/typescript/lib/typescript.js:66827:35` |
 
 ##### `getUnmatchedProperty` (`./node_modules/typescript/lib/typescript.js:69731:32`)
 
@@ -358,8 +358,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 40.5% | 8.5 MiB |      17 | `getUnionTypeWorker` | `./node_modules/typescript/lib/typescript.js:62867:30` |
 | 33.3% |   7 MiB |      14 | `addTypesToUnion`    | `./node_modules/typescript/lib/typescript.js:62693:27` |
 | 21.4% | 4.5 MiB |       9 | `reorderCandidates`  | `./node_modules/typescript/lib/typescript.js:76487:29` |
-|  2.4% | 512 KiB |       1 | `resolveCall`        | `./node_modules/typescript/lib/typescript.js:77299:23` |
 |  2.4% | 512 KiB |       1 | `addTypeToUnion`     | `./node_modules/typescript/lib/typescript.js:62670:26` |
+|  2.4% | 512 KiB |       1 | `resolveCall`        | `./node_modules/typescript/lib/typescript.js:77299:23` |
 
 ##### `structuredTypeRelatedToWorker` (`./node_modules/typescript/lib/typescript.js:67277:43`)
 
@@ -369,13 +369,13 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ##### `values` (`<unknown>`)
 
-|     % |    Size | Samples | Caller                              | Location                                               |
-| ----: | ------: | ------: | ----------------------------------- | ------------------------------------------------------ |
-| 17.1% |   3 MiB |       6 | `inferFromIndexTypes`               | `./node_modules/typescript/lib/typescript.js:70466:33` |
-|  8.6% | 1.5 MiB |       3 | `hasMatchingArgument`               | `./node_modules/typescript/lib/typescript.js:70885:31` |
-|  8.6% | 1.5 MiB |       3 | `inferFromTypes`                    | `./node_modules/typescript/lib/typescript.js:69901:28` |
-|  5.7% |   1 MiB |       2 | `createUnionOrIntersectionProperty` | `./node_modules/typescript/lib/typescript.js:60498:45` |
-|  5.7% |   1 MiB |       2 | `indexSignaturesRelatedTo`          | `./node_modules/typescript/lib/typescript.js:68475:38` |
+|     % |    Size | Samples | Caller                                   | Location                                               |
+| ----: | ------: | ------: | ---------------------------------------- | ------------------------------------------------------ |
+| 17.1% |   3 MiB |       6 | `inferFromIndexTypes`                    | `./node_modules/typescript/lib/typescript.js:70466:33` |
+|  8.6% | 1.5 MiB |       3 | `hasMatchingArgument`                    | `./node_modules/typescript/lib/typescript.js:70885:31` |
+|  8.6% | 1.5 MiB |       3 | `inferFromTypes`                         | `./node_modules/typescript/lib/typescript.js:69901:28` |
+|  5.7% |   1 MiB |       2 | `createUnionOrIntersectionProperty`      | `./node_modules/typescript/lib/typescript.js:60498:45` |
+|  5.7% |   1 MiB |       2 | `checkExportsOnMergedDeclarationsWorker` | `./node_modules/typescript/lib/typescript.js:82641:50` |
 
 ##### `slice` (`<unknown>`)
 
@@ -384,8 +384,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 | 30.4% | 3.5 MiB |       7 | `filterType`               | `./node_modules/typescript/lib/typescript.js:71231:22` |
 | 17.4% |   2 MiB |       4 | `filter`                   | `./node_modules/typescript/lib/typescript.js:2533:16`  |
 | 17.4% |   2 MiB |       4 | `instantiateTypes`         | `./node_modules/typescript/lib/typescript.js:64640:28` |
-|  4.3% | 512 KiB |       1 | `getAdjustedTypeWithFacts` | `./node_modules/typescript/lib/typescript.js:71022:36` |
-|  4.3% | 512 KiB |       1 | `removeSuffix`             | `./node_modules/typescript/lib/typescript.js:3728:22`  |
+|  4.3% | 512 KiB |       1 | `addRange`                 | `./node_modules/typescript/lib/typescript.js:2979:18`  |
+|  4.3% | 512 KiB |       1 | `fillMissingTypeArguments` | `./node_modules/typescript/lib/typescript.js:60937:36` |
 
 ##### `replace` (`<unknown>`)
 
@@ -456,8 +456,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 |     % |    Size | Samples | Caller                       | Location                                               |
 | ----: | ------: | ------: | ---------------------------- | ------------------------------------------------------ |
-| 33.3% | 512 KiB |       1 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
 | 33.3% | 512 KiB |       1 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38` |
+| 33.3% | 512 KiB |       1 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
 | 33.3% | 512 KiB |       1 | `getIntersectionType`        | `./node_modules/typescript/lib/typescript.js:63112:31` |
 
 ##### `post` (`node:inspector:118:7`)
@@ -540,12 +540,12 @@ Categories accounting for at least 1.0% of self size.
 |  0.4% | 21.3 MiB |      28 | `slice`           | `node:buffer:640:12`                       |
 |  0.4% | 21.3 MiB |      28 | `toString`        | `node:buffer:839:46`                       |
 |  0.4% |   21 MiB |      42 | `splice`          | `<unknown>`                                |
-|  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1878:37` |
-|  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1490:33` |
 |  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1193:24` |
-|  0.4% | 18.1 MiB |      20 | `wrapModuleLoad`  | `node:internal/modules/cjs/loader:237:24`  |
+|  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1490:33` |
 |  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1519:36` |
+|  0.4% | 18.1 MiB |      20 | `(anonymous)`     | `node:internal/modules/cjs/loader:1878:37` |
 |  0.4% | 18.1 MiB |      20 | `require`         | `node:internal/modules/helpers:146:19`     |
+|  0.4% | 18.1 MiB |      20 | `wrapModuleLoad`  | `node:internal/modules/cjs/loader:237:24`  |
 |  0.4% | 17.5 MiB |      35 | `values`          | `<unknown>`                                |
 |  0.3% |   15 MiB |      30 | `replace`         | `<unknown>`                                |
 |  0.2% | 11.5 MiB |      23 | `slice`           | `<unknown>`                                |
@@ -753,7 +753,7 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 14.8% |   4 MiB |       8 | `arrayFrom`              | `./node_modules/typescript/lib/typescript.js:3174:19`  |
 | 13.0% | 3.5 MiB |       7 | `parseUnionTypeOrHigher` | `./node_modules/typescript/lib/typescript.js:34017:34` |
 |  5.6% | 1.5 MiB |       3 | `getSignaturesOfSymbol`  | `./node_modules/typescript/lib/typescript.js:61114:33` |
-|  3.7% |   1 MiB |       2 | `pushTypeResolution`     | `./node_modules/typescript/lib/typescript.js:57184:30` |
+|  3.7% |   1 MiB |       2 | `invokeOnce`             | `./node_modules/typescript/lib/typescript.js:70091:24` |
 
 ##### `slice` (`node:buffer:640:12`)
 
@@ -774,20 +774,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 40.5% | 8.5 MiB |      17 | `getUnionTypeWorker` | `./node_modules/typescript/lib/typescript.js:62867:30` |
 | 33.3% |   7 MiB |      14 | `addTypesToUnion`    | `./node_modules/typescript/lib/typescript.js:62693:27` |
 | 21.4% | 4.5 MiB |       9 | `reorderCandidates`  | `./node_modules/typescript/lib/typescript.js:76487:29` |
-|  2.4% | 512 KiB |       1 | `resolveCall`        | `./node_modules/typescript/lib/typescript.js:77299:23` |
 |  2.4% | 512 KiB |       1 | `addTypeToUnion`     | `./node_modules/typescript/lib/typescript.js:62670:26` |
-
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
-
-|      % |     Size | Samples | Caller        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
-
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
-
-|      % |     Size | Samples | Caller        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
+|  2.4% | 512 KiB |       1 | `resolveCall`        | `./node_modules/typescript/lib/typescript.js:77299:23` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
 
@@ -795,17 +783,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------------- | ----------------------------------------- |
 | 100.0% | 18.1 MiB |      20 | `wrapModuleLoad` | `node:internal/modules/cjs/loader:237:24` |
 
-##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:237:24`)
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
 
 |      % |     Size | Samples | Caller        | Location                                   |
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
+| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1519:36`)
 
 |      % |     Size | Samples | Caller    | Location                               |
 | -----: | -------: | ------: | --------- | -------------------------------------- |
 | 100.0% | 18.1 MiB |      20 | `require` | `node:internal/modules/helpers:146:19` |
+
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+
+|      % |     Size | Samples | Caller        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1490:33` |
 
 ##### `require` (`node:internal/modules/helpers:146:19`)
 
@@ -814,15 +808,21 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 18.1 MiB |      20 | `typeCheckProject` | `./tsc-workload.mjs:3:33`                             |
 |   5.5% |    1 MiB |       2 | `getNodeSystem`    | `./node_modules/typescript/lib/typescript.js:8460:25` |
 
+##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:237:24`)
+
+|      % |     Size | Samples | Caller        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
+
 ##### `values` (`<unknown>`)
 
-|     % |    Size | Samples | Caller                              | Location                                               |
-| ----: | ------: | ------: | ----------------------------------- | ------------------------------------------------------ |
-| 17.1% |   3 MiB |       6 | `inferFromIndexTypes`               | `./node_modules/typescript/lib/typescript.js:70466:33` |
-|  8.6% | 1.5 MiB |       3 | `hasMatchingArgument`               | `./node_modules/typescript/lib/typescript.js:70885:31` |
-|  8.6% | 1.5 MiB |       3 | `inferFromTypes`                    | `./node_modules/typescript/lib/typescript.js:69901:28` |
-|  5.7% |   1 MiB |       2 | `createUnionOrIntersectionProperty` | `./node_modules/typescript/lib/typescript.js:60498:45` |
-|  5.7% |   1 MiB |       2 | `indexSignaturesRelatedTo`          | `./node_modules/typescript/lib/typescript.js:68475:38` |
+|     % |    Size | Samples | Caller                                   | Location                                               |
+| ----: | ------: | ------: | ---------------------------------------- | ------------------------------------------------------ |
+| 17.1% |   3 MiB |       6 | `inferFromIndexTypes`                    | `./node_modules/typescript/lib/typescript.js:70466:33` |
+|  8.6% | 1.5 MiB |       3 | `hasMatchingArgument`                    | `./node_modules/typescript/lib/typescript.js:70885:31` |
+|  8.6% | 1.5 MiB |       3 | `inferFromTypes`                         | `./node_modules/typescript/lib/typescript.js:69901:28` |
+|  5.7% |   1 MiB |       2 | `createUnionOrIntersectionProperty`      | `./node_modules/typescript/lib/typescript.js:60498:45` |
+|  5.7% |   1 MiB |       2 | `checkExportsOnMergedDeclarationsWorker` | `./node_modules/typescript/lib/typescript.js:82641:50` |
 
 ##### `replace` (`<unknown>`)
 
@@ -840,8 +840,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 30.4% | 3.5 MiB |       7 | `filterType`               | `./node_modules/typescript/lib/typescript.js:71231:22` |
 | 17.4% |   2 MiB |       4 | `filter`                   | `./node_modules/typescript/lib/typescript.js:2533:16`  |
 | 17.4% |   2 MiB |       4 | `instantiateTypes`         | `./node_modules/typescript/lib/typescript.js:64640:28` |
-|  4.3% | 512 KiB |       1 | `getAdjustedTypeWithFacts` | `./node_modules/typescript/lib/typescript.js:71022:36` |
-|  4.3% | 512 KiB |       1 | `removeSuffix`             | `./node_modules/typescript/lib/typescript.js:3728:22`  |
+|  4.3% | 512 KiB |       1 | `addRange`                 | `./node_modules/typescript/lib/typescript.js:2979:18`  |
+|  4.3% | 512 KiB |       1 | `fillMissingTypeArguments` | `./node_modules/typescript/lib/typescript.js:60937:36` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1731:37`)
 
@@ -1059,19 +1059,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------- | -------------------- |
 | 100.0% | 21.3 MiB |      28 | `slice` | `node:buffer:640:12` |
 
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
-
-|     % |     Size | Samples | Callee        | Location                                   |
-| ----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 54.4% | 9.87 MiB |      19 | `(anonymous)` | `node:internal/modules/cjs/loader:1731:37` |
-| 45.6% | 8.27 MiB |       1 | `loadSource`  | `node:internal/modules/cjs/loader:1797:20` |
-
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
-
-|      % |     Size | Samples | Callee        | Location                                   |
-| -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1878:37` |
-
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1193:24`)
 
 |      % |     Size | Samples | Callee                 | Location                                   |
@@ -1079,11 +1066,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 18.1 MiB |      20 | `(anonymous)`          | `node:internal/modules/cjs/loader:1490:33` |
 |   5.5% |    1 MiB |       2 | `loadBuiltinWithHooks` | `node:internal/modules/cjs/loader:1159:30` |
 
-##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:237:24`)
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1490:33`)
 
 |      % |     Size | Samples | Callee        | Location                                   |
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
+| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1878:37` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1519:36`)
 
@@ -1091,11 +1078,24 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------------- | ----------------------------------------- |
 | 100.0% | 18.1 MiB |      20 | `wrapModuleLoad` | `node:internal/modules/cjs/loader:237:24` |
 
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1878:37`)
+
+|     % |     Size | Samples | Callee        | Location                                   |
+| ----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 54.4% | 9.87 MiB |      19 | `(anonymous)` | `node:internal/modules/cjs/loader:1731:37` |
+| 45.6% | 8.27 MiB |       1 | `loadSource`  | `node:internal/modules/cjs/loader:1797:20` |
+
 ##### `require` (`node:internal/modules/helpers:146:19`)
 
 |      % |     Size | Samples | Callee        | Location                                   |
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1519:36` |
+
+##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:237:24`)
+
+|      % |     Size | Samples | Callee        | Location                                   |
+| -----: | -------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 18.1 MiB |      20 | `(anonymous)` | `node:internal/modules/cjs/loader:1193:24` |
 
 ##### `replace` (`<unknown>`)
 

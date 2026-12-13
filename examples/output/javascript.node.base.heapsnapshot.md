@@ -49,8 +49,8 @@ Constructors with the most instance bytes, excluding referenced nodes.
 | <0.1% |    864 B |        18 | `Channel`                    | `node:diagnostics_channel:182:14`      |
 | <0.1% |    864 B |        18 | `WeakReference`              | `node:internal/util:889:14`            |
 | <0.1% |    776 B |        24 | `Set`                        | `<unknown>`                            |
-| <0.1% |    752 B |         9 | `Uint8Array`                 | `<unknown>`                            |
 | <0.1% |    752 B |         1 | `Node / PrincipalRealm`      | `<unknown>`                            |
+| <0.1% |    752 B |         9 | `Uint8Array`                 | `<unknown>`                            |
 | <0.1% |    744 B |        31 | `RangeError`                 | `<unknown>`                            |
 
 #### Categories
@@ -79,8 +79,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |    616 B |        11 | `TypedArray`           | `<unknown>`                                   |
 | <0.1% |    496 B |         1 | `Socket`               | `node:net:362:16`                             |
 | <0.1% |    456 B |         3 | `WritableState`        | `node:internal/streams/writable:304:23`       |
-| <0.1% |    400 B |         5 | `ModuleWrap`           | `<unknown>`                                   |
 | <0.1% |    400 B |         6 | `FinalizationRegistry` | `<unknown>`                                   |
+| <0.1% |    400 B |         5 | `ModuleWrap`           | `<unknown>`                                   |
 
 ##### Array
 
@@ -112,8 +112,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |    336 B |         6 | `Node / AliasedUint32Array`       | `<unknown>` |
 | <0.1% |    240 B |         1 | `Node / AsyncHooks`               | `<unknown>` |
 | <0.1% |    168 B |         3 | `Node / AliasedInt32Array`        | `<unknown>` |
-| <0.1% |    112 B |         2 | `Node / AliasedUint8Array`        | `<unknown>` |
 | <0.1% |    112 B |         2 | `Node / AliasedBigInt64Array`     | `<unknown>` |
+| <0.1% |    112 B |         2 | `Node / AliasedUint8Array`        | `<unknown>` |
 | <0.1% |     96 B |         1 | `Node / BlobBindingData`          | `<unknown>` |
 | <0.1% |     80 B |         1 | `Node / CleanupQueue`             | `<unknown>` |
 | <0.1% |     64 B |         1 | `Node / ImmediateInfo`            | `<unknown>` |
@@ -158,13 +158,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `BuiltinModule` (`node:internal/bootstrap/realm:239:14`)
 
-|    % |  Size | Nodes | Path                                                                                                                              |
-| ---: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------------------- |
-| 1.4% | 400 B |     5 | `BuiltinModule ←(several paths)– (GC root)`                                                                                       |
-| 0.3% |  80 B |     1 | `BuiltinModule ←.260– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
-| 0.3% |  80 B |     1 | `BuiltinModule ←.263– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
-| 0.3% |  80 B |     1 | `BuiltinModule ←.266– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
-| 0.3% |  80 B |     1 | `BuiltinModule ←.269– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
+|    % |  Size | Nodes | Path                                                                                                                               |
+| ---: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1.4% | 400 B |     5 | `BuiltinModule ←(several paths)– (GC root)`                                                                                        |
+| 0.3% |  80 B |     1 | `BuiltinModule ←.1001– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
+| 0.3% |  80 B |     1 | `BuiltinModule ←.1004– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
+| 0.3% |  80 B |     1 | `BuiltinModule ←.1007– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
+| 0.3% |  80 B |     1 | `BuiltinModule ←.1010– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 
 ##### `system / JSArrayBufferData` (`<unknown>`)
 
@@ -214,13 +214,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Float64Array` (`<unknown>`)
 
-|     % |  Size | Nodes | Path                                                                           |
-| ----: | ----: | ----: | ------------------------------------------------------------------------------ |
-| 53.8% | 672 B |     7 | `Float64Array ←(several paths)– (GC root)`                                     |
-|  7.7% |  96 B |     1 | `Float64Array ←.statFsValues– Object ←(several paths)– (GC root)`              |
-|  7.7% |  96 B |     1 | `Float64Array ←.cpuValues– system / Context ←(several paths)– (GC root)`       |
-|  7.7% |  96 B |     1 | `Float64Array ←.threadCpuValues– system / Context ←(several paths)– (GC root)` |
-|  7.7% |  96 B |     1 | `Float64Array ←.memValues– system / Context ←(several paths)– (GC root)`       |
+|     % |  Size | Nodes | Path                                                                          |
+| ----: | ----: | ----: | ----------------------------------------------------------------------------- |
+| 53.8% | 672 B |     7 | `Float64Array ←(several paths)– (GC root)`                                    |
+|  7.7% |  96 B |     1 | `Float64Array ←.cpuValues– system / Context ←(several paths)– (GC root)`      |
+|  7.7% |  96 B |     1 | `Float64Array ←.float64Array– system / Context ←(several paths)– (GC root)`   |
+|  7.7% |  96 B |     1 | `Float64Array ←.memValues– system / Context ←(several paths)– (GC root)`      |
+|  7.7% |  96 B |     1 | `Float64Array ←.resourceValues– system / Context ←(several paths)– (GC root)` |
 
 ##### `Node / BindingData` (`<unknown>`)
 
@@ -240,23 +240,23 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Promise` (`<unknown>`)
 
-|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                                                     |
-| ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 38.4% | 344 B |     7 | `Promise ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                    |
-| 21.4% | 192 B |     4 | `Promise ←.modulePromise– ModuleJob (node:internal/modules/esm/module_job:133:14) ←(several paths)– (GC root)`                                                                                                                                                                                                           |
-| 21.4% | 192 B |     4 | `Promise ←.linked– ModuleJob (node:internal/modules/esm/module_job:133:14) ←(several paths)– (GC root)`                                                                                                                                                                                                                  |
-|  5.4% |  48 B |     1 | `Promise ← Generator (node:internal/modules/esm/module_job:332:12) ←(several paths)– (GC roots)`                                                                                                                                                                                                                         |
-|  5.4% |  48 B |     1 | `Promise ← system / PromiseReaction ←.reactions_or_result– Promise ← Generator (node:internal/modules/esm/loader:679:34) ←.extension– system / Context ←(several paths)– system / PromiseReaction ←.reactions_or_result– Promise ← Generator (node:internal/modules/esm/module_job:332:12) ←(several paths)– (GC roots)` |
+|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                           |
+| ----: | ----: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 38.4% | 344 B |     7 | `Promise ←(several paths)– (GC root)`                                                                                                                                                                                                                          |
+| 21.4% | 192 B |     4 | `Promise ←.linked– ModuleJob (node:internal/modules/esm/module_job:133:14) ←(several paths)– (GC root)`                                                                                                                                                        |
+| 21.4% | 192 B |     4 | `Promise ←.modulePromise– ModuleJob (node:internal/modules/esm/module_job:133:14) ←(several paths)– (GC root)`                                                                                                                                                 |
+|  5.4% |  48 B |     1 | `Promise ← Generator (node:internal/modules/esm/module_job:332:12) ←(several paths)– (GC roots)`                                                                                                                                                               |
+|  5.4% |  48 B |     1 | `Promise ← Generator (node:internal/modules/esm/loader:679:34) ←.extension– system / Context ←(several paths)– system / PromiseReaction ←.reactions_or_result– Promise ← Generator (node:internal/modules/esm/module_job:332:12) ←(several paths)– (GC roots)` |
 
 ##### `Map` (`<unknown>`)
 
-|     % |  Size | Nodes | Path                                                                    |
-| ----: | ----: | ----: | ----------------------------------------------------------------------- |
-| 29.4% | 256 B |     8 | `Map ←(several paths)– (GC root)`                                       |
-|  7.3% |  64 B |     2 | `Map ←.realpathCache– system / Context ←(several paths)– (GC root)`     |
-|  3.7% |  32 B |     1 | `Map ←._times– console ←(several paths)– (GC root)`                     |
-|  3.7% |  32 B |     1 | `Map ←.<symbol counts>– console ←(several paths)– (GC root)`            |
-|  3.7% |  32 B |     1 | `Map ←.kWarnedEntryTypes– system / Context ←(several paths)– (GC root)` |
+|     % |  Size | Nodes | Path                                                                |
+| ----: | ----: | ----: | ------------------------------------------------------------------- |
+| 29.4% | 256 B |     8 | `Map ←(several paths)– (GC root)`                                   |
+|  7.3% |  64 B |     2 | `Map ←.realpathCache– system / Context ←(several paths)– (GC root)` |
+|  3.7% |  32 B |     1 | `Map ←.<symbol counts>– console ←(several paths)– (GC root)`        |
+|  3.7% |  32 B |     1 | `Map ←._times– console ←(several paths)– (GC root)`                 |
+|  3.7% |  32 B |     1 | `Map ←.encodings– system / Context ←(several paths)– (GC root)`     |
 
 ##### `Channel` (`node:diagnostics_channel:182:14`)
 
@@ -264,19 +264,19 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | --------------------------------------------------------------------------------- |
 | 66.7% | 576 B |    12 | `Channel ←(several paths)– (GC root)`                                             |
 |  5.6% |  48 B |     1 | `Channel ←.execveDiagnosticChannel– system / Context ←(several paths)– (GC root)` |
-|  5.6% |  48 B |     1 | `Channel ←.onLog– system / Context ←(several paths)– (GC root)`                   |
-|  5.6% |  48 B |     1 | `Channel ←.onWarn– system / Context ←(several paths)– (GC root)`                  |
+|  5.6% |  48 B |     1 | `Channel ←.onDebug– system / Context ←(several paths)– (GC root)`                 |
 |  5.6% |  48 B |     1 | `Channel ←.onError– system / Context ←(several paths)– (GC root)`                 |
+|  5.6% |  48 B |     1 | `Channel ←.onInfo– system / Context ←(several paths)– (GC root)`                  |
 
 ##### `WeakReference` (`node:internal/util:889:14`)
 
 |    % | Size | Nodes | Path                                                                                                                                     |
 | ---: | ---: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 5.6% | 48 B |     1 | `WeakReference ←.38– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-| 5.6% | 48 B |     1 | `WeakReference ←.41– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-| 5.6% | 48 B |     1 | `WeakReference ←.44– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-| 5.6% | 48 B |     1 | `WeakReference ←.47– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-| 5.6% | 48 B |     1 | `WeakReference ←.50– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+| 5.6% | 48 B |     1 | `WeakReference ←.20– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+| 5.6% | 48 B |     1 | `WeakReference ←.23– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+| 5.6% | 48 B |     1 | `WeakReference ←.26– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+| 5.6% | 48 B |     1 | `WeakReference ←.29– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+| 5.6% | 48 B |     1 | `WeakReference ←.32– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
 
 ##### `Set` (`<unknown>`)
 
@@ -284,9 +284,15 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ---: | ----: | ---------------------------------------------------------------------------------------------------------------------------------- |
 | 12.4% | 96 B |     3 | `Set ←(several paths)– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 | 10.3% | 80 B |     2 | `Set ←(several paths)– (GC root)`                                                                                                  |
-|  4.1% | 32 B |     1 | `Set ←.defaultConditionsSet– system / Context ←(several paths)– (GC root)`                                                         |
-|  4.1% | 32 B |     1 | `Set ←.cjsConditions– system / Context ←(several paths)– (GC root)`                                                                |
-|  4.1% | 32 B |     1 | `Set ←.gcPersistentSignals– system / Context ←(several paths)– (GC root)`                                                          |
+|  4.1% | 32 B |     1 | `Set ←.builtInObjects– system / Context ←(several paths)– (GC root)`                                                               |
+|  4.1% | 32 B |     1 | `Set ←.canBeRequiredByUsersList– system / Context ←(several paths)– (GC root)`                                                     |
+|  4.1% | 32 B |     1 | `Set ←.canBeRequiredByUsersWithoutSchemeList– system / Context ←(several paths)– (GC root)`                                        |
+
+##### `Node / PrincipalRealm` (`<unknown>`)
+
+|      % |  Size | Nodes | Path                                |
+| -----: | ----: | ----: | ----------------------------------- |
+| 100.0% | 752 B |     1 | `Node / PrincipalRealm ← (GC root)` |
 
 ##### `Uint8Array` (`<unknown>`)
 
@@ -295,14 +301,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 28.7% | 216 B |     3 | `Uint8Array ←(several paths)– (GC root)`                                       |
 | 12.8% |  96 B |     1 | `Uint8Array ← (GC root)`                                                       |
 | 12.8% |  96 B |     1 | `Uint8Array ←(several paths)– (GC roots)`                                      |
+| 12.8% |  96 B |     1 | `Uint8Array ←.empty– system / Context ←(several paths)– (GC root)`             |
 | 12.8% |  96 B |     1 | `Uint8Array ←.uInt8Float32Array– system / Context ←(several paths)– (GC root)` |
-| 12.8% |  96 B |     1 | `Uint8Array ←.uInt8Float64Array– system / Context ←(several paths)– (GC root)` |
-
-##### `Node / PrincipalRealm` (`<unknown>`)
-
-|      % |  Size | Nodes | Path                                |
-| -----: | ----: | ----: | ----------------------------------- |
-| 100.0% | 752 B |     1 | `Node / PrincipalRealm ← (GC root)` |
 
 ##### `RangeError` (`<unknown>`)
 
@@ -310,19 +310,19 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 19.4% | 144 B |     6 | `RangeError ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)`                                                       |
 |  6.5% |  48 B |     2 | `RangeError ←(several paths)– (GC root)`                                                                                                            |
-|  6.5% |  48 B |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←.RangeError– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
 |  6.5% |  48 B |     2 | `RangeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)`                                            |
 |  6.5% |  48 B |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)`                                                       |
+|  6.5% |  48 B |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←.RangeError– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
 
 ##### `AsyncWrap` (`<unknown>`)
 
-|    % | Size | Nodes | Path                                                                |
-| ---: | ---: | ----: | ------------------------------------------------------------------- |
-| 7.7% | 56 B |     1 | `AsyncWrap ←(several paths)– (GC root)`                             |
-| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– DirHandle ←(several paths)– (GC root)`      |
-| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– ShutdownWrap ←(several paths)– (GC root)`   |
-| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– WriteWrap ←(several paths)– (GC root)`      |
-| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– TCPConnectWrap ←(several paths)– (GC root)` |
+|    % | Size | Nodes | Path                                                               |
+| ---: | ---: | ----: | ------------------------------------------------------------------ |
+| 7.7% | 56 B |     1 | `AsyncWrap ←(several paths)– (GC root)`                            |
+| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– ChannelWrap ←(several paths)– (GC root)`   |
+| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– DirHandle ←(several paths)– (GC root)`     |
+| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– FSReqCallback ←(several paths)– (GC root)` |
+| 7.7% | 56 B |     1 | `AsyncWrap ←.prototype– FileHandle ←(several paths)– (GC root)`    |
 
 ##### `ModuleJob` (`node:internal/modules/esm/module_job:133:14`)
 
@@ -342,10 +342,10 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % | Size | Nodes | Path                                                                                                                                                                                  |
 | ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 12.2% | 80 B |     2 | `WeakRef ←(several paths)– (GC root)`                                                                                                                                                 |
-|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.38– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.41– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.44– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.47– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.20– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.23– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.26– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+|  4.9% | 32 B |     1 | `WeakRef ←.#weak– WeakReference (node:internal/util:889:14) ←.29– array ←.table– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
 
 ##### `TypedArray` (`<unknown>`)
 
@@ -370,10 +370,10 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % | Size | Nodes | Path                                                                                                                                                                                                                                                     |
 | ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 20.0% | 96 B |     1 | `Int8Array ←(several paths)– (GC root)`                                                                                                                                                                                                                  |
-| 20.0% | 96 B |     1 | `Int8Array ←.noEscapeAuth– system / Context ←(several paths)– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1313– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 | 20.0% | 96 B |     1 | `Int8Array ←.noEscape– system / Context ←(several paths)– (GC root)`                                                                                                                                                                                     |
-| 20.0% | 96 B |     1 | `Int8Array ←.unhexTable– system / Context ←(several paths)– Object ←(several paths)– (GC root)`                                                                                                                                                          |
 | 20.0% | 96 B |     1 | `Int8Array ←.noEscape– system / Context ←(several paths)– Object ←(several paths)– (GC root)`                                                                                                                                                            |
+| 20.0% | 96 B |     1 | `Int8Array ←.unhexTable– system / Context ←(several paths)– Object ←(several paths)– (GC root)`                                                                                                                                                          |
+| 20.0% | 96 B |     1 | `Int8Array ←.noEscapeAuth– system / Context ←(several paths)– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1313– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 
 ##### `WritableState` (`node:internal/streams/writable:304:23`)
 
@@ -388,6 +388,16 @@ Retainer paths with the largest contribution to each constructor's self size.
 | -----: | ----: | ----: | ----------------------------------------------- |
 | 100.0% | 448 B |     4 | `Node / ModuleWrap ←(several paths)– (GC root)` |
 
+##### `FinalizationRegistry` (`<unknown>`)
+
+|     % | Size | Nodes | Path                                                                                                                                      |
+| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 20.0% | 80 B |     2 | `FinalizationRegistry ←(several paths)– (GC root)`                                                                                        |
+| 20.0% | 80 B |     1 | `FinalizationRegistry ←.clearTimeoutRegistry– system / Context ←(several paths)– (GC root)`                                               |
+| 20.0% | 80 B |     1 | `FinalizationRegistry ←.dependantSignalsCleanupRegistry– system / Context ←(several paths)– (GC root)`                                    |
+| 20.0% | 80 B |     1 | `FinalizationRegistry ←.sourceSignalsCleanupRegistry– system / Context ←(several paths)– (GC root)`                                       |
+| 20.0% | 80 B |     1 | `FinalizationRegistry ←.#finalizers– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
+
 ##### `ModuleWrap` (`<unknown>`)
 
 |     % |  Size | Nodes | Path                                     |
@@ -395,35 +405,25 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 80.0% | 320 B |     4 | `ModuleWrap ←(several paths)– (GC root)` |
 | 20.0% |  80 B |     1 | `ModuleWrap ←.439– array`                |
 
-##### `FinalizationRegistry` (`<unknown>`)
-
-|     % | Size | Nodes | Path                                                                                                                                      |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 20.0% | 80 B |     1 | `FinalizationRegistry ←.clearTimeoutRegistry– system / Context ←(several paths)– (GC root)`                                               |
-| 20.0% | 80 B |     1 | `FinalizationRegistry ←.dependantSignalsCleanupRegistry– system / Context ←(several paths)– (GC root)`                                    |
-| 20.0% | 80 B |     1 | `FinalizationRegistry ←.sourceSignalsCleanupRegistry– system / Context ←(several paths)– (GC root)`                                       |
-| 20.0% | 80 B |     1 | `FinalizationRegistry ←.#finalizers– WeakRefMap (node:diagnostics_channel:38:1) ←.channels– system / Context ←(several paths)– (GC root)` |
-| 20.0% | 80 B |     2 | `FinalizationRegistry ←(several paths)– (GC root)`                                                                                        |
-
 ##### `Node / AliasedFloat64Array` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                  |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------- |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_ids_stack– Node / AsyncHooks`                                     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_id_fields– Node / AsyncHooks`                                     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.stats_field_array– Node / BindingData ←(several paths)– (GC root)`      |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.statfs_field_array– Node / BindingData ←(several paths)– (GC root)`     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_statistics_buffer– Node / BindingData ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                        |
+| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------- |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_id_fields– Node / AsyncHooks`                                           |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_ids_stack– Node / AsyncHooks`                                           |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_code_statistics_buffer– Node / BindingData ←(several paths)– (GC root)`  |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_space_statistics_buffer– Node / BindingData ←(several paths)– (GC root)` |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_statistics_buffer– Node / BindingData ←(several paths)– (GC root)`       |
 
 ##### `Node / AliasedUint32Array` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                |
-| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------- |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ← (GC root)`                                                             |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / AsyncHooks`                                             |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / ImmediateInfo`                                          |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.hrtime_buffer– Node / BindingData ←(several paths)– (GC root)`         |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.url_components_buffer– Node / BindingData ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                     |
+| ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------- |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ← (GC root)`                                                                  |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / AsyncHooks`                                                  |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / ImmediateInfo`                                               |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.encode_into_results_buffer– Node / BindingData ←(several paths)– (GC root)` |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.hrtime_buffer– Node / BindingData ←(several paths)– (GC root)`              |
 
 ##### `Int32Array` (`<unknown>`)
 
@@ -441,8 +441,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |     % | Size | Nodes | Path                                                                     |
 | ----: | ---: | ----: | ------------------------------------------------------------------------ |
-| 50.0% | 96 B |     1 | `BigInt64Array ←.bigintStatValues– Object ←(several paths)– (GC root)`   |
 | 50.0% | 96 B |     1 | `BigInt64Array ←.bigintStatFsValues– Object ←(several paths)– (GC root)` |
+| 50.0% | 96 B |     1 | `BigInt64Array ←.bigintStatValues– Object ←(several paths)– (GC root)`   |
 
 ##### `Node / AliasedInt32Array` (`<unknown>`)
 
@@ -450,19 +450,19 @@ Retainer paths with the largest contribution to each constructor's self size.
 | -----: | ----: | ----: | -------------------------------------- |
 | 100.0% | 168 B |     3 | `Node / AliasedInt32Array ← (GC root)` |
 
+##### `Node / AliasedBigInt64Array` (`<unknown>`)
+
+|     % | Size | Nodes | Path                                                                                                      |
+| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------------- |
+| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.statfs_field_bigint_array– Node / BindingData ←(several paths)– (GC root)` |
+| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.stats_field_bigint_array– Node / BindingData ←(several paths)– (GC root)`  |
+
 ##### `Node / AliasedUint8Array` (`<unknown>`)
 
 |     % | Size | Nodes | Path                                                                                                     |
 | ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------- |
 | 50.0% | 56 B |     1 | `Node / AliasedUint8Array ←.fields– Node / TickInfo`                                                     |
 | 50.0% | 56 B |     1 | `Node / AliasedUint8Array ←.is_building_snapshot_buffer– Node / BindingData ←(several paths)– (GC root)` |
-
-##### `Node / AliasedBigInt64Array` (`<unknown>`)
-
-|     % | Size | Nodes | Path                                                                                                      |
-| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------------- |
-| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.stats_field_bigint_array– Node / BindingData ←(several paths)– (GC root)`  |
-| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.statfs_field_bigint_array– Node / BindingData ←(several paths)– (GC root)` |
 
 ##### `Array Iterator` (`<unknown>`)
 
@@ -614,8 +614,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |    168 B |         3 | `Node / AliasedInt32Array`        | `<unknown>` |
 | <0.1% |    120 B |         1 | `Node / ImmediateInfo`            | `<unknown>` |
 | <0.1% |    120 B |         1 | `Node / TickInfo`                 | `<unknown>` |
-| <0.1% |    112 B |         2 | `Node / AliasedUint8Array`        | `<unknown>` |
 | <0.1% |    112 B |         2 | `Node / AliasedBigInt64Array`     | `<unknown>` |
+| <0.1% |    112 B |         2 | `Node / AliasedUint8Array`        | `<unknown>` |
 | <0.1% |     96 B |         1 | `Node / BlobBindingData`          | `<unknown>` |
 | <0.1% |     80 B |         1 | `Node / CleanupQueue`             | `<unknown>` |
 | <0.1% |     32 B |         1 | `Node / NodeArrayBufferAllocator` | `<unknown>` |
@@ -677,13 +677,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `Error` (`<unknown>`)
 
-|     % |     Size | Nodes | Path                                                                                                                      |
-| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------- |
-| 11.6% |   12 KiB |    21 | `Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                  |
-|  9.4% |  9.7 KiB |    17 | `Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)`                                  |
-|  6.6% | 6.84 KiB |    12 | `Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)`                                  |
-|  2.3% | 2.33 KiB |     8 | `Error ←(several paths)– (GC root)`                                                                                       |
-|  0.6% |    584 B |     1 | `Error ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_SOURCE_MAP_CORRUPT– Object ←(several paths)– (GC root)` |
+|     % |     Size | Nodes | Path                                                                                                                       |
+| ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------- |
+| 11.6% |   12 KiB |    21 | `Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                   |
+|  9.4% |  9.7 KiB |    17 | `Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)`                                   |
+|  6.6% | 6.84 KiB |    12 | `Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)`                                   |
+|  2.3% | 2.33 KiB |     8 | `Error ←(several paths)– (GC root)`                                                                                        |
+|  0.6% |    584 B |     1 | `Error ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_CANNOT_WATCH_SIGINT– Object ←(several paths)– (GC root)` |
 
 ##### `TypeError` (`<unknown>`)
 
@@ -701,19 +701,19 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------- |
 | 43.9% | 11.9 KiB |     1 | `Set ←.__proto__– NodeEnvironmentFlagsSet (node:internal/process/per_thread:438:16) ←(several paths)– (GC root)` |
 | 19.9% | 5.41 KiB |     2 | `Set ←(several paths)– (GC root)`                                                                                |
-|  9.5% | 2.57 KiB |     1 | `Set ←.canBeRequiredByUsersWithoutSchemeList– system / Context ←(several paths)– (GC root)`                      |
 |  9.5% | 2.57 KiB |     1 | `Set ←.canBeRequiredByUsersList– system / Context ←(several paths)– (GC root)`                                   |
+|  9.5% | 2.57 KiB |     1 | `Set ←.canBeRequiredByUsersWithoutSchemeList– system / Context ←(several paths)– (GC root)`                      |
 |  4.9% | 1.32 KiB |     1 | `Set ←.builtInObjects– system / Context ←(several paths)– (GC root)`                                             |
 
 ##### `console` (`<unknown>`)
 
-|     % |     Size | Nodes | Path                                            |
-| ----: | -------: | ----: | ----------------------------------------------- |
-| 88.4% | 20.5 KiB |     2 | `console ←(several paths)– (GC root)`           |
-|  0.5% |    120 B |     1 | `context ←(several console paths)– (GC root)`   |
-|  0.5% |    120 B |     1 | `timeStamp ←(several console paths)– (GC root)` |
-|  0.5% |    120 B |     1 | `timeEnd ←(several console paths)– (GC root)`   |
-|  0.5% |    120 B |     1 | `timeLog ←(several console paths)– (GC root)`   |
+|     % |     Size | Nodes | Path                                          |
+| ----: | -------: | ----: | --------------------------------------------- |
+| 88.4% | 20.5 KiB |     2 | `console ←(several paths)– (GC root)`         |
+|  0.5% |    120 B |     1 | `assert ←(several console paths)– (GC root)`  |
+|  0.5% |    120 B |     1 | `clear ←(several console paths)– (GC root)`   |
+|  0.5% |    120 B |     1 | `context ←(several console paths)– (GC root)` |
+|  0.5% |    120 B |     1 | `count ←(several console paths)– (GC root)`   |
 
 ##### `NodeEnvironmentFlagsSet` (`node:internal/process/per_thread:438:16`)
 
@@ -739,8 +739,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 20.4% | 3.42 KiB |     6 | `RangeError ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)`                                                       |
 |  6.8% | 1.14 KiB |     2 | `RangeError ←(several paths)– (GC root)`                                                                                                            |
-|  6.8% | 1.14 KiB |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←.RangeError– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
 |  6.8% | 1.14 KiB |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)`                                                       |
+|  6.8% | 1.14 KiB |     2 | `RangeError ←.prototype– NodeError (node:internal/errors:466:20) ←.RangeError– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
 |  4.0% |    688 B |     2 | `RangeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)`                                            |
 
 ##### `FixedCircularBuffer` (`node:internal/fixed_queue:61:14`)
@@ -835,8 +835,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | -------: | ----: | ----------------------------------------------------------------------------- |
 | 59.7% | 1.91 KiB |     7 | `Float64Array ←(several paths)– (GC root)`                                    |
 |  9.5% |    312 B |     1 | `Float64Array ←.resourceValues– system / Context ←(several paths)– (GC root)` |
-|  7.3% |    240 B |     1 | `Float64Array ←.statFsValues– Object ←(several paths)– (GC root)`             |
 |  7.3% |    240 B |     1 | `Float64Array ←.memValues– system / Context ←(several paths)– (GC root)`      |
+|  7.3% |    240 B |     1 | `Float64Array ←.statFsValues– Object ←(several paths)– (GC root)`             |
 |  6.6% |    216 B |     1 | `Float64Array ←.cpuValues– system / Context ←(several paths)– (GC root)`      |
 
 ##### `Node / PrincipalRealm` (`<unknown>`)
@@ -857,9 +857,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | ----: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 24.2% | 440 B |     1 | `Int8Array ←(several paths)– (GC root)`                                                                                                                                                                                                                  |
 | 24.2% | 440 B |     1 | `Int8Array ←.unhexTable– system / Context ←(several paths)– Object ←(several paths)– (GC root)`                                                                                                                                                          |
-| 17.2% | 312 B |     1 | `Int8Array ←.noEscapeAuth– system / Context ←(several paths)– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1313– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 | 17.2% | 312 B |     1 | `Int8Array ←.noEscape– system / Context ←(several paths)– (GC root)`                                                                                                                                                                                     |
 | 17.2% | 312 B |     1 | `Int8Array ←.noEscape– system / Context ←(several paths)– Object ←(several paths)– (GC root)`                                                                                                                                                            |
+| 17.2% | 312 B |     1 | `Int8Array ←.noEscapeAuth– system / Context ←(several paths)– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1313– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 
 ##### `Uint32Array` (`<unknown>`)
 
@@ -917,23 +917,23 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `Node / AliasedFloat64Array` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                  |
-| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------- |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_ids_stack– Node / AsyncHooks`                                     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_id_fields– Node / AsyncHooks`                                     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.stats_field_array– Node / BindingData ←(several paths)– (GC root)`      |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.statfs_field_array– Node / BindingData ←(several paths)– (GC root)`     |
-| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_statistics_buffer– Node / BindingData ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                        |
+| ----: | ---: | ----: | ----------------------------------------------------------------------------------------------------------- |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_id_fields– Node / AsyncHooks`                                           |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.async_ids_stack– Node / AsyncHooks`                                           |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_code_statistics_buffer– Node / BindingData ←(several paths)– (GC root)`  |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_space_statistics_buffer– Node / BindingData ←(several paths)– (GC root)` |
+| 14.3% | 56 B |     1 | `Node / AliasedFloat64Array ←.heap_statistics_buffer– Node / BindingData ←(several paths)– (GC root)`       |
 
 ##### `Node / AliasedUint32Array` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                |
-| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------- |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ← (GC root)`                                                             |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / AsyncHooks`                                             |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / ImmediateInfo`                                          |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.hrtime_buffer– Node / BindingData ←(several paths)– (GC root)`         |
-| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.url_components_buffer– Node / BindingData ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                     |
+| ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------- |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ← (GC root)`                                                                  |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / AsyncHooks`                                                  |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.fields– Node / ImmediateInfo`                                               |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.encode_into_results_buffer– Node / BindingData ←(several paths)– (GC root)` |
+| 16.7% | 56 B |     1 | `Node / AliasedUint32Array ←.hrtime_buffer– Node / BindingData ←(several paths)– (GC root)`              |
 
 ##### `Array Iterator` (`<unknown>`)
 
@@ -960,19 +960,19 @@ Retainer paths with the largest contribution to each constructor's retained size
 | -----: | ----: | ----: | ----------------------------- |
 | 100.0% | 120 B |     1 | `Node / TickInfo ← (GC root)` |
 
+##### `Node / AliasedBigInt64Array` (`<unknown>`)
+
+|     % | Size | Nodes | Path                                                                                                      |
+| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------------- |
+| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.statfs_field_bigint_array– Node / BindingData ←(several paths)– (GC root)` |
+| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.stats_field_bigint_array– Node / BindingData ←(several paths)– (GC root)`  |
+
 ##### `Node / AliasedUint8Array` (`<unknown>`)
 
 |     % | Size | Nodes | Path                                                                                                     |
 | ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------- |
 | 50.0% | 56 B |     1 | `Node / AliasedUint8Array ←.fields– Node / TickInfo`                                                     |
 | 50.0% | 56 B |     1 | `Node / AliasedUint8Array ←.is_building_snapshot_buffer– Node / BindingData ←(several paths)– (GC root)` |
-
-##### `Node / AliasedBigInt64Array` (`<unknown>`)
-
-|     % | Size | Nodes | Path                                                                                                      |
-| ----: | ---: | ----: | --------------------------------------------------------------------------------------------------------- |
-| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.stats_field_bigint_array– Node / BindingData ←(several paths)– (GC root)`  |
-| 50.0% | 56 B |     1 | `Node / AliasedBigInt64Array ←.statfs_field_bigint_array– Node / BindingData ←(several paths)– (GC root)` |
 
 ##### `BigUint64Array` (`<unknown>`)
 
@@ -1028,14 +1028,14 @@ Functions with the most instance bytes, including nodes only the instances keep 
 | 0.2% | 9.38 KiB |  2.5 KiB |        40 |     8 | `wrappedFn`            | `node:internal/errors:535:21`                  | `wrappedFn ←(several paths)– (GC root)`                                                                                                                             |
 | 0.2% | 8.37 KiB |     64 B |         1 |     1 | `inspect`              | `node:internal/util/inspect:354:17`            | `inspect ←(several paths)– (GC root)`                                                                                                                               |
 | 0.2% | 8.35 KiB |     64 B |         1 |     1 | `Module`               | `node:internal/modules/cjs/loader:332:16`      | `Module ←(several paths)– (GC root)`                                                                                                                                |
-| 0.2% | 8.34 KiB | 8.31 KiB |       133 |   108 | `(anonymous)`          | `node:internal/errors:452:27`                  | `(anonymous) ←.<symbol kIsNodeError>– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                       |
 | 0.2% | 8.34 KiB | 8.31 KiB |       133 |   108 | `(anonymous)`          | `node:internal/errors:448:28`                  | `(anonymous) ←.get constructor– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                             |
+| 0.2% | 8.34 KiB | 8.31 KiB |       133 |   108 | `(anonymous)`          | `node:internal/errors:452:27`                  | `(anonymous) ←.<symbol kIsNodeError>– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                       |
 | 0.2% | 8.09 KiB | 3.96 KiB |        69 |     6 | `(anonymous)`          | `<unknown>`                                    | `(anonymous) ←(several paths)– (GC root)`                                                                                                                           |
 | 0.1% | 7.73 KiB |    640 B |        10 |     9 | `SafeIterator`         | `node:internal/per_context/primordials:330:16` | `SafeIterator ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.<symbol Symbol.iterator>– Set ←(several paths)– (GC root)` |
 | 0.1% | 7.59 KiB |    512 B |         8 |     8 | `(anonymous)`          | `node:internal/per_context/primordials:385:32` | `(anonymous) ←.<symbol Symbol.iterator>– Set ←(several paths)– (GC root)`                                                                                           |
 | 0.1% | 7.41 KiB |    768 B |        12 |    11 | `NodeError`            | `node:internal/errors:395:16`                  | `NodeError ←(several paths)– (GC root)`                                                                                                                             |
-| 0.1% |  7.3 KiB | 7.27 KiB |       133 |   108 | `toString`             | `node:internal/errors:456:17`                  | `toString ←.toString– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                                       |
 | 0.1% |  7.3 KiB | 7.27 KiB |       133 |   106 | `NodeError`            | `node:internal/errors:434:36`                  | `NodeError ←.<symbol>– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                                                         |
+| 0.1% |  7.3 KiB | 7.27 KiB |       133 |   108 | `toString`             | `node:internal/errors:456:17`                  | `toString ←.toString– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)`                                                       |
 
 ### Retained nodes
 
@@ -1046,30 +1046,30 @@ Retained nodes with the largest contribution to each function's retained size.
 |    % |     Self | Retained | Name                       | Location    | Path                                                                                                                                                                                                                                                      |
 | ---: | -------: | -------: | -------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 6.7% |   14 KiB |  208 KiB | `array`                    | `<unknown>` | `array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`                                                                                                                                              |
-| 1.5% | 3.06 KiB | 3.06 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ←.asyncWrapProviders– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.308– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 | 1.5% | 3.06 KiB | 3.06 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`                             |
+| 1.5% | 3.06 KiB | 3.06 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ←.asyncWrapProviders– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.308– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
 | 0.7% |  1.5 KiB |  1.5 KiB | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1121– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`   |
-| 0.6% | 1.22 KiB | 1.22 KiB | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.467– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`    |
+| 0.6% | 1.22 KiB | 1.22 KiB | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1031– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`   |
 
 #### `NodeError` (`node:internal/errors:437:20`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                        |
-| ---: | ----: | -------: | --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_SOCKET_BAD_TYPE– Object ←(several paths)– (GC root)`                |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_TRACE_EVENTS_CATEGORY_REQUIRED– Object ←(several paths)– (GC root)` |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_HTTP2_GOAWAY_SESSION– Object ←(several paths)– (GC root)`               |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_INSPECTOR_NOT_CONNECTED– Object ←(several paths)– (GC root)`            |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←.ERR_INSPECTOR_NOT_ACTIVE– Object ←(several paths)– (GC root)`               |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                       |
+| ---: | ----: | -------: | --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:437:20) ←(several paths)– (GC root)` |
 
 #### `NodeError` (`node:internal/errors:498:20`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                      |
-| ---: | ----: | -------: | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_PROXY_INVALID_CONFIG– Object ←(several paths)– (GC root)`             |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_TLS_INVALID_PROTOCOL_VERSION– Object ←(several paths)– (GC root)` |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_CHILD_PROCESS_IPC_REQUIRED– Object ←(several paths)– (GC root)`       |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_INVALID_PROTOCOL– Object ←(several paths)– (GC root)`             |
-| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←.ERR_QUIC_ENDPOINT_CLOSED– Object ←(several paths)– (GC root)`             |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                       |
+| ---: | ----: | -------: | --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)` |
+| 0.2% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:498:20) ←(several paths)– (GC root)` |
 
 #### `internalBinding` (`node:internal/bootstrap/realm:185:45`)
 
@@ -1079,37 +1079,37 @@ Retained nodes with the largest contribution to each function's retained size.
 | 6.1% | 4.43 KiB | 4.43 KiB | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Object ←.zlib– Object ←.constants– Object ← system / Context ←.context– internalBinding (node:internal/bootstrap/realm:185:45) ←(several paths)– (GC root)`               |
 | 4.2% | 3.06 KiB | 3.06 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ← system / Context ←.context– internalBinding (node:internal/bootstrap/realm:185:45) ←(several paths)– (GC root)`                                                                            |
 | 3.2% |  2.3 KiB |  2.3 KiB | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Object ←.errno– Object ←.os– Object ←.constants– Object ← system / Context ←.context– internalBinding (node:internal/bootstrap/realm:185:45) ←(several paths)– (GC root)` |
-| 2.2% | 1.56 KiB | 1.56 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ←.types– Object ← system / Context ←.context– internalBinding (node:internal/bootstrap/realm:185:45) ←(several paths)– (GC root)`                                                            |
+| 2.2% | 1.56 KiB | 1.56 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– Object ←.buffer– Object ← system / Context ←.context– internalBinding (node:internal/bootstrap/realm:185:45) ←(several paths)– (GC root)`                                                           |
 
 #### `NodeError` (`node:internal/errors:466:20`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                          |
-| ---: | ----: | -------: | --------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:466:20) ←.ERR_ENCODING_INVALID_ENCODED_DATA– Object ←(several paths)– (GC root)`    |
-| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:466:20) ←.ERR_PARSE_ARGS_UNKNOWN_OPTION– Object ←(several paths)– (GC root)`        |
-| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– NodeError (node:internal/errors:466:20) ←.ERR_TLS_ALPN_CALLBACK_INVALID_RESULT– Object ←(several paths)– (GC root)` |
-| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←.ERR_HTTP2_STREAM_CANCEL– Object ←(several paths)– (GC root)`                  |
-| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←.ERR_TEST_FAILURE– Object ←(several paths)– (GC root)`                         |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                       |
+| ---: | ----: | -------: | --------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
+| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
+| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
+| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
+| 0.6% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Error ←.prototype– NodeError (node:internal/errors:466:20) ←(several paths)– (GC root)` |
 
 #### `native_bind` (`<unknown>`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                         |
-| ---: | ----: | -------: | --------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.bound_argument_1– native_bind ←.time– console ←(several paths)– (GC root)`  |
-| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.time– console ←(several paths)– (GC root)`                                  |
-| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.bound_argument_1– native_bind ←.error– console ←(several paths)– (GC root)` |
-| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.error– console ←(several paths)– (GC root)`                                 |
-| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.<symbol kFormatForStderr>– console ←(several paths)– (GC root)`             |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                            |
+| ---: | ----: | -------: | --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
+| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←(several paths)– (GC root)`                                     |
+| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←(several paths)– (GC root)`                                     |
+| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←(several paths)– (GC root)`                                     |
+| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←(several paths)– (GC root)`                                     |
+| 0.7% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– native_bind ←.<symbol kBindProperties>– console ←(several paths)– (GC root)` |
 
 #### `deprecated` (`node:internal/util:187:22`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                                                                                                                              |
-| ---: | ----: | -------: | --------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.isString– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`  |
-| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.isRegExp– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`  |
-| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.isBoolean– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)` |
-| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.isArray– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`   |
-| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.isDate– Object ←.exports– BuiltinModule (node:internal/bootstrap/realm:239:14) ←.1316– array ←.table– Map ←.map– BuiltinModule (node:internal/bootstrap/realm:239:14) ←(several paths)– (GC root)`    |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                 |
+| ---: | ----: | -------: | --------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←(several paths)– (GC root)`                                               |
+| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←(several paths)– (GC root)`                                               |
+| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←(several paths)– (GC root)`                                               |
+| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←(several paths)– (GC root)`                                               |
+| 0.9% | 256 B |    256 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:187:22) ←.multipleResolvesDeprecate– system / Context ←(several paths)– (GC root)` |
 
 #### `Interface` (`node:internal/readline/interface:350:1`)
 
@@ -1118,18 +1118,18 @@ Retained nodes with the largest contribution to each function's retained size.
 | 24.5% | 3.06 KiB | 3.06 KiB | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– InterfaceConstructor (node:internal/readline/interface:139:30) ←.prototype– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)`                                                                                   |
 |  2.0% |    256 B |    256 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– (anonymous) (node:internal/readline/interface:1389:80) ←.<symbol nodejs.dispose>– InterfaceConstructor (node:internal/readline/interface:139:30) ←.prototype– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)` |
 |  0.9% |    120 B |    120 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)`                                                                                                                                     |
-|  0.6% |     72 B |     72 B | `system / Map`             | `<unknown>` | `system / Map ←.map– InterfaceConstructor (node:internal/readline/interface:139:30) ←.prototype– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)`                                                                                                 |
 |  0.6% |     72 B |    192 B | `system / Map`             | `<unknown>` | `system / Map ←.map– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)`                                                                                                                                                                             |
+|  0.6% |     72 B |     72 B | `system / Map`             | `<unknown>` | `system / Map ←.map– InterfaceConstructor (node:internal/readline/interface:139:30) ←.prototype– Interface (node:internal/readline/interface:350:1) ←(several paths)– (GC root)`                                                                                                 |
 
 #### `HideStackFramesError` (`node:internal/errors:407:16`)
 
-|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                                                                                                   |
-| ---: | ----: | -------: | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:498:20) ←.ERR_HTTP_INVALID_HEADER_VALUE– Object ←(several paths)– (GC root)`      |
-| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:498:20) ←.ERR_INVALID_HTTP_TOKEN– Object ←(several paths)– (GC root)`             |
-| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:437:20) ←.ERR_HTTP2_PSEUDOHEADER_NOT_ALLOWED– Object ←(several paths)– (GC root)` |
-| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:498:20) ←.ERR_HTTP2_INVALID_PSEUDOHEADER– Object ←(several paths)– (GC root)`     |
-| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:466:20) ←.ERR_HTTP2_INVALID_SETTING_VALUE– Object ←(several paths)– (GC root)`    |
+|    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                       |
+| ---: | ----: | -------: | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– RangeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)` |
+| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– RangeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)` |
+| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)`  |
+| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)`  |
+| 1.3% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– TypeError ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←(several paths)– (GC root)`  |
 
 #### `wrappedFn` (`node:internal/errors:535:21`)
 
@@ -1161,13 +1161,13 @@ Retained nodes with the largest contribution to each function's retained size.
 | 3.0% | 256 B |    256 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:159:22) ←._debug– Module (node:internal/modules/cjs/loader:332:16) ←(several paths)– (GC root)`                         |
 | 3.0% | 256 B |    256 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– deprecated (node:internal/util:159:22) ←.get parent– Object ←.prototype– Module (node:internal/modules/cjs/loader:332:16) ←(several paths)– (GC root)` |
 
-#### `(anonymous)` (`node:internal/errors:452:27`)
+#### `(anonymous)` (`node:internal/errors:448:28`)
 
 |    % | Self | Retained | Name                    | Location    | Path                                                            |
 | ---: | ---: | -------: | ----------------------- | ----------- | --------------------------------------------------------------- |
 | 0.3% | 24 B |     24 B | `system / FeedbackCell` | `<unknown>` | `system / FeedbackCell ←(several (anonymous) paths)– (GC root)` |
 
-#### `(anonymous)` (`node:internal/errors:448:28`)
+#### `(anonymous)` (`node:internal/errors:452:27`)
 
 |    % | Self | Retained | Name                    | Location    | Path                                                            |
 | ---: | ---: | -------: | ----------------------- | ----------- | --------------------------------------------------------------- |
@@ -1189,41 +1189,41 @@ Retained nodes with the largest contribution to each function's retained size.
 | ---: | ----: | -------: | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ←(several paths)– (GC root)`                                                                                                         |
 | 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ←(several paths)– (GC root)`                                                                                                         |
-| 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.keys– Set ←(several paths)– (GC root)`    |
-| 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.values– Set ←(several paths)– (GC root)`  |
+| 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.entries– Map ←(several paths)– (GC root)` |
 | 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.entries– Set ←(several paths)– (GC root)` |
+| 2.0% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.keys– Map ←(several paths)– (GC root)`    |
 
 #### `(anonymous)` (`node:internal/per_context/primordials:385:32`)
 
 |    % |  Self | Retained | Name                  | Location    | Path                                                                                                                                                                                                                                                    |
 | ---: | ----: | -------: | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.keys– Set ←(several paths)– (GC root)`    |
-| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.values– Set ←(several paths)– (GC root)`  |
+| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.entries– Map ←(several paths)– (GC root)` |
 | 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.entries– Set ←(several paths)– (GC root)` |
-| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.values– Map ←(several paths)– (GC root)`  |
 | 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.keys– Map ←(several paths)– (GC root)`    |
+| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.keys– Set ←(several paths)– (GC root)`    |
+| 2.1% | 160 B |    160 B | `(object properties)` | `<unknown>` | `(object properties) ←.properties– Object ←.prototype– SafeIterator (node:internal/per_context/primordials:330:16) ← system / Context ←.context– (anonymous) (node:internal/per_context/primordials:385:32) ←.values– Map ←(several paths)– (GC root)`  |
 
 #### `NodeError` (`node:internal/errors:395:16`)
 
 |    % |  Self | Retained | Name                       | Location    | Path                                                                                                                                                                                                                                    |
 | ---: | ----: | -------: | -------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2.1% | 160 B |    160 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– SystemError (node:internal/errors:276:14) ←.prototype– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)`                                                                          |
-| 2.1% | 160 B |    160 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– NodeError (node:internal/errors:395:16) ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)` |
 | 2.1% | 160 B |    160 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– SystemError (node:internal/errors:276:14) ←.prototype– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)`                                                                          |
 | 2.1% | 160 B |    160 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– NodeError (node:internal/errors:395:16) ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)` |
+| 2.1% | 160 B |    160 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– NodeError (node:internal/errors:395:16) ←.prototype– HideStackFramesError (node:internal/errors:407:16) ←.HideStackFramesError– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)` |
 | 1.9% | 144 B |    144 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– NodeError (node:internal/errors:395:16) ←(several paths)– (GC root)`                                                                                                       |
-
-#### `toString` (`node:internal/errors:456:17`)
-
-|    % | Self | Retained | Name                    | Location    | Path                                                         |
-| ---: | ---: | -------: | ----------------------- | ----------- | ------------------------------------------------------------ |
-| 0.3% | 24 B |     24 B | `system / FeedbackCell` | `<unknown>` | `system / FeedbackCell ←(several toString paths)– (GC root)` |
 
 #### `NodeError` (`node:internal/errors:434:36`)
 
 |    % | Self | Retained | Name                    | Location    | Path                                                          |
 | ---: | ---: | -------: | ----------------------- | ----------- | ------------------------------------------------------------- |
 | 0.3% | 24 B |     24 B | `system / FeedbackCell` | `<unknown>` | `system / FeedbackCell ←(several NodeError paths)– (GC root)` |
+
+#### `toString` (`node:internal/errors:456:17`)
+
+|    % | Self | Retained | Name                    | Location    | Path                                                         |
+| ---: | ---: | -------: | ----------------------- | ----------- | ------------------------------------------------------------ |
+| 0.3% | 24 B |     24 B | `system / FeedbackCell` | `<unknown>` | `system / FeedbackCell ←(several toString paths)– (GC root)` |
 
 ## Largest strings
 
@@ -1248,8 +1248,8 @@ Strings with the most bytes.
 | 0.1% | 3.75 KiB |       160 |     2 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                     |
 | 0.1% | 3.68 KiB |       157 |     2 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
 | 0.1% | 3.63 KiB |       116 |     2 | `2745121514`                                          | `2745121514 ←.id_str– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                          |
-| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
 | 0.1% | 3.63 KiB |       116 |     2 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                |
+| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
 | 0.1% | 2.72 KiB |        58 |     1 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                 |
 
 ### Categories
@@ -1276,8 +1276,8 @@ Categories accounting for at least 1.0% of self size.
 | 0.1% | 3.75 KiB |       160 |     2 | `DDEEF6`                                              | `DDEEF6 ←.profile_sidebar_fill_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                     |
 | 0.1% | 3.68 KiB |       157 |     2 | `0084B4`                                              | `0084B4 ←.profile_link_color– Object ←.user– Object ←(several paths)– (GC root)`                                                                             |
 | 0.1% | 3.63 KiB |       116 |     2 | `2745121514`                                          | `2745121514 ←.id_str– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                          |
-| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
 | 0.1% | 3.63 KiB |       116 |     2 | `shiawaseomamori`                                     | `shiawaseomamori ←.screen_name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                |
+| 0.1% | 3.63 KiB |       116 |     2 | `幸せの☆お守り`                                             | `幸せの☆お守り ←.name– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                               |
 | 0.1% | 2.72 KiB |        58 |     1 | `Sun Aug 31 00:16:06 +0000 2014`                      | `Sun Aug 31 00:16:06 +0000 2014 ←.created_at– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                                 |
 | 0.1% | 2.72 KiB |        58 |     1 | `Tue Aug 19 14:45:19 +0000 2014`                      | `Tue Aug 19 14:45:19 +0000 2014 ←.created_at– Object ←.user– Object ←.retweeted_status– Object ←(several paths)– (GC root)`                                  |
 

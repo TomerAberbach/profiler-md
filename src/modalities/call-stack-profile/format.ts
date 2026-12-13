@@ -2,6 +2,7 @@ import type { RootContent } from 'mdast'
 import {
   capitalizeFirst,
   formatBytes,
+  formatDecimal,
   formatMicroseconds,
   formatMilliseconds,
   formatPercent,
@@ -51,7 +52,7 @@ import {
   proseUnitOf,
 } from '../measure.ts'
 import type { Metric, TimeMetric } from '../metric.ts'
-import { formatRanking } from '../ranking.ts'
+import { compareNamed, formatRanking } from '../ranking.ts'
 import { EMPTY } from '../table.ts'
 import {
   formatMeasures,
@@ -293,8 +294,9 @@ const formatCores = (cores: number | undefined): string => {
   if (cores === undefined) {
     return EMPTY
   }
+  const formatted = formatDecimal(cores, 2)
   // A nonzero number that rounds to `0.00` would read as idle.
-  return cores > 0 && cores < 0.005 ? `<0.01` : cores.toFixed(2)
+  return cores > 0 && formatted === `0.00` ? `<0.01` : formatted
 }
 
 const formatTruncatedNote = (
@@ -489,9 +491,36 @@ const formatHottestCallStacks = (
     entities: callStacks,
     valueOf: (callStack: ShownCallStack, side) =>
       selfValueOf(measure[side], callStack),
+    compareTied: (left, right) =>
+      compareCallStackKeys(left.key, right.key, functions),
     formatEntities: ranked =>
       formatRankedCallStacks(view, ranked, functions, measure, notation),
   })
+}
+
+/** Compares by the innermost frame that differs. */
+const compareCallStackKeys = (
+  left: CallStackKey,
+  right: CallStackKey,
+  functions: AggregatedCallStackProfileDiff[`functions`],
+): number => {
+  const length = Math.min(left.length, right.length)
+  for (let index = 0; index < length; index++) {
+    const leftKey = left[index]!
+    const rightKey = right[index]!
+    if (leftKey === rightKey) {
+      continue
+    }
+    // A negative key stands for frames that are no function.
+    const order =
+      leftKey < 0 || rightKey < 0
+        ? leftKey - rightKey
+        : compareNamed(functions[leftKey]!, functions[rightKey]!)
+    if (order !== 0) {
+      return order
+    }
+  }
+  return left.length - right.length
 }
 
 const formatRankedCallStacks = (

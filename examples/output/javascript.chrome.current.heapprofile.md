@@ -57,9 +57,9 @@ Call paths to the hottest functions.
 │           ├── 482 KiB (0.8%) r at ./node_modules/d3/dist/d3.min.js:2:7022
 │           │   └── 337 KiB (0.5%) push
 │           ├── 288 KiB (0.5%) join at ./node_modules/d3/dist/d3.min.js:2:24162
-│           ├── 128 KiB (0.2%) a at ./node_modules/d3/dist/d3.min.js:2:252683
-│           └── … 64.2 KiB (0.1%) next
-└── 788 KiB (1.3%) (v8 api)
+│           └── 128 KiB (0.2%) a at ./node_modules/d3/dist/d3.min.js:2:252683
+├── 788 KiB (1.3%) (v8 api)
+└── 96.3 KiB (0.2%) (compiler)
 ```
 
 ## Hottest functions
@@ -374,8 +374,8 @@ Functions with the most bytes recorded within the function and its callees. Ever
 | 66.5% |   40 MiB |   2,541 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 66.5% |   40 MiB |   2,541 | `i`                            | `./node_modules/d3/dist/d3.min.js:2:76807`  |
 | 66.5% |   40 MiB |   2,540 | `o`                            | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 65.5% | 39.4 MiB |   2,500 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77576`  |
 | 65.5% | 39.4 MiB |   2,500 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 65.5% | 39.4 MiB |   2,500 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77576`  |
 | 14.1% | 8.48 MiB |     542 | `select`                       | `./node_modules/d3/dist/d3.min.js:2:22328`  |
 | 13.7% | 8.21 MiB |     525 | `append`                       | `./node_modules/d3/dist/d3.min.js:2:26726`  |
 | 12.1% |  7.3 MiB |     467 | `join`                         | `./node_modules/d3/dist/d3.min.js:2:24162`  |
@@ -399,8 +399,8 @@ Categories accounting for at least 1.0% of self size.
 | 66.5% |   40 MiB |   2,541 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 66.5% |   40 MiB |   2,541 | `i`           | `./node_modules/d3/dist/d3.min.js:2:76807`  |
 | 66.5% |   40 MiB |   2,540 | `o`           | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 65.5% | 39.4 MiB |   2,500 | `p`           | `./node_modules/d3/dist/d3.min.js:2:77576`  |
 | 65.5% | 39.4 MiB |   2,500 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 65.5% | 39.4 MiB |   2,500 | `p`           | `./node_modules/d3/dist/d3.min.js:2:77576`  |
 | 14.1% | 8.48 MiB |     542 | `select`      | `./node_modules/d3/dist/d3.min.js:2:22328`  |
 | 13.7% | 8.21 MiB |     525 | `append`      | `./node_modules/d3/dist/d3.min.js:2:26726`  |
 | 12.1% |  7.3 MiB |     467 | `join`        | `./node_modules/d3/dist/d3.min.js:2:24162`  |
@@ -439,8 +439,8 @@ Categories accounting for at least 1.0% of self size.
 |  0.1% | 48.1 KiB |       3 | `(anonymous)`                  | `./workload.mjs:121:16` |
 |  0.1% |   48 KiB |       1 | `(anonymous)`                  | `./workload.mjs:193:9`  |
 | <0.1% | 16.3 KiB |       1 | `(anonymous)`                  | `./workload.mjs:11:29`  |
-| <0.1% |   16 KiB |       1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 | <0.1% |   16 KiB |       1 | `(anonymous)`                  | `./workload.mjs:195:13` |
+| <0.1% |   16 KiB |       1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 
 ##### Native
 
@@ -497,18 +497,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 40 MiB |   2,540 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
+##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
+
+|      % |     Size | Samples | Caller | Location                                   |
+| -----: | -------: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 39.4 MiB |   2,500 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
 ##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
 
 |     % |     Size | Samples | Caller        | Location                                   |
 | ----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 99.9% | 39.3 MiB |   2,498 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 |  0.1% |   32 KiB |       2 | `forEach`     | `<unknown>`                                |
-
-##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
-
-|      % |     Size | Samples | Caller | Location                                   |
-| -----: | -------: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 39.4 MiB |   2,500 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
 
 ##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -687,17 +687,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------ | ----------- |
 | 100.0% | 16.3 KiB |       1 | `map`  | `<unknown>` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
-
-|      % |   Size | Samples | Caller        | Location                                   |
-| -----: | -----: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 16 KiB |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
-
 ##### `(anonymous)` (`./workload.mjs:195:13`)
 
 |      % |   Size | Samples | Caller | Location                                   |
 | -----: | -----: | ------: | ------ | ------------------------------------------ |
 | 100.0% | 16 KiB |       1 | `call` | `./node_modules/d3/dist/d3.min.js:2:25192` |
+
+##### `(anonymous)` (`./workload.mjs:199:25`)
+
+|      % |   Size | Samples | Caller        | Location                                   |
+| -----: | -----: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 16 KiB |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
 #### Callees
 
@@ -764,19 +764,19 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 98.4% | 39.4 MiB |   2,500 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 |  0.1% | 36.2 KiB |       2 | `forEach`     | `<unknown>`                                |
 
-##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
-
-|    % |    Size | Samples | Callee        | Location                                   |
-| ---: | ------: | ------: | ------------- | ------------------------------------------ |
-| 2.1% | 865 KiB |      54 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78140` |
-| 0.5% | 182 KiB |      11 | `push`        | `<unknown>`                                |
-
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
 |     % |     Size | Samples | Callee    | Location                                   |
 | ----: | -------: | ------: | --------- | ------------------------------------------ |
 | 99.9% | 39.3 MiB |   2,498 | `p`       | `./node_modules/d3/dist/d3.min.js:2:77576` |
 |  0.1% |   32 KiB |       2 | `forEach` | `<unknown>`                                |
+
+##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
+
+|    % |    Size | Samples | Callee        | Location                                   |
+| ---: | ------: | ------: | ------------- | ------------------------------------------ |
+| 2.1% | 865 KiB |      54 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78140` |
+| 0.5% | 182 KiB |      11 | `push`        | `<unknown>`                                |
 
 ##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -897,17 +897,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------- | ------------------------------------------- |
 | 100.0% | 16.3 KiB |       1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:166117` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
-
-|      % |   Size | Samples | Callee | Location                                    |
-| -----: | -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% | 16 KiB |       1 | `i`    | `./node_modules/d3/dist/d3.min.js:2:152407` |
-
 ##### `(anonymous)` (`./workload.mjs:195:13`)
 
 |      % |   Size | Samples | Callee | Location                                   |
 | -----: | -----: | ------: | ------ | ------------------------------------------ |
 | 100.0% | 16 KiB |       1 | `attr` | `./node_modules/d3/dist/d3.min.js:2:25709` |
+
+##### `(anonymous)` (`./workload.mjs:199:25`)
+
+|      % |   Size | Samples | Callee | Location                                    |
+| -----: | -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% | 16 KiB |       1 | `i`    | `./node_modules/d3/dist/d3.min.js:2:152407` |
 
 ## Hottest call stacks
 

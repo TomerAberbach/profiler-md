@@ -31,7 +31,7 @@ Call paths to the hottest functions.
         │   │   │       │   │   └── 5 samples (0.4%) generate_tokens at tokenize.py
         │   │   │       │   └── 16 samples (1.3%) TokenProxy.__next__
         │   │   │       │       └── 12 samples (1.0%, self 0.9%, self 2.3% globally) generate_tokens at tokenize.py
-        │   │   │       └── 115 samples (9.6%) 6 more callees, led by (3.5%) detect_target_versions
+        │   │   │       └── 115 samples (9.6%) 6 more callees, led by (3.5%) Visitor.visit at nodes.py
         │   │   └── 84 samples (7.0%, self 1.0%) assert_equivalent
         │   │       ├── … 48 samples (4.0%) parse at ast.py
         │   │       └── 19 samples (1.6%, self 1.3%) _stringify_ast at parsing.py
@@ -112,8 +112,8 @@ Categories accounting for at least 1.0% of self samples.
 |  0.7% |       8 | `_format_str_once`                   | `__init__.py` |
 |  0.7% |       8 | `convert_one_fmt_off_pair`           | `comments.py` |
 |  0.7% |       8 | `run_transformer`                    | `linegen.py`  |
-|  0.6% |       7 | `convert`                            | `pytree.py`   |
-|  0.6% |       7 | `Visitor.visit_default`              | `nodes.py`    |
+|  0.6% |       7 | `BracketTracker.mark`                | `brackets.py` |
+|  0.6% |       7 | `LinesBlock.all_lines`               | `lines.py`    |
 
 ##### Garbage collector
 
@@ -127,8 +127,8 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | --------------------------- | ---------------------------------------- |
 | 0.8% |      10 | `_compile_bytecode`         | `<frozen importlib._bootstrap_external>` |
 | 0.2% |       3 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
-| 0.1% |       1 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
 | 0.1% |       1 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
+| 0.1% |       1 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
 | 0.1% |       1 | `_path_isfile`              | `<frozen importlib._bootstrap_external>` |
 | 0.1% |       1 | `_path_stat`                | `<frozen importlib._bootstrap_external>` |
 
@@ -170,7 +170,7 @@ Lines with the largest contribution to each function's self samples.
 | 20.5% |       8 | `driver.py:128` |
 |  5.1% |       2 | `driver.py:151` |
 |  2.6% |       1 | `driver.py:138` |
-|  2.6% |       1 | `driver.py:154` |
+|  2.6% |       1 | `driver.py:147` |
 
 ##### `Line.append` (`lines.py`)
 
@@ -190,7 +190,7 @@ Lines with the largest contribution to each function's self samples.
 | 28.6% |       8 | `tokenize.py:864` |
 |  7.1% |       2 | `tokenize.py:871` |
 |  3.6% |       1 | `tokenize.py:619` |
-|  3.6% |       1 | `tokenize.py:874` |
+|  3.6% |       1 | `tokenize.py:623` |
 
 ##### `Visitor.visit` (`nodes.py`)
 
@@ -217,8 +217,8 @@ Lines with the largest contribution to each function's self samples.
 | 43.8% |       7 | `parsing.py:222` |
 | 25.0% |       4 | `parsing.py:225` |
 | 12.5% |       2 | `parsing.py:207` |
-|  6.3% |       1 | `parsing.py:195` |
 |  6.3% |       1 | `parsing.py:186` |
+|  6.3% |       1 | `parsing.py:195` |
 
 ##### `Parser.shift` (`parse.py`)
 
@@ -292,20 +292,22 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------- |
 | 100.0% |       8 | `linegen.py:1782` |
 
-##### `convert` (`pytree.py`)
+##### `BracketTracker.mark` (`brackets.py`)
 
-|     % | Samples | Location        |
-| ----: | ------: | --------------- |
-| 57.1% |       4 | `pytree.py:492` |
-| 28.6% |       2 | `pytree.py:490` |
-| 14.3% |       1 | `pytree.py:487` |
+|     % | Samples | Location          |
+| ----: | ------: | ----------------- |
+| 57.1% |       4 | `brackets.py:112` |
+| 14.3% |       1 | `brackets.py:114` |
+| 14.3% |       1 | `brackets.py:126` |
+| 14.3% |       1 | `brackets.py:128` |
 
-##### `Visitor.visit_default` (`nodes.py`)
+##### `LinesBlock.all_lines` (`lines.py`)
 
 |     % | Samples | Location       |
 | ----: | ------: | -------------- |
-| 85.7% |       6 | `nodes.py:180` |
-| 14.3% |       1 | `nodes.py:176` |
+| 57.1% |       4 | `lines.py:528` |
+| 28.6% |       2 | `lines.py:530` |
+| 14.3% |       1 | `lines.py:529` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -313,17 +315,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------------------- |
 | 100.0% |       3 | `<frozen importlib._bootstrap>:549` |
 
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Location                             |
-| -----: | ------: | ------------------------------------ |
-| 100.0% |       1 | `<frozen importlib._bootstrap>:1309` |
-
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Location                                     |
 | -----: | ------: | -------------------------------------------- |
 | 100.0% |       1 | `<frozen importlib._bootstrap_external>:835` |
+
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       1 | `<frozen importlib._bootstrap>:1309` |
 
 ##### `_path_isfile` (`<frozen importlib._bootstrap_external>`)
 
@@ -356,8 +358,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                | Location      |
 | ----: | ------: | --------------------- | ------------- |
 | 91.8% |     156 | `Parser.addtoken`     | `parse.py`    |
-|  3.5% |       6 | `TokenProxy.__next__` | `driver.py`   |
 |  3.5% |       6 | `Driver.parse_tokens` | `driver.py`   |
+|  3.5% |       6 | `TokenProxy.__next__` | `driver.py`   |
 |  1.2% |       2 | `Logger.debug`        | `__init__.py` |
 
 ##### `get_features_used` (`__init__.py`)
@@ -476,38 +478,38 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------------- | ------------ |
 | 100.0% |       8 | `transform_line` | `linegen.py` |
 
-##### `convert` (`pytree.py`)
+##### `BracketTracker.mark` (`brackets.py`)
 
-|     % | Samples | Caller         | Location   |
-| ----: | ------: | -------------- | ---------- |
-| 57.1% |       4 | `Parser.shift` | `parse.py` |
-| 42.9% |       3 | `Parser.pop`   | `parse.py` |
+|     % | Samples | Caller                               | Location   |
+| ----: | ------: | ------------------------------------ | ---------- |
+| 57.1% |       4 | `Line.append`                        | `lines.py` |
+| 42.9% |       3 | `EmptyLineTracker.maybe_empty_lines` | `lines.py` |
 
-##### `Visitor.visit_default` (`nodes.py`)
+##### `LinesBlock.all_lines` (`lines.py`)
 
-|      % | Samples | Caller                        | Location     |
-| -----: | ------: | ----------------------------- | ------------ |
-| 100.0% |       7 | `LineGenerator.visit_default` | `linegen.py` |
+|      % | Samples | Caller             | Location      |
+| -----: | ------: | ------------------ | ------------- |
+| 100.0% |       7 | `_format_str_once` | `__init__.py` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
 |     % | Samples | Caller                              | Location                                 |
 | ----: | ------: | ----------------------------------- | ---------------------------------------- |
-| 33.3% |       1 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
 | 33.3% |       1 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
 | 33.3% |       1 | `ExtensionFileLoader.exec_module`   | `<frozen importlib._bootstrap_external>` |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller           | Location                        |
-| -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| 33.3% |       1 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
 
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Caller                      | Location                                 |
 | -----: | ------: | --------------------------- | ---------------------------------------- |
 | 100.0% |       1 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
+
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller           | Location                        |
+| -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `_path_isfile` (`<frozen importlib._bootstrap_external>`)
 
@@ -528,23 +530,23 @@ Functions with the most samples collected within the function and its callees.
 |      % | Samples | Function                          | Location         |
 | -----: | ------: | --------------------------------- | ---------------- |
 | 100.0% |   1,202 | `_run_code`                       | `<frozen runpy>` |
-| 100.0% |   1,202 | `run_module`                      | `<frozen runpy>` |
 | 100.0% |   1,202 | `_run_module_as_main`             | `<frozen runpy>` |
-|  96.6% |   1,161 | `format_file_in_place`            | `__init__.py`    |
-|  96.6% |   1,161 | `reformat_one`                    | `__init__.py`    |
-|  96.6% |   1,161 | `main`                            | `__init__.py`    |
-|  96.6% |   1,161 | `pass_context.<locals>.new_func`  | `decorators.py`  |
-|  96.6% |   1,161 | `Context.invoke`                  | `core.py`        |
+| 100.0% |   1,202 | `run_module`                      | `<frozen runpy>` |
+|  96.6% |   1,161 | `<module>`                        | `__main__.py`    |
+|  96.6% |   1,161 | `Command.__call__`                | `core.py`        |
 |  96.6% |   1,161 | `Command.invoke`                  | `core.py`        |
 |  96.6% |   1,161 | `Command.main`                    | `core.py`        |
-|  96.6% |   1,161 | `Command.__call__`                | `core.py`        |
-|  96.6% |   1,161 | `patched_main`                    | `__init__.py`    |
-|  96.6% |   1,161 | `<module>`                        | `__main__.py`    |
+|  96.6% |   1,161 | `Context.invoke`                  | `core.py`        |
 |  96.6% |   1,161 | `_run_module_code`                | `<frozen runpy>` |
+|  96.6% |   1,161 | `format_file_in_place`            | `__init__.py`    |
+|  96.6% |   1,161 | `main`                            | `__init__.py`    |
+|  96.6% |   1,161 | `pass_context.<locals>.new_func`  | `decorators.py`  |
+|  96.6% |   1,161 | `patched_main`                    | `__init__.py`    |
+|  96.6% |   1,161 | `reformat_one`                    | `__init__.py`    |
 |  96.5% |   1,160 | `format_file_contents`            | `__init__.py`    |
 |  88.3% |   1,061 | `_format_str_once`                | `__init__.py`    |
-|  52.5% |     631 | `Driver.parse_tokens`             | `driver.py`      |
 |  52.5% |     631 | `Driver.parse_string`             | `driver.py`      |
+|  52.5% |     631 | `Driver.parse_tokens`             | `driver.py`      |
 |  52.5% |     631 | `lib2to3_parse`                   | `parsing.py`     |
 |  50.8% |     611 | `check_stability_and_equivalence` | `__init__.py`    |
 
@@ -556,20 +558,20 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                          | Location        |
 | ----: | ------: | --------------------------------- | --------------- |
-| 96.6% |   1,161 | `format_file_in_place`            | `__init__.py`   |
-| 96.6% |   1,161 | `reformat_one`                    | `__init__.py`   |
-| 96.6% |   1,161 | `main`                            | `__init__.py`   |
-| 96.6% |   1,161 | `pass_context.<locals>.new_func`  | `decorators.py` |
-| 96.6% |   1,161 | `Context.invoke`                  | `core.py`       |
+| 96.6% |   1,161 | `<module>`                        | `__main__.py`   |
+| 96.6% |   1,161 | `Command.__call__`                | `core.py`       |
 | 96.6% |   1,161 | `Command.invoke`                  | `core.py`       |
 | 96.6% |   1,161 | `Command.main`                    | `core.py`       |
-| 96.6% |   1,161 | `Command.__call__`                | `core.py`       |
+| 96.6% |   1,161 | `Context.invoke`                  | `core.py`       |
+| 96.6% |   1,161 | `format_file_in_place`            | `__init__.py`   |
+| 96.6% |   1,161 | `main`                            | `__init__.py`   |
+| 96.6% |   1,161 | `pass_context.<locals>.new_func`  | `decorators.py` |
 | 96.6% |   1,161 | `patched_main`                    | `__init__.py`   |
-| 96.6% |   1,161 | `<module>`                        | `__main__.py`   |
+| 96.6% |   1,161 | `reformat_one`                    | `__init__.py`   |
 | 96.5% |   1,160 | `format_file_contents`            | `__init__.py`   |
 | 88.3% |   1,061 | `_format_str_once`                | `__init__.py`   |
-| 52.5% |     631 | `Driver.parse_tokens`             | `driver.py`     |
 | 52.5% |     631 | `Driver.parse_string`             | `driver.py`     |
+| 52.5% |     631 | `Driver.parse_tokens`             | `driver.py`     |
 | 52.5% |     631 | `lib2to3_parse`                   | `parsing.py`    |
 | 50.8% |     611 | `check_stability_and_equivalence` | `__init__.py`   |
 | 45.7% |     549 | `format_str`                      | `__init__.py`   |
@@ -588,25 +590,25 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function                             | Location                                 |
 | -----: | ------: | ------------------------------------ | ---------------------------------------- |
 | 100.0% |   1,202 | `_run_code`                          | `<frozen runpy>`                         |
-| 100.0% |   1,202 | `run_module`                         | `<frozen runpy>`                         |
 | 100.0% |   1,202 | `_run_module_as_main`                | `<frozen runpy>`                         |
+| 100.0% |   1,202 | `run_module`                         | `<frozen runpy>`                         |
 |  96.6% |   1,161 | `_run_module_code`                   | `<frozen runpy>`                         |
-|   3.4% |      41 | `_find_and_load`                     | `<frozen importlib._bootstrap>`          |
-|   3.4% |      41 | `_call_with_frames_removed`          | `<frozen importlib._bootstrap>`          |
 |   3.4% |      41 | `_LoaderBasics.exec_module`          | `<frozen importlib._bootstrap_external>` |
-|   3.4% |      41 | `_load_unlocked`                     | `<frozen importlib._bootstrap>`          |
+|   3.4% |      41 | `_call_with_frames_removed`          | `<frozen importlib._bootstrap>`          |
+|   3.4% |      41 | `_find_and_load`                     | `<frozen importlib._bootstrap>`          |
 |   3.4% |      41 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>`          |
 |   3.4% |      41 | `_get_module_details`                | `<frozen runpy>`                         |
+|   3.4% |      41 | `_load_unlocked`                     | `<frozen importlib._bootstrap>`          |
 |   0.9% |      11 | `SourceLoader.get_code`              | `<frozen importlib._bootstrap_external>` |
 |   0.8% |      10 | `_compile_bytecode`                  | `<frozen importlib._bootstrap_external>` |
 |   0.5% |       6 | `_handle_fromlist`                   | `<frozen importlib._bootstrap>`          |
-|   0.2% |       3 | `_get_module_lock`                   | `<frozen importlib._bootstrap>`          |
 |   0.2% |       3 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>`          |
+|   0.2% |       3 | `_get_module_lock`                   | `<frozen importlib._bootstrap>`          |
 |   0.2% |       2 | `FileFinder.find_spec`               | `<frozen importlib._bootstrap_external>` |
 |   0.2% |       2 | `PathFinder._get_spec`               | `<frozen importlib._bootstrap_external>` |
 |   0.2% |       2 | `PathFinder.find_spec`               | `<frozen importlib._bootstrap_external>` |
 |   0.2% |       2 | `_find_spec`                         | `<frozen importlib._bootstrap>`          |
-|   0.1% |       1 | `_path_isfile`                       | `<frozen importlib._bootstrap_external>` |
+|   0.1% |       1 | `ExtensionFileLoader.create_module`  | `<frozen importlib._bootstrap_external>` |
 
 #### Callers
 
@@ -625,35 +627,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ---------------- |
 | 100.0% |   1,202 | `_run_code` | `<frozen runpy>` |
 
-##### `format_file_in_place` (`__init__.py`)
+##### `<module>` (`__main__.py`)
+
+|      % | Samples | Caller      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |   1,161 | `_run_code` | `<frozen runpy>` |
+
+##### `Command.__call__` (`core.py`)
 
 |      % | Samples | Caller         | Location      |
 | -----: | ------: | -------------- | ------------- |
-| 100.0% |   1,161 | `reformat_one` | `__init__.py` |
-
-##### `reformat_one` (`__init__.py`)
-
-|      % | Samples | Caller | Location      |
-| -----: | ------: | ------ | ------------- |
-| 100.0% |   1,161 | `main` | `__init__.py` |
-
-##### `main` (`__init__.py`)
-
-|      % | Samples | Caller                           | Location        |
-| -----: | ------: | -------------------------------- | --------------- |
-| 100.0% |   1,161 | `pass_context.<locals>.new_func` | `decorators.py` |
-
-##### `pass_context.<locals>.new_func` (`decorators.py`)
-
-|      % | Samples | Caller           | Location  |
-| -----: | ------: | ---------------- | --------- |
-| 100.0% |   1,161 | `Context.invoke` | `core.py` |
-
-##### `Context.invoke` (`core.py`)
-
-|      % | Samples | Caller           | Location  |
-| -----: | ------: | ---------------- | --------- |
-| 100.0% |   1,161 | `Command.invoke` | `core.py` |
+| 100.0% |   1,161 | `patched_main` | `__init__.py` |
 
 ##### `Command.invoke` (`core.py`)
 
@@ -667,11 +651,35 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | --------- |
 | 100.0% |   1,161 | `Command.__call__` | `core.py` |
 
-##### `Command.__call__` (`core.py`)
+##### `Context.invoke` (`core.py`)
+
+|      % | Samples | Caller           | Location  |
+| -----: | ------: | ---------------- | --------- |
+| 100.0% |   1,161 | `Command.invoke` | `core.py` |
+
+##### `_run_module_code` (`<frozen runpy>`)
+
+|      % | Samples | Caller       | Location         |
+| -----: | ------: | ------------ | ---------------- |
+| 100.0% |   1,161 | `run_module` | `<frozen runpy>` |
+
+##### `format_file_in_place` (`__init__.py`)
 
 |      % | Samples | Caller         | Location      |
 | -----: | ------: | -------------- | ------------- |
-| 100.0% |   1,161 | `patched_main` | `__init__.py` |
+| 100.0% |   1,161 | `reformat_one` | `__init__.py` |
+
+##### `main` (`__init__.py`)
+
+|      % | Samples | Caller                           | Location        |
+| -----: | ------: | -------------------------------- | --------------- |
+| 100.0% |   1,161 | `pass_context.<locals>.new_func` | `decorators.py` |
+
+##### `pass_context.<locals>.new_func` (`decorators.py`)
+
+|      % | Samples | Caller           | Location  |
+| -----: | ------: | ---------------- | --------- |
+| 100.0% |   1,161 | `Context.invoke` | `core.py` |
 
 ##### `patched_main` (`__init__.py`)
 
@@ -679,17 +687,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | ------------- |
 | 100.0% |   1,161 | `<module>` | `__main__.py` |
 
-##### `<module>` (`__main__.py`)
+##### `reformat_one` (`__init__.py`)
 
-|      % | Samples | Caller      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |   1,161 | `_run_code` | `<frozen runpy>` |
-
-##### `_run_module_code` (`<frozen runpy>`)
-
-|      % | Samples | Caller       | Location         |
-| -----: | ------: | ------------ | ---------------- |
-| 100.0% |   1,161 | `run_module` | `<frozen runpy>` |
+|      % | Samples | Caller | Location      |
+| -----: | ------: | ------ | ------------- |
+| 100.0% |   1,161 | `main` | `__init__.py` |
 
 ##### `format_file_contents` (`__init__.py`)
 
@@ -704,17 +706,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 51.2% |     543 | `format_str`    | `__init__.py` |
 | 48.8% |     518 | `assert_stable` | `__init__.py` |
 
-##### `Driver.parse_tokens` (`driver.py`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |     631 | `Driver.parse_string` | `driver.py` |
-
 ##### `Driver.parse_string` (`driver.py`)
 
 |      % | Samples | Caller          | Location     |
 | -----: | ------: | --------------- | ------------ |
 | 100.0% |     631 | `lib2to3_parse` | `parsing.py` |
+
+##### `Driver.parse_tokens` (`driver.py`)
+
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |     631 | `Driver.parse_string` | `driver.py` |
 
 ##### `lib2to3_parse` (`parsing.py`)
 
@@ -745,8 +747,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller                | Location      |
 | ----: | ------: | --------------------- | ------------- |
 | 97.3% |     514 | `Parser.addtoken`     | `parse.py`    |
-|  1.1% |       6 | `TokenProxy.__next__` | `driver.py`   |
 |  1.1% |       6 | `Driver.parse_tokens` | `driver.py`   |
+|  1.1% |       6 | `TokenProxy.__next__` | `driver.py`   |
 |  0.4% |       2 | `Logger.debug`        | `__init__.py` |
 
 ##### `assert_stable` (`__init__.py`)
@@ -765,15 +767,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  2.0% |       9 | `hug_power_op`     | `trans.py`  |
 |  1.8% |       8 | `Base.__new__`     | `pytree.py` |
 
-##### `_find_and_load` (`<frozen importlib._bootstrap>`)
+##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
-|      % | Samples | Caller                | Location         |
-| -----: | ------: | --------------------- | ---------------- |
-| 100.0% |      41 | `<module>`            | `__init__.py`    |
-| 100.0% |      41 | `_get_module_details` | `<frozen runpy>` |
-|  29.3% |      12 | `<module>`            | `comments.py`    |
-|  17.1% |       7 | `<module>`            | `files.py`       |
-|  14.6% |       6 | `<module>`            | `linegen.py`     |
+|      % | Samples | Caller           | Location                        |
+| -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% |      41 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
@@ -784,17 +782,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 |   2.4% |       1 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
 |   2.4% |       1 | `ExtensionFileLoader.exec_module`   | `<frozen importlib._bootstrap_external>` |
 
-##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
+##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
-|      % | Samples | Caller           | Location                        |
-| -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% |      41 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller                    | Location                        |
-| -----: | ------: | ------------------------- | ------------------------------- |
-| 100.0% |      41 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+|      % | Samples | Caller                | Location         |
+| -----: | ------: | --------------------- | ---------------- |
+| 100.0% |      41 | `<module>`            | `__init__.py`    |
+| 100.0% |      41 | `_get_module_details` | `<frozen runpy>` |
+|  29.3% |      12 | `<module>`            | `comments.py`    |
+|  17.1% |       7 | `<module>`            | `files.py`       |
+|  14.6% |       6 | `<module>`            | `cache.py`       |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
@@ -808,6 +804,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ---------------- |
 | 100.0% |      41 | `_get_module_details` | `<frozen runpy>` |
 | 100.0% |      41 | `run_module`          | `<frozen runpy>` |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller                    | Location                        |
+| -----: | ------: | ------------------------- | ------------------------------- |
+| 100.0% |      41 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
@@ -825,22 +827,22 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Caller     | Location    |
 | ----: | ------: | ---------- | ----------- |
-| 50.0% |       3 | `<module>` | `pygram.py` |
 | 50.0% |       3 | `<module>` | `nodes.py`  |
+| 50.0% |       3 | `<module>` | `pygram.py` |
 | 33.3% |       2 | `<module>` | `core.py`   |
 | 16.7% |       1 | `<module>` | `tags.py`   |
-
-##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller                               | Location                        |
-| -----: | ------: | ------------------------------------ | ------------------------------- |
-| 100.0% |       3 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
 
 |      % | Samples | Caller           | Location                        |
 | -----: | ------: | ---------------- | ------------------------------- |
 | 100.0% |       3 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+
+##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller                               | Location                        |
+| -----: | ------: | ------------------------------------ | ------------------------------- |
+| 100.0% |       3 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
 
@@ -866,11 +868,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------- | ------------------------------- |
 | 100.0% |       2 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
-##### `_path_isfile` (`<frozen importlib._bootstrap_external>`)
+##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
 
-|      % | Samples | Caller                 | Location                                 |
-| -----: | ------: | ---------------------- | ---------------------------------------- |
-| 100.0% |       1 | `FileFinder.find_spec` | `<frozen importlib._bootstrap_external>` |
+|      % | Samples | Caller             | Location                        |
+| -----: | ------: | ------------------ | ------------------------------- |
+| 100.0% |       1 | `module_from_spec` | `<frozen importlib._bootstrap>` |
 
 #### Callees
 
@@ -883,6 +885,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |   1,202 | `run_module` | `<frozen runpy>` |
 |  96.6% |   1,161 | `<module>`   | `__main__.py`    |
 
+##### `_run_module_as_main` (`<frozen runpy>`)
+
+|      % | Samples | Callee      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |   1,202 | `_run_code` | `<frozen runpy>` |
+
 ##### `run_module` (`<frozen runpy>`)
 
 |     % | Samples | Callee                | Location         |
@@ -890,41 +898,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 96.6% |   1,161 | `_run_module_code`    | `<frozen runpy>` |
 |  3.4% |      41 | `_get_module_details` | `<frozen runpy>` |
 
-##### `_run_module_as_main` (`<frozen runpy>`)
-
-|      % | Samples | Callee      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |   1,202 | `_run_code` | `<frozen runpy>` |
-
-##### `format_file_in_place` (`__init__.py`)
-
-|     % | Samples | Callee                 | Location      |
-| ----: | ------: | ---------------------- | ------------- |
-| 99.9% |   1,160 | `format_file_contents` | `__init__.py` |
-
-##### `reformat_one` (`__init__.py`)
-
-|      % | Samples | Callee                 | Location      |
-| -----: | ------: | ---------------------- | ------------- |
-| 100.0% |   1,161 | `format_file_in_place` | `__init__.py` |
-
-##### `main` (`__init__.py`)
+##### `<module>` (`__main__.py`)
 
 |      % | Samples | Callee         | Location      |
 | -----: | ------: | -------------- | ------------- |
-| 100.0% |   1,161 | `reformat_one` | `__init__.py` |
+| 100.0% |   1,161 | `patched_main` | `__init__.py` |
 
-##### `pass_context.<locals>.new_func` (`decorators.py`)
+##### `Command.__call__` (`core.py`)
 
-|      % | Samples | Callee | Location      |
-| -----: | ------: | ------ | ------------- |
-| 100.0% |   1,161 | `main` | `__init__.py` |
-
-##### `Context.invoke` (`core.py`)
-
-|      % | Samples | Callee                           | Location        |
-| -----: | ------: | -------------------------------- | --------------- |
-| 100.0% |   1,161 | `pass_context.<locals>.new_func` | `decorators.py` |
+|      % | Samples | Callee         | Location  |
+| -----: | ------: | -------------- | --------- |
+| 100.0% |   1,161 | `Command.main` | `core.py` |
 
 ##### `Command.invoke` (`core.py`)
 
@@ -938,11 +922,35 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | --------- |
 | 100.0% |   1,161 | `Command.invoke` | `core.py` |
 
-##### `Command.__call__` (`core.py`)
+##### `Context.invoke` (`core.py`)
 
-|      % | Samples | Callee         | Location  |
-| -----: | ------: | -------------- | --------- |
-| 100.0% |   1,161 | `Command.main` | `core.py` |
+|      % | Samples | Callee                           | Location        |
+| -----: | ------: | -------------------------------- | --------------- |
+| 100.0% |   1,161 | `pass_context.<locals>.new_func` | `decorators.py` |
+
+##### `_run_module_code` (`<frozen runpy>`)
+
+|      % | Samples | Callee      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |   1,161 | `_run_code` | `<frozen runpy>` |
+
+##### `format_file_in_place` (`__init__.py`)
+
+|     % | Samples | Callee                 | Location      |
+| ----: | ------: | ---------------------- | ------------- |
+| 99.9% |   1,160 | `format_file_contents` | `__init__.py` |
+
+##### `main` (`__init__.py`)
+
+|      % | Samples | Callee         | Location      |
+| -----: | ------: | -------------- | ------------- |
+| 100.0% |   1,161 | `reformat_one` | `__init__.py` |
+
+##### `pass_context.<locals>.new_func` (`decorators.py`)
+
+|      % | Samples | Callee | Location      |
+| -----: | ------: | ------ | ------------- |
+| 100.0% |   1,161 | `main` | `__init__.py` |
 
 ##### `patched_main` (`__init__.py`)
 
@@ -950,17 +958,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | --------- |
 | 100.0% |   1,161 | `Command.__call__` | `core.py` |
 
-##### `<module>` (`__main__.py`)
+##### `reformat_one` (`__init__.py`)
 
-|      % | Samples | Callee         | Location      |
-| -----: | ------: | -------------- | ------------- |
-| 100.0% |   1,161 | `patched_main` | `__init__.py` |
-
-##### `_run_module_code` (`<frozen runpy>`)
-
-|      % | Samples | Callee      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |   1,161 | `_run_code` | `<frozen runpy>` |
+|      % | Samples | Callee                 | Location      |
+| -----: | ------: | ---------------------- | ------------- |
+| 100.0% |   1,161 | `format_file_in_place` | `__init__.py` |
 
 ##### `format_file_contents` (`__init__.py`)
 
@@ -979,6 +981,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  5.8% |      62 | `transform_line`                     | `linegen.py`  |
 |  1.4% |      15 | `EmptyLineTracker.maybe_empty_lines` | `lines.py`    |
 
+##### `Driver.parse_string` (`driver.py`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |     631 | `Driver.parse_tokens` | `driver.py` |
+
 ##### `Driver.parse_tokens` (`driver.py`)
 
 |     % | Samples | Callee                | Location      |
@@ -988,12 +996,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  1.1% |       7 | `(garbage collector)` | `<unknown>`   |
 |  1.0% |       6 | `Parser._addtoken`    | `parse.py`    |
 |  0.5% |       3 | `Logger.debug`        | `__init__.py` |
-
-##### `Driver.parse_string` (`driver.py`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |     631 | `Driver.parse_tokens` | `driver.py` |
 
 ##### `lib2to3_parse` (`parsing.py`)
 
@@ -1043,23 +1045,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ---: | ------: | -------------- | ---------- |
 | 0.2% |       1 | `hug_power_op` | `trans.py` |
 
-##### `_find_and_load` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee                               | Location                        |
-| -----: | ------: | ------------------------------------ | ------------------------------- |
-| 100.0% |      41 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>` |
-|   7.3% |       3 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
-
-##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee     | Location      |
-| -----: | ------: | ---------- | ------------- |
-| 100.0% |      41 | `<module>` | `__init__.py` |
-|  29.3% |      12 | `<module>` | `nodes.py`    |
-|  29.3% |      12 | `<module>` | `comments.py` |
-|  17.1% |       7 | `<module>` | `cache.py`    |
-|  17.1% |       7 | `<module>` | `files.py`    |
-
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Callee                      | Location                                 |
@@ -1067,13 +1052,22 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |      41 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
 |  26.8% |      11 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
 
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
-|      % | Samples | Callee                            | Location                                 |
-| -----: | ------: | --------------------------------- | ---------------------------------------- |
-| 100.0% |      41 | `_LoaderBasics.exec_module`       | `<frozen importlib._bootstrap_external>` |
-|   2.4% |       1 | `module_from_spec`                | `<frozen importlib._bootstrap>`          |
-|   2.4% |       1 | `ExtensionFileLoader.exec_module` | `<frozen importlib._bootstrap_external>` |
+|      % | Samples | Callee     | Location      |
+| -----: | ------: | ---------- | ------------- |
+| 100.0% |      41 | `<module>` | `__init__.py` |
+|  29.3% |      12 | `<module>` | `comments.py` |
+|  29.3% |      12 | `<module>` | `nodes.py`    |
+|  17.1% |       7 | `<module>` | `cache.py`    |
+|  17.1% |       7 | `<module>` | `files.py`    |
+
+##### `_find_and_load` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee                               | Location                        |
+| -----: | ------: | ------------------------------------ | ------------------------------- |
+| 100.0% |      41 | `_find_and_load_unlocked`            | `<frozen importlib._bootstrap>` |
+|   7.3% |       3 | `_HierarchicalLockManager.__enter__` | `<frozen importlib._bootstrap>` |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
@@ -1089,6 +1083,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |      41 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
 | 100.0% |      41 | `_get_module_details` | `<frozen runpy>`                |
 
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee                            | Location                                 |
+| -----: | ------: | --------------------------------- | ---------------------------------------- |
+| 100.0% |      41 | `_LoaderBasics.exec_module`       | `<frozen importlib._bootstrap_external>` |
+|   2.4% |       1 | `ExtensionFileLoader.exec_module` | `<frozen importlib._bootstrap_external>` |
+|   2.4% |       1 | `module_from_spec`                | `<frozen importlib._bootstrap>`          |
+
 ##### `SourceLoader.get_code` (`<frozen importlib._bootstrap_external>`)
 
 |     % | Samples | Callee              | Location                                 |
@@ -1101,17 +1103,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | ------------------------------- |
 | 100.0% |       6 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
-##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |       3 | `(garbage collector)` | `<unknown>` |
-
 ##### `_HierarchicalLockManager.__enter__` (`<frozen importlib._bootstrap>`)
 
 |      % | Samples | Callee             | Location                        |
 | -----: | ------: | ------------------ | ------------------------------- |
 | 100.0% |       3 | `_get_module_lock` | `<frozen importlib._bootstrap>` |
+
+##### `_get_module_lock` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |       3 | `(garbage collector)` | `<unknown>` |
 
 ##### `FileFinder.find_spec` (`<frozen importlib._bootstrap_external>`)
 
@@ -1138,6 +1140,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------------- | ---------------------------------------- |
 | 100.0% |       2 | `PathFinder.find_spec` | `<frozen importlib._bootstrap_external>` |
 
+##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
+
+|      % | Samples | Callee                      | Location                        |
+| -----: | ------: | --------------------------- | ------------------------------- |
+| 100.0% |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+
 ## Hottest call stacks
 
 Call stacks with the most samples collected in their leaf frame.
@@ -1154,15 +1162,15 @@ Common call stack: `format_file_contents` (`__init__.py`) ← `format_file_in_pl
 |  4.0% |      48 | `parse` (`ast.py`) ← `_parse_single_version` (`parsing.py`) ← `parse_ast` ← `assert_equivalent` (`__init__.py`) ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  3.5% |      42 | `get_features_used` (`__init__.py`) ← `detect_target_versions` ← `_format_str_once` ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 |  2.3% |      28 | `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|  1.1% |      13 | `Parser.shift` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |  1.1% |      13 | `Parser.pop` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  1.1% |      13 | `Parser.shift` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |  1.0% |      12 | `assert_equivalent` (`__init__.py`) ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  0.9% |      11 | `generate_tokens` (`tokenize.py`) ← `TokenProxy.__next__` (`driver.py`) ← `Driver.parse_tokens` ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  0.9% |      11 | `(garbage collector)` ← `Parser._addtoken` (`parse.py`) ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |  0.9% |      11 | `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  0.9% |      11 | `generate_tokens` (`tokenize.py`) ← `TokenProxy.__next__` (`driver.py`) ← `Driver.parse_tokens` ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  0.7% |       9 | `Parser.addtoken` (`parse.py`) ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |  0.7% |       8 | `Parser.push` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  0.6% |       7 | `EmptyLineTracker.maybe_empty_lines` (`lines.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  0.5% |       6 | `(garbage collector)` ← `Base.__new__` (`pytree.py`) ← `convert` ← `Parser.shift` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |  0.5% |       6 | `Line.append` (`lines.py`) ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_simple_stmt` ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_stmt` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `LineGenerator.visit_suite` ← `Visitor.visit` (`nodes.py`) ← `LineGenerator.visit_funcdef` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `Visitor.visit_default` ← `LineGenerator.visit_default` (`linegen.py`) ← `Visitor.visit` (`nodes.py`) ← `_format_str_once` (`__init__.py`) ← `format_str`                                                                                                                                                                                                                                                                                                    |
-|  0.5% |       6 | `check_stability_and_equivalence` (`__init__.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  0.5% |       6 | `Parser.pop` (`parse.py`) ← `Parser._addtoken` ← `Parser.addtoken` ← `Driver.parse_tokens` (`driver.py`) ← `Driver.parse_string` ← `lib2to3_parse` (`parsing.py`) ← `_format_str_once` (`__init__.py`) ← `assert_stable` ← `check_stability_and_equivalence`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

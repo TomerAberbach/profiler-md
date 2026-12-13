@@ -764,10 +764,10 @@ Thread spans with the most occurrences recorded.
 |  0.3% |     5 | `processTypeReferenceDirective` |
 |  0.2% |     4 | `resolveModuleNamesWorker`      |
 |  0.1% |     1 | `createProgram`                 |
-|  0.1% |     1 | `processRootFiles`              |
-|  0.1% |     1 | `processTypeReferences`         |
 |  0.1% |     1 | `emit`                          |
 |  0.1% |     1 | `emitBuildInfo`                 |
+|  0.1% |     1 | `processRootFiles`              |
+|  0.1% |     1 | `processTypeReferences`         |
 
 #### Categories
 
@@ -788,10 +788,10 @@ Categories accounting for at least 1.0% of self time.
 |  0.3% |     5 | `processTypeReferenceDirective` |
 |  0.2% |     4 | `resolveModuleNamesWorker`      |
 |  0.1% |     1 | `createProgram`                 |
-|  0.1% |     1 | `processRootFiles`              |
-|  0.1% |     1 | `processTypeReferences`         |
 |  0.1% |     1 | `emit`                          |
 |  0.1% |     1 | `emitBuildInfo`                 |
+|  0.1% |     1 | `processRootFiles`              |
+|  0.1% |     1 | `processTypeReferences`         |
 
 ##### Parsing
 

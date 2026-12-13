@@ -1,7 +1,9 @@
+import { fc, test } from '@fast-check/vitest'
 import type { RootContent } from 'mdast'
-import { describe, expect, test } from 'vitest'
+import { describe, expect } from 'vitest'
 import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import { nodesUnderHeading, parseMd } from '../../helpers/testing.ts'
+import { resolveProfileToMdOptions } from '../../options.ts'
 import type { ProfileToMdOptions } from '../../options.ts'
 import {
   calleesTables,
@@ -30,6 +32,8 @@ import {
   RETAINED_HEAP_METRIC,
   SAMPLES,
 } from '../metrics.ts'
+import { CallStackProfileAggregator } from './aggregate.ts'
+import type { AggregatedCallStackProfile } from './aggregate.ts'
 import {
   callStackProfileDiffToMd,
   callStackProfileToMd,
@@ -40,6 +44,7 @@ import {
   selfTimeTables,
   totalTimeTables,
 } from './testing.ts'
+import type { CallStackProfile } from './type.ts'
 
 /**
  * The note explaining the ellipsis, shown only when a displayed call stack
@@ -1506,15 +1511,6 @@ describe(`formatCallStackProfile of a diff: callers and callees`, () => {
     expect(callersTables(md, `leaf`)).toStrictEqual([
       [
         {
-          Change: `+50.0%`,
-          Delta: `+2.00µs`,
-          '%': `80.0% → 75.0%`,
-          Time: `4.0µs → 6.0µs`,
-          Samples: `4 → 6`,
-          Caller: `parent`,
-          Location: `./src/parent.ts:1`,
-        },
-        {
           Change: `new`,
           Delta: `+2.00µs`,
           '%': `0.0% → 25.0%`,
@@ -1522,6 +1518,15 @@ describe(`formatCallStackProfile of a diff: callers and callees`, () => {
           Samples: `0 → 2`,
           Caller: `other`,
           Location: `./src/other.ts:1`,
+        },
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `80.0% → 75.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          Caller: `parent`,
+          Location: `./src/parent.ts:1`,
         },
         {
           Change: `removed`,
@@ -1542,20 +1547,20 @@ describe(`formatCallStackProfile of a diff: callers and callees`, () => {
     ).toStrictEqual([
       [
         {
-          Change: `+50.0%`,
-          Delta: `+2.00µs`,
-          '%': `80.0% → 75.0%`,
-          Time: `4.0µs → 6.0µs`,
-          Samples: `4 → 6`,
-          'Call stack': `leaf (./src/leaf.ts:1) ← parent (./src/parent.ts:1)`,
-        },
-        {
           Change: `new`,
           Delta: `+2.00µs`,
           '%': `0.0% → 25.0%`,
           Time: `0ms → 2.0µs`,
           Samples: `0 → 2`,
           'Call stack': `leaf (./src/leaf.ts:1) ← other (./src/other.ts:1)`,
+        },
+        {
+          Change: `+50.0%`,
+          Delta: `+2.00µs`,
+          '%': `80.0% → 75.0%`,
+          Time: `4.0µs → 6.0µs`,
+          Samples: `4 → 6`,
+          'Call stack': `leaf (./src/leaf.ts:1) ← parent (./src/parent.ts:1)`,
         },
       ],
     ])
@@ -1748,5 +1753,142 @@ describe(`formatCallStackProfile of a diff: call stacks`, () => {
         ``,
       ].join(`\n`),
     )
+  })
+})
+
+describe(`a profile whose observations are recorded in another order`, () => {
+  const locatedFrames = [`main`, `parse`, `print`].map((name, index) => ({
+    name,
+    definition: {
+      type: `file` as const,
+      urlOrPath: `file:///project/src/a.ts`,
+      position: { line: 10 * (index + 1) },
+    },
+  }))
+  // Only their display names tell these functions apart.
+  const moduleFrames = [`/lib/a.so`, `/lib/b.so`].map(module => ({
+    name: `visit`,
+    module,
+  }))
+  const frames = [...locatedFrames, ...moduleFrames]
+
+  // A few functions and values make most rows tie.
+  const observations = fc.array(
+    fc.record({
+      frameIndices: fc.array(fc.nat({ max: frames.length - 1 }), {
+        minLength: 1,
+        maxLength: 4,
+      }),
+      values: fc.tuple(fc.integer({ min: 1, max: 3 })),
+      executingLine: fc.integer({ min: 1, max: 3 }),
+      truncated: fc.boolean(),
+    }),
+    { minLength: 1, maxLength: 10 },
+  )
+  const reordered = observations.chain(original =>
+    fc.record({
+      original: fc.constant(original),
+      shuffled: fc.shuffledSubarray(original, { minLength: original.length }),
+    }),
+  )
+
+  const aggregate = (
+    observations: CallStackProfile[`observations`],
+  ): AggregatedCallStackProfile =>
+    new CallStackProfileAggregator({
+      type: `call-stack-profile`,
+      frames,
+      metrics: [MICROSECONDS_METRIC],
+      countMetric: SAMPLES,
+      observations,
+    }).aggregate(resolveProfileToMdOptions({ baseURL: `/project` }), {
+      format: `v8-cpu-profile`,
+      origin: `unknown`,
+    })
+
+  // A small top N truncates the rankings, so ties decide which rows show.
+  const options = { topN: 2 }
+
+  test.prop([reordered], { numRuns: 30 })(
+    `formats as the same Markdown`,
+    ({ original, shuffled }) => {
+      expect(callStackProfileToMd(aggregate(shuffled), options)).toBe(
+        callStackProfileToMd(aggregate(original), options),
+      )
+    },
+  )
+
+  test.prop([reordered, reordered], { numRuns: 30 })(
+    `formats as the same Markdown in a diff`,
+    (base, current) => {
+      expect(
+        callStackProfileDiffToMd(
+          aggregate(base.shuffled),
+          aggregate(current.shuffled),
+          options,
+        ),
+      ).toBe(
+        callStackProfileDiffToMd(
+          aggregate(base.original),
+          aggregate(current.original),
+          options,
+        ),
+      )
+    },
+  )
+
+  test(`differs in no function when its values are fractions`, () => {
+    const observations = [0.1, 0.2, 0.3].map(value => ({
+      frameIndices: [1, 0],
+      values: [value] as [number],
+    }))
+
+    const md = callStackProfileDiffToMd(
+      aggregate(observations),
+      aggregate(observations.toReversed()),
+    )
+
+    expect(md).toContain(
+      `No function differed in time spent within the function body, excluding callees.`,
+    )
+    expect(md).toContain(`No call path differed`)
+    expect(md).not.toMatch(/^#+ (?:Regressions|Improvements)$/mu)
+    expect(md).not.toContain(`~0%`)
+  })
+
+  test(`ranks functions whose fractional values changed equally by name`, () => {
+    const weights = [1000.1, 2000.7, 3000.4]
+    const observe = (frameIndex: number, values: number[]) =>
+      values.map(value => ({
+        frameIndices: [frameIndex],
+        values: [value] as [number],
+      }))
+
+    const md = callStackProfileDiffToMd(
+      aggregate([
+        ...observe(0, weights),
+        ...observe(1, weights),
+        ...observe(2, weights),
+      ]),
+      aggregate([
+        ...observe(0, [0.1, ...weights]),
+        ...observe(1, [...weights, 0.1]),
+        ...observe(2, [...weights, 0.1]),
+      ]),
+      options,
+    )
+
+    const row = (name: string, line: number) => ({
+      Change: `~0%`,
+      Delta: `+0.10µs`,
+      '%': `33.3%`,
+      Time: `6.0ms`,
+      Samples: `3 → 4`,
+      Function: name,
+      Location: `./src/a.ts:${line}`,
+    })
+    expect(selfTimeTables(md)).toStrictEqual([
+      [row(`main`, 10), row(`parse`, 20)],
+    ])
   })
 })

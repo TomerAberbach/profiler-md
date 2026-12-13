@@ -84,8 +84,8 @@ Categories accounting for at least 1.0% of self size.
 |  <0.1% |    264 B |       2 | `ConformanceState::cacheResult`                      | `crtstuff.c`                                       |
 |  <0.1% |     72 B |       1 | `fts_open`                                           | `<unknown>`                                        |
 |  <0.1% |     64 B |       4 | `swift_getWitnessTable`                              | `<unknown>`                                        |
-|  <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                                        |
 |  <0.1% |     16 B |       1 | `swift_allocBox`                                     | `<unknown>`                                        |
+|  <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                                        |
 |  <0.1% |      4 B |       1 | `0x117df`                                            | `/usr/lib/aarch64-linux-gnu/libtcmalloc.so.4.5.16` |
 
 #### Callers
@@ -176,22 +176,22 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 |     % | Size | Objects | Caller                                                        | Location     |
 | ----: | ---: | ------: | ------------------------------------------------------------- | ------------ |
-| 25.0% | 16 B |       1 | `swift::TargetProtocolConformanceDescriptor::getWitnessTable` | `crtstuff.c` |
-| 25.0% | 16 B |       1 | `$sSRyxGSlsWI`                                                | `Swift.o`    |
-| 25.0% | 16 B |       1 | `swift_getAssociatedConformanceWitnessSlow`                   | `crtstuff.c` |
 | 25.0% | 16 B |       1 | `$sSRys6UInt16VGSRyxGSlsWl`                                   | `crtstuff.c` |
-
-##### `swift_getForeignTypeMetadata` (`<unknown>`)
-
-|      % | Size | Objects | Caller                     | Location               |
-| -----: | ---: | ------: | -------------------------- | ---------------------- |
-| 100.0% | 16 B |       1 | `$sSo13BPlistTraileraMaTm` | `_ThreadLocal.swift.o` |
+| 25.0% | 16 B |       1 | `$sSRyxGSlsWI`                                                | `Swift.o`    |
+| 25.0% | 16 B |       1 | `swift::TargetProtocolConformanceDescriptor::getWitnessTable` | `crtstuff.c` |
+| 25.0% | 16 B |       1 | `swift_getAssociatedConformanceWitnessSlow`                   | `crtstuff.c` |
 
 ##### `swift_allocBox` (`<unknown>`)
 
 |      % | Size | Objects | Caller                                          | Location  |
 | -----: | ---: | ------: | ----------------------------------------------- | --------- |
 | 100.0% | 16 B |       1 | `__swift_allocate_boxed_opaque_existential_0Tm` | `Swift.o` |
+
+##### `swift_getForeignTypeMetadata` (`<unknown>`)
+
+|      % | Size | Objects | Caller                     | Location               |
+| -----: | ---: | ------: | -------------------------- | ---------------------- |
+| 100.0% | 16 B |       1 | `$sSo13BPlistTraileraMaTm` | `_ThreadLocal.swift.o` |
 
 ##### `0x117df` (`/usr/lib/aarch64-linux-gnu/libtcmalloc.so.4.5.16`)
 
@@ -217,12 +217,12 @@ Functions with the most bytes allocated within the function and its callees. Eve
 |  75.8% | 57.3 MiB | 112,278 | `$s11SwiftParser0B0V16parseMemberBlock10introducer0A6Syntax03RawdeG0VAF0h5TokenG0VSg_tF`                                                                                                                              | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift:844`                   |
 |  74.5% | 56.3 MiB | 126,896 | `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF04$s11a9Syntax017defg6B0V0A6b35E5parse4fromAcD0G0Vz_tFZAA03RawcdefT19VAHzXEfU_SbAHzXEfU_Tf1nncn_nTm` | `Attributes.swift.o`                                                                           |
 |  73.3% | 55.5 MiB | 118,309 | `profile_main`                                                                                                                                                                                                        | `./Sources/profile/main.swift:1`                                                               |
-|  70.4% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF`                                                                                                                                      | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`                        |
 |  70.4% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF`                                                                                                                                                           | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46`                        |
+|  70.4% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF`                                                                                                                                      | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`                        |
 |  69.5% | 52.5 MiB | 115,249 | `0x284c3`                                                                                                                                                                                                             | `/usr/lib/aarch64-linux-gnu/libc.so.6`                                                         |
 |  69.4% | 52.5 MiB |  98,040 | `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF`                                                                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:62`                        |
-|  66.8% | 50.5 MiB | 118,334 | `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ`                                                                                                                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278` |
 |  66.8% | 50.5 MiB | 118,334 | `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ`                                                                                                                                                     | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22`                 |
+|  66.8% | 50.5 MiB | 118,334 | `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ`                                                                                                                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278` |
 |  60.3% | 45.6 MiB |  87,192 | `$s11SwiftParser0B0V14parseCodeBlock10introducer13allowInitDecl0A6Syntax03RawdeJ0VAG0k5TokenJ0VSg_SbtF`                                                                                                               | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:111`                       |
 |  59.7% | 45.1 MiB |  86,364 | `$s11SwiftParser0B0V22parseOptionalCodeBlock13allowInitDecl0A6Syntax03RawefJ0VSgSb_tF`                                                                                                                                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:99`                        |
 
@@ -243,8 +243,8 @@ Categories accounting for at least 1.0% of self size.
 |  17.6% | 13.3 MiB |   1,902 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ`                                                                                                                                                                                                                                                                                                                           | `<unknown>`                            |
 |  17.1% |   13 MiB | 130,776 | `swift_allocObject`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `<unknown>`                            |
 |  16.2% | 12.3 MiB |   1,770 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax027c61AccessorEffectSpecifiersB0V_14asyncSpecifier_12throwsClause_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx16VSgAiA0c6Throwsjx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VSgAsA0c12ThrowsClauseB0VSgASTf1nnnncn_nTf4nnnndnnnnn_nTm`                                       | `AbsolutePosition.swift.o`             |
-|  13.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n`                                                        | `crtstuff.c`                           |
 |  13.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_n`                                                                       | `<unknown>`                            |
+|  13.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n`                                                        | `crtstuff.c`                           |
 |  10.6% | 8.02 MiB |   4,080 | `$s11SwiftParser0B0V20parseParameterClause_0cD0xxm_10Parameters_0D6SyntaxQZACzXEtAA03RawdE5TraitRzlF0aG00h7ClosuredeG0V_Tt0g504$s11a17Parser0B0V30parsej47SignatureIfPresent0A6Syntax03RawdeH0VSgyFAE0id9dU10VACzXEfU0_Tf1cn_nTm`                                                                                                                                                                                                                                                         | `Attributes.swift.o`                   |
 |  10.2% | 7.69 MiB |   1,152 | `$s11SwiftParser0B0VAA13TokenConsumerA2aDP010consumeAnyC00C0QzyFTW`                                                                                                                                                                                                                                                                                                                                                                                                                       | `<unknown>`                            |
 |   9.1% | 6.85 MiB |   1,110 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax019c45AccessorDeclListB0V8elements5arenaACSayAA0cdex8VG_AA0B5r14ChtcfcySryAA0cX9VSgGXEfU_SayAA0cuvB0VGTf1nnnncn_nTf4nnnndg_nTm`                                                                                                                                                                               | `AbsolutePosition.swift.o`             |
@@ -344,17 +344,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | ----: | -------: | ------: | --------- | -------------------------------------- |
 | 94.7% | 52.5 MiB | 115,249 | `0x284c3` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`)
-
-|      % |     Size | Objects | Caller                                                      | Location                                                                |
-| -----: | -------: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 100.0% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46` |
-
 ##### `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46`)
 
 |     % |     Size | Objects | Caller                                                             | Location                                                                                       |
 | ----: | -------: | ------: | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | 94.8% | 50.5 MiB | 118,334 | `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278` |
+
+##### `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`)
+
+|      % |     Size | Objects | Caller                                                      | Location                                                                |
+| -----: | -------: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 100.0% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46` |
 
 ##### `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -371,17 +371,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 11.9% | 6.24 MiB |  11,214 | `$s11SwiftParser0B0V18parseAccessorBlock0A6Syntax03RawdeF0VyF`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift:1549` |
 | 11.4% | 5.96 MiB |   5,448 | `$s11SwiftParser0B0V22parseClosureExpression0A6Syntax03Rawd4ExprF0VyF`                                  | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift:1684`  |
 
-##### `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`)
-
-|      % |     Size | Objects | Caller                                                            | Location                                                                       |
-| -----: | -------: | ------: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 100.0% | 50.5 MiB | 118,334 | `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22` |
-
 ##### `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22`)
 
 |     % |     Size | Objects | Caller         | Location                         |
 | ----: | -------: | ------: | -------------- | -------------------------------- |
 | 97.6% | 49.3 MiB | 114,542 | `profile_main` | `./Sources/profile/main.swift:1` |
+
+##### `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`)
+
+|      % |     Size | Objects | Caller                                                            | Location                                                                       |
+| -----: | -------: | ------: | ----------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 100.0% | 50.5 MiB | 118,334 | `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22` |
 
 ##### `$s11SwiftParser0B0V14parseCodeBlock10introducer13allowInitDecl0A6Syntax03RawdeJ0VAG0k5TokenJ0VSg_SbtF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:111`)
 
@@ -444,17 +444,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  2.1% |  264 KiB |      42 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax013c44ReturnStmtB0V_13returnKeyword_10expression_5n22AcA0c15UnexpectedNodesw14VSg_AA0c5Tokenw11VAiA0c4Exprw9VSgAiA0B5r14ChtcfcySryAA0cW9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0c4ExprB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n`                           | `crtstuff.c` |
 |  0.8% |   96 KiB |      24 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c46InheritanceClauseB0V_5colon_14inheritedTypes_5n22AcA0c15UnexpectedNodesw14VSg_AA0c5Tokenw25VAiA0c17InheritedTypeListw7VAiA0B5r14ChtcfcySryAA0cW9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0c17InheritedTypeListB0VASTf1nnnncn_nTf4nnnndnnnnn_n` | `crtstuff.c` |
 
-##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Caller                                                                                                                                                                                                                                                                                                                                                                                                              | Location    |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_n` | `<unknown>` |
-
 ##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_n` (`<unknown>`)
 
 |      % |     Size | Objects | Caller                                                                                                                                                       | Location                                                                                      |
 | -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax020RawDeclReferenceExprB0V_8baseName_13argumentNames_5arenaAcA0c15UnexpectedNodesB0VSg_AA0c5TokenB0VAiA0cdh9ArgumentsB0VSgAiA0B5ArenaChtcfC` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesD.swift:451` |
+
+##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n` (`crtstuff.c`)
+
+|      % |     Size | Objects | Caller                                                                                                                                                                                                                                                                                                                                                                                                              | Location    |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_n` | `<unknown>` |
 
 ##### `$s11SwiftParser0B0V20parseParameterClause_0cD0xxm_10Parameters_0D6SyntaxQZACzXEtAA03RawdE5TraitRzlF0aG00h7ClosuredeG0V_Tt0g504$s11a17Parser0B0V30parsej47SignatureIfPresent0A6Syntax03RawdeH0VSgyFAE0id9dU10VACzXEfU0_Tf1cn_nTm` (`Attributes.swift.o`)
 
@@ -613,17 +613,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.3% |  156 KiB |   2,077 | `$s10Foundation12NSEnumeratorC8IteratorV4nextypSgyF`                            | `./Sources/profile/main.swift`                                                         |
 | <0.1% | 17.9 KiB |       9 | `$sSa6appendyyxnFSS_Tg5`                                                        | `<unknown>`                                                                            |
 
-##### `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`)
-
-|      % |     Size | Objects | Callee                                                                                                                                                                                                                | Location             |
-| -----: | -------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| 100.0% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF04$s11a9Syntax017defg6B0V0A6b35E5parse4fromAcD0G0Vz_tFZAA03RawcdefT19VAHzXEfU_SbAHzXEfU_Tf1nncn_nTm` | `Attributes.swift.o` |
-
 ##### `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46`)
 
 |      % |     Size | Objects | Callee                                                                           | Location                                                                |
 | -----: | -------: | ------: | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 100.0% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90` |
+
+##### `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`)
+
+|      % |     Size | Objects | Callee                                                                                                                                                                                                                | Location             |
+| -----: | -------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 100.0% | 53.3 MiB | 125,378 | `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF04$s11a9Syntax017defg6B0V0A6b35E5parse4fromAcD0G0Vz_tFZAA03RawcdefT19VAHzXEfU_SbAHzXEfU_Tf1nncn_nTm` | `Attributes.swift.o` |
 
 ##### `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -640,17 +640,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  2.1% | 1.12 MiB |  27,150 | `$sSa6appendyyxnF11SwiftSyntax016RawCodeBlockItemC0V_Tg5`                                           | `<unknown>`                                                                                    |
 | <0.1% |    252 B |       6 | `$s11SwiftParser0B0V19parseSwitchCaseBody0A6Syntax020RawCodeBlockItemListG0VyFSbACzXEfU_`           | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift:2312`                   |
 
-##### `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`)
-
-|      % |     Size | Objects | Callee                                                      | Location                                                                |
-| -----: | -------: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 100.0% | 50.5 MiB | 118,334 | `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46` |
-
 ##### `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22`)
 
 |      % |     Size | Objects | Callee                                                             | Location                                                                                       |
 | -----: | -------: | ------: | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | 100.0% | 50.5 MiB | 118,334 | `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278` |
+
+##### `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`)
+
+|      % |     Size | Objects | Callee                                                      | Location                                                                |
+| -----: | -------: | ------: | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 100.0% | 50.5 MiB | 118,334 | `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:46` |
 
 ##### `$s11SwiftParser0B0V14parseCodeBlock10introducer13allowInitDecl0A6Syntax03RawdeJ0VAG0k5TokenJ0VSg_SbtF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:111`)
 
@@ -705,17 +705,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 100.0% | 12.3 MiB |   1,770 | `$s11SwiftSyntax16BumpPtrAllocatorC8allocate9byteCount9alignmentSwSi_SitF` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:99` |
 
-##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Callee                                                                                                                                                                                                                                                                                                                                                                                                                                              | Location                   |
-| -----: | -------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax027c61AccessorEffectSpecifiersB0V_14asyncSpecifier_12throwsClause_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx16VSgAiA0c6Throwsjx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VSgAsA0c12ThrowsClauseB0VSgASTf1nnnncn_nTf4nnnndnnnnn_nTm` | `AbsolutePosition.swift.o` |
-
 ##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_n` (`<unknown>`)
 
 |      % |     Size | Objects | Callee                                                                                                                                                                                                                                                                                                                                                                                                                             | Location     |
 | -----: | -------: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n` | `crtstuff.c` |
+
+##### `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax020c48DeclReferenceExprB0V_8baseName_13argumentNames_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx18VAiA0cdh9Argumentsx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VAsA0cuz9ArgumentsB0VSgASTf1nnnncn_nTf4nnnndnnnnn_n` (`crtstuff.c`)
+
+|      % |     Size | Objects | Callee                                                                                                                                                                                                                                                                                                                                                                                                                                              | Location                   |
+| -----: | -------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 100.0% | 9.86 MiB |   1,296 | `$s11SwiftSyntax03RawB0V10makeLayout4kind18uninitializedCount29isMaximumNestingLevelOverflow5arena16initializingWithAcA0B4KindO_SiSbAA0B5ArenaChySryACSgGXEtFZ04$s11a9Syntax027c61AccessorEffectSpecifiersB0V_14asyncSpecifier_12throwsClause_5n22AcA0c15UnexpectedNodesx14VSg_AA0c5Tokenx16VSgAiA0c6Throwsjx9VSgAiA0B5r14ChtcfcySryAA0cX9VSgGXEfU_AA0c15UnexpectedNodesB0VSgAA0c5TokenB0VSgAsA0c12ThrowsClauseB0VSgASTf1nnnncn_nTf4nnnndnnnnn_nTm` | `AbsolutePosition.swift.o` |
 
 ##### `$s11SwiftParser0B0V20parseParameterClause_0cD0xxm_10Parameters_0D6SyntaxQZACzXEtAA03RawdE5TraitRzlF0aG00h7ClosuredeG0V_Tt0g504$s11a17Parser0B0V30parsej47SignatureIfPresent0A6Syntax03RawdeH0VSgyFAE0id9dU10VACzXEfU0_Tf1cn_nTm` (`Attributes.swift.o`)
 
@@ -883,8 +883,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |     72 B |       1 | `fts_open`                                           | `<unknown>`                            |
 | <0.1% |     64 B |       2 | `cacheCanonicalSpecializedMetadata()::$_0::__invoke` | `Metadata.cpp`                         |
 | <0.1% |     64 B |       4 | `swift_getWitnessTable`                              | `<unknown>`                            |
-| <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                            |
 | <0.1% |     16 B |       1 | `swift_allocBox`                                     | `<unknown>`                            |
+| <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                            |
 
 #### Callers
 
@@ -966,16 +966,10 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 |     % | Size | Objects | Caller                                                        | Location     |
 | ----: | ---: | ------: | ------------------------------------------------------------- | ------------ |
-| 25.0% | 16 B |       1 | `swift::TargetProtocolConformanceDescriptor::getWitnessTable` | `crtstuff.c` |
-| 25.0% | 16 B |       1 | `$sSRyxGSlsWI`                                                | `Swift.o`    |
-| 25.0% | 16 B |       1 | `swift_getAssociatedConformanceWitnessSlow`                   | `crtstuff.c` |
 | 25.0% | 16 B |       1 | `$sSRys6UInt16VGSRyxGSlsWl`                                   | `crtstuff.c` |
-
-##### `swift_getForeignTypeMetadata` (`<unknown>`)
-
-|      % | Size | Objects | Caller                     | Location               |
-| -----: | ---: | ------: | -------------------------- | ---------------------- |
-| 100.0% | 16 B |       1 | `$sSo13BPlistTraileraMaTm` | `_ThreadLocal.swift.o` |
+| 25.0% | 16 B |       1 | `$sSRyxGSlsWI`                                                | `Swift.o`    |
+| 25.0% | 16 B |       1 | `swift::TargetProtocolConformanceDescriptor::getWitnessTable` | `crtstuff.c` |
+| 25.0% | 16 B |       1 | `swift_getAssociatedConformanceWitnessSlow`                   | `crtstuff.c` |
 
 ##### `swift_allocBox` (`<unknown>`)
 
@@ -983,32 +977,38 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ---: | ------: | ----------------------------------------------- | --------- |
 | 100.0% | 16 B |       1 | `__swift_allocate_boxed_opaque_existential_0Tm` | `Swift.o` |
 
+##### `swift_getForeignTypeMetadata` (`<unknown>`)
+
+|      % | Size | Objects | Caller                     | Location               |
+| -----: | ---: | ------: | -------------------------- | ---------------------- |
+| 100.0% | 16 B |       1 | `$sSo13BPlistTraileraMaTm` | `_ThreadLocal.swift.o` |
+
 ### Total size
 
 Functions with the most bytes retained within the function and its callees. Every value includes callees.
 
 |      % |     Size | Objects | Function                                                                                                                                                                                                                                          | Location                               |
 | -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| 100.0% | 5.81 MiB |     312 | `profile_main`                                                                                                                                                                                                                                    | `./Sources/profile/main.swift:1`       |
 | 100.0% | 5.81 MiB |     312 | `0x284c3`                                                                                                                                                                                                                                         | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 100.0% | 5.81 MiB |     312 | `__libc_start_main`                                                                                                                                                                                                                               | `<unknown>`                            |
 | 100.0% | 5.81 MiB |     312 | `_start`                                                                                                                                                                                                                                          | `<unknown>`                            |
+| 100.0% | 5.81 MiB |     312 | `profile_main`                                                                                                                                                                                                                                    | `./Sources/profile/main.swift:1`       |
 |  99.8% |  5.8 MiB |     308 | `swift_slowAlloc`                                                                                                                                                                                                                                 | `<unknown>`                            |
 |  99.8% |  5.8 MiB |     306 | `swift_allocObject`                                                                                                                                                                                                                               | `<unknown>`                            |
 |  99.6% | 5.79 MiB |     299 | `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF`                                                                                                                           | `Swift.o`                              |
-|  99.6% | 5.79 MiB |     297 | `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n`                                                                                                                                         | `crtstuff.c`                           |
 |  99.6% | 5.79 MiB |     297 | `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm`                                                                                                                                                                                 | `Swift.o`                              |
-|  99.6% | 5.79 MiB |     295 | `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ`                                                                                                                                                                                                           | `<unknown>`                            |
-|  99.6% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n`                                          | `crtstuff.c`                           |
-|  99.6% | 5.79 MiB |     295 | `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n`                                                            | `crtstuff.c`                           |
+|  99.6% | 5.79 MiB |     297 | `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n`                                                                                                                                         | `crtstuff.c`                           |
 |  99.6% | 5.79 MiB |     295 | `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` | `_ThreadLocal.swift.o`                 |
 |  99.6% | 5.79 MiB |     295 | `$s20FoundationEssentials4DataV15_RepresentationO15withUnsafeBytesyxxSWKXEKlFSSSgSg_Tg504$s20a11Essentials4C76V32withContiguousStorageIfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0Q0VGxs5Error_pRi_zRi0_zlyAGIsgyrzo_Tf1cn_n`        | `crtstuff.c`                           |
-|  99.6% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5`                                                                                                                                     | `crtstuff.c`                           |
+|  99.6% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n`                                          | `crtstuff.c`                           |
+|  99.6% | 5.79 MiB |     295 | `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ`                                                                                                                                                                                                           | `<unknown>`                            |
 |  99.6% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC`                                                                                                                                                                   | `<unknown>`                            |
-|   0.2% | 8.97 KiB |       1 | `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5`                                                                                                                          | `<unknown>`                            |
+|  99.6% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5`                                                                                                                                     | `crtstuff.c`                           |
+|  99.6% | 5.79 MiB |     295 | `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n`                                                            | `crtstuff.c`                           |
 |   0.2% | 8.97 KiB |       1 | `$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5`                                                                                                                                                          | `<unknown>`                            |
 |   0.2% | 8.97 KiB |       1 | `$sSa36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFSS_Tg5`                                                                                                                                                                                 | `<unknown>`                            |
 |   0.2% | 8.97 KiB |       1 | `$sSa6appendyyxnFSS_Tg5`                                                                                                                                                                                                                          | `<unknown>`                            |
+|   0.2% | 8.97 KiB |       1 | `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5`                                                                                                                          | `<unknown>`                            |
 
 #### Categories
 
@@ -1029,25 +1029,19 @@ Categories accounting for at least 1.0% of self size.
 |   0.1% | 4.79 KiB |       3 | `$s20FoundationEssentials11FileManagerC0A0E24NSURLDirectoryEnumeratorC3url7options12errorHandlerAfA3URLV_AC27DirectoryEnumerationOptionsVSbAK_s5Error_ptcSgtcfc`                                                                                  | `crtstuff.c`                           |
 |   0.1% | 4.32 KiB |       2 | `fts_open`                                                                                                                                                                                                                                        | `<unknown>`                            |
 |   0.1% | 4.25 KiB |       1 | `0xdd2c3`                                                                                                                                                                                                                                         | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|   0.1% |    4 KiB |       1 | `_IO_file_doallocate`                                                                                                                                                                                                                             | `<unknown>`                            |
 |   0.1% |    4 KiB |       1 | `_IO_doallocbuf`                                                                                                                                                                                                                                  | `<unknown>`                            |
+|   0.1% |    4 KiB |       1 | `_IO_file_doallocate`                                                                                                                                                                                                                             | `<unknown>`                            |
 |   0.1% |    4 KiB |       1 | `_IO_file_overflow`                                                                                                                                                                                                                               | `<unknown>`                            |
 |   0.1% |    4 KiB |       1 | `_IO_file_xsputn`                                                                                                                                                                                                                                 | `<unknown>`                            |
 |   0.1% |    4 KiB |       1 | `fwrite`                                                                                                                                                                                                                                          | `<unknown>`                            |
 |  <0.1% | 1.73 KiB |      25 | `_swift_getGenericMetadata`                                                                                                                                                                                                                       | `Metadata.cpp`                         |
 |  <0.1% | 1.51 KiB |      14 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`                                                                                                                                                                                       | `crtstuff.c`                           |
 |  <0.1% |  1.5 KiB |      31 | `swift::threading_impl::once_slow`                                                                                                                                                                                                                | `crtstuff.c`                           |
-|  <0.1% |    768 B |      16 | `swift::Lazy::getWithInit()::Data::init`                                                                                                                                                                                                          | `Metadata.cpp`                         |
+|  <0.1% |    768 B |      16 | `getCache`                                                                                                                                                                                                                                        | `Metadata.cpp`                         |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `profile_main` (`./Sources/profile/main.swift:1`)
-
-|      % |     Size | Objects | Caller    | Location                               |
-| -----: | -------: | ------: | --------- | -------------------------------------- |
-| 100.0% | 5.81 MiB |     312 | `0x284c3` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1060,6 +1054,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Caller   | Location    |
 | -----: | -------: | ------: | -------- | ----------- |
 | 100.0% | 5.81 MiB |     312 | `_start` | `<unknown>` |
+
+##### `profile_main` (`./Sources/profile/main.swift:1`)
+
+|      % |     Size | Objects | Caller    | Location                               |
+| -----: | -------: | ------: | --------- | -------------------------------------- |
+| 100.0% | 5.81 MiB |     312 | `0x284c3` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `swift_slowAlloc` (`<unknown>`)
 
@@ -1087,12 +1087,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  <0.1% |     80 B |       1 | `$sSS6append10contentsOfySs_tFTm`                                                                                  | `Swift.o`    |
 |  <0.1% |     80 B |       1 | `$ss11_StringGutsV23prepareForAppendInPlace33_408A76AB043BD3EFBAB6FAAAAA9B4914LL10totalCount09otherUTF8O0ySi_SitF` | `Swift.o`    |
 
-##### `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Caller                                                            | Location  |
-| -----: | -------: | ------: | ----------------------------------------------------------------- | --------- |
-| 100.0% | 5.79 MiB |     297 | `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` | `Swift.o` |
-
 ##### `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` (`Swift.o`)
 
 |      % |     Size | Objects | Caller                                                                     | Location     |
@@ -1100,23 +1094,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 5.79 MiB |     295 | `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ`                                    | `<unknown>`  |
 |  <0.1% |    128 B |       2 | `$sSS18_fromUTF8RepairingySS6result_Sb11repairsMadetSRys5UInt8VGFZTf4nd_n` | `crtstuff.c` |
 
-##### `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` (`<unknown>`)
+##### `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` (`crtstuff.c`)
 
-|      % |     Size | Objects | Caller                                                                                                                                                                                                   | Location     |
-| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 100.0% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` | `crtstuff.c` |
-
-##### `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Caller                                                                                                                                                                                 | Location     |
-| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 100.0% | 5.79 MiB |     295 | `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` | `crtstuff.c` |
-
-##### `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Caller                                                                                                                                                                                                                                            | Location               |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 100.0% | 5.79 MiB |     295 | `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` | `_ThreadLocal.swift.o` |
+|      % |     Size | Objects | Caller                                                            | Location  |
+| -----: | -------: | ------: | ----------------------------------------------------------------- | --------- |
+| 100.0% | 5.79 MiB |     297 | `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` | `Swift.o` |
 
 ##### `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` (`_ThreadLocal.swift.o`)
 
@@ -1130,11 +1112,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` | `crtstuff.c` |
 
-##### `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` (`crtstuff.c`)
+##### `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` (`crtstuff.c`)
 
-|      % |     Size | Objects | Caller                                                                          | Location    |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------- | ----------- |
-| 100.0% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC` | `<unknown>` |
+|      % |     Size | Objects | Caller                                                                                                                                                                                 | Location     |
+| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 100.0% | 5.79 MiB |     295 | `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` | `crtstuff.c` |
+
+##### `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` (`<unknown>`)
+
+|      % |     Size | Objects | Caller                                                                                                                                                                                                   | Location     |
+| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 100.0% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` | `crtstuff.c` |
 
 ##### `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC` (`<unknown>`)
 
@@ -1142,11 +1130,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------------- | -------------------------------- |
 | 100.0% | 5.79 MiB |     295 | `profile_main` | `./Sources/profile/main.swift:1` |
 
-##### `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5` (`<unknown>`)
+##### `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` (`crtstuff.c`)
 
-|      % |     Size | Objects | Caller                                                                                   | Location    |
-| -----: | -------: | ------: | ---------------------------------------------------------------------------------------- | ----------- |
-| 100.0% | 8.97 KiB |       1 | `$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5` | `<unknown>` |
+|      % |     Size | Objects | Caller                                                                          | Location    |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------- | ----------- |
+| 100.0% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC` | `<unknown>` |
+
+##### `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` (`crtstuff.c`)
+
+|      % |     Size | Objects | Caller                                                                                                                                                                                                                                            | Location               |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 100.0% | 5.79 MiB |     295 | `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` | `_ThreadLocal.swift.o` |
 
 ##### `$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5` (`<unknown>`)
 
@@ -1165,6 +1159,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Caller         | Location                         |
 | -----: | -------: | ------: | -------------- | -------------------------------- |
 | 100.0% | 8.97 KiB |       1 | `profile_main` | `./Sources/profile/main.swift:1` |
+
+##### `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5` (`<unknown>`)
+
+|      % |     Size | Objects | Caller                                                                                   | Location    |
+| -----: | -------: | ------: | ---------------------------------------------------------------------------------------- | ----------- |
+| 100.0% | 8.97 KiB |       1 | `$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5` | `<unknown>` |
 
 ##### `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` (`<unknown>`)
 
@@ -1190,17 +1190,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ---------- | ----------- |
 | 100.0% | 4.25 KiB |       1 | `fts_open` | `<unknown>` |
 
-##### `_IO_file_doallocate` (`<unknown>`)
-
-|      % |  Size | Objects | Caller           | Location    |
-| -----: | ----: | ------: | ---------------- | ----------- |
-| 100.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
-
 ##### `_IO_doallocbuf` (`<unknown>`)
 
 |      % |  Size | Objects | Caller              | Location    |
 | -----: | ----: | ------: | ------------------- | ----------- |
 | 100.0% | 4 KiB |       1 | `_IO_file_overflow` | `<unknown>` |
+
+##### `_IO_file_doallocate` (`<unknown>`)
+
+|      % |  Size | Objects | Caller           | Location    |
+| -----: | ----: | ------: | ---------------- | ----------- |
+| 100.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
 
 ##### `_IO_file_overflow` (`<unknown>`)
 
@@ -1239,25 +1239,16 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 12.5% | 192 B |       4 | `swift_getWitnessTable`                               | `<unknown>`    |
 |  9.4% | 144 B |       3 | `$s20FoundationEssentials11FileManagerC7defaultACvgZ` | `<unknown>`    |
 
-##### `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`)
+##### `getCache` (`Metadata.cpp`)
 
-|      % |  Size | Objects | Caller                             | Location     |
-| -----: | ----: | ------: | ---------------------------------- | ------------ |
-| 100.0% | 768 B |      16 | `swift::threading_impl::once_slow` | `crtstuff.c` |
+|     % |  Size | Objects | Caller                                               | Location       |
+| ----: | ----: | ------: | ---------------------------------------------------- | -------------- |
+| 62.5% | 480 B |      10 | `_swift_getGenericMetadata`                          | `Metadata.cpp` |
+| 37.5% | 288 B |       6 | `cacheCanonicalSpecializedMetadata()::$_0::__invoke` | `Metadata.cpp` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `profile_main` (`./Sources/profile/main.swift:1`)
-
-|     % |     Size | Objects | Callee                                                                                           | Location                                                                               |
-| ----: | -------: | ------: | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| 99.7% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC`                  | `<unknown>`                                                                            |
-|  0.2% | 8.97 KiB |       1 | `$sSa6appendyyxnFSS_Tg5`                                                                         | `<unknown>`                                                                            |
-|  0.1% | 5.22 KiB |       7 | `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` | `<unknown>`                                                                            |
-|  0.1% |    4 KiB |       1 | `$ss5print_9separator10terminatoryypd_S2StFTm`                                                   | `Swift.o`                                                                              |
-| <0.1% |    248 B |       1 | `$s11SwiftSyntax0B7VisitorC4walkyyxAA0B8ProtocolRzlF`                                            | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:36` |
 
 ##### `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1277,6 +1268,16 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------- | ----------- |
 | 100.0% | 5.81 MiB |     312 | `__libc_start_main` | `<unknown>` |
 
+##### `profile_main` (`./Sources/profile/main.swift:1`)
+
+|     % |     Size | Objects | Callee                                                                                           | Location                                                                               |
+| ----: | -------: | ------: | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 99.7% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC`                  | `<unknown>`                                                                            |
+|  0.2% | 8.97 KiB |       1 | `$sSa6appendyyxnFSS_Tg5`                                                                         | `<unknown>`                                                                            |
+|  0.1% | 5.22 KiB |       7 | `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` | `<unknown>`                                                                            |
+|  0.1% |    4 KiB |       1 | `$ss5print_9separator10terminatoryypd_S2StFTm`                                                   | `Swift.o`                                                                              |
+| <0.1% |    248 B |       1 | `$s11SwiftSyntax0B7VisitorC4walkyyxAA0B8ProtocolRzlF`                                            | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:36` |
+
 ##### `swift_allocObject` (`<unknown>`)
 
 |      % |    Size | Objects | Callee            | Location    |
@@ -1289,35 +1290,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------- | ----------- |
 | 100.0% | 5.79 MiB |     299 | `swift_allocObject` | `<unknown>` |
 
-##### `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Callee                                                                                                                  | Location  |
-| -----: | -------: | ------: | ----------------------------------------------------------------------------------------------------------------------- | --------- |
-| 100.0% | 5.79 MiB |     297 | `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF` | `Swift.o` |
-
 ##### `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` (`Swift.o`)
 
 |      % |     Size | Objects | Callee                                                                                                    | Location     |
 | -----: | -------: | ------: | --------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 5.79 MiB |     297 | `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` | `crtstuff.c` |
 
-##### `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` (`<unknown>`)
+##### `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` (`crtstuff.c`)
 
-|      % |     Size | Objects | Callee                                                            | Location  |
-| -----: | -------: | ------: | ----------------------------------------------------------------- | --------- |
-| 100.0% | 5.79 MiB |     295 | `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` | `Swift.o` |
-
-##### `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Callee                                  | Location    |
-| -----: | -------: | ------: | --------------------------------------- | ----------- |
-| 100.0% | 5.79 MiB |     295 | `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` | `<unknown>` |
-
-##### `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` (`crtstuff.c`)
-
-|      % |     Size | Objects | Callee                                                                                                                                                                                                   | Location     |
-| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 100.0% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` | `crtstuff.c` |
+|      % |     Size | Objects | Callee                                                                                                                  | Location  |
+| -----: | -------: | ------: | ----------------------------------------------------------------------------------------------------------------------- | --------- |
+| 100.0% | 5.79 MiB |     297 | `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF` | `Swift.o` |
 
 ##### `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` (`_ThreadLocal.swift.o`)
 
@@ -1331,11 +1314,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | 100.0% | 5.79 MiB |     295 | `$s20FoundationEssentials13__DataStorageC15withUnsafeBytes2in5applyxSnySiG_xSWKXEtKlFSSSgSg_Tg504$s20a11Essentials4c17V32withContiguousD52IfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0R0VGxs5Error_pRi_zRi0_zlyAHIsgyrzo_Tf1ncn_nTm` | `_ThreadLocal.swift.o` |
 
-##### `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` (`crtstuff.c`)
+##### `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` (`crtstuff.c`)
 
-|      % |     Size | Objects | Callee                                                                                                                                                                                                                                     | Location     |
-| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| 100.0% | 5.79 MiB |     295 | `$s20FoundationEssentials4DataV15_RepresentationO15withUnsafeBytesyxxSWKXEKlFSSSgSg_Tg504$s20a11Essentials4C76V32withContiguousStorageIfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0Q0VGxs5Error_pRi_zRi0_zlyAGIsgyrzo_Tf1cn_n` | `crtstuff.c` |
+|      % |     Size | Objects | Callee                                  | Location    |
+| -----: | -------: | ------: | --------------------------------------- | ----------- |
+| 100.0% | 5.79 MiB |     295 | `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` | `<unknown>` |
+
+##### `$sSS12_tryFromUTF8ySSSgSRys5UInt8VGFZ` (`<unknown>`)
+
+|      % |     Size | Objects | Callee                                                            | Location  |
+| -----: | -------: | ------: | ----------------------------------------------------------------- | --------- |
+| 100.0% | 5.79 MiB |     295 | `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` | `Swift.o` |
 
 ##### `$sSS20FoundationEssentialsE14contentsOfFile8encodingS2Sh_SSAAE8EncodingVtKcfC` (`<unknown>`)
 
@@ -1343,11 +1332,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------- | ------------ |
 | 100.0% | 5.79 MiB |     295 | `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` | `crtstuff.c` |
 
-##### `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5` (`<unknown>`)
+##### `$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5UInt8V7ElementRtzlufCAA4DataV_Tt1g5` (`crtstuff.c`)
 
-|      % |     Size | Objects | Callee              | Location    |
-| -----: | -------: | ------: | ------------------- | ----------- |
-| 100.0% | 8.97 KiB |       1 | `swift_allocObject` | `<unknown>` |
+|      % |     Size | Objects | Callee                                                                                                                                                                                                                                     | Location     |
+| -----: | -------: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| 100.0% | 5.79 MiB |     295 | `$s20FoundationEssentials4DataV15_RepresentationO15withUnsafeBytesyxxSWKXEKlFSSSgSg_Tg504$s20a11Essentials4C76V32withContiguousStorageIfAvailableyxSgxSRys5UInt8VGKXEKlFAESWKXEfU_SSSg_TG5SRys0Q0VGxs5Error_pRi_zRi0_zlyAGIsgyrzo_Tf1cn_n` | `crtstuff.c` |
+
+##### `$sSW17withMemoryRebound2to_q0_xm_q0_SRyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lFs5UInt8V_sAD_pSSSgTt1g507$sSRys5f5VGxs5E36_pIgyrzo_ACxsAD_pIegyrzr_lTRSSSg_TG5SRyAFGAGsAD_pIgyrzo_Tf1cn_n` (`crtstuff.c`)
+
+|      % |     Size | Objects | Callee                                                                                                                                                                                                   | Location     |
+| -----: | -------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 100.0% | 5.79 MiB |     295 | `$sSRys5UInt8VGSSSgs5Error_pIgyozo_AcDsAE_pIegyrzo_TR072$sSS20FoundationEssentialsE5bytes8encodingSSSgxh_SSAAE8EncodingVtcSTRzs5A59V7ElementRtzlufc10makeStringL0_6bufferADSRyAHG_tSTRzAhJRSlFTf3nnpf_n` | `crtstuff.c` |
 
 ##### `$sSa16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5` (`<unknown>`)
 
@@ -1366,6 +1361,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Callee                                                            | Location    |
 | -----: | -------: | ------: | ----------------------------------------------------------------- | ----------- |
 | 100.0% | 8.97 KiB |       1 | `$sSa36_reserveCapacityAssumingUniqueBuffer8oldCountySi_tFSS_Tg5` | `<unknown>` |
+
+##### `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5` (`<unknown>`)
+
+|      % |     Size | Objects | Callee              | Location    |
+| -----: | -------: | ------: | ------------------- | ----------- |
+| 100.0% | 8.97 KiB |       1 | `swift_allocObject` | `<unknown>` |
 
 ##### `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` (`<unknown>`)
 
@@ -1436,6 +1437,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 13.5% | 208 B |       3 | `$ss11CommandLineO10_arguments_WZ`                                                        | `Swift.o`      |
 |  9.4% | 144 B |       3 | `$s20FoundationEssentials11FileManagerC8_default33_4B6A618D85B5F48D5161F10C5C6F1651LL_WZ` | `crtstuff.c`   |
 
+##### `getCache` (`Metadata.cpp`)
+
+|      % |  Size | Objects | Callee                             | Location     |
+| -----: | ----: | ------: | ---------------------------------- | ------------ |
+| 100.0% | 768 B |      16 | `swift::threading_impl::once_slow` | `crtstuff.c` |
+
 ## Hottest call stacks
 
 Call stacks with the most bytes retained in their leaf frame.
@@ -1461,4 +1468,4 @@ Call stacks with the most bytes retained in their leaf frame.
 | <0.1% |     80 B |       1 | `swift_slowAlloc` ← `swift_allocObject` ← `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF` (`Swift.o`) ← `$sSS6append10contentsOfySs_tFTm` ← `$sSS6append10contentsOfyx_tSTRzSJ7ElementRtzlF` ← `$s10Foundation15NSMutableStringC18replaceOccurrences2of4with7options5rangeSiSS_S2S0A10EssentialsE14CompareOptionsVAA8_NSRangeVtF` ← `$s10Foundation8NSStringC20replacingOccurrences2of4with7options5rangeS2S_S2S0A10EssentialsE14CompareOptionsVAA8_NSRangeVtF` ← `$sSy10FoundationE20replacingOccurrences2of4with7options5rangeSSqd___qd_0_SS0A10EssentialsE14CompareOptionsVSnySS5IndexVGSgtSyRd__SyRd_0_r0_lFSS_S2STg5` (`crtstuff.c`) ← `$s20FoundationEssentials11FileManagerC0A0E25NSPathDirectoryEnumeratorC11_nextObjectypSgyF` ← `$s10Foundation12NSEnumeratorC8IteratorV4nextypSgyF` (`./Sources/profile/main.swift`) ← `profile_main` (1) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | <0.1% |     80 B |       1 | `swift_slowAlloc` ← `swift_allocObject` ← `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF` (`Swift.o`) ← `$ss11_StringGutsV23prepareForAppendInPlace33_408A76AB043BD3EFBAB6FAAAAA9B4914LL10totalCount09otherUTF8O0ySi_SitF` ← `$ss11_StringGutsV6appendyys01_aB5SliceVF` (`crtstuff.c`) ← `$s20FoundationEssentials13URLComponentsV01_C0V14computedString33_11F0314687A9D354A8715E6FE5685D0CLLSSSgvg` ← `$s20FoundationEssentials13URLComponentsV3urlAA3URLVSgvg` ← `$s20FoundationEssentials3URLV8filePath13directoryHint10relativeToACSS_AC09DirectoryG0OACSgtcfC` ← `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | <0.1% |     72 B |       1 | `fts_open` ← `$s20FoundationEssentials11FileManagerC0A0E24NSURLDirectoryEnumeratorC3url7options12errorHandlerAfA3URLV_AC27DirectoryEnumerationOptionsVSbAK_s5Error_ptcSgtcfc` (`crtstuff.c`) ← `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| <0.1% |     64 B |       1 | `swift::ConcurrentReadableHashMap::resize` (`Metadata.cpp`) ← `cacheCanonicalSpecializedMetadata()::$_0::__invoke` ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `swift_getCanonicalPrespecializedGenericMetadata` ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| <0.1% |     64 B |       2 | `cacheCanonicalSpecializedMetadata()::$_0::__invoke` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `swift_getCanonicalPrespecializedGenericMetadata` ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

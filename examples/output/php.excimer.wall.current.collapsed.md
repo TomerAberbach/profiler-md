@@ -17,45 +17,45 @@ Call paths to the hottest functions.
 
 ```
 └── … 3,940 samples (99.9%) run at Symfony\Component\Console\Application
-    └── 3,923 samples (99.5%) doRun at Composer\Console\Application
-        ├── … 3,654 samples (92.6%) run at Symfony\Component\Console\Command\Command
-        │   ├── 2,922 samples (74.1%) execute at Composer\Command\DumpAutoloadCommand
-        │   │   └── 2,920 samples (74.0%) dump at Composer\Autoload\AutoloadGenerator
-        │   │       ├── 2,766 samples (70.1%, self 1.6%) scanPaths at Composer\ClassMapGenerator\ClassMapGenerator
-        │   │       │   ├── 2,501 samples (63.4%, self 17.0%) findClasses at Composer\ClassMapGenerator\PhpFileParser
-        │   │       │   │   ├── 1,648 samples (41.8%, self 10.3%) clean at Composer\ClassMapGenerator\PhpFileCleaner
-        │   │       │   │   │   ├── 1,018 samples (25.8%, self 2.9%) match
-        │   │       │   │   │   │   └── 902 samples (22.9%, self 3.2%) isMatchStrictGroups at Composer\Pcre\Preg
-        │   │       │   │   │   │       └── 776 samples (19.7%, self 3.5%) matchStrictGroups
-        │   │       │   │   │   │           ├── 509 samples (12.9%, self 4.1%) match
-        │   │       │   │   │   │           │   ├── 248 samples (6.3%) pregMatch
-        │   │       │   │   │   │           │   └── 98 samples (2.5%) checkOffsetCapture
-        │   │       │   │   │   │           └── 127 samples (3.2%) enforceNonNullMatches
-        │   │       │   │   │   ├── 195 samples (4.9%, self 4.9%) skipString
-        │   │       │   │   │   └── 21 samples (0.5%) skipHeredoc
-        │   │       │   │   ├── 144 samples (3.7%) matchAllStrictGroups at Composer\Pcre\Preg
-        │   │       │   │   │   └── 141 samples (3.6%, self 4.5% globally) matchAll
-        │   │       │   │   └── 38 samples (1.0%) matchAll at Composer\Pcre\Preg
-        │   │       │   ├── … 77 samples (2.0%) __construct at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
-        │   │       │   ├── 55 samples (1.4%) hasChildren at Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator
-        │   │       │   │   └── 55 samples (1.4%) hasChildren at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
-        │   │       │   └── 69 samples (1.7%) 13 more callees, led by (0.6%) normalizePath
-        │   │       ├── 120 samples (3.0%) getPathCode
-        │   │       │   ├── 32 samples (0.8%) normalizePath at Composer\Util\Filesystem
-        │   │       │   └── 76 samples (1.9%) 2 more callees, led by (1.9%) findShortestPath at Composer\Util\Filesystem
-        │   │       └── 20 samples (0.5%) getStaticFile
-        │   └── … 732 samples (18.6%) createComposer at Composer\Factory
-        │       ├── 697 samples (17.7%) load at Composer\Package\Loader\RootPackageLoader
-        │       │   └── 692 samples (17.5%) guessVersion at Composer\Package\Version\VersionGuesser
-        │       │       ├── 458 samples (11.6%) guessGitVersion
-        │       │       │   ├── … 304 samples (7.7%) run at Symfony\Component\Process\Process
-        │       │       │   │   ├── … 280 samples (7.1%, self 7.1%, self 15.9% globally) readAndWrite at Symfony\Component\Process\Pipes\UnixPipes
-        │       │       │   │   └── 18 samples (0.5%, self 1.1% globally) start
-        │       │       │   └── 152 samples (3.9%) 2 more callees, led by (3.7%) versionFromGitTags
-        │       │       └── 234 samples (5.9%) 3 more callees, led by (3.0%) guessFossilVersion
-        │       └── 34 samples (0.9%) 11 more callees, led by (0.4%) validateSchema at Composer\Json\JsonFile
-        ├── 246 samples (6.2%, self 5.9%) call at Composer\Util\Silencer
-        └── … 6 samples (0.2%) loadClass at Composer\Autoload\ClassLoader
+    ├── 3,923 samples (99.5%) doRun at Composer\Console\Application
+    │   ├── … 3,654 samples (92.6%) run at Symfony\Component\Console\Command\Command
+    │   │   ├── 2,922 samples (74.1%) execute at Composer\Command\DumpAutoloadCommand
+    │   │   │   └── 2,920 samples (74.0%) dump at Composer\Autoload\AutoloadGenerator
+    │   │   │       ├── 2,766 samples (70.1%, self 1.6%) scanPaths at Composer\ClassMapGenerator\ClassMapGenerator
+    │   │   │       │   ├── 2,501 samples (63.4%, self 17.0%) findClasses at Composer\ClassMapGenerator\PhpFileParser
+    │   │   │       │   │   ├── 1,648 samples (41.8%, self 10.3%) clean at Composer\ClassMapGenerator\PhpFileCleaner
+    │   │   │       │   │   │   ├── 1,018 samples (25.8%, self 2.9%) match
+    │   │   │       │   │   │   │   └── 902 samples (22.9%, self 3.2%) isMatchStrictGroups at Composer\Pcre\Preg
+    │   │   │       │   │   │   │       └── 776 samples (19.7%, self 3.5%) matchStrictGroups
+    │   │   │       │   │   │   │           ├── 509 samples (12.9%, self 4.1%) match
+    │   │   │       │   │   │   │           │   ├── 248 samples (6.3%) pregMatch
+    │   │   │       │   │   │   │           │   └── 98 samples (2.5%) checkOffsetCapture
+    │   │   │       │   │   │   │           └── 127 samples (3.2%) enforceNonNullMatches
+    │   │   │       │   │   │   ├── 195 samples (4.9%, self 4.9%) skipString
+    │   │   │       │   │   │   └── 21 samples (0.5%) skipHeredoc
+    │   │   │       │   │   ├── 144 samples (3.7%) matchAllStrictGroups at Composer\Pcre\Preg
+    │   │   │       │   │   │   └── 141 samples (3.6%, self 4.5% globally) matchAll
+    │   │   │       │   │   └── 38 samples (1.0%) matchAll at Composer\Pcre\Preg
+    │   │   │       │   ├── … 77 samples (2.0%) __construct at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
+    │   │   │       │   ├── 55 samples (1.4%) hasChildren at Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator
+    │   │   │       │   │   └── 55 samples (1.4%) hasChildren at Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator
+    │   │   │       │   └── 69 samples (1.7%) 13 more callees, led by (0.6%) normalizePath
+    │   │   │       └── 152 samples (3.9%) 8 more callees, led by (3.0%) getPathCode
+    │   │   └── … 732 samples (18.6%) createComposer at Composer\Factory
+    │   │       ├── 697 samples (17.7%) load at Composer\Package\Loader\RootPackageLoader
+    │   │       │   └── 692 samples (17.5%) guessVersion at Composer\Package\Version\VersionGuesser
+    │   │       │       ├── 458 samples (11.6%) guessGitVersion
+    │   │       │       │   ├── … 304 samples (7.7%) run at Symfony\Component\Process\Process
+    │   │       │       │   │   └── … 280 samples (7.1%, self 7.1%, self 15.9% globally) readAndWrite at Symfony\Component\Process\Pipes\UnixPipes
+    │   │       │       │   └── 152 samples (3.9%) 2 more callees, led by (3.7%) versionFromGitTags
+    │   │       │       ├── … 117 samples (3.0%) run at Symfony\Component\Process\Process
+    │   │       │       │   ├── 99 samples (2.5%) wait …
+    │   │       │       │   └── 18 samples (0.5%, self 1.1% globally) start
+    │   │       │       └── 116 samples (2.9%) 2 more callees, led by (1.5%) guessHgVersion
+    │   │       └── 34 samples (0.9%) 11 more callees, led by (0.4%) validateSchema at Composer\Json\JsonFile
+    │   ├── 246 samples (6.2%, self 5.9%) call at Composer\Util\Silencer
+    │   └── … 6 samples (0.2%) loadClass at Composer\Autoload\ClassLoader
+    └── … 9 samples (0.2%) readFromProcess at Symfony\Component\Console\Terminal
 ```
 
 ## Hottest functions
@@ -209,18 +209,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller             | Location                              |
 | ----: | ------: | ------------------ | ------------------------------------- |
-| 50.0% |      15 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
 | 50.0% |      15 | `findShortestPath` | `Composer\Util\Filesystem`            |
+| 50.0% |      15 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
 
 ##### `loadClass` (`Composer\Autoload\ClassLoader`)
 
-|     % | Samples | Caller               | Location                                |
-| ----: | ------: | -------------------- | --------------------------------------- |
-| 21.1% |       4 | `createComposer`     | `Composer\Factory`                      |
-| 15.8% |       3 | `getDefaultCommands` | `Composer\Console\Application`          |
-| 10.5% |       2 | `doRun`              | `Composer\Console\Application`          |
-| 10.5% |       2 | `createInstanceFor`  | `JsonSchema\Constraints\Factory`        |
-|  5.3% |       1 | `__construct`        | `Symfony\Component\Console\Application` |
+|     % | Samples | Caller               | Location                                           |
+| ----: | ------: | -------------------- | -------------------------------------------------- |
+| 21.1% |       4 | `createComposer`     | `Composer\Factory`                                 |
+| 15.8% |       3 | `getDefaultCommands` | `Composer\Console\Application`                     |
+| 10.5% |       2 | `createInstanceFor`  | `JsonSchema\Constraints\Factory`                   |
+| 10.5% |       2 | `doRun`              | `Composer\Console\Application`                     |
+|  5.3% |       1 | `(file scope)`       | `./composer/src/Composer/Command/AboutCommand.php` |
 
 ##### `findShortestPath` (`Composer\Util\Filesystem`)
 
@@ -241,12 +241,12 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function              | Location                                       |
 | -----: | ------: | --------------------- | ---------------------------------------------- |
 | 100.0% |   3,944 | `(file scope)`        | `./profile.php`                                |
-|  99.9% |   3,940 | `run`                 | `Symfony\Component\Console\Application`        |
 |  99.9% |   3,940 | `run`                 | `Composer\Console\Application`                 |
+|  99.9% |   3,940 | `run`                 | `Symfony\Component\Console\Application`        |
 |  99.5% |   3,923 | `doRun`               | `Composer\Console\Application`                 |
 |  92.7% |   3,656 | `doRun`               | `Symfony\Component\Console\Application`        |
-|  92.6% |   3,654 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  92.6% |   3,654 | `doRunCommand`        | `Symfony\Component\Console\Application`        |
+|  92.6% |   3,654 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  74.1% |   2,922 | `execute`             | `Composer\Command\DumpAutoloadCommand`         |
 |  74.0% |   2,920 | `dump`                | `Composer\Autoload\AutoloadGenerator`          |
 |  70.1% |   2,766 | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator` |
@@ -255,27 +255,27 @@ Categories accounting for at least 1.0% of self samples.
 |  25.9% |   1,020 | `match`               | `Composer\ClassMapGenerator\PhpFileCleaner`    |
 |  23.5% |     928 | `isMatchStrictGroups` | `Composer\Pcre\Preg`                           |
 |  20.2% |     796 | `matchStrictGroups`   | `Composer\Pcre\Preg`                           |
-|  18.6% |     732 | `createComposer`      | `Composer\Factory`                             |
 |  18.6% |     732 | `create`              | `Composer\Factory`                             |
+|  18.6% |     732 | `createComposer`      | `Composer\Factory`                             |
 |  18.6% |     732 | `getComposer`         | `Composer\Console\Application`                 |
-|  18.6% |     732 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 |  18.6% |     732 | `initialize`          | `Composer\Command\BaseCommand`                 |
+|  18.6% |     732 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 
 #### Callers
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `run` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Caller | Location                       |
-| -----: | ------: | ------ | ------------------------------ |
-| 100.0% |   3,940 | `run`  | `Composer\Console\Application` |
 
 ##### `run` (`Composer\Console\Application`)
 
 |      % | Samples | Caller         | Location        |
 | -----: | ------: | -------------- | --------------- |
 | 100.0% |   3,940 | `(file scope)` | `./profile.php` |
+
+##### `run` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Caller | Location                       |
+| -----: | ------: | ------ | ------------------------------ |
+| 100.0% |   3,940 | `run`  | `Composer\Console\Application` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -289,17 +289,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------- | ------------------------------ |
 | 100.0% |   3,656 | `doRun` | `Composer\Console\Application` |
 
-##### `run` (`Symfony\Component\Console\Command\Command`)
-
-|      % | Samples | Caller         | Location                                |
-| -----: | ------: | -------------- | --------------------------------------- |
-| 100.0% |   3,654 | `doRunCommand` | `Symfony\Component\Console\Application` |
-
 ##### `doRunCommand` (`Symfony\Component\Console\Application`)
 
 |      % | Samples | Caller  | Location                                |
 | -----: | ------: | ------- | --------------------------------------- |
 | 100.0% |   3,654 | `doRun` | `Symfony\Component\Console\Application` |
+
+##### `run` (`Symfony\Component\Console\Command\Command`)
+
+|      % | Samples | Caller         | Location                                |
+| -----: | ------: | -------------- | --------------------------------------- |
+| 100.0% |   3,654 | `doRunCommand` | `Symfony\Component\Console\Application` |
 
 ##### `execute` (`Composer\Command\DumpAutoloadCommand`)
 
@@ -352,17 +352,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | -------------------- |
 | 100.0% |     796 | `isMatchStrictGroups` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|      % | Samples | Caller   | Location           |
-| -----: | ------: | -------- | ------------------ |
-| 100.0% |     732 | `create` | `Composer\Factory` |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Caller        | Location                       |
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     732 | `getComposer` | `Composer\Console\Application` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |     732 | `create` | `Composer\Factory` |
 
 ##### `getComposer` (`Composer\Console\Application`)
 
@@ -370,17 +370,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     732 | `tryComposer` | `Composer\Command\BaseCommand` |
 
-##### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Samples | Caller       | Location                       |
-| -----: | ------: | ------------ | ------------------------------ |
-| 100.0% |     732 | `initialize` | `Composer\Command\BaseCommand` |
-
 ##### `initialize` (`Composer\Command\BaseCommand`)
 
 |      % | Samples | Caller | Location                                    |
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |     732 | `run`  | `Symfony\Component\Console\Command\Command` |
+
+##### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Samples | Caller       | Location                       |
+| -----: | ------: | ------------ | ------------------------------ |
+| 100.0% |     732 | `initialize` | `Composer\Command\BaseCommand` |
 
 #### Callees
 
@@ -395,6 +395,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | <0.1% |       1 | `(file scope)` | `./composer/src/bootstrap.php`  |
 | <0.1% |       1 | `loadClass`    | `Composer\Autoload\ClassLoader` |
 
+##### `run` (`Composer\Console\Application`)
+
+|      % | Samples | Callee | Location                                |
+| -----: | ------: | ------ | --------------------------------------- |
+| 100.0% |   3,940 | `run`  | `Symfony\Component\Console\Application` |
+
 ##### `run` (`Symfony\Component\Console\Application`)
 
 |     % | Samples | Callee        | Location                                |
@@ -404,21 +410,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.2% |       7 | `getWidth`    | `Symfony\Component\Console\Terminal`    |
 | <0.1% |       1 | `configureIO` | `Symfony\Component\Console\Application` |
 
-##### `run` (`Composer\Console\Application`)
-
-|      % | Samples | Callee | Location                                |
-| -----: | ------: | ------ | --------------------------------------- |
-| 100.0% |   3,940 | `run`  | `Symfony\Component\Console\Application` |
-
 ##### `doRun` (`Composer\Console\Application`)
 
-|     % | Samples | Callee       | Location                                |
-| ----: | ------: | ------------ | --------------------------------------- |
-| 93.2% |   3,656 | `doRun`      | `Symfony\Component\Console\Application` |
-|  6.3% |     246 | `call`       | `Composer\Util\Silencer`                |
-|  0.4% |      16 | `find`       | `Symfony\Component\Console\Application` |
-|  0.1% |       2 | `loadClass`  | `Composer\Autoload\ClassLoader`         |
-| <0.1% |       1 | `isReadable` | `Composer\Util\Filesystem`              |
+|     % | Samples | Callee           | Location                                |
+| ----: | ------: | ---------------- | --------------------------------------- |
+| 93.2% |   3,656 | `doRun`          | `Symfony\Component\Console\Application` |
+|  6.3% |     246 | `call`           | `Composer\Util\Silencer`                |
+|  0.4% |      16 | `find`           | `Symfony\Component\Console\Application` |
+|  0.1% |       2 | `loadClass`      | `Composer\Autoload\ClassLoader`         |
+| <0.1% |       1 | `getCommandName` | `Symfony\Component\Console\Application` |
 
 ##### `doRun` (`Symfony\Component\Console\Application`)
 
@@ -427,18 +427,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   3,654 | `doRunCommand`  | `Symfony\Component\Console\Application` |
 |  0.1% |       2 | `getDefinition` | `Symfony\Component\Console\Application` |
 
+##### `doRunCommand` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Callee | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |   3,654 | `run`  | `Symfony\Component\Console\Command\Command` |
+
 ##### `run` (`Symfony\Component\Console\Command\Command`)
 
 |     % | Samples | Callee       | Location                               |
 | ----: | ------: | ------------ | -------------------------------------- |
 | 80.0% |   2,922 | `execute`    | `Composer\Command\DumpAutoloadCommand` |
 | 20.0% |     732 | `initialize` | `Composer\Command\BaseCommand`         |
-
-##### `doRunCommand` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Callee | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |   3,654 | `run`  | `Symfony\Component\Console\Command\Command` |
 
 ##### `execute` (`Composer\Command\DumpAutoloadCommand`)
 
@@ -483,7 +483,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 11.8% |     195 | `skipString`  | `Composer\ClassMapGenerator\PhpFileCleaner` |
 |  1.3% |      21 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
 |  0.2% |       4 | `skipToPhp`   | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  0.1% |       1 | `peek`        | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  0.1% |       1 | `isMatch`     | `Composer\Pcre\Preg`                        |
 
 ##### `match` (`Composer\ClassMapGenerator\PhpFileCleaner`)
 
@@ -504,21 +504,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 65.2% |     519 | `match`                 | `Composer\Pcre\Preg` |
 | 16.3% |     130 | `enforceNonNullMatches` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|     % | Samples | Callee                  | Location                                    |
-| ----: | ------: | ----------------------- | ------------------------------------------- |
-| 95.2% |     697 | `load`                  | `Composer\Package\Loader\RootPackageLoader` |
-|  1.9% |      14 | `validateSchema`        | `Composer\Json\JsonFile`                    |
-|  0.7% |       5 | `createHttpDownloader`  | `Composer\Factory`                          |
-|  0.5% |       4 | `loadClass`             | `Composer\Autoload\ClassLoader`             |
-|  0.3% |       2 | `createDownloadManager` | `Composer\Factory`                          |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Callee           | Location           |
 | -----: | ------: | ---------------- | ------------------ |
 | 100.0% |     732 | `createComposer` | `Composer\Factory` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|     % | Samples | Callee                 | Location                                    |
+| ----: | ------: | ---------------------- | ------------------------------------------- |
+| 95.2% |     697 | `load`                 | `Composer\Package\Loader\RootPackageLoader` |
+|  1.9% |      14 | `validateSchema`       | `Composer\Json\JsonFile`                    |
+|  0.7% |       5 | `createHttpDownloader` | `Composer\Factory`                          |
+|  0.5% |       4 | `loadClass`            | `Composer\Autoload\ClassLoader`             |
+|  0.3% |       2 | `createConfig`         | `Composer\Factory`                          |
 
 ##### `getComposer` (`Composer\Console\Application`)
 
@@ -526,17 +526,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | ------------------ |
 | 100.0% |     732 | `create` | `Composer\Factory` |
 
-##### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Samples | Callee        | Location                       |
-| -----: | ------: | ------------- | ------------------------------ |
-| 100.0% |     732 | `getComposer` | `Composer\Console\Application` |
-
 ##### `initialize` (`Composer\Command\BaseCommand`)
 
 |      % | Samples | Callee        | Location                       |
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     732 | `tryComposer` | `Composer\Command\BaseCommand` |
+
+##### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Samples | Callee        | Location                       |
+| -----: | ------: | ------------- | ------------------------------ |
+| 100.0% |     732 | `getComposer` | `Composer\Console\Application` |
 
 ## Hottest call stacks
 

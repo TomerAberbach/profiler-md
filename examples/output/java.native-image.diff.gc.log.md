@@ -51,9 +51,9 @@ Attribute amounts of each span with the largest relative change.
 
 ##### `Pause Incremental GC`
 
-|      % |          Time |     Count | Attribute   | Change |        Delta |               Total |                Mean |                 Max |
-| -----: | ------------: | --------: | ----------- | -----: | -----------: | ------------------: | ------------------: | ------------------: |
-| 100.0% | 2.80s → 1.00s | 133 → 111 | `reclaimed` |  -7.1% | -513.169 MiB | 7.09 GiB → 6.59 GiB | 54.6 MiB → 60.8 MiB | 72.4 MiB → 76.5 MiB |
+|      % |          Time |     Count | Attribute   | Change |       Delta |               Total |                Mean |                 Max |
+| -----: | ------------: | --------: | ----------- | -----: | ----------: | ------------------: | ------------------: | ------------------: |
+| 100.0% | 2.80s → 1.00s | 133 → 111 | `reclaimed` |  -7.1% | -513.17 MiB | 7.09 GiB → 6.59 GiB | 54.6 MiB → 60.8 MiB | 72.4 MiB → 76.5 MiB |
 
 ### Count
 

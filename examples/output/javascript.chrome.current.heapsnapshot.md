@@ -82,28 +82,28 @@ Categories accounting for at least 1.0% of self size.
 
 ##### Object
 
-|     % |     Size | Instances | Constructor        | Location                                    |
-| ----: | -------: | --------: | ------------------ | ------------------------------------------- |
-|  2.5% | 78.5 KiB |     1,723 | `Object`           | `<unknown>`                                 |
-|  0.5% | 14.7 KiB |       426 | `system / Context` | `<unknown>`                                 |
-|  0.2% | 5.23 KiB |       103 | `Date`             | `<unknown>`                                 |
-|  0.1% | 3.34 KiB |       107 | `Qd`               | `./node_modules/d3/dist/d3.min.js:2:140522` |
-| <0.1% |  1,020 B |        37 | `Error`            | `<unknown>`                                 |
-| <0.1% |  1,008 B |        36 | `TypedArray`       | `<unknown>`                                 |
-| <0.1% |    784 B |        28 | `qe`               | `./node_modules/d3/dist/d3.min.js:2:34624`  |
-| <0.1% |    656 B |        14 | `ArrayBuffer`      | `<unknown>`                                 |
-| <0.1% |    260 B |         5 | `T`                | `./node_modules/d3/dist/d3.min.js:2:3159`   |
-| <0.1% |    224 B |        12 | `Map`              | `<unknown>`                                 |
-| <0.1% |    144 B |         4 | `Ar`               | `./node_modules/d3/dist/d3.min.js:2:40001`  |
-| <0.1% |    140 B |         5 | `ye`               | `./node_modules/d3/dist/d3.min.js:2:30261`  |
-| <0.1% |    128 B |         6 | `Set`              | `<unknown>`                                 |
-| <0.1% |    104 B |         4 | `Promise`          | `<unknown>`                                 |
-| <0.1% |    100 B |         4 | `WeakSet`          | `<unknown>`                                 |
-| <0.1% |    100 B |         4 | `WeakMap`          | `<unknown>`                                 |
-| <0.1% |     96 B |         4 | `Generator`        | `<unknown>`                                 |
-| <0.1% |     84 B |         3 | `AsyncGenerator`   | `<unknown>`                                 |
-| <0.1% |     84 B |         3 | `Map Iterator`     | `<unknown>`                                 |
-| <0.1% |     84 B |         3 | `Set Iterator`     | `<unknown>`                                 |
+|     % |     Size | Instances | Constructor                | Location                                    |
+| ----: | -------: | --------: | -------------------------- | ------------------------------------------- |
+|  2.5% | 78.5 KiB |     1,723 | `Object`                   | `<unknown>`                                 |
+|  0.5% | 14.7 KiB |       426 | `system / Context`         | `<unknown>`                                 |
+|  0.2% | 5.23 KiB |       103 | `Date`                     | `<unknown>`                                 |
+|  0.1% | 3.34 KiB |       107 | `Qd`                       | `./node_modules/d3/dist/d3.min.js:2:140522` |
+| <0.1% |  1,020 B |        37 | `Error`                    | `<unknown>`                                 |
+| <0.1% |  1,008 B |        36 | `TypedArray`               | `<unknown>`                                 |
+| <0.1% |    784 B |        28 | `qe`                       | `./node_modules/d3/dist/d3.min.js:2:34624`  |
+| <0.1% |    656 B |        14 | `ArrayBuffer`              | `<unknown>`                                 |
+| <0.1% |    260 B |         5 | `T`                        | `./node_modules/d3/dist/d3.min.js:2:3159`   |
+| <0.1% |    224 B |        12 | `Map`                      | `<unknown>`                                 |
+| <0.1% |    144 B |         4 | `Ar`                       | `./node_modules/d3/dist/d3.min.js:2:40001`  |
+| <0.1% |    140 B |         5 | `ye`                       | `./node_modules/d3/dist/d3.min.js:2:30261`  |
+| <0.1% |    128 B |         6 | `Set`                      | `<unknown>`                                 |
+| <0.1% |    104 B |         4 | `Promise`                  | `<unknown>`                                 |
+| <0.1% |    100 B |         4 | `WeakMap`                  | `<unknown>`                                 |
+| <0.1% |    100 B |         4 | `WeakSet`                  | `<unknown>`                                 |
+| <0.1% |     96 B |         4 | `Generator`                | `<unknown>`                                 |
+| <0.1% |     84 B |         3 | `Async-from-Sync Iterator` | `<unknown>`                                 |
+| <0.1% |     84 B |         3 | `AsyncDisposableStack`     | `<unknown>`                                 |
+| <0.1% |     84 B |         3 | `AsyncGenerator`           | `<unknown>`                                 |
 
 ##### Array
 
@@ -130,13 +130,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `SVGAnimatedLength` (`<unknown>`)
 
-|    % |     Size | Nodes | Path                                                                                                                                                                                 |
-| ---: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[7]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[6]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[5]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[10]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[9]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
+|    % |     Size | Nodes | Path                                                                                                                                                                                |
+| ---: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[5]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[6]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[7]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[8]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[9]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 
 ##### `Object` (`<unknown>`)
 
@@ -163,20 +163,20 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                                                          |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 14.9% | 5.74 KiB |   105 | `SVGAnimatedString ←[13]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
-| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[5]– SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`   |
-| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 | 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[6]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                         |
+| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 | 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[5]– SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`   |
 
 ##### `SVGAnimatedTransformList` (`<unknown>`)
 
-|     % |     Size | Nodes | Path                                                                                                                                                                                                          |
-| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 17.4% | 6.56 KiB |   105 | `SVGAnimatedTransformList ←[12]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`           |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                                  |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                  |
-|  7.1% | 2.69 KiB |    43 | `SVGAnimatedTransformList ←[12]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|     % |     Size | Nodes | Path                                                                                                                                                                                                |
+| ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 17.4% | 6.56 KiB |   105 | `SVGAnimatedTransformList ←[12]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`         |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                        |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|  7.1% | 2.69 KiB |    43 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 
 ##### `SVGCircleElement` (`<unknown>`)
 
@@ -184,8 +184,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 48.9% | 16.1 KiB |    98 | `SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 | 48.9% | 16.1 KiB |    98 | `SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  0.5% |    168 B |     1 | `SVGCircleElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                    |
 |  0.5% |    168 B |     1 | `SVGCircleElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                    |
+|  0.5% |    168 B |     1 | `SVGCircleElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                    |
 |  0.5% |    168 B |     1 | `SVGCircleElement ←[7]– SVGGElement ←[3]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 
 ##### `SVGAnimatedNumber` (`<unknown>`)
@@ -193,8 +193,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                                                                  |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 27.0% | 6.56 KiB |   105 | `SVGAnimatedNumber ←[11]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                  |
-| 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
 | 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                 |
+| 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
 | 11.1% | 2.69 KiB |    43 | `SVGAnimatedNumber ←[9]– SVGLineElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  5.4% | 1.31 KiB |    21 | `SVGAnimatedNumber ←[6]– SVGPathElement ←(several paths)– SVGGElement ←[11]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                              |
 
@@ -213,10 +213,10 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                        |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 96.0% | 18.9 KiB |   105 | `SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  1.8% |    368 B |     2 | `SVGRectElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.8% |    368 B |     2 | `SVGRectElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
+|  1.8% |    368 B |     2 | `SVGRectElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  0.1% |     28 B |     1 | `SVGRectElement ←(several paths)– (GC root)`                                                                                                                |
-|  0.1% |     16 B |     1 | `SVGRectElement ←[7]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)`                                                       |
+|  0.1% |     16 B |     1 | `SVGRectElement ←.524– array`                                                                                                                               |
 
 ##### `system / Context` (`<unknown>`)
 
@@ -224,29 +224,29 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 34.4% | 5.06 KiB |    28 | `system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                          |
 |  2.8% |    416 B |    12 | `system / Context ←(several paths)– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                             |
-|  1.3% |    192 B |     3 | `system / Context ←.context– l (./node_modules/d3/dist/d3.min.js:2:155023) ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:11875) ←.__axis– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 |  1.3% |    192 B |     1 | `system / Context ←(several paths)– Object`                                                                                                                                                                                                                                                                   |
+|  1.3% |    192 B |     3 | `system / Context ←.context– l (./node_modules/d3/dist/d3.min.js:2:155023) ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:11875) ←.__axis– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 |  1.1% |    172 B |     3 | `system / Context ←(several paths)– l (./node_modules/d3/dist/d3.min.js:2:155023) ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:11875) ←.__axis– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 
 ##### `SVGAnimatedLengthList` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                      |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[5]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[6]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[7]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  3.4% |    512 B |     8 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
+| 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|  3.4% |    512 B |     8 | `SVGAnimatedLengthList ←[5]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 
 ##### `SVGTitleElement` (`<unknown>`)
 
 |     % |   Size | Nodes | Path                                                                                                                                                                |
 | ----: | -----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 97.6% | 13 KiB |    98 | `SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  1.0% |  136 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[4]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.0% |  136 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[3]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
+|  1.0% |  136 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[4]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  0.2% |   28 B |     1 | `SVGTitleElement ←(several paths)– (GC root)`                                                                                                                       |
-|  0.1% |   16 B |     1 | `SVGTitleElement ←[12]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)`                                                             |
+|  0.1% |   16 B |     1 | `SVGTitleElement ←.505– array`                                                                                                                                      |
 
 ##### `SVGTextElement` (`<unknown>`)
 
@@ -255,8 +255,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 73.7% | 7.73 KiB |    43 | `SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 13.7% | 1.44 KiB |     8 | `SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.1% |    552 B |     3 | `SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
-|  1.7% |    184 B |     1 | `SVGTextElement ←[5]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
-|  1.7% |    184 B |     1 | `SVGTextElement ←[6]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |    184 B |     1 | `SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |    184 B |     1 | `SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `Text` (`<unknown>`)
 
@@ -266,7 +266,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  8.7% |    880 B |    11 | `Text ←[14]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  6.3% |    640 B |     8 | `Text ←[14]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  2.4% |    240 B |     3 | `Text ←[14]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
-|  0.8% |     80 B |     1 | `Text ←[14]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  0.8% |     80 B |     1 | `Text ←[14]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `SVGLineElement` (`<unknown>`)
 
@@ -275,8 +275,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 92.8% | 7.39 KiB |    43 | `SVGLineElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  6.5% |    528 B |     3 | `SVGLineElement ←[7]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  0.3% |     28 B |     1 | `SVGLineElement ←(several paths)– (GC root)`                                                                                                                                  |
-|  0.2% |     16 B |     1 | `SVGLineElement ←[8]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)`                                                                         |
 |  0.2% |     16 B |     1 | `SVGLineElement ←.509– array`                                                                                                                                                 |
+|  0.2% |     16 B |     1 | `SVGLineElement ←[8]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)`                                                                         |
 
 ##### `SVGPathElement` (`<unknown>`)
 
@@ -286,15 +286,15 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  8.8% |    480 B |     3 | `SVGPathElement ←[7]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  8.8% |    480 B |     3 | `SVGPathElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  7.9% |    432 B |     3 | `SVGPathElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
-|  2.9% |    160 B |     1 | `SVGPathElement ←[6]– SVGGElement ←[11]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                        |
+|  2.9% |    160 B |     1 | `SVGPathElement ←[5]– SVGGElement ←[11]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                        |
 
 ##### `Date` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                                                                                                                                          |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 97.1% | 5.08 KiB |   100 | `Date ←.created– Object ←(several paths)– Object ←.__retained– Window / http://127.0.0.1:52789`                                                               |
-|  1.0% |     52 B |     1 | `Date ←.Xg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
 |  1.0% |     52 B |     1 | `Date ←.Gg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
+|  1.0% |     52 B |     1 | `Date ←.Xg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
 |  1.0% |     52 B |     1 | `Date ←.__data__– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 
 ##### `SVGAnimatedNumberList` (`<unknown>`)
@@ -304,18 +304,18 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 74.1% | 2.69 KiB |    43 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 13.8% |    512 B |     8 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.2% |    192 B |     3 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
-|  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 |  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `system / JSArrayBufferData` (`<unknown>`)
 
 |     % |  Size | Nodes | Path                                                                                                                                                                                                               |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 57.7% | 2 KiB |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Uint32Array ←.Au– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                           |
+|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 |  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 |  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Qd` (`./node_modules/d3/dist/d3.min.js:2:140522`)
 
@@ -339,25 +339,25 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 13.8% |    448 B |     8 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.2% |    168 B |     3 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
-|  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[6]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `Performance` (`<unknown>`)
 
 |     % |    Size | Nodes | Path                                                                                               |
 | ----: | ------: | ----: | -------------------------------------------------------------------------------------------------- |
 | 96.9% | 1,012 B |     2 | `Performance ←(several paths)– (GC root)`                                                          |
-|  1.5% |    16 B |     1 | `Performance ←[2]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)` |
 |  1.5% |    16 B |     1 | `Performance ←.385– array`                                                                         |
+|  1.5% |    16 B |     1 | `Performance ←[2]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)` |
 
 ##### `Error` (`<unknown>`)
 
 |    % | Size | Nodes | Path                                                            |
 | ---: | ---: | ----: | --------------------------------------------------------------- |
 | 8.2% | 84 B |     3 | `Error ←.prototype– AggregateError ←(several paths)– (GC root)` |
-| 8.2% | 84 B |     3 | `Error ←.prototype– SyntaxError ←(several paths)– (GC root)`    |
-| 8.2% | 84 B |     3 | `Error ←.prototype– TypeError ←(several paths)– (GC root)`      |
-| 8.2% | 84 B |     3 | `Error ←.prototype– ReferenceError ←(several paths)– (GC root)` |
-| 8.2% | 84 B |     3 | `Error ←.prototype– URIError ←(several paths)– (GC root)`       |
+| 8.2% | 84 B |     3 | `Error ←.prototype– CompileError ←(several paths)– (GC root)`   |
+| 8.2% | 84 B |     3 | `Error ←.prototype– EvalError ←(several paths)– (GC root)`      |
+| 8.2% | 84 B |     3 | `Error ←.prototype– LinkError ←(several paths)– (GC root)`      |
+| 8.2% | 84 B |     3 | `Error ←.prototype– RangeError ←(several paths)– (GC root)`     |
 
 ##### `Window` (`<unknown>`)
 
@@ -365,9 +365,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | ------------------------------------ |
 | 90.6% | 920 B |     4 | `Window ←(several paths)– (GC root)` |
 |  3.1% |  32 B |     2 | `Window ←(several paths)– array`     |
-|  1.6% |  16 B |     1 | `Window ←.76– array`                 |
-|  1.6% |  16 B |     1 | `Window ←.77– array`                 |
 |  1.6% |  16 B |     1 | `Window ←.204– array`                |
+|  1.6% |  16 B |     1 | `Window ←.205– array`                |
+|  1.6% |  16 B |     1 | `Window ←.76– array`                 |
 
 ##### `TypedArray` (`<unknown>`)
 
@@ -377,53 +377,53 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `qe` (`./node_modules/d3/dist/d3.min.js:2:34624`)
 
-|    % | Size | Nodes | Path                                                                                                                                                           |
-| ---: | ---: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.6% | 28 B |     1 | `qe ←.cm– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                  |
-| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateYlOrRd– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateYlOrBr– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateYlGnBu– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateYlGn– Object ←.d3– Window / http://127.0.0.1:52789`   |
+|    % | Size | Nodes | Path                                                                                                                                                          |
+| ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.6% | 28 B |     1 | `qe ←.cm– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                 |
+| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBlues– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789`  |
+| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBuGn– Object ←.d3– Window / http://127.0.0.1:52789`  |
+| 3.6% | 28 B |     1 | `qe ←.r– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBuPu– Object ←.d3– Window / http://127.0.0.1:52789`  |
 
 ##### `ArrayBuffer` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                                                                                   |
-| ----: | ---: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 12.8% | 84 B |     3 | `ArrayBuffer ←(several paths)– (GC root)`                                                                                                                              |
-|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|     % | Size | Nodes | Path                                                                                                          |
+| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------- |
+| 12.8% | 84 B |     3 | `ArrayBuffer ←(several paths)– (GC root)`                                                                     |
+|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Uint32Array ←.Au– system / Context ←(several paths)– Window / http://127.0.0.1:52789`  |
+|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._u– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←.bu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  7.9% | 52 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←.mu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Float64Array` (`<unknown>`)
 
 |     % | Size | Nodes | Path                                                                                    |
 | ----: | ---: | ----: | --------------------------------------------------------------------------------------- |
-| 10.0% | 60 B |     1 | `Float64Array ←.xu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 10.0% | 60 B |     1 | `Float64Array ←._u– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 10.0% | 60 B |     1 | `Float64Array ←.bu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 10.0% | 60 B |     1 | `Float64Array ←.mu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 10.0% | 60 B |     1 | `Float64Array ←.wu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| 10.0% | 60 B |     1 | `Float64Array ←.bu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| 10.0% | 60 B |     1 | `Float64Array ←._u– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 10.0% | 60 B |     1 | `Float64Array ←.xu– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `T` (`./node_modules/d3/dist/d3.min.js:2:3159`)
 
 |     % | Size | Nodes | Path                                                                         |
 | ----: | ---: | ----: | ---------------------------------------------------------------------------- |
-| 20.0% | 52 B |     1 | `T ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| 20.0% | 52 B |     1 | `T ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 20.0% | 52 B |     1 | `T ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| 20.0% | 52 B |     1 | `T ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 20.0% | 52 B |     1 | `T ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 20.0% | 52 B |     1 | `T ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 20.0% | 52 B |     1 | `T ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 20.0% | 52 B |     1 | `T ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Map` (`<unknown>`)
 
-|     % | Size | Nodes | Path                                                                                                                                       |
-| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 37.5% | 84 B |     3 | `Map ←(several paths)– (GC root)`                                                                                                          |
-|  7.1% | 16 B |     1 | `Map ←._intern– InternMap (./node_modules/d3/dist/d3.min.js:2:3622) ←.hashtagCounts– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  7.1% | 16 B |     1 | `Map ←.s– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                              |
-|  7.1% | 16 B |     1 | `Map ←.h– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                              |
-|  7.1% | 16 B |     1 | `Map ←.p– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                              |
+|     % | Size | Nodes | Path                                                                          |
+| ----: | ---: | ----: | ----------------------------------------------------------------------------- |
+| 37.5% | 84 B |     3 | `Map ←(several paths)– (GC root)`                                             |
+|  7.1% | 16 B |     1 | `Map ←.#e– v ←.customQuerySelectors– Object`                                  |
+|  7.1% | 16 B |     1 | `Map ←.L– system / Context ←(several paths)– Object`                          |
+|  7.1% | 16 B |     1 | `Map ←._– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  7.1% | 16 B |     1 | `Map ←.h– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Ar` (`./node_modules/d3/dist/d3.min.js:2:40001`)
 
@@ -431,8 +431,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 41.7% | 60 B |     1 | `Ar ←.n– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:46615) ←.interpolateCubehelixDefault– Object ←.d3– Window / http://127.0.0.1:52789` |
 | 19.4% | 28 B |     1 | `Ar ←.um– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                            |
-| 19.4% | 28 B |     1 | `Ar ←.n– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:46615) ←.interpolateWarm– Object ←.d3– Window / http://127.0.0.1:52789`             |
 | 19.4% | 28 B |     1 | `Ar ←.n– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:46615) ←.interpolateCool– Object ←.d3– Window / http://127.0.0.1:52789`             |
+| 19.4% | 28 B |     1 | `Ar ←.n– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:46615) ←.interpolateWarm– Object ←.d3– Window / http://127.0.0.1:52789`             |
 
 ##### `ye` (`./node_modules/d3/dist/d3.min.js:2:30261`)
 
@@ -456,14 +456,6 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 80.8% | 84 B |     3 | `Promise ←(several paths)– (GC root)` |
 | 19.2% | 20 B |     1 | `Promise ← (GC root)`                 |
 
-##### `WeakSet` (`<unknown>`)
-
-|     % | Size | Nodes | Path                                                       |
-| ----: | ---: | ----: | ---------------------------------------------------------- |
-| 56.0% | 56 B |     2 | `WeakSet ←.prototype– WeakSet ←(several paths)– (GC root)` |
-| 28.0% | 28 B |     1 | `WeakSet ←(several paths)– (GC root)`                      |
-| 16.0% | 16 B |     1 | `WeakSet ←.W– system / Context ←(several paths)– Object`   |
-
 ##### `WeakMap` (`<unknown>`)
 
 |     % | Size | Nodes | Path                                                       |
@@ -471,6 +463,14 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 56.0% | 56 B |     2 | `WeakMap ←.prototype– WeakMap ←(several paths)– (GC root)` |
 | 28.0% | 28 B |     1 | `WeakMap ←(several paths)– (GC root)`                      |
 | 16.0% | 16 B |     1 | `WeakMap ←.I– system / Context ←(several paths)– Object`   |
+
+##### `WeakSet` (`<unknown>`)
+
+|     % | Size | Nodes | Path                                                       |
+| ----: | ---: | ----: | ---------------------------------------------------------- |
+| 56.0% | 56 B |     2 | `WeakSet ←.prototype– WeakSet ←(several paths)– (GC root)` |
+| 28.0% | 28 B |     1 | `WeakSet ←(several paths)– (GC root)`                      |
+| 16.0% | 16 B |     1 | `WeakSet ←.W– system / Context ←(several paths)– Object`   |
 
 ##### `Generator` (`<unknown>`)
 
@@ -480,24 +480,24 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 29.2% | 28 B |     1 | `Generator ←(several paths)– (GC root)`                 |
 | 12.5% | 12 B |     1 | `Generator ←.__proto__– Generator (./workload.mjs:1:1)` |
 
+##### `Async-from-Sync Iterator` (`<unknown>`)
+
+|      % | Size | Nodes | Path                                                 |
+| -----: | ---: | ----: | ---------------------------------------------------- |
+| 100.0% | 84 B |     3 | `Async-from-Sync Iterator ←.prototype– system / Map` |
+
+##### `AsyncDisposableStack` (`<unknown>`)
+
+|      % | Size | Nodes | Path                                                                                 |
+| -----: | ---: | ----: | ------------------------------------------------------------------------------------ |
+| 100.0% | 84 B |     3 | `AsyncDisposableStack ←.prototype– AsyncDisposableStack ←(several paths)– (GC root)` |
+
 ##### `AsyncGenerator` (`<unknown>`)
 
 |     % | Size | Nodes | Path                                         |
 | ----: | ---: | ----: | -------------------------------------------- |
 | 66.7% | 56 B |     2 | `AsyncGenerator ← (GC root)`                 |
 | 33.3% | 28 B |     1 | `AsyncGenerator ←(several paths)– (GC root)` |
-
-##### `Map Iterator` (`<unknown>`)
-
-|      % | Size | Nodes | Path                       |
-| -----: | ---: | ----: | -------------------------- |
-| 100.0% | 84 B |     3 | `Map Iterator ← (GC root)` |
-
-##### `Set Iterator` (`<unknown>`)
-
-|      % | Size | Nodes | Path                       |
-| -----: | ---: | ----: | -------------------------- |
-| 100.0% | 84 B |     3 | `Set Iterator ← (GC root)` |
 
 ##### `Array Iterator` (`<unknown>`)
 
@@ -580,8 +580,8 @@ Categories accounting for at least 1.0% of self size.
 |  0.2% | 5.91 KiB |        37 | `Error`                           | `<unknown>`                                 |
 |  0.2% | 5.64 KiB |         1 | `Document`                        | `<unknown>`                                 |
 |  0.2% |  5.6 KiB |        14 | `ArrayBuffer`                     | `<unknown>`                                 |
-|  0.2% | 5.23 KiB |        36 | `TypedArray`                      | `<unknown>`                                 |
 |  0.2% | 5.23 KiB |       103 | `Date`                            | `<unknown>`                                 |
+|  0.2% | 5.23 KiB |        36 | `TypedArray`                      | `<unknown>`                                 |
 |  0.2% | 5.13 KiB |        12 | `Map`                             | `<unknown>`                                 |
 |  0.2% | 5.09 KiB |         3 | `Math`                            | `<unknown>`                                 |
 |  0.2% | 4.79 KiB |         3 | `console`                         | `<unknown>`                                 |
@@ -647,8 +647,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ----: | ------: | ----: | ---------------------------------------------------------------------------------------------------- |
 | 99.8% | 482 KiB |     1 | `SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`         |
 |  0.2% |   780 B |     1 | `SVGSVGElement ←(several paths)– (GC root)`                                                          |
-| <0.1% |    16 B |     1 | `SVGSVGElement ←[4]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)` |
 | <0.1% |    16 B |     1 | `SVGSVGElement ←.491– array`                                                                         |
+| <0.1% |    16 B |     1 | `SVGSVGElement ←[4]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)` |
 
 ##### `SVGGElement` (`<unknown>`)
 
@@ -687,8 +687,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 52.3% | 63.2 KiB |    98 | `SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`              |
 | 44.7% |   54 KiB |    98 | `SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`       |
 |  0.7% |    920 B |     1 | `system / Map ←(several SVGCircleElement paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  0.5% |    660 B |     1 | `SVGCircleElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
 |  0.5% |    660 B |     1 | `SVGCircleElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
+|  0.5% |    660 B |     1 | `SVGCircleElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
 
 ##### `SVGRectElement` (`<unknown>`)
 
@@ -697,28 +697,28 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 81.0% | 80.2 KiB |   105 | `SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`              |
 | 12.5% | 12.4 KiB |   106 | `Qd ←(several SVGRectElement paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`           |
 |  1.7% | 1.65 KiB |    10 | `system / Map ←(several SVGRectElement paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  1.6% | 1.62 KiB |     2 | `SVGRectElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
 |  1.6% | 1.62 KiB |     2 | `SVGRectElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
+|  1.6% | 1.62 KiB |     2 | `SVGRectElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                          |
 
 ##### `SVGAnimatedLength` (`<unknown>`)
 
-|    % |     Size | Nodes | Path                                                                                                                                                                                 |
-| ---: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[7]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[6]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[5]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[10]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[9]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`  |
+|    % |     Size | Nodes | Path                                                                                                                                                                                |
+| ---: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[5]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[6]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[7]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[8]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 7.0% | 6.56 KiB |   105 | `SVGAnimatedLength ←[9]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 
 ##### `Window` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                 |
 | ----: | -------: | ----: | ------------------------------------ |
 | 70.2% | 52.1 KiB |     2 | `Window ←(several paths)– array`     |
-| 13.2% | 9.79 KiB |     1 | `Window ←.77– array`                 |
 | 13.2% | 9.79 KiB |     1 | `Window ←.205– array`                |
+| 13.2% | 9.79 KiB |     1 | `Window ←.77– array`                 |
 |  3.3% | 2.45 KiB |     4 | `Window ←(several paths)– (GC root)` |
-|  0.1% |     56 B |     1 | `Window ←.76– array`                 |
+|  0.1% |     56 B |     1 | `Window ←.204– array`                |
 
 ##### `Window / ://` (`<unknown>`)
 
@@ -734,27 +734,27 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 14.5% | 6.63 KiB |     8 | `SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.4% | 2.47 KiB |     3 | `SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.9% |    876 B |     1 | `SVGTextElement ←[6]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
-|  1.8% |    844 B |     1 | `SVGTextElement ←[5]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.8% |    844 B |     1 | `SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `SVGAnimatedString` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                          |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 14.9% | 5.74 KiB |   105 | `SVGAnimatedString ←[13]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
-| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[5]– SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`   |
-| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 | 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[6]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                         |
+| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
 | 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[10]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+| 13.9% | 5.36 KiB |    98 | `SVGAnimatedString ←[5]– SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`   |
 
 ##### `SVGAnimatedTransformList` (`<unknown>`)
 
-|     % |     Size | Nodes | Path                                                                                                                                                                                                          |
-| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 17.4% | 6.56 KiB |   105 | `SVGAnimatedTransformList ←[12]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`           |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                                  |
-| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                  |
-|  7.1% | 2.69 KiB |    43 | `SVGAnimatedTransformList ←[12]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|     % |     Size | Nodes | Path                                                                                                                                                                                                |
+| ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 17.4% | 6.56 KiB |   105 | `SVGAnimatedTransformList ←[12]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`         |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                        |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`        |
+| 16.2% | 6.13 KiB |    98 | `SVGAnimatedTransformList ←[9]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|  7.1% | 2.69 KiB |    43 | `SVGAnimatedTransformList ←[5]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 
 ##### `SVGLineElement` (`<unknown>`)
 
@@ -764,15 +764,15 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  6.4% | 1.86 KiB |     3 | `SVGLineElement ←[7]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  0.8% |    244 B |     1 | `SVGLineElement ←(several paths)– (GC root)`                                                                                                                                  |
 |  0.2% |     72 B |     1 | `system / Map ←(several SVGLineElement paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                                    |
-|  0.1% |     16 B |     1 | `SVGLineElement ←[8]– InternalNode ←[1]– InternalNode ←[1]– InternalNode ←(several paths)– (GC root)`                                                                         |
+|  0.1% |     16 B |     1 | `SVGLineElement ←.509– array`                                                                                                                                                 |
 
 ##### `SVGTitleElement` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                                                                                                                                                |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 97.2% | 27.9 KiB |    98 | `SVGTitleElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  1.0% |    292 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[4]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.0% |    292 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[3]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
+|  1.0% |    292 B |     1 | `SVGTitleElement ←[8]– SVGGElement ←[4]– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  0.5% |    148 B |     1 | `SVGTitleElement ←(several paths)– (GC root)`                                                                                                                       |
 |  0.2% |     72 B |     1 | `system / Map ←(several SVGTitleElement paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`      |
 
@@ -781,8 +781,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |     Size | Nodes | Path                                                                                                                                                                                                  |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 27.0% | 6.56 KiB |   105 | `SVGAnimatedNumber ←[11]– SVGRectElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                  |
-| 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
 | 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                 |
+| 25.2% | 6.13 KiB |    98 | `SVGAnimatedNumber ←[8]– SVGCircleElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←[10]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`          |
 | 11.1% | 2.69 KiB |    43 | `SVGAnimatedNumber ←[9]– SVGLineElement ←[7]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  5.4% | 1.31 KiB |    21 | `SVGAnimatedNumber ←[6]– SVGPathElement ←(several paths)– SVGGElement ←[11]– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                              |
 
@@ -800,11 +800,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                      |
 | ----: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[5]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[6]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[7]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
-|  3.4% |    512 B |     8 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
+| 18.5% | 2.69 KiB |    43 | `SVGAnimatedLengthList ←[8]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+|  3.4% |    512 B |     8 | `SVGAnimatedLengthList ←[5]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 
 ##### `Text` (`<unknown>`)
 
@@ -814,7 +814,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  8.7% |    880 B |    11 | `Text ←[14]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 |  6.3% |    640 B |     8 | `Text ←[14]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  2.4% |    240 B |     3 | `Text ←[14]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
-|  0.8% |     80 B |     1 | `Text ←[14]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  0.8% |     80 B |     1 | `Text ←[14]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `Object / ` (`<unknown>`)
 
@@ -827,10 +827,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 |    % |  Size | Nodes | Path                                                            |
 | ---: | ----: | ----: | --------------------------------------------------------------- |
 | 7.9% | 480 B |     3 | `Error ←.prototype– AggregateError ←(several paths)– (GC root)` |
-| 7.9% | 480 B |     3 | `Error ←.prototype– SyntaxError ←(several paths)– (GC root)`    |
-| 7.9% | 480 B |     3 | `Error ←.prototype– TypeError ←(several paths)– (GC root)`      |
-| 7.9% | 480 B |     3 | `Error ←.prototype– ReferenceError ←(several paths)– (GC root)` |
-| 7.9% | 480 B |     3 | `Error ←.prototype– URIError ←(several paths)– (GC root)`       |
+| 7.9% | 480 B |     3 | `Error ←.prototype– CompileError ←(several paths)– (GC root)`   |
+| 7.9% | 480 B |     3 | `Error ←.prototype– EvalError ←(several paths)– (GC root)`      |
+| 7.9% | 480 B |     3 | `Error ←.prototype– LinkError ←(several paths)– (GC root)`      |
+| 7.9% | 480 B |     3 | `Error ←.prototype– RangeError ←(several paths)– (GC root)`     |
 
 ##### `Document` (`<unknown>`)
 
@@ -845,8 +845,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 36.6% | 2.05 KiB |     1 | `ArrayBuffer ←.buffer– Uint32Array ←.Au– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                           |
 | 28.1% | 1.57 KiB |     3 | `ArrayBuffer ←(several paths)– (GC root)`                                                                                                                              |
 |  5.4% |    308 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  5.4% |    308 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 |  5.4% |    308 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  5.4% |    308 B |     1 | `ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `HTMLDocument` (`<unknown>`)
 
@@ -856,20 +856,20 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  1.3% |     72 B |     1 | `system / Map ←(several HTMLDocument paths)– (GC root)` |
 |  0.3% |     16 B |     1 | `HTMLDocument ←.155– array`                             |
 
-##### `TypedArray` (`<unknown>`)
-
-|      % |     Size | Nodes | Path                                     |
-| -----: | -------: | ----: | ---------------------------------------- |
-| 100.0% | 5.23 KiB |    36 | `TypedArray ←(several paths)– (GC root)` |
-
 ##### `Date` (`<unknown>`)
 
 |     % |     Size | Nodes | Path                                                                                                                                                          |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 97.1% | 5.08 KiB |   100 | `Date ←.created– Object ←(several paths)– Object ←.__retained– Window / http://127.0.0.1:52789`                                                               |
-|  1.0% |     52 B |     1 | `Date ←.Xg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
 |  1.0% |     52 B |     1 | `Date ←.Gg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
+|  1.0% |     52 B |     1 | `Date ←.Xg– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                               |
 |  1.0% |     52 B |     1 | `Date ←.__data__– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
+
+##### `TypedArray` (`<unknown>`)
+
+|      % |     Size | Nodes | Path                                     |
+| -----: | -------: | ----: | ---------------------------------------- |
+| 100.0% | 5.23 KiB |    36 | `TypedArray ←(several paths)– (GC root)` |
 
 ##### `Map` (`<unknown>`)
 
@@ -885,21 +885,21 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                           |
 | ----: | -------: | ----: | ---------------------------------------------- |
-| 35.7% | 1.82 KiB |     1 | `Math ←.Math– Window / ://`                    |
 | 35.7% | 1.82 KiB |     1 | `Math ←.Math– Object / `                       |
+| 35.7% | 1.82 KiB |     1 | `Math ←.Math– Window / ://`                    |
 | 28.6% | 1.46 KiB |     1 | `Math ←.Math– Window / http://127.0.0.1:52789` |
-|  0.0% |      0 B |     1 | `trunc ←(several Math paths)– (GC root)`       |
-|  0.0% |      0 B |     1 | `tanh ←(several Math paths)– (GC root)`        |
+|  0.0% |      0 B |     1 | `acos ←(several Math paths)– (GC root)`        |
+|  0.0% |      0 B |     1 | `acosh ←(several Math paths)– (GC root)`       |
 
 ##### `console` (`<unknown>`)
 
-|      % |     Size | Nodes | Path                                            |
-| -----: | -------: | ----: | ----------------------------------------------- |
-| 100.0% | 4.79 KiB |     3 | `console ←(several paths)– (GC root)`           |
-|   0.0% |      0 B |     1 | `context ←(several console paths)– (GC root)`   |
-|   0.0% |      0 B |     1 | `timeStamp ←(several console paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `timeEnd ←(several console paths)– (GC root)`   |
-|   0.0% |      0 B |     1 | `timeLog ←(several console paths)– (GC root)`   |
+|      % |     Size | Nodes | Path                                          |
+| -----: | -------: | ----: | --------------------------------------------- |
+| 100.0% | 4.79 KiB |     3 | `console ←(several paths)– (GC root)`         |
+|   0.0% |      0 B |     1 | `assert ←(several console paths)– (GC root)`  |
+|   0.0% |      0 B |     1 | `clear ←(several console paths)– (GC root)`   |
+|   0.0% |      0 B |     1 | `context ←(several console paths)– (GC root)` |
+|   0.0% |      0 B |     1 | `count ←(several console paths)– (GC root)`   |
 
 ##### `HTMLElement` (`<unknown>`)
 
@@ -912,10 +912,10 @@ Retainer paths with the largest contribution to each constructor's retained size
 |      % |     Size | Nodes | Path                                                          |
 | -----: | -------: | ----: | ------------------------------------------------------------- |
 | 100.0% | 4.48 KiB |     3 | `Intl.Locale ←.prototype– Locale ←(several paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `getWeekInfo ←(several Intl.Locale paths)– (GC root)`         |
-|   0.0% |      0 B |     1 | `getTextInfo ←(several Intl.Locale paths)– (GC root)`         |
-|   0.0% |      0 B |     1 | `getTimeZones ←(several Intl.Locale paths)– (GC root)`        |
-|   0.0% |      0 B |     1 | `getNumberingSystems ←(several Intl.Locale paths)– (GC root)` |
+|   0.0% |      0 B |     1 | `get baseName ←(several Intl.Locale paths)– (GC root)`        |
+|   0.0% |      0 B |     1 | `get calendar ←(several Intl.Locale paths)– (GC root)`        |
+|   0.0% |      0 B |     1 | `get calendars ←(several Intl.Locale paths)– (GC root)`       |
+|   0.0% |      0 B |     1 | `get caseFirst ←(several Intl.Locale paths)– (GC root)`       |
 
 ##### `String` (`<unknown>`)
 
@@ -923,19 +923,19 @@ Retainer paths with the largest contribution to each constructor's retained size
 | -----: | -------: | ----: | ------------------------------------------------------ |
 | 100.0% | 4.34 KiB |     3 | `String ←(several paths)– (GC root)`                   |
 |   0.0% |      0 B |     1 | `[Symbol.iterator] ←(several String paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `valueOf ←(several String paths)– (GC root)`           |
-|   0.0% |      0 B |     1 | `toLocaleUpperCase ←(several String paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `toLocaleLowerCase ←(several String paths)– (GC root)` |
+|   0.0% |      0 B |     1 | `anchor ←(several String paths)– (GC root)`            |
+|   0.0% |      0 B |     1 | `at ←(several String paths)– (GC root)`                |
+|   0.0% |      0 B |     1 | `big ←(several String paths)– (GC root)`               |
 
 ##### `DataView` (`<unknown>`)
 
-|      % |     Size | Nodes | Path                                                |
-| -----: | -------: | ----: | --------------------------------------------------- |
-| 100.0% | 4.02 KiB |     3 | `DataView ←(several paths)– (GC root)`              |
-|   0.0% |      0 B |     1 | `setBigUint64 ←(several DataView paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `getBigUint64 ←(several DataView paths)– (GC root)` |
-|   0.0% |      0 B |     1 | `setBigInt64 ←(several DataView paths)– (GC root)`  |
-|   0.0% |      0 B |     1 | `getBigInt64 ←(several DataView paths)– (GC root)`  |
+|      % |     Size | Nodes | Path                                                  |
+| -----: | -------: | ----: | ----------------------------------------------------- |
+| 100.0% | 4.02 KiB |     3 | `DataView ←(several paths)– (GC root)`                |
+|   0.0% |      0 B |     1 | `get buffer ←(several DataView paths)– (GC root)`     |
+|   0.0% |      0 B |     1 | `get byteLength ←(several DataView paths)– (GC root)` |
+|   0.0% |      0 B |     1 | `get byteOffset ←(several DataView paths)– (GC root)` |
+|   0.0% |      0 B |     1 | `getBigInt64 ←(several DataView paths)– (GC root)`    |
 
 ##### `ye` (`./node_modules/d3/dist/d3.min.js:2:30261`)
 
@@ -950,18 +950,18 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 74.1% | 2.69 KiB |    43 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[8]– SVGGElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 13.8% |    512 B |     8 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.2% |    192 B |     3 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
-|  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 |  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |     64 B |     1 | `SVGAnimatedNumberList ←[9]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `system / JSArrayBufferData` (`<unknown>`)
 
 |     % |  Size | Nodes | Path                                                                                                                                                                                                               |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 57.7% | 2 KiB |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Uint32Array ←.Au– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                           |
+|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 |  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 |  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+|  7.2% | 256 B |     1 | `system / JSArrayBufferData ←.backing_store– ArrayBuffer ←.buffer– Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Element` (`<unknown>`)
 
@@ -977,17 +977,17 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 13.8% |    448 B |     8 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←(several paths)– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                   |
 |  5.2% |    168 B |     3 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[8]– SVGGElement ←[8]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`             |
 |  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[3]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
-|  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[6]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
+|  1.7% |     56 B |     1 | `SVGAnimatedEnumeration ←[11]– SVGTextElement ←[4]– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                               |
 
 ##### `Float64Array` (`<unknown>`)
 
 |     % |  Size | Nodes | Path                                                                                                                                             |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.Gh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
+| 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.ih– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.rh– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 | 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.us– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| 13.3% | 368 B |     1 | `Float64Array ←._partials– T (./node_modules/d3/dist/d3.min.js:2:3159) ←.as– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
 
 ##### `Uint32Array` (`<unknown>`)
 
@@ -1020,14 +1020,14 @@ Functions with the most instance bytes, including nodes only the instances keep 
 | 0.4% |   11 KiB |     32 B |         1 |     1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:233448` | `(anonymous) ←.forceManyBody– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                    |
 | 0.4% |   11 KiB |     32 B |         1 |     1 | `Q`           | `./node_modules/d3/dist/d3.min.js:2:6993`   | `Q ←.bin– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                                        |
 | 0.3% | 9.69 KiB |     32 B |         1 |     1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:231022` | `(anonymous) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                     |
-| 0.3% | 9.39 KiB | 2.53 KiB |        81 |    81 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:40205`  | `(anonymous) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789`                                                      |
+| 0.3% | 9.39 KiB | 2.53 KiB |        81 |    81 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:40205`  | `(anonymous) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789`                                                          |
 | 0.3% | 9.22 KiB | 1.27 KiB |        44 |    21 | `(anonymous)` | `<unknown>`                                 | `(anonymous) ←(several paths)– (GC root)`                                                                                                                                                                                      |
 | 0.3% | 8.99 KiB |     32 B |         1 |     1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:235437` | `(anonymous) ←.forceSimulation– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                  |
 | 0.3% | 8.83 KiB |     84 B |         3 |     1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:11875`  | `(anonymous) ←.__axis– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789`                                                                               |
 | 0.3% | 8.69 KiB |     96 B |         3 |     1 | `l`           | `./node_modules/d3/dist/d3.min.js:2:155023` | `l ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:11875) ←.__axis– SVGGElement ←(several paths)– SVGSVGElement ←[0]– Array ←.detached– Object ←.__retained– Window / http://127.0.0.1:52789` |
 | 0.3% |  8.4 KiB |     28 B |         1 |     1 | `_init`       | `./node_modules/d3/dist/d3.min.js:2:94846`  | `_init ←._init– Object ←.prototype– Lu (./node_modules/d3/dist/d3.min.js:2:94618) ←.Delaunay– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                    |
 | 0.3% | 7.95 KiB |    864 B |        27 |     9 | `i`           | `./node_modules/d3/dist/d3.min.js:2:159016` | `i ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                          |
-| 0.3% | 7.89 KiB |    448 B |        14 |    14 | `safe`        | `extensions::SafeBuiltins:26:22`            | `safe ←.<symbol extensions::SafeBuiltins::Array>– Window / http://127.0.0.1:52789`                                                                                                                                             |
+| 0.3% | 7.89 KiB |    448 B |        14 |    14 | `safe`        | `extensions::SafeBuiltins:26:22`            | `safe ←.<symbol extensions::SafeBuiltins::Array>– Window / ://`                                                                                                                                                                |
 
 ### Retained nodes
 
@@ -1047,10 +1047,10 @@ Retained nodes with the largest contribution to each function's retained size.
 
 |    % |     Self | Retained | Name                 | Location    | Path                                                                                                                                                                                              |
 | ---: | -------: | -------: | -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolateViridis– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolatePlasma– Object ←.d3– Window / http://127.0.0.1:52789`  |
-| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolateMagma– Object ←.d3– Window / http://127.0.0.1:52789`   |
 | 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolateInferno– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolateMagma– Object ←.d3– Window / http://127.0.0.1:52789`   |
+| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolatePlasma– Object ←.d3– Window / http://127.0.0.1:52789`  |
+| 4.1% | 1.01 KiB | 1.01 KiB | `(object elements)`  | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:186206) ←.interpolateViridis– Object ←.d3– Window / http://127.0.0.1:52789` |
 | 0.2% |     56 B |     56 B | `system / ScopeInfo` | `<unknown>` | `system / ScopeInfo ←(several (anonymous) paths)– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                   |
 
 #### `iu` (`./node_modules/d3/dist/d3.min.js:2:76774`)
@@ -1059,8 +1059,8 @@ Retained nodes with the largest contribution to each function's retained size.
 | ----: | -------: | -------: | ------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 20.2% | 4.84 KiB | 5.16 KiB | `(BASELINE instruction stream)` | `<unknown>` | `(BASELINE instruction stream) ←.instruction_stream– (BASELINE code) ←.trusted_function_data– (shared function info) ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789` |
 | 12.2% | 2.94 KiB |  3.2 KiB | `(instruction stream for p)`    | `<unknown>` | `(instruction stream for p) ←.instruction_stream– (code for p) ←.trusted_function_data– p ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789`                            |
-|  4.7% | 1.13 KiB | 1.21 KiB | `(instruction stream for o)`    | `<unknown>` | `(instruction stream for o) ←.instruction_stream– (code for o) ←.trusted_function_data– o ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789`                            |
 |  4.7% | 1.13 KiB | 1.21 KiB | `(BASELINE instruction stream)` | `<unknown>` | `(BASELINE instruction stream) ←.instruction_stream– (BASELINE code) ←.trusted_function_data– (shared function info) ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789` |
+|  4.7% | 1.13 KiB | 1.21 KiB | `(instruction stream for o)`    | `<unknown>` | `(instruction stream for o) ←.instruction_stream– (code for o) ←.trusted_function_data– o ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789`                            |
 |  3.5% |    864 B |    956 B | `(BASELINE instruction stream)` | `<unknown>` | `(BASELINE instruction stream) ←.instruction_stream– (BASELINE code) ←.trusted_function_data– (shared function info) ←(several paths)– iu (./node_modules/d3/dist/d3.min.js:2:76774) ←(several paths)– Window / http://127.0.0.1:52789` |
 
 #### `qu` (`./node_modules/d3/dist/d3.min.js:2:87884`)
@@ -1105,13 +1105,13 @@ Retained nodes with the largest contribution to each function's retained size.
 
 #### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:41766`)
 
-|    % | Self | Retained | Name                       | Location    | Path                                                                                                                                                                                                                                                                                      |
-| ---: | ---: | -------: | -------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.6% | 68 B |     68 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←(several (anonymous) paths)– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                         |
-| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.u– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateRdYlGn– Object ←.d3– Window / http://127.0.0.1:52789`   |
+|    % | Self | Retained | Name                       | Location    | Path                                                                                                                                                                                                                                                                                  |
+| ---: | ---: | -------: | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.6% | 68 B |     68 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←(several (anonymous) paths)– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                                                     |
+| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.u– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.4% | 52 B |     52 B | `(object elements)`        | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolatePRGn– Object ←.d3– Window / http://127.0.0.1:52789` |
 
 #### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:223109`)
 
@@ -1149,19 +1149,19 @@ Retained nodes with the largest contribution to each function's retained size.
 | ----: | -------: | -------: | ---------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 18.1% | 1.75 KiB | 1.92 KiB | `(instruction stream for g)` | `<unknown>` | `(instruction stream for g) ←.instruction_stream– (code for g) ←.trusted_function_data– g ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789` |
 | 17.7% | 1.72 KiB | 1.82 KiB | `(instruction stream for a)` | `<unknown>` | `(instruction stream for a) ←.instruction_stream– (code for a) ←.trusted_function_data– a ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789` |
-|  7.7% |    768 B |    844 B | `(instruction stream for u)` | `<unknown>` | `(instruction stream for u) ←.instruction_stream– (code for u) ←.trusted_function_data– u ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789` |
 |  7.7% |    768 B |    828 B | `(instruction stream for c)` | `<unknown>` | `(instruction stream for c) ←.instruction_stream– (code for c) ←.trusted_function_data– c ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789` |
+|  7.7% |    768 B |    844 B | `(instruction stream for u)` | `<unknown>` | `(instruction stream for u) ←.instruction_stream– (code for u) ←.trusted_function_data– u ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789` |
 |  4.3% |    428 B |    484 B | `system / BytecodeArray`     | `<unknown>` | `system / BytecodeArray ←.interpreter_data– (code for g) ←.trusted_function_data– g ←(several paths)– (anonymous) (./node_modules/d3/dist/d3.min.js:2:231022) ←.forceCollide– Object ←.d3– Window / http://127.0.0.1:52789`       |
 
 #### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:40205`)
 
-|    % | Self | Retained | Name                | Location    | Path                                                                                                                                                                                                                                                                                      |
-| ---: | ---: | -------: | ------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.u– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateSpectral– Object ←.d3– Window / http://127.0.0.1:52789` |
-| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.u– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateRdYlGn– Object ←.d3– Window / http://127.0.0.1:52789`   |
-| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateRdYlGn– Object ←.d3– Window / http://127.0.0.1:52789`   |
+|    % | Self | Retained | Name                | Location    | Path                                                                                                                                                                                                                                                                                  |
+| ---: | ---: | -------: | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.u– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolateBrBG– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.a– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolatePRGn– Object ←.d3– Window / http://127.0.0.1:52789` |
+| 0.5% | 52 B |     52 B | `(object elements)` | `<unknown>` | `(object elements) ←.elements– Array ←.t– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:40205) ←.o– system / Context ←.context– (anonymous) (./node_modules/d3/dist/d3.min.js:2:41766) ←.interpolatePRGn– Object ←.d3– Window / http://127.0.0.1:52789` |
 
 #### `(anonymous)` (`<unknown>`)
 
@@ -1227,11 +1227,11 @@ Retained nodes with the largest contribution to each function's retained size.
 
 |    % |  Self | Retained | Name                       | Location    | Path                                                                                                                                                                             |
 | ---: | ----: | -------: | -------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 5.1% | 416 B |    416 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Array>– Window / http://127.0.0.1:52789`                            |
 | 5.1% | 416 B |    416 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Array>– Window / ://`                                               |
-| 2.2% | 176 B |    176 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Object>– Window / http://127.0.0.1:52789` |
+| 5.1% | 416 B |    416 B | `(object properties)`      | `<unknown>` | `(object properties) ←.properties– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Array>– Window / http://127.0.0.1:52789`                            |
 | 2.2% | 176 B |    176 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Object>– Window / ://`                    |
-| 1.9% | 152 B |    152 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::String>– Window / http://127.0.0.1:52789` |
+| 2.2% | 176 B |    176 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::Object>– Window / http://127.0.0.1:52789` |
+| 1.9% | 152 B |    152 B | `system / DescriptorArray` | `<unknown>` | `system / DescriptorArray ←.descriptors– system / Map ←.map– safe (extensions::SafeBuiltins:26:22) ←.<symbol extensions::SafeBuiltins::String>– Window / ://`                    |
 
 ## Largest strings
 
@@ -1248,7 +1248,7 @@ Categories accounting for at least 1.0% of self size.
 |  0.3% | 9.54 KiB |         1 |     1 | `(() => {\n      const module = {};\n      "use stri…`   | `(() => {\n      const module = {};\n      "use stri… ←.source– code ←(several paths)– Object`                                                          |
 |  0.1% | 3.15 KiB |         1 |     1 | `(function() {\n'use strict';\nnative function Apply…`   | `(function() {\n'use strict';\nnative function Apply… ←(several paths)– (GC root)`                                                                      |
 |  0.1% | 1.72 KiB |         1 |     1 | `(function addPageBinding(type, name, prefix) {\n  …`    | `(function addPageBinding(type, name, prefix) {\n  … ←.source– code ←.script– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789` |
-| <0.1% |    480 B |        24 |    24 | `#f7f7f7`                                                | `#f7f7f7 ←[1]– Array ←[3]– Array ←.schemePRGn– Object ←.d3– Window / http://127.0.0.1:52789`                                                            |
+| <0.1% |    480 B |        24 |    24 | `#f7f7f7`                                                | `#f7f7f7 ←[0]– Array ←[4]– Array ←.schemeGreys– Object ←.d3– Window / http://127.0.0.1:52789`                                                           |
 | <0.1% |    360 B |        18 |    18 | `#fdae61`                                                | `#fdae61 ←[1]– Array ←[4]– Array ←.schemeRdYlBu– Object ←.d3– Window / http://127.0.0.1:52789`                                                          |
 | <0.1% |    332 B |         1 |     1 | `ROMって楽しんでいる部分もあり無言フォロー多めですすみません…。ツイート数多め・あらぶり多めなの…`     | `ROMって楽しんでいる部分もあり無言フォロー多めですすみません…。ツイート数多め・あらぶり多めなの… ←(several paths)– (GC root)`                                                                        |
 | <0.1% |    332 B |         1 |     1 | `アッサム山中の趣味用アカ。当分の間、選挙啓発用としても使っていきます。このアカウントがアッサム山中…`     | `アッサム山中の趣味用アカ。当分の間、選挙啓発用としても使っていきます。このアカウントがアッサム山中… ←(several paths)– (GC root)`                                                                        |
@@ -1257,14 +1257,14 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |    324 B |         1 |     1 | `ﾟ.＊97line おさらに貢いでる系女子＊.゜                         …`     | `ﾟ.＊97line おさらに貢いでる系女子＊.゜                         … ←(several paths)– (GC root)`                                                                        |
 | <0.1% |    312 B |         1 |     1 | `ニコ動で踊り手やってます!!応援本当に嬉しいですありがとうございます!!　ぽっちゃりだけど前向きに…`     | `ニコ動で踊り手やってます!!応援本当に嬉しいですありがとうございます!!　ぽっちゃりだけど前向きに… ←(several paths)– (GC root)`                                                                        |
 | <0.1% |    304 B |         1 |     1 | `【無断転載禁止･コピペ禁止・非公式RT禁止】【必読！】⇒ http://t.co/nuUvfUVD…`     | `【無断転載禁止･コピペ禁止・非公式RT禁止】【必読！】⇒ http://t.co/nuUvfUVD… ←(several paths)– (GC root)`                                                                        |
-| <0.1% |    300 B |         1 |     1 | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／…`     | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／… ←(several paths)– (GC root)`                                                                        |
-| <0.1% |    300 B |         1 |     1 | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み…` | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み… ←(several paths)– (GC root)`                                                                    |
-| <0.1% |    300 B |        15 |    15 | `#fc8d59`                                                | `#fc8d59 ←[4]– Array ←[9]– Array ←.schemeOrRd– Object ←.d3– Window / http://127.0.0.1:52789`                                                            |
+| <0.1% |    300 B |        15 |    15 | `#fc8d59`                                                | `#fc8d59 ←[2]– Array ←[4]– Array ←.schemeOrRd– Object ←.d3– Window / http://127.0.0.1:52789`                                                            |
 | <0.1% |    300 B |        15 |    15 | `#ffffbf`                                                | `#ffffbf ←[1]– Array ←[3]– Array ←.schemeRdYlBu– Object ←.d3– Window / http://127.0.0.1:52789`                                                          |
+| <0.1% |    300 B |         1 |     1 | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み…` | `@aym0566x \n\n名前:前田あゆみ\n第一印象:なんか怖っ！\n今の印象:とりあえずキモい。噛み… ←(several paths)– (GC root)`                                                                    |
+| <0.1% |    300 B |         1 |     1 | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／…`     | `bot遊びと実況が主目的の趣味アカウント。成人済♀。時々TLお騒がせします。リフォ率低いですがＦ／… ←(several paths)– (GC root)`                                                                        |
 | <0.1% |    296 B |         1 |     1 | `RT @AFmbsk: @samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印…`  | `RT @AFmbsk: @samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印… ←(several paths)– (GC root)`                                                                     |
 | <0.1% |    296 B |         1 |     1 | `ヤー・チャイカ。紫宝勢の末席くらいでQMAやってます。 \n9/13（土）「九州杯」今年も宜しくお願…`    | `ヤー・チャイカ。紫宝勢の末席くらいでQMAやってます。 \n9/13（土）「九州杯」今年も宜しくお願… ←(several paths)– (GC root)`                                                                       |
-| <0.1% |    292 B |         1 |     1 | `RT @oen_yakyu: ●継続試合（中京対崇徳）46回～　9時～\n　〈ラジオ中継〉\n　らじる…`   | `RT @oen_yakyu: ●継続試合（中京対崇徳）46回～　9時～\n　〈ラジオ中継〉\n　らじる… ←(several paths)– (GC root)`                                                                      |
-| <0.1% |    292 B |         1 |     1 | `湯の街の元勃酩姦なんちゃら大　赤い犬の犬（外資系）　肥後で緑ナンバー屋さん勤め\nくだらないことしか…`    | `湯の街の元勃酩姦なんちゃら大　赤い犬の犬（外資系）　肥後で緑ナンバー屋さん勤め\nくだらないことしか… ←(several paths)– (GC root)`                                                                       |
+| <0.1% |    292 B |         1 |     1 | `@kohecyan3 \n名前:上野滉平\n呼び方:うえの\n呼ばれ方:ずるかわ\n第一印象:過剰な俺イケ…` | `@kohecyan3 \n名前:上野滉平\n呼び方:うえの\n呼ばれ方:ずるかわ\n第一印象:過剰な俺イケ… ←(several paths)– (GC root)`                                                                    |
+| <0.1% |    292 B |         1 |     1 | `@samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印象☞平野から？！\n今の印…` | `@samao21718 \n呼び方☞まおちゃん\n呼ばれ方☞あーちゃん\n第一印象☞平野から？！\n今の印… ←(several paths)– (GC root)`                                                                    |
 
 #### Concatenated string
 
@@ -1273,20 +1273,20 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% | 140 B |         7 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– Pt ←.shared– Pt (./node_modules/d3/dist/d3.min.js:2:12026) ←.Pt– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                 |
 | <0.1% | 120 B |         6 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– Pt ←.shared– Pt (./node_modules/d3/dist/d3.min.js:2:12026) ←.Pt– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                 |
 | <0.1% | 100 B |         5 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– (shared function info) ←.shared– (anonymous) (./node_modules/d3/dist/d3.min.js:2:269731) ←.treemap– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                               |
-| <0.1% |  80 B |         4 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– Pt ←.shared– Pt (./node_modules/d3/dist/d3.min.js:2:12026) ←.Pt– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                 |
 | <0.1% |  80 B |         4 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– (shared function info) ←.shared– (anonymous) (./node_modules/d3/dist/d3.min.js:2:269731) ←.treemap– Object ←.d3– Window / http://127.0.0.1:52789`                                                                               |
-| <0.1% |  60 B |         3 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                  |
+| <0.1% |  80 B |         4 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– Pt ←.shared– Pt (./node_modules/d3/dist/d3.min.js:2:12026) ←.Pt– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                 |
 | <0.1% |  60 B |         3 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                                                  |
+| <0.1% |  60 B |         3 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                  |
 | <0.1% |  60 B |         3 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ←.second– (concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– Pt ←.shared– Pt (./node_modules/d3/dist/d3.min.js:2:12026) ←.Pt– system / Context ←(several paths)– Window / http://127.0.0.1:52789` |
-| <0.1% |  40 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– yg ←.shared– yg (./node_modules/d3/dist/d3.min.js:2:152861) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                       |
 | <0.1% |  40 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– yg ←.shared– yg (./node_modules/d3/dist/d3.min.js:2:152861) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                       |
 | <0.1% |  40 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– (shared function info) ←.shared– (anonymous) (./node_modules/d3/dist/d3.min.js:2:218154) ←.arc– Object ←.d3– Window / http://127.0.0.1:52789`                                                                                                                   |
 | <0.1% |  40 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– (shared function info) ←.shared– (anonymous) (./node_modules/d3/dist/d3.min.js:2:233448) ←.forceManyBody– Object ←.d3– Window / http://127.0.0.1:52789`                                                                              |
+| <0.1% |  40 B |         2 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ← (constant pool) ← system / BytecodeArray ←.trusted_function_data– yg ←.shared– yg (./node_modules/d3/dist/d3.min.js:2:152861) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                       |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                                                                                               |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                        |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                             |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– stringify ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                          |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithPreparseData ←.trusted_function_data– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                          |
+| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– (shared function info) ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                       |
 | <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– formatBody ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                                   |
 | <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / UncompiledDataWithoutPreparseData ←.trusted_function_data– formatRows ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                                                                                                                                                                   |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                        |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– (shared function info) ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                                        |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– appendChild ←.shared– appendChild (./node_modules/d3/dist/d3.min.js:2:21447) ←.appendChild– Object ←.prototype– nn (./node_modules/d3/dist/d3.min.js:2:17115) ←.nn– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                    |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– insertBefore ←.shared– insertBefore (./node_modules/d3/dist/d3.min.js:2:21520) ←.insertBefore– Object ←.prototype– nn (./node_modules/d3/dist/d3.min.js:2:17115) ←.nn– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                 |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ← system / ScopeInfo ←.name_or_scope_info– insertBefore ←.shared– insertBefore (./node_modules/d3/dist/d3.min.js:2:21520) ←.insertBefore– Object ←.prototype– nn (./node_modules/d3/dist/d3.min.js:2:17115) ←.nn– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                                                                 |
-| <0.1% |  20 B |         1 |     1 | `(concatenated string)` | `(concatenated string) ←.second– (concatenated string) ← system / ScopeInfo ←.name_or_scope_info– querySelector ←.shared– querySelector (./node_modules/d3/dist/d3.min.js:2:21587) ←.querySelector– Object ←.prototype– nn (./node_modules/d3/dist/d3.min.js:2:17115) ←.nn– system / Context ←(several paths)– Window / http://127.0.0.1:52789`                                                                              |

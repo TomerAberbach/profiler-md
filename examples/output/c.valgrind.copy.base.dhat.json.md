@@ -148,65 +148,42 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 Functions with the most bytes copied within the function and its callees. Every value includes callees.
 
-|      % |     Size | Copies | Function                                | Location                                  |
-| -----: | -------: | -----: | --------------------------------------- | ----------------------------------------- |
-| 100.0% |  118 KiB |    207 | `FIO_compressMultipleFilenames`         | `./programs/fileio.c`                     |
-| 100.0% |  118 KiB |    207 | `main`                                  | `./programs/zstdcli.c`                    |
-|  99.2% |  117 KiB |    128 | `FIO_compressZstdFrame`                 | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_internal`         | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_dstFile`          | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`                     |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressBlock_internal`           | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compress_frameChunk`              | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressEnd_public`               | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressStream_generic`           | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
-|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`          |
-|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore`          | `./lib/compress/zstd_compress.c`          |
-|  68.1% | 80.4 KiB |     48 | `ZSTD_compressLiterals`                 | `./lib/compress/zstd_compress_literals.c` |
-|  40.8% | 48.1 KiB |     32 | `HUF_compress_internal`                 | `./lib/compress/huf_compress.c`           |
-|  40.8% | 48.1 KiB |     32 | `HUF_compress4X_repeat`                 | `./lib/compress/huf_compress.c`           |
-|  24.6% | 29.1 KiB |     16 | `_IO_default_xsputn`                    | `libio/libio/genops.c`                    |
-|  24.6% | 29.1 KiB |     16 | `_IO_new_file_xsputn`                   | `libio/libio/fileops.c`                   |
-|  24.6% | 29.1 KiB |     16 | `_IO_file_xsputn@@GLIBC_2.17`           | `libio/libio/fileops.c`                   |
-
 #### Categories
 
 Categories accounting for at least 1.0% of self size.
 
 ##### Ours
 
-|      % |     Size | Copies | Function                                | Location                                  |
-| -----: | -------: | -----: | --------------------------------------- | ----------------------------------------- |
-| 100.0% |  118 KiB |    207 | `FIO_compressMultipleFilenames`         | `./programs/fileio.c`                     |
-| 100.0% |  118 KiB |    207 | `main`                                  | `./programs/zstdcli.c`                    |
-|  99.2% |  117 KiB |    128 | `FIO_compressZstdFrame`                 | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_internal`         | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_dstFile`          | `./programs/fileio.c`                     |
-|  99.2% |  117 KiB |    128 | `FIO_compressFilename_srcFile`          | `./programs/fileio.c`                     |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressBlock_internal`           | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compress_frameChunk`              | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressContinue_internal`        | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressEnd_public`               | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressStream_generic`           | `./lib/compress/zstd_compress.c`          |
-|  74.6% |   88 KiB |    112 | `ZSTD_compressStream2`                  | `./lib/compress/zstd_compress.c`          |
-|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c`          |
-|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore`          | `./lib/compress/zstd_compress.c`          |
-|  68.1% | 80.4 KiB |     48 | `ZSTD_compressLiterals`                 | `./lib/compress/zstd_compress_literals.c` |
-|  40.8% | 48.1 KiB |     32 | `HUF_compress_internal`                 | `./lib/compress/huf_compress.c`           |
-|  40.8% | 48.1 KiB |     32 | `HUF_compress4X_repeat`                 | `./lib/compress/huf_compress.c`           |
-|  24.6% | 29.1 KiB |     16 | `AIO_fwriteSparse`                      | `./programs/fileio_asyncio.c`             |
-|  24.6% | 29.1 KiB |     16 | `AIO_WritePool_executeWriteJob`         | `./programs/fileio_asyncio.c`             |
-|  24.6% | 29.1 KiB |     16 | `AIO_IOPool_enqueueJob`                 | `./programs/fileio_asyncio.c`             |
+|      % |     Size | Copies | Function                                    | Location                                  |
+| -----: | -------: | -----: | ------------------------------------------- | ----------------------------------------- |
+| 100.0% |  118 KiB |    207 | `FIO_compressMultipleFilenames`             | `./programs/fileio.c`                     |
+| 100.0% |  118 KiB |    207 | `main`                                      | `./programs/zstdcli.c`                    |
+|  99.2% |  117 KiB |    128 | `FIO_compressFilename_dstFile`              | `./programs/fileio.c`                     |
+|  99.2% |  117 KiB |    128 | `FIO_compressFilename_internal`             | `./programs/fileio.c`                     |
+|  99.2% |  117 KiB |    128 | `FIO_compressFilename_srcFile`              | `./programs/fileio.c`                     |
+|  99.2% |  117 KiB |    128 | `FIO_compressZstdFrame`                     | `./programs/fileio.c`                     |
+|  74.6% |   88 KiB |    112 | `ZSTD_compressBlock_internal`               | `./lib/compress/zstd_compress.c`          |
+|  74.6% |   88 KiB |    112 | `ZSTD_compressContinue_internal`            | `./lib/compress/zstd_compress.c`          |
+|  74.6% |   88 KiB |    112 | `ZSTD_compressEnd_public`                   | `./lib/compress/zstd_compress.c`          |
+|  74.6% |   88 KiB |    112 | `ZSTD_compressStream2`                      | `./lib/compress/zstd_compress.c`          |
+|  74.6% |   88 KiB |    112 | `ZSTD_compressStream_generic`               | `./lib/compress/zstd_compress.c`          |
+|  74.6% |   88 KiB |    112 | `ZSTD_compress_frameChunk`                  | `./lib/compress/zstd_compress.c`          |
+|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore`              | `./lib/compress/zstd_compress.c`          |
+|  74.5% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore_internal`     | `./lib/compress/zstd_compress.c`          |
+|  68.1% | 80.4 KiB |     48 | `ZSTD_compressLiterals`                     | `./lib/compress/zstd_compress_literals.c` |
+|  40.8% | 48.1 KiB |     32 | `HUF_compress4X_repeat`                     | `./lib/compress/huf_compress.c`           |
+|  40.8% | 48.1 KiB |     32 | `HUF_compress_internal`                     | `./lib/compress/huf_compress.c`           |
+|  24.6% | 29.1 KiB |     16 | `AIO_IOPool_enqueueJob`                     | `./programs/fileio_asyncio.c`             |
+|  24.6% | 29.1 KiB |     16 | `AIO_WritePool_enqueueAndReacquireWriteJob` | `./programs/fileio_asyncio.c`             |
+|  24.6% | 29.1 KiB |     16 | `AIO_WritePool_executeWriteJob`             | `./programs/fileio_asyncio.c`             |
 
 ##### Native
 
 |     % |     Size | Copies | Function                      | Location                 |
 | ----: | -------: | -----: | ----------------------------- | ------------------------ |
 | 24.6% | 29.1 KiB |     16 | `_IO_default_xsputn`          | `libio/libio/genops.c`   |
-| 24.6% | 29.1 KiB |     16 | `_IO_new_file_xsputn`         | `libio/libio/fileops.c`  |
 | 24.6% | 29.1 KiB |     16 | `_IO_file_xsputn@@GLIBC_2.17` | `libio/libio/fileops.c`  |
+| 24.6% | 29.1 KiB |     16 | `_IO_new_file_xsputn`         | `libio/libio/fileops.c`  |
 | 24.6% | 29.1 KiB |     16 | `fwrite`                      | `libio/libio/iofwrite.c` |
 |  0.2% |    256 B |     15 | `msort_with_tmp`              | `stdlib/stdlib/msort.c`  |
 |  0.2% |    256 B |     15 | `qsort_r`                     | `stdlib/stdlib/msort.c`  |
@@ -222,11 +199,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ------ | ---------------------- |
 | 100.0% | 118 KiB |    207 | `main` | `./programs/zstdcli.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
 
-|      % |    Size | Copies | Caller                          | Location              |
-| -----: | ------: | -----: | ------------------------------- | --------------------- |
-| 100.0% | 117 KiB |    128 | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+|      % |    Size | Copies | Caller                         | Location              |
+| -----: | ------: | -----: | ------------------------------ | --------------------- |
+| 100.0% | 117 KiB |    128 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
 
@@ -234,29 +211,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ------------------------------ | --------------------- |
 | 100.0% | 117 KiB |    128 | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
 
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-|      % |    Size | Copies | Caller                         | Location              |
-| -----: | ------: | -----: | ------------------------------ | --------------------- |
-| 100.0% | 117 KiB |    128 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
 ##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
 
 |      % |    Size | Copies | Caller                          | Location              |
 | -----: | ------: | -----: | ------------------------------- | --------------------- |
 | 100.0% | 117 KiB |    128 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+|      % |    Size | Copies | Caller                          | Location              |
+| -----: | ------: | -----: | ------------------------------- | --------------------- |
+| 100.0% | 117 KiB |    128 | `FIO_compressFilename_internal` | `./programs/fileio.c` |
+
 ##### `ZSTD_compressBlock_internal` (`./lib/compress/zstd_compress.c`)
 
 |      % |   Size | Copies | Caller                     | Location                         |
 | -----: | -----: | -----: | -------------------------- | -------------------------------- |
 | 100.0% | 88 KiB |    112 | `ZSTD_compress_frameChunk` | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
-
-|      % |   Size | Copies | Caller                           | Location                         |
-| -----: | -----: | -----: | -------------------------------- | -------------------------------- |
-| 100.0% | 88 KiB |    112 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
 
@@ -270,23 +241,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | -----: | ----------------------------- | -------------------------------- |
 | 100.0% | 88 KiB |    112 | `ZSTD_compressStream_generic` | `./lib/compress/zstd_compress.c` |
 
-##### `ZSTD_compressStream_generic` (`./lib/compress/zstd_compress.c`)
-
-|      % |   Size | Copies | Caller                 | Location                         |
-| -----: | -----: | -----: | ---------------------- | -------------------------------- |
-| 100.0% | 88 KiB |    112 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
-
 ##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
 
 |      % |   Size | Copies | Caller                  | Location              |
 | -----: | -----: | -----: | ----------------------- | --------------------- |
 | 100.0% | 88 KiB |    112 | `FIO_compressZstdFrame` | `./programs/fileio.c` |
 
-##### `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`)
+##### `ZSTD_compressStream_generic` (`./lib/compress/zstd_compress.c`)
 
-|      % |     Size | Copies | Caller                         | Location                         |
-| -----: | -------: | -----: | ------------------------------ | -------------------------------- |
-| 100.0% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore` | `./lib/compress/zstd_compress.c` |
+|      % |   Size | Copies | Caller                 | Location                         |
+| -----: | -----: | -----: | ---------------------- | -------------------------------- |
+| 100.0% | 88 KiB |    112 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
+
+|      % |   Size | Copies | Caller                           | Location                         |
+| -----: | -----: | -----: | -------------------------------- | -------------------------------- |
+| 100.0% | 88 KiB |    112 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
 
@@ -294,11 +265,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------- | -------------------------------- |
 | 100.0% | 87.9 KiB |     96 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
 
+##### `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`)
+
+|      % |     Size | Copies | Caller                         | Location                         |
+| -----: | -------: | -----: | ------------------------------ | -------------------------------- |
+| 100.0% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore` | `./lib/compress/zstd_compress.c` |
+
 ##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
 
 |      % |     Size | Copies | Caller                                  | Location                         |
 | -----: | -------: | -----: | --------------------------------------- | -------------------------------- |
 | 100.0% | 80.4 KiB |     48 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
+
+##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
+
+|      % |     Size | Copies | Caller                  | Location                                  |
+| -----: | -------: | -----: | ----------------------- | ----------------------------------------- |
+| 100.0% | 48.1 KiB |     32 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
 
 ##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
 
@@ -306,11 +289,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------- | ------------------------------- |
 | 100.0% | 48.1 KiB |     32 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c` |
 
-##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
+##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
 
-|      % |     Size | Copies | Caller                  | Location                                  |
-| -----: | -------: | -----: | ----------------------- | ----------------------------------------- |
-| 100.0% | 48.1 KiB |     32 | `ZSTD_compressLiterals` | `./lib/compress/zstd_compress_literals.c` |
+|      % |     Size | Copies | Caller                                      | Location                      |
+| -----: | -------: | -----: | ------------------------------------------- | ----------------------------- |
+| 100.0% | 29.1 KiB |     16 | `AIO_WritePool_enqueueAndReacquireWriteJob` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_WritePool_enqueueAndReacquireWriteJob` (`./programs/fileio_asyncio.c`)
+
+|      % |     Size | Copies | Caller                  | Location              |
+| -----: | -------: | -----: | ----------------------- | --------------------- |
+| 100.0% | 29.1 KiB |     16 | `FIO_compressZstdFrame` | `./programs/fileio.c` |
+
+##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
+
+|      % |     Size | Copies | Caller                  | Location                      |
+| -----: | -------: | -----: | ----------------------- | ----------------------------- |
+| 100.0% | 29.1 KiB |     16 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
 
 ##### `_IO_default_xsputn` (`libio/libio/genops.c`)
 
@@ -319,35 +314,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 29.1 KiB |     16 | `_IO_default_xsputn`  | `libio/libio/genops.c`  |
 | 100.0% | 29.1 KiB |     16 | `_IO_new_file_xsputn` | `libio/libio/fileops.c` |
 
-##### `_IO_new_file_xsputn` (`libio/libio/fileops.c`)
-
-|      % |     Size | Copies | Caller                        | Location                |
-| -----: | -------: | -----: | ----------------------------- | ----------------------- |
-| 100.0% | 29.1 KiB |     16 | `_IO_file_xsputn@@GLIBC_2.17` | `libio/libio/fileops.c` |
-
 ##### `_IO_file_xsputn@@GLIBC_2.17` (`libio/libio/fileops.c`)
 
 |      % |     Size | Copies | Caller   | Location                 |
 | -----: | -------: | -----: | -------- | ------------------------ |
 | 100.0% | 29.1 KiB |     16 | `fwrite` | `libio/libio/iofwrite.c` |
 
-##### `AIO_fwriteSparse` (`./programs/fileio_asyncio.c`)
+##### `_IO_new_file_xsputn` (`libio/libio/fileops.c`)
 
-|      % |     Size | Copies | Caller                          | Location                      |
-| -----: | -------: | -----: | ------------------------------- | ----------------------------- |
-| 100.0% | 29.1 KiB |     16 | `AIO_WritePool_executeWriteJob` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
-
-|      % |     Size | Copies | Caller                  | Location                      |
-| -----: | -------: | -----: | ----------------------- | ----------------------------- |
-| 100.0% | 29.1 KiB |     16 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
-
-|      % |     Size | Copies | Caller                                      | Location                      |
-| -----: | -------: | -----: | ------------------------------------------- | ----------------------------- |
-| 100.0% | 29.1 KiB |     16 | `AIO_WritePool_enqueueAndReacquireWriteJob` | `./programs/fileio_asyncio.c` |
+|      % |     Size | Copies | Caller                        | Location                |
+| -----: | -------: | -----: | ----------------------------- | ----------------------- |
+| 100.0% | 29.1 KiB |     16 | `_IO_file_xsputn@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
 ##### `fwrite` (`libio/libio/iofwrite.c`)
 
@@ -392,12 +369,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ------------------------------- | --------------------- |
 | 100.0% | 118 KiB |    207 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
 
-|     % |     Size | Copies | Callee                                      | Location                         |
-| ----: | -------: | -----: | ------------------------------------------- | -------------------------------- |
-| 75.2% |   88 KiB |    112 | `ZSTD_compressStream2`                      | `./lib/compress/zstd_compress.c` |
-| 24.8% | 29.1 KiB |     16 | `AIO_WritePool_enqueueAndReacquireWriteJob` | `./programs/fileio_asyncio.c`    |
+|      % |    Size | Copies | Callee                          | Location              |
+| -----: | ------: | -----: | ------------------------------- | --------------------- |
+| 100.0% | 117 KiB |    128 | `FIO_compressFilename_internal` | `./programs/fileio.c` |
 
 ##### `FIO_compressFilename_internal` (`./programs/fileio.c`)
 
@@ -405,17 +381,18 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ----------------------- | --------------------- |
 | 100.0% | 117 KiB |    128 | `FIO_compressZstdFrame` | `./programs/fileio.c` |
 
-##### `FIO_compressFilename_dstFile` (`./programs/fileio.c`)
-
-|      % |    Size | Copies | Callee                          | Location              |
-| -----: | ------: | -----: | ------------------------------- | --------------------- |
-| 100.0% | 117 KiB |    128 | `FIO_compressFilename_internal` | `./programs/fileio.c` |
-
 ##### `FIO_compressFilename_srcFile` (`./programs/fileio.c`)
 
 |      % |    Size | Copies | Callee                         | Location              |
 | -----: | ------: | -----: | ------------------------------ | --------------------- |
 | 100.0% | 117 KiB |    128 | `FIO_compressFilename_dstFile` | `./programs/fileio.c` |
+
+##### `FIO_compressZstdFrame` (`./programs/fileio.c`)
+
+|     % |     Size | Copies | Callee                                      | Location                         |
+| ----: | -------: | -----: | ------------------------------------------- | -------------------------------- |
+| 75.2% |   88 KiB |    112 | `ZSTD_compressStream2`                      | `./lib/compress/zstd_compress.c` |
+| 24.8% | 29.1 KiB |     16 | `AIO_WritePool_enqueueAndReacquireWriteJob` | `./programs/fileio_asyncio.c`    |
 
 ##### `ZSTD_compressBlock_internal` (`./lib/compress/zstd_compress.c`)
 
@@ -423,12 +400,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ----: | -------: | -----: | ------------------------------ | -------------------------------- |
 | 99.9% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore` | `./lib/compress/zstd_compress.c` |
 |  0.1% |     78 B |     16 | `ZSTD_buildSeqStore`           | `./lib/compress/zstd_compress.c` |
-
-##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
-
-|      % |   Size | Copies | Callee                        | Location                         |
-| -----: | -----: | -----: | ----------------------------- | -------------------------------- |
-| 100.0% | 88 KiB |    112 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_compressContinue_internal` (`./lib/compress/zstd_compress.c`)
 
@@ -442,17 +413,29 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | -----: | -------------------------------- | -------------------------------- |
 | 100.0% | 88 KiB |    112 | `ZSTD_compressContinue_internal` | `./lib/compress/zstd_compress.c` |
 
+##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+
+|      % |   Size | Copies | Callee                        | Location                         |
+| -----: | -----: | -----: | ----------------------------- | -------------------------------- |
+| 100.0% | 88 KiB |    112 | `ZSTD_compressStream_generic` | `./lib/compress/zstd_compress.c` |
+
 ##### `ZSTD_compressStream_generic` (`./lib/compress/zstd_compress.c`)
 
 |      % |   Size | Copies | Callee                    | Location                         |
 | -----: | -----: | -----: | ------------------------- | -------------------------------- |
 | 100.0% | 88 KiB |    112 | `ZSTD_compressEnd_public` | `./lib/compress/zstd_compress.c` |
 
-##### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+##### `ZSTD_compress_frameChunk` (`./lib/compress/zstd_compress.c`)
 
 |      % |   Size | Copies | Callee                        | Location                         |
 | -----: | -----: | -----: | ----------------------------- | -------------------------------- |
-| 100.0% | 88 KiB |    112 | `ZSTD_compressStream_generic` | `./lib/compress/zstd_compress.c` |
+| 100.0% | 88 KiB |    112 | `ZSTD_compressBlock_internal` | `./lib/compress/zstd_compress.c` |
+
+##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
+
+|      % |     Size | Copies | Callee                                  | Location                         |
+| -----: | -------: | -----: | --------------------------------------- | -------------------------------- |
+| 100.0% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal` (`./lib/compress/zstd_compress.c`)
 
@@ -461,23 +444,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 91.4% | 80.4 KiB |     48 | `ZSTD_compressLiterals`         | `./lib/compress/zstd_compress_literals.c` |
 |  8.6% | 7.56 KiB |     48 | `ZSTD_buildSequencesStatistics` | `./lib/compress/zstd_compress.c`          |
 
-##### `ZSTD_entropyCompressSeqStore` (`./lib/compress/zstd_compress.c`)
-
-|      % |     Size | Copies | Callee                                  | Location                         |
-| -----: | -------: | -----: | --------------------------------------- | -------------------------------- |
-| 100.0% | 87.9 KiB |     96 | `ZSTD_entropyCompressSeqStore_internal` | `./lib/compress/zstd_compress.c` |
-
 ##### `ZSTD_compressLiterals` (`./lib/compress/zstd_compress_literals.c`)
 
 |     % |     Size | Copies | Callee                  | Location                        |
 | ----: | -------: | -----: | ----------------------- | ------------------------------- |
 | 59.9% | 48.1 KiB |     32 | `HUF_compress4X_repeat` | `./lib/compress/huf_compress.c` |
-
-##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
-
-|     % |   Size | Copies | Callee                     | Location                |
-| ----: | -----: | -----: | -------------------------- | ----------------------- |
-| 33.2% | 16 KiB |     16 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
 
 ##### `HUF_compress4X_repeat` (`./lib/compress/huf_compress.c`)
 
@@ -485,13 +456,31 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------- | ------------------------------- |
 | 100.0% | 48.1 KiB |     32 | `HUF_compress_internal` | `./lib/compress/huf_compress.c` |
 
+##### `HUF_compress_internal` (`./lib/compress/huf_compress.c`)
+
+|     % |   Size | Copies | Callee                     | Location                |
+| ----: | -----: | -----: | -------------------------- | ----------------------- |
+| 33.2% | 16 KiB |     16 | `HIST_count_parallel_wksp` | `./lib/compress/hist.c` |
+
+##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
+
+|      % |     Size | Copies | Callee                          | Location                      |
+| -----: | -------: | -----: | ------------------------------- | ----------------------------- |
+| 100.0% | 29.1 KiB |     16 | `AIO_WritePool_executeWriteJob` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_WritePool_enqueueAndReacquireWriteJob` (`./programs/fileio_asyncio.c`)
+
+|      % |     Size | Copies | Callee                  | Location                      |
+| -----: | -------: | -----: | ----------------------- | ----------------------------- |
+| 100.0% | 29.1 KiB |     16 | `AIO_IOPool_enqueueJob` | `./programs/fileio_asyncio.c` |
+
+##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
+
+|      % |     Size | Copies | Callee             | Location                      |
+| -----: | -------: | -----: | ------------------ | ----------------------------- |
+| 100.0% | 29.1 KiB |     16 | `AIO_fwriteSparse` | `./programs/fileio_asyncio.c` |
+
 ##### `_IO_default_xsputn` (`libio/libio/genops.c`)
-
-|      % |     Size | Copies | Callee               | Location               |
-| -----: | -------: | -----: | -------------------- | ---------------------- |
-| 100.0% | 29.1 KiB |     16 | `_IO_default_xsputn` | `libio/libio/genops.c` |
-
-##### `_IO_new_file_xsputn` (`libio/libio/fileops.c`)
 
 |      % |     Size | Copies | Callee               | Location               |
 | -----: | -------: | -----: | -------------------- | ---------------------- |
@@ -503,23 +492,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | --------------------- | ----------------------- |
 | 100.0% | 29.1 KiB |     16 | `_IO_new_file_xsputn` | `libio/libio/fileops.c` |
 
-##### `AIO_fwriteSparse` (`./programs/fileio_asyncio.c`)
+##### `_IO_new_file_xsputn` (`libio/libio/fileops.c`)
 
-|      % |     Size | Copies | Callee   | Location                 |
-| -----: | -------: | -----: | -------- | ------------------------ |
-| 100.0% | 29.1 KiB |     16 | `fwrite` | `libio/libio/iofwrite.c` |
-
-##### `AIO_WritePool_executeWriteJob` (`./programs/fileio_asyncio.c`)
-
-|      % |     Size | Copies | Callee             | Location                      |
-| -----: | -------: | -----: | ------------------ | ----------------------------- |
-| 100.0% | 29.1 KiB |     16 | `AIO_fwriteSparse` | `./programs/fileio_asyncio.c` |
-
-##### `AIO_IOPool_enqueueJob` (`./programs/fileio_asyncio.c`)
-
-|      % |     Size | Copies | Callee                          | Location                      |
-| -----: | -------: | -----: | ------------------------------- | ----------------------------- |
-| 100.0% | 29.1 KiB |     16 | `AIO_WritePool_executeWriteJob` | `./programs/fileio_asyncio.c` |
+|      % |     Size | Copies | Callee               | Location               |
+| -----: | -------: | -----: | -------------------- | ---------------------- |
+| 100.0% | 29.1 KiB |     16 | `_IO_default_xsputn` | `libio/libio/genops.c` |
 
 ##### `fwrite` (`libio/libio/iofwrite.c`)
 

@@ -80,24 +80,24 @@ Functions with the most time blocked within the function and its callees. Every 
 | -----: | ------: | ----------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 100.0% |   1.51s |           3 | `main.main`                                    | `./profile.go:82`                                                                                 |
 | 100.0% |   1.51s |           3 | `runtime.main`                                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`          |
-|  89.0% |   1.34s |           1 | `sync.(*WaitGroup).Wait`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/waitgroup.go:160`        |
 |  89.0% |   1.34s |           1 | `main.workload`                                | `./profile.go:16`                                                                                 |
+|  89.0% |   1.34s |           1 | `sync.(*WaitGroup).Wait`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/waitgroup.go:160`        |
 |  11.0% | 165.8ms |          12 | `runtime.chanrecv1`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508`          |
 |  10.7% | 161.0ms |           1 | `runtime/pprof.StopCPUProfile`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:950`   |
 |   0.3% |   4.8ms |           1 | `main.leakWorkers`                             | `./profile.go:49`                                                                                 |
-|  <0.1% |  16.9µs |          10 | `runtime.gcBgMarkStartWorkers`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672`          |
-|  <0.1% |  16.9µs |          10 | `runtime.gcStart`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`           |
-|  <0.1% |  16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`       |
-|  <0.1% |  16.9µs |          10 | `runtime.mallocgc`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`       |
-|  <0.1% |  16.9µs |          10 | `runtime.growslice`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`         |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).object`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).unmarshal`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.Unmarshal`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`  |
 |  <0.1% |  16.9µs |          10 | `main.workload.func1`                          | `./profile.go:25`                                                                                 |
+|  <0.1% |  16.9µs |          10 | `runtime.gcBgMarkStartWorkers`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672`          |
+|  <0.1% |  16.9µs |          10 | `runtime.gcStart`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`           |
+|  <0.1% |  16.9µs |          10 | `runtime.growslice`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`         |
+|  <0.1% |  16.9µs |          10 | `runtime.mallocgc`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`       |
+|  <0.1% |  16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`       |
 
 #### Categories
 
@@ -111,16 +111,16 @@ Categories accounting for at least 1.0% of self time.
 |  89.0% |   1.34s |           1 | `sync.(*WaitGroup).Wait`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/waitgroup.go:160`        |
 |  11.0% | 165.8ms |          12 | `runtime.chanrecv1`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508`          |
 |  10.7% | 161.0ms |           1 | `runtime/pprof.StopCPUProfile`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:950`   |
-|  <0.1% |  16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`       |
-|  <0.1% |  16.9µs |          10 | `runtime.mallocgc`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`       |
-|  <0.1% |  16.9µs |          10 | `runtime.growslice`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`         |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).object`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
-|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).unmarshal`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+|  <0.1% |  16.9µs |          10 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 |  <0.1% |  16.9µs |          10 | `encoding/json.Unmarshal`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`  |
+|  <0.1% |  16.9µs |          10 | `runtime.growslice`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`         |
+|  <0.1% |  16.9µs |          10 | `runtime.mallocgc`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`       |
+|  <0.1% |  16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`       |
 
 #### Callers
 
@@ -132,17 +132,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | -------------- | ---------------------------------------------------------------------------------------- |
 | 100.0% | 1.51s |           3 | `runtime.main` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149` |
 
-##### `sync.(*WaitGroup).Wait` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/waitgroup.go:160`)
-
-|      % |  Time | Contentions | Caller          | Location          |
-| -----: | ----: | ----------: | --------------- | ----------------- |
-| 100.0% | 1.34s |           1 | `main.workload` | `./profile.go:16` |
-
 ##### `main.workload` (`./profile.go:16`)
 
 |      % |  Time | Contentions | Caller      | Location          |
 | -----: | ----: | ----------: | ----------- | ----------------- |
 | 100.0% | 1.34s |           1 | `main.main` | `./profile.go:82` |
+
+##### `sync.(*WaitGroup).Wait` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/waitgroup.go:160`)
+
+|      % |  Time | Contentions | Caller          | Location          |
+| -----: | ----: | ----------: | --------------- | ----------------- |
+| 100.0% | 1.34s |           1 | `main.workload` | `./profile.go:16` |
 
 ##### `runtime.chanrecv1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508`)
 
@@ -164,6 +164,48 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ----------- | ----------------- |
 | 100.0% | 4.8ms |           1 | `main.main` | `./profile.go:82` |
 
+##### `encoding/json.(*decodeState).arrayInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052`)
+
+|      % |   Time | Contentions | Caller                                        | Location                                                                                          |
+| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
+
+##### `encoding/json.(*decodeState).object` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`)
+
+|      % |   Time | Contentions | Caller                               | Location                                                                                         |
+| -----: | -----: | ----------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
+
+##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
+
+|      % |   Time | Contentions | Caller                                | Location                                                                                         |
+| -----: | -----: | ----------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
+
+##### `encoding/json.(*decodeState).unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`)
+
+|      % |   Time | Contentions | Caller                    | Location                                                                                         |
+| -----: | -----: | ----------: | ------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.9µs |          10 | `encoding/json.Unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102` |
+
+##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+
+|      % |   Time | Contentions | Caller                                   | Location                                                                                         |
+| -----: | -----: | ----------: | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173` |
+
+##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
+
+|      % |   Time | Contentions | Caller                                         | Location                                                                                          |
+| -----: | -----: | ----------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
+
+##### `encoding/json.Unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`)
+
+|      % |   Time | Contentions | Caller                | Location          |
+| -----: | -----: | ----------: | --------------------- | ----------------- |
+| 100.0% | 16.9µs |          10 | `main.workload.func1` | `./profile.go:25` |
+
 ##### `runtime.gcBgMarkStartWorkers` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672`)
 
 |      % |   Time | Contentions | Caller            | Location                                                                                |
@@ -176,11 +218,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------- |
 | 100.0% | 16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503` |
 
-##### `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`)
+##### `runtime.growslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`)
 
-|      % |   Time | Contentions | Caller             | Location                                                                                    |
-| -----: | -----: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
+|      % |   Time | Contentions | Caller                                        | Location                                                                                          |
+| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
 
 ##### `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`)
 
@@ -188,53 +230,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------: | ------------------- | ----------------------------------------------------------------------------------------- |
 | 100.0% | 16.9µs |          10 | `runtime.growslice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178` |
 
-##### `runtime.growslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`)
+##### `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`)
 
-|      % |   Time | Contentions | Caller                                        | Location                                                                                          |
-| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-
-##### `encoding/json.(*decodeState).arrayInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052`)
-
-|      % |   Time | Contentions | Caller                                        | Location                                                                                          |
-| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-
-##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
-
-|      % |   Time | Contentions | Caller                                         | Location                                                                                          |
-| -----: | -----: | ----------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
-
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
-
-|      % |   Time | Contentions | Caller                                | Location                                                                                         |
-| -----: | -----: | ----------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
-
-##### `encoding/json.(*decodeState).object` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`)
-
-|      % |   Time | Contentions | Caller                               | Location                                                                                         |
-| -----: | -----: | ----------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
-
-##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
-
-|      % |   Time | Contentions | Caller                                   | Location                                                                                         |
-| -----: | -----: | ----------: | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173` |
-
-##### `encoding/json.(*decodeState).unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`)
-
-|      % |   Time | Contentions | Caller                    | Location                                                                                         |
-| -----: | -----: | ----------: | ------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.9µs |          10 | `encoding/json.Unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102` |
-
-##### `encoding/json.Unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`)
-
-|      % |   Time | Contentions | Caller                | Location          |
-| -----: | -----: | ----------: | --------------------- | ----------------- |
-| 100.0% | 16.9µs |          10 | `main.workload.func1` | `./profile.go:25` |
+|      % |   Time | Contentions | Caller             | Location                                                                                    |
+| -----: | -----: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
 
 #### Callees
 
@@ -272,53 +272,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------------------- | ---------------------------------------------------------------------------------------- |
 | 100.0% | 4.8ms |           1 | `runtime.chanrecv1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508` |
 
-##### `runtime.gcBgMarkStartWorkers` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672`)
-
-|      % |   Time | Contentions | Callee              | Location                                                                                 |
-| -----: | -----: | ----------: | ------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.chanrecv1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508` |
-
-##### `runtime.gcStart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`)
-
-|      % |   Time | Contentions | Callee                         | Location                                                                                 |
-| -----: | -----: | ----------: | ------------------------------ | ---------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.gcBgMarkStartWorkers` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672` |
-
-##### `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`)
-
-|      % |   Time | Contentions | Callee            | Location                                                                                |
-| -----: | -----: | ----------: | ----------------- | --------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.gcStart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733` |
-
-##### `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`)
-
-|      % |   Time | Contentions | Callee                              | Location                                                                                    |
-| -----: | -----: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503` |
-
-##### `runtime.growslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`)
-
-|      % |   Time | Contentions | Callee             | Location                                                                                    |
-| -----: | -----: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
-
 ##### `encoding/json.(*decodeState).arrayInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052`)
 
 |      % |   Time | Contentions | Callee              | Location                                                                                  |
 | -----: | -----: | ----------: | ------------------- | ----------------------------------------------------------------------------------------- |
 | 100.0% | 16.9µs |          10 | `runtime.growslice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178` |
-
-##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
-
-|      % |   Time | Contentions | Callee                                        | Location                                                                                          |
-| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
-
-|      % |   Time | Contentions | Callee                                        | Location                                                                                          |
-| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ##### `encoding/json.(*decodeState).object` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`)
 
@@ -326,17 +284,29 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 
-##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
 
-|      % |   Time | Contentions | Callee                                | Location                                                                                         |
-| -----: | -----: | ----------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
+|      % |   Time | Contentions | Callee                                        | Location                                                                                          |
+| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ##### `encoding/json.(*decodeState).unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`)
 
 |      % |   Time | Contentions | Callee                               | Location                                                                                         |
 | -----: | -----: | ----------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
+
+##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+
+|      % |   Time | Contentions | Callee                                | Location                                                                                         |
+| -----: | -----: | ----------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
+
+##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
+
+|      % |   Time | Contentions | Callee                                        | Location                                                                                          |
+| -----: | -----: | ----------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `encoding/json.(*decodeState).arrayInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
 
 ##### `encoding/json.Unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`)
 
@@ -349,6 +319,36 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |   Time | Contentions | Callee                    | Location                                                                                         |
 | -----: | -----: | ----------: | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | 100.0% | 16.9µs |          10 | `encoding/json.Unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102` |
+
+##### `runtime.gcBgMarkStartWorkers` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672`)
+
+|      % |   Time | Contentions | Callee              | Location                                                                                 |
+| -----: | -----: | ----------: | ------------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.chanrecv1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:508` |
+
+##### `runtime.gcStart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733`)
+
+|      % |   Time | Contentions | Callee                         | Location                                                                                 |
+| -----: | -----: | ----------: | ------------------------------ | ---------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.gcBgMarkStartWorkers` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1672` |
+
+##### `runtime.growslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:178`)
+
+|      % |   Time | Contentions | Callee             | Location                                                                                    |
+| -----: | -----: | ----------: | ------------------ | ------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
+
+##### `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`)
+
+|      % |   Time | Contentions | Callee                              | Location                                                                                    |
+| -----: | -----: | ----------: | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.mallocgcSmallScanNoHeader` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503` |
+
+##### `runtime.mallocgcSmallScanNoHeader` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1503`)
+
+|      % |   Time | Contentions | Callee            | Location                                                                                |
+| -----: | -----: | ----------: | ----------------- | --------------------------------------------------------------------------------------- |
+| 100.0% | 16.9µs |          10 | `runtime.gcStart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:733` |
 
 ## Hottest call stacks
 

@@ -32,7 +32,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 |  +8.4% |  +34.60ms |   4.3% → 4.5% | 414.0ms → 448.6ms |     162 → 163 |     2.6ms → 2.8ms |   29.5ms → 40.0ms | `ParseFunctionDefinition`                                                                     |
 |  +5.0% |  +30.32ms |          6.3% | 602.9ms → 633.2ms |             1 | 602.9ms → 633.2ms | 602.9ms → 633.2ms | `ModuleToPostOrderCGSCCPassAdaptor`                                                           |
 |  +2.0% |  +21.84ms | 11.1% → 10.8% |     1.07s → 1.09s |     726 → 745 |             1.5ms |   12.2ms → 10.8ms | `OptFunction`                                                                                 |
-|  +7.8% |  +17.68ms |          2.4% | 226.8ms → 244.5ms |     758 → 821 |             0.3ms |             0.8ms | `PassManager<LazyCallGraph::SCC, CGSCCAnalysisManager, LazyCallGraph &, CGSCCUpdateResult &>` |
+|  +7.8% |  +17.69ms |          2.4% | 226.8ms → 244.5ms |     758 → 821 |             0.3ms |             0.8ms | `PassManager<LazyCallGraph::SCC, CGSCCAnalysisManager, LazyCallGraph &, CGSCCUpdateResult &>` |
 | +13.8% |  +13.77ms |   1.0% → 1.1% |  99.7ms → 113.5ms |       73 → 75 |     1.4ms → 1.5ms |     6.7ms → 9.0ms | `CodeGen Function`                                                                            |
 |  +2.0% |  +12.90ms |   6.6% → 6.5% | 637.5ms → 650.4ms |             2 | 318.7ms → 325.2ms | 444.6ms → 439.1ms | `Frontend`                                                                                    |
 |  +0.6% |   +8.43ms | 15.7% → 15.1% |     1.51s → 1.52s |     830 → 836 |             1.8ms | 103.8ms → 102.1ms | `RunPass`                                                                                     |
@@ -56,7 +56,7 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 | +10.8% | +106.90ms | 10.3% → 11.0% |   994.0ms → 1.10s |     799 → 869 |     1.2ms → 1.3ms |     4.9ms → 5.4ms | `PassManager<Function>`                                                                       |
 |  +5.0% |  +30.32ms |          6.3% | 602.9ms → 633.2ms |             1 | 602.9ms → 633.2ms | 602.9ms → 633.2ms | `ModuleToPostOrderCGSCCPassAdaptor`                                                           |
 |  +2.0% |  +21.84ms | 11.1% → 10.8% |     1.07s → 1.09s |     726 → 745 |             1.5ms |   12.2ms → 10.8ms | `OptFunction`                                                                                 |
-|  +7.8% |  +17.68ms |          2.4% | 226.8ms → 244.5ms |     758 → 821 |             0.3ms |             0.8ms | `PassManager<LazyCallGraph::SCC, CGSCCAnalysisManager, LazyCallGraph &, CGSCCUpdateResult &>` |
+|  +7.8% |  +17.69ms |          2.4% | 226.8ms → 244.5ms |     758 → 821 |             0.3ms |             0.8ms | `PassManager<LazyCallGraph::SCC, CGSCCAnalysisManager, LazyCallGraph &, CGSCCUpdateResult &>` |
 | +13.8% |  +13.77ms |   1.0% → 1.1% |  99.7ms → 113.5ms |       73 → 75 |     1.4ms → 1.5ms |     6.7ms → 9.0ms | `CodeGen Function`                                                                            |
 |  +2.0% |  +12.90ms |   6.6% → 6.5% | 637.5ms → 650.4ms |             2 | 318.7ms → 325.2ms | 444.6ms → 439.1ms | `Frontend`                                                                                    |
 |  +0.6% |   +8.43ms | 15.7% → 15.1% |     1.51s → 1.52s |     830 → 836 |             1.8ms | 103.8ms → 102.1ms | `RunPass`                                                                                     |
@@ -129,7 +129,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 | removed |  -0.53ms | <0.1% → 0.0% |       0.5ms → 0ms |   1 → 0 |       0.5ms → 0ms |       0.5ms → 0ms | `EliminateAvailableExternallyPass`  |
 |   -5.4% |  -0.50ms |         0.1% |     9.3ms → 8.8ms | 21 → 22 |             0.4ms |     3.6ms → 3.3ms | `MemCpyOptPass`                     |
 |   -6.2% |  -0.50ms |         0.1% |     8.1ms → 7.6ms |       1 |     8.1ms → 7.6ms |     8.1ms → 7.6ms | `ReversePostOrderFunctionAttrsPass` |
-|   -4.9% |  -0.48ms |         0.1% |     9.7ms → 9.2ms |       2 |     4.9ms → 4.6ms |     6.6ms → 6.5ms | `LazyCallGraphAnalysis`             |
+|   -4.9% |  -0.47ms |         0.1% |     9.7ms → 9.2ms |       2 |     4.9ms → 4.6ms |     6.6ms → 6.5ms | `LazyCallGraphAnalysis`             |
 
 ##### Parsing
 
@@ -149,14 +149,14 @@ Parent spans with the largest change in contribution to each span's self time.
 | +18.6% | +124.09ms | 65.4% → 66.6% | 666.9ms → 791.0ms | 1,233 → 1,350 | 0.5ms → 0.6ms | 11.8ms → 15.7ms | `InstantiateFunction`          |
 | +11.7% |  +39.24ms | 32.9% → 31.5% | 335.2ms → 374.4ms |     408 → 461 |         0.8ms | 13.3ms → 12.4ms | `PerformPendingInstantiations` |
 | +84.8% |   +5.75ms |   0.7% → 1.1% |    6.8ms → 12.5ms |       43 → 46 | 0.2ms → 0.3ms |   0.6ms → 5.4ms | `InstantiateClass`             |
-|  -9.2% |   -0.73ms |   0.8% → 0.6% |     7.9ms → 7.1ms |             7 | 1.1ms → 1.0ms |   2.6ms → 1.7ms | `ParseClass`                   |
+|  -9.2% |   -0.72ms |   0.8% → 0.6% |     7.9ms → 7.1ms |             7 | 1.1ms → 1.0ms |   2.6ms → 1.7ms | `ParseClass`                   |
 |  -0.5% |  -12.00µs |   0.3% → 0.2% |             2.6ms |         5 → 4 | 0.5ms → 0.7ms |   0.8ms → 1.1ms | `ParseFunctionDefinition`      |
 
 ##### `PassManager<Function>`
 
 | Change |    Delta |             % |              Time |     Count |          Mean |             Max | Parent                        |
 | -----: | -------: | ------------: | ----------------: | --------: | ------------: | --------------: | ----------------------------- |
-| +10.1% | +76.43ms | 76.0% → 75.6% | 755.9ms → 832.4ms | 593 → 641 |         1.3ms |   4.9ms → 5.4ms | `CGSCCToFunctionPassAdaptor`  |
+| +10.1% | +76.42ms | 76.0% → 75.6% | 755.9ms → 832.4ms | 593 → 641 |         1.3ms |   4.9ms → 5.4ms | `CGSCCToFunctionPassAdaptor`  |
 | +12.8% | +30.46ms | 23.9% → 24.4% | 238.1ms → 268.5ms | 204 → 225 |         1.2ms |   3.1ms → 4.2ms | `ModuleToFunctionPassAdaptor` |
 | +86.7% | +13.00µs |         <0.1% |   15.0µs → 28.0µs |     2 → 3 | 7.5µs → 9.3µs | 13.0µs → 14.0µs | `FunctionToLoopPassAdaptor`   |
 
@@ -183,7 +183,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |    Delta |      % |              Time |     Count |  Mean |   Max | Parent                  |
 | -----: | -------: | -----: | ----------------: | --------: | ----: | ----: | ----------------------- |
-|  +7.8% | +17.68ms | 100.0% | 226.8ms → 244.5ms | 758 → 821 | 0.3ms | 0.8ms | `DevirtSCCRepeatedPass` |
+|  +7.8% | +17.69ms | 100.0% | 226.8ms → 244.5ms | 758 → 821 | 0.3ms | 0.8ms | `DevirtSCCRepeatedPass` |
 
 ##### `CodeGen Function`
 
@@ -322,7 +322,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | Change |   Delta |             % |            Time |     Count |          Mean |             Max | Parent                                 |
 | -----: | ------: | ------------: | --------------: | --------: | ------------: | --------------: | -------------------------------------- |
 |  -1.3% | -1.25ms | 94.6% → 95.0% | 97.6ms → 96.4ms | 203 → 204 |         0.5ms | 43.2ms → 41.5ms | `Frontend`                             |
-|  -9.6% | -0.53ms |   5.4% → 5.0% |   5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
+|  -9.6% | -0.54ms |   5.4% → 5.0% |   5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
 
 ##### `ModuleToFunctionPassAdaptor`
 
@@ -410,7 +410,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | Change |   Delta |             % |          Time | Count |          Mean |           Max | Parent                                                    |
 | -----: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | --------------------------------------------------------- |
 | -11.1% | -0.34ms | 31.7% → 29.6% | 3.1ms → 2.7ms |     1 | 3.1ms → 2.7ms | 3.1ms → 2.7ms | `ReversePostOrderFunctionAttrsPass`                       |
-|  -2.0% | -0.14ms | 68.3% → 70.4% | 6.6ms → 6.5ms |     1 | 6.6ms → 6.5ms | 6.6ms → 6.5ms | `InnerAnalysisManagerProxy<CGSCCAnalysisManager, Module>` |
+|  -2.0% | -0.13ms | 68.3% → 70.4% | 6.6ms → 6.5ms |     1 | 6.6ms → 6.5ms | 6.6ms → 6.5ms | `InnerAnalysisManagerProxy<CGSCCAnalysisManager, Module>` |
 
 ### Total time
 
@@ -437,7 +437,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 |  +1.2% |  +30.96ms | 26.8% → 26.0% |     2.58s → 2.61s |     726 → 745 |     3.6ms → 3.5ms | 243.1ms → 235.8ms | `OptFunction`                                                                                 |
 |  +0.9% |  +26.76ms | 31.2% → 30.1% |     3.00s → 3.02s |             1 |     3.00s → 3.02s |     3.00s → 3.02s | `CodeGenPasses`                                                                               |
 |  +0.9% |  +26.44ms | 31.1% → 30.1% |     3.00s → 3.02s |             1 |     3.00s → 3.02s |     3.00s → 3.02s | `OptModule`                                                                                   |
-|  +3.9% |  +26.18ms |          7.0% | 672.3ms → 698.5ms |     206 → 207 |     3.3ms → 3.4ms |   48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition`                                                        |
+|  +3.9% |  +26.19ms |          7.0% | 672.3ms → 698.5ms |     206 → 207 |     3.3ms → 3.4ms |   48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition`                                                        |
 | +13.8% |  +13.77ms |   1.0% → 1.1% |  99.7ms → 113.5ms |       73 → 75 |     1.4ms → 1.5ms |     6.7ms → 9.0ms | `CodeGen Function`                                                                            |
 |  +2.8% |   +9.55ms |   3.6% → 3.5% | 344.0ms → 353.5ms |     421 → 451 |             0.8ms |   12.3ms → 10.0ms | `InstantiateClass`                                                                            |
 
@@ -471,7 +471,7 @@ Thread spans with the largest increase in time, including child spans. Categorie
 | Change |    Delta |           % |              Time |     Count |          Mean |             Max | Span                                   |
 | -----: | -------: | ----------: | ----------------: | --------: | ------------: | --------------: | -------------------------------------- |
 |  +6.6% | +31.28ms | 4.9% → 5.0% | 470.6ms → 501.9ms | 162 → 163 | 2.9ms → 3.1ms | 29.5ms → 40.0ms | `ParseFunctionDefinition`              |
-|  +3.9% | +26.18ms |        7.0% | 672.3ms → 698.5ms | 206 → 207 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition` |
+|  +3.9% | +26.19ms |        7.0% | 672.3ms → 698.5ms | 206 → 207 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition` |
 
 #### Improvements
 
@@ -493,7 +493,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 |  -49.8% |  -0.62ms |        <0.1% |     1.3ms → 0.6ms |     2 → 1 |           0.6ms |   0.7ms → 0.6ms | `IndVarSimplifyPass`                                                                |
 |   -3.9% |  -0.56ms |         0.1% |   14.4ms → 13.8ms |        14 |           1.0ms |   1.9ms → 2.0ms | `BranchProbabilityAnalysis`                                                         |
 | removed |  -0.53ms | <0.1% → 0.0% |       0.5ms → 0ms |     1 → 0 |     0.5ms → 0ms |     0.5ms → 0ms | `EliminateAvailableExternallyPass`                                                  |
-|   -4.9% |  -0.48ms |         0.1% |     9.7ms → 9.2ms |         2 |   4.9ms → 4.6ms |   6.6ms → 6.5ms | `LazyCallGraphAnalysis`                                                             |
+|   -4.9% |  -0.47ms |         0.1% |     9.7ms → 9.2ms |         2 |   4.9ms → 4.6ms |   6.6ms → 6.5ms | `LazyCallGraphAnalysis`                                                             |
 |   -7.3% |  -0.46ms |         0.1% |     6.3ms → 5.8ms |         5 |   1.3ms → 1.2ms |   2.8ms → 2.2ms | `ReassociatePass`                                                                   |
 |  -31.8% |  -0.44ms |        <0.1% |     1.4ms → 1.0ms |     2 → 1 |   0.7ms → 1.0ms |   0.8ms → 1.0ms | `AAManager`                                                                         |
 |  -31.7% |  -0.44ms |        <0.1% |     1.4ms → 0.9ms |     2 → 1 |   0.7ms → 0.9ms |   0.8ms → 0.9ms | `BasicAA`                                                                           |
@@ -517,7 +517,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 |  -49.8% |  -0.62ms |        <0.1% |    1.3ms → 0.6ms |   2 → 1 |           0.6ms |   0.7ms → 0.6ms | `IndVarSimplifyPass`                                                                |
 |   -3.9% |  -0.56ms |         0.1% |  14.4ms → 13.8ms |      14 |           1.0ms |   1.9ms → 2.0ms | `BranchProbabilityAnalysis`                                                         |
 | removed |  -0.53ms | <0.1% → 0.0% |      0.5ms → 0ms |   1 → 0 |     0.5ms → 0ms |     0.5ms → 0ms | `EliminateAvailableExternallyPass`                                                  |
-|   -4.9% |  -0.48ms |         0.1% |    9.7ms → 9.2ms |       2 |   4.9ms → 4.6ms |   6.6ms → 6.5ms | `LazyCallGraphAnalysis`                                                             |
+|   -4.9% |  -0.47ms |         0.1% |    9.7ms → 9.2ms |       2 |   4.9ms → 4.6ms |   6.6ms → 6.5ms | `LazyCallGraphAnalysis`                                                             |
 |   -7.3% |  -0.46ms |         0.1% |    6.3ms → 5.8ms |       5 |   1.3ms → 1.2ms |   2.8ms → 2.2ms | `ReassociatePass`                                                                   |
 |  -31.8% |  -0.44ms |        <0.1% |    1.4ms → 1.0ms |   2 → 1 |   0.7ms → 1.0ms |   0.8ms → 1.0ms | `AAManager`                                                                         |
 |  -31.7% |  -0.44ms |        <0.1% |    1.4ms → 0.9ms |   2 → 1 |   0.7ms → 0.9ms |   0.8ms → 0.9ms | `BasicAA`                                                                           |
@@ -669,7 +669,7 @@ Attribute values with the largest change in contribution to each span's total ti
 | Change |    Delta |             % |              Time |     Count |          Mean |               Max | Attribute | Value                           |
 | -----: | -------: | ------------: | ----------------: | --------: | ------------: | ----------------: | --------- | ------------------------------- |
 |  +1.8% | +14.29ms | 51.1% → 51.8% | 774.1ms → 788.3ms | 256 → 262 |         3.0ms | 103.8ms → 102.1ms | `detail`  | `AArch64 Instruction Selection` |
-| +18.6% |  +7.12ms |   2.5% → 3.0% |   38.4ms → 45.5ms |   33 → 39 |         1.2ms |     7.9ms → 9.1ms | `detail`  | `Loop Pass Manager`             |
+| +18.6% |  +7.13ms |   2.5% → 3.0% |   38.4ms → 45.5ms |   33 → 39 |         1.2ms |     7.9ms → 9.1ms | `detail`  | `Loop Pass Manager`             |
 | +21.8% |  +6.89ms |   2.1% → 2.5% |   31.7ms → 38.5ms |   27 → 30 | 1.2ms → 1.3ms |     5.5ms → 6.2ms | `detail`  | `Memory SSA`                    |
 |  +4.9% |  +4.70ms |   6.4% → 6.6% |  96.4ms → 101.1ms |   50 → 52 |         1.9ms |   14.8ms → 14.9ms | `detail`  | `CodeGen Prepare`               |
 |  -9.3% |  -4.61ms |   3.3% → 3.0% |   49.7ms → 45.0ms |   27 → 26 | 1.8ms → 1.7ms |     9.8ms → 8.7ms | `detail`  | `Register Coalescer`            |
@@ -695,7 +695,7 @@ Attribute values with the largest change in contribution to each span's total ti
 |  Change |   Delta |           % |            Time | Count |          Mean |            Max | Attribute | Value                          |
 | ------: | ------: | ----------: | --------------: | ----: | ------------: | -------------: | --------- | ------------------------------ |
 | removed | -2.79ms | 1.0% → 0.0% |     2.8ms → 0ms | 1 → 0 |   2.8ms → 0ms |    2.8ms → 0ms | `detail`  | `std::basic_ostream`           |
-|  +18.5% | +2.78ms | 5.5% → 6.7% | 15.0ms → 17.8ms | 5 → 6 |         3.0ms | 8.4ms → 10.2ms | `detail`  | `fmt::formatter`               |
+|  +18.5% | +2.77ms | 5.5% → 6.7% | 15.0ms → 17.8ms | 5 → 6 |         3.0ms | 8.4ms → 10.2ms | `detail`  | `fmt::formatter`               |
 |  +34.1% | +2.19ms | 2.3% → 3.2% |   6.4ms → 8.6ms |     1 | 6.4ms → 8.6ms |  6.4ms → 8.6ms | `detail`  | `testing::Test`                |
 | +235.8% | +2.13ms | 0.3% → 1.1% |   0.9ms → 3.0ms |     1 | 0.9ms → 3.0ms |  0.9ms → 3.0ms | `detail`  | `testing::internal::MutexBase` |
 |  +37.6% | +2.00ms | 1.9% → 2.8% |   5.3ms → 7.3ms |     1 | 5.3ms → 7.3ms |  5.3ms → 7.3ms | `detail`  | `std::chrono::system_clock`    |
@@ -800,7 +800,7 @@ Attribute values with the largest change in contribution to each span's total ti
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Attribute | Value      |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------- | ---------- |
-|  -4.9% | -0.48ms | 100.0% | 9.7ms → 9.2ms |     2 | 4.9ms → 4.6ms | 6.6ms → 6.5ms | `detail`  | `[module]` |
+|  -4.9% | -0.47ms | 100.0% | 9.7ms → 9.2ms |     2 | 4.9ms → 4.6ms | 6.6ms → 6.5ms | `detail`  | `[module]` |
 
 ##### `ReassociatePass`
 
@@ -958,7 +958,7 @@ Threads with the largest change in contribution to each span's total time.
 
 | Change |    Delta |      % |              Time |     Count |          Mean |             Max | Thread    |
 | -----: | -------: | -----: | ----------------: | --------: | ------------: | --------------: | --------- |
-|  +3.9% | +26.18ms | 100.0% | 672.3ms → 698.5ms | 206 → 207 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `clang++` |
+|  +3.9% | +26.19ms | 100.0% | 672.3ms → 698.5ms | 206 → 207 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `clang++` |
 
 ##### `CodeGen Function`
 
@@ -1072,7 +1072,7 @@ Threads with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread    |
 | -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------- |
-|  -4.9% | -0.48ms | 100.0% | 9.7ms → 9.2ms |     2 | 4.9ms → 4.6ms | 6.6ms → 6.5ms | `clang++` |
+|  -4.9% | -0.47ms | 100.0% | 9.7ms → 9.2ms |     2 | 4.9ms → 4.6ms | 6.6ms → 6.5ms | `clang++` |
 
 ##### `ReassociatePass`
 
@@ -1222,8 +1222,8 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |    Delta |           % |              Time |     Count |          Mean |             Max | Parent                                 |
 | -----: | -------: | ----------: | ----------------: | --------: | ------------: | --------------: | -------------------------------------- |
-|  +3.9% | +26.18ms |      100.0% | 672.3ms → 698.5ms | 203 → 204 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `Frontend`                             |
-|  -9.6% |  -0.53ms | 0.8% → 0.7% |     5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
+|  +3.9% | +26.19ms |      100.0% | 672.3ms → 698.5ms | 203 → 204 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `Frontend`                             |
+|  -9.6% |  -0.54ms | 0.8% → 0.7% |     5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
 
 ##### `CodeGen Function`
 
@@ -1264,7 +1264,7 @@ Parent spans with the largest change in contribution to each span's total time.
 | Change |   Delta |             % |              Time |   Count |          Mean |             Max | Parent                                 |
 | -----: | ------: | ------------: | ----------------: | ------: | ------------: | --------------: | -------------------------------------- |
 |  -4.2% | -5.44ms | 46.9% → 46.3% | 128.2ms → 122.8ms | 51 → 49 |         2.5ms | 11.3ms → 10.3ms | `ParseDeclarationOrFunctionDefinition` |
-|  -1.7% | -2.50ms | 53.1% → 53.7% | 144.9ms → 142.4ms | 92 → 96 | 1.6ms → 1.5ms | 10.8ms → 10.2ms | `Frontend`                             |
+|  -1.7% | -2.51ms | 53.1% → 53.7% | 144.9ms → 142.4ms | 92 → 96 | 1.6ms → 1.5ms | 10.8ms → 10.2ms | `Frontend`                             |
 
 ##### `IPSCCPPass`
 
@@ -1345,7 +1345,7 @@ Parent spans with the largest change in contribution to each span's total time.
 | Change |   Delta |             % |          Time | Count |          Mean |           Max | Parent                                                    |
 | -----: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | --------------------------------------------------------- |
 | -11.1% | -0.34ms | 31.7% → 29.6% | 3.1ms → 2.7ms |     1 | 3.1ms → 2.7ms | 3.1ms → 2.7ms | `ReversePostOrderFunctionAttrsPass`                       |
-|  -2.0% | -0.14ms | 68.3% → 70.4% | 6.6ms → 6.5ms |     1 | 6.6ms → 6.5ms | 6.6ms → 6.5ms | `InnerAnalysisManagerProxy<CGSCCAnalysisManager, Module>` |
+|  -2.0% | -0.13ms | 68.3% → 70.4% | 6.6ms → 6.5ms |     1 | 6.6ms → 6.5ms | 6.6ms → 6.5ms | `InnerAnalysisManagerProxy<CGSCCAnalysisManager, Module>` |
 
 ##### `ReassociatePass`
 
@@ -1399,10 +1399,10 @@ Child spans with the largest change in contribution to each span's total time.
 | Change |     Delta |             % |              Time |     Count |          Mean |             Max | Child                                  |
 | -----: | --------: | ------------: | ----------------: | --------: | ------------: | --------------: | -------------------------------------- |
 | +14.1% | +183.13ms | 45.0% → 47.5% |     1.30s → 1.48s |         1 | 1.30s → 1.48s |   1.30s → 1.48s | `PerformPendingInstantiations`         |
-|  +3.9% |  +26.18ms | 23.2% → 22.3% | 672.3ms → 698.5ms | 203 → 204 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition` |
+|  +3.9% |  +26.19ms | 23.2% → 22.3% | 672.3ms → 698.5ms | 203 → 204 | 3.3ms → 3.4ms | 48.1ms → 46.2ms | `ParseDeclarationOrFunctionDefinition` |
 | +13.8% |  +13.77ms |   3.4% → 3.6% |  99.7ms → 113.5ms |   73 → 75 | 1.4ms → 1.5ms |   6.7ms → 9.0ms | `CodeGen Function`                     |
 |  -9.0% |   -2.72ms |   1.0% → 0.9% |   30.3ms → 27.6ms |   30 → 28 |         1.0ms |   2.7ms → 2.8ms | `ParseFunctionDefinition`              |
-|  -1.7% |   -2.50ms |   5.0% → 4.6% | 144.9ms → 142.4ms |   92 → 96 | 1.6ms → 1.5ms | 10.8ms → 10.2ms | `ParseClass`                           |
+|  -1.7% |   -2.51ms |   5.0% → 4.6% | 144.9ms → 142.4ms |   92 → 96 | 1.6ms → 1.5ms | 10.8ms → 10.2ms | `ParseClass`                           |
 
 ##### `Backend`
 
@@ -1455,8 +1455,8 @@ Child spans with the largest change in contribution to each span's total time.
 | -----: | ------: | ------------: | ----------------: | --------: | ------------: | --------------: | --------------------------- |
 |  +7.2% | +7.20ms |          5.4% |  99.6ms → 106.8ms |   56 → 59 |         1.8ms | 10.7ms → 11.4ms | `GVNPass`                   |
 |  +1.1% | +3.52ms | 17.1% → 16.2% | 316.5ms → 320.0ms | 250 → 251 |         1.3ms |   9.0ms → 8.2ms | `InstCombinePass`           |
-|  +4.1% | +2.74ms |   3.6% → 3.5% |   66.7ms → 69.4ms |   42 → 48 | 1.6ms → 1.4ms | 16.6ms → 16.5ms | `DSEPass`                   |
-|  +5.6% | +2.47ms |          2.4% |   44.3ms → 46.8ms |        36 | 1.2ms → 1.3ms |   4.6ms → 5.5ms | `FunctionToLoopPassAdaptor` |
+|  +4.1% | +2.73ms |   3.6% → 3.5% |   66.7ms → 69.4ms |   42 → 48 | 1.6ms → 1.4ms | 16.6ms → 16.5ms | `DSEPass`                   |
+|  +5.6% | +2.48ms |          2.4% |   44.3ms → 46.8ms |        36 | 1.2ms → 1.3ms |   4.6ms → 5.5ms | `FunctionToLoopPassAdaptor` |
 |  +8.9% | +1.96ms |          1.2% |   22.0ms → 23.9ms |   17 → 20 | 1.3ms → 1.2ms |   4.3ms → 4.9ms | `ADCEPass`                  |
 
 ##### `DevirtSCCRepeatedPass`
@@ -1517,7 +1517,7 @@ Child spans with the largest change in contribution to each span's total time.
 |   +7.7% | +34.00ms | 65.5% → 67.9% | 440.2ms → 474.2ms | 132 → 135 | 3.3ms → 3.5ms | 29.5ms → 40.0ms | `ParseFunctionDefinition`              |
 |   -4.2% |  -5.44ms | 19.1% → 17.6% | 128.2ms → 122.8ms |   51 → 49 |         2.5ms | 11.3ms → 10.3ms | `ParseClass`                           |
 | removed |  -0.60ms |   0.1% → 0.0% |       0.6ms → 0ms |     1 → 0 |   0.6ms → 0ms |     0.6ms → 0ms | `InstantiateClass`                     |
-|   -9.6% |  -0.53ms |   0.8% → 0.7% |     5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
+|   -9.6% |  -0.54ms |   0.8% → 0.7% |     5.6ms → 5.0ms |         3 | 1.9ms → 1.7ms |   3.3ms → 2.7ms | `ParseDeclarationOrFunctionDefinition` |
 
 ##### `InstantiateClass`
 
@@ -1613,14 +1613,14 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |   +0.7% |    +6 |  10.2% → 9.7% |     830 → 836 | `RunPass`                                                                                     |
 |  +29.4% |    +5 |   0.2% → 0.3% |       17 → 22 | `BlockFrequencyAnalysis`                                                                      |
 |   +9.3% |    +4 |          0.5% |       43 → 47 | `EarlyCSEPass`                                                                                |
-|   +5.4% |    +3 |          0.7% |       56 → 59 | `GVNPass`                                                                                     |
 |  +17.6% |    +3 |          0.2% |       17 → 20 | `ADCEPass`                                                                                    |
-|   +1.4% |    +2 |   1.8% → 1.7% |     143 → 145 | `ParseClass`                                                                                  |
+|   +5.4% |    +3 |          0.7% |       56 → 59 | `GVNPass`                                                                                     |
 |   +2.7% |    +2 |          0.9% |       73 → 75 | `CodeGen Function`                                                                            |
 | +100.0% |    +2 |         <0.1% |         2 → 4 | `LoopVectorizePass`                                                                           |
-|   +0.5% |    +1 |   2.5% → 2.4% |     206 → 207 | `ParseDeclarationOrFunctionDefinition`                                                        |
-|   +0.6% |    +1 |   2.0% → 1.9% |     162 → 163 | `ParseFunctionDefinition`                                                                     |
-|   +2.2% |    +1 |   0.6% → 0.5% |       46 → 47 | `SimplifyCFGPass`                                                                             |
+|   +1.4% |    +2 |   1.8% → 1.7% |     143 → 145 | `ParseClass`                                                                                  |
+|   +7.7% |    +1 |          0.2% |       13 → 14 | `ConstraintEliminationPass`                                                                   |
+|  +10.0% |    +1 |          0.1% |       10 → 11 | `Float2IntPass`                                                                               |
+|   +0.4% |    +1 |   3.1% → 2.9% |     250 → 251 | `InstCombinePass`                                                                             |
 
 ##### Compilation
 
@@ -1638,13 +1638,13 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |   +0.7% |    +6 |  10.2% → 9.7% |     830 → 836 | `RunPass`                                                                                     |
 |  +29.4% |    +5 |   0.2% → 0.3% |       17 → 22 | `BlockFrequencyAnalysis`                                                                      |
 |   +9.3% |    +4 |          0.5% |       43 → 47 | `EarlyCSEPass`                                                                                |
-|   +5.4% |    +3 |          0.7% |       56 → 59 | `GVNPass`                                                                                     |
 |  +17.6% |    +3 |          0.2% |       17 → 20 | `ADCEPass`                                                                                    |
+|   +5.4% |    +3 |          0.7% |       56 → 59 | `GVNPass`                                                                                     |
 |   +2.7% |    +2 |          0.9% |       73 → 75 | `CodeGen Function`                                                                            |
 | +100.0% |    +2 |         <0.1% |         2 → 4 | `LoopVectorizePass`                                                                           |
-|   +2.2% |    +1 |   0.6% → 0.5% |       46 → 47 | `SimplifyCFGPass`                                                                             |
+|   +7.7% |    +1 |          0.2% |       13 → 14 | `ConstraintEliminationPass`                                                                   |
+|  +10.0% |    +1 |          0.1% |       10 → 11 | `Float2IntPass`                                                                               |
 |   +0.4% |    +1 |   3.1% → 2.9% |     250 → 251 | `InstCombinePass`                                                                             |
-|  +11.1% |    +1 |          0.1% |        9 → 10 | `LoopAnalysis`                                                                                |
 |   +2.9% |    +1 |          0.4% |       35 → 36 | `JumpThreadingPass`                                                                           |
 
 ##### Parsing
@@ -1664,15 +1664,15 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  Change | Delta |            % |   Count | Span                               |
 | ------: | ----: | -----------: | ------: | ---------------------------------- |
 |  -15.8% |    -3 |         0.2% | 19 → 16 | `SROAPass`                         |
-|   -4.3% |    -1 |         0.3% | 23 → 22 | `DominatorTreeAnalysis`            |
-|   -6.7% |    -1 |         0.2% | 15 → 14 | `CorrelatedValuePropagationPass`   |
 |  -50.0% |    -1 |        <0.1% |   2 → 1 | `AAManager`                        |
 |  -50.0% |    -1 |        <0.1% |   2 → 1 | `BasicAA`                          |
-|  -50.0% |    -1 |        <0.1% |   2 → 1 | `IndVarSimplifyPass`               |
+|   -6.7% |    -1 |         0.2% | 15 → 14 | `CorrelatedValuePropagationPass`   |
+|   -4.3% |    -1 |         0.3% | 23 → 22 | `DominatorTreeAnalysis`            |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `EliminateAvailableExternallyPass` |
-|   -6.3% |    -1 |         0.2% | 16 → 15 | `SLPVectorizerPass`                |
+|  -50.0% |    -1 |        <0.1% |   2 → 1 | `IndVarSimplifyPass`               |
 |  -33.3% |    -1 |        <0.1% |   3 → 2 | `InferAlignmentPass`               |
 | removed |    -1 | <0.1% → 0.0% |   1 → 0 | `LoopDeletionPass`                 |
+|   -6.3% |    -1 |         0.2% | 16 → 15 | `SLPVectorizerPass`                |
 
 ## Longest async spans
 

@@ -49,7 +49,7 @@ Call paths to the hottest functions.
 │           │   ├── 60 samples (0.9%, self 0.5%, self 1.1% globally) swift_beginAccess at /usr/lib/swift/libswiftCore.dylib
 │           │   └── 363 samples (5.3%) 12 more callees, led by (2.7%) specialized __RawDictionaryStorage.find<A>(_:) at /tmp/*/profile
 │           ├── … 274 samples (4.0%, self 2.8%) SyntaxVisitor.visitChildren(_:) at ./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift
-│           │   └── 83 samples (1.2%) 7 more callees, led by (0.4%) swift_release at /usr/lib/swift/libswiftCore.dylib
+│           │   └── 83 samples (1.2%) 7 more callees, led by (0.4%) swift_isUniquelyReferenced_native at /usr/lib/swift/libswiftCore.dylib
 │           ├── … 149 samples (2.2%) SyntaxVisitor.visitChildren(_:) at /tmp/*/profile
 │           │   ├── 54 samples (0.8%, self 1.9% globally) swift_release at /usr/lib/swift/libswiftCore.dylib
 │           │   └── 52 samples (0.8%, self 1.5% globally) swift_retain at /usr/lib/swift/libswiftCore.dylib
@@ -123,8 +123,8 @@ Categories accounting for at least 1.0% of self samples.
 | 0.5% |                 34 | `specialized static RawSyntax.makeLayout(kind:uninitializedCount:isMaximumNestingLevelOverflow:arena:initializingWith:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntax.swift`             |
 | 0.5% |                 32 | `DYLD-STUB$$swift_release`                                                                                               | `/tmp/*/profile`                                                                      |
 | 0.4% |                 29 | `BumpPtrAllocator.allocateFromCurrentSlab(_:_:)`                                                                         | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift`          |
+| 0.4% |                 26 | `BumpPtrAllocator.allocate(byteCount:alignment:)`                                                                        | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift`          |
 | 0.4% |                 26 | `RawTokenSyntax.init(kind:wholeText:textRange:presence:tokenDiagnostic:arena:)`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift` |
-| 0.4% |                 26 | `TokenSpec.init(_:remapping:recoveryPrecedence:allowAtStartOfLine:)`                                                     | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpec.swift`                 |
 
 ##### Standard library
 
@@ -149,7 +149,7 @@ Categories accounting for at least 1.0% of self samples.
 |  0.1% |                  6 | `swift_deallocClassInstance`                                                                                                                                                         | `/usr/lib/swift/libswiftCore.dylib` |
 | <0.1% |                  3 | `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` | `/usr/lib/swift/libswiftCore.dylib` |
 | <0.1% |                  2 | `_swift_release_dealloc`                                                                                                                                                             | `/usr/lib/swift/libswiftCore.dylib` |
-| <0.1% |                  2 | `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)`                                                                                                      | `/usr/lib/swift/libswiftCore.dylib` |
+| <0.1% |                  2 | `destroy for ClosedRange<>.Index`                                                                                                                                                    | `/usr/lib/swift/libswiftCore.dylib` |
 
 ##### Native
 
@@ -163,18 +163,18 @@ Categories accounting for at least 1.0% of self samples.
 |  0.2% |                 13 | `malloc_size`                              | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 |  0.1% |                  7 | `__bzero`                                  | `/usr/lib/system/libsystem_platform.dylib`                                      |
 |  0.1% |                  6 | `_free`                                    | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-|  0.1% |                  5 | `nanov2_size`                              | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-|  0.1% |                  5 | `free_small`                               | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-|  0.1% |                  5 | `_szone_free`                              | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 |  0.1% |                  5 | `_dispatch_worker_thread2`                 | `/usr/lib/system/libdispatch.dylib`                                             |
-| <0.1% |                  3 | `tiny_free_no_lock`                        | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-| <0.1% |                  3 | `small_free_list_remove_ptr_no_clear`      | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-| <0.1% |                  3 | `szone_malloc_should_clear`                | `/usr/lib/system/libsystem_malloc.dylib`                                        |
+|  0.1% |                  5 | `_szone_free`                              | `/usr/lib/system/libsystem_malloc.dylib`                                        |
+|  0.1% |                  5 | `free_small`                               | `/usr/lib/system/libsystem_malloc.dylib`                                        |
+|  0.1% |                  5 | `nanov2_size`                              | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 | <0.1% |                  3 | `_platform_memcmp`                         | `/usr/lib/system/libsystem_platform.dylib`                                      |
 | <0.1% |                  3 | `malloc_type_malloc`                       | `/usr/lib/system/libsystem_malloc.dylib`                                        |
-| <0.1% |                  2 | `_kernelrpc_mach_port_extract_member_trap` | `/usr/lib/system/libsystem_kernel.dylib`                                        |
+| <0.1% |                  3 | `small_free_list_remove_ptr_no_clear`      | `/usr/lib/system/libsystem_malloc.dylib`                                        |
+| <0.1% |                  3 | `szone_malloc_should_clear`                | `/usr/lib/system/libsystem_malloc.dylib`                                        |
+| <0.1% |                  3 | `tiny_free_no_lock`                        | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 | <0.1% |                  2 | `__CF_IS_OBJC`                             | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-| <0.1% |                  2 | `objc_autoreleasePoolPush`                 | `/usr/lib/libobjc.A.dylib`                                                      |
+| <0.1% |                  2 | `_kernelrpc_mach_port_extract_member_trap` | `/usr/lib/system/libsystem_kernel.dylib`                                        |
+| <0.1% |                  2 | `nanov2_malloc_type`                       | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 
 #### Lines
 
@@ -216,9 +216,9 @@ Lines with the largest contribution to each function's self samples.
 | ----: | -----------------: | ----------------------------------------------------------------------------- |
 | 82.2% |                 83 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2008` |
 |  5.0% |                  5 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2002` |
-|  4.0% |                  4 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2013` |
 |  4.0% |                  4 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2004` |
-|  2.0% |                  2 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2011` |
+|  4.0% |                  4 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2013` |
+|  2.0% |                  2 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:2010` |
 
 ##### `Lexer.Cursor.nextToken(sourceBufferStart:stateAllocator:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift`)
 
@@ -236,8 +236,8 @@ Lines with the largest contribution to each function's self samples.
 | ----: | -----------------: | ---------------------------------------------------------------------------------------- |
 | 16.5% |                 15 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:4678` |
 |  3.3% |                  3 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:4887` |
-|  3.3% |                  3 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:5023` |
 |  3.3% |                  3 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:4941` |
+|  3.3% |                  3 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:5023` |
 |  2.2% |                  2 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:4680` |
 
 ##### `Lexer.Cursor.lexNormal(sourceBufferStart:preferRegexOverBinaryOperator:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift`)
@@ -248,7 +248,7 @@ Lines with the largest contribution to each function's self samples.
 | 19.6% |                 11 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:928`  |
 | 10.7% |                  6 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:993`  |
 |  3.6% |                  2 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:1013` |
-|  1.8% |                  1 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:1009` |
+|  1.8% |                  1 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:977`  |
 
 ##### `specialized DeclarationModifier.init(lexeme:experimentalFeatures:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift`)
 
@@ -303,6 +303,14 @@ Lines with the largest contribution to each function's self samples.
 | 44.8% |                 13 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:85` |
 | 24.1% |                  7 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:91` |
 
+##### `BumpPtrAllocator.allocate(byteCount:alignment:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift`)
+
+|     % | Wall clock samples | Location                                                                         |
+| ----: | -----------------: | -------------------------------------------------------------------------------- |
+| 38.5% |                 10 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:107` |
+| 23.1% |                  6 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:130` |
+| 19.2% |                  5 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift:99`  |
+
 ##### `RawTokenSyntax.init(kind:wholeText:textRange:presence:tokenDiagnostic:arena:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift`)
 
 |     % | Wall clock samples | Location                                                                                  |
@@ -310,13 +318,6 @@ Lines with the largest contribution to each function's self samples.
 | 42.3% |                 11 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift:188` |
 | 38.5% |                 10 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift:180` |
 | 19.2% |                  5 | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift:197` |
-
-##### `TokenSpec.init(_:remapping:recoveryPrecedence:allowAtStartOfLine:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpec.swift`)
-
-|     % | Wall clock samples | Location                                                                  |
-| ----: | -----------------: | ------------------------------------------------------------------------- |
-| 61.5% |                 16 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpec.swift:112` |
-| 34.6% |                  9 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpec.swift:101` |
 
 #### Callers
 
@@ -358,7 +359,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |  6.4% |                  9 | `RawTokenSyntax.init(kind:wholeText:textRange:presence:tokenDiagnostic:arena:)`   | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift`     |
 |  6.4% |                  9 | `specialized IdentifierTypeSyntax.NameOptions.init(lexeme:experimentalFeatures:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/Parser+TokenSpecSet.swift` |
 |  5.7% |                  8 | `specialized SingleValueStatementExpression.init(lexeme:experimentalFeatures:)`   | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift`                  |
-|  5.0% |                  7 | `specialized PureDeclarationKeyword.init(lexeme:experimentalFeatures:)`           | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift`                  |
+|  5.0% |                  7 | `Parser.parseDeclReferenceExpr(_:)`                                               | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Names.swift`                         |
 
 ##### `swift_release` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -431,8 +432,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Wall clock samples | Caller                                                                                         | Location                                                                |
 | ----: | -----------------: | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 11.8% |                  8 | `Parser.parseTypeAttributeList(misplacedSpecifiers:)`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 | 11.8% |                  8 | `Parser.parseItem(isAtTopLevel:allowInitDecl:)`                                                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`    |
+| 11.8% |                  8 | `Parser.parseTypeAttributeList(misplacedSpecifiers:)`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 | 10.3% |                  7 | `specialized Parser.parseDottedExpressionSuffix<A>(previousNode:)`                             | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift` |
 |  8.8% |                  6 | `Parser.parseTypeScalar(misplacedSpecifiers:)`                                                 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 |  8.8% |                  6 | `specialized _ArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)` | `/tmp/*/profile`                                                        |
@@ -497,7 +498,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 19.5% |                  8 | `KindCounter.visitAny(_:)`                                                                                               | `./Sources/profile/main.swift`                                            |
 | 19.5% |                  8 | `RawDeclModifierSyntax.init(_:name:_:detail:_:arena:)`                                                                   | `/tmp/*/profile`                                                          |
 |  9.8% |                  4 | `RawSimpleStringLiteralExprSyntax.init(_:openingQuote:_:segments:_:closingQuote:_:arena:)`                               | `/tmp/*/profile`                                                          |
-|  7.3% |                  3 | `RawIdentifierTypeSyntax.init(_:name:_:genericArgumentClause:_:arena:)`                                                  | `/tmp/*/profile`                                                          |
+|  7.3% |                  3 | `RawCodeBlockItemSyntax.init(_:item:_:semicolon:_:arena:)`                                                               | `/tmp/*/profile`                                                          |
 
 ##### `Lexer.Cursor.advanceValidatingUTF8Character()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift`)
 
@@ -505,8 +506,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | -----------------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 73.7% |                 28 | `Lexer.Cursor.lexIdentifier()`                                                 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift` |
 | 21.1% |                  8 | `Lexer.Cursor.lexNormal(sourceBufferStart:preferRegexOverBinaryOperator:)`     | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift` |
-|  2.6% |                  1 | `Lexer.Cursor.lexNumber()`                                                     | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift` |
 |  2.6% |                  1 | `Lexer.Cursor.lexCharacterInStringLiteral(stringLiteralKind:delimiterLength:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift` |
+|  2.6% |                  1 | `Lexer.Cursor.lexNumber()`                                                     | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift` |
 
 ##### `Unicode.Scalar.testCharacterInfo(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/CharacterInfo.swift`)
 
@@ -559,23 +560,25 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | --------------------------------- | ----------------------------------------------------------------------------------- |
 | 100.0% |                 29 | `SyntaxVisitor.visitChildren(_:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift` |
 
+##### `BumpPtrAllocator.allocate(byteCount:alignment:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift`)
+
+|     % | Wall clock samples | Caller                                                                          | Location                                                                                  |
+| ----: | -----------------: | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 42.3% |                 11 | `RawTokenSyntax.init(kind:wholeText:textRange:presence:tokenDiagnostic:arena:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift`     |
+| 23.1% |                  6 | `SyntaxArena.allocateRawSyntaxBuffer(count:)`                                   | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxArena.swift`                   |
+|  7.7% |                  2 | `ParsingSyntaxArena.internSourceBuffer(_:)`                                     | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxArena.swift`                   |
+|  3.8% |                  1 | `Parser.parseTupleExpression(pattern:)`                                         | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift`                   |
+|  3.8% |                  1 | `RawCodeBlockItemListSyntax.init(elements:arena:)`                              | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesC.swift` |
+
 ##### `RawTokenSyntax.init(kind:wholeText:textRange:presence:tokenDiagnostic:arena:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntaxNodeProtocol.swift`)
 
 |     % | Wall clock samples | Caller                                       | Location                                                                |
 | ----: | -----------------: | -------------------------------------------- | ----------------------------------------------------------------------- |
 | 15.4% |                  4 | `Parser.parseReturnStatement(returnHandle:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Statements.swift`  |
 | 15.4% |                  4 | `closure #12 in Parser.parseAttribute()`     | `/tmp/*/profile`                                                        |
-|  7.7% |                  2 | `Parser.parseDeclReferenceExpr(_:)`          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Names.swift`       |
 |  7.7% |                  2 | `Parser.parseArgumentLabel()`                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Names.swift`       |
-|  7.7% |                  2 | `Parser.parseIdentifierExpression(flavor:)`  | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift` |
-
-##### `TokenSpec.init(_:remapping:recoveryPrecedence:allowAtStartOfLine:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpec.swift`)
-
-|     % | Wall clock samples | Caller                                                                                        | Location                                                                 |
-| ----: | -----------------: | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 73.1% |                 19 | `specialized DeclarationModifier.init(lexeme:experimentalFeatures:)`                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift` |
-| 23.1% |                  6 | `specialized ContextualDeclKeyword.init(lexeme:experimentalFeatures:)`                        | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift` |
-|  3.8% |                  1 | `specialized Parser.DeclarationAttributeWithSpecialSyntax.init(lexeme:experimentalFeatures:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Attributes.swift`   |
+|  7.7% |                  2 | `Parser.parseClosureExpression()`            | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift` |
+|  7.7% |                  2 | `Parser.parseDeclReferenceExpr(_:)`          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Names.swift`       |
 
 ##### `swift_release_n` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -600,13 +603,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`)
 
-|     % | Wall clock samples | Caller                                                                                                                                                                               | Location                                                                                    |
-| ----: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| 35.0% |                  7 | `nanov2_malloc_type_zero_on_alloc`                                                                                                                                                   | `/usr/lib/system/libsystem_malloc.dylib`                                                    |
-| 25.0% |                  5 | `RawIdentifierPatternSyntax.init(_:identifier:_:arena:)`                                                                                                                             | `/tmp/*/profile`                                                                            |
-| 10.0% |                  2 | `partial apply for closure #1 in RawThenStmtSyntax.init<A>(_:thenKeyword:_:expression:_:arena:)`                                                                                     | `/tmp/*/profile`                                                                            |
-|  5.0% |                  1 | `partial apply for closure #1 in RawFunctionCallExprSyntax.init<A>(_:calledExpression:_:leftParen:_:arguments:_:rightParen:_:trailingClosure:_:additionalTrailingClosures:_:arena:)` | `/tmp/*/profile`                                                                            |
-|  5.0% |                  1 | `RawInitializerDeclSyntax.init(_:attributes:_:modifiers:_:initKeyword:_:optionalMark:_:genericParameterClause:_:signature:_:genericWhereClause:_:body:_:arena:)`                     | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesGHI.swift` |
+|     % | Wall clock samples | Caller                                                                                           | Location                                                                                   |
+| ----: | -----------------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 35.0% |                  7 | `nanov2_malloc_type_zero_on_alloc`                                                               | `/usr/lib/system/libsystem_malloc.dylib`                                                   |
+| 25.0% |                  5 | `RawIdentifierPatternSyntax.init(_:identifier:_:arena:)`                                         | `/tmp/*/profile`                                                                           |
+| 10.0% |                  2 | `partial apply for closure #1 in RawThenStmtSyntax.init<A>(_:thenKeyword:_:expression:_:arena:)` | `/tmp/*/profile`                                                                           |
+|  5.0% |                  1 | `RawAvailabilityLabeledArgumentSyntax.init(_:label:_:colon:_:value:_:arena:)`                    | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesAB.swift` |
+|  5.0% |                  1 | `RawDeclModifierSyntax.init(_:name:_:detail:_:arena:)`                                           | `/tmp/*/profile`                                                                           |
 
 ##### `specialized Hasher.init(_seed:)` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -634,8 +637,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 53.8% |                  7 | `KindCounter.visitAny(_:)`                              | `./Sources/profile/main.swift`                                             |
 | 23.1% |                  3 | `specialized Array.append<A>(contentsOf:)`              | `/tmp/*/profile`                                                           |
 |  7.7% |                  1 | `Parser.parseSequenceExpression(flavor:pattern:)`       | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift`    |
-|  7.7% |                  1 | `Parser.parseSwitchCases(allowStandaloneStmtRecovery:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift`    |
 |  7.7% |                  1 | `Parser.parseStringLiteral()`                           | `./.build/checkouts/swift-syntax/Sources/SwiftParser/StringLiterals.swift` |
+|  7.7% |                  1 | `Parser.parseSwitchCases(allowStandaloneStmtRecovery:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift`    |
 
 ##### `malloc_size` (`/usr/lib/system/libsystem_malloc.dylib`)
 
@@ -654,8 +657,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Wall clock samples | Caller                                                                                                                                                                               | Location         |
 | ----: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | 71.4% |                  5 | `partial apply for closure #1 in RawPatternExprSyntax.init<A>(_:pattern:_:arena:)`                                                                                                   | `/tmp/*/profile` |
-| 14.3% |                  1 | `partial apply for closure #1 in RawOptionalChainingExprSyntax.init<A>(_:expression:_:questionMark:_:arena:)`                                                                        | `/tmp/*/profile` |
 | 14.3% |                  1 | `partial apply for closure #1 in RawFunctionCallExprSyntax.init<A>(_:calledExpression:_:leftParen:_:arguments:_:rightParen:_:trailingClosure:_:additionalTrailingClosures:_:arena:)` | `/tmp/*/profile` |
+| 14.3% |                  1 | `partial apply for closure #1 in RawOptionalChainingExprSyntax.init<A>(_:expression:_:questionMark:_:arena:)`                                                                        | `/tmp/*/profile` |
 
 ##### `swift_bridgeObjectRelease` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -678,18 +681,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ------------------------ | ----------------------------------- |
 | 100.0% |                  6 | `_swift_release_dealloc` | `/usr/lib/swift/libswiftCore.dylib` |
 
-##### `nanov2_size` (`/usr/lib/system/libsystem_malloc.dylib`)
+##### `_dispatch_worker_thread2` (`/usr/lib/system/libdispatch.dylib`)
 
-|      % | Wall clock samples | Caller        | Location                                 |
-| -----: | -----------------: | ------------- | ---------------------------------------- |
-| 100.0% |                  5 | `malloc_size` | `/usr/lib/system/libsystem_malloc.dylib` |
-
-##### `free_small` (`/usr/lib/system/libsystem_malloc.dylib`)
-
-|     % | Wall clock samples | Caller                    | Location                                                                     |
-| ----: | -----------------: | ------------------------- | ---------------------------------------------------------------------------- |
-| 60.0% |                  3 | `BumpPtrAllocator.deinit` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift` |
-| 40.0% |                  2 | `_swift_release_dealloc`  | `/usr/lib/swift/libswiftCore.dylib`                                          |
+|      % | Wall clock samples | Caller              | Location                                  |
+| -----: | -----------------: | ------------------- | ----------------------------------------- |
+| 100.0% |                  5 | `_pthread_wqthread` | `/usr/lib/system/libsystem_pthread.dylib` |
 
 ##### `_szone_free` (`/usr/lib/system/libsystem_malloc.dylib`)
 
@@ -698,11 +694,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 80.0% |                  4 | `_swift_release_dealloc`  | `/usr/lib/swift/libswiftCore.dylib`                                          |
 | 20.0% |                  1 | `BumpPtrAllocator.deinit` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift` |
 
-##### `_dispatch_worker_thread2` (`/usr/lib/system/libdispatch.dylib`)
+##### `free_small` (`/usr/lib/system/libsystem_malloc.dylib`)
 
-|      % | Wall clock samples | Caller              | Location                                  |
-| -----: | -----------------: | ------------------- | ----------------------------------------- |
-| 100.0% |                  5 | `_pthread_wqthread` | `/usr/lib/system/libsystem_pthread.dylib` |
+|     % | Wall clock samples | Caller                    | Location                                                                     |
+| ----: | -----------------: | ------------------------- | ---------------------------------------------------------------------------- |
+| 60.0% |                  3 | `BumpPtrAllocator.deinit` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/BumpPtrAllocator.swift` |
+| 40.0% |                  2 | `_swift_release_dealloc`  | `/usr/lib/swift/libswiftCore.dylib`                                          |
+
+##### `nanov2_size` (`/usr/lib/system/libsystem_malloc.dylib`)
+
+|      % | Wall clock samples | Caller        | Location                                 |
+| -----: | -----------------: | ------------- | ---------------------------------------- |
+| 100.0% |                  5 | `malloc_size` | `/usr/lib/system/libsystem_malloc.dylib` |
 
 ##### `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -711,11 +714,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |                  2 | `RawCodeBlockItemListSyntax.init(elements:arena:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesC.swift`     |
 | 33.3% |                  1 | `RawLabeledExprListSyntax.init(elements:arena:)`   | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesJKLMN.swift` |
 
-##### `tiny_free_no_lock` (`/usr/lib/system/libsystem_malloc.dylib`)
+##### `_platform_memcmp` (`/usr/lib/system/libsystem_platform.dylib`)
 
-|      % | Wall clock samples | Caller      | Location                                 |
-| -----: | -----------------: | ----------- | ---------------------------------------- |
-| 100.0% |                  3 | `free_tiny` | `/usr/lib/system/libsystem_malloc.dylib` |
+|      % | Wall clock samples | Caller                     | Location                                                               |
+| -----: | -----------------: | -------------------------- | ---------------------------------------------------------------------- |
+| 100.0% |                  3 | `SyntaxText.hasPrefix(_:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxText.swift` |
+
+##### `malloc_type_malloc` (`/usr/lib/system/libsystem_malloc.dylib`)
+
+|      % | Wall clock samples | Caller                                                                          | Location                            |
+| -----: | -----------------: | ------------------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |                  3 | `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)` | `/usr/lib/swift/libswiftCore.dylib` |
 
 ##### `small_free_list_remove_ptr_no_clear` (`/usr/lib/system/libsystem_malloc.dylib`)
 
@@ -731,30 +740,31 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |                  2 | `malloc_type_posix_memalign`                                                    | `/usr/lib/system/libsystem_malloc.dylib` |
 | 33.3% |                  1 | `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)` | `/usr/lib/swift/libswiftCore.dylib`      |
 
-##### `_platform_memcmp` (`/usr/lib/system/libsystem_platform.dylib`)
+##### `tiny_free_no_lock` (`/usr/lib/system/libsystem_malloc.dylib`)
 
-|      % | Wall clock samples | Caller                     | Location                                                               |
-| -----: | -----------------: | -------------------------- | ---------------------------------------------------------------------- |
-| 100.0% |                  3 | `SyntaxText.hasPrefix(_:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxText.swift` |
-
-##### `malloc_type_malloc` (`/usr/lib/system/libsystem_malloc.dylib`)
-
-|      % | Wall clock samples | Caller                                                                          | Location                            |
-| -----: | -----------------: | ------------------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |                  3 | `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)` | `/usr/lib/swift/libswiftCore.dylib` |
+|      % | Wall clock samples | Caller      | Location                                 |
+| -----: | -----------------: | ----------- | ---------------------------------------- |
+| 100.0% |                  3 | `free_tiny` | `/usr/lib/system/libsystem_malloc.dylib` |
 
 ##### `_swift_release_dealloc` (`/usr/lib/swift/libswiftCore.dylib`)
 
 |     % | Wall clock samples | Caller                                                                                                                                                                               | Location                                                             |
 | ----: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| 50.0% |                  1 | `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` | `/usr/lib/swift/libswiftCore.dylib`                                  |
 | 50.0% |                  1 | `specialized Parser.Lookahead.canRecoverTo<A>(anyIn:overrideRecoveryPrecedence:)`                                                                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Recovery.swift` |
+| 50.0% |                  1 | `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` | `/usr/lib/swift/libswiftCore.dylib`                                  |
 
-##### `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)` (`/usr/lib/swift/libswiftCore.dylib`)
+##### `destroy for ClosedRange<>.Index` (`/usr/lib/swift/libswiftCore.dylib`)
 
-|      % | Wall clock samples | Caller              | Location                            |
-| -----: | -----------------: | ------------------- | ----------------------------------- |
-| 100.0% |                  2 | `swift_allocObject` | `/usr/lib/swift/libswiftCore.dylib` |
+|      % | Wall clock samples | Caller               | Location                            |
+| -----: | -----------------: | -------------------- | ----------------------------------- |
+| 100.0% |                  2 | `swift_arrayDestroy` | `/usr/lib/swift/libswiftCore.dylib` |
+
+##### `__CF_IS_OBJC` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+
+|     % | Wall clock samples | Caller               | Location                                                                        |
+| ----: | -----------------: | -------------------- | ------------------------------------------------------------------------------- |
+| 50.0% |                  1 | `CFArrayGetCount`    | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+| 50.0% |                  1 | `CFSetContainsValue` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 
 ##### `_kernelrpc_mach_port_extract_member_trap` (`/usr/lib/system/libsystem_kernel.dylib`)
 
@@ -762,19 +772,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | -------------------------- | ---------------------------------------- |
 | 100.0% |                  2 | `mach_port_extract_member` | `/usr/lib/system/libsystem_kernel.dylib` |
 
-##### `__CF_IS_OBJC` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+##### `nanov2_malloc_type` (`/usr/lib/system/libsystem_malloc.dylib`)
 
-|     % | Wall clock samples | Caller               | Location                                                                        |
-| ----: | -----------------: | -------------------- | ------------------------------------------------------------------------------- |
-| 50.0% |                  1 | `CFSetContainsValue` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-| 50.0% |                  1 | `CFArrayGetCount`    | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-
-##### `objc_autoreleasePoolPush` (`/usr/lib/libobjc.A.dylib`)
-
-|     % | Wall clock samples | Caller                                        | Location                                                                        |
-| ----: | -----------------: | --------------------------------------------- | ------------------------------------------------------------------------------- |
-| 50.0% |                  1 | `_CFAutoreleasePoolPush`                      | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-| 50.0% |                  1 | `_dispatch_last_resort_autorelease_pool_push` | `/usr/lib/system/libdispatch.dylib`                                             |
+|      % | Wall clock samples | Caller                       | Location                                 |
+| -----: | -----------------: | ---------------------------- | ---------------------------------------- |
+| 100.0% |                  2 | `malloc_type_posix_memalign` | `/usr/lib/system/libsystem_malloc.dylib` |
 
 ### Total wall clock samples
 
@@ -784,16 +786,16 @@ Functions with the most samples collected within the function and its callees.
 | ----: | -----------------: | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 44.7% |              3,048 | `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)`                                         | `/usr/lib/swift/libswift_Concurrency.dylib`                                         |
 | 44.6% |              3,041 | `partial apply for closure #2 in closure #2 in `                                                            | `/tmp/*/profile`                                                                    |
-| 44.6% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)`                   | `/tmp/*/profile`                                                                    |
 | 44.6% |              3,041 | `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile`                                                                    |
-| 44.5% |              3,040 | `countNodes(in:)`                                                                                           | `./Sources/profile/main.swift`                                                      |
+| 44.6% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)`                   | `/tmp/*/profile`                                                                    |
 | 44.5% |              3,040 | `closure #2 in closure #2 in `                                                                              | `./Sources/profile/main.swift`                                                      |
+| 44.5% |              3,040 | `countNodes(in:)`                                                                                           | `./Sources/profile/main.swift`                                                      |
 | 42.8% |              2,923 | `start_wqthread`                                                                                            | `/usr/lib/system/libsystem_pthread.dylib`                                           |
 | 40.5% |              2,766 | `_pthread_wqthread`                                                                                         | `/usr/lib/system/libsystem_pthread.dylib`                                           |
 | 39.7% |              2,711 | `__workq_kernreturn`                                                                                        | `/usr/lib/system/libsystem_kernel.dylib`                                            |
 | 26.5% |              1,807 | `static Parser.parse(source:)`                                                                              | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift`         |
-| 26.2% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)`                              | `/tmp/*/profile`                                                                    |
 | 26.2% |              1,789 | `Parser.parseSourceFile()`                                                                                  | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
+| 26.2% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)`                              | `/tmp/*/profile`                                                                    |
 | 26.2% |              1,785 | `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)`                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
 | 26.1% |              1,782 | `Parser.parseItem(isAtTopLevel:allowInitDecl:)`                                                             | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
 | 25.4% |              1,734 | `Parser.parseDeclaration(inMemberDeclList:)`                                                                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`            |
@@ -819,13 +821,13 @@ Categories accounting for at least 1.0% of self samples.
 |     % | Wall clock samples | Function                                                                                                    | Location                                                                            |
 | ----: | -----------------: | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 44.6% |              3,041 | `partial apply for closure #2 in closure #2 in `                                                            | `/tmp/*/profile`                                                                    |
-| 44.6% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)`                   | `/tmp/*/profile`                                                                    |
 | 44.6% |              3,041 | `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile`                                                                    |
-| 44.5% |              3,040 | `countNodes(in:)`                                                                                           | `./Sources/profile/main.swift`                                                      |
+| 44.6% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)`                   | `/tmp/*/profile`                                                                    |
 | 44.5% |              3,040 | `closure #2 in closure #2 in `                                                                              | `./Sources/profile/main.swift`                                                      |
+| 44.5% |              3,040 | `countNodes(in:)`                                                                                           | `./Sources/profile/main.swift`                                                      |
 | 26.5% |              1,807 | `static Parser.parse(source:)`                                                                              | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift`         |
-| 26.2% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)`                              | `/tmp/*/profile`                                                                    |
 | 26.2% |              1,789 | `Parser.parseSourceFile()`                                                                                  | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
+| 26.2% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)`                              | `/tmp/*/profile`                                                                    |
 | 26.2% |              1,785 | `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)`                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
 | 26.1% |              1,782 | `Parser.parseItem(isAtTopLevel:allowInitDecl:)`                                                             | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                |
 | 25.4% |              1,734 | `Parser.parseDeclaration(inMemberDeclList:)`                                                                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`            |
@@ -846,8 +848,8 @@ Categories accounting for at least 1.0% of self samples.
 | 44.7% |              3,048 | `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)`                                                                                                                  | `/usr/lib/swift/libswift_Concurrency.dylib` |
 | 12.4% |                848 | `CFMainExecutor.run()`                                                                                                                                                               | `/usr/lib/swift/libswift_Concurrency.dylib` |
 | 12.4% |                848 | `protocol witness for RunLoopExecutor.run() in conformance DispatchMainExecutor`                                                                                                     | `/usr/lib/swift/libswift_Concurrency.dylib` |
-| 12.4% |                848 | `swift_task_asyncMainDrainQueueImpl`                                                                                                                                                 | `/usr/lib/swift/libswift_Concurrency.dylib` |
 | 12.4% |                848 | `swift_task_asyncMainDrainQueue`                                                                                                                                                     | `/usr/lib/swift/libswift_Concurrency.dylib` |
+| 12.4% |                848 | `swift_task_asyncMainDrainQueueImpl`                                                                                                                                                 | `/usr/lib/swift/libswift_Concurrency.dylib` |
 |  1.9% |                132 | `swift_release`                                                                                                                                                                      | `/usr/lib/swift/libswiftCore.dylib`         |
 |  1.8% |                123 | `Hasher.init(_seed:)`                                                                                                                                                                | `/usr/lib/swift/libswiftCore.dylib`         |
 |  1.7% |                118 | `swift_beginAccess`                                                                                                                                                                  | `/usr/lib/swift/libswiftCore.dylib`         |
@@ -870,19 +872,19 @@ Categories accounting for at least 1.0% of self samples.
 | ----: | -----------------: | -------------------------------------- | ------------------------------------------------------------------------------- |
 | 42.8% |              2,923 | `start_wqthread`                       | `/usr/lib/system/libsystem_pthread.dylib`                                       |
 | 40.5% |              2,766 | `_pthread_wqthread`                    | `/usr/lib/system/libsystem_pthread.dylib`                                       |
+| 13.0% |                887 | `mach_msg`                             | `/usr/lib/system/libsystem_kernel.dylib`                                        |
 | 13.0% |                887 | `mach_msg2_internal`                   | `/usr/lib/system/libsystem_kernel.dylib`                                        |
 | 13.0% |                887 | `mach_msg_overwrite`                   | `/usr/lib/system/libsystem_kernel.dylib`                                        |
-| 13.0% |                887 | `mach_msg`                             | `/usr/lib/system/libsystem_kernel.dylib`                                        |
-| 12.4% |                848 | `__CFRunLoopRun`                       | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-| 12.4% |                848 | `_CFRunLoopRunSpecificWithOptions`     | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 | 12.4% |                848 | `CFRunLoopRun`                         | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+| 12.4% |                848 | `_CFRunLoopRunSpecificWithOptions`     | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+| 12.4% |                848 | `__CFRunLoopRun`                       | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 | 12.4% |                848 | `start`                                | `/usr/lib/dyld`                                                                 |
 | 12.3% |                840 | `__CFRunLoopServiceMachPort`           | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 |  1.0% |                 68 | `_platform_memmove`                    | `/usr/lib/system/libsystem_platform.dylib`                                      |
 |  0.9% |                 59 | `_dispatch_worker_thread2`             | `/usr/lib/system/libdispatch.dylib`                                             |
 |  0.8% |                 54 | `_dispatch_root_queue_drain`           | `/usr/lib/system/libdispatch.dylib`                                             |
-|  0.7% |                 47 | `_dispatch_send_wakeup_runloop_thread` | `/usr/lib/system/libdispatch.dylib`                                             |
 |  0.7% |                 47 | `_dispatch_runloop_queue_poke`         | `/usr/lib/system/libdispatch.dylib`                                             |
+|  0.7% |                 47 | `_dispatch_send_wakeup_runloop_thread` | `/usr/lib/system/libdispatch.dylib`                                             |
 |  0.3% |                 21 | `nanov2_malloc_type_zero_on_alloc`     | `/usr/lib/system/libsystem_malloc.dylib`                                        |
 |  0.3% |                 20 | `_platform_memset`                     | `/usr/lib/system/libsystem_platform.dylib`                                      |
 |  0.3% |                 18 | `malloc_size`                          | `/usr/lib/system/libsystem_malloc.dylib`                                        |
@@ -905,29 +907,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ----------------------------------------------------------------------------------------- | ---------------- |
 | 100.0% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile` |
 
-##### `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
-
-|      % | Wall clock samples | Caller                                                                                                      | Location         |
-| -----: | -----------------: | ----------------------------------------------------------------------------------------------------------- | ---------------- |
-| 100.0% |              3,041 | `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile` |
-
 ##### `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
 
 |      % | Wall clock samples | Caller                                                              | Location                                    |
 | -----: | -----------------: | ------------------------------------------------------------------- | ------------------------------------------- |
 | 100.0% |              3,041 | `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
-##### `countNodes(in:)` (`./Sources/profile/main.swift`)
+##### `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
 
-|      % | Wall clock samples | Caller                         | Location                       |
-| -----: | -----------------: | ------------------------------ | ------------------------------ |
-| 100.0% |              3,040 | `closure #2 in closure #2 in ` | `./Sources/profile/main.swift` |
+|      % | Wall clock samples | Caller                                                                                                      | Location         |
+| -----: | -----------------: | ----------------------------------------------------------------------------------------------------------- | ---------------- |
+| 100.0% |              3,041 | `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile` |
 
 ##### `closure #2 in closure #2 in ` (`./Sources/profile/main.swift`)
 
 |      % | Wall clock samples | Caller                                           | Location         |
 | -----: | -----------------: | ------------------------------------------------ | ---------------- |
 | 100.0% |              3,040 | `partial apply for closure #2 in closure #2 in ` | `/tmp/*/profile` |
+
+##### `countNodes(in:)` (`./Sources/profile/main.swift`)
+
+|      % | Wall clock samples | Caller                         | Location                       |
+| -----: | -----------------: | ------------------------------ | ------------------------------ |
+| 100.0% |              3,040 | `closure #2 in closure #2 in ` | `./Sources/profile/main.swift` |
 
 ##### `_pthread_wqthread` (`/usr/lib/system/libsystem_pthread.dylib`)
 
@@ -948,17 +950,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ----------------- | ------------------------------ |
 | 100.0% |              1,807 | `countNodes(in:)` | `./Sources/profile/main.swift` |
 
-##### `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`)
-
-|      % | Wall clock samples | Caller                     | Location                                                             |
-| -----: | -----------------: | -------------------------- | -------------------------------------------------------------------- |
-| 100.0% |              1,789 | `Parser.parseSourceFile()` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift` |
-
 ##### `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`)
 
 |      % | Wall clock samples | Caller                         | Location                                                                    |
 | -----: | -----------------: | ------------------------------ | --------------------------------------------------------------------------- |
 | 100.0% |              1,789 | `static Parser.parse(source:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift` |
+
+##### `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`)
+
+|      % | Wall clock samples | Caller                     | Location                                                             |
+| -----: | -----------------: | -------------------------- | -------------------------------------------------------------------- |
+| 100.0% |              1,789 | `Parser.parseSourceFile()` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift` |
 
 ##### `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`)
 
@@ -1044,6 +1046,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | -------------------- | ---------------------------------------- |
 | 100.0% |                887 | `mach_msg2_internal` | `/usr/lib/system/libsystem_kernel.dylib` |
 
+##### `mach_msg` (`/usr/lib/system/libsystem_kernel.dylib`)
+
+|     % | Wall clock samples | Caller                                 | Location                                                                        |
+| ----: | -----------------: | -------------------------------------- | ------------------------------------------------------------------------------- |
+| 94.7% |                840 | `__CFRunLoopServiceMachPort`           | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+|  5.3% |                 47 | `_dispatch_send_wakeup_runloop_thread` | `/usr/lib/system/libdispatch.dylib`                                             |
+
 ##### `mach_msg2_internal` (`/usr/lib/system/libsystem_kernel.dylib`)
 
 |      % | Wall clock samples | Caller               | Location                                 |
@@ -1055,13 +1064,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 |      % | Wall clock samples | Caller     | Location                                 |
 | -----: | -----------------: | ---------- | ---------------------------------------- |
 | 100.0% |                887 | `mach_msg` | `/usr/lib/system/libsystem_kernel.dylib` |
-
-##### `mach_msg` (`/usr/lib/system/libsystem_kernel.dylib`)
-
-|     % | Wall clock samples | Caller                                 | Location                                                                        |
-| ----: | -----------------: | -------------------------------------- | ------------------------------------------------------------------------------- |
-| 94.7% |                840 | `__CFRunLoopServiceMachPort`           | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-|  5.3% |                 47 | `_dispatch_send_wakeup_runloop_thread` | `/usr/lib/system/libdispatch.dylib`                                             |
 
 ##### `main` (`./Sources/profile/main.swift`)
 
@@ -1081,23 +1083,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------------------------ | ------------------------------------------- |
 | 100.0% |                848 | `swift_task_asyncMainDrainQueueImpl` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
-##### `swift_task_asyncMainDrainQueueImpl` (`/usr/lib/swift/libswift_Concurrency.dylib`)
-
-|      % | Wall clock samples | Caller                           | Location                                    |
-| -----: | -----------------: | -------------------------------- | ------------------------------------------- |
-| 100.0% |                848 | `swift_task_asyncMainDrainQueue` | `/usr/lib/swift/libswift_Concurrency.dylib` |
-
 ##### `swift_task_asyncMainDrainQueue` (`/usr/lib/swift/libswift_Concurrency.dylib`)
 
 |      % | Wall clock samples | Caller | Location                       |
 | -----: | -----------------: | ------ | ------------------------------ |
 | 100.0% |                848 | `main` | `./Sources/profile/main.swift` |
 
-##### `__CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+##### `swift_task_asyncMainDrainQueueImpl` (`/usr/lib/swift/libswift_Concurrency.dylib`)
 
-|      % | Wall clock samples | Caller                             | Location                                                                        |
-| -----: | -----------------: | ---------------------------------- | ------------------------------------------------------------------------------- |
-| 100.0% |                848 | `_CFRunLoopRunSpecificWithOptions` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+|      % | Wall clock samples | Caller                           | Location                                    |
+| -----: | -----------------: | -------------------------------- | ------------------------------------------- |
+| 100.0% |                848 | `swift_task_asyncMainDrainQueue` | `/usr/lib/swift/libswift_Concurrency.dylib` |
+
+##### `CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+
+|      % | Wall clock samples | Caller                 | Location                                    |
+| -----: | -----------------: | ---------------------- | ------------------------------------------- |
+| 100.0% |                848 | `CFMainExecutor.run()` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
 ##### `_CFRunLoopRunSpecificWithOptions` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
 
@@ -1105,11 +1107,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | -------------- | ------------------------------------------------------------------------------- |
 | 100.0% |                848 | `CFRunLoopRun` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 
-##### `CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+##### `__CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
 
-|      % | Wall clock samples | Caller                 | Location                                    |
-| -----: | -----------------: | ---------------------- | ------------------------------------------- |
-| 100.0% |                848 | `CFMainExecutor.run()` | `/usr/lib/swift/libswift_Concurrency.dylib` |
+|      % | Wall clock samples | Caller                             | Location                                                                        |
+| -----: | -----------------: | ---------------------------------- | ------------------------------------------------------------------------------- |
+| 100.0% |                848 | `_CFRunLoopRunSpecificWithOptions` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 
 ##### `__CFRunLoopServiceMachPort` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
 
@@ -1168,16 +1170,16 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 35.5% |                 27 | `KindCounter.visitAny(_:)`                                                                                               | `./Sources/profile/main.swift`                                                                |
 | 26.3% |                 20 | `specialized static RawSyntax.makeLayout(kind:uninitializedCount:isMaximumNestingLevelOverflow:arena:initializingWith:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/Raw/RawSyntax.swift`                     |
 | 10.5% |                  8 | `RawDeclModifierSyntax.init(_:name:_:detail:_:arena:)`                                                                   | `/tmp/*/profile`                                                                              |
-|  5.3% |                  4 | `RawSimpleStringLiteralExprSyntax.init(_:openingQuote:_:segments:_:closingQuote:_:arena:)`                               | `/tmp/*/profile`                                                                              |
 |  5.3% |                  4 | `RawMemberAccessExprSyntax.init(_:base:_:period:_:declName:_:arena:)`                                                    | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesJKLMN.swift` |
+|  5.3% |                  4 | `RawSimpleStringLiteralExprSyntax.init(_:openingQuote:_:segments:_:closingQuote:_:arena:)`                               | `/tmp/*/profile`                                                                              |
 
 ##### `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` (`/usr/lib/swift/libswiftCore.dylib`)
 
 |     % | Wall clock samples | Caller                                             | Location                                                                                      |
 | ----: | -----------------: | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | 29.6% |                 21 | `countNodes(in:)`                                  | `./Sources/profile/main.swift`                                                                |
-| 25.4% |                 18 | `SyntaxArena.deinit`                               | `/tmp/*/profile`                                                                              |
 | 25.4% |                 18 | `Syntax.Info.__deallocating_deinit`                | `/tmp/*/profile`                                                                              |
+| 25.4% |                 18 | `SyntaxArena.deinit`                               | `/tmp/*/profile`                                                                              |
 | 15.5% |                 11 | `RawLabeledExprListSyntax.init(elements:arena:)`   | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesJKLMN.swift` |
 | 11.3% |                  8 | `RawCodeBlockItemListSyntax.init(elements:arena:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesC.swift`     |
 
@@ -1185,8 +1187,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Wall clock samples | Caller                                                                                         | Location                                                                |
 | ----: | -----------------: | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 11.8% |                  8 | `Parser.parseTypeAttributeList(misplacedSpecifiers:)`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 | 11.8% |                  8 | `Parser.parseItem(isAtTopLevel:allowInitDecl:)`                                                | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`    |
+| 11.8% |                  8 | `Parser.parseTypeAttributeList(misplacedSpecifiers:)`                                          | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 | 10.3% |                  7 | `specialized Parser.parseDottedExpressionSuffix<A>(previousNode:)`                             | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift` |
 |  8.8% |                  6 | `Parser.parseTypeScalar(misplacedSpecifiers:)`                                                 | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Types.swift`       |
 |  8.8% |                  6 | `specialized _ArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)` | `/tmp/*/profile`                                                        |
@@ -1242,27 +1244,27 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------------------------------------------------------------ | ------------------------------------------- |
 | 100.0% |                 47 | `swift::AsyncTask::flagAsAndEnqueueOnExecutor(swift::SerialExecutorRef)` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
-##### `_dispatch_send_wakeup_runloop_thread` (`/usr/lib/system/libdispatch.dylib`)
-
-|      % | Wall clock samples | Caller                         | Location                            |
-| -----: | -----------------: | ------------------------------ | ----------------------------------- |
-| 100.0% |                 47 | `_dispatch_runloop_queue_poke` | `/usr/lib/system/libdispatch.dylib` |
-
 ##### `_dispatch_runloop_queue_poke` (`/usr/lib/system/libdispatch.dylib`)
 
 |      % | Wall clock samples | Caller                          | Location                                    |
 | -----: | -----------------: | ------------------------------- | ------------------------------------------- |
 | 100.0% |                 47 | `_swift_task_enqueueOnExecutor` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
+##### `_dispatch_send_wakeup_runloop_thread` (`/usr/lib/system/libdispatch.dylib`)
+
+|      % | Wall clock samples | Caller                         | Location                            |
+| -----: | -----------------: | ------------------------------ | ----------------------------------- |
+| 100.0% |                 47 | `_dispatch_runloop_queue_poke` | `/usr/lib/system/libdispatch.dylib` |
+
 ##### `swift_allocObject` (`/usr/lib/swift/libswiftCore.dylib`)
 
-|     % | Wall clock samples | Caller                                                                                                   | Location                                                                               |
-| ----: | -----------------: | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 52.8% |                 19 | `specialized _ArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)`           | `/tmp/*/profile`                                                                       |
-| 22.2% |                  8 | `static _DictionaryStorage.allocate(scale:age:seed:)`                                                    | `/usr/lib/swift/libswiftCore.dylib`                                                    |
-| 11.1% |                  4 | `specialized _ContiguousArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)` | `/tmp/*/profile`                                                                       |
-|  5.6% |                  2 | `SyntaxVisitor.visitChildren(_:)`                                                                        | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`    |
-|  2.8% |                  1 | `SyntaxAnyVisitor.init(viewMode:)`                                                                       | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxAnyVisitor.swift` |
+|     % | Wall clock samples | Caller                                                                                                   | Location                                                                            |
+| ----: | -----------------: | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 52.8% |                 19 | `specialized _ArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)`           | `/tmp/*/profile`                                                                    |
+| 22.2% |                  8 | `static _DictionaryStorage.allocate(scale:age:seed:)`                                                    | `/usr/lib/swift/libswiftCore.dylib`                                                 |
+| 11.1% |                  4 | `specialized _ContiguousArrayBuffer._consumeAndCreateNew(bufferIsUnique:minimumCapacity:growForAppend:)` | `/tmp/*/profile`                                                                    |
+|  5.6% |                  2 | `SyntaxVisitor.visitChildren(_:)`                                                                        | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift` |
+|  2.8% |                  1 | `Parser.Lookahead.skip(initialState:)`                                                                   | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lookahead.swift`               |
 
 ##### `swift::swift_slowAllocTyped(unsigned long, unsigned long, unsigned long long)` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -1278,13 +1280,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `_platform_memset` (`/usr/lib/system/libsystem_platform.dylib`)
 
-|     % | Wall clock samples | Caller                                                                                                                                                                               | Location                                                                                    |
-| ----: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| 35.0% |                  7 | `nanov2_malloc_type_zero_on_alloc`                                                                                                                                                   | `/usr/lib/system/libsystem_malloc.dylib`                                                    |
-| 25.0% |                  5 | `RawIdentifierPatternSyntax.init(_:identifier:_:arena:)`                                                                                                                             | `/tmp/*/profile`                                                                            |
-| 10.0% |                  2 | `partial apply for closure #1 in RawThenStmtSyntax.init<A>(_:thenKeyword:_:expression:_:arena:)`                                                                                     | `/tmp/*/profile`                                                                            |
-|  5.0% |                  1 | `partial apply for closure #1 in RawFunctionCallExprSyntax.init<A>(_:calledExpression:_:leftParen:_:arguments:_:rightParen:_:trailingClosure:_:additionalTrailingClosures:_:arena:)` | `/tmp/*/profile`                                                                            |
-|  5.0% |                  1 | `RawInitializerDeclSyntax.init(_:attributes:_:modifiers:_:initKeyword:_:optionalMark:_:genericParameterClause:_:signature:_:genericWhereClause:_:body:_:arena:)`                     | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesGHI.swift` |
+|     % | Wall clock samples | Caller                                                                                           | Location                                                                                   |
+| ----: | -----------------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 35.0% |                  7 | `nanov2_malloc_type_zero_on_alloc`                                                               | `/usr/lib/system/libsystem_malloc.dylib`                                                   |
+| 25.0% |                  5 | `RawIdentifierPatternSyntax.init(_:identifier:_:arena:)`                                         | `/tmp/*/profile`                                                                           |
+| 10.0% |                  2 | `partial apply for closure #1 in RawThenStmtSyntax.init<A>(_:thenKeyword:_:expression:_:arena:)` | `/tmp/*/profile`                                                                           |
+|  5.0% |                  1 | `RawAvailabilityLabeledArgumentSyntax.init(_:label:_:colon:_:value:_:arena:)`                    | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesAB.swift` |
+|  5.0% |                  1 | `RawDeclModifierSyntax.init(_:name:_:detail:_:arena:)`                                           | `/tmp/*/profile`                                                                           |
 
 ##### `malloc_size` (`/usr/lib/system/libsystem_malloc.dylib`)
 
@@ -1326,17 +1328,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |              3,040 | `closure #2 in closure #2 in `                                                                                                           | `./Sources/profile/main.swift`              |
 |  <0.1% |                  1 | `swift_task_switchImpl(swift::AsyncContext*, void (swift::AsyncContext* swift_async_context) swiftasynccall*, swift::SerialExecutorRef)` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
+##### `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
+
+|      % | Wall clock samples | Callee                                                                                    | Location         |
+| -----: | -----------------: | ----------------------------------------------------------------------------------------- | ---------------- |
+| 100.0% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile` |
+
 ##### `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
 
 |      % | Wall clock samples | Callee                                           | Location         |
 | -----: | -----------------: | ------------------------------------------------ | ---------------- |
 | 100.0% |              3,041 | `partial apply for closure #2 in closure #2 in ` | `/tmp/*/profile` |
 
-##### `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` (`/tmp/*/profile`)
+##### `closure #2 in closure #2 in ` (`./Sources/profile/main.swift`)
 
-|      % | Wall clock samples | Callee                                                                                    | Location         |
-| -----: | -----------------: | ----------------------------------------------------------------------------------------- | ---------------- |
-| 100.0% |              3,041 | `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` | `/tmp/*/profile` |
+|      % | Wall clock samples | Callee            | Location                       |
+| -----: | -----------------: | ----------------- | ------------------------------ |
+| 100.0% |              3,040 | `countNodes(in:)` | `./Sources/profile/main.swift` |
 
 ##### `countNodes(in:)` (`./Sources/profile/main.swift`)
 
@@ -1347,12 +1355,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.7% |                 21 | `swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigned int)` | `/usr/lib/swift/libswiftCore.dylib`                                                    |
 | <0.1% |                  1 | `SyntaxAnyVisitor.init(viewMode:)`                                                                                                                                                   | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxAnyVisitor.swift` |
 | <0.1% |                  1 | `swift_allocObject`                                                                                                                                                                  | `/usr/lib/swift/libswiftCore.dylib`                                                    |
-
-##### `closure #2 in closure #2 in ` (`./Sources/profile/main.swift`)
-
-|      % | Wall clock samples | Callee            | Location                       |
-| -----: | -----------------: | ----------------- | ------------------------------ |
-| 100.0% |              3,040 | `countNodes(in:)` | `./Sources/profile/main.swift` |
 
 ##### `start_wqthread` (`/usr/lib/system/libsystem_pthread.dylib`)
 
@@ -1375,18 +1377,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.8% |                 15 | `specialized Parser.init(string:maximumNestingLevel:parseTransition:swiftVersion:experimentalFeatures:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Parser.swift`   |
 |  0.2% |                  3 | `outlined destroy of Parser`                                                                             | `/tmp/*/profile`                                                     |
 
+##### `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`)
+
+|      % | Wall clock samples | Callee                                                                         | Location         |
+| -----: | -----------------: | ------------------------------------------------------------------------------ | ---------------- |
+| 100.0% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` | `/tmp/*/profile` |
+
 ##### `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`)
 
 |     % | Wall clock samples | Callee                                                   | Location                                                                                  |
 | ----: | -----------------: | -------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | 99.8% |              1,785 | `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` | `./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`                      |
 |  0.2% |                  4 | `RawCodeBlockItemListSyntax.init(elements:arena:)`       | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesC.swift` |
-
-##### `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`)
-
-|      % | Wall clock samples | Callee                                                                         | Location         |
-| -----: | -----------------: | ------------------------------------------------------------------------------ | ---------------- |
-| 100.0% |              1,789 | `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` | `/tmp/*/profile` |
 
 ##### `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`)
 
@@ -1455,8 +1457,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Wall clock samples | Callee                                   | Location                                                                            |
 | -----: | -----------------: | ---------------------------------------- | ----------------------------------------------------------------------------------- |
 | 100.0% |              1,208 | `SyntaxVisitor.visit(_:)`                | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift` |
-|   2.4% |                 29 | `swift_release`                          | `/usr/lib/swift/libswiftCore.dylib`                                                 |
 |   2.4% |                 29 | `swift_isUniquelyReferenced_native`      | `/usr/lib/swift/libswiftCore.dylib`                                                 |
+|   2.4% |                 29 | `swift_release`                          | `/usr/lib/swift/libswiftCore.dylib`                                                 |
 |   0.7% |                  8 | `DYLD-STUB$$swift_release`               | `/tmp/*/profile`                                                                    |
 |   0.6% |                  7 | `specialized RawSyntaxChildren.init(_:)` | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxChildren.swift`          |
 
@@ -1486,6 +1488,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.7% |                  7 | `Parser.consumeAnyToken()`                               | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Parser.swift`                        |
 |  0.4% |                  4 | `RawCodeBlockItemListSyntax.init(elements:arena:)`       | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/raw/RawSyntaxNodesC.swift` |
 
+##### `mach_msg` (`/usr/lib/system/libsystem_kernel.dylib`)
+
+|      % | Wall clock samples | Callee               | Location                                 |
+| -----: | -----------------: | -------------------- | ---------------------------------------- |
+| 100.0% |                887 | `mach_msg_overwrite` | `/usr/lib/system/libsystem_kernel.dylib` |
+
 ##### `mach_msg2_internal` (`/usr/lib/system/libsystem_kernel.dylib`)
 
 |      % | Wall clock samples | Callee           | Location                                 |
@@ -1497,12 +1505,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |      % | Wall clock samples | Callee               | Location                                 |
 | -----: | -----------------: | -------------------- | ---------------------------------------- |
 | 100.0% |                887 | `mach_msg2_internal` | `/usr/lib/system/libsystem_kernel.dylib` |
-
-##### `mach_msg` (`/usr/lib/system/libsystem_kernel.dylib`)
-
-|      % | Wall clock samples | Callee               | Location                                 |
-| -----: | -----------------: | -------------------- | ---------------------------------------- |
-| 100.0% |                887 | `mach_msg_overwrite` | `/usr/lib/system/libsystem_kernel.dylib` |
 
 ##### `main` (`./Sources/profile/main.swift`)
 
@@ -1522,17 +1524,29 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ---------------------- | ------------------------------------------- |
 | 100.0% |                848 | `CFMainExecutor.run()` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
+##### `swift_task_asyncMainDrainQueue` (`/usr/lib/swift/libswift_Concurrency.dylib`)
+
+|      % | Wall clock samples | Callee                               | Location                                    |
+| -----: | -----------------: | ------------------------------------ | ------------------------------------------- |
+| 100.0% |                848 | `swift_task_asyncMainDrainQueueImpl` | `/usr/lib/swift/libswift_Concurrency.dylib` |
+
 ##### `swift_task_asyncMainDrainQueueImpl` (`/usr/lib/swift/libswift_Concurrency.dylib`)
 
 |      % | Wall clock samples | Callee                                                                           | Location                                    |
 | -----: | -----------------: | -------------------------------------------------------------------------------- | ------------------------------------------- |
 | 100.0% |                848 | `protocol witness for RunLoopExecutor.run() in conformance DispatchMainExecutor` | `/usr/lib/swift/libswift_Concurrency.dylib` |
 
-##### `swift_task_asyncMainDrainQueue` (`/usr/lib/swift/libswift_Concurrency.dylib`)
+##### `CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
 
-|      % | Wall clock samples | Callee                               | Location                                    |
-| -----: | -----------------: | ------------------------------------ | ------------------------------------------- |
-| 100.0% |                848 | `swift_task_asyncMainDrainQueueImpl` | `/usr/lib/swift/libswift_Concurrency.dylib` |
+|      % | Wall clock samples | Callee                             | Location                                                                        |
+| -----: | -----------------: | ---------------------------------- | ------------------------------------------------------------------------------- |
+| 100.0% |                848 | `_CFRunLoopRunSpecificWithOptions` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
+
+##### `_CFRunLoopRunSpecificWithOptions` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
+
+|      % | Wall clock samples | Callee           | Location                                                                        |
+| -----: | -----------------: | ---------------- | ------------------------------------------------------------------------------- |
+| 100.0% |                848 | `__CFRunLoopRun` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 
 ##### `__CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
 
@@ -1541,20 +1555,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.1% |                840 | `__CFRunLoopServiceMachPort` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 |  0.4% |                  3 | `mach_port_extract_member`   | `/usr/lib/system/libsystem_kernel.dylib`                                        |
 |  0.2% |                  2 | `__CFRunLoopModeIsEmpty`     | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-|  0.1% |                  1 | `mach_port_insert_member`    | `/usr/lib/system/libsystem_kernel.dylib`                                        |
+|  0.1% |                  1 | `_CFAutoreleasePoolPush`     | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 |  0.1% |                  1 | `__CFRunLoopDoObservers`     | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-
-##### `_CFRunLoopRunSpecificWithOptions` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
-
-|      % | Wall clock samples | Callee           | Location                                                                        |
-| -----: | -----------------: | ---------------- | ------------------------------------------------------------------------------- |
-| 100.0% |                848 | `__CFRunLoopRun` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
-
-##### `CFRunLoopRun` (`/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation`)
-
-|      % | Wall clock samples | Callee                             | Location                                                                        |
-| -----: | -----------------: | ---------------------------------- | ------------------------------------------------------------------------------- |
-| 100.0% |                848 | `_CFRunLoopRunSpecificWithOptions` | `/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation` |
 
 ##### `start` (`/usr/lib/dyld`)
 
@@ -1645,17 +1647,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------------------ | ----------------------------------- |
 | 100.0% |                 47 | `_dispatch_runloop_queue_poke` | `/usr/lib/system/libdispatch.dylib` |
 
-##### `_dispatch_send_wakeup_runloop_thread` (`/usr/lib/system/libdispatch.dylib`)
-
-|      % | Wall clock samples | Callee     | Location                                 |
-| -----: | -----------------: | ---------- | ---------------------------------------- |
-| 100.0% |                 47 | `mach_msg` | `/usr/lib/system/libsystem_kernel.dylib` |
-
 ##### `_dispatch_runloop_queue_poke` (`/usr/lib/system/libdispatch.dylib`)
 
 |      % | Wall clock samples | Callee                                 | Location                            |
 | -----: | -----------------: | -------------------------------------- | ----------------------------------- |
 | 100.0% |                 47 | `_dispatch_send_wakeup_runloop_thread` | `/usr/lib/system/libdispatch.dylib` |
+
+##### `_dispatch_send_wakeup_runloop_thread` (`/usr/lib/system/libdispatch.dylib`)
+
+|      % | Wall clock samples | Callee     | Location                                 |
+| -----: | -----------------: | ---------- | ---------------------------------------- |
+| 100.0% |                 47 | `mach_msg` | `/usr/lib/system/libsystem_kernel.dylib` |
 
 ##### `swift_allocObject` (`/usr/lib/swift/libswiftCore.dylib`)
 
@@ -1706,15 +1708,15 @@ Call stacks with the most samples collected in their leaf frame.
 |  0.2% |                 15 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  0.2% |                 14 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                         |
 |  0.2% |                 14 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  0.2% |                 13 | `specialized DeclarationModifier.init(lexeme:experimentalFeatures:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift`) ← `Parser.parseDeclModifierList()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Modifiers.swift`) ← `Parser.parseDeclaration(inMemberDeclList:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`) ← `Parser.parseMemberBlockItem()` ← `Parser.parseMemberDeclList()` ← `Parser.parseMemberBlock(introducer:)` ← `specialized Parser.parseNominalTypeDeclaration<A>(for:attrs:introucerHandle:)` (`/tmp/*/profile`) ← `Parser.parseDeclaration(inMemberDeclList:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`) ← `Parser.parseItem(isAtTopLevel:allowInitDecl:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` ← `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`) ← `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `static Parser.parse(source:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift`) ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |  0.2% |                 13 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  0.2% |                 13 | `specialized DeclarationModifier.init(lexeme:experimentalFeatures:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift`) ← `Parser.parseDeclModifierList()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Modifiers.swift`) ← `Parser.parseDeclaration(inMemberDeclList:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`) ← `Parser.parseMemberBlockItem()` ← `Parser.parseMemberDeclList()` ← `Parser.parseMemberBlock(introducer:)` ← `specialized Parser.parseNominalTypeDeclaration<A>(for:attrs:introucerHandle:)` (`/tmp/*/profile`) ← `Parser.parseDeclaration(inMemberDeclList:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`) ← `Parser.parseItem(isAtTopLevel:allowInitDecl:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` ← `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`) ← `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `static Parser.parse(source:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift`) ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 |  0.2% |                 12 | `Hasher.init(_seed:)` (`/usr/lib/swift/libswiftCore.dylib`) ← `KindCounter.visitAny(_:)` (`./Sources/profile/main.swift`) ← `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  0.2% |                 11 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  0.2% |                 11 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  0.1% |                 10 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                         |
-|  0.1% |                 10 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  0.1% |                 10 | `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |  0.1% |                 10 | `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|  0.1% |                  9 | `specialized __RawDictionaryStorage.find<A>(_:hashValue:)` (`/tmp/*/profile`) ← `KindCounter.visitAny(_:)` (`./Sources/profile/main.swift`) ← `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  0.1% |                 10 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                         |
+|  0.1% |                 10 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  0.1% |                  9 | `Lexer.Cursor.lexTrivia(mode:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift`) ← `Lexer.Cursor.nextToken(sourceBufferStart:stateAllocator:)` ← `Lexer.LexemeSequence.advance()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/LexemeSequence.swift`) ← `Parser.parsePrimaryExpression(pattern:flavor:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Expressions.swift`) ← `Parser.parseUnaryExpression(flavor:pattern:)` ← `Parser.parseSequenceExpressionElement(flavor:pattern:)` ← `Parser.parseSequenceExpression(flavor:pattern:)` ← `Parser.parseExpression(flavor:pattern:)` ← `Parser.parseReturnStatement(returnHandle:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Statements.swift`) ← `Parser.parseStatement()` ← `Parser.parseStatementItem()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `Parser.parseItem(isAtTopLevel:allowInitDecl:)` ← `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` ← `Parser.parseOptionalCodeBlock(allowInitDecl:)` ← `Parser.parseFuncDeclaration(_:_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift`) ← `Parser.parseDeclaration(inMemberDeclList:)` ← `Parser.parseMemberBlockItem()` ← `Parser.parseMemberDeclList()` ← `Parser.parseExtensionDeclaration(_:_:)` ← `Parser.parseDeclaration(inMemberDeclList:)` ← `Parser.parseItem(isAtTopLevel:allowInitDecl:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `Parser.parseCodeBlockItem(isAtTopLevel:allowInitDecl:)` ← `specialized Parser.parseCodeBlockItemList(isAtTopLevel:allowInitDecl:until:)` (`/tmp/*/profile`) ← `Parser.parseSourceFile()` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift`) ← `static Parser.parse(source:)` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift`) ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`) |
-|  0.1% |                  8 | `SyntaxVisitor.visitChildren(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                         |
+|  0.1% |                  9 | `specialized __RawDictionaryStorage.find<A>(_:hashValue:)` (`/tmp/*/profile`) ← `KindCounter.visitAny(_:)` (`./Sources/profile/main.swift`) ← `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  0.1% |                  8 | `Hasher._finalize()` (`/usr/lib/swift/libswiftCore.dylib`) ← `specialized __RawDictionaryStorage.find<A>(_:)` (`/tmp/*/profile`) ← `KindCounter.visitAny(_:)` (`./Sources/profile/main.swift`) ← `SyntaxVisitor.visit(_:)` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift`) ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.visitChildren(_:)` ← `SyntaxVisitor.visit(_:)` ← `SyntaxVisitor.walk<A>(_:)` ← `countNodes(in:)` (`./Sources/profile/main.swift`) ← `closure #2 in closure #2 in ` ← `partial apply for closure #2 in closure #2 in ` (`/tmp/*/profile`) ← `specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `partial apply for specialized thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)` ← `completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)` (`/usr/lib/swift/libswift_Concurrency.dylib`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |

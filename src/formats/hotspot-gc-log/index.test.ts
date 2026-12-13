@@ -153,12 +153,12 @@ describe(`convert`, () => {
       [
         {
           '%': `100.0%`,
-          Attribute: `user CPU time`,
+          Attribute: `reclaimed`,
           Count: `1`,
-          Max: `30.0ms`,
-          Mean: `30.0ms`,
+          Max: `20 MiB`,
+          Mean: `20 MiB`,
           Time: `10.0ms`,
-          Total: `30.0ms`,
+          Total: `20 MiB`,
         },
         {
           '%': `100.0%`,
@@ -171,24 +171,34 @@ describe(`convert`, () => {
         },
         {
           '%': `100.0%`,
-          Attribute: `reclaimed`,
+          Attribute: `user CPU time`,
           Count: `1`,
-          Max: `20 MiB`,
-          Mean: `20 MiB`,
+          Max: `30.0ms`,
+          Mean: `30.0ms`,
           Time: `10.0ms`,
-          Total: `20 MiB`,
+          Total: `30.0ms`,
         },
       ],
     ])
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          First: `1 MiB`,
-          Gauge: `Metaspace used after collection`,
-          Last: `1 MiB`,
-          Max: `1 MiB at 10.0ms`,
-          Mean: `1 MiB`,
-          Min: `1 MiB at 10.0ms`,
+          First: `400 MiB`,
+          Gauge: `Heap capacity after collection`,
+          Last: `400 MiB`,
+          Max: `400 MiB at 10.0ms`,
+          Mean: `400 MiB`,
+          Min: `400 MiB at 10.0ms`,
+          Readings: `1`,
+          Trend: `···················▄`,
+        },
+        {
+          First: `4 MiB`,
+          Gauge: `Heap used after collection`,
+          Last: `4 MiB`,
+          Max: `4 MiB at 10.0ms`,
+          Mean: `4 MiB`,
+          Min: `4 MiB at 10.0ms`,
           Readings: `1`,
           Trend: `···················▄`,
         },
@@ -203,22 +213,12 @@ describe(`convert`, () => {
           Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
         },
         {
-          First: `4 MiB`,
-          Gauge: `Heap used after collection`,
-          Last: `4 MiB`,
-          Max: `4 MiB at 10.0ms`,
-          Mean: `4 MiB`,
-          Min: `4 MiB at 10.0ms`,
-          Readings: `1`,
-          Trend: `···················▄`,
-        },
-        {
-          First: `400 MiB`,
-          Gauge: `Heap capacity after collection`,
-          Last: `400 MiB`,
-          Max: `400 MiB at 10.0ms`,
-          Mean: `400 MiB`,
-          Min: `400 MiB at 10.0ms`,
+          First: `1 MiB`,
+          Gauge: `Metaspace used after collection`,
+          Last: `1 MiB`,
+          Max: `1 MiB at 10.0ms`,
+          Mean: `1 MiB`,
+          Min: `1 MiB at 10.0ms`,
           Readings: `1`,
           Trend: `···················▄`,
         },
@@ -284,7 +284,7 @@ describe(`convert`, () => {
           },
           {
             '%': `6.3%`,
-            Child: `Safepoint cleanup`,
+            Child: `Leaving safepoint`,
             Count: `1`,
             Max: `1.0ms`,
             Mean: `1.0ms`,
@@ -292,7 +292,7 @@ describe(`convert`, () => {
           },
           {
             '%': `6.3%`,
-            Child: `Leaving safepoint`,
+            Child: `Safepoint cleanup`,
             Count: `1`,
             Max: `1.0ms`,
             Mean: `1.0ms`,
@@ -342,16 +342,6 @@ describe(`convert`, () => {
     ).toStrictEqual([
       [
         {
-          '%': `50.0%`,
-          Time: `1.3ms`,
-          Count: `1`,
-          Mean: `1.3ms`,
-          Max: `1.3ms`,
-          Span: `Reaching safepoint`,
-        },
-      ],
-      [
-        {
           '%': `26.9%`,
           Time: `0.7ms`,
           Count: `1`,
@@ -366,6 +356,16 @@ describe(`convert`, () => {
           Mean: `0.6ms`,
           Max: `0.6ms`,
           Span: `Pre Evacuate Collection Set`,
+        },
+      ],
+      [
+        {
+          '%': `50.0%`,
+          Time: `1.3ms`,
+          Count: `1`,
+          Mean: `1.3ms`,
+          Max: `1.3ms`,
+          Span: `Reaching safepoint`,
         },
       ],
     ])
@@ -603,16 +603,6 @@ describe(`convert`, () => {
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          First: `40 MiB`,
-          Gauge: `Heap used before collection`,
-          Last: `40 MiB`,
-          Max: `40 MiB at 0ms`,
-          Mean: `40 MiB`,
-          Min: `40 MiB at 0ms`,
-          Readings: `1`,
-          Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
-        },
-        {
           First: `8 MiB`,
           Gauge: `Heap used after collection`,
           Last: `8 MiB`,
@@ -621,6 +611,16 @@ describe(`convert`, () => {
           Min: `8 MiB at 50.0ms`,
           Readings: `1`,
           Trend: `···················▄`,
+        },
+        {
+          First: `40 MiB`,
+          Gauge: `Heap used before collection`,
+          Last: `40 MiB`,
+          Max: `40 MiB at 0ms`,
+          Mean: `40 MiB`,
+          Min: `40 MiB at 0ms`,
+          Readings: `1`,
+          Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
         },
       ],
     ])
@@ -651,14 +651,14 @@ describe(`convert`, () => {
           Count: `1`,
           Max: `50.0ms`,
           Mean: `50.0ms`,
-          Span: `Young Generation`,
+          Span: `Old Generation`,
           Time: `50.0ms`,
         },
         {
           Count: `1`,
           Max: `50.0ms`,
           Mean: `50.0ms`,
-          Span: `Old Generation`,
+          Span: `Young Generation`,
           Time: `50.0ms`,
         },
       ],
@@ -681,7 +681,7 @@ describe(`convert`, () => {
           Max: `50.0ms`,
           Mean: `50.0ms`,
           Time: `50.0ms`,
-          Value: `young`,
+          Value: `old`,
         },
       ],
       [
@@ -692,7 +692,7 @@ describe(`convert`, () => {
           Max: `50.0ms`,
           Mean: `50.0ms`,
           Time: `50.0ms`,
-          Value: `old`,
+          Value: `young`,
         },
       ],
       [
@@ -729,7 +729,7 @@ describe(`convert`, () => {
       [
         {
           '%': `50.0%`,
-          Child: `Young Generation`,
+          Child: `Old Generation`,
           Count: `1`,
           Max: `50.0ms`,
           Mean: `50.0ms`,
@@ -737,21 +737,11 @@ describe(`convert`, () => {
         },
         {
           '%': `50.0%`,
-          Child: `Old Generation`,
+          Child: `Young Generation`,
           Count: `1`,
           Max: `50.0ms`,
           Mean: `50.0ms`,
           Time: `50.0ms`,
-        },
-      ],
-      [
-        {
-          '%': `60.0%`,
-          Child: `Concurrent Mark`,
-          Count: `1`,
-          Max: `30.0ms`,
-          Mean: `30.0ms`,
-          Time: `30.0ms`,
         },
       ],
       [
@@ -766,6 +756,16 @@ describe(`convert`, () => {
       ],
       [
         {
+          '%': `60.0%`,
+          Child: `Concurrent Mark`,
+          Count: `1`,
+          Max: `30.0ms`,
+          Mean: `30.0ms`,
+          Time: `30.0ms`,
+        },
+      ],
+      [
+        {
           '%': `100.0%`,
           Attributes: `cause=Warmup, reclaimed=32 MiB`,
           Start: `0ms`,
@@ -775,16 +775,16 @@ describe(`convert`, () => {
       [
         {
           '%': `100.0%`,
-          Attributes: `generation=young`,
-          Start: `0ms`,
+          Attributes: `generation=old`,
+          Start: `50.0ms`,
           Time: `50.0ms`,
         },
       ],
       [
         {
           '%': `100.0%`,
-          Attributes: `generation=old`,
-          Start: `50.0ms`,
+          Attributes: `generation=young`,
+          Start: `0ms`,
           Time: `50.0ms`,
         },
       ],
@@ -816,16 +816,6 @@ describe(`convert`, () => {
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          First: `40 MiB`,
-          Gauge: `Heap used before collection`,
-          Last: `40 MiB`,
-          Max: `40 MiB at 0ms`,
-          Mean: `40 MiB`,
-          Min: `40 MiB at 0ms`,
-          Readings: `1`,
-          Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
-        },
-        {
           First: `8 MiB`,
           Gauge: `Heap used after collection`,
           Last: `8 MiB`,
@@ -834,6 +824,16 @@ describe(`convert`, () => {
           Min: `8 MiB at 100.0ms`,
           Readings: `1`,
           Trend: `···················▄`,
+        },
+        {
+          First: `40 MiB`,
+          Gauge: `Heap used before collection`,
+          Last: `40 MiB`,
+          Max: `40 MiB at 0ms`,
+          Mean: `40 MiB`,
+          Min: `40 MiB at 0ms`,
+          Readings: `1`,
+          Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
         },
       ],
     ])
@@ -976,16 +976,6 @@ describe(`convert`, () => {
       expect(tablesAt(md, [`Gauges`])).toStrictEqual([
         [
           {
-            First: `48.5 MiB`,
-            Gauge: `Heap used before collection`,
-            Last: `48.5 MiB`,
-            Max: `48.5 MiB at 61.7ms`,
-            Mean: `48.5 MiB`,
-            Min: `48.5 MiB at 61.7ms`,
-            Readings: `1`,
-            Trend: `········▄▄▄▄▄▄▄▄▄▄▄▄`,
-          },
-          {
             First: `25.3 MiB`,
             Gauge: `Heap used after collection`,
             Last: `25.3 MiB`,
@@ -994,6 +984,16 @@ describe(`convert`, () => {
             Min: `25.3 MiB at 150.0ms`,
             Readings: `1`,
             Trend: `···················▄`,
+          },
+          {
+            First: `48.5 MiB`,
+            Gauge: `Heap used before collection`,
+            Last: `48.5 MiB`,
+            Max: `48.5 MiB at 61.7ms`,
+            Mean: `48.5 MiB`,
+            Min: `48.5 MiB at 61.7ms`,
+            Readings: `1`,
+            Trend: `········▄▄▄▄▄▄▄▄▄▄▄▄`,
           },
         ],
       ])
@@ -1044,11 +1044,11 @@ describe(`convert`, () => {
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          First: `24 MiB`,
-          Gauge: `Heap used before collection`,
-          Last: `24 MiB`,
-          Max: `24 MiB`,
-          Min: `24 MiB`,
+          First: `400 MiB`,
+          Gauge: `Heap capacity after collection`,
+          Last: `400 MiB`,
+          Max: `400 MiB`,
+          Min: `400 MiB`,
           Readings: `1`,
           Trend: `▄`,
         },
@@ -1062,11 +1062,11 @@ describe(`convert`, () => {
           Trend: `▄`,
         },
         {
-          First: `400 MiB`,
-          Gauge: `Heap capacity after collection`,
-          Last: `400 MiB`,
-          Max: `400 MiB`,
-          Min: `400 MiB`,
+          First: `24 MiB`,
+          Gauge: `Heap used before collection`,
+          Last: `24 MiB`,
+          Max: `24 MiB`,
+          Min: `24 MiB`,
           Readings: `1`,
           Trend: `▄`,
         },
@@ -1300,21 +1300,21 @@ describe(`convert`, () => {
       [
         {
           '%': `100.0%`,
-          Attribute: `evacuation failure`,
-          Count: `1`,
-          Max: `10.0ms`,
-          Mean: `10.0ms`,
-          Time: `10.0ms`,
-          Value: reason,
-        },
-        {
-          '%': `100.0%`,
           Attribute: `cause`,
           Count: `1`,
           Max: `10.0ms`,
           Mean: `10.0ms`,
           Time: `10.0ms`,
           Value: `G1 Evacuation Pause`,
+        },
+        {
+          '%': `100.0%`,
+          Attribute: `evacuation failure`,
+          Count: `1`,
+          Max: `10.0ms`,
+          Mean: `10.0ms`,
+          Time: `10.0ms`,
+          Value: reason,
         },
       ],
     ])

@@ -213,6 +213,15 @@ describe(`entries`, () => {
               Location: `./src/a.js:10 → 14`,
             },
             {
+              Change: `new`,
+              Delta: `+2.00µs`,
+              '%': `0.0% → 1.6%`,
+              Time: `0ms → 2.0µs`,
+              Samples: `0 → 2`,
+              Function: `(anonymous)`,
+              Location: `./src/a.js:5`,
+            },
+            {
               Change: `+40.0%`,
               Delta: `+2.00µs`,
               '%': `4.7% → 5.7%`,
@@ -229,15 +238,6 @@ describe(`entries`, () => {
               Samples: `1 → 3`,
               Function: `(anonymous)`,
               Location: `./src/a.js:30 → 34`,
-            },
-            {
-              Change: `new`,
-              Delta: `+2.00µs`,
-              '%': `0.0% → 1.6%`,
-              Time: `0ms → 2.0µs`,
-              Samples: `0 → 2`,
-              Function: `(anonymous)`,
-              Location: `./src/a.js:5`,
             },
           ],
         },
@@ -492,15 +492,6 @@ describe(`entries`, () => {
       regressions: {
         Ours: [
           {
-            Change: `+28.6%`,
-            Delta: `+2.00µs`,
-            '%': `70.0% → 60.0%`,
-            Time: `7.0µs → 9.0µs`,
-            Samples: `7 → 9`,
-            Function: `(anonymous)`,
-            Location: `./dist/bundle.min.js:1:100 → 1:140`,
-          },
-          {
             Change: `new`,
             Delta: `+2.00µs`,
             '%': `0.0% → 13.3%`,
@@ -508,6 +499,15 @@ describe(`entries`, () => {
             Samples: `0 → 2`,
             Function: `(anonymous)`,
             Location: `./dist/bundle.min.js:1:50`,
+          },
+          {
+            Change: `+28.6%`,
+            Delta: `+2.00µs`,
+            '%': `70.0% → 60.0%`,
+            Time: `7.0µs → 9.0µs`,
+            Samples: `7 → 9`,
+            Function: `(anonymous)`,
+            Location: `./dist/bundle.min.js:1:100 → 1:140`,
           },
           {
             Change: `+33.3%`,

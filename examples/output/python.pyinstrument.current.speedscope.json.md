@@ -256,13 +256,13 @@ Functions with the most time spent within the function and its callees.
 |      % |    Time | Function                          | Location                                                    |
 | -----: | ------: | --------------------------------- | ----------------------------------------------------------- |
 | 100.0% |   5.78s | `<module>`                        | `/venv/bin/black:1`                                         |
-|  97.5% |   5.63s | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py:1484`     |
 |  97.5% |   5.63s | `__call__`                        | `/venv/lib/python3.11/site-packages/click/core.py:1629`     |
+|  97.5% |   5.63s | `main`                            | `/venv/lib/python3.11/site-packages/click/core.py:1484`     |
 |  97.5% |   5.63s | `patched_main`                    | `./black/__init__.py:1580`                                  |
-|  97.4% |   5.63s | `main`                            | `./black/__init__.py:240`                                   |
-|  97.4% |   5.63s | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
 |  97.4% |   5.63s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:857`      |
 |  97.4% |   5.63s | `invoke`                          | `/venv/lib/python3.11/site-packages/click/core.py:1401`     |
+|  97.4% |   5.63s | `main`                            | `./black/__init__.py:240`                                   |
+|  97.4% |   5.63s | `new_func`                        | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
 |  97.4% |   5.63s | `format_file_in_place`            | `./black/__init__.py:922`                                   |
 |  97.4% |   5.63s | `reformat_one`                    | `./black/__init__.py:865`                                   |
 |  97.4% |   5.63s | `format_file_contents`            | `./black/__init__.py:1059`                                  |
@@ -270,11 +270,11 @@ Functions with the most time spent within the function and its callees.
 |  53.5% |   3.09s | `format_str`                      | `./black/__init__.py:1168`                                  |
 |  44.0% |   2.54s | `check_stability_and_equivalence` | `./black/__init__.py:1042`                                  |
 |  34.1% |   1.97s | `assert_stable`                   | `./black/__init__.py:1543`                                  |
-|  33.7% |   1.95s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114`                            |
-|  33.7% |   1.95s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198`                            |
 |  33.7% |   1.95s | `lib2to3_parse`                   | `./black/parsing.py:55`                                     |
+|  33.7% |   1.95s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198`                            |
+|  33.7% |   1.95s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114`                            |
 |   9.8% | 565.3ms | `assert_equivalent`               | `./black/__init__.py:1510`                                  |
-|   5.6% | 324.0ms | `get_features_used`               | `./black/__init__.py:1286`                                  |
+|   5.6% | 324.0ms | `detect_target_versions`          | `./black/__init__.py:1443`                                  |
 
 #### Categories
 
@@ -294,15 +294,15 @@ Categories accounting for at least 1.0% of self time.
 |  53.5% |   3.09s | `format_str`                      | `./black/__init__.py:1168`       |
 |  44.0% |   2.54s | `check_stability_and_equivalence` | `./black/__init__.py:1042`       |
 |  34.1% |   1.97s | `assert_stable`                   | `./black/__init__.py:1543`       |
-|  33.7% |   1.95s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114` |
-|  33.7% |   1.95s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198` |
 |  33.7% |   1.95s | `lib2to3_parse`                   | `./black/parsing.py:55`          |
+|  33.7% |   1.95s | `parse_string`                    | `./blib2to3/pgen2/driver.py:198` |
+|  33.7% |   1.95s | `parse_tokens`                    | `./blib2to3/pgen2/driver.py:114` |
 |   9.8% | 565.3ms | `assert_equivalent`               | `./black/__init__.py:1510`       |
-|   5.6% | 324.0ms | `get_features_used`               | `./black/__init__.py:1286`       |
 |   5.6% | 324.0ms | `detect_target_versions`          | `./black/__init__.py:1443`       |
+|   5.6% | 324.0ms | `get_features_used`               | `./black/__init__.py:1286`       |
 |   3.5% | 202.0ms | `visit`                           | `./black/nodes.py:152`           |
-|   3.5% | 202.0ms | `visit_default`                   | `./black/nodes.py:176`           |
 |   3.5% | 202.0ms | `visit_default`                   | `./black/linegen.py:134`         |
+|   3.5% | 202.0ms | `visit_default`                   | `./black/nodes.py:176`           |
 |   3.3% | 190.1ms | `visit_funcdef`                   | `./black/linegen.py:254`         |
 
 ##### Native
@@ -315,35 +315,23 @@ Categories accounting for at least 1.0% of self time.
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
-
-|      % |  Time | Caller     | Location                                                |
-| -----: | ----: | ---------- | ------------------------------------------------------- |
-| 100.0% | 5.63s | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
-
 ##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
 
 |      % |  Time | Caller         | Location                   |
 | -----: | ----: | -------------- | -------------------------- |
 | 100.0% | 5.63s | `patched_main` | `./black/__init__.py:1580` |
 
+##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
+
+|      % |  Time | Caller     | Location                                                |
+| -----: | ----: | ---------- | ------------------------------------------------------- |
+| 100.0% | 5.63s | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
+
 ##### `patched_main` (`./black/__init__.py:1580`)
 
 |      % |  Time | Caller     | Location            |
 | -----: | ----: | ---------- | ------------------- |
 | 100.0% | 5.63s | `<module>` | `/venv/bin/black:1` |
-
-##### `main` (`./black/__init__.py:240`)
-
-|      % |  Time | Caller     | Location                                                    |
-| -----: | ----: | ---------- | ----------------------------------------------------------- |
-| 100.0% | 5.63s | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
-
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`)
-
-|      % |  Time | Caller   | Location                                               |
-| -----: | ----: | -------- | ------------------------------------------------------ |
-| 100.0% | 5.63s | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py:857` |
 
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`)
 
@@ -356,6 +344,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Caller | Location                                                |
 | -----: | ----: | ------ | ------------------------------------------------------- |
 | 100.0% | 5.63s | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
+
+##### `main` (`./black/__init__.py:240`)
+
+|      % |  Time | Caller     | Location                                                    |
+| -----: | ----: | ---------- | ----------------------------------------------------------- |
+| 100.0% | 5.63s | `new_func` | `/venv/lib/python3.11/site-packages/click/decorators.py:33` |
+
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`)
+
+|      % |  Time | Caller   | Location                                               |
+| -----: | ----: | -------- | ------------------------------------------------------ |
+| 100.0% | 5.63s | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py:857` |
 
 ##### `format_file_in_place` (`./black/__init__.py:922`)
 
@@ -400,11 +400,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | --------------------------------- | -------------------------- |
 | 100.0% | 1.97s | `check_stability_and_equivalence` | `./black/__init__.py:1042` |
 
-##### `parse_tokens` (`./blib2to3/pgen2/driver.py:114`)
+##### `lib2to3_parse` (`./black/parsing.py:55`)
 
-|      % |  Time | Caller         | Location                         |
-| -----: | ----: | -------------- | -------------------------------- |
-| 100.0% | 1.95s | `parse_string` | `./blib2to3/pgen2/driver.py:198` |
+|      % |  Time | Caller             | Location                   |
+| -----: | ----: | ------------------ | -------------------------- |
+| 100.0% | 1.95s | `_format_str_once` | `./black/__init__.py:1215` |
 
 ##### `parse_string` (`./blib2to3/pgen2/driver.py:198`)
 
@@ -412,11 +412,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | --------------- | ----------------------- |
 | 100.0% | 1.95s | `lib2to3_parse` | `./black/parsing.py:55` |
 
-##### `lib2to3_parse` (`./black/parsing.py:55`)
+##### `parse_tokens` (`./blib2to3/pgen2/driver.py:114`)
 
-|      % |  Time | Caller             | Location                   |
-| -----: | ----: | ------------------ | -------------------------- |
-| 100.0% | 1.95s | `_format_str_once` | `./black/__init__.py:1215` |
+|      % |  Time | Caller         | Location                         |
+| -----: | ----: | -------------- | -------------------------------- |
+| 100.0% | 1.95s | `parse_string` | `./blib2to3/pgen2/driver.py:198` |
 
 ##### `assert_equivalent` (`./black/__init__.py:1510`)
 
@@ -424,32 +424,26 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | --------------------------------- | -------------------------- |
 | 100.0% | 565.3ms | `check_stability_and_equivalence` | `./black/__init__.py:1042` |
 
-##### `get_features_used` (`./black/__init__.py:1286`)
-
-|      % |    Time | Caller                   | Location                   |
-| -----: | ------: | ------------------------ | -------------------------- |
-| 100.0% | 324.0ms | `detect_target_versions` | `./black/__init__.py:1443` |
-
 ##### `detect_target_versions` (`./black/__init__.py:1443`)
 
 |      % |    Time | Caller             | Location                   |
 | -----: | ------: | ------------------ | -------------------------- |
 | 100.0% | 324.0ms | `_format_str_once` | `./black/__init__.py:1215` |
 
+##### `get_features_used` (`./black/__init__.py:1286`)
+
+|      % |    Time | Caller                   | Location                   |
+| -----: | ------: | ------------------------ | -------------------------- |
+| 100.0% | 324.0ms | `detect_target_versions` | `./black/__init__.py:1443` |
+
 ##### `visit` (`./black/nodes.py:152`)
 
 |      % |    Time | Caller             | Location                   |
 | -----: | ------: | ------------------ | -------------------------- |
-| 100.0% | 202.0ms | `visit_default`    | `./black/nodes.py:176`     |
 | 100.0% | 202.0ms | `_format_str_once` | `./black/__init__.py:1215` |
+| 100.0% | 202.0ms | `visit_default`    | `./black/nodes.py:176`     |
 |  94.1% | 190.1ms | `visit_funcdef`    | `./black/linegen.py:254`   |
 |  35.2% |  71.0ms | `visit_stmt`       | `./black/linegen.py:199`   |
-
-##### `visit_default` (`./black/nodes.py:176`)
-
-|      % |    Time | Caller          | Location                 |
-| -----: | ------: | --------------- | ------------------------ |
-| 100.0% | 202.0ms | `visit_default` | `./black/linegen.py:134` |
 
 ##### `visit_default` (`./black/linegen.py:134`)
 
@@ -459,6 +453,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |  58.4% | 118.0ms | `visit_dictsetmaker` | `./black/linegen.py:234` |
 |  58.3% | 117.9ms | `visit_STRING`       | `./black/linegen.py:413` |
 |  35.2% |  71.0ms | `visit_suite`        | `./black/linegen.py:288` |
+
+##### `visit_default` (`./black/nodes.py:176`)
+
+|      % |    Time | Caller          | Location                 |
+| -----: | ------: | --------------- | ------------------------ |
+| 100.0% | 202.0ms | `visit_default` | `./black/linegen.py:134` |
 
 ##### `visit_funcdef` (`./black/linegen.py:254`)
 
@@ -483,35 +483,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 97.5% |   5.63s | `patched_main` | `./black/__init__.py:1580` |
 |  2.4% | 141.0ms | `<module>`     | `./black/__init__.py:1`    |
 
-##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
-
-|      % |  Time | Callee   | Location                                                |
-| -----: | ----: | -------- | ------------------------------------------------------- |
-| 100.0% | 5.63s | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py:1401` |
-
 ##### `__call__` (`/venv/lib/python3.11/site-packages/click/core.py:1629`)
 
 |      % |  Time | Callee | Location                                                |
 | -----: | ----: | ------ | ------------------------------------------------------- |
 | 100.0% | 5.63s | `main` | `/venv/lib/python3.11/site-packages/click/core.py:1484` |
 
+##### `main` (`/venv/lib/python3.11/site-packages/click/core.py:1484`)
+
+|      % |  Time | Callee   | Location                                                |
+| -----: | ----: | -------- | ------------------------------------------------------- |
+| 100.0% | 5.63s | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py:1401` |
+
 ##### `patched_main` (`./black/__init__.py:1580`)
 
 |      % |  Time | Callee     | Location                                                |
 | -----: | ----: | ---------- | ------------------------------------------------------- |
 | 100.0% | 5.63s | `__call__` | `/venv/lib/python3.11/site-packages/click/core.py:1629` |
-
-##### `main` (`./black/__init__.py:240`)
-
-|      % |  Time | Callee         | Location                  |
-| -----: | ----: | -------------- | ------------------------- |
-| 100.0% | 5.63s | `reformat_one` | `./black/__init__.py:865` |
-
-##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`)
-
-|      % |  Time | Callee | Location                  |
-| -----: | ----: | ------ | ------------------------- |
-| 100.0% | 5.63s | `main` | `./black/__init__.py:240` |
 
 ##### `invoke` (`/venv/lib/python3.11/site-packages/click/core.py:857`)
 
@@ -524,6 +512,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Callee   | Location                                               |
 | -----: | ----: | -------- | ------------------------------------------------------ |
 | 100.0% | 5.63s | `invoke` | `/venv/lib/python3.11/site-packages/click/core.py:857` |
+
+##### `main` (`./black/__init__.py:240`)
+
+|      % |  Time | Callee         | Location                  |
+| -----: | ----: | -------------- | ------------------------- |
+| 100.0% | 5.63s | `reformat_one` | `./black/__init__.py:865` |
+
+##### `new_func` (`/venv/lib/python3.11/site-packages/click/decorators.py:33`)
+
+|      % |  Time | Callee | Location                  |
+| -----: | ----: | ------ | ------------------------- |
+| 100.0% | 5.63s | `main` | `./black/__init__.py:240` |
 
 ##### `format_file_in_place` (`./black/__init__.py:922`)
 
@@ -572,11 +572,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | ------------------ | -------------------------- |
 | 99.7% | 1.97s | `_format_str_once` | `./black/__init__.py:1215` |
 
-##### `parse_tokens` (`./blib2to3/pgen2/driver.py:114`)
+##### `lib2to3_parse` (`./black/parsing.py:55`)
 
-|    % |    Time | Callee     | Location                        |
-| ---: | ------: | ---------- | ------------------------------- |
-| 5.8% | 112.3ms | `addtoken` | `./blib2to3/pgen2/parse.py:230` |
+|      % |  Time | Callee         | Location                         |
+| -----: | ----: | -------------- | -------------------------------- |
+| 100.0% | 1.95s | `parse_string` | `./blib2to3/pgen2/driver.py:198` |
 
 ##### `parse_string` (`./blib2to3/pgen2/driver.py:198`)
 
@@ -584,11 +584,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | -------------- | -------------------------------- |
 | 100.0% | 1.95s | `parse_tokens` | `./blib2to3/pgen2/driver.py:114` |
 
-##### `lib2to3_parse` (`./black/parsing.py:55`)
+##### `parse_tokens` (`./blib2to3/pgen2/driver.py:114`)
 
-|      % |  Time | Callee         | Location                         |
-| -----: | ----: | -------------- | -------------------------------- |
-| 100.0% | 1.95s | `parse_string` | `./blib2to3/pgen2/driver.py:198` |
+|    % |    Time | Callee     | Location                        |
+| ---: | ------: | ---------- | ------------------------------- |
+| 5.8% | 112.3ms | `addtoken` | `./blib2to3/pgen2/parse.py:230` |
 
 ##### `assert_equivalent` (`./black/__init__.py:1510`)
 
@@ -613,18 +613,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  58.3% | 117.9ms | `visit_STRING`       | `./black/linegen.py:413` |
 |  41.1% |  83.0ms | `visit_stmt`         | `./black/linegen.py:199` |
 
-##### `visit_default` (`./black/nodes.py:176`)
-
-|      % |    Time | Callee  | Location               |
-| -----: | ------: | ------- | ---------------------- |
-| 100.0% | 202.0ms | `visit` | `./black/nodes.py:152` |
-
 ##### `visit_default` (`./black/linegen.py:134`)
 
 |      % |    Time | Callee          | Location               |
 | -----: | ------: | --------------- | ---------------------- |
 | 100.0% | 202.0ms | `visit_default` | `./black/nodes.py:176` |
 |  58.3% | 117.9ms | `append`        | `./black/lines.py:52`  |
+
+##### `visit_default` (`./black/nodes.py:176`)
+
+|      % |    Time | Callee  | Location               |
+| -----: | ------: | ------- | ---------------------- |
+| 100.0% | 202.0ms | `visit` | `./black/nodes.py:152` |
 
 ##### `visit_funcdef` (`./black/linegen.py:254`)
 

@@ -178,7 +178,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 |  Change |    Delta |             % |            Time |     Count |            Mean |             Max | Parent                             |
 | ------: | -------: | ------------: | --------------: | --------: | --------------: | --------------: | ---------------------------------- |
-|  -43.9% |  -0.63ms | 85.6% → 90.8% |   1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |  0.5ms → 24.0µs | `Young Generation`                 |
+|  -43.9% |  -0.64ms | 85.6% → 90.8% |   1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |  0.5ms → 24.0µs | `Young Generation`                 |
 |  -85.3% |  -0.13ms |   9.2% → 2.6% |  0.2ms → 23.0µs |   22 → 18 |   7.1µs → 1.3µs |   0.1ms → 3.0µs | `Old Generation`                   |
 |  -60.3% | -44.00µs |   4.3% → 3.2% |  0.1ms → 29.0µs |         1 |  0.1ms → 29.0µs |  0.1ms → 29.0µs | `Young Generation (Promote All)`   |
 | +100.0% | +15.00µs |   0.9% → 3.4% | 15.0µs → 30.0µs |         1 | 15.0µs → 30.0µs | 15.0µs → 30.0µs | `Young Generation (Collect Roots)` |
@@ -445,7 +445,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 |  Change |    Delta |             % |            Time |     Count |            Mean |             Max | Parent                             |
 | ------: | -------: | ------------: | --------------: | --------: | --------------: | --------------: | ---------------------------------- |
-|  -43.9% |  -0.63ms | 85.6% → 90.8% |   1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |  0.5ms → 24.0µs | `Young Generation`                 |
+|  -43.9% |  -0.64ms | 85.6% → 90.8% |   1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |  0.5ms → 24.0µs | `Young Generation`                 |
 |  -85.3% |  -0.13ms |   9.2% → 2.6% |  0.2ms → 23.0µs |   22 → 18 |   7.1µs → 1.3µs |   0.1ms → 3.0µs | `Old Generation`                   |
 |  -60.3% | -44.00µs |   4.3% → 3.2% |  0.1ms → 29.0µs |         1 |  0.1ms → 29.0µs |  0.1ms → 29.0µs | `Young Generation (Promote All)`   |
 | +100.0% | +15.00µs |   0.9% → 3.4% | 15.0µs → 30.0µs |         1 | 15.0µs → 30.0µs | 15.0µs → 30.0µs | `Young Generation (Collect Roots)` |
@@ -494,17 +494,17 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |             % |         Count | Span                               |
 | -----: | ----: | ------------: | ------------: | ---------------------------------- |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint`                        |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Reaching safepoint`               |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint cleanup`                |
 |  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `At safepoint`                     |
 |  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Leaving safepoint`                |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Reaching safepoint`               |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint`                        |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint cleanup`                |
 | -98.9% |   -88 |  0.9% → <0.1% |        89 → 1 | `Allocation Stall`                 |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Mark`                  |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Mark Free`             |
+|  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Relocate`              |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Reset Relocation Set`  |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Select Relocation Set` |
-|  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Concurrent Relocate`              |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Pause Mark End`                   |
 |  -8.5% |   -37 |   4.3% → 4.4% |     436 → 399 | `Pause Relocate Start`             |
 |  -7.4% |   -29 |   3.9% → 4.0% |     391 → 362 | `Pause Mark Start`                 |
@@ -518,9 +518,9 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 | -----: | ----: | ----------: | --------: | ---------------------------------- |
 |  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Mark`                  |
 |  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Mark Free`             |
+|  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Relocate`              |
 |  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Reset Relocation Set`  |
 |  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Select Relocation Set` |
-|  -8.5% |   -37 | 4.3% → 4.4% | 436 → 399 | `Concurrent Relocate`              |
 | -18.2% |    -4 |        0.2% |   22 → 18 | `Concurrent Process Non-Strong`    |
 | -18.2% |    -4 |        0.2% |   22 → 18 | `Concurrent Remap Roots`           |
 
@@ -528,11 +528,11 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |             % |         Count | Span                 |
 | -----: | ----: | ------------: | ------------: | -------------------- |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint`          |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Reaching safepoint` |
-|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint cleanup`  |
 |  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `At safepoint`       |
 |  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Leaving safepoint`  |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Reaching safepoint` |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint`          |
+|  -8.3% |  -107 | 12.8% → 13.0% | 1,290 → 1,183 | `Safepoint cleanup`  |
 
 ##### Garbage collection pause
 
@@ -679,7 +679,7 @@ Child spans with the largest change in contribution to each span's elapsed time.
 | -46.1% |   -3.937s | 47.7% → 57.7% |     8.54s → 4.60s | 412 → 379 | 20.7ms → 12.1ms | 503.0ms → 59.8ms | `Concurrent Mark`                  |
 | -46.5% | -796.16ms |  9.6% → 11.5% |   1.71s → 915.7ms | 412 → 379 |   4.2ms → 2.4ms |  74.2ms → 16.3ms | `Concurrent Select Relocation Set` |
 | -57.0% | -565.77ms |   5.5% → 5.4% | 992.6ms → 426.8ms | 412 → 379 |   2.4ms → 1.1ms |  83.3ms → 26.7ms | `Concurrent Relocate`              |
-| -43.9% |   -0.63ms |         <0.1% |     1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |   0.5ms → 24.0µs | `Concurrent Reset Relocation Set`  |
+| -43.9% |   -0.64ms |         <0.1% |     1.4ms → 0.8ms | 412 → 379 |   3.5µs → 2.1µs |   0.5ms → 24.0µs | `Concurrent Reset Relocation Set`  |
 | -46.9% |   -0.26ms |         <0.1% |     0.6ms → 0.3ms | 412 → 379 |   1.3µs → 0.8µs |   0.2ms → 16.0µs | `Concurrent Mark Free`             |
 
 ##### `Old Generation`

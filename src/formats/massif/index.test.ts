@@ -127,15 +127,6 @@ describe(`convert`, () => {
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {
-          Gauge: `heap`,
-          Readings: `3`,
-          Min: `0 B`,
-          Max: `400 B`,
-          First: `0 B`,
-          Last: `50 B`,
-          Trend: `▁█▂`,
-        },
-        {
           Gauge: `extra heap`,
           Readings: `3`,
           Min: `0 B`,
@@ -143,6 +134,15 @@ describe(`convert`, () => {
           First: `0 B`,
           Last: `8 B`,
           Trend: `▁█▅`,
+        },
+        {
+          Gauge: `heap`,
+          Readings: `3`,
+          Min: `0 B`,
+          Max: `400 B`,
+          First: `0 B`,
+          Last: `50 B`,
+          Trend: `▁█▂`,
         },
       ],
     ])

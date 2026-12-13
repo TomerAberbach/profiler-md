@@ -29,6 +29,7 @@ Call paths to the hottest functions.
     │   │   │       ├── 0.1ms (0.5%) big_binary_to_int/2
     │   │   │       └── 36.0µs (0.2%) binary_to_integer/2 at erts_internal
     │   │   ├── 0.4ms (1.8%, self 1.7%) object_push/8
+    │   │   │   └── 28.0µs (0.1%) from_list/1 at maps
     │   │   ├── 0.3ms (1.6%) value/6
     │   │   ├── 0.3ms (1.5%) object_value/7
     │   │   ├── 0.3ms (1.5%, self 1.5%) object_key/6
@@ -36,8 +37,7 @@ Call paths to the hottest functions.
     │   │   ├── 0.1ms (0.4%) number_zero/7
     │   │   ├── 0.1ms (0.3%) false/6
     │   │   ├── 0.1ms (0.3%) unescape/9
-    │   │   ├── 36.0µs (0.2%) null/6
-    │   │   └── 28.0µs (0.1%) object_start/7
+    │   │   └── 36.0µs (0.2%) null/6
     │   └── … 7.8ms (39.4%, self 2.0%) do_encode_map/2 at json
     │       ├── … 7.3ms (37.0%, self 4.9%, self 6.1% globally) -do_encode_map/2-lc$^0/1-0-/2 at json
     │       │   ├── 2.5ms (12.6%, self 12.5%, self 15.7% globally) escape_binary/5
@@ -457,9 +457,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |  Time | Callee               | Location |
 | ----: | ----: | -------------------- | -------- |
 | 99.6% | 9.7ms | `do_encode_map/2`    | `json`   |
+|  0.1% | 5.0µs | `do_encode/2`        | `json`   |
 |  0.1% | 5.0µs | `encode/1`           | `json`   |
 |  0.1% | 5.0µs | `encode/2`           | `json`   |
-|  0.1% | 5.0µs | `do_encode/2`        | `json`   |
 |  0.1% | 5.0µs | `iolist_to_binary/1` | `erlang` |
 
 ##### `do_encode_map/2` (`json`)

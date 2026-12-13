@@ -52,7 +52,7 @@ Call paths to the hottest functions.
     │       ├── 24 samples (1.3%) load at Composer\Package\Loader\RootPackageLoader
     │       │   └── 19 samples (1.0%) guessVersion at Composer\Package\Version\VersionGuesser
     │       │       ├── … 4 samples (0.2%) proc_open
-    │       │       └── … 1 sample (0.1%) stream_select
+    │       │       └── … 3 samples (0.2%) readAndWrite at Symfony\Component\Process\Pipes\UnixPipes
     │       └── 26 samples (1.4%) 12 more callees, led by (0.5%) validateSchema at Composer\Json\JsonFile
     └── 22 samples (1.2%) 3 more callees, led by (1.0%) find at Symfony\Component\Console\Application
 ```
@@ -79,8 +79,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  1.7% |      31 | `next`                  | `FilterIterator`                               |
 |  1.5% |      27 | `checkOffsetCapture`    | `Composer\Pcre\Preg`                           |
 |  1.2% |      21 | `findShortestPath`      | `Composer\Util\Filesystem`                     |
-|  1.0% |      19 | `substr`                | `<unknown>`                                    |
 |  1.0% |      19 | `normalizePath`         | `Composer\Util\Filesystem`                     |
+|  1.0% |      19 | `substr`                | `<unknown>`                                    |
 |  0.8% |      14 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  0.7% |      13 | `isDir`                 | `SplFileInfo`                                  |
 |  0.6% |      11 | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`     |
@@ -92,28 +92,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Ours
 
-|     % | Samples | Function                | Location                                                       |
-| ----: | ------: | ----------------------- | -------------------------------------------------------------- |
-| 15.2% |     277 | `matchStrictGroups`     | `Composer\Pcre\Preg`                                           |
-| 14.5% |     263 | `match`                 | `Composer\Pcre\Preg`                                           |
-| 14.1% |     257 | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  7.8% |     142 | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
-|  6.9% |     126 | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  5.2% |      95 | `pregMatch`             | `Composer\Pcre\Preg`                                           |
-|  2.3% |      41 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  1.9% |      34 | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
-|  1.5% |      27 | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                           |
-|  1.2% |      21 | `findShortestPath`      | `Composer\Util\Filesystem`                                     |
-|  1.0% |      19 | `normalizePath`         | `Composer\Util\Filesystem`                                     |
-|  0.8% |      14 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
-|  0.6% |      11 | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                     |
-|  0.5% |       9 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
-|  0.3% |       6 | `matchAll`              | `Composer\Pcre\Preg`                                           |
-|  0.3% |       6 | `peek`                  | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  0.3% |       5 | `replaceCallback`       | `Composer\Pcre\Preg`                                           |
-|  0.2% |       4 | `skipToNewline`         | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  0.2% |       4 | `current`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  0.2% |       4 | `getPathCode`           | `Composer\Autoload\AutoloadGenerator`                          |
+|     % | Samples | Function                | Location                                                           |
+| ----: | ------: | ----------------------- | ------------------------------------------------------------------ |
+| 15.2% |     277 | `matchStrictGroups`     | `Composer\Pcre\Preg`                                               |
+| 14.5% |     263 | `match`                 | `Composer\Pcre\Preg`                                               |
+| 14.1% |     257 | `clean`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  7.8% |     142 | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                               |
+|  6.9% |     126 | `match`                 | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  5.2% |      95 | `pregMatch`             | `Composer\Pcre\Preg`                                               |
+|  2.3% |      41 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  1.9% |      34 | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                               |
+|  1.5% |      27 | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                               |
+|  1.2% |      21 | `findShortestPath`      | `Composer\Util\Filesystem`                                         |
+|  1.0% |      19 | `normalizePath`         | `Composer\Util\Filesystem`                                         |
+|  0.8% |      14 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
+|  0.6% |      11 | `findClasses`           | `Composer\ClassMapGenerator\PhpFileParser`                         |
+|  0.5% |       9 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                     |
+|  0.3% |       6 | `matchAll`              | `Composer\Pcre\Preg`                                               |
+|  0.3% |       6 | `peek`                  | `Composer\ClassMapGenerator\PhpFileCleaner`                        |
+|  0.3% |       5 | `replaceCallback`       | `Composer\Pcre\Preg`                                               |
+|  0.2% |       4 | `accept`                | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+|  0.2% |       4 | `current`               | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
+|  0.2% |       4 | `getPathCode`           | `Composer\Autoload\AutoloadGenerator`                              |
 
 ##### Standard library
 
@@ -127,43 +127,43 @@ Categories accounting for at least 1.0% of self samples.
 | 0.7% |      13 | `isDir`                | `SplFileInfo`                |
 | 0.5% |      10 | `proc_open`            | `<unknown>`                  |
 | 0.4% |       7 | `__construct`          | `RecursiveDirectoryIterator` |
-| 0.3% |       6 | `strpos`               | `<unknown>`                  |
 | 0.3% |       6 | `next`                 | `DirectoryIterator`          |
-| 0.2% |       4 | `stream_select`        | `<unknown>`                  |
+| 0.3% |       6 | `strpos`               | `<unknown>`                  |
 | 0.2% |       4 | `rewind`               | `FilterIterator`             |
+| 0.2% |       4 | `stream_select`        | `<unknown>`                  |
 | 0.2% |       3 | `explode`              | `<unknown>`                  |
 | 0.2% |       3 | `realpath`             | `<unknown>`                  |
+| 0.1% |       2 | `__construct`          | `SplFileInfo`                |
+| 0.1% |       2 | `dirname`              | `<unknown>`                  |
 | 0.1% |       2 | `stream_get_contents`  | `<unknown>`                  |
 | 0.1% |       2 | `strtr`                | `<unknown>`                  |
-| 0.1% |       2 | `dirname`              | `<unknown>`                  |
-| 0.1% |       2 | `__construct`          | `SplFileInfo`                |
 | 0.1% |       2 | `var_export`           | `<unknown>`                  |
-| 0.1% |       1 | `random_bytes`         | `<unknown>`                  |
+| 0.1% |       1 | `__construct`          | `FilterIterator`             |
 
 ##### Compiler
 
-|    % | Samples | Function                                     | Location    |
-| ---: | ------: | -------------------------------------------- | ----------- |
-| 0.1% |       2 | `load::Command/ShowCommand.php`              | `<unknown>` |
-| 0.1% |       1 | `load::polyfill-intl-grapheme/bootstrap.php` | `<unknown>` |
-| 0.1% |       1 | `load::console/Application.php`              | `<unknown>` |
-| 0.1% |       1 | `load::src/SignalHandler.php`                | `<unknown>` |
-| 0.1% |       1 | `load::console/Color.php`                    | `<unknown>` |
-| 0.1% |       1 | `load::IO/ConsoleIO.php`                     | `<unknown>` |
-| 0.1% |       1 | `load::Command/Command.php`                  | `<unknown>` |
-| 0.1% |       1 | `load::Command/ConfigCommand.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Package/PackageInterface.php`         | `<unknown>` |
-| 0.1% |       1 | `load::Command/DumpAutoloadCommand.php`      | `<unknown>` |
-| 0.1% |       1 | `load::Command/RunScriptCommand.php`         | `<unknown>` |
-| 0.1% |       1 | `load::Helper/ProcessHelper.php`             | `<unknown>` |
-| 0.1% |       1 | `load::Util/Filesystem.php`                  | `<unknown>` |
-| 0.1% |       1 | `load::src/Preg.php`                         | `<unknown>` |
-| 0.1% |       1 | `load::Constraints/TypeConstraint.php`       | `<unknown>` |
-| 0.1% |       1 | `load::Util/ProcessExecutor.php`             | `<unknown>` |
-| 0.1% |       1 | `load::Http/CurlDownloader.php`              | `<unknown>` |
-| 0.1% |       1 | `load::Util/RemoteFilesystem.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Version/VersionParser.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Loader/ValidatingArrayLoader.php`     | `<unknown>` |
+|    % | Samples | Function                                   | Location    |
+| ---: | ------: | ------------------------------------------ | ----------- |
+| 0.1% |       2 | `load::Command/ShowCommand.php`            | `<unknown>` |
+| 0.1% |       1 | `load::Autoload/AutoloadGenerator.php`     | `<unknown>` |
+| 0.1% |       1 | `load::Command/Command.php`                | `<unknown>` |
+| 0.1% |       1 | `load::Command/ConfigCommand.php`          | `<unknown>` |
+| 0.1% |       1 | `load::Command/DumpAutoloadCommand.php`    | `<unknown>` |
+| 0.1% |       1 | `load::Command/RunScriptCommand.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Composer/Cache.php`                 | `<unknown>` |
+| 0.1% |       1 | `load::Constraint/Bound.php`               | `<unknown>` |
+| 0.1% |       1 | `load::Constraints/TypeConstraint.php`     | `<unknown>` |
+| 0.1% |       1 | `load::Downloader/SvnDownloader.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Helper/ProcessHelper.php`           | `<unknown>` |
+| 0.1% |       1 | `load::Http/CurlDownloader.php`            | `<unknown>` |
+| 0.1% |       1 | `load::IO/ConsoleIO.php`                   | `<unknown>` |
+| 0.1% |       1 | `load::Installer/InstallationManager.php`  | `<unknown>` |
+| 0.1% |       1 | `load::Loader/ValidatingArrayLoader.php`   | `<unknown>` |
+| 0.1% |       1 | `load::Package/Locker.php`                 | `<unknown>` |
+| 0.1% |       1 | `load::Package/PackageInterface.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Repository/ComposerRepository.php`  | `<unknown>` |
+| 0.1% |       1 | `load::Repository/RepositoryInterface.php` | `<unknown>` |
+| 0.1% |       1 | `load::Util/Filesystem.php`                | `<unknown>` |
 
 #### Callers
 
@@ -258,6 +258,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ------------------------------------- |
 | 100.0% |      21 | `getPathCode` | `Composer\Autoload\AutoloadGenerator` |
 
+##### `normalizePath` (`Composer\Util\Filesystem`)
+
+|     % | Samples | Caller             | Location                              |
+| ----: | ------: | ------------------ | ------------------------------------- |
+| 57.9% |      11 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
+| 42.1% |       8 | `findShortestPath` | `Composer\Util\Filesystem`            |
+
 ##### `substr` (`<unknown>`)
 
 |     % | Samples | Caller          | Location                                       |
@@ -265,13 +272,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 89.5% |      17 | `clean`         | `Composer\ClassMapGenerator\PhpFileCleaner`    |
 |  5.3% |       1 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  5.3% |       1 | `normalizePath` | `Composer\Util\Filesystem`                     |
-
-##### `normalizePath` (`Composer\Util\Filesystem`)
-
-|     % | Samples | Caller             | Location                              |
-| ----: | ------: | ------------------ | ------------------------------------- |
-| 57.9% |      11 | `getPathCode`      | `Composer\Autoload\AutoloadGenerator` |
-| 42.1% |       8 | `findShortestPath` | `Composer\Util\Filesystem`            |
 
 ##### `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`)
 
@@ -323,19 +323,19 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 83.3% |       5 | `skipString` | `Composer\ClassMapGenerator\PhpFileCleaner` |
 | 16.7% |       1 | `skipToPhp`  | `Composer\ClassMapGenerator\PhpFileCleaner` |
 
-##### `strpos` (`<unknown>`)
-
-|     % | Samples | Caller           | Location                                       |
-| ----: | ------: | ---------------- | ---------------------------------------------- |
-| 33.3% |       2 | `normalizePath`  | `Composer\ClassMapGenerator\ClassMapGenerator` |
-| 33.3% |       2 | `normalizePath`  | `Composer\Util\Filesystem`                     |
-| 33.3% |       2 | `isAbsolutePath` | `Composer\Util\Filesystem`                     |
-
 ##### `next` (`DirectoryIterator`)
 
 |      % | Samples | Caller | Location                                                       |
 | -----: | ------: | ------ | -------------------------------------------------------------- |
 | 100.0% |       6 | `next` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+
+##### `strpos` (`<unknown>`)
+
+|     % | Samples | Caller           | Location                                       |
+| ----: | ------: | ---------------- | ---------------------------------------------- |
+| 33.3% |       2 | `isAbsolutePath` | `Composer\Util\Filesystem`                     |
+| 33.3% |       2 | `normalizePath`  | `Composer\ClassMapGenerator\ClassMapGenerator` |
+| 33.3% |       2 | `normalizePath`  | `Composer\Util\Filesystem`                     |
 
 ##### `replaceCallback` (`Composer\Pcre\Preg`)
 
@@ -344,11 +344,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 60.0% |       3 | `normalizePath` | `Composer\Util\Filesystem`                     |
 | 40.0% |       2 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `skipToNewline` (`Composer\ClassMapGenerator\PhpFileCleaner`)
+##### `accept` (`Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator`)
 
-|      % | Samples | Caller        | Location                                    |
-| -----: | ------: | ------------- | ------------------------------------------- |
-| 100.0% |       4 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|      % | Samples | Caller | Location         |
+| -----: | ------: | ------ | ---------------- |
+| 100.0% |       4 | `next` | `FilterIterator` |
 
 ##### `current` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`)
 
@@ -363,18 +363,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------ | ------------------------------------- |
 | 100.0% |       4 | `dump` | `Composer\Autoload\AutoloadGenerator` |
 
-##### `stream_select` (`<unknown>`)
-
-|      % | Samples | Caller         | Location                                    |
-| -----: | ------: | -------------- | ------------------------------------------- |
-| 100.0% |       4 | `readAndWrite` | `Symfony\Component\Process\Pipes\UnixPipes` |
-
 ##### `rewind` (`FilterIterator`)
 
 |     % | Samples | Caller   | Location         |
 | ----: | ------: | -------- | ---------------- |
 | 75.0% |       3 | `next`   | `FilterIterator` |
 | 25.0% |       1 | `rewind` | `FilterIterator` |
+
+##### `stream_select` (`<unknown>`)
+
+|      % | Samples | Caller         | Location                                    |
+| -----: | ------: | -------------- | ------------------------------------------- |
+| 100.0% |       4 | `readAndWrite` | `Symfony\Component\Process\Pipes\UnixPipes` |
 
 ##### `explode` (`<unknown>`)
 
@@ -389,6 +389,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------- | ---------------------------------------------- |
 | 100.0% |       3 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
+##### `__construct` (`SplFileInfo`)
+
+|      % | Samples | Caller        | Location                               |
+| -----: | ------: | ------------- | -------------------------------------- |
+| 100.0% |       2 | `__construct` | `Symfony\Component\Finder\SplFileInfo` |
+
+##### `dirname` (`<unknown>`)
+
+|      % | Samples | Caller             | Location                   |
+| -----: | ------: | ------------------ | -------------------------- |
+| 100.0% |       2 | `findShortestPath` | `Composer\Util\Filesystem` |
+
 ##### `stream_get_contents` (`<unknown>`)
 
 |      % | Samples | Caller            | Location                             |
@@ -399,20 +411,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller          | Location                              |
 | ----: | ------: | --------------- | ------------------------------------- |
-| 50.0% |       1 | `normalizePath` | `Composer\Util\Filesystem`            |
 | 50.0% |       1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator` |
-
-##### `dirname` (`<unknown>`)
-
-|      % | Samples | Caller             | Location                   |
-| -----: | ------: | ------------------ | -------------------------- |
-| 100.0% |       2 | `findShortestPath` | `Composer\Util\Filesystem` |
-
-##### `__construct` (`SplFileInfo`)
-
-|      % | Samples | Caller        | Location                               |
-| -----: | ------: | ------------- | -------------------------------------- |
-| 100.0% |       2 | `__construct` | `Symfony\Component\Finder\SplFileInfo` |
+| 50.0% |       1 | `normalizePath` | `Composer\Util\Filesystem`            |
 
 ##### `var_export` (`<unknown>`)
 
@@ -426,37 +426,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       2 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `random_bytes` (`<unknown>`)
+##### `__construct` (`FilterIterator`)
 
-|      % | Samples | Caller                                            | Location                           |
-| -----: | ------: | ------------------------------------------------- | ---------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Console\Application::doRun()}` | `Composer\Console\Application:349` |
+|      % | Samples | Caller        | Location                                                           |
+| -----: | ------: | ------------- | ------------------------------------------------------------------ |
+| 100.0% |       1 | `__construct` | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
 
-##### `load::polyfill-intl-grapheme/bootstrap.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                                          |
-| -----: | ------: | --------------------------------------------------------------------- | ------------------------------------------------- |
-| 100.0% |       1 | `{closure:ComposerAutoloaderInitComposerPhar1724333316::getLoader()}` | `ComposerAutoloaderInitComposerPhar1724333316:35` |
-
-##### `load::console/Application.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::src/SignalHandler.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::console/Color.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::IO/ConsoleIO.php` (`<unknown>`)
+##### `load::Autoload/AutoloadGenerator.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -474,12 +450,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Package/PackageInterface.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
 ##### `load::Command/DumpAutoloadCommand.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
@@ -492,19 +462,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Helper/ProcessHelper.php` (`<unknown>`)
+##### `load::Composer/Cache.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/Filesystem.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::src/Preg.php` (`<unknown>`)
+##### `load::Constraint/Bound.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -516,7 +480,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/ProcessExecutor.php` (`<unknown>`)
+##### `load::Downloader/SvnDownloader.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Helper/ProcessHelper.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -528,19 +498,49 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/RemoteFilesystem.php` (`<unknown>`)
+##### `load::IO/ConsoleIO.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Version/VersionParser.php` (`<unknown>`)
+##### `load::Installer/InstallationManager.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
 ##### `load::Loader/ValidatingArrayLoader.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Package/Locker.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Package/PackageInterface.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Repository/ComposerRepository.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Repository/RepositoryInterface.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Util/Filesystem.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -553,12 +553,12 @@ Functions with the most samples collected within the function and its callees.
 |      % | Samples | Function               | Location                                       |
 | -----: | ------: | ---------------------- | ---------------------------------------------- |
 | 100.0% |   1,819 | `main()`               | `<unknown>`                                    |
-|  99.8% |   1,815 | `run`                  | `Symfony\Component\Console\Application`        |
 |  99.8% |   1,815 | `run`                  | `Composer\Console\Application`                 |
+|  99.8% |   1,815 | `run`                  | `Symfony\Component\Console\Application`        |
 |  99.7% |   1,813 | `doRun`                | `Composer\Console\Application`                 |
 |  98.5% |   1,791 | `doRun`                | `Symfony\Component\Console\Application`        |
-|  98.4% |   1,790 | `run`                  | `Symfony\Component\Console\Command\Command`    |
 |  98.4% |   1,790 | `doRunCommand`         | `Symfony\Component\Console\Application`        |
+|  98.4% |   1,790 | `run`                  | `Symfony\Component\Console\Command\Command`    |
 |  95.5% |   1,738 | `dump`                 | `Composer\Autoload\AutoloadGenerator`          |
 |  95.5% |   1,738 | `execute`              | `Composer\Command\DumpAutoloadCommand`         |
 |  89.6% |   1,629 | `scanPaths`            | `Composer\ClassMapGenerator\ClassMapGenerator` |
@@ -582,12 +582,12 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function              | Location                                       |
 | -----: | ------: | --------------------- | ---------------------------------------------- |
 | 100.0% |   1,819 | `main()`              | `<unknown>`                                    |
-|  99.8% |   1,815 | `run`                 | `Symfony\Component\Console\Application`        |
 |  99.8% |   1,815 | `run`                 | `Composer\Console\Application`                 |
+|  99.8% |   1,815 | `run`                 | `Symfony\Component\Console\Application`        |
 |  99.7% |   1,813 | `doRun`               | `Composer\Console\Application`                 |
 |  98.5% |   1,791 | `doRun`               | `Symfony\Component\Console\Application`        |
-|  98.4% |   1,790 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  98.4% |   1,790 | `doRunCommand`        | `Symfony\Component\Console\Application`        |
+|  98.4% |   1,790 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  95.5% |   1,738 | `dump`                | `Composer\Autoload\AutoloadGenerator`          |
 |  95.5% |   1,738 | `execute`             | `Composer\Command\DumpAutoloadCommand`         |
 |  89.6% |   1,629 | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator` |
@@ -615,58 +615,58 @@ Categories accounting for at least 1.0% of self samples.
 | 0.5% |      10 | `proc_open`            | `<unknown>`                  |
 | 0.4% |       8 | `getChildren`          | `RecursiveDirectoryIterator` |
 | 0.4% |       7 | `__construct`          | `RecursiveDirectoryIterator` |
+| 0.3% |       6 | `next`                 | `DirectoryIterator`          |
 | 0.3% |       6 | `rewind`               | `FilterIterator`             |
 | 0.3% |       6 | `strpos`               | `<unknown>`                  |
-| 0.3% |       6 | `next`                 | `DirectoryIterator`          |
 | 0.2% |       4 | `stream_select`        | `<unknown>`                  |
 | 0.2% |       3 | `explode`              | `<unknown>`                  |
 | 0.2% |       3 | `realpath`             | `<unknown>`                  |
+| 0.1% |       2 | `__construct`          | `SplFileInfo`                |
+| 0.1% |       2 | `dirname`              | `<unknown>`                  |
 | 0.1% |       2 | `stream_get_contents`  | `<unknown>`                  |
 | 0.1% |       2 | `strtr`                | `<unknown>`                  |
-| 0.1% |       2 | `dirname`              | `<unknown>`                  |
-| 0.1% |       2 | `__construct`          | `SplFileInfo`                |
 | 0.1% |       2 | `var_export`           | `<unknown>`                  |
 
 ##### Compiler
 
-|    % | Samples | Function                                     | Location    |
-| ---: | ------: | -------------------------------------------- | ----------- |
-| 0.1% |       2 | `load::Command/ShowCommand.php`              | `<unknown>` |
-| 0.1% |       1 | `load::polyfill-intl-grapheme/bootstrap.php` | `<unknown>` |
-| 0.1% |       1 | `load::console/Application.php`              | `<unknown>` |
-| 0.1% |       1 | `load::src/SignalHandler.php`                | `<unknown>` |
-| 0.1% |       1 | `load::console/Color.php`                    | `<unknown>` |
-| 0.1% |       1 | `load::IO/ConsoleIO.php`                     | `<unknown>` |
-| 0.1% |       1 | `load::Command/Command.php`                  | `<unknown>` |
-| 0.1% |       1 | `load::Command/ConfigCommand.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Package/PackageInterface.php`         | `<unknown>` |
-| 0.1% |       1 | `load::Command/DumpAutoloadCommand.php`      | `<unknown>` |
-| 0.1% |       1 | `load::Command/RunScriptCommand.php`         | `<unknown>` |
-| 0.1% |       1 | `load::Helper/ProcessHelper.php`             | `<unknown>` |
-| 0.1% |       1 | `load::Util/Filesystem.php`                  | `<unknown>` |
-| 0.1% |       1 | `load::src/Preg.php`                         | `<unknown>` |
-| 0.1% |       1 | `load::Constraints/TypeConstraint.php`       | `<unknown>` |
-| 0.1% |       1 | `load::Util/ProcessExecutor.php`             | `<unknown>` |
-| 0.1% |       1 | `load::Http/CurlDownloader.php`              | `<unknown>` |
-| 0.1% |       1 | `load::Util/RemoteFilesystem.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Version/VersionParser.php`            | `<unknown>` |
-| 0.1% |       1 | `load::Loader/ValidatingArrayLoader.php`     | `<unknown>` |
+|    % | Samples | Function                                   | Location    |
+| ---: | ------: | ------------------------------------------ | ----------- |
+| 0.1% |       2 | `load::Command/ShowCommand.php`            | `<unknown>` |
+| 0.1% |       1 | `load::Autoload/AutoloadGenerator.php`     | `<unknown>` |
+| 0.1% |       1 | `load::Command/Command.php`                | `<unknown>` |
+| 0.1% |       1 | `load::Command/ConfigCommand.php`          | `<unknown>` |
+| 0.1% |       1 | `load::Command/DumpAutoloadCommand.php`    | `<unknown>` |
+| 0.1% |       1 | `load::Command/RunScriptCommand.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Composer/Cache.php`                 | `<unknown>` |
+| 0.1% |       1 | `load::Constraint/Bound.php`               | `<unknown>` |
+| 0.1% |       1 | `load::Constraints/TypeConstraint.php`     | `<unknown>` |
+| 0.1% |       1 | `load::Downloader/SvnDownloader.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Helper/ProcessHelper.php`           | `<unknown>` |
+| 0.1% |       1 | `load::Http/CurlDownloader.php`            | `<unknown>` |
+| 0.1% |       1 | `load::IO/ConsoleIO.php`                   | `<unknown>` |
+| 0.1% |       1 | `load::Installer/InstallationManager.php`  | `<unknown>` |
+| 0.1% |       1 | `load::Loader/ValidatingArrayLoader.php`   | `<unknown>` |
+| 0.1% |       1 | `load::Package/Locker.php`                 | `<unknown>` |
+| 0.1% |       1 | `load::Package/PackageInterface.php`       | `<unknown>` |
+| 0.1% |       1 | `load::Repository/ComposerRepository.php`  | `<unknown>` |
+| 0.1% |       1 | `load::Repository/RepositoryInterface.php` | `<unknown>` |
+| 0.1% |       1 | `load::Util/Filesystem.php`                | `<unknown>` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `run` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Caller | Location                       |
-| -----: | ------: | ------ | ------------------------------ |
-| 100.0% |   1,815 | `run`  | `Composer\Console\Application` |
 
 ##### `run` (`Composer\Console\Application`)
 
 |      % | Samples | Caller   | Location    |
 | -----: | ------: | -------- | ----------- |
 | 100.0% |   1,815 | `main()` | `<unknown>` |
+
+##### `run` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Caller | Location                       |
+| -----: | ------: | ------ | ------------------------------ |
+| 100.0% |   1,815 | `run`  | `Composer\Console\Application` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -680,17 +680,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------- | ------------------------------ |
 | 100.0% |   1,791 | `doRun` | `Composer\Console\Application` |
 
-##### `run` (`Symfony\Component\Console\Command\Command`)
-
-|      % | Samples | Caller         | Location                                |
-| -----: | ------: | -------------- | --------------------------------------- |
-| 100.0% |   1,790 | `doRunCommand` | `Symfony\Component\Console\Application` |
-
 ##### `doRunCommand` (`Symfony\Component\Console\Application`)
 
 |      % | Samples | Caller  | Location                                |
 | -----: | ------: | ------- | --------------------------------------- |
 | 100.0% |   1,790 | `doRun` | `Symfony\Component\Console\Application` |
+
+##### `run` (`Symfony\Component\Console\Command\Command`)
+
+|      % | Samples | Caller         | Location                                |
+| -----: | ------: | -------------- | --------------------------------------- |
+| 100.0% |   1,790 | `doRunCommand` | `Symfony\Component\Console\Application` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -833,6 +833,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | -------------------------------------------------------------- |
 | 100.0% |       7 | `__construct` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
 
+##### `next` (`DirectoryIterator`)
+
+|      % | Samples | Caller | Location                                                       |
+| -----: | ------: | ------ | -------------------------------------------------------------- |
+| 100.0% |       6 | `next` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
+
 ##### `rewind` (`FilterIterator`)
 
 |     % | Samples | Caller      | Location                                       |
@@ -845,15 +851,9 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Caller           | Location                                       |
 | ----: | ------: | ---------------- | ---------------------------------------------- |
+| 33.3% |       2 | `isAbsolutePath` | `Composer\Util\Filesystem`                     |
 | 33.3% |       2 | `normalizePath`  | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | 33.3% |       2 | `normalizePath`  | `Composer\Util\Filesystem`                     |
-| 33.3% |       2 | `isAbsolutePath` | `Composer\Util\Filesystem`                     |
-
-##### `next` (`DirectoryIterator`)
-
-|      % | Samples | Caller | Location                                                       |
-| -----: | ------: | ------ | -------------------------------------------------------------- |
-| 100.0% |       6 | `next` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
 
 ##### `stream_select` (`<unknown>`)
 
@@ -874,6 +874,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ---------------------------------------------- |
 | 100.0% |       3 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
+##### `__construct` (`SplFileInfo`)
+
+|      % | Samples | Caller        | Location                               |
+| -----: | ------: | ------------- | -------------------------------------- |
+| 100.0% |       2 | `__construct` | `Symfony\Component\Finder\SplFileInfo` |
+
+##### `dirname` (`<unknown>`)
+
+|      % | Samples | Caller             | Location                   |
+| -----: | ------: | ------------------ | -------------------------- |
+| 100.0% |       2 | `findShortestPath` | `Composer\Util\Filesystem` |
+
 ##### `stream_get_contents` (`<unknown>`)
 
 |      % | Samples | Caller            | Location                             |
@@ -884,20 +896,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Caller          | Location                              |
 | ----: | ------: | --------------- | ------------------------------------- |
-| 50.0% |       1 | `normalizePath` | `Composer\Util\Filesystem`            |
 | 50.0% |       1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator` |
-
-##### `dirname` (`<unknown>`)
-
-|      % | Samples | Caller             | Location                   |
-| -----: | ------: | ------------------ | -------------------------- |
-| 100.0% |       2 | `findShortestPath` | `Composer\Util\Filesystem` |
-
-##### `__construct` (`SplFileInfo`)
-
-|      % | Samples | Caller        | Location                               |
-| -----: | ------: | ------------- | -------------------------------------- |
-| 100.0% |       2 | `__construct` | `Symfony\Component\Finder\SplFileInfo` |
+| 50.0% |       1 | `normalizePath` | `Composer\Util\Filesystem`            |
 
 ##### `var_export` (`<unknown>`)
 
@@ -911,31 +911,7 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       2 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::polyfill-intl-grapheme/bootstrap.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                                          |
-| -----: | ------: | --------------------------------------------------------------------- | ------------------------------------------------- |
-| 100.0% |       1 | `{closure:ComposerAutoloaderInitComposerPhar1724333316::getLoader()}` | `ComposerAutoloaderInitComposerPhar1724333316:35` |
-
-##### `load::console/Application.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::src/SignalHandler.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::console/Color.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::IO/ConsoleIO.php` (`<unknown>`)
+##### `load::Autoload/AutoloadGenerator.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -953,12 +929,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Package/PackageInterface.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
 ##### `load::Command/DumpAutoloadCommand.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
@@ -971,19 +941,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Helper/ProcessHelper.php` (`<unknown>`)
+##### `load::Composer/Cache.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/Filesystem.php` (`<unknown>`)
-
-|      % | Samples | Caller                                                                | Location                            |
-| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
-| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
-
-##### `load::src/Preg.php` (`<unknown>`)
+##### `load::Constraint/Bound.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -995,7 +959,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/ProcessExecutor.php` (`<unknown>`)
+##### `load::Downloader/SvnDownloader.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Helper/ProcessHelper.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -1007,19 +977,49 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Util/RemoteFilesystem.php` (`<unknown>`)
+##### `load::IO/ConsoleIO.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
-##### `load::Version/VersionParser.php` (`<unknown>`)
+##### `load::Installer/InstallationManager.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
 | 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
 
 ##### `load::Loader/ValidatingArrayLoader.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Package/Locker.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Package/PackageInterface.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Repository/ComposerRepository.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Repository/RepositoryInterface.php` (`<unknown>`)
+
+|      % | Samples | Caller                                                                | Location                            |
+| -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
+| 100.0% |       1 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `Composer\Autoload\ClassLoader:575` |
+
+##### `load::Util/Filesystem.php` (`<unknown>`)
 
 |      % | Samples | Caller                                                                | Location                            |
 | -----: | ------: | --------------------------------------------------------------------- | ----------------------------------- |
@@ -1034,10 +1034,16 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee            | Location                                  |
 | ----: | ------: | ----------------- | ----------------------------------------- |
 | 99.8% |   1,815 | `run`             | `Composer\Console\Application`            |
-|  0.1% |       1 | `includeIfExists` | `<unknown>`                               |
-|  0.1% |       1 | `loadClass`       | `Composer\Autoload\ClassLoader`           |
 |  0.1% |       1 | `__construct`     | `Composer\Console\Application`            |
 |  0.1% |       1 | `__construct`     | `Symfony\Component\Console\Output\Output` |
+|  0.1% |       1 | `includeIfExists` | `<unknown>`                               |
+|  0.1% |       1 | `loadClass`       | `Composer\Autoload\ClassLoader`           |
+
+##### `run` (`Composer\Console\Application`)
+
+|      % | Samples | Callee | Location                                |
+| -----: | ------: | ------ | --------------------------------------- |
+| 100.0% |   1,815 | `run`  | `Symfony\Component\Console\Application` |
 
 ##### `run` (`Symfony\Component\Console\Application`)
 
@@ -1046,12 +1052,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   1,813 | `doRun`     | `Composer\Console\Application`       |
 |  0.1% |       1 | `getHeight` | `Symfony\Component\Console\Terminal` |
 |  0.1% |       1 | `getWidth`  | `Symfony\Component\Console\Terminal` |
-
-##### `run` (`Composer\Console\Application`)
-
-|      % | Samples | Callee | Location                                |
-| -----: | ------: | ------ | --------------------------------------- |
-| 100.0% |   1,815 | `run`  | `Symfony\Component\Console\Application` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -1069,6 +1069,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   1,790 | `doRunCommand` | `Symfony\Component\Console\Application` |
 |  0.1% |       1 | `find`         | `Symfony\Component\Console\Application` |
 
+##### `doRunCommand` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Callee | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |   1,790 | `run`  | `Symfony\Component\Console\Command\Command` |
+
 ##### `run` (`Symfony\Component\Console\Command\Command`)
 
 |     % | Samples | Callee                       | Location                                    |
@@ -1076,12 +1082,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 97.1% |   1,738 | `execute`                    | `Composer\Command\DumpAutoloadCommand`      |
 |  2.8% |      51 | `initialize`                 | `Composer\Command\BaseCommand`              |
 |  0.1% |       1 | `mergeApplicationDefinition` | `Symfony\Component\Console\Command\Command` |
-
-##### `doRunCommand` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Callee | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |   1,790 | `run`  | `Symfony\Component\Console\Command\Command` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -1127,7 +1127,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  3.5% |      46 | `skipString`  | `Composer\ClassMapGenerator\PhpFileCleaner` |
 |  1.3% |      17 | `substr`      | `<unknown>`                                 |
 |  0.5% |       7 | `skipHeredoc` | `Composer\ClassMapGenerator\PhpFileCleaner` |
-|  0.2% |       3 | `skipToPhp`   | `Composer\ClassMapGenerator\PhpFileCleaner` |
+|  0.2% |       3 | `isMatch`     | `Composer\Pcre\Preg`                        |
 
 ##### `match` (`Composer\ClassMapGenerator\PhpFileCleaner`)
 
@@ -1206,8 +1206,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee    | Location                                                       |
 | ----: | ------: | --------- | -------------------------------------------------------------- |
 | 33.3% |       2 | `rewind`  | `FilterIterator`                                               |
-| 16.7% |       1 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
 | 16.7% |       1 | `accept`  | `Symfony\Component\Finder\Iterator\FileTypeFilterIterator`     |
+| 16.7% |       1 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
 
 ## Hottest call stacks
 

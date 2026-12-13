@@ -52,6 +52,10 @@ import type {
 } from '../../src/modalities/call-stack-profile/tree/index.ts'
 import { selfValueOf } from '../../src/modalities/function/index.ts'
 import type { Measure } from '../../src/modalities/function/index.ts'
+import {
+  compareNamed,
+  selectLargestChanges,
+} from '../../src/modalities/ranking.ts'
 import { resolveProfileToMdOptions } from '../../src/options.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
 import { EXAMPLE_INPUT_DIRECTORY } from '../helpers/example-inputs.ts'
@@ -193,20 +197,18 @@ const scoreProfile = (
   }
 }
 
-/** Functions tied on self value rank in profile order. */
 const rankPrefixOf = (
   profile: AggregatedCallStackProfile,
   measure: Measure,
   shownByIndex: readonly boolean[],
   drawnFunctionIds: Set<number>,
 ): number => {
-  const ranked = profile.functions
-    .filter(
-      (func, index) => shownByIndex[index] && selfValueOf(measure, func) !== 0,
-    )
-    .sort(
-      (left, right) => selfValueOf(measure, right) - selfValueOf(measure, left),
-    )
+  const ranked = selectLargestChanges(
+    profile.functions.filter((_, index) => shownByIndex[index]),
+    Infinity,
+    func => selfValueOf(measure, func),
+    compareNamed,
+  )
   const prefix = ranked.findIndex(func => !drawnFunctionIds.has(func.id))
   return prefix === -1 ? ranked.length : prefix
 }

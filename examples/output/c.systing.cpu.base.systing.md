@@ -73,14 +73,14 @@ Functions with the most time spent within the function body, excluding callees.
 |  0.1% |   7.0ms |       7 | `ZSTD_seqToCodes`                   | `zstd_compress.c`           |
 | <0.1% |   5.0ms |       5 | `FSE_buildCTable_wksp`              | `fse_compress.c`            |
 | <0.1% |   5.0ms |       5 | `ZSTD_optLdm_processMatchCandidate` | `zstd_opt.c`                |
-| <0.1% |   4.0ms |       4 | `clear_page ([kernel])`             | `<unknown>`                 |
+| <0.1% |   4.0ms |       4 | `HIST_count_parallel_wksp`          | `hist.c`                    |
 | <0.1% |   4.0ms |       4 | `HIST_count_simple`                 | `hist.c`                    |
 | <0.1% |   4.0ms |       4 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c`           |
-| <0.1% |   4.0ms |       4 | `HIST_count_parallel_wksp`          | `hist.c`                    |
+| <0.1% |   4.0ms |       4 | `clear_page ([kernel])`             | `<unknown>`                 |
+| <0.1% |   3.0ms |       3 | `0xffff9180d200 (libc.so.6)`        | `<unknown>`                 |
 | <0.1% |   3.0ms |       3 | `0xffff9180e658 (libc.so.6)`        | `<unknown>`                 |
-| <0.1% |   3.0ms |       3 | `ZSTD_XXH64_update`                 | `xxhash.h`                  |
-| <0.1% |   3.0ms |       3 | `ZSTD_selectEncodingType`           | `zstd_compress_sequences.c` |
 | <0.1% |   3.0ms |       3 | `HUF_buildCTable_wksp`              | `huf_compress.c`            |
+| <0.1% |   3.0ms |       3 | `ZSTD_XXH64_update`                 | `xxhash.h`                  |
 
 #### Categories
 
@@ -101,12 +101,12 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |   7.0ms |       7 | `ZSTD_seqToCodes`                   | `zstd_compress.c`           |
 | <0.1% |   5.0ms |       5 | `FSE_buildCTable_wksp`              | `fse_compress.c`            |
 | <0.1% |   5.0ms |       5 | `ZSTD_optLdm_processMatchCandidate` | `zstd_opt.c`                |
+| <0.1% |   4.0ms |       4 | `HIST_count_parallel_wksp`          | `hist.c`                    |
 | <0.1% |   4.0ms |       4 | `HIST_count_simple`                 | `hist.c`                    |
 | <0.1% |   4.0ms |       4 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c`           |
-| <0.1% |   4.0ms |       4 | `HIST_count_parallel_wksp`          | `hist.c`                    |
+| <0.1% |   3.0ms |       3 | `HUF_buildCTable_wksp`              | `huf_compress.c`            |
 | <0.1% |   3.0ms |       3 | `ZSTD_XXH64_update`                 | `xxhash.h`                  |
 | <0.1% |   3.0ms |       3 | `ZSTD_selectEncodingType`           | `zstd_compress_sequences.c` |
-| <0.1% |   3.0ms |       3 | `HUF_buildCTable_wksp`              | `huf_compress.c`            |
 | <0.1% |   2.0ms |       2 | `FSE_writeNCount_generic`           | `fse_compress.c`            |
 | <0.1% |   1.0ms |       1 | `ZSTD_deriveBlockSplitsHelper`      | `zstd_compress.c`           |
 
@@ -151,18 +151,18 @@ Lines with the largest contribution to each function's self time.
 | 40.7% | 11.0ms |      11 | `zstd_opt.c:538` |
 | 22.2% |  6.0ms |       6 | `zstd_opt.c:545` |
 |  7.4% |  2.0ms |       2 | `zstd_opt.c:518` |
-|  3.7% |  1.0ms |       1 | `zstd_opt.c:536` |
-|  3.7% |  1.0ms |       1 | `zstd_opt.c:489` |
+|  3.7% |  1.0ms |       1 | `zstd_opt.c:447` |
+|  3.7% |  1.0ms |       1 | `zstd_opt.c:451` |
 
 ##### `ZSTD_insertAndFindFirstIndexHash3` (`zstd_opt.c`)
 
 |     % |  Time | Samples | Location         |
 | ----: | ----: | ------: | ---------------- |
 | 33.3% | 8.0ms |       8 | `zstd_opt.c:424` |
-| 20.8% | 5.0ms |       5 | `zstd_opt.c:430` |
 | 20.8% | 5.0ms |       5 | `zstd_opt.c:423` |
-| 12.5% | 3.0ms |       3 | `zstd_opt.c:420` |
+| 20.8% | 5.0ms |       5 | `zstd_opt.c:430` |
 | 12.5% | 3.0ms |       3 | `zstd_opt.c:415` |
+| 12.5% | 3.0ms |       3 | `zstd_opt.c:420` |
 
 ##### `ZSTD_updateStats` (`zstd_opt.c`)
 
@@ -172,7 +172,7 @@ Lines with the largest contribution to each function's self time.
 | 16.7% | 3.0ms |       3 | `zstd_opt.c:364` |
 | 16.7% | 3.0ms |       3 | `zstd_opt.c:371` |
 | 11.1% | 2.0ms |       2 | `zstd_opt.c:369` |
-|  5.6% | 1.0ms |       1 | `zstd_opt.c:384` |
+|  5.6% | 1.0ms |       1 | `zstd_opt.c:363` |
 
 ##### `ZSTD_encodeSequences` (`zstd_compress_sequences.c`)
 
@@ -193,9 +193,9 @@ Lines with the largest contribution to each function's self time.
 |     % |  Time | Samples | Location             |
 | ----: | ----: | ------: | -------------------- |
 | 40.0% | 2.0ms |       2 | `fse_compress.c:172` |
+| 20.0% | 1.0ms |       1 | `fse_compress.c:104` |
 | 20.0% | 1.0ms |       1 | `fse_compress.c:130` |
 | 20.0% | 1.0ms |       1 | `fse_compress.c:170` |
-| 20.0% | 1.0ms |       1 | `fse_compress.c:104` |
 
 ##### `ZSTD_optLdm_processMatchCandidate` (`zstd_opt.c`)
 
@@ -203,6 +203,15 @@ Lines with the largest contribution to each function's self time.
 | ----: | ----: | ------: | ----------------- |
 | 80.0% | 4.0ms |       4 | `zstd_opt.c:1028` |
 | 20.0% | 1.0ms |       1 | `zstd_opt.c:1044` |
+
+##### `HIST_count_parallel_wksp` (`hist.c`)
+
+|     % |  Time | Samples | Location     |
+| ----: | ----: | ------: | ------------ |
+| 25.0% | 1.0ms |       1 | `hist.c:95`  |
+| 25.0% | 1.0ms |       1 | `hist.c:100` |
+| 25.0% | 1.0ms |       1 | `hist.c:109` |
+| 25.0% | 1.0ms |       1 | `hist.c:112` |
 
 ##### `HIST_count_simple` (`hist.c`)
 
@@ -217,14 +226,12 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | ---------------------- |
 | 100.0% | 4.0ms |       4 | `zstd_compress.c:3822` |
 
-##### `HIST_count_parallel_wksp` (`hist.c`)
+##### `HUF_buildCTable_wksp` (`huf_compress.c`)
 
-|     % |  Time | Samples | Location     |
-| ----: | ----: | ------: | ------------ |
-| 25.0% | 1.0ms |       1 | `hist.c:112` |
-| 25.0% | 1.0ms |       1 | `hist.c:100` |
-| 25.0% | 1.0ms |       1 | `hist.c:109` |
-| 25.0% | 1.0ms |       1 | `hist.c:95`  |
+|     % |  Time | Samples | Location             |
+| ----: | ----: | ------: | -------------------- |
+| 66.7% | 2.0ms |       2 | `huf_compress.c:778` |
+| 33.3% | 1.0ms |       1 | `huf_compress.c:788` |
 
 ##### `ZSTD_XXH64_update` (`xxhash.h`)
 
@@ -237,13 +244,6 @@ Lines with the largest contribution to each function's self time.
 |      % |  Time | Samples | Location                        |
 | -----: | ----: | ------: | ------------------------------- |
 | 100.0% | 3.0ms |       3 | `zstd_compress_sequences.c:209` |
-
-##### `HUF_buildCTable_wksp` (`huf_compress.c`)
-
-|     % |  Time | Samples | Location             |
-| ----: | ----: | ------: | -------------------- |
-| 66.7% | 2.0ms |       2 | `huf_compress.c:778` |
-| 33.3% | 1.0ms |       1 | `huf_compress.c:788` |
 
 ##### `FSE_writeNCount_generic` (`fse_compress.c`)
 
@@ -338,19 +338,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | -------------------- | ----------------- |
 | 100.0% | 5.0ms |       5 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
 
-##### `clear_page ([kernel])` (`<unknown>`)
+##### `HIST_count_parallel_wksp` (`hist.c`)
 
-|     % |  Time | Samples | Caller                                   | Location    |
-| ----: | ----: | ------: | ---------------------------------------- | ----------- |
-| 75.0% | 3.0ms |       3 | `vma_alloc_anon_folio_pmd ([kernel])`    | `<unknown>` |
-| 25.0% | 1.0ms |       1 | `__alloc_frozen_pages_noprof ([kernel])` | `<unknown>` |
+|      % |  Time | Samples | Caller                          | Location          |
+| -----: | ----: | ------: | ------------------------------- | ----------------- |
+| 100.0% | 4.0ms |       4 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
 
 ##### `HIST_count_simple` (`hist.c`)
 
 |     % |  Time | Samples | Caller                 | Location         |
 | ----: | ----: | ------: | ---------------------- | ---------------- |
-| 50.0% | 2.0ms |       2 | `HUF_writeCTable_wksp` | `huf_compress.c` |
 | 50.0% | 2.0ms |       2 | `HIST_count_wksp`      | `hist.c`         |
+| 50.0% | 2.0ms |       2 | `HUF_writeCTable_wksp` | `huf_compress.c` |
 
 ##### `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`)
 
@@ -358,11 +357,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ---------------------------------------------------- | ----------------- |
 | 100.0% | 4.0ms |       4 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c` |
 
-##### `HIST_count_parallel_wksp` (`hist.c`)
+##### `clear_page ([kernel])` (`<unknown>`)
 
-|      % |  Time | Samples | Caller                          | Location          |
-| -----: | ----: | ------: | ------------------------------- | ----------------- |
-| 100.0% | 4.0ms |       4 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
+|     % |  Time | Samples | Caller                                   | Location    |
+| ----: | ----: | ------: | ---------------------------------------- | ----------- |
+| 75.0% | 3.0ms |       3 | `vma_alloc_anon_folio_pmd ([kernel])`    | `<unknown>` |
+| 25.0% | 1.0ms |       1 | `__alloc_frozen_pages_noprof ([kernel])` | `<unknown>` |
+
+##### `0xffff9180d200 (libc.so.6)` (`<unknown>`)
+
+|      % |  Time | Samples | Caller                 | Location          |
+| -----: | ----: | ------: | ---------------------- | ----------------- |
+| 100.0% | 3.0ms |       3 | `ZSTD_compressStream2` | `zstd_compress.c` |
 
 ##### `0xffff9180e658 (libc.so.6)` (`<unknown>`)
 
@@ -370,6 +376,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | ----: | ------: | ----------------------------------- | ----------------- |
 | 66.7% | 2.0ms |       2 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c` |
 | 33.3% | 1.0ms |       1 | `ZSTD_resetCCtx_internal`           | `zstd_compress.c` |
+
+##### `HUF_buildCTable_wksp` (`huf_compress.c`)
+
+|     % |  Time | Samples | Caller                        | Location          |
+| ----: | ----: | ------: | ----------------------------- | ----------------- |
+| 66.7% | 2.0ms |       2 | `HUF_optimalTableLog`         | `huf_compress.c`  |
+| 33.3% | 1.0ms |       1 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
 
 ##### `ZSTD_XXH64_update` (`xxhash.h`)
 
@@ -382,13 +395,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 |      % |  Time | Samples | Caller                          | Location          |
 | -----: | ----: | ------: | ------------------------------- | ----------------- |
 | 100.0% | 3.0ms |       3 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
-
-##### `HUF_buildCTable_wksp` (`huf_compress.c`)
-
-|     % |  Time | Samples | Caller                        | Location          |
-| ----: | ----: | ------: | ----------------------------- | ----------------- |
-| 66.7% | 2.0ms |       2 | `HUF_optimalTableLog`         | `huf_compress.c`  |
-| 33.3% | 1.0ms |       1 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
 
 ##### `FSE_writeNCount_generic` (`fse_compress.c`)
 
@@ -409,9 +415,9 @@ Functions with the most time spent within the function and its callees. Every va
 
 |     % |    Time | Samples | Function                                             | Location            |
 | ----: | ------: | ------: | ---------------------------------------------------- | ------------------- |
-| 99.9% |  12.00s |  11,996 | `POOL_thread`                                        | `pool.c`            |
 | 99.9% |  12.00s |  11,996 | `0xffff917f2030 (libc.so.6)`                         | `<unknown>`         |
 | 99.9% |  12.00s |  11,996 | `0xffff9185bf5c (libc.so.6)`                         | `<unknown>`         |
+| 99.9% |  12.00s |  11,996 | `POOL_thread`                                        | `pool.c`            |
 | 99.8% |  11.98s |  11,982 | `ZSTDMT_compressionJob`                              | `zstdmt_compress.c` |
 | 99.8% |  11.98s |  11,976 | `ZSTD_compressContinue_internal`                     | `zstd_compress.c`   |
 | 99.4% |  11.93s |  11,933 | `ZSTD_buildSeqStore`                                 | `zstd_compress.c`   |
@@ -424,8 +430,8 @@ Functions with the most time spent within the function and its callees. Every va
 |  0.2% |  27.0ms |      27 | `ZSTD_insertBt1`                                     | `zstd_opt.c`        |
 |  0.2% |  24.0ms |      24 | `ZSTD_insertAndFindFirstIndexHash3`                  | `zstd_opt.c`        |
 |  0.2% |  22.0ms |      22 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c`   |
-|  0.2% |  21.0ms |      21 | `el0t_64_sync_handler ([kernel])`                    | `<unknown>`         |
 |  0.2% |  21.0ms |      21 | `el0t_64_sync ([kernel])`                            | `<unknown>`         |
+|  0.2% |  21.0ms |      21 | `el0t_64_sync_handler ([kernel])`                    | `<unknown>`         |
 |  0.2% |  19.0ms |      19 | `ZSTD_compressBlock_btultra2`                        | `zstd_opt.c`        |
 |  0.1% |  18.0ms |      18 | `ZSTD_updateStats`                                   | `zstd_opt.c`        |
 |  0.1% |  15.0ms |      15 | `el0_svc ([kernel])`                                 | `<unknown>`         |
@@ -453,27 +459,27 @@ Categories accounting for at least 1.0% of self time.
 |  0.2% |  22.0ms |      22 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c`           |
 |  0.2% |  19.0ms |      19 | `ZSTD_compressBlock_btultra2`                        | `zstd_opt.c`                |
 |  0.1% |  18.0ms |      18 | `ZSTD_updateStats`                                   | `zstd_opt.c`                |
-|  0.1% |  13.0ms |      13 | `ZSTD_entropyCompressSeqStore_internal`              | `zstd_compress.c`           |
 |  0.1% |  13.0ms |      13 | `ZSTD_compressSeqStore_singleBlock`                  | `zstd_compress.c`           |
-|  0.1% |  11.0ms |      11 | `ZSTD_buildSequencesStatistics`                      | `zstd_compress.c`           |
+|  0.1% |  13.0ms |      13 | `ZSTD_entropyCompressSeqStore_internal`              | `zstd_compress.c`           |
 |  0.1% |  11.0ms |      11 | `AIO_ReadPool_executeReadJob`                        | `fileio_asyncio.c`          |
+|  0.1% |  11.0ms |      11 | `ZSTD_buildSequencesStatistics`                      | `zstd_compress.c`           |
 |  0.1% |   8.0ms |       8 | `ZSTD_encodeSequences`                               | `zstd_compress_sequences.c` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `POOL_thread` (`pool.c`)
-
-|      % |   Time | Samples | Caller                       | Location    |
-| -----: | -----: | ------: | ---------------------------- | ----------- |
-| 100.0% | 12.00s |  11,996 | `0xffff917f2030 (libc.so.6)` | `<unknown>` |
-
 ##### `0xffff917f2030 (libc.so.6)` (`<unknown>`)
 
 |      % |   Time | Samples | Caller                       | Location    |
 | -----: | -----: | ------: | ---------------------------- | ----------- |
 | 100.0% | 12.00s |  11,996 | `0xffff9185bf5c (libc.so.6)` | `<unknown>` |
+
+##### `POOL_thread` (`pool.c`)
+
+|      % |   Time | Samples | Caller                       | Location    |
+| -----: | -----: | ------: | ---------------------------- | ----------- |
+| 100.0% | 12.00s |  11,996 | `0xffff917f2030 (libc.so.6)` | `<unknown>` |
 
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
@@ -550,12 +556,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------------------------------------------------- | ----------------- |
 | 100.0% | 22.0ms |      22 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c` |
 
-##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
-
-|      % |   Time | Samples | Caller                    | Location    |
-| -----: | -----: | ------: | ------------------------- | ----------- |
-| 100.0% | 21.0ms |      21 | `el0t_64_sync ([kernel])` | `<unknown>` |
-
 ##### `el0t_64_sync ([kernel])` (`<unknown>`)
 
 |     % |   Time | Samples | Caller                                   | Location    |
@@ -563,8 +563,14 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 52.4% | 11.0ms |      11 | `__read (libc.so.6)`                     | `<unknown>` |
 | 14.3% |  3.0ms |       3 | `0xffff9180d208 (libc.so.6)`             | `<unknown>` |
 |  9.5% |  2.0ms |       2 | `0xffff9180e654 (libc.so.6)`             | `<unknown>` |
-|  4.8% |  1.0ms |       1 | `unknown ([unmapped])`                   | `<unknown>` |
+|  4.8% |  1.0ms |       1 | `0xffff917ee838 (libc.so.6)`             | `<unknown>` |
 |  4.8% |  1.0ms |       1 | `0xffff919629e0 (ld-linux-aarch64.so.1)` | `<unknown>` |
+
+##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+
+|      % |   Time | Samples | Caller                    | Location    |
+| -----: | -----: | ------: | ------------------------- | ----------- |
+| 100.0% | 21.0ms |      21 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
 ##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
 
@@ -584,17 +590,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------------------------------- | ----------- |
 | 100.0% | 15.0ms |      15 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
+##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
+
+|      % |   Time | Samples | Caller                           | Location          |
+| -----: | -----: | ------: | -------------------------------- | ----------------- |
+| 100.0% | 13.0ms |      13 | `ZSTD_compressContinue_internal` | `zstd_compress.c` |
+
 ##### `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`)
 
 |      % |   Time | Samples | Caller                              | Location          |
 | -----: | -----: | ------: | ----------------------------------- | ----------------- |
 | 100.0% | 13.0ms |      13 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
 
-##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
+##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
 
-|      % |   Time | Samples | Caller                           | Location          |
-| -----: | -----: | ------: | -------------------------------- | ----------------- |
-| 100.0% | 13.0ms |      13 | `ZSTD_compressContinue_internal` | `zstd_compress.c` |
+|      % |   Time | Samples | Caller        | Location |
+| -----: | -----: | ------: | ------------- | -------- |
+| 100.0% | 11.0ms |      11 | `POOL_thread` | `pool.c` |
 
 ##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
 
@@ -602,12 +614,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ----: | ----: | ------: | --------------------------------------- | ----------------- |
 | 72.7% | 8.0ms |       8 | `ZSTD_buildBlockEntropyStats`           | `zstd_compress.c` |
 | 27.3% | 3.0ms |       3 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
-
-##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
-
-|      % |   Time | Samples | Caller        | Location |
-| -----: | -----: | ------: | ------------- | -------- |
-| 100.0% | 11.0ms |      11 | `POOL_thread` | `pool.c` |
 
 ##### `ZSTD_encodeSequences` (`zstd_compress_sequences.c`)
 
@@ -618,16 +624,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 #### Callees
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `POOL_thread` (`pool.c`)
-
-|     % |   Time | Samples | Callee                            | Location            |
-| ----: | -----: | ------: | --------------------------------- | ------------------- |
-| 99.9% | 11.98s |  11,982 | `ZSTDMT_compressionJob`           | `zstdmt_compress.c` |
-|  0.1% | 11.0ms |      11 | `AIO_ReadPool_executeReadJob`     | `fileio_asyncio.c`  |
-| <0.1% |  1.0ms |       1 | `AIO_WritePool_executeWriteJob`   | `fileio_asyncio.c`  |
-| <0.1% |  1.0ms |       1 | `pthread_cond_signal (libc.so.6)` | `<unknown>`         |
-| <0.1% |  1.0ms |       1 | `pthread_cond_wait (libc.so.6)`   | `<unknown>`         |
 
 ##### `0xffff917f2030 (libc.so.6)` (`<unknown>`)
 
@@ -641,13 +637,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ---------------------------- | ----------- |
 | 100.0% | 12.00s |  11,996 | `0xffff917f2030 (libc.so.6)` | `<unknown>` |
 
+##### `POOL_thread` (`pool.c`)
+
+|     % |   Time | Samples | Callee                            | Location            |
+| ----: | -----: | ------: | --------------------------------- | ------------------- |
+| 99.9% | 11.98s |  11,982 | `ZSTDMT_compressionJob`           | `zstdmt_compress.c` |
+|  0.1% | 11.0ms |      11 | `AIO_ReadPool_executeReadJob`     | `fileio_asyncio.c`  |
+| <0.1% |  1.0ms |       1 | `AIO_WritePool_executeWriteJob`   | `fileio_asyncio.c`  |
+| <0.1% |  1.0ms |       1 | `pthread_cond_signal (libc.so.6)` | `<unknown>`         |
+| <0.1% |  1.0ms |       1 | `pthread_cond_wait (libc.so.6)`   | `<unknown>`         |
+
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
 |     % |   Time | Samples | Callee                                 | Location          |
 | ----: | -----: | ------: | -------------------------------------- | ----------------- |
 | 99.9% | 11.98s |  11,976 | `ZSTD_compressContinue_internal`       | `zstd_compress.c` |
-| <0.1% |  3.0ms |       3 | `ZSTD_compressBegin_advanced_internal` | `zstd_compress.c` |
 | <0.1% |  3.0ms |       3 | `ZSTD_XXH64_update`                    | `xxhash.h`        |
+| <0.1% |  3.0ms |       3 | `ZSTD_compressBegin_advanced_internal` | `zstd_compress.c` |
 
 ##### `ZSTD_compressContinue_internal` (`zstd_compress.c`)
 
@@ -703,8 +709,14 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 36.4% | 8.0ms |       8 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
 | 27.3% | 6.0ms |       6 | `HUF_optimalTableLog`           | `huf_compress.c`  |
 | 22.7% | 5.0ms |       5 | `ZSTD_seqToCodes`               | `zstd_compress.c` |
-|  4.5% | 1.0ms |       1 | `HUF_writeCTable_wksp`          | `huf_compress.c`  |
 |  4.5% | 1.0ms |       1 | `HIST_count_wksp`               | `hist.c`          |
+|  4.5% | 1.0ms |       1 | `HUF_buildCTable_wksp`          | `huf_compress.c`  |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+|      % |   Time | Samples | Callee                            | Location    |
+| -----: | -----: | ------: | --------------------------------- | ----------- |
+| 100.0% | 21.0ms |      21 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
 ##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
 
@@ -712,12 +724,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | -------------------- | ----------- |
 | 71.4% | 15.0ms |      15 | `el0_svc ([kernel])` | `<unknown>` |
 | 28.6% |  6.0ms |       6 | `el0_da ([kernel])`  | `<unknown>` |
-
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
-
-|      % |   Time | Samples | Callee                            | Location    |
-| -----: | -----: | ------: | --------------------------------- | ----------- |
-| 100.0% | 21.0ms |      21 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
 ##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
 
@@ -732,6 +738,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ------: | ----------------------- | ----------- |
 | 93.3% | 14.0ms |      14 | `do_el0_svc ([kernel])` | `<unknown>` |
 
+##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
+
+|      % |   Time | Samples | Callee                                  | Location          |
+| -----: | -----: | ------: | --------------------------------------- | ----------------- |
+| 100.0% | 13.0ms |      13 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
+
 ##### `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`)
 
 |     % |  Time | Samples | Callee                          | Location                    |
@@ -740,25 +752,19 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 23.1% | 3.0ms |       3 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c`           |
 | 15.4% | 2.0ms |       2 | `ZSTD_seqToCodes`               | `zstd_compress.c`           |
 
-##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
-
-|      % |   Time | Samples | Callee                                  | Location          |
-| -----: | -----: | ------: | --------------------------------------- | ----------------- |
-| 100.0% | 13.0ms |      13 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
-
-##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
-
-|     % |  Time | Samples | Callee                     | Location                    |
-| ----: | ----: | ------: | -------------------------- | --------------------------- |
-| 36.4% | 4.0ms |       4 | `ZSTD_selectEncodingType`  | `zstd_compress_sequences.c` |
-| 36.4% | 4.0ms |       4 | `HIST_count_parallel_wksp` | `hist.c`                    |
-| 27.3% | 3.0ms |       3 | `ZSTD_buildCTable`         | `zstd_compress_sequences.c` |
-
 ##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
 
 |      % |   Time | Samples | Callee              | Location    |
 | -----: | -----: | ------: | ------------------- | ----------- |
 | 100.0% | 11.0ms |      11 | `fread (libc.so.6)` | `<unknown>` |
+
+##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
+
+|     % |  Time | Samples | Callee                     | Location                    |
+| ----: | ----: | ------: | -------------------------- | --------------------------- |
+| 36.4% | 4.0ms |       4 | `HIST_count_parallel_wksp` | `hist.c`                    |
+| 36.4% | 4.0ms |       4 | `ZSTD_selectEncodingType`  | `zstd_compress_sequences.c` |
+| 27.3% | 3.0ms |       3 | `ZSTD_buildCTable`         | `zstd_compress_sequences.c` |
 
 ## Hottest call stacks
 
@@ -780,12 +786,12 @@ Call stacks with the most time spent in their leaf frame.
 | <0.1% |   5.0ms |       5 | `ZSTD_optLdm_processMatchCandidate` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | <0.1% |   5.0ms |       5 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | <0.1% |   4.0ms |       4 | `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| <0.1% |   3.0ms |       3 | `0xffff9180d200 (libc.so.6)` ← `ZSTD_compressStream2` (`zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` (`zstdcli.c`) ← `0xffff91797744 (libc.so.6)` ← `__libc_start_main (libc.so.6)` ← `_start (zstd)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| <0.1% |   3.0ms |       3 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                  |
 | <0.1% |   3.0ms |       3 | `ZSTD_XXH64_update` (`xxhash.h`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | <0.1% |   3.0ms |       3 | `ZSTD_selectEncodingType` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                |
-| <0.1% |   3.0ms |       3 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                  |
-| <0.1% |   3.0ms |       3 | `0xffff9180d200 (libc.so.6)` ← `ZSTD_compressStream2` (`zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` (`zstdcli.c`) ← `0xffff91797744 (libc.so.6)` ← `__libc_start_main (libc.so.6)` ← `_start (zstd)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| <0.1% |   2.0ms |       2 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| <0.1% |   2.0ms |       2 | `HIST_count_simple` (`hist.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                       |
+| <0.1% |   2.0ms |       2 | `0xffff9180e658 (libc.so.6)` ← `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| <0.1% |   2.0ms |       2 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                                                                                                                                                                                                                                                                                            |
 
 # Uninterruptible sleep profile
 
@@ -874,6 +880,29 @@ Callers with the largest contribution to each function's self sleeps. Inlining c
 
 Functions with the most uninterruptible sleeps entered within the function and its callees.
 
+|      % | Sleeps | Function                                | Location    |
+| -----: | -----: | --------------------------------------- | ----------- |
+| 100.0% |      7 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
+| 100.0% |      7 | `__schedule ([kernel])`                 | `<unknown>` |
+| 100.0% |      7 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
+| 100.0% |      7 | `do_el0_svc ([kernel])`                 | `<unknown>` |
+| 100.0% |      7 | `el0_svc ([kernel])`                    | `<unknown>` |
+| 100.0% |      7 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+| 100.0% |      7 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+| 100.0% |      7 | `folio_wait_bit_common ([kernel])`      | `<unknown>` |
+| 100.0% |      7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |      7 | `io_schedule ([kernel])`                | `<unknown>` |
+| 100.0% |      7 | `schedule ([kernel])`                   | `<unknown>` |
+|  85.7% |      6 | `backing_file_read_iter ([kernel])`     | `<unknown>` |
+|  85.7% |      6 | `do_iter_readv_writev ([kernel])`       | `<unknown>` |
+|  85.7% |      6 | `ext4_file_read_iter ([kernel])`        | `<unknown>` |
+|  85.7% |      6 | `filemap_get_pages ([kernel])`          | `<unknown>` |
+|  85.7% |      6 | `filemap_read ([kernel])`               | `<unknown>` |
+|  85.7% |      6 | `generic_file_read_iter ([kernel])`     | `<unknown>` |
+|  85.7% |      6 | `ovl_read_iter ([kernel])`              | `<unknown>` |
+|  85.7% |      6 | `vfs_iter_read ([kernel])`              | `<unknown>` |
+|  71.4% |      5 | `0xffff917e9b14 (libc.so.6)`            | `<unknown>` |
+
 #### Categories
 
 Categories accounting for at least 1.0% of self sleeps.
@@ -882,36 +911,30 @@ Categories accounting for at least 1.0% of self sleeps.
 
 |      % | Sleeps | Function                                | Location    |
 | -----: | -----: | --------------------------------------- | ----------- |
-| 100.0% |      7 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 | 100.0% |      7 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
 | 100.0% |      7 | `__schedule ([kernel])`                 | `<unknown>` |
-| 100.0% |      7 | `schedule ([kernel])`                   | `<unknown>` |
-| 100.0% |      7 | `io_schedule ([kernel])`                | `<unknown>` |
-| 100.0% |      7 | `folio_wait_bit_common ([kernel])`      | `<unknown>` |
-| 100.0% |      7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |      7 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 | 100.0% |      7 | `do_el0_svc ([kernel])`                 | `<unknown>` |
 | 100.0% |      7 | `el0_svc ([kernel])`                    | `<unknown>` |
-| 100.0% |      7 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
 | 100.0% |      7 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+| 100.0% |      7 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+| 100.0% |      7 | `folio_wait_bit_common ([kernel])`      | `<unknown>` |
+| 100.0% |      7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |      7 | `io_schedule ([kernel])`                | `<unknown>` |
+| 100.0% |      7 | `schedule ([kernel])`                   | `<unknown>` |
+|  85.7% |      6 | `backing_file_read_iter ([kernel])`     | `<unknown>` |
+|  85.7% |      6 | `do_iter_readv_writev ([kernel])`       | `<unknown>` |
+|  85.7% |      6 | `ext4_file_read_iter ([kernel])`        | `<unknown>` |
 |  85.7% |      6 | `filemap_get_pages ([kernel])`          | `<unknown>` |
 |  85.7% |      6 | `filemap_read ([kernel])`               | `<unknown>` |
 |  85.7% |      6 | `generic_file_read_iter ([kernel])`     | `<unknown>` |
-|  85.7% |      6 | `ext4_file_read_iter ([kernel])`        | `<unknown>` |
-|  85.7% |      6 | `do_iter_readv_writev ([kernel])`       | `<unknown>` |
-|  85.7% |      6 | `vfs_iter_read ([kernel])`              | `<unknown>` |
-|  85.7% |      6 | `backing_file_read_iter ([kernel])`     | `<unknown>` |
 |  85.7% |      6 | `ovl_read_iter ([kernel])`              | `<unknown>` |
-|  71.4% |      5 | `vfs_read ([kernel])`                   | `<unknown>` |
+|  85.7% |      6 | `vfs_iter_read ([kernel])`              | `<unknown>` |
+|  71.4% |      5 | `__arm64_sys_read ([kernel])`           | `<unknown>` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total sleeps. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                                | Location    |
-| -----: | -----: | ------------------------------------- | ----------- |
-| 100.0% |      7 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
 ##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
@@ -925,17 +948,36 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | --------------------- | ----------- |
 | 100.0% |      7 | `schedule ([kernel])` | `<unknown>` |
 
-##### `schedule ([kernel])` (`<unknown>`)
+##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Caller                   | Location    |
-| -----: | -----: | ------------------------ | ----------- |
-| 100.0% |      7 | `io_schedule ([kernel])` | `<unknown>` |
+|      % | Sleeps | Caller                                | Location    |
+| -----: | -----: | ------------------------------------- | ----------- |
+| 100.0% |      7 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
-##### `io_schedule ([kernel])` (`<unknown>`)
+##### `do_el0_svc ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Caller                             | Location    |
-| -----: | -----: | ---------------------------------- | ----------- |
-| 100.0% |      7 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
+|      % | Sleeps | Caller               | Location    |
+| -----: | -----: | -------------------- | ----------- |
+| 100.0% |      7 | `el0_svc ([kernel])` | `<unknown>` |
+
+##### `el0_svc ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                            | Location    |
+| -----: | -----: | --------------------------------- | ----------- |
+| 100.0% |      7 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+|     % | Sleeps | Caller                 | Location    |
+| ----: | -----: | ---------------------- | ----------- |
+| 71.4% |      5 | `__read (libc.so.6)`   | `<unknown>` |
+| 28.6% |      2 | `unknown ([unmapped])` | `<unknown>` |
+
+##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                    | Location    |
+| -----: | -----: | ------------------------- | ----------- |
+| 100.0% |      7 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
 ##### `folio_wait_bit_common ([kernel])` (`<unknown>`)
 
@@ -950,30 +992,35 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ----------------------- | ----------- |
 | 100.0% |      7 | `do_el0_svc ([kernel])` | `<unknown>` |
 
-##### `do_el0_svc ([kernel])` (`<unknown>`)
+##### `io_schedule ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Caller               | Location    |
-| -----: | -----: | -------------------- | ----------- |
-| 100.0% |      7 | `el0_svc ([kernel])` | `<unknown>` |
+|      % | Sleeps | Caller                             | Location    |
+| -----: | -----: | ---------------------------------- | ----------- |
+| 100.0% |      7 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
 
-##### `el0_svc ([kernel])` (`<unknown>`)
+##### `schedule ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                   | Location    |
+| -----: | -----: | ------------------------ | ----------- |
+| 100.0% |      7 | `io_schedule ([kernel])` | `<unknown>` |
+
+##### `backing_file_read_iter ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                     | Location    |
+| -----: | -----: | -------------------------- | ----------- |
+| 100.0% |      6 | `ovl_read_iter ([kernel])` | `<unknown>` |
+
+##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                     | Location    |
+| -----: | -----: | -------------------------- | ----------- |
+| 100.0% |      6 | `vfs_iter_read ([kernel])` | `<unknown>` |
+
+##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Caller                            | Location    |
 | -----: | -----: | --------------------------------- | ----------- |
-| 100.0% |      7 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
-
-##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                    | Location    |
-| -----: | -----: | ------------------------- | ----------- |
-| 100.0% |      7 | `el0t_64_sync ([kernel])` | `<unknown>` |
-
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
-
-|     % | Sleeps | Caller                 | Location    |
-| ----: | -----: | ---------------------- | ----------- |
-| 71.4% |      5 | `__read (libc.so.6)`   | `<unknown>` |
-| 28.6% |      2 | `unknown ([unmapped])` | `<unknown>` |
+| 100.0% |      6 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
 
 ##### `filemap_get_pages ([kernel])` (`<unknown>`)
 
@@ -993,30 +1040,6 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | -------------------------------- | ----------- |
 | 100.0% |      6 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
 
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                            | Location    |
-| -----: | -----: | --------------------------------- | ----------- |
-| 100.0% |      6 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
-
-##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |      6 | `vfs_iter_read ([kernel])` | `<unknown>` |
-
-##### `vfs_iter_read ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                              | Location    |
-| -----: | -----: | ----------------------------------- | ----------- |
-| 100.0% |      6 | `backing_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `backing_file_read_iter ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |      6 | `ovl_read_iter ([kernel])` | `<unknown>` |
-
 ##### `ovl_read_iter ([kernel])` (`<unknown>`)
 
 |     % | Sleeps | Caller                     | Location    |
@@ -1024,11 +1047,23 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | 83.3% |      5 | `vfs_read ([kernel])`      | `<unknown>` |
 | 16.7% |      1 | `__kernel_read ([kernel])` | `<unknown>` |
 
-##### `vfs_read ([kernel])` (`<unknown>`)
+##### `vfs_iter_read ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Caller                 | Location    |
-| -----: | -----: | ---------------------- | ----------- |
-| 100.0% |      5 | `ksys_read ([kernel])` | `<unknown>` |
+|      % | Sleeps | Caller                              | Location    |
+| -----: | -----: | ----------------------------------- | ----------- |
+| 100.0% |      6 | `backing_file_read_iter ([kernel])` | `<unknown>` |
+
+##### `0xffff917e9b14 (libc.so.6)` (`<unknown>`)
+
+|      % | Sleeps | Caller              | Location    |
+| -----: | -----: | ------------------- | ----------- |
+| 100.0% |      5 | `fread (libc.so.6)` | `<unknown>` |
+
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                                  | Location    |
+| -----: | -----: | --------------------------------------- | ----------- |
+| 100.0% |      5 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
 #### Callees
 
@@ -1046,17 +1081,29 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ------------------------------------- | ----------- |
 | 100.0% |      7 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
-##### `schedule ([kernel])` (`<unknown>`)
+##### `do_el0_svc ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                                  | Location    |
+| -----: | -----: | --------------------------------------- | ----------- |
+| 100.0% |      7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+
+##### `el0_svc ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Callee                  | Location    |
 | -----: | -----: | ----------------------- | ----------- |
-| 100.0% |      7 | `__schedule ([kernel])` | `<unknown>` |
+| 100.0% |      7 | `do_el0_svc ([kernel])` | `<unknown>` |
 
-##### `io_schedule ([kernel])` (`<unknown>`)
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                | Location    |
-| -----: | -----: | --------------------- | ----------- |
-| 100.0% |      7 | `schedule ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                            | Location    |
+| -----: | -----: | --------------------------------- | ----------- |
+| 100.0% |      7 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee               | Location    |
+| -----: | -----: | -------------------- | ----------- |
+| 100.0% |      7 | `el0_svc ([kernel])` | `<unknown>` |
 
 ##### `folio_wait_bit_common ([kernel])` (`<unknown>`)
 
@@ -1071,29 +1118,35 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | 71.4% |      5 | `__arm64_sys_read ([kernel])`   | `<unknown>` |
 | 28.6% |      2 | `__arm64_sys_execve ([kernel])` | `<unknown>` |
 
-##### `do_el0_svc ([kernel])` (`<unknown>`)
+##### `io_schedule ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                                  | Location    |
-| -----: | -----: | --------------------------------------- | ----------- |
-| 100.0% |      7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                | Location    |
+| -----: | -----: | --------------------- | ----------- |
+| 100.0% |      7 | `schedule ([kernel])` | `<unknown>` |
 
-##### `el0_svc ([kernel])` (`<unknown>`)
+##### `schedule ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Callee                  | Location    |
 | -----: | -----: | ----------------------- | ----------- |
-| 100.0% |      7 | `do_el0_svc ([kernel])` | `<unknown>` |
+| 100.0% |      7 | `__schedule ([kernel])` | `<unknown>` |
 
-##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+##### `backing_file_read_iter ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee               | Location    |
-| -----: | -----: | -------------------- | ----------- |
-| 100.0% |      7 | `el0_svc ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                     | Location    |
+| -----: | -----: | -------------------------- | ----------- |
+| 100.0% |      6 | `vfs_iter_read ([kernel])` | `<unknown>` |
 
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
+##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                            | Location    |
-| -----: | -----: | --------------------------------- | ----------- |
-| 100.0% |      7 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                           | Location    |
+| -----: | -----: | -------------------------------- | ----------- |
+| 100.0% |      6 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
+
+##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                              | Location    |
+| -----: | -----: | ----------------------------------- | ----------- |
+| 100.0% |      6 | `generic_file_read_iter ([kernel])` | `<unknown>` |
 
 ##### `filemap_get_pages ([kernel])` (`<unknown>`)
 
@@ -1113,17 +1166,11 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ------------------------- | ----------- |
 | 100.0% |      6 | `filemap_read ([kernel])` | `<unknown>` |
 
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
+##### `ovl_read_iter ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Callee                              | Location    |
 | -----: | -----: | ----------------------------------- | ----------- |
-| 100.0% |      6 | `generic_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                           | Location    |
-| -----: | -----: | -------------------------------- | ----------- |
-| 100.0% |      6 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
+| 100.0% |      6 | `backing_file_read_iter ([kernel])` | `<unknown>` |
 
 ##### `vfs_iter_read ([kernel])` (`<unknown>`)
 
@@ -1131,23 +1178,17 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | --------------------------------- | ----------- |
 | 100.0% |      6 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
 
-##### `backing_file_read_iter ([kernel])` (`<unknown>`)
+##### `0xffff917e9b14 (libc.so.6)` (`<unknown>`)
 
-|      % | Sleeps | Callee                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |      6 | `vfs_iter_read ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee               | Location    |
+| -----: | -----: | -------------------- | ----------- |
+| 100.0% |      5 | `__read (libc.so.6)` | `<unknown>` |
 
-##### `ovl_read_iter ([kernel])` (`<unknown>`)
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                              | Location    |
-| -----: | -----: | ----------------------------------- | ----------- |
-| 100.0% |      6 | `backing_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `vfs_read ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |      5 | `ovl_read_iter ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                 | Location    |
+| -----: | -----: | ---------------------- | ----------- |
+| 100.0% |      5 | `ksys_read ([kernel])` | `<unknown>` |
 
 ## Hottest call stacks
 
@@ -1156,8 +1197,8 @@ Call stacks with the most uninterruptible sleeps entered in their leaf frame.
 |     % | Sleeps | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 71.4% |      5 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `0xffff917e9b14 (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) ← `POOL_thread` (`pool.c`) ← `0xffff917f2030 (libc.so.6)` ← `0xffff9185bf5c (libc.so.6)`                                                                              |
-| 14.3% |      1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` |
 | 14.3% |      1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_fault ([kernel])` ← `__do_fault ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el1_abort ([kernel])` ← `el1h_64_sync_handler ([kernel])` ← `el1h_64_sync ([kernel])` ← `__arch_clear_user ([kernel])` ← `load_elf_binary ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])`                                                                                                                                                              |
+| 14.3% |      1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` |
 
 # Interruptible sleep profile
 
@@ -1248,26 +1289,26 @@ Functions with the most interruptible sleeps entered within the function and its
 
 |      % | Sleeps | Function                                | Location    |
 | -----: | -----: | --------------------------------------- | ----------- |
-| 100.0% |    154 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
-| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
-| 100.0% |    154 | `__schedule ([kernel])`                 | `<unknown>` |
-| 100.0% |    154 | `schedule ([kernel])`                   | `<unknown>` |
-| 100.0% |    154 | `futex_do_wait ([kernel])`              | `<unknown>` |
-| 100.0% |    154 | `__futex_wait ([kernel])`               | `<unknown>` |
-| 100.0% |    154 | `futex_wait ([kernel])`                 | `<unknown>` |
-| 100.0% |    154 | `do_futex ([kernel])`                   | `<unknown>` |
 | 100.0% |    154 | `__arm64_sys_futex ([kernel])`          | `<unknown>` |
-| 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
+| 100.0% |    154 | `__futex_wait ([kernel])`               | `<unknown>` |
+| 100.0% |    154 | `__schedule ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 | 100.0% |    154 | `do_el0_svc ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `do_futex ([kernel])`                   | `<unknown>` |
 | 100.0% |    154 | `el0_svc ([kernel])`                    | `<unknown>` |
-| 100.0% |    154 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
 | 100.0% |    154 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+| 100.0% |    154 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+| 100.0% |    154 | `futex_do_wait ([kernel])`              | `<unknown>` |
+| 100.0% |    154 | `futex_wait ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |    154 | `schedule ([kernel])`                   | `<unknown>` |
 |  99.4% |    153 | `pthread_cond_wait (libc.so.6)`         | `<unknown>` |
 |  96.8% |    149 | `0xffff917ee838 (libc.so.6)`            | `<unknown>` |
-|  66.2% |    102 | `FIO_compressFilename_srcFile`          | `fileio.c`  |
-|  66.2% |    102 | `FIO_compressFilename`                  | `fileio.c`  |
-|  66.2% |    102 | `main`                                  | `zstdcli.c` |
 |  66.2% |    102 | `0xffff91797744 (libc.so.6)`            | `<unknown>` |
+|  66.2% |    102 | `FIO_compressFilename`                  | `fileio.c`  |
+|  66.2% |    102 | `FIO_compressFilename_srcFile`          | `fileio.c`  |
+|  66.2% |    102 | `__libc_start_main (libc.so.6)`         | `<unknown>` |
 
 #### Categories
 
@@ -1277,72 +1318,24 @@ Categories accounting for at least 1.0% of self sleeps.
 
 |      % | Sleeps | Function                                | Location    |
 | -----: | -----: | --------------------------------------- | ----------- |
-| 100.0% |    154 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
-| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
-| 100.0% |    154 | `__schedule ([kernel])`                 | `<unknown>` |
-| 100.0% |    154 | `schedule ([kernel])`                   | `<unknown>` |
-| 100.0% |    154 | `futex_do_wait ([kernel])`              | `<unknown>` |
-| 100.0% |    154 | `__futex_wait ([kernel])`               | `<unknown>` |
-| 100.0% |    154 | `futex_wait ([kernel])`                 | `<unknown>` |
-| 100.0% |    154 | `do_futex ([kernel])`                   | `<unknown>` |
 | 100.0% |    154 | `__arm64_sys_futex ([kernel])`          | `<unknown>` |
-| 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
+| 100.0% |    154 | `__futex_wait ([kernel])`               | `<unknown>` |
+| 100.0% |    154 | `__schedule ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 | 100.0% |    154 | `do_el0_svc ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `do_futex ([kernel])`                   | `<unknown>` |
 | 100.0% |    154 | `el0_svc ([kernel])`                    | `<unknown>` |
-| 100.0% |    154 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
 | 100.0% |    154 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+| 100.0% |    154 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+| 100.0% |    154 | `futex_do_wait ([kernel])`              | `<unknown>` |
+| 100.0% |    154 | `futex_wait ([kernel])`                 | `<unknown>` |
+| 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| 100.0% |    154 | `schedule ([kernel])`                   | `<unknown>` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total sleeps. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                                | Location    |
-| -----: | -----: | ------------------------------------- | ----------- |
-| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
-
-##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                  | Location    |
-| -----: | -----: | ----------------------- | ----------- |
-| 100.0% |    154 | `__schedule ([kernel])` | `<unknown>` |
-
-##### `__schedule ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                | Location    |
-| -----: | -----: | --------------------- | ----------- |
-| 100.0% |    154 | `schedule ([kernel])` | `<unknown>` |
-
-##### `schedule ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |    154 | `futex_do_wait ([kernel])` | `<unknown>` |
-
-##### `futex_do_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                    | Location    |
-| -----: | -----: | ------------------------- | ----------- |
-| 100.0% |    154 | `__futex_wait ([kernel])` | `<unknown>` |
-
-##### `__futex_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                  | Location    |
-| -----: | -----: | ----------------------- | ----------- |
-| 100.0% |    154 | `futex_wait ([kernel])` | `<unknown>` |
-
-##### `futex_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                | Location    |
-| -----: | -----: | --------------------- | ----------- |
-| 100.0% |    154 | `do_futex ([kernel])` | `<unknown>` |
-
-##### `do_futex ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                         | Location    |
-| -----: | -----: | ------------------------------ | ----------- |
-| 100.0% |    154 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
 
 ##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
 
@@ -1350,11 +1343,29 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | --------------------------------------- | ----------- |
 | 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
-##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Caller                  | Location    |
 | -----: | -----: | ----------------------- | ----------- |
-| 100.0% |    154 | `do_el0_svc ([kernel])` | `<unknown>` |
+| 100.0% |    154 | `__schedule ([kernel])` | `<unknown>` |
+
+##### `__futex_wait ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                  | Location    |
+| -----: | -----: | ----------------------- | ----------- |
+| 100.0% |    154 | `futex_wait ([kernel])` | `<unknown>` |
+
+##### `__schedule ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                | Location    |
+| -----: | -----: | --------------------- | ----------- |
+| 100.0% |    154 | `schedule ([kernel])` | `<unknown>` |
+
+##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                                | Location    |
+| -----: | -----: | ------------------------------------- | ----------- |
+| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
 ##### `do_el0_svc ([kernel])` (`<unknown>`)
 
@@ -1362,17 +1373,17 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | -------------------- | ----------- |
 | 100.0% |    154 | `el0_svc ([kernel])` | `<unknown>` |
 
+##### `do_futex ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                         | Location    |
+| -----: | -----: | ------------------------------ | ----------- |
+| 100.0% |    154 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Caller                            | Location    |
 | -----: | -----: | --------------------------------- | ----------- |
 | 100.0% |    154 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
-
-##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Caller                    | Location    |
-| -----: | -----: | ------------------------- | ----------- |
-| 100.0% |    154 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
 ##### `el0t_64_sync ([kernel])` (`<unknown>`)
 
@@ -1380,6 +1391,36 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | ----: | -----: | ---------------------------- | ----------- |
 | 96.8% |    149 | `0xffff917ee838 (libc.so.6)` | `<unknown>` |
 |  3.2% |      5 | `0xffff917eeb20 (libc.so.6)` | `<unknown>` |
+
+##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                    | Location    |
+| -----: | -----: | ------------------------- | ----------- |
+| 100.0% |    154 | `el0t_64_sync ([kernel])` | `<unknown>` |
+
+##### `futex_do_wait ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                    | Location    |
+| -----: | -----: | ------------------------- | ----------- |
+| 100.0% |    154 | `__futex_wait ([kernel])` | `<unknown>` |
+
+##### `futex_wait ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                | Location    |
+| -----: | -----: | --------------------- | ----------- |
+| 100.0% |    154 | `do_futex ([kernel])` | `<unknown>` |
+
+##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                  | Location    |
+| -----: | -----: | ----------------------- | ----------- |
+| 100.0% |    154 | `do_el0_svc ([kernel])` | `<unknown>` |
+
+##### `schedule ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Caller                     | Location    |
+| -----: | -----: | -------------------------- | ----------- |
+| 100.0% |    154 | `futex_do_wait ([kernel])` | `<unknown>` |
 
 ##### `pthread_cond_wait (libc.so.6)` (`<unknown>`)
 
@@ -1395,11 +1436,11 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ------------------------------- | ----------- |
 | 100.0% |    149 | `pthread_cond_wait (libc.so.6)` | `<unknown>` |
 
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
+##### `0xffff91797744 (libc.so.6)` (`<unknown>`)
 
-|      % | Sleeps | Caller                 | Location   |
-| -----: | -----: | ---------------------- | ---------- |
-| 100.0% |    102 | `FIO_compressFilename` | `fileio.c` |
+|      % | Sleeps | Caller                          | Location    |
+| -----: | -----: | ------------------------------- | ----------- |
+| 100.0% |    102 | `__libc_start_main (libc.so.6)` | `<unknown>` |
 
 ##### `FIO_compressFilename` (`fileio.c`)
 
@@ -1407,63 +1448,21 @@ Callers with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ------ | ----------- |
 | 100.0% |    102 | `main` | `zstdcli.c` |
 
-##### `main` (`zstdcli.c`)
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
 
-|      % | Sleeps | Caller                       | Location    |
-| -----: | -----: | ---------------------------- | ----------- |
-| 100.0% |    102 | `0xffff91797744 (libc.so.6)` | `<unknown>` |
+|      % | Sleeps | Caller                 | Location   |
+| -----: | -----: | ---------------------- | ---------- |
+| 100.0% |    102 | `FIO_compressFilename` | `fileio.c` |
 
-##### `0xffff91797744 (libc.so.6)` (`<unknown>`)
+##### `__libc_start_main (libc.so.6)` (`<unknown>`)
 
-|      % | Sleeps | Caller                          | Location    |
-| -----: | -----: | ------------------------------- | ----------- |
-| 100.0% |    102 | `__libc_start_main (libc.so.6)` | `<unknown>` |
+|      % | Sleeps | Caller          | Location    |
+| -----: | -----: | --------------- | ----------- |
+| 100.0% |    102 | `_start (zstd)` | `<unknown>` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total sleeps. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                      | Location    |
-| -----: | -----: | --------------------------- | ----------- |
-| 100.0% |    154 | `bpf_trace_run4 ([kernel])` | `<unknown>` |
-
-##### `__schedule ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                                | Location    |
-| -----: | -----: | ------------------------------------- | ----------- |
-| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
-
-##### `schedule ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                  | Location    |
-| -----: | -----: | ----------------------- | ----------- |
-| 100.0% |    154 | `__schedule ([kernel])` | `<unknown>` |
-
-##### `futex_do_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                | Location    |
-| -----: | -----: | --------------------- | ----------- |
-| 100.0% |    154 | `schedule ([kernel])` | `<unknown>` |
-
-##### `__futex_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                     | Location    |
-| -----: | -----: | -------------------------- | ----------- |
-| 100.0% |    154 | `futex_do_wait ([kernel])` | `<unknown>` |
-
-##### `futex_wait ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                    | Location    |
-| -----: | -----: | ------------------------- | ----------- |
-| 100.0% |    154 | `__futex_wait ([kernel])` | `<unknown>` |
-
-##### `do_futex ([kernel])` (`<unknown>`)
-
-|      % | Sleeps | Callee                  | Location    |
-| -----: | -----: | ----------------------- | ----------- |
-| 100.0% |    154 | `futex_wait ([kernel])` | `<unknown>` |
 
 ##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
 
@@ -1471,11 +1470,23 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | --------------------- | ----------- |
 | 100.0% |    154 | `do_futex ([kernel])` | `<unknown>` |
 
-##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                         | Location    |
-| -----: | -----: | ------------------------------ | ----------- |
-| 100.0% |    154 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                      | Location    |
+| -----: | -----: | --------------------------- | ----------- |
+| 100.0% |    154 | `bpf_trace_run4 ([kernel])` | `<unknown>` |
+
+##### `__futex_wait ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                     | Location    |
+| -----: | -----: | -------------------------- | ----------- |
+| 100.0% |    154 | `futex_do_wait ([kernel])` | `<unknown>` |
+
+##### `__schedule ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                                | Location    |
+| -----: | -----: | ------------------------------------- | ----------- |
+| 100.0% |    154 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
 ##### `do_el0_svc ([kernel])` (`<unknown>`)
 
@@ -1483,11 +1494,23 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | --------------------------------------- | ----------- |
 | 100.0% |    154 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
+##### `do_futex ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                  | Location    |
+| -----: | -----: | ----------------------- | ----------- |
+| 100.0% |    154 | `futex_wait ([kernel])` | `<unknown>` |
+
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 |      % | Sleeps | Callee                  | Location    |
 | -----: | -----: | ----------------------- | ----------- |
 | 100.0% |    154 | `do_el0_svc ([kernel])` | `<unknown>` |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                            | Location    |
+| -----: | -----: | --------------------------------- | ----------- |
+| 100.0% |    154 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
 ##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
 
@@ -1495,11 +1518,29 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | -------------------- | ----------- |
 | 100.0% |    154 | `el0_svc ([kernel])` | `<unknown>` |
 
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
+##### `futex_do_wait ([kernel])` (`<unknown>`)
 
-|      % | Sleeps | Callee                            | Location    |
-| -----: | -----: | --------------------------------- | ----------- |
-| 100.0% |    154 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+|      % | Sleeps | Callee                | Location    |
+| -----: | -----: | --------------------- | ----------- |
+| 100.0% |    154 | `schedule ([kernel])` | `<unknown>` |
+
+##### `futex_wait ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                    | Location    |
+| -----: | -----: | ------------------------- | ----------- |
+| 100.0% |    154 | `__futex_wait ([kernel])` | `<unknown>` |
+
+##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                         | Location    |
+| -----: | -----: | ------------------------------ | ----------- |
+| 100.0% |    154 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+
+##### `schedule ([kernel])` (`<unknown>`)
+
+|      % | Sleeps | Callee                  | Location    |
+| -----: | -----: | ----------------------- | ----------- |
+| 100.0% |    154 | `__schedule ([kernel])` | `<unknown>` |
 
 ##### `pthread_cond_wait (libc.so.6)` (`<unknown>`)
 
@@ -1514,6 +1555,18 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | -----: | -----: | ------------------------- | ----------- |
 | 100.0% |    149 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
+##### `0xffff91797744 (libc.so.6)` (`<unknown>`)
+
+|      % | Sleeps | Callee | Location    |
+| -----: | -----: | ------ | ----------- |
+| 100.0% |    102 | `main` | `zstdcli.c` |
+
+##### `FIO_compressFilename` (`fileio.c`)
+
+|      % | Sleeps | Callee                         | Location   |
+| -----: | -----: | ------------------------------ | ---------- |
+| 100.0% |    102 | `FIO_compressFilename_srcFile` | `fileio.c` |
+
 ##### `FIO_compressFilename_srcFile` (`fileio.c`)
 
 |     % | Sleeps | Callee                    | Location           |
@@ -1522,23 +1575,11 @@ Callees with the largest contribution to each function's total sleeps. Inlining 
 | 38.2% |     39 | `ZSTD_compressStream2`    | `zstd_compress.c`  |
 |  2.0% |      2 | `AIO_ReadPool_setFile`    | `fileio_asyncio.c` |
 
-##### `FIO_compressFilename` (`fileio.c`)
+##### `__libc_start_main (libc.so.6)` (`<unknown>`)
 
-|      % | Sleeps | Callee                         | Location   |
-| -----: | -----: | ------------------------------ | ---------- |
-| 100.0% |    102 | `FIO_compressFilename_srcFile` | `fileio.c` |
-
-##### `main` (`zstdcli.c`)
-
-|      % | Sleeps | Callee                 | Location   |
-| -----: | -----: | ---------------------- | ---------- |
-| 100.0% |    102 | `FIO_compressFilename` | `fileio.c` |
-
-##### `0xffff91797744 (libc.so.6)` (`<unknown>`)
-
-|      % | Sleeps | Callee | Location    |
-| -----: | -----: | ------ | ----------- |
-| 100.0% |    102 | `main` | `zstdcli.c` |
+|      % | Sleeps | Callee                       | Location    |
+| -----: | -----: | ---------------------------- | ----------- |
+| 100.0% |    102 | `0xffff91797744 (libc.so.6)` | `<unknown>` |
 
 ## Hottest call stacks
 

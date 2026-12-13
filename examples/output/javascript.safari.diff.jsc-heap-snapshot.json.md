@@ -93,13 +93,13 @@ Retainer paths with the largest change in contribution to each constructor's sel
 
 ##### `FunctionRareData`
 
-|  Change |      Delta |             % |               Size |   Nodes | Path                                                                                                                                   |
-| ------: | ---------: | ------------: | -----------------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------- |
-|  +17.6% | +1.015 KiB | 31.9% → 32.2% | 5.78 KiB → 6.8 KiB | 74 → 87 | `FunctionRareData ← Function ←(several paths)– (GC root)`                                                                              |
-|  +33.3% |      +80 B |   1.3% → 1.5% |      240 B → 320 B |   3 → 4 | `FunctionRareData ← Function ←.init– Object ←(several paths)– (GC root)`                                                               |
-| removed |      -80 B |   0.4% → 0.0% |         80 B → 0 B |   1 → 0 | `FunctionRareData ← Function ←.splitModuleKey– JSLexicalEnvironment ←(several paths)– (GC root)`                                       |
-| removed |      -80 B |   0.4% → 0.0% |         80 B → 0 B |   1 → 0 | `FunctionRareData ← Function ←.declarator– Object ←.ext.testKitchen– Object ←(several paths)– (GC root)`                               |
-| removed |      -80 B |   0.4% → 0.0% |         80 B → 0 B |   1 → 0 | `FunctionRareData ← Function ←.jar.js– Object ←.files– Object ←.script– Object ←.mediawiki.cookie– Object ←(several paths)– (GC root)` |
+| Change |      Delta |             % |               Size |   Nodes | Path                                                                                   |
+| -----: | ---------: | ------------: | -----------------: | ------: | -------------------------------------------------------------------------------------- |
+| +17.6% | +1.015 KiB | 31.9% → 32.2% | 5.78 KiB → 6.8 KiB | 74 → 87 | `FunctionRareData ← Function ←(several paths)– (GC root)`                              |
+|    new |      +80 B |   0.0% → 0.4% |         0 B → 80 B |   0 → 1 | `FunctionRareData ← Function ← (GC root)`                                              |
+|    new |      +80 B |   0.0% → 0.4% |         0 B → 80 B |   0 → 1 | `FunctionRareData ← Function ←.Callbacks– Function ←(several paths)– (GC root)`        |
+|    new |      +80 B |   0.0% → 0.4% |         0 B → 80 B |   0 → 1 | `FunctionRareData ← Function ←.attr– Function ←(several paths)– (GC root)`             |
+|    new |      +80 B |   0.0% → 0.4% |         0 B → 80 B |   0 → 1 | `FunctionRareData ← Function ←.autocompleteTokens– Window ←(several paths)– (GC root)` |
 
 ##### `Structure`
 
@@ -118,8 +118,8 @@ Retainer paths with the largest change in contribution to each constructor's sel
 | +49.3% | +2.704 KiB | 1.3% → 1.9% | 5.48 KiB → 8.19 KiB | 163 → 253 | `Function ← Window ← (GC root)`                                |
 |  +7.2% | +1.652 KiB | 5.3% → 5.7% |   23 KiB → 24.7 KiB | 711 → 762 | `Function ← Window ←(several paths)– (GC root)`                |
 |  +1.3% |     +323 B |        5.7% | 24.6 KiB → 24.9 KiB | 734 → 743 | `Function ←(several paths)– (GC root)`                         |
-| -23.0% |     -272 B | 0.3% → 0.2% |    1.16 KiB → 912 B |   35 → 27 | `Function ← GetterSetter ← Window ←(several paths)– (GC root)` |
 | +28.8% |     +272 B | 0.2% → 0.3% |    944 B → 1.19 KiB |   28 → 36 | `Function ← GetterSetter ←(several paths)– (GC root)`          |
+| -23.0% |     -272 B | 0.3% → 0.2% |    1.16 KiB → 912 B |   35 → 27 | `Function ← GetterSetter ← Window ←(several paths)– (GC root)` |
 
 ##### `UnlinkedFunctionCodeBlock`
 
@@ -130,13 +130,13 @@ Retainer paths with the largest change in contribution to each constructor's sel
 
 ##### `StructureChain`
 
-|  Change | Delta |           % |          Size |   Nodes | Path                                                                                                                                                           |
-| ------: | ----: | ----------: | ------------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  +12.5% | +16 B | 2.8% → 3.2% | 128 B → 144 B |   8 → 9 | `StructureChain ← Structure ← (GC root)`                                                                                                                       |
-| +100.0% | +16 B | 0.4% → 0.7% |   16 B → 32 B |   1 → 2 | `StructureChain ← Structure ← Structure ← Structure ← Structure ← Structure ← Object ←.:– Object ←(several paths)– (GC root)`                                  |
-|   -6.7% | -16 B | 5.3% → 5.0% | 240 B → 224 B | 15 → 14 | `StructureChain ← Structure ←(several paths)– (GC root)`                                                                                                       |
-|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← EventFactory ←.eventFactory– JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)`             |
-|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← ExposureLogTracker ←.exposureLogTracker– JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)` |
+|  Change | Delta |           % |          Size |   Nodes | Path                                                                                    |
+| ------: | ----: | ----------: | ------------: | ------: | --------------------------------------------------------------------------------------- |
+|   -6.7% | -16 B | 5.3% → 5.0% | 240 B → 224 B | 15 → 14 | `StructureChain ← Structure ←(several paths)– (GC root)`                                |
+|  +12.5% | +16 B | 2.8% → 3.2% | 128 B → 144 B |   8 → 9 | `StructureChain ← Structure ← (GC root)`                                                |
+| removed | -16 B | 0.4% → 0.0% |    16 B → 0 B |   1 → 0 | `StructureChain ← Structure ← HTMLHeadingElement ←(several paths)– (GC root)`           |
+|     new | +16 B | 0.0% → 0.4% |    0 B → 16 B |   0 → 1 | `StructureChain ← Structure ← Object ←.testKitchen– Object ←(several paths)– (GC root)` |
+|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← Object ←.tk– Object ←(several paths)– (GC root)`          |
 
 ### Retained size
 
@@ -266,8 +266,8 @@ Retainer paths with the largest change in contribution to each constructor's ret
 |  Change |       Delta |             % |               Size |     Nodes | Path                                                                                                |
 | ------: | ----------: | ------------: | -----------------: | --------: | --------------------------------------------------------------------------------------------------- |
 |   +5.3% | +25.826 KiB | 51.0% → 51.4% |  489 KiB → 514 KiB | 203 → 204 | `JSLexicalEnvironment ←(several paths)– (GC root)`                                                  |
-|  -48.7% |   -1.71 KiB |   0.4% → 0.2% | 3.52 KiB → 1.8 KiB |     2 → 1 | `JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)`            |
 |     new |   +1.71 KiB |   0.0% → 0.2% |     0 B → 1.71 KiB |     0 → 1 | `JSLexicalEnvironment ←(several paths)– Object ←.testKitchen– Object ←(several paths)– (GC root)`   |
+|  -48.7% |   -1.71 KiB |   0.4% → 0.2% | 3.52 KiB → 1.8 KiB |     2 → 1 | `JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)`            |
 |  +90.6% |  +1.359 KiB |   0.2% → 0.3% | 1.5 KiB → 2.86 KiB |     1 → 2 | `JSLexicalEnvironment ← Function ←[2]– Array ←.c– JSLexicalEnvironment ←(several paths)– (GC root)` |
 | removed |  -1.359 KiB |   0.1% → 0.0% |     1.36 KiB → 0 B |     1 → 0 | `JSLexicalEnvironment ← Function ←[2]– Array ←.p– JSLexicalEnvironment ←(several paths)– (GC root)` |
 
@@ -307,9 +307,9 @@ Retainer paths with the largest change in contribution to each constructor's ret
 | ------: | ----------: | -----------: | ------------------: | ----: | ---------------------------------------------------------------------------- |
 | +125.6% | +13.088 KiB |  0.2% → 0.4% | 10.4 KiB → 23.5 KiB | 1 → 2 | `Object ←.:– Object ←(several paths)– (GC root)`                             |
 | removed | -13.088 KiB |  0.2% → 0.0% |      13.1 KiB → 0 B | 1 → 0 | `Object ←.filters– Object ←(several paths)– (GC root)`                       |
-|  -40.5% |  -5.076 KiB |  0.2% → 0.1% | 12.5 KiB → 7.45 KiB | 5 → 3 | `Object ←.prototype– Function ←(several paths)– InjectedScript ← (GC root)`  |
 | +204.4% |  +5.076 KiB | <0.1% → 0.1% | 2.48 KiB → 7.56 KiB | 1 → 3 | `Object ←.homeObject– Function ←(several paths)– InjectedScript ← (GC root)` |
-|  -46.8% |  -4.054 KiB |         0.1% | 8.67 KiB → 4.62 KiB | 2 → 1 | `Object ←.tk– Object ←(several paths)– (GC root)`                            |
+|  -40.5% |  -5.076 KiB |  0.2% → 0.1% | 12.5 KiB → 7.45 KiB | 5 → 3 | `Object ←.prototype– Function ←(several paths)– InjectedScript ← (GC root)`  |
+|     new |  +4.054 KiB |  0.0% → 0.1% |      0 B → 4.05 KiB | 0 → 1 | `Object ←.testKitchen– Object ←(several paths)– (GC root)`                   |
 
 ##### `Node`
 
@@ -338,13 +338,13 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 ##### `StructureRareData`
 
-|  Change |      Delta |             % |                Size |     Nodes | Path                                                                                                                    |
-| ------: | ---------: | ------------: | ------------------: | --------: | ----------------------------------------------------------------------------------------------------------------------- |
-| +219.6% |  +6.14 KiB |   0.6% → 1.9% |  2.8 KiB → 8.94 KiB |     5 → 7 | `StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– (GC root)`                             |
-|  +12.3% | +6.031 KiB | 10.4% → 11.6% |   49 KiB → 55.1 KiB | 134 → 139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                             |
-|  -21.6% | -5.703 KiB |   5.6% → 4.4% | 26.4 KiB → 20.7 KiB |   66 → 58 | `StructureRareData ← Structure ← (GC root)`                                                                             |
-|  -42.0% | -4.781 KiB |   2.4% → 1.4% | 11.4 KiB → 6.59 KiB |     8 → 6 | `StructureRareData ← Structure ← StructureRareData ← Structure ← (GC root)`                                             |
-| removed | -4.375 KiB |   0.9% → 0.0% |      4.38 KiB → 0 B |     1 → 0 | `StructureRareData ← Structure ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ← (GC root)` |
+|  Change |      Delta |             % |                Size |     Nodes | Path                                                                                                                                    |
+| ------: | ---------: | ------------: | ------------------: | --------: | --------------------------------------------------------------------------------------------------------------------------------------- |
+| +219.6% |  +6.14 KiB |   0.6% → 1.9% |  2.8 KiB → 8.94 KiB |     5 → 7 | `StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– (GC root)`                                             |
+|  +12.3% | +6.031 KiB | 10.4% → 11.6% |   49 KiB → 55.1 KiB | 134 → 139 | `StructureRareData ← Structure ←(several paths)– (GC root)`                                                                             |
+|  -21.6% | -5.703 KiB |   5.6% → 4.4% | 26.4 KiB → 20.7 KiB |   66 → 58 | `StructureRareData ← Structure ← (GC root)`                                                                                             |
+|  -42.0% | -4.781 KiB |   2.4% → 1.4% | 11.4 KiB → 6.59 KiB |     8 → 6 | `StructureRareData ← Structure ← StructureRareData ← Structure ← (GC root)`                                                             |
+|     new | +4.375 KiB |   0.0% → 0.9% |      0 B → 4.38 KiB |     0 → 1 | `StructureRareData ← Structure ← Structure ← StructureRareData ← Structure ← StructureRareData ← Structure ←(several paths)– (GC root)` |
 
 ##### `Map`
 
@@ -377,13 +377,13 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 ##### `UnlinkedFunctionExecutable`
 
-|  Change |      Delta |            % |        Size | Nodes | Path                                                                                                                                             |
-| ------: | ---------: | -----------: | ----------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-|   -0.1% | -1.351 KiB |        82.1% |    1.33 MiB | 3,207 | `UnlinkedFunctionExecutable ←(several paths)– (GC root)`                                                                                         |
-| removed |     -384 B | <0.1% → 0.0% | 384 B → 0 B | 4 → 0 | `UnlinkedFunctionExecutable ← FunctionExecutable ←(several paths)– Object ←.filters– Object ←(several paths)– (GC root)`                         |
-|     new |     +384 B | 0.0% → <0.1% | 0 B → 384 B | 0 → 4 | `UnlinkedFunctionExecutable ← FunctionExecutable ←(several paths)– Object ←.:– Object ←(several paths)– (GC root)`                               |
-| removed |      -96 B | <0.1% → 0.0% |  96 B → 0 B | 1 → 0 | `UnlinkedFunctionExecutable ← FunctionExecutable ← Function ←.requestIdleCallbackInternal– Object ←(several paths)– (GC root)`                   |
-| removed |      -96 B | <0.1% → 0.0% |  96 B → 0 B | 1 → 0 | `UnlinkedFunctionExecutable ← FunctionExecutable ← Function ←.set– Object ←.scrollTop– Object ←.propHooks– Function ←(several paths)– (GC root)` |
+|  Change |      Delta |            % |        Size | Nodes | Path                                                                                                                           |
+| ------: | ---------: | -----------: | ----------: | ----: | ------------------------------------------------------------------------------------------------------------------------------ |
+|   -0.1% | -1.351 KiB |        82.1% |    1.33 MiB | 3,207 | `UnlinkedFunctionExecutable ←(several paths)– (GC root)`                                                                       |
+|     new |     +384 B | 0.0% → <0.1% | 0 B → 384 B | 0 → 4 | `UnlinkedFunctionExecutable ← FunctionExecutable ←(several paths)– Object ←.:– Object ←(several paths)– (GC root)`             |
+| removed |     -384 B | <0.1% → 0.0% | 384 B → 0 B | 4 → 0 | `UnlinkedFunctionExecutable ← FunctionExecutable ←(several paths)– Object ←.filters– Object ←(several paths)– (GC root)`       |
+|     new |      +96 B | 0.0% → <0.1% |  0 B → 96 B | 0 → 1 | `UnlinkedFunctionExecutable ← FunctionExecutable ← Function ←.requestIdleCallback– Object ←(several paths)– (GC root)`         |
+| removed |      -96 B | <0.1% → 0.0% |  96 B → 0 B | 1 → 0 | `UnlinkedFunctionExecutable ← FunctionExecutable ← Function ←.requestIdleCallbackInternal– Object ←(several paths)– (GC root)` |
 
 ##### `UnlinkedFunctionCodeBlock`
 
@@ -432,13 +432,13 @@ Retainer paths with the largest change in contribution to each constructor's ret
 
 ##### `StructureChain`
 
-|  Change | Delta |           % |          Size |   Nodes | Path                                                                                                                                                           |
-| ------: | ----: | ----------: | ------------: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  +12.5% | +16 B | 2.8% → 3.2% | 128 B → 144 B |   8 → 9 | `StructureChain ← Structure ← (GC root)`                                                                                                                       |
-| +100.0% | +16 B | 0.4% → 0.7% |   16 B → 32 B |   1 → 2 | `StructureChain ← Structure ← Structure ← Structure ← Structure ← Structure ← Object ←.:– Object ←(several paths)– (GC root)`                                  |
-|   -6.7% | -16 B | 5.3% → 5.0% | 240 B → 224 B | 15 → 14 | `StructureChain ← Structure ←(several paths)– (GC root)`                                                                                                       |
-|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← EventFactory ←.eventFactory– JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)`             |
-|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← ExposureLogTracker ←.exposureLogTracker– JSLexicalEnvironment ←(several paths)– Object ←.tk– Object ←(several paths)– (GC root)` |
+|  Change | Delta |           % |          Size |   Nodes | Path                                                                                    |
+| ------: | ----: | ----------: | ------------: | ------: | --------------------------------------------------------------------------------------- |
+|   -6.7% | -16 B | 5.3% → 5.0% | 240 B → 224 B | 15 → 14 | `StructureChain ← Structure ←(several paths)– (GC root)`                                |
+|  +12.5% | +16 B | 2.8% → 3.2% | 128 B → 144 B |   8 → 9 | `StructureChain ← Structure ← (GC root)`                                                |
+| removed | -16 B | 0.4% → 0.0% |    16 B → 0 B |   1 → 0 | `StructureChain ← Structure ← HTMLHeadingElement ←(several paths)– (GC root)`           |
+|     new | +16 B | 0.0% → 0.4% |    0 B → 16 B |   0 → 1 | `StructureChain ← Structure ← Object ←.testKitchen– Object ←(several paths)– (GC root)` |
+|  -50.0% | -16 B | 0.7% → 0.4% |   32 B → 16 B |   2 → 1 | `StructureChain ← Structure ← Object ←.tk– Object ←(several paths)– (GC root)`          |
 
 ## Largest strings
 
@@ -458,9 +458,9 @@ Strings with the largest increase in bytes. Categories account for at least 1.0%
 | +200.0% |  +72 B |        <0.1% |        36 B → 108 B |         1 → 3 |       1 | `string ← Function ←.FinalizationRegistry– Window ←(several paths)– (GC root)`                                                                         |
 |  +25.3% |  +72 B |        <0.1% |       285 B → 357 B |       11 → 13 | 11 → 13 | `string ←.name– Object ←[0]– Array ←.questions– Object ←[0]– Array ←(several paths)– Object ←(several paths)– (GC root)`                               |
 |     new |  +69 B | 0.0% → <0.1% |          0 B → 69 B |         0 → 3 |   0 → 1 | `string ←.name– Function ←.trimRight– String ← Window ←(several paths)– (GC root)`                                                                     |
+|     new |  +66 B | 0.0% → <0.1% |          0 B → 66 B |         0 → 2 |   0 → 1 | `string ← GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                                                                     |
 |  +50.0% |  +66 B |        <0.1% |       132 B → 198 B |         4 → 6 |       1 | `string ←.type– Object ←[0]– Array ←.click– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)`       |
 |  +66.7% |  +66 B |        <0.1% |        99 B → 165 B |         3 → 5 |       1 | `string ←.origType– Object ←[0]– Array ←.keydown– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)` |
-|     new |  +66 B | 0.0% → <0.1% |          0 B → 66 B |         0 → 2 |   0 → 1 | `string ← GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                                                                     |
 | +100.0% |  +58 B |        <0.1% |        58 B → 116 B |         2 → 4 |       1 | `string ← AsyncFunction ←.constructor– AsyncFunction ← Window ←(several paths)– (GC root)`                                                             |
 |  +25.7% |  +49 B |        <0.1% |       191 B → 240 B |       11 → 14 |       1 | `string ← Function ←(several paths)– (GC root)`                                                                                                        |
 |  +24.3% |  +41 B |        <0.1% |       169 B → 210 B |         4 → 5 |       1 | `string ← StructureRareData ← Structure ←(several paths)– (GC root)`                                                                                   |
@@ -468,8 +468,8 @@ Strings with the largest increase in bytes. Categories account for at least 1.0%
 |  +50.0% |  +38 B |        <0.1% |        76 B → 114 B |         2 → 3 |       1 | `string ← AsyncGeneratorFunction ←.constructor– AsyncGeneratorFunction ← Window ←(several paths)– (GC root)`                                           |
 |     ~0% |  +37 B |         2.1% |             222 KiB | 4,904 → 4,906 |       2 | `string ←(several paths)– (GC root)`                                                                                                                   |
 |     new |  +35 B | 0.0% → <0.1% |          0 B → 35 B |         0 → 2 |   0 → 1 | `string ← FunctionCodeBlock ← FunctionExecutable ←(several paths)– (GC root)`                                                                          |
-| +100.0% |  +34 B |        <0.1% |         34 B → 68 B |         2 → 4 |       1 | `string ←.name– Function ←.isView– Function ←.ArrayBuffer– Window ← (GC root)`                                                                         |
 |     new |  +34 B | 0.0% → <0.1% |          0 B → 34 B |         0 → 2 |   0 → 1 | `string ←.name– Function ←.entries– URLSearchParams ←(several paths)– (GC root)`                                                                       |
+|     new |  +34 B | 0.0% → <0.1% |          0 B → 34 B |         0 → 2 |   0 → 1 | `string ←.name– Function ←.Symbol– Window ← (GC root)`                                                                                                 |
 
 ### Improvements
 
@@ -488,14 +488,14 @@ Strings with the largest decrease in bytes. Categories account for at least 1.0%
 |  -50.0% |  -72 B |        <0.1% |        144 B → 72 B |         4 → 2 |       1 | `string ←.name– Function ←.FinalizationRegistry– Window ←(several paths)– (GC root)`                                                                 |
 |  -15.8% |  -72 B |        <0.1% |       456 B → 384 B |       13 → 11 | 13 → 11 | `string ←.question– Object ←[0]– Array ←.questions– Object ←[0]– Array ←(several paths)– Object ←(several paths)– (GC root)`                         |
 |  -75.0% |  -69 B |        <0.1% |         92 B → 23 B |         4 → 1 |       1 | `string ←.name– Function ←.trimEnd– String ← Window ←(several paths)– (GC root)`                                                                     |
-|  -33.3% |  -66 B |        <0.1% |       198 B → 132 B |         6 → 4 |       1 | `string ←.type– Object ←[0]– Array ←.keydown– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)`   |
-|  -40.0% |  -66 B |        <0.1% |        165 B → 99 B |         5 → 3 |       1 | `string ←.origType– Object ←[0]– Array ←.click– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)` |
 | removed |  -66 B | <0.1% → 0.0% |          66 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                                                             |
+|  -40.0% |  -66 B |        <0.1% |        165 B → 99 B |         5 → 3 |       1 | `string ←.origType– Object ←[0]– Array ←.click– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)` |
+|  -33.3% |  -66 B |        <0.1% |       198 B → 132 B |         6 → 4 |       1 | `string ←.type– Object ←[0]– Array ←.keydown– Object ←.events– Object ←.jQuery37102850593049792911– HTMLButtonElement ←(several paths)– (GC root)`   |
 |  -66.7% |  -58 B |        <0.1% |         87 B → 29 B |         3 → 1 |       1 | `string ←.name– AsyncFunction ←.constructor– AsyncFunction ← Window ←(several paths)– (GC root)`                                                     |
 | removed |  -41 B | <0.1% → 0.0% |          41 B → 0 B |         1 → 0 |   1 → 0 | `string ← StructureRareData ← Structure ← (GC root)`                                                                                                 |
 | removed |  -40 B | <0.1% → 0.0% |          40 B → 0 B |         2 → 0 |   2 → 0 | `string ←[1]– Array ←.colgroup– Object ←.wrapMap– JSLexicalEnvironment ←(several paths)– (GC root)`                                                  |
 |  -33.3% |  -38 B |        <0.1% |        114 B → 76 B |         3 → 2 |       1 | `string ←.name– AsyncGeneratorFunction ←.constructor– AsyncGeneratorFunction ← Window ←(several paths)– (GC root)`                                   |
 |   -9.5% |  -34 B |        <0.1% |       357 B → 323 B |        11 → 9 |       1 | `string ← FunctionCodeBlock ←(several paths)– (GC root)`                                                                                             |
+| removed |  -34 B | <0.1% → 0.0% |          34 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– Function ←.RegExp– Window ←(several paths)– (GC root)`                                                                               |
 |  -66.7% |  -34 B |        <0.1% |         51 B → 17 B |         3 → 1 |       1 | `string ←.name– Function ←.String– Window ←(several paths)– (GC root)`                                                                               |
 | removed |  -34 B | <0.1% → 0.0% |          34 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– Function ←.Symbol.iterator– URLSearchParams ←(several paths)– (GC root)`                                                             |
-| removed |  -34 B | <0.1% → 0.0% |          34 B → 0 B |         2 → 0 |   1 → 0 | `string ←.name– Function ←.RegExp– Window ←(several paths)– (GC root)`                                                                               |

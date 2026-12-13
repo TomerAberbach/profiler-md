@@ -1,11 +1,16 @@
 import type { RootContent } from 'mdast'
+import { subtractSums } from '../../../helpers/compare.ts'
 import { code, paragraph } from '../../../helpers/markdown.ts'
 import { isSyntheticEntry } from '../../../options.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import { selfValueOf } from '../../function/index.ts'
 import type { DiffMeasure } from '../../function/index.ts'
 import { phraseOf } from '../../measure.ts'
-import { selectLargestChanges, unchangedDiffSentence } from '../../ranking.ts'
+import {
+  compareNamed,
+  selectLargestChanges,
+  unchangedDiffSentence,
+} from '../../ranking.ts'
 import type { AggregatedCallStackProfileDiff } from '../diff.ts'
 import { sideSelfValueOf } from '../measure.ts'
 import type { ShownFrameNotation } from '../table.ts'
@@ -84,7 +89,7 @@ const hasChangedNode = (root: CallTreeRoot): boolean => {
   const pending: CallTreeRoot[] = [root]
   while (pending.length > 0) {
     for (const callee of calleesOf(pending.pop()!)) {
-      if (callee.value !== callee.current!.value) {
+      if (subtractSums(callee.current!.value, callee.value) !== 0) {
         return true
       }
       pending.push(callee)
@@ -110,10 +115,12 @@ const callTreeInput = ({
   options,
 }: CallTreeArgs): CallTreeInput => {
   const treeFunctions = diff.functions.map(
-    ({ displayName }, id): TreeFunction => ({
+    ({ name, displayName, location }, id): TreeFunction => ({
       type: `function`,
       id,
+      name,
       displayName,
+      location,
     }),
   )
   const sides =
@@ -161,13 +168,18 @@ const largestSelfChanges = (
   measure: DiffMeasure,
   limit: number,
 ): TreeFunction[] =>
-  selectLargestChanges(treeFunctions, limit, ({ id }) => {
-    const { base, current } = functions[id]!
-    return (
-      sideSelfValueOf(measure.current, current) -
-      sideSelfValueOf(measure.base, base)
-    )
-  })
+  selectLargestChanges(
+    treeFunctions,
+    limit,
+    ({ id }) => {
+      const { base, current } = functions[id]!
+      return subtractSums(
+        sideSelfValueOf(measure.current, current),
+        sideSelfValueOf(measure.base, base),
+      )
+    },
+    compareNamed,
+  )
 
 export const drawCallTree = (args: CallTreeArgs): CallTree => {
   const { options } = args

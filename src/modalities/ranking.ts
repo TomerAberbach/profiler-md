@@ -1,10 +1,17 @@
+import {
+  compareLargestFirst,
+  compareStrings,
+  subtractSums,
+} from '../helpers/compare.ts'
 import { formatPercent } from '../helpers/format.ts'
 import { selectTopN } from '../helpers/heap.ts'
 import { paragraph, phrasing } from '../helpers/markdown.ts'
 import type { Phrase } from '../helpers/markdown.ts'
 import { section } from '../helpers/section.ts'
 import type { Block } from '../helpers/section.ts'
-import type { FormattingProfileToMdOptions } from '../options.ts'
+import type { DeepReadonly } from '../helpers/types.ts'
+import { compareSourceLocations } from '../location.ts'
+import type { FormattingProfileToMdOptions, ProfileEntry } from '../options.ts'
 import { formatCategory } from './category.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import type { MetricImprovement } from './metric.ts'
@@ -55,6 +62,9 @@ type RankingSection<Entity> = {
   /** The self value a category's share is of, e.g. "self samples". */
   selfValueNoun?: Phrase
 
+  /** Orders the entities whose values tie, by what identifies an entity. */
+  compareTied: (left: Entity, right: Entity) => number
+
   /** Formats some of {@link shownEntities}, all that the rankings show. */
   formatEntities: (entities: Entity[], shownEntities: Entity[]) => Block
 
@@ -78,7 +88,13 @@ export const formatRanking = <Entry, Entity extends RankedEntity<Entry>>(
       ? ranking.valueOf(entity.current, `current`)
       : 0
     return keepsZeros || base !== 0 || current !== 0
-      ? [{ entity, category: entity.category, change: current - base }]
+      ? [
+          {
+            entity,
+            category: entity.category,
+            change: subtractSums(current, base),
+          },
+        ]
       : []
   })
   if (valued.length === 0) {
@@ -107,14 +123,15 @@ const formatLargestValues = <Entity>(
     valuesSentence,
     categories = [],
     selfValueNoun = ``,
+    compareTied,
     formatEntities,
     formatBreakdowns = () => [],
   }: RankingSection<Entity>,
 ): Block => {
-  const ranking = rankEntities(valued, categories, topN)
+  const ranking = rankEntities(valued, categories, topN, compareTied)
   const shownEntities = entitiesOf(
-    [...distinctEntities([ranking])].sort(
-      (left, right) => Math.abs(right.change) - Math.abs(left.change),
+    [...distinctEntities([ranking])].sort((left, right) =>
+      compareLargestFirst(Math.abs(left.change), Math.abs(right.change)),
     ),
   )
   const formatRanked = (ranked: ChangedEntity<Entity>[]) =>
@@ -155,6 +172,7 @@ const formatLargestChanges = <Entity>(
     improvement,
     categories = [],
     selfValueNoun = ``,
+    compareTied,
     formatEntities,
     formatBreakdowns = () => [],
   }: RankingSection<Entity>,
@@ -169,6 +187,7 @@ const formatLargestChanges = <Entity>(
         ),
         categories,
         topN,
+        compareTied,
       ),
     }))
     .filter(({ ranking }) => ranking.rankedEntities.length > 0)
@@ -279,15 +298,21 @@ const rankEntities = <Entity>(
   entities: ChangedEntity<Entity>[],
   categories: readonly EntryCategory[],
   topN: number,
+  compareTied: (left: Entity, right: Entity) => number,
 ): EntityRanking<ChangedEntity<Entity>> => {
   const sizeOf = (entity: ChangedEntity<Entity>) => Math.abs(entity.change)
-  const rankedEntities = selectTopN(entities, topN, sizeOf)
+  const compareTiedEntities = (
+    left: ChangedEntity<Entity>,
+    right: ChangedEntity<Entity>,
+  ) => compareTied(left.entity, right.entity)
+  const rankedEntities = selectTopN(entities, topN, sizeOf, compareTiedEntities)
   const categoryRankings = categories.map(category => ({
     category,
     entities: selectTopN(
       entities.filter(entity => entity.category === category),
       topN,
       sizeOf,
+      compareTiedEntities,
     ),
   }))
   return { rankedEntities, categoryRankings }
@@ -389,10 +414,11 @@ export const selectLargest = <Row>(
   rows: Row[],
   limit: number,
   changeOf: (row: Row) => number,
+  compareTied: (left: Row, right: Row) => number,
 ): Row[] =>
   type === `single`
-    ? selectTopN(rows, limit, changeOf)
-    : selectLargestChanges(rows, limit, changeOf)
+    ? selectTopN(rows, limit, changeOf, compareTied)
+    : selectLargestChanges(rows, limit, changeOf, compareTied)
 
 /**
  * Ranks {@link items} by the size of their change in either direction, and
@@ -402,12 +428,25 @@ export const selectLargestChanges = <Item>(
   items: Item[],
   limit: number,
   changeOf: (item: Item) => number,
+  compareTied: (left: Item, right: Item) => number,
 ): Item[] =>
   selectTopN(
     items.filter(item => changeOf(item) !== 0),
     limit,
     item => Math.abs(changeOf(item)),
+    compareTied,
   )
+
+/** Compares by name, then location, then display name. */
+export const compareNamed = (
+  left: DeepReadonly<Named>,
+  right: DeepReadonly<Named>,
+): number =>
+  compareStrings(left.name ?? ``, right.name ?? ``) ||
+  compareSourceLocations(left.location, right.location) ||
+  compareStrings(left.displayName ?? ``, right.displayName ?? ``)
+
+type Named = Pick<ProfileEntry, `name` | `displayName` | `location`>
 
 export const breakdownLimit = ({
   topN,

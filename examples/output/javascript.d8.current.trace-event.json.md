@@ -1738,9 +1738,9 @@ Child spans with the largest contribution to each span's total time.
 |     % |  Time | Count |  Mean |   Max | Child                        |
 | ----: | ----: | ----: | ----: | ----: | ---------------------------- |
 | 98.9% | 6.8ms |     1 | 6.8ms | 6.8ms | `V8.GCFinalizeMC`            |
-| <0.1% | 1.0µs |     1 | 1.0µs | 1.0µs | `V8.GC_HEAP_PROLOGUE`        |
-| <0.1% | 1.0µs |     1 | 1.0µs | 1.0µs | `V8.GC_HEAP_EPILOGUE`        |
 | <0.1% | 1.0µs |     1 | 1.0µs | 1.0µs | `V8.GC_HEAP_DUMP_STATISTICS` |
+| <0.1% | 1.0µs |     1 | 1.0µs | 1.0µs | `V8.GC_HEAP_EPILOGUE`        |
+| <0.1% | 1.0µs |     1 | 1.0µs | 1.0µs | `V8.GC_HEAP_PROLOGUE`        |
 
 ##### `V8.GCFinalizeMC`
 
@@ -1865,9 +1865,9 @@ Child spans with the largest contribution to each span's total time.
 | ----: | ----: | ----: | ----: | ----: | --------------------------------- |
 | 96.3% | 0.8ms |     1 | 0.8ms | 0.8ms | `V8.GC_MC_CLEAR_JOIN_JOB`         |
 |  0.7% | 6.0µs |     8 | 0.8µs | 1.0µs | `ClearStringTableJob started`     |
+|  0.0% |   0ms |     1 |   0ms |   0ms | `ClearNonTrivialWeakRefs started` |
 |  0.0% |   0ms |     1 |   0ms |   0ms | `ClearTrivialWeakRefJob started`  |
 |  0.0% |   0ms |     1 |   0ms |   0ms | `ClearTrustedWeakRefJob started`  |
-|  0.0% |   0ms |     1 |   0ms |   0ms | `ClearNonTrivialWeakRefs started` |
 
 ##### `V8.GC_MC_CLEAR_JOIN_JOB`
 
@@ -2316,7 +2316,7 @@ Instances of each span with the most time.
 
 |    % |  Time | CPU time |   Start | Thread      | Attributes                        |
 | ---: | ----: | -------: | ------: | ----------- | --------------------------------- |
-| 8.7% | 0.2ms |    0.2ms | 679.1ms | `(unnamed)` | `evacuation_mode=page-new-to-old` |
+| 8.7% | 0.2ms |    0.2ms | 679.2ms | `(unnamed)` | `evacuation_mode=page-new-to-old` |
 | 8.5% | 0.2ms |    0.2ms | 678.5ms | `(unnamed)` | `evacuation_mode=page-new-to-old` |
 | 8.5% | 0.2ms |    0.2ms | 678.7ms | `(unnamed)` | `evacuation_mode=page-new-to-old` |
 | 8.5% | 0.2ms |    0.2ms | 679.4ms | `(unnamed)` | `evacuation_mode=page-new-to-old` |
@@ -2326,7 +2326,7 @@ Instances of each span with the most time.
 
 |    % |  Time | CPU time |   Start | Thread      |
 | ---: | ----: | -------: | ------: | ----------- |
-| 8.9% | 0.2ms |    0.2ms | 679.1ms | `(unnamed)` |
+| 8.9% | 0.2ms |    0.2ms | 679.2ms | `(unnamed)` |
 | 8.7% | 0.2ms |    0.2ms | 678.5ms | `(unnamed)` |
 | 8.7% | 0.2ms |    0.2ms | 678.7ms | `(unnamed)` |
 | 8.7% | 0.2ms |    0.2ms | 679.4ms | `(unnamed)` |
@@ -2466,18 +2466,18 @@ Instances of each span with the most time.
 | 20.6% | 7.0µs |    2.0µs | 656.2ms | `(unnamed)` |
 | 14.7% | 5.0µs |    2.0µs | 665.1ms | `(unnamed)` |
 |  8.8% | 3.0µs |    2.0µs | 655.6ms | `(unnamed)` |
-|  8.8% | 3.0µs |    2.0µs | 675.6ms | `(unnamed)` |
 |  8.8% | 3.0µs |    2.0µs | 667.7ms | `(unnamed)` |
+|  8.8% | 3.0µs |    2.0µs | 675.6ms | `(unnamed)` |
 
 ##### `Sweeper::ConcurrentMajorSweeper Finished`
 
 |     % |   Time | CPU time |   Start | Thread      |
 | ----: | -----: | -------: | ------: | ----------- |
 | 50.0% | 14.0µs |   14.0µs | 684.5ms | `(unnamed)` |
-|  7.1% |  2.0µs |    2.0µs | 684.9ms | `(unnamed)` |
-|  7.1% |  2.0µs |    2.0µs | 684.9ms | `(unnamed)` |
 |  7.1% |  2.0µs |    1.0µs | 684.2ms | `(unnamed)` |
-|  3.6% |  1.0µs |      0ms | 684.7ms | `(unnamed)` |
+|  7.1% |  2.0µs |    2.0µs | 684.9ms | `(unnamed)` |
+|  7.1% |  2.0µs |    2.0µs | 684.9ms | `(unnamed)` |
+|  3.6% |  1.0µs |    1.0µs | 684.5ms | `(unnamed)` |
 
 ##### `Parallel scavenge started`
 
@@ -2562,7 +2562,7 @@ Categories accounting for at least 1.0% of self time.
 |  0.8% |    6.3ms | 1,296 |  4.9µs |  0.3ms | `V8.MaglevConcurrentFinalize`      |
 |  0.6% |    4.8ms | 1,296 |  3.7µs |  0.1ms | `V8.Maglev.CommittingDependencies` |
 |  0.6% |    4.4ms |   578 |  7.6µs |  0.1ms | `V8.DeoptimizeCode`                |
-|  0.5% |    3.5ms |   342 | 10.4µs |  0.1ms | `V8.Maglev.Truncation`             |
+|  0.5% |    3.6ms |   342 | 10.4µs |  0.1ms | `V8.Maglev.Truncation`             |
 |  0.4% |    3.0ms |   108 | 27.4µs |  1.0ms | `V8.InstallOptimizedFunctions`     |
 |  0.3% |    2.6ms |   114 | 22.6µs |  0.3ms | `V8.OptimizeConcurrentFinalize`    |
 |  0.3% |    2.4ms |    88 | 27.8µs |  1.4ms | `V8.TurbofanTask`                  |
@@ -2600,7 +2600,7 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |    7.0µs |     1 |  7.0µs |  7.0µs | `V8.GCHandleGCRequest`                          |
 | <0.1% |    3.0µs |     8 |  0.4µs |  1.0µs | `ClearStringTableJob started`                   |
 | <0.1% |    2.0µs |     1 |  2.0µs |  2.0µs | `PointersUpdatingJob started`                   |
-| <0.1% |    1.0µs |     1 |  1.0µs |  1.0µs | `Major concurrent marking started`              |
+| <0.1% |    1.0µs |     1 |  1.0µs |  1.0µs | `ClearNonTrivialWeakRefs started`               |
 
 ##### Parsing
 
@@ -2724,7 +2724,7 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |    7.0µs |     9 |  0.8µs |  1.0µs | `Parallel scavenge started`                     |
 | <0.1% |    3.0µs |     8 |  0.4µs |  1.0µs | `ClearStringTableJob started`                   |
 | <0.1% |    2.0µs |     1 |  2.0µs |  2.0µs | `PointersUpdatingJob started`                   |
-| <0.1% |    1.0µs |     1 |  1.0µs |  1.0µs | `Major concurrent marking started`              |
+| <0.1% |    1.0µs |     1 |  1.0µs |  1.0µs | `ClearNonTrivialWeakRefs started`               |
 
 ##### Parsing
 
@@ -2773,16 +2773,16 @@ Thread spans with the most occurrences recorded.
 |  5.7% | 2,673 | `V8.CompileCode`                   |
 |  5.7% | 2,671 | `V8.ParseFunction`                 |
 |  3.2% | 1,502 | `V8.MarkCandidatesForOptimization` |
-|  2.8% | 1,296 | `V8.MaglevConcurrentPrepare`       |
-|  2.8% | 1,296 | `V8.MaglevConcurrentFinalize`      |
+|  2.8% | 1,296 | `V8.Maglev.CodeAssembly`           |
 |  2.8% | 1,296 | `V8.Maglev.CodeGeneration`         |
 |  2.8% | 1,296 | `V8.Maglev.CommittingDependencies` |
-|  2.8% | 1,296 | `V8.MaglevBackground`              |
-|  2.8% | 1,296 | `V8.Maglev.GraphBuilding`          |
 |  2.8% | 1,296 | `V8.Maglev.DeadCodeMarking`        |
+|  2.8% | 1,296 | `V8.Maglev.GraphBuilding`          |
 |  2.8% | 1,296 | `V8.Maglev.NodeProcessing`         |
 |  2.8% | 1,296 | `V8.Maglev.RegisterAllocation`     |
-|  2.8% | 1,296 | `V8.Maglev.CodeAssembly`           |
+|  2.8% | 1,296 | `V8.MaglevBackground`              |
+|  2.8% | 1,296 | `V8.MaglevConcurrentFinalize`      |
+|  2.8% | 1,296 | `V8.MaglevConcurrentPrepare`       |
 |  2.8% | 1,296 | `V8.MaglevDestructBackground`      |
 |  2.6% | 1,210 | `V8.HandleInterrupts`              |
 
@@ -2799,16 +2799,16 @@ Categories accounting for at least 1.0% of self time.
 | 6.1% | 2,869 | `V8.CompileIgnitionFinalization`         |
 | 5.7% | 2,673 | `V8.CompileCode`                         |
 | 3.2% | 1,502 | `V8.MarkCandidatesForOptimization`       |
-| 2.8% | 1,296 | `V8.MaglevConcurrentPrepare`             |
-| 2.8% | 1,296 | `V8.MaglevConcurrentFinalize`            |
+| 2.8% | 1,296 | `V8.Maglev.CodeAssembly`                 |
 | 2.8% | 1,296 | `V8.Maglev.CodeGeneration`               |
 | 2.8% | 1,296 | `V8.Maglev.CommittingDependencies`       |
-| 2.8% | 1,296 | `V8.MaglevBackground`                    |
-| 2.8% | 1,296 | `V8.Maglev.GraphBuilding`                |
 | 2.8% | 1,296 | `V8.Maglev.DeadCodeMarking`              |
+| 2.8% | 1,296 | `V8.Maglev.GraphBuilding`                |
 | 2.8% | 1,296 | `V8.Maglev.NodeProcessing`               |
 | 2.8% | 1,296 | `V8.Maglev.RegisterAllocation`           |
-| 2.8% | 1,296 | `V8.Maglev.CodeAssembly`                 |
+| 2.8% | 1,296 | `V8.MaglevBackground`                    |
+| 2.8% | 1,296 | `V8.MaglevConcurrentFinalize`            |
+| 2.8% | 1,296 | `V8.MaglevConcurrentPrepare`             |
 | 2.8% | 1,296 | `V8.MaglevDestructBackground`            |
 | 2.1% | 1,006 | `V8.FinalizeMaglevConcurrentCompilation` |
 | 1.2% |   578 | `V8.DeoptimizeCode`                      |
@@ -2835,8 +2835,8 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |    32 | `FullEvacuator::RawEvacuatePage`               |
 |  0.1% |    29 | `LiveObjectVisitor::VisitMarkedObjectsNoFail`  |
 |  0.1% |    26 | `Major concurrent marking rescheduled`         |
-| <0.1% |    18 | `V8.GC_MC_BACKGROUND_MARKING`                  |
 | <0.1% |    18 | `ConcurrentMarking::RunMajor Finished`         |
+| <0.1% |    18 | `V8.GC_MC_BACKGROUND_MARKING`                  |
 | <0.1% |    15 | `Sweeper::ConcurrentMajorSweeper Finished`     |
 | <0.1% |    11 | `V8.GC_BACKGROUND_SAFEPOINT`                   |
 | <0.1% |     9 | `Parallel scavenge started`                    |
@@ -2845,10 +2845,10 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |     4 | `LiveObjectVisitor::VisitMarkedObjects`        |
 | <0.1% |     3 | `V8.GCDeoptMarkedAllocationSites`              |
 | <0.1% |     3 | `V8.GC_MC_BACKGROUND_SWEEPING`                 |
-| <0.1% |     1 | `Major concurrent marking started`             |
-| <0.1% |     1 | `V8.GCHandleGCRequest`                         |
+| <0.1% |     1 | `ClearNonTrivialWeakRefs started`              |
 | <0.1% |     1 | `ClearTrivialWeakRefJob started`               |
 | <0.1% |     1 | `ClearTrustedWeakRefJob started`               |
+| <0.1% |     1 | `Major concurrent marking started`             |
 
 ##### Parsing
 
@@ -2860,28 +2860,28 @@ Categories accounting for at least 1.0% of self time.
 
 ##### Garbage collection pause
 
-|     % | Count | Span                                                    |
-| ----: | ----: | ------------------------------------------------------- |
-|  0.1% |    25 | `V8.GCIncrementalMarking`                               |
-|  0.1% |    25 | `V8.GC_MC_INCREMENTAL`                                  |
-|  0.1% |    25 | `V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING`                 |
-| <0.1% |    11 | `V8.GC_TIME_TO_SAFEPOINT`                               |
-| <0.1% |    10 | `V8.GC_HEAP_PROLOGUE`                                   |
-| <0.1% |    10 | `V8.GC_HEAP_PROLOGUE_SAFEPOINT`                         |
-| <0.1% |    10 | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL`                     |
-| <0.1% |    10 | `V8.GC_HEAP_EPILOGUE_SAFEPOINT`                         |
-| <0.1% |    10 | `V8.GC_HEAP_EPILOGUE`                                   |
-| <0.1% |    10 | `V8.GC_HEAP_DUMP_STATISTICS`                            |
-| <0.1% |    10 | `V8.GC_HEAP_EXTERNAL_EPILOGUE`                          |
-| <0.1% |     9 | `MinorGC`                                               |
-| <0.1% |     9 | `V8.GCScavenger`                                        |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE`                              |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY` |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES`     |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE`               |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_ROOTS`                        |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS`  |
-| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_FINALIZE`                     |
+|     % | Count | Span                                                     |
+| ----: | ----: | -------------------------------------------------------- |
+|  0.1% |    25 | `V8.GCIncrementalMarking`                                |
+|  0.1% |    25 | `V8.GC_MC_INCREMENTAL`                                   |
+|  0.1% |    25 | `V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING`                  |
+| <0.1% |    11 | `V8.GC_TIME_TO_SAFEPOINT`                                |
+| <0.1% |    10 | `V8.GC_HEAP_DUMP_STATISTICS`                             |
+| <0.1% |    10 | `V8.GC_HEAP_EPILOGUE`                                    |
+| <0.1% |    10 | `V8.GC_HEAP_EPILOGUE_SAFEPOINT`                          |
+| <0.1% |    10 | `V8.GC_HEAP_EXTERNAL_EPILOGUE`                           |
+| <0.1% |    10 | `V8.GC_HEAP_PROLOGUE`                                    |
+| <0.1% |    10 | `V8.GC_HEAP_PROLOGUE_SAFEPOINT`                          |
+| <0.1% |    10 | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL`                      |
+| <0.1% |     9 | `MinorGC`                                                |
+| <0.1% |     9 | `V8.GCScavenger`                                         |
+| <0.1% |     9 | `V8.GC_SCAVENGER_FREE_REMEMBERED_SET`                    |
+| <0.1% |     9 | `V8.GC_SCAVENGER_RESIZE_NEW_SPACE`                       |
+| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE`                               |
+| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES`      |
+| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_FINALIZE`                      |
+| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE`                |
+| <0.1% |     9 | `V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED` |
 
 ## Most frequent instants
 
@@ -2899,8 +2899,8 @@ Categories accounting for at least 1.0% of instants.
 | ----: | ----: | ---------------------------------- |
 | 43.5% |    10 | `V8.GCTraceGCNVP`                  |
 | 43.5% |    10 | `V8.GC_Heap_Stats`                 |
-|  4.3% |     1 | `V8.GCMarkCompactorSummary`        |
 |  4.3% |     1 | `V8.GCMarkCompactorMarkingSummary` |
+|  4.3% |     1 | `V8.GCMarkCompactorSummary`        |
 |  4.3% |     1 | `V8.GCSpeedSummary`                |
 
 #### Threads
@@ -2919,13 +2919,13 @@ Threads with the largest contribution to each instant's count.
 | -----: | ----: | ----------- |
 | 100.0% |    10 | `(unnamed)` |
 
-##### `V8.GCMarkCompactorSummary`
+##### `V8.GCMarkCompactorMarkingSummary`
 
 |      % | Count | Thread      |
 | -----: | ----: | ----------- |
 | 100.0% |     1 | `(unnamed)` |
 
-##### `V8.GCMarkCompactorMarkingSummary`
+##### `V8.GCMarkCompactorSummary`
 
 |      % | Count | Thread      |
 | -----: | ----: | ----------- |
@@ -2943,5 +2943,5 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                         | Readings |                 Min |     Mean |                 Max |    First |     Last | Trend                  |
 | ----------------------------- | -------: | ------------------: | -------: | ------------------: | -------: | -------: | ---------------------- |
-| `Heap used before collection` |       10 | 13.2 MiB at 129.5ms |   28 MiB | 46.6 MiB at 674.0ms | 13.2 MiB | 46.6 MiB | `···▁▁▁▂▂▃▃▅▅▅▅▇█████` |
 | `Heap used after collection`  |       10 | 12.5 MiB at 130.2ms | 24.1 MiB | 38.6 MiB at 612.3ms | 12.5 MiB | 22.7 MiB | `···▁▁▁▂▂▃▃▄▅▅▅▇▇██▄▄` |
+| `Heap used before collection` |       10 | 13.2 MiB at 129.5ms |   28 MiB | 46.6 MiB at 674.0ms | 13.2 MiB | 46.6 MiB | `···▁▁▁▂▂▃▃▅▅▅▅▇█████` |

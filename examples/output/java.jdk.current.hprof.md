@@ -122,21 +122,21 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % |    Size |  Nodes | Path                                                                    |
 | ---: | ------: | -----: | ----------------------------------------------------------------------- |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[4]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[3]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[2]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[1]– java.lang.Double[] ←(several paths)– (GC root)` |
 | 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[0]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[1]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[2]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[3]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[4]– java.lang.Double[] ←(several paths)– (GC root)` |
 
 ##### `java.lang.Double[]`
 
-|     % |     Size |  Nodes | Path                                                                                 |
-| ----: | -------: | -----: | ------------------------------------------------------------------------------------ |
-| 28.0% | 1.07 MiB | 28,045 | `java.lang.Double[] ←(several paths)– (GC root)`                                     |
-| <0.1% |    240 B |      6 | `java.lang.Double[] ← (GC root)`                                                     |
-| <0.1% |     40 B |      1 | `java.lang.Double[] ←[39101]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
-| <0.1% |     40 B |      1 | `java.lang.Double[] ←[39100]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
-| <0.1% |     40 B |      1 | `java.lang.Double[] ←[39099]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+|     % |     Size |  Nodes | Path                                                                                |
+| ----: | -------: | -----: | ----------------------------------------------------------------------------------- |
+| 28.0% | 1.07 MiB | 28,045 | `java.lang.Double[] ←(several paths)– (GC root)`                                    |
+| <0.1% |    240 B |      6 | `java.lang.Double[] ← (GC root)`                                                    |
+| <0.1% |     40 B |      1 | `java.lang.Double[] ←[6250]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+| <0.1% |     40 B |      1 | `java.lang.Double[] ←[6251]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+| <0.1% |     40 B |      1 | `java.lang.Double[] ←[6252]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
 
 ##### `byte[]`
 
@@ -160,13 +160,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `java.util.LinkedHashMap`
 
-|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                                                      |
-| ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  0.1% | 552 B |     8 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                              |
-| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[44]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[43]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[42]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[42]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                      |
+| ----: | ----: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  0.1% | 552 B |     8 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                              |
+| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[0]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[1]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[3]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 138 B |     2 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[6]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
 
 ##### `java.lang.String`
 
@@ -200,73 +200,73 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `java.util.concurrent.ConcurrentHashMap$Node`
 
-|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  0.1% | 196 B |     7 | `java.util.concurrent.ConcurrentHashMap$Node ←[0]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.permsMap– java.security.Permissions ←.permissions– java.security.ProtectionDomain ←(several paths)– (GC root)`                                                                                                                                                                                                   |
-| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[12]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.perms– java.io.FilePermissionCollection ←.val– java.util.concurrent.ConcurrentHashMap$Node ←[0]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.permsMap– java.security.Permissions ←.permissions– java.security.ProtectionDomain ←(several paths)– (GC root)` |
-| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[6]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                                                                                                                                                                                                                            |
-| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[12]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                                                                                                                                                                                                                           |
-| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[16]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                                                                                                                                                                                                                           |
+|     % |  Size | Nodes | Path                                                                                                                                                                                                                                                              |
+| ----: | ----: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  0.1% | 196 B |     7 | `java.util.concurrent.ConcurrentHashMap$Node ←[0]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.permsMap– java.security.Permissions ←.permissions– java.security.ProtectionDomain ←(several paths)– (GC root)` |
+| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[6]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                          |
+| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[12]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                         |
+| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[16]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                         |
+| <0.1% |  56 B |     2 | `java.util.concurrent.ConcurrentHashMap$Node ←[32]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                         |
 
 ##### `java.util.HashMap$Node[]`
 
-|     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                               |
-| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 35.6% |   64 KiB |     2 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                                                                        |
-|  5.4% | 9.63 KiB |    50 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.exportedPackages– java.lang.Module ←(several paths)– (GC root)`                                                                                                                                                                                                                                             |
-|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←(several paths)– (GC root)`                                                                                                                                                                                                                                                                                  |
-|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.lookup– sun.text.resources.cldr.FormatData ←(several paths)– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.cacheList– class sun.util.resources.Bundles`                                                                                                   |
-|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.lookup– sun.text.resources.cldr.FormatData_en ←.referent– sun.util.resources.Bundles$BundleReference ←.val– java.util.concurrent.ConcurrentHashMap$Node ←[17]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.cacheList– class sun.util.resources.Bundles` |
+|     % |     Size | Nodes | Path                                                                                                                                                                                                                                                             |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 35.6% |   64 KiB |     2 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                      |
+|  5.4% | 9.63 KiB |    50 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.exportedPackages– java.lang.Module ←(several paths)– (GC root)`                                                                                                                                           |
+|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←(several paths)– (GC root)`                                                                                                                                                                                |
+|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.map– java.util.HashSet ←.c– java.util.Collections$UnmodifiableSet ←.ZONE_IDS– class java.time.zone.ZoneRulesProvider`                                                                                     |
+|  4.5% |    8 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.lookup– sun.text.resources.cldr.FormatData ←(several paths)– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.cacheList– class sun.util.resources.Bundles` |
 
 ##### `java.util.concurrent.ConcurrentHashMap$Node[]`
 
 |     % |   Size | Nodes | Path                                                                                                                                                                                                                                 |
 | ----: | -----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 13.2% | 16 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
-| 13.2% | 16 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.parallelLockMap– jdk.internal.loader.ClassLoaders$AppClassLoader ←(several paths)– (GC root)`                                       |
 | 13.2% | 16 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←(several paths)– (GC root)`                                                                                                          |
-|  6.6% |  8 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.parallelLockMap– java.net.URLClassLoader`                                                                                           |
+| 13.2% | 16 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.parallelLockMap– jdk.internal.loader.ClassLoaders$AppClassLoader ←(several paths)– (GC root)`                                       |
+| 13.2% | 16 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
+|  6.6% |  8 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.ZONES– class java.time.zone.ZoneRulesProvider`                                                                                      |
 |  6.6% |  8 KiB |     1 | `java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.name2enum– class sun.security.util.KnownOIDs`                                                                                       |
 
 ##### `java.util.LinkedHashMap$Entry`
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                             |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 18.2% | 10.4 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 18.2% | 10.4 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                                                |
-| 13.4% | 7.61 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+| 18.2% | 10.4 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 13.4% | 7.61 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+| 13.4% | 7.61 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 |  5.5% | 3.14 KiB |    73 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                                     |
 
 ##### `char[]`
 
 |     % |     Size | Nodes | Path                                                                                               |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------- |
-| 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←(several paths)– (GC root)`   |
 | 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←.out– class java.lang.System` |
+| 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←(several paths)– (GC root)`   |
 | 23.0% | 11.8 KiB |     1 | `char[] ←.Y– class java.lang.CharacterData00`                                                      |
 |  7.8% |    4 KiB |     1 | `char[] ←.X– class java.lang.CharacterData00`                                                      |
 |  4.0% | 2.06 KiB |     1 | `char[] ←.B– class java.lang.CharacterData00`                                                      |
 
 ##### `java.lang.Class`
 
-|     % |     Size | Nodes | Path                                                                                                                                               |
-| ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 73.4% | 33.2 KiB | 1,487 | `java.lang.Class ← (GC root)`                                                                                                                      |
-|  1.8% |    844 B |    73 | `java.lang.Class ←(several paths)– (GC root)`                                                                                                      |
-|  1.2% |    544 B |    57 | `java.lang.Class ←.clazz– java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                          |
-|  0.7% |    304 B |   295 | `java.lang.Class (unreachable)`                                                                                                                    |
-|  0.5% |    224 B |     1 | `class scala.package$ ←[35]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader ←(several paths)– (GC root)` |
+|     % |     Size | Nodes | Path                                                                                                                      |
+| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------- |
+| 73.4% | 33.2 KiB | 1,487 | `java.lang.Class ← (GC root)`                                                                                             |
+|  1.8% |    844 B |    73 | `java.lang.Class ←(several paths)– (GC root)`                                                                             |
+|  1.2% |    544 B |    57 | `java.lang.Class ←.clazz– java.lang.invoke.MemberName ←.vmentry– java.lang.invoke.LambdaForm ←(several paths)– (GC root)` |
+|  0.7% |    304 B |   295 | `java.lang.Class (unreachable)`                                                                                           |
+|  0.5% |    224 B |     1 | `class scala.package$ ←[84]– java.lang.Object[] ←.elementData– java.util.ArrayList ←.classes– java.net.URLClassLoader`    |
 
 ##### `java.util.jar.Attributes`
 
-|     % | Size | Nodes | Path                                                                                                                                                                                                                                                                                       |
-| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|  0.1% | 64 B |     8 | `java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                              |
-| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[44]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[43]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[42]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                |
-| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[42]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                                                                                                                                                                       |
+| ----: | ---: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  0.1% | 64 B |     8 | `java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                              |
+| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[0]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[1]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[3]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% | 16 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[6]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
 
 ##### `java.lang.ref.SoftReference[]`
 
@@ -307,13 +307,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `jdk.internal.util.WeakReferenceKey`
 
-|    % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                              |
-| ---: | -------: | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.6% | 1.02 KiB |    29 | `jdk.internal.util.WeakReferenceKey ←(several paths)– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType`                                                                                                                                              |
-| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[39]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
-| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[32]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
-| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[27]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
-| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[24]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
+|    % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                             |
+| ---: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.6% | 1.02 KiB |    29 | `jdk.internal.util.WeakReferenceKey ←(several paths)– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType`                                                                                                                                             |
+| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[0]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
+| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[1]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
+| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[2]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
+| 0.1% |     36 B |     1 | `jdk.internal.util.WeakReferenceKey ←.key– java.util.concurrent.ConcurrentHashMap$Node ←[3]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.util.ReferencedKeyMap ←.map– jdk.internal.util.ReferencedKeySet ←.internTable– class java.lang.invoke.MethodType` |
 
 ##### `java.lang.String[]`
 
@@ -343,7 +343,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 17.9% | 3.05 KiB |     6 | `java.lang.invoke.MethodHandle[] ←.invokers– java.lang.invoke.Invokers ←.invokers– java.lang.invoke.MethodType`                             |
 | 11.8% |    2 KiB |     1 | `java.lang.invoke.MethodHandle[] ←.ARRAYS– class java.lang.invoke.MethodHandleImpl`                                                         |
 |  1.9% |    336 B |     7 | `java.lang.invoke.MethodHandle[] ←.transformHelpers– java.lang.invoke.BoundMethodHandle$SpeciesData ←(several paths)– (GC root)`            |
-|  0.5% |     80 B |     1 | `java.lang.invoke.MethodHandle[] ←.ZERO_MHS– class java.lang.invoke.MethodHandles`                                                          |
+|  0.5% |     80 B |     1 | `java.lang.invoke.MethodHandle[] ←.IDENTITY_MHS– class java.lang.invoke.MethodHandles`                                                      |
 
 ##### `long[]`
 
@@ -353,7 +353,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 18.1% | 2.82 KiB |     1 | `long[] ←(several paths)– (GC root)`                                                                         |
 |  8.9% | 1.38 KiB |     1 | `long[] ←.savingsInstantTransitions– java.time.zone.ZoneRules ←(several paths)– (GC root)`                   |
 |  1.9% |    296 B |     1 | `long[] ←.bitsPerDigit– class java.math.BigInteger`                                                          |
-|  1.6% |    256 B |     1 | `long[] ←[3]– java.lang.Object[] ←.backtrace– java.lang.OutOfMemoryError ←[1]– java.lang.OutOfMemoryError[]` |
+|  1.6% |    256 B |     1 | `long[] ←[3]– java.lang.Object[] ←.backtrace– java.lang.OutOfMemoryError ←[0]– java.lang.OutOfMemoryError[]` |
 
 ##### `java.lang.invoke.LambdaForm$Name`
 
@@ -379,11 +379,11 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 |    % | Size | Nodes | Path                                                                                     |
 | ---: | ---: | ----: | ---------------------------------------------------------------------------------------- |
-| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.HoldInstructionCode– class sun.security.util.KnownOIDs`   |
-| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.ReasonCode– class sun.security.util.KnownOIDs`            |
-| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.CRLNumber– class sun.security.util.KnownOIDs`             |
-| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.BasicConstraints– class sun.security.util.KnownOIDs`      |
-| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.IssuerAlternativeName– class sun.security.util.KnownOIDs` |
+| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.AES– class sun.security.util.KnownOIDs`                   |
+| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.AES_128$CBC$NoPadding– class sun.security.util.KnownOIDs` |
+| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.AES_128$CFB$NoPadding– class sun.security.util.KnownOIDs` |
+| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.AES_128$ECB$NoPadding– class sun.security.util.KnownOIDs` |
+| 0.4% | 40 B |     1 | `sun.security.util.KnownOIDs ←.AES_128$GCM$NoPadding– class sun.security.util.KnownOIDs` |
 
 ##### `java.util.concurrent.ConcurrentHashMap`
 
@@ -392,8 +392,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 5.7% | 588 B |     7 | `java.util.concurrent.ConcurrentHashMap ←.permsMap– java.security.Permissions ←.permissions– java.security.ProtectionDomain ←(several paths)– (GC root)`                                                                                                                                                                                                  |
 | 5.7% | 588 B |     7 | `java.util.concurrent.ConcurrentHashMap ←.perms– java.io.FilePermissionCollection ←.val– java.util.concurrent.ConcurrentHashMap$Node ←[0]– java.util.concurrent.ConcurrentHashMap$Node[] ←.table– java.util.concurrent.ConcurrentHashMap ←.permsMap– java.security.Permissions ←.permissions– java.security.ProtectionDomain ←(several paths)– (GC root)` |
 | 2.5% | 252 B |     3 | `java.util.concurrent.ConcurrentHashMap ←.map– jdk.internal.module.ServicesCatalog ←(several paths)– (GC root)`                                                                                                                                                                                                                                           |
-| 0.8% |  84 B |     1 | `java.util.concurrent.ConcurrentHashMap ←.cache– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)`                                                                                                                                                                                                                              |
-| 0.8% |  84 B |     1 | `java.util.concurrent.ConcurrentHashMap ←.map– java.util.Properties ←.props– class java.lang.System`                                                                                                                                                                                                                                                      |
+| 0.8% |  84 B |     1 | `java.util.concurrent.ConcurrentHashMap ←.CACHE– class java.time.format.DateTimeTextProvider`                                                                                                                                                                                                                                                             |
+| 0.8% |  84 B |     1 | `java.util.concurrent.ConcurrentHashMap ←.CACHE– class java.time.format.DecimalStyle`                                                                                                                                                                                                                                                                     |
 
 ##### `java.lang.reflect.Field`
 
@@ -408,8 +408,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 23.0% | 2.06 KiB |    49 | `java.lang.invoke.DirectMethodHandle ←(several paths)– (GC root)`                                                                                                                                                             |
 |  1.9% |    172 B |     4 | `java.lang.invoke.DirectMethodHandle (unreachable)`                                                                                                                                                                           |
 |  1.4% |    129 B |     3 | `java.lang.invoke.DirectMethodHandle ←.e0– java.util.ImmutableCollections$List12 ←.factories– java.lang.invoke.BoundMethodHandle$SpeciesData ←(several paths)– (GC root)`                                                     |
-|  0.9% |     86 B |     2 | `java.lang.invoke.DirectMethodHandle ←.target– java.lang.invoke.MethodHandleImpl$AsVarargsCollector ←[4]– java.lang.Object[] ←.<resolved_references>– class scala.collection.mutable.ArrayBuffer ←(several paths)– (GC root)` |
 |  0.9% |     86 B |     2 | `java.lang.invoke.DirectMethodHandle ←[3]– java.lang.Object[] ←.<resolved_references>– class scala.collection.mutable.ArrayBuffer ←(several paths)– (GC root)`                                                                |
+|  0.9% |     86 B |     2 | `java.lang.invoke.DirectMethodHandle ←.target– java.lang.invoke.MethodHandleImpl$AsVarargsCollector ←[4]– java.lang.Object[] ←.<resolved_references>– class scala.collection.mutable.ArrayBuffer ←(several paths)– (GC root)` |
 
 ##### `java.lang.module.ModuleDescriptor$Exports`
 
@@ -436,10 +436,10 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                         |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------ |
 | 94.0% | 7.88 KiB |    63 | `java.net.URI ←(several paths)– (GC root)`                                                                   |
-|  1.5% |    128 B |     1 | `java.net.URI ←.benchmarkMetadataUri– class org.renaissance.core.BenchmarkSuite ←(several paths)– (GC root)` |
-|  1.5% |    128 B |     1 | `java.net.URI ←.moduleMetadataUri– class org.renaissance.core.BenchmarkSuite ←(several paths)– (GC root)`    |
 |  1.5% |    128 B |     1 | `java.net.URI ←.moduleMetadataUri– class org.renaissance.core.Launcher`                                      |
+|  1.5% |    128 B |     1 | `java.net.URI ←.benchmarkMetadataUri– class org.renaissance.core.BenchmarkSuite ←(several paths)– (GC root)` |
 |  1.5% |    128 B |     1 | `java.net.URI ←.location– jdk.internal.module.ModuleReferenceImpl ←(several paths)– (GC root)`               |
+|  1.5% |    128 B |     1 | `java.net.URI ←.moduleMetadataUri– class org.renaissance.core.BenchmarkSuite ←(several paths)– (GC root)`    |
 
 ##### `java.lang.invoke.LambdaForm$Name[]`
 
@@ -449,7 +449,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  6.9% |    576 B |    14 | `java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←.referent– java.lang.ref.SoftReference ←[15]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`                                                                                                      |
 |  4.6% |    384 B |     6 | `java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←.referent– java.lang.ref.SoftReference ←[10]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`                                                                                                      |
 |  1.4% |    120 B |     3 | `java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←.referent– java.lang.invoke.LambdaFormEditor$Transform ←.transformCache– java.lang.invoke.LambdaForm ←.referent– java.lang.ref.SoftReference ←[7]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)` |
-|  1.0% |     88 B |     3 | `java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←.referent– java.lang.ref.SoftReference ←[7]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`                                                                                                       |
+|  1.0% |     88 B |     2 | `java.lang.invoke.LambdaForm$Name[] ←.names– java.lang.invoke.LambdaForm ←.referent– java.lang.invoke.LambdaFormEditor$Transform ←.transformCache– java.lang.invoke.LambdaForm ←(several paths)– (GC root)`                                                                                                                            |
 
 ##### `java.lang.invoke.MethodTypeForm`
 
@@ -471,9 +471,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | 20.1% | 1.56 KiB |    40 | `java.lang.ref.SoftReference ←[2]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`   |
 | 13.1% | 1.02 KiB |    26 | `java.lang.ref.SoftReference ←[1]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`   |
-| 11.6% |    920 B |    23 | `java.lang.ref.SoftReference ←[0]– java.lang.ref.SoftReference[] ←.methodHandles– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)` |
 | 11.6% |    920 B |    23 | `java.lang.ref.SoftReference (unreachable)`                                                                                                    |
-|  7.0% |    560 B |    14 | `java.lang.ref.SoftReference ←[15]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`  |
+| 11.6% |    920 B |    23 | `java.lang.ref.SoftReference ←[0]– java.lang.ref.SoftReference[] ←.methodHandles– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)` |
+|  7.0% |    560 B |    14 | `java.lang.ref.SoftReference ←[3]– java.lang.ref.SoftReference[] ←.lambdaForms– java.lang.invoke.MethodTypeForm ←(several paths)– (GC root)`   |
 
 ##### `java.lang.invoke.DirectMethodHandle$Constructor`
 
@@ -483,7 +483,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 3.9% | 295 B |     5 | `java.lang.invoke.DirectMethodHandle$Constructor ←(several paths)– (GC root)`                                                                                               |
 | 1.6% | 118 B |     2 | `java.lang.invoke.DirectMethodHandle$Constructor ←[15]– java.lang.Object[] ←.<resolved_references>– class scala.collection.mutable.ArrayBuffer ←(several paths)– (GC root)` |
 | 0.8% |  59 B |     1 | `java.lang.invoke.DirectMethodHandle$Constructor ←[4]– java.lang.Object[] ←.<resolved_references>– class java.lang.WeakPairMap`                                             |
-| 0.8% |  59 B |     1 | `java.lang.invoke.DirectMethodHandle$Constructor ←[9]– java.lang.Object[] ←.<resolved_references>– class scopt.Validation$ ←(several paths)– (GC root)`                     |
+| 0.8% |  59 B |     1 | `java.lang.invoke.DirectMethodHandle$Constructor ←[17]– java.lang.Object[] ←.<resolved_references>– class java.lang.management.ManagementFactory$PlatformMBeanFinder`       |
 
 ##### `java.util.concurrent.ForkJoinTask[]`
 
@@ -515,8 +515,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |     Size | Nodes | Path                                                                                                                                                  |
 | ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 80.0% | 1.94 KiB |     8 | `java.lang.invoke.MemberName[] ←.memberName_table– java.lang.invoke.VarForm ←(several paths)– (GC root)`                                              |
-| 10.0% |    248 B |     1 | `java.lang.invoke.MemberName[] ←.memberName_table– java.lang.invoke.VarForm ←.FORM– class java.lang.invoke.VarHandleReferences$FieldInstanceReadOnly` |
 | 10.0% |    248 B |     1 | `java.lang.invoke.MemberName[] ←.memberName_table– java.lang.invoke.VarForm ←.FORM– class java.lang.invoke.VarHandleBooleans$FieldInstanceReadOnly`   |
+| 10.0% |    248 B |     1 | `java.lang.invoke.MemberName[] ←.memberName_table– java.lang.invoke.VarForm ←.FORM– class java.lang.invoke.VarHandleReferences$FieldInstanceReadOnly` |
 
 ##### `java.lang.Long`
 
@@ -530,13 +530,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `java.lang.Integer`
 
-|    % | Size | Nodes | Path                                                                                                                                                                                                                                                         |
-| ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2.9% | 32 B |     8 | `java.lang.Integer ←(several paths)– (GC root)`                                                                                                                                                                                                              |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[5]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[4]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[3]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[2]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
+|    % | Size | Nodes | Path                                                                                        |
+| ---: | ---: | ----: | ------------------------------------------------------------------------------------------- |
+| 2.9% | 32 B |     8 | `java.lang.Integer ←(several paths)– (GC root)`                                             |
+| 0.4% |  4 B |     1 | `java.lang.Integer ← (GC root)`                                                             |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[0]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[1]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[2]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
 
 ##### `java.lang.Short`
 
@@ -688,23 +688,23 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `java.lang.Double[]`
 
-|     % |     Size |  Nodes | Path                                                                                 |
-| ----: | -------: | -----: | ------------------------------------------------------------------------------------ |
-| 28.0% | 2.14 MiB | 28,045 | `java.lang.Double[] ←(several paths)– (GC root)`                                     |
-| <0.1% |    480 B |      6 | `java.lang.Double[] ← (GC root)`                                                     |
-| <0.1% |     80 B |      1 | `java.lang.Double[] ←[39101]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
-| <0.1% |     80 B |      1 | `java.lang.Double[] ←[39100]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
-| <0.1% |     80 B |      1 | `java.lang.Double[] ←[39099]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+|     % |     Size |  Nodes | Path                                                                                |
+| ----: | -------: | -----: | ----------------------------------------------------------------------------------- |
+| 28.0% | 2.14 MiB | 28,045 | `java.lang.Double[] ←(several paths)– (GC root)`                                    |
+| <0.1% |    480 B |      6 | `java.lang.Double[] ← (GC root)`                                                    |
+| <0.1% |     80 B |      1 | `java.lang.Double[] ←[6250]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+| <0.1% |     80 B |      1 | `java.lang.Double[] ←[6251]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
+| <0.1% |     80 B |      1 | `java.lang.Double[] ←[6252]– java.lang.Object[] ←.elementData– java.util.ArrayList` |
 
 ##### `java.lang.Double`
 
 |    % |    Size |  Nodes | Path                                                                    |
 | ---: | ------: | -----: | ----------------------------------------------------------------------- |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[4]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[3]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[2]– java.lang.Double[] ←(several paths)– (GC root)` |
-| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[1]– java.lang.Double[] ←(several paths)– (GC root)` |
 | 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[0]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[1]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[2]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[3]– java.lang.Double[] ←(several paths)– (GC root)` |
+| 5.6% | 219 KiB | 28,045 | `java.lang.Double ←[4]– java.lang.Double[] ←(several paths)– (GC root)` |
 
 ##### `java.util.HashMap$Node[]`
 
@@ -713,8 +713,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 59.7% |  981 KiB |     2 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`         |
 | 12.0% |  198 KiB |     8 | `java.util.HashMap$Node[] ←.table– java.util.HashMap`                                                                                                                                               |
 |  5.7% |   93 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←(several paths)– (GC root)`                                                                                                                   |
-|  4.3% | 70.6 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 |  4.3% | 70.6 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+|  4.3% | 70.6 KiB |     1 | `java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 
 ##### `java.util.HashMap`
 
@@ -723,8 +723,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 60.0% |  982 KiB |     8 | `java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`         |
 | 12.1% |  199 KiB |     9 | `java.util.HashMap ← (GC root)`                                                                                                                                   |
 |  5.7% | 93.1 KiB |     1 | `java.util.HashMap ←(several paths)– (GC root)`                                                                                                                   |
-|  4.3% | 70.7 KiB |     1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 |  4.3% | 70.7 KiB |     1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+|  4.3% | 70.7 KiB |     1 | `java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 
 ##### `byte[]`
 
@@ -820,11 +820,11 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |    % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                             |
 | ---: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 4.9% |   27 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 4.9% |   27 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                                                |
+| 4.9% |   27 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 3.5% | 19.5 KiB |     8 | `java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                                     |
-| 3.5% | 19.4 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 | 3.5% | 19.4 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+| 3.5% | 19.4 KiB |     1 | `java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 
 ##### `java.util.concurrent.ConcurrentHashMap$Node`
 
@@ -838,13 +838,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `java.util.jar.Attributes`
 
-|     % |     Size | Nodes | Path                                                                                                                                                                                                                                                        |
-| ----: | -------: | ----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|  4.3% | 19.6 KiB |     8 | `java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                               |
-|  0.1% |    411 B |    13 | `java.lang.String ←(several java.util.jar.Attributes paths)– (GC root)`                                                                                                                                                                                     |
-| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[44]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
-| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[43]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
-| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[42]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+|     % |     Size | Nodes | Path                                                                                                                                                                                                                                                       |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  4.3% | 19.6 KiB |     8 | `java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                              |
+|  0.1% |    411 B |    13 | `java.lang.String ←(several java.util.jar.Attributes paths)– (GC root)`                                                                                                                                                                                    |
+| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[0]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[1]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
+| <0.1% |    154 B |     2 | `java.util.jar.Attributes ←.value– java.util.HashMap$Node ←[3]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.entries– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)` |
 
 ##### `int[]`
 
@@ -879,27 +879,27 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                                                |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------- |
-| 50.0% | 70.7 KiB |     1 | `org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 | 50.0% | 70.7 KiB |     1 | `org.renaissance.core.ModuleLoader ← (GC root)`                                                                     |
+| 50.0% | 70.7 KiB |     1 | `org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 
 ##### `java.util.LinkedHashSet`
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                              |
 | ----: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 19.4% |   27 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 19.4% |   27 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                                                |
-| 14.0% | 19.4 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+| 19.4% |   27 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 14.0% | 19.4 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
-|  6.3% | 8.75 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[30]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
+| 14.0% | 19.4 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+|  6.3% | 8.75 KiB |     1 | `java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[30]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                                                |
 
 ##### `java.util.LinkedHashMap$Entry`
 
 |     % |     Size | Nodes | Path                                                                                                                                                                                                                                                                                                                                                                             |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 16.8% | 22.7 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 16.8% | 22.7 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                                                |
-| 12.7% | 17.2 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
+| 16.8% | 22.7 KiB |   241 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←[19]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite`                                |
 | 12.7% | 17.2 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader`                                                                                 |
+| 12.7% | 17.2 KiB |   177 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.LinkedHashSet ←.value– java.util.HashMap$Node ←.next– java.util.HashMap$Node ←[21]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.jarResourcePathsByModule– org.renaissance.core.ModuleLoader ←.value– java.util.Optional ←.moduleLoader– org.renaissance.core.BenchmarkSuite` |
 | 11.8% | 15.9 KiB |    73 | `java.util.LinkedHashMap$Entry ←(several paths)– java.util.LinkedHashMap ←.map– java.util.jar.Attributes ←.attr– java.util.jar.Manifest ←.referent– java.lang.ref.SoftReference ←.manRef– java.util.jar.JarFile ←(several paths)– (GC root)`                                                                                                                                     |
 
 ##### `java.time.zone.TzdbZoneRulesProvider`
@@ -916,7 +916,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 |  0.5% |    480 B |    20 | `org.renaissance.core.BenchmarkDescriptor ←(several paths)– (GC root)`                                                                                                                            |
 | <0.1% |     40 B |     1 | `scala.collection.convert.JavaCollectionWrappers$MutableMapWrapper ←(several org.renaissance.core.BenchmarkDescriptor paths)– (GC root)`                                                          |
 | <0.1% |     24 B |     1 | `org.renaissance.core.BenchmarkDescriptor ← (GC root)`                                                                                                                                            |
-| <0.1% |     24 B |     1 | `org.renaissance.core.BenchmarkDescriptor ←.value– java.util.HashMap$Node ←[54]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.benchmarkDescriptors– org.renaissance.core.BenchmarkSuite` |
+| <0.1% |     24 B |     1 | `org.renaissance.core.BenchmarkDescriptor ←.value– java.util.HashMap$Node ←[15]– java.util.HashMap$Node[] ←.table– java.util.HashMap ←.benchmarkDescriptors– org.renaissance.core.BenchmarkSuite` |
 
 ##### `byte[][]`
 
@@ -958,8 +958,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 |     % |     Size | Nodes | Path                                                                                               |
 | ----: | -------: | ----: | -------------------------------------------------------------------------------------------------- |
-| 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←(several paths)– (GC root)`   |
 | 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←.out– class java.lang.System` |
+| 31.2% |   16 KiB |     1 | `char[] ←.cb– java.io.BufferedWriter ←.textOut– java.io.PrintStream ←(several paths)– (GC root)`   |
 | 23.0% | 11.8 KiB |     1 | `char[] ←.Y– class java.lang.CharacterData00`                                                      |
 |  7.8% |    4 KiB |     1 | `char[] ←.X– class java.lang.CharacterData00`                                                      |
 |  4.0% | 2.06 KiB |     1 | `char[] ←.B– class java.lang.CharacterData00`                                                      |
@@ -1015,7 +1015,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 18.1% | 2.82 KiB |     1 | `long[] ←(several paths)– (GC root)`                                                                         |
 |  8.9% | 1.38 KiB |     1 | `long[] ←.savingsInstantTransitions– java.time.zone.ZoneRules ←(several paths)– (GC root)`                   |
 |  1.9% |    296 B |     1 | `long[] ←.bitsPerDigit– class java.math.BigInteger`                                                          |
-|  1.6% |    256 B |     1 | `long[] ←[3]– java.lang.Object[] ←.backtrace– java.lang.OutOfMemoryError ←[1]– java.lang.OutOfMemoryError[]` |
+|  1.6% |    256 B |     1 | `long[] ←[3]– java.lang.Object[] ←.backtrace– java.lang.OutOfMemoryError ←[0]– java.lang.OutOfMemoryError[]` |
 
 ##### `java.lang.Class[]`
 
@@ -1064,13 +1064,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `java.lang.Integer`
 
-|    % | Size | Nodes | Path                                                                                                                                                                                                                                                         |
-| ---: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2.9% | 32 B |     8 | `java.lang.Integer ←(several paths)– (GC root)`                                                                                                                                                                                                              |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[5]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[4]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[3]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
-| 0.4% |  4 B |     1 | `java.lang.Integer ←[2]– java.lang.Object[] ←.elements– java.util.ImmutableCollections$ListN ←.TRANSFORM_MODS– java.lang.invoke.BoundMethodHandle$Specializer$Factory ←.factory– java.lang.invoke.BoundMethodHandle$Specializer ←(several paths)– (GC root)` |
+|    % | Size | Nodes | Path                                                                                        |
+| ---: | ---: | ----: | ------------------------------------------------------------------------------------------- |
+| 2.9% | 32 B |     8 | `java.lang.Integer ←(several paths)– (GC root)`                                             |
+| 0.4% |  4 B |     1 | `java.lang.Integer ← (GC root)`                                                             |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[0]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[1]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
+| 0.4% |  4 B |     1 | `java.lang.Integer ←[2]– java.lang.Integer[] ←.cache– class java.lang.Integer$IntegerCache` |
 
 ##### `java.lang.Short`
 

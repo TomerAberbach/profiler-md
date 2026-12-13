@@ -1697,8 +1697,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ----: | ------------------------------------ | ------------------------------------------------------- |
 | 97.5% |  2.2ms | 3,239 | `Command.parse_args`                 | `/venv/lib/python3.13/site-packages/click/core.py:1367` |
 |  0.7% | 14.8µs |     3 | `Context.__init__`                   | `/venv/lib/python3.13/site-packages/click/core.py:345`  |
-|  0.4% |  8.3µs |     3 | `contextmanager.<locals>.helper`     | `/usr/local/lib/python3.13/contextlib.py:303`           |
 |  0.4% |  8.3µs |     7 | `_GeneratorContextManager.__enter__` | `/usr/local/lib/python3.13/contextlib.py:136`           |
+|  0.4% |  8.3µs |     3 | `contextmanager.<locals>.helper`     | `/usr/local/lib/python3.13/contextlib.py:303`           |
 |  0.1% |  2.5µs |     6 | `_GeneratorContextManager.__exit__`  | `/usr/local/lib/python3.13/contextlib.py:145`           |
 
 ##### `Command.parse_args` (`/venv/lib/python3.13/site-packages/click/core.py:1367`)

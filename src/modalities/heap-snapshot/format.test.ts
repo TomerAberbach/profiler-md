@@ -36,7 +36,7 @@ import {
   selfSizeTables,
   SEVERAL_PATHS_NOTE,
 } from './testing.ts'
-import type { HeapSnapshotGraphNode } from './testing.ts'
+import type { HeapSnapshotGraphEdge, HeapSnapshotGraphNode } from './testing.ts'
 import type { HeapSnapshot, HeapSnapshotNodeCategory } from './type.ts'
 
 const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
@@ -121,6 +121,162 @@ describe(`formatHeapSnapshot`, () => {
     ])
   })
 
+  test.each([
+    { order: `in order`, names: [`Apple`, `Banana`] },
+    { order: `in reverse order`, names: [`Banana`, `Apple`] },
+  ])(
+    `ranks constructors, functions, and strings of one size by name when recorded $order`,
+    ({ names }) => {
+      const entity = (name: string) => ({
+        name,
+        selfSize: 10,
+        retainedSize: 10,
+        instanceCount: 1,
+      })
+      const snapshot = makeAggregatedHeapSnapshot({
+        constructors: names.map(name =>
+          makeAggregatedHeapSnapshotConstructor(entity(name)),
+        ),
+        functions: names.map(name =>
+          makeAggregatedHeapSnapshotFunction(entity(name)),
+        ),
+        strings: names.map(value =>
+          makeAggregatedHeapSnapshotString({ value, selfSize: 10 }),
+        ),
+      })
+
+      const md = heapSnapshotToMd(
+        snapshot,
+        resolveProfileToMdOptions({ topN: 1 }),
+      )
+
+      expect(selfSizeTables(md)).toStrictEqual([
+        [
+          {
+            '%': `16.7%`,
+            Size: `10 B`,
+            Instances: `1`,
+            Constructor: `Apple`,
+          },
+        ],
+      ])
+      expect(functionTables(md)).toStrictEqual([
+        [
+          {
+            '%': `16.7%`,
+            Retained: `10 B`,
+            Self: `10 B`,
+            Instances: `1`,
+            Paths: `1`,
+            Name: `Apple`,
+            'Example path': `(unknown) ← (GC root)`,
+          },
+        ],
+      ])
+      expect(largestStringsTables(md)).toStrictEqual([
+        [
+          {
+            '%': `16.7%`,
+            Size: `10 B`,
+            Instances: `1`,
+            Paths: `1`,
+            Value: `Apple`,
+            'Example path': `(unknown) ← (GC root)`,
+          },
+        ],
+      ])
+    },
+  )
+
+  test(`ranks a constructor's retainer paths of one size by length, then by edge, with elements in index order`, () => {
+    const pathBy = (...edges: RetainerPathEdge[]) =>
+      edges.map(edge => ({ edge, retainer: { id: 0, name: `Holder` } }))
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        constructors: [
+          makeAggregatedHeapSnapshotConstructor({
+            name: `Item`,
+            selfSize: 50,
+            retainedSize: 50,
+            instanceCount: 5,
+          }),
+        ],
+        instanceSizes: [10, 10, 10, 10, 10],
+      }),
+      ...makeRetainerHops([
+        pathBy(
+          { type: `element`, index: 0 },
+          { type: `property`, name: `first` },
+        ),
+        pathBy({ type: `property`, name: `last` }),
+        pathBy({ type: `element`, index: 10 }),
+        pathBy({ type: `property`, name: `first` }),
+        pathBy({ type: `element`, index: 9 }),
+      ]),
+    }
+
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
+
+    const row = (path: string) => ({
+      '%': `20.0%`,
+      Size: `10 B`,
+      Nodes: `1`,
+      Path: path,
+    })
+    expect(selfSizeRetainerPathTables(md, `Item`)).toStrictEqual([
+      [
+        row(`Item ←[9]– Holder`),
+        row(`Item ←[10]– Holder`),
+        row(`Item ←.first– Holder`),
+        row(`Item ←.last– Holder`),
+        row(`Item ←[0]– Holder ←.first– Holder`),
+      ],
+    ])
+  })
+
+  test(`ranks a constructor's retainer paths of one size and length by the outermost edge that differs`, () => {
+    const pathBy = (...names: string[]) =>
+      names.map(name => ({
+        edge: { type: `property`, name } as const,
+        retainer: { id: 0, name: `Node` },
+      }))
+    const snapshot = {
+      ...makeAggregatedHeapSnapshot({
+        constructors: [
+          makeAggregatedHeapSnapshotConstructor({
+            name: `Item`,
+            selfSize: 30,
+            retainedSize: 30,
+            instanceCount: 3,
+          }),
+        ],
+        instanceSizes: [10, 10, 10],
+      }),
+      ...makeRetainerHops([
+        pathBy(`a`, `next`, `next`, `next`, `next`, `third`),
+        pathBy(`b`, `next`, `next`, `next`, `next`, `first`),
+        pathBy(`a`, `next`, `next`, `next`, `next`, `second`),
+      ]),
+    }
+
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
+
+    const row = (path: string) => ({
+      '%': `33.3%`,
+      Size: `10 B`,
+      Nodes: `1`,
+      Path: path,
+    })
+    const middle = `←.next– Node ←.next– Node ←.next– Node ←.next– Node`
+    expect(selfSizeRetainerPathTables(md, `Item`)).toStrictEqual([
+      [
+        row(`Item ←.b– Node ${middle} ←.first– Node`),
+        row(`Item ←.a– Node ${middle} ←.second– Node`),
+        row(`Item ←.a– Node ${middle} ←.third– Node`),
+      ],
+    ])
+  })
+
   test(`merges the strings that share a value`, () => {
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
     const holder = [{ edge, retainer: { id: 0, name: `Holder` } }]
@@ -156,6 +312,78 @@ describe(`formatHeapSnapshot`, () => {
           Paths: `1`,
           Value: `b`,
           'Example path': `(unknown) ←.p– Holder`,
+        },
+      ],
+    ])
+  })
+
+  test.each([
+    { retainers: [`B`, `A`, `C`, `C`], expected: `text ←.p– C` },
+    { retainers: [`B`, `A`, `A`, `B`], expected: `text ←.p– A` },
+  ])(
+    `shows the retainer path that the most of a string's instances share, or the first by name: $retainers`,
+    ({ retainers, expected }) => {
+      const snapshot = makeHeapSnapshot({
+        nodes: retainers.flatMap(name => [
+          { name },
+          { name: `text`, type: `string`, selfSize: 10 },
+        ]),
+        edges: retainers.flatMap((_, index): HeapSnapshotGraphEdge[] => [
+          [0, index * 2 + 1],
+          [index * 2 + 1, index * 2 + 2, `p`],
+        ]),
+      })
+
+      const md = heapSnapshotToMd(
+        aggregateHeapSnapshot(snapshot, defaultOptions),
+        defaultOptions,
+      )
+
+      expect(largestStringsTables(md)).toStrictEqual([
+        [expect.objectContaining({ Value: `text`, 'Example path': expected })],
+      ])
+    },
+  )
+
+  test(`shows the retainer path of a function's instance that retains the most, or the first by name of several`, () => {
+    const snapshot = makeHeapSnapshot({
+      nodes: [
+        { name: `Small` },
+        { name: `B` },
+        { name: `A` },
+        { name: `Small` },
+        { name: `render`, type: `function`, selfSize: 10 },
+        { name: `render`, type: `function`, selfSize: 20 },
+        { name: `render`, type: `function`, selfSize: 20 },
+        { name: `render`, type: `function`, selfSize: 10 },
+      ],
+      edges: [
+        [0, 1],
+        [0, 2],
+        [0, 3],
+        [0, 4],
+        [1, 5, `p`],
+        [2, 6, `p`],
+        [3, 7, `p`],
+        [4, 8, `p`],
+      ],
+    })
+
+    const md = heapSnapshotToMd(
+      aggregateHeapSnapshot(snapshot, defaultOptions),
+      defaultOptions,
+    )
+
+    expect(functionTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Retained: `60 B`,
+          Self: `60 B`,
+          Instances: `4`,
+          Paths: `3`,
+          Name: `render`,
+          'Example path': `render ←.p– A`,
         },
       ],
     ])

@@ -53,7 +53,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -74.0% |   -8.20ms |           <0.1% |    11.1ms → 2.9ms | 278 → 264 |  39.9µs → 10.9µs |     8.1ms → 1.4ms | `Safepoint cleanup`                        |
 |  -77.5% |   -4.16ms |           <0.1% |     5.4ms → 1.2ms | 278 → 264 |   19.3µs → 4.6µs |     2.5ms → 0.1ms | `Leaving safepoint`                        |
 |  -92.0% |   -2.35ms |           <0.1% |     2.6ms → 0.2ms |   91 → 86 |   28.1µs → 2.4µs |    1.9ms → 30.0µs | `Concurrent Reset Relocation Set`          |
-|  -52.8% |   -0.95ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`                           |
+|  -52.8% |   -0.96ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`                           |
 |  -31.2% |   -0.26ms |           <0.1% |     0.8ms → 0.6ms |   91 → 86 |    9.0µs → 6.6µs |    0.1ms → 43.0µs | `Pause Relocate Start`                     |
 |  -57.9% |  -44.00µs |           <0.1% |    0.1ms → 32.0µs |   91 → 86 |    0.8µs → 0.4µs |             2.0µs | `Concurrent Mark Free`                     |
 
@@ -64,7 +64,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -81.9% | -52.661s | 223.7% → 153.6% | 1m 4.32s → 11.66s | 458 → 413 | 140.4ms → 28.2ms | 799.8ms → 135.6ms | `Allocation Stall`     |
 |  -89.2% | -18.33ms |    0.1% → <0.1% |    20.5ms → 2.2ms |   91 → 87 |   0.2ms → 25.4µs |     6.9ms → 0.1ms | `Pause Mark Start`     |
 | removed | -12.57ms |    <0.1% → 0.0% |      12.6ms → 0ms |     4 → 0 |      3.1ms → 0ms |       3.4ms → 0ms | `Relocation Stall`     |
-|  -52.8% |  -0.95ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`       |
+|  -52.8% |  -0.96ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`       |
 |  -31.2% |  -0.26ms |           <0.1% |     0.8ms → 0.6ms |   91 → 86 |    9.0µs → 6.6µs |    0.1ms → 43.0µs | `Pause Relocate Start` |
 
 ##### Garbage collection
@@ -146,7 +146,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |          Time |   Count |           Mean |            Max | Parent         |
 | -----: | ------: | -----: | ------------: | ------: | -------------: | -------------: | -------------- |
-| -52.8% | -0.95ms | 100.0% | 1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `At safepoint` |
+| -52.8% | -0.96ms | 100.0% | 1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `At safepoint` |
 
 ##### `Pause Relocate Start`
 
@@ -181,7 +181,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 |  -74.0% |   -8.20ms |           <0.1% |    11.1ms → 2.9ms | 278 → 264 |  39.9µs → 10.9µs |     8.1ms → 1.4ms | `Safepoint cleanup`                        |
 |  -77.5% |   -4.16ms |           <0.1% |     5.4ms → 1.2ms | 278 → 264 |   19.3µs → 4.6µs |     2.5ms → 0.1ms | `Leaving safepoint`                        |
 |  -92.0% |   -2.35ms |           <0.1% |     2.6ms → 0.2ms |   91 → 86 |   28.1µs → 2.4µs |    1.9ms → 30.0µs | `Concurrent Reset Relocation Set`          |
-|  -52.8% |   -0.95ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`                           |
+|  -52.8% |   -0.96ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`                           |
 |  -31.2% |   -0.26ms |           <0.1% |     0.8ms → 0.6ms |   91 → 86 |    9.0µs → 6.6µs |    0.1ms → 43.0µs | `Pause Relocate Start`                     |
 |  -57.9% |  -44.00µs |           <0.1% |    0.1ms → 32.0µs |   91 → 86 |    0.8µs → 0.4µs |             2.0µs | `Concurrent Mark Free`                     |
 
@@ -192,7 +192,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 |  -81.9% | -52.661s | 223.7% → 153.6% | 1m 4.32s → 11.66s | 458 → 413 | 140.4ms → 28.2ms | 799.8ms → 135.6ms | `Allocation Stall`     |
 |  -89.2% | -18.33ms |    0.1% → <0.1% |    20.5ms → 2.2ms |   91 → 87 |   0.2ms → 25.4µs |     6.9ms → 0.1ms | `Pause Mark Start`     |
 | removed | -12.57ms |    <0.1% → 0.0% |      12.6ms → 0ms |     4 → 0 |      3.1ms → 0ms |       3.4ms → 0ms | `Relocation Stall`     |
-|  -52.8% |  -0.95ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`       |
+|  -52.8% |  -0.96ms |           <0.1% |     1.8ms → 0.9ms |   91 → 86 |   19.9µs → 9.9µs |    0.5ms → 23.0µs | `Pause Mark End`       |
 |  -31.2% |  -0.26ms |           <0.1% |     0.8ms → 0.6ms |   91 → 86 |    9.0µs → 6.6µs |    0.1ms → 43.0µs | `Pause Relocate Start` |
 
 ##### Garbage collection
@@ -311,7 +311,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time |   Count |           Mean |            Max | Parent         |
 | -----: | ------: | -----: | ------------: | ------: | -------------: | -------------: | -------------- |
-| -52.8% | -0.95ms | 100.0% | 1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `At safepoint` |
+| -52.8% | -0.96ms | 100.0% | 1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `At safepoint` |
 
 ##### `Pause Relocate Start`
 
@@ -343,7 +343,7 @@ Child spans with the largest change in contribution to each span's total time.
 | Change |    Delta |             % |           Time |   Count |           Mean |            Max | Child                  |
 | -----: | -------: | ------------: | -------------: | ------: | -------------: | -------------: | ---------------------- |
 | -89.2% | -18.33ms | 30.3% → 20.1% | 20.5ms → 2.2ms | 91 → 87 | 0.2ms → 25.4µs |  6.9ms → 0.1ms | `Pause Mark Start`     |
-| -52.8% |  -0.95ms |   2.7% → 7.8% |  1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `Pause Mark End`       |
+| -52.8% |  -0.96ms |   2.7% → 7.8% |  1.8ms → 0.9ms | 91 → 86 | 19.9µs → 9.9µs | 0.5ms → 23.0µs | `Pause Mark End`       |
 | -31.2% |  -0.26ms |   1.2% → 5.1% |  0.8ms → 0.6ms | 91 → 86 |  9.0µs → 6.6µs | 0.1ms → 43.0µs | `Pause Relocate Start` |
 
 ### Count
@@ -355,17 +355,17 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  Change | Delta |             % |     Count | Span                                       |
 | ------: | ----: | ------------: | --------: | ------------------------------------------ |
 |   -9.8% |   -45 | 17.1% → 16.5% | 458 → 413 | `Allocation Stall`                         |
-|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Safepoint`                                |
-|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Reaching safepoint`                       |
-|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Safepoint cleanup`                        |
 |   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `At safepoint`                             |
 |   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Leaving safepoint`                        |
+|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Reaching safepoint`                       |
+|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Safepoint`                                |
+|   -5.0% |   -14 | 10.4% → 10.5% | 278 → 264 | `Safepoint cleanup`                        |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Mark`                          |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Mark Free`                     |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Process Non-Strong References` |
+|   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Relocate`                      |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Reset Relocation Set`          |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Select Relocation Set`         |
-|   -5.5% |    -5 |          3.4% |   91 → 86 | `Concurrent Relocate`                      |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Pause Mark End`                           |
 |   -5.5% |    -5 |          3.4% |   91 → 86 | `Pause Relocate Start`                     |
 |   -4.4% |    -4 |   3.4% → 3.5% |   91 → 87 | `Pause Mark Start`                         |
@@ -388,9 +388,9 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 |  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Mark`                          |
 |  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Mark Free`                     |
 |  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Process Non-Strong References` |
+|  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Relocate`                      |
 |  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Reset Relocation Set`          |
 |  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Select Relocation Set`         |
-|  -5.5% |    -5 | 3.4% | 91 → 86 | `Concurrent Relocate`                      |
 
 ## Longest async spans
 

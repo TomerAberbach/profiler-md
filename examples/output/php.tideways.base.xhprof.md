@@ -429,13 +429,13 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 ###### `dirname` (`<unknown>`)
 
-|     % |  Time | Calls | Caller                      | Location                                       |
-| ----: | ----: | ----: | --------------------------- | ---------------------------------------------- |
-| 99.0% | 1.6ms | 4,709 | `findShortestPath`          | `Composer\Util\Filesystem`                     |
-|  0.4% | 7.0µs |     6 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator`          |
-|  0.4% | 6.0µs |    14 | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`                   |
-|  0.1% | 1.0µs |     1 | `createComposer`            | `Composer\Factory`                             |
-|  0.1% | 1.0µs |     1 | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1718050272` |
+|     % |  Time | Calls | Caller                      | Location                              |
+| ----: | ----: | ----: | --------------------------- | ------------------------------------- |
+| 99.0% | 1.6ms | 4,709 | `findShortestPath`          | `Composer\Util\Filesystem`            |
+|  0.4% | 7.0µs |     6 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator` |
+|  0.4% | 6.0µs |    14 | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`          |
+|  0.1% | 1.0µs |     1 | `createComposer`            | `Composer\Factory`                    |
+|  0.1% | 1.0µs |     1 | `findShortestPathCode`      | `Composer\Util\Filesystem`            |
 
 ###### `rewind` (`FilterIterator`)
 
@@ -1087,8 +1087,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 99.3% |    1.8ms | 4,709 | `findShortestPath`          | `Composer\Util\Filesystem`                     |
 |  0.3% |    6.0µs |    14 | `getSystemCaRootBundlePath` | `Composer\CaBundle\CaBundle`                   |
 |  0.2% |    4.0µs |     6 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator`          |
-|  0.1% |    1.0µs |     1 | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1718050272` |
 |  0.1% |    1.0µs |     1 | `findShortestPathCode`      | `Composer\Util\Filesystem`                     |
+|  0.1% |    1.0µs |     1 | `getLoader`                 | `ComposerAutoloaderInitComposerPhar1718050272` |
 
 ###### `rewind` (`FilterIterator`)
 
@@ -1124,7 +1124,7 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 23.7% |    0.3ms |   654 | `normalizePath`           | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  2.3% |   31.0µs |    89 | `__construct`             | `Symfony\Component\Console\Input\InputOption`  |
 |  0.6% |    8.0µs |    19 | `getPropertyPathAsString` | `JsonSchema\Entity\JsonPointer`                |
-|  0.1% |    2.0µs |     2 | `getTlsDefaults`          | `Composer\Util\StreamContextFactory`           |
+|  0.1% |    2.0µs |     5 | `doWrite`                 | `Composer\IO\ConsoleIO`                        |
 
 ##### Callees
 
@@ -1710,8 +1710,8 @@ Callers with the largest contribution to each function's total memory growth. In
 | 78.9% |       220 KiB |     1 | `validateCaFile` | `Composer\CaBundle\CaBundle`                |
 | 20.1% |      56.1 KiB |     1 | `retrieve`       | `JsonSchema\Uri\Retrievers\FileGetContents` |
 |  0.2% |         512 B |     1 | `createComposer` | `Composer\Factory`                          |
-|  0.2% |         512 B |     1 | `read`           | `Composer\Json\JsonFile`                    |
 |  0.2% |         512 B |     1 | `doRun`          | `Composer\Console\Application`              |
+|  0.2% |         512 B |     1 | `read`           | `Composer\Json\JsonFile`                    |
 
 ###### `json_decode` (`<unknown>`)
 
@@ -1743,13 +1743,13 @@ Callers with the largest contribution to each function's total memory growth. In
 
 ###### `sprintf` (`<unknown>`)
 
-|     % | Memory growth | Calls | Caller          | Location                                    |
-| ----: | ------------: | ----: | --------------- | ------------------------------------------- |
-| 95.8% |       124 KiB |     1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator`       |
-|  1.1% |      1.38 KiB |     4 | `unset`         | `Symfony\Component\Console\Color`           |
-|  1.1% |      1.38 KiB |     4 | `set`           | `Symfony\Component\Console\Color`           |
-|  0.3% |         448 B |     1 | `isFile`        | `Composer\CaBundle\CaBundle`                |
-|  0.3% |         448 B |     1 | `load`          | `Composer\Package\Loader\RootPackageLoader` |
+|     % | Memory growth | Calls | Caller          | Location                                     |
+| ----: | ------------: | ----: | --------------- | -------------------------------------------- |
+| 95.8% |       124 KiB |     1 | `getStaticFile` | `Composer\Autoload\AutoloadGenerator`        |
+|  1.1% |      1.38 KiB |     4 | `set`           | `Symfony\Component\Console\Color`            |
+|  1.1% |      1.38 KiB |     4 | `unset`         | `Symfony\Component\Console\Color`            |
+|  0.3% |         448 B |     1 | `addLongOption` | `Symfony\Component\Console\Input\ArrayInput` |
+|  0.3% |         448 B |     1 | `doRun`         | `Composer\Console\Application`               |
 
 ###### `fread` (`<unknown>`)
 
@@ -1759,13 +1759,13 @@ Callers with the largest contribution to each function's total memory growth. In
 
 ###### `strtr` (`<unknown>`)
 
-|     % | Memory growth | Calls | Caller                  | Location                                       |
-| ----: | ------------: | ----: | ----------------------- | ---------------------------------------------- |
-| 82.2% |      80.1 KiB |     1 | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`          |
-| 15.2% |      14.8 KiB |   227 | `findFileWithExtension` | `Composer\Autoload\ClassLoader`                |
-|  1.1% |      1.03 KiB |    22 | `get`                   | `Composer\Config`                              |
-|  0.1% |         128 B |     2 | `scanPaths`             | `Composer\ClassMapGenerator\ClassMapGenerator` |
-|  0.1% |         128 B |     1 | `findShortestPathCode`  | `Composer\Util\Filesystem`                     |
+|     % | Memory growth | Calls | Caller                  | Location                                 |
+| ----: | ------------: | ----: | ----------------------- | ---------------------------------------- |
+| 82.2% |      80.1 KiB |     1 | `getStaticFile`         | `Composer\Autoload\AutoloadGenerator`    |
+| 15.2% |      14.8 KiB |   227 | `findFileWithExtension` | `Composer\Autoload\ClassLoader`          |
+|  1.1% |      1.03 KiB |    22 | `get`                   | `Composer\Config`                        |
+|  0.1% |         128 B |     1 | `__construct`           | `Composer\Repository\ComposerRepository` |
+|  0.1% |         128 B |   619 | `addClass`              | `Composer\ClassMapGenerator\ClassMap`    |
 
 ###### `preg_replace` (`<unknown>`)
 
@@ -1789,8 +1789,8 @@ Callers with the largest contribution to each function's total memory growth. In
 
 |     % | Memory growth | Calls | Caller    | Location                                                           |
 | ----: | ------------: | ----: | --------- | ------------------------------------------------------------------ |
-| 50.0% |        37 KiB |   837 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 | 50.0% |        37 KiB |   837 | `accept`  | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
+| 50.0% |        37 KiB |   837 | `current` | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`     |
 
 ##### Callees
 
@@ -1821,13 +1821,13 @@ Callees with the largest contribution to each function's total memory growth. In
 
 ###### `run` (`Symfony\Component\Console\Application`)
 
-|     % | Memory growth | Calls | Callee                  | Location                                |
-| ----: | ------------: | ----: | ----------------------- | --------------------------------------- |
-| 99.9% |      7.87 MiB |     1 | `doRun`                 | `Composer\Console\Application`          |
-| <0.1% |      3.92 KiB |     1 | `configureIO`           | `Symfony\Component\Console\Application` |
-| <0.1% |      1.55 KiB |     1 | `getHeight`             | `Symfony\Component\Console\Terminal`    |
-| <0.1% |         560 B |     2 | `putenv`                | `<unknown>`                             |
-| <0.1% |         384 B |     2 | `set_exception_handler` | `<unknown>`                             |
+|     % | Memory growth | Calls | Callee        | Location                                |
+| ----: | ------------: | ----: | ------------- | --------------------------------------- |
+| 99.9% |      7.87 MiB |     1 | `doRun`       | `Composer\Console\Application`          |
+| <0.1% |      3.92 KiB |     1 | `configureIO` | `Symfony\Component\Console\Application` |
+| <0.1% |      1.55 KiB |     1 | `getHeight`   | `Symfony\Component\Console\Terminal`    |
+| <0.1% |         560 B |     2 | `putenv`      | `<unknown>`                             |
+| <0.1% |         384 B |     1 | `getWidth`    | `Symfony\Component\Console\Terminal`    |
 
 ###### `run` (`Composer\Console\Application`)
 
@@ -1879,13 +1879,13 @@ Callees with the largest contribution to each function's total memory growth. In
 
 ###### `doRun` (`Symfony\Component\Console\Application`)
 
-|     % | Memory growth | Calls | Callee               | Location                                     |
-| ----: | ------------: | ----: | -------------------- | -------------------------------------------- |
-| 99.7% |      4.91 MiB |     1 | `doRunCommand`       | `Symfony\Component\Console\Application`      |
-|  0.2% |      9.71 KiB |     1 | `bind`               | `Symfony\Component\Console\Input\Input`      |
-|  0.1% |      5.38 KiB |     1 | `getDefinition`      | `Symfony\Component\Console\Application`      |
-| <0.1% |         128 B |     2 | `hasParameterOption` | `Symfony\Component\Console\Input\ArrayInput` |
-| <0.1% |         128 B |     1 | `find`               | `Symfony\Component\Console\Application`      |
+|     % | Memory growth | Calls | Callee           | Location                                |
+| ----: | ------------: | ----: | ---------------- | --------------------------------------- |
+| 99.7% |      4.91 MiB |     1 | `doRunCommand`   | `Symfony\Component\Console\Application` |
+|  0.2% |      9.71 KiB |     1 | `bind`           | `Symfony\Component\Console\Input\Input` |
+|  0.1% |      5.38 KiB |     1 | `getDefinition`  | `Symfony\Component\Console\Application` |
+| <0.1% |         128 B |     1 | `find`           | `Symfony\Component\Console\Application` |
+| <0.1% |         128 B |     1 | `getCommandName` | `Symfony\Component\Console\Application` |
 
 ###### `doRunCommand` (`Symfony\Component\Console\Application`)
 
@@ -2046,12 +2046,12 @@ Categories accounting for at least 1.0% of self peak memory growth.
 | <0.1% |              208 B | `findFileWithExtension` | `Composer\Autoload\ClassLoader`                                |
 | <0.1% |              160 B | `encodePath`            | `JsonSchema\Entity\JsonPointer`                                |
 | <0.1% |              144 B | `generate`              | `JsonSchema\Uri\UriResolver`                                   |
-| <0.1% |              128 B | `resolve`               | `JsonSchema\Uri\UriResolver`                                   |
-| <0.1% |              128 B | `applyDefaultValues`    | `JsonSchema\Constraints\UndefinedConstraint`                   |
 | <0.1% |              128 B | `__construct`           | `JsonSchema\Entity\JsonPointer`                                |
+| <0.1% |              128 B | `applyDefaultValues`    | `JsonSchema\Constraints\UndefinedConstraint`                   |
+| <0.1% |              128 B | `resolve`               | `JsonSchema\Uri\UriResolver`                                   |
 | <0.1% |               96 B | `check`                 | `JsonSchema\Constraints\UndefinedConstraint`                   |
-| <0.1% |               40 B | `resolveRef`            | `JsonSchema\SchemaStorage`                                     |
 | <0.1% |               40 B | `resolvePointer`        | `JsonSchema\Uri\UriRetriever`                                  |
+| <0.1% |               40 B | `resolveRef`            | `JsonSchema\SchemaStorage`                                     |
 
 ###### Standard library
 
@@ -2094,14 +2094,14 @@ Categories accounting for at least 1.0% of self peak memory growth.
 |  90.4% |           8.59 MiB | `run`                | `Symfony\Component\Console\Application`     |
 |  84.6% |           8.03 MiB | `loadClass`          | `Composer\Autoload\ClassLoader`             |
 |  84.6% |           8.03 MiB | `{closure}`          | `Composer\Autoload`                         |
-|  58.4% |           5.55 MiB | `run`                | `Symfony\Component\Console\Command\Command` |
 |  58.4% |           5.55 MiB | `doRun`              | `Symfony\Component\Console\Application`     |
 |  58.4% |           5.55 MiB | `doRunCommand`       | `Symfony\Component\Console\Application`     |
+|  58.4% |           5.55 MiB | `run`                | `Symfony\Component\Console\Command\Command` |
+|  47.6% |           4.52 MiB | `create`             | `Composer\Factory`                          |
 |  47.6% |           4.52 MiB | `createComposer`     | `Composer\Factory`                          |
+|  47.6% |           4.52 MiB | `getComposer`        | `Composer\Console\Application`              |
 |  47.6% |           4.52 MiB | `initialize`         | `Composer\Command\BaseCommand`              |
 |  47.6% |           4.52 MiB | `tryComposer`        | `Composer\Command\BaseCommand`              |
-|  47.6% |           4.52 MiB | `getComposer`        | `Composer\Console\Application`              |
-|  47.6% |           4.52 MiB | `create`             | `Composer\Factory`                          |
 |  24.1% |           2.29 MiB | `find`               | `Symfony\Component\Console\Application`     |
 |  24.1% |           2.29 MiB | `init`               | `Symfony\Component\Console\Application`     |
 |  23.9% |           2.27 MiB | `getDefaultCommands` | `Composer\Console\Application`              |
@@ -2172,12 +2172,6 @@ Callers with the largest contribution to each function's total peak memory growt
 | -----: | -----------------: | ----: | ----------- | ------------------------------- |
 | 100.0% |           8.03 MiB |   225 | `loadClass` | `Composer\Autoload\ClassLoader` |
 
-###### `run` (`Symfony\Component\Console\Command\Command`)
-
-|      % | Peak memory growth | Calls | Caller         | Location                                |
-| -----: | -----------------: | ----: | -------------- | --------------------------------------- |
-| 100.0% |           5.55 MiB |     1 | `doRunCommand` | `Symfony\Component\Console\Application` |
-
 ###### `doRun` (`Symfony\Component\Console\Application`)
 
 |      % | Peak memory growth | Calls | Caller  | Location                       |
@@ -2190,11 +2184,29 @@ Callers with the largest contribution to each function's total peak memory growt
 | -----: | -----------------: | ----: | ------- | --------------------------------------- |
 | 100.0% |           5.55 MiB |     1 | `doRun` | `Symfony\Component\Console\Application` |
 
+###### `run` (`Symfony\Component\Console\Command\Command`)
+
+|      % | Peak memory growth | Calls | Caller         | Location                                |
+| -----: | -----------------: | ----: | -------------- | --------------------------------------- |
+| 100.0% |           5.55 MiB |     1 | `doRunCommand` | `Symfony\Component\Console\Application` |
+
+###### `create` (`Composer\Factory`)
+
+|      % | Peak memory growth | Calls | Caller        | Location                       |
+| -----: | -----------------: | ----: | ------------- | ------------------------------ |
+| 100.0% |           4.52 MiB |     1 | `getComposer` | `Composer\Console\Application` |
+
 ###### `createComposer` (`Composer\Factory`)
 
 |      % | Peak memory growth | Calls | Caller   | Location           |
 | -----: | -----------------: | ----: | -------- | ------------------ |
 | 100.0% |           4.52 MiB |     1 | `create` | `Composer\Factory` |
+
+###### `getComposer` (`Composer\Console\Application`)
+
+|      % | Peak memory growth | Calls | Caller        | Location                       |
+| -----: | -----------------: | ----: | ------------- | ------------------------------ |
+| 100.0% |           4.52 MiB |     1 | `tryComposer` | `Composer\Command\BaseCommand` |
 
 ###### `initialize` (`Composer\Command\BaseCommand`)
 
@@ -2207,18 +2219,6 @@ Callers with the largest contribution to each function's total peak memory growt
 |      % | Peak memory growth | Calls | Caller       | Location                       |
 | -----: | -----------------: | ----: | ------------ | ------------------------------ |
 | 100.0% |           4.52 MiB |     1 | `initialize` | `Composer\Command\BaseCommand` |
-
-###### `getComposer` (`Composer\Console\Application`)
-
-|      % | Peak memory growth | Calls | Caller        | Location                       |
-| -----: | -----------------: | ----: | ------------- | ------------------------------ |
-| 100.0% |           4.52 MiB |     1 | `tryComposer` | `Composer\Command\BaseCommand` |
-
-###### `create` (`Composer\Factory`)
-
-|      % | Peak memory growth | Calls | Caller        | Location                       |
-| -----: | -----------------: | ----: | ------------- | ------------------------------ |
-| 100.0% |           4.52 MiB |     1 | `getComposer` | `Composer\Console\Application` |
 
 ###### `find` (`Symfony\Component\Console\Application`)
 
@@ -2278,16 +2278,16 @@ Callers with the largest contribution to each function's total peak memory growt
 
 |     % | Peak memory growth | Calls | Caller      | Location                                       |
 | ----: | -----------------: | ----: | ----------- | ---------------------------------------------- |
-| 58.1% |            9.1 KiB |     3 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | 58.1% |            9.1 KiB |    12 | `rewind`    | `FilterIterator`                               |
+| 58.1% |            9.1 KiB |     3 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | 41.9% |           6.57 KiB |   146 | `next`      | `FilterIterator`                               |
 
 ###### `next` (`FilterIterator`)
 
 |      % | Peak memory growth | Calls | Caller      | Location                                       |
 | -----: | -----------------: | ----: | ----------- | ---------------------------------------------- |
-| 100.0% |           6.57 KiB |   654 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 | 100.0% |           6.57 KiB | 2,179 | `next`      | `FilterIterator`                               |
+| 100.0% |           6.57 KiB |   654 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
 ###### `preg_match` (`<unknown>`)
 
@@ -2430,13 +2430,6 @@ Callees with the largest contribution to each function's total peak memory growt
 | ----: | -----------------: | ----: | ----------- | ------------------------------- |
 | 10.7% |            878 KiB |    62 | `loadClass` | `Composer\Autoload\ClassLoader` |
 
-###### `run` (`Symfony\Component\Console\Command\Command`)
-
-|     % | Peak memory growth | Calls | Callee       | Location                               |
-| ----: | -----------------: | ----: | ------------ | -------------------------------------- |
-| 81.5% |           4.52 MiB |     1 | `initialize` | `Composer\Command\BaseCommand`         |
-| 18.5% |           1.02 MiB |     1 | `execute`    | `Composer\Command\DumpAutoloadCommand` |
-
 ###### `doRun` (`Symfony\Component\Console\Application`)
 
 |      % | Peak memory growth | Calls | Callee         | Location                                |
@@ -2449,6 +2442,19 @@ Callees with the largest contribution to each function's total peak memory growt
 | -----: | -----------------: | ----: | ------ | ------------------------------------------- |
 | 100.0% |           5.55 MiB |     1 | `run`  | `Symfony\Component\Console\Command\Command` |
 
+###### `run` (`Symfony\Component\Console\Command\Command`)
+
+|     % | Peak memory growth | Calls | Callee       | Location                               |
+| ----: | -----------------: | ----: | ------------ | -------------------------------------- |
+| 81.5% |           4.52 MiB |     1 | `initialize` | `Composer\Command\BaseCommand`         |
+| 18.5% |           1.02 MiB |     1 | `execute`    | `Composer\Command\DumpAutoloadCommand` |
+
+###### `create` (`Composer\Factory`)
+
+|      % | Peak memory growth | Calls | Callee           | Location           |
+| -----: | -----------------: | ----: | ---------------- | ------------------ |
+| 100.0% |           4.52 MiB |     1 | `createComposer` | `Composer\Factory` |
+
 ###### `createComposer` (`Composer\Factory`)
 
 |     % | Peak memory growth | Calls | Callee                  | Location                                    |
@@ -2458,6 +2464,12 @@ Callees with the largest contribution to each function's total peak memory growt
 | 15.8% |            734 KiB |     1 | `validateSchema`        | `Composer\Json\JsonFile`                    |
 | 12.8% |            591 KiB |    11 | `loadClass`             | `Composer\Autoload\ClassLoader`             |
 | 10.3% |            475 KiB |     1 | `createDownloadManager` | `Composer\Factory`                          |
+
+###### `getComposer` (`Composer\Console\Application`)
+
+|      % | Peak memory growth | Calls | Callee   | Location           |
+| -----: | -----------------: | ----: | -------- | ------------------ |
+| 100.0% |           4.52 MiB |     1 | `create` | `Composer\Factory` |
 
 ###### `initialize` (`Composer\Command\BaseCommand`)
 
@@ -2470,18 +2482,6 @@ Callees with the largest contribution to each function's total peak memory growt
 |      % | Peak memory growth | Calls | Callee        | Location                       |
 | -----: | -----------------: | ----: | ------------- | ------------------------------ |
 | 100.0% |           4.52 MiB |     1 | `getComposer` | `Composer\Console\Application` |
-
-###### `getComposer` (`Composer\Console\Application`)
-
-|      % | Peak memory growth | Calls | Callee   | Location           |
-| -----: | -----------------: | ----: | -------- | ------------------ |
-| 100.0% |           4.52 MiB |     1 | `create` | `Composer\Factory` |
-
-###### `create` (`Composer\Factory`)
-
-|      % | Peak memory growth | Calls | Callee           | Location           |
-| -----: | -----------------: | ----: | ---------------- | ------------------ |
-| 100.0% |           4.52 MiB |     1 | `createComposer` | `Composer\Factory` |
 
 ###### `find` (`Symfony\Component\Console\Application`)
 

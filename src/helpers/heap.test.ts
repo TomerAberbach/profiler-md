@@ -8,16 +8,35 @@ test.prop([fc.array(fc.nat()), fc.nat(), fc.func(fc.integer())], {
   `selectTopN is equivalent to sorting and then selecting the top N`,
   (values, topN, select) => {
     const expectedTopN = values
-      .map((value, index) => ({ value, index, key: select(value) }))
-      .toSorted(
-        (entry1, entry2) =>
-          entry2.key - entry1.key || entry1.index - entry2.index,
-      )
+      .toSorted((left, right) => select(right) - select(left) || left - right)
       .slice(0, topN)
-      .map(({ value }) => value)
 
-    const actualTopN = selectTopN(values, topN, select)
+    const actualTopN = selectTopN(
+      values,
+      topN,
+      select,
+      (left, right) => left - right,
+    )
 
     expect(actualTopN).toStrictEqual(expectedTopN)
+  },
+)
+
+test.each([
+  { scenario: `some values`, topN: 2, expected: [`b1`, `a`] },
+  { scenario: `every value`, topN: 4, expected: [`b1`, `a`, `c`, `b2`] },
+])(
+  `selectTopN keeps the order of values that compare equal when selecting $scenario`,
+  ({ topN, expected }) => {
+    const values = [`b1`, `a`, `c`, `b2`]
+
+    const selected = selectTopN(
+      values,
+      topN,
+      () => 0,
+      () => 0,
+    )
+
+    expect(selected).toStrictEqual(expected)
   },
 )

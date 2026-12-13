@@ -141,13 +141,13 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `sleep` (`<unknown>`)
 
-|  Change |    Delta |             % |           Time | Caller                | Location        |
-| ------: | -------: | ------------: | -------------: | --------------------- | --------------- |
-|  -85.4% | -35.00µs |   6.3% → 1.0% | 41.0µs → 6.0µs | `sleep`               | `<unknown>`     |
-| removed | -31.00µs |   4.7% → 0.0% |   31.0µs → 0ms | `map_naive_loop/3`    | `Jason.Encode`  |
-|   +1.1% |  +6.00µs | 86.2% → 95.6% |          0.6ms | `call/1`              | `code_server`   |
-|  +50.0% |  +2.00µs |   0.6% → 1.0% |  4.0µs → 6.0µs | `escape_json_chunk/5` | `Jason.Encode`  |
-| removed |  -2.00µs |   0.3% → 0.0% |    2.0µs → 0ms | `value/5`             | `Jason.Decoder` |
+|  Change |    Delta |             % |           Time | Caller                               | Location        |
+| ------: | -------: | ------------: | -------------: | ------------------------------------ | --------------- |
+|  -85.4% | -35.00µs |   6.3% → 1.0% | 41.0µs → 6.0µs | `sleep`                              | `<unknown>`     |
+| removed | -31.00µs |   4.7% → 0.0% |   31.0µs → 0ms | `map_naive_loop/3`                   | `Jason.Encode`  |
+|   +1.1% |  +6.00µs | 86.2% → 95.6% |          0.6ms | `call/1`                             | `code_server`   |
+|     new |  +2.00µs |   0.0% → 0.3% |    0ms → 2.0µs | `-string_decode_function/1-fun-0-/1` | `Jason.Decoder` |
+|  +50.0% |  +2.00µs |   0.6% → 1.0% |  4.0µs → 6.0µs | `escape_json_chunk/5`                | `Jason.Encode`  |
 
 ##### `prepare_loading_1/2` (`erlang`)
 
@@ -185,14 +185,14 @@ Functions with the largest increase in wall time spent within the function and i
 | -----: | ------: | ------------: | ----------: | ------------------------------------ | --------------- |
 |    new | +0.53ms |   0.0% → 1.9% | 0ms → 0.5ms | `escape_json/1`                      | `Jason.Encode`  |
 |  +0.7% | +4.00µs |          2.1% |       0.6ms | `call/1`                             | `code_server`   |
-|    ~0% | +2.00µs | 45.9% → 46.0% |      12.8ms | `encode/2`                           | `Jason.Encode`  |
-|  +0.3% | +2.00µs |          2.6% |       0.7ms | `value/3`                            | `Jason.Encode`  |
-|    ~0% | +2.00µs | 45.6% → 45.8% |      12.8ms | `map_naive/3`                        | `Jason.Encode`  |
-|    ~0% | +2.00µs |         30.5% |       8.5ms | `escape_json_chunk/5`                | `Jason.Encode`  |
-|    ~0% | +2.00µs | 44.9% → 45.0% |      12.5ms | `map_naive_loop/3`                   | `Jason.Encode`  |
 |  +0.4% | +2.00µs |   1.8% → 1.9% |       0.5ms | `-string_decode_function/1-fun-0-/1` | `Jason.Decoder` |
-|    ~0% | +1.00µs | 32.2% → 32.3% |       9.0ms | `string/6`                           | `Jason.Decoder` |
+|    ~0% | +2.00µs | 45.9% → 46.0% |      12.8ms | `encode/2`                           | `Jason.Encode`  |
+|    ~0% | +2.00µs |         30.5% |       8.5ms | `escape_json_chunk/5`                | `Jason.Encode`  |
+|    ~0% | +2.00µs | 45.6% → 45.8% |      12.8ms | `map_naive/3`                        | `Jason.Encode`  |
+|    ~0% | +2.00µs | 44.9% → 45.0% |      12.5ms | `map_naive_loop/3`                   | `Jason.Encode`  |
+|  +0.3% | +2.00µs |          2.6% |       0.7ms | `value/3`                            | `Jason.Encode`  |
 |  +0.3% | +1.00µs |          1.4% |       0.4ms | `key/6`                              | `Jason.Decoder` |
+|    ~0% | +1.00µs | 32.2% → 32.3% |       9.0ms | `string/6`                           | `Jason.Decoder` |
 
 #### Improvements
 
@@ -202,8 +202,8 @@ Functions with the largest decrease in wall time spent within the function and i
 | ------: | -------: | ------------: | --------------: | -------------------------- | ----------------- |
 | removed |  -0.53ms |   1.9% → 0.0% |     0.5ms → 0ms | `escape_json/3`            | `Jason.Encode`    |
 |   -6.1% |  -0.08ms |   4.4% → 4.2% |           1.2ms | `ensure_loaded/1`          | `code`            |
-|   -0.9% |  -0.06ms | 24.9% → 24.7% |   7.0ms → 6.9ms | `reduce/3`                 | `Enum`            |
 |   -0.2% |  -0.06ms |        100.0% | 28.0ms → 27.9ms | `apply/2`                  | `eflambe`         |
+|   -0.9% |  -0.06ms | 24.9% → 24.7% |   7.0ms → 6.9ms | `reduce/3`                 | `Enum`            |
 |   -3.7% |  -0.06ms |   6.1% → 5.9% |           1.7ms | `undefined_function/3`     | `error_handler`   |
 |   -0.4% |  -0.06ms | 52.3% → 52.2% |          14.6ms | `-run/1-fun-0-/2`          | `Profile`         |
 |   -0.4% |  -0.06ms | 52.2% → 52.1% | 14.6ms → 14.5ms | `encode!/2`                | `Jason`           |
@@ -213,11 +213,11 @@ Functions with the largest decrease in wall time spent within the function and i
 |  -77.8% | -35.00µs |  0.2% → <0.1% | 45.0µs → 10.0µs | `read_file/1`              | `prim_file`       |
 |  -87.5% | -35.00µs |  0.1% → <0.1% |  40.0µs → 5.0µs | `read_file_nif/1`          | `prim_file`       |
 |   -3.7% | -33.00µs |   3.2% → 3.1% |           0.9ms | `prepare_loading_1/2`      | `erlang`          |
-|  -40.0% |  -2.00µs |         <0.1% |   5.0µs → 3.0µs | `demonitor/2`              | `erlang`          |
 |     ~0% |  -2.00µs | 47.6% → 47.7% |          13.3ms | `decode!/2`                | `Jason`           |
+|  -40.0% |  -2.00µs |         <0.1% |   5.0µs → 3.0µs | `demonitor/2`              | `erlang`          |
+|   -0.2% |  -2.00µs |          4.3% |           1.2ms | `object/6`                 | `Jason.Decoder`   |
 |     ~0% |  -2.00µs | 47.4% → 47.5% |          13.2ms | `parse/2`                  | `Jason.Decoder`   |
 |   -0.5% |  -2.00µs |          1.5% |           0.4ms | `value/5`                  | `Jason.Decoder`   |
-|   -0.2% |  -2.00µs |          4.3% |           1.2ms | `object/6`                 | `Jason.Decoder`   |
 
 ##### Ours
 
@@ -231,17 +231,17 @@ Functions with the largest decrease in wall time spent within the function and i
 |  -77.8% | -35.00µs |  0.2% → <0.1% | 45.0µs → 10.0µs | `read_file/1`          | `prim_file`       |
 |  -87.5% | -35.00µs |  0.1% → <0.1% |  40.0µs → 5.0µs | `read_file_nif/1`      | `prim_file`       |
 |     ~0% |  -2.00µs | 47.6% → 47.7% |          13.3ms | `decode!/2`            | `Jason`           |
+|   -0.2% |  -2.00µs |          4.3% |           1.2ms | `object/6`             | `Jason.Decoder`   |
 |     ~0% |  -2.00µs | 47.4% → 47.5% |          13.2ms | `parse/2`              | `Jason.Decoder`   |
 |   -0.5% |  -2.00µs |          1.5% |           0.4ms | `value/5`              | `Jason.Decoder`   |
-|   -0.2% |  -2.00µs |          4.3% |           1.2ms | `object/6`             | `Jason.Decoder`   |
 
 ##### Standard library
 
 | Change |    Delta |             % |            Time | Function                   | Location  |
 | -----: | -------: | ------------: | --------------: | -------------------------- | --------- |
 |  -6.1% |  -0.08ms |   4.4% → 4.2% |           1.2ms | `ensure_loaded/1`          | `code`    |
-|  -0.9% |  -0.06ms | 24.9% → 24.7% |   7.0ms → 6.9ms | `reduce/3`                 | `Enum`    |
 |  -0.2% |  -0.06ms |        100.0% | 28.0ms → 27.9ms | `apply/2`                  | `eflambe` |
+|  -0.9% |  -0.06ms | 24.9% → 24.7% |   7.0ms → 6.9ms | `reduce/3`                 | `Enum`    |
 | -15.8% | -35.00µs |   0.8% → 0.7% |           0.2ms | `ensure_prepare_loading/3` | `code`    |
 |  -3.7% | -33.00µs |   3.2% → 3.1% |           0.9ms | `prepare_loading_1/2`      | `erlang`  |
 | -40.0% |  -2.00µs |         <0.1% |   5.0µs → 3.0µs | `demonitor/2`              | `erlang`  |
@@ -271,23 +271,17 @@ Callers with the largest change in contribution to each function's total time. I
 |  +2.3% | +11.00µs | 82.1% → 83.4% | 0.5ms | `undefined_function/3` | `error_handler` |
 |  -6.8% |  -7.00µs | 17.9% → 16.6% | 0.1ms | `ensure_loaded/1`      | `code`          |
 
+##### `-string_decode_function/1-fun-0-/1` (`Jason.Decoder`)
+
+| Change |   Delta |      % |  Time | Caller     | Location        |
+| -----: | ------: | -----: | ----: | ---------- | --------------- |
+|  +0.4% | +2.00µs | 100.0% | 0.5ms | `string/6` | `Jason.Decoder` |
+
 ##### `encode/2` (`Jason.Encode`)
 
 | Change |   Delta |      % |   Time | Caller      | Location |
 | -----: | ------: | -----: | -----: | ----------- | -------- |
 |    ~0% | +2.00µs | 100.0% | 12.8ms | `encode!/2` | `Jason`  |
-
-##### `value/3` (`Jason.Encode`)
-
-| Change |   Delta |     % |  Time | Caller             | Location       |
-| -----: | ------: | ----: | ----: | ------------------ | -------------- |
-|  +0.4% | +2.00µs | 77.8% | 0.6ms | `map_naive_loop/3` | `Jason.Encode` |
-
-##### `map_naive/3` (`Jason.Encode`)
-
-| Change |   Delta |      % |   Time | Caller     | Location       |
-| -----: | ------: | -----: | -----: | ---------- | -------------- |
-|    ~0% | +2.00µs | 100.0% | 12.8ms | `encode/2` | `Jason.Encode` |
 
 ##### `escape_json_chunk/5` (`Jason.Encode`)
 
@@ -295,29 +289,35 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ----: | ----: | ------------------ | -------------- |
 |    ~0% | +2.00µs | 51.8% | 4.4ms | `map_naive_loop/3` | `Jason.Encode` |
 
+##### `map_naive/3` (`Jason.Encode`)
+
+| Change |   Delta |      % |   Time | Caller     | Location       |
+| -----: | ------: | -----: | -----: | ---------- | -------------- |
+|    ~0% | +2.00µs | 100.0% | 12.8ms | `encode/2` | `Jason.Encode` |
+
 ##### `map_naive_loop/3` (`Jason.Encode`)
 
 | Change |   Delta |      % |   Time | Caller        | Location       |
 | -----: | ------: | -----: | -----: | ------------- | -------------- |
 |    ~0% | +2.00µs | 100.0% | 12.5ms | `map_naive/3` | `Jason.Encode` |
 
-##### `-string_decode_function/1-fun-0-/1` (`Jason.Decoder`)
+##### `value/3` (`Jason.Encode`)
 
-| Change |   Delta |      % |  Time | Caller     | Location        |
-| -----: | ------: | -----: | ----: | ---------- | --------------- |
-|  +0.4% | +2.00µs | 100.0% | 0.5ms | `string/6` | `Jason.Decoder` |
-
-##### `string/6` (`Jason.Decoder`)
-
-| Change |   Delta |      % |  Time | Caller    | Location        |
-| -----: | ------: | -----: | ----: | --------- | --------------- |
-|    ~0% | +1.00µs | 100.0% | 9.0ms | `parse/2` | `Jason.Decoder` |
+| Change |   Delta |     % |  Time | Caller             | Location       |
+| -----: | ------: | ----: | ----: | ------------------ | -------------- |
+|  +0.4% | +2.00µs | 77.8% | 0.6ms | `map_naive_loop/3` | `Jason.Encode` |
 
 ##### `key/6` (`Jason.Decoder`)
 
 | Change |   Delta |      % |  Time | Caller    | Location        |
 | -----: | ------: | -----: | ----: | --------- | --------------- |
 |  +0.3% | +1.00µs | 100.0% | 0.4ms | `parse/2` | `Jason.Decoder` |
+
+##### `string/6` (`Jason.Decoder`)
+
+| Change |   Delta |      % |  Time | Caller    | Location        |
+| -----: | ------: | -----: | ----: | --------- | --------------- |
+|    ~0% | +1.00µs | 100.0% | 9.0ms | `parse/2` | `Jason.Decoder` |
 
 ##### `escape_json/3` (`Jason.Encode`)
 
@@ -360,13 +360,13 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `sleep` (`<unknown>`)
 
-|  Change |    Delta |             % |           Time | Caller                | Location       |
-| ------: | -------: | ------------: | -------------: | --------------------- | -------------- |
-|  -89.7% | -35.00µs |   6.0% → 0.7% | 39.0µs → 4.0µs | `read_file_nif/1`     | `prim_file`    |
-|  -85.4% | -35.00µs |   6.3% → 1.0% | 41.0µs → 6.0µs | `sleep`               | `<unknown>`    |
-| removed | -31.00µs |   4.7% → 0.0% |   31.0µs → 0ms | `map_naive_loop/3`    | `Jason.Encode` |
-|   +1.1% |  +6.00µs | 86.2% → 95.6% |          0.6ms | `call/1`              | `code_server`  |
-|  +50.0% |  +2.00µs |   0.6% → 1.0% |  4.0µs → 6.0µs | `escape_json_chunk/5` | `Jason.Encode` |
+|  Change |    Delta |             % |           Time | Caller                               | Location        |
+| ------: | -------: | ------------: | -------------: | ------------------------------------ | --------------- |
+|  -89.7% | -35.00µs |   6.0% → 0.7% | 39.0µs → 4.0µs | `read_file_nif/1`                    | `prim_file`     |
+|  -85.4% | -35.00µs |   6.3% → 1.0% | 41.0µs → 6.0µs | `sleep`                              | `<unknown>`     |
+| removed | -31.00µs |   4.7% → 0.0% |   31.0µs → 0ms | `map_naive_loop/3`                   | `Jason.Encode`  |
+|   +1.1% |  +6.00µs | 86.2% → 95.6% |          0.6ms | `call/1`                             | `code_server`   |
+|     new |  +2.00µs |   0.0% → 0.3% |    0ms → 2.0µs | `-string_decode_function/1-fun-0-/1` | `Jason.Decoder` |
 
 ##### `ensure_prepare_loading/3` (`code`)
 
@@ -398,17 +398,23 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | ----: | ----------------- | -------- |
 |  -3.7% | -33.00µs | 100.0% | 0.9ms | `ensure_loaded/1` | `code`   |
 
+##### `decode!/2` (`Jason`)
+
+| Change |   Delta |     % |   Time | Caller           | Location |
+| -----: | ------: | ----: | -----: | ---------------- | -------- |
+|    ~0% | -2.00µs | 80.0% | 10.7ms | `reduce_range/5` | `Enum`   |
+
 ##### `demonitor/2` (`erlang`)
 
 | Change |   Delta |      % |          Time | Caller   | Location      |
 | -----: | ------: | -----: | ------------: | -------- | ------------- |
 | -40.0% | -2.00µs | 100.0% | 5.0µs → 3.0µs | `call/1` | `code_server` |
 
-##### `decode!/2` (`Jason`)
+##### `object/6` (`Jason.Decoder`)
 
-| Change |   Delta |     % |   Time | Caller           | Location |
-| -----: | ------: | ----: | -----: | ---------------- | -------- |
-|    ~0% | -2.00µs | 80.0% | 10.7ms | `reduce_range/5` | `Enum`   |
+| Change |   Delta |      % |  Time | Caller    | Location        |
+| -----: | ------: | -----: | ----: | --------- | --------------- |
+|  -0.2% | -2.00µs | 100.0% | 1.2ms | `parse/2` | `Jason.Decoder` |
 
 ##### `parse/2` (`Jason.Decoder`)
 
@@ -422,12 +428,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ----: | --------- | --------------- |
 |  -0.5% | -2.00µs | 100.0% | 0.4ms | `parse/2` | `Jason.Decoder` |
 
-##### `object/6` (`Jason.Decoder`)
-
-| Change |   Delta |      % |  Time | Caller    | Location        |
-| -----: | ------: | -----: | ----: | --------- | --------------- |
-|  -0.2% | -2.00µs | 100.0% | 1.2ms | `parse/2` | `Jason.Decoder` |
-
 #### Callees
 
 Callees with the largest change in contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
@@ -439,25 +439,17 @@ Callees with the largest change in contribution to each function's total time. I
 |  +1.1% | +6.00µs | 97.7% → 98.1% |         0.6ms | `sleep`       | `<unknown>` |
 | -40.0% | -2.00µs |   0.9% → 0.5% | 5.0µs → 3.0µs | `demonitor/2` | `erlang`    |
 
+##### `-string_decode_function/1-fun-0-/1` (`Jason.Decoder`)
+
+| Change |   Delta |           % |        Time | Callee  | Location    |
+| -----: | ------: | ----------: | ----------: | ------- | ----------- |
+|    new | +2.00µs | 0.0% → 0.4% | 0ms → 2.0µs | `sleep` | `<unknown>` |
+
 ##### `encode/2` (`Jason.Encode`)
 
 | Change |   Delta |     % |   Time | Callee        | Location       |
 | -----: | ------: | ----: | -----: | ------------- | -------------- |
 |    ~0% | +2.00µs | 99.5% | 12.8ms | `map_naive/3` | `Jason.Encode` |
-
-##### `value/3` (`Jason.Encode`)
-
-| Change |   Delta |           % |        Time | Callee  | Location    |
-| -----: | ------: | ----------: | ----------: | ------- | ----------- |
-|    new | +2.00µs | 0.0% → 0.3% | 0ms → 2.0µs | `sleep` | `<unknown>` |
-
-##### `map_naive/3` (`Jason.Encode`)
-
-|  Change |    Delta |           % |         Time | Callee             | Location       |
-| ------: | -------: | ----------: | -----------: | ------------------ | -------------- |
-| removed | -35.00µs | 0.3% → 0.0% | 35.0µs → 0ms | `escape_json/3`    | `Jason.Encode` |
-|     new | +35.00µs | 0.0% → 0.3% | 0ms → 35.0µs | `escape_json/1`    | `Jason.Encode` |
-|     ~0% |  +2.00µs |       98.3% |       12.5ms | `map_naive_loop/3` | `Jason.Encode` |
 
 ##### `escape_json_chunk/5` (`Jason.Encode`)
 
@@ -465,21 +457,29 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----------: | ------------: | ------- | ----------- |
 | +50.0% | +2.00µs | <0.1% → 0.1% | 4.0µs → 6.0µs | `sleep` | `<unknown>` |
 
+##### `map_naive/3` (`Jason.Encode`)
+
+|  Change |    Delta |           % |         Time | Callee             | Location       |
+| ------: | -------: | ----------: | -----------: | ------------------ | -------------- |
+|     new | +35.00µs | 0.0% → 0.3% | 0ms → 35.0µs | `escape_json/1`    | `Jason.Encode` |
+| removed | -35.00µs | 0.3% → 0.0% | 35.0µs → 0ms | `escape_json/3`    | `Jason.Encode` |
+|     ~0% |  +2.00µs |       98.3% |       12.5ms | `map_naive_loop/3` | `Jason.Encode` |
+
 ##### `map_naive_loop/3` (`Jason.Encode`)
 
 |  Change |    Delta |           % |         Time | Callee                | Location       |
 | ------: | -------: | ----------: | -----------: | --------------------- | -------------- |
-| removed |  -0.35ms | 2.8% → 0.0% |  0.3ms → 0ms | `escape_json/3`       | `Jason.Encode` |
 |     new |  +0.35ms | 0.0% → 2.8% |  0ms → 0.3ms | `escape_json/1`       | `Jason.Encode` |
+| removed |  -0.35ms | 2.8% → 0.0% |  0.3ms → 0ms | `escape_json/3`       | `Jason.Encode` |
 | removed | -31.00µs | 0.2% → 0.0% | 31.0µs → 0ms | `sleep`               | `<unknown>`    |
 |     ~0% |  +2.00µs |       35.1% |        4.4ms | `escape_json_chunk/5` | `Jason.Encode` |
 |   +0.4% |  +2.00µs |        4.5% |        0.6ms | `value/3`             | `Jason.Encode` |
 
-##### `-string_decode_function/1-fun-0-/1` (`Jason.Decoder`)
+##### `value/3` (`Jason.Encode`)
 
 | Change |   Delta |           % |        Time | Callee  | Location    |
 | -----: | ------: | ----------: | ----------: | ------- | ----------- |
-|    new | +2.00µs | 0.0% → 0.4% | 0ms → 2.0µs | `sleep` | `<unknown>` |
+|    new | +2.00µs | 0.0% → 0.3% | 0ms → 2.0µs | `sleep` | `<unknown>` |
 
 ##### `string/6` (`Jason.Decoder`)
 
@@ -495,17 +495,17 @@ Callees with the largest change in contribution to each function's total time. I
 |  -3.7% | -33.00µs | 72.7% → 74.6% | 0.9ms | `prepare_loading_1/2`      | `erlang`      |
 |  -6.8% |  -7.00µs |          8.3% | 0.1ms | `call/1`                   | `code_server` |
 
-##### `reduce/3` (`Enum`)
-
-| Change |   Delta |             % |          Time | Callee            | Location  |
-| -----: | ------: | ------------: | ------------: | ----------------- | --------- |
-|  -1.5% | -0.06ms | 61.7% → 61.4% | 4.3ms → 4.2ms | `-run/1-fun-0-/2` | `Profile` |
-
 ##### `apply/2` (`eflambe`)
 
 | Change |   Delta |             % |          Time | Callee     | Location |
 | -----: | ------: | ------------: | ------------: | ---------- | -------- |
 |  -0.9% | -0.06ms | 24.9% → 24.7% | 7.0ms → 6.9ms | `reduce/3` | `Enum`   |
+
+##### `reduce/3` (`Enum`)
+
+| Change |   Delta |             % |          Time | Callee            | Location  |
+| -----: | ------: | ------------: | ------------: | ----------------- | --------- |
+|  -1.5% | -0.06ms | 61.7% → 61.4% | 4.3ms → 4.2ms | `-run/1-fun-0-/2` | `Profile` |
 
 ##### `undefined_function/3` (`error_handler`)
 
@@ -563,26 +563,26 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | ----: | -----: | --------- | --------------- |
 |    ~0% | -2.00µs | 99.5% | 13.2ms | `parse/2` | `Jason.Decoder` |
 
+##### `object/6` (`Jason.Decoder`)
+
+|  Change |   Delta |           % |        Time | Callee  | Location    |
+| ------: | ------: | ----------: | ----------: | ------- | ----------- |
+| removed | -2.00µs | 0.2% → 0.0% | 2.0µs → 0ms | `sleep` | `<unknown>` |
+
 ##### `parse/2` (`Jason.Decoder`)
 
 | Change |   Delta |     % |  Time | Callee     | Location        |
 | -----: | ------: | ----: | ----: | ---------- | --------------- |
-|  -0.5% | -2.00µs |  3.2% | 0.4ms | `value/5`  | `Jason.Decoder` |
 |  -0.2% | -2.00µs |  9.1% | 1.2ms | `object/6` | `Jason.Decoder` |
-|    ~0% | +1.00µs | 67.9% | 9.0ms | `string/6` | `Jason.Decoder` |
+|  -0.5% | -2.00µs |  3.2% | 0.4ms | `value/5`  | `Jason.Decoder` |
 |  +0.3% | +1.00µs |  2.9% | 0.4ms | `key/6`    | `Jason.Decoder` |
+|    ~0% | +1.00µs | 67.9% | 9.0ms | `string/6` | `Jason.Decoder` |
 
 ##### `value/5` (`Jason.Decoder`)
 
 |  Change |   Delta |           % |        Time | Callee  | Location    |
 | ------: | ------: | ----------: | ----------: | ------- | ----------- |
 | removed | -2.00µs | 0.5% → 0.0% | 2.0µs → 0ms | `sleep` | `<unknown>` |
-
-##### `object/6` (`Jason.Decoder`)
-
-|  Change |   Delta |           % |        Time | Callee  | Location    |
-| ------: | ------: | ----------: | ----------: | ------- | ----------- |
-| removed | -2.00µs | 0.2% → 0.0% | 2.0µs → 0ms | `sleep` | `<unknown>` |
 
 ## Hottest call stacks
 
@@ -603,17 +603,17 @@ Common call stack: `apply/2` (`eflambe`)
 |    new | +22.00µs |  0.0% → 0.1% | 0ms → 22.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                                |
 |    new | +18.00µs |  0.0% → 0.1% | 0ms → 18.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                       |
 |    new | +16.00µs |  0.0% → 0.1% | 0ms → 16.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                     |
-|    new | +12.00µs | 0.0% → <0.1% | 0ms → 12.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                          |
 |    new | +12.00µs | 0.0% → <0.1% | 0ms → 12.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`) |
+|    new | +12.00µs | 0.0% → <0.1% | 0ms → 12.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                          |
 |  +2.4% | +11.00µs |         1.7% |        0.5ms | `sleep` ← `call/1` (`code_server`) ← `undefined_function/3` (`error_handler`) ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                                     |
 |    new |  +8.00µs | 0.0% → <0.1% |  0ms → 8.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                     |
 |    new |  +7.00µs | 0.0% → <0.1% |  0ms → 7.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                            |
-|    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                           |
+|    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                      |
 |    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                                                               |
 |    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                          |
-|    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                      |
-|    new |  +3.00µs | 0.0% → <0.1% |  0ms → 3.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                |
+|    new |  +4.00µs | 0.0% → <0.1% |  0ms → 4.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                           |
 |    new |  +3.00µs | 0.0% → <0.1% |  0ms → 3.0µs | `escape_json/1` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)       |
+|    new |  +3.00µs | 0.0% → <0.1% |  0ms → 3.0µs | `escape_json/1` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                |
 
 ### Improvements
 
@@ -634,12 +634,12 @@ Common call stack: `apply/2` (`eflambe`)
 | removed | -22.00µs |  0.1% → 0.0% |   22.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                                           |
 | removed | -18.00µs |  0.1% → 0.0% |   18.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                  |
 | removed | -16.00µs |  0.1% → 0.0% |   16.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                |
-| removed | -12.00µs | <0.1% → 0.0% |   12.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                                     |
 | removed | -12.00µs | <0.1% → 0.0% |   12.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)            |
+| removed | -12.00µs | <0.1% → 0.0% |   12.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                                     |
 | removed |  -8.00µs | <0.1% → 0.0% |    8.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                |
 | removed |  -7.00µs | <0.1% → 0.0% |    7.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                       |
 |   -5.2% |  -5.00µs |         0.3% |          0.1ms | `sleep` ← `call/1` (`code_server`) ← `ensure_loaded/1` (`code`) ← `undefined_function/3` (`error_handler`) ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                                                                                   |
-| removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                      |
+| removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `encode_string/2` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                 |
 | removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                                                                          |
 | removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                     |
-| removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `encode_string/2` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce_range/5` (`Enum`)                                                                                 |
+| removed |  -4.00µs | <0.1% → 0.0% |    4.0µs → 0ms | `escape_json/3` (`Jason.Encode`) ← `map_naive_loop/3` ← `map_naive/3` ← `list/3` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                      |

@@ -23,8 +23,8 @@ Call paths to the hottest functions.
     │   │   └── 1.26s (80.8%) 0x11090
     │   │       ├── 964.0ms (61.8%) 0x59274
     │   │       │   ├── 210.2ms (13.5%, self 17.1% globally) 0x5f848
-    │   │       │   ├── 193.2ms (12.4%, self 16.4% globally) 0x5fab8
     │   │       │   ├── 193.2ms (12.4%, self 16.3% globally) 0x5f800
+    │   │       │   ├── 193.2ms (12.4%, self 16.4% globally) 0x5fab8
     │   │       │   ├── 137.1ms (8.8%, self 10.4% globally) 0x5fadc
     │   │       │   ├── 63.1ms (4.0%, self 4.7% globally) 0x5f838
     │   │       │   ├── 30.0ms (1.9%, self 2.4% globally) 0x5fb10
@@ -33,21 +33,21 @@ Call paths to the hottest functions.
     │   │       │   ├── 10.0ms (0.6%) 0x5f888
     │   │       │   ├── 8.0ms (0.5%) 0x5f7f8
     │   │       │   ├── 8.0ms (0.5%) 0x5f820
-    │   │       │   ├── 7.0ms (0.4%) 0x5f86c
     │   │       │   ├── 7.0ms (0.4%) 0x5f7e0
+    │   │       │   ├── 7.0ms (0.4%) 0x5f86c
     │   │       │   ├── 6.0ms (0.4%) 0x5fac4
     │   │       │   └── 67.1ms (4.3%) 31 more callees, led by (0.4%) 0x5f774
     │   │       ├── 40.0ms (2.6%) 0x59640
     │   │       ├── 34.0ms (2.2%) 0x594d8
     │   │       ├── 26.0ms (1.7%) 0x596dc
     │   │       ├── 13.0ms (0.8%) 0x596b8
-    │   │       ├── 12.0ms (0.8%) 0x59628
     │   │       ├── 12.0ms (0.8%) 0x5960c
+    │   │       ├── 12.0ms (0.8%) 0x59628
     │   │       ├── 11.0ms (0.7%) 0x596f4
     │   │       ├── 10.0ms (0.6%) 0x59558
     │   │       ├── 9.0ms (0.6%) 0x577d4
     │   │       ├── 8.0ms (0.5%) 0x591d0
-    │   │       ├── 7.0ms (0.4%) 0x596b4
+    │   │       ├── 7.0ms (0.4%) 0x5966c
     │   │       └── 114.1ms (7.3%) 47 more callees, led by (1.2%) 0x609c0
     │   └── 10.0ms (0.6%) 2 more callees, led by (0.5%) 0x161a4
     └── … 284.3ms (18.2%) 0x11090 at ./zstd
@@ -87,10 +87,10 @@ Categories accounting for at least 1.0% of self time.
 |  0.9% |  14.0ms |      14 | `0x59628` | `./zstd` |
 |  0.8% |  13.0ms |      13 | `0x5f854` | `./zstd` |
 |  0.8% |  12.0ms |      12 | `0x59558` | `./zstd` |
-|  0.8% |  12.0ms |      12 | `0x5f7f8` | `./zstd` |
-|  0.8% |  12.0ms |      12 | `0x5f888` | `./zstd` |
 |  0.8% |  12.0ms |      12 | `0x5960c` | `./zstd` |
+|  0.8% |  12.0ms |      12 | `0x5f7f8` | `./zstd` |
 |  0.8% |  12.0ms |      12 | `0x5f83c` | `./zstd` |
+|  0.8% |  12.0ms |      12 | `0x5f888` | `./zstd` |
 |  0.7% |  11.0ms |      11 | `0x5f86c` | `./zstd` |
 |  0.6% |  10.0ms |      10 | `0x577d4` | `./zstd` |
 
@@ -186,25 +186,25 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 91.7% | 11.0ms |      11 | `0x11090` | `./zstd` |
 |  8.3% |  1.0ms |       1 | `0x609c0` | `./zstd` |
 
-##### `0x5f7f8` (`./zstd`)
-
-|      % |   Time | Samples | Caller    | Location |
-| -----: | -----: | ------: | --------- | -------- |
-| 100.0% | 12.0ms |      12 | `0x59274` | `./zstd` |
-
-##### `0x5f888` (`./zstd`)
-
-|      % |   Time | Samples | Caller    | Location |
-| -----: | -----: | ------: | --------- | -------- |
-| 100.0% | 12.0ms |      12 | `0x59274` | `./zstd` |
-
 ##### `0x5960c` (`./zstd`)
 
 |      % |   Time | Samples | Caller    | Location |
 | -----: | -----: | ------: | --------- | -------- |
 | 100.0% | 12.0ms |      12 | `0x11090` | `./zstd` |
 
+##### `0x5f7f8` (`./zstd`)
+
+|      % |   Time | Samples | Caller    | Location |
+| -----: | -----: | ------: | --------- | -------- |
+| 100.0% | 12.0ms |      12 | `0x59274` | `./zstd` |
+
 ##### `0x5f83c` (`./zstd`)
+
+|      % |   Time | Samples | Caller    | Location |
+| -----: | -----: | ------: | --------- | -------- |
+| 100.0% | 12.0ms |      12 | `0x59274` | `./zstd` |
+
+##### `0x5f888` (`./zstd`)
 
 |      % |   Time | Samples | Caller    | Location |
 | -----: | -----: | ------: | --------- | -------- |
@@ -229,8 +229,8 @@ Functions with the most time spent within the function and its callees. Every va
 
 |     % |    Time | Samples | Function  | Location                               |
 | ----: | ------: | ------: | --------- | -------------------------------------- |
-| 99.8% |   1.56s |   1,555 | `0x9cf0`  | `./zstd`                               |
 | 99.8% |   1.56s |   1,555 | `0x82030` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| 99.8% |   1.56s |   1,555 | `0x9cf0`  | `./zstd`                               |
 | 99.8% |   1.56s |   1,555 | `0xebf5c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 99.0% |   1.54s |   1,543 | `0x11090` | `./zstd`                               |
 | 99.0% |   1.54s |   1,543 | `0x16020` | `./zstd`                               |
@@ -247,8 +247,8 @@ Functions with the most time spent within the function and its callees. Every va
 |  2.6% |  41.0ms |      41 | `0x594d8` | `./zstd`                               |
 |  2.4% |  38.0ms |      38 | `0x5fb10` | `./zstd`                               |
 |  2.1% |  33.0ms |      33 | `0x596dc` | `./zstd`                               |
-|  1.2% |  19.0ms |      19 | `0x609c0` | `./zstd`                               |
 |  1.2% |  19.0ms |      19 | `0x596b8` | `./zstd`                               |
+|  1.2% |  19.0ms |      19 | `0x609c0` | `./zstd`                               |
 
 #### Categories
 
@@ -274,8 +274,8 @@ Categories accounting for at least 1.0% of self time.
 |  2.6% |  41.0ms |      41 | `0x594d8` | `./zstd` |
 |  2.4% |  38.0ms |      38 | `0x5fb10` | `./zstd` |
 |  2.1% |  33.0ms |      33 | `0x596dc` | `./zstd` |
-|  1.2% |  19.0ms |      19 | `0x609c0` | `./zstd` |
 |  1.2% |  19.0ms |      19 | `0x596b8` | `./zstd` |
+|  1.2% |  19.0ms |      19 | `0x609c0` | `./zstd` |
 |  1.0% |  15.0ms |      15 | `0x596f4` | `./zstd` |
 |  0.9% |  14.0ms |      14 | `0x59628` | `./zstd` |
 
@@ -283,17 +283,17 @@ Categories accounting for at least 1.0% of self time.
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `0x9cf0` (`./zstd`)
-
-|      % |  Time | Samples | Caller    | Location                               |
-| -----: | ----: | ------: | --------- | -------------------------------------- |
-| 100.0% | 1.56s |   1,555 | `0x82030` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x82030` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Time | Samples | Caller    | Location                               |
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 1.56s |   1,555 | `0xebf5c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9cf0` (`./zstd`)
+
+|      % |  Time | Samples | Caller    | Location                               |
+| -----: | ----: | ------: | --------- | -------------------------------------- |
+| 100.0% | 1.56s |   1,555 | `0x82030` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x11090` (`./zstd`)
 
@@ -389,18 +389,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------- | -------- |
 | 100.0% | 33.0ms |      33 | `0x11090` | `./zstd` |
 
-##### `0x609c0` (`./zstd`)
-
-|      % |   Time | Samples | Caller    | Location |
-| -----: | -----: | ------: | --------- | -------- |
-| 100.0% | 19.0ms |      19 | `0x11090` | `./zstd` |
-
 ##### `0x596b8` (`./zstd`)
 
 |     % |   Time | Samples | Caller    | Location |
 | ----: | -----: | ------: | --------- | -------- |
 | 89.5% | 17.0ms |      17 | `0x11090` | `./zstd` |
 | 10.5% |  2.0ms |       2 | `0x609c0` | `./zstd` |
+
+##### `0x609c0` (`./zstd`)
+
+|      % |   Time | Samples | Caller    | Location |
+| -----: | -----: | ------: | --------- | -------- |
+| 100.0% | 19.0ms |      19 | `0x11090` | `./zstd` |
 
 ##### `0x596f4` (`./zstd`)
 
@@ -418,6 +418,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `0x82030` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % |  Time | Samples | Callee   | Location |
+| -----: | ----: | ------: | -------- | -------- |
+| 100.0% | 1.56s |   1,555 | `0x9cf0` | `./zstd` |
+
 ##### `0x9cf0` (`./zstd`)
 
 |     % |    Time | Samples | Callee    | Location |
@@ -426,12 +432,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 18.3% | 284.3ms |     284 | `0x616b8` | `./zstd` |
 |  0.1% |   1.0ms |       1 | `0x614a0` | `./zstd` |
 |  0.1% |   1.0ms |       1 | `0xa17b0` | `./zstd` |
-
-##### `0x82030` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Time | Samples | Callee   | Location |
-| -----: | ----: | ------: | -------- | -------- |
-| 100.0% | 1.56s |   1,555 | `0x9cf0` | `./zstd` |
 
 ##### `0xebf5c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -493,7 +493,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 21.1% | 4.0ms |       4 | `0x594d8` | `./zstd` |
 | 10.5% | 2.0ms |       2 | `0x59640` | `./zstd` |
 | 10.5% | 2.0ms |       2 | `0x596b8` | `./zstd` |
-|  5.3% | 1.0ms |       1 | `0x59558` | `./zstd` |
+|  5.3% | 1.0ms |       1 | `0x57758` | `./zstd` |
 
 ## Hottest call stacks
 
@@ -504,8 +504,8 @@ Common call stack: `0x9cf0` (`./zstd`) ← `0x82030` (`/usr/lib/aarch64-linux-gn
 |     % |    Time | Samples | Call stack                                                                       |
 | ----: | ------: | ------: | -------------------------------------------------------------------------------- |
 | 13.5% | 210.2ms |     210 | `0x5f848` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
-| 12.4% | 193.2ms |     193 | `0x5fab8` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 | 12.4% | 193.2ms |     193 | `0x5f800` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
+| 12.4% | 193.2ms |     193 | `0x5fab8` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 |  8.8% | 137.1ms |     137 | `0x5fadc` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 |  4.0% |  63.1ms |      63 | `0x5f838` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 |  3.9% |  60.1ms |      60 | `0x5f800` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x17768` ← `0x616b8` |
@@ -520,6 +520,6 @@ Common call stack: `0x9cf0` (`./zstd`) ← `0x82030` (`/usr/lib/aarch64-linux-gn
 |  0.8% |  13.0ms |      13 | `0x5f854` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 |  0.8% |  12.0ms |      12 | `0x5960c` (`./zstd`) ← `0x11090` ← `0x16020` ← `0x61404`                         |
 |  0.8% |  12.0ms |      12 | `0x59628` (`./zstd`) ← `0x11090` ← `0x16020` ← `0x61404`                         |
-|  0.7% |  11.0ms |      11 | `0x5f83c` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |
 |  0.7% |  11.0ms |      11 | `0x596f4` (`./zstd`) ← `0x11090` ← `0x16020` ← `0x61404`                         |
 |  0.7% |  11.0ms |      11 | `0x5f838` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x17768` ← `0x616b8` |
+|  0.7% |  11.0ms |      11 | `0x5f83c` (`./zstd`) ← `0x59274` ← `0x11090` ← `0x16020` ← `0x61404`             |

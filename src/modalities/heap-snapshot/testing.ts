@@ -207,6 +207,7 @@ export const makeAggregatedHeapSnapshot = ({
   nodeOf: () => {
     throw new Error(`expected no jointly retained nodes`)
   },
+  retainedSizeOf: nodeOrdinal => instanceSizes[nodeOrdinal] ?? 0,
   instanceOf: id => ({
     type: `node`,
     id,

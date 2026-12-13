@@ -672,16 +672,16 @@ Thread spans with the most occurrences recorded.
 
 |     % | Count | Span                               |
 | ----: | ----: | ---------------------------------- |
-| 12.8% | 1,290 | `Safepoint`                        |
-| 12.8% | 1,290 | `Reaching safepoint`               |
-| 12.8% | 1,290 | `Safepoint cleanup`                |
 | 12.8% | 1,290 | `At safepoint`                     |
 | 12.8% | 1,290 | `Leaving safepoint`                |
+| 12.8% | 1,290 | `Reaching safepoint`               |
+| 12.8% | 1,290 | `Safepoint`                        |
+| 12.8% | 1,290 | `Safepoint cleanup`                |
 |  4.3% |   436 | `Concurrent Mark`                  |
 |  4.3% |   436 | `Concurrent Mark Free`             |
+|  4.3% |   436 | `Concurrent Relocate`              |
 |  4.3% |   436 | `Concurrent Reset Relocation Set`  |
 |  4.3% |   436 | `Concurrent Select Relocation Set` |
-|  4.3% |   436 | `Concurrent Relocate`              |
 |  4.3% |   436 | `Pause Mark End`                   |
 |  4.3% |   436 | `Pause Relocate Start`             |
 |  3.9% |   391 | `Pause Mark Start`                 |
@@ -700,9 +700,9 @@ Categories accounting for at least 1.0% of self time.
 | ---: | ----: | ---------------------------------- |
 | 4.3% |   436 | `Concurrent Mark`                  |
 | 4.3% |   436 | `Concurrent Mark Free`             |
+| 4.3% |   436 | `Concurrent Relocate`              |
 | 4.3% |   436 | `Concurrent Reset Relocation Set`  |
 | 4.3% |   436 | `Concurrent Select Relocation Set` |
-| 4.3% |   436 | `Concurrent Relocate`              |
 | 0.2% |    22 | `Concurrent Process Non-Strong`    |
 | 0.2% |    22 | `Concurrent Remap Roots`           |
 
@@ -710,11 +710,11 @@ Categories accounting for at least 1.0% of self time.
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 12.8% | 1,290 | `Safepoint`          |
-| 12.8% | 1,290 | `Reaching safepoint` |
-| 12.8% | 1,290 | `Safepoint cleanup`  |
 | 12.8% | 1,290 | `At safepoint`       |
 | 12.8% | 1,290 | `Leaving safepoint`  |
+| 12.8% | 1,290 | `Reaching safepoint` |
+| 12.8% | 1,290 | `Safepoint`          |
+| 12.8% | 1,290 | `Safepoint cleanup`  |
 
 ##### Garbage collection pause
 
@@ -964,8 +964,8 @@ Async spans with the most occurrences recorded.
 | 45.9% |   390 | `Minor Collection`                 |
 |  2.7% |    23 | `Major Collection`                 |
 |  2.7% |    23 | `Old Generation`                   |
-|  0.1% |     1 | `Young Generation (Promote All)`   |
 |  0.1% |     1 | `Young Generation (Collect Roots)` |
+|  0.1% |     1 | `Young Generation (Promote All)`   |
 
 ## Gauges
 
@@ -974,5 +974,5 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | Gauge                             | Readings |             Min |     Mean |               Max |  First |    Last | Trend                  |
 | --------------------------------- | -------: | --------------: | -------: | ----------------: | -----: | ------: | ---------------------- |
 | `Metaspace used after collection` |      436 |  8 MiB at 2.26s | 10.7 MiB |   11 MiB at 4.52s |  8 MiB |  11 MiB | `·▁▁█████████████████` |
-| `Heap used before collection`     |      413 | 40 MiB at 2.19s |  212 MiB | 400 MiB at 18.50s | 40 MiB | 174 MiB | `·▁▃▃▅▆▇▆▆▆▇▆▆▇▆█████` |
 | `Heap used after collection`      |      413 | 38 MiB at 2.33s |  205 MiB | 398 MiB at 21.53s | 38 MiB | 150 MiB | `··▃▃▅▆▇▆▆▆▇▆▆▇▆█████` |
+| `Heap used before collection`     |      413 | 40 MiB at 2.19s |  212 MiB | 400 MiB at 18.50s | 40 MiB | 174 MiB | `·▁▃▃▅▆▇▆▆▆▇▆▆▇▆█████` |

@@ -1,4 +1,5 @@
 import type { Table as MdastTable, PhrasingContent } from 'mdast'
+import { subtractSums } from '../helpers/compare.ts'
 import {
   formatArrow,
   formatBytes,
@@ -207,7 +208,7 @@ const formatDiffRow = <Row>(
 
   const baseValue = numericValue(baseCells?.[primaryIndex])
   const currentValue = numericValue(currentCells?.[primaryIndex])
-  const delta = currentValue - baseValue
+  const delta = subtractSums(currentValue, baseValue)
   const primary = present[primaryIndex]!
   const formatPrimaryDelta =
     primary.type === `number` ? primary.formatDelta : String

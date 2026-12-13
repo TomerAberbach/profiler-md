@@ -17,46 +17,46 @@ Paths starting with `./` or `../` are relative to `/tmp/`.
 Call paths to the hottest and most changed functions.
 
 ```
-├── … 5.24s → 0ms (100.0% → 0.0%) 0x1130c at ./binary
-│   ├── 3.90s → 0ms (74.4% → 0.0%) 0x10144
-│   │   ├── 1.61s → 0ms (30.6% → 0.0%) 0x44b48
-│   │   │   ├── … 1.50s → 0ms (28.7% → 0.0%) 0x4aa18 at ./binary
-│   │   │   │   └── 1.50s → 0ms (28.7% → 0.0%) 52 more callees, led by (15.7% → 0.0%) 0x383d0
-│   │   │   └── 103.1ms → 0ms (2.0% → 0.0%) 17 more callees, led by (0.8% → 0.0%) 0x4a1ac
-│   │   ├── 1.52s → 0ms (28.9% → 0.0%) 0x45be0
-│   │   │   └── … 1.52s → 0ms (28.9% → 0.0%) 0x368f8 at ./binary
-│   │   │       └── 1.52s → 0ms (28.9% → 0.0%) 25 more callees, led by (11.6% → 0.0%) 0x6449c at ./binary
-│   │   └── 779.8ms → 0ms (14.9% → 0.0%) 19 more callees, led by (10.4% → 0.0%) 0x368f8
-│   ├── 521.5ms → 0ms (9.9% → 0.0%) 0xf660
-│   │   ├── 33.0ms → 0ms (0.6% → 0.0%, self 2.8% → 0.0% globally) 0x1392c
-│   │   ├── 32.0ms → 0ms (0.6% → 0.0%, self 3.9% → 0.0% globally) 0x138f0
-│   │   ├── 20.0ms → 0ms (0.4% → 0.0%, self 2.4% → 0.0% globally) 0x13910
-│   │   ├── 17.0ms → 0ms (0.3% → 0.0%, self 1.3% → 0.0% globally) 0x138fc
-│   │   ├── 15.0ms → 0ms (0.3% → 0.0%, self 1.4% → 0.0% globally) 0x1391c
-│   │   ├── 15.0ms → 0ms (0.3% → 0.0%, self 1.2% → 0.0% globally) 0x13904
-│   │   ├── 11.0ms → 0ms (0.2% → 0.0%, self 1.4% → 0.0% globally) 0x1396c
-│   │   ├── 8.0ms → 0ms (0.2% → 0.0%, self 1.2% → 0.0% globally) 0x139b0
-│   │   └── 363.4ms → 0ms (6.9% → 0.0%) 91 more callees, led by (0.6% → 0.0%) 0x131a4
-│   ├── 67.1ms → 0ms (1.3% → 0.0%) 0xf68c
-│   │   ├── 27.0ms → 0ms (0.5% → 0.0%, self 2.3% → 0.2% globally) 0x9d200 at /usr/lib/aarch64-linux-gnu/libc.so.6
-│   │   └── 11.0ms → 0ms (0.2% → 0.0%) 0x11f14
-│   └── 751.8ms → 0ms (14.3% → 0.0%) 37 more callees, led by (9.6% → 0.0%) 0xf7d4
-└── … 0ms → 5.96s (0.0% → 100.0%) 0x16900 at ./binary
-    ├── 0ms → 4.17s (0.0% → 70.0%) 0x15964
-    │   ├── 0ms → 1.70s (0.0% → 28.6%) 0x6503c
-    │   │   └── 0ms → 1.70s (0.0% → 28.6%) 18 more callees, led by (0.0% → 27.0%) 0x78ff4 at ./binary
-    │   ├── 0ms → 1.64s (0.0% → 27.5%) 0x6639c
-    │   │   └── … 0ms → 1.62s (0.0% → 27.2%) 0x5eff4 at ./binary
-    │   │       └── 0ms → 1.62s (0.0% → 27.2%) 18 more callees, led by (0.0% → 17.9%) 0x672f0 at ./binary
-    │   └── 0ms → 830.8ms (0.0% → 13.9%) 26 more callees, led by (0.0% → 9.3%) 0x5eff4
-    ├── 0ms → 573.6ms (0.0% → 9.6%) 0x14f10
-    │   ├── 0ms → 45.0ms (0.0% → 0.8%, self 0.0% → 3.1% globally) 0x70014
-    │   ├── 0ms → 33.0ms (0.0% → 0.6%, self 0.0% → 2.0% globally) 0x70050
-    │   ├── 0ms → 19.0ms (0.0% → 0.3%, self 0.0% → 1.4% globally) 0x70034
-    │   ├── 0ms → 13.0ms (0.0% → 0.2%, self 0.0% → 1.0% globally) 0x700cc
-    │   └── 0ms → 455.5ms (0.0% → 7.6%) 93 more callees, led by (0.0% → 0.8%) 0x6f844
-    ├── … 0ms → 179.2ms (0.0% → 3.0%, self 0.0% → 6.2% globally) 0x9a704 at ./binary
-    └── 0ms → 1.02s (0.0% → 17.1%) 30 more callees, led by (0.0% → 10.4%) 0x150ac
+├── … 0ms → 5.96s (0.0% → 100.0%) 0x16900 at ./binary
+│   ├── 0ms → 4.17s (0.0% → 70.0%) 0x15964
+│   │   ├── 0ms → 1.70s (0.0% → 28.6%) 0x6503c
+│   │   │   └── 0ms → 1.70s (0.0% → 28.6%) 18 more callees, led by (0.0% → 27.0%) 0x78ff4 at ./binary
+│   │   ├── 0ms → 1.64s (0.0% → 27.5%) 0x6639c
+│   │   │   └── … 0ms → 1.62s (0.0% → 27.2%) 0x5eff4 at ./binary
+│   │   │       └── 0ms → 1.62s (0.0% → 27.2%) 18 more callees, led by (0.0% → 17.9%) 0x672f0 at ./binary
+│   │   └── 0ms → 830.8ms (0.0% → 13.9%) 26 more callees, led by (0.0% → 9.3%) 0x5eff4
+│   ├── 0ms → 573.6ms (0.0% → 9.6%) 0x14f10
+│   │   ├── 0ms → 45.0ms (0.0% → 0.8%, self 0.0% → 3.1% globally) 0x70014
+│   │   ├── 0ms → 33.0ms (0.0% → 0.6%, self 0.0% → 2.0% globally) 0x70050
+│   │   ├── 0ms → 19.0ms (0.0% → 0.3%, self 0.0% → 1.4% globally) 0x70034
+│   │   ├── 0ms → 13.0ms (0.0% → 0.2%, self 0.0% → 1.0% globally) 0x700cc
+│   │   └── 0ms → 455.5ms (0.0% → 7.6%) 93 more callees, led by (0.0% → 0.8%) 0x6f844
+│   ├── … 0ms → 179.2ms (0.0% → 3.0%, self 0.0% → 6.2% globally) 0x9a704 at ./binary
+│   └── 0ms → 1.02s (0.0% → 17.1%) 30 more callees, led by (0.0% → 10.4%) 0x150ac
+└── … 5.24s → 0ms (100.0% → 0.0%) 0x1130c at ./binary
+    ├── 3.90s → 0ms (74.4% → 0.0%) 0x10144
+    │   ├── 1.61s → 0ms (30.6% → 0.0%) 0x44b48
+    │   │   ├── … 1.50s → 0ms (28.7% → 0.0%) 0x4aa18 at ./binary
+    │   │   │   └── 1.50s → 0ms (28.7% → 0.0%) 52 more callees, led by (15.7% → 0.0%) 0x383d0
+    │   │   └── 103.1ms → 0ms (2.0% → 0.0%) 17 more callees, led by (0.8% → 0.0%) 0x4a1ac
+    │   ├── 1.52s → 0ms (28.9% → 0.0%) 0x45be0
+    │   │   └── … 1.52s → 0ms (28.9% → 0.0%) 0x368f8 at ./binary
+    │   │       └── 1.52s → 0ms (28.9% → 0.0%) 25 more callees, led by (11.6% → 0.0%) 0x6449c at ./binary
+    │   └── 779.8ms → 0ms (14.9% → 0.0%) 19 more callees, led by (10.4% → 0.0%) 0x368f8
+    ├── 521.5ms → 0ms (9.9% → 0.0%) 0xf660
+    │   ├── 33.0ms → 0ms (0.6% → 0.0%, self 2.8% → 0.0% globally) 0x1392c
+    │   ├── 32.0ms → 0ms (0.6% → 0.0%, self 3.9% → 0.0% globally) 0x138f0
+    │   ├── 20.0ms → 0ms (0.4% → 0.0%, self 2.4% → 0.0% globally) 0x13910
+    │   ├── 17.0ms → 0ms (0.3% → 0.0%, self 1.3% → 0.0% globally) 0x138fc
+    │   ├── 15.0ms → 0ms (0.3% → 0.0%, self 1.2% → 0.0% globally) 0x13904
+    │   ├── 15.0ms → 0ms (0.3% → 0.0%, self 1.4% → 0.0% globally) 0x1391c
+    │   ├── 11.0ms → 0ms (0.2% → 0.0%, self 1.4% → 0.0% globally) 0x1396c
+    │   ├── 8.0ms → 0ms (0.2% → 0.0%, self 1.2% → 0.0% globally) 0x139b0
+    │   └── 363.4ms → 0ms (6.9% → 0.0%) 91 more callees, led by (0.6% → 0.0%) 0x131a4
+    ├── 67.1ms → 0ms (1.3% → 0.0%) 0xf68c
+    │   ├── 27.0ms → 0ms (0.5% → 0.0%, self 2.3% → 0.2% globally) 0x9d200 at /usr/lib/aarch64-linux-gnu/libc.so.6
+    │   └── 11.0ms → 0ms (0.2% → 0.0%) 0x11f14
+    └── 751.8ms → 0ms (14.3% → 0.0%) 37 more callees, led by (9.6% → 0.0%) 0xf7d4
 ```
 
 ## Hottest functions
@@ -79,16 +79,16 @@ Functions with the largest increase in time spent within the function body, excl
 |    new |  +62.06ms | 0.0% → 1.0% |  0ms → 62.1ms |  0 → 62 | `0x700cc` | `./binary` |
 |    new |  +60.06ms | 0.0% → 1.0% |  0ms → 60.1ms |  0 → 60 | `0x6f844` | `./binary` |
 |    new |  +52.05ms | 0.0% → 0.9% |  0ms → 52.1ms |  0 → 52 | `0x70040` | `./binary` |
-|    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x7b36c` | `./binary` |
+|    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x70020` | `./binary` |
 |    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x70090` | `./binary` |
 |    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x70918` | `./binary` |
-|    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x70020` | `./binary` |
+|    new |  +51.05ms | 0.0% → 0.9% |  0ms → 51.1ms |  0 → 51 | `0x7b36c` | `./binary` |
 |    new |  +48.05ms | 0.0% → 0.8% |  0ms → 48.0ms |  0 → 48 | `0x7009c` | `./binary` |
 |    new |  +47.05ms | 0.0% → 0.8% |  0ms → 47.0ms |  0 → 47 | `0x70028` | `./binary` |
 |    new |  +45.05ms | 0.0% → 0.8% |  0ms → 45.0ms |  0 → 45 | `0x674a0` | `./binary` |
 |    new |  +42.04ms | 0.0% → 0.7% |  0ms → 42.0ms |  0 → 42 | `0x6f834` | `./binary` |
-|    new |  +41.04ms | 0.0% → 0.7% |  0ms → 41.0ms |  0 → 41 | `0x700d4` | `./binary` |
 |    new |  +41.04ms | 0.0% → 0.7% |  0ms → 41.0ms |  0 → 41 | `0x6f798` | `./binary` |
+|    new |  +41.04ms | 0.0% → 0.7% |  0ms → 41.0ms |  0 → 41 | `0x700d4` | `./binary` |
 |    new |  +40.04ms | 0.0% → 0.7% |  0ms → 40.0ms |  0 → 40 | `0x6feb8` | `./binary` |
 |    new |  +39.04ms | 0.0% → 0.7% |  0ms → 39.0ms |  0 → 39 | `0x6f6f4` | `./binary` |
 
@@ -96,24 +96,24 @@ Functions with the largest increase in time spent within the function body, excl
 
 |  Change |   Delta |            % |          Time | Samples | Function  | Location                               |
 | ------: | ------: | -----------: | ------------: | ------: | --------- | -------------------------------------- |
-|     new | +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |   0 → 2 | `0xe3e00` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |   0 → 2 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |   0 → 2 | `0xe3e00` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | +100.0% | +1.00ms |        <0.1% | 1.0ms → 2.0ms |   1 → 2 | `0x8e9cc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdda44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xde3c8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdd2b4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92284` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x91b64` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x8faa0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x8fc14` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x901c8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x9d20c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92240` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdd9f8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92dcc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x91b68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92c70` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x90b58` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x91b64` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x91b68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92240` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92284` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92c70` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x92dcc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0x9d20c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdd2b4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdd9f8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xdda44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |   0 → 1 | `0xde3c8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### Kernel
 
@@ -121,24 +121,24 @@ Functions with the largest increase in time spent within the function body, excl
 | ------: | ------: | -----------: | -------------: | ------: | ----------- | ------------------- |
 | +133.3% | +4.00ms |         0.1% |  3.0ms → 7.0ms |   3 → 7 | `0x39db08`  | `[kernel.kallsyms]` |
 |     new | +3.00ms |  0.0% → 0.1% |    0ms → 3.0ms |   0 → 3 | `0x3c3834`  | `[kernel.kallsyms]` |
-|  +22.2% | +2.00ms |         0.2% | 9.0ms → 11.0ms |  9 → 11 | `0x14837cc` | `[kernel.kallsyms]` |
 | +200.0% | +2.00ms | <0.1% → 0.1% |  1.0ms → 3.0ms |   1 → 3 | `0x14837c4` | `[kernel.kallsyms]` |
+|  +22.2% | +2.00ms |         0.2% | 9.0ms → 11.0ms |  9 → 11 | `0x14837cc` | `[kernel.kallsyms]` |
 |     new | +2.00ms | 0.0% → <0.1% |    0ms → 2.0ms |   0 → 2 | `0x14837d0` | `[kernel.kallsyms]` |
 |     new | +2.00ms | 0.0% → <0.1% |    0ms → 2.0ms |   0 → 2 | `0x2aa344`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14c6048` | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x2bec84`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x2c0a60`  | `[kernel.kallsyms]` |
-|  +50.0% | +1.00ms | <0.1% → 0.1% |  2.0ms → 3.0ms |   2 → 3 | `0x44d484`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x2837d8`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x4ced8c`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x30bf14`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x1485f44` | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x3df9a8`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x438f64`  | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x11c1c0`  | `[kernel.kallsyms]` |
 |     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14831f4` | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0xfbee8`   | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x3092bc`  | `[kernel.kallsyms]` |
-|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x77ee90`  | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14837a4` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14837ac` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14837b0` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14837c0` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14837d8` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x1485f44` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14a38cc` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14c5f00` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14c5fc8` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x14c6048` | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x157308`  | `[kernel.kallsyms]` |
+|     new | +1.00ms | 0.0% → <0.1% |    0ms → 1.0ms |   0 → 1 | `0x168a30`  | `[kernel.kallsyms]` |
 
 #### Improvements
 
@@ -164,8 +164,8 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -41.04ms | 0.8% → 0.0% |    41.0ms → 0ms |  41 → 0 | `0x131a4` | `./binary`                             |
 | removed |  -40.04ms | 0.8% → 0.0% |    40.0ms → 0ms |  40 → 0 | `0x13990` | `./binary`                             |
 | removed |  -35.04ms | 0.7% → 0.0% |    35.0ms → 0ms |  35 → 0 | `0x53bb4` | `./binary`                             |
-| removed |  -31.03ms | 0.6% → 0.0% |    31.0ms → 0ms |  31 → 0 | `0x53c80` | `./binary`                             |
 | removed |  -31.03ms | 0.6% → 0.0% |    31.0ms → 0ms |  31 → 0 | `0x140b0` | `./binary`                             |
+| removed |  -31.03ms | 0.6% → 0.0% |    31.0ms → 0ms |  31 → 0 | `0x53c80` | `./binary`                             |
 
 ##### Ours
 
@@ -187,8 +187,8 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -41.04ms | 0.8% → 0.0% |  41.0ms → 0ms |  41 → 0 | `0x131a4` | `./binary` |
 | removed |  -40.04ms | 0.8% → 0.0% |  40.0ms → 0ms |  40 → 0 | `0x13990` | `./binary` |
 | removed |  -35.04ms | 0.7% → 0.0% |  35.0ms → 0ms |  35 → 0 | `0x53bb4` | `./binary` |
-| removed |  -31.03ms | 0.6% → 0.0% |  31.0ms → 0ms |  31 → 0 | `0x53c80` | `./binary` |
 | removed |  -31.03ms | 0.6% → 0.0% |  31.0ms → 0ms |  31 → 0 | `0x140b0` | `./binary` |
+| removed |  -31.03ms | 0.6% → 0.0% |  31.0ms → 0ms |  31 → 0 | `0x53c80` | `./binary` |
 | removed |  -30.03ms | 0.6% → 0.0% |  30.0ms → 0ms |  30 → 0 | `0x138c8` | `./binary` |
 | removed |  -29.03ms | 0.6% → 0.0% |  29.0ms → 0ms |  29 → 0 | `0x63400` | `./binary` |
 
@@ -203,44 +203,44 @@ Functions with the largest decrease in time spent within the function body, excl
 | removed |  -10.01ms |  0.2% → 0.0% |    10.0ms → 0ms |  10 → 0 | `0x9d11c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -6.01ms |  0.1% → 0.0% |     6.0ms → 0ms |   6 → 0 | `0x9d138` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -5.01ms |  0.1% → 0.0% |     5.0ms → 0ms |   5 → 0 | `0x9d150` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -4.00ms |  0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d114` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -4.00ms |  0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d168` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -4.00ms |  0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9e580` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -4.00ms |  0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d114` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e674` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  -50.0% |   -2.00ms | 0.1% → <0.1% |   4.0ms → 2.0ms |   4 → 2 | `0x9d210` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e5c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e590` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e5e0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e678` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9d148` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0xddb88` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x9e680` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x914e8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  -50.0% |   -2.00ms | 0.1% → <0.1% |   4.0ms → 2.0ms |   4 → 2 | `0x9d210` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e590` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e5c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e5e0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e674` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |   2 → 0 | `0x9e678` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x8fc74` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x8fcb4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x8fccc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### Kernel
 
 |  Change |   Delta |            % |          Time | Samples | Function    | Location            |
 | ------: | ------: | -----------: | ------------: | ------: | ----------- | ------------------- |
 | removed | -4.00ms |  0.1% → 0.0% |   4.0ms → 0ms |   4 → 0 | `0x3a4ee0`  | `[kernel.kallsyms]` |
-|  -50.0% | -3.00ms |         0.1% | 6.0ms → 3.0ms |   6 → 3 | `0x14b23b8` | `[kernel.kallsyms]` |
 | removed | -3.00ms |  0.1% → 0.0% |   3.0ms → 0ms |   3 → 0 | `0x14837b8` | `[kernel.kallsyms]` |
-|  -66.7% | -2.00ms | 0.1% → <0.1% | 3.0ms → 1.0ms |   3 → 1 | `0x3c3850`  | `[kernel.kallsyms]` |
-|  -66.7% | -2.00ms | 0.1% → <0.1% | 3.0ms → 1.0ms |   3 → 1 | `0x39db44`  | `[kernel.kallsyms]` |
+|  -50.0% | -3.00ms |         0.1% | 6.0ms → 3.0ms |   6 → 3 | `0x14b23b8` | `[kernel.kallsyms]` |
 |  -40.0% | -2.00ms |         0.1% | 5.0ms → 3.0ms |   5 → 3 | `0x14b2aac` | `[kernel.kallsyms]` |
 |  -40.0% | -2.00ms |         0.1% | 5.0ms → 3.0ms |   5 → 3 | `0x2be198`  | `[kernel.kallsyms]` |
 | removed | -2.00ms | <0.1% → 0.0% |   2.0ms → 0ms |   2 → 0 | `0x34b3e8`  | `[kernel.kallsyms]` |
+|  -66.7% | -2.00ms | 0.1% → <0.1% | 3.0ms → 1.0ms |   3 → 1 | `0x39db44`  | `[kernel.kallsyms]` |
 | removed | -2.00ms | <0.1% → 0.0% |   2.0ms → 0ms |   2 → 0 | `0x3a3538`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x315ccc`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x325cc0`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x3a4b04`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2ab7f4`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x33e980`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x770c24`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x168a20`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x3a2db8`  | `[kernel.kallsyms]` |
+|  -66.7% | -2.00ms | 0.1% → <0.1% | 3.0ms → 1.0ms |   3 → 1 | `0x3c3850`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x14837a8` | `[kernel.kallsyms]` |
+|  -20.0% | -1.00ms |         0.1% | 5.0ms → 4.0ms |   5 → 4 | `0x14837bc` | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x1486000` | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x14a3c80` | `[kernel.kallsyms]` |
 | removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x14c2704` | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x3157e4`  | `[kernel.kallsyms]` |
-| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x39edcc`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x168a20`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2865ec`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2aa2d0`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2ab528`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2ab7f4`  | `[kernel.kallsyms]` |
+| removed | -1.00ms | <0.1% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x2e3044`  | `[kernel.kallsyms]` |
 
 #### Callers
 
@@ -308,15 +308,12 @@ Callers with the largest change in contribution to each function's self time. In
 |    new | +34.03ms | 0.0% → 65.4% | 0ms → 34.0ms |  0 → 34 | `0x6f75c` | `./binary` |
 |    new | +18.02ms | 0.0% → 34.6% | 0ms → 18.0ms |  0 → 18 | `0x14f10` | `./binary` |
 
-##### `0x7b36c` (`./binary`)
+##### `0x70020` (`./binary`)
 
 | Change |    Delta |            % |         Time | Samples | Caller    | Location   |
 | -----: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
-|    new | +20.02ms | 0.0% → 39.2% | 0ms → 20.0ms |  0 → 20 | `0x5f554` | `./binary` |
-|    new | +10.01ms | 0.0% → 19.6% | 0ms → 10.0ms |  0 → 10 | `0x69c74` | `./binary` |
-|    new |  +6.01ms | 0.0% → 11.8% |  0ms → 6.0ms |   0 → 6 | `0x6a110` | `./binary` |
-|    new |  +2.00ms |  0.0% → 3.9% |  0ms → 2.0ms |   0 → 2 | `0x5eb08` | `./binary` |
-|    new |  +2.00ms |  0.0% → 3.9% |  0ms → 2.0ms |   0 → 2 | `0x69a64` | `./binary` |
+|    new | +42.04ms | 0.0% → 82.4% | 0ms → 42.0ms |  0 → 42 | `0x6f75c` | `./binary` |
+|    new |  +9.01ms | 0.0% → 17.6% |  0ms → 9.0ms |   0 → 9 | `0x14f10` | `./binary` |
 
 ##### `0x70090` (`./binary`)
 
@@ -333,12 +330,15 @@ Callers with the largest change in contribution to each function's self time. In
 |    new |  +9.01ms | 0.0% → 17.6% |  0ms → 9.0ms |   0 → 9 | `0x79dc4` | `./binary` |
 |    new |  +2.00ms |  0.0% → 3.9% |  0ms → 2.0ms |   0 → 2 | `0x60f78` | `./binary` |
 
-##### `0x70020` (`./binary`)
+##### `0x7b36c` (`./binary`)
 
 | Change |    Delta |            % |         Time | Samples | Caller    | Location   |
 | -----: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
-|    new | +42.04ms | 0.0% → 82.4% | 0ms → 42.0ms |  0 → 42 | `0x6f75c` | `./binary` |
-|    new |  +9.01ms | 0.0% → 17.6% |  0ms → 9.0ms |   0 → 9 | `0x14f10` | `./binary` |
+|    new | +20.02ms | 0.0% → 39.2% | 0ms → 20.0ms |  0 → 20 | `0x5f554` | `./binary` |
+|    new | +10.01ms | 0.0% → 19.6% | 0ms → 10.0ms |  0 → 10 | `0x69c74` | `./binary` |
+|    new |  +6.01ms | 0.0% → 11.8% |  0ms → 6.0ms |   0 → 6 | `0x6a110` | `./binary` |
+|    new |  +2.00ms |  0.0% → 3.9% |  0ms → 2.0ms |   0 → 2 | `0x5eb08` | `./binary` |
+|    new |  +2.00ms |  0.0% → 3.9% |  0ms → 2.0ms |   0 → 2 | `0x69a64` | `./binary` |
 
 ##### `0x7009c` (`./binary`)
 
@@ -360,9 +360,9 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----------: | ----------: | ------: | --------- | ---------- |
 |    new | +7.01ms | 0.0% → 15.6% | 0ms → 7.0ms |   0 → 7 | `0x7cd84` | `./binary` |
 |    new | +6.01ms | 0.0% → 13.3% | 0ms → 6.0ms |   0 → 6 | `0x75014` | `./binary` |
-|    new | +3.00ms |  0.0% → 6.7% | 0ms → 3.0ms |   0 → 3 | `0x7c504` | `./binary` |
 |    new | +3.00ms |  0.0% → 6.7% | 0ms → 3.0ms |   0 → 3 | `0x6c938` | `./binary` |
 |    new | +3.00ms |  0.0% → 6.7% | 0ms → 3.0ms |   0 → 3 | `0x75af8` | `./binary` |
+|    new | +3.00ms |  0.0% → 6.7% | 0ms → 3.0ms |   0 → 3 | `0x7c504` | `./binary` |
 
 ##### `0x6f834` (`./binary`)
 
@@ -371,13 +371,6 @@ Callers with the largest change in contribution to each function's self time. In
 |    new | +28.03ms | 0.0% → 66.7% | 0ms → 28.0ms |  0 → 28 | `0x14f10` | `./binary` |
 |    new | +14.01ms | 0.0% → 33.3% | 0ms → 14.0ms |  0 → 14 | `0x6f75c` | `./binary` |
 
-##### `0x700d4` (`./binary`)
-
-| Change |    Delta |            % |         Time | Samples | Caller    | Location   |
-| -----: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
-|    new | +34.03ms | 0.0% → 82.9% | 0ms → 34.0ms |  0 → 34 | `0x6f75c` | `./binary` |
-|    new |  +7.01ms | 0.0% → 17.1% |  0ms → 7.0ms |   0 → 7 | `0x14f10` | `./binary` |
-
 ##### `0x6f798` (`./binary`)
 
 | Change |    Delta |            % |         Time | Samples | Caller    | Location   |
@@ -385,6 +378,13 @@ Callers with the largest change in contribution to each function's self time. In
 |    new | +33.03ms | 0.0% → 80.5% | 0ms → 33.0ms |  0 → 33 | `0x674d4` | `./binary` |
 |    new |  +7.01ms | 0.0% → 17.1% |  0ms → 7.0ms |   0 → 7 | `0x79dc4` | `./binary` |
 |    new |  +1.00ms |  0.0% → 2.4% |  0ms → 1.0ms |   0 → 1 | `0x60f78` | `./binary` |
+
+##### `0x700d4` (`./binary`)
+
+| Change |    Delta |            % |         Time | Samples | Caller    | Location   |
+| -----: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
+|    new | +34.03ms | 0.0% → 82.9% | 0ms → 34.0ms |  0 → 34 | `0x6f75c` | `./binary` |
+|    new |  +7.01ms | 0.0% → 17.1% |  0ms → 7.0ms |   0 → 7 | `0x14f10` | `./binary` |
 
 ##### `0x6feb8` (`./binary`)
 
@@ -401,53 +401,23 @@ Callers with the largest change in contribution to each function's self time. In
 |    new |  +2.00ms |  0.0% → 5.1% |  0ms → 2.0ms |   0 → 2 | `0x79dc4` | `./binary` |
 |    new |  +1.00ms |  0.0% → 2.6% |  0ms → 1.0ms |   0 → 1 | `0x61594` | `./binary` |
 
-##### `0xe3e00` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x5112c` | `./binary` |
-
 ##### `0x8faf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `0xe3e00` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x5112c` | `./binary` |
+
 ##### `0x8e9cc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |      % |          Time | Samples | Caller    | Location                               |
 | ------: | ------: | -----: | ------------: | ------: | --------- | -------------------------------------- |
 | +100.0% | +1.00ms | 100.0% | 1.0ms → 2.0ms |   1 → 2 | `0x900c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0xdda44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x54dec` | `./binary` |
-
-##### `0xde3c8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x5278c` | `./binary` |
-
-##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x95694` | `./binary` |
-
-##### `0x92284` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x95898` | `./binary` |
-
-##### `0x91b64` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x8faa0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -467,7 +437,19 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x9d20c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x90b58` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x91b64` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x91b68` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
@@ -479,23 +461,11 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x74778` | `./binary` |
 
-##### `0xdd9f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x92284` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location   |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x54dec` | `./binary` |
-
-##### `0x92dcc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x959d4` | `./binary` |
-
-##### `0x91b68` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x95898` | `./binary` |
 
 ##### `0x92c70` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -503,11 +473,41 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x4daf4` | `./binary` |
 
-##### `0x90b58` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x92dcc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x959d4` | `./binary` |
+
+##### `0x9d20c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x95694` | `./binary` |
+
+##### `0xdd9f8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x54dec` | `./binary` |
+
+##### `0xdda44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x54dec` | `./binary` |
+
+##### `0xde3c8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x5278c` | `./binary` |
 
 ##### `0x39db08` (`[kernel.kallsyms]`)
 
@@ -521,17 +521,17 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 |    new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `0x7733f8` | `[kernel.kallsyms]` |
 
-##### `0x14837cc` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |           Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | -------------: | ------: | ---------- | ------------------- |
-| +22.2% | +2.00ms | 100.0% | 9.0ms → 11.0ms |  9 → 11 | `0xb54524` | `[kernel.kallsyms]` |
-
 ##### `0x14837c4` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |      % |          Time | Samples | Caller     | Location            |
 | ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
 | +200.0% | +2.00ms | 100.0% | 1.0ms → 3.0ms |   1 → 3 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837cc` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |           Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | -------------: | ------: | ---------- | ------------------- |
+| +22.2% | +2.00ms | 100.0% | 9.0ms → 11.0ms |  9 → 11 | `0xb54524` | `[kernel.kallsyms]` |
 
 ##### `0x14837d0` (`[kernel.kallsyms]`)
 
@@ -545,65 +545,11 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 |    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x2aad18` | `[kernel.kallsyms]` |
 
-##### `0x14c6048` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller      | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ----------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x14c6678` | `[kernel.kallsyms]` |
-
-##### `0x2bec84` (`[kernel.kallsyms]`)
+##### `0x11c1c0` (`[kernel.kallsyms]`)
 
 | Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x2c0a60` | `[kernel.kallsyms]` |
-
-##### `0x2c0a60` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x3158e0` | `[kernel.kallsyms]` |
-
-##### `0x44d484` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
-| +50.0% | +1.00ms | 100.0% | 2.0ms → 3.0ms |   2 → 3 | `0x44d798` | `[kernel.kallsyms]` |
-
-##### `0x2837d8` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x2865fc` | `[kernel.kallsyms]` |
-
-##### `0x4ced8c` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x4fdb24` | `[kernel.kallsyms]` |
-
-##### `0x30bf14` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x30c8f8` | `[kernel.kallsyms]` |
-
-##### `0x1485f44` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller      | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ----------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x11d47b8` | `[kernel.kallsyms]` |
-
-##### `0x3df9a8` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x44a794` | `[kernel.kallsyms]` |
-
-##### `0x438f64` (`[kernel.kallsyms]`)
-
-| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x4cc4fc` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x11c544` | `[kernel.kallsyms]` |
 
 ##### `0x14831f4` (`[kernel.kallsyms]`)
 
@@ -611,23 +557,77 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x3459b0` | `[kernel.kallsyms]` |
 
-##### `0xfbee8` (`[kernel.kallsyms]`)
+##### `0x14837a4` (`[kernel.kallsyms]`)
 
 | Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x31e71c` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0xb54524` | `[kernel.kallsyms]` |
 
-##### `0x3092bc` (`[kernel.kallsyms]`)
+##### `0x14837ac` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837b0` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837c0` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x14837d8` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0xb54524` | `[kernel.kallsyms]` |
+
+##### `0x1485f44` (`[kernel.kallsyms]`)
 
 | Change |   Delta |             % |        Time | Samples | Caller      | Location            |
 | -----: | ------: | ------------: | ----------: | ------: | ----------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x14c6048` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x11d47b8` | `[kernel.kallsyms]` |
 
-##### `0x77ee90` (`[kernel.kallsyms]`)
+##### `0x14a38cc` (`[kernel.kallsyms]`)
 
 | Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x3aec80` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x4bb2a0` | `[kernel.kallsyms]` |
+
+##### `0x14c5f00` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x36870` | `[kernel.kallsyms]` |
+
+##### `0x14c5fc8` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller      | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ----------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x14c6678` | `[kernel.kallsyms]` |
+
+##### `0x14c6048` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller      | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ----------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x14c6678` | `[kernel.kallsyms]` |
+
+##### `0x157308` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x39ebb4` | `[kernel.kallsyms]` |
+
+##### `0x168a30` (`[kernel.kallsyms]`)
+
+| Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| -----: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x168a94` | `[kernel.kallsyms]` |
 
 ##### `0x138f0` (`./binary`)
 
@@ -717,8 +717,8 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -27.03ms | 48.2% → 0.0% | 27.0ms → 0ms |  27 → 0 | `0x6aa34` | `./binary` |
 | removed | -10.01ms | 17.9% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0xf75c`  | `./binary` |
 | removed |  -5.01ms |  8.9% → 0.0% |  5.0ms → 0ms |   5 → 0 | `0xf140`  | `./binary` |
-| removed |  -4.00ms |  7.1% → 0.0% |  4.0ms → 0ms |   4 → 0 | `0xf68c`  | `./binary` |
 | removed |  -4.00ms |  7.1% → 0.0% |  4.0ms → 0ms |   4 → 0 | `0x122fc` | `./binary` |
+| removed |  -4.00ms |  7.1% → 0.0% |  4.0ms → 0ms |   4 → 0 | `0xf68c`  | `./binary` |
 
 ##### `0x13978` (`./binary`)
 
@@ -765,19 +765,19 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -31.03ms | 88.6% → 0.0% | 31.0ms → 0ms |  31 → 0 | `0x62fd4` | `./binary` |
 | removed |  -4.00ms | 11.4% → 0.0% |  4.0ms → 0ms |   4 → 0 | `0x491a0` | `./binary` |
 
-##### `0x53c80` (`./binary`)
-
-|  Change |    Delta |            % |         Time | Samples | Caller    | Location   |
-| ------: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
-| removed | -26.03ms | 83.9% → 0.0% | 26.0ms → 0ms |  26 → 0 | `0x62fd4` | `./binary` |
-| removed |  -5.01ms | 16.1% → 0.0% |  5.0ms → 0ms |   5 → 0 | `0x491a0` | `./binary` |
-
 ##### `0x140b0` (`./binary`)
 
 |  Change |    Delta |            % |         Time | Samples | Caller    | Location   |
 | ------: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
 | removed | -17.02ms | 54.8% → 0.0% | 17.0ms → 0ms |  17 → 0 | `0x53c28` | `./binary` |
 | removed | -14.01ms | 45.2% → 0.0% | 14.0ms → 0ms |  14 → 0 | `0xf660`  | `./binary` |
+
+##### `0x53c80` (`./binary`)
+
+|  Change |    Delta |            % |         Time | Samples | Caller    | Location   |
+| ------: | -------: | -----------: | -----------: | ------: | --------- | ---------- |
+| removed | -26.03ms | 83.9% → 0.0% | 26.0ms → 0ms |  26 → 0 | `0x62fd4` | `./binary` |
+| removed |  -5.01ms | 16.1% → 0.0% |  5.0ms → 0ms |   5 → 0 | `0x491a0` | `./binary` |
 
 ##### `0x138c8` (`./binary`)
 
@@ -794,7 +794,7 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -4.00ms | 13.8% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0x66148` | `./binary` |
 | removed | -3.00ms | 10.3% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x37200` | `./binary` |
 | removed | -2.00ms |  6.9% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x4aa00` | `./binary` |
-| removed | -1.00ms |  3.4% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x49ea0` | `./binary` |
+| removed | -1.00ms |  3.4% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x3587c` | `./binary` |
 
 ##### `0x9d100` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -829,6 +829,12 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 | removed | -5.01ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x43eb8` | `./binary` |
 
+##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+| removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0x43eb8` | `./binary` |
+
 ##### `0x9d168` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
@@ -843,17 +849,11 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x122fc` | `./binary` |
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x43e78` | `./binary` |
 
-##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x9d148` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0x43eb8` | `./binary` |
-
-##### `0x9e674` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x6aa34` | `./binary` |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x43eb8` | `./binary` |
 
 ##### `0x9d210` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -863,18 +863,18 @@ Callers with the largest change in contribution to each function's self time. In
 |     new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms |  25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xf68c`  | `./binary`                             |
 
-##### `0x9e5c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |            % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | -----------: | ----------: | ------: | --------- | ---------- |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x43e78` | `./binary` |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x366a8` | `./binary` |
-
 ##### `0x9e590` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x43e78` | `./binary` |
+
+##### `0x9e5c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |            % |        Time | Samples | Caller    | Location   |
+| ------: | ------: | -----------: | ----------: | ------: | --------- | ---------- |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x366a8` | `./binary` |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x43e78` | `./binary` |
 
 ##### `0x9e5e0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -882,35 +882,35 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x43e78` | `./binary` |
 
+##### `0x9e674` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x6aa34` | `./binary` |
+
 ##### `0x9e678` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x6aa34` | `./binary` |
 
-##### `0x9d148` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x43eb8` | `./binary` |
-
-##### `0xddb88` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x11b0c` | `./binary` |
-
-##### `0x9e680` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x6aa34` | `./binary` |
-
-##### `0x914e8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x8fc74` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x9245c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x8fcb4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x8fccc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x3a4ee0` (`[kernel.kallsyms]`)
 
@@ -919,29 +919,17 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -3.00ms | 75.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x361c28` | `[kernel.kallsyms]` |
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x361c90` | `[kernel.kallsyms]` |
 
-##### `0x14b23b8` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |          Time | Samples | Caller      | Location            |
-| -----: | ------: | -----: | ------------: | ------: | ----------- | ------------------- |
-| -50.0% | -3.00ms | 100.0% | 6.0ms → 3.0ms |   6 → 3 | `0x14b33a0` | `[kernel.kallsyms]` |
-
 ##### `0x14837b8` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -3.00ms | 100.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0xb54524` | `[kernel.kallsyms]` |
 
-##### `0x3c3850` (`[kernel.kallsyms]`)
+##### `0x14b23b8` (`[kernel.kallsyms]`)
 
-| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
-| -66.7% | -2.00ms | 100.0% | 3.0ms → 1.0ms |   3 → 1 | `0x7733f8` | `[kernel.kallsyms]` |
-
-##### `0x39db44` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
-| -66.7% | -2.00ms | 100.0% | 3.0ms → 1.0ms |   3 → 1 | `0x3a4af0` | `[kernel.kallsyms]` |
+| Change |   Delta |      % |          Time | Samples | Caller      | Location            |
+| -----: | ------: | -----: | ------------: | ------: | ----------- | ------------------- |
+| -50.0% | -3.00ms | 100.0% | 6.0ms → 3.0ms |   6 → 3 | `0x14b33a0` | `[kernel.kallsyms]` |
 
 ##### `0x14b2aac` (`[kernel.kallsyms]`)
 
@@ -959,8 +947,14 @@ Callers with the largest change in contribution to each function's self time. In
 
 |  Change |   Delta |            % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xa8ecfc` | `[kernel.kallsyms]` |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xa8ec68` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xa8ecfc` | `[kernel.kallsyms]` |
+
+##### `0x39db44` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
+| -66.7% | -2.00ms | 100.0% | 3.0ms → 1.0ms |   3 → 1 | `0x3a4af0` | `[kernel.kallsyms]` |
 
 ##### `0x3a3538` (`[kernel.kallsyms]`)
 
@@ -968,53 +962,35 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x3a4b04` | `[kernel.kallsyms]` |
 
-##### `0x315ccc` (`[kernel.kallsyms]`)
+##### `0x3c3850` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
+| -66.7% | -2.00ms | 100.0% | 3.0ms → 1.0ms |   3 → 1 | `0x7733f8` | `[kernel.kallsyms]` |
+
+##### `0x14837a8` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x315eb8` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xb54524` | `[kernel.kallsyms]` |
 
-##### `0x325cc0` (`[kernel.kallsyms]`)
+##### `0x14837bc` (`[kernel.kallsyms]`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x315eb8` | `[kernel.kallsyms]` |
+| Change |   Delta |      % |          Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
+| -20.0% | -1.00ms | 100.0% | 5.0ms → 4.0ms |   5 → 4 | `0xb54524` | `[kernel.kallsyms]` |
 
-##### `0x3a4b04` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x315724` | `[kernel.kallsyms]` |
-
-##### `0x2ab7f4` (`[kernel.kallsyms]`)
+##### `0x1486000` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2ab954` | `[kernel.kallsyms]` |
 
-##### `0x33e980` (`[kernel.kallsyms]`)
+##### `0x14a3c80` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x34306c` | `[kernel.kallsyms]` |
-
-##### `0x770c24` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x3c49bc` | `[kernel.kallsyms]` |
-
-##### `0x168a20` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x168a64` | `[kernel.kallsyms]` |
-
-##### `0x3a2db8` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x3a351c` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x3d17e4` | `[kernel.kallsyms]` |
 
 ##### `0x14c2704` (`[kernel.kallsyms]`)
 
@@ -1022,17 +998,41 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x3157e4` | `[kernel.kallsyms]` |
 
-##### `0x3157e4` (`[kernel.kallsyms]`)
+##### `0x168a20` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x315eb8` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x168a64` | `[kernel.kallsyms]` |
 
-##### `0x39edcc` (`[kernel.kallsyms]`)
+##### `0x2865ec` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x329238` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x295440` | `[kernel.kallsyms]` |
+
+##### `0x2aa2d0` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2aad18` | `[kernel.kallsyms]` |
+
+##### `0x2ab528` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x4cb8b8` | `[kernel.kallsyms]` |
+
+##### `0x2ab7f4` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2ab954` | `[kernel.kallsyms]` |
+
+##### `0x2e3044` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x347204` | `[kernel.kallsyms]` |
 
 ### Total time
 
@@ -1044,8 +1044,8 @@ Functions with the largest increase in time spent within the function and its ca
 
 |    Change |     Delta |             % |            Time |       Samples | Function  | Location                               |
 | --------: | --------: | ------------: | --------------: | ------------: | --------- | -------------------------------------- |
-|       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s |     0 → 5,954 | `0x16900` | `./binary`                             |
 |       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s |     0 → 5,954 | `0x13e30` | `./binary`                             |
+|       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s |     0 → 5,954 | `0x16900` | `./binary`                             |
 |       new |   +4.174s |  0.0% → 70.0% |     0ms → 4.17s |     0 → 4,170 | `0x15964` | `./binary`                             |
 |       new |   +2.811s |  0.0% → 47.2% |     0ms → 2.81s |     0 → 2,808 | `0x5eff4` | `./binary`                             |
 |       new |   +2.337s |  0.0% → 39.2% |     0ms → 2.34s |     0 → 2,335 | `0x78ff4` | `./binary`                             |
@@ -1069,8 +1069,8 @@ Functions with the largest increase in time spent within the function and its ca
 
 |    Change |     Delta |             % |            Time |   Samples | Function  | Location   |
 | --------: | --------: | ------------: | --------------: | --------: | --------- | ---------- |
-|       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s | 0 → 5,954 | `0x16900` | `./binary` |
 |       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s | 0 → 5,954 | `0x13e30` | `./binary` |
+|       new |   +5.960s | 0.0% → 100.0% |     0ms → 5.96s | 0 → 5,954 | `0x16900` | `./binary` |
 |       new |   +4.174s |  0.0% → 70.0% |     0ms → 4.17s | 0 → 4,170 | `0x15964` | `./binary` |
 |       new |   +2.811s |  0.0% → 47.2% |     0ms → 2.81s | 0 → 2,808 | `0x5eff4` | `./binary` |
 |       new |   +2.337s |  0.0% → 39.2% |     0ms → 2.34s | 0 → 2,335 | `0x78ff4` | `./binary` |
@@ -1088,7 +1088,7 @@ Functions with the largest increase in time spent within the function and its ca
 |       new | +728.73ms |  0.0% → 12.2% |   0ms → 728.7ms |   0 → 728 | `0x5ebe0` | `./binary` |
 | +72500.0% | +725.73ms | <0.1% → 12.2% | 1.0ms → 726.7ms |   1 → 726 | `0x6944c` | `./binary` |
 |       new | +699.70ms |  0.0% → 11.7% |   0ms → 699.7ms |   0 → 699 | `0x5e5a4` | `./binary` |
-|       new | +650.65ms |  0.0% → 10.9% |   0ms → 650.7ms |   0 → 650 | `0x68820` | `./binary` |
+|       new | +650.65ms |  0.0% → 10.9% |   0ms → 650.7ms |   0 → 650 | `0x5e9c0` | `./binary` |
 
 ##### Native
 
@@ -1098,21 +1098,21 @@ Functions with the largest increase in time spent within the function and its ca
 |  +13.6% | +715.72ms |       100.0% | 5.24s → 5.96s | 5,239 → 5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |  +39.04ms |  0.0% → 0.7% |  0ms → 39.0ms |        0 → 39 | `0xe3e00` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |  +24.02ms |  0.0% → 0.4% |  0ms → 24.0ms |        0 → 24 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +4.00ms |  0.0% → 0.1% |   0ms → 4.0ms |         0 → 4 | `0xdd2b4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +4.00ms |  0.0% → 0.1% |   0ms → 4.0ms |         0 → 4 | `0x91d0c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +4.00ms |  0.0% → 0.1% |   0ms → 4.0ms |         0 → 4 | `0xdd2b4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +3.00ms |  0.0% → 0.1% |   0ms → 3.0ms |         0 → 3 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |         0 → 2 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | +200.0% |   +2.00ms | <0.1% → 0.1% | 1.0ms → 3.0ms |         1 → 3 | `0x90818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | +100.0% |   +2.00ms | <0.1% → 0.1% | 2.0ms → 4.0ms |         2 → 4 | `0x9189c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |         0 → 2 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +2.00ms | 0.0% → <0.1% |   0ms → 2.0ms |         0 → 2 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | +100.0% |   +1.00ms |        <0.1% | 1.0ms → 2.0ms |         1 → 2 | `0x8e9cc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| +100.0% |   +1.00ms |        <0.1% | 1.0ms → 2.0ms |         1 → 2 | `0x900c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x92284` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x91b64` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x8faa0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x8fc14` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| +100.0% |   +1.00ms |        <0.1% | 1.0ms → 2.0ms |         1 → 2 | `0x900c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x901c8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x9d20c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x90b58` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x91b64` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x91b68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new |   +1.00ms | 0.0% → <0.1% |   0ms → 1.0ms |         0 → 1 | `0x92240` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### Kernel
@@ -1128,16 +1128,16 @@ Functions with the largest increase in time spent within the function and its ca
 |  +41.7% | +10.01ms |  0.5% → 0.6% | 24.0ms → 34.0ms | 24 → 34 | `0x4cb8b8`  | `[kernel.kallsyms]` |
 |  +36.0% |  +9.01ms |  0.5% → 0.6% | 25.0ms → 34.0ms | 25 → 34 | `0x3b1aa0`  | `[kernel.kallsyms]` |
 |  +36.0% |  +9.01ms |  0.5% → 0.6% | 25.0ms → 34.0ms | 25 → 34 | `0x44a7e0`  | `[kernel.kallsyms]` |
-|  +30.0% |  +6.01ms |         0.4% | 20.0ms → 26.0ms | 20 → 26 | `0xb54524`  | `[kernel.kallsyms]` |
 |  +30.0% |  +6.01ms |         0.4% | 20.0ms → 26.0ms | 20 → 26 | `0x2ab6f8`  | `[kernel.kallsyms]` |
+|  +30.0% |  +6.01ms |         0.4% | 20.0ms → 26.0ms | 20 → 26 | `0xb54524`  | `[kernel.kallsyms]` |
 | +500.0% |  +5.01ms | <0.1% → 0.1% |   1.0ms → 6.0ms |   1 → 6 | `0x2aad18`  | `[kernel.kallsyms]` |
 | +500.0% |  +5.01ms | <0.1% → 0.1% |   1.0ms → 6.0ms |   1 → 6 | `0x2ab618`  | `[kernel.kallsyms]` |
+|   +6.1% |  +4.00ms |  1.3% → 1.2% | 66.1ms → 70.1ms | 66 → 70 | `0x14b23c0` | `[kernel.kallsyms]` |
 |   +6.2% |  +4.00ms |         1.2% | 65.1ms → 69.1ms | 65 → 69 | `0x2ecb8`   | `[kernel.kallsyms]` |
 |   +6.1% |  +4.00ms |  1.3% → 1.2% | 66.1ms → 70.1ms | 66 → 70 | `0x2ed74`   | `[kernel.kallsyms]` |
-|   +6.1% |  +4.00ms |  1.3% → 1.2% | 66.1ms → 70.1ms | 66 → 70 | `0x14b23c0` | `[kernel.kallsyms]` |
 | +133.3% |  +4.00ms |         0.1% |   3.0ms → 7.0ms |   3 → 7 | `0x39db08`  | `[kernel.kallsyms]` |
-| +200.0% |  +4.00ms | <0.1% → 0.1% |   2.0ms → 6.0ms |   2 → 6 | `0x3d17e4`  | `[kernel.kallsyms]` |
 | +200.0% |  +4.00ms | <0.1% → 0.1% |   2.0ms → 6.0ms |   2 → 6 | `0x3d171c`  | `[kernel.kallsyms]` |
+| +200.0% |  +4.00ms | <0.1% → 0.1% |   2.0ms → 6.0ms |   2 → 6 | `0x3d17e4`  | `[kernel.kallsyms]` |
 | +200.0% |  +4.00ms | <0.1% → 0.1% |   2.0ms → 6.0ms |   2 → 6 | `0x779ba8`  | `[kernel.kallsyms]` |
 
 #### Improvements
@@ -1177,22 +1177,22 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed |  -86.09ms | 1.6% → 0.0% |    86.1ms → 0ms |  86 → 0 | `0x9e670` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -29.03ms | 0.6% → 0.0% |    29.0ms → 0ms |  29 → 0 | `0xddb88` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -13.01ms | 0.2% → 0.0% |    13.0ms → 0ms |  13 → 0 | `0x9d100` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |  -12.01ms | 0.2% → 0.0% |    12.0ms → 0ms |  12 → 0 | `0x9e674` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -12.01ms | 0.2% → 0.0% |    12.0ms → 0ms |  12 → 0 | `0x9d184` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |  -12.01ms | 0.2% → 0.0% |    12.0ms → 0ms |  12 → 0 | `0x9e674` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |  -10.01ms | 0.2% → 0.0% |    10.0ms → 0ms |  10 → 0 | `0x9d11c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  -52.9% |   -9.01ms | 0.3% → 0.1% |  17.0ms → 8.0ms |  17 → 8 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -9.01ms | 0.2% → 0.0% |     9.0ms → 0ms |   9 → 0 | `0x9405c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  -58.3% |   -7.01ms | 0.2% → 0.1% |  12.0ms → 5.0ms |  12 → 5 | `0x8fa48` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  -58.3% |   -7.01ms | 0.2% → 0.1% |  12.0ms → 5.0ms |  12 → 5 | `0x90240` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -6.01ms | 0.1% → 0.0% |     6.0ms → 0ms |   6 → 0 | `0x9d138` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  -38.5% |   -5.01ms | 0.2% → 0.1% |  13.0ms → 8.0ms |  13 → 8 | `0xe3acc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  -38.5% |   -5.01ms | 0.2% → 0.1% |  13.0ms → 8.0ms |  13 → 8 | `0x8f988` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -5.01ms | 0.1% → 0.0% |     5.0ms → 0ms |   5 → 0 | `0x9d150` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |  -62.5% |   -5.01ms | 0.2% → 0.1% |   8.0ms → 3.0ms |   8 → 3 | `0x9245c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  -19.0% |   -4.00ms | 0.4% → 0.3% | 21.0ms → 17.0ms | 21 → 17 | `0xdda44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -5.01ms | 0.1% → 0.0% |     5.0ms → 0ms |   5 → 0 | `0x9d150` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  -38.5% |   -5.01ms | 0.2% → 0.1% |  13.0ms → 8.0ms |  13 → 8 | `0xe3acc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed |   -4.00ms | 0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d114` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -4.00ms | 0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d168` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed |   -4.00ms | 0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9e580` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed |   -4.00ms | 0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `0x9d114` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|  -19.0% |   -4.00ms | 0.4% → 0.3% | 21.0ms → 17.0ms | 21 → 17 | `0xdda44` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### Kernel
 
@@ -1202,22 +1202,22 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed | -26.03ms |  0.5% → 0.0% |      26.0ms → 0ms |    26 → 0 | `0x3b4878`  | `[kernel.kallsyms]` |
 | removed | -25.03ms |  0.5% → 0.0% |      25.0ms → 0ms |    25 → 0 | `0x3b3c5c`  | `[kernel.kallsyms]` |
 |  -24.4% | -10.01ms |  0.8% → 0.5% |   41.0ms → 31.0ms |   41 → 31 | `0x14b33d0` | `[kernel.kallsyms]` |
+|  -25.7% |  -9.01ms |  0.7% → 0.4% |   35.0ms → 26.0ms |   35 → 26 | `0x14c6048` | `[kernel.kallsyms]` |
 |   -7.8% |  -9.01ms |  2.2% → 1.8% | 115.1ms → 106.1ms | 115 → 106 | `0x15a0`    | `[kernel.kallsyms]` |
 |  -27.3% |  -9.01ms |  0.6% → 0.4% |   33.0ms → 24.0ms |   33 → 24 | `0x315eb8`  | `[kernel.kallsyms]` |
-|  -25.7% |  -9.01ms |  0.7% → 0.4% |   35.0ms → 26.0ms |   35 → 26 | `0x14c6048` | `[kernel.kallsyms]` |
-|  -22.9% |  -8.01ms |  0.7% → 0.5% |   35.0ms → 27.0ms |   35 → 27 | `0x14c6678` | `[kernel.kallsyms]` |
 |  -22.2% |  -8.01ms |  0.7% → 0.5% |   36.0ms → 28.0ms |   36 → 28 | `0x14b2ab4` | `[kernel.kallsyms]` |
+|  -22.9% |  -8.01ms |  0.7% → 0.5% |   35.0ms → 27.0ms |   35 → 27 | `0x14c6678` | `[kernel.kallsyms]` |
+|  -58.3% |  -7.01ms |  0.2% → 0.1% |    12.0ms → 5.0ms |    12 → 5 | `0x31b6c0`  | `[kernel.kallsyms]` |
 | removed |  -7.01ms |  0.1% → 0.0% |       7.0ms → 0ms |     7 → 0 | `0x31daf4`  | `[kernel.kallsyms]` |
 | removed |  -7.01ms |  0.1% → 0.0% |       7.0ms → 0ms |     7 → 0 | `0x31e728`  | `[kernel.kallsyms]` |
 |  -87.5% |  -7.01ms | 0.2% → <0.1% |     8.0ms → 1.0ms |     8 → 1 | `0x3383e8`  | `[kernel.kallsyms]` |
 |  -58.3% |  -7.01ms |  0.2% → 0.1% |    12.0ms → 5.0ms |    12 → 5 | `0x33851c`  | `[kernel.kallsyms]` |
 |  -58.3% |  -7.01ms |  0.2% → 0.1% |    12.0ms → 5.0ms |    12 → 5 | `0x3398ac`  | `[kernel.kallsyms]` |
 |  -20.0% |  -7.01ms |  0.7% → 0.5% |   35.0ms → 28.0ms |   35 → 28 | `0x36870`   | `[kernel.kallsyms]` |
-|  -58.3% |  -7.01ms |  0.2% → 0.1% |    12.0ms → 5.0ms |    12 → 5 | `0x31b6c0`  | `[kernel.kallsyms]` |
 | removed |  -6.01ms |  0.1% → 0.0% |       6.0ms → 0ms |     6 → 0 | `0x3a4b04`  | `[kernel.kallsyms]` |
-| removed |  -5.01ms |  0.1% → 0.0% |       5.0ms → 0ms |     5 → 0 | `0x361c28`  | `[kernel.kallsyms]` |
 |  -38.5% |  -5.01ms |  0.2% → 0.1% |    13.0ms → 8.0ms |    13 → 8 | `0x31b744`  | `[kernel.kallsyms]` |
-| removed |  -4.00ms |  0.1% → 0.0% |       4.0ms → 0ms |     4 → 0 | `0x3a4ee0`  | `[kernel.kallsyms]` |
+| removed |  -5.01ms |  0.1% → 0.0% |       5.0ms → 0ms |     5 → 0 | `0x361c28`  | `[kernel.kallsyms]` |
+|  -28.6% |  -4.00ms |  0.3% → 0.2% |   14.0ms → 10.0ms |   14 → 10 | `0x315724`  | `[kernel.kallsyms]` |
 
 #### Callers
 
@@ -1377,11 +1377,15 @@ Callers with the largest change in contribution to each function's total time. I
 |    new | +566.57ms | 0.0% → 81.0% | 0ms → 566.6ms | 0 → 566 | `0x6c3fc` | `./binary` |
 |    new | +189.19ms | 0.0% → 27.0% | 0ms → 189.2ms | 0 → 189 | `0x6c384` | `./binary` |
 
-##### `0x68820` (`./binary`)
+##### `0x5e9c0` (`./binary`)
 
-| Change |     Delta |             % |          Time | Samples | Caller    | Location   |
-| -----: | --------: | ------------: | ------------: | ------: | --------- | ---------- |
-|    new | +650.65ms | 0.0% → 100.0% | 0ms → 650.7ms | 0 → 650 | `0x5e9c0` | `./binary` |
+| Change |     Delta |            % |          Time | Samples | Caller    | Location   |
+| -----: | --------: | -----------: | ------------: | ------: | --------- | ---------- |
+|    new | +559.56ms | 0.0% → 86.0% | 0ms → 559.6ms | 0 → 559 | `0x672f0` | `./binary` |
+|    new |  +63.06ms |  0.0% → 9.7% |  0ms → 63.1ms |  0 → 63 | `0x6aea0` | `./binary` |
+|    new |  +61.06ms |  0.0% → 9.4% |  0ms → 61.1ms |  0 → 61 | `0x78ff4` | `./binary` |
+|    new |  +23.02ms |  0.0% → 3.5% |  0ms → 23.0ms |  0 → 23 | `0x5e5a4` | `./binary` |
+|    new |   +9.01ms |  0.0% → 1.4% |   0ms → 9.0ms |   0 → 9 | `0x607d0` | `./binary` |
 
 ##### `0xe3e00` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1395,23 +1399,29 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | --------- | ---------- |
 |    new | +24.02ms | 0.0% → 100.0% | 0ms → 24.0ms |  0 → 24 | `0x959d4` | `./binary` |
 
-##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +4.00ms | 0.0% → 100.0% | 0ms → 4.0ms |   0 → 4 | `0x95694` | `./binary` |
-
 ##### `0x91d0c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +4.00ms | 0.0% → 100.0% | 0ms → 4.0ms |   0 → 4 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+|    new | +4.00ms | 0.0% → 100.0% | 0ms → 4.0ms |   0 → 4 | `0x95694` | `./binary` |
+
 ##### `0x91bfc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x8faf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x90818` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1423,14 +1433,8 @@ Callers with the largest change in contribution to each function's total time. I
 
 | Change |   Delta |              % |          Time | Samples | Caller    | Location                               |
 | -----: | ------: | -------------: | ------------: | ------: | --------- | -------------------------------------- |
-| +50.0% | +1.00ms | 100.0% → 75.0% | 2.0ms → 3.0ms |   2 → 3 | `0x9245c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +1.00ms |   0.0% → 25.0% |   0ms → 1.0ms |   0 → 1 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x8faf4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| +50.0% | +1.00ms | 100.0% → 75.0% | 2.0ms → 3.0ms |   2 → 3 | `0x9245c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x91b94` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1444,25 +1448,6 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -----: | ------------: | ------: | --------- | -------------------------------------- |
 | +100.0% | +1.00ms | 100.0% | 1.0ms → 2.0ms |   1 → 2 | `0x900c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x900c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|     new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x92284` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x95898` | `./binary` |
-
-##### `0x91b64` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
-| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x8faa0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
@@ -1475,13 +1460,32 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `0x900c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|     new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x92a9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
 ##### `0x901c8` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x9d20c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x90b58` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x91b64` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
+| -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `0x92f68` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x91b68` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Caller    | Location                               |
 | -----: | ------: | ------------: | ----------: | ------: | --------- | -------------------------------------- |
@@ -1549,17 +1553,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
 | +36.0% | +9.01ms | 100.0% | 25.0ms → 34.0ms | 25 → 34 | `0x7768d0` | `[kernel.kallsyms]` |
 
-##### `0xb54524` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |            Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
-| +30.0% | +6.01ms | 100.0% | 20.0ms → 26.0ms | 20 → 26 | `0x2ab6f8` | `[kernel.kallsyms]` |
-
 ##### `0x2ab6f8` (`[kernel.kallsyms]`)
 
 | Change |   Delta |      % |            Time | Samples | Caller     | Location            |
 | -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
 | +30.0% | +6.01ms | 100.0% | 20.0ms → 26.0ms | 20 → 26 | `0x2ab954` | `[kernel.kallsyms]` |
+
+##### `0xb54524` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |            Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
+| +30.0% | +6.01ms | 100.0% | 20.0ms → 26.0ms | 20 → 26 | `0x2ab6f8` | `[kernel.kallsyms]` |
 
 ##### `0x2aad18` (`[kernel.kallsyms]`)
 
@@ -1573,6 +1577,12 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
 | +500.0% | +5.01ms | 100.0% | 1.0ms → 6.0ms |   1 → 6 | `0x2ab954` | `[kernel.kallsyms]` |
 
+##### `0x14b23c0` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |            Time | Samples | Caller      | Location            |
+| -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
+|  +6.1% | +4.00ms | 100.0% | 66.1ms → 70.1ms | 66 → 70 | `0x14b33a0` | `[kernel.kallsyms]` |
+
 ##### `0x2ecb8` (`[kernel.kallsyms]`)
 
 | Change |   Delta |      % |            Time | Samples | Caller    | Location            |
@@ -1585,17 +1595,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
 |  +6.1% | +4.00ms | 100.0% | 66.1ms → 70.1ms | 66 → 70 | `0x14b23c0` | `[kernel.kallsyms]` |
 
-##### `0x14b23c0` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |            Time | Samples | Caller      | Location            |
-| -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
-|  +6.1% | +4.00ms | 100.0% | 66.1ms → 70.1ms | 66 → 70 | `0x14b33a0` | `[kernel.kallsyms]` |
-
 ##### `0x39db08` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |      % |          Time | Samples | Caller     | Location            |
 | ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
 | +133.3% | +4.00ms | 100.0% | 3.0ms → 7.0ms |   3 → 7 | `0x3a4af0` | `[kernel.kallsyms]` |
+
+##### `0x3d171c` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |      % |          Time | Samples | Caller     | Location            |
+| ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
+| +200.0% | +4.00ms | 100.0% | 2.0ms → 6.0ms |   2 → 6 | `0x779ba8` | `[kernel.kallsyms]` |
 
 ##### `0x3d17e4` (`[kernel.kallsyms]`)
 
@@ -1603,12 +1613,6 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | ------: | -------------: | ------------: | ------: | ---------- | ------------------- |
 | +200.0% | +4.00ms |         100.0% | 2.0ms → 6.0ms |   2 → 6 | `0x3d1ba4` | `[kernel.kallsyms]` |
 | +150.0% | +3.00ms | 100.0% → 83.3% | 2.0ms → 5.0ms |   2 → 5 | `0x77b550` | `[kernel.kallsyms]` |
-
-##### `0x3d171c` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |      % |          Time | Samples | Caller     | Location            |
-| ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
-| +200.0% | +4.00ms | 100.0% | 2.0ms → 6.0ms |   2 → 6 | `0x779ba8` | `[kernel.kallsyms]` |
 
 ##### `0x779ba8` (`[kernel.kallsyms]`)
 
@@ -1797,6 +1801,12 @@ Callers with the largest change in contribution to each function's total time. I
 | removed |  -1.00ms |  7.7% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x3dbbc` | `./binary` |
 | removed |  -1.00ms |  7.7% → 0.0% |  1.0ms → 0ms |   1 → 0 | `0x6aa34` | `./binary` |
 
+##### `0x9d184` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller    | Location   |
+| ------: | -------: | ------------: | -----------: | ------: | --------- | ---------- |
+| removed | -12.01ms | 100.0% → 0.0% | 12.0ms → 0ms |  12 → 0 | `0x43eb8` | `./binary` |
+
 ##### `0x9e674` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |            % |        Time | Samples | Caller    | Location   |
@@ -1804,12 +1814,6 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -7.01ms | 58.3% → 0.0% | 7.0ms → 0ms |   7 → 0 | `0x6aa34` | `./binary` |
 | removed | -4.00ms | 33.3% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0xf75c`  | `./binary` |
 | removed | -1.00ms |  8.3% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0xf68c`  | `./binary` |
-
-##### `0x9d184` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller    | Location   |
-| ------: | -------: | ------------: | -----------: | ------: | --------- | ---------- |
-| removed | -12.01ms | 100.0% → 0.0% | 12.0ms → 0ms |  12 → 0 | `0x43eb8` | `./binary` |
 
 ##### `0x9d11c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1853,24 +1857,12 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -5.01ms | 83.3% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x43eb8` | `./binary` |
 | removed | -1.00ms | 16.7% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x34f44` | `./binary` |
 
-##### `0xe3acc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |      % |           Time | Samples | Caller    | Location                               |
-| -----: | ------: | -----: | -------------: | ------: | --------- | -------------------------------------- |
-| -38.5% | -5.01ms | 100.0% | 13.0ms → 8.0ms |  13 → 8 | `0x8f988` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x8f988` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |  Change |   Delta |             % |           Time | Samples | Caller    | Location                               |
 | ------: | ------: | ------------: | -------------: | ------: | --------- | -------------------------------------- |
 |  -58.3% | -7.01ms | 92.3% → 62.5% | 12.0ms → 5.0ms |  12 → 5 | `0x8fa48` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | +200.0% | +2.00ms |  7.7% → 37.5% |  1.0ms → 3.0ms |   1 → 3 | `0x90818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -5.01ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x43eb8` | `./binary` |
 
 ##### `0x9245c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1879,13 +1871,23 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -8.01ms | 100.0% → 0.0% | 8.0ms → 0ms |   8 → 0 | `0x9405c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `0x95898` | `./binary`                             |
 
-##### `0xdda44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0x9d150` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|  Change |    Delta |             % |         Time | Samples | Caller    | Location   |
-| ------: | -------: | ------------: | -----------: | ------: | --------- | ---------- |
-| removed | -21.02ms | 100.0% → 0.0% | 21.0ms → 0ms |  21 → 0 | `0x23608` | `./binary` |
-|     new | +13.01ms |  0.0% → 76.5% | 0ms → 13.0ms |  0 → 13 | `0x54dec` | `./binary` |
-|     new |  +4.00ms |  0.0% → 23.5% |  0ms → 4.0ms |   0 → 4 | `0x54b3c` | `./binary` |
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+| removed | -5.01ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x43eb8` | `./binary` |
+
+##### `0xe3acc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |      % |           Time | Samples | Caller    | Location                               |
+| -----: | ------: | -----: | -------------: | ------: | --------- | -------------------------------------- |
+| -38.5% | -5.01ms | 100.0% | 13.0ms → 8.0ms |  13 → 8 | `0x8f988` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
+| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
+| removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0x43eb8` | `./binary` |
 
 ##### `0x9d168` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -1901,11 +1903,13 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x122fc` | `./binary` |
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x43e78` | `./binary` |
 
-##### `0x9d114` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `0xdda44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller    | Location   |
-| ------: | ------: | ------------: | ----------: | ------: | --------- | ---------- |
-| removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `0x43eb8` | `./binary` |
+|  Change |    Delta |             % |         Time | Samples | Caller    | Location   |
+| ------: | -------: | ------------: | -----------: | ------: | --------- | ---------- |
+| removed | -21.02ms | 100.0% → 0.0% | 21.0ms → 0ms |  21 → 0 | `0x23608` | `./binary` |
+|     new | +13.01ms |  0.0% → 76.5% | 0ms → 13.0ms |  0 → 13 | `0x54dec` | `./binary` |
+|     new |  +4.00ms |  0.0% → 23.5% |  0ms → 4.0ms |   0 → 4 | `0x54b3c` | `./binary` |
 
 ##### `0x3b47b4` (`[kernel.kallsyms]`)
 
@@ -1931,6 +1935,12 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | --------------: | ------: | -------- | ------------------- |
 | -24.4% | -10.01ms | 100.0% | 41.0ms → 31.0ms | 41 → 31 | `0x15a0` | `[kernel.kallsyms]` |
 
+##### `0x14c6048` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |            Time | Samples | Caller      | Location            |
+| -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
+| -25.7% | -9.01ms | 100.0% | 35.0ms → 26.0ms | 35 → 26 | `0x14c6678` | `[kernel.kallsyms]` |
+
 ##### `0x15a0` (`[kernel.kallsyms]`)
 
 |  Change |    Delta |            % |         Time | Samples | Caller    | Location                               |
@@ -1947,11 +1957,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
 | -27.3% | -9.01ms | 100.0% | 33.0ms → 24.0ms | 33 → 24 | `0x14c6048` | `[kernel.kallsyms]` |
 
-##### `0x14c6048` (`[kernel.kallsyms]`)
+##### `0x14b2ab4` (`[kernel.kallsyms]`)
 
 | Change |   Delta |      % |            Time | Samples | Caller      | Location            |
 | -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
-| -25.7% | -9.01ms | 100.0% | 35.0ms → 26.0ms | 35 → 26 | `0x14c6678` | `[kernel.kallsyms]` |
+| -22.2% | -8.01ms | 100.0% | 36.0ms → 28.0ms | 36 → 28 | `0x14b33d0` | `[kernel.kallsyms]` |
 
 ##### `0x14c6678` (`[kernel.kallsyms]`)
 
@@ -1959,11 +1969,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | --------- | ------------------- |
 | -22.9% | -8.01ms | 100.0% | 35.0ms → 27.0ms | 35 → 27 | `0x36870` | `[kernel.kallsyms]` |
 
-##### `0x14b2ab4` (`[kernel.kallsyms]`)
+##### `0x31b6c0` (`[kernel.kallsyms]`)
 
-| Change |   Delta |      % |            Time | Samples | Caller      | Location            |
-| -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
-| -22.2% | -8.01ms | 100.0% | 36.0ms → 28.0ms | 36 → 28 | `0x14b33d0` | `[kernel.kallsyms]` |
+| Change |   Delta |      % |           Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | -------------: | ------: | ---------- | ------------------- |
+| -58.3% | -7.01ms | 100.0% | 12.0ms → 5.0ms |  12 → 5 | `0x31b744` | `[kernel.kallsyms]` |
 
 ##### `0x31daf4` (`[kernel.kallsyms]`)
 
@@ -2002,23 +2012,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ----------- | ------------------- |
 | -20.0% | -7.01ms | 100.0% | 35.0ms → 28.0ms | 35 → 28 | `0x14b2ab4` | `[kernel.kallsyms]` |
 
-##### `0x31b6c0` (`[kernel.kallsyms]`)
-
-| Change |   Delta |      % |           Time | Samples | Caller     | Location            |
-| -----: | ------: | -----: | -------------: | ------: | ---------- | ------------------- |
-| -58.3% | -7.01ms | 100.0% | 12.0ms → 5.0ms |  12 → 5 | `0x31b744` | `[kernel.kallsyms]` |
-
 ##### `0x3a4b04` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
 | ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -6.01ms | 100.0% → 0.0% | 6.0ms → 0ms |   6 → 0 | `0x315724` | `[kernel.kallsyms]` |
-
-##### `0x361c28` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -5.01ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x31daf4` | `[kernel.kallsyms]` |
 
 ##### `0x31b744` (`[kernel.kallsyms]`)
 
@@ -2026,16 +2024,27 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -------------: | ------: | --------- | ------------------- |
 | -38.5% | -5.01ms | 100.0% | 13.0ms → 8.0ms |  13 → 8 | `0x2ecb8` | `[kernel.kallsyms]` |
 
-##### `0x3a4ee0` (`[kernel.kallsyms]`)
+##### `0x361c28` (`[kernel.kallsyms]`)
 
-|  Change |   Delta |            % |        Time | Samples | Caller     | Location            |
-| ------: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -3.00ms | 75.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x361c28` | `[kernel.kallsyms]` |
-| removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x361c90` | `[kernel.kallsyms]` |
+|  Change |   Delta |             % |        Time | Samples | Caller     | Location            |
+| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -5.01ms | 100.0% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x31daf4` | `[kernel.kallsyms]` |
+
+##### `0x315724` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |            Time | Samples | Caller     | Location            |
+| -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
+| -28.6% | -4.00ms | 100.0% | 14.0ms → 10.0ms | 14 → 10 | `0x315eb8` | `[kernel.kallsyms]` |
 
 #### Callees
 
 Callees with the largest change in contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `0x13e30` (`./binary`)
+
+| Change |   Delta |             % |        Time |   Samples | Callee    | Location                               |
+| -----: | ------: | ------------: | ----------: | --------: | --------- | -------------------------------------- |
+|    new | +5.960s | 0.0% → 100.0% | 0ms → 5.96s | 0 → 5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x16900` (`./binary`)
 
@@ -2046,12 +2055,6 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +573.57ms |  0.0% → 9.6% | 0ms → 573.6ms |   0 → 573 | `0x14f10` | `./binary` |
 |    new | +195.20ms |  0.0% → 3.3% | 0ms → 195.2ms |   0 → 195 | `0x15034` | `./binary` |
 |    new |  +87.09ms |  0.0% → 1.5% |  0ms → 87.1ms |    0 → 87 | `0x14e90` | `./binary` |
-
-##### `0x13e30` (`./binary`)
-
-| Change |   Delta |             % |        Time |   Samples | Callee    | Location                               |
-| -----: | ------: | ------------: | ----------: | --------: | --------- | -------------------------------------- |
-|    new | +5.960s | 0.0% → 100.0% | 0ms → 5.96s | 0 → 5,954 | `0x27818` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x15964` (`./binary`)
 
@@ -2101,7 +2104,7 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +10.01ms |  0.0% → 0.5% | 0ms → 10.0ms |    0 → 10 | `0x5efd4` | `./binary` |
 |    new |  +4.00ms |  0.0% → 0.2% |  0ms → 4.0ms |     0 → 4 | `0x5e6dc` | `./binary` |
 |    new |  +2.00ms |  0.0% → 0.1% |  0ms → 2.0ms |     0 → 2 | `0x5efa0` | `./binary` |
-|    new |  +1.00ms | 0.0% → <0.1% |  0ms → 1.0ms |     0 → 1 | `0x5ee0c` | `./binary` |
+|    new |  +1.00ms | 0.0% → <0.1% |  0ms → 1.0ms |     0 → 1 | `0x5e694` | `./binary` |
 
 ##### `0x6503c` (`./binary`)
 
@@ -2210,8 +2213,8 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +658.66ms | 0.0% → 90.6% | 0ms → 658.7ms | 0 → 658 | `0x5eff4` | `./binary` |
 |    new |  +28.03ms |  0.0% → 3.9% |  0ms → 28.0ms |  0 → 28 | `0x5ebe0` | `./binary` |
 |    new |   +8.01ms |  0.0% → 1.1% |   0ms → 8.0ms |   0 → 8 | `0x5efd4` | `./binary` |
-|    new |   +7.01ms |  0.0% → 1.0% |   0ms → 7.0ms |   0 → 7 | `0x61f50` | `./binary` |
 |    new |   +7.01ms |  0.0% → 1.0% |   0ms → 7.0ms |   0 → 7 | `0x5eb54` | `./binary` |
+|    new |   +7.01ms |  0.0% → 1.0% |   0ms → 7.0ms |   0 → 7 | `0x61f50` | `./binary` |
 
 ##### `0x27744` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2236,15 +2239,12 @@ Callees with the largest change in contribution to each function's total time. I
 |    new |  +49.05ms |  0.0% → 7.0% |  0ms → 49.0ms |  0 → 49 | `0x6b878` | `./binary` |
 |    new |  +42.04ms |  0.0% → 6.0% |  0ms → 42.0ms |  0 → 42 | `0x61f50` | `./binary` |
 
-##### `0x68820` (`./binary`)
+##### `0x5e9c0` (`./binary`)
 
-| Change |     Delta |            % |          Time | Samples | Callee    | Location   |
-| -----: | --------: | -----------: | ------------: | ------: | --------- | ---------- |
-|    new | +540.54ms | 0.0% → 83.1% | 0ms → 540.5ms | 0 → 540 | `0x6aea0` | `./binary` |
-|    new | +119.12ms | 0.0% → 18.3% | 0ms → 119.1ms | 0 → 119 | `0x6a948` | `./binary` |
-|    new |   +5.01ms |  0.0% → 0.8% |   0ms → 5.0ms |   0 → 5 | `0x6a988` | `./binary` |
-|    new |   +4.00ms |  0.0% → 0.6% |   0ms → 4.0ms |   0 → 4 | `0x6a8f8` | `./binary` |
-|    new |   +3.00ms |  0.0% → 0.5% |   0ms → 3.0ms |   0 → 3 | `0x6a86c` | `./binary` |
+| Change |     Delta |             % |          Time | Samples | Callee    | Location   |
+| -----: | --------: | ------------: | ------------: | ------: | --------- | ---------- |
+|    new | +650.65ms | 0.0% → 100.0% | 0ms → 650.7ms | 0 → 650 | `0x68820` | `./binary` |
+|    new |   +1.00ms |   0.0% → 0.2% |   0ms → 1.0ms |   0 → 1 | `0x68800` | `./binary` |
 
 ##### `0xe3e00` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2259,20 +2259,20 @@ Callees with the largest change in contribution to each function's total time. I
 |    new | +9.01ms | 0.0% → 37.5% | 0ms → 9.0ms |   0 → 9 | `0x9d200` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +4.00ms | 0.0% → 16.7% | 0ms → 4.0ms |   0 → 4 | `0x91d0c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +3.00ms | 0.0% → 12.5% | 0ms → 3.0ms |   0 → 3 | `0x91bfc` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|    new | +2.00ms |  0.0% → 8.3% | 0ms → 2.0ms |   0 → 2 | `0x9d210` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +2.00ms |  0.0% → 8.3% | 0ms → 2.0ms |   0 → 2 | `0x91b94` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
-##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |            % |        Time | Samples | Callee   | Location            |
-| -----: | ------: | -----------: | ----------: | ------: | -------- | ------------------- |
-|    new | +3.00ms | 0.0% → 75.0% | 0ms → 3.0ms |   0 → 3 | `0x15a0` | `[kernel.kallsyms]` |
+|    new | +2.00ms |  0.0% → 8.3% | 0ms → 2.0ms |   0 → 2 | `0x9d210` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x91d0c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |             % |        Time | Samples | Callee   | Location            |
 | -----: | ------: | ------------: | ----------: | ------: | -------- | ------------------- |
 |    new | +4.00ms | 0.0% → 100.0% | 0ms → 4.0ms |   0 → 4 | `0x15a0` | `[kernel.kallsyms]` |
+
+##### `0xdd2b4` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |            % |        Time | Samples | Callee   | Location            |
+| -----: | ------: | -----------: | ----------: | ------: | -------- | ------------------- |
+|    new | +3.00ms | 0.0% → 75.0% | 0ms → 3.0ms |   0 → 3 | `0x15a0` | `[kernel.kallsyms]` |
 
 ##### `0x91bfc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2297,8 +2297,8 @@ Callees with the largest change in contribution to each function's total time. I
 
 | Change |   Delta |            % |        Time | Samples | Callee    | Location                               |
 | -----: | ------: | -----------: | ----------: | ------: | --------- | -------------------------------------- |
-|    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x9189c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x90b58` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|    new | +1.00ms | 0.0% → 50.0% | 0ms → 1.0ms |   0 → 1 | `0x9189c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x900c0` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2337,8 +2337,8 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | --------------: | ------: | ----------- | ------------------- |
 |  +30.0% | +6.01ms | 87.0% → 76.5% | 20.0ms → 26.0ms | 20 → 26 | `0x2ab6f8`  | `[kernel.kallsyms]` |
 | +500.0% | +5.01ms |  4.3% → 17.6% |   1.0ms → 6.0ms |   1 → 6 | `0x2ab618`  | `[kernel.kallsyms]` |
-| removed | -1.00ms |   4.3% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x2ab7f4`  | `[kernel.kallsyms]` |
 | removed | -1.00ms |   4.3% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x1486000` | `[kernel.kallsyms]` |
+|     new | +1.00ms |   0.0% → 2.9% |     0ms → 1.0ms |   0 → 1 | `0x2ab69c`  | `[kernel.kallsyms]` |
 |     new | +1.00ms |   0.0% → 2.9% |     0ms → 1.0ms |   0 → 1 | `0x2ab6b8`  | `[kernel.kallsyms]` |
 
 ##### `0x7768d0` (`[kernel.kallsyms]`)
@@ -2368,37 +2368,43 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
 | +36.0% | +9.01ms | 100.0% | 25.0ms → 34.0ms | 25 → 34 | `0x3b1aa0` | `[kernel.kallsyms]` |
 
-##### `0xb54524` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |           Time | Samples | Callee      | Location            |
-| ------: | ------: | ------------: | -------------: | ------: | ----------- | ------------------- |
-| removed | -3.00ms |  15.0% → 0.0% |    3.0ms → 0ms |   3 → 0 | `0x14837b8` | `[kernel.kallsyms]` |
-|  +22.2% | +2.00ms | 45.0% → 42.3% | 9.0ms → 11.0ms |  9 → 11 | `0x14837cc` | `[kernel.kallsyms]` |
-| +200.0% | +2.00ms |  5.0% → 11.5% |  1.0ms → 3.0ms |   1 → 3 | `0x14837c4` | `[kernel.kallsyms]` |
-|     new | +2.00ms |   0.0% → 7.7% |    0ms → 2.0ms |   0 → 2 | `0x14837d0` | `[kernel.kallsyms]` |
-|  -20.0% | -1.00ms | 25.0% → 15.4% |  5.0ms → 4.0ms |   5 → 4 | `0x14837bc` | `[kernel.kallsyms]` |
-
 ##### `0x2ab6f8` (`[kernel.kallsyms]`)
 
 | Change |   Delta |      % |            Time | Samples | Callee     | Location            |
 | -----: | ------: | -----: | --------------: | ------: | ---------- | ------------------- |
 | +30.0% | +6.01ms | 100.0% | 20.0ms → 26.0ms | 20 → 26 | `0xb54524` | `[kernel.kallsyms]` |
 
+##### `0xb54524` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |           Time | Samples | Callee      | Location            |
+| ------: | ------: | ------------: | -------------: | ------: | ----------- | ------------------- |
+| removed | -3.00ms |  15.0% → 0.0% |    3.0ms → 0ms |   3 → 0 | `0x14837b8` | `[kernel.kallsyms]` |
+| +200.0% | +2.00ms |  5.0% → 11.5% |  1.0ms → 3.0ms |   1 → 3 | `0x14837c4` | `[kernel.kallsyms]` |
+|  +22.2% | +2.00ms | 45.0% → 42.3% | 9.0ms → 11.0ms |  9 → 11 | `0x14837cc` | `[kernel.kallsyms]` |
+|     new | +2.00ms |   0.0% → 7.7% |    0ms → 2.0ms |   0 → 2 | `0x14837d0` | `[kernel.kallsyms]` |
+|     new | +1.00ms |   0.0% → 3.8% |    0ms → 1.0ms |   0 → 1 | `0x14837a4` | `[kernel.kallsyms]` |
+
 ##### `0x2aad18` (`[kernel.kallsyms]`)
 
-|  Change |   Delta |             % |        Time | Samples | Callee     | Location            |
-| ------: | ------: | ------------: | ----------: | ------: | ---------- | ------------------- |
-|     new | +2.00ms |  0.0% → 33.3% | 0ms → 2.0ms |   0 → 2 | `0x2aa344` | `[kernel.kallsyms]` |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2aa2d0` | `[kernel.kallsyms]` |
-|     new | +1.00ms |  0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa1c8` | `[kernel.kallsyms]` |
-|     new | +1.00ms |  0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa278` | `[kernel.kallsyms]` |
-|     new | +1.00ms |  0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa164` | `[kernel.kallsyms]` |
+| Change |   Delta |            % |        Time | Samples | Callee     | Location            |
+| -----: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
+|    new | +2.00ms | 0.0% → 33.3% | 0ms → 2.0ms |   0 → 2 | `0x2aa344` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa164` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa180` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa1c8` | `[kernel.kallsyms]` |
+|    new | +1.00ms | 0.0% → 16.7% | 0ms → 1.0ms |   0 → 1 | `0x2aa278` | `[kernel.kallsyms]` |
 
 ##### `0x2ab618` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |      % |          Time | Samples | Callee     | Location            |
 | ------: | ------: | -----: | ------------: | ------: | ---------- | ------------------- |
 | +500.0% | +5.01ms | 100.0% | 1.0ms → 6.0ms |   1 → 6 | `0x2aad18` | `[kernel.kallsyms]` |
+
+##### `0x14b23c0` (`[kernel.kallsyms]`)
+
+| Change |   Delta |      % |            Time | Samples | Callee    | Location            |
+| -----: | ------: | -----: | --------------: | ------: | --------- | ------------------- |
+|  +6.1% | +4.00ms | 100.0% | 66.1ms → 70.1ms | 66 → 70 | `0x2ed74` | `[kernel.kallsyms]` |
 
 ##### `0x2ecb8` (`[kernel.kallsyms]`)
 
@@ -2418,11 +2424,12 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -1.00ms |   1.5% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x2ecac`  | `[kernel.kallsyms]` |
 |     new | +1.00ms |   0.0% → 1.4% |     0ms → 1.0ms |   0 → 1 | `0x3add38` | `[kernel.kallsyms]` |
 
-##### `0x14b23c0` (`[kernel.kallsyms]`)
+##### `0x3d171c` (`[kernel.kallsyms]`)
 
-| Change |   Delta |      % |            Time | Samples | Callee    | Location            |
-| -----: | ------: | -----: | --------------: | ------: | --------- | ------------------- |
-|  +6.1% | +4.00ms | 100.0% | 66.1ms → 70.1ms | 66 → 70 | `0x2ed74` | `[kernel.kallsyms]` |
+|  Change |   Delta |              % |          Time | Samples | Callee     | Location            |
+| ------: | ------: | -------------: | ------------: | ------: | ---------- | ------------------- |
+| +150.0% | +3.00ms | 100.0% → 83.3% | 2.0ms → 5.0ms |   2 → 5 | `0x77b550` | `[kernel.kallsyms]` |
+|     new | +1.00ms |   0.0% → 16.7% |   0ms → 1.0ms |   0 → 1 | `0x77b61c` | `[kernel.kallsyms]` |
 
 ##### `0x3d17e4` (`[kernel.kallsyms]`)
 
@@ -2432,13 +2439,6 @@ Callees with the largest change in contribution to each function's total time. I
 | +300.0% | +3.00ms | 50.0% → 66.7% | 1.0ms → 4.0ms |   1 → 4 | `0x4bb4a8`  | `[kernel.kallsyms]` |
 | removed | -1.00ms |  50.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `0x14a3c80` | `[kernel.kallsyms]` |
 |     new | +1.00ms |  0.0% → 16.7% |   0ms → 1.0ms |   0 → 1 | `0x4bb2a0`  | `[kernel.kallsyms]` |
-
-##### `0x3d171c` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |              % |          Time | Samples | Callee     | Location            |
-| ------: | ------: | -------------: | ------------: | ------: | ---------- | ------------------- |
-| +150.0% | +3.00ms | 100.0% → 83.3% | 2.0ms → 5.0ms |   2 → 5 | `0x77b550` | `[kernel.kallsyms]` |
-|     new | +1.00ms |   0.0% → 16.7% |   0ms → 1.0ms |   0 → 1 | `0x77b61c` | `[kernel.kallsyms]` |
 
 ##### `0x779ba8` (`[kernel.kallsyms]`)
 
@@ -2488,8 +2488,8 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | --------: | -----------: | ------------: | --------: | --------- | ---------- |
 | removed |   -1.249s | 58.6% → 0.0% |   1.25s → 0ms | 1,248 → 0 | `0x383d0` | `./binary` |
 | removed | -220.22ms | 10.3% → 0.0% | 220.2ms → 0ms |   220 → 0 | `0x366a8` | `./binary` |
-| removed | -168.17ms |  7.9% → 0.0% | 168.2ms → 0ms |   168 → 0 | `0x36d98` | `./binary` |
 | removed | -168.17ms |  7.9% → 0.0% | 168.2ms → 0ms |   168 → 0 | `0x36670` | `./binary` |
+| removed | -168.17ms |  7.9% → 0.0% | 168.2ms → 0ms |   168 → 0 | `0x36d98` | `./binary` |
 | removed | -145.15ms |  6.8% → 0.0% | 145.1ms → 0ms |   145 → 0 | `0x36b64` | `./binary` |
 
 ##### `0x45be0` (`./binary`)
@@ -2663,9 +2663,9 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | -------------: | ------: | --------- | -------------------------------------- |
 |  -58.3% | -7.01ms | 70.6% → 62.5% | 12.0ms → 5.0ms |  12 → 5 | `0x90240` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 |     new | +2.00ms |  0.0% → 25.0% |    0ms → 2.0ms |   0 → 2 | `0x8faf4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |   5.9% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x900c0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms |   5.9% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x8fcb4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+|     new | +1.00ms |  0.0% → 12.5% |    0ms → 1.0ms |   0 → 1 | `0x8faa0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms |   5.9% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x8fc74` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms |   5.9% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x8fcb4` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x9405c` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2686,12 +2686,6 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -------------: | ------: | --------- | -------------------------------------- |
 | -58.3% | -7.01ms | 100.0% | 12.0ms → 5.0ms |  12 → 5 | `0x8fa48` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0xe3acc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-| Change |   Delta |      % |           Time | Samples | Callee   | Location            |
-| -----: | ------: | -----: | -------------: | ------: | -------- | ------------------- |
-| -38.5% | -5.01ms | 100.0% | 13.0ms → 8.0ms |  13 → 8 | `0x15a0` | `[kernel.kallsyms]` |
-
 ##### `0x8f988` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 | Change |   Delta |      % |           Time | Samples | Callee    | Location                               |
@@ -2702,11 +2696,17 @@ Callees with the largest change in contribution to each function's total time. I
 
 |  Change |   Delta |            % |        Time | Samples | Callee    | Location                               |
 | ------: | ------: | -----------: | ----------: | ------: | --------- | -------------------------------------- |
-| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x914e8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x91234` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x90d9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x90ba0` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x9159c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x90d9c` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x90e08` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x91234` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| removed | -1.00ms | 12.5% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x914e8` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `0xe3acc` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+| Change |   Delta |      % |           Time | Samples | Callee   | Location            |
+| -----: | ------: | -----: | -------------: | ------: | -------- | ------------------- |
+| -38.5% | -5.01ms | 100.0% | 13.0ms → 8.0ms |  13 → 8 | `0x15a0` | `[kernel.kallsyms]` |
 
 ##### `0xdda44` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -2740,6 +2740,15 @@ Callees with the largest change in contribution to each function's total time. I
 | -22.2% | -8.01ms | 87.8% → 90.3% | 36.0ms → 28.0ms | 36 → 28 | `0x14b2ab4` | `[kernel.kallsyms]` |
 | -40.0% | -2.00ms |  12.2% → 9.7% |   5.0ms → 3.0ms |   5 → 3 | `0x14b2aac` | `[kernel.kallsyms]` |
 
+##### `0x14c6048` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |             % |            Time | Samples | Callee     | Location            |
+| ------: | ------: | ------------: | --------------: | ------: | ---------- | ------------------- |
+|  -27.3% | -9.01ms | 94.3% → 92.3% | 33.0ms → 24.0ms | 33 → 24 | `0x315eb8` | `[kernel.kallsyms]` |
+|     new | +1.00ms |   0.0% → 3.8% |     0ms → 1.0ms |   0 → 1 | `0x3092bc` | `[kernel.kallsyms]` |
+| removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x315f78` | `[kernel.kallsyms]` |
+| removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x315fe0` | `[kernel.kallsyms]` |
+
 ##### `0x15a0` (`[kernel.kallsyms]`)
 
 | Change |    Delta |             % |            Time | Samples | Callee      | Location            |
@@ -2753,25 +2762,9 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | --------------: | ------: | ---------- | ------------------- |
 |  -28.6% | -4.00ms | 42.4% → 41.7% | 14.0ms → 10.0ms | 14 → 10 | `0x315724` | `[kernel.kallsyms]` |
 |  -50.0% | -2.00ms |  12.1% → 8.3% |   4.0ms → 2.0ms |   4 → 2 | `0x315708` | `[kernel.kallsyms]` |
-| removed | -1.00ms |   3.0% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x315ccc` | `[kernel.kallsyms]` |
-| removed | -1.00ms |   3.0% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x325cc0` | `[kernel.kallsyms]` |
+|     new | +1.00ms |   0.0% → 4.2% |     0ms → 1.0ms |   0 → 1 | `0x315740` | `[kernel.kallsyms]` |
 |  +50.0% | +1.00ms |  6.1% → 12.5% |   2.0ms → 3.0ms |   2 → 3 | `0x3157e4` | `[kernel.kallsyms]` |
-
-##### `0x14c6048` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |             % |            Time | Samples | Callee     | Location            |
-| ------: | ------: | ------------: | --------------: | ------: | ---------- | ------------------- |
-|  -27.3% | -9.01ms | 94.3% → 92.3% | 33.0ms → 24.0ms | 33 → 24 | `0x315eb8` | `[kernel.kallsyms]` |
-| removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x315fe0` | `[kernel.kallsyms]` |
-| removed | -1.00ms |   2.9% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x315f78` | `[kernel.kallsyms]` |
-|     new | +1.00ms |   0.0% → 3.8% |     0ms → 1.0ms |   0 → 1 | `0x3092bc` | `[kernel.kallsyms]` |
-
-##### `0x14c6678` (`[kernel.kallsyms]`)
-
-| Change |   Delta |              % |            Time | Samples | Callee      | Location            |
-| -----: | ------: | -------------: | --------------: | ------: | ----------- | ------------------- |
-| -25.7% | -9.01ms | 100.0% → 96.3% | 35.0ms → 26.0ms | 35 → 26 | `0x14c6048` | `[kernel.kallsyms]` |
-|    new | +1.00ms |    0.0% → 3.7% |     0ms → 1.0ms |   0 → 1 | `0x14c5fc8` | `[kernel.kallsyms]` |
+| removed | -1.00ms |   3.0% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x31583c` | `[kernel.kallsyms]` |
 
 ##### `0x14b2ab4` (`[kernel.kallsyms]`)
 
@@ -2780,13 +2773,27 @@ Callees with the largest change in contribution to each function's total time. I
 |  -20.0% | -7.01ms | 97.2% → 100.0% | 35.0ms → 28.0ms | 35 → 28 | `0x36870` | `[kernel.kallsyms]` |
 | removed | -1.00ms |    2.8% → 0.0% |     1.0ms → 0ms |   1 → 0 | `0x368a4` | `[kernel.kallsyms]` |
 
+##### `0x14c6678` (`[kernel.kallsyms]`)
+
+| Change |   Delta |              % |            Time | Samples | Callee      | Location            |
+| -----: | ------: | -------------: | --------------: | ------: | ----------- | ------------------- |
+| -25.7% | -9.01ms | 100.0% → 96.3% | 35.0ms → 26.0ms | 35 → 26 | `0x14c6048` | `[kernel.kallsyms]` |
+|    new | +1.00ms |    0.0% → 3.7% |     0ms → 1.0ms |   0 → 1 | `0x14c5fc8` | `[kernel.kallsyms]` |
+
+##### `0x31b6c0` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |              % |           Time | Samples | Callee     | Location            |
+| ------: | ------: | -------------: | -------------: | ------: | ---------- | ------------------- |
+|  -54.5% | -6.01ms | 91.7% → 100.0% | 11.0ms → 5.0ms |  11 → 5 | `0x3398ac` | `[kernel.kallsyms]` |
+| removed | -1.00ms |    8.3% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x339824` | `[kernel.kallsyms]` |
+
 ##### `0x31daf4` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |            % |        Time | Samples | Callee     | Location            |
 | ------: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
 | removed | -5.01ms | 71.4% → 0.0% | 5.0ms → 0ms |   5 → 0 | `0x361c28` | `[kernel.kallsyms]` |
-| removed | -1.00ms | 14.3% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x361c90` | `[kernel.kallsyms]` |
 | removed | -1.00ms | 14.3% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x361a1c` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 14.3% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x361c90` | `[kernel.kallsyms]` |
 
 ##### `0x31e728` (`[kernel.kallsyms]`)
 
@@ -2821,13 +2828,6 @@ Callees with the largest change in contribution to each function's total time. I
 | -22.9% | -8.01ms | 100.0% → 96.4% | 35.0ms → 27.0ms | 35 → 27 | `0x14c6678` | `[kernel.kallsyms]` |
 |    new | +1.00ms |    0.0% → 3.6% |     0ms → 1.0ms |   0 → 1 | `0x14c5f00` | `[kernel.kallsyms]` |
 
-##### `0x31b6c0` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |              % |           Time | Samples | Callee     | Location            |
-| ------: | ------: | -------------: | -------------: | ------: | ---------- | ------------------- |
-|  -54.5% | -6.01ms | 91.7% → 100.0% | 11.0ms → 5.0ms |  11 → 5 | `0x3398ac` | `[kernel.kallsyms]` |
-| removed | -1.00ms |    8.3% → 0.0% |    1.0ms → 0ms |   1 → 0 | `0x339824` | `[kernel.kallsyms]` |
-
 ##### `0x3a4b04` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |            % |        Time | Samples | Callee     | Location            |
@@ -2835,20 +2835,27 @@ Callees with the largest change in contribution to each function's total time. I
 | removed | -3.00ms | 50.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x3a351c` | `[kernel.kallsyms]` |
 | removed | -2.00ms | 33.3% → 0.0% | 2.0ms → 0ms |   2 → 0 | `0x3a3538` | `[kernel.kallsyms]` |
 
-##### `0x361c28` (`[kernel.kallsyms]`)
-
-|  Change |   Delta |            % |        Time | Samples | Callee     | Location            |
-| ------: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
-| removed | -3.00ms | 60.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x3a4ee0` | `[kernel.kallsyms]` |
-| removed | -1.00ms | 20.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2be2c4` | `[kernel.kallsyms]` |
-| removed | -1.00ms | 20.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2be2bc` | `[kernel.kallsyms]` |
-
 ##### `0x31b744` (`[kernel.kallsyms]`)
 
 |  Change |   Delta |             % |           Time | Samples | Callee     | Location            |
 | ------: | ------: | ------------: | -------------: | ------: | ---------- | ------------------- |
 |  -58.3% | -7.01ms | 92.3% → 62.5% | 12.0ms → 5.0ms |  12 → 5 | `0x31b6c0` | `[kernel.kallsyms]` |
 | +200.0% | +2.00ms |  7.7% → 37.5% |  1.0ms → 3.0ms |   1 → 3 | `0x31b628` | `[kernel.kallsyms]` |
+
+##### `0x361c28` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |            % |        Time | Samples | Callee     | Location            |
+| ------: | ------: | -----------: | ----------: | ------: | ---------- | ------------------- |
+| removed | -3.00ms | 60.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `0x3a4ee0` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 20.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2be2bc` | `[kernel.kallsyms]` |
+| removed | -1.00ms | 20.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `0x2be2c4` | `[kernel.kallsyms]` |
+
+##### `0x315724` (`[kernel.kallsyms]`)
+
+|  Change |   Delta |              % |           Time | Samples | Callee     | Location            |
+| ------: | ------: | -------------: | -------------: | ------: | ---------- | ------------------- |
+| removed | -6.01ms |   42.9% → 0.0% |    6.0ms → 0ms |   6 → 0 | `0x3a4b04` | `[kernel.kallsyms]` |
+|  +25.0% | +2.00ms | 57.1% → 100.0% | 8.0ms → 10.0ms |  8 → 10 | `0x3a4af0` | `[kernel.kallsyms]` |
 
 ## Hottest call stacks
 
@@ -2864,8 +2871,8 @@ Common call stack: `0x16900` (`./binary`) ← `0x27744` (`/usr/lib/aarch64-linux
 |    new |  +85.09ms | 0.0% → 1.4% |  0ms → 85.1ms |  0 → 85 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14e90`                                                                                                                                                                                                                                                                                                                                                                                             |
 |    new |  +48.05ms | 0.0% → 0.8% |  0ms → 48.0ms |  0 → 48 | `0x6f844` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 |    new |  +45.05ms | 0.0% → 0.8% |  0ms → 45.0ms |  0 → 45 | `0x70014` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
-|    new |  +36.04ms | 0.0% → 0.6% |  0ms → 36.0ms |  0 → 36 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14f40`                                                                                                                                                                                                                                                                                                                                                                                             |
 |    new |  +36.04ms | 0.0% → 0.6% |  0ms → 36.0ms |  0 → 36 | `0x6f850` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
+|    new |  +36.04ms | 0.0% → 0.6% |  0ms → 36.0ms |  0 → 36 | `0x9a704` (`./binary`) ← `0x906b4` ← `0x14f40`                                                                                                                                                                                                                                                                                                                                                                                             |
 |    new |  +33.03ms | 0.0% → 0.6% |  0ms → 33.0ms |  0 → 33 | `0x70050` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 |    new |  +28.03ms | 0.0% → 0.5% |  0ms → 28.0ms |  0 → 28 | `0x6f834` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
 |    new |  +27.03ms | 0.0% → 0.5% |  0ms → 27.0ms |  0 → 27 | `0x6ffec` (`./binary`) ← `0x14f10`                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -2887,25 +2894,25 @@ Call stacks with the largest decrease in time spent in their leaf frame.
 
 Common call stack: `0x1130c` (`./binary`) ← `0x27744` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0x27818` ← `0xdf70` (`./binary`)
 
-|  Change |    Delta |           % |         Time | Samples | Call stack                                                                                                                                                                                                                                                                                                                               |
-| ------: | -------: | ----------: | -----------: | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| removed | -33.03ms | 0.6% → 0.0% | 33.0ms → 0ms |  33 → 0 | `0x131a4` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -33.03ms | 0.6% → 0.0% | 33.0ms → 0ms |  33 → 0 | `0x1392c` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -32.03ms | 0.6% → 0.0% | 32.0ms → 0ms |  32 → 0 | `0x138f0` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -27.03ms | 0.5% → 0.0% | 27.0ms → 0ms |  27 → 0 | `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0xf68c` (`./binary`)                                                                                                                                                                                                                                                               |
-| removed | -25.03ms | 0.5% → 0.0% | 25.0ms → 0ms |  25 → 0 | `0x131b0` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -23.02ms | 0.4% → 0.0% | 23.0ms → 0ms |  23 → 0 | `0x138c8` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -22.02ms | 0.4% → 0.0% | 22.0ms → 0ms |  22 → 0 | `0x13194` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -20.02ms | 0.4% → 0.0% | 20.0ms → 0ms |  20 → 0 | `0x13910` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -17.02ms | 0.3% → 0.0% | 17.0ms → 0ms |  17 → 0 | `0x138fc` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -16.02ms | 0.3% → 0.0% | 16.0ms → 0ms |  16 → 0 | `0x139a8` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -15.02ms | 0.3% → 0.0% | 15.0ms → 0ms |  15 → 0 | `0x1391c` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -15.02ms | 0.3% → 0.0% | 15.0ms → 0ms |  15 → 0 | `0x13904` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -14.01ms | 0.3% → 0.0% | 14.0ms → 0ms |  14 → 0 | `0x140b0` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x1396c` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x11f14` (`./binary`) ← `0xf68c`                                                                                                                                                                                                                                                                                                        |
-| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x13978` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -10.01ms | 0.2% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x13f34` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed | -10.01ms | 0.2% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x9e670` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0xf75c` (`./binary`)                                                                                                                                                                                                                                                               |
-| removed |  -9.01ms | 0.2% → 0.0% |  9.0ms → 0ms |   9 → 0 | `0x13818` (`./binary`) ← `0xf660`                                                                                                                                                                                                                                                                                                        |
-| removed |  -9.01ms | 0.2% → 0.0% |  9.0ms → 0ms |   9 → 0 | `0x14837cc` (`[kernel.kallsyms]`) ← `0xb54524` ← `0x2ab6f8` ← `0x2ab954` ← `0x4cb8b8` ← `0x3b15e4` ← `0x3b1aa0` ← `0x44a7e0` ← `0x7768d0` ← `0x3b3c5c` ← `0x3b47b4` ← `0x3b4878` ← `0x2ecb8` ← `0x2ed74` ← `0x14b23c0` ← `0x14b33a0` ← `0x15a0` ← `0xddb88` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0x11b0c` (`./binary`) ← `0xf1e0` |
+|  Change |    Delta |           % |         Time | Samples | Call stack                                                                 |
+| ------: | -------: | ----------: | -----------: | ------: | -------------------------------------------------------------------------- |
+| removed | -33.03ms | 0.6% → 0.0% | 33.0ms → 0ms |  33 → 0 | `0x131a4` (`./binary`) ← `0xf660`                                          |
+| removed | -33.03ms | 0.6% → 0.0% | 33.0ms → 0ms |  33 → 0 | `0x1392c` (`./binary`) ← `0xf660`                                          |
+| removed | -32.03ms | 0.6% → 0.0% | 32.0ms → 0ms |  32 → 0 | `0x138f0` (`./binary`) ← `0xf660`                                          |
+| removed | -27.03ms | 0.5% → 0.0% | 27.0ms → 0ms |  27 → 0 | `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0xf68c` (`./binary`) |
+| removed | -25.03ms | 0.5% → 0.0% | 25.0ms → 0ms |  25 → 0 | `0x131b0` (`./binary`) ← `0xf660`                                          |
+| removed | -23.02ms | 0.4% → 0.0% | 23.0ms → 0ms |  23 → 0 | `0x138c8` (`./binary`) ← `0xf660`                                          |
+| removed | -22.02ms | 0.4% → 0.0% | 22.0ms → 0ms |  22 → 0 | `0x13194` (`./binary`) ← `0xf660`                                          |
+| removed | -20.02ms | 0.4% → 0.0% | 20.0ms → 0ms |  20 → 0 | `0x13910` (`./binary`) ← `0xf660`                                          |
+| removed | -17.02ms | 0.3% → 0.0% | 17.0ms → 0ms |  17 → 0 | `0x138fc` (`./binary`) ← `0xf660`                                          |
+| removed | -16.02ms | 0.3% → 0.0% | 16.0ms → 0ms |  16 → 0 | `0x139a8` (`./binary`) ← `0xf660`                                          |
+| removed | -15.02ms | 0.3% → 0.0% | 15.0ms → 0ms |  15 → 0 | `0x13904` (`./binary`) ← `0xf660`                                          |
+| removed | -15.02ms | 0.3% → 0.0% | 15.0ms → 0ms |  15 → 0 | `0x1391c` (`./binary`) ← `0xf660`                                          |
+| removed | -14.01ms | 0.3% → 0.0% | 14.0ms → 0ms |  14 → 0 | `0x140b0` (`./binary`) ← `0xf660`                                          |
+| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x11f14` (`./binary`) ← `0xf68c`                                          |
+| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x1396c` (`./binary`) ← `0xf660`                                          |
+| removed | -11.01ms | 0.2% → 0.0% | 11.0ms → 0ms |  11 → 0 | `0x13978` (`./binary`) ← `0xf660`                                          |
+| removed | -10.01ms | 0.2% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x13f34` (`./binary`) ← `0xf660`                                          |
+| removed | -10.01ms | 0.2% → 0.0% | 10.0ms → 0ms |  10 → 0 | `0x9e670` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0xf75c` (`./binary`) |
+| removed |  -9.01ms | 0.2% → 0.0% |  9.0ms → 0ms |   9 → 0 | `0x13818` (`./binary`) ← `0xf660`                                          |
+| removed |  -9.01ms | 0.2% → 0.0% |  9.0ms → 0ms |   9 → 0 | `0x13dd4` (`./binary`) ← `0xf660`                                          |

@@ -1,13 +1,20 @@
+import { subtractSums } from '../../helpers/compare.ts'
 import { capitalizeFirst } from '../../helpers/format.ts'
 import { phrasing } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
 import { section } from '../../helpers/section.ts'
 import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
+import { compareSourceLocations } from '../../location.ts'
 import type { SourceLocation } from '../../location.ts'
 import type { FunctionCategory } from '../category-sets.ts'
 import { subsectionCategories } from '../category.ts'
-import { functionIdMatcher, lineMatcher, mapDiff } from '../diff.ts'
+import {
+  compareDiffs,
+  functionIdMatcher,
+  lineMatcher,
+  mapDiff,
+} from '../diff.ts'
 import type {
   Diff,
   DiffedLine,
@@ -21,6 +28,7 @@ import type { Metric } from '../metric.ts'
 import {
   breakdownLimit,
   breakdownSentence,
+  compareNamed,
   formatBreakdown,
   formatRanking,
   FUNCTION_NOUN,
@@ -195,6 +203,7 @@ const formatDirectionFunctions = <Func extends RankedFunction>(
     valueOf: (func: Func, side) => valueOf(measure[side], func),
     categories,
     selfValueNoun: phrasing`self ${phraseOf(metric, `proseNoun`)}`,
+    compareTied: compareNamed,
     formatEntities: ranked =>
       formatRows(
         view,
@@ -247,7 +256,8 @@ const formatLines = <Func extends RankedFunction>(
         matchLines(func),
         breakdownLimit(view.options),
         ({ base, current }) =>
-          valueOf(current, `current`) - valueOf(base, `base`),
+          subtractSums(valueOf(current, `current`), valueOf(base, `base`)),
+        compareDiffs(compareLines),
       ).map(line =>
         mapDiff(line, (line, side) => ({
           location: line.location,
@@ -261,6 +271,13 @@ const formatLines = <Func extends RankedFunction>(
     columns: lineColumns(measure, view.options),
   })
 }
+
+const compareLines = (
+  left: DiffedLine<FunctionMetrics>,
+  right: DiffedLine<FunctionMetrics>,
+): number =>
+  compareSourceLocations(left.location, right.location) ||
+  left.line - right.line
 
 const selfDescriptionOf = (metric: Metric): Phrase =>
   phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function body, excluding callees`

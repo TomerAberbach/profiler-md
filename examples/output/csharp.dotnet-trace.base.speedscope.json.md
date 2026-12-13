@@ -454,7 +454,7 @@ Functions with the most time spent within the function and its callees.
 | 13.9% | 657.0ms | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`   | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter`                         |
 |  6.9% | 328.4ms | `Deserialize(JsonReader, Type)`                                                                                  | `Newtonsoft.Json.JsonSerializer`                                                     |
 |  5.1% | 240.0ms | `WriteValue(JsonWriter, PrimitiveTypeCode, Object)`                                                              | `Newtonsoft.Json.JsonWriter`                                                         |
-|  4.8% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                                        |
+|  4.8% | 226.0ms | `DeserializeObject(String)`                                                                                      | `Newtonsoft.Json.JsonConvert`                                                        |
 
 #### Categories
 
@@ -481,8 +481,8 @@ Categories accounting for at least 1.0% of self time.
 | 13.9% | 657.0ms | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)`   | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  6.9% | 328.4ms | `Deserialize(JsonReader, Type)`                                                                                  | `Newtonsoft.Json.JsonSerializer`                             |
 |  5.1% | 240.0ms | `WriteValue(JsonWriter, PrimitiveTypeCode, Object)`                                                              | `Newtonsoft.Json.JsonWriter`                                 |
-|  4.8% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                |
 |  4.8% | 226.0ms | `DeserializeObject(String)`                                                                                      | `Newtonsoft.Json.JsonConvert`                                |
+|  4.8% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)`                                                              | `Newtonsoft.Json.JsonConvert`                                |
 |  3.8% | 178.5ms | `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)`         | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
 ##### Standard library
@@ -502,12 +502,12 @@ Categories accounting for at least 1.0% of self time.
 |  0.6% |  28.6ms | ``TryDigitGenShortest(DiyFp&, DiyFp&, DiyFp&, Span`1<unsigned int8>, int32&, int32&)``       | `System.Number+Grisu3`                                                                  |
 |  0.4% |  20.2ms | ``NumberToString(ValueListBuilder`1<!!0>&, NumberBuffer&, wchar, int32, NumberFormatInfo)``  | `System.Number`                                                                         |
 |  0.3% |  16.1ms | `IsInstanceOfInterface(void*, Object)`                                                       | `System.Runtime.CompilerServices.CastHelpers`                                           |
-|  0.3% |  14.7ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)`              | `System.Diagnostics.Tracing.EventSource`                                                |
-|  0.3% |  14.7ms | `EnsureDescriptorsInitialized()`                                                             | `System.Diagnostics.Tracing.EventSource`                                                |
-|  0.3% |  14.7ms | `DoCommand(EventCommandEventArgs)`                                                           | `System.Diagnostics.Tracing.EventSource`                                                |
-|  0.3% |  14.7ms | `Initialize(Guid, String, String[])`                                                         | `System.Diagnostics.Tracing.EventSource`                                                |
-|  0.3% |  14.7ms | `.ctor()`                                                                                    | `System.Diagnostics.Tracing.NativeRuntimeEventSource`                                   |
 |  0.3% |  14.7ms | `.cctor()`                                                                                   | `System.Diagnostics.Tracing.NativeRuntimeEventSource`                                   |
+|  0.3% |  14.7ms | `.ctor()`                                                                                    | `System.Diagnostics.Tracing.NativeRuntimeEventSource`                                   |
+|  0.3% |  14.7ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)`              | `System.Diagnostics.Tracing.EventSource`                                                |
+|  0.3% |  14.7ms | `DoCommand(EventCommandEventArgs)`                                                           | `System.Diagnostics.Tracing.EventSource`                                                |
+|  0.3% |  14.7ms | `EnsureDescriptorsInitialized()`                                                             | `System.Diagnostics.Tracing.EventSource`                                                |
+|  0.3% |  14.7ms | `Initialize(Guid, String, String[])`                                                         | `System.Diagnostics.Tracing.EventSource`                                                |
 |  0.3% |  14.7ms | `StartAssemblyLoad(Guid&, Guid&)`                                                            | `System.Runtime.Loader.AssemblyLoadContext`                                             |
 
 ##### Native
@@ -640,17 +640,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 95.5% | 229.2ms | `SerializeValue(JsonWriter, Object, JsonContract, JsonProperty, JsonContainerContract, JsonProperty)`              | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 |  4.5% |  10.8ms | `SerializePrimitive(JsonWriter, Object, JsonPrimitiveContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 
-##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
-
-|      % |    Time | Caller                      | Location                      |
-| -----: | ------: | --------------------------- | ----------------------------- |
-| 100.0% | 226.0ms | `DeserializeObject(String)` | `Newtonsoft.Json.JsonConvert` |
-
 ##### `DeserializeObject(String)` (`Newtonsoft.Json.JsonConvert`)
 
 |      % |    Time | Caller   | Location          |
 | -----: | ------: | -------- | ----------------- |
 | 100.0% | 226.0ms | `Main()` | `Profile.Program` |
+
+##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
+
+|      % |    Time | Caller                      | Location                      |
+| -----: | ------: | --------------------------- | ----------------------------- |
+| 100.0% | 226.0ms | `DeserializeObject(String)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
 
@@ -748,29 +748,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 66.2% | 10.7ms | `SerializeList(JsonWriter, IEnumerable, JsonArrayContract, JsonProperty, JsonContainerContract, JsonProperty)` | `Newtonsoft.Json.Serialization.JsonSerializerInternalWriter` |
 | 33.8% |  5.5ms | `PopulateList(IList, JsonReader, JsonArrayContract, JsonProperty, String)`                                     | `Newtonsoft.Json.Serialization.JsonSerializerInternalReader` |
 
-##### `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` (`System.Diagnostics.Tracing.EventSource`)
+##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
 
-|      % |   Time | Caller                           | Location                                 |
-| -----: | -----: | -------------------------------- | ---------------------------------------- |
-| 100.0% | 14.7ms | `EnsureDescriptorsInitialized()` | `System.Diagnostics.Tracing.EventSource` |
-
-##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
-
-|      % |   Time | Caller                             | Location                                 |
-| -----: | -----: | ---------------------------------- | ---------------------------------------- |
-| 100.0% | 14.7ms | `DoCommand(EventCommandEventArgs)` | `System.Diagnostics.Tracing.EventSource` |
-
-##### `DoCommand(EventCommandEventArgs)` (`System.Diagnostics.Tracing.EventSource`)
-
-|      % |   Time | Caller                               | Location                                 |
-| -----: | -----: | ------------------------------------ | ---------------------------------------- |
-| 100.0% | 14.7ms | `Initialize(Guid, String, String[])` | `System.Diagnostics.Tracing.EventSource` |
-
-##### `Initialize(Guid, String, String[])` (`System.Diagnostics.Tracing.EventSource`)
-
-|      % |   Time | Caller    | Location                                              |
-| -----: | -----: | --------- | ----------------------------------------------------- |
-| 100.0% | 14.7ms | `.ctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
+|      % |   Time | Caller                            | Location                                    |
+| -----: | -----: | --------------------------------- | ------------------------------------------- |
+| 100.0% | 14.7ms | `StartAssemblyLoad(Guid&, Guid&)` | `System.Runtime.Loader.AssemblyLoadContext` |
 
 ##### `.ctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
 
@@ -778,11 +760,29 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ---------- | ----------------------------------------------------- |
 | 100.0% | 14.7ms | `.cctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
 
-##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
+##### `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` (`System.Diagnostics.Tracing.EventSource`)
 
-|      % |   Time | Caller                            | Location                                    |
-| -----: | -----: | --------------------------------- | ------------------------------------------- |
-| 100.0% | 14.7ms | `StartAssemblyLoad(Guid&, Guid&)` | `System.Runtime.Loader.AssemblyLoadContext` |
+|      % |   Time | Caller                           | Location                                 |
+| -----: | -----: | -------------------------------- | ---------------------------------------- |
+| 100.0% | 14.7ms | `EnsureDescriptorsInitialized()` | `System.Diagnostics.Tracing.EventSource` |
+
+##### `DoCommand(EventCommandEventArgs)` (`System.Diagnostics.Tracing.EventSource`)
+
+|      % |   Time | Caller                               | Location                                 |
+| -----: | -----: | ------------------------------------ | ---------------------------------------- |
+| 100.0% | 14.7ms | `Initialize(Guid, String, String[])` | `System.Diagnostics.Tracing.EventSource` |
+
+##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
+
+|      % |   Time | Caller                             | Location                                 |
+| -----: | -----: | ---------------------------------- | ---------------------------------------- |
+| 100.0% | 14.7ms | `DoCommand(EventCommandEventArgs)` | `System.Diagnostics.Tracing.EventSource` |
+
+##### `Initialize(Guid, String, String[])` (`System.Diagnostics.Tracing.EventSource`)
+
+|      % |   Time | Caller    | Location                                              |
+| -----: | -----: | --------- | ----------------------------------------------------- |
+| 100.0% | 14.7ms | `.ctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
 
 #### Callees
 
@@ -956,17 +956,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  5.0% |  12.0ms | `WriteIntegerValue(int32)`                                                                                                     | `Newtonsoft.Json.JsonTextWriter`            |
 |  1.7% |   4.1ms | `WriteValue(String)`                                                                                                           | `Newtonsoft.Json.JsonTextWriter`            |
 
-##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
-
-|      % |    Time | Callee                                                    | Location                      |
-| -----: | ------: | --------------------------------------------------------- | ----------------------------- |
-| 100.0% | 226.0ms | `DeserializeObject(String, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
-
 ##### `DeserializeObject(String)` (`Newtonsoft.Json.JsonConvert`)
 
 |      % |    Time | Callee                                              | Location                      |
 | -----: | ------: | --------------------------------------------------- | ----------------------------- |
 | 100.0% | 226.0ms | `DeserializeObject(String, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
+
+##### `DeserializeObject(String, JsonSerializerSettings)` (`Newtonsoft.Json.JsonConvert`)
+
+|      % |    Time | Callee                                                    | Location                      |
+| -----: | ------: | --------------------------------------------------------- | ----------------------------- |
+| 100.0% | 226.0ms | `DeserializeObject(String, Type, JsonSerializerSettings)` | `Newtonsoft.Json.JsonConvert` |
 
 ##### `SetPropertyValue(JsonProperty, JsonConverter, JsonContainerContract, JsonProperty, JsonReader, Object)` (`Newtonsoft.Json.Serialization.JsonSerializerInternalReader`)
 
@@ -1042,6 +1042,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 59.9% | 12.1ms | ``FormatGeneral(ValueListBuilder`1<!!0>&, NumberBuffer&, int32, NumberFormatInfo, wchar, bool)`` | `System.Number` |
 | 40.1% |  8.1ms | `RoundNumber(NumberBuffer&, int32, bool)`                                                        | `System.Number` |
 
+##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
+
+|      % |   Time | Callee    | Location                                              |
+| -----: | -----: | --------- | ----------------------------------------------------- |
+| 100.0% | 14.7ms | `.ctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
+
+##### `.ctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
+
+|      % |   Time | Callee                               | Location                                 |
+| -----: | -----: | ------------------------------------ | ---------------------------------------- |
+| 100.0% | 14.7ms | `Initialize(Guid, String, String[])` | `System.Diagnostics.Tracing.EventSource` |
+
 ##### `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` (`System.Diagnostics.Tracing.EventSource`)
 
 |     % |  Time | Callee                                                             | Location                                     |
@@ -1052,35 +1064,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  9.0% | 1.3ms | `AddProviderEnumKind(ManifestBuilder, FieldInfo, String)`          | `System.Diagnostics.Tracing.EventSource`     |
 |  9.0% | 1.3ms | `GetMethods(BindingFlags)`                                         | `System.RuntimeType`                         |
 
-##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
-
-|      % |   Time | Callee                                                                          | Location                                 |
-| -----: | -----: | ------------------------------------------------------------------------------- | ---------------------------------------- |
-| 100.0% | 14.7ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` | `System.Diagnostics.Tracing.EventSource` |
-
 ##### `DoCommand(EventCommandEventArgs)` (`System.Diagnostics.Tracing.EventSource`)
 
 |      % |   Time | Callee                           | Location                                 |
 | -----: | -----: | -------------------------------- | ---------------------------------------- |
 | 100.0% | 14.7ms | `EnsureDescriptorsInitialized()` | `System.Diagnostics.Tracing.EventSource` |
 
+##### `EnsureDescriptorsInitialized()` (`System.Diagnostics.Tracing.EventSource`)
+
+|      % |   Time | Callee                                                                          | Location                                 |
+| -----: | -----: | ------------------------------------------------------------------------------- | ---------------------------------------- |
+| 100.0% | 14.7ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)` | `System.Diagnostics.Tracing.EventSource` |
+
 ##### `Initialize(Guid, String, String[])` (`System.Diagnostics.Tracing.EventSource`)
 
 |      % |   Time | Callee                             | Location                                 |
 | -----: | -----: | ---------------------------------- | ---------------------------------------- |
 | 100.0% | 14.7ms | `DoCommand(EventCommandEventArgs)` | `System.Diagnostics.Tracing.EventSource` |
-
-##### `.ctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
-
-|      % |   Time | Callee                               | Location                                 |
-| -----: | -----: | ------------------------------------ | ---------------------------------------- |
-| 100.0% | 14.7ms | `Initialize(Guid, String, String[])` | `System.Diagnostics.Tracing.EventSource` |
-
-##### `.cctor()` (`System.Diagnostics.Tracing.NativeRuntimeEventSource`)
-
-|      % |   Time | Callee    | Location                                              |
-| -----: | -----: | --------- | ----------------------------------------------------- |
-| 100.0% | 14.7ms | `.ctor()` | `System.Diagnostics.Tracing.NativeRuntimeEventSource` |
 
 ##### `StartAssemblyLoad(Guid&, Guid&)` (`System.Runtime.Loader.AssemblyLoadContext`)
 

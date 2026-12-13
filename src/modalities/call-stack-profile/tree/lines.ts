@@ -1,3 +1,4 @@
+import { compareLargestFirst } from '../../../helpers/compare.ts'
 import {
   formatArrow,
   formatCount,
@@ -29,6 +30,8 @@ import type {
 } from './node.ts'
 import {
   areNegligible,
+  compareNodes,
+  compareTiedNodes,
   forEachRun,
   magnitudeOf,
   runFrom,
@@ -90,13 +93,12 @@ const holdsMore = (
   right: CallTreeNode,
   tree: DrawnCallTree,
 ): boolean => {
-  const selfDifference =
-    magnitudeOf(tree, left, `selfValue`) - magnitudeOf(tree, right, `selfValue`)
-  return (
-    selfDifference > 0 ||
-    (selfDifference === 0 &&
-      magnitudeOf(tree, left, `value`) > magnitudeOf(tree, right, `value`))
-  )
+  const order =
+    compareLargestFirst(
+      magnitudeOf(tree, left, `selfValue`),
+      magnitudeOf(tree, right, `selfValue`),
+    ) || compareNodes(tree, left, right)
+  return order < 0
 }
 
 /** Formats {@link node}'s callees' lines, largest first, then its summary line. */
@@ -168,8 +170,8 @@ const glyph = (prefix: string, last: boolean): string =>
   prefix + (last ? LAST_BRANCH : BRANCH)
 
 /** A line among a node's callees' lines, which a summary line follows. */
-type CalleeLine = { magnitude: number } & (
-  { type: `branch`; run: Run } | { type: `lone`; callee: CallTreeNode }
+type CalleeLine = { magnitude: number; callee: CallTreeNode } & (
+  { type: `branch`; run: Run } | { type: `lone` }
 )
 
 /**
@@ -189,6 +191,7 @@ const calleeLinesOf = (
     const run = runFrom(callee, tree)
     return {
       type: `branch`,
+      callee,
       run,
       magnitude: magnitudeOf(tree, run.deepest, `value`),
     }
@@ -200,7 +203,11 @@ const calleeLinesOf = (
       magnitude: magnitudeOf(tree, lone, `value`),
     })
   }
-  return lines.sort((left, right) => right.magnitude - left.magnitude)
+  return lines.sort(
+    (left, right) =>
+      compareLargestFirst(left.magnitude, right.magnitude) ||
+      compareTiedNodes(left.callee, right.callee),
+  )
 }
 
 const formatFrame = (

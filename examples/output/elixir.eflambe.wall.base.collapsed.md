@@ -28,7 +28,8 @@ Call paths to the hottest functions.
     │   │       │   └── 0.2ms (0.8%) binary_to_integer/1 at erlang
     │   │       ├── 0.3ms (1.2%, self 1.2%) value/5
     │   │       ├── 0.3ms (1.1%) key/5
-    │   │       └── 0.3ms (1.1%) key/6
+    │   │       ├── 0.3ms (1.1%) key/6
+    │   │       └── 0.1ms (0.2%) escape/6
     │   └── … 10.2ms (36.5%, self 1.3%) map_naive/3 at Jason.Encode
     │       ├── … 9.4ms (33.6%, self 3.1%, self 3.8% globally) map_naive_loop/3 at Jason.Encode
     │       │   ├── 3.5ms (12.6%, self 12.6%, self 30.2% globally) escape_json_chunk/5
@@ -37,10 +38,9 @@ Call paths to the hottest functions.
     │       │   │   │   └── 48.0µs (0.2%) escape/1
     │       │   │   └── 0.2ms (0.6%, self 0.6%) escape_json/4
     │       │   ├── 0.4ms (1.6%, self 1.2%, self 1.8% globally) value/3
-    │       │   │   ├── 48.0µs (0.2%) to_list/1 at maps
-    │       │   │   └── 40.0µs (0.1%) integer_to_binary/1 at erlang
-    │       │   ├── 0.3ms (1.0%, self 2.1% globally) escape_json/4
+    │       │   │   └── 48.0µs (0.2%) to_list/1 at maps
     │       │   ├── 0.3ms (1.0%, self 1.9% globally) escape_json/3
+    │       │   ├── 0.3ms (1.0%, self 2.1% globally) escape_json/4
     │       │   ├── 0.3ms (1.0%) key/2
     │       │   └── 0.1ms (0.3%) encode_atom/2
     │       └── 0.5ms (1.7%) 8 more callees, led by (1.0%) escape_json_chunk/5 at Jason.Encode
@@ -78,10 +78,10 @@ Functions with the most wall time spent within the function body, excluding call
 |  1.8% | 0.5ms | `value/3`                            | `Jason.Encode`    |
 |  1.6% | 0.5ms | `map_naive/3`                        | `Jason.Encode`    |
 |  1.5% | 0.4ms | `value/5`                            | `Jason.Decoder`   |
+|  1.4% | 0.4ms | `-key_decode_function/1-fun-0-/1`    | `Jason.Decoder`   |
 |  1.4% | 0.4ms | `key/2`                              | `Jason.Encode`    |
 |  1.4% | 0.4ms | `key/5`                              | `Jason.Decoder`   |
 |  1.4% | 0.4ms | `key/6`                              | `Jason.Decoder`   |
-|  1.4% | 0.4ms | `-key_decode_function/1-fun-0-/1`    | `Jason.Decoder`   |
 |  1.2% | 0.3ms | `number/6`                           | `Jason.Decoder`   |
 |  1.0% | 0.3ms | `encode_string/2`                    | `Jason.Encode`    |
 |  0.5% | 0.1ms | `archive_split/3`                    | `erl_prim_loader` |
@@ -105,10 +105,10 @@ Categories accounting for at least 1.0% of self time.
 |  1.8% | 0.5ms | `value/3`                            | `Jason.Encode`    |
 |  1.6% | 0.5ms | `map_naive/3`                        | `Jason.Encode`    |
 |  1.5% | 0.4ms | `value/5`                            | `Jason.Decoder`   |
+|  1.4% | 0.4ms | `-key_decode_function/1-fun-0-/1`    | `Jason.Decoder`   |
 |  1.4% | 0.4ms | `key/2`                              | `Jason.Encode`    |
 |  1.4% | 0.4ms | `key/5`                              | `Jason.Decoder`   |
 |  1.4% | 0.4ms | `key/6`                              | `Jason.Decoder`   |
-|  1.4% | 0.4ms | `-key_decode_function/1-fun-0-/1`    | `Jason.Decoder`   |
 |  1.2% | 0.3ms | `number/6`                           | `Jason.Decoder`   |
 |  1.0% | 0.3ms | `encode_string/2`                    | `Jason.Encode`    |
 |  0.5% | 0.1ms | `archive_split/3`                    | `erl_prim_loader` |
@@ -126,19 +126,19 @@ Categories accounting for at least 1.0% of self time.
 |  0.2% |  0.1ms | `binary_to_integer/2` | `erts_internal` |
 |  0.2% | 45.0µs | `from_list/1`         | `maps`          |
 |  0.2% | 45.0µs | `to_list_internal/1`  | `maps`          |
-|  0.1% | 40.0µs | `map_next/3`          | `erts_internal` |
 |  0.1% | 40.0µs | `big_binary_to_int/2` | `erlang`        |
+|  0.1% | 40.0µs | `map_next/3`          | `erts_internal` |
 |  0.1% | 30.0µs | `into_map/2`          | `Enum`          |
 |  0.1% | 20.0µs | `iolist_to_binary/1`  | `erlang`        |
-|  0.1% | 15.0µs | `segmentize_1/4`      | `erlang`        |
 |  0.1% | 15.0µs | `combine/2`           | `erlang`        |
+|  0.1% | 15.0µs | `segmentize_1/4`      | `erlang`        |
 | <0.1% | 11.0µs | `reverse/2`           | `lists`         |
+| <0.1% | 10.0µs | `combine_pairs/2`     | `erlang`        |
 | <0.1% | 10.0µs | `into/2`              | `Enum`          |
 | <0.1% | 10.0µs | `merge/2`             | `maps`          |
 | <0.1% | 10.0µs | `segmentize/4`        | `erlang`        |
-| <0.1% | 10.0µs | `combine_pairs/2`     | `erlang`        |
 | <0.1% |  7.0µs | `reduce_range/5`      | `Enum`          |
-| <0.1% |  5.0µs | `ensure_loaded/1`     | `code`          |
+| <0.1% |  5.0µs | `demonitor/2`         | `erlang`        |
 
 ##### Idle
 
@@ -195,8 +195,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 86.2% |  0.6ms | `call/1`              | `code_server`   |
 |  6.3% | 41.0µs | `sleep`               | `<unknown>`     |
 |  4.7% | 31.0µs | `map_naive_loop/3`    | `Jason.Encode`  |
-|  0.6% |  4.0µs | `string/6`            | `Jason.Decoder` |
 |  0.6% |  4.0µs | `escape_json_chunk/5` | `Jason.Encode`  |
+|  0.6% |  4.0µs | `string/6`            | `Jason.Decoder` |
 
 ##### `escape_json/4` (`Jason.Encode`)
 
@@ -244,6 +244,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | --------- | --------------- |
 | 100.0% | 0.4ms | `parse/2` | `Jason.Decoder` |
 
+##### `-key_decode_function/1-fun-0-/1` (`Jason.Decoder`)
+
+|      % |  Time | Caller     | Location        |
+| -----: | ----: | ---------- | --------------- |
+| 100.0% | 0.4ms | `object/6` | `Jason.Decoder` |
+
 ##### `key/2` (`Jason.Encode`)
 
 |     % |   Time | Caller             | Location       |
@@ -262,12 +268,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 |      % |  Time | Caller    | Location        |
 | -----: | ----: | --------- | --------------- |
 | 100.0% | 0.4ms | `parse/2` | `Jason.Decoder` |
-
-##### `-key_decode_function/1-fun-0-/1` (`Jason.Decoder`)
-
-|      % |  Time | Caller     | Location        |
-| -----: | ----: | ---------- | --------------- |
-| 100.0% | 0.4ms | `object/6` | `Jason.Decoder` |
 
 ##### `number/6` (`Jason.Decoder`)
 
@@ -341,6 +341,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | --------- | -------------- |
 | 100.0% | 45.0µs | `value/3` | `Jason.Encode` |
 
+##### `big_binary_to_int/2` (`erlang`)
+
+|      % |   Time | Caller                | Location |
+| -----: | -----: | --------------------- | -------- |
+| 100.0% | 40.0µs | `binary_to_integer/1` | `erlang` |
+
 ##### `map_next/3` (`erts_internal`)
 
 |     % |   Time | Caller               | Location |
@@ -348,34 +354,28 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 87.5% | 35.0µs | `to_list/1`          | `maps`   |
 | 12.5% |  5.0µs | `to_list_internal/1` | `maps`   |
 
-##### `big_binary_to_int/2` (`erlang`)
-
-|      % |   Time | Caller                | Location |
-| -----: | -----: | --------------------- | -------- |
-| 100.0% | 40.0µs | `binary_to_integer/1` | `erlang` |
-
 ##### `into_map/2` (`Enum`)
 
 |     % |   Time | Caller      | Location |
 | ----: | -----: | ----------- | -------- |
-| 50.0% | 15.0µs | `encode!/2` | `Jason`  |
 | 50.0% | 15.0µs | `decode/2`  | `Jason`  |
+| 50.0% | 15.0µs | `encode!/2` | `Jason`  |
 
 ##### `iolist_to_binary/1` (`erlang`)
 
 |     % |   Time | Caller      | Location        |
 | ----: | -----: | ----------- | --------------- |
 | 50.0% | 10.0µs | `string/7`  | `Jason.Decoder` |
-| 25.0% |  5.0µs | `encode!/2` | `Jason`         |
 | 25.0% |  5.0µs | `decode/2`  | `Jason`         |
+| 25.0% |  5.0µs | `encode!/2` | `Jason`         |
 
-##### `segmentize_1/4` (`erlang`)
+##### `combine/2` (`erlang`)
 
 |      % |   Time | Caller                | Location |
 | -----: | -----: | --------------------- | -------- |
 | 100.0% | 15.0µs | `big_binary_to_int/2` | `erlang` |
 
-##### `combine/2` (`erlang`)
+##### `segmentize_1/4` (`erlang`)
 
 |      % |   Time | Caller                | Location |
 | -----: | -----: | --------------------- | -------- |
@@ -388,12 +388,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 90.9% | 10.0µs | `array/6`   | `Jason.Decoder`   |
 |  9.1% |  1.0µs | `reverse/1` | `erl_prim_loader` |
 
+##### `combine_pairs/2` (`erlang`)
+
+|      % |   Time | Caller      | Location |
+| -----: | -----: | ----------- | -------- |
+| 100.0% | 10.0µs | `combine/2` | `erlang` |
+
 ##### `into/2` (`Enum`)
 
 |     % |  Time | Caller      | Location |
 | ----: | ----: | ----------- | -------- |
-| 50.0% | 5.0µs | `encode!/2` | `Jason`  |
 | 50.0% | 5.0µs | `decode/2`  | `Jason`  |
+| 50.0% | 5.0µs | `encode!/2` | `Jason`  |
 
 ##### `merge/2` (`maps`)
 
@@ -407,23 +413,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | --------------------- | -------- |
 | 100.0% | 10.0µs | `big_binary_to_int/2` | `erlang` |
 
-##### `combine_pairs/2` (`erlang`)
-
-|      % |   Time | Caller      | Location |
-| -----: | -----: | ----------- | -------- |
-| 100.0% | 10.0µs | `combine/2` | `erlang` |
-
 ##### `reduce_range/5` (`Enum`)
 
 |      % |  Time | Caller    | Location  |
 | -----: | ----: | --------- | --------- |
 | 100.0% | 7.0µs | `apply/2` | `eflambe` |
 
-##### `ensure_loaded/1` (`code`)
+##### `demonitor/2` (`erlang`)
 
-|      % |  Time | Caller                 | Location        |
-| -----: | ----: | ---------------------- | --------------- |
-| 100.0% | 5.0µs | `undefined_function/3` | `error_handler` |
+|      % |  Time | Caller   | Location      |
+| -----: | ----: | -------- | ------------- |
+| 100.0% | 5.0µs | `call/1` | `code_server` |
 
 ### Total time
 
@@ -729,8 +729,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 |     % |   Time | Caller      | Location |
 | ----: | -----: | ----------- | -------- |
-| 50.0% | 25.0µs | `encode!/2` | `Jason`  |
 | 50.0% | 25.0µs | `decode/2`  | `Jason`  |
+| 50.0% | 25.0µs | `encode!/2` | `Jason`  |
 
 ##### `to_list_internal/1` (`maps`)
 
@@ -763,8 +763,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |     % |   Time | Caller      | Location        |
 | ----: | -----: | ----------- | --------------- |
 | 50.0% | 10.0µs | `string/7`  | `Jason.Decoder` |
-| 25.0% |  5.0µs | `encode!/2` | `Jason`         |
 | 25.0% |  5.0µs | `decode/2`  | `Jason`         |
+| 25.0% |  5.0µs | `encode!/2` | `Jason`         |
 
 ##### `segmentize_1/4` (`erlang`)
 
@@ -819,8 +819,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 87.8% | 12.8ms | `encode/2`             | `Jason.Encode`  |
 | 11.8% |  1.7ms | `undefined_function/3` | `error_handler` |
 |  0.2% | 25.0µs | `into_map/2`           | `Enum`          |
+| <0.1% |  5.0µs | `do_encode/2`          | `Jason`         |
 | <0.1% |  5.0µs | `format_encode_opts/1` | `Jason`         |
-| <0.1% |  5.0µs | `into/2`               | `Enum`          |
 
 ##### `decode!/2` (`Jason`)
 
@@ -845,8 +845,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | -----: | ----------------------- | -------------- |
 | 99.5% | 12.8ms | `map_naive/3`           | `Jason.Encode` |
 |  0.2% | 30.0µs | `value/3`               | `Jason.Encode` |
-| <0.1% |  5.0µs | `escape_function/1`     | `Jason.Encode` |
 | <0.1% |  5.0µs | `encode_map_function/1` | `Jason.Encode` |
+| <0.1% |  5.0µs | `escape_function/1`     | `Jason.Encode` |
 
 ##### `map_naive/3` (`Jason.Encode`)
 
@@ -855,8 +855,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 98.3% | 12.5ms | `map_naive_loop/3`    | `Jason.Encode` |
 |  2.9% |  0.4ms | `escape_json_chunk/5` | `Jason.Encode` |
 |  0.5% |  0.1ms | `value/3`             | `Jason.Encode` |
-|  0.3% | 35.0µs | `key/2`               | `Jason.Encode` |
 |  0.3% | 35.0µs | `escape_json/3`       | `Jason.Encode` |
+|  0.3% | 35.0µs | `escape_json/4`       | `Jason.Encode` |
 
 ##### `map_naive_loop/3` (`Jason.Encode`)
 
@@ -916,7 +916,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 18.0% | 0.2ms | `ensure_prepare_loading/3` | `code`        |
 |  8.3% | 0.1ms | `call/1`                   | `code_server` |
 |  0.2% | 3.0µs | `get_mode/0`               | `code_server` |
-|  0.1% | 1.0µs | `module_loaded/1`          | `erlang`      |
+|  0.1% | 1.0µs | `call/1`                   | `code`        |
 
 ##### `object/6` (`Jason.Decoder`)
 
@@ -998,13 +998,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `big_binary_to_int/2` (`erlang`)
 
-|     % |   Time | Callee           | Location |
-| ----: | -----: | ---------------- | -------- |
-| 20.0% | 25.0µs | `combine/2`      | `erlang` |
-| 16.0% | 20.0µs | `segmentize_1/4` | `erlang` |
-| 12.0% | 15.0µs | `segmentize/4`   | `erlang` |
-|  4.0% |  5.0µs | `get_sign/1`     | `erlang` |
-|  4.0% |  5.0µs | `trim_zeroes/1`  | `erlang` |
+|     % |   Time | Callee               | Location |
+| ----: | -----: | -------------------- | -------- |
+| 20.0% | 25.0µs | `combine/2`          | `erlang` |
+| 16.0% | 20.0µs | `segmentize_1/4`     | `erlang` |
+| 12.0% | 15.0µs | `segmentize/4`       | `erlang` |
+|  4.0% |  5.0µs | `digits_per_small/2` | `erlang` |
+|  4.0% |  5.0µs | `get_sign/1`         | `erlang` |
 
 ##### `to_list/1` (`maps`)
 
@@ -1066,8 +1066,8 @@ Common call stack: `apply/2` (`eflambe`)
 |  1.5% | 0.4ms | `escape_json_chunk/5` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)       |
 |  1.5% | 0.4ms | `-string_decode_function/1-fun-0-/1` (`Jason.Decoder`) ← `string/6` ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                   |
 |  1.2% | 0.3ms | `value/5` (`Jason.Decoder`) ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                                                           |
+|  1.1% | 0.3ms | `-key_decode_function/1-fun-0-/1` (`Jason.Decoder`) ← `object/6` ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                      |
 |  1.1% | 0.3ms | `key/5` (`Jason.Decoder`) ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                                                             |
 |  1.1% | 0.3ms | `key/6` (`Jason.Decoder`) ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                                                             |
-|  1.1% | 0.3ms | `-key_decode_function/1-fun-0-/1` (`Jason.Decoder`) ← `object/6` ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                      |
 |  1.0% | 0.3ms | `escape_json_chunk/5` (`Jason.Encode`) ← `encode_string/2` ← `map_naive_loop/3` ← `map_naive/3` ← `encode/2` ← `encode!/2` (`Jason`) ← `-run/1-fun-0-/2` (`Profile`) ← `reduce/3` (`Enum`)                                            |
 |  1.0% | 0.3ms | `number/6` (`Jason.Decoder`) ← `parse/2` ← `decode!/2` (`Jason`) ← `reduce_range/5` (`Enum`)                                                                                                                                          |

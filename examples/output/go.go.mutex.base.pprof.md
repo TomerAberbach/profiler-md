@@ -131,8 +131,8 @@ Functions with the most time blocked within the function and its callees. Every 
 | 34.8% |  67.8ms |         863 | `runtime.gcMarkDone`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015`         |
 | 34.5% |  67.2ms |       2,033 | `runtime.schedule`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135`        |
 | 32.6% |  63.6ms |       1,925 | `runtime.findRunnable`                     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3389`        |
-| 31.1% |  60.6ms |         729 | `runtime.forEachPInternal`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | 31.1% |  60.6ms |         729 | `runtime.forEachP`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`        |
+| 31.1% |  60.6ms |         729 | `runtime.forEachPInternal`                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | 23.9% |  46.6ms |       1,061 | `runtime.runSafePointFn`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`        |
 | 19.2% |  37.4ms |         311 | `runtime.gcMarkTermination`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1344`         |
 | 19.2% |  37.3ms |         310 | `runtime.gcMarkTermination.forEachP.func7` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112`        |
@@ -158,8 +158,8 @@ Categories accounting for at least 1.0% of self time.
 | 35.8% |  69.8ms |       1,109 | `runtime.systemstack`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`     |
 | 34.5% |  67.2ms |       2,033 | `runtime.schedule`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135`        |
 | 32.6% |  63.6ms |       1,925 | `runtime.findRunnable`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3389`        |
-| 31.1% |  60.6ms |         729 | `runtime.forEachPInternal`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | 31.1% |  60.6ms |         729 | `runtime.forEachP`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`        |
+| 31.1% |  60.6ms |         729 | `runtime.forEachPInternal`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`        |
 | 23.9% |  46.6ms |       1,061 | `runtime.runSafePointFn`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`        |
 |  8.7% |  16.9ms |         465 | `runtime.mcall`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`     |
 |  7.0% |  13.6ms |         406 | `runtime.park_m`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`        |
@@ -167,9 +167,9 @@ Categories accounting for at least 1.0% of self time.
 |  3.0% |   5.8ms |         241 | `runtime.wakep`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3212`        |
 |  2.0% |   4.0ms |         249 | `runtime.stopm`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2992`        |
 |  1.8% |   3.5ms |         108 | `runtime.resetspinning`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4021`        |
-|  1.4% |   2.6ms |          66 | `runtime.sysmon`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486`        |
-|  1.4% |   2.6ms |          66 | `runtime.mstart1`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`        |
+|  1.4% |   2.6ms |          66 | `runtime.mstart`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`     |
 |  1.4% |   2.6ms |          66 | `runtime.mstart0`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`        |
+|  1.4% |   2.6ms |          66 | `runtime.mstart1`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`        |
 
 ##### Unknown
 
@@ -241,19 +241,19 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
 | 100.0% | 63.6ms |       1,925 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
 
-##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
-
-|     % |   Time | Contentions | Caller                                     | Location                                                                                  |
-| ----: | -----: | ----------: | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| 61.6% | 37.3ms |         310 | `runtime.gcMarkTermination.forEachP.func7` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
-| 38.4% | 23.3ms |         419 | `runtime.gcMarkDone.forEachP.func5`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
-
 ##### `runtime.forEachP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`)
 
 |     % |   Time | Contentions | Caller                      | Location                                                                                 |
 | ----: | -----: | ----------: | --------------------------- | ---------------------------------------------------------------------------------------- |
 | 61.6% | 37.3ms |         310 | `runtime.gcMarkTermination` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1344` |
 | 38.4% | 23.3ms |         419 | `runtime.gcMarkDone`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015` |
+
+##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
+
+|     % |   Time | Contentions | Caller                                     | Location                                                                                  |
+| ----: | -----: | ----------: | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| 61.6% | 37.3ms |         310 | `runtime.gcMarkTermination.forEachP.func7` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
+| 38.4% | 23.3ms |         419 | `runtime.gcMarkDone.forEachP.func5`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2112` |
 
 ##### `runtime.runSafePointFn` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`)
 
@@ -319,23 +319,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------------------ | ----------------------------------------------------------------------------------------- |
 | 100.0% | 3.5ms |         108 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
 
-##### `runtime.sysmon` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486`)
+##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
-|      % |  Time | Contentions | Caller            | Location                                                                                  |
-| -----: | ----: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
-| 100.0% | 2.6ms |          66 | `runtime.mstart1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904` |
+|      % |  Time | Contentions | Caller           | Location                                                                                     |
+| -----: | ----: | ----------: | ---------------- | -------------------------------------------------------------------------------------------- |
+| 100.0% | 2.6ms |          66 | `runtime.mstart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
 
 ##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
 
 |      % |  Time | Contentions | Caller            | Location                                                                                  |
 | -----: | ----: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
 | 100.0% | 2.6ms |          66 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
-
-##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
-
-|      % |  Time | Contentions | Caller           | Location                                                                                     |
-| -----: | ----: | ----------: | ---------------- | -------------------------------------------------------------------------------------------- |
-| 100.0% | 2.6ms |          66 | `runtime.mstart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
 
 #### Callees
 
@@ -410,17 +404,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.8% |  0.5ms |          35 | `runtime.stopm`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2992`        |
 | <0.1% |  6.9µs |           4 | `runtime.checkIdleGCNoP` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3941`        |
 
-##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
-
-|      % |   Time | Contentions | Callee           | Location                                                                                         |
-| -----: | -----: | ----------: | ---------------- | ------------------------------------------------------------------------------------------------ |
-| 100.0% | 60.6ms |         729 | `runtime.unlock` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
-
 ##### `runtime.forEachP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2111`)
 
 |      % |   Time | Contentions | Callee                | Location                                                                                     |
 | -----: | -----: | ----------: | --------------------- | -------------------------------------------------------------------------------------------- |
 | 100.0% | 60.6ms |         729 | `runtime.systemstack` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
+
+##### `runtime.forEachPInternal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2140`)
+
+|      % |   Time | Contentions | Callee           | Location                                                                                         |
+| -----: | -----: | ----------: | ---------------- | ------------------------------------------------------------------------------------------------ |
+| 100.0% | 60.6ms |         729 | `runtime.unlock` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
 
 ##### `runtime.runSafePointFn` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2232`)
 
@@ -494,24 +488,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | --------------- | ----------------------------------------------------------------------------------------- |
 | 100.0% | 3.5ms |         108 | `runtime.wakep` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:3212` |
 
-##### `runtime.sysmon` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486`)
+##### `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)
 
-|     % |  Time | Contentions | Callee           | Location                                                                                         |
-| ----: | ----: | ----------: | ---------------- | ------------------------------------------------------------------------------------------------ |
-| 87.7% | 2.3ms |          55 | `runtime.retake` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6630`        |
-| 12.3% | 0.3ms |          11 | `runtime.unlock` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/lock_spinbit.go:260` |
-
-##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
-
-|      % |  Time | Contentions | Callee           | Location                                                                                  |
-| -----: | ----: | ----------: | ---------------- | ----------------------------------------------------------------------------------------- |
-| 100.0% | 2.6ms |          66 | `runtime.sysmon` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486` |
+|      % |  Time | Contentions | Callee            | Location                                                                                  |
+| -----: | ----: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
+| 100.0% | 2.6ms |          66 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
 
 ##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
 |      % |  Time | Contentions | Callee            | Location                                                                                  |
 | -----: | ----: | ----------: | ----------------- | ----------------------------------------------------------------------------------------- |
 | 100.0% | 2.6ms |          66 | `runtime.mstart1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904` |
+
+##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
+
+|      % |  Time | Contentions | Callee           | Location                                                                                  |
+| -----: | ----: | ----------: | ---------------- | ----------------------------------------------------------------------------------------- |
+| 100.0% | 2.6ms |          66 | `runtime.sysmon` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:6486` |
 
 ## Hottest call stacks
 

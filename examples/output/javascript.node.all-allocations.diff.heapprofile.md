@@ -127,11 +127,11 @@ Functions with the largest increase in bytes recorded within the function body, 
 |     new | +512.062 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `Uint8Array`          | `<unknown>`                     |
 |     new | +512.031 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `map`                 | `<unknown>`                     |
 |     new | +512.031 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `readSync`            | `node:fs:695:18`                |
-| +100.0% | +512.015 KiB |        <0.1% |     512 KiB → 1 MiB |     1 → 2 | `wrappedFn`           | `node:internal/errors:535:21`   |
-|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `fromCharCode`        | `<unknown>`                     |
-|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `msFromTimeSpec`      | `node:internal/fs/utils:428:24` |
-|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
 |     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `StatsBase`           | `node:internal/fs/utils:382:19` |
+|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `fromCharCode`        | `<unknown>`                     |
+|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
+|     new | +512.015 KiB | 0.0% → <0.1% |       0 B → 512 KiB |     0 → 1 | `msFromTimeSpec`      | `node:internal/fs/utils:428:24` |
+| +100.0% | +512.015 KiB |        <0.1% |     512 KiB → 1 MiB |     1 → 2 | `wrappedFn`           | `node:internal/errors:535:21`   |
 |   +0.7% | +511.257 KiB |         1.5% |   71.5 MiB → 72 MiB | 143 → 144 | `Map`                 | `<unknown>`                     |
 |  +33.2% | +511.015 KiB |        <0.1% |     1.5 MiB → 2 MiB |     3 → 4 | `delete`              | `<unknown>`                     |
 
@@ -183,8 +183,8 @@ Functions with the largest decrease in bytes recorded within the function body, 
 | -50.0% |      -4 MiB |   0.2% → 0.1% |       8 MiB → 4 MiB |        16 → 8 | `mapType`                       | `./node_modules/typescript/lib/typescript.js:71268:19 → 72551:19` |
 |  -2.6% |  -3.998 MiB |   3.2% → 3.1% |   156 MiB → 152 MiB |     311 → 303 | `recursiveTypeRelatedTo`        | `./node_modules/typescript/lib/typescript.js:67063:36 → 68323:36` |
 | -54.6% |  -3.001 MiB |          0.1% |   5.5 MiB → 2.5 MiB |        11 → 5 | `toLowerCase`                   | `./node_modules/typescript/lib/typescript.js:3492:21 → 3505:21`   |
-| -37.5% |      -3 MiB |   0.2% → 0.1% |       8 MiB → 5 MiB |       16 → 10 | `getPropertyTypeForIndexType`   | `./node_modules/typescript/lib/typescript.js:63548:39 → 64803:39` |
 | -85.7% |      -3 MiB |  0.1% → <0.1% |   3.5 MiB → 512 KiB |         7 → 1 | `addAntecedent`                 | `./node_modules/typescript/lib/typescript.js:45479:25 → 46672:25` |
+| -37.5% |      -3 MiB |   0.2% → 0.1% |       8 MiB → 5 MiB |       16 → 10 | `getPropertyTypeForIndexType`   | `./node_modules/typescript/lib/typescript.js:63548:39 → 64803:39` |
 | -27.8% |    -2.5 MiB |   0.2% → 0.1% |     9 MiB → 6.5 MiB |       18 → 13 | `instantiateList`               | `./node_modules/typescript/lib/typescript.js:64623:27 → 65878:27` |
 
 ##### Standard library
@@ -196,8 +196,8 @@ Functions with the largest decrease in bytes recorded within the function body, 
 |  -28.0% |   -5.968 MiB |  0.4% → 0.3% | 21.3 MiB → 15.3 MiB |   28 → 17 | `slice`           | `node:buffer:640:12`                       |
 |  -39.1% |     -4.5 MiB |  0.2% → 0.1% |    11.5 MiB → 7 MiB |   23 → 14 | `slice`           | `<unknown>`                                |
 |  -80.0% |       -2 MiB | 0.1% → <0.1% |   2.5 MiB → 512 KiB |     5 → 1 | `trimEnd`         | `<unknown>`                                |
-|  -60.0% |     -1.5 MiB | 0.1% → <0.1% |     2.5 MiB → 1 MiB |     5 → 2 | `split`           | `<unknown>`                                |
 | removed |     -1.5 MiB | <0.1% → 0.0% |       1.5 MiB → 0 B |     3 → 0 | `get`             | `<unknown>`                                |
+|  -60.0% |     -1.5 MiB | 0.1% → <0.1% |     2.5 MiB → 1 MiB |     5 → 2 | `split`           | `<unknown>`                                |
 | removed |   -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `post`            | `node:inspector:118:7`                     |
 |  -25.0% |       -1 MiB |         0.1% |       4 MiB → 3 MiB |     8 → 6 | `Set`             | `<unknown>`                                |
 | removed | -522.375 KiB | <0.1% → 0.0% |       522 KiB → 0 B |     1 → 0 | `charCodeAt`      | `<unknown>`                                |
@@ -205,8 +205,8 @@ Functions with the largest decrease in bytes recorded within the function body, 
 | removed | -512.078 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `internalBinding` | `node:internal/bootstrap/realm:185:45`     |
 | removed | -512.062 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `(anonymous)`     | `node:crypto:1:1`                          |
 | removed | -512.031 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `substring`       | `<unknown>`                                |
-| removed | -512.015 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `trimStart`       | `<unknown>`                                |
 | removed | -512.015 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `getDirent`       | `node:internal/fs/utils:291:19`            |
+| removed | -512.015 KiB | <0.1% → 0.0% |       512 KiB → 0 B |     1 → 0 | `trimStart`       | `<unknown>`                                |
 |   -5.3% | -511.984 KiB |         0.2% |     9.5 MiB → 9 MiB |   19 → 18 | `replace`         | `<unknown>`                                |
 |   -1.8% | -510.234 KiB |  0.6% → 0.5% |   27 MiB → 26.5 MiB |   54 → 53 | `push`            | `<unknown>`                                |
 |   -4.5% | -401.937 KiB |         0.2% | 8.77 MiB → 8.37 MiB |     2 → 1 | `readFileSync`    | `node:fs:433:22`                           |
@@ -224,13 +224,13 @@ Callers with the largest change in contribution to each function's self size. In
 
 ##### `instantiateSymbol` (`./node_modules/typescript/lib/typescript.js:66013:29`)
 
-| Change |       Delta |             % |              Size |   Samples | Caller                        | Location                                                          |
-| -----: | ----------: | ------------: | ----------------: | --------: | ----------------------------- | ----------------------------------------------------------------- |
-| +19.7% | +11.997 MiB | 69.3% → 74.5% |   61 MiB → 73 MiB | 122 → 146 | `resolveObjectTypeMembers`    | `./node_modules/typescript/lib/typescript.js:59210:36 → 60465:36` |
-| -80.0% |      -2 MiB |   2.8% → 0.5% | 2.5 MiB → 512 KiB |     5 → 1 | `instantiateSignatures`       | `./node_modules/typescript/lib/typescript.js:64643:33 → 65898:33` |
-| +18.2% |      +1 MiB |   6.2% → 6.6% | 5.5 MiB → 6.5 MiB |   11 → 13 | `instantiateSignature`        | `./node_modules/typescript/lib/typescript.js:64733:32 → 65988:32` |
-| -40.0% |      -1 MiB |   2.8% → 1.5% | 2.5 MiB → 1.5 MiB |     5 → 3 | `resolveAnonymousTypeMembers` | `./node_modules/typescript/lib/typescript.js:59723:39 → 60978:39` |
-| -50.0% |      -1 MiB |   2.3% → 1.0% |     2 MiB → 1 MiB |     4 → 2 | `createErasedSignature`       | `./node_modules/typescript/lib/typescript.js:61320:33 → 62575:33` |
+|  Change |       Delta |             % |              Size |   Samples | Caller                     | Location                                                          |
+| ------: | ----------: | ------------: | ----------------: | --------: | -------------------------- | ----------------------------------------------------------------- |
+|  +19.7% | +11.997 MiB | 69.3% → 74.5% |   61 MiB → 73 MiB | 122 → 146 | `resolveObjectTypeMembers` | `./node_modules/typescript/lib/typescript.js:59210:36 → 60465:36` |
+|  -80.0% |      -2 MiB |   2.8% → 0.5% | 2.5 MiB → 512 KiB |     5 → 1 | `instantiateSignatures`    | `./node_modules/typescript/lib/typescript.js:64643:33 → 65898:33` |
+|  -50.0% |      -1 MiB |   2.3% → 1.0% |     2 MiB → 1 MiB |     4 → 2 | `createErasedSignature`    | `./node_modules/typescript/lib/typescript.js:61320:33 → 62575:33` |
+| +200.0% |      +1 MiB |   0.6% → 1.5% | 512 KiB → 1.5 MiB |     1 → 3 | `instantiateList`          | `./node_modules/typescript/lib/typescript.js:64623:27 → 65878:27` |
+|  +18.2% |      +1 MiB |   6.2% → 6.6% | 5.5 MiB → 6.5 MiB |   11 → 13 | `instantiateSignature`     | `./node_modules/typescript/lib/typescript.js:64733:32 → 65988:32` |
 
 ##### `parseJSDocCommentWorker` (`./node_modules/typescript/lib/typescript.js:38286:37`)
 
@@ -253,9 +253,9 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -------: | ------------: | -----------------: | ------: | ----------------------------------- | ----------------------------------------------------------------- |
 |  +31.6% |   +3 MiB | 16.8% → 19.8% | 9.5 MiB → 12.5 MiB | 19 → 25 | `getUnmatchedProperties`            | `./node_modules/typescript/lib/typescript.js:69709:35 → 70992:35` |
 |     new | +2.5 MiB |   0.0% → 4.0% |      0 B → 2.5 MiB |   0 → 5 | `contains`                          | `./node_modules/typescript/lib/typescript.js:2513:18`             |
-|  -25.0% | -1.5 MiB |  10.6% → 7.1% |    6 MiB → 4.5 MiB |  12 → 9 | `getIntersectionType`               | `./node_modules/typescript/lib/typescript.js:63112:31 → 64367:31` |
-|  -60.0% | -1.5 MiB |   4.4% → 1.6% |    2.5 MiB → 1 MiB |   5 → 2 | `inferFromMatchingTypes`            | `./node_modules/typescript/lib/typescript.js:70119:36 → 71402:36` |
+| removed | -1.5 MiB |   2.7% → 0.0% |      1.5 MiB → 0 B |   3 → 0 | `aggregateChildrenFlags`            | `./node_modules/typescript/lib/typescript.js:27454:32`            |
 | +100.0% | +1.5 MiB |   2.7% → 4.8% |    1.5 MiB → 3 MiB |   3 → 6 | `createUnionOrIntersectionProperty` | `./node_modules/typescript/lib/typescript.js:60498:45 → 61753:45` |
+|  -25.0% | -1.5 MiB |  10.6% → 7.1% |    6 MiB → 4.5 MiB |  12 → 9 | `getIntersectionType`               | `./node_modules/typescript/lib/typescript.js:63112:31 → 64367:31` |
 
 ##### `isDeeplyNestedType` (`./node_modules/typescript/lib/typescript.js:70031:30`)
 
@@ -294,8 +294,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 |  Change |        Delta |             % |          Size | Samples | Caller                                         | Location                                                          |
 | ------: | -----------: | ------------: | ------------: | ------: | ---------------------------------------------- | ----------------------------------------------------------------- |
-| +200.0% |       +2 MiB | 28.6% → 35.3% | 1 MiB → 3 MiB |   2 → 6 | `resolveObjectTypeMembers`                     | `./node_modules/typescript/lib/typescript.js:59210:36 → 60465:36` |
 |     new |       +2 MiB |  0.0% → 23.5% |   0 B → 2 MiB |   0 → 4 | `(anonymous)`                                  | `./node_modules/typescript/lib/typescript.js:60460:41`            |
+| +200.0% |       +2 MiB | 28.6% → 35.3% | 1 MiB → 3 MiB |   2 → 6 | `resolveObjectTypeMembers`                     | `./node_modules/typescript/lib/typescript.js:59210:36 → 60465:36` |
 |     new | +512.062 KiB |   0.0% → 5.9% | 0 B → 512 KiB |   0 → 1 | `inferFromTypes`                               | `./node_modules/typescript/lib/typescript.js:69901:28 → 71184:28` |
 |     new | +512.039 KiB |   0.0% → 5.9% | 0 B → 512 KiB |   0 → 1 | `checkPropertyAccessExpressionOrQualifiedName` | `./node_modules/typescript/lib/typescript.js:77201:56`            |
 |     new | +512.015 KiB |   0.0% → 5.9% | 0 B → 512 KiB |   0 → 1 | `getInferredType`                              | `./node_modules/typescript/lib/typescript.js:70533:27 → 71816:27` |
@@ -441,11 +441,11 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----------: | ------------: | ------------: | ------: | ------------- | ---------------- |
 |    new | +512.031 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `tryReadSync` | `node:fs:412:21` |
 
-##### `wrappedFn` (`node:internal/errors:535:21`)
+##### `StatsBase` (`node:internal/fs/utils:382:19`)
 
-| Change |        Delta |            % |          Size | Samples | Caller     | Location          |
-| -----: | -----------: | -----------: | ------------: | ------: | ---------- | ----------------- |
-|    new | +512.015 KiB | 0.0% → 50.0% | 0 B → 512 KiB |   0 → 1 | `statSync` | `node:fs:1745:18` |
+| Change |        Delta |             % |          Size | Samples | Caller  | Location                        |
+| -----: | -----------: | ------------: | ------------: | ------: | ------- | ------------------------------- |
+|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `Stats` | `node:internal/fs/utils:524:15` |
 
 ##### `fromCharCode` (`<unknown>`)
 
@@ -453,23 +453,23 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----------: | ------------: | ------------: | ------: | --------------- | ------------------------------------------------------ |
 |    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `scanHexDigits` | `./node_modules/typescript/lib/typescript.js:12486:25` |
 
-##### `msFromTimeSpec` (`node:internal/fs/utils:428:24`)
-
-| Change |        Delta |             % |          Size | Samples | Caller                | Location                        |
-| -----: | -----------: | ------------: | ------------: | ------: | --------------------- | ------------------------------- |
-|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
-
 ##### `getStatsFromBinding` (`node:internal/fs/utils:552:29`)
 
 | Change |        Delta |             % |          Size | Samples | Caller     | Location          |
 | -----: | -----------: | ------------: | ------------: | ------: | ---------- | ----------------- |
 |    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `statSync` | `node:fs:1745:18` |
 
-##### `StatsBase` (`node:internal/fs/utils:382:19`)
+##### `msFromTimeSpec` (`node:internal/fs/utils:428:24`)
 
-| Change |        Delta |             % |          Size | Samples | Caller  | Location                        |
-| -----: | -----------: | ------------: | ------------: | ------: | ------- | ------------------------------- |
-|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `Stats` | `node:internal/fs/utils:524:15` |
+| Change |        Delta |             % |          Size | Samples | Caller                | Location                        |
+| -----: | -----------: | ------------: | ------------: | ------: | --------------------- | ------------------------------- |
+|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
+
+##### `wrappedFn` (`node:internal/errors:535:21`)
+
+| Change |        Delta |            % |          Size | Samples | Caller     | Location          |
+| -----: | -----------: | -----------: | ------------: | ------: | ---------- | ----------------- |
+|    new | +512.015 KiB | 0.0% → 50.0% | 0 B → 512 KiB |   0 → 1 | `statSync` | `node:fs:1745:18` |
 
 ##### `Map` (`<unknown>`)
 
@@ -537,13 +537,13 @@ Callers with the largest change in contribution to each function's self size. In
 
 ##### `values` (`<unknown>`)
 
-|  Change |    Delta |            % |              Size | Samples | Caller                                 | Location                                                          |
-| ------: | -------: | -----------: | ----------------: | ------: | -------------------------------------- | ----------------------------------------------------------------- |
-|  -66.7% |   -2 MiB | 17.1% → 8.7% |     3 MiB → 1 MiB |   6 → 2 | `inferFromIndexTypes`                  | `./node_modules/typescript/lib/typescript.js:70466:33 → 71749:33` |
-|     new | +1.5 MiB | 0.0% → 13.0% |     0 B → 1.5 MiB |   0 → 3 | `discriminateTypeByDiscriminableItems` | `./node_modules/typescript/lib/typescript.js:69828:48`            |
-|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `hasMatchingArgument`                  | `./node_modules/typescript/lib/typescript.js:70885:31 → 72168:31` |
-| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `indexSignaturesRelatedTo`             | `./node_modules/typescript/lib/typescript.js:68475:38`            |
-|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `inferFromTypes`                       | `./node_modules/typescript/lib/typescript.js:69901:28 → 71184:28` |
+|  Change |    Delta |            % |              Size | Samples | Caller                                   | Location                                                          |
+| ------: | -------: | -----------: | ----------------: | ------: | ---------------------------------------- | ----------------------------------------------------------------- |
+|  -66.7% |   -2 MiB | 17.1% → 8.7% |     3 MiB → 1 MiB |   6 → 2 | `inferFromIndexTypes`                    | `./node_modules/typescript/lib/typescript.js:70466:33 → 71749:33` |
+|     new | +1.5 MiB | 0.0% → 13.0% |     0 B → 1.5 MiB |   0 → 3 | `discriminateTypeByDiscriminableItems`   | `./node_modules/typescript/lib/typescript.js:69828:48`            |
+| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `checkExportsOnMergedDeclarationsWorker` | `./node_modules/typescript/lib/typescript.js:82641:50`            |
+|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `hasMatchingArgument`                    | `./node_modules/typescript/lib/typescript.js:70885:31 → 72168:31` |
+| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `indexSignaturesRelatedTo`               | `./node_modules/typescript/lib/typescript.js:68475:38`            |
 
 ##### `slice` (`node:buffer:640:12`)
 
@@ -591,8 +591,8 @@ Callers with the largest change in contribution to each function's self size. In
 |  -80.0% |       -2 MiB | 35.7% → 25.0% | 2.5 MiB → 512 KiB |   5 → 1 | `getTypeWithThisArgument`            | `./node_modules/typescript/lib/typescript.js:59199:35 → 60454:35` |
 | removed |     -1.5 MiB |  21.4% → 0.0% |     1.5 MiB → 0 B |   3 → 0 | `getTypeOfFuncClassEnumModuleWorker` | `./node_modules/typescript/lib/typescript.js:58294:46`            |
 |  -50.0% |       -1 MiB | 28.6% → 50.0% |     2 MiB → 1 MiB |   4 → 2 | `instantiateAnonymousType`           | `./node_modules/typescript/lib/typescript.js:64955:36 → 66215:36` |
-| removed | -512.015 KiB |   7.1% → 0.0% |     512 KiB → 0 B |   1 → 0 | `createDeferredTypeReference`        | `./node_modules/typescript/lib/typescript.js:61558:39`            |
 | removed | -512.015 KiB |   7.1% → 0.0% |     512 KiB → 0 B |   1 → 0 | `createAnonymousType`                | `./node_modules/typescript/lib/typescript.js:52513:31`            |
+| removed | -512.015 KiB |   7.1% → 0.0% |     512 KiB → 0 B |   1 → 0 | `createDeferredTypeReference`        | `./node_modules/typescript/lib/typescript.js:61558:39`            |
 
 ##### `getTypeListId` (`./node_modules/typescript/lib/typescript.js:62753:25`)
 
@@ -602,7 +602,7 @@ Callers with the largest change in contribution to each function's self size. In
 | removed | -512.031 KiB |   5.3% → 0.0% |   512 KiB → 0 B |   1 → 0 | `chooseOverload`             | `./node_modules/typescript/lib/typescript.js:77470:28`            |
 | removed | -512.031 KiB |   5.3% → 0.0% |   512 KiB → 0 B |   1 → 0 | `filterType`                 | `./node_modules/typescript/lib/typescript.js:71231:22`            |
 |     new | +512.031 KiB |  0.0% → 11.1% |   0 B → 512 KiB |   0 → 1 | `getUnionTypeWorker`         | `./node_modules/typescript/lib/typescript.js:64122:30`            |
-|  +50.0% | +512.015 KiB | 10.5% → 33.3% | 1 MiB → 1.5 MiB |   2 → 3 | `getUnionTypeFromSortedList` | `./node_modules/typescript/lib/typescript.js:62948:38 → 64203:38` |
+| removed | -512.015 KiB |   5.3% → 0.0% |   512 KiB → 0 B |   1 → 0 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38`            |
 
 ##### `fillMissingTypeArguments` (`./node_modules/typescript/lib/typescript.js:62192:36`)
 
@@ -610,8 +610,8 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -----------: | ------------: | ------------: | ------: | -------------------------------------- | ----------------------------------------------------------------- |
 | removed |       -2 MiB |  36.4% → 0.0% |   2 MiB → 0 B |   4 → 0 | `inferFromTypes`                       | `./node_modules/typescript/lib/typescript.js:69901:28`            |
 | removed |       -1 MiB |  18.2% → 0.0% |   1 MiB → 0 B |   2 → 0 | `getTypeAliasInstantiation`            | `./node_modules/typescript/lib/typescript.js:61631:37`            |
-| removed |       -1 MiB |  18.2% → 0.0% |   1 MiB → 0 B |   2 → 0 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js:67277:43`            |
 | removed |       -1 MiB |  18.2% → 0.0% |   1 MiB → 0 B |   2 → 0 | `getSignatureInstantiation`            | `./node_modules/typescript/lib/typescript.js:61283:37`            |
+| removed |       -1 MiB |  18.2% → 0.0% |   1 MiB → 0 B |   2 → 0 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js:67277:43`            |
 |     new | +512.929 KiB | 0.0% → 100.0% | 0 B → 513 KiB |   0 → 1 | `getTypeFromClassOrInterfaceReference` | `./node_modules/typescript/lib/typescript.js:61596:48 → 62851:48` |
 
 ##### `slice` (`<unknown>`)
@@ -620,9 +620,9 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -----------: | ------------: | ----------------: | ------: | -------------------------- | ----------------------------------------------------------------- |
 |  -85.7% |       -3 MiB |  30.4% → 7.1% | 3.5 MiB → 512 KiB |   7 → 1 | `filterType`               | `./node_modules/typescript/lib/typescript.js:71231:22 → 72514:22` |
 | +100.0% | +512.109 KiB |  4.3% → 14.3% |   512 KiB → 1 MiB |   1 → 2 | `getPathWithoutRoot`       | `./node_modules/typescript/lib/typescript.js:9150:28 → 9179:28`   |
+|     new | +512.031 KiB |   0.0% → 7.1% |     0 B → 512 KiB |   0 → 1 | `cloneSymbol`              | `./node_modules/typescript/lib/typescript.js:51296:23`            |
+| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `fillMissingTypeArguments` | `./node_modules/typescript/lib/typescript.js:60937:36`            |
 |  -25.0% | -512.031 KiB | 17.4% → 21.4% |   2 MiB → 1.5 MiB |   4 → 3 | `filter`                   | `./node_modules/typescript/lib/typescript.js:2533:16 → 2546:16`   |
-| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `getAdjustedTypeWithFacts` | `./node_modules/typescript/lib/typescript.js:71022:36`            |
-| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `removeSuffix`             | `./node_modules/typescript/lib/typescript.js:3728:22`             |
 
 ##### `createNormalizedTypeReference` (`./node_modules/typescript/lib/typescript.js:63796:41`)
 
@@ -650,8 +650,8 @@ Callers with the largest change in contribution to each function's self size. In
 |  Change |        Delta |             % |              Size | Samples | Caller                            | Location                                                          |
 | ------: | -----------: | ------------: | ----------------: | ------: | --------------------------------- | ----------------------------------------------------------------- |
 | removed |       -1 MiB |  12.5% → 0.0% |       1 MiB → 0 B |   2 → 0 | `getApparentTypeOfContextualType` | `./node_modules/typescript/lib/typescript.js:74205:43 → 75488:43` |
-|  -66.7% |       -1 MiB | 18.7% → 12.5% | 1.5 MiB → 512 KiB |   3 → 1 | `getNonNullableType`              | `./node_modules/typescript/lib/typescript.js:69170:30 → 70430:30` |
 | removed |       -1 MiB |  12.5% → 0.0% |       1 MiB → 0 B |   2 → 0 | `addTypesToIntersection`          | `./node_modules/typescript/lib/typescript.js:63015:34`            |
+|  -66.7% |       -1 MiB | 18.7% → 12.5% | 1.5 MiB → 512 KiB |   3 → 1 | `getNonNullableType`              | `./node_modules/typescript/lib/typescript.js:69170:30 → 70430:30` |
 | removed |       -1 MiB |  12.5% → 0.0% |       1 MiB → 0 B |   2 → 0 | `mapTypeWithAlias`                | `./node_modules/typescript/lib/typescript.js:71292:28 → 72575:28` |
 |  +50.0% | +512.062 KiB | 12.5% → 37.5% |   1 MiB → 1.5 MiB |   2 → 3 | `getAdjustedTypeWithFacts`        | `./node_modules/typescript/lib/typescript.js:71022:36 → 72305:36` |
 
@@ -667,12 +667,6 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | ---------: | -----: | ----------------: | ------: | --------- | ----------- |
 | -54.6% | -3.001 MiB | 100.0% | 5.5 MiB → 2.5 MiB |  11 → 5 | `replace` | `<unknown>` |
 
-##### `getPropertyTypeForIndexType` (`./node_modules/typescript/lib/typescript.js:64803:39`)
-
-| Change |  Delta |      % |          Size | Samples | Caller                            | Location                                                          |
-| -----: | -----: | -----: | ------------: | ------: | --------------------------------- | ----------------------------------------------------------------- |
-| -37.5% | -3 MiB | 100.0% | 8 MiB → 5 MiB | 16 → 10 | `getIndexedAccessTypeOrUndefined` | `./node_modules/typescript/lib/typescript.js:63894:43 → 65149:43` |
-
 ##### `addAntecedent` (`./node_modules/typescript/lib/typescript.js:46672:25`)
 
 |  Change |        Delta |             % |          Size | Samples | Caller                          | Location                                               |
@@ -682,15 +676,21 @@ Callers with the largest change in contribution to each function's self size. In
 | removed |       -1 MiB |  28.6% → 0.0% |   1 MiB → 0 B |   2 → 0 | `bindIfStatement`               | `./node_modules/typescript/lib/typescript.js:45652:27` |
 |     new | +512.109 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `bindOptionalExpression`        | `./node_modules/typescript/lib/typescript.js:47301:34` |
 
+##### `getPropertyTypeForIndexType` (`./node_modules/typescript/lib/typescript.js:64803:39`)
+
+| Change |  Delta |      % |          Size | Samples | Caller                            | Location                                                          |
+| -----: | -----: | -----: | ------------: | ------: | --------------------------------- | ----------------------------------------------------------------- |
+| -37.5% | -3 MiB | 100.0% | 8 MiB → 5 MiB | 16 → 10 | `getIndexedAccessTypeOrUndefined` | `./node_modules/typescript/lib/typescript.js:63894:43 → 65149:43` |
+
 ##### `instantiateList` (`./node_modules/typescript/lib/typescript.js:65878:27`)
 
 |  Change |        Delta |             % |            Size | Samples | Caller                        | Location                                                          |
 | ------: | -----------: | ------------: | --------------: | ------: | ----------------------------- | ----------------------------------------------------------------- |
-|  -23.1% |     -1.5 MiB | 72.2% → 76.9% | 6.5 MiB → 5 MiB | 13 → 10 | `resolveAnonymousTypeMembers` | `./node_modules/typescript/lib/typescript.js:59723:39 → 60978:39` |
 | removed |     -1.5 MiB |  16.7% → 0.0% |   1.5 MiB → 0 B |   3 → 0 | `instantiateSignature`        | `./node_modules/typescript/lib/typescript.js:64733:32 → 65988:32` |
+|  -23.1% |     -1.5 MiB | 72.2% → 76.9% | 6.5 MiB → 5 MiB | 13 → 10 | `resolveAnonymousTypeMembers` | `./node_modules/typescript/lib/typescript.js:59723:39 → 60978:39` |
+| +100.0% | +512.109 KiB |  5.6% → 15.4% | 512 KiB → 1 MiB |   1 → 2 | `instantiateSignatures`       | `./node_modules/typescript/lib/typescript.js:64643:33 → 65898:33` |
 |     new | +512.109 KiB |   0.0% → 7.7% |   0 B → 512 KiB |   0 → 1 | `instantiateTypes`            | `./node_modules/typescript/lib/typescript.js:64640:28 → 65895:28` |
 | removed | -512.109 KiB |   5.6% → 0.0% |   512 KiB → 0 B |   1 → 0 | `resolveObjectTypeMembers`    | `./node_modules/typescript/lib/typescript.js:59210:36`            |
-| +100.0% | +512.109 KiB |  5.6% → 15.4% | 512 KiB → 1 MiB |   1 → 2 | `instantiateSignatures`       | `./node_modules/typescript/lib/typescript.js:64643:33 → 65898:33` |
 
 ##### `trimEnd` (`<unknown>`)
 
@@ -699,20 +699,20 @@ Callers with the largest change in contribution to each function's self size. In
 |  -66.7% | -1 MiB | 60.0% → 100.0% | 1.5 MiB → 512 KiB |   3 → 1 | `doJSDocScan`      | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 | removed | -1 MiB |   40.0% → 0.0% |       1 MiB → 0 B |   2 → 0 | `parseTagComments` | `./node_modules/typescript/lib/typescript.js:37509:32`            |
 
+##### `get` (`<unknown>`)
+
+|  Change |        Delta |            % |          Size | Samples | Caller                       | Location                                               |
+| ------: | -----------: | -----------: | ------------: | ------: | ---------------------------- | ------------------------------------------------------ |
+| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38` |
+| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
+| removed | -512.015 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getIntersectionType`        | `./node_modules/typescript/lib/typescript.js:63112:31` |
+
 ##### `split` (`<unknown>`)
 
 |  Change |        Delta |              % |          Size | Samples | Caller              | Location                                                        |
 | ------: | -----------: | -------------: | ------------: | ------: | ------------------- | --------------------------------------------------------------- |
 |  -50.0% |       -1 MiB | 80.0% → 100.0% | 2 MiB → 1 MiB |   4 → 2 | `getPathComponents` | `./node_modules/typescript/lib/typescript.js:9075:27 → 9104:27` |
 | removed | -512.015 KiB |   20.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `pathComponents`    | `./node_modules/typescript/lib/typescript.js:9068:24`           |
-
-##### `get` (`<unknown>`)
-
-|  Change |        Delta |            % |          Size | Samples | Caller                       | Location                                               |
-| ------: | -----------: | -----------: | ------------: | ------: | ---------------------------- | ------------------------------------------------------ |
-| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
-| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38` |
-| removed | -512.015 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getIntersectionType`        | `./node_modules/typescript/lib/typescript.js:63112:31` |
 
 ##### `post` (`node:inspector:118:7`)
 
@@ -758,17 +758,17 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -----------: | ------------: | ------------: | ------: | ----------------------------- | ------------------------------------------------------ |
 | removed | -512.031 KiB | 100.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getTextOfNodeFromSourceText` | `./node_modules/typescript/lib/typescript.js:15660:37` |
 
-##### `trimStart` (`<unknown>`)
-
-|  Change |        Delta |             % |          Size | Samples | Caller                     | Location                                               |
-| ------: | -----------: | ------------: | ------------: | ------: | -------------------------- | ------------------------------------------------------ |
-| removed | -512.015 KiB | 100.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `appendIfCommentDirective` | `./node_modules/typescript/lib/typescript.js:13330:36` |
-
 ##### `getDirent` (`node:internal/fs/utils:291:19`)
 
 |  Change |        Delta |             % |          Size | Samples | Caller       | Location                        |
 | ------: | -----------: | ------------: | ------------: | ------: | ------------ | ------------------------------- |
 | removed | -512.015 KiB | 100.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getDirents` | `node:internal/fs/utils:246:20` |
+
+##### `trimStart` (`<unknown>`)
+
+|  Change |        Delta |             % |          Size | Samples | Caller                     | Location                                               |
+| ------: | -----------: | ------------: | ------------: | ------: | -------------------------- | ------------------------------------------------------ |
+| removed | -512.015 KiB | 100.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `appendIfCommentDirective` | `./node_modules/typescript/lib/typescript.js:13330:36` |
 
 ##### `replace` (`<unknown>`)
 
@@ -782,13 +782,13 @@ Callers with the largest change in contribution to each function's self size. In
 
 ##### `push` (`<unknown>`)
 
-|  Change |      Delta |             % |            Size | Samples | Caller                    | Location                                                          |
-| ------: | ---------: | ------------: | --------------: | ------: | ------------------------- | ----------------------------------------------------------------- |
-|  +71.5% | +2.501 MiB | 13.0% → 22.6% | 3.5 MiB → 6 MiB |  7 → 12 | `parseUnionTypeOrHigher`  | `./node_modules/typescript/lib/typescript.js:34017:34 → 35072:34` |
-|  -29.4% |   -2.5 MiB | 31.5% → 22.6% | 8.5 MiB → 6 MiB | 17 → 12 | `getIntersectionType`     | `./node_modules/typescript/lib/typescript.js:63112:31 → 64367:31` |
-|  -62.5% |   -2.5 MiB |  14.8% → 5.7% | 4 MiB → 1.5 MiB |   8 → 3 | `arrayFrom`               | `./node_modules/typescript/lib/typescript.js:3174:19 → 3187:19`   |
-| removed |     -1 MiB |   3.7% → 0.0% |     1 MiB → 0 B |   2 → 0 | `pushTypeResolution`      | `./node_modules/typescript/lib/typescript.js:57184:30`            |
-|     new |     +1 MiB |   0.0% → 3.8% |     0 B → 1 MiB |   0 → 2 | `forEachChildRecursively` | `./node_modules/typescript/lib/typescript.js:32296:33`            |
+| Change |      Delta |             % |            Size | Samples | Caller                    | Location                                                          |
+| -----: | ---------: | ------------: | --------------: | ------: | ------------------------- | ----------------------------------------------------------------- |
+| +71.5% | +2.501 MiB | 13.0% → 22.6% | 3.5 MiB → 6 MiB |  7 → 12 | `parseUnionTypeOrHigher`  | `./node_modules/typescript/lib/typescript.js:34017:34 → 35072:34` |
+| -62.5% |   -2.5 MiB |  14.8% → 5.7% | 4 MiB → 1.5 MiB |   8 → 3 | `arrayFrom`               | `./node_modules/typescript/lib/typescript.js:3174:19 → 3187:19`   |
+| -29.4% |   -2.5 MiB | 31.5% → 22.6% | 8.5 MiB → 6 MiB | 17 → 12 | `getIntersectionType`     | `./node_modules/typescript/lib/typescript.js:63112:31 → 64367:31` |
+|    new |     +1 MiB |   0.0% → 3.8% |     0 B → 1 MiB |   0 → 2 | `filter`                  | `./node_modules/typescript/lib/typescript.js:2546:16`             |
+|    new |     +1 MiB |   0.0% → 3.8% |     0 B → 1 MiB |   0 → 2 | `forEachChildRecursively` | `./node_modules/typescript/lib/typescript.js:32296:33`            |
 
 ##### `readFileSync` (`node:fs:433:22`)
 
@@ -818,8 +818,8 @@ Functions with the largest increase in bytes recorded within the function and it
 |  +4.0% | +44.164 MiB | 23.0% → 24.1% | 1.09 GiB → 1.13 GiB | 2,227 → 2,315 | `checkArrayLiteral`                 | `./node_modules/typescript/lib/typescript.js:74651:29 → 75934:29`   |
 |  +8.4% | +34.939 MiB |   8.6% → 9.4% |   417 MiB → 452 MiB |     833 → 903 | `parseStatement`                    | `./node_modules/typescript/lib/typescript.js:35924:26 → 36979:26`   |
 |    new | +34.546 MiB |   0.0% → 0.7% |      0 B → 34.5 MiB |        0 → 69 | `expressionOrTypeToTypeNodeHelper`  | `./node_modules/typescript/lib/typescript.js:54336:46`              |
-|  +8.2% | +34.439 MiB |   8.6% → 9.4% |   421 MiB → 455 MiB |     841 → 910 | `parseSourceFile`                   | `./node_modules/typescript/lib/typescript.js:31471:27 → 32523:27`   |
 |  +8.2% | +34.439 MiB |   8.6% → 9.4% |   421 MiB → 455 MiB |     841 → 910 | `createSourceFile`                  | `./node_modules/typescript/lib/typescript.js:31293:26 → 32345:26`   |
+|  +8.2% | +34.439 MiB |   8.6% → 9.4% |   421 MiB → 455 MiB |     841 → 910 | `parseSourceFile`                   | `./node_modules/typescript/lib/typescript.js:31471:27 → 32523:27`   |
 |  +8.1% | +33.939 MiB |   8.6% → 9.4% |   421 MiB → 455 MiB |     841 → 909 | `parseSourceFileWorker`             | `./node_modules/typescript/lib/typescript.js:31659:33 → 32711:33`   |
 |  +8.1% | +33.939 MiB |   8.6% → 9.4% |   418 MiB → 452 MiB |     835 → 903 | `parseList`                         | `./node_modules/typescript/lib/typescript.js:32618:21 → 33673:21`   |
 | +18.7% | +33.922 MiB |   3.7% → 4.5% |   181 MiB → 215 MiB |     360 → 428 | `checkTryStatement`                 | `./node_modules/typescript/lib/typescript.js:85102:29 → 86397:29`   |
@@ -849,17 +849,17 @@ Functions with the largest increase in bytes recorded within the function and it
 |     new |     +1.5 MiB |  0.0% → <0.1% |       0 B → 1.5 MiB |         0 → 3 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
 |     new |       +1 MiB |  0.0% → <0.1% |         0 B → 1 MiB |         0 → 2 | `filter`              | `<unknown>`                     |
 |     new |     +516 KiB |  0.0% → <0.1% |       0 B → 516 KiB |         0 → 1 | `isArray`             | `<unknown>`                     |
-|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `Uint8Array`          | `<unknown>`                     |
 |     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `FastBuffer`          | `node:internal/buffer:956:1`    |
-|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `createUnsafeBuffer`  | `node:internal/buffer:1082:28`  |
-|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `allocate`            | `node:buffer:436:18`            |
+|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `Uint8Array`          | `<unknown>`                     |
 |     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `allocUnsafe`         | `node:buffer:411:42`            |
+|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `allocate`            | `node:buffer:436:18`            |
+|     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `createUnsafeBuffer`  | `node:internal/buffer:1082:28`  |
 |     new | +512.062 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `tryCreateBuffer`     | `node:fs:397:25`                |
 |     new | +512.031 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `readSync`            | `node:fs:695:18`                |
 |     new | +512.031 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `tryReadSync`         | `node:fs:412:21`                |
-| +100.0% | +512.015 KiB |         <0.1% |     512 KiB → 1 MiB |         1 → 2 | `wrappedFn`           | `node:internal/errors:535:21`   |
+|     new | +512.015 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `Stats`               | `node:internal/fs/utils:524:15` |
+|     new | +512.015 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `StatsBase`           | `node:internal/fs/utils:382:19` |
 |     new | +512.015 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `fromCharCode`        | `<unknown>`                     |
-|     new | +512.015 KiB |  0.0% → <0.1% |       0 B → 512 KiB |         0 → 1 | `msFromTimeSpec`      | `node:internal/fs/utils:428:24` |
 
 #### Improvements
 
@@ -902,12 +902,12 @@ Functions with the largest decrease in bytes recorded within the function and it
 |  -39.1% |   -4.5 MiB |  0.2% → 0.1% |    11.5 MiB → 7 MiB |   23 → 14 | `slice`                    | `<unknown>`                                |
 |  -23.3% | -3.501 MiB |  0.3% → 0.2% |   15 MiB → 11.5 MiB |   30 → 23 | `replace`                  | `<unknown>`                                |
 |  -80.0% |     -2 MiB | 0.1% → <0.1% |   2.5 MiB → 512 KiB |     5 → 1 | `trimEnd`                  | `<unknown>`                                |
-|  -60.0% |   -1.5 MiB | 0.1% → <0.1% |     2.5 MiB → 1 MiB |     5 → 2 | `split`                    | `<unknown>`                                |
 | removed |   -1.5 MiB | <0.1% → 0.0% |       1.5 MiB → 0 B |     3 → 0 | `get`                      | `<unknown>`                                |
-| removed | -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `post`                     | `node:inspector:118:7`                     |
+|  -60.0% |   -1.5 MiB | 0.1% → <0.1% |     2.5 MiB → 1 MiB |     5 → 2 | `split`                    | `<unknown>`                                |
 | removed | -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `(anonymous)`              | `node:internal/util:477:24`                |
 | removed | -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `Promise`                  | `<unknown>`                                |
 | removed | -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `fn`                       | `node:internal/util:476:14`                |
+| removed | -1.468 MiB | <0.1% → 0.0% |      1.47 MiB → 0 B |     1 → 0 | `post`                     | `node:inspector:118:7`                     |
 |  -25.0% |     -1 MiB |         0.1% |       4 MiB → 3 MiB |     8 → 6 | `Set`                      | `<unknown>`                                |
 | removed |     -1 MiB | <0.1% → 0.0% |         1 MiB → 0 B |     2 → 0 | `(anonymous)`              | `node:crypto:1:1`                          |
 | removed |     -1 MiB | <0.1% → 0.0% |         1 MiB → 0 B |     2 → 0 | `compileForInternalLoader` | `node:internal/bootstrap/realm:385:27`     |
@@ -940,17 +940,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | ------------: | -------------: | ------: | ---------------------------- | ------------------------------------------------------ |
 |    new | +34.546 MiB | 0.0% → 100.0% | 0 B → 34.5 MiB |  0 → 69 | `expressionOrTypeToTypeNode` | `./node_modules/typescript/lib/typescript.js:54326:40` |
 
-##### `parseSourceFile` (`./node_modules/typescript/lib/typescript.js:32523:27`)
-
-| Change |       Delta |      % |              Size |   Samples | Caller             | Location                                                          |
-| -----: | ----------: | -----: | ----------------: | --------: | ------------------ | ----------------------------------------------------------------- |
-|  +8.2% | +34.439 MiB | 100.0% | 421 MiB → 455 MiB | 841 → 910 | `createSourceFile` | `./node_modules/typescript/lib/typescript.js:31293:26 → 32345:26` |
-
 ##### `createSourceFile` (`./node_modules/typescript/lib/typescript.js:32345:26`)
 
 | Change |       Delta |      % |              Size |   Samples | Caller        | Location                                                            |
 | -----: | ----------: | -----: | ----------------: | --------: | ------------- | ------------------------------------------------------------------- |
 |  +8.2% | +34.439 MiB | 100.0% | 421 MiB → 455 MiB | 841 → 910 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:121493:10 → 123071:10` |
+
+##### `parseSourceFile` (`./node_modules/typescript/lib/typescript.js:32523:27`)
+
+| Change |       Delta |      % |              Size |   Samples | Caller             | Location                                                          |
+| -----: | ----------: | -----: | ----------------: | --------: | ------------------ | ----------------------------------------------------------------- |
+|  +8.2% | +34.439 MiB | 100.0% | 421 MiB → 455 MiB | 841 → 910 | `createSourceFile` | `./node_modules/typescript/lib/typescript.js:31293:26 → 32345:26` |
 
 ##### `parseSourceFileWorker` (`./node_modules/typescript/lib/typescript.js:32711:33`)
 
@@ -1133,23 +1133,23 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -------: | ------------: | ------------: | ------: | ------------------------- | ------------------------------------------------------ |
 |    new | +516 KiB | 0.0% → 100.0% | 0 B → 516 KiB |   0 → 1 | `chainDiagnosticMessages` | `./node_modules/typescript/lib/typescript.js:21555:33` |
 
-##### `Uint8Array` (`<unknown>`)
-
-| Change |        Delta |             % |          Size | Samples | Caller       | Location                     |
-| -----: | -----------: | ------------: | ------------: | ------: | ------------ | ---------------------------- |
-|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `FastBuffer` | `node:internal/buffer:956:1` |
-
 ##### `FastBuffer` (`node:internal/buffer:956:1`)
 
 | Change |        Delta |             % |          Size | Samples | Caller               | Location                       |
 | -----: | -----------: | ------------: | ------------: | ------: | -------------------- | ------------------------------ |
 |    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `createUnsafeBuffer` | `node:internal/buffer:1082:28` |
 
-##### `createUnsafeBuffer` (`node:internal/buffer:1082:28`)
+##### `Uint8Array` (`<unknown>`)
 
-| Change |        Delta |             % |          Size | Samples | Caller     | Location             |
-| -----: | -----------: | ------------: | ------------: | ------: | ---------- | -------------------- |
-|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `allocate` | `node:buffer:436:18` |
+| Change |        Delta |             % |          Size | Samples | Caller       | Location                     |
+| -----: | -----------: | ------------: | ------------: | ------: | ------------ | ---------------------------- |
+|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `FastBuffer` | `node:internal/buffer:956:1` |
+
+##### `allocUnsafe` (`node:buffer:411:42`)
+
+| Change |        Delta |             % |          Size | Samples | Caller            | Location         |
+| -----: | -----------: | ------------: | ------------: | ------: | ----------------- | ---------------- |
+|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `tryCreateBuffer` | `node:fs:397:25` |
 
 ##### `allocate` (`node:buffer:436:18`)
 
@@ -1157,11 +1157,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------: | ------: | ------------- | -------------------- |
 |    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `allocUnsafe` | `node:buffer:411:42` |
 
-##### `allocUnsafe` (`node:buffer:411:42`)
+##### `createUnsafeBuffer` (`node:internal/buffer:1082:28`)
 
-| Change |        Delta |             % |          Size | Samples | Caller            | Location         |
-| -----: | -----------: | ------------: | ------------: | ------: | ----------------- | ---------------- |
-|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `tryCreateBuffer` | `node:fs:397:25` |
+| Change |        Delta |             % |          Size | Samples | Caller     | Location             |
+| -----: | -----------: | ------------: | ------------: | ------: | ---------- | -------------------- |
+|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `allocate` | `node:buffer:436:18` |
 
 ##### `tryCreateBuffer` (`node:fs:397:25`)
 
@@ -1181,23 +1181,23 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------: | ------: | -------------- | ---------------- |
 |    new | +512.031 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `readFileSync` | `node:fs:433:22` |
 
-##### `wrappedFn` (`node:internal/errors:535:21`)
+##### `Stats` (`node:internal/fs/utils:524:15`)
 
-|  Change |        Delta |      % |            Size | Samples | Caller     | Location          |
-| ------: | -----------: | -----: | --------------: | ------: | ---------- | ----------------- |
-| +100.0% | +512.015 KiB | 100.0% | 512 KiB → 1 MiB |   1 → 2 | `statSync` | `node:fs:1745:18` |
+| Change |        Delta |             % |          Size | Samples | Caller                | Location                        |
+| -----: | -----------: | ------------: | ------------: | ------: | --------------------- | ------------------------------- |
+|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
+
+##### `StatsBase` (`node:internal/fs/utils:382:19`)
+
+| Change |        Delta |             % |          Size | Samples | Caller  | Location                        |
+| -----: | -----------: | ------------: | ------------: | ------: | ------- | ------------------------------- |
+|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `Stats` | `node:internal/fs/utils:524:15` |
 
 ##### `fromCharCode` (`<unknown>`)
 
 | Change |        Delta |             % |          Size | Samples | Caller          | Location                                               |
 | -----: | -----------: | ------------: | ------------: | ------: | --------------- | ------------------------------------------------------ |
 |    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `scanHexDigits` | `./node_modules/typescript/lib/typescript.js:12486:25` |
-
-##### `msFromTimeSpec` (`node:internal/fs/utils:428:24`)
-
-| Change |        Delta |             % |          Size | Samples | Caller                | Location                        |
-| -----: | -----------: | ------------: | ------------: | ------: | --------------------- | ------------------------------- |
-|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `getStatsFromBinding` | `node:internal/fs/utils:552:29` |
 
 ##### `applyToParameterTypes` (`./node_modules/typescript/lib/typescript.js:70732:33`)
 
@@ -1352,13 +1352,13 @@ Callers with the largest change in contribution to each function's total size. I
 
 ##### `values` (`<unknown>`)
 
-|  Change |    Delta |            % |              Size | Samples | Caller                                 | Location                                                          |
-| ------: | -------: | -----------: | ----------------: | ------: | -------------------------------------- | ----------------------------------------------------------------- |
-|  -66.7% |   -2 MiB | 17.1% → 8.7% |     3 MiB → 1 MiB |   6 → 2 | `inferFromIndexTypes`                  | `./node_modules/typescript/lib/typescript.js:70466:33 → 71749:33` |
-|     new | +1.5 MiB | 0.0% → 13.0% |     0 B → 1.5 MiB |   0 → 3 | `discriminateTypeByDiscriminableItems` | `./node_modules/typescript/lib/typescript.js:69828:48`            |
-|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `hasMatchingArgument`                  | `./node_modules/typescript/lib/typescript.js:70885:31 → 72168:31` |
-| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `indexSignaturesRelatedTo`             | `./node_modules/typescript/lib/typescript.js:68475:38`            |
-|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `inferFromTypes`                       | `./node_modules/typescript/lib/typescript.js:69901:28 → 71184:28` |
+|  Change |    Delta |            % |              Size | Samples | Caller                                   | Location                                                          |
+| ------: | -------: | -----------: | ----------------: | ------: | ---------------------------------------- | ----------------------------------------------------------------- |
+|  -66.7% |   -2 MiB | 17.1% → 8.7% |     3 MiB → 1 MiB |   6 → 2 | `inferFromIndexTypes`                    | `./node_modules/typescript/lib/typescript.js:70466:33 → 71749:33` |
+|     new | +1.5 MiB | 0.0% → 13.0% |     0 B → 1.5 MiB |   0 → 3 | `discriminateTypeByDiscriminableItems`   | `./node_modules/typescript/lib/typescript.js:69828:48`            |
+| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `checkExportsOnMergedDeclarationsWorker` | `./node_modules/typescript/lib/typescript.js:82641:50`            |
+|  -66.7% |   -1 MiB |  8.6% → 4.3% | 1.5 MiB → 512 KiB |   3 → 1 | `hasMatchingArgument`                    | `./node_modules/typescript/lib/typescript.js:70885:31 → 72168:31` |
+| removed |   -1 MiB |  5.7% → 0.0% |       1 MiB → 0 B |   2 → 0 | `indexSignaturesRelatedTo`               | `./node_modules/typescript/lib/typescript.js:68475:38`            |
 
 ##### `slice` (`node:buffer:640:12`)
 
@@ -1388,9 +1388,9 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | -----------: | ------------: | ----------------: | ------: | -------------------------- | ----------------------------------------------------------------- |
 |  -85.7% |       -3 MiB |  30.4% → 7.1% | 3.5 MiB → 512 KiB |   7 → 1 | `filterType`               | `./node_modules/typescript/lib/typescript.js:71231:22 → 72514:22` |
 | +100.0% | +512.109 KiB |  4.3% → 14.3% |   512 KiB → 1 MiB |   1 → 2 | `getPathWithoutRoot`       | `./node_modules/typescript/lib/typescript.js:9150:28 → 9179:28`   |
+|     new | +512.031 KiB |   0.0% → 7.1% |     0 B → 512 KiB |   0 → 1 | `cloneSymbol`              | `./node_modules/typescript/lib/typescript.js:51296:23`            |
+| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `fillMissingTypeArguments` | `./node_modules/typescript/lib/typescript.js:60937:36`            |
 |  -25.0% | -512.031 KiB | 17.4% → 21.4% |   2 MiB → 1.5 MiB |   4 → 3 | `filter`                   | `./node_modules/typescript/lib/typescript.js:2533:16 → 2546:16`   |
-| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `getAdjustedTypeWithFacts` | `./node_modules/typescript/lib/typescript.js:71022:36`            |
-| removed | -512.031 KiB |   4.3% → 0.0% |     512 KiB → 0 B |   1 → 0 | `removeSuffix`             | `./node_modules/typescript/lib/typescript.js:3728:22`             |
 
 ##### `replace` (`<unknown>`)
 
@@ -1409,26 +1409,20 @@ Callers with the largest change in contribution to each function's total size. I
 |  -66.7% | -1 MiB | 60.0% → 100.0% | 1.5 MiB → 512 KiB |   3 → 1 | `doJSDocScan`      | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 | removed | -1 MiB |   40.0% → 0.0% |       1 MiB → 0 B |   2 → 0 | `parseTagComments` | `./node_modules/typescript/lib/typescript.js:37509:32`            |
 
+##### `get` (`<unknown>`)
+
+|  Change |        Delta |            % |          Size | Samples | Caller                       | Location                                               |
+| ------: | -----------: | -----------: | ------------: | ------: | ---------------------------- | ------------------------------------------------------ |
+| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38` |
+| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
+| removed | -512.015 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getIntersectionType`        | `./node_modules/typescript/lib/typescript.js:63112:31` |
+
 ##### `split` (`<unknown>`)
 
 |  Change |        Delta |              % |          Size | Samples | Caller              | Location                                                        |
 | ------: | -----------: | -------------: | ------------: | ------: | ------------------- | --------------------------------------------------------------- |
 |  -50.0% |       -1 MiB | 80.0% → 100.0% | 2 MiB → 1 MiB |   4 → 2 | `getPathComponents` | `./node_modules/typescript/lib/typescript.js:9075:27 → 9104:27` |
 | removed | -512.015 KiB |   20.0% → 0.0% | 512 KiB → 0 B |   1 → 0 | `pathComponents`    | `./node_modules/typescript/lib/typescript.js:9068:24`           |
-
-##### `get` (`<unknown>`)
-
-|  Change |        Delta |            % |          Size | Samples | Caller                       | Location                                               |
-| ------: | -----------: | -----------: | ------------: | ------: | ---------------------------- | ------------------------------------------------------ |
-| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getTypeAtFlowLoopLabel`     | `./node_modules/typescript/lib/typescript.js:71934:36` |
-| removed | -512.031 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getObjectTypeInstantiation` | `./node_modules/typescript/lib/typescript.js:64785:38` |
-| removed | -512.015 KiB | 33.3% → 0.0% | 512 KiB → 0 B |   1 → 0 | `getIntersectionType`        | `./node_modules/typescript/lib/typescript.js:63112:31` |
-
-##### `post` (`node:inspector:118:7`)
-
-|  Change |      Delta |             % |           Size | Samples | Caller        | Location                    |
-| ------: | ---------: | ------------: | -------------: | ------: | ------------- | --------------------------- |
-| removed | -1.468 MiB | 100.0% → 0.0% | 1.47 MiB → 0 B |   1 → 0 | `(anonymous)` | `node:internal/util:477:24` |
 
 ##### `(anonymous)` (`node:internal/util:477:24`)
 
@@ -1447,6 +1441,12 @@ Callers with the largest change in contribution to each function's total size. I
 |  Change |      Delta |             % |           Size | Samples | Caller        | Location                    |
 | ------: | ---------: | ------------: | -------------: | ------: | ------------- | --------------------------- |
 | removed | -1.468 MiB | 100.0% → 0.0% | 1.47 MiB → 0 B |   1 → 0 | `(anonymous)` | `./heapprofile-run.mjs:1:1` |
+
+##### `post` (`node:inspector:118:7`)
+
+|  Change |      Delta |             % |           Size | Samples | Caller        | Location                    |
+| ------: | ---------: | ------------: | -------------: | ------: | ------------- | --------------------------- |
+| removed | -1.468 MiB | 100.0% → 0.0% | 1.47 MiB → 0 B |   1 → 0 | `(anonymous)` | `node:internal/util:477:24` |
 
 ##### `Set` (`<unknown>`)
 
@@ -1516,18 +1516,18 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | ------------: | -------------: | ------: | ---------------------- | ------------------------------------------------------ |
 |    new | +34.546 MiB | 0.0% → 100.0% | 0 B → 34.5 MiB |  0 → 69 | `typeToTypeNodeHelper` | `./node_modules/typescript/lib/typescript.js:54424:34` |
 
+##### `createSourceFile` (`./node_modules/typescript/lib/typescript.js:32345:26`)
+
+| Change |       Delta |      % |              Size |   Samples | Callee            | Location                                                          |
+| -----: | ----------: | -----: | ----------------: | --------: | ----------------- | ----------------------------------------------------------------- |
+|  +8.2% | +34.439 MiB | 100.0% | 421 MiB → 455 MiB | 841 → 910 | `parseSourceFile` | `./node_modules/typescript/lib/typescript.js:31471:27 → 32523:27` |
+
 ##### `parseSourceFile` (`./node_modules/typescript/lib/typescript.js:32523:27`)
 
 | Change |        Delta |              % |              Size |   Samples | Callee                  | Location                                                          |
 | -----: | -----------: | -------------: | ----------------: | --------: | ----------------------- | ----------------------------------------------------------------- |
 |  +8.1% |  +33.939 MiB | 100.0% → 99.9% | 421 MiB → 455 MiB | 841 → 909 | `parseSourceFileWorker` | `./node_modules/typescript/lib/typescript.js:31659:33 → 32711:33` |
 |    new | +512.015 KiB |    0.0% → 0.1% |     0 B → 512 KiB |     0 → 1 | `initializeState`       | `./node_modules/typescript/lib/typescript.js:32653:27`            |
-
-##### `createSourceFile` (`./node_modules/typescript/lib/typescript.js:32345:26`)
-
-| Change |       Delta |      % |              Size |   Samples | Callee            | Location                                                          |
-| -----: | ----------: | -----: | ----------------: | --------: | ----------------- | ----------------------------------------------------------------- |
-|  +8.2% | +34.439 MiB | 100.0% | 421 MiB → 455 MiB | 841 → 910 | `parseSourceFile` | `./node_modules/typescript/lib/typescript.js:31471:27 → 32523:27` |
 
 ##### `parseSourceFileWorker` (`./node_modules/typescript/lib/typescript.js:32711:33`)
 
@@ -1678,8 +1678,8 @@ Callees with the largest change in contribution to each function's total size. I
 
 | Change |        Delta |            % |          Size | Samples | Callee           | Location                        |
 | -----: | -----------: | -----------: | ------------: | ------: | ---------------- | ------------------------------- |
-|    new | +512.015 KiB | 0.0% → 33.3% | 0 B → 512 KiB |   0 → 1 | `msFromTimeSpec` | `node:internal/fs/utils:428:24` |
 |    new | +512.015 KiB | 0.0% → 33.3% | 0 B → 512 KiB |   0 → 1 | `Stats`          | `node:internal/fs/utils:524:15` |
+|    new | +512.015 KiB | 0.0% → 33.3% | 0 B → 512 KiB |   0 → 1 | `msFromTimeSpec` | `node:internal/fs/utils:428:24` |
 
 ##### `filter` (`<unknown>`)
 
@@ -1693,11 +1693,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------: | ------: | ------------ | ----------- |
 |    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `Uint8Array` | `<unknown>` |
 
-##### `createUnsafeBuffer` (`node:internal/buffer:1082:28`)
+##### `allocUnsafe` (`node:buffer:411:42`)
 
-| Change |        Delta |             % |          Size | Samples | Callee       | Location                     |
-| -----: | -----------: | ------------: | ------------: | ------: | ------------ | ---------------------------- |
-|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `FastBuffer` | `node:internal/buffer:956:1` |
+| Change |        Delta |             % |          Size | Samples | Callee     | Location             |
+| -----: | -----------: | ------------: | ------------: | ------: | ---------- | -------------------- |
+|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `allocate` | `node:buffer:436:18` |
 
 ##### `allocate` (`node:buffer:436:18`)
 
@@ -1705,11 +1705,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------: | ------: | -------------------- | ------------------------------ |
 |    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `createUnsafeBuffer` | `node:internal/buffer:1082:28` |
 
-##### `allocUnsafe` (`node:buffer:411:42`)
+##### `createUnsafeBuffer` (`node:internal/buffer:1082:28`)
 
-| Change |        Delta |             % |          Size | Samples | Callee     | Location             |
-| -----: | -----------: | ------------: | ------------: | ------: | ---------- | -------------------- |
-|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `allocate` | `node:buffer:436:18` |
+| Change |        Delta |             % |          Size | Samples | Callee       | Location                     |
+| -----: | -----------: | ------------: | ------------: | ------: | ------------ | ---------------------------- |
+|    new | +512.062 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `FastBuffer` | `node:internal/buffer:956:1` |
 
 ##### `tryCreateBuffer` (`node:fs:397:25`)
 
@@ -1722,6 +1722,12 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |        Delta |             % |          Size | Samples | Callee     | Location         |
 | -----: | -----------: | ------------: | ------------: | ------: | ---------- | ---------------- |
 |    new | +512.031 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `readSync` | `node:fs:695:18` |
+
+##### `Stats` (`node:internal/fs/utils:524:15`)
+
+| Change |        Delta |             % |          Size | Samples | Callee      | Location                        |
+| -----: | -----------: | ------------: | ------------: | ------: | ----------- | ------------------------------- |
+|    new | +512.015 KiB | 0.0% → 100.0% | 0 B → 512 KiB |   0 → 1 | `StatsBase` | `node:internal/fs/utils:382:19` |
 
 ##### `applyToParameterTypes` (`./node_modules/typescript/lib/typescript.js:70732:33`)
 
@@ -1985,6 +1991,6 @@ Common call stack: `checkSourceFileWorker` (`./node_modules/typescript/lib/types
 | removed |  -13.559 MiB | 0.3% → 0.0% | 13.6 MiB → 0 B |  27 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionForMutableLocation` (81239:45) ← `checkArrayLiteral` (74651:29) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkAwaitExpression` (80062:32) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionStatement` (84124:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                 |
 | removed |  -12.052 MiB | 0.2% → 0.0% | 12.1 MiB → 0 B |  24 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkDeclarationInitializer` (81169:39) ← `getTypeForVariableLikeDeclaration` (57490:45) ← `getTypeOfVariableOrParameterOrPropertyWorker` (58099:56) ← `getTypeOfSymbol` (58408:27) ← `checkVariableLikeDeclaration` (83907:40) ← `checkVariableDeclaration` (84101:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkVariableStatement` (84119:34) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `forEach` (2365:17)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | removed |  -11.552 MiB | 0.2% → 0.0% | 11.6 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `inferFromSignature` (70456:32) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionForMutableLocation` (81239:45) ← `checkPropertyAssignment` (81252:35) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionForMutableLocation` (81239:45) ← `checkArrayLiteral` (74651:29) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionStatement` (84124:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `forEach` (2365:17) ← `checkBlock` (83716:22) ← `checkTryStatement` (85102:29) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `forEach` (2365:17) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` (79840:64) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| removed |   -11.55 MiB | 0.2% → 0.0% | 11.6 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkDeclarationInitializer` (81169:39) ← `getTypeForVariableLikeDeclaration` (57490:45) ← `getTypeOfVariableOrParameterOrPropertyWorker` (58099:56) ← `getTypeOfSymbol` (58408:27) ← `checkVariableLikeDeclaration` (83907:40) ← `checkVariableDeclaration` (84101:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkVariableStatement` (84119:34) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | removed |   -11.55 MiB | 0.2% → 0.0% | 11.6 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionForMutableLocation` (81239:45) ← `checkArrayLiteral` (74651:29) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionStatement` (84124:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkTryStatement` (85102:29) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| removed |  -11.548 MiB | 0.2% → 0.0% | 11.5 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkDeclarationInitializer` (81169:39) ← `getTypeForVariableLikeDeclaration` (57490:45) ← `getTypeOfVariableOrParameterOrPropertyWorker` (58099:56) ← `getTypeOfVariableOrParameterOrProperty` (58088:50) ← `checkVariableLikeDeclaration` (83907:40) ← `checkVariableDeclaration` (84101:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkVariableStatement` (84119:34) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `forEach` (2365:17)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| removed |   -11.55 MiB | 0.2% → 0.0% | 11.6 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkDeclarationInitializer` (81169:39) ← `getTypeForVariableLikeDeclaration` (57490:45) ← `getTypeOfVariableOrParameterOrPropertyWorker` (58099:56) ← `getTypeOfSymbol` (58408:27) ← `checkVariableLikeDeclaration` (83907:40) ← `checkVariableDeclaration` (84101:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkVariableStatement` (84119:34) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| removed |  -11.548 MiB | 0.2% → 0.0% | 11.5 MiB → 0 B |  23 → 0 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js:66185:30`) ← `isTypeOrBaseIdenticalTo` (70496:35) ← `inferFromMatchingTypes` (70119:36) ← `inferFromTypes` (69901:28) ← `inferFromContravariantTypesIfStrictFunctionTypes` (70151:62) ← `applyToParameterTypes` (69472:33) ← `inferFromSignatures` (70444:33) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferFromObjectTypes` (70332:34) ← `invokeOnce` (70091:24) ← `inferFromTypes` (69901:28) ← `inferTypes` (69892:22) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkObjectLiteral` (74814:30) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkExpressionForMutableLocation` (81239:45) ← `checkArrayLiteral` (74651:29) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWithContextualType` (81122:45) ← `inferTypeArguments` (76656:30) ← `chooseOverload` (77470:28) ← `resolveCall` (77299:23) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `resolveCallExpression` (77689:33) ← `resolveSignature` (78155:28) ← `checkCallExpression` (78289:31) ← `checkExpressionWorker` (81516:33) ← `checkExpression` (81476:27) ← `checkAwaitExpression` (80062:32) ← `checkExpressionWorker` (81516:33) ← `checkExpressionStatement` (84124:36) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkTryStatement` (85102:29) ← `checkSourceElementWorker` (86895:36) ← `checkSourceElement` (86886:30) ← `checkBlock` (83716:22) ← `checkSourceElementWorker` (86895:36) ← `checkDeferredNode` (87186:29) ← `forEach` ← `checkDeferredNodes` (`./node_modules/typescript/lib/typescript.js:87179:30`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

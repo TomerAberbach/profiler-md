@@ -56,9 +56,9 @@ Call paths to the hottest functions.
 │       │   │       └── 347 samples (5.6%) 6 more callees, led by (5.4%) join() at java.util.concurrent.ForkJoinTask
 │       │   └── … 10 samples (0.2%) __psynch_cvsignal at libsystem_kernel.dylib
 │       └── … 654 samples (10.6%, self 52.9% globally) __psynch_cvwait at libsystem_kernel.dylib
-├── … 152 samples (2.5%) mach_msg2_trap at libsystem_kernel.dylib
 ├── 152 samples (2.5%) (no call stack)
-└── 605 samples (9.8%) 5 more root frames, led by (2.5%) run() at java.lang.ref.Reference$ReferenceHandler
+├── … 152 samples (2.5%) mach_msg2_trap at libsystem_kernel.dylib
+└── 605 samples (9.8%) 5 more root frames, led by (2.5%) run() at java.lang.ref.Finalizer$FinalizerThread
 ```
 
 ## Hottest functions
@@ -73,9 +73,9 @@ Functions with the most samples collected within the function body, excluding ca
 | 23.5% |              1,455 | `semaphore_wait_trap`                                     | `libsystem_kernel.dylib`                                   |
 |  3.4% |                213 | `distance(Double[], Double[])`                            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 |  3.3% |                206 | `accumulate(Double[], double[])`                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
-|  2.5% |                152 | `mach_msg2_trap`                                          | `libsystem_kernel.dylib`                                   |
-|  2.5% |                152 | `__ulock_wait`                                            | `libsystem_kernel.dylib`                                   |
 |  2.5% |                152 | `(no call stack)`                                         | `<unknown>`                                                |
+|  2.5% |                152 | `__ulock_wait`                                            | `libsystem_kernel.dylib`                                   |
+|  2.5% |                152 | `mach_msg2_trap`                                          | `libsystem_kernel.dylib`                                   |
 |  1.9% |                117 | `vectorSum()`                                             | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`  |
 |  1.7% |                103 | `findNearestCentroid()`                                   | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 |  0.8% |                 49 | `forward_copy_longs`                                      | `<unknown>`                                                |
@@ -87,8 +87,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.2% |                 14 | `__psynch_cvsignal`                                       | `libsystem_kernel.dylib`                                   |
 |  0.2% |                 10 | `add(Object, Object[], int)`                              | `java.util.ArrayList`                                      |
 |  0.2% |                 10 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`                        |
-|  0.1% |                  9 | `grow(int)`                                               | `java.util.ArrayList`                                      |
 |  0.1% |                  9 | `checkIndex(int, int)`                                    | `java.util.Objects`                                        |
+|  0.1% |                  9 | `grow(int)`                                               | `java.util.ArrayList`                                      |
 
 #### Categories
 
@@ -96,28 +96,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Native
 
-|     % | Wall clock samples | Function                                  | Location                   |
-| ----: | -----------------: | ----------------------------------------- | -------------------------- |
-| 52.9% |              3,273 | `__psynch_cvwait`                         | `libsystem_kernel.dylib`   |
-| 23.5% |              1,455 | `semaphore_wait_trap`                     | `libsystem_kernel.dylib`   |
-|  2.5% |                152 | `mach_msg2_trap`                          | `libsystem_kernel.dylib`   |
-|  2.5% |                152 | `__ulock_wait`                            | `libsystem_kernel.dylib`   |
-|  0.8% |                 49 | `forward_copy_longs`                      | `<unknown>`                |
-|  0.2% |                 14 | `__psynch_cvsignal`                       | `libsystem_kernel.dylib`   |
-|  0.1% |                  4 | `__psynch_mutexwait`                      | `libsystem_kernel.dylib`   |
-| <0.1% |                  3 | `pthread_jit_write_protect_np`            | `libsystem_pthread.dylib`  |
-| <0.1% |                  2 | `Parker::park`                            | `libjvm.dylib`             |
-| <0.1% |                  2 | `ObjArrayAllocator::initialize`           | `libjvm.dylib`             |
-| <0.1% |                  2 | `_pthread_cond_wait`                      | `libsystem_pthread.dylib`  |
-| <0.1% |                  2 | `inflate_fast`                            | `libzip.dylib`             |
-| <0.1% |                  1 | `arrayof_oop_disjoint_arraycopy`          | `<unknown>`                |
-| <0.1% |                  1 | `java_lang_Thread::set_thread_status`     | `libjvm.dylib`             |
-| <0.1% |                  1 | `Method::is_final_method`                 | `libjvm.dylib`             |
-| <0.1% |                  1 | `java_lang_invoke_MethodHandle::type`     | `libjvm.dylib`             |
-| <0.1% |                  1 | `InstanceKlass::find_method_index`        | `libjvm.dylib`             |
-| <0.1% |                  1 | `VMThread::execute`                       | `libjvm.dylib`             |
-| <0.1% |                  1 | `constantPoolHandle::~constantPoolHandle` | `libjvm.dylib`             |
-| <0.1% |                  1 | `_platform_bzero`                         | `libsystem_platform.dylib` |
+|     % | Wall clock samples | Function                                                                                                   | Location                   |
+| ----: | -----------------: | ---------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 52.9% |              3,273 | `__psynch_cvwait`                                                                                          | `libsystem_kernel.dylib`   |
+| 23.5% |              1,455 | `semaphore_wait_trap`                                                                                      | `libsystem_kernel.dylib`   |
+|  2.5% |                152 | `__ulock_wait`                                                                                             | `libsystem_kernel.dylib`   |
+|  2.5% |                152 | `mach_msg2_trap`                                                                                           | `libsystem_kernel.dylib`   |
+|  0.8% |                 49 | `forward_copy_longs`                                                                                       | `<unknown>`                |
+|  0.2% |                 14 | `__psynch_cvsignal`                                                                                        | `libsystem_kernel.dylib`   |
+|  0.1% |                  4 | `__psynch_mutexwait`                                                                                       | `libsystem_kernel.dylib`   |
+| <0.1% |                  3 | `pthread_jit_write_protect_np`                                                                             | `libsystem_pthread.dylib`  |
+| <0.1% |                  2 | `ObjArrayAllocator::initialize`                                                                            | `libjvm.dylib`             |
+| <0.1% |                  2 | `Parker::park`                                                                                             | `libjvm.dylib`             |
+| <0.1% |                  2 | `_pthread_cond_wait`                                                                                       | `libsystem_pthread.dylib`  |
+| <0.1% |                  2 | `inflate_fast`                                                                                             | `libzip.dylib`             |
+| <0.1% |                  1 | `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` | `libjvm.dylib`             |
+| <0.1% |                  1 | `InstanceKlass::find_method_index`                                                                         | `libjvm.dylib`             |
+| <0.1% |                  1 | `Method::is_final_method`                                                                                  | `libjvm.dylib`             |
+| <0.1% |                  1 | `NativeNMethodBarrier::NativeNMethodBarrier`                                                               | `libjvm.dylib`             |
+| <0.1% |                  1 | `VMThread::execute`                                                                                        | `libjvm.dylib`             |
+| <0.1% |                  1 | `_platform_bzero`                                                                                          | `libsystem_platform.dylib` |
+| <0.1% |                  1 | `arrayof_oop_disjoint_arraycopy`                                                                           | `<unknown>`                |
+| <0.1% |                  1 | `constantPoolHandle::~constantPoolHandle`                                                                  | `libjvm.dylib`             |
 
 ##### Ours
 
@@ -130,33 +130,33 @@ Categories accounting for at least 1.0% of self samples.
 |  0.6% |                 38 | `collectClusters(int[])`         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 | <0.1% |                  1 | `average(List)`                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 | <0.1% |                  1 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
-| <0.1% |                  1 | `createSubtask(int, int)`        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 | <0.1% |                  1 | `combineResults(Object, Object)` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
+| <0.1% |                  1 | `createSubtask(int, int)`        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
 
 ##### Standard library
 
-|     % | Wall clock samples | Function                                                  | Location                                      |
-| ----: | -----------------: | --------------------------------------------------------- | --------------------------------------------- |
-|  0.7% |                 45 | `elementData(int)`                                        | `java.util.ArrayList`                         |
-|  0.6% |                 37 | `computeIfAbsent(Object, Function)`                       | `java.util.HashMap`                           |
-|  0.5% |                 31 | `doubleValue()`                                           | `java.lang.Double`                            |
-|  0.2% |                 10 | `add(Object, Object[], int)`                              | `java.util.ArrayList`                         |
-|  0.2% |                 10 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`           |
-|  0.1% |                  9 | `grow(int)`                                               | `java.util.ArrayList`                         |
-|  0.1% |                  9 | `checkIndex(int, int)`                                    | `java.util.Objects`                           |
-|  0.1% |                  6 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
-|  0.1% |                  5 | `hash(Object)`                                            | `java.util.HashMap`                           |
-| <0.1% |                  2 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-| <0.1% |                  2 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                            |
-| <0.1% |                  2 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                           |
-| <0.1% |                  2 | `grow()`                                                  | `java.util.ArrayList`                         |
-| <0.1% |                  1 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`          |
-| <0.1% |                  1 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`           |
-| <0.1% |                  1 | `isNamed()`                                               | `java.lang.Module`                            |
-| <0.1% |                  1 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                           |
-| <0.1% |                  1 | `addAll(Collection)`                                      | `java.util.ArrayList`                         |
-| <0.1% |                  1 | `signalWork()`                                            | `java.util.concurrent.ForkJoinPool`           |
-| <0.1% |                  1 | `newLength(int, int, int)`                                | `jdk.internal.util.ArraysSupport`             |
+|     % | Wall clock samples | Function                                                  | Location                                       |
+| ----: | -----------------: | --------------------------------------------------------- | ---------------------------------------------- |
+|  0.7% |                 45 | `elementData(int)`                                        | `java.util.ArrayList`                          |
+|  0.6% |                 37 | `computeIfAbsent(Object, Function)`                       | `java.util.HashMap`                            |
+|  0.5% |                 31 | `doubleValue()`                                           | `java.lang.Double`                             |
+|  0.2% |                 10 | `add(Object, Object[], int)`                              | `java.util.ArrayList`                          |
+|  0.2% |                 10 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`            |
+|  0.1% |                  9 | `checkIndex(int, int)`                                    | `java.util.Objects`                            |
+|  0.1% |                  9 | `grow(int)`                                               | `java.util.ArrayList`                          |
+|  0.1% |                  6 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`            |
+|  0.1% |                  5 | `hash(Object)`                                            | `java.util.HashMap`                            |
+| <0.1% |                  2 | `copyOf(Object[], int)`                                   | `java.util.Arrays`                             |
+| <0.1% |                  2 | `grow()`                                                  | `java.util.ArrayList`                          |
+| <0.1% |                  2 | `merge(Object, Object, BiFunction)`                       | `java.util.HashMap`                            |
+| <0.1% |                  2 | `tryRemoveAndExec(ForkJoinTask, boolean)`                 | `java.util.concurrent.ForkJoinPool$WorkQueue`  |
+| <0.1% |                  1 | `<init>(HashMap)`                                         | `java.util.HashMap$EntryIterator`              |
+| <0.1% |                  1 | `<init>(HashMap)`                                         | `java.util.HashMap$HashIterator`               |
+| <0.1% |                  1 | `addAll(Collection)`                                      | `java.util.ArrayList`                          |
+| <0.1% |                  1 | `boxed()`                                                 | `java.util.stream.DoublePipeline`              |
+| <0.1% |                  1 | `characteristics()`                                       | `java.util.stream.Streams$RangeIntSpliterator` |
+| <0.1% |                  1 | `exec()`                                                  | `java.util.concurrent.RecursiveTask`           |
+| <0.1% |                  1 | `forEach(BiConsumer)`                                     | `java.util.HashMap`                            |
 
 ##### Unknown
 
@@ -196,8 +196,8 @@ Lines with the largest contribution to each function's self samples.
 | 52.4% |                 54 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:231` |
 | 31.1% |                 32 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:230` |
 | 10.7% |                 11 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:229` |
-|  2.9% |                  3 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:226` |
 |  2.9% |                  3 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:225` |
+|  2.9% |                  3 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:226` |
 
 ##### `elementData(int)` (`java.util.ArrayList`)
 
@@ -243,22 +243,22 @@ Lines with the largest contribution to each function's self samples.
 |     % | Wall clock samples | Location                                 |
 | ----: | -----------------: | ---------------------------------------- |
 | 40.0% |                  4 | `java.util.concurrent.ForkJoinPool:2057` |
-| 20.0% |                  2 | `java.util.concurrent.ForkJoinPool:2055` |
 | 20.0% |                  2 | `java.util.concurrent.ForkJoinPool:2051` |
-| 10.0% |                  1 | `java.util.concurrent.ForkJoinPool:2058` |
+| 20.0% |                  2 | `java.util.concurrent.ForkJoinPool:2055` |
 | 10.0% |                  1 | `java.util.concurrent.ForkJoinPool:2053` |
-
-##### `grow(int)` (`java.util.ArrayList`)
-
-|      % | Wall clock samples | Location                  |
-| -----: | -----------------: | ------------------------- |
-| 100.0% |                  9 | `java.util.ArrayList:239` |
+| 10.0% |                  1 | `java.util.concurrent.ForkJoinPool:2058` |
 
 ##### `checkIndex(int, int)` (`java.util.Objects`)
 
 |      % | Wall clock samples | Location                |
 | -----: | -----------------: | ----------------------- |
 | 100.0% |                  9 | `java.util.Objects:385` |
+
+##### `grow(int)` (`java.util.ArrayList`)
+
+|      % | Wall clock samples | Location                  |
+| -----: | -----------------: | ------------------------- |
+| 100.0% |                  9 | `java.util.ArrayList:239` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -273,18 +273,17 @@ Lines with the largest contribution to each function's self samples.
 | -----: | -----------------: | ----------------------- |
 | 100.0% |                  5 | `java.util.HashMap:338` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|     % | Wall clock samples | Location                                           |
-| ----: | -----------------: | -------------------------------------------------- |
-| 50.0% |                  1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1331` |
-| 50.0% |                  1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1334` |
-
 ##### `copyOf(Object[], int)` (`java.util.Arrays`)
 
 |      % | Wall clock samples | Location                |
 | -----: | -----------------: | ----------------------- |
 | 100.0% |                  2 | `java.util.Arrays:3482` |
+
+##### `grow()` (`java.util.ArrayList`)
+
+|      % | Wall clock samples | Location                  |
+| -----: | -----------------: | ------------------------- |
+| 100.0% |                  2 | `java.util.ArrayList:244` |
 
 ##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
 
@@ -293,11 +292,12 @@ Lines with the largest contribution to each function's self samples.
 | 50.0% |                  1 | `java.util.HashMap:1378` |
 | 50.0% |                  1 | `java.util.HashMap:1384` |
 
-##### `grow()` (`java.util.ArrayList`)
+##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % | Wall clock samples | Location                  |
-| -----: | -----------------: | ------------------------- |
-| 100.0% |                  2 | `java.util.ArrayList:244` |
+|     % | Wall clock samples | Location                                           |
+| ----: | -----------------: | -------------------------------------------------- |
+| 50.0% |                  1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1331` |
+| 50.0% |                  1 | `java.util.concurrent.ForkJoinPool$WorkQueue:1334` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -311,41 +311,29 @@ Lines with the largest contribution to each function's self samples.
 | -----: | -----------------: | -------------------------------------------------------------- |
 | 100.0% |                  1 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask:171` |
 
-##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Wall clock samples | Location                                                   |
-| -----: | -----------------: | ---------------------------------------------------------- |
-| 100.0% |                  1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:352` |
-
 ##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
 |      % | Wall clock samples | Location                                                   |
 | -----: | -----------------: | ---------------------------------------------------------- |
 | 100.0% |                  1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:276` |
 
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
+##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Wall clock samples | Location                                 |
-| -----: | -----------------: | ---------------------------------------- |
-| 100.0% |                  1 | `java.util.concurrent.RecursiveTask:110` |
+|      % | Wall clock samples | Location                                                   |
+| -----: | -----------------: | ---------------------------------------------------------- |
+| 100.0% |                  1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:352` |
 
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
+##### `<init>(HashMap)` (`java.util.HashMap$EntryIterator`)
 
-|      % | Wall clock samples | Location                                 |
-| -----: | -----------------: | ---------------------------------------- |
-| 100.0% |                  1 | `java.util.concurrent.ForkJoinPool:1829` |
+|      % | Wall clock samples | Location                               |
+| -----: | -----------------: | -------------------------------------- |
+| 100.0% |                  1 | `java.util.HashMap$EntryIterator:1636` |
 
-##### `isNamed()` (`java.lang.Module`)
+##### `<init>(HashMap)` (`java.util.HashMap$HashIterator`)
 
-|      % | Wall clock samples | Location               |
-| -----: | -----------------: | ---------------------- |
-| 100.0% |                  1 | `java.lang.Module:188` |
-
-##### `forEach(BiConsumer)` (`java.util.HashMap`)
-
-|      % | Wall clock samples | Location                 |
-| -----: | -----------------: | ------------------------ |
-| 100.0% |                  1 | `java.util.HashMap:1428` |
+|      % | Wall clock samples | Location                              |
+| -----: | -----------------: | ------------------------------------- |
+| 100.0% |                  1 | `java.util.HashMap$HashIterator:1593` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
@@ -353,17 +341,29 @@ Lines with the largest contribution to each function's self samples.
 | -----: | -----------------: | ------------------------- |
 | 100.0% |                  1 | `java.util.ArrayList:759` |
 
-##### `signalWork()` (`java.util.concurrent.ForkJoinPool`)
-
-|      % | Wall clock samples | Location                                 |
-| -----: | -----------------: | ---------------------------------------- |
-| 100.0% |                  1 | `java.util.concurrent.ForkJoinPool:1716` |
-
-##### `newLength(int, int, int)` (`jdk.internal.util.ArraysSupport`)
+##### `boxed()` (`java.util.stream.DoublePipeline`)
 
 |      % | Wall clock samples | Location                              |
 | -----: | -----------------: | ------------------------------------- |
-| 100.0% |                  1 | `jdk.internal.util.ArraysSupport:741` |
+| 100.0% |                  1 | `java.util.stream.DoublePipeline:199` |
+
+##### `characteristics()` (`java.util.stream.Streams$RangeIntSpliterator`)
+
+|      % | Wall clock samples | Location                                           |
+| -----: | -----------------: | -------------------------------------------------- |
+| 100.0% |                  1 | `java.util.stream.Streams$RangeIntSpliterator:120` |
+
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
+
+|      % | Wall clock samples | Location                                 |
+| -----: | -----------------: | ---------------------------------------- |
+| 100.0% |                  1 | `java.util.concurrent.RecursiveTask:110` |
+
+##### `forEach(BiConsumer)` (`java.util.HashMap`)
+
+|      % | Wall clock samples | Location                 |
+| -----: | -----------------: | ------------------------ |
+| 100.0% |                  1 | `java.util.HashMap:1428` |
 
 #### Callers
 
@@ -400,17 +400,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ------------- | --------------------------------------------------------- |
 | 100.0% |                206 | `vectorSum()` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `mach_msg2_trap` (`libsystem_kernel.dylib`)
-
-|      % | Wall clock samples | Caller               | Location                 |
-| -----: | -----------------: | -------------------- | ------------------------ |
-| 100.0% |                152 | `mach_msg_overwrite` | `libsystem_kernel.dylib` |
-
 ##### `__ulock_wait` (`libsystem_kernel.dylib`)
 
 |      % | Wall clock samples | Caller                    | Location       |
 | -----: | -----------------: | ------------------------- | -------------- |
 | 100.0% |                152 | `CallJavaMainInNewThread` | `libjli.dylib` |
+
+##### `mach_msg2_trap` (`libsystem_kernel.dylib`)
+
+|      % | Wall clock samples | Caller               | Location                 |
+| -----: | -----------------: | -------------------- | ------------------------ |
+| 100.0% |                152 | `mach_msg_overwrite` | `libsystem_kernel.dylib` |
 
 ##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -482,17 +482,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ---------------------- | ----------------------------------- |
 | 100.0% |                 10 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `grow(int)` (`java.util.ArrayList`)
-
-|      % | Wall clock samples | Caller   | Location              |
-| -----: | -----------------: | -------- | --------------------- |
-| 100.0% |                  9 | `grow()` | `java.util.ArrayList` |
-
 ##### `checkIndex(int, int)` (`java.util.Objects`)
 
 |      % | Wall clock samples | Caller     | Location              |
 | -----: | -----------------: | ---------- | --------------------- |
 | 100.0% |                  9 | `get(int)` | `java.util.ArrayList` |
+
+##### `grow(int)` (`java.util.ArrayList`)
+
+|      % | Wall clock samples | Caller   | Location              |
+| -----: | -----------------: | -------- | --------------------- |
+| 100.0% |                  9 | `grow()` | `java.util.ArrayList` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -519,17 +519,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |                  2 | `Unsafe_Park`     | `libjvm.dylib` |
 | 33.3% |                  1 | `_new_array_Java` | `<unknown>`    |
 
-##### `Parker::park` (`libjvm.dylib`)
-
-|      % | Wall clock samples | Caller        | Location       |
-| -----: | -----------------: | ------------- | -------------- |
-| 100.0% |                  2 | `Unsafe_Park` | `libjvm.dylib` |
-
 ##### `ObjArrayAllocator::initialize` (`libjvm.dylib`)
 
 |      % | Wall clock samples | Caller                   | Location       |
 | -----: | -----------------: | ------------------------ | -------------- |
 | 100.0% |                  2 | `MemAllocator::allocate` | `libjvm.dylib` |
+
+##### `Parker::park` (`libjvm.dylib`)
+
+|      % | Wall clock samples | Caller        | Location       |
+| -----: | -----------------: | ------------- | -------------- |
+| 100.0% |                  2 | `Unsafe_Park` | `libjvm.dylib` |
 
 ##### `_pthread_cond_wait` (`libsystem_pthread.dylib`)
 
@@ -543,24 +543,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ----------------------------------------------- | -------------- |
 | 100.0% |                  2 | `Java_java_util_zip_Inflater_inflateBytesBytes` | `libzip.dylib` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % | Wall clock samples | Caller                 | Location                            |
-| -----: | -----------------: | ---------------------- | ----------------------------------- |
-| 100.0% |                  2 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `copyOf(Object[], int)` (`java.util.Arrays`)
 
 |     % | Wall clock samples | Caller      | Location              |
 | ----: | -----------------: | ----------- | --------------------- |
-| 50.0% |                  1 | `toArray()` | `java.util.ArrayList` |
 | 50.0% |                  1 | `grow(int)` | `java.util.ArrayList` |
-
-##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
-
-|      % | Wall clock samples | Caller                              | Location                                    |
-| -----: | -----------------: | ----------------------------------- | ------------------------------------------- |
-| 100.0% |                  2 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+| 50.0% |                  1 | `toArray()` | `java.util.ArrayList` |
 
 ##### `grow()` (`java.util.ArrayList`)
 
@@ -568,29 +556,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ---------------------------- | --------------------- |
 | 100.0% |                  2 | `add(Object, Object[], int)` | `java.util.ArrayList` |
 
-##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
+##### `merge(Object, Object, BiFunction)` (`java.util.HashMap`)
 
-|      % | Wall clock samples | Caller               | Location              |
-| -----: | -----------------: | -------------------- | --------------------- |
-| 100.0% |                  1 | `addAll(Collection)` | `java.util.ArrayList` |
+|      % | Wall clock samples | Caller                              | Location                                    |
+| -----: | -----------------: | ----------------------------------- | ------------------------------------------- |
+| 100.0% |                  2 | `lambda$merge$7(Map, Object, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `java_lang_Thread::set_thread_status` (`libjvm.dylib`)
+##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % | Wall clock samples | Caller                                         | Location       |
-| -----: | -----------------: | ---------------------------------------------- | -------------- |
-| 100.0% |                  1 | `JavaThreadParkedState::JavaThreadParkedState` | `libjvm.dylib` |
+|      % | Wall clock samples | Caller                 | Location                            |
+| -----: | -----------------: | ---------------------- | ----------------------------------- |
+| 100.0% |                  2 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `Method::is_final_method` (`libjvm.dylib`)
+##### `GenericTaskQueueSet<OverflowTaskQueue<ObjArrayTask, (MEMFLAGS)5, 131072u>, (MEMFLAGS)5>::steal_best_of_2` (`libjvm.dylib`)
 
-|      % | Wall clock samples | Caller                                 | Location       |
-| -----: | -----------------: | -------------------------------------- | -------------- |
-| 100.0% |                  1 | `klassVtable::update_inherited_vtable` | `libjvm.dylib` |
-
-##### `java_lang_invoke_MethodHandle::type` (`libjvm.dylib`)
-
-|      % | Wall clock samples | Caller                       | Location       |
-| -----: | -----------------: | ---------------------------- | -------------- |
-| 100.0% |                  1 | `BootstrapInfo::resolve_bsm` | `libjvm.dylib` |
+|      % | Wall clock samples | Caller                             | Location       |
+| -----: | -----------------: | ---------------------------------- | -------------- |
+| 100.0% |                  1 | `G1FullGCMarker::complete_marking` | `libjvm.dylib` |
 
 ##### `InstanceKlass::find_method_index` (`libjvm.dylib`)
 
@@ -598,23 +580,41 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ---------------------------------- | -------------- |
 | 100.0% |                  1 | `InstanceKlass::find_local_method` | `libjvm.dylib` |
 
+##### `Method::is_final_method` (`libjvm.dylib`)
+
+|      % | Wall clock samples | Caller                                 | Location       |
+| -----: | -----------------: | -------------------------------------- | -------------- |
+| 100.0% |                  1 | `klassVtable::update_inherited_vtable` | `libjvm.dylib` |
+
+##### `NativeNMethodBarrier::NativeNMethodBarrier` (`libjvm.dylib`)
+
+|      % | Wall clock samples | Caller                           | Location       |
+| -----: | -----------------: | -------------------------------- | -------------- |
+| 100.0% |                  1 | `BarrierSetNMethod::guard_value` | `libjvm.dylib` |
+
 ##### `VMThread::execute` (`libjvm.dylib`)
 
 |      % | Wall clock samples | Caller                                     | Location       |
 | -----: | -----------------: | ------------------------------------------ | -------------- |
 | 100.0% |                  1 | `G1CollectedHeap::attempt_allocation_slow` | `libjvm.dylib` |
 
-##### `constantPoolHandle::~constantPoolHandle` (`libjvm.dylib`)
-
-|      % | Wall clock samples | Caller                      | Location       |
-| -----: | -----------------: | --------------------------- | -------------- |
-| 100.0% |                  1 | `InstanceKlass::find_field` | `libjvm.dylib` |
-
 ##### `_platform_bzero` (`libsystem_platform.dylib`)
 
 |      % | Wall clock samples | Caller                   | Location       |
 | -----: | -----------------: | ------------------------ | -------------- |
 | 100.0% |                  1 | `MemAllocator::allocate` | `libjvm.dylib` |
+
+##### `arrayof_oop_disjoint_arraycopy` (`<unknown>`)
+
+|      % | Wall clock samples | Caller               | Location              |
+| -----: | -----------------: | -------------------- | --------------------- |
+| 100.0% |                  1 | `addAll(Collection)` | `java.util.ArrayList` |
+
+##### `constantPoolHandle::~constantPoolHandle` (`libjvm.dylib`)
+
+|      % | Wall clock samples | Caller                      | Location       |
+| -----: | -----------------: | --------------------------- | -------------- |
+| 100.0% |                  1 | `InstanceKlass::find_field` | `libjvm.dylib` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -628,41 +628,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ----------- | ------------------------------------------------------ |
 | 100.0% |                  1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
-
-|      % | Wall clock samples | Caller      | Location                                               |
-| -----: | -----------------: | ----------- | ------------------------------------------------------ |
-| 100.0% |                  1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
-
 ##### `combineResults(Object, Object)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
 |      % | Wall clock samples | Caller      | Location                                               |
 | -----: | -----------------: | ----------- | ------------------------------------------------------ |
 | 100.0% |                  1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
+##### `createSubtask(int, int)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-|      % | Wall clock samples | Caller     | Location                            |
-| -----: | -----------------: | ---------- | ----------------------------------- |
-| 100.0% |                  1 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
+|      % | Wall clock samples | Caller      | Location                                               |
+| -----: | -----------------: | ----------- | ------------------------------------------------------ |
+| 100.0% |                  1 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
+##### `<init>(HashMap)` (`java.util.HashMap$EntryIterator`)
 
-|      % | Wall clock samples | Caller                              | Location                            |
-| -----: | -----------------: | ----------------------------------- | ----------------------------------- |
-| 100.0% |                  1 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+|      % | Wall clock samples | Caller       | Location                     |
+| -----: | -----------------: | ------------ | ---------------------------- |
+| 100.0% |                  1 | `iterator()` | `java.util.HashMap$EntrySet` |
 
-##### `isNamed()` (`java.lang.Module`)
+##### `<init>(HashMap)` (`java.util.HashMap$HashIterator`)
 
-|      % | Wall clock samples | Caller       | Location            |
-| -----: | -----------------: | ------------ | ------------------- |
-| 100.0% |                  1 | `isSealed()` | `java.lang.Package` |
-
-##### `forEach(BiConsumer)` (`java.util.HashMap`)
-
-|      % | Wall clock samples | Caller            | Location                                    |
-| -----: | -----------------: | ----------------- | ------------------------------------------- |
-| 100.0% |                  1 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
+|      % | Wall clock samples | Caller            | Location                          |
+| -----: | -----------------: | ----------------- | --------------------------------- |
+| 100.0% |                  1 | `<init>(HashMap)` | `java.util.HashMap$EntryIterator` |
 
 ##### `addAll(Collection)` (`java.util.ArrayList`)
 
@@ -670,17 +658,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | -----------------: | ---------------------------- | ------------------------------------------- |
 | 100.0% |                  1 | `lambda$merge$6(List, List)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
-##### `signalWork()` (`java.util.concurrent.ForkJoinPool`)
+##### `boxed()` (`java.util.stream.DoublePipeline`)
 
-|      % | Wall clock samples | Caller                                      | Location                                      |
-| -----: | -----------------: | ------------------------------------------- | --------------------------------------------- |
-| 100.0% |                  1 | `push(ForkJoinTask, ForkJoinPool, boolean)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|      % | Wall clock samples | Caller            | Location                                               |
+| -----: | -----------------: | ----------------- | ------------------------------------------------------ |
+| 100.0% |                  1 | `boxed(double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `newLength(int, int, int)` (`jdk.internal.util.ArraysSupport`)
+##### `characteristics()` (`java.util.stream.Streams$RangeIntSpliterator`)
 
-|      % | Wall clock samples | Caller      | Location              |
-| -----: | -----------------: | ----------- | --------------------- |
-| 100.0% |                  1 | `grow(int)` | `java.util.ArrayList` |
+|      % | Wall clock samples | Caller                  | Location                |
+| -----: | -----------------: | ----------------------- | ----------------------- |
+| 100.0% |                  1 | `getExactSizeIfKnown()` | `java.util.Spliterator` |
+
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
+
+|      % | Wall clock samples | Caller     | Location                            |
+| -----: | -----------------: | ---------- | ----------------------------------- |
+| 100.0% |                  1 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
+
+##### `forEach(BiConsumer)` (`java.util.HashMap`)
+
+|      % | Wall clock samples | Caller            | Location                                    |
+| -----: | -----------------: | ----------------- | ------------------------------------------- |
+| 100.0% |                  1 | `merge(Map, Map)` | `org.renaissance.jdk.concurrent.JavaKMeans` |
 
 ### Total wall clock samples
 
@@ -693,8 +693,8 @@ Functions with the most samples collected within the function and its callees.
 | 52.9% |              3,273 | `__psynch_cvwait`                                    | `libsystem_kernel.dylib`                               |
 | 51.0% |              3,155 | `Thread::call_run`                                   | `libjvm.dylib`                                         |
 | 51.0% |              3,155 | `thread_native_entry`                                | `libjvm.dylib`                                         |
-| 31.8% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                    |
 | 31.8% |              1,968 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`            |
+| 31.8% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                    |
 | 27.3% |              1,686 | `PlatformMonitor::wait`                              | `libjvm.dylib`                                         |
 | 23.5% |              1,455 | `semaphore_wait_trap`                                | `libsystem_kernel.dylib`                               |
 | 22.4% |              1,386 | `awaitDone(int, long)`                               | `java.util.concurrent.ForkJoinTask`                    |
@@ -734,9 +734,9 @@ Categories accounting for at least 1.0% of self samples.
 |  4.9% |                304 | `JLI_Launch`                            | `libjli.dylib`            |
 |  4.9% |                304 | `main`                                  | `java`                    |
 |  2.5% |                154 | `PlatformEvent::park`                   | `libjvm.dylib`            |
-|  2.5% |                152 | `os::signal_wait`                       | `libjvm.dylib`            |
-|  2.5% |                152 | `signal_thread_entry`                   | `libjvm.dylib`            |
-|  2.5% |                152 | `ServiceThread::service_thread_entry`   | `libjvm.dylib`            |
+|  2.5% |                152 | `CFRunLoopRunSpecific`                  | `CoreFoundation`          |
+|  2.5% |                152 | `CallJavaMainInNewThread`               | `libjli.dylib`            |
+|  2.5% |                152 | `ContinueInNewThread`                   | `libjli.dylib`            |
 
 ##### Ours
 
@@ -745,9 +745,9 @@ Categories accounting for at least 1.0% of self samples.
 | 20.6% |              1,272 | `compute()`                                                                                                            | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`                 |
 |  7.7% |                475 | `computeDirectly(): Map`                                                                                               | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  7.7% |                475 | `computeDirectly(): Object`                                                                                            | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
-|  5.9% |                368 | `vectorSum()`                                                                                                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
-|  5.9% |                368 | `computeDirectly(): double[]`                                                                                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 |  5.9% |                368 | `computeDirectly(): Object`                                                                                            | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+|  5.9% |                368 | `computeDirectly(): double[]`                                                                                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
+|  5.9% |                368 | `vectorSum()`                                                                                                          | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 |  5.6% |                347 | `findNearestCentroid()`                                                                                                | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 |  3.7% |                230 | `accumulate(Double[], double[])`                                                                                       | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`              |
 |  3.6% |                225 | `distance(Double[], Double[])`                                                                                         | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
@@ -758,17 +758,17 @@ Categories accounting for at least 1.0% of self samples.
 |  2.4% |                150 | `launchHarnessClass(String, String[])`                                                                                 | `org.renaissance.core.Launcher`                                        |
 |  2.4% |                150 | `main(String[])`                                                                                                       | `org.renaissance.core.Launcher`                                        |
 |  2.4% |                149 | `loadAndInvokeHarnessClass(ModuleLoader, String, String[])`                                                            | `org.renaissance.core.Launcher`                                        |
-|  2.4% |                148 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite$`                            |
 |  2.4% |                148 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite`                             |
-|  2.3% |                145 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$`                            |
+|  2.4% |                148 | `main(String[])`                                                                                                       | `org.renaissance.harness.RenaissanceSuite$`                            |
 |  2.3% |                145 | `applyVoid(Object)`                                                                                                    | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208` |
+|  2.3% |                145 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$`                            |
 
 ##### Standard library
 
 |     % | Wall clock samples | Function                                                  | Location                                      |
 | ----: | -----------------: | --------------------------------------------------------- | --------------------------------------------- |
-| 31.8% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
 | 31.8% |              1,968 | `run()`                                                   | `java.util.concurrent.ForkJoinWorkerThread`   |
+| 31.8% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
 | 22.4% |              1,386 | `awaitDone(int, long)`                                    | `java.util.concurrent.ForkJoinTask`           |
 | 20.9% |              1,291 | `park(boolean, long)`                                     | `jdk.internal.misc.Unsafe`                    |
 | 20.7% |              1,282 | `scan(ForkJoinPool$WorkQueue, int, int)`                  | `java.util.concurrent.ForkJoinPool`           |
@@ -781,12 +781,12 @@ Categories accounting for at least 1.0% of self samples.
 | 11.0% |                680 | `awaitWork(ForkJoinPool$WorkQueue)`                       | `java.util.concurrent.ForkJoinPool`           |
 |  4.8% |                297 | `invoke()`                                                | `java.util.concurrent.ForkJoinTask`           |
 |  4.5% |                280 | `helpJoin(ForkJoinTask, ForkJoinPool$WorkQueue, boolean)` | `java.util.concurrent.ForkJoinPool`           |
-|  2.5% |                152 | `waitForReferencePendingList()`                           | `java.lang.ref.Reference`                     |
+|  2.5% |                152 | `await()`                                                 | `java.lang.ref.NativeReferenceQueue`          |
 |  2.5% |                152 | `processPendingReferences()`                              | `java.lang.ref.Reference`                     |
+|  2.5% |                152 | `remove()`                                                | `java.lang.ref.NativeReferenceQueue`          |
+|  2.5% |                152 | `remove0()`                                               | `java.lang.ref.ReferenceQueue`                |
+|  2.5% |                152 | `run()`                                                   | `java.lang.ref.Finalizer$FinalizerThread`     |
 |  2.5% |                152 | `run()`                                                   | `java.lang.ref.Reference$ReferenceHandler`    |
-|  2.5% |                152 | `wait0(long)`                                             | `java.lang.Object`                            |
-|  2.5% |                152 | `wait(long)`                                              | `java.lang.Object`                            |
-|  2.5% |                152 | `wait()`                                                  | `java.lang.Object`                            |
 
 ##### Unknown
 
@@ -922,13 +922,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `Monitor::wait_without_safepoint_check` (`libjvm.dylib`)
 
-|     % | Wall clock samples | Caller                                                   | Location       |
-| ----: | -----------------: | -------------------------------------------------------- | -------------- |
-| 12.5% |                152 | `ServiceThread::service_thread_entry`                    | `libjvm.dylib` |
-| 12.5% |                152 | `G1ConcurrentMarkThread::run_service`                    | `libjvm.dylib` |
-| 12.5% |                152 | `MonitorDeflationThread::monitor_deflation_thread_entry` | `libjvm.dylib` |
-| 12.5% |                152 | `WatcherThread::sleep`                                   | `libjvm.dylib` |
-| 12.5% |                152 | `G1ServiceThread::wait_for_task`                         | `libjvm.dylib` |
+|     % | Wall clock samples | Caller                                                        | Location       |
+| ----: | -----------------: | ------------------------------------------------------------- | -------------- |
+| 12.5% |                152 | `G1ConcurrentMarkThread::run_service`                         | `libjvm.dylib` |
+| 12.5% |                152 | `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` | `libjvm.dylib` |
+| 12.5% |                152 | `G1ServiceThread::wait_for_task`                              | `libjvm.dylib` |
+| 12.5% |                152 | `MonitorDeflationThread::monitor_deflation_thread_entry`      | `libjvm.dylib` |
+| 12.5% |                152 | `ServiceThread::service_thread_entry`                         | `libjvm.dylib` |
 
 ##### `park()` (`java.util.concurrent.locks.LockSupport`)
 
@@ -981,11 +981,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------ | -------------- |
 | 100.0% |                456 | `Thread::call_run` | `libjvm.dylib` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Wall clock samples | Caller                        | Location                                                  |
-| -----: | -----------------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |                368 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|      % | Wall clock samples | Caller      | Location                                               |
+| -----: | -----------------: | ----------- | ------------------------------------------------------ |
+| 100.0% |                368 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -993,11 +993,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | --------------------------- | --------------------------------------------------------- |
 | 100.0% |                368 | `computeDirectly(): Object` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Wall clock samples | Caller      | Location                                               |
-| -----: | -----------------: | ----------- | ------------------------------------------------------ |
-| 100.0% |                368 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+|      % | Wall clock samples | Caller                        | Location                                                  |
+| -----: | -----------------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |                368 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1015,8 +1015,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 |     % | Wall clock samples | Caller       | Location       |
 | ----: | -----------------: | ------------ | -------------- |
-| 50.0% |                152 | `unknown`    | `<unknown>`    |
 | 50.0% |                152 | `apple_main` | `libjli.dylib` |
+| 50.0% |                152 | `unknown`    | `<unknown>`    |
 
 ##### `invoke()` (`java.util.concurrent.ForkJoinTask`)
 
@@ -1074,29 +1074,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 98.7% |                152 | `ObjectMonitor::wait`   | `libjvm.dylib` |
 |  1.3% |                  2 | `ObjectMonitor::EnterI` | `libjvm.dylib` |
 
-##### `os::signal_wait` (`libjvm.dylib`)
+##### `CFRunLoopRunSpecific` (`CoreFoundation`)
+
+|      % | Wall clock samples | Caller                       | Location       |
+| -----: | -----------------: | ---------------------------- | -------------- |
+| 100.0% |                152 | `CreateExecutionEnvironment` | `libjli.dylib` |
+
+##### `CallJavaMainInNewThread` (`libjli.dylib`)
 
 |      % | Wall clock samples | Caller                | Location       |
 | -----: | -----------------: | --------------------- | -------------- |
-| 100.0% |                152 | `signal_thread_entry` | `libjvm.dylib` |
+| 100.0% |                152 | `ContinueInNewThread` | `libjli.dylib` |
 
-##### `signal_thread_entry` (`libjvm.dylib`)
+##### `ContinueInNewThread` (`libjli.dylib`)
 
-|      % | Wall clock samples | Caller                          | Location       |
-| -----: | -----------------: | ------------------------------- | -------------- |
-| 100.0% |                152 | `JavaThread::thread_main_inner` | `libjvm.dylib` |
+|      % | Wall clock samples | Caller       | Location       |
+| -----: | -----------------: | ------------ | -------------- |
+| 100.0% |                152 | `JLI_Launch` | `libjli.dylib` |
 
-##### `ServiceThread::service_thread_entry` (`libjvm.dylib`)
+##### `await()` (`java.lang.ref.NativeReferenceQueue`)
 
-|      % | Wall clock samples | Caller                          | Location       |
-| -----: | -----------------: | ------------------------------- | -------------- |
-| 100.0% |                152 | `JavaThread::thread_main_inner` | `libjvm.dylib` |
-
-##### `waitForReferencePendingList()` (`java.lang.ref.Reference`)
-
-|      % | Wall clock samples | Caller                       | Location                  |
-| -----: | -----------------: | ---------------------------- | ------------------------- |
-| 100.0% |                152 | `processPendingReferences()` | `java.lang.ref.Reference` |
+|      % | Wall clock samples | Caller      | Location                       |
+| -----: | -----------------: | ----------- | ------------------------------ |
+| 100.0% |                152 | `remove0()` | `java.lang.ref.ReferenceQueue` |
 
 ##### `processPendingReferences()` (`java.lang.ref.Reference`)
 
@@ -1104,23 +1104,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------- | ------------------------------------------ |
 | 100.0% |                152 | `run()` | `java.lang.ref.Reference$ReferenceHandler` |
 
-##### `wait0(long)` (`java.lang.Object`)
+##### `remove()` (`java.lang.ref.NativeReferenceQueue`)
 
-|      % | Wall clock samples | Caller       | Location           |
-| -----: | -----------------: | ------------ | ------------------ |
-| 100.0% |                152 | `wait(long)` | `java.lang.Object` |
+|      % | Wall clock samples | Caller  | Location                                  |
+| -----: | -----------------: | ------- | ----------------------------------------- |
+| 100.0% |                152 | `run()` | `java.lang.ref.Finalizer$FinalizerThread` |
 
-##### `wait(long)` (`java.lang.Object`)
+##### `remove0()` (`java.lang.ref.ReferenceQueue`)
 
-|      % | Wall clock samples | Caller   | Location           |
-| -----: | -----------------: | -------- | ------------------ |
-| 100.0% |                152 | `wait()` | `java.lang.Object` |
-
-##### `wait()` (`java.lang.Object`)
-
-|      % | Wall clock samples | Caller    | Location                             |
-| -----: | -----------------: | --------- | ------------------------------------ |
-| 100.0% |                152 | `await()` | `java.lang.ref.NativeReferenceQueue` |
+|      % | Wall clock samples | Caller     | Location                             |
+| -----: | -----------------: | ---------- | ------------------------------------ |
+| 100.0% |                152 | `remove()` | `java.lang.ref.NativeReferenceQueue` |
 
 ##### `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`)
 
@@ -1134,29 +1128,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | -------------------------------------- | ------------------------------- |
 | 100.0% |                149 | `launchHarnessClass(String, String[])` | `org.renaissance.core.Launcher` |
 
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
-
-|      % | Wall clock samples | Caller           | Location                                   |
-| -----: | -----------------: | ---------------- | ------------------------------------------ |
-| 100.0% |                148 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
-
 ##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
 
 |      % | Wall clock samples | Caller                         | Location                                             |
 | -----: | -----------------: | ------------------------------ | ---------------------------------------------------- |
 | 100.0% |                148 | `invokeStatic(Object, Object)` | `java.lang.invoke.LambdaForm$DMH.0x0000007001004800` |
 
-##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
 
-|      % | Wall clock samples | Caller              | Location                                                               |
-| -----: | -----------------: | ------------------- | ---------------------------------------------------------------------- |
-| 100.0% |                145 | `applyVoid(Object)` | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208` |
+|      % | Wall clock samples | Caller           | Location                                   |
+| -----: | -----------------: | ---------------- | ------------------------------------------ |
+| 100.0% |                148 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite` |
 
 ##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208`)
 
 |      % | Wall clock samples | Caller                     | Location                             |
 | -----: | -----------------: | -------------------------- | ------------------------------------ |
 | 100.0% |                145 | `apply(Object): BoxedUnit` | `scala.runtime.function.JProcedure1` |
+
+##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
+
+|      % | Wall clock samples | Caller              | Location                                                               |
+| -----: | -----------------: | ------------------- | ---------------------------------------------------------------------- |
+| 100.0% |                145 | `applyVoid(Object)` | `org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208` |
 
 #### Callees
 
@@ -1183,8 +1177,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 41.3% |              1,304 | `WorkerThread::run`             | `libjvm.dylib` |
 | 34.6% |              1,091 | `JavaThread::thread_main_inner` | `libjvm.dylib` |
 | 14.5% |                456 | `ConcurrentGCThread::run`       | `libjvm.dylib` |
-|  4.8% |                152 | `WatcherThread::run`            | `libjvm.dylib` |
 |  4.8% |                152 | `VMThread::run`                 | `libjvm.dylib` |
+|  4.8% |                152 | `WatcherThread::run`            | `libjvm.dylib` |
 
 ##### `thread_native_entry` (`libjvm.dylib`)
 
@@ -1192,18 +1186,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------ | -------------- |
 | 100.0% |              3,155 | `Thread::call_run` | `libjvm.dylib` |
 
+##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
+
+|      % | Wall clock samples | Callee                              | Location                            |
+| -----: | -----------------: | ----------------------------------- | ----------------------------------- |
+| 100.0% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
 |     % | Wall clock samples | Callee                                   | Location                            |
 | ----: | -----------------: | ---------------------------------------- | ----------------------------------- |
 | 65.1% |              1,282 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
 | 34.6% |                680 | `awaitWork(ForkJoinPool$WorkQueue)`      | `java.util.concurrent.ForkJoinPool` |
-
-##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
-
-|      % | Wall clock samples | Callee                              | Location                            |
-| -----: | -----------------: | ----------------------------------- | ----------------------------------- |
-| 100.0% |              1,968 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `PlatformMonitor::wait` (`libjvm.dylib`)
 
@@ -1248,8 +1242,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Wall clock samples | Callee                        | Location                  |
 | ----: | -----------------: | ----------------------------- | ------------------------- |
 | 99.5% |              1,282 | `__psynch_cvwait`             | `libsystem_kernel.dylib`  |
-|  0.2% |                  2 | `_pthread_cond_wait`          | `libsystem_pthread.dylib` |
 |  0.2% |                  2 | `SafepointMechanism::process` | `libjvm.dylib`            |
+|  0.2% |                  2 | `_pthread_cond_wait`          | `libsystem_pthread.dylib` |
 
 ##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1317,9 +1311,9 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Wall clock samples | Callee                                                   | Location       |
 | ----: | -----------------: | -------------------------------------------------------- | -------------- |
 | 30.7% |                335 | `CompileBroker::compiler_thread_loop`                    | `libjvm.dylib` |
-| 13.9% |                152 | `signal_thread_entry`                                    | `libjvm.dylib` |
-| 13.9% |                152 | `ServiceThread::service_thread_entry`                    | `libjvm.dylib` |
 | 13.9% |                152 | `MonitorDeflationThread::monitor_deflation_thread_entry` | `libjvm.dylib` |
+| 13.9% |                152 | `ServiceThread::service_thread_entry`                    | `libjvm.dylib` |
+| 13.9% |                152 | `signal_thread_entry`                                    | `libjvm.dylib` |
 | 13.7% |                150 | `JvmtiAgentThread::start_function_wrapper`               | `libjvm.dylib` |
 
 ##### `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
@@ -1353,15 +1347,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Wall clock samples | Callee                                  | Location       |
 | ----: | -----------------: | --------------------------------------- | -------------- |
 | 33.3% |                152 | `G1ConcurrentMarkThread::run_service`   | `libjvm.dylib` |
-| 33.3% |                152 | `G1ServiceThread::run_service`          | `libjvm.dylib` |
 | 33.3% |                152 | `G1ConcurrentRefineThread::run_service` | `libjvm.dylib` |
+| 33.3% |                152 | `G1ServiceThread::run_service`          | `libjvm.dylib` |
 
-##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|     % | Wall clock samples | Callee                           | Location                                                  |
-| ----: | -----------------: | -------------------------------- | --------------------------------------------------------- |
-| 62.5% |                230 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
-|  5.7% |                 21 | `get(int)`                       | `java.util.ArrayList`                                     |
+|      % | Wall clock samples | Callee                        | Location                                                  |
+| -----: | -----------------: | ----------------------------- | --------------------------------------------------------- |
+| 100.0% |                368 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
 ##### `computeDirectly(): double[]` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
@@ -1369,11 +1362,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------- | --------------------------------------------------------- |
 | 100.0% |                368 | `vectorSum()` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
 
-##### `computeDirectly(): Object` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
+##### `vectorSum()` (`org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask`)
 
-|      % | Wall clock samples | Callee                        | Location                                                  |
-| -----: | -----------------: | ----------------------------- | --------------------------------------------------------- |
-| 100.0% |                368 | `computeDirectly(): double[]` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|     % | Wall clock samples | Callee                           | Location                                                  |
+| ----: | -----------------: | -------------------------------- | --------------------------------------------------------- |
+| 62.5% |                230 | `accumulate(Double[], double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$VectorSumTask` |
+|  5.7% |                 21 | `get(int)`                       | `java.util.ArrayList`                                     |
 
 ##### `findNearestCentroid()` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -1387,8 +1381,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Wall clock samples | Callee                       | Location       |
 | ----: | -----------------: | ---------------------------- | -------------- |
-| 50.0% |                152 | `CreateExecutionEnvironment` | `libjli.dylib` |
 | 50.0% |                152 | `ContinueInNewThread`        | `libjli.dylib` |
+| 50.0% |                152 | `CreateExecutionEnvironment` | `libjli.dylib` |
 
 ##### `main` (`java`)
 
@@ -1454,29 +1448,29 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ----------------- | ------------------------ |
 | 100.0% |                154 | `__psynch_cvwait` | `libsystem_kernel.dylib` |
 
-##### `os::signal_wait` (`libjvm.dylib`)
+##### `CFRunLoopRunSpecific` (`CoreFoundation`)
 
-|      % | Wall clock samples | Callee                | Location                 |
-| -----: | -----------------: | --------------------- | ------------------------ |
-| 100.0% |                152 | `semaphore_wait_trap` | `libsystem_kernel.dylib` |
+|      % | Wall clock samples | Callee           | Location         |
+| -----: | -----------------: | ---------------- | ---------------- |
+| 100.0% |                152 | `__CFRunLoopRun` | `CoreFoundation` |
 
-##### `signal_thread_entry` (`libjvm.dylib`)
+##### `CallJavaMainInNewThread` (`libjli.dylib`)
 
-|      % | Wall clock samples | Callee            | Location       |
-| -----: | -----------------: | ----------------- | -------------- |
-| 100.0% |                152 | `os::signal_wait` | `libjvm.dylib` |
+|      % | Wall clock samples | Callee         | Location                 |
+| -----: | -----------------: | -------------- | ------------------------ |
+| 100.0% |                152 | `__ulock_wait` | `libsystem_kernel.dylib` |
 
-##### `ServiceThread::service_thread_entry` (`libjvm.dylib`)
+##### `ContinueInNewThread` (`libjli.dylib`)
 
-|      % | Wall clock samples | Callee                                  | Location       |
-| -----: | -----------------: | --------------------------------------- | -------------- |
-| 100.0% |                152 | `Monitor::wait_without_safepoint_check` | `libjvm.dylib` |
+|      % | Wall clock samples | Callee                    | Location       |
+| -----: | -----------------: | ------------------------- | -------------- |
+| 100.0% |                152 | `CallJavaMainInNewThread` | `libjli.dylib` |
 
-##### `waitForReferencePendingList()` (`java.lang.ref.Reference`)
+##### `await()` (`java.lang.ref.NativeReferenceQueue`)
 
-|      % | Wall clock samples | Callee                            | Location       |
-| -----: | -----------------: | --------------------------------- | -------------- |
-| 100.0% |                152 | `JVM_WaitForReferencePendingList` | `libjvm.dylib` |
+|      % | Wall clock samples | Callee   | Location           |
+| -----: | -----------------: | -------- | ------------------ |
+| 100.0% |                152 | `wait()` | `java.lang.Object` |
 
 ##### `processPendingReferences()` (`java.lang.ref.Reference`)
 
@@ -1484,29 +1478,29 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | -----------------: | ------------------------------- | ------------------------- |
 | 100.0% |                152 | `waitForReferencePendingList()` | `java.lang.ref.Reference` |
 
+##### `remove()` (`java.lang.ref.NativeReferenceQueue`)
+
+|      % | Wall clock samples | Callee      | Location                       |
+| -----: | -----------------: | ----------- | ------------------------------ |
+| 100.0% |                152 | `remove0()` | `java.lang.ref.ReferenceQueue` |
+
+##### `remove0()` (`java.lang.ref.ReferenceQueue`)
+
+|      % | Wall clock samples | Callee    | Location                             |
+| -----: | -----------------: | --------- | ------------------------------------ |
+| 100.0% |                152 | `await()` | `java.lang.ref.NativeReferenceQueue` |
+
+##### `run()` (`java.lang.ref.Finalizer$FinalizerThread`)
+
+|      % | Wall clock samples | Callee     | Location                             |
+| -----: | -----------------: | ---------- | ------------------------------------ |
+| 100.0% |                152 | `remove()` | `java.lang.ref.NativeReferenceQueue` |
+
 ##### `run()` (`java.lang.ref.Reference$ReferenceHandler`)
 
 |      % | Wall clock samples | Callee                       | Location                  |
 | -----: | -----------------: | ---------------------------- | ------------------------- |
 | 100.0% |                152 | `processPendingReferences()` | `java.lang.ref.Reference` |
-
-##### `wait0(long)` (`java.lang.Object`)
-
-|      % | Wall clock samples | Callee            | Location       |
-| -----: | -----------------: | ----------------- | -------------- |
-| 100.0% |                152 | `JVM_MonitorWait` | `libjvm.dylib` |
-
-##### `wait(long)` (`java.lang.Object`)
-
-|      % | Wall clock samples | Callee        | Location           |
-| -----: | -----------------: | ------------- | ------------------ |
-| 100.0% |                152 | `wait0(long)` | `java.lang.Object` |
-
-##### `wait()` (`java.lang.Object`)
-
-|      % | Wall clock samples | Callee       | Location           |
-| -----: | -----------------: | ------------ | ------------------ |
-| 100.0% |                152 | `wait(long)` | `java.lang.Object` |
 
 ##### `launchHarnessClass(String, String[])` (`org.renaissance.core.Launcher`)
 
@@ -1528,6 +1522,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.3% |                148 | `invoke(Object, Object[])`           | `java.lang.reflect.Method`          |
 |  0.7% |                  1 | `createClassLoaderForModule(String)` | `org.renaissance.core.ModuleLoader` |
 
+##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
+
+|      % | Wall clock samples | Callee           | Location                                    |
+| -----: | -----------------: | ---------------- | ------------------------------------------- |
+| 100.0% |                148 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
+
 ##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite$`)
 
 |     % | Wall clock samples | Callee                                                                        | Location                                    |
@@ -1537,11 +1537,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  0.7% |                  1 | `<init>(Map)`                                                                 | `org.renaissance.harness.ConfigParser`      |
 |  0.7% |                  1 | `selectBenchmarks(BenchmarkSuite, Seq)`                                       | `org.renaissance.harness.RenaissanceSuite$` |
 
-##### `main(String[])` (`org.renaissance.harness.RenaissanceSuite`)
+##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208`)
 
-|      % | Wall clock samples | Callee           | Location                                    |
-| -----: | -----------------: | ---------------- | ------------------------------------------- |
-| 100.0% |                148 | `main(String[])` | `org.renaissance.harness.RenaissanceSuite$` |
+|      % | Wall clock samples | Callee                                                                                                                 | Location                                    |
+| -----: | -----------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 100.0% |                145 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
 
 ##### `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`)
 
@@ -1549,12 +1549,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | -----------------: | -------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | 99.3% |                144 | `executeBenchmark()`                                                                         | `org.renaissance.harness.ExecutionDriver` |
 |  0.7% |                  1 | `create(BenchmarkSuite, BenchmarkDescriptor, EventDispatcher, Plugin$ExecutionPolicy, long)` | `org.renaissance.harness.ExecutionDriver` |
-
-##### `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208`)
-
-|      % | Wall clock samples | Callee                                                                                                                 | Location                                    |
-| -----: | -----------------: | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| 100.0% |                145 | `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` | `org.renaissance.harness.RenaissanceSuite$` |
 
 ## Hottest call stacks
 
@@ -1565,20 +1559,20 @@ Call stacks with the most samples collected in their leaf frame.
 | 20.8% |              1,286 | `semaphore_wait_trap` (`libsystem_kernel.dylib`) ← `WorkerThread::run` (`libjvm.dylib`) ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 10.6% |                654 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitWork(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  5.2% |                320 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait` ← `CompileQueue::get` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  2.5% |                152 | `semaphore_wait_trap` (`libsystem_kernel.dylib`) ← `os::signal_wait` (`libjvm.dylib`) ← `signal_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `ServiceThread::service_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|  2.5% |                152 | `mach_msg2_trap` (`libsystem_kernel.dylib`) ← `mach_msg_overwrite` ← `mach_msg` ← `__CFRunLoopServiceMachPort` (`CoreFoundation`) ← `__CFRunLoopRun` ← `CFRunLoopRunSpecific` ← `CreateExecutionEnvironment` (`libjli.dylib`) ← `JLI_Launch` ← `main` (`java`) ← `unknown`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1ConcurrentMarkThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `MonitorDeflationThread::monitor_deflation_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `WatcherThread::sleep` ← `WatcherThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait` ← `JVM_WaitForReferencePendingList` ← `waitForReferencePendingList()` (`java.lang.ref.Reference`) ← `processPendingReferences()` ← `run()` (`java.lang.ref.Reference$ReferenceHandler`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|  2.5% |                152 | `__ulock_wait` (`libsystem_kernel.dylib`) ← `CallJavaMainInNewThread` (`libjli.dylib`) ← `ContinueInNewThread` ← `JLI_Launch` ← `main` (`java`) ← `apple_main` (`libjli.dylib`) ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1ServiceThread::wait_for_task` ← `G1ServiceThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` ← `G1ConcurrentRefineThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 |  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformEvent::park` (`libjvm.dylib`) ← `ObjectMonitor::wait` ← `ObjectSynchronizer::wait` ← `JVM_MonitorWait` ← `wait0(long)` (`java.lang.Object`) ← `wait(long)` ← `wait()` ← `await()` (`java.lang.ref.NativeReferenceQueue`) ← `remove0()` (`java.lang.ref.ReferenceQueue`) ← `remove()` (`java.lang.ref.NativeReferenceQueue`) ← `run()` (`java.lang.ref.Finalizer$FinalizerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait` ← `JVM_WaitForReferencePendingList` ← `waitForReferencePendingList()` (`java.lang.ref.Reference`) ← `processPendingReferences()` ← `run()` (`java.lang.ref.Reference$ReferenceHandler`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1ConcurrentMarkThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1PrimaryConcurrentRefineThread::wait_for_completed_buffers` ← `G1ConcurrentRefineThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `G1ServiceThread::wait_for_task` ← `G1ServiceThread::run_service` ← `ConcurrentGCThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `MonitorDeflationThread::monitor_deflation_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `ServiceThread::service_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|  2.5% |                152 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `WatcherThread::sleep` ← `WatcherThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  2.5% |                152 | `__ulock_wait` (`libsystem_kernel.dylib`) ← `CallJavaMainInNewThread` (`libjli.dylib`) ← `ContinueInNewThread` ← `JLI_Launch` ← `main` (`java`) ← `apple_main` (`libjli.dylib`) ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  2.5% |                152 | `mach_msg2_trap` (`libsystem_kernel.dylib`) ← `mach_msg_overwrite` ← `mach_msg` ← `__CFRunLoopServiceMachPort` (`CoreFoundation`) ← `__CFRunLoopRun` ← `CFRunLoopRunSpecific` ← `CreateExecutionEnvironment` (`libjli.dylib`) ← `JLI_Launch` ← `main` (`java`) ← `unknown`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|  2.5% |                152 | `semaphore_wait_trap` (`libsystem_kernel.dylib`) ← `os::signal_wait` (`libjvm.dylib`) ← `signal_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  2.4% |                150 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `parkNanos(Object, long)` (`java.util.concurrent.locks.LockSupport`) ← `await(long, TimeUnit)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`) ← `await(long)` (`java.lang.ref.ReferenceQueue`) ← `remove0(long)` ← `remove(long)` ← `run()` (`jdk.internal.ref.CleanerImpl`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()` ← `run()` (`jdk.internal.misc.InnocuousThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  2.4% |                150 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Profiler::timerLoop` (`libasyncProfiler.dylib`) ← `JvmtiAgentThread::start_function_wrapper` (`libjvm.dylib`) ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  2.4% |                150 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `NotificationThread::notification_thread_entry` ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|  2.4% |                150 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Profiler::timerLoop` (`libasyncProfiler.dylib`) ← `JvmtiAgentThread::start_function_wrapper` (`libjvm.dylib`) ← `JavaThread::thread_main_inner` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |  2.4% |                146 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `PlatformMonitor::wait` (`libjvm.dylib`) ← `Monitor::wait_without_safepoint_check` ← `VMThread::wait_for_operation` ← `VMThread::run` ← `Thread::call_run` ← `thread_native_entry` ← `_pthread_start` (`libsystem_pthread.dylib`) ← `thread_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |  2.2% |                139 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `get()` ← `run(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `$anonfun$1(int)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `$anonfun$adapted$1(Object)` ← `apply(Object)` (`org.renaissance.jdk.concurrent.FjKmeans$$Lambda.0x000000700117ae68`) ← `map(Function1)` (`scala.collection.immutable.Range`) ← `run(BenchmarkContext)` (`org.renaissance.jdk.concurrent.FjKmeans`) ← `executeOperation(int)` (`org.renaissance.harness.ExecutionDriver`) ← `executeBenchmark()` ← `runBenchmarks$$anonfun$1(BenchmarkSuite, Plugin$ExecutionPolicy, EventDispatcher, Buffer, long, BenchmarkDescriptor)` (`org.renaissance.harness.RenaissanceSuite$`) ← `applyVoid(Object)` (`org.renaissance.harness.RenaissanceSuite$$$Lambda.0x000000700111f208`) ← `apply(Object): BoxedUnit` (`scala.runtime.function.JProcedure1`) ← `apply(Object): Object` ← `foreach(Function1)` (`scala.collection.immutable.List`) ← `runBenchmarks(BenchmarkSuite, Seq, Plugin$ExecutionPolicy, EventDispatcher)` (`org.renaissance.harness.RenaissanceSuite$`) ← `main(String[])` ← `main(String[])` (`org.renaissance.harness.RenaissanceSuite`) ← `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$DMH.0x0000007001004800`) ← `invoke(Object, Object, Object)` (`java.lang.invoke.LambdaForm$MH.0x0000007001009800`) ← `invokeExact_MT(Object, Object, Object, Object)` (`java.lang.invoke.Invokers$Holder`) ← `invokeImpl(Object, Object[])` (`jdk.internal.reflect.DirectMethodHandleAccessor`) ← `invoke(Object, Object[])` ← `invoke(Object, Object[])` (`java.lang.reflect.Method`) ← `loadAndInvokeHarnessClass(ModuleLoader, String, String[])` (`org.renaissance.core.Launcher`) ← `launchHarnessClass(String, String[])` ← `main(String[])` |
 |  1.6% |                101 | `__psynch_cvwait` (`libsystem_kernel.dylib`) ← `Parker::park` (`libjvm.dylib`) ← `Unsafe_Park` ← `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park()` (`java.util.concurrent.locks.LockSupport`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

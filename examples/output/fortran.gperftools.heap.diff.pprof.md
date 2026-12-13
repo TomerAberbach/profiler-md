@@ -300,10 +300,10 @@ Functions with the largest increase in bytes allocated within the function and i
 
 |  Change |        Delta |             % |                Size |           Objects | Function                                              | Location                                          |
 | ------: | -----------: | ------------: | ------------------: | ----------------: | ----------------------------------------------------- | ------------------------------------------------- |
-|  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182 → 9189`       |
 |  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_file_module_MOD_json_file_get_string`         | `./json_file_module.F90:1837 → 1863`              |
-|  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default`    | `./json_value_module.F90:6787 → 6794`             |
 |  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path`            | `./json_value_module.F90:6495 → 6502`             |
+|  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default`    | `./json_value_module.F90:6787 → 6794`             |
+|  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182 → 9189`       |
 |   +6.0% |   +3.547 MiB | 25.0% → 26.9% |   59 MiB → 62.5 MiB | 366,201 → 363,752 | `0x27743`                                             | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 |   +5.6% |   +2.722 MiB | 20.7% → 22.3% |   49 MiB → 51.7 MiB | 339,140 → 335,454 | `__libc_start_main`                                   | `<unknown>`                                       |
 |   +1.9% |  +893.39 KiB | 19.8% → 20.5% | 46.7 MiB → 47.6 MiB | 309,575 → 305,488 | `_start`                                              | `<unknown>`                                       |
@@ -312,8 +312,8 @@ Functions with the largest increase in bytes allocated within the function and i
 |   +4.5% | +426.062 KiB |   3.9% → 4.2% | 9.25 MiB → 9.67 MiB | 114,392 → 117,099 | `0x1093fb`                                            | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |   +0.7% | +333.185 KiB | 19.2% → 19.7% | 45.4 MiB → 45.7 MiB | 470,458 → 466,187 | `__json_value_module_MOD_parse_string`                | `./json_value_module.F90:11052 → 11080`           |
 |   +4.6% |  +52.332 KiB |          0.5% |  1.1 MiB → 1.15 MiB |     8,165 → 7,845 | `__json_string_utilities_MOD_unescape_string`         | `./json_string_utilities.F90:483`                 |
-|  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016 → 1019`             |
 |  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504`                      |
+|  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016 → 1019`             |
 | +100.0% |         +9 B |         <0.1% |          9 B → 18 B |            9 → 18 | `__json_value_module_MOD_json_parse_end`              | `./json_value_module.F90:9878 → 9885`             |
 
 ##### Native
@@ -331,14 +331,14 @@ Functions with the largest increase in bytes allocated within the function and i
 
 |  Change |        Delta |             % |                Size |           Objects | Function                                              | Location                                    |
 | ------: | -----------: | ------------: | ------------------: | ----------------: | ----------------------------------------------------- | ------------------------------------------- |
-|  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182 → 9189` |
 |  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_file_module_MOD_json_file_get_string`         | `./json_file_module.F90:1837 → 1863`        |
-|  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default`    | `./json_value_module.F90:6787 → 6794`       |
 |  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path`            | `./json_value_module.F90:6495 → 6502`       |
+|  +99.4% |   +3.836 MiB |   1.6% → 3.3% |  3.86 MiB → 7.7 MiB |   10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default`    | `./json_value_module.F90:6787 → 6794`       |
+|  +93.0% |   +3.836 MiB |   1.7% → 3.4% | 4.13 MiB → 7.96 MiB |   12,744 → 13,653 | `__json_value_module_MOD_json_get_string_by_path`     | `./json_get_scalar_by_path.inc:9182 → 9189` |
 |   +0.7% | +333.185 KiB | 19.2% → 19.7% | 45.4 MiB → 45.7 MiB | 470,458 → 466,187 | `__json_value_module_MOD_parse_string`                | `./json_value_module.F90:11052 → 11080`     |
 |   +4.6% |  +52.332 KiB |          0.5% |  1.1 MiB → 1.15 MiB |     8,165 → 7,845 | `__json_string_utilities_MOD_unescape_string`         | `./json_string_utilities.F90:483`           |
-|  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016 → 1019`       |
 |  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504`                |
+|  +37.1% |   +4.192 KiB |         <0.1% | 11.3 KiB → 15.5 KiB |           28 → 32 | `__json_value_module_MOD_json_initialize`             | `./json_value_module.F90:1016 → 1019`       |
 | +100.0% |         +9 B |         <0.1% |          9 B → 18 B |            9 → 18 | `__json_value_module_MOD_json_parse_end`              | `./json_value_module.F90:9878 → 9885`       |
 
 #### Improvements
@@ -360,13 +360,13 @@ Functions with the largest decrease in bytes allocated within the function and i
 |  -2.7% |   -1.955 MiB | 31.1% → 30.8% | 73.4 MiB → 71.5 MiB |     422,033 → 416,790 | `MAIN__`                                        | `/out/profile.f90:5`                              |
 |  -2.9% |   -1.931 MiB | 28.1% → 27.8% | 66.4 MiB → 64.5 MiB |     396,202 → 390,639 | `main`                                          | `/out/profile.f90:6`                              |
 |  -1.2% | -220.827 KiB |          7.8% | 18.4 MiB → 18.2 MiB |     220,471 → 213,180 | `__json_value_module_MOD_parse_value`           | `./json_value_module.F90:10117 → 10124`           |
-|  -2.1% |  -82.218 KiB |          1.6% | 3.84 MiB → 3.76 MiB |       41,853 → 40,976 | `0x1c24b`                                       | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  -2.1% |  -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |       41,821 → 40,944 | `0x10c847`                                      | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.1% |  -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |       41,821 → 40,944 | `0x10ab63`                                      | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.1% |  -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |       41,821 → 40,944 | `0x10b283`                                      | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -2.1% |  -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |       41,821 → 40,944 | `0x10c847`                                      | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -2.1% |  -82.218 KiB |          1.6% | 3.84 MiB → 3.76 MiB |       41,853 → 40,976 | `0x1c24b`                                       | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -1.7% |  -20.093 KiB |          0.5% | 1.15 MiB → 1.13 MiB |       37,580 → 36,937 | `0x112ebb`                                      | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  -4.9% |   -9.575 KiB |          0.1% |   194 KiB → 184 KiB |       38,812 → 36,690 | `strndup`                                       | `<unknown>`                                       |
 |  -4.9% |   -9.575 KiB |          0.1% |   194 KiB → 184 KiB |       38,792 → 36,670 | `0x1c42b`                                       | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -4.9% |   -9.575 KiB |          0.1% |   194 KiB → 184 KiB |       38,792 → 36,670 | `0xfa6b3`                                       | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### Native
 
@@ -375,14 +375,14 @@ Functions with the largest decrease in bytes allocated within the function and i
 |  -2.7% |  -4.242 MiB | 66.4% → 65.7% |   157 MiB → 153 MiB |   78,119 → 74,934 | `0x109623`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.7% |  -4.233 MiB | 66.3% → 65.6% |   157 MiB → 152 MiB |   39,327 → 38,264 | `0xfa6bf`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.3% |  -3.737 MiB | 69.2% → 68.7% |   163 MiB → 160 MiB | 111,896 → 114,417 | `0x1c1b3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  -2.1% | -82.218 KiB |          1.6% | 3.84 MiB → 3.76 MiB |   41,853 → 40,976 | `0x1c24b`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  -2.1% | -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |   41,821 → 40,944 | `0x10c847`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.1% | -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |   41,821 → 40,944 | `0x10ab63`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -2.1% | -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |   41,821 → 40,944 | `0x10b283`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -2.1% | -82.218 KiB |          1.6% | 3.83 MiB → 3.75 MiB |   41,821 → 40,944 | `0x10c847`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -2.1% | -82.218 KiB |          1.6% | 3.84 MiB → 3.76 MiB |   41,853 → 40,976 | `0x1c24b`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -1.7% | -20.093 KiB |          0.5% | 1.15 MiB → 1.13 MiB |   37,580 → 36,937 | `0x112ebb`              | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-|  -4.9% |  -9.575 KiB |          0.1% |   194 KiB → 184 KiB |   38,812 → 36,690 | `strndup`               | `<unknown>`                                       |
 |  -4.9% |  -9.575 KiB |          0.1% |   194 KiB → 184 KiB |   38,792 → 36,670 | `0x1c42b`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 |  -4.9% |  -9.575 KiB |          0.1% |   194 KiB → 184 KiB |   38,792 → 36,670 | `0xfa6b3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+|  -4.9% |  -9.575 KiB |          0.1% |   194 KiB → 184 KiB |   38,812 → 36,690 | `strndup`               | `<unknown>`                                       |
 | -10.8% |  -2.824 KiB |         <0.1% | 26.2 KiB → 23.4 KiB |   20,608 → 18,862 | `0x1c1f3`               | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | -10.8% |  -2.824 KiB |         <0.1% | 26.2 KiB → 23.4 KiB |   20,608 → 18,862 | `_gfortran_string_trim` | `<unknown>`                                       |
 
@@ -409,17 +409,17 @@ Functions with the largest decrease in bytes allocated within the function and i
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9189`)
-
-| Change |      Delta |      % |                Size |         Objects | Caller                                        | Location                             |
-| -----: | ---------: | -----: | ------------------: | --------------: | --------------------------------------------- | ------------------------------------ |
-| +93.0% | +3.836 MiB | 100.0% | 4.13 MiB → 7.96 MiB | 12,744 → 13,653 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837 → 1863` |
-
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1863`)
 
 | Change |      Delta |      % |                Size |         Objects | Caller   | Location             |
 | -----: | ---------: | -----: | ------------------: | --------------: | -------- | -------------------- |
 | +93.0% | +3.836 MiB | 100.0% | 4.13 MiB → 7.96 MiB | 12,744 → 13,653 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6502`)
+
+| Change |      Delta |      % |               Size |         Objects | Caller                                            | Location                                    |
+| -----: | ---------: | -----: | -----------------: | --------------: | ------------------------------------------------- | ------------------------------------------- |
+| +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182 → 9189` |
 
 ##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6794`)
 
@@ -427,11 +427,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | -----: | -----------------: | --------------: | ------------------------------------------ | ------------------------------------- |
 | +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495 → 6502` |
 
-##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6502`)
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9189`)
 
-| Change |      Delta |      % |               Size |         Objects | Caller                                            | Location                                    |
-| -----: | ---------: | -----: | -----------------: | --------------: | ------------------------------------------------- | ------------------------------------------- |
-| +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182 → 9189` |
+| Change |      Delta |      % |                Size |         Objects | Caller                                        | Location                             |
+| -----: | ---------: | -----: | ------------------: | --------------: | --------------------------------------------- | ------------------------------------ |
+| +93.0% | +3.836 MiB | 100.0% | 4.13 MiB → 7.96 MiB | 12,744 → 13,653 | `__json_file_module_MOD_json_file_get_string` | `./json_file_module.F90:1837 → 1863` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -478,17 +478,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ------------: | -------------------------------------- | --------------------------------------- |
 |  +4.6% | +52.332 KiB | 100.0% | 1.1 MiB → 1.15 MiB | 8,165 → 7,845 | `__json_value_module_MOD_parse_string` | `./json_value_module.F90:11052 → 11080` |
 
-##### `__json_value_module_MOD_json_initialize` (`./json_value_module.F90:1019`)
-
-| Change |      Delta |      % |                Size | Objects | Caller                                                | Location                     |
-| -----: | ---------: | -----: | ------------------: | ------: | ----------------------------------------------------- | ---------------------------- |
-| +37.1% | +4.192 KiB | 100.0% | 11.3 KiB → 15.5 KiB | 28 → 32 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504` |
-
 ##### `__json_file_module_MOD_initialize_json_core_in_file` (`./json_file_module.F90:504`)
 
 | Change |      Delta |      % |                Size | Objects | Caller   | Location             |
 | -----: | ---------: | -----: | ------------------: | ------: | -------- | -------------------- |
 | +37.1% | +4.192 KiB | 100.0% | 11.3 KiB → 15.5 KiB | 28 → 32 | `MAIN__` | `/out/profile.f90:5` |
+
+##### `__json_value_module_MOD_json_initialize` (`./json_value_module.F90:1019`)
+
+| Change |      Delta |      % |                Size | Objects | Caller                                                | Location                     |
+| -----: | ---------: | -----: | ------------------: | ------: | ----------------------------------------------------- | ---------------------------- |
+| +37.1% | +4.192 KiB | 100.0% | 11.3 KiB → 15.5 KiB | 28 → 32 | `__json_file_module_MOD_initialize_json_core_in_file` | `./json_file_module.F90:504` |
 
 ##### `__json_value_module_MOD_json_parse_end` (`./json_value_module.F90:9885`)
 
@@ -581,18 +581,6 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | ------------------: | ----------------: | -------------------------------------- | --------------------------------------- |
 |  -1.2% | -220.827 KiB | 100.0% | 18.4 MiB → 18.2 MiB | 220,471 → 213,180 | `__json_value_module_MOD_parse_object` | `./json_value_module.F90:10882 → 10889` |
 
-##### `0x1c24b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-| Change |       Delta |     % |                Size |         Objects | Caller     | Location                                          |
-| -----: | ----------: | ----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
-|  -2.1% | -82.218 KiB | 99.7% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x10c847` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
-##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-| Change |       Delta |      % |                Size |         Objects | Caller     | Location                                          |
-| -----: | ----------: | -----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
-|  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
 ##### `0x10ab63` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 | Change |       Delta |      % |                Size |         Objects | Caller     | Location                                          |
@@ -605,17 +593,23 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
 |  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x1093fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
+##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+| Change |       Delta |      % |                Size |         Objects | Caller     | Location                                          |
+| -----: | ----------: | -----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
+|  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x1c24b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+| Change |       Delta |     % |                Size |         Objects | Caller     | Location                                          |
+| -----: | ----------: | ----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
+|  -2.1% | -82.218 KiB | 99.7% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x10c847` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
 ##### `0x112ebb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 | Change |       Delta |      % |                Size |         Objects | Caller     | Location                                          |
 | -----: | ----------: | -----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
 |  -1.7% | -20.093 KiB | 100.0% | 1.15 MiB → 1.13 MiB | 37,580 → 36,937 | `0x10b28f` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
-##### `strndup` (`<unknown>`)
-
-| Change |      Delta |     % |              Size |         Objects | Caller    | Location                                          |
-| -----: | ---------: | ----: | ----------------: | --------------: | --------- | ------------------------------------------------- |
-|  -4.9% | -9.575 KiB | 99.8% | 194 KiB → 184 KiB | 38,792 → 36,670 | `0x1c42b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x1c42b` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -628,6 +622,12 @@ Callers with the largest change in contribution to each function's total size. I
 | Change |      Delta |      % |              Size |         Objects | Caller     | Location                                          |
 | -----: | ---------: | -----: | ----------------: | --------------: | ---------- | ------------------------------------------------- |
 |  -4.9% | -9.575 KiB | 100.0% | 194 KiB → 184 KiB | 38,792 → 36,670 | `0x109623` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `strndup` (`<unknown>`)
+
+| Change |      Delta |     % |              Size |         Objects | Caller    | Location                                          |
+| -----: | ---------: | ----: | ----------------: | --------------: | --------- | ------------------------------------------------- |
+|  -4.9% | -9.575 KiB | 99.8% | 194 KiB → 184 KiB | 38,792 → 36,670 | `0x1c42b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x1c1f3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -670,17 +670,17 @@ Callers with the largest change in contribution to each function's total size. I
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9189`)
-
-| Change |      Delta |             % |               Size |         Objects | Callee                                     | Location                              |
-| -----: | ---------: | ------------: | -----------------: | --------------: | ------------------------------------------ | ------------------------------------- |
-| +99.4% | +3.836 MiB | 93.6% → 96.7% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495 → 6502` |
-
 ##### `__json_file_module_MOD_json_file_get_string` (`./json_file_module.F90:1863`)
 
 | Change |      Delta |      % |                Size |         Objects | Callee                                            | Location                                    |
 | -----: | ---------: | -----: | ------------------: | --------------: | ------------------------------------------------- | ------------------------------------------- |
 | +93.0% | +3.836 MiB | 100.0% | 4.13 MiB → 7.96 MiB | 12,744 → 13,653 | `__json_value_module_MOD_json_get_string_by_path` | `./json_get_scalar_by_path.inc:9182 → 9189` |
+
+##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6502`)
+
+| Change |      Delta |      % |               Size |         Objects | Callee                                             | Location                              |
+| -----: | ---------: | -----: | -----------------: | --------------: | -------------------------------------------------- | ------------------------------------- |
+| +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787 → 6794` |
 
 ##### `__json_value_module_MOD_json_get_by_path_default` (`./json_value_module.F90:6794`)
 
@@ -688,11 +688,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ---------: | -----: | -----------------: | -------------: | ----------------------------------------------- | --------------------------------- |
 | +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 9,999 → 10,908 | `__json_string_utilities_MOD_string_to_integer` | `./json_string_utilities.F90:116` |
 
-##### `__json_value_module_MOD_json_get_by_path` (`./json_value_module.F90:6502`)
+##### `__json_value_module_MOD_json_get_string_by_path` (`./json_get_scalar_by_path.inc:9189`)
 
-| Change |      Delta |      % |               Size |         Objects | Callee                                             | Location                              |
-| -----: | ---------: | -----: | -----------------: | --------------: | -------------------------------------------------- | ------------------------------------- |
-| +99.4% | +3.836 MiB | 100.0% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path_default` | `./json_value_module.F90:6787 → 6794` |
+| Change |      Delta |             % |               Size |         Objects | Callee                                     | Location                              |
+| -----: | ---------: | ------------: | -----------------: | --------------: | ------------------------------------------ | ------------------------------------- |
+| +99.4% | +3.836 MiB | 93.6% → 96.7% | 3.86 MiB → 7.7 MiB | 10,008 → 10,917 | `__json_value_module_MOD_json_get_by_path` | `./json_value_module.F90:6495 → 6502` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -739,18 +739,18 @@ Callees with the largest change in contribution to each function's total size. I
 |  +4.6% | +52.332 KiB | 2.4% → 2.5% |  1.1 MiB → 1.15 MiB | 8,165 → 7,845 | `__json_string_utilities_MOD_unescape_string` | `./json_string_utilities.F90:483`       |
 | -50.0% |  -2.153 KiB |       <0.1% | 4.31 KiB → 2.15 KiB |        18 → 9 | `__json_value_module_MOD_pop_char.part.0`     | `./json_value_module.F90:11318 → 11346` |
 
+##### `__json_file_module_MOD_initialize_json_core_in_file` (`./json_file_module.F90:504`)
+
+| Change |      Delta |      % |                Size | Objects | Callee                                    | Location                              |
+| -----: | ---------: | -----: | ------------------: | ------: | ----------------------------------------- | ------------------------------------- |
+| +37.1% | +4.192 KiB | 100.0% | 11.3 KiB → 15.5 KiB | 28 → 32 | `__json_value_module_MOD_json_initialize` | `./json_value_module.F90:1016 → 1019` |
+
 ##### `__json_value_module_MOD_json_initialize` (`./json_value_module.F90:1019`)
 
 | Change |      Delta |             % |                Size | Objects | Callee     | Location                                          |
 | -----: | ---------: | ------------: | ------------------: | ------: | ---------- | ------------------------------------------------- |
 | +50.0% | +4.085 KiB | 72.3% → 79.1% | 8.17 KiB → 12.3 KiB |   4 → 6 | `0x109623` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 | +16.7% |      +96 B |   5.0% → 4.2% |       576 B → 672 B |   7 → 8 | `0x1093fb` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
-##### `__json_file_module_MOD_initialize_json_core_in_file` (`./json_file_module.F90:504`)
-
-| Change |      Delta |      % |                Size | Objects | Callee                                    | Location                              |
-| -----: | ---------: | -----: | ------------------: | ------: | ----------------------------------------- | ------------------------------------- |
-| +37.1% | +4.192 KiB | 100.0% | 11.3 KiB → 15.5 KiB | 28 → 32 | `__json_value_module_MOD_json_initialize` | `./json_value_module.F90:1016 → 1019` |
 
 ##### `__json_value_module_MOD_json_parse_end` (`./json_value_module.F90:9885`)
 
@@ -844,12 +844,6 @@ Callees with the largest change in contribution to each function's total size. I
 |  -1.3% | -213.668 KiB | 90.0% → 89.9% | 16.6 MiB → 16.4 MiB | 134,394 → 134,955 | `__json_value_module_MOD_parse_string` | `./json_value_module.F90:11052 → 11080` |
 | -18.4% |   -7.676 KiB |          0.2% |   41.7 KiB → 34 KiB |   42,722 → 34,861 | `__json_value_module_MOD_to_string`    | `./json_value_module.F90:10755 → 10762` |
 
-##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
-
-| Change |       Delta |      % |                Size |         Objects | Callee    | Location                                          |
-| -----: | ----------: | -----: | ------------------: | --------------: | --------- | ------------------------------------------------- |
-|  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x1c24b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
-
 ##### `0x10ab63` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
 | Change |       Delta |      % |                Size |         Objects | Callee     | Location                                          |
@@ -861,6 +855,12 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |       Delta |      % |                Size |         Objects | Callee     | Location                                          |
 | -----: | ----------: | -----: | ------------------: | --------------: | ---------- | ------------------------------------------------- |
 |  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x10ab63` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
+
+##### `0x10c847` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
+
+| Change |       Delta |      % |                Size |         Objects | Callee    | Location                                          |
+| -----: | ----------: | -----: | ------------------: | --------------: | --------- | ------------------------------------------------- |
+|  -2.1% | -82.218 KiB | 100.0% | 3.83 MiB → 3.75 MiB | 41,821 → 40,944 | `0x1c24b` | `/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0` |
 
 ##### `0x112ebb` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`)
 
@@ -922,8 +922,8 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 |  Change |        Delta |            % |                Size |         Objects | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------: | -----------: | -----------: | ------------------: | --------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | removed |   -5.464 MiB |  2.3% → 0.0% |      5.46 MiB → 0 B |       1,372 → 0 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8074`) ← `__json_value_module_MOD_parse_number` (11192) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_parse_array` (10987) ← `__json_value_module_MOD_parse_object` (10882) ← `__json_value_module_MOD_json_parse_file` (9714) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:842`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6)                                                                        |
-|  -50.0% |   -3.739 MiB |  3.2% → 1.6% | 7.48 MiB → 3.74 MiB |     1,878 → 939 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8081`) ← `__json_value_module_MOD_parse_number` (11220) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_json_parse_file` (9721)                                             |
 |  -50.0% |   -3.739 MiB |  3.2% → 1.6% | 7.48 MiB → 3.74 MiB |     1,878 → 939 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8081`) ← `__json_value_module_MOD_parse_number` (11220) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_json_parse_file` (9721) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:854`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|  -50.0% |   -3.739 MiB |  3.2% → 1.6% | 7.48 MiB → 3.74 MiB |     1,878 → 939 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8081`) ← `__json_value_module_MOD_parse_number` (11220) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_json_parse_file` (9721)                                             |
 |  -13.4% | -943.809 KiB |  2.9% → 2.6% | 6.88 MiB → 5.96 MiB | 64,204 → 61,700 | `__json_value_module_MOD_parse_string` (`./json_value_module.F90:11080`) ← `__json_value_module_MOD_parse_value` (10124) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889)                          |
 |  -50.0% | -448.593 KiB |  0.4% → 0.2% |   897 KiB → 449 KiB |       220 → 110 | `0x1c1b3` (`/usr/lib/aarch64-linux-gnu/libgfortran.so.5.0.0`) ← `0xfa6bf` ← `0x109623` ← `__json_string_utilities_MOD_string_to_integer` (`./json_string_utilities.F90:116`) ← `__json_value_module_MOD_string_to_int` (`./json_value_module.F90:8081`) ← `__json_value_module_MOD_parse_number` (11220) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003)                                                 |
 |  -48.0% | -245.753 KiB |  0.2% → 0.1% |   512 KiB → 266 KiB |   5,634 → 3,756 | `__json_value_module_MOD_parse_string` (`./json_value_module.F90:11080`) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_parse_array` (11003) ← `__json_value_module_MOD_parse_object` (10889) ← `__json_value_module_MOD_json_parse_file` (9721) ← `__json_file_module_MOD_json_file_load` (`./json_file_module.F90:854`) ← `MAIN__` (`/out/profile.f90:5`) ← `main` (6) ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                     |

@@ -423,8 +423,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Callee         | Location                        |
 | ----: | ------: | -------------- | ------------------------------- |
 | 99.7% |   3,011 | `run`          | `Composer\Console\Application`  |
-|  0.1% |       3 | `loadClass`    | `Composer\Autoload\ClassLoader` |
 |  0.1% |       3 | `__construct`  | `Composer\Console\Application`  |
+|  0.1% |       3 | `loadClass`    | `Composer\Autoload\ClassLoader` |
 |  0.1% |       2 | `(file scope)` | `./composer/src/bootstrap.php`  |
 
 ##### `doRunCommand` (`Symfony\Component\Console\Application`)
@@ -449,7 +449,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  4.0% |     113 | `getPathCode`               | `Composer\Autoload\AutoloadGenerator`          |
 |  0.7% |      20 | `getStaticFile`             | `Composer\Autoload\AutoloadGenerator`          |
 |  0.2% |       5 | `filePutContentsIfModified` | `Composer\Util\Filesystem`                     |
-| <0.1% |       1 | `sort`                      | `Composer\ClassMapGenerator\ClassMap`          |
+| <0.1% |       1 | `dispatchScript`            | `Composer\EventDispatcher\EventDispatcher`     |
 
 ##### `execute` (`Composer\Command\DumpAutoloadCommand`)
 

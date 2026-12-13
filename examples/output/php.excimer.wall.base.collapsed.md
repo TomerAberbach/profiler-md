@@ -241,12 +241,12 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function              | Location                                       |
 | -----: | ------: | --------------------- | ---------------------------------------------- |
 | 100.0% |   4,164 | `(file scope)`        | `./profile.php`                                |
-|  99.8% |   4,157 | `run`                 | `Symfony\Component\Console\Application`        |
 |  99.8% |   4,157 | `run`                 | `Composer\Console\Application`                 |
+|  99.8% |   4,157 | `run`                 | `Symfony\Component\Console\Application`        |
 |  95.8% |   3,990 | `doRun`               | `Composer\Console\Application`                 |
 |  88.7% |   3,694 | `doRun`               | `Symfony\Component\Console\Application`        |
-|  88.7% |   3,692 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  88.7% |   3,692 | `doRunCommand`        | `Symfony\Component\Console\Application`        |
+|  88.7% |   3,692 | `run`                 | `Symfony\Component\Console\Command\Command`    |
 |  70.7% |   2,944 | `dump`                | `Composer\Autoload\AutoloadGenerator`          |
 |  70.7% |   2,944 | `execute`             | `Composer\Command\DumpAutoloadCommand`         |
 |  66.9% |   2,784 | `scanPaths`           | `Composer\ClassMapGenerator\ClassMapGenerator` |
@@ -255,27 +255,27 @@ Categories accounting for at least 1.0% of self samples.
 |  23.8% |     989 | `match`               | `Composer\ClassMapGenerator\PhpFileCleaner`    |
 |  21.9% |     911 | `isMatchStrictGroups` | `Composer\Pcre\Preg`                           |
 |  18.5% |     769 | `matchStrictGroups`   | `Composer\Pcre\Preg`                           |
-|  18.0% |     748 | `createComposer`      | `Composer\Factory`                             |
 |  18.0% |     748 | `create`              | `Composer\Factory`                             |
+|  18.0% |     748 | `createComposer`      | `Composer\Factory`                             |
 |  18.0% |     748 | `getComposer`         | `Composer\Console\Application`                 |
-|  18.0% |     748 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 |  18.0% |     748 | `initialize`          | `Composer\Command\BaseCommand`                 |
+|  18.0% |     748 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 
 #### Callers
 
 Callers with the largest contribution to each function's total samples. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `run` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Caller | Location                       |
-| -----: | ------: | ------ | ------------------------------ |
-| 100.0% |   4,157 | `run`  | `Composer\Console\Application` |
 
 ##### `run` (`Composer\Console\Application`)
 
 |      % | Samples | Caller         | Location        |
 | -----: | ------: | -------------- | --------------- |
 | 100.0% |   4,157 | `(file scope)` | `./profile.php` |
+
+##### `run` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Caller | Location                       |
+| -----: | ------: | ------ | ------------------------------ |
+| 100.0% |   4,157 | `run`  | `Composer\Console\Application` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -289,17 +289,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------- | ------------------------------ |
 | 100.0% |   3,694 | `doRun` | `Composer\Console\Application` |
 
-##### `run` (`Symfony\Component\Console\Command\Command`)
-
-|      % | Samples | Caller         | Location                                |
-| -----: | ------: | -------------- | --------------------------------------- |
-| 100.0% |   3,692 | `doRunCommand` | `Symfony\Component\Console\Application` |
-
 ##### `doRunCommand` (`Symfony\Component\Console\Application`)
 
 |      % | Samples | Caller  | Location                                |
 | -----: | ------: | ------- | --------------------------------------- |
 | 100.0% |   3,692 | `doRun` | `Symfony\Component\Console\Application` |
+
+##### `run` (`Symfony\Component\Console\Command\Command`)
+
+|      % | Samples | Caller         | Location                                |
+| -----: | ------: | -------------- | --------------------------------------- |
+| 100.0% |   3,692 | `doRunCommand` | `Symfony\Component\Console\Application` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -351,17 +351,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | -------------------- |
 | 100.0% |     769 | `isMatchStrictGroups` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|      % | Samples | Caller   | Location           |
-| -----: | ------: | -------- | ------------------ |
-| 100.0% |     748 | `create` | `Composer\Factory` |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Caller        | Location                       |
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     748 | `getComposer` | `Composer\Console\Application` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |     748 | `create` | `Composer\Factory` |
 
 ##### `getComposer` (`Composer\Console\Application`)
 
@@ -369,17 +369,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     748 | `tryComposer` | `Composer\Command\BaseCommand` |
 
-##### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Samples | Caller       | Location                       |
-| -----: | ------: | ------------ | ------------------------------ |
-| 100.0% |     748 | `initialize` | `Composer\Command\BaseCommand` |
-
 ##### `initialize` (`Composer\Command\BaseCommand`)
 
 |      % | Samples | Caller | Location                                    |
 | -----: | ------: | ------ | ------------------------------------------- |
 | 100.0% |     748 | `run`  | `Symfony\Component\Console\Command\Command` |
+
+##### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Samples | Caller       | Location                       |
+| -----: | ------: | ------------ | ------------------------------ |
+| 100.0% |     748 | `initialize` | `Composer\Command\BaseCommand` |
 
 #### Callees
 
@@ -395,6 +395,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | <0.1% |       1 | `(file scope)` | `./composer/src/bootstrap.php`            |
 | <0.1% |       1 | `__construct`  | `Symfony\Component\Console\Output\Output` |
 
+##### `run` (`Composer\Console\Application`)
+
+|      % | Samples | Callee | Location                                |
+| -----: | ------: | ------ | --------------------------------------- |
+| 100.0% |   4,157 | `run`  | `Symfony\Component\Console\Application` |
+
 ##### `run` (`Symfony\Component\Console\Application`)
 
 |     % | Samples | Callee      | Location                             |
@@ -402,12 +408,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 96.0% |   3,990 | `doRun`     | `Composer\Console\Application`       |
 |  3.9% |     161 | `getHeight` | `Symfony\Component\Console\Terminal` |
 |  0.1% |       6 | `getWidth`  | `Symfony\Component\Console\Terminal` |
-
-##### `run` (`Composer\Console\Application`)
-
-|      % | Samples | Callee | Location                                |
-| -----: | ------: | ------ | --------------------------------------- |
-| 100.0% |   4,157 | `run`  | `Symfony\Component\Console\Application` |
 
 ##### `doRun` (`Composer\Console\Application`)
 
@@ -425,18 +425,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   3,692 | `doRunCommand`  | `Symfony\Component\Console\Application` |
 |  0.1% |       2 | `getDefinition` | `Symfony\Component\Console\Application` |
 
+##### `doRunCommand` (`Symfony\Component\Console\Application`)
+
+|      % | Samples | Callee | Location                                    |
+| -----: | ------: | ------ | ------------------------------------------- |
+| 100.0% |   3,692 | `run`  | `Symfony\Component\Console\Command\Command` |
+
 ##### `run` (`Symfony\Component\Console\Command\Command`)
 
 |     % | Samples | Callee       | Location                               |
 | ----: | ------: | ------------ | -------------------------------------- |
 | 79.7% |   2,944 | `execute`    | `Composer\Command\DumpAutoloadCommand` |
 | 20.3% |     748 | `initialize` | `Composer\Command\BaseCommand`         |
-
-##### `doRunCommand` (`Symfony\Component\Console\Application`)
-
-|      % | Samples | Callee | Location                                    |
-| -----: | ------: | ------ | ------------------------------------------- |
-| 100.0% |   3,692 | `run`  | `Symfony\Component\Console\Command\Command` |
 
 ##### `dump` (`Composer\Autoload\AutoloadGenerator`)
 
@@ -502,21 +502,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 63.1% |     485 | `match`                 | `Composer\Pcre\Preg` |
 | 18.3% |     141 | `enforceNonNullMatches` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|     % | Samples | Callee                 | Location                                    |
-| ----: | ------: | ---------------------- | ------------------------------------------- |
-| 94.9% |     710 | `load`                 | `Composer\Package\Loader\RootPackageLoader` |
-|  2.4% |      18 | `validateSchema`       | `Composer\Json\JsonFile`                    |
-|  0.7% |       5 | `createHttpDownloader` | `Composer\Factory`                          |
-|  0.4% |       3 | `createConfig`         | `Composer\Factory`                          |
-|  0.3% |       2 | `loadClass`            | `Composer\Autoload\ClassLoader`             |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Callee           | Location           |
 | -----: | ------: | ---------------- | ------------------ |
 | 100.0% |     748 | `createComposer` | `Composer\Factory` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|     % | Samples | Callee                  | Location                                    |
+| ----: | ------: | ----------------------- | ------------------------------------------- |
+| 94.9% |     710 | `load`                  | `Composer\Package\Loader\RootPackageLoader` |
+|  2.4% |      18 | `validateSchema`        | `Composer\Json\JsonFile`                    |
+|  0.7% |       5 | `createHttpDownloader`  | `Composer\Factory`                          |
+|  0.4% |       3 | `createConfig`          | `Composer\Factory`                          |
+|  0.3% |       2 | `createDownloadManager` | `Composer\Factory`                          |
 
 ##### `getComposer` (`Composer\Console\Application`)
 
@@ -524,17 +524,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------- | ------------------ |
 | 100.0% |     748 | `create` | `Composer\Factory` |
 
-##### `tryComposer` (`Composer\Command\BaseCommand`)
-
-|      % | Samples | Callee        | Location                       |
-| -----: | ------: | ------------- | ------------------------------ |
-| 100.0% |     748 | `getComposer` | `Composer\Console\Application` |
-
 ##### `initialize` (`Composer\Command\BaseCommand`)
 
 |      % | Samples | Callee        | Location                       |
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     748 | `tryComposer` | `Composer\Command\BaseCommand` |
+
+##### `tryComposer` (`Composer\Command\BaseCommand`)
+
+|      % | Samples | Callee        | Location                       |
+| -----: | ------: | ------------- | ------------------------------ |
+| 100.0% |     748 | `getComposer` | `Composer\Console\Application` |
 
 ## Hottest call stacks
 
@@ -562,5 +562,5 @@ Common call stack: `run` (`Symfony\Component\Console\Application`) ← `run` (`C
 |  1.8% |      77 | `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.8% |      75 | `checkOffsetCapture` (`Composer\Pcre\Preg`) ← `match` ← `matchStrictGroups` ← `isMatchStrictGroups` ← `match` (`Composer\ClassMapGenerator\PhpFileCleaner`) ← `clean` ← `findClasses` (`Composer\ClassMapGenerator\PhpFileParser`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                         |
 |  1.3% |      56 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessSvnVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                        |
-|  1.3% |      55 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessHgVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                         |
 |  1.3% |      55 | `hasChildren` (`Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator`) ← `hasChildren` (`Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator`) ← `scanPaths` (`Composer\ClassMapGenerator\ClassMapGenerator`) ← `dump` (`Composer\Autoload\AutoloadGenerator`) ← `execute` (`Composer\Command\DumpAutoloadCommand`) ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                                                                                                                                                                                                        |
+|  1.3% |      55 | `readAndWrite` (`Symfony\Component\Process\Pipes\UnixPipes`) ← `readPipes` (`Symfony\Component\Process\Process`) ← `wait` ← `run` ← `runProcess` (`Composer\Util\ProcessExecutor`) ← `doExecute` ← `execute` ← `guessHgVersion` (`Composer\Package\Version\VersionGuesser`) ← `guessVersion` ← `load` (`Composer\Package\Loader\RootPackageLoader`) ← `createComposer` (`Composer\Factory`) ← `create` ← `getComposer` (`Composer\Console\Application`) ← `tryComposer` (`Composer\Command\BaseCommand`) ← `initialize` ← `run` (`Symfony\Component\Console\Command\Command`) ← `doRunCommand` (`Symfony\Component\Console\Application`) ← `doRun` ← `doRun` (`Composer\Console\Application`)                         |

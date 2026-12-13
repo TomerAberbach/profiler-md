@@ -80,8 +80,8 @@ Functions with the most samples collected within the function body, excluding ca
 |  0.6% |      10 | `TreeRecordingObserver.conclude_test`                   | `datatree.py`        |
 |  0.5% |       8 | `StackSummary.format_frame_summary`                     | `traceback.py`       |
 |  0.5% |       8 | `format_exception`                                      | `escalation.py`      |
-|  0.4% |       7 | `Tracer.__exit__`                                       | `scrutineer.py`      |
 |  0.4% |       7 | `ConjectureData.mark_interesting`                       | `data.py`            |
+|  0.4% |       7 | `Tracer.__exit__`                                       | `scrutineer.py`      |
 |  0.4% |       7 | `get_seeder_and_restorer.<locals>.restore_all`          | `entropy.py`         |
 |  0.4% |       6 | `StackSummary.format`                                   | `traceback.py`       |
 |  0.4% |       6 | `Untokenizer.untokenize`                                | `tokenize.py`        |
@@ -107,13 +107,13 @@ Categories accounting for at least 1.0% of self samples.
 |  0.6% |      10 | `TreeRecordingObserver.conclude_test`                   | `datatree.py`   |
 |  0.5% |       8 | `StackSummary.format_frame_summary`                     | `traceback.py`  |
 |  0.5% |       8 | `format_exception`                                      | `escalation.py` |
-|  0.4% |       7 | `Tracer.__exit__`                                       | `scrutineer.py` |
 |  0.4% |       7 | `ConjectureData.mark_interesting`                       | `data.py`       |
+|  0.4% |       7 | `Tracer.__exit__`                                       | `scrutineer.py` |
 |  0.4% |       7 | `get_seeder_and_restorer.<locals>.restore_all`          | `entropy.py`    |
 |  0.4% |       6 | `StackSummary.format`                                   | `traceback.py`  |
 |  0.4% |       6 | `Untokenizer.untokenize`                                | `tokenize.py`   |
-|  0.3% |       5 | `recursive_property.<locals>.forced_or_cached_value`    | `strategies.py` |
 |  0.3% |       5 | `ConjectureRunner.new_conjecture_data`                  | `engine.py`     |
+|  0.3% |       5 | `IntList._array_or_list`                                | `junkdrawer.py` |
 
 ##### Garbage collector
 
@@ -157,8 +157,8 @@ Lines with the largest contribution to each function's self samples.
 | 80.0% |      36 | `<frozen linecache>:98` |
 |  8.9% |       4 | `<frozen linecache>:94` |
 |  6.7% |       3 | `<frozen linecache>:84` |
-|  2.2% |       1 | `<frozen linecache>:82` |
 |  2.2% |       1 | `<frozen linecache>:74` |
+|  2.2% |       1 | `<frozen linecache>:82` |
 
 ##### `FrameSummary.line` (`traceback.py`)
 
@@ -202,8 +202,8 @@ Lines with the largest contribution to each function's self samples.
 | 42.1% |       8 | `core.py:1284` |
 | 26.3% |       5 | `core.py:1315` |
 | 10.5% |       2 | `core.py:1322` |
-|  5.3% |       1 | `core.py:1307` |
 |  5.3% |       1 | `core.py:1239` |
+|  5.3% |       1 | `core.py:1307` |
 
 ##### `format_exception` (`traceback.py`)
 
@@ -219,8 +219,8 @@ Lines with the largest contribution to each function's self samples.
 | 33.3% |       4 | `inspect.py:890` |
 | 25.0% |       3 | `inspect.py:892` |
 | 16.7% |       2 | `inspect.py:895` |
-|  8.3% |       1 | `inspect.py:898` |
 |  8.3% |       1 | `inspect.py:891` |
+|  8.3% |       1 | `inspect.py:898` |
 
 ##### `TreeRecordingObserver.conclude_test` (`datatree.py`)
 
@@ -247,14 +247,8 @@ Lines with the largest contribution to each function's self samples.
 | ----: | ------: | ------------------- |
 | 50.0% |       4 | `escalation.py:166` |
 | 25.0% |       2 | `escalation.py:163` |
-| 12.5% |       1 | `escalation.py:175` |
 | 12.5% |       1 | `escalation.py:164` |
-
-##### `Tracer.__exit__` (`scrutineer.py`)
-
-|      % | Samples | Location            |
-| -----: | ------: | ------------------- |
-| 100.0% |       7 | `scrutineer.py:146` |
+| 12.5% |       1 | `escalation.py:175` |
 
 ##### `ConjectureData.mark_interesting` (`data.py`)
 
@@ -262,13 +256,19 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | -------------- |
 | 100.0% |       7 | `data.py:1456` |
 
+##### `Tracer.__exit__` (`scrutineer.py`)
+
+|      % | Samples | Location            |
+| -----: | ------: | ------------------- |
+| 100.0% |       7 | `scrutineer.py:146` |
+
 ##### `get_seeder_and_restorer.<locals>.restore_all` (`entropy.py`)
 
 |     % | Samples | Location         |
 | ----: | ------: | ---------------- |
 | 71.4% |       5 | `entropy.py:236` |
-| 14.3% |       1 | `entropy.py:238` |
 | 14.3% |       1 | `entropy.py:235` |
+| 14.3% |       1 | `entropy.py:238` |
 
 ##### `StackSummary.format` (`traceback.py`)
 
@@ -282,21 +282,20 @@ Lines with the largest contribution to each function's self samples.
 | ----: | ------: | ----------------- |
 | 33.3% |       2 | `tokenize.py:230` |
 | 33.3% |       2 | `tokenize.py:264` |
-| 16.7% |       1 | `tokenize.py:265` |
 | 16.7% |       1 | `tokenize.py:263` |
-
-##### `recursive_property.<locals>.forced_or_cached_value` (`strategies.py`)
-
-|     % | Samples | Location            |
-| ----: | ------: | ------------------- |
-| 60.0% |       3 | `strategies.py:121` |
-| 40.0% |       2 | `strategies.py:119` |
+| 16.7% |       1 | `tokenize.py:265` |
 
 ##### `ConjectureRunner.new_conjecture_data` (`engine.py`)
 
 |      % | Samples | Location         |
 | -----: | ------: | ---------------- |
 | 100.0% |       5 | `engine.py:1670` |
+
+##### `IntList._array_or_list` (`junkdrawer.py`)
+
+|      % | Samples | Location            |
+| -----: | ------: | ------------------- |
+| 100.0% |       5 | `junkdrawer.py:123` |
 
 ##### `lazycache` (`<frozen linecache>`)
 
@@ -420,13 +419,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 87.5% |       7 | `StateForActualGivenExecution._execute_once_for_engine` | `core.py` |
 | 12.5% |       1 | `StateForActualGivenExecution.run_engine`               | `core.py` |
 
-##### `Tracer.__exit__` (`scrutineer.py`)
+##### `ConjectureData.mark_interesting` (`data.py`)
 
 |      % | Samples | Caller                                                  | Location  |
 | -----: | ------: | ------------------------------------------------------- | --------- |
 | 100.0% |       7 | `StateForActualGivenExecution._execute_once_for_engine` | `core.py` |
 
-##### `ConjectureData.mark_interesting` (`data.py`)
+##### `Tracer.__exit__` (`scrutineer.py`)
 
 |      % | Samples | Caller                                                  | Location  |
 | -----: | ------: | ------------------------------------------------------- | --------- |
@@ -450,19 +449,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------ | ------------- |
 | 100.0% |       6 | `untokenize` | `tokenize.py` |
 
-##### `recursive_property.<locals>.forced_or_cached_value` (`strategies.py`)
-
-|     % | Samples | Caller                              | Location        |
-| ----: | ------: | ----------------------------------- | --------------- |
-| 60.0% |       3 | `recursive_property`                | `strategies.py` |
-| 40.0% |       2 | `recursive_property.<locals>.recur` | `strategies.py` |
-
 ##### `ConjectureRunner.new_conjecture_data` (`engine.py`)
 
 |     % | Samples | Caller                                     | Location    |
 | ----: | ------: | ------------------------------------------ | ----------- |
 | 80.0% |       4 | `ConjectureRunner.cached_test_function`    | `engine.py` |
 | 20.0% |       1 | `ConjectureRunner.generate_new_test_cases` | `engine.py` |
+
+##### `IntList._array_or_list` (`junkdrawer.py`)
+
+|      % | Samples | Caller              | Location        |
+| -----: | ------: | ------------------- | --------------- |
+| 100.0% |       5 | `IntList.__upgrade` | `junkdrawer.py` |
 
 ##### `lazycache` (`<frozen linecache>`)
 
@@ -483,25 +481,25 @@ Functions with the most samples collected within the function and its callees.
 |      % | Samples | Function                                                 | Location         |
 | -----: | ------: | -------------------------------------------------------- | ---------------- |
 | 100.0% |   1,596 | `_run_code`                                              | `<frozen runpy>` |
-| 100.0% |   1,596 | `run_module`                                             | `<frozen runpy>` |
 | 100.0% |   1,596 | `_run_module_as_main`                                    | `<frozen runpy>` |
-|  99.9% |   1,595 | `_multicall`                                             | `_callers.py`    |
-|  99.9% |   1,595 | `PluginManager._hookexec`                                | `_manager.py`    |
-|  99.9% |   1,595 | `HookCaller.__call__`                                    | `_hooks.py`      |
-|  99.9% |   1,595 | `_main`                                                  | `__init__.py`    |
-|  99.9% |   1,595 | `_console_main`                                          | `__init__.py`    |
+| 100.0% |   1,596 | `run_module`                                             | `<frozen runpy>` |
 |  99.9% |   1,595 | `<module>`                                               | `__main__.py`    |
+|  99.9% |   1,595 | `HookCaller.__call__`                                    | `_hooks.py`      |
+|  99.9% |   1,595 | `PluginManager._hookexec`                                | `_manager.py`    |
+|  99.9% |   1,595 | `_console_main`                                          | `__init__.py`    |
+|  99.9% |   1,595 | `_main`                                                  | `__init__.py`    |
+|  99.9% |   1,595 | `_multicall`                                             | `_callers.py`    |
 |  99.9% |   1,595 | `_run_module_code`                                       | `<frozen runpy>` |
-|  99.9% |   1,594 | `given.<locals>.run_test_as_given.<locals>.wrapped_test` | `core.py`        |
-|  99.9% |   1,594 | `pytest_pyfunc_call`                                     | `python.py`      |
-|  99.9% |   1,594 | `Function.runtest`                                       | `python.py`      |
-|  99.9% |   1,594 | `pytest_runtest_call`                                    | `runner.py`      |
-|  99.9% |   1,594 | `call_and_report.<locals>.<lambda>`                      | `runner.py`      |
 |  99.9% |   1,594 | `CallInfo.from_call`                                     | `runner.py`      |
+|  99.9% |   1,594 | `Function.runtest`                                       | `python.py`      |
+|  99.9% |   1,594 | `_main`                                                  | `main.py`        |
 |  99.9% |   1,594 | `call_and_report`                                        | `runner.py`      |
-|  99.9% |   1,594 | `runtestprotocol`                                        | `runner.py`      |
+|  99.9% |   1,594 | `call_and_report.<locals>.<lambda>`                      | `runner.py`      |
+|  99.9% |   1,594 | `given.<locals>.run_test_as_given.<locals>.wrapped_test` | `core.py`        |
+|  99.9% |   1,594 | `pytest_cmdline_main`                                    | `main.py`        |
+|  99.9% |   1,594 | `pytest_pyfunc_call`                                     | `python.py`      |
+|  99.9% |   1,594 | `pytest_runtest_call`                                    | `runner.py`      |
 |  99.9% |   1,594 | `pytest_runtest_protocol`                                | `runner.py`      |
-|  99.9% |   1,594 | `pytest_runtestloop`                                     | `main.py`        |
 
 #### Categories
 
@@ -511,25 +509,25 @@ Categories accounting for at least 1.0% of self samples.
 
 |     % | Samples | Function                                                 | Location      |
 | ----: | ------: | -------------------------------------------------------- | ------------- |
-| 99.9% |   1,595 | `_multicall`                                             | `_callers.py` |
-| 99.9% |   1,595 | `PluginManager._hookexec`                                | `_manager.py` |
-| 99.9% |   1,595 | `HookCaller.__call__`                                    | `_hooks.py`   |
-| 99.9% |   1,595 | `_main`                                                  | `__init__.py` |
-| 99.9% |   1,595 | `_console_main`                                          | `__init__.py` |
 | 99.9% |   1,595 | `<module>`                                               | `__main__.py` |
-| 99.9% |   1,594 | `given.<locals>.run_test_as_given.<locals>.wrapped_test` | `core.py`     |
-| 99.9% |   1,594 | `pytest_pyfunc_call`                                     | `python.py`   |
-| 99.9% |   1,594 | `Function.runtest`                                       | `python.py`   |
-| 99.9% |   1,594 | `pytest_runtest_call`                                    | `runner.py`   |
-| 99.9% |   1,594 | `call_and_report.<locals>.<lambda>`                      | `runner.py`   |
+| 99.9% |   1,595 | `HookCaller.__call__`                                    | `_hooks.py`   |
+| 99.9% |   1,595 | `PluginManager._hookexec`                                | `_manager.py` |
+| 99.9% |   1,595 | `_console_main`                                          | `__init__.py` |
+| 99.9% |   1,595 | `_main`                                                  | `__init__.py` |
+| 99.9% |   1,595 | `_multicall`                                             | `_callers.py` |
 | 99.9% |   1,594 | `CallInfo.from_call`                                     | `runner.py`   |
+| 99.9% |   1,594 | `Function.runtest`                                       | `python.py`   |
+| 99.9% |   1,594 | `_main`                                                  | `main.py`     |
 | 99.9% |   1,594 | `call_and_report`                                        | `runner.py`   |
-| 99.9% |   1,594 | `runtestprotocol`                                        | `runner.py`   |
+| 99.9% |   1,594 | `call_and_report.<locals>.<lambda>`                      | `runner.py`   |
+| 99.9% |   1,594 | `given.<locals>.run_test_as_given.<locals>.wrapped_test` | `core.py`     |
+| 99.9% |   1,594 | `pytest_cmdline_main`                                    | `main.py`     |
+| 99.9% |   1,594 | `pytest_pyfunc_call`                                     | `python.py`   |
+| 99.9% |   1,594 | `pytest_runtest_call`                                    | `runner.py`   |
 | 99.9% |   1,594 | `pytest_runtest_protocol`                                | `runner.py`   |
 | 99.9% |   1,594 | `pytest_runtestloop`                                     | `main.py`     |
-| 99.9% |   1,594 | `_main`                                                  | `main.py`     |
+| 99.9% |   1,594 | `runtestprotocol`                                        | `runner.py`   |
 | 99.9% |   1,594 | `wrap_session`                                           | `main.py`     |
-| 99.9% |   1,594 | `pytest_cmdline_main`                                    | `main.py`     |
 | 99.8% |   1,593 | `accept.<locals>.inner`                                  | `debug.py`    |
 
 ##### Garbage collector
@@ -543,20 +541,20 @@ Categories accounting for at least 1.0% of self samples.
 |      % | Samples | Function                    | Location                                 |
 | -----: | ------: | --------------------------- | ---------------------------------------- |
 | 100.0% |   1,596 | `_run_code`                 | `<frozen runpy>`                         |
-| 100.0% |   1,596 | `run_module`                | `<frozen runpy>`                         |
 | 100.0% |   1,596 | `_run_module_as_main`       | `<frozen runpy>`                         |
+| 100.0% |   1,596 | `run_module`                | `<frozen runpy>`                         |
 |  99.9% |   1,595 | `_run_module_code`          | `<frozen runpy>`                         |
 |   2.8% |      45 | `checkcache`                | `<frozen linecache>`                     |
 |   0.3% |       4 | `lazycache`                 | `<frozen linecache>`                     |
 |   0.1% |       2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
-|   0.1% |       2 | `_load_unlocked`            | `<frozen importlib._bootstrap>`          |
-|   0.1% |       2 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
 |   0.1% |       2 | `_find_and_load`            | `<frozen importlib._bootstrap>`          |
+|   0.1% |       2 | `_find_and_load_unlocked`   | `<frozen importlib._bootstrap>`          |
+|   0.1% |       2 | `_load_unlocked`            | `<frozen importlib._bootstrap>`          |
+|   0.1% |       1 | `Mapping.get`               | `<frozen _collections_abc>`              |
 |   0.1% |       1 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
+|   0.1% |       1 | `_gcd_import`               | `<frozen importlib._bootstrap>`          |
 |   0.1% |       1 | `_get_module_details`       | `<frozen runpy>`                         |
 |   0.1% |       1 | `_handle_fromlist`          | `<frozen importlib._bootstrap>`          |
-|   0.1% |       1 | `_gcd_import`               | `<frozen importlib._bootstrap>`          |
-|   0.1% |       1 | `Mapping.get`               | `<frozen _collections_abc>`              |
 
 #### Callers
 
@@ -575,11 +573,21 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ----------- | ---------------- |
 | 100.0% |   1,596 | `_run_code` | `<frozen runpy>` |
 
-##### `_multicall` (`_callers.py`)
+##### `<module>` (`__main__.py`)
 
-|      % | Samples | Caller                    | Location      |
-| -----: | ------: | ------------------------- | ------------- |
-| 100.0% |   1,595 | `PluginManager._hookexec` | `_manager.py` |
+|      % | Samples | Caller      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |   1,595 | `_run_code` | `<frozen runpy>` |
+
+##### `HookCaller.__call__` (`_hooks.py`)
+
+|     % | Samples | Caller                              | Location      |
+| ----: | ------: | ----------------------------------- | ------------- |
+| 99.9% |   1,594 | `Function.runtest`                  | `python.py`   |
+| 99.9% |   1,594 | `_main`                             | `__init__.py` |
+| 99.9% |   1,594 | `_main`                             | `main.py`     |
+| 99.9% |   1,594 | `call_and_report.<locals>.<lambda>` | `runner.py`   |
+| 99.9% |   1,594 | `pytest_runtestloop`                | `main.py`     |
 
 ##### `PluginManager._hookexec` (`_manager.py`)
 
@@ -587,15 +595,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |   1,595 | `HookCaller.__call__` | `_hooks.py` |
 
-##### `HookCaller.__call__` (`_hooks.py`)
+##### `_console_main` (`__init__.py`)
 
-|     % | Samples | Caller                              | Location      |
-| ----: | ------: | ----------------------------------- | ------------- |
-| 99.9% |   1,594 | `Function.runtest`                  | `python.py`   |
-| 99.9% |   1,594 | `call_and_report.<locals>.<lambda>` | `runner.py`   |
-| 99.9% |   1,594 | `pytest_runtestloop`                | `main.py`     |
-| 99.9% |   1,594 | `_main`                             | `main.py`     |
-| 99.9% |   1,594 | `_main`                             | `__init__.py` |
+|      % | Samples | Caller     | Location      |
+| -----: | ------: | ---------- | ------------- |
+| 100.0% |   1,595 | `<module>` | `__main__.py` |
 
 ##### `_main` (`__init__.py`)
 
@@ -603,23 +607,47 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------- | ------------- |
 | 100.0% |   1,595 | `_console_main` | `__init__.py` |
 
-##### `_console_main` (`__init__.py`)
+##### `_multicall` (`_callers.py`)
 
-|      % | Samples | Caller     | Location      |
-| -----: | ------: | ---------- | ------------- |
-| 100.0% |   1,595 | `<module>` | `__main__.py` |
-
-##### `<module>` (`__main__.py`)
-
-|      % | Samples | Caller      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |   1,595 | `_run_code` | `<frozen runpy>` |
+|      % | Samples | Caller                    | Location      |
+| -----: | ------: | ------------------------- | ------------- |
+| 100.0% |   1,595 | `PluginManager._hookexec` | `_manager.py` |
 
 ##### `_run_module_code` (`<frozen runpy>`)
 
 |      % | Samples | Caller       | Location         |
 | -----: | ------: | ------------ | ---------------- |
 | 100.0% |   1,595 | `run_module` | `<frozen runpy>` |
+
+##### `CallInfo.from_call` (`runner.py`)
+
+|      % | Samples | Caller            | Location    |
+| -----: | ------: | ----------------- | ----------- |
+| 100.0% |   1,594 | `call_and_report` | `runner.py` |
+
+##### `Function.runtest` (`python.py`)
+
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |   1,594 | `pytest_runtest_call` | `runner.py` |
+
+##### `_main` (`main.py`)
+
+|      % | Samples | Caller         | Location  |
+| -----: | ------: | -------------- | --------- |
+| 100.0% |   1,594 | `wrap_session` | `main.py` |
+
+##### `call_and_report` (`runner.py`)
+
+|      % | Samples | Caller            | Location    |
+| -----: | ------: | ----------------- | ----------- |
+| 100.0% |   1,594 | `runtestprotocol` | `runner.py` |
+
+##### `call_and_report.<locals>.<lambda>` (`runner.py`)
+
+|      % | Samples | Caller               | Location    |
+| -----: | ------: | -------------------- | ----------- |
+| 100.0% |   1,594 | `CallInfo.from_call` | `runner.py` |
 
 ##### `given.<locals>.run_test_as_given.<locals>.wrapped_test` (`core.py`)
 
@@ -631,47 +659,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  4.5% |      71 | `accept.<locals>.test_lowering_together_positive` | `test_shrink_quality.py` |
 |  4.2% |      67 | `accept.<locals>.test_lowering_together_with_gap` | `test_shrink_quality.py` |
 
+##### `pytest_cmdline_main` (`main.py`)
+
+|      % | Samples | Caller       | Location      |
+| -----: | ------: | ------------ | ------------- |
+| 100.0% |   1,594 | `_multicall` | `_callers.py` |
+
 ##### `pytest_pyfunc_call` (`python.py`)
 
 |      % | Samples | Caller       | Location      |
 | -----: | ------: | ------------ | ------------- |
 | 100.0% |   1,594 | `_multicall` | `_callers.py` |
 
-##### `Function.runtest` (`python.py`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |   1,594 | `pytest_runtest_call` | `runner.py` |
-
 ##### `pytest_runtest_call` (`runner.py`)
 
 |      % | Samples | Caller       | Location      |
 | -----: | ------: | ------------ | ------------- |
 | 100.0% |   1,594 | `_multicall` | `_callers.py` |
-
-##### `call_and_report.<locals>.<lambda>` (`runner.py`)
-
-|      % | Samples | Caller               | Location    |
-| -----: | ------: | -------------------- | ----------- |
-| 100.0% |   1,594 | `CallInfo.from_call` | `runner.py` |
-
-##### `CallInfo.from_call` (`runner.py`)
-
-|      % | Samples | Caller            | Location    |
-| -----: | ------: | ----------------- | ----------- |
-| 100.0% |   1,594 | `call_and_report` | `runner.py` |
-
-##### `call_and_report` (`runner.py`)
-
-|      % | Samples | Caller            | Location    |
-| -----: | ------: | ----------------- | ----------- |
-| 100.0% |   1,594 | `runtestprotocol` | `runner.py` |
-
-##### `runtestprotocol` (`runner.py`)
-
-|      % | Samples | Caller                    | Location    |
-| -----: | ------: | ------------------------- | ----------- |
-| 100.0% |   1,594 | `pytest_runtest_protocol` | `runner.py` |
 
 ##### `pytest_runtest_protocol` (`runner.py`)
 
@@ -685,23 +689,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------ | ------------- |
 | 100.0% |   1,594 | `_multicall` | `_callers.py` |
 
-##### `_main` (`main.py`)
+##### `runtestprotocol` (`runner.py`)
 
-|      % | Samples | Caller         | Location  |
-| -----: | ------: | -------------- | --------- |
-| 100.0% |   1,594 | `wrap_session` | `main.py` |
+|      % | Samples | Caller                    | Location    |
+| -----: | ------: | ------------------------- | ----------- |
+| 100.0% |   1,594 | `pytest_runtest_protocol` | `runner.py` |
 
 ##### `wrap_session` (`main.py`)
 
 |      % | Samples | Caller                | Location  |
 | -----: | ------: | --------------------- | --------- |
 | 100.0% |   1,594 | `pytest_cmdline_main` | `main.py` |
-
-##### `pytest_cmdline_main` (`main.py`)
-
-|      % | Samples | Caller       | Location      |
-| -----: | ------: | ------------ | ------------- |
-| 100.0% |   1,594 | `_multicall` | `_callers.py` |
 
 ##### `accept.<locals>.inner` (`debug.py`)
 
@@ -739,11 +737,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 50.0% |       1 | `_LoaderBasics.exec_module` | `<frozen importlib._bootstrap_external>` |
 | 50.0% |       1 | `_handle_fromlist`          | `<frozen importlib._bootstrap>`          |
 
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
-|      % | Samples | Caller                    | Location                        |
-| -----: | ------: | ------------------------- | ------------------------------- |
-| 100.0% |       2 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+|      % | Samples | Caller     | Location      |
+| -----: | ------: | ---------- | ------------- |
+| 100.0% |       2 | `<module>` | `__init__.py` |
+|  50.0% |       1 | `<module>` | `conftest.py` |
+|  50.0% |       1 | `<module>` | `core.py`     |
+|  50.0% |       1 | `<module>` | `decimal.py`  |
+|  50.0% |       1 | `<module>` | `doctest.py`  |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
@@ -751,21 +753,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------------- | ------------------------------- |
 | 100.0% |       2 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
-##### `_find_and_load` (`<frozen importlib._bootstrap>`)
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-|      % | Samples | Caller                | Location         |
-| -----: | ------: | --------------------- | ---------------- |
-| 100.0% |       2 | `<module>`            | `__init__.py`    |
-|  50.0% |       1 | `<module>`            | `decimal.py`     |
-|  50.0% |       1 | `<module>`            | `python_api.py`  |
-|  50.0% |       1 | `<module>`            | `doctest.py`     |
-|  50.0% |       1 | `_get_module_details` | `<frozen runpy>` |
+|      % | Samples | Caller                    | Location                        |
+| -----: | ------: | ------------------------- | ------------------------------- |
+| 100.0% |       2 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+
+##### `Mapping.get` (`<frozen _collections_abc>`)
+
+|      % | Samples | Caller                  | Location        |
+| -----: | ------: | ----------------------- | --------------- |
+| 100.0% |       1 | `get_trimmed_traceback` | `escalation.py` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Caller           | Location                        |
 | -----: | ------: | ---------------- | ------------------------------- |
 | 100.0% |       1 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+
+##### `_gcd_import` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Caller          | Location      |
+| -----: | ------: | --------------- | ------------- |
+| 100.0% |       1 | `import_module` | `__init__.py` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
@@ -780,18 +790,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | --------- |
 | 100.0% |       1 | `<module>` | `core.py` |
 
-##### `_gcd_import` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Caller          | Location      |
-| -----: | ------: | --------------- | ------------- |
-| 100.0% |       1 | `import_module` | `__init__.py` |
-
-##### `Mapping.get` (`<frozen _collections_abc>`)
-
-|      % | Samples | Caller                  | Location        |
-| -----: | ------: | ----------------------- | --------------- |
-| 100.0% |       1 | `get_trimmed_traceback` | `escalation.py` |
-
 #### Callees
 
 Callees with the largest contribution to each function's total samples. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
@@ -803,6 +801,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |   1,596 | `run_module` | `<frozen runpy>` |
 |  99.9% |   1,595 | `<module>`   | `__main__.py`    |
 
+##### `_run_module_as_main` (`<frozen runpy>`)
+
+|      % | Samples | Callee      | Location         |
+| -----: | ------: | ----------- | ---------------- |
+| 100.0% |   1,596 | `_run_code` | `<frozen runpy>` |
+
 ##### `run_module` (`<frozen runpy>`)
 
 |     % | Samples | Callee                | Location         |
@@ -810,21 +814,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   1,595 | `_run_module_code`    | `<frozen runpy>` |
 |  0.1% |       1 | `_get_module_details` | `<frozen runpy>` |
 
-##### `_run_module_as_main` (`<frozen runpy>`)
+##### `<module>` (`__main__.py`)
 
-|      % | Samples | Callee      | Location         |
-| -----: | ------: | ----------- | ---------------- |
-| 100.0% |   1,596 | `_run_code` | `<frozen runpy>` |
+|      % | Samples | Callee          | Location      |
+| -----: | ------: | --------------- | ------------- |
+| 100.0% |   1,595 | `_console_main` | `__init__.py` |
 
-##### `_multicall` (`_callers.py`)
+##### `HookCaller.__call__` (`_hooks.py`)
 
-|     % | Samples | Callee                    | Location    |
-| ----: | ------: | ------------------------- | ----------- |
-| 99.9% |   1,594 | `pytest_pyfunc_call`      | `python.py` |
-| 99.9% |   1,594 | `pytest_runtest_call`     | `runner.py` |
-| 99.9% |   1,594 | `pytest_runtest_protocol` | `runner.py` |
-| 99.9% |   1,594 | `pytest_runtestloop`      | `main.py`   |
-| 99.9% |   1,594 | `pytest_cmdline_main`     | `main.py`   |
+|      % | Samples | Callee                    | Location      |
+| -----: | ------: | ------------------------- | ------------- |
+| 100.0% |   1,595 | `PluginManager._hookexec` | `_manager.py` |
 
 ##### `PluginManager._hookexec` (`_manager.py`)
 
@@ -832,11 +832,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------ | ------------- |
 | 100.0% |   1,595 | `_multicall` | `_callers.py` |
 
-##### `HookCaller.__call__` (`_hooks.py`)
+##### `_console_main` (`__init__.py`)
 
-|      % | Samples | Callee                    | Location      |
-| -----: | ------: | ------------------------- | ------------- |
-| 100.0% |   1,595 | `PluginManager._hookexec` | `_manager.py` |
+|      % | Samples | Callee  | Location      |
+| -----: | ------: | ------- | ------------- |
+| 100.0% |   1,595 | `_main` | `__init__.py` |
 
 ##### `_main` (`__init__.py`)
 
@@ -845,23 +845,51 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.9% |   1,594 | `HookCaller.__call__` | `_hooks.py`   |
 |  0.1% |       1 | `_prepareconfig`      | `__init__.py` |
 
-##### `_console_main` (`__init__.py`)
+##### `_multicall` (`_callers.py`)
 
-|      % | Samples | Callee  | Location      |
-| -----: | ------: | ------- | ------------- |
-| 100.0% |   1,595 | `_main` | `__init__.py` |
-
-##### `<module>` (`__main__.py`)
-
-|      % | Samples | Callee          | Location      |
-| -----: | ------: | --------------- | ------------- |
-| 100.0% |   1,595 | `_console_main` | `__init__.py` |
+|     % | Samples | Callee                    | Location    |
+| ----: | ------: | ------------------------- | ----------- |
+| 99.9% |   1,594 | `pytest_cmdline_main`     | `main.py`   |
+| 99.9% |   1,594 | `pytest_pyfunc_call`      | `python.py` |
+| 99.9% |   1,594 | `pytest_runtest_call`     | `runner.py` |
+| 99.9% |   1,594 | `pytest_runtest_protocol` | `runner.py` |
+| 99.9% |   1,594 | `pytest_runtestloop`      | `main.py`   |
 
 ##### `_run_module_code` (`<frozen runpy>`)
 
 |      % | Samples | Callee      | Location         |
 | -----: | ------: | ----------- | ---------------- |
 | 100.0% |   1,595 | `_run_code` | `<frozen runpy>` |
+
+##### `CallInfo.from_call` (`runner.py`)
+
+|      % | Samples | Callee                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |   1,594 | `call_and_report.<locals>.<lambda>` | `runner.py` |
+
+##### `Function.runtest` (`python.py`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
+
+##### `_main` (`main.py`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
+
+##### `call_and_report` (`runner.py`)
+
+|      % | Samples | Callee               | Location    |
+| -----: | ------: | -------------------- | ----------- |
+| 100.0% |   1,594 | `CallInfo.from_call` | `runner.py` |
+
+##### `call_and_report.<locals>.<lambda>` (`runner.py`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
 
 ##### `given.<locals>.run_test_as_given.<locals>.wrapped_test` (`core.py`)
 
@@ -870,6 +898,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 96.2% |   1,533 | `StateForActualGivenExecution.run_engine` | `core.py`       |
 |  5.5% |      88 | `get_trimmed_traceback`                   | `escalation.py` |
 |  0.1% |       1 | `get_random_for_wrapped_test`             | `core.py`       |
+
+##### `pytest_cmdline_main` (`main.py`)
+
+|      % | Samples | Callee         | Location  |
+| -----: | ------: | -------------- | --------- |
+| 100.0% |   1,594 | `wrap_session` | `main.py` |
 
 ##### `pytest_pyfunc_call` (`python.py`)
 
@@ -881,41 +915,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  8.0% |     128 | `accept.<locals>.test_lowering_together_negative`                          | `test_shrink_quality.py` |
 |  7.1% |     113 | `test_minimize_multiple_elements_in_silly_large_int_range_min_is_not_dupe` | `test_shrink_quality.py` |
 
-##### `Function.runtest` (`python.py`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
-
 ##### `pytest_runtest_call` (`runner.py`)
 
 |      % | Samples | Callee             | Location    |
 | -----: | ------: | ------------------ | ----------- |
 | 100.0% |   1,594 | `Function.runtest` | `python.py` |
-
-##### `call_and_report.<locals>.<lambda>` (`runner.py`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
-
-##### `CallInfo.from_call` (`runner.py`)
-
-|      % | Samples | Callee                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |   1,594 | `call_and_report.<locals>.<lambda>` | `runner.py` |
-
-##### `call_and_report` (`runner.py`)
-
-|      % | Samples | Callee               | Location    |
-| -----: | ------: | -------------------- | ----------- |
-| 100.0% |   1,594 | `CallInfo.from_call` | `runner.py` |
-
-##### `runtestprotocol` (`runner.py`)
-
-|      % | Samples | Callee            | Location    |
-| -----: | ------: | ----------------- | ----------- |
-| 100.0% |   1,594 | `call_and_report` | `runner.py` |
 
 ##### `pytest_runtest_protocol` (`runner.py`)
 
@@ -929,23 +933,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | ----------- |
 | 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
 
-##### `_main` (`main.py`)
+##### `runtestprotocol` (`runner.py`)
 
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |   1,594 | `HookCaller.__call__` | `_hooks.py` |
+|      % | Samples | Callee            | Location    |
+| -----: | ------: | ----------------- | ----------- |
+| 100.0% |   1,594 | `call_and_report` | `runner.py` |
 
 ##### `wrap_session` (`main.py`)
 
 |      % | Samples | Callee  | Location  |
 | -----: | ------: | ------- | --------- |
 | 100.0% |   1,594 | `_main` | `main.py` |
-
-##### `pytest_cmdline_main` (`main.py`)
-
-|      % | Samples | Callee         | Location  |
-| -----: | ------: | -------------- | --------- |
-| 100.0% |   1,594 | `wrap_session` | `main.py` |
 
 ##### `accept.<locals>.inner` (`debug.py`)
 
@@ -958,24 +956,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |     % | Samples | Callee     | Location        |
 | ----: | ------: | ---------- | --------------- |
+| 50.0% |       1 | `<module>` | `__init__.py`   |
 | 50.0% |       1 | `<module>` | `_pydecimal.py` |
 | 50.0% |       1 | `<module>` | `decimal.py`    |
-| 50.0% |       1 | `<module>` | `python_api.py` |
 | 50.0% |       1 | `<module>` | `doctest.py`    |
-| 50.0% |       1 | `<module>` | `__init__.py`   |
-
-##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|     % | Samples | Callee                               | Location                                 |
-| ----: | ------: | ------------------------------------ | ---------------------------------------- |
-| 50.0% |       1 | `_LoaderBasics.exec_module`          | `<frozen importlib._bootstrap_external>` |
-| 50.0% |       1 | `AssertionRewritingHook.exec_module` | `rewrite.py`                             |
-
-##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee           | Location                        |
-| -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% |       2 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+| 50.0% |       1 | `<module>` | `python_api.py` |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
@@ -983,11 +968,30 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------- | ------------------------------- |
 | 100.0% |       2 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
+##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee           | Location                        |
+| -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% |       2 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+
+##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
+
+|     % | Samples | Callee                               | Location                                 |
+| ----: | ------: | ------------------------------------ | ---------------------------------------- |
+| 50.0% |       1 | `AssertionRewritingHook.exec_module` | `rewrite.py`                             |
+| 50.0% |       1 | `_LoaderBasics.exec_module`          | `<frozen importlib._bootstrap_external>` |
+
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
 |      % | Samples | Callee                      | Location                        |
 | -----: | ------: | --------------------------- | ------------------------------- |
 | 100.0% |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+
+##### `_gcd_import` (`<frozen importlib._bootstrap>`)
+
+|      % | Samples | Callee           | Location                        |
+| -----: | ------: | ---------------- | ------------------------------- |
+| 100.0% |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
@@ -1002,12 +1006,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------------- | ------------------------------- |
 | 100.0% |       1 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
-##### `_gcd_import` (`<frozen importlib._bootstrap>`)
-
-|      % | Samples | Callee           | Location                        |
-| -----: | ------: | ---------------- | ------------------------------- |
-| 100.0% |       1 | `_find_and_load` | `<frozen importlib._bootstrap>` |
-
 ## Hottest call stacks
 
 Call stacks with the most samples collected in their leaf frame.
@@ -1021,18 +1019,18 @@ Common call stack: `pytest_pyfunc_call` (`python.py`) ← `_multicall` (`_caller
 | 2.4% |      39 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_find_large_union_list` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 2.4% |      38 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_find_large_union_list` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 1.8% |      28 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` (`core.py`) ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| 1.6% |      25 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 1.6% |      25 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_find_large_union_list` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 1.6% |      25 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 1.1% |      17 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_list_of_lists` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 1.0% |      16 | `(garbage collector)` ← `recursive_property.<locals>.forced_or_cached_value` (`strategies.py`) ← `recursive_property` ← `SearchStrategy.is_empty` ← `ConjectureData.draw` (`data.py`) ← `FilteredStrategy.do_filtered_draw` (`strategies.py`) ← `UniqueListStrategy.do_draw` (`collections.py`) ← `ConjectureData.draw` (`data.py`) ← `MappedStrategy.do_draw` (`strategies.py`) ← `ConjectureData.draw` (`data.py`) ← `ListStrategy.do_draw` (`collections.py`) ← `ConjectureData.draw` (`data.py`) ← `BuildContext.prep_args_kwargs_from_strategies` (`control.py`) ← `StateForActualGivenExecution.execute_once.<locals>.run` (`core.py`) ← `default_executor` ← `StateForActualGivenExecution.execute_once` ← `StateForActualGivenExecution._execute_once_for_engine` ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_find_large_union_list` (`test_shrink_quality.py`)                                                                                                                                                                                                               |
 | 0.9% |      15 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_sets_of_sets` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 0.8% |      13 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_list_of_lists` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| 0.8% |      12 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `ConjectureRunner.generate_new_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 0.8% |      12 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 0.8% |      12 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_sets_of_sets` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 0.8% |      12 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 0.8% |      12 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `ConjectureRunner.generate_new_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 0.7% |      11 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_sets_of_sets` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 0.6% |      10 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`) ← `flaky.<locals>.accept.<locals>.inner` (`utils.py`) ← `accept.<locals>.test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.6% |      10 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `ConjectureRunner.generate_new_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_one_of` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 0.6% |      10 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `InterestingOrigin.from_exception` ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_shrinking_nodes` ← `Shrinker.minimize_nodes.<locals>.<lambda>` ← `Shrinker.consider` (`common.py`) ← `Integer.mask_high_bits.<locals>.try_mask` (`integer.py`) ← `find_integer` (`junkdrawer.py`) ← `Integer.mask_high_bits` (`integer.py`) ← `Integer.short_circuit` ← `Shrinker.run` (`common.py`) ← `Shrinker.shrink` ← `Shrinker.minimize_nodes` (`shrinker.py`) ← `Shrinker.minimize_individual_choices` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_multiple_elements_in_silly_large_int_range_min_is_not_dupe` (`test_shrink_quality.py`)                                                                                                                                                                                                                                             |
-| 0.6% |       9 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`) ← `flaky.<locals>.accept.<locals>.inner` (`utils.py`) ← `accept.<locals>.test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 0.6% |       9 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_shrinking_nodes` ← `Shrinker.minimize_nodes.<locals>.<lambda>` ← `Shrinker.consider` (`common.py`) ← `Integer.mask_high_bits.<locals>.try_mask` (`integer.py`) ← `find_integer` (`junkdrawer.py`) ← `Integer.mask_high_bits` (`integer.py`) ← `Integer.short_circuit` ← `Shrinker.run` (`common.py`) ← `Shrinker.shrink` ← `Shrinker.minimize_nodes` (`shrinker.py`) ← `Shrinker.minimize_individual_choices` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_minimize_multiple_elements_in_silly_large_int_range_min_is_not_dupe` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                  |
+| 0.6% |       9 | `_get_code_position` (`traceback.py`) ← `_walk_tb_with_full_positions` ← `StackSummary._extract_from_extended_frame_gen` ← `extract_tb` ← `get_trimmed_traceback` (`escalation.py`) ← `StateForActualGivenExecution._execute_once_for_engine` (`core.py`) ← `ConjectureRunner.__stoppable_test_function` (`engine.py`) ← `ConjectureRunner.test_function` ← `ConjectureRunner.cached_test_function` ← `Shrinker.cached_test_function` (`shrinker.py`) ← `Shrinker.try_trivial_spans` ← `Shrinker.step.<locals>.<lambda>` ← `ChoiceTree.step` (`choicetree.py`) ← `Shrinker.step` (`shrinker.py`) ← `Shrinker.fixate_shrink_passes` ← `Shrinker.greedy_shrink` ← `Shrinker.shrink` ← `ConjectureRunner.shrink` (`engine.py`) ← `ConjectureRunner.shrink_interesting_test_cases` ← `ConjectureRunner._run` ← `ConjectureRunner.run` ← `StateForActualGivenExecution.run_engine` (`core.py`) ← `given.<locals>.run_test_as_given.<locals>.wrapped_test` ← `accept.<locals>.inner` (`debug.py`) ← `minimal` ← `test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`) ← `flaky.<locals>.accept.<locals>.inner` (`utils.py`) ← `accept.<locals>.test_can_ignore_left_hand_side_of_flatmap` (`test_shrink_quality.py`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |

@@ -1,3 +1,5 @@
+import { compareStrings } from '../../helpers/compare.ts'
+import { selectTopN } from '../../helpers/heap.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { Origin } from '../../origins/index.ts'
 import type { HeapSnapshot, HeapSnapshotNodeCategory } from './type.ts'
@@ -45,4 +47,32 @@ export const nodeCategorizer = (
       (declaredType === undefined ? `unknown` : ofDeclaredType(declaredType))
     )
   }
+}
+
+/**
+ * The category holding the most of the items' size. A tie goes to the first by
+ * name.
+ */
+export const largestCategoryOf = <Item>(
+  items: readonly Item[],
+  categoryOf: (item: Item) => HeapSnapshotNodeCategory,
+  sizeOf: (item: Item) => number,
+): HeapSnapshotNodeCategory => {
+  if (items.length === 1) {
+    return categoryOf(items[0]!)
+  }
+  const categoryToSize = new Map<HeapSnapshotNodeCategory, number>()
+  for (const item of items) {
+    const category = categoryOf(item)
+    categoryToSize.set(
+      category,
+      (categoryToSize.get(category) ?? 0) + sizeOf(item),
+    )
+  }
+  return selectTopN(
+    [...categoryToSize],
+    1,
+    ([, size]) => size,
+    ([left], [right]) => compareStrings(left, right),
+  )[0]![0]
 }

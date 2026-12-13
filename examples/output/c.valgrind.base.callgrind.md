@@ -323,8 +323,8 @@ Lines with the largest contribution to each function's self instructions.
 |     % | Instructions | Location                              |
 | ----: | -----------: | ------------------------------------- |
 | 12.1% |        1,018 | `nptl/nptl/pthread_mutex_unlock.c:43` |
-| 11.3% |          950 | `nptl/nptl/pthread_mutex_unlock.c:48` |
 | 11.3% |          950 | `nptl/nptl/pthread_mutex_unlock.c:40` |
+| 11.3% |          950 | `nptl/nptl/pthread_mutex_unlock.c:48` |
 |  9.0% |          760 | `nptl/nptl/pthread_mutex_unlock.c:51` |
 |  8.2% |          692 | `nptl/nptl/pthread_mutex_unlock.c:65` |
 
@@ -415,8 +415,8 @@ Lines with the largest contribution to each function's self instructions.
 | 28.7% |        1,000 | `elf/elf/dl-lookup.c:506`           |
 | 26.9% |          936 | `elf/elf/dl-lookup.c:467`           |
 | 14.4% |          500 | `sysdeps/generic/dl-protected.h:29` |
-|  7.2% |          250 | `sysdeps/generic/ldsodefs.h:141`    |
 |  7.2% |          250 | `elf/elf/dl-lookup.c:460`           |
+|  7.2% |          250 | `sysdeps/generic/ldsodefs.h:141`    |
 
 ##### `malloc` (`malloc/malloc/malloc.c`)
 
@@ -466,7 +466,7 @@ Lines with the largest contribution to each function's self instructions.
 |  6.5% |          101 | `./lib/compress/zstdmt_compress.c:1459` |
 |  4.9% |           77 | `./lib/compress/zstdmt_compress.c:1816` |
 |  4.9% |           77 | `./lib/compress/zstdmt_compress.c:1823` |
-|  3.5% |           55 | `./lib/compress/zstdmt_compress.c:1830` |
+|  3.5% |           55 | `./lib/compress/zstd_compress.c:6372`   |
 
 ##### `ZSTD_buildCTable` (`./lib/compress/zstd_compress_sequences.c`)
 
@@ -784,9 +784,9 @@ Callers with the largest contribution to each function's total instructions. Inl
 | -----: | -----------: | ----: | --------------------- | ------------------------------------------------ |
 | 100.0% |       80,782 |     1 | `_dl_sysdep_start`    | `sysdeps/unix/sysv/linux/aarch64/cpu-features.c` |
 |  99.9% |       80,722 |     1 | `dl_main`             | `elf/elf/rtld.c`                                 |
-|      — |            — |     1 | `_dl_relocate_object` | `elf/elf/dl-reloc.c`                             |
-|      — |            — |     1 | `_dl_new_object`      | `elf/elf/dl-object.c`                            |
 |      — |            — |     1 | `_dl_init_paths`      | `elf/elf/dl-load.c`                              |
+|      — |            — |     1 | `_dl_map_object_deps` | `elf/elf/dl-deps.c`                              |
+|      — |            — |     1 | `_dl_new_object`      | `elf/elf/dl-object.c`                            |
 
 ##### `__GI_memset` (`sysdeps/aarch64/memset.S`)
 
@@ -894,8 +894,8 @@ Callees with the largest contribution to each function's total instructions. Inl
 | 100.0% |   18,651,568 |     1 | `ZSTD_compressEnd_public`          | `./lib/compress/zstd_compress_internal.h` |
 |  <0.1% |           67 |     1 | `ZSTD_XXH64_digest`                | `./lib/common/xxhash.h`                   |
 |  <0.1% |           14 |     1 | `ZSTD_CCtx_trace`                  | `./lib/compress/zstd_compress.c`          |
-|      — |            — |     1 | `pthread_mutex_unlock@@GLIBC_2.17` | `nptl/nptl/pthread_mutex_unlock.c`        |
 |      — |            — |     1 | `pthread_mutex_lock@@GLIBC_2.17`   | `nptl/nptl/pthread_mutex_lock.c`          |
+|      — |            — |     1 | `pthread_mutex_unlock@@GLIBC_2.17` | `nptl/nptl/pthread_mutex_unlock.c`        |
 
 ##### `ZSTD_compressEnd_public` (`./lib/compress/zstd_compress_internal.h`)
 
@@ -1128,6 +1128,6 @@ Callees with the largest contribution to each function's total instructions. Inl
 | ----: | -----------: | ----: | -------------------- | -------------------------------------------------- |
 |  0.8% |          180 |    30 | `__aarch64_swp4_rel` | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
 |  0.1% |           20 |     1 | `memset`             | `sysdeps/aarch64/multiarch/memset.c`               |
-|  0.1% |           15 |     1 | `memmove`            | `sysdeps/aarch64/multiarch/memmove.c`              |
 |  0.1% |           15 |     1 | `memcpy`             | `sysdeps/aarch64/multiarch/memcpy.c`               |
+|  0.1% |           15 |     1 | `memmove`            | `sysdeps/aarch64/multiarch/memmove.c`              |
 | <0.1% |           10 |     1 | `strlen`             | `sysdeps/aarch64/multiarch/strlen.c`               |

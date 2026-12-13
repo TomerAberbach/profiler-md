@@ -841,7 +841,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.7% |  5.0ms |       4 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:13444`  |
 |  2.1% |  3.8ms |       3 | `(anonymous)` | `./workload.mjs:193:9`                      |
 |  1.4% |  2.5ms |       2 | `f`           | `./node_modules/d3/dist/d3.min.js:2:218226` |
-|  0.7% |  1.3ms |       1 | `(anonymous)` | `./workload.mjs:199:25`                     |
+|  0.7% |  1.3ms |       1 | `(anonymous)` | `./workload.mjs:60:18`                      |
 
 ##### `each` (`./node_modules/d3/dist/d3.min.js:2:25558`)
 
@@ -857,8 +857,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Samples | Callee        | Location                                   |
 | ----: | ------: | ------: | ------------- | ------------------------------------------ |
 | 95.3% | 152.6ms |     121 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:1144`  |
-|  0.8% |   1.3ms |       1 | `lu`          | `./node_modules/d3/dist/d3.min.js:2:79374` |
 |  0.8% |   1.3ms |       1 | `fu`          | `./node_modules/d3/dist/d3.min.js:2:79320` |
+|  0.8% |   1.3ms |       1 | `lu`          | `./node_modules/d3/dist/d3.min.js:2:79374` |
 
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:1144`)
 

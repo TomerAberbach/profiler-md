@@ -700,8 +700,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 99.9% | 49.4ms | 78,271 | `Driver.parse_tokens`        | `./blib2to3/pgen2/driver.py:114`                          |
 |  0.1% | 38.0µs |     73 | `Line.enumerate_with_length` | `./black/lines.py:460`                                    |
 | <0.1% |  2.8µs |      5 | `get_current_context`        | `/venv/lib/python3.11/site-packages/click/globals.py:20`  |
-| <0.1% |  0.6µs |      1 | `_force_correct_text_stream` | `/venv/lib/python3.11/site-packages/click/_compat.py:241` |
 | <0.1% |  0.6µs |      1 | `Path.coerce_path_result`    | `/venv/lib/python3.11/site-packages/click/types.py:1147`  |
+| <0.1% |  0.6µs |      1 | `_force_correct_text_stream` | `/venv/lib/python3.11/site-packages/click/_compat.py:241` |
 
 ##### `Logger.isEnabledFor` (`/usr/lib/python3.11/logging/__init__.py:1734`)
 

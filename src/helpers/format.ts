@@ -7,11 +7,15 @@ export const formatCount = (
   count: number,
   unit?: string,
   plural?: string,
-): string =>
-  (countFormatter ??= new Intl.NumberFormat(`en-US`)).format(count) +
-  (unit
-    ? ` ${plural === undefined ? plur(unit, count) : plur(unit, plural, count)}`
-    : ``)
+): string => {
+  const rounded = roundCount(count)
+  const formatted = (countFormatter ??= new Intl.NumberFormat(`en-US`)).format(
+    rounded,
+  )
+  return unit
+    ? `${formatted} ${plural === undefined ? plur(unit, rounded) : plur(unit, plural, rounded)}`
+    : formatted
+}
 
 let countFormatter: Intl.NumberFormat | undefined
 
@@ -25,15 +29,30 @@ export const formatCountArrow = (
   unit: string,
   plural?: string,
 ): string =>
-  base === current
+  roundCount(base) === roundCount(current)
     ? formatCount(current, unit, plural)
     : `${formatCount(base)} → ${formatCount(current, unit, plural)}`
 
+/**
+ * Rounds like {@link roundSumDigits}, but keeps every digit before the decimal
+ * point and the three after it that {@link formatCount} shows.
+ */
+const roundCount = (count: number): number => {
+  if (
+    Number.isSafeInteger(count) ||
+    Math.abs(count) > Number.MAX_SAFE_INTEGER
+  ) {
+    return count
+  }
+  const integerDigits = Math.trunc(Math.abs(count)).toString().length
+  return Number(count.toPrecision(Math.max(12, integerDigits + 3)))
+}
+
 export const formatMicroseconds = (microseconds: number): string =>
-  formatMicrosecondsToDigits(microseconds, 1)
+  formatMicrosecondsToDigits(roundSumDigits(microseconds), 1)
 
 export const formatMilliseconds = (milliseconds: number): string =>
-  formatMillisecondsToDigits(milliseconds, 1)
+  formatMillisecondsToDigits(roundSumDigits(milliseconds), 1)
 
 /**
  * Formats a delta magnitude with one more decimal digit than
@@ -43,7 +62,7 @@ export const formatMilliseconds = (milliseconds: number): string =>
  * exactly.
  */
 export const formatMillisecondsDelta = (milliseconds: number): string =>
-  formatMillisecondsToDigits(milliseconds, 2)
+  formatMillisecondsToDigits(roundSumDigits(milliseconds), 2)
 
 const formatMicrosecondsToDigits = (
   microseconds: number,
@@ -121,7 +140,9 @@ export const formatBytesDelta = (bytes: number): string =>
 
 const formatBytesWith = (bytes: number, options: PrettyBytesOptions): string =>
   // Values can sum to Infinity, which pretty-bytes rejects.
-  Number.isFinite(bytes) ? prettyBytes(bytes, options) : formatCount(bytes)
+  Number.isFinite(bytes)
+    ? prettyBytes(roundSumDigits(bytes), options)
+    : formatCount(bytes)
 
 const prettyBytesOptions: PrettyBytesOptions = {
   nonBreakingSpace: true,
@@ -140,11 +161,23 @@ export const formatPercent = (fraction: number): string => {
       ? `>-${magnitude.slice(1)}`
       : `-${magnitude}`
   }
-  const formatted = `${(fraction * 100).toFixed(1)}%`
+  const formatted = `${formatDecimal(fraction * 100, 1)}%`
   // A nonzero value that rounds to `0.0%` would read as absent, so clamp it to
   // the display resolution instead.
   return fraction > 0 && formatted === `0.0%` ? `<0.1%` : formatted
 }
+
+export const formatDecimal = (value: number, decimalDigits: number): string =>
+  roundSumDigits(value).toFixed(decimalDigits)
+
+/**
+ * Rounds to 12 significant decimal digits, so sums of the same numbers added in
+ * different orders format alike where one is just below a halfway point.
+ *
+ * Rounding to fewer bits instead would move a value that is on a halfway point,
+ * such as 0.65, below it.
+ */
+const roundSumDigits = (sum: number): number => Number(sum.toPrecision(12))
 
 export const formatArrow = (left: string, right: string): string =>
   left === right ? left : `${left} → ${right}`

@@ -306,28 +306,28 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 Functions with the most time blocked within the function and its callees. Every value includes callees.
 
-|     % |  Time | Contentions | Function                                             | Location                                                   |
-| ----: | ----: | ----------: | ---------------------------------------------------- | ---------------------------------------------------------- |
-| 79.7% | 1.5ms |          11 | `computeClusterAverages()`                           | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| 79.7% | 1.5ms |          11 | `computeDirectly(): Map`                             | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| 79.7% | 1.5ms |          11 | `computeDirectly(): Object`                          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| 79.7% | 1.5ms |          11 | `compute()`                                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`     |
-| 79.7% | 1.5ms |          11 | `exec()`                                             | `java.util.concurrent.RecursiveTask`                       |
-| 79.7% | 1.5ms |          11 | `doExec()`                                           | `java.util.concurrent.ForkJoinTask`                        |
-| 79.7% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue`              |
-| 79.7% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`                        |
-| 79.7% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                        |
-| 79.7% | 1.5ms |          11 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`                |
-| 71.9% | 1.4ms |           5 | `loadClass(String)`                                  | `java.lang.ClassLoader`                                    |
-| 67.8% | 1.3ms |           4 | `loadClass(String, boolean)`                         | `java.lang.ClassLoader`                                    |
-| 67.8% | 1.3ms |           4 | `average(List)`                                      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-| 42.8% | 0.8ms |           5 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue`              |
-| 42.8% | 0.8ms |           5 | `awaitDone(int, long)`                               | `java.util.concurrent.ForkJoinTask`                        |
-| 42.8% | 0.8ms |           5 | `join()`                                             | `java.util.concurrent.ForkJoinTask`                        |
-| 20.3% | 0.4ms |          16 | `deleteRecursively(Path, boolean)`                   | `org.renaissance.core.DirUtils`                            |
-| 20.3% | 0.4ms |          16 | `deleteRecursively(Path)`                            | `org.renaissance.core.DirUtils`                            |
-| 20.3% | 0.4ms |          16 | `lambda$createScratchDirectory$1(Path)`              | `org.renaissance.core.DirUtils`                            |
-| 20.3% | 0.4ms |          16 | `run()`                                              | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
+|     % |  Time | Contentions | Function                                             | Location                                               |
+| ----: | ----: | ----------: | ---------------------------------------------------- | ------------------------------------------------------ |
+| 79.7% | 1.5ms |          11 | `compute()`                                          | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
+| 79.7% | 1.5ms |          11 | `computeClusterAverages()`                           | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+| 79.7% | 1.5ms |          11 | `computeDirectly(): Map`                             | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+| 79.7% | 1.5ms |          11 | `computeDirectly(): Object`                          | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+| 79.7% | 1.5ms |          11 | `doExec()`                                           | `java.util.concurrent.ForkJoinTask`                    |
+| 79.7% | 1.5ms |          11 | `exec()`                                             | `java.util.concurrent.RecursiveTask`                   |
+| 79.7% | 1.5ms |          11 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`            |
+| 79.7% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`                    |
+| 79.7% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`                    |
+| 79.7% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue`          |
+| 71.9% | 1.4ms |           5 | `loadClass(String)`                                  | `java.lang.ClassLoader`                                |
+| 67.8% | 1.3ms |           4 | `average(List)`                                      | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+| 67.8% | 1.3ms |           4 | `loadClass(String, boolean)`                         | `java.lang.ClassLoader`                                |
+| 42.8% | 0.8ms |           5 | `awaitDone(int, long)`                               | `java.util.concurrent.ForkJoinTask`                    |
+| 42.8% | 0.8ms |           5 | `join()`                                             | `java.util.concurrent.ForkJoinTask`                    |
+| 42.8% | 0.8ms |           5 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue`          |
+| 20.3% | 0.4ms |          16 | `deleteRecursively(Path)`                            | `org.renaissance.core.DirUtils`                        |
+| 20.3% | 0.4ms |          16 | `deleteRecursively(Path, boolean)`                   | `org.renaissance.core.DirUtils`                        |
+| 20.3% | 0.4ms |          16 | `lambda$createScratchDirectory$1(Path)`              | `org.renaissance.core.DirUtils`                        |
+| 20.3% | 0.4ms |          16 | `run()`                                              | `java.lang.Thread`                                     |
 
 #### Categories
 
@@ -337,30 +337,36 @@ Categories accounting for at least 1.0% of self time.
 
 |     % |  Time | Contentions | Function                                             | Location                                      |
 | ----: | ----: | ----------: | ---------------------------------------------------- | --------------------------------------------- |
-| 79.7% | 1.5ms |          11 | `exec()`                                             | `java.util.concurrent.RecursiveTask`          |
 | 79.7% | 1.5ms |          11 | `doExec()`                                           | `java.util.concurrent.ForkJoinTask`           |
-| 79.7% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
-| 79.7% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`           |
-| 79.7% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`           |
+| 79.7% | 1.5ms |          11 | `exec()`                                             | `java.util.concurrent.RecursiveTask`          |
 | 79.7% | 1.5ms |          11 | `run()`                                              | `java.util.concurrent.ForkJoinWorkerThread`   |
+| 79.7% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)`                  | `java.util.concurrent.ForkJoinPool`           |
+| 79.7% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)`             | `java.util.concurrent.ForkJoinPool`           |
+| 79.7% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 | 71.9% | 1.4ms |           5 | `loadClass(String)`                                  | `java.lang.ClassLoader`                       |
 | 67.8% | 1.3ms |           4 | `loadClass(String, boolean)`                         | `java.lang.ClassLoader`                       |
-| 42.8% | 0.8ms |           5 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 | 42.8% | 0.8ms |           5 | `awaitDone(int, long)`                               | `java.util.concurrent.ForkJoinTask`           |
 | 42.8% | 0.8ms |           5 | `join()`                                             | `java.util.concurrent.ForkJoinTask`           |
-| 20.3% | 0.4ms |          16 | `runWith(Object, Runnable)`                          | `java.lang.Thread`                            |
+| 42.8% | 0.8ms |           5 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 | 20.3% | 0.4ms |          16 | `run()`                                              | `java.lang.Thread`                            |
-| 16.2% | 0.3ms |          15 | `walkFileTree(Path, Set, int, FileVisitor)`          | `java.nio.file.Files`                         |
+| 20.3% | 0.4ms |          16 | `runWith(Object, Runnable)`                          | `java.lang.Thread`                            |
 | 16.2% | 0.3ms |          15 | `walkFileTree(Path, FileVisitor)`                    | `java.nio.file.Files`                         |
+| 16.2% | 0.3ms |          15 | `walkFileTree(Path, Set, int, FileVisitor)`          | `java.nio.file.Files`                         |
 | 10.5% | 0.2ms |           8 | `visit(Path, boolean, boolean)`                      | `java.nio.file.FileTreeWalker`                |
 | 10.5% | 0.2ms |           8 | `walk(Path)`                                         | `java.nio.file.FileTreeWalker`                |
-| 10.4% | 0.2ms |           3 | `mapToObj(DoubleFunction, int)`                      | `java.util.stream.DoublePipeline`             |
 | 10.4% | 0.2ms |           3 | `boxed()`                                            | `java.util.stream.DoublePipeline`             |
+| 10.4% | 0.2ms |           3 | `mapToObj(DoubleFunction, int)`                      | `java.util.stream.DoublePipeline`             |
 |  8.5% | 0.2ms |           6 | `newDirectoryStream(Path)`                           | `java.nio.file.Files`                         |
 
 #### Callers
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+
+|      % |  Time | Contentions | Caller   | Location                             |
+| -----: | ----: | ----------: | -------- | ------------------------------------ |
+| 100.0% | 1.5ms |          11 | `exec()` | `java.util.concurrent.RecursiveTask` |
 
 ##### `computeClusterAverages()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -380,18 +386,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ----------- | ------------------------------------------------------ |
 | 100.0% | 1.5ms |          11 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
-
-|      % |  Time | Contentions | Caller   | Location                             |
-| -----: | ----: | ----------: | -------- | ------------------------------------ |
-| 100.0% | 1.5ms |          11 | `exec()` | `java.util.concurrent.RecursiveTask` |
-
-##### `exec()` (`java.util.concurrent.RecursiveTask`)
-
-|      % |  Time | Contentions | Caller     | Location                            |
-| -----: | ----: | ----------: | ---------- | ----------------------------------- |
-| 100.0% | 1.5ms |          11 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
 |      % |  Time | Contentions | Caller                                               | Location                                      |
@@ -399,11 +393,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 |  53.7% | 0.8ms |           5 | `tryRemoveAndExec(ForkJoinTask, boolean)`            | `java.util.concurrent.ForkJoinPool$WorkQueue` |
 
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `exec()` (`java.util.concurrent.RecursiveTask`)
 
-|      % |  Time | Contentions | Caller                                   | Location                            |
-| -----: | ----: | ----------: | ---------------------------------------- | ----------------------------------- |
-| 100.0% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
+|      % |  Time | Contentions | Caller     | Location                            |
+| -----: | ----: | ----------: | ---------- | ----------------------------------- |
+| 100.0% | 1.5ms |          11 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
+
+##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % |  Time | Contentions | Caller  | Location                                    |
+| -----: | ----: | ----------: | ------- | ------------------------------------------- |
+| 100.0% | 1.5ms |          11 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
 
 ##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -411,11 +411,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ----------------------------------- | ----------------------------------- |
 | 100.0% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
-##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % |  Time | Contentions | Caller  | Location                                    |
-| -----: | ----: | ----------: | ------- | ------------------------------------------- |
-| 100.0% | 1.5ms |          11 | `run()` | `java.util.concurrent.ForkJoinWorkerThread` |
+|      % |  Time | Contentions | Caller                                   | Location                            |
+| -----: | ----: | ----------: | ---------------------------------------- | ----------------------------------- |
+| 100.0% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `loadClass(String)` (`java.lang.ClassLoader`)
 
@@ -424,23 +424,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 94.3% | 1.3ms |           4 | `average(List)`                    | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 |  5.7% | 0.1ms |           1 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils`                        |
 
-##### `loadClass(String, boolean)` (`java.lang.ClassLoader`)
-
-|      % |  Time | Contentions | Caller              | Location                |
-| -----: | ----: | ----------: | ------------------- | ----------------------- |
-| 100.0% | 1.3ms |           4 | `loadClass(String)` | `java.lang.ClassLoader` |
-
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
 |      % |  Time | Contentions | Caller                     | Location                                               |
 | -----: | ----: | ----------: | -------------------------- | ------------------------------------------------------ |
 | 100.0% | 1.3ms |           4 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+##### `loadClass(String, boolean)` (`java.lang.ClassLoader`)
 
-|      % |  Time | Contentions | Caller                 | Location                            |
-| -----: | ----: | ----------: | ---------------------- | ----------------------------------- |
-| 100.0% | 0.8ms |           5 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
+|      % |  Time | Contentions | Caller              | Location                |
+| -----: | ----: | ----------: | ------------------- | ----------------------- |
+| 100.0% | 1.3ms |           4 | `loadClass(String)` | `java.lang.ClassLoader` |
 
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
@@ -454,11 +448,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ----------- | ------------------------------------------------------ |
 | 100.0% | 0.8ms |           5 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
+##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|      % |  Time | Contentions | Caller                    | Location                        |
-| -----: | ----: | ----------: | ------------------------- | ------------------------------- |
-| 100.0% | 0.4ms |          16 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
+|      % |  Time | Contentions | Caller                 | Location                            |
+| -----: | ----: | ----------: | ---------------------- | ----------------------------------- |
+| 100.0% | 0.8ms |           5 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `deleteRecursively(Path)` (`org.renaissance.core.DirUtils`)
 
@@ -466,17 +460,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | --------------------------------------- | ------------------------------- |
 | 100.0% | 0.4ms |          16 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
 
+##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
+
+|      % |  Time | Contentions | Caller                    | Location                        |
+| -----: | ----: | ----------: | ------------------------- | ------------------------------- |
+| 100.0% | 0.4ms |          16 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
+
 ##### `lambda$createScratchDirectory$1(Path)` (`org.renaissance.core.DirUtils`)
 
 |      % |  Time | Contentions | Caller  | Location                                                   |
 | -----: | ----: | ----------: | ------- | ---------------------------------------------------------- |
 | 100.0% | 0.4ms |          16 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
-
-##### `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`)
-
-|      % |  Time | Contentions | Caller                      | Location           |
-| -----: | ----: | ----------: | --------------------------- | ------------------ |
-| 100.0% | 0.4ms |          16 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
@@ -484,17 +478,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | ------------------ |
 | 100.0% | 0.4ms |          16 | `run()` | `java.lang.Thread` |
 
-##### `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`)
-
-|      % |  Time | Contentions | Caller                            | Location              |
-| -----: | ----: | ----------: | --------------------------------- | --------------------- |
-| 100.0% | 0.3ms |          15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
-
 ##### `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`)
 
 |      % |  Time | Contentions | Caller                             | Location                        |
 | -----: | ----: | ----------: | ---------------------------------- | ------------------------------- |
 | 100.0% | 0.3ms |          15 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils` |
+
+##### `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`)
+
+|      % |  Time | Contentions | Caller                            | Location              |
+| -----: | ----: | ----------: | --------------------------------- | --------------------- |
+| 100.0% | 0.3ms |          15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`)
 
@@ -508,17 +502,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------------------------------------------- | --------------------- |
 | 100.0% | 0.2ms |           8 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
-##### `mapToObj(DoubleFunction, int)` (`java.util.stream.DoublePipeline`)
-
-|      % |  Time | Contentions | Caller    | Location                          |
-| -----: | ----: | ----------: | --------- | --------------------------------- |
-| 100.0% | 0.2ms |           3 | `boxed()` | `java.util.stream.DoublePipeline` |
-
 ##### `boxed()` (`java.util.stream.DoublePipeline`)
 
 |      % |  Time | Contentions | Caller            | Location                                               |
 | -----: | ----: | ----------: | ----------------- | ------------------------------------------------------ |
 | 100.0% | 0.2ms |           3 | `boxed(double[])` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+
+##### `mapToObj(DoubleFunction, int)` (`java.util.stream.DoublePipeline`)
+
+|      % |  Time | Contentions | Caller    | Location                          |
+| -----: | ----: | ----------: | --------- | --------------------------------- |
+| 100.0% | 0.2ms |           3 | `boxed()` | `java.util.stream.DoublePipeline` |
 
 ##### `newDirectoryStream(Path)` (`java.nio.file.Files`)
 
@@ -529,6 +523,13 @@ Callers with the largest contribution to each function's total time. Inlining ca
 #### Callees
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+
+|      % |  Time | Contentions | Callee                      | Location                                               |
+| -----: | ----: | ----------: | --------------------------- | ------------------------------------------------------ |
+| 100.0% | 1.5ms |          11 | `computeDirectly(): Object` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+|  53.7% | 0.8ms |           5 | `join()`                    | `java.util.concurrent.ForkJoinTask`                    |
 
 ##### `computeClusterAverages()` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -549,12 +550,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------------------------ | ------------------------------------------------------ |
 | 100.0% | 1.5ms |          11 | `computeDirectly(): Map` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
-##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
+##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
 
-|      % |  Time | Contentions | Callee                      | Location                                               |
-| -----: | ----: | ----------: | --------------------------- | ------------------------------------------------------ |
-| 100.0% | 1.5ms |          11 | `computeDirectly(): Object` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-|  53.7% | 0.8ms |           5 | `join()`                    | `java.util.concurrent.ForkJoinTask`                    |
+|      % |  Time | Contentions | Callee   | Location                             |
+| -----: | ----: | ----------: | -------- | ------------------------------------ |
+| 100.0% | 1.5ms |          11 | `exec()` | `java.util.concurrent.RecursiveTask` |
 
 ##### `exec()` (`java.util.concurrent.RecursiveTask`)
 
@@ -562,23 +562,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ----------- | ------------------------------------------------------ |
 | 100.0% | 1.5ms |          11 | `compute()` | `org.renaissance.jdk.concurrent.JavaKMeans$RangedTask` |
 
-##### `doExec()` (`java.util.concurrent.ForkJoinTask`)
+##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
 
-|      % |  Time | Contentions | Callee   | Location                             |
-| -----: | ----: | ----------: | -------- | ------------------------------------ |
-| 100.0% | 1.5ms |          11 | `exec()` | `java.util.concurrent.RecursiveTask` |
-
-##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % |  Time | Contentions | Callee     | Location                            |
-| -----: | ----: | ----------: | ---------- | ----------------------------------- |
-| 100.0% | 1.5ms |          11 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
-##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % |  Time | Contentions | Callee                                               | Location                                      |
-| -----: | ----: | ----------: | ---------------------------------------------------- | --------------------------------------------- |
-| 100.0% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+|      % |  Time | Contentions | Callee                              | Location                            |
+| -----: | ----: | ----------: | ----------------------------------- | ----------------------------------- |
+| 100.0% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -586,11 +574,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ---------------------------------------- | ----------------------------------- |
 | 100.0% | 1.5ms |          11 | `scan(ForkJoinPool$WorkQueue, int, int)` | `java.util.concurrent.ForkJoinPool` |
 
-##### `run()` (`java.util.concurrent.ForkJoinWorkerThread`)
+##### `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`)
 
-|      % |  Time | Contentions | Callee                              | Location                            |
-| -----: | ----: | ----------: | ----------------------------------- | ----------------------------------- |
-| 100.0% | 1.5ms |          11 | `runWorker(ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool` |
+|      % |  Time | Contentions | Callee                                               | Location                                      |
+| -----: | ----: | ----------: | ---------------------------------------------------- | --------------------------------------------- |
+| 100.0% | 1.5ms |          11 | `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` | `java.util.concurrent.ForkJoinPool$WorkQueue` |
+
+##### `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
+
+|      % |  Time | Contentions | Callee     | Location                            |
+| -----: | ----: | ----------: | ---------- | ----------------------------------- |
+| 100.0% | 1.5ms |          11 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `loadClass(String)` (`java.lang.ClassLoader`)
 
@@ -605,12 +599,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------------------- | ----------------------- |
 | 100.0% | 1.3ms |           4 | `loadClass(String)` | `java.lang.ClassLoader` |
 
-##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
-
-|      % |  Time | Contentions | Callee     | Location                            |
-| -----: | ----: | ----------: | ---------- | ----------------------------------- |
-| 100.0% | 0.8ms |           5 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
-
 ##### `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`)
 
 |      % |  Time | Contentions | Callee                                    | Location                                      |
@@ -623,12 +611,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ---------------------- | ----------------------------------- |
 | 100.0% | 0.8ms |           5 | `awaitDone(int, long)` | `java.util.concurrent.ForkJoinTask` |
 
-##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
+##### `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`)
 
-|     % |  Time | Contentions | Callee                            | Location                |
-| ----: | ----: | ----------: | --------------------------------- | ----------------------- |
-| 79.7% | 0.3ms |          15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files`   |
-| 20.3% | 0.1ms |           1 | `loadClass(String)`               | `java.lang.ClassLoader` |
+|      % |  Time | Contentions | Callee     | Location                            |
+| -----: | ----: | ----------: | ---------- | ----------------------------------- |
+| 100.0% | 0.8ms |           5 | `doExec()` | `java.util.concurrent.ForkJoinTask` |
 
 ##### `deleteRecursively(Path)` (`org.renaissance.core.DirUtils`)
 
@@ -636,17 +623,24 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ---------------------------------- | ------------------------------- |
 | 100.0% | 0.4ms |          16 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils` |
 
+##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
+
+|     % |  Time | Contentions | Callee                            | Location                |
+| ----: | ----: | ----------: | --------------------------------- | ----------------------- |
+| 79.7% | 0.3ms |          15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files`   |
+| 20.3% | 0.1ms |           1 | `loadClass(String)`               | `java.lang.ClassLoader` |
+
 ##### `lambda$createScratchDirectory$1(Path)` (`org.renaissance.core.DirUtils`)
 
 |      % |  Time | Contentions | Callee                    | Location                        |
 | -----: | ----: | ----------: | ------------------------- | ------------------------------- |
 | 100.0% | 0.4ms |          16 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
 
-##### `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`)
+##### `run()` (`java.lang.Thread`)
 
-|      % |  Time | Contentions | Callee                                  | Location                        |
-| -----: | ----: | ----------: | --------------------------------------- | ------------------------------- |
-| 100.0% | 0.4ms |          16 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
+|      % |  Time | Contentions | Callee                      | Location           |
+| -----: | ----: | ----------: | --------------------------- | ------------------ |
+| 100.0% | 0.4ms |          16 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
@@ -654,11 +648,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | ---------------------------------------------------------- |
 | 100.0% | 0.4ms |          16 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
 
-##### `run()` (`java.lang.Thread`)
+##### `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`)
 
-|      % |  Time | Contentions | Callee                      | Location           |
-| -----: | ----: | ----------: | --------------------------- | ------------------ |
-| 100.0% | 0.4ms |          16 | `runWith(Object, Runnable)` | `java.lang.Thread` |
+|      % |  Time | Contentions | Callee                                      | Location              |
+| -----: | ----: | ----------: | ------------------------------------------- | --------------------- |
+| 100.0% | 0.3ms |          15 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`)
 
@@ -669,12 +663,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  4.7% | 14.4µs |           1 | `<clinit>()`                                     | `java.nio.file.Files$3`           |
 |  3.7% | 11.2µs |           1 | `<clinit>()`                                     | `java.nio.file.FileTreeWalker`    |
 |  3.0% |  9.2µs |           1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`    |
-
-##### `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`)
-
-|      % |  Time | Contentions | Callee                                      | Location              |
-| -----: | ----: | ----------: | ------------------------------------------- | --------------------- |
-| 100.0% | 0.3ms |          15 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`)
 

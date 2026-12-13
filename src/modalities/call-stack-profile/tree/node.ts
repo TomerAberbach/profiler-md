@@ -1,3 +1,5 @@
+import { subtractSums } from '../../../helpers/compare.ts'
+import type { SourceLocation } from '../../../location.ts'
 import type { ShownFrameNotation } from '../table.ts'
 
 /** The tree's root, which stands for the profile rather than a function. */
@@ -42,7 +44,9 @@ export type SideValues = {
 export type TreeFunction = {
   type: `function`
   id: number
+  name: string
   displayName: string
+  location: SourceLocation | undefined
 }
 
 /** The drawn callees every node shares until its first is drawn. */
@@ -126,7 +130,7 @@ export const sideUndrawnValuesOf = (node: CallTreeRoot): number[] => {
     for (const callee of node.drawnCallees) {
       drawnValue += callee.current!.value
     }
-    undrawn.push(node.current.calleesValue - drawnValue)
+    undrawn.push(subtractSums(node.current.calleesValue, drawnValue))
   }
   return undrawn
 }
@@ -156,5 +160,5 @@ export const undrawnValueOf = (node: CallTreeRoot): number => {
   for (const callee of node.drawnCallees) {
     drawnValue += callee.value
   }
-  return node.calleesValue - drawnValue
+  return subtractSums(node.calleesValue, drawnValue)
 }

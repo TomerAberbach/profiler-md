@@ -56,8 +56,8 @@ Functions with the most bytes allocated within the function body, excluding call
 | <0.1% | 1.78 KiB |       1 | `ZSTDMT_createJobsTable`      | `zstdmt_compress.c`                                |
 | <0.1% | 1.05 KiB |       9 | `POOL_create_advanced`        | `<unknown>`                                        |
 | <0.1% |    912 B |       3 | `0xf483`                      | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
-| <0.1% |    472 B |       1 | `_IO_fdopen`                  | `<unknown>`                                        |
 | <0.1% |    472 B |       1 | `0x6dc07`                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`             |
+| <0.1% |    472 B |       1 | `_IO_fdopen`                  | `<unknown>`                                        |
 | <0.1% |    288 B |       4 | `ZSTDMT_createBufferPool`     | `zstdmt_compress.c`                                |
 | <0.1% |    192 B |       1 | `AIO_WritePool_create`        | `<unknown>`                                        |
 | <0.1% |    192 B |       4 | `UTIL_allocateFileNamesTable` | `<unknown>`                                        |
@@ -92,8 +92,8 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% | 3.05 KiB |       1 | `ZSTDMT_createCCtx_advanced`  | `<unknown>`                                        |
 | <0.1% | 1.05 KiB |       9 | `POOL_create_advanced`        | `<unknown>`                                        |
 | <0.1% |    912 B |       3 | `0xf483`                      | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
-| <0.1% |    472 B |       1 | `_IO_fdopen`                  | `<unknown>`                                        |
 | <0.1% |    472 B |       1 | `0x6dc07`                     | `/usr/lib/aarch64-linux-gnu/libc.so.6`             |
+| <0.1% |    472 B |       1 | `_IO_fdopen`                  | `<unknown>`                                        |
 | <0.1% |    192 B |       1 | `AIO_WritePool_create`        | `<unknown>`                                        |
 | <0.1% |    192 B |       4 | `UTIL_allocateFileNamesTable` | `<unknown>`                                        |
 | <0.1% |    136 B |       1 | `FIO_createPreferences`       | `<unknown>`                                        |
@@ -138,8 +138,8 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 |     % |  Size | Objects | Caller           | Location    |
 | ----: | ----: | ------: | ---------------- | ----------- |
-| 50.0% | 4 KiB |       1 | `_IO_setvbuf`    | `<unknown>` |
 | 50.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
+| 50.0% | 4 KiB |       1 | `_IO_setvbuf`    | `<unknown>` |
 
 ##### `ZSTD_createCCtx` (`<unknown>`)
 
@@ -178,17 +178,17 @@ Callers with the largest contribution to each function's self size. Inlining can
 | -----: | ----: | ------: | ------------------ | ----------- |
 | 100.0% | 912 B |       3 | `_dl_allocate_tls` | `<unknown>` |
 
-##### `_IO_fdopen` (`<unknown>`)
-
-|      % |  Size | Objects | Caller            | Location   |
-| -----: | ----: | ------: | ----------------- | ---------- |
-| 100.0% | 472 B |       1 | `FIO_openDstFile` | `fileio.c` |
-
 ##### `0x6dc07` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |  Size | Objects | Caller            | Location   |
 | -----: | ----: | ------: | ----------------- | ---------- |
 | 100.0% | 472 B |       1 | `FIO_openSrcFile` | `fileio.c` |
+
+##### `_IO_fdopen` (`<unknown>`)
+
+|      % |  Size | Objects | Caller            | Location   |
+| -----: | ----: | ------: | ----------------- | ---------- |
+| 100.0% | 472 B |       1 | `FIO_openDstFile` | `fileio.c` |
 
 ##### `ZSTDMT_createBufferPool` (`zstdmt_compress.c`)
 
@@ -232,22 +232,22 @@ Functions with the most bytes allocated within the function and its callees. Eve
 
 |     % |     Size | Objects | Function                               | Location                               |
 | ----: | -------: | ------: | -------------------------------------- | -------------------------------------- |
-| 50.6% | 66.8 MiB |      75 | `main`                                 | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      75 | `0x27743`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 50.6% | 66.8 MiB |      75 | `__libc_start_main`                    | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      75 | `_start`                               | `<unknown>`                            |
+| 50.6% | 66.8 MiB |      75 | `main`                                 | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
-| 49.4% | 65.3 MiB |       3 | `POOL_thread`                          | `pool.c`                               |
 | 49.4% | 65.3 MiB |       3 | `0x8202f`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 49.4% | 65.3 MiB |       3 | `0xebf5b`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| 49.4% | 65.3 MiB |       3 | `POOL_thread`                          | `pool.c`                               |
 | 49.4% | 65.3 MiB |       2 | `ZSTDMT_compressionJob`                | `zstdmt_compress.c`                    |
 | 48.5% |   64 MiB |      17 | `FIO_compressFilename_srcFile`         | `fileio.c`                             |
 | 48.5% |   64 MiB |      14 | `ZSTD_CCtx_init_compressStream2`       | `zstd_compress.c`                      |
 | 48.5% |   64 MiB |      14 | `ZSTD_compressStream2`                 | `<unknown>`                            |
 | 48.5% |   64 MiB |       1 | `ZSTDMT_initCStream_internal`          | `<unknown>`                            |
-| 37.3% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal`              | `zstd_compress.c`                      |
-| 37.3% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal`          | `zstd_compress.c`                      |
 | 37.3% | 49.2 MiB |       1 | `ZSTD_compressBegin_advanced_internal` | `<unknown>`                            |
+| 37.3% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal`          | `zstd_compress.c`                      |
+| 37.3% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal`              | `zstd_compress.c`                      |
 | 12.2% | 16.1 MiB |       1 | `ZSTDMT_getBuffer`                     | `zstdmt_compress.c`                    |
 |  2.1% | 2.76 MiB |      52 | `FIO_createCResources`                 | `fileio.c`                             |
 |  1.9% | 2.51 MiB |      48 | `AIO_IOPool_init`                      | `fileio_asyncio.c`                     |
@@ -265,8 +265,8 @@ Categories accounting for at least 1.0% of self size.
 | 49.4% | 65.3 MiB |       2 | `ZSTDMT_compressionJob`          | `zstdmt_compress.c` |
 | 48.5% |   64 MiB |      17 | `FIO_compressFilename_srcFile`   | `fileio.c`          |
 | 48.5% |   64 MiB |      14 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c`   |
-| 37.3% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal`        | `zstd_compress.c`   |
 | 37.3% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal`    | `zstd_compress.c`   |
+| 37.3% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal`        | `zstd_compress.c`   |
 | 12.2% | 16.1 MiB |       1 | `ZSTDMT_getBuffer`               | `zstdmt_compress.c` |
 |  2.1% | 2.76 MiB |      52 | `FIO_createCResources`           | `fileio.c`          |
 |  1.9% | 2.51 MiB |      48 | `AIO_IOPool_init`                | `fileio_asyncio.c`  |
@@ -281,10 +281,10 @@ Categories accounting for at least 1.0% of self size.
 
 |     % |     Size | Objects | Function                               | Location                               |
 | ----: | -------: | ------: | -------------------------------------- | -------------------------------------- |
-| 50.6% | 66.8 MiB |      75 | `main`                                 | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      75 | `0x27743`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 50.6% | 66.8 MiB |      75 | `__libc_start_main`                    | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      75 | `_start`                               | `<unknown>`                            |
+| 50.6% | 66.8 MiB |      75 | `main`                                 | `<unknown>`                            |
 | 50.6% | 66.8 MiB |      69 | `FIO_compressFilename`                 | `<unknown>`                            |
 | 49.4% | 65.3 MiB |       3 | `0x8202f`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 | 49.4% | 65.3 MiB |       3 | `0xebf5b`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
@@ -297,20 +297,14 @@ Categories accounting for at least 1.0% of self size.
 | <0.1% |    8 KiB |       2 | `_IO_file_doallocate`                  | `<unknown>`                            |
 | <0.1% | 5.13 KiB |       1 | `ZSTD_createCCtx`                      | `<unknown>`                            |
 | <0.1% | 5.13 KiB |       1 | `ZSTD_createCCtx_advanced`             | `<unknown>`                            |
-| <0.1% |    4 KiB |       1 | `_IO_setvbuf`                          | `<unknown>`                            |
-| <0.1% |    4 KiB |       1 | `_IO_doallocbuf`                       | `<unknown>`                            |
 | <0.1% |    4 KiB |       1 | `0x79c7b`                              | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+| <0.1% |    4 KiB |       1 | `_IO_doallocbuf`                       | `<unknown>`                            |
 | <0.1% |    4 KiB |       1 | `_IO_fread`                            | `<unknown>`                            |
+| <0.1% |    4 KiB |       1 | `_IO_setvbuf`                          | `<unknown>`                            |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `main` (`<unknown>`)
-
-|      % |     Size | Objects | Caller    | Location                               |
-| -----: | -------: | ------: | --------- | -------------------------------------- |
-| 100.0% | 66.8 MiB |      75 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -324,23 +318,29 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------- | ----------- |
 | 100.0% | 66.8 MiB |      75 | `_start` | `<unknown>` |
 
+##### `main` (`<unknown>`)
+
+|      % |     Size | Objects | Caller    | Location                               |
+| -----: | -------: | ------: | --------- | -------------------------------------- |
+| 100.0% | 66.8 MiB |      75 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
 ##### `FIO_compressFilename` (`<unknown>`)
 
 |      % |     Size | Objects | Caller | Location    |
 | -----: | -------: | ------: | ------ | ----------- |
 | 100.0% | 66.8 MiB |      69 | `main` | `<unknown>` |
 
-##### `POOL_thread` (`pool.c`)
-
-|      % |     Size | Objects | Caller    | Location                               |
-| -----: | -------: | ------: | --------- | -------------------------------------- |
-| 100.0% | 65.3 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-
 ##### `0x8202f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |     Size | Objects | Caller    | Location                               |
 | -----: | -------: | ------: | --------- | -------------------------------------- |
 | 100.0% | 65.3 MiB |       3 | `0xebf5b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `POOL_thread` (`pool.c`)
+
+|      % |     Size | Objects | Caller    | Location                               |
+| -----: | -------: | ------: | --------- | -------------------------------------- |
+| 100.0% | 65.3 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
@@ -372,11 +372,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ------: | -------------------------------- | ----------------- |
 | 100.0% | 64 MiB |       1 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c` |
 
-##### `ZSTD_resetCCtx_internal` (`zstd_compress.c`)
+##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
 
-|      % |     Size | Objects | Caller                        | Location          |
-| -----: | -------: | ------: | ----------------------------- | ----------------- |
-| 100.0% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
+|      % |     Size | Objects | Caller                  | Location            |
+| -----: | -------: | ------: | ----------------------- | ------------------- |
+| 100.0% | 49.2 MiB |       1 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
 
 ##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
 
@@ -384,11 +384,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------------------------------------- | ----------- |
 | 100.0% | 49.2 MiB |       1 | `ZSTD_compressBegin_advanced_internal` | `<unknown>` |
 
-##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
+##### `ZSTD_resetCCtx_internal` (`zstd_compress.c`)
 
-|      % |     Size | Objects | Caller                  | Location            |
-| -----: | -------: | ------: | ----------------------- | ------------------- |
-| 100.0% | 49.2 MiB |       1 | `ZSTDMT_compressionJob` | `zstdmt_compress.c` |
+|      % |     Size | Objects | Caller                        | Location          |
+| -----: | -------: | ------: | ----------------------------- | ----------------- |
+| 100.0% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
 
 ##### `ZSTDMT_getBuffer` (`zstdmt_compress.c`)
 
@@ -431,8 +431,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 |     % |  Size | Objects | Caller           | Location    |
 | ----: | ----: | ------: | ---------------- | ----------- |
-| 50.0% | 4 KiB |       1 | `_IO_setvbuf`    | `<unknown>` |
 | 50.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
+| 50.0% | 4 KiB |       1 | `_IO_setvbuf`    | `<unknown>` |
 
 ##### `ZSTDMT_createCCtxPool` (`zstdmt_compress.c`)
 
@@ -464,11 +464,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | ------------- | -------- |
 | 100.0% | 4 KiB |       1 | `POOL_thread` | `pool.c` |
 
-##### `_IO_setvbuf` (`<unknown>`)
+##### `0x79c7b` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|      % |  Size | Objects | Caller            | Location   |
-| -----: | ----: | ------: | ----------------- | ---------- |
-| 100.0% | 4 KiB |       1 | `FIO_openDstFile` | `fileio.c` |
+|      % |  Size | Objects | Caller      | Location    |
+| -----: | ----: | ------: | ----------- | ----------- |
+| 100.0% | 4 KiB |       1 | `_IO_fread` | `<unknown>` |
 
 ##### `_IO_doallocbuf` (`<unknown>`)
 
@@ -476,17 +476,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 4 KiB |       1 | `0x79c7b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x79c7b` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Size | Objects | Caller      | Location    |
-| -----: | ----: | ------: | ----------- | ----------- |
-| 100.0% | 4 KiB |       1 | `_IO_fread` | `<unknown>` |
-
 ##### `_IO_fread` (`<unknown>`)
 
 |      % |  Size | Objects | Caller                        | Location           |
 | -----: | ----: | ------: | ----------------------------- | ------------------ |
 | 100.0% | 4 KiB |       1 | `AIO_ReadPool_executeReadJob` | `fileio_asyncio.c` |
+
+##### `_IO_setvbuf` (`<unknown>`)
+
+|      % |  Size | Objects | Caller            | Location   |
+| -----: | ----: | ------: | ----------------- | ---------- |
+| 100.0% | 4 KiB |       1 | `FIO_openDstFile` | `fileio.c` |
 
 ##### `ZSTDMT_createJobsTable` (`zstdmt_compress.c`)
 
@@ -510,15 +510,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `main` (`<unknown>`)
-
-|      % |     Size | Objects | Callee                        | Location    |
-| -----: | -------: | ------: | ----------------------------- | ----------- |
-| 100.0% | 66.8 MiB |      69 | `FIO_compressFilename`        | `<unknown>` |
-|  <0.1% |    192 B |       4 | `UTIL_allocateFileNamesTable` | `<unknown>` |
-|  <0.1% |    136 B |       1 | `FIO_createPreferences`       | `<unknown>` |
-|  <0.1% |     40 B |       1 | `FIO_createContext`           | `<unknown>` |
-
 ##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
 |      % |     Size | Objects | Callee | Location    |
@@ -537,19 +528,21 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------------- | ----------- |
 | 100.0% | 66.8 MiB |      75 | `__libc_start_main` | `<unknown>` |
 
+##### `main` (`<unknown>`)
+
+|      % |     Size | Objects | Callee                        | Location    |
+| -----: | -------: | ------: | ----------------------------- | ----------- |
+| 100.0% | 66.8 MiB |      69 | `FIO_compressFilename`        | `<unknown>` |
+|  <0.1% |    192 B |       4 | `UTIL_allocateFileNamesTable` | `<unknown>` |
+|  <0.1% |    136 B |       1 | `FIO_createPreferences`       | `<unknown>` |
+|  <0.1% |     40 B |       1 | `FIO_createContext`           | `<unknown>` |
+
 ##### `FIO_compressFilename` (`<unknown>`)
 
 |     % |     Size | Objects | Callee                         | Location   |
 | ----: | -------: | ------: | ------------------------------ | ---------- |
 | 95.9% |   64 MiB |      17 | `FIO_compressFilename_srcFile` | `fileio.c` |
 |  4.1% | 2.76 MiB |      52 | `FIO_createCResources`         | `fileio.c` |
-
-##### `POOL_thread` (`pool.c`)
-
-|      % |     Size | Objects | Callee                        | Location            |
-| -----: | -------: | ------: | ----------------------------- | ------------------- |
-| 100.0% | 65.3 MiB |       2 | `ZSTDMT_compressionJob`       | `zstdmt_compress.c` |
-|  <0.1% |    4 KiB |       1 | `AIO_ReadPool_executeReadJob` | `fileio_asyncio.c`  |
 
 ##### `0x8202f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -562,6 +555,13 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |      % |     Size | Objects | Callee    | Location                               |
 | -----: | -------: | ------: | --------- | -------------------------------------- |
 | 100.0% | 65.3 MiB |       3 | `0x8202f` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `POOL_thread` (`pool.c`)
+
+|      % |     Size | Objects | Callee                        | Location            |
+| -----: | -------: | ------: | ----------------------------- | ------------------- |
+| 100.0% | 65.3 MiB |       2 | `ZSTDMT_compressionJob`       | `zstdmt_compress.c` |
+|  <0.1% |    4 KiB |       1 | `AIO_ReadPool_executeReadJob` | `fileio_asyncio.c`  |
 
 ##### `ZSTDMT_compressionJob` (`zstdmt_compress.c`)
 
@@ -591,17 +591,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ------: | -------------------------------- | ----------------- |
 | 100.0% | 64 MiB |      14 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c` |
 
-##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
-
-|      % |     Size | Objects | Callee                    | Location          |
-| -----: | -------: | ------: | ------------------------- | ----------------- |
-| 100.0% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal` | `zstd_compress.c` |
-
 ##### `ZSTD_compressBegin_advanced_internal` (`<unknown>`)
 
 |      % |     Size | Objects | Callee                        | Location          |
 | -----: | -------: | ------: | ----------------------------- | ----------------- |
 | 100.0% | 49.2 MiB |       1 | `ZSTD_compressBegin_internal` | `zstd_compress.c` |
+
+##### `ZSTD_compressBegin_internal` (`zstd_compress.c`)
+
+|      % |     Size | Objects | Callee                    | Location          |
+| -----: | -------: | ------: | ------------------------- | ----------------- |
+| 100.0% | 49.2 MiB |       1 | `ZSTD_resetCCtx_internal` | `zstd_compress.c` |
 
 ##### `FIO_createCResources` (`fileio.c`)
 
@@ -657,11 +657,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | ----------- | ----------- |
 | 100.0% | 4 KiB |       1 | `_IO_fread` | `<unknown>` |
 
-##### `_IO_setvbuf` (`<unknown>`)
+##### `0x79c7b` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|      % |  Size | Objects | Callee                | Location    |
-| -----: | ----: | ------: | --------------------- | ----------- |
-| 100.0% | 4 KiB |       1 | `_IO_file_doallocate` | `<unknown>` |
+|      % |  Size | Objects | Callee           | Location    |
+| -----: | ----: | ------: | ---------------- | ----------- |
+| 100.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
 
 ##### `_IO_doallocbuf` (`<unknown>`)
 
@@ -669,17 +669,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | --------------------- | ----------- |
 | 100.0% | 4 KiB |       1 | `_IO_file_doallocate` | `<unknown>` |
 
-##### `0x79c7b` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Size | Objects | Callee           | Location    |
-| -----: | ----: | ------: | ---------------- | ----------- |
-| 100.0% | 4 KiB |       1 | `_IO_doallocbuf` | `<unknown>` |
-
 ##### `_IO_fread` (`<unknown>`)
 
 |      % |  Size | Objects | Callee    | Location                               |
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 4 KiB |       1 | `0x79c7b` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
+
+##### `_IO_setvbuf` (`<unknown>`)
+
+|      % |  Size | Objects | Callee                | Location    |
+| -----: | ----: | ------: | --------------------- | ----------- |
+| 100.0% | 4 KiB |       1 | `_IO_file_doallocate` | `<unknown>` |
 
 ##### `FIO_openSrcFile` (`fileio.c`)
 
@@ -701,17 +701,17 @@ Call stacks with the most bytes allocated in their leaf frame.
 |  0.2% |  256 KiB |       2 | `AIO_ReadPool_create` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                 |
 | <0.1% | 5.13 KiB |       1 | `ZSTD_createCCtx` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                     |
 | <0.1% | 5.13 KiB |       1 | `ZSTD_createCCtx_advanced` ← `ZSTDMT_createCCtxPool` (`zstdmt_compress.c`) ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                     |
-| <0.1% |    4 KiB |       1 | `_IO_file_doallocate` ← `_IO_setvbuf` ← `FIO_openDstFile` (`fileio.c`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                     |
 | <0.1% |    4 KiB |       1 | `_IO_file_doallocate` ← `_IO_doallocbuf` ← `0x79c7b` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `_IO_fread` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) ← `POOL_thread` (`pool.c`) ← `0x8202f` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `0xebf5b`                                                                                                                                                        |
+| <0.1% |    4 KiB |       1 | `_IO_file_doallocate` ← `_IO_setvbuf` ← `FIO_openDstFile` (`fileio.c`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                     |
 | <0.1% | 3.05 KiB |       1 | `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                  |
 | <0.1% | 1.78 KiB |       1 | `ZSTDMT_createJobsTable` (`zstdmt_compress.c`) ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                 |
-| <0.1% |    472 B |       1 | `_IO_fdopen` ← `FIO_openDstFile` (`fileio.c`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                              |
 | <0.1% |    472 B |       1 | `0x6dc07` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `FIO_openSrcFile` (`fileio.c`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                        |
+| <0.1% |    472 B |       1 | `_IO_fdopen` ← `FIO_openDstFile` (`fileio.c`) ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                              |
 | <0.1% |    400 B |       3 | `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_ReadPool_create` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                               |
 | <0.1% |    400 B |       3 | `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_WritePool_create` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                              |
-| <0.1% |    304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start` |
 | <0.1% |    304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_ReadPool_create` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                       |
 | <0.1% |    304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_WritePool_create` ← `FIO_createCResources` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                      |
+| <0.1% |    304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start` |
 | <0.1% |    288 B |       4 | `ZSTDMT_createBufferPool` (`zstdmt_compress.c`) ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                |
 
 # Retained heap profile
@@ -739,7 +739,7 @@ Call paths to the hottest functions.
                     │   │           └── 304 B (33.3%) POOL_create_advanced
                     │   │               └── 304 B (33.3%) pthread_create
                     │   │                   └── 304 B (33.3%) _dl_allocate_tls
-                    │   │                       └── 304 B (33.3%) 0xf483 at /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+                    │   │                       └── 304 B (33.3%, self 100.0% globally) 0xf483 at /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
                     │   └── 304 B (33.3%) AIO_WritePool_create
                     │       └── 304 B (33.3%) AIO_IOPool_init at fileio_asyncio.c
                     │           └── 304 B (33.3%) POOL_create
@@ -754,7 +754,7 @@ Call paths to the hottest functions.
                                     └── 304 B (33.3%) POOL_create_advanced
                                         └── 304 B (33.3%) pthread_create
                                             └── 304 B (33.3%) _dl_allocate_tls
-                                                └── 304 B (33.3%, self 100.0% globally) 0xf483 at /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+                                                └── 304 B (33.3%) 0xf483 at /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
 ```
 
 ## Hottest functions
@@ -789,24 +789,24 @@ Functions with the most bytes retained within the function and its callees. Ever
 
 |      % |  Size | Objects | Function                         | Location                                           |
 | -----: | ----: | ------: | -------------------------------- | -------------------------------------------------- |
-| 100.0% | 912 B |       3 | `0xf483`                         | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
-| 100.0% | 912 B |       3 | `_dl_allocate_tls`               | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `pthread_create`                 | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `POOL_create_advanced`           | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `FIO_compressFilename`           | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `main`                           | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `0x27743`                        | `/usr/lib/aarch64-linux-gnu/libc.so.6`             |
+| 100.0% | 912 B |       3 | `0xf483`                         | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
+| 100.0% | 912 B |       3 | `FIO_compressFilename`           | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `POOL_create_advanced`           | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `__libc_start_main`              | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `_dl_allocate_tls`               | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `_start`                         | `<unknown>`                                        |
-|  66.7% | 608 B |       2 | `POOL_create`                    | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `main`                           | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `pthread_create`                 | `<unknown>`                                        |
 |  66.7% | 608 B |       2 | `AIO_IOPool_init`                | `fileio_asyncio.c`                                 |
 |  66.7% | 608 B |       2 | `FIO_createCResources`           | `fileio.c`                                         |
+|  66.7% | 608 B |       2 | `POOL_create`                    | `<unknown>`                                        |
+|  33.3% | 304 B |       1 | `AIO_ReadPool_create`            | `<unknown>`                                        |
+|  33.3% | 304 B |       1 | `AIO_WritePool_create`           | `<unknown>`                                        |
+|  33.3% | 304 B |       1 | `FIO_compressFilename_srcFile`   | `fileio.c`                                         |
 |  33.3% | 304 B |       1 | `ZSTDMT_createCCtx_advanced`     | `<unknown>`                                        |
 |  33.3% | 304 B |       1 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c`                                  |
 |  33.3% | 304 B |       1 | `ZSTD_compressStream2`           | `<unknown>`                                        |
-|  33.3% | 304 B |       1 | `FIO_compressFilename_srcFile`   | `fileio.c`                                         |
-|  33.3% | 304 B |       1 | `AIO_ReadPool_create`            | `<unknown>`                                        |
-|  33.3% | 304 B |       1 | `AIO_WritePool_create`           | `<unknown>`                                        |
 
 #### Categories
 
@@ -816,24 +816,30 @@ Categories accounting for at least 1.0% of self size.
 
 |      % |  Size | Objects | Function                     | Location                                           |
 | -----: | ----: | ------: | ---------------------------- | -------------------------------------------------- |
-| 100.0% | 912 B |       3 | `0xf483`                     | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
-| 100.0% | 912 B |       3 | `_dl_allocate_tls`           | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `pthread_create`             | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `POOL_create_advanced`       | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `FIO_compressFilename`       | `<unknown>`                                        |
-| 100.0% | 912 B |       3 | `main`                       | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `0x27743`                    | `/usr/lib/aarch64-linux-gnu/libc.so.6`             |
+| 100.0% | 912 B |       3 | `0xf483`                     | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
+| 100.0% | 912 B |       3 | `FIO_compressFilename`       | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `POOL_create_advanced`       | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `__libc_start_main`          | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `_dl_allocate_tls`           | `<unknown>`                                        |
 | 100.0% | 912 B |       3 | `_start`                     | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `main`                       | `<unknown>`                                        |
+| 100.0% | 912 B |       3 | `pthread_create`             | `<unknown>`                                        |
 |  66.7% | 608 B |       2 | `POOL_create`                | `<unknown>`                                        |
-|  33.3% | 304 B |       1 | `ZSTDMT_createCCtx_advanced` | `<unknown>`                                        |
-|  33.3% | 304 B |       1 | `ZSTD_compressStream2`       | `<unknown>`                                        |
 |  33.3% | 304 B |       1 | `AIO_ReadPool_create`        | `<unknown>`                                        |
 |  33.3% | 304 B |       1 | `AIO_WritePool_create`       | `<unknown>`                                        |
+|  33.3% | 304 B |       1 | `ZSTDMT_createCCtx_advanced` | `<unknown>`                                        |
+|  33.3% | 304 B |       1 | `ZSTD_compressStream2`       | `<unknown>`                                        |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+
+|      % |  Size | Objects | Caller              | Location    |
+| -----: | ----: | ------: | ------------------- | ----------- |
+| 100.0% | 912 B |       3 | `__libc_start_main` | `<unknown>` |
 
 ##### `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`)
 
@@ -841,17 +847,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | ------------------ | ----------- |
 | 100.0% | 912 B |       3 | `_dl_allocate_tls` | `<unknown>` |
 
-##### `_dl_allocate_tls` (`<unknown>`)
+##### `FIO_compressFilename` (`<unknown>`)
 
-|      % |  Size | Objects | Caller           | Location    |
-| -----: | ----: | ------: | ---------------- | ----------- |
-| 100.0% | 912 B |       3 | `pthread_create` | `<unknown>` |
-
-##### `pthread_create` (`<unknown>`)
-
-|      % |  Size | Objects | Caller                 | Location    |
-| -----: | ----: | ------: | ---------------------- | ----------- |
-| 100.0% | 912 B |       3 | `POOL_create_advanced` | `<unknown>` |
+|      % |  Size | Objects | Caller | Location    |
+| -----: | ----: | ------: | ------ | ----------- |
+| 100.0% | 912 B |       3 | `main` | `<unknown>` |
 
 ##### `POOL_create_advanced` (`<unknown>`)
 
@@ -860,11 +860,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 66.7% | 608 B |       2 | `POOL_create`                | `<unknown>` |
 | 33.3% | 304 B |       1 | `ZSTDMT_createCCtx_advanced` | `<unknown>` |
 
-##### `FIO_compressFilename` (`<unknown>`)
+##### `__libc_start_main` (`<unknown>`)
 
-|      % |  Size | Objects | Caller | Location    |
-| -----: | ----: | ------: | ------ | ----------- |
-| 100.0% | 912 B |       3 | `main` | `<unknown>` |
+|      % |  Size | Objects | Caller   | Location    |
+| -----: | ----: | ------: | -------- | ----------- |
+| 100.0% | 912 B |       3 | `_start` | `<unknown>` |
+
+##### `_dl_allocate_tls` (`<unknown>`)
+
+|      % |  Size | Objects | Caller           | Location    |
+| -----: | ----: | ------: | ---------------- | ----------- |
+| 100.0% | 912 B |       3 | `pthread_create` | `<unknown>` |
 
 ##### `main` (`<unknown>`)
 
@@ -872,23 +878,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 912 B |       3 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
-##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
+##### `pthread_create` (`<unknown>`)
 
-|      % |  Size | Objects | Caller              | Location    |
-| -----: | ----: | ------: | ------------------- | ----------- |
-| 100.0% | 912 B |       3 | `__libc_start_main` | `<unknown>` |
-
-##### `__libc_start_main` (`<unknown>`)
-
-|      % |  Size | Objects | Caller   | Location    |
-| -----: | ----: | ------: | -------- | ----------- |
-| 100.0% | 912 B |       3 | `_start` | `<unknown>` |
-
-##### `POOL_create` (`<unknown>`)
-
-|      % |  Size | Objects | Caller            | Location           |
-| -----: | ----: | ------: | ----------------- | ------------------ |
-| 100.0% | 608 B |       2 | `AIO_IOPool_init` | `fileio_asyncio.c` |
+|      % |  Size | Objects | Caller                 | Location    |
+| -----: | ----: | ------: | ---------------------- | ----------- |
+| 100.0% | 912 B |       3 | `POOL_create_advanced` | `<unknown>` |
 
 ##### `AIO_IOPool_init` (`fileio_asyncio.c`)
 
@@ -902,6 +896,30 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |  Size | Objects | Caller                 | Location    |
 | -----: | ----: | ------: | ---------------------- | ----------- |
 | 100.0% | 608 B |       2 | `FIO_compressFilename` | `<unknown>` |
+
+##### `POOL_create` (`<unknown>`)
+
+|      % |  Size | Objects | Caller            | Location           |
+| -----: | ----: | ------: | ----------------- | ------------------ |
+| 100.0% | 608 B |       2 | `AIO_IOPool_init` | `fileio_asyncio.c` |
+
+##### `AIO_ReadPool_create` (`<unknown>`)
+
+|      % |  Size | Objects | Caller                 | Location   |
+| -----: | ----: | ------: | ---------------------- | ---------- |
+| 100.0% | 304 B |       1 | `FIO_createCResources` | `fileio.c` |
+
+##### `AIO_WritePool_create` (`<unknown>`)
+
+|      % |  Size | Objects | Caller                 | Location   |
+| -----: | ----: | ------: | ---------------------- | ---------- |
+| 100.0% | 304 B |       1 | `FIO_createCResources` | `fileio.c` |
+
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
+
+|      % |  Size | Objects | Caller                 | Location    |
+| -----: | ----: | ------: | ---------------------- | ----------- |
+| 100.0% | 304 B |       1 | `FIO_compressFilename` | `<unknown>` |
 
 ##### `ZSTDMT_createCCtx_advanced` (`<unknown>`)
 
@@ -921,45 +939,15 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | ------------------------------ | ---------- |
 | 100.0% | 304 B |       1 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-|      % |  Size | Objects | Caller                 | Location    |
-| -----: | ----: | ------: | ---------------------- | ----------- |
-| 100.0% | 304 B |       1 | `FIO_compressFilename` | `<unknown>` |
-
-##### `AIO_ReadPool_create` (`<unknown>`)
-
-|      % |  Size | Objects | Caller                 | Location   |
-| -----: | ----: | ------: | ---------------------- | ---------- |
-| 100.0% | 304 B |       1 | `FIO_createCResources` | `fileio.c` |
-
-##### `AIO_WritePool_create` (`<unknown>`)
-
-|      % |  Size | Objects | Caller                 | Location   |
-| -----: | ----: | ------: | ---------------------- | ---------- |
-| 100.0% | 304 B |       1 | `FIO_createCResources` | `fileio.c` |
-
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `_dl_allocate_tls` (`<unknown>`)
+##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
-|      % |  Size | Objects | Callee   | Location                                           |
-| -----: | ----: | ------: | -------- | -------------------------------------------------- |
-| 100.0% | 912 B |       3 | `0xf483` | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
-
-##### `pthread_create` (`<unknown>`)
-
-|      % |  Size | Objects | Callee             | Location    |
-| -----: | ----: | ------: | ------------------ | ----------- |
-| 100.0% | 912 B |       3 | `_dl_allocate_tls` | `<unknown>` |
-
-##### `POOL_create_advanced` (`<unknown>`)
-
-|      % |  Size | Objects | Callee           | Location    |
-| -----: | ----: | ------: | ---------------- | ----------- |
-| 100.0% | 912 B |       3 | `pthread_create` | `<unknown>` |
+|      % |  Size | Objects | Callee | Location    |
+| -----: | ----: | ------: | ------ | ----------- |
+| 100.0% | 912 B |       3 | `main` | `<unknown>` |
 
 ##### `FIO_compressFilename` (`<unknown>`)
 
@@ -968,17 +956,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 66.7% | 608 B |       2 | `FIO_createCResources`         | `fileio.c` |
 | 33.3% | 304 B |       1 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
-##### `main` (`<unknown>`)
+##### `POOL_create_advanced` (`<unknown>`)
 
-|      % |  Size | Objects | Callee                 | Location    |
-| -----: | ----: | ------: | ---------------------- | ----------- |
-| 100.0% | 912 B |       3 | `FIO_compressFilename` | `<unknown>` |
-
-##### `0x27743` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
-
-|      % |  Size | Objects | Callee | Location    |
-| -----: | ----: | ------: | ------ | ----------- |
-| 100.0% | 912 B |       3 | `main` | `<unknown>` |
+|      % |  Size | Objects | Callee           | Location    |
+| -----: | ----: | ------: | ---------------- | ----------- |
+| 100.0% | 912 B |       3 | `pthread_create` | `<unknown>` |
 
 ##### `__libc_start_main` (`<unknown>`)
 
@@ -986,17 +968,29 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | --------- | -------------------------------------- |
 | 100.0% | 912 B |       3 | `0x27743` | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
 
+##### `_dl_allocate_tls` (`<unknown>`)
+
+|      % |  Size | Objects | Callee   | Location                                           |
+| -----: | ----: | ------: | -------- | -------------------------------------------------- |
+| 100.0% | 912 B |       3 | `0xf483` | `/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1` |
+
 ##### `_start` (`<unknown>`)
 
 |      % |  Size | Objects | Callee              | Location    |
 | -----: | ----: | ------: | ------------------- | ----------- |
 | 100.0% | 912 B |       3 | `__libc_start_main` | `<unknown>` |
 
-##### `POOL_create` (`<unknown>`)
+##### `main` (`<unknown>`)
 
 |      % |  Size | Objects | Callee                 | Location    |
 | -----: | ----: | ------: | ---------------------- | ----------- |
-| 100.0% | 608 B |       2 | `POOL_create_advanced` | `<unknown>` |
+| 100.0% | 912 B |       3 | `FIO_compressFilename` | `<unknown>` |
+
+##### `pthread_create` (`<unknown>`)
+
+|      % |  Size | Objects | Callee             | Location    |
+| -----: | ----: | ------: | ------------------ | ----------- |
+| 100.0% | 912 B |       3 | `_dl_allocate_tls` | `<unknown>` |
 
 ##### `AIO_IOPool_init` (`fileio_asyncio.c`)
 
@@ -1010,6 +1004,30 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ----: | ----: | ------: | ---------------------- | ----------- |
 | 50.0% | 304 B |       1 | `AIO_ReadPool_create`  | `<unknown>` |
 | 50.0% | 304 B |       1 | `AIO_WritePool_create` | `<unknown>` |
+
+##### `POOL_create` (`<unknown>`)
+
+|      % |  Size | Objects | Callee                 | Location    |
+| -----: | ----: | ------: | ---------------------- | ----------- |
+| 100.0% | 608 B |       2 | `POOL_create_advanced` | `<unknown>` |
+
+##### `AIO_ReadPool_create` (`<unknown>`)
+
+|      % |  Size | Objects | Callee            | Location           |
+| -----: | ----: | ------: | ----------------- | ------------------ |
+| 100.0% | 304 B |       1 | `AIO_IOPool_init` | `fileio_asyncio.c` |
+
+##### `AIO_WritePool_create` (`<unknown>`)
+
+|      % |  Size | Objects | Callee            | Location           |
+| -----: | ----: | ------: | ----------------- | ------------------ |
+| 100.0% | 304 B |       1 | `AIO_IOPool_init` | `fileio_asyncio.c` |
+
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
+
+|      % |  Size | Objects | Callee                 | Location    |
+| -----: | ----: | ------: | ---------------------- | ----------- |
+| 100.0% | 304 B |       1 | `ZSTD_compressStream2` | `<unknown>` |
 
 ##### `ZSTDMT_createCCtx_advanced` (`<unknown>`)
 
@@ -1029,24 +1047,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ----: | ------: | -------------------------------- | ----------------- |
 | 100.0% | 304 B |       1 | `ZSTD_CCtx_init_compressStream2` | `zstd_compress.c` |
 
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-|      % |  Size | Objects | Callee                 | Location    |
-| -----: | ----: | ------: | ---------------------- | ----------- |
-| 100.0% | 304 B |       1 | `ZSTD_compressStream2` | `<unknown>` |
-
-##### `AIO_ReadPool_create` (`<unknown>`)
-
-|      % |  Size | Objects | Callee            | Location           |
-| -----: | ----: | ------: | ----------------- | ------------------ |
-| 100.0% | 304 B |       1 | `AIO_IOPool_init` | `fileio_asyncio.c` |
-
-##### `AIO_WritePool_create` (`<unknown>`)
-
-|      % |  Size | Objects | Callee            | Location           |
-| -----: | ----: | ------: | ----------------- | ------------------ |
-| 100.0% | 304 B |       1 | `AIO_IOPool_init` | `fileio_asyncio.c` |
-
 ## Hottest call stacks
 
 Call stacks with the most bytes retained in their leaf frame.
@@ -1055,6 +1055,6 @@ Common call stack: `FIO_compressFilename` ← `main` ← `0x27743` (`/usr/lib/aa
 
 |     % |  Size | Objects | Call stack                                                                                                                                                                                                                                                                                  |
 | ----: | ----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 33.3% | 304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) |
 | 33.3% | 304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_ReadPool_create` ← `FIO_createCResources` (`fileio.c`)                                       |
 | 33.3% | 304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `POOL_create` ← `AIO_IOPool_init` (`fileio_asyncio.c`) ← `AIO_WritePool_create` ← `FIO_createCResources` (`fileio.c`)                                      |
+| 33.3% | 304 B |       1 | `0xf483` (`/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1`) ← `_dl_allocate_tls` ← `pthread_create` ← `POOL_create_advanced` ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressFilename_srcFile` (`fileio.c`) |

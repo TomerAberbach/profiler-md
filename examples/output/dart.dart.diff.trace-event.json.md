@@ -148,7 +148,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 | -45.5% |  -0.91ms |         <0.1% |     2.0ms → 1.1ms |   2 → 5 |   1.0ms → 0.2ms |   1.4ms → 0.8ms | `SweepNew`                |
 | -20.7% |  -0.65ms |         <0.1% |     3.2ms → 2.5ms | 12 → 16 |   0.3ms → 0.2ms |           0.8ms | `ProcessDeferredMarking`  |
 | -22.7% |  -0.39ms |         <0.1% |     1.7ms → 1.3ms |   4 → 5 |   0.4ms → 0.3ms |           0.5ms | `ProcessWeakTables`       |
-| -31.2% |  -0.15ms |         <0.1% |     0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`         |
+| -31.3% |  -0.15ms |         <0.1% |     0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`         |
 | -35.7% | -20.00µs |         <0.1% |    0.1ms → 36.0µs |   8 → 5 |   7.0µs → 7.2µs | 14.0µs → 13.0µs | `ForwardRememberedCards`  |
 | -25.9% |  -7.00µs |         <0.1% |   27.0µs → 20.0µs |   4 → 5 |   6.8µs → 4.0µs |  14.0µs → 8.0µs | `ProcessWeakHandles`      |
 | -75.0% |  -3.00µs |         <0.1% |     4.0µs → 1.0µs |   8 → 5 |   0.5µs → 0.2µs |           1.0µs | `Views`                   |
@@ -491,7 +491,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Parent     |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | ---------- |
-| -31.2% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `Scavenge` |
+| -31.3% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `Scavenge` |
 
 ##### `ForwardRememberedCards`
 
@@ -526,8 +526,8 @@ Parent spans with the largest change in contribution to each span's self time.
 |  Change |   Delta |             % |          Time | Count |          Mean |           Max | Parent                             |
 | ------: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | ---------------------------------- |
 |  -37.9% | -0.29ms | 99.2% → 99.6% | 0.8ms → 0.5ms |     1 | 0.8ms → 0.5ms | 0.8ms → 0.5ms | `LoadKernel`                       |
-| removed | -1.00µs |   0.1% → 0.0% |   1.0µs → 0ms |     1 |   1.0µs → 0ms |   1.0µs → 0ms | `ServiceIsolateStartup`            |
 |     new | +1.00µs |   0.0% → 0.2% |   0ms → 1.0µs |     1 |   0ms → 1.0µs |   0ms → 1.0µs | `CreateIsolateGroupAndSetupHelper` |
+| removed | -1.00µs |   0.1% → 0.0% |   1.0µs → 0ms |     1 |   1.0µs → 0ms |   1.0µs → 0ms | `ServiceIsolateStartup`            |
 
 ##### `Object::Init`
 
@@ -659,7 +659,7 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 | -45.5% |  -0.91ms |         <0.1% |     2.0ms → 1.1ms |   2 → 5 |   1.0ms → 0.2ms |   1.4ms → 0.8ms | `SweepNew`                 |
 | -20.7% |  -0.65ms |         <0.1% |     3.2ms → 2.5ms | 12 → 16 |   0.3ms → 0.2ms |           0.8ms | `ProcessDeferredMarking`   |
 | -22.7% |  -0.39ms |         <0.1% |     1.7ms → 1.3ms |   4 → 5 |   0.4ms → 0.3ms |           0.5ms | `ProcessWeakTables`        |
-| -31.2% |  -0.15ms |         <0.1% |     0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`          |
+| -31.3% |  -0.15ms |         <0.1% |     0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`          |
 | -35.7% | -20.00µs |         <0.1% |    0.1ms → 36.0µs |   8 → 5 |   7.0µs → 7.2µs | 14.0µs → 13.0µs | `ForwardRememberedCards`   |
 | -25.9% |  -7.00µs |         <0.1% |   27.0µs → 20.0µs |   4 → 5 |   6.8µs → 4.0µs |  14.0µs → 8.0µs | `ProcessWeakHandles`       |
 | -75.0% |  -3.00µs |         <0.1% |     4.0µs → 1.0µs |   8 → 5 |   0.5µs → 0.2µs |           1.0µs | `Views`                    |
@@ -769,7 +769,7 @@ Attribute values with the largest change in contribution to each span's total ti
 | -----: | -------: | ------------: | ----------------: | ------: | --------------: | ----------------: | ------------- | ------------------------------ |
 | -25.9% | -84.68ms |   1.3% → 1.0% | 327.3ms → 242.6ms |      13 | 25.2ms → 18.7ms | 253.7ms → 170.8ms | `isolateName` | `main`                         |
 | -28.3% | -78.19ms |   1.1% → 0.8% | 276.6ms → 198.4ms | 14 → 13 | 19.8ms → 15.3ms |  208.2ms → 96.0ms | `isolateName` | `vm-service`                   |
-|  +0.2% | +59.43ms | 97.6% → 98.3% |   24.88s → 24.93s |       4 |   6.22s → 6.23s |     7.36s → 7.65s | `isolateName` | `_RemoteRunner._remoteExecute` |
+|  +0.2% | +59.42ms | 97.6% → 98.3% |   24.88s → 24.93s |       4 |   6.22s → 6.23s |     7.36s → 7.65s | `isolateName` | `_RemoteRunner._remoteExecute` |
 
 ##### `HandleOOBMessage`
 
@@ -792,8 +792,8 @@ Attribute values with the largest change in contribution to each span's total ti
 |     Change |    Delta |             % |            Time | Count |            Mean |             Max | Attribute | Value                                                                                    |
 | ---------: | -------: | ------------: | --------------: | ----: | --------------: | --------------: | --------- | ---------------------------------------------------------------------------------------- |
 | +104495.2% | +43.89ms | <0.1% → 17.6% | 42.0µs → 43.9ms |     1 | 42.0µs → 43.9ms | 42.0µs → 43.9ms | `class`   | `Library:'dart:io' Class: _RandomAccessFileOps`                                          |
-|   +6785.8% | +18.12ms |   0.1% → 7.4% |  0.3ms → 18.4ms |     1 |  0.3ms → 18.4ms |  0.3ms → 18.4ms | `class`   | `Library:'dart:async' Class: _SyncBroadcastStreamController`                             |
 |   +7365.0% | +18.12ms |   0.1% → 7.4% |  0.2ms → 18.4ms |     1 |  0.2ms → 18.4ms |  0.2ms → 18.4ms | `class`   | `Library:'dart:async' Class: _BroadcastStreamController`                                 |
+|   +6785.8% | +18.12ms |   0.1% → 7.4% |  0.3ms → 18.4ms |     1 |  0.3ms → 18.4ms |  0.3ms → 18.4ms | `class`   | `Library:'dart:async' Class: _SyncBroadcastStreamController`                             |
 |  +74285.0% | +14.86ms |  <0.1% → 6.0% | 20.0µs → 14.9ms |     1 | 20.0µs → 14.9ms | 20.0µs → 14.9ms | `class`   | `Library:'package:sass/src/parse/keyframe_selector.dart' Class: KeyframeSelectorParser`  |
 |  +10171.4% | +14.24ms |   0.1% → 5.8% |  0.1ms → 14.4ms |     1 |  0.1ms → 14.4ms |  0.1ms → 14.4ms | `class`   | `Library:'package:sass/src/ast/css/modifiable/node.dart' Class: ModifiableCssParentNode` |
 
@@ -1175,7 +1175,7 @@ Threads with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Thread       |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | ------------ |
-| -31.2% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `DartWorker` |
+| -31.3% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `DartWorker` |
 
 ##### `ForwardRememberedCards`
 
@@ -1541,7 +1541,7 @@ Parent spans with the largest change in contribution to each span's total time.
 
 | Change |   Delta |      % |          Time | Count |            Mean |   Max | Parent     |
 | -----: | ------: | -----: | ------------: | ----: | --------------: | ----: | ---------- |
-| -31.2% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `Scavenge` |
+| -31.3% | -0.15ms | 100.0% | 0.5ms → 0.3ms |    21 | 22.1µs → 15.2µs | 0.1ms | `Scavenge` |
 
 ##### `ForwardRememberedCards`
 
@@ -1576,8 +1576,8 @@ Parent spans with the largest change in contribution to each span's total time.
 |  Change |   Delta |             % |          Time | Count |          Mean |           Max | Parent                             |
 | ------: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | ---------------------------------- |
 |  -37.9% | -0.29ms | 99.2% → 99.6% | 0.8ms → 0.5ms |     1 | 0.8ms → 0.5ms | 0.8ms → 0.5ms | `LoadKernel`                       |
-| removed | -1.00µs |   0.1% → 0.0% |   1.0µs → 0ms |     1 |   1.0µs → 0ms |   1.0µs → 0ms | `ServiceIsolateStartup`            |
 |     new | +1.00µs |   0.0% → 0.2% |   0ms → 1.0µs |     1 |   0ms → 1.0µs |   0ms → 1.0µs | `CreateIsolateGroupAndSetupHelper` |
+| removed | -1.00µs |   0.1% → 0.0% |   1.0µs → 0ms |     1 |   1.0µs → 0ms |   1.0µs → 0ms | `ServiceIsolateStartup`            |
 
 ##### `Object::Init`
 
@@ -1709,7 +1709,7 @@ Child spans with the largest change in contribution to each span's total time.
 | -----: | -------: | ----------: | --------------: | ------: | --------------: | --------------: | ------------------------ |
 | +44.6% | +12.74ms | 2.4% → 3.8% | 28.5ms → 41.3ms | 41 → 40 |   0.7ms → 1.0ms |   7.0ms → 9.8ms | `IterateStoreBuffers`    |
 |  +5.0% |  +1.40ms | 2.4% → 2.7% | 28.1ms → 29.5ms |      21 |   1.3ms → 1.4ms |  9.5ms → 10.8ms | `IterateIsolateRoots`    |
-| -31.2% |  -0.15ms |       <0.1% |   0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`        |
+| -31.3% |  -0.15ms |       <0.1% |   0.5ms → 0.3ms |      21 | 22.1µs → 15.2µs |           0.1ms | `MournWeakTables`        |
 | +28.9% |  +0.12ms |       <0.1% |   0.4ms → 0.5ms | 56 → 58 |   7.3µs → 9.1µs |  36.0µs → 0.1ms | `IterateRememberedCards` |
 | +12.9% |  +9.00µs |       <0.1% |           0.1ms |      21 |   3.3µs → 3.8µs | 25.0µs → 24.0µs | `MournWeakHandles`       |
 
@@ -1763,20 +1763,20 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |  +25.0% |    +3 |   0.1% → 0.2% |   12 → 15 | `ConcurrentMark`                     |
 |  +33.3% |    +3 |   0.1% → 0.2% |    9 → 12 | `SweepExecutable`                    |
 | +150.0% |    +3 |  <0.1% → 0.1% |     2 → 5 | `SweepNew`                           |
-|   +3.6% |    +2 |          0.7% |   56 → 58 | `Scavenge`                           |
-|   +3.6% |    +2 |          0.7% |   56 → 58 | `IterateStoreBuffers`                |
-|   +3.6% |    +2 |          0.7% |   56 → 58 | `IterateRememberedCards`             |
 |  +25.0% |    +2 |          0.1% |    8 → 10 | `HandleOOBMessage`                   |
+|   +3.6% |    +2 |          0.7% |   56 → 58 | `IterateRememberedCards`             |
+|   +3.6% |    +2 |          0.7% |   56 → 58 | `IterateStoreBuffers`                |
 |  +33.3% |    +2 |          0.1% |     6 → 8 | `ParallelMark`                       |
 |  +25.0% |    +2 |          0.1% |    8 → 10 | `ProcessIsolateGroupRoots`           |
-|  +12.5% |    +1 |          0.1% |     8 → 9 | `UpdateGrowthLimit`                  |
-|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ConcurrentSweep`                    |
-|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `SweepLarge`                         |
+|   +3.6% |    +2 |          0.7% |   56 → 58 | `Scavenge`                           |
 |  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `CollectOldGeneration`               |
+|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ConcurrentSweep`                    |
+|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `FinishIncrementalCompact`           |
+|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ProcessRememberedSet`               |
 |  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ProcessWeakHandles`                 |
 |  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ProcessWeakTables`                  |
-|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `ProcessRememberedSet`               |
-|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `FinishIncrementalCompact`           |
+|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `SelectEvacuationCandidates`         |
+|  +25.0% |    +1 |  <0.1% → 0.1% |     4 → 5 | `StartConcurrentMarking`             |
 
 ##### Compilation
 
@@ -1793,20 +1793,20 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 |  +25.0% |    +3 |  0.1% → 0.2% | 12 → 15 | `ConcurrentMark`             |
 |  +33.3% |    +3 |  0.1% → 0.2% |  9 → 12 | `SweepExecutable`            |
 | +150.0% |    +3 | <0.1% → 0.1% |   2 → 5 | `SweepNew`                   |
-|   +3.6% |    +2 |         0.7% | 56 → 58 | `Scavenge`                   |
-|   +3.6% |    +2 |         0.7% | 56 → 58 | `IterateStoreBuffers`        |
 |   +3.6% |    +2 |         0.7% | 56 → 58 | `IterateRememberedCards`     |
+|   +3.6% |    +2 |         0.7% | 56 → 58 | `IterateStoreBuffers`        |
 |  +33.3% |    +2 |         0.1% |   6 → 8 | `ParallelMark`               |
 |  +25.0% |    +2 |         0.1% |  8 → 10 | `ProcessIsolateGroupRoots`   |
-|  +12.5% |    +1 |         0.1% |   8 → 9 | `UpdateGrowthLimit`          |
+|   +3.6% |    +2 |         0.7% | 56 → 58 | `Scavenge`                   |
 |  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `ConcurrentSweep`            |
-|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `SweepLarge`                 |
+|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `FinishIncrementalCompact`   |
+|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `ProcessRememberedSet`       |
 |  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `ProcessWeakHandles`         |
 |  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `ProcessWeakTables`          |
-|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `ProcessRememberedSet`       |
-|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `FinishIncrementalCompact`   |
-|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `StartIncrementalCompact`    |
 |  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `SelectEvacuationCandidates` |
+|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `StartIncrementalCompact`    |
+|  +25.0% |    +1 | <0.1% → 0.1% |   4 → 5 | `SweepLarge`                 |
+|  +12.5% |    +1 |         0.1% |   8 → 9 | `UpdateGrowthLimit`          |
 
 ##### Other
 
@@ -1824,11 +1824,11 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 | -29.5% |   -18 |   0.8% → 0.5% |       61 → 43 | `Deoptimize`                    |
 | -27.3% |    -6 |   0.3% → 0.2% |       22 → 16 | `IncrementalMarkWithSizeBudget` |
 | -37.5% |    -3 |          0.1% |         8 → 5 | `Evacuate`                      |
-| -37.5% |    -3 |          0.1% |         8 → 5 | `ForwardStoreBuffer`            |
-| -37.5% |    -3 |          0.1% |         8 → 5 | `ForwardRememberedCards`        |
 | -37.5% |    -3 |          0.1% |         8 → 5 | `ForwardNewSpace`               |
-| -37.5% |    -3 |          0.1% |         8 → 5 | `Views`                         |
+| -37.5% |    -3 |          0.1% |         8 → 5 | `ForwardRememberedCards`        |
+| -37.5% |    -3 |          0.1% |         8 → 5 | `ForwardStoreBuffer`            |
 | -37.5% |    -3 |          0.1% |         8 → 5 | `SuspendStates`                 |
+| -37.5% |    -3 |          0.1% |         8 → 5 | `Views`                         |
 |  -3.2% |    -1 |          0.4% |       31 → 30 | `HandleMessage`                 |
 
 ##### Script
@@ -1849,11 +1849,11 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 | Change | Delta |    % | Count | Span                     |
 | -----: | ----: | ---: | ----: | ------------------------ |
 | -37.5% |    -3 | 0.1% | 8 → 5 | `Evacuate`               |
-| -37.5% |    -3 | 0.1% | 8 → 5 | `ForwardStoreBuffer`     |
-| -37.5% |    -3 | 0.1% | 8 → 5 | `ForwardRememberedCards` |
 | -37.5% |    -3 | 0.1% | 8 → 5 | `ForwardNewSpace`        |
-| -37.5% |    -3 | 0.1% | 8 → 5 | `Views`                  |
+| -37.5% |    -3 | 0.1% | 8 → 5 | `ForwardRememberedCards` |
+| -37.5% |    -3 | 0.1% | 8 → 5 | `ForwardStoreBuffer`     |
 | -37.5% |    -3 | 0.1% | 8 → 5 | `SuspendStates`          |
+| -37.5% |    -3 | 0.1% | 8 → 5 | `Views`                  |
 
 ## Most frequent instants
 

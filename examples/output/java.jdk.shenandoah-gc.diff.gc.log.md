@@ -351,21 +351,21 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 
 | Change | Delta |           % |   Count | Span                             |
 | -----: | ----: | ----------: | ------: | -------------------------------- |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent thread roots`        |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent strong roots`        |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent evacuation`          |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Init Update Refs`         |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent strong roots`        |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent thread roots`        |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent update references`   |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent update thread roots` |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Final Update Refs`        |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Init Update Refs`         |
 
 ##### Garbage collection
 
 | Change | Delta |           % |   Count | Span                             |
 | -----: | ----: | ----------: | ------: | -------------------------------- |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent thread roots`        |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent strong roots`        |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent evacuation`          |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent strong roots`        |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent thread roots`        |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent update references`   |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Concurrent update thread roots` |
 
@@ -373,8 +373,8 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 
 | Change | Delta |           % |   Count | Span                      |
 | -----: | ----: | ----------: | ------: | ------------------------- |
-| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Init Update Refs`  |
 | +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Final Update Refs` |
+| +18.8% |    +3 | 0.8% → 1.0% | 16 → 19 | `Pause Init Update Refs`  |
 
 #### Improvements
 
@@ -382,32 +382,32 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |             % |     Count | Span                                  |
 | -----: | ----: | ------------: | --------: | ------------------------------------- |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint`                           |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Reaching safepoint`                  |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint cleanup`                   |
 |  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `At safepoint`                        |
 |  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Leaving safepoint`                   |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Reaching safepoint`                  |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint`                           |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint cleanup`                   |
 | -16.4% |    -9 |   2.7% → 2.4% |   55 → 46 | `Pause Final Roots`                   |
+|  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Concurrent marking (unload classes)` |
+|  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Concurrent marking roots`            |
 |  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Concurrent reset`                    |
 |  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Pause Init Mark (unload classes)`    |
-|  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Concurrent marking roots`            |
-|  -9.7% |    -7 |   3.6% → 3.5% |   72 → 65 | `Concurrent marking (unload classes)` |
-|  -8.5% |    -6 |          3.5% |   71 → 65 | `Pause Final Mark (unload classes)`   |
+|  -8.5% |    -6 |          3.5% |   71 → 65 | `Concurrent class unloading`          |
 |  -8.5% |    -6 |          3.5% |   71 → 65 | `Concurrent weak references`          |
 |  -8.5% |    -6 |          3.5% |   71 → 65 | `Concurrent weak roots`               |
-|  -8.5% |    -6 |          3.5% |   71 → 65 | `Concurrent class unloading`          |
+|  -8.5% |    -6 |          3.5% |   71 → 65 | `Pause Final Mark (unload classes)`   |
 |  -3.4% |    -3 |   4.3% → 4.5% |   87 → 84 | `Concurrent cleanup`                  |
 
 ##### Garbage collection
 
 | Change | Delta |           % |   Count | Span                                  |
 | -----: | ----: | ----------: | ------: | ------------------------------------- |
-|  -9.7% |    -7 | 3.6% → 3.5% | 72 → 65 | `Concurrent reset`                    |
-|  -9.7% |    -7 | 3.6% → 3.5% | 72 → 65 | `Concurrent marking roots`            |
 |  -9.7% |    -7 | 3.6% → 3.5% | 72 → 65 | `Concurrent marking (unload classes)` |
+|  -9.7% |    -7 | 3.6% → 3.5% | 72 → 65 | `Concurrent marking roots`            |
+|  -9.7% |    -7 | 3.6% → 3.5% | 72 → 65 | `Concurrent reset`                    |
+|  -8.5% |    -6 |        3.5% | 71 → 65 | `Concurrent class unloading`          |
 |  -8.5% |    -6 |        3.5% | 71 → 65 | `Concurrent weak references`          |
 |  -8.5% |    -6 |        3.5% | 71 → 65 | `Concurrent weak roots`               |
-|  -8.5% |    -6 |        3.5% | 71 → 65 | `Concurrent class unloading`          |
 |  -3.4% |    -3 | 4.3% → 4.5% | 87 → 84 | `Concurrent cleanup`                  |
 
 ##### Garbage collection pause
@@ -422,11 +422,11 @@ Thread spans with the largest decrease in occurrences recorded. Categories accou
 
 | Change | Delta |             % |     Count | Span                 |
 | -----: | ----: | ------------: | --------: | -------------------- |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint`          |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Reaching safepoint` |
-|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint cleanup`  |
 |  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `At safepoint`       |
 |  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Leaving safepoint`  |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Reaching safepoint` |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint`          |
+|  -7.2% |   -17 | 11.8% → 11.7% | 236 → 219 | `Safepoint cleanup`  |
 
 ## Gauges
 

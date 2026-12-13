@@ -83,10 +83,10 @@ Functions with the largest increase in bytes retained within the function body, 
 |     new |     +296 B | 0.0% → <0.1% |         0 B → 296 B | `<module:MountedHelpers>`                             | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:45`                        |
 |   +0.4% |     +264 B |         0.2% | 61.7 KiB → 61.9 KiB | `Module#attr_reader`                                  | `<unknown>`                                                                       |
 |  +21.8% |     +256 B |        <0.1% |  1.15 KiB → 1.4 KiB | `<class:Engine>`                                      | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:10`                        |
-|   +2.0% |     +240 B |        <0.1% | 11.6 KiB → 11.8 KiB | `ActiveSupport::LazyLoadHooks#on_load`                | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`                |
 |   +5.1% |     +240 B |        <0.1% |  4.57 KiB → 4.8 KiB | `ActiveSupport::ClassAttribute.redefine_method`       | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:26`                |
-| +125.0% |     +200 B |        <0.1% |       160 B → 360 B | `ActiveSupport::StructuredEventSubscriber.debug_only` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`    |
+|   +2.0% |     +240 B |        <0.1% | 11.6 KiB → 11.8 KiB | `ActiveSupport::LazyLoadHooks#on_load`                | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`                |
 |     new |     +200 B | 0.0% → <0.1% |         0 B → 200 B | `ActionView.render_tracker=`                          | `gem:actionview-8.1.4:lib/action_view.rb:97`                                      |
+| +125.0% |     +200 B |        <0.1% |       160 B → 360 B | `ActiveSupport::StructuredEventSubscriber.debug_only` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`    |
 |   +5.1% |     +160 B |        <0.1% | 3.09 KiB → 3.24 KiB | `ActiveSupport::ClassAttribute.redefine`              | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:6`                 |
 
 ##### Native
@@ -101,8 +101,8 @@ Functions with the largest increase in bytes retained within the function body, 
 |  +0.7% |     +768 B |         0.4% |   106 KiB → 107 KiB | `Module#define_method`      | `<unknown>` |
 |  +0.4% |     +264 B |         0.2% | 61.7 KiB → 61.9 KiB | `Module#attr_reader`        | `<unknown>` |
 |  +0.5% |     +128 B |         0.1% | 23.5 KiB → 23.6 KiB | `Module#alias_method`       | `<unknown>` |
-|  +3.7% |      +40 B |        <0.1% | 1.05 KiB → 1.09 KiB | `BasicObject#instance_exec` | `<unknown>` |
 |    new |      +40 B | 0.0% → <0.1% |          0 B → 40 B | `Array#collect`             | `<unknown>` |
+|  +3.7% |      +40 B |        <0.1% | 1.05 KiB → 1.09 KiB | `BasicObject#instance_exec` | `<unknown>` |
 |    new |      +40 B | 0.0% → <0.1% |          0 B → 40 B | `Hash#include?`             | `<unknown>` |
 
 ##### Third-party
@@ -117,45 +117,45 @@ Functions with the largest increase in bytes retained within the function body, 
 |   +4.5% |     +320 B |        <0.1% | 6.95 KiB → 7.27 KiB | `Module#silence_redefinition_of_method`               | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/redefine_method.rb:7` |
 |     new |     +296 B | 0.0% → <0.1% |         0 B → 296 B | `<module:MountedHelpers>`                             | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:45`                        |
 |  +21.8% |     +256 B |        <0.1% |  1.15 KiB → 1.4 KiB | `<class:Engine>`                                      | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:10`                        |
-|   +2.0% |     +240 B |        <0.1% | 11.6 KiB → 11.8 KiB | `ActiveSupport::LazyLoadHooks#on_load`                | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`                |
 |   +5.1% |     +240 B |        <0.1% |  4.57 KiB → 4.8 KiB | `ActiveSupport::ClassAttribute.redefine_method`       | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:26`                |
-| +125.0% |     +200 B |        <0.1% |       160 B → 360 B | `ActiveSupport::StructuredEventSubscriber.debug_only` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`    |
+|   +2.0% |     +240 B |        <0.1% | 11.6 KiB → 11.8 KiB | `ActiveSupport::LazyLoadHooks#on_load`                | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`                |
 |     new |     +200 B | 0.0% → <0.1% |         0 B → 200 B | `ActionView.render_tracker=`                          | `gem:actionview-8.1.4:lib/action_view.rb:97`                                      |
+| +125.0% |     +200 B |        <0.1% |       160 B → 360 B | `ActiveSupport::StructuredEventSubscriber.debug_only` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`    |
 |   +5.1% |     +160 B |        <0.1% | 3.09 KiB → 3.24 KiB | `ActiveSupport::ClassAttribute.redefine`              | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:6`                 |
 |   +3.4% |     +128 B |        <0.1% | 3.66 KiB → 3.78 KiB | `<module:ActiveSupport>`                              | `gem:activesupport-8.1.4:lib/active_support/core_ext/string/output_safety.rb:18`  |
 |     new |     +128 B | 0.0% → <0.1% |         0 B → 128 B | `block in <class:Railtie>`                            | `gem:actionview-8.1.4:lib/action_view/railtie.rb:105`                             |
 |     new |     +120 B | 0.0% → <0.1% |         0 B → 120 B | `block (2 levels) in <class:Railtie>`                 | `gem:actionview-8.1.4:lib/action_view/railtie.rb:94`                              |
 |  +29.7% |      +88 B |        <0.1% |       296 B → 384 B | `<module:ActionView>`                                 | `gem:actionview-8.1.4:lib/action_view.rb:32`                                      |
-|   +3.2% |      +80 B |        <0.1% | 2.44 KiB → 2.52 KiB | `ActiveSupport::LazyLoadHooks.extended`               | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:44`                |
 |   +8.7% |      +80 B |        <0.1% |     920 B → 1,000 B | `#redefine`                                           | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:17`                |
-|   +1.2% |      +80 B |        <0.1% | 6.27 KiB → 6.35 KiB | `Rails::Initializable::Initializer#initialize`        | `gem:railties-8.1.4:lib/rails/initializable.rb:14`                                |
+|   +3.2% |      +80 B |        <0.1% | 2.44 KiB → 2.52 KiB | `ActiveSupport::LazyLoadHooks.extended`               | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:44`                |
+|  +66.7% |      +80 B |        <0.1% |       120 B → 200 B | `Rails::Application::RoutesReloader#initialize`       | `gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:14 → 15`             |
 
 #### Improvements
 
 Functions with the largest decrease in bytes retained within the function body, excluding callees. Categories account for at least 1.0% of self size on the base or the current side.
 
-|  Change |       Delta |            % |                Size | Function                                         | Location                                                                                      |
-| ------: | ----------: | -----------: | ------------------: | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-|   -0.2% | -31.204 KiB |        46.5% |            13.4 MiB | `Kernel.require`                                 | `<unknown>`                                                                                   |
-|  -65.4% |  -8.117 KiB |        <0.1% |  12.4 KiB → 4.3 KiB | `Module#class_variable_set`                      | `<unknown>`                                                                                   |
-| removed |   -4.46 KiB | <0.1% → 0.0% |      4.46 KiB → 0 B | `<module:Live>`                                  | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91`                               |
-|   -0.3% |  -2.312 KiB |         2.6% |   766 KiB → 764 KiB | `Module#module_eval`                             | `<unknown>`                                                                                   |
-| removed |   -1.21 KiB | <0.1% → 0.0% |      1.21 KiB → 0 B | `<class:Buffer>`                                 | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:193`                              |
-| removed |      -832 B | <0.1% → 0.0% |         832 B → 0 B | `<module:ActionController>`                      | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:9`                                |
-|   -0.5% |      -800 B |         0.5% |   151 KiB → 150 KiB | `Module#extend_object`                           | `<unknown>`                                                                                   |
-|   -5.2% |      -480 B |        <0.1% |    9 KiB → 8.53 KiB | `Module#include`                                 | `<unknown>`                                                                                   |
-| removed |      -352 B | <0.1% → 0.0% |         352 B → 0 B | `<class:SSE>`                                    | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:153`                              |
-|   -1.3% |      -336 B |         0.1% | 24.6 KiB → 24.3 KiB | `Module#mattr_reader`                            | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:55`        |
-|  -19.4% |      -256 B |        <0.1% | 1.29 KiB → 1.04 KiB | `<module:NumberHelper>`                          | `gem:activesupport-8.1.4:lib/active_support/number_helper/number_to_delimited_converter.rb:6` |
-|   -9.8% |      -232 B |        <0.1% |  2.3 KiB → 2.08 KiB | `<class:StructuredEventSubscriber>`              | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:6`                       |
-|   -2.0% |      -200 B |        <0.1% | 9.93 KiB → 9.73 KiB | `Module#module_function`                         | `<unknown>`                                                                                   |
-|  -44.6% |      -200 B |        <0.1% |       448 B → 248 B | `ActionView::Template::Handlers.extended`        | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`                                |
-|   -2.1% |      -192 B |        <0.1% | 8.85 KiB → 8.66 KiB | `ActiveSupport::Concern#included`                | `gem:activesupport-8.1.4:lib/active_support/concern.rb:158`                                   |
-|   -2.3% |      -176 B |        <0.1% |  7.6 KiB → 7.43 KiB | `Module#mattr_writer`                            | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`       |
-| removed |      -176 B | <0.1% → 0.0% |         176 B → 0 B | `<class:Response>`                               | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`                              |
-|   -0.2% |      -160 B |         0.3% |   91.2 KiB → 91 KiB | `Module#append_features`                         | `<unknown>`                                                                                   |
-|   -4.3% |      -160 B |        <0.1% | 3.63 KiB → 3.48 KiB | `Rails::Railtie::Configuration#after_initialize` | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`                                    |
-|  -22.0% |      -160 B |        <0.1% |       728 B → 568 B | `<class:StructuredEventSubscriber>`              | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`                |
+|  Change |       Delta |            % |                Size | Function                                  | Location                                                                                      |
+| ------: | ----------: | -----------: | ------------------: | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+|   -0.2% | -31.204 KiB |        46.5% |            13.4 MiB | `Kernel.require`                          | `<unknown>`                                                                                   |
+|  -65.4% |  -8.117 KiB |        <0.1% |  12.4 KiB → 4.3 KiB | `Module#class_variable_set`               | `<unknown>`                                                                                   |
+| removed |   -4.46 KiB | <0.1% → 0.0% |      4.46 KiB → 0 B | `<module:Live>`                           | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91`                               |
+|   -0.3% |  -2.312 KiB |         2.6% |   766 KiB → 764 KiB | `Module#module_eval`                      | `<unknown>`                                                                                   |
+| removed |   -1.21 KiB | <0.1% → 0.0% |      1.21 KiB → 0 B | `<class:Buffer>`                          | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:193`                              |
+| removed |      -832 B | <0.1% → 0.0% |         832 B → 0 B | `<module:ActionController>`               | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:9`                                |
+|   -0.5% |      -800 B |         0.5% |   151 KiB → 150 KiB | `Module#extend_object`                    | `<unknown>`                                                                                   |
+|   -5.2% |      -480 B |        <0.1% |    9 KiB → 8.53 KiB | `Module#include`                          | `<unknown>`                                                                                   |
+| removed |      -352 B | <0.1% → 0.0% |         352 B → 0 B | `<class:SSE>`                             | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:153`                              |
+|   -1.3% |      -336 B |         0.1% | 24.6 KiB → 24.3 KiB | `Module#mattr_reader`                     | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:55`        |
+|  -19.4% |      -256 B |        <0.1% | 1.29 KiB → 1.04 KiB | `<module:NumberHelper>`                   | `gem:activesupport-8.1.4:lib/active_support/number_helper/number_to_delimited_converter.rb:6` |
+|   -9.8% |      -232 B |        <0.1% |  2.3 KiB → 2.08 KiB | `<class:StructuredEventSubscriber>`       | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:6`                       |
+|  -44.6% |      -200 B |        <0.1% |       448 B → 248 B | `ActionView::Template::Handlers.extended` | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`                                |
+|   -2.0% |      -200 B |        <0.1% | 9.93 KiB → 9.73 KiB | `Module#module_function`                  | `<unknown>`                                                                                   |
+|   -2.1% |      -192 B |        <0.1% | 8.85 KiB → 8.66 KiB | `ActiveSupport::Concern#included`         | `gem:activesupport-8.1.4:lib/active_support/concern.rb:158`                                   |
+| removed |      -176 B | <0.1% → 0.0% |         176 B → 0 B | `<class:Response>`                        | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`                              |
+|   -2.3% |      -176 B |        <0.1% |  7.6 KiB → 7.43 KiB | `Module#mattr_writer`                     | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`       |
+|  -22.0% |      -160 B |        <0.1% |       728 B → 568 B | `<class:StructuredEventSubscriber>`       | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`                |
+|   -8.2% |      -160 B |        <0.1% |  1.9 KiB → 1.74 KiB | `<module:Erubi>`                          | `gem:erubi-1.13.1:lib/erubi.rb:3`                                                             |
+|  -15.6% |      -160 B |        <0.1% |       1 KiB → 864 B | `<module:Handlers>`                       | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`                             |
 
 ##### Native
 
@@ -174,8 +174,8 @@ Functions with the largest decrease in bytes retained within the function body, 
 |   -9.1% |       -80 B |        <0.1% |       880 B → 800 B | `Array#to_h`                         | `<unknown>` |
 |  -40.0% |       -80 B |        <0.1% |       200 B → 120 B | `File.dirname`                       | `<unknown>` |
 |   -5.7% |       -40 B |        <0.1% |       704 B → 664 B | `Array#each`                         | `<unknown>` |
-|     ~0% |       -40 B |  2.5% → 2.6% |             754 KiB | `Module#class_eval`                  | `<unknown>` |
 | removed |       -40 B | <0.1% → 0.0% |          40 B → 0 B | `Integer#==`                         | `<unknown>` |
+|     ~0% |       -40 B |  2.5% → 2.6% |             754 KiB | `Module#class_eval`                  | `<unknown>` |
 |   -1.3% |       -20 B |        <0.1% |  1.5 KiB → 1.48 KiB | `File.expand_path`                   | `<unknown>` |
 
 ##### Third-party
@@ -191,17 +191,17 @@ Functions with the largest decrease in bytes retained within the function body, 
 |   -9.8% |    -232 B |        <0.1% |  2.3 KiB → 2.08 KiB | `<class:StructuredEventSubscriber>`                       | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:6`                       |
 |  -44.6% |    -200 B |        <0.1% |       448 B → 248 B | `ActionView::Template::Handlers.extended`                 | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`                                |
 |   -2.1% |    -192 B |        <0.1% | 8.85 KiB → 8.66 KiB | `ActiveSupport::Concern#included`                         | `gem:activesupport-8.1.4:lib/active_support/concern.rb:158`                                   |
-|   -2.3% |    -176 B |        <0.1% |  7.6 KiB → 7.43 KiB | `Module#mattr_writer`                                     | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`       |
 | removed |    -176 B | <0.1% → 0.0% |         176 B → 0 B | `<class:Response>`                                        | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`                              |
-|   -4.3% |    -160 B |        <0.1% | 3.63 KiB → 3.48 KiB | `Rails::Railtie::Configuration#after_initialize`          | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`                                    |
+|   -2.3% |    -176 B |        <0.1% |  7.6 KiB → 7.43 KiB | `Module#mattr_writer`                                     | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`       |
 |  -22.0% |    -160 B |        <0.1% |       728 B → 568 B | `<class:StructuredEventSubscriber>`                       | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`                |
-|  -15.6% |    -160 B |        <0.1% |       1 KiB → 864 B | `<module:Handlers>`                                       | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`                             |
 |   -8.2% |    -160 B |        <0.1% |  1.9 KiB → 1.74 KiB | `<module:Erubi>`                                          | `gem:erubi-1.13.1:lib/erubi.rb:3`                                                             |
+|  -15.6% |    -160 B |        <0.1% |       1 KiB → 864 B | `<module:Handlers>`                                       | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`                             |
+|   -4.3% |    -160 B |        <0.1% | 3.63 KiB → 3.48 KiB | `Rails::Railtie::Configuration#after_initialize`          | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`                                    |
 | removed |    -128 B | <0.1% → 0.0% |         128 B → 0 B | `block (2 levels) in <class:Railtie>`                     | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:102`                                       |
 | removed |    -128 B | <0.1% → 0.0% |         128 B → 0 B | `block (2 levels) in <class:Railtie>`                     | `gem:actionview-8.1.4:lib/action_view/railtie.rb:81`                                          |
-|   -3.8% |    -120 B |        <0.1% | 3.13 KiB → 3.01 KiB | `Module#mattr_accessor`                                   | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:208`       |
-|  -32.6% |    -120 B |        <0.1% |       368 B → 248 B | `ActionDispatch::Routing::RouteSet#define_mounted_helper` | `gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:509`                           |
 |   -4.1% |    -120 B |        <0.1% | 2.85 KiB → 2.73 KiB | `<module:Handlers>`                                       | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:8`                             |
+|  -12.7% |    -120 B |        <0.1% |       944 B → 824 B | `<module:Handlers>`                                       | `gem:actionview-8.1.4:lib/action_view/template/handlers/html.rb:4`                            |
+|  -32.6% |    -120 B |        <0.1% |       368 B → 248 B | `ActionDispatch::Routing::RouteSet#define_mounted_helper` | `gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:509`                           |
 
 #### Lines
 
@@ -268,14 +268,6 @@ Lines with the largest change in contribution to each function's self size.
 | -----: | -----: | -----: | -----------------: | ---------------------------------------------------------- |
 | +21.8% | +256 B | 100.0% | 1.15 KiB → 1.4 KiB | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:11` |
 
-##### `ActiveSupport::LazyLoadHooks#on_load` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`)
-
-| Change |  Delta |             % |                Size | Location                                                           |
-| -----: | -----: | ------------: | ------------------: | ------------------------------------------------------------------ |
-|  +4.5% | +160 B | 29.7% → 30.4% | 3.44 KiB → 3.59 KiB | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60` |
-|  +2.1% | +160 B | 63.7% → 63.8% | 7.38 KiB → 7.53 KiB | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:65` |
-| -10.2% |  -80 B |   6.6% → 5.8% |       784 B → 704 B | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:62` |
-
 ##### `ActiveSupport::ClassAttribute.redefine_method` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:26`)
 
 | Change | Delta |     % |               Size | Location                                                           |
@@ -284,11 +276,13 @@ Lines with the largest change in contribution to each function's self size.
 |  +5.1% | +80 B | 33.3% | 1.52 KiB → 1.6 KiB | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:28` |
 |  +5.1% | +80 B | 33.3% | 1.52 KiB → 1.6 KiB | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:29` |
 
-##### `ActiveSupport::StructuredEventSubscriber.debug_only` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`)
+##### `ActiveSupport::LazyLoadHooks#on_load` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`)
 
-|  Change |  Delta |             % |         Size | Location                                                                       |
-| ------: | -----: | ------------: | -----------: | ------------------------------------------------------------------------------ |
-| +250.0% | +200 B | 50.0% → 77.8% | 80 B → 280 B | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:51` |
+| Change |  Delta |             % |                Size | Location                                                           |
+| -----: | -----: | ------------: | ------------------: | ------------------------------------------------------------------ |
+|  +4.5% | +160 B | 29.7% → 30.4% | 3.44 KiB → 3.59 KiB | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60` |
+|  +2.1% | +160 B | 63.7% → 63.8% | 7.38 KiB → 7.53 KiB | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:65` |
+| -10.2% |  -80 B |   6.6% → 5.8% |       784 B → 704 B | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:62` |
 
 ##### `ActionView.render_tracker=` (`gem:actionview-8.1.4:lib/action_view.rb:97`)
 
@@ -296,6 +290,12 @@ Lines with the largest change in contribution to each function's self size.
 | -----: | -----: | -----------: | ----------: | --------------------------------------------- |
 |    new | +120 B | 0.0% → 60.0% | 0 B → 120 B | `gem:actionview-8.1.4:lib/action_view.rb:103` |
 |    new |  +80 B | 0.0% → 40.0% |  0 B → 80 B | `gem:actionview-8.1.4:lib/action_view.rb:101` |
+
+##### `ActiveSupport::StructuredEventSubscriber.debug_only` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`)
+
+|  Change |  Delta |             % |         Size | Location                                                                       |
+| ------: | -----: | ------------: | -----------: | ------------------------------------------------------------------------------ |
+| +250.0% | +200 B | 50.0% → 77.8% | 80 B → 280 B | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:51` |
 
 ##### `ActiveSupport::ClassAttribute.redefine` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:6`)
 
@@ -331,6 +331,12 @@ Lines with the largest change in contribution to each function's self size.
 | +100.0% | +40 B | 13.5% → 20.8% | 40 B → 80 B | `gem:actionview-8.1.4:lib/action_view.rb:95`   |
 |     new | +40 B |  0.0% → 10.4% |  0 B → 40 B | `gem:actionview-8.1.4:lib/action_view.rb:108`  |
 
+##### `#redefine` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:17`)
+
+| Change | Delta |             % |          Size | Location                                                           |
+| -----: | ----: | ------------: | ------------: | ------------------------------------------------------------------ |
+|  +9.1% | +80 B | 95.7% → 96.0% | 880 B → 960 B | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:18` |
+
 ##### `ActiveSupport::LazyLoadHooks.extended` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:44`)
 
 | Change | Delta |             % |               Size | Location                                                           |
@@ -338,17 +344,12 @@ Lines with the largest change in contribution to each function's self size.
 |  +3.0% | +40 B | 53.5% → 53.4% | 1.3 KiB → 1.34 KiB | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:46` |
 |  +5.6% | +40 B | 28.8% → 29.5% |      720 B → 760 B | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:47` |
 
-##### `#redefine` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:17`)
+##### `Rails::Application::RoutesReloader#initialize` (`gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:15`)
 
-| Change | Delta |             % |          Size | Location                                                           |
-| -----: | ----: | ------------: | ------------: | ------------------------------------------------------------------ |
-|  +9.1% | +80 B | 95.7% → 96.0% | 880 B → 960 B | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:18` |
-
-##### `Rails::Initializable::Initializer#initialize` (`gem:railties-8.1.4:lib/rails/initializable.rb:14`)
-
-| Change | Delta |      % |                Size | Location                                           |
-| -----: | ----: | -----: | ------------------: | -------------------------------------------------- |
-|  +1.2% | +80 B | 100.0% | 6.27 KiB → 6.35 KiB | `gem:railties-8.1.4:lib/rails/initializable.rb:16` |
+| Change | Delta |            % |       Size | Location                                                         |
+| -----: | ----: | -----------: | ---------: | ---------------------------------------------------------------- |
+|    new | +40 B | 0.0% → 20.0% | 0 B → 40 B | `gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:15` |
+|    new | +40 B | 0.0% → 20.0% | 0 B → 40 B | `gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:21` |
 
 ##### `<module:Live>` (`gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91`)
 
@@ -413,9 +414,9 @@ Lines with the largest change in contribution to each function's self size.
 |  Change | Delta |             % |          Size | Location                                                         |
 | ------: | ----: | ------------: | ------------: | ---------------------------------------------------------------- |
 | removed | -80 B |  17.9% → 0.0% |    80 B → 0 B | `gem:actionview-8.1.3.1:lib/action_view/template/handlers.rb:15` |
+| removed | -40 B |   8.9% → 0.0% |    40 B → 0 B | `gem:actionview-8.1.3.1:lib/action_view/template/handlers.rb:16` |
 |  -23.8% | -40 B | 37.5% → 51.6% | 168 B → 128 B | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:13`   |
 |  -33.3% | -40 B | 26.8% → 32.3% |  120 B → 80 B | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:14`   |
-| removed | -40 B |   8.9% → 0.0% |    40 B → 0 B | `gem:actionview-8.1.3.1:lib/action_view/template/handlers.rb:16` |
 
 ##### `ActiveSupport::Concern#included` (`gem:activesupport-8.1.4:lib/active_support/concern.rb:158`)
 
@@ -426,13 +427,6 @@ Lines with the largest change in contribution to each function's self size.
 |  -2.7% |  -40 B | 16.3% → 16.2% | 1.45 KiB → 1.41 KiB | `gem:activesupport-8.1.4:lib/active_support/concern.rb:160` |
 | -50.0% |  -40 B |   0.9% → 0.5% |         80 B → 40 B | `gem:activesupport-8.1.4:lib/active_support/concern.rb:168` |
 
-##### `Module#mattr_writer` (`gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`)
-
-|  Change | Delta |             % |                Size | Location                                                                                 |
-| ------: | ----: | ------------: | ------------------: | ---------------------------------------------------------------------------------------- |
-| removed | -96 B |   1.2% → 0.0% |          96 B → 0 B | `gem:activesupport-8.1.3.1:lib/active_support/core_ext/module/attribute_accessors.rb:94` |
-|   -7.0% | -80 B | 14.7% → 14.0% | 1.12 KiB → 1.04 KiB | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:102`  |
-
 ##### `<class:Response>` (`gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`)
 
 |  Change | Delta |            % |       Size | Location                                                         |
@@ -441,23 +435,18 @@ Lines with the largest change in contribution to each function's self size.
 | removed | -48 B | 27.3% → 0.0% | 48 B → 0 B | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:300` |
 | removed | -40 B | 22.7% → 0.0% | 40 B → 0 B | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:292` |
 
-##### `Rails::Railtie::Configuration#after_initialize` (`gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`)
+##### `Module#mattr_writer` (`gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`)
 
-| Change |  Delta |      % |                Size | Location                                                   |
-| -----: | -----: | -----: | ------------------: | ---------------------------------------------------------- |
-|  -4.3% | -160 B | 100.0% | 3.63 KiB → 3.48 KiB | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:71` |
+|  Change | Delta |             % |                Size | Location                                                                                 |
+| ------: | ----: | ------------: | ------------------: | ---------------------------------------------------------------------------------------- |
+| removed | -96 B |   1.2% → 0.0% |          96 B → 0 B | `gem:activesupport-8.1.3.1:lib/active_support/core_ext/module/attribute_accessors.rb:94` |
+|   -7.0% | -80 B | 14.7% → 14.0% | 1.12 KiB → 1.04 KiB | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:102`  |
 
 ##### `<class:StructuredEventSubscriber>` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`)
 
 | Change |  Delta |             % |         Size | Location                                                                       |
 | -----: | -----: | ------------: | -----------: | ------------------------------------------------------------------------------ |
 | -66.7% | -160 B | 33.0% → 14.1% | 240 B → 80 B | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:32` |
-
-##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`)
-
-| Change |  Delta |      % |          Size | Location                                                          |
-| -----: | -----: | -----: | ------------: | ----------------------------------------------------------------- |
-| -15.6% | -160 B | 100.0% | 1 KiB → 864 B | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:5` |
 
 ##### `<module:Erubi>` (`gem:erubi-1.13.1:lib/erubi.rb:3`)
 
@@ -467,6 +456,18 @@ Lines with the largest change in contribution to each function's self size.
 |  +50.0% |  +40 B |   4.1% → 6.7% |       80 B → 120 B | `gem:erubi-1.13.1:lib/erubi.rb:17` |
 | removed |  -40 B |   2.1% → 0.0% |         40 B → 0 B | `gem:erubi-1.13.1:lib/erubi.rb:21` |
 |  -50.0% |  -40 B |   4.1% → 2.2% |        80 B → 40 B | `gem:erubi-1.13.1:lib/erubi.rb:22` |
+
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`)
+
+| Change |  Delta |      % |          Size | Location                                                          |
+| -----: | -----: | -----: | ------------: | ----------------------------------------------------------------- |
+| -15.6% | -160 B | 100.0% | 1 KiB → 864 B | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:5` |
+
+##### `Rails::Railtie::Configuration#after_initialize` (`gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`)
+
+| Change |  Delta |      % |                Size | Location                                                   |
+| -----: | -----: | -----: | ------------------: | ---------------------------------------------------------- |
+|  -4.3% | -160 B | 100.0% | 3.63 KiB → 3.48 KiB | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:71` |
 
 ##### `block (2 levels) in <class:Railtie>` (`gem:actionview-8.1.3.1:lib/action_view/railtie.rb:102`)
 
@@ -481,13 +482,17 @@ Lines with the largest change in contribution to each function's self size.
 | ------: | -----: | ------------: | ----------: | ------------------------------------------------------ |
 | removed | -128 B | 100.0% → 0.0% | 128 B → 0 B | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:82` |
 
-##### `Module#mattr_accessor` (`gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:208`)
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:8`)
 
-| Change | Delta |             % |                Size | Location                                                                                |
-| -----: | ----: | ------------: | ------------------: | --------------------------------------------------------------------------------------- |
-|  -4.2% | -40 B | 30.0% → 29.9% |       960 B → 920 B | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:209` |
-|  -3.8% | -40 B |         32.5% |  1.02 KiB → 1,000 B | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:210` |
-|  -3.3% | -40 B | 37.5% → 37.7% | 1.17 KiB → 1.13 KiB | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:211` |
+| Change |  Delta |      % |                Size | Location                                                          |
+| -----: | -----: | -----: | ------------------: | ----------------------------------------------------------------- |
+|  -4.1% | -120 B | 100.0% | 2.85 KiB → 2.73 KiB | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:9` |
+
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/html.rb:4`)
+
+| Change |  Delta |      % |          Size | Location                                                           |
+| -----: | -----: | -----: | ------------: | ------------------------------------------------------------------ |
+| -12.7% | -120 B | 100.0% | 944 B → 824 B | `gem:actionview-8.1.4:lib/action_view/template/handlers/html.rb:5` |
 
 ##### `ActionDispatch::Routing::RouteSet#define_mounted_helper` (`gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:509`)
 
@@ -496,12 +501,6 @@ Lines with the largest change in contribution to each function's self size.
 | -50.0% | -40 B | 21.7% → 16.1% | 80 B → 40 B | `gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:510` |
 | -50.0% | -40 B | 21.7% → 16.1% | 80 B → 40 B | `gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:515` |
 | -50.0% | -40 B | 21.7% → 16.1% | 80 B → 40 B | `gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:521` |
-
-##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:8`)
-
-| Change |  Delta |      % |                Size | Location                                                          |
-| -----: | -----: | -----: | ------------------: | ----------------------------------------------------------------- |
-|  -4.1% | -120 B | 100.0% | 2.85 KiB → 2.73 KiB | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:9` |
 
 #### Callers
 
@@ -528,9 +527,9 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | ---------: | ------------: | ------------------: | ------------------ | ----------------------------------------------------------------- |
 |  +0.3% | +8.429 KiB | 40.9% → 41.0% | 3.27 MiB → 3.28 MiB | `<top (required)>` | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism.rb`                  |
 | +10.5% | +8.078 KiB |   0.9% → 1.0% | 76.8 KiB → 84.9 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/extension.rb` |
-|  +4.4% | +8.039 KiB |   2.2% → 2.3% |   183 KiB → 191 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/html4.rb`     |
-|  -3.2% | -8.039 KiB |   3.1% → 3.0% |   253 KiB → 245 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/css.rb`       |
 | -13.0% | -8.039 KiB |   0.8% → 0.7% | 61.9 KiB → 53.8 KiB | `<top (required)>` | `gem:activesupport-8.1.4:lib/active_support/cache.rb`             |
+|  -3.2% | -8.039 KiB |   3.1% → 3.0% |   253 KiB → 245 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/css.rb`       |
+|  +4.4% | +8.039 KiB |   2.2% → 2.3% |   183 KiB → 191 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/html4.rb`     |
 
 ##### `<class:DependencyTracker>` (`gem:actionview-8.1.4:lib/action_view/dependency_tracker/ruby_tracker.rb:4`)
 
@@ -550,8 +549,8 @@ Callers with the largest change in contribution to each function's self size. In
 | Change |  Delta |             % |                Size | Caller                                           | Location                                                         |
 | -----: | -----: | ------------: | ------------------: | ------------------------------------------------ | ---------------------------------------------------------------- |
 |  +0.6% | +640 B | 32.2% → 32.3% |   101 KiB → 102 KiB | `Set#initialize`                                 | `rubylib:3.4.11:set.rb:243`                                      |
-|  +0.6% | +160 B |          7.7% | 24.1 KiB → 24.3 KiB | `Rails::Initializable::Collection#initialize`    | `gem:railties-8.1.4:lib/rails/initializable.rb:43`               |
 | -50.0% | -160 B |  0.1% → <0.1% |       320 B → 160 B | `ActionView::Template::Handlers.extended`        | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`   |
+|  +0.6% | +160 B |          7.7% | 24.1 KiB → 24.3 KiB | `Rails::Initializable::Collection#initialize`    | `gem:railties-8.1.4:lib/rails/initializable.rb:43`               |
 |    new | +144 B |  0.0% → <0.1% |         0 B → 144 B | `Rails::Application::RoutesReloader#initialize`  | `gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:15` |
 |  +1.3% |  +80 B |          1.9% |  5.82 KiB → 5.9 KiB | `Rails::Initializable::ClassMethods#initializer` | `gem:railties-8.1.4:lib/rails/initializable.rb:130`              |
 
@@ -613,28 +612,21 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----: | -----: | -----------------: | ---------------- | --------------------------------------------------------- |
 | +21.8% | +256 B | 100.0% | 1.15 KiB → 1.4 KiB | `<module:Rails>` | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:9` |
 
-##### `ActiveSupport::LazyLoadHooks#on_load` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`)
-
-|  Change |  Delta |             % |                Size | Caller                                           | Location                                                   |
-| ------: | -----: | ------------: | ------------------: | ------------------------------------------------ | ---------------------------------------------------------- |
-| removed | -360 B |   3.0% → 0.0% |         360 B → 0 B | `block in <class:Railtie>`                       | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:101`    |
-|     new | +360 B |   0.0% → 3.0% |         0 B → 360 B | `block in <class:Railtie>`                       | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb:36` |
-|     new | +352 B |   0.0% → 2.9% |         0 B → 352 B | `block in <class:Railtie>`                       | `gem:actionview-8.1.4:lib/action_view/railtie.rb:93`       |
-|  -10.2% |  -80 B |   6.6% → 5.8% |       784 B → 704 B | `Array#each`                                     | `<unknown>`                                                |
-|   -1.2% |  -40 B | 29.3% → 28.4% | 3.39 KiB → 3.35 KiB | `Rails::Railtie::Configuration#after_initialize` | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70` |
-
 ##### `ActiveSupport::ClassAttribute.redefine_method` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:26`)
 
 | Change |  Delta |      % |               Size | Caller                                   | Location                                                          |
 | -----: | -----: | -----: | -----------------: | ---------------------------------------- | ----------------------------------------------------------------- |
 |  +5.1% | +240 B | 100.0% | 4.57 KiB → 4.8 KiB | `ActiveSupport::ClassAttribute.redefine` | `gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:6` |
 
-##### `ActiveSupport::StructuredEventSubscriber.debug_only` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`)
+##### `ActiveSupport::LazyLoadHooks#on_load` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60`)
 
-|  Change |  Delta |             % |         Size | Caller                              | Location                                                                      |
-| ------: | -----: | ------------: | -----------: | ----------------------------------- | ----------------------------------------------------------------------------- |
-| +150.0% | +120 B | 50.0% → 55.6% | 80 B → 200 B | `<class:StructuredEventSubscriber>` | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:6`       |
-| +100.0% |  +80 B | 50.0% → 44.4% | 80 B → 160 B | `<class:StructuredEventSubscriber>` | `gem:actionpack-8.1.4:lib/action_controller/structured_event_subscriber.rb:4` |
+|  Change |  Delta |             % |                Size | Caller                                           | Location                                                   |
+| ------: | -----: | ------------: | ------------------: | ------------------------------------------------ | ---------------------------------------------------------- |
+|     new | +360 B |   0.0% → 3.0% |         0 B → 360 B | `block in <class:Railtie>`                       | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb:36` |
+| removed | -360 B |   3.0% → 0.0% |         360 B → 0 B | `block in <class:Railtie>`                       | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:101`    |
+|     new | +352 B |   0.0% → 2.9% |         0 B → 352 B | `block in <class:Railtie>`                       | `gem:actionview-8.1.4:lib/action_view/railtie.rb:93`       |
+|  -10.2% |  -80 B |   6.6% → 5.8% |       784 B → 704 B | `Array#each`                                     | `<unknown>`                                                |
+|   -1.2% |  -40 B | 29.3% → 28.4% | 3.39 KiB → 3.35 KiB | `Rails::Railtie::Configuration#after_initialize` | `gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70` |
 
 ##### `ActionView.render_tracker=` (`gem:actionview-8.1.4:lib/action_view.rb:97`)
 
@@ -642,6 +634,13 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----: | -----------: | ----------: | -------------------------- | ----------------------------------------------------- |
 |    new | +120 B | 0.0% → 60.0% | 0 B → 120 B | `<module:ActionView>`      | `gem:actionview-8.1.4:lib/action_view.rb:32`          |
 |    new |  +80 B | 0.0% → 40.0% |  0 B → 80 B | `block in <class:Railtie>` | `gem:actionview-8.1.4:lib/action_view/railtie.rb:105` |
+
+##### `ActiveSupport::StructuredEventSubscriber.debug_only` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:50`)
+
+|  Change |  Delta |             % |         Size | Caller                              | Location                                                                      |
+| ------: | -----: | ------------: | -----------: | ----------------------------------- | ----------------------------------------------------------------------------- |
+| +150.0% | +120 B | 50.0% → 55.6% | 80 B → 200 B | `<class:StructuredEventSubscriber>` | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:6`       |
+| +100.0% |  +80 B | 50.0% → 44.4% | 80 B → 160 B | `<class:StructuredEventSubscriber>` | `gem:actionpack-8.1.4:lib/action_controller/structured_event_subscriber.rb:4` |
 
 ##### `ActiveSupport::ClassAttribute.redefine` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:6`)
 
@@ -656,17 +655,17 @@ Callers with the largest change in contribution to each function's self size. In
 |  +8.7% | +80 B | 3.8% → 4.1% | 920 B → 1,000 B | `Module#silence_redefinition_of_method` | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/redefine_method.rb:7` |
 | +10.0% | +48 B | 2.0% → 2.2% |   480 B → 528 B | `<class:HashWithIndifferentAccess>`     | `gem:activesupport-8.1.4:lib/active_support/hash_with_indifferent_access.rb:55`   |
 
-##### `BasicObject#instance_exec` (`<unknown>`)
-
-| Change | Delta |      % |                Size | Caller                                  | Location                                           |
-| -----: | ----: | -----: | ------------------: | --------------------------------------- | -------------------------------------------------- |
-|  +3.7% | +40 B | 100.0% | 1.05 KiB → 1.09 KiB | `Rails::Initializable::Initializer#run` | `gem:railties-8.1.4:lib/rails/initializable.rb:23` |
-
 ##### `Array#collect` (`<unknown>`)
 
 | Change | Delta |             % |       Size | Caller                                        | Location                                                                |
 | -----: | ----: | ------------: | ---------: | --------------------------------------------- | ----------------------------------------------------------------------- |
 |    new | +40 B | 0.0% → 100.0% | 0 B → 40 B | `Nokogiri::VersionInfo#loaded_libxml_version` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/version/info.rb:26` |
+
+##### `BasicObject#instance_exec` (`<unknown>`)
+
+| Change | Delta |      % |                Size | Caller                                  | Location                                           |
+| -----: | ----: | -----: | ------------------: | --------------------------------------- | -------------------------------------------------- |
+|  +3.7% | +40 B | 100.0% | 1.05 KiB → 1.09 KiB | `Rails::Initializable::Initializer#run` | `gem:railties-8.1.4:lib/rails/initializable.rb:23` |
 
 ##### `Hash#include?` (`<unknown>`)
 
@@ -698,23 +697,23 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | ----: | -----: | ------------: | ------------------ | ----------------------------------------- |
 | +29.7% | +88 B | 100.0% | 296 B → 384 B | `<top (required)>` | `gem:actionview-8.1.4:lib/action_view.rb` |
 
-##### `ActiveSupport::LazyLoadHooks.extended` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:44`)
-
-| Change | Delta |             % |               Size | Caller                                 | Location                                                           |
-| -----: | ----: | ------------: | -----------------: | -------------------------------------- | ------------------------------------------------------------------ |
-|  +4.8% | +80 B | 66.3% → 67.4% | 1.62 KiB → 1.7 KiB | `ActiveSupport::LazyLoadHooks#on_load` | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60` |
-
 ##### `#redefine` (`gem:activesupport-8.1.4:lib/active_support/class_attribute.rb:17`)
 
 | Change | Delta |           % |       Size | Caller                                                    | Location                                                                       |
 | -----: | ----: | ----------: | ---------: | --------------------------------------------------------- | ------------------------------------------------------------------------------ |
 |    new | +80 B | 0.0% → 8.0% | 0 B → 80 B | `ActiveSupport::StructuredEventSubscriber.debug_methods=` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:32` |
 
-##### `Rails::Initializable::Initializer#initialize` (`gem:railties-8.1.4:lib/rails/initializable.rb:14`)
+##### `ActiveSupport::LazyLoadHooks.extended` (`gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:44`)
 
-| Change | Delta |      % |                Size | Caller      | Location    |
-| -----: | ----: | -----: | ------------------: | ----------- | ----------- |
-|  +1.2% | +80 B | 100.0% | 6.27 KiB → 6.35 KiB | `Class#new` | `<unknown>` |
+| Change | Delta |             % |               Size | Caller                                 | Location                                                           |
+| -----: | ----: | ------------: | -----------------: | -------------------------------------- | ------------------------------------------------------------------ |
+|  +4.8% | +80 B | 66.3% → 67.4% | 1.62 KiB → 1.7 KiB | `ActiveSupport::LazyLoadHooks#on_load` | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:60` |
+
+##### `Rails::Application::RoutesReloader#initialize` (`gem:railties-8.1.4:lib/rails/application/routes_reloader.rb:15`)
+
+| Change | Delta |      % |          Size | Caller      | Location    |
+| -----: | ----: | -----: | ------------: | ----------- | ----------- |
+| +66.7% | +80 B | 100.0% | 120 B → 200 B | `Class#new` | `<unknown>` |
 
 ##### `Kernel.require` (`<unknown>`)
 
@@ -764,11 +763,11 @@ Callers with the largest change in contribution to each function's self size. In
 
 |  Change | Delta |           % |          Size | Caller                         | Location                                                                        |
 | ------: | ----: | ----------: | ------------: | ------------------------------ | ------------------------------------------------------------------------------- |
-| removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<module:JSON>`                | `gem:activemodel-8.1.4:lib/active_model/serializers/json.rb:8`                  |
 |  -31.3% | -80 B | 2.8% → 2.0% | 256 B → 176 B | `<class:Base>`                 | `gem:actionview-8.1.4:lib/action_view/base.rb:158`                              |
-| removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<class:CollectionIterator>`   | `gem:actionview-8.1.4:lib/action_view/renderer/collection_renderer.rb:36`       |
 | removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<class:Base>`                 | `gem:actionview-8.1.4:lib/action_view/helpers/tags/base.rb:6`                   |
 | removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<class:CollectionCheckBoxes>` | `gem:actionview-8.1.4:lib/action_view/helpers/tags/collection_check_boxes.rb:8` |
+| removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<class:CollectionIterator>`   | `gem:actionview-8.1.4:lib/action_view/renderer/collection_renderer.rb:36`       |
+| removed | -80 B | 0.9% → 0.0% |    80 B → 0 B | `<module:JSON>`                | `gem:activemodel-8.1.4:lib/active_model/serializers/json.rb:8`                  |
 
 ##### `<class:SSE>` (`gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:153`)
 
@@ -781,8 +780,8 @@ Callers with the largest change in contribution to each function's self size. In
 | Change |  Delta |             % |                Size | Caller                  | Location                                                                                |
 | -----: | -----: | ------------: | ------------------: | ----------------------- | --------------------------------------------------------------------------------------- |
 |  -0.9% | -176 B | 81.4% → 81.8% |   20 KiB → 19.9 KiB | `Module#module_eval`    | `<unknown>`                                                                             |
-|  -4.3% |  -80 B |   7.3% → 7.1% |  1.8 KiB → 1.72 KiB | `Module#mattr_accessor` | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:208` |
 |  -2.9% |  -80 B | 10.8% → 10.6% | 2.66 KiB → 2.58 KiB | `Array#each`            | `<unknown>`                                                                             |
+|  -4.3% |  -80 B |   7.3% → 7.1% |  1.8 KiB → 1.72 KiB | `Module#mattr_accessor` | `gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:208` |
 
 ##### `<module:NumberHelper>` (`gem:activesupport-8.1.4:lib/active_support/number_helper/number_to_delimited_converter.rb:6`)
 
@@ -796,19 +795,19 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----: | -----: | -----------------: | --------------------- | ----------------------------------------------------------------------- |
 |  -9.8% | -232 B | 100.0% | 2.3 KiB → 2.08 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/structured_event_subscriber.rb:5` |
 
-##### `Module#module_function` (`<unknown>`)
-
-| Change | Delta |           % |          Size | Caller               | Location                                                        |
-| -----: | ----: | ----------: | ------------: | -------------------- | --------------------------------------------------------------- |
-|  -8.1% | -80 B | 9.7% → 9.1% | 984 B → 904 B | `<module:Util>`      | `gem:erb-6.1.0:lib/erb/util.rb:34`                              |
-| -10.8% | -80 B | 7.3% → 6.7% | 744 B → 664 B | `<module:TagHelper>` | `gem:actionview-8.1.4:lib/action_view/helpers/tag_helper.rb:16` |
-|  -7.8% | -40 B | 5.0% → 4.7% | 512 B → 472 B | `<module:Erubi>`     | `gem:erubi-1.13.1:lib/erubi.rb:3`                               |
-
 ##### `ActionView::Template::Handlers.extended` (`gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`)
 
 | Change |  Delta |      % |          Size | Caller          | Location    |
 | -----: | -----: | -----: | ------------: | --------------- | ----------- |
 | -44.6% | -200 B | 100.0% | 448 B → 248 B | `Kernel#extend` | `<unknown>` |
+
+##### `Module#module_function` (`<unknown>`)
+
+| Change | Delta |           % |          Size | Caller               | Location                                                        |
+| -----: | ----: | ----------: | ------------: | -------------------- | --------------------------------------------------------------- |
+| -10.8% | -80 B | 7.3% → 6.7% | 744 B → 664 B | `<module:TagHelper>` | `gem:actionview-8.1.4:lib/action_view/helpers/tag_helper.rb:16` |
+|  -8.1% | -80 B | 9.7% → 9.1% | 984 B → 904 B | `<module:Util>`      | `gem:erb-6.1.0:lib/erb/util.rb:34`                              |
+|  -7.8% | -40 B | 5.0% → 4.7% | 512 B → 472 B | `<module:Erubi>`     | `gem:erubi-1.13.1:lib/erubi.rb:3`                               |
 
 ##### `ActiveSupport::Concern#included` (`gem:activesupport-8.1.4:lib/active_support/concern.rb:158`)
 
@@ -816,17 +815,35 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -----: | ----------: | ----------: | --------------- | --------------------------------------------------------------- |
 | removed | -192 B | 2.1% → 0.0% | 192 B → 0 B | `<module:Live>` | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91` |
 
+##### `<class:Response>` (`gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`)
+
+|  Change |  Delta |             % |        Size | Caller          | Location                                                        |
+| ------: | -----: | ------------: | ----------: | --------------- | --------------------------------------------------------------- |
+| removed | -176 B | 100.0% → 0.0% | 176 B → 0 B | `<module:Live>` | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91` |
+
 ##### `Module#mattr_writer` (`gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:121`)
 
 | Change |  Delta |             % |                Size | Caller               | Location    |
 | -----: | -----: | ------------: | ------------------: | -------------------- | ----------- |
 |  -2.6% | -176 B | 85.6% → 85.3% | 6.51 KiB → 6.34 KiB | `Module#module_eval` | `<unknown>` |
 
-##### `<class:Response>` (`gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:291`)
+##### `<class:StructuredEventSubscriber>` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`)
 
-|  Change |  Delta |             % |        Size | Caller          | Location                                                        |
-| ------: | -----: | ------------: | ----------: | --------------- | --------------------------------------------------------------- |
-| removed | -176 B | 100.0% → 0.0% | 176 B → 0 B | `<module:Live>` | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91` |
+| Change |  Delta |      % |          Size | Caller                   | Location                                                                      |
+| -----: | -----: | -----: | ------------: | ------------------------ | ----------------------------------------------------------------------------- |
+| -22.0% | -160 B | 100.0% | 728 B → 568 B | `<module:ActiveSupport>` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:5` |
+
+##### `<module:Erubi>` (`gem:erubi-1.13.1:lib/erubi.rb:3`)
+
+| Change |  Delta |      % |               Size | Caller             | Location                        |
+| -----: | -----: | -----: | -----------------: | ------------------ | ------------------------------- |
+|  -8.2% | -160 B | 100.0% | 1.9 KiB → 1.74 KiB | `<top (required)>` | `gem:erubi-1.13.1:lib/erubi.rb` |
+
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`)
+
+| Change |  Delta |      % |          Size | Caller                | Location                                                          |
+| -----: | -----: | -----: | ------------: | --------------------- | ----------------------------------------------------------------- |
+| -15.6% | -160 B | 100.0% | 1 KiB → 864 B | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:3` |
 
 ##### `Module#append_features` (`<unknown>`)
 
@@ -834,18 +851,6 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | -----: | ----: | ------------------: | ---------------------------------------- | ----------------------------------------------------------- |
 |  -0.2% | -112 B | 76.6% | 69.8 KiB → 69.7 KiB | `Module#include`                         | `<unknown>`                                                 |
 |  -0.2% |  -48 B | 22.2% | 20.3 KiB → 20.2 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129` |
-
-##### `Rails::Railtie::Configuration#after_initialize` (`gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`)
-
-|  Change |  Delta |           % |        Size | Caller                     | Location                                               |
-| ------: | -----: | ----------: | ----------: | -------------------------- | ------------------------------------------------------ |
-| removed | -160 B | 4.3% → 0.0% | 160 B → 0 B | `block in <class:Railtie>` | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:80` |
-
-##### `<class:StructuredEventSubscriber>` (`gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:31`)
-
-| Change |  Delta |      % |          Size | Caller                   | Location                                                                      |
-| -----: | -----: | -----: | ------------: | ------------------------ | ----------------------------------------------------------------------------- |
-| -22.0% | -160 B | 100.0% | 728 B → 568 B | `<module:ActiveSupport>` | `gem:activesupport-8.1.4:lib/active_support/structured_event_subscriber.rb:5` |
 
 ##### `#<Class:0x0000ffff9050a830>.lambda` (`<unknown>`)
 
@@ -857,9 +862,9 @@ Callers with the largest change in contribution to each function's self size. In
 
 |  Change | Delta |           % |          Size | Caller                             | Location                                                                 |
 | ------: | ----: | ----------: | ------------: | ---------------------------------- | ------------------------------------------------------------------------ |
-|   -0.2% | -40 B |       54.2% |      22.8 KiB | `ActiveSupport::Autoload#autoload` | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:30` |
-|   -6.5% | -40 B | 1.4% → 1.3% | 616 B → 576 B | `<class:ParseResult>`              | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism/parse_result.rb:1022`       |
 | removed | -40 B | 0.1% → 0.0% |    40 B → 0 B | `<class:ERB>`                      | `gem:actionview-8.1.3.1:lib/action_view/template/handlers/erb.rb:9`      |
+|   -6.5% | -40 B | 1.4% → 1.3% | 616 B → 576 B | `<class:ParseResult>`              | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism/parse_result.rb:1022`       |
+|   -0.2% | -40 B |       54.2% |      22.8 KiB | `ActiveSupport::Autoload#autoload` | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:30` |
 
 ##### `Module#attr_writer` (`<unknown>`)
 
@@ -885,40 +890,34 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | ----: | ----------: | ---------: | ------------------ | ------------------------------ |
 | removed | -40 B | 5.7% → 0.0% | 40 B → 0 B | `<module:Tmpname>` | `rubylib:3.4.11:tmpdir.rb:122` |
 
-##### `Module#class_eval` (`<unknown>`)
-
-| Change |      Delta |            % |                Size | Caller                           | Location                                                                      |
-| -----: | ---------: | -----------: | ------------------: | -------------------------------- | ----------------------------------------------------------------------------- |
-|  -9.9% | -8.039 KiB | 10.7% → 9.7% | 80.9 KiB → 72.9 KiB | `block in <class:ParseOptions>`  | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml/parse_options.rb:173` |
-| +76.6% | +8.039 KiB |  1.4% → 2.5% | 10.5 KiB → 18.5 KiB | `block in <class:LogSubscriber>` | `gem:actionpack-8.1.4:lib/action_controller/log_subscriber.rb:92`             |
-|    ~0% |      -40 B |        21.9% |             165 KiB | `Class#class_attribute`          | `gem:activesupport-8.1.4:lib/active_support/core_ext/class/attribute.rb:86`   |
-
 ##### `Integer#==` (`<unknown>`)
 
 |  Change | Delta |             % |       Size | Caller           | Location    |
 | ------: | ----: | ------------: | ---------: | ---------------- | ----------- |
 | removed | -40 B | 100.0% → 0.0% | 40 B → 0 B | `BasicObject#!=` | `<unknown>` |
 
+##### `Module#class_eval` (`<unknown>`)
+
+| Change |      Delta |            % |                Size | Caller                           | Location                                                                      |
+| -----: | ---------: | -----------: | ------------------: | -------------------------------- | ----------------------------------------------------------------------------- |
+| +76.6% | +8.039 KiB |  1.4% → 2.5% | 10.5 KiB → 18.5 KiB | `block in <class:LogSubscriber>` | `gem:actionpack-8.1.4:lib/action_controller/log_subscriber.rb:92`             |
+|  -9.9% | -8.039 KiB | 10.7% → 9.7% | 80.9 KiB → 72.9 KiB | `block in <class:ParseOptions>`  | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml/parse_options.rb:173` |
+|    ~0% |      -40 B |        21.9% |             165 KiB | `Class#class_attribute`          | `gem:activesupport-8.1.4:lib/active_support/core_ext/class/attribute.rb:86`   |
+
 ##### `File.expand_path` (`<unknown>`)
 
 | Change | Delta |             % |          Size | Caller                        | Location                                             |
 | -----: | ----: | ------------: | ------------: | ----------------------------- | ---------------------------------------------------- |
 |  -2.4% |  -8 B | 21.7% → 21.5% | 334 B → 326 B | `<top (required)>`            | `gem:activesupport-8.1.4:lib/active_support/i18n.rb` |
-|  -3.0% |  -4 B |   8.7% → 8.5% | 133 B → 129 B | `block in <top (required)>`   | `gem:activemodel-8.1.4:lib/active_model.rb:88`       |
-|  -3.1% |  -4 B |   8.5% → 8.4% | 131 B → 127 B | `block in <top (required)>`   | `gem:actionview-8.1.4:lib/action_view.rb:106 → 119`  |
 |  -0.6% |  -4 B | 42.2% → 42.5% | 648 B → 644 B | `Rails::Paths::Path#expanded` | `gem:railties-8.1.4:lib/rails/paths.rb:201`          |
+|  -3.1% |  -4 B |   8.5% → 8.4% | 131 B → 127 B | `block in <top (required)>`   | `gem:actionview-8.1.4:lib/action_view.rb:106 → 119`  |
+|  -3.0% |  -4 B |   8.7% → 8.5% | 133 B → 129 B | `block in <top (required)>`   | `gem:activemodel-8.1.4:lib/active_model.rb:88`       |
 
-##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:4`)
+##### `Rails::Railtie::Configuration#after_initialize` (`gem:railties-8.1.4:lib/rails/railtie/configuration.rb:70`)
 
-| Change |  Delta |      % |          Size | Caller                | Location                                                          |
-| -----: | -----: | -----: | ------------: | --------------------- | ----------------------------------------------------------------- |
-| -15.6% | -160 B | 100.0% | 1 KiB → 864 B | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/raw.rb:3` |
-
-##### `<module:Erubi>` (`gem:erubi-1.13.1:lib/erubi.rb:3`)
-
-| Change |  Delta |      % |               Size | Caller             | Location                        |
-| -----: | -----: | -----: | -----------------: | ------------------ | ------------------------------- |
-|  -8.2% | -160 B | 100.0% | 1.9 KiB → 1.74 KiB | `<top (required)>` | `gem:erubi-1.13.1:lib/erubi.rb` |
+|  Change |  Delta |           % |        Size | Caller                     | Location                                               |
+| ------: | -----: | ----------: | ----------: | -------------------------- | ------------------------------------------------------ |
+| removed | -160 B | 4.3% → 0.0% | 160 B → 0 B | `block in <class:Railtie>` | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:80` |
 
 ##### `block (2 levels) in <class:Railtie>` (`gem:actionview-8.1.3.1:lib/action_view/railtie.rb:102`)
 
@@ -932,23 +931,23 @@ Callers with the largest change in contribution to each function's self size. In
 | ------: | -----: | ------------: | ----------: | ------------------------------------------- | -------------------------------------------------------------------- |
 | removed | -128 B | 100.0% → 0.0% | 128 B → 0 B | `ActiveSupport::LazyLoadHooks#execute_hook` | `gem:activesupport-8.1.3.1:lib/active_support/lazy_load_hooks.rb:91` |
 
-##### `Module#mattr_accessor` (`gem:activesupport-8.1.4:lib/active_support/core_ext/module/attribute_accessors.rb:208`)
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:8`)
 
-|  Change |  Delta |           % |        Size | Caller          | Location                                                        |
-| ------: | -----: | ----------: | ----------: | --------------- | --------------------------------------------------------------- |
-| removed | -120 B | 3.8% → 0.0% | 120 B → 0 B | `<module:Live>` | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91` |
+| Change |  Delta |      % |                Size | Caller             | Location                                                          |
+| -----: | -----: | -----: | ------------------: | ------------------ | ----------------------------------------------------------------- |
+|  -4.1% | -120 B | 100.0% | 2.85 KiB → 2.73 KiB | `<class:Template>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:7` |
+
+##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/html.rb:4`)
+
+| Change |  Delta |      % |          Size | Caller                | Location                                                           |
+| -----: | -----: | -----: | ------------: | --------------------- | ------------------------------------------------------------------ |
+| -12.7% | -120 B | 100.0% | 944 B → 824 B | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/html.rb:3` |
 
 ##### `ActionDispatch::Routing::RouteSet#define_mounted_helper` (`gem:actionpack-8.1.4:lib/action_dispatch/routing/route_set.rb:509`)
 
 | Change |  Delta |             % |          Size | Caller                       | Location                                                  |
 | -----: | -----: | ------------: | ------------: | ---------------------------- | --------------------------------------------------------- |
 | -42.9% | -120 B | 76.1% → 64.5% | 280 B → 160 B | `block in <module:Finisher>` | `gem:railties-8.1.4:lib/rails/application/finisher.rb:60` |
-
-##### `<module:Handlers>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:8`)
-
-| Change |  Delta |      % |                Size | Caller             | Location                                                          |
-| -----: | -----: | -----: | ------------------: | ------------------ | ----------------------------------------------------------------- |
-|  -4.1% | -120 B | 100.0% | 2.85 KiB → 2.73 KiB | `<class:Template>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:7` |
 
 ### Total size
 
@@ -964,9 +963,9 @@ Functions with the largest increase in bytes retained within the function and it
 |    +170.1% |   +4.049 MiB |  8.2% → 22.3% | 2.38 MiB → 6.43 MiB | `<top (required)>`                               | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb`                  |
 |    +397.0% |   +4.049 MiB |  3.5% → 17.6% | 1.02 MiB → 5.07 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/railtie.rb`                        |
 |   +5730.8% |   +4.005 MiB |  0.2% → 14.1% | 71.6 KiB → 4.08 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb`             |
-|  +15917.6% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/render_parser.rb`                  |
 |  +15943.7% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<module:ActionView>`                            | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:3`                |
 |  +16251.8% |   +3.721 MiB |  0.1% → 13.0% | 23.4 KiB → 3.74 MiB | `<module:RenderParser>`                          | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:4`                |
+|  +15917.6% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/render_parser.rb`                  |
 |      +1.6% | +343.114 KiB | 70.8% → 72.0% | 20.4 MiB → 20.8 MiB | `<top (required)>`                               | `config/application.rb`                                                  |
 |      +1.5% | +308.714 KiB | 71.9% → 73.1% | 20.8 MiB → 21.1 MiB | `Kernel#require_relative`                        | `<unknown>`                                                              |
 | +105844.9% | +264.612 KiB |  <0.1% → 0.9% |     256 B → 265 KiB | `ActionView::DependencyTracker.register_tracker` | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:24`          |
@@ -977,7 +976,7 @@ Functions with the largest increase in bytes retained within the function and it
 |     +25.5% |  +37.186 KiB |   0.5% → 0.6% |   146 KiB → 183 KiB | `ActionView::Template::Handlers.extended`        | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`           |
 |     +11.9% |  +36.405 KiB |   1.0% → 1.2% |   306 KiB → 343 KiB | `Kernel#extend`                                  | `<unknown>`                                                              |
 |     +30.7% |  +29.506 KiB |   0.3% → 0.4% |  96.2 KiB → 126 KiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb`          |
-|     +16.4% |   +29.03 KiB |   0.6% → 0.7% |   177 KiB → 206 KiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/template.rb`                       |
+|     +16.8% |   +29.03 KiB |   0.6% → 0.7% |   173 KiB → 202 KiB | `<class:Template>`                               | `gem:actionview-8.1.4:lib/action_view/template.rb:7`                     |
 
 ##### Native
 
@@ -1009,18 +1008,18 @@ Functions with the largest increase in bytes retained within the function and it
 |    +170.1% |   +4.049 MiB |  8.2% → 22.3% | 2.38 MiB → 6.43 MiB | `<top (required)>`                               | `gem:actionpack-8.1.4:lib/action_controller/railtie.rb`                  |
 |    +397.0% |   +4.049 MiB |  3.5% → 17.6% | 1.02 MiB → 5.07 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/railtie.rb`                        |
 |   +5730.8% |   +4.005 MiB |  0.2% → 14.1% | 71.6 KiB → 4.08 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb`             |
-|  +15917.6% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/render_parser.rb`                  |
 |  +15943.7% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<module:ActionView>`                            | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:3`                |
 |  +16251.8% |   +3.721 MiB |  0.1% → 13.0% | 23.4 KiB → 3.74 MiB | `<module:RenderParser>`                          | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:4`                |
+|  +15917.6% |   +3.721 MiB |  0.1% → 13.0% | 23.9 KiB → 3.74 MiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/render_parser.rb`                  |
 | +105844.9% | +264.612 KiB |  <0.1% → 0.9% |     256 B → 265 KiB | `ActionView::DependencyTracker.register_tracker` | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:24`          |
 |    +661.6% | +264.237 KiB |   0.1% → 1.0% |  39.9 KiB → 304 KiB | `<module:ActionView>`                            | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:7`           |
 |    +679.4% | +264.221 KiB |   0.1% → 1.0% |  38.9 KiB → 303 KiB | `<class:DependencyTracker>`                      | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:8`           |
 |      +2.3% |  +42.554 KiB |   6.3% → 6.4% | 1.81 MiB → 1.85 MiB | `ActiveSupport::Autoload#eager_load!`            | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:65` |
 |     +25.5% |  +37.186 KiB |   0.5% → 0.6% |   146 KiB → 183 KiB | `ActionView::Template::Handlers.extended`        | `gem:actionview-8.1.4:lib/action_view/template/handlers.rb:12`           |
 |     +30.7% |  +29.506 KiB |   0.3% → 0.4% |  96.2 KiB → 126 KiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb`          |
-|     +16.4% |   +29.03 KiB |   0.6% → 0.7% |   177 KiB → 206 KiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/template.rb`                       |
-|     +16.4% |   +29.03 KiB |   0.6% → 0.7% |   177 KiB → 206 KiB | `<module:ActionView>`                            | `gem:actionview-8.1.4:lib/action_view/template.rb:5`                     |
 |     +16.8% |   +29.03 KiB |   0.6% → 0.7% |   173 KiB → 202 KiB | `<class:Template>`                               | `gem:actionview-8.1.4:lib/action_view/template.rb:7`                     |
+|     +16.4% |   +29.03 KiB |   0.6% → 0.7% |   177 KiB → 206 KiB | `<module:ActionView>`                            | `gem:actionview-8.1.4:lib/action_view/template.rb:5`                     |
+|     +16.4% |   +29.03 KiB |   0.6% → 0.7% |   177 KiB → 206 KiB | `<top (required)>`                               | `gem:actionview-8.1.4:lib/action_view/template.rb`                       |
 |        new |  +12.625 KiB |  0.0% → <0.1% |      0 B → 12.6 KiB | `block in <class:Railtie>`                       | `gem:actionview-8.1.4:lib/action_view/railtie.rb:105`                    |
 |     +14.0% |   +8.882 KiB |          0.2% | 63.2 KiB → 72.1 KiB | `block in <module:Finisher>`                     | `gem:railties-8.1.4:lib/rails/application/finisher.rb:159`               |
 
@@ -1031,20 +1030,20 @@ Functions with the largest decrease in bytes retained within the function and it
 | Change |        Delta |             % |                Size | Function                                       | Location                                                      |
 | -----: | -----------: | ------------: | ------------------: | ---------------------------------------------- | ------------------------------------------------------------- |
 | -27.8% |    -4.08 MiB | 50.8% → 36.7% | 14.7 MiB → 10.6 MiB | `Kernel#require`                               | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23`       |
-| -45.0% |    -3.72 MiB | 28.6% → 15.8% | 8.27 MiB → 4.55 MiB | `<module:App>`                                 | `config/application.rb:21`                                    |
 | -45.0% |    -3.72 MiB | 28.6% → 15.7% | 8.26 MiB → 4.54 MiB | `<class:Application>`                          | `config/application.rb:22`                                    |
+| -45.0% |    -3.72 MiB | 28.6% → 15.8% | 8.27 MiB → 4.55 MiB | `<module:App>`                                 | `config/application.rb:21`                                    |
 | -63.8% |   -3.719 MiB |  20.2% → 7.3% | 5.83 MiB → 2.11 MiB | `Rails::Railtie.config`                        | `gem:railties-8.1.4:lib/rails/railtie.rb:145`                 |
 | -99.7% |   -3.713 MiB | 12.9% → <0.1% | 3.73 MiB → 13.3 KiB | `<top (required)>`                             | `gem:railties-8.1.4:lib/rails/source_annotation_extractor.rb` |
 | -89.9% |   -3.712 MiB |  14.3% → 1.5% |  4.13 MiB → 429 KiB | `<top (required)>`                             | `gem:railties-8.1.4:lib/rails/application/configuration.rb`   |
 | -87.8% |   -3.712 MiB |  14.6% → 1.8% |  4.23 MiB → 528 KiB | `Rails::Application#config`                    | `gem:railties-8.1.4:lib/rails/application.rb:453 → 449`       |
 |  -4.0% | -371.572 KiB | 31.7% → 30.5% | 9.15 MiB → 8.79 MiB | `Array#each`                                   | `<unknown>`                                                   |
-|  -4.4% | -368.822 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Initializer#run`        | `gem:railties-8.1.4:lib/rails/initializable.rb:23`            |
 |  -4.4% | -368.822 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `BasicObject#instance_exec`                    | `<unknown>`                                                   |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:205`                            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226`                            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345`                            |
+|  -4.4% | -368.822 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Initializer#run`        | `gem:railties-8.1.4:lib/rails/initializable.rb:23`            |
 |  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `Method#call`                                  | `<unknown>`                                                   |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:205`                            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345`                            |
 |  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411`                            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226`                            |
 |  -4.4% | -368.705 KiB | 28.5% → 27.3% | 8.24 MiB → 7.88 MiB | `Rails::Initializable::Collection#each`        | `gem:railties-8.1.4:lib/rails/initializable.rb:58`            |
 |  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.44 MiB → 8.08 MiB | `Rails::Application#initialize!`               | `gem:railties-8.1.4:lib/rails/application.rb:440 → 436`       |
 |  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.43 MiB → 8.08 MiB | `Rails::Initializable#run_initializers`        | `gem:railties-8.1.4:lib/rails/initializable.rb:100`           |
@@ -1069,8 +1068,8 @@ Functions with the largest decrease in bytes retained within the function and it
 |  -0.3% |   -2.656 KiB |          3.0% |   876 KiB → 873 KiB | `Module#module_eval`                 | `<unknown>` |
 |  -0.5% |       -800 B |          0.5% |   151 KiB → 150 KiB | `Module#extend_object`               | `<unknown>` |
 |  -2.0% |       -200 B |         <0.1% | 9.93 KiB → 9.73 KiB | `Module#module_function`             | `<unknown>` |
-|  -0.2% |       -160 B |          0.3% |   91.2 KiB → 91 KiB | `Module#append_features`             | `<unknown>` |
 |  -0.4% |       -160 B |          0.1% | 38.5 KiB → 38.4 KiB | `IO.open`                            | `<unknown>` |
+|  -0.2% |       -160 B |          0.3% |   91.2 KiB → 91 KiB | `Module#append_features`             | `<unknown>` |
 |  -2.7% |       -152 B |         <0.1% | 5.42 KiB → 5.27 KiB | `#<Class:0x0000ffff9050a830>.lambda` | `<unknown>` |
 |  -0.2% |       -128 B |          0.3% | 76.8 KiB → 76.7 KiB | `Class#initialize`                   | `<unknown>` |
 |  -0.3% |       -120 B |          0.1% |   42.1 KiB → 42 KiB | `Module#autoload`                    | `<unknown>` |
@@ -1078,28 +1077,28 @@ Functions with the largest decrease in bytes retained within the function and it
 
 ##### Third-party
 
-| Change |        Delta |             % |                Size | Function                                       | Location                                                      |
-| -----: | -----------: | ------------: | ------------------: | ---------------------------------------------- | ------------------------------------------------------------- |
-| -27.8% |    -4.08 MiB | 50.8% → 36.7% | 14.7 MiB → 10.6 MiB | `Kernel#require`                               | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23`       |
-| -63.8% |   -3.719 MiB |  20.2% → 7.3% | 5.83 MiB → 2.11 MiB | `Rails::Railtie.config`                        | `gem:railties-8.1.4:lib/rails/railtie.rb:145`                 |
-| -99.7% |   -3.713 MiB | 12.9% → <0.1% | 3.73 MiB → 13.3 KiB | `<top (required)>`                             | `gem:railties-8.1.4:lib/rails/source_annotation_extractor.rb` |
-| -89.9% |   -3.712 MiB |  14.3% → 1.5% |  4.13 MiB → 429 KiB | `<top (required)>`                             | `gem:railties-8.1.4:lib/rails/application/configuration.rb`   |
-| -87.8% |   -3.712 MiB |  14.6% → 1.8% |  4.23 MiB → 528 KiB | `Rails::Application#config`                    | `gem:railties-8.1.4:lib/rails/application.rb:453 → 449`       |
-|  -4.4% | -368.822 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Initializer#run`        | `gem:railties-8.1.4:lib/rails/initializable.rb:23`            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:205`                            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226`                            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345`                            |
-|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411`                            |
-|  -4.4% | -368.705 KiB | 28.5% → 27.3% | 8.24 MiB → 7.88 MiB | `Rails::Initializable::Collection#each`        | `gem:railties-8.1.4:lib/rails/initializable.rb:58`            |
-|  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.44 MiB → 8.08 MiB | `Rails::Application#initialize!`               | `gem:railties-8.1.4:lib/rails/application.rb:440 → 436`       |
-|  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.43 MiB → 8.08 MiB | `Rails::Initializable#run_initializers`        | `gem:railties-8.1.4:lib/rails/initializable.rb:100`           |
-| -17.6% | -261.612 KiB |   5.0% → 4.1% |  1.45 MiB → 1.2 MiB | `<class:Base>`                                 | `gem:actionpack-8.1.4:lib/action_controller/base.rb:208`      |
-| -16.1% | -261.383 KiB |   5.5% → 4.6% | 1.58 MiB → 1.33 MiB | `<module:ActionController>`                    | `gem:actionpack-8.1.4:lib/action_controller/base.rb:10`       |
-| -14.4% | -251.094 KiB |   5.9% → 5.1% | 1.71 MiB → 1.46 MiB | `<top (required)>`                             | `gem:actionpack-8.1.4:lib/action_controller/base.rb`          |
-| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Registry::Loaders#each`             | `gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`       |
-| -13.9% | -251.057 KiB |   6.1% → 5.3% | 1.76 MiB → 1.52 MiB | `Zeitwerk::Loader::FileSystem#ls`              | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`    |
-| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader.eager_load_all`              | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453`               |
-| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#eager_load`       | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`     |
+| Change |        Delta |             % |                Size | Function                                            | Location                                                      |
+| -----: | -----------: | ------------: | ------------------: | --------------------------------------------------- | ------------------------------------------------------------- |
+| -27.8% |    -4.08 MiB | 50.8% → 36.7% | 14.7 MiB → 10.6 MiB | `Kernel#require`                                    | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23`       |
+| -63.8% |   -3.719 MiB |  20.2% → 7.3% | 5.83 MiB → 2.11 MiB | `Rails::Railtie.config`                             | `gem:railties-8.1.4:lib/rails/railtie.rb:145`                 |
+| -99.7% |   -3.713 MiB | 12.9% → <0.1% | 3.73 MiB → 13.3 KiB | `<top (required)>`                                  | `gem:railties-8.1.4:lib/rails/source_annotation_extractor.rb` |
+| -89.9% |   -3.712 MiB |  14.3% → 1.5% |  4.13 MiB → 429 KiB | `<top (required)>`                                  | `gem:railties-8.1.4:lib/rails/application/configuration.rb`   |
+| -87.8% |   -3.712 MiB |  14.6% → 1.8% |  4.23 MiB → 528 KiB | `Rails::Application#config`                         | `gem:railties-8.1.4:lib/rails/application.rb:453 → 449`       |
+|  -4.4% | -368.822 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Initializer#run`             | `gem:railties-8.1.4:lib/rails/initializable.rb:23`            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                                  | `gem:tsort-0.2.0:lib/tsort.rb:205`                            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`           | `gem:tsort-0.2.0:lib/tsort.rb:345`                            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component_from`      | `gem:tsort-0.2.0:lib/tsort.rb:411`                            |
+|  -4.4% | -368.783 KiB | 28.5% → 27.3% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each`                                  | `gem:tsort-0.2.0:lib/tsort.rb:226`                            |
+|  -4.4% | -368.705 KiB | 28.5% → 27.3% | 8.24 MiB → 7.88 MiB | `Rails::Initializable::Collection#each`             | `gem:railties-8.1.4:lib/rails/initializable.rb:58`            |
+|  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.44 MiB → 8.08 MiB | `Rails::Application#initialize!`                    | `gem:railties-8.1.4:lib/rails/application.rb:440 → 436`       |
+|  -4.3% | -368.275 KiB | 29.2% → 28.0% | 8.43 MiB → 8.08 MiB | `Rails::Initializable#run_initializers`             | `gem:railties-8.1.4:lib/rails/initializable.rb:100`           |
+| -17.6% | -261.612 KiB |   5.0% → 4.1% |  1.45 MiB → 1.2 MiB | `<class:Base>`                                      | `gem:actionpack-8.1.4:lib/action_controller/base.rb:208`      |
+| -16.1% | -261.383 KiB |   5.5% → 4.6% | 1.58 MiB → 1.33 MiB | `<module:ActionController>`                         | `gem:actionpack-8.1.4:lib/action_controller/base.rb:10`       |
+| -14.4% | -251.094 KiB |   5.9% → 5.1% | 1.71 MiB → 1.46 MiB | `<top (required)>`                                  | `gem:actionpack-8.1.4:lib/action_controller/base.rb`          |
+| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Cref#get`                                | `gem:zeitwerk-2.8.3:lib/zeitwerk/cref.rb:61`                  |
+| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader.eager_load_all`                   | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453`               |
+| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162`    |
+| -13.9% | -251.057 KiB |   6.1% → 5.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#eager_load`            | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`     |
 
 #### Callers
 
@@ -1142,12 +1141,6 @@ Callers with the largest change in contribution to each function's total size. I
 | -------: | ---------: | -----: | ------------------: | ---------------- | ----------- |
 | +5730.8% | +4.005 MiB | 100.0% | 71.6 KiB → 4.08 MiB | `Kernel.require` | `<unknown>` |
 
-##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb`)
-
-|    Change |      Delta |      % |                Size | Caller           | Location    |
-| --------: | ---------: | -----: | ------------------: | ---------------- | ----------- |
-| +15917.6% | +3.721 MiB | 100.0% | 23.9 KiB → 3.74 MiB | `Kernel.require` | `<unknown>` |
-
 ##### `<module:ActionView>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb:3`)
 
 |    Change |      Delta |      % |                Size | Caller             | Location                                                |
@@ -1159,6 +1152,12 @@ Callers with the largest change in contribution to each function's total size. I
 |    Change |      Delta |      % |                Size | Caller                | Location                                                  |
 | --------: | ---------: | -----: | ------------------: | --------------------- | --------------------------------------------------------- |
 | +16251.8% | +3.721 MiB | 100.0% | 23.4 KiB → 3.74 MiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:3` |
+
+##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb`)
+
+|    Change |      Delta |      % |                Size | Caller           | Location    |
+| --------: | ---------: | -----: | ------------------: | ---------------- | ----------- |
+| +15917.6% | +3.721 MiB | 100.0% | 23.9 KiB → 3.74 MiB | `Kernel.require` | `<unknown>` |
 
 ##### `<top (required)>` (`config/application.rb`)
 
@@ -1173,8 +1172,8 @@ Callers with the largest change in contribution to each function's total size. I
 |  +1.6% | +343.114 KiB | 98.4% → 98.6% | 20.4 MiB → 20.8 MiB | `<top (required)>` | `config/environment.rb`                                           |
 |  +0.2% |   +8.156 KiB | 17.7% → 17.5% | 3.68 MiB → 3.69 MiB | `<top (required)>` | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism.rb`                  |
 | +10.5% |   +8.078 KiB |          0.4% | 76.8 KiB → 84.9 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/extension.rb` |
-|  -1.3% |   -8.039 KiB |          2.9% |   626 KiB → 618 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml.rb`       |
-|  +2.8% |   +8.039 KiB |          1.4% |   290 KiB → 298 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/html4.rb`     |
+|  -8.0% |   -8.039 KiB |   0.5% → 0.4% |  101 KiB → 92.8 KiB | `<top (required)>` | `gem:activesupport-8.1.4:lib/active_support/cache.rb`             |
+|  -2.2% |   -8.039 KiB |   1.7% → 1.6% |   360 KiB → 352 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/css.rb`       |
 
 ##### `ActionView::DependencyTracker.register_tracker` (`gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:24`)
 
@@ -1225,8 +1224,8 @@ Callers with the largest change in contribution to each function's total size. I
 |  +25.4% | +37.186 KiB | 47.8% → 53.5% |  146 KiB → 183 KiB | `<class:Template>`                       | `gem:actionview-8.1.4:lib/action_view/template.rb:7`            |
 | removed |  -1.679 KiB |   0.5% → 0.0% |     1.68 KiB → 0 B | `<module:Live>`                          | `gem:actionpack-8.1.3.1:lib/action_controller/metal/live.rb:91` |
 |     new |  +1.062 KiB |   0.0% → 0.3% |     0 B → 1.06 KiB | `<module:MountedHelpers>`                | `gem:railties-8.1.4:lib/rails/engine/lazy_route_set.rb:45`      |
-|   -0.7% |       -80 B |   3.6% → 3.2% |  11.1 KiB → 11 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129`     |
 |   -3.4% |       -80 B |   0.8% → 0.6% | 2.3 KiB → 2.23 KiB | `<module:Helpers>`                       | `gem:actionview-8.1.4:lib/action_view/helpers.rb:30`            |
+|   -0.7% |       -80 B |   3.6% → 3.2% |  11.1 KiB → 11 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129`     |
 
 ##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb`)
 
@@ -1234,11 +1233,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ---------------- | ----------- |
 | +30.7% | +29.506 KiB | 100.0% | 96.2 KiB → 126 KiB | `Kernel.require` | `<unknown>` |
 
-##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/template.rb`)
+##### `<class:Template>` (`gem:actionview-8.1.4:lib/action_view/template.rb:7`)
 
-| Change |      Delta |      % |              Size | Caller           | Location    |
-| -----: | ---------: | -----: | ----------------: | ---------------- | ----------- |
-| +16.4% | +29.03 KiB | 100.0% | 177 KiB → 206 KiB | `Kernel.require` | `<unknown>` |
+| Change |      Delta |      % |              Size | Caller                | Location                                             |
+| -----: | ---------: | -----: | ----------------: | --------------------- | ---------------------------------------------------- |
+| +16.8% | +29.03 KiB | 100.0% | 173 KiB → 202 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template.rb:5` |
 
 ##### `Hash#each_key` (`<unknown>`)
 
@@ -1310,8 +1309,8 @@ Callers with the largest change in contribution to each function's total size. I
 
 | Change | Delta |             % |                Size | Caller                                                | Location                                            |
 | -----: | ----: | ------------: | ------------------: | ----------------------------------------------------- | --------------------------------------------------- |
-|  +1.3% | +80 B | 10.9% → 11.0% | 6.21 KiB → 6.29 KiB | `Rails::Initializable::ClassMethods#initializers_for` | `gem:railties-8.1.4:lib/rails/initializable.rb:126` |
 |  +1.4% | +80 B |  9.8% → 10.0% |  5.63 KiB → 5.7 KiB | `Array#each`                                          | `<unknown>`                                         |
+|  +1.3% | +80 B | 10.9% → 11.0% | 6.21 KiB → 6.29 KiB | `Rails::Initializable::ClassMethods#initializers_for` | `gem:railties-8.1.4:lib/rails/initializable.rb:126` |
 
 ##### `Array#collect` (`<unknown>`)
 
@@ -1331,11 +1330,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | -----: | ----------------: | ------------------ | -------------------------------------------------- |
 | +16.4% | +29.03 KiB | 100.0% | 177 KiB → 206 KiB | `<top (required)>` | `gem:actionview-8.1.4:lib/action_view/template.rb` |
 
-##### `<class:Template>` (`gem:actionview-8.1.4:lib/action_view/template.rb:7`)
+##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/template.rb`)
 
-| Change |      Delta |      % |              Size | Caller                | Location                                             |
-| -----: | ---------: | -----: | ----------------: | --------------------- | ---------------------------------------------------- |
-| +16.8% | +29.03 KiB | 100.0% | 173 KiB → 202 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template.rb:5` |
+| Change |      Delta |      % |              Size | Caller           | Location    |
+| -----: | ---------: | -----: | ----------------: | ---------------- | ----------- |
+| +16.4% | +29.03 KiB | 100.0% | 177 KiB → 206 KiB | `Kernel.require` | `<unknown>` |
 
 ##### `block in <class:Railtie>` (`gem:actionview-8.1.4:lib/action_view/railtie.rb:105`)
 
@@ -1359,17 +1358,17 @@ Callers with the largest change in contribution to each function's total size. I
 |  -14.2% | -251.057 KiB | 11.7% → 13.9% | 1.72 MiB → 1.48 MiB | `<top (required)>`                                    | `app/controllers/application_controller.rb`                     |
 |  -82.4% | -234.789 KiB |   1.9% → 0.5% |  285 KiB → 50.3 KiB | `ActionView::PathRegistry.cast_file_system_resolvers` | `gem:actionview-8.1.4:lib/action_view/path_registry.rb:22`      |
 
-##### `<module:App>` (`config/application.rb:21`)
-
-| Change |     Delta |      % |                Size | Caller             | Location                |
-| -----: | --------: | -----: | ------------------: | ------------------ | ----------------------- |
-| -45.0% | -3.72 MiB | 100.0% | 8.27 MiB → 4.55 MiB | `<top (required)>` | `config/application.rb` |
-
 ##### `<class:Application>` (`config/application.rb:22`)
 
 | Change |     Delta |      % |                Size | Caller         | Location                   |
 | -----: | --------: | -----: | ------------------: | -------------- | -------------------------- |
 | -45.0% | -3.72 MiB | 100.0% | 8.26 MiB → 4.54 MiB | `<module:App>` | `config/application.rb:21` |
+
+##### `<module:App>` (`config/application.rb:21`)
+
+| Change |     Delta |      % |                Size | Caller             | Location                |
+| -----: | --------: | -----: | ------------------: | ------------------ | ----------------------- |
+| -45.0% | -3.72 MiB | 100.0% | 8.27 MiB → 4.55 MiB | `<top (required)>` | `config/application.rb` |
 
 ##### `Rails::Railtie.config` (`gem:railties-8.1.4:lib/rails/railtie.rb:145`)
 
@@ -1402,16 +1401,10 @@ Callers with the largest change in contribution to each function's total size. I
 | Change |        Delta |             % |                Size | Caller                                        | Location                                                                 |
 | -----: | -----------: | ------------: | ------------------: | --------------------------------------------- | ------------------------------------------------------------------------ |
 |  -4.4% | -368.705 KiB | 90.0% → 89.6% | 8.24 MiB → 7.88 MiB | `Rails::Initializable::Collection#each`       | `gem:railties-8.1.4:lib/rails/initializable.rb:58`                       |
-| -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Registry::Loaders#each`            | `gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`                  |
 | -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::FileSystem#ls`             | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`               |
+| -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Registry::Loaders#each`            | `gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`                  |
 | -44.9% | -235.431 KiB |   5.6% → 3.2% |   524 KiB → 289 KiB | `ActiveSupport::LazyLoadHooks#run_load_hooks` | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:75`       |
 |  +2.3% |  +42.554 KiB | 19.8% → 21.1% | 1.81 MiB → 1.85 MiB | `ActiveSupport::Autoload#eager_load!`         | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:65` |
-
-##### `Rails::Initializable::Initializer#run` (`gem:railties-8.1.4:lib/rails/initializable.rb:23`)
-
-| Change |        Delta |      % |                Size | Caller                                  | Location                                            |
-| -----: | -----------: | -----: | ------------------: | --------------------------------------- | --------------------------------------------------- |
-|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable#run_initializers` | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
 
 ##### `BasicObject#instance_exec` (`<unknown>`)
 
@@ -1419,18 +1412,24 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | ------------------: | --------------------------------------- | -------------------------------------------------- |
 |  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Initializer#run` | `gem:railties-8.1.4:lib/rails/initializable.rb:23` |
 
+##### `Rails::Initializable::Initializer#run` (`gem:railties-8.1.4:lib/rails/initializable.rb:23`)
+
+| Change |        Delta |      % |                Size | Caller                                  | Location                                            |
+| -----: | -----------: | -----: | ------------------: | --------------------------------------- | --------------------------------------------------- |
+|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable#run_initializers` | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
+
+##### `Method#call` (`<unknown>`)
+
+| Change |        Delta |             % |                Size | Caller                                         | Location                           |
+| -----: | -----------: | ------------: | ------------------: | ---------------------------------------------- | ---------------------------------- |
+|  -4.4% | -368.783 KiB |        100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
+|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
+
 ##### `TSort#tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:205`)
 
 | Change |        Delta |      % |                Size | Caller                                  | Location                                            |
 | -----: | -----------: | -----: | ------------------: | --------------------------------------- | --------------------------------------------------- |
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable#run_initializers` | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
-
-##### `TSort.tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:226`)
-
-| Change |        Delta |      % |                Size | Caller                                    | Location                           |
-| -----: | -----------: | -----: | ------------------: | ----------------------------------------- | ---------------------------------- |
-|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345` |
-|  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                        | `gem:tsort-0.2.0:lib/tsort.rb:205` |
 
 ##### `TSort.each_strongly_connected_component` (`gem:tsort-0.2.0:lib/tsort.rb:345`)
 
@@ -1440,20 +1439,20 @@ Callers with the largest change in contribution to each function's total size. I
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Array#each`                                   | `<unknown>`                        |
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each`                             | `gem:tsort-0.2.0:lib/tsort.rb:226` |
 
-##### `Method#call` (`<unknown>`)
-
-| Change |        Delta |             % |                Size | Caller                                         | Location                           |
-| -----: | -----------: | ------------: | ------------------: | ---------------------------------------------- | ---------------------------------- |
-|  -4.4% | -368.783 KiB |        100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
-|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
-
 ##### `TSort.each_strongly_connected_component_from` (`gem:tsort-0.2.0:lib/tsort.rb:411`)
 
 | Change |        Delta |             % |                Size | Caller                                         | Location                           |
 | -----: | -----------: | ------------: | ------------------: | ---------------------------------------------- | ---------------------------------- |
 |  -4.4% | -368.783 KiB |        100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`      | `gem:tsort-0.2.0:lib/tsort.rb:345` |
-|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 |  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `Hash#each_key`                                | `<unknown>`                        |
+|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
+
+##### `TSort.tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:226`)
+
+| Change |        Delta |      % |                Size | Caller                                    | Location                           |
+| -----: | -----------: | -----: | ------------------: | ----------------------------------------- | ---------------------------------- |
+|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345` |
+|  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort#tsort_each`                        | `gem:tsort-0.2.0:lib/tsort.rb:205` |
 
 ##### `Rails::Initializable::Collection#each` (`gem:railties-8.1.4:lib/rails/initializable.rb:58`)
 
@@ -1493,8 +1492,8 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | -----------: | ------------: | ------------------: | -------------------------------------------------------- | -------------------------------------------------------------------- |
 |  -13.9% | -251.057 KiB | 92.5% → 91.4% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#eager_load`                 | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`            |
 |   -0.1% |        -80 B |   5.9% → 6.8% |             115 KiB | `I18n::Railtie.initialize_i18n`                          | `gem:activesupport-8.1.4:lib/active_support/i18n_railtie.rb:36`      |
-| removed |        -40 B |  <0.1% → 0.0% |          40 B → 0 B | `block (2 levels) in <class:Railtie>`                    | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:85`               |
 |   +2.0% |        +40 B |          0.1% | 1.99 KiB → 2.03 KiB | `ActionDispatch::Journey::GTG::Builder#transition_table` | `gem:actionpack-8.1.4:lib/action_dispatch/journey/gtg/builder.rb:21` |
+| removed |        -40 B |  <0.1% → 0.0% |          40 B → 0 B | `block (2 levels) in <class:Railtie>`                    | `gem:actionview-8.1.3.1:lib/action_view/railtie.rb:85`               |
 |     new |        +40 B |  0.0% → <0.1% |          0 B → 40 B | `block (2 levels) in <class:Railtie>`                    | `gem:actionview-8.1.4:lib/action_view/railtie.rb:81`                 |
 
 ##### `Thread::Mutex#synchronize` (`<unknown>`)
@@ -1519,8 +1518,8 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------------: | ------------------------------------------- | ----------------------------------------------------------------------------- |
 | -65.9% | -234.923 KiB |  22.8% → 9.1% |   357 KiB → 122 KiB | `ActiveSupport::LazyLoadHooks#execute_hook` | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:91`            |
 |  -3.6% |  -18.875 KiB | 33.0% → 37.3% |   517 KiB → 498 KiB | `ActiveSupport::Concern#append_features`    | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129`                   |
-|  -9.5% |   -8.039 KiB |   5.4% → 5.7% | 84.4 KiB → 76.4 KiB | `block in <class:ParseOptions>`             | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml/parse_options.rb:173` |
 | +72.2% |   +8.039 KiB |   0.7% → 1.4% | 11.1 KiB → 19.2 KiB | `block in <class:LogSubscriber>`            | `gem:actionpack-8.1.4:lib/action_controller/log_subscriber.rb:92`             |
+|  -9.5% |   -8.039 KiB |   5.4% → 5.7% | 84.4 KiB → 76.4 KiB | `block in <class:ParseOptions>`             | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml/parse_options.rb:173` |
 |    ~0% |        -40 B | 11.8% → 13.8% |             185 KiB | `Class#class_attribute`                     | `gem:activesupport-8.1.4:lib/active_support/core_ext/class/attribute.rb:86`   |
 
 ##### `Module#const_get` (`<unknown>`)
@@ -1571,16 +1570,9 @@ Callers with the largest change in contribution to each function's total size. I
 
 | Change | Delta |           % |          Size | Caller               | Location                                                        |
 | -----: | ----: | ----------: | ------------: | -------------------- | --------------------------------------------------------------- |
-|  -8.1% | -80 B | 9.7% → 9.1% | 984 B → 904 B | `<module:Util>`      | `gem:erb-6.1.0:lib/erb/util.rb:34`                              |
 | -10.8% | -80 B | 7.3% → 6.7% | 744 B → 664 B | `<module:TagHelper>` | `gem:actionview-8.1.4:lib/action_view/helpers/tag_helper.rb:16` |
+|  -8.1% | -80 B | 9.7% → 9.1% | 984 B → 904 B | `<module:Util>`      | `gem:erb-6.1.0:lib/erb/util.rb:34`                              |
 |  -7.8% | -40 B | 5.0% → 4.7% | 512 B → 472 B | `<module:Erubi>`     | `gem:erubi-1.13.1:lib/erubi.rb:3`                               |
-
-##### `Module#append_features` (`<unknown>`)
-
-| Change |  Delta |     % |                Size | Caller                                   | Location                                                    |
-| -----: | -----: | ----: | ------------------: | ---------------------------------------- | ----------------------------------------------------------- |
-|  -0.2% | -112 B | 76.6% | 69.8 KiB → 69.7 KiB | `Module#include`                         | `<unknown>`                                                 |
-|  -0.2% |  -48 B | 22.2% | 20.3 KiB → 20.2 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129` |
 
 ##### `IO.open` (`<unknown>`)
 
@@ -1588,6 +1580,13 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----: | ------------: | ------------------: | ------------------------------------------ | ---------------------------------------------------------------- |
 |  -0.8% | -120 B | 37.5% → 37.3% | 14.4 KiB → 14.3 KiB | `TZInfo::DataSources::ZoneinfoReader#read` | `gem:tzinfo-2.0.6:lib/tzinfo/data_sources/zoneinfo_reader.rb:41` |
 |  -0.2% |  -40 B | 62.2% → 62.3% |   24 KiB → 23.9 KiB | `Psych.unsafe_load_file`                   | `rubylib:3.4.11:psych.rb:665`                                    |
+
+##### `Module#append_features` (`<unknown>`)
+
+| Change |  Delta |     % |                Size | Caller                                   | Location                                                    |
+| -----: | -----: | ----: | ------------------: | ---------------------------------------- | ----------------------------------------------------------- |
+|  -0.2% | -112 B | 76.6% | 69.8 KiB → 69.7 KiB | `Module#include`                         | `<unknown>`                                                 |
+|  -0.2% |  -48 B | 22.2% | 20.3 KiB → 20.2 KiB | `ActiveSupport::Concern#append_features` | `gem:activesupport-8.1.4:lib/active_support/concern.rb:129` |
 
 ##### `#<Class:0x0000ffff9050a830>.lambda` (`<unknown>`)
 
@@ -1605,9 +1604,9 @@ Callers with the largest change in contribution to each function's total size. I
 
 |  Change | Delta |           % |          Size | Caller                             | Location                                                                 |
 | ------: | ----: | ----------: | ------------: | ---------------------------------- | ------------------------------------------------------------------------ |
-|   -0.2% | -40 B |       54.2% |      22.8 KiB | `ActiveSupport::Autoload#autoload` | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:30` |
-|   -6.5% | -40 B | 1.4% → 1.3% | 616 B → 576 B | `<class:ParseResult>`              | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism/parse_result.rb:1022`       |
 | removed | -40 B | 0.1% → 0.0% |    40 B → 0 B | `<class:ERB>`                      | `gem:actionview-8.1.3.1:lib/action_view/template/handlers/erb.rb:9`      |
+|   -6.5% | -40 B | 1.4% → 1.3% | 616 B → 576 B | `<class:ParseResult>`              | `gem:prism-2.3.0-aarch64-linux-gnu:lib/prism/parse_result.rb:1022`       |
+|   -0.2% | -40 B |       54.2% |      22.8 KiB | `ActiveSupport::Autoload#autoload` | `gem:activesupport-8.1.4:lib/active_support/dependencies/autoload.rb:30` |
 
 ##### `Module#attr_writer` (`<unknown>`)
 
@@ -1621,33 +1620,33 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | ------------------: | ---------------- | ----------- |
 | -14.4% | -251.094 KiB | 100.0% | 1.71 MiB → 1.46 MiB | `Kernel.require` | `<unknown>` |
 
-##### `Zeitwerk::Registry::Loaders#each` (`gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`)
+##### `Zeitwerk::Cref#get` (`gem:zeitwerk-2.8.3:lib/zeitwerk/cref.rb:61`)
 
-| Change |        Delta |      % |                Size | Caller                            | Location                                        |
-| -----: | -----------: | -----: | ------------------: | --------------------------------- | ----------------------------------------------- |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader.eager_load_all` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453` |
-
-##### `Zeitwerk::Loader::FileSystem#ls` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`)
-
-| Change |        Delta |             % |                Size | Caller                                              | Location                                                   |
-| -----: | -----------: | ------------: | ------------------: | --------------------------------------------------- | ---------------------------------------------------------- |
-| -13.9% | -251.057 KiB |         99.9% | 1.76 MiB → 1.51 MiB | `Array#each`                                        | `<unknown>`                                                |
-| -13.9% | -251.057 KiB | 99.9% → 99.8% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162` |
+| Change |        Delta |      % |                Size | Caller                                              | Location                                                   |
+| -----: | -----------: | -----: | ------------------: | --------------------------------------------------- | ---------------------------------------------------------- |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162` |
 
 ##### `Zeitwerk::Loader.eager_load_all` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453`)
 
 | Change |        Delta |      % |                Size | Caller                       | Location                                                  |
 | -----: | -----------: | -----: | ------------------: | ---------------------------- | --------------------------------------------------------- |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `block in <module:Finisher>` | `gem:railties-8.1.4:lib/rails/application/finisher.rb:76` |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Array#each`                 | `<unknown>`                                               |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `block in <module:Finisher>` | `gem:railties-8.1.4:lib/rails/application/finisher.rb:76` |
+
+##### `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162`)
+
+| Change |        Delta |      % |                Size | Caller                                   | Location                                                   |
+| -----: | -----------: | -----: | ------------------: | ---------------------------------------- | ---------------------------------------------------------- |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#eager_load` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`  |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::FileSystem#ls`        | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30` |
 
 ##### `Zeitwerk::Loader::EagerLoad#eager_load` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`)
 
 | Change |        Delta |      % |                Size | Caller                            | Location                                        |
 | -----: | -----------: | -----: | ------------------: | --------------------------------- | ----------------------------------------------- |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Hash#each`                       | `<unknown>`                                     |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Thread::Mutex#synchronize`       | `<unknown>`                                     |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader.eager_load_all` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453` |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Hash#each`                       | `<unknown>`                                     |
 
 #### Callees
 
@@ -1697,12 +1696,6 @@ Callees with the largest change in contribution to each function's total size. I
 | +661.6% | +264.237 KiB | 55.8% → 7.3% | 39.9 KiB → 304 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:7` |
 | removed |  -31.599 KiB | 44.1% → 0.0% |     31.6 KiB → 0 B | `Kernel#require`      | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23`        |
 
-##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb`)
-
-|    Change |      Delta |              % |                Size | Callee                | Location                                                  |
-| --------: | ---------: | -------------: | ------------------: | --------------------- | --------------------------------------------------------- |
-| +15943.7% | +3.721 MiB | 99.8% → 100.0% | 23.9 KiB → 3.74 MiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:3` |
-
 ##### `<module:ActionView>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb:3`)
 
 |    Change |      Delta |              % |                Size | Callee                  | Location                                                  |
@@ -1716,6 +1709,12 @@ Callees with the largest change in contribution to each function's total size. I
 |    new | +3.721 MiB | 0.0% → 99.4% | 0 B → 3.72 MiB | `#replace_require`        | `rubylib:3.4.11:bundled_gems.rb:73` |
 |  +0.2% |      +40 B | 95.0% → 0.6% |       22.3 KiB | `Kernel#require_relative` | `<unknown>`                         |
 
+##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/render_parser.rb`)
+
+|    Change |      Delta |              % |                Size | Callee                | Location                                                  |
+| --------: | ---------: | -------------: | ------------------: | --------------------- | --------------------------------------------------------- |
+| +15943.7% | +3.721 MiB | 99.8% → 100.0% | 23.9 KiB → 3.74 MiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/render_parser.rb:3` |
+
 ##### `<top (required)>` (`config/application.rb`)
 
 | Change |      Delta |             % |                Size | Callee             | Location                            |
@@ -1725,13 +1724,13 @@ Callees with the largest change in contribution to each function's total size. I
 
 ##### `Kernel#require_relative` (`<unknown>`)
 
-| Change |        Delta |             % |                Size | Callee             | Location                                                                  |
-| -----: | -----------: | ------------: | ------------------: | ------------------ | ------------------------------------------------------------------------- |
-|  +1.6% | +343.114 KiB | 98.4% → 98.6% | 20.4 MiB → 20.8 MiB | `<top (required)>` | `config/application.rb`                                                   |
-| +10.5% |   +8.078 KiB |          0.4% |   76.9 KiB → 85 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/extension.rb`         |
-|  -1.3% |   -8.039 KiB |          2.9% |   627 KiB → 619 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml.rb`               |
-|  -8.8% |   -8.039 KiB |          0.4% | 91.7 KiB → 83.6 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml/parse_options.rb` |
-|  +2.8% |   +8.039 KiB |          1.4% |   291 KiB → 299 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/html4.rb`             |
+| Change |        Delta |             % |                Size | Callee             | Location                                                          |
+| -----: | -----------: | ------------: | ------------------: | ------------------ | ----------------------------------------------------------------- |
+|  +1.6% | +343.114 KiB | 98.4% → 98.6% | 20.4 MiB → 20.8 MiB | `<top (required)>` | `config/application.rb`                                           |
+| +10.5% |   +8.078 KiB |          0.4% |   76.9 KiB → 85 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/extension.rb` |
+|  -2.2% |   -8.039 KiB |   1.7% → 1.6% |   361 KiB → 353 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/css.rb`       |
+|  +2.8% |   +8.039 KiB |          1.4% |   291 KiB → 299 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/html4.rb`     |
+|  -1.3% |   -8.039 KiB |          2.9% |   627 KiB → 619 KiB | `<top (required)>` | `gem:nokogiri-1.19.7-aarch64-linux-gnu:lib/nokogiri/xml.rb`       |
 
 ##### `ActionView::DependencyTracker.register_tracker` (`gem:actionview-8.1.4:lib/action_view/dependency_tracker.rb:24`)
 
@@ -1792,11 +1791,14 @@ Callees with the largest change in contribution to each function's total size. I
 |    new | +29.934 KiB |   0.0% → 23.8% |      0 B → 29.9 KiB | `#replace_require`    | `rubylib:3.4.11:bundled_gems.rb:73`                               |
 |  -0.4% |      -438 B | 100.0% → 76.2% | 96.2 KiB → 95.8 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template/handlers/erb.rb:6` |
 
-##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/template.rb`)
+##### `<class:Template>` (`gem:actionview-8.1.4:lib/action_view/template.rb:7`)
 
-| Change |      Delta |      % |              Size | Callee                | Location                                             |
-| -----: | ---------: | -----: | ----------------: | --------------------- | ---------------------------------------------------- |
-| +16.4% | +29.03 KiB | 100.0% | 177 KiB → 206 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template.rb:5` |
+|  Change |       Delta |             % |              Size | Callee             | Location                                                |
+| ------: | ----------: | ------------: | ----------------: | ------------------ | ------------------------------------------------------- |
+|  +25.4% | +37.186 KiB | 84.6% → 90.8% | 146 KiB → 183 KiB | `Kernel#extend`    | `<unknown>`                                             |
+| removed | -23.065 KiB |  13.3% → 0.0% |    23.1 KiB → 0 B | `Kernel#require`   | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23` |
+|     new | +14.987 KiB |   0.0% → 7.4% |      0 B → 15 KiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73`                     |
+|  -50.0% |       -40 B |         <0.1% |       80 B → 40 B | `Class#new`        | `<unknown>`                                             |
 
 ##### `Hash#each_key` (`<unknown>`)
 
@@ -1840,14 +1842,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | ----------------: | ------------------ | ---------------------------------------------------- |
 | +16.8% | +29.03 KiB | 98.0% → 98.3% | 173 KiB → 202 KiB | `<class:Template>` | `gem:actionview-8.1.4:lib/action_view/template.rb:7` |
 
-##### `<class:Template>` (`gem:actionview-8.1.4:lib/action_view/template.rb:7`)
+##### `<top (required)>` (`gem:actionview-8.1.4:lib/action_view/template.rb`)
 
-|  Change |       Delta |             % |              Size | Callee             | Location                                                |
-| ------: | ----------: | ------------: | ----------------: | ------------------ | ------------------------------------------------------- |
-|  +25.4% | +37.186 KiB | 84.6% → 90.8% | 146 KiB → 183 KiB | `Kernel#extend`    | `<unknown>`                                             |
-| removed | -23.065 KiB |  13.3% → 0.0% |    23.1 KiB → 0 B | `Kernel#require`   | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23` |
-|     new | +14.987 KiB |   0.0% → 7.4% |      0 B → 15 KiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73`                     |
-|  -50.0% |       -40 B |         <0.1% |       80 B → 40 B | `Class#new`        | `<unknown>`                                             |
+| Change |      Delta |      % |              Size | Callee                | Location                                             |
+| -----: | ---------: | -----: | ----------------: | --------------------- | ---------------------------------------------------- |
+| +16.4% | +29.03 KiB | 100.0% | 177 KiB → 206 KiB | `<module:ActionView>` | `gem:actionview-8.1.4:lib/action_view/template.rb:5` |
 
 ##### `block in <class:Railtie>` (`gem:actionview-8.1.4:lib/action_view/railtie.rb:105`)
 
@@ -1868,18 +1867,18 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | --------: | -----: | ------------------: | ------------------ | ----------------------------------- |
 | -27.8% | -4.08 MiB | 100.0% | 14.7 MiB → 10.6 MiB | `#replace_require` | `rubylib:3.4.11:bundled_gems.rb:73` |
 
-##### `<module:App>` (`config/application.rb:21`)
-
-| Change |     Delta |             % |                Size | Callee                | Location                   |
-| -----: | --------: | ------------: | ------------------: | --------------------- | -------------------------- |
-| -45.0% | -3.72 MiB | 99.9% → 99.8% | 8.26 MiB → 4.54 MiB | `<class:Application>` | `config/application.rb:22` |
-
 ##### `<class:Application>` (`config/application.rb:22`)
 
 | Change |      Delta |             % |                 Size | Callee                                            | Location                                                       |
 | -----: | ---------: | ------------: | -------------------: | ------------------------------------------------- | -------------------------------------------------------------- |
 | -78.9% | -3.712 MiB | 57.0% → 21.9% | 4.71 MiB → 1,019 KiB | `Rails::Railtie.config`                           | `gem:railties-8.1.4:lib/rails/railtie.rb:145`                  |
 |  -0.2% | -8.718 KiB | 43.0% → 78.1% |             3.55 MiB | `Rails::Application::Configuration#load_defaults` | `gem:railties-8.1.4:lib/rails/application/configuration.rb:94` |
+
+##### `<module:App>` (`config/application.rb:21`)
+
+| Change |     Delta |             % |                Size | Callee                | Location                   |
+| -----: | --------: | ------------: | ------------------: | --------------------- | -------------------------- |
+| -45.0% | -3.72 MiB | 99.9% → 99.8% | 8.26 MiB → 4.54 MiB | `<class:Application>` | `config/application.rb:22` |
 
 ##### `Rails::Railtie.config` (`gem:railties-8.1.4:lib/rails/railtie.rb:145`)
 
@@ -1913,16 +1912,10 @@ Callees with the largest change in contribution to each function's total size. I
 | Change |        Delta |             % |                Size | Callee                                        | Location                                                           |
 | -----: | -----------: | ------------: | ------------------: | --------------------------------------------- | ------------------------------------------------------------------ |
 |  -4.4% | -368.783 KiB | 89.9% → 89.6% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component`     | `gem:tsort-0.2.0:lib/tsort.rb:345`                                 |
-| -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::FileSystem#ls`             | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`         |
 | -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader.eager_load_all`             | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453`                    |
+| -13.9% | -251.057 KiB | 19.2% → 17.2% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::FileSystem#ls`             | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`         |
 | -44.9% | -235.431 KiB |   5.6% → 3.2% |   524 KiB → 289 KiB | `ActiveSupport::LazyLoadHooks#run_load_hooks` | `gem:activesupport-8.1.4:lib/active_support/lazy_load_hooks.rb:75` |
 |  -7.6% |  -77.141 KiB | 10.8% → 10.4% | 1,013 KiB → 936 KiB | `ActionView.eager_load!`                      | `gem:actionview-8.1.4:lib/action_view.rb:97 → 110`                 |
-
-##### `Rails::Initializable::Initializer#run` (`gem:railties-8.1.4:lib/rails/initializable.rb:23`)
-
-| Change |        Delta |      % |                Size | Callee                      | Location    |
-| -----: | -----------: | -----: | ------------------: | --------------------------- | ----------- |
-|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `BasicObject#instance_exec` | `<unknown>` |
 
 ##### `BasicObject#instance_exec` (`<unknown>`)
 
@@ -1934,18 +1927,24 @@ Callees with the largest change in contribution to each function's total size. I
 | +14.0% |   +8.882 KiB |   0.8% → 0.9% | 63.2 KiB → 72.1 KiB | `block in <module:Finisher>` | `gem:railties-8.1.4:lib/rails/application/finisher.rb:159` |
 |  +1.1% |   +8.455 KiB |   9.1% → 9.6% |   763 KiB → 772 KiB | `block in <class:Railtie>`   | `gem:actionpack-8.1.4:lib/action_dispatch/railtie.rb:57`   |
 
+##### `Rails::Initializable::Initializer#run` (`gem:railties-8.1.4:lib/rails/initializable.rb:23`)
+
+| Change |        Delta |      % |                Size | Callee                      | Location    |
+| -----: | -----------: | -----: | ------------------: | --------------------------- | ----------- |
+|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `BasicObject#instance_exec` | `<unknown>` |
+
+##### `Method#call` (`<unknown>`)
+
+| Change |        Delta |             % |                Size | Callee                                              | Location                                           |
+| -----: | -----------: | ------------: | ------------------: | --------------------------------------------------- | -------------------------------------------------- |
+|  -4.4% | -368.783 KiB |        100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Collection#each`             | `gem:railties-8.1.4:lib/rails/initializable.rb:58` |
+|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `Rails::Initializable::Collection#tsort_each_child` | `gem:railties-8.1.4:lib/rails/initializable.rb:63` |
+
 ##### `TSort#tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:205`)
 
 | Change |        Delta |      % |                Size | Callee             | Location                           |
 | -----: | -----------: | -----: | ------------------: | ------------------ | ---------------------------------- |
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.tsort_each` | `gem:tsort-0.2.0:lib/tsort.rb:226` |
-
-##### `TSort.tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:226`)
-
-| Change |        Delta |      % |                Size | Callee                                    | Location                                            |
-| -----: | -----------: | -----: | ------------------: | ----------------------------------------- | --------------------------------------------------- |
-|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable#run_initializers`   | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
-|  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345`                  |
 
 ##### `TSort.each_strongly_connected_component` (`gem:tsort-0.2.0:lib/tsort.rb:345`)
 
@@ -1955,13 +1954,6 @@ Callees with the largest change in contribution to each function's total size. I
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Method#call`                                  | `<unknown>`                        |
 |  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 
-##### `Method#call` (`<unknown>`)
-
-| Change |        Delta |             % |                Size | Callee                                              | Location                                           |
-| -----: | -----------: | ------------: | ------------------: | --------------------------------------------------- | -------------------------------------------------- |
-|  -4.4% | -368.783 KiB |        100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable::Collection#each`             | `gem:railties-8.1.4:lib/rails/initializable.rb:58` |
-|  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `Rails::Initializable::Collection#tsort_each_child` | `gem:railties-8.1.4:lib/rails/initializable.rb:63` |
-
 ##### `TSort.each_strongly_connected_component_from` (`gem:tsort-0.2.0:lib/tsort.rb:411`)
 
 | Change |        Delta |             % |                Size | Callee                                         | Location                           |
@@ -1970,6 +1962,13 @@ Callees with the largest change in contribution to each function's total size. I
 |  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `Method#call`                                  | `<unknown>`                        |
 |  +0.7% |   +8.035 KiB | 14.0% → 14.8% |            1.16 MiB | `TSort.each_strongly_connected_component_from` | `gem:tsort-0.2.0:lib/tsort.rb:411` |
 |    new |        +40 B |  0.0% → <0.1% |          0 B → 40 B | `Hash#include?`                                | `<unknown>`                        |
+
+##### `TSort.tsort_each` (`gem:tsort-0.2.0:lib/tsort.rb:226`)
+
+| Change |        Delta |      % |                Size | Callee                                    | Location                                            |
+| -----: | -----------: | -----: | ------------------: | ----------------------------------------- | --------------------------------------------------- |
+|  -4.4% | -368.822 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `Rails::Initializable#run_initializers`   | `gem:railties-8.1.4:lib/rails/initializable.rb:100` |
+|  -4.4% | -368.783 KiB | 100.0% | 8.23 MiB → 7.87 MiB | `TSort.each_strongly_connected_component` | `gem:tsort-0.2.0:lib/tsort.rb:345`                  |
 
 ##### `Rails::Initializable::Collection#each` (`gem:railties-8.1.4:lib/rails/initializable.rb:58`)
 
@@ -2092,32 +2091,32 @@ Callees with the largest change in contribution to each function's total size. I
 | -16.1% | -261.383 KiB | 92.6% → 90.7% | 1.58 MiB → 1.33 MiB | `<module:ActionController>` | `gem:actionpack-8.1.4:lib/action_controller/base.rb:10` |
 |  +8.0% |  +10.289 KiB |   7.4% → 9.3% |   129 KiB → 140 KiB | `Kernel#require`            | `gem:zeitwerk-2.8.3:lib/zeitwerk/core_ext/kernel.rb:23` |
 
-##### `Zeitwerk::Registry::Loaders#each` (`gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`)
+##### `Zeitwerk::Cref#get` (`gem:zeitwerk-2.8.3:lib/zeitwerk/cref.rb:61`)
 
-| Change |        Delta |      % |                Size | Callee       | Location    |
-| -----: | -----------: | -----: | ------------------: | ------------ | ----------- |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Array#each` | `<unknown>` |
-
-##### `Zeitwerk::Loader::FileSystem#ls` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30`)
-
-| Change |        Delta |             % |                Size | Callee                                              | Location                                                   |
-| -----: | -----------: | ------------: | ------------------: | --------------------------------------------------- | ---------------------------------------------------------- |
-| -13.9% | -251.057 KiB |         99.9% | 1.76 MiB → 1.51 MiB | `Array#each`                                        | `<unknown>`                                                |
-| -13.9% | -251.057 KiB | 99.9% → 99.8% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162` |
+| Change |        Delta |      % |                Size | Callee             | Location    |
+| -----: | -----------: | -----: | ------------------: | ------------------ | ----------- |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Module#const_get` | `<unknown>` |
 
 ##### `Zeitwerk::Loader.eager_load_all` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader.rb:453`)
 
 | Change |        Delta |      % |                Size | Callee                                   | Location                                                  |
 | -----: | -----------: | -----: | ------------------: | ---------------------------------------- | --------------------------------------------------------- |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Registry::Loaders#each`       | `gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`   |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#eager_load` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10` |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Registry::Loaders#each`       | `gem:zeitwerk-2.8.3:lib/zeitwerk/registry/loaders.rb:9`   |
+
+##### `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162`)
+
+| Change |        Delta |      % |                Size | Callee                            | Location                                                   |
+| -----: | -----------: | -----: | ------------------: | --------------------------------- | ---------------------------------------------------------- |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Cref#get`              | `gem:zeitwerk-2.8.3:lib/zeitwerk/cref.rb:61`               |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::FileSystem#ls` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/file_system.rb:30` |
 
 ##### `Zeitwerk::Loader::EagerLoad#eager_load` (`gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:10`)
 
 | Change |        Delta |      % |                Size | Callee                                              | Location                                                   |
 | -----: | -----------: | -----: | ------------------: | --------------------------------------------------- | ---------------------------------------------------------- |
-| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Thread::Mutex#synchronize`                         | `<unknown>`                                                |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Hash#each`                                         | `<unknown>`                                                |
+| -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Thread::Mutex#synchronize`                         | `<unknown>`                                                |
 | -13.9% | -251.057 KiB | 100.0% | 1.76 MiB → 1.51 MiB | `Zeitwerk::Loader::EagerLoad#actual_eager_load_dir` | `gem:zeitwerk-2.8.3:lib/zeitwerk/loader/eager_load.rb:162` |
 
 ## Hottest call stacks

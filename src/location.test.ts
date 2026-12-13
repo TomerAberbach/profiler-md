@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   commonAncestorDirectoryURL,
+  compareSourceLocations,
   formatSourceLocation,
   formatSourceLocationDiff,
   makeFileReference,
@@ -302,6 +303,29 @@ test.each<[location: SourceLocation, expected: string]>([
       resolveProfileToMdOptions({ baseURL: `/project` }),
     ),
   ).toBe(expected)
+})
+
+test(`compareSourceLocations sorts by source, then line, then column, with missing parts first`, () => {
+  const fileA = { type: `relative`, path: `a.js` } as const
+  const fileB = { type: `relative`, path: `b.js` } as const
+  const sorted = [
+    undefined,
+    fileA,
+    { ...fileA, line: 2, column: 5 },
+    { ...fileA, line: 2, column: 10 },
+    { ...fileA, line: 10 },
+    fileB,
+    { type: `logical`, name: `b.js` } as const,
+  ]
+
+  expect(
+    sorted
+      .toReversed()
+      .map(location => ({ location }))
+      .toSorted((left, right) =>
+        compareSourceLocations(left.location, right.location),
+      ),
+  ).toStrictEqual(sorted.map(location => ({ location })))
 })
 
 describe(`makeFileReference`, () => {

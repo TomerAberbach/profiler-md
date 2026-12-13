@@ -390,7 +390,7 @@ test.concurrent(
 
     expect(
       Object.keys(categorySubsectionTables(stdout, `Self time`)),
-    ).toStrictEqual([`Third-party`, `Standard library`, `Garbage collector`])
+    ).toStrictEqual([`Third-party`, `Garbage collector`, `Standard library`])
   },
 )
 
@@ -449,13 +449,13 @@ test.concurrent(
       [
         { Category: `Native`, '%': `50.0%`, Time: `5.0ms`, Samples: `5` },
         {
-          Category: `Standard library`,
+          Category: `Garbage collector`,
           '%': `20.0%`,
           Time: `2.0ms`,
           Samples: `2`,
         },
         {
-          Category: `Garbage collector`,
+          Category: `Standard library`,
           '%': `20.0%`,
           Time: `2.0ms`,
           Samples: `2`,

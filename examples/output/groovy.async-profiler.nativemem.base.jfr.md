@@ -155,21 +155,21 @@ Functions with the most native bytes allocated within the function and its calle
 |     % |     Size | Sampled allocations | Function                                   | Location                  |
 | ----: | -------: | ------------------: | ------------------------------------------ | ------------------------- |
 | 99.8% |  1.3 GiB |               8,366 | `os::malloc`                               | `libjvm.dylib`            |
-| 99.7% |  1.3 GiB |               8,246 | `Chunk::operator new`                      | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,246 | `Arena::grow`                              | `libjvm.dylib`            |
+| 99.7% |  1.3 GiB |               8,246 | `Chunk::operator new`                      | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `Thread::call_run`                         | `libjvm.dylib`            |
-| 99.7% |  1.3 GiB |               8,268 | `thread_native_entry`                      | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `_pthread_start`                           | `libsystem_pthread.dylib` |
+| 99.7% |  1.3 GiB |               8,268 | `thread_native_entry`                      | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `thread_start`                             | `libsystem_pthread.dylib` |
 | 99.7% |  1.3 GiB |               8,257 | `CompileBroker::compiler_thread_loop`      | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,257 | `JavaThread::thread_main_inner`            | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,256 | `CompileBroker::invoke_compiler_on_method` | `libjvm.dylib`            |
-| 99.4% | 1.29 GiB |               8,166 | `Compile::Compile`                         | `libjvm.dylib`            |
 | 99.4% | 1.29 GiB |               8,166 | `C2Compiler::compile_method`               | `libjvm.dylib`            |
+| 99.4% | 1.29 GiB |               8,166 | `Compile::Compile`                         | `libjvm.dylib`            |
 | 53.6% |  714 MiB |               4,358 | `Compile::Optimize`                        | `libjvm.dylib`            |
 | 51.3% |  683 MiB |               3,899 | `PhaseIdealLoop::optimize`                 | `libjvm.dylib`            |
-| 50.9% |  678 MiB |               3,855 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib`            |
 | 50.9% |  678 MiB |               3,855 | `PhaseIdealLoop::PhaseIdealLoop`           | `libjvm.dylib`            |
+| 50.9% |  678 MiB |               3,855 | `PhaseIdealLoop::build_and_optimize`       | `libjvm.dylib`            |
 | 44.8% |  597 MiB |               2,438 | `PhaseIdealLoop::Dominators`               | `libjvm.dylib`            |
 | 43.7% |  583 MiB |               3,454 | `Compile::Code_Gen`                        | `libjvm.dylib`            |
 | 36.6% |  487 MiB |               2,581 | `PhaseChaitin::Register_Allocate`          | `libjvm.dylib`            |
@@ -184,17 +184,17 @@ Categories accounting for at least 1.0% of self size.
 |     % |     Size | Sampled allocations | Function                                                           | Location                  |
 | ----: | -------: | ------------------: | ------------------------------------------------------------------ | ------------------------- |
 | 99.8% |  1.3 GiB |               8,366 | `os::malloc`                                                       | `libjvm.dylib`            |
-| 99.7% |  1.3 GiB |               8,246 | `Chunk::operator new`                                              | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,246 | `Arena::grow`                                                      | `libjvm.dylib`            |
+| 99.7% |  1.3 GiB |               8,246 | `Chunk::operator new`                                              | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `Thread::call_run`                                                 | `libjvm.dylib`            |
-| 99.7% |  1.3 GiB |               8,268 | `thread_native_entry`                                              | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `_pthread_start`                                                   | `libsystem_pthread.dylib` |
+| 99.7% |  1.3 GiB |               8,268 | `thread_native_entry`                                              | `libjvm.dylib`            |
 | 99.7% |  1.3 GiB |               8,268 | `thread_start`                                                     | `libsystem_pthread.dylib` |
 | 99.7% |  1.3 GiB |               8,257 | `JavaThread::thread_main_inner`                                    | `libjvm.dylib`            |
 |  8.1% |  107 MiB |               1,568 | `Arena::Arealloc`                                                  | `libjvm.dylib`            |
 |  1.4% | 19.1 MiB |                 328 | `GrowableArrayWithAllocator<long, GrowableArray<long>>::expand_to` | `libjvm.dylib`            |
-|  1.3% | 17.6 MiB |                 254 | `Parse::do_all_blocks`                                             | `libjvm.dylib`            |
 |  1.3% | 17.6 MiB |                 254 | `Parse::Parse`                                                     | `libjvm.dylib`            |
+|  1.3% | 17.6 MiB |                 254 | `Parse::do_all_blocks`                                             | `libjvm.dylib`            |
 |  1.3% | 17.6 MiB |                 254 | `ParseGenerator::generate`                                         | `libjvm.dylib`            |
 |  1.3% | 17.5 MiB |                 253 | `Parse::do_one_block`                                              | `libjvm.dylib`            |
 |  1.2% | 16.2 MiB |                 231 | `Parse::do_call`                                                   | `libjvm.dylib`            |
@@ -218,12 +218,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | <0.1% | 316 KiB |                 104 | `AllocateHeap`           | `libjvm.dylib` |
 | <0.1% |   960 B |                  12 | `AnyObj::operator new`   | `libjvm.dylib` |
 
-##### `Chunk::operator new` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Caller        | Location       |
-| -----: | ------: | ------------------: | ------------- | -------------- |
-| 100.0% | 1.3 GiB |               8,246 | `Arena::grow` | `libjvm.dylib` |
-
 ##### `Arena::grow` (`libjvm.dylib`)
 
 |     % |     Size | Sampled allocations | Caller                       | Location       |
@@ -234,23 +228,29 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |  7.3% | 96.6 MiB |                 772 | `PhaseLive::compute`         | `libjvm.dylib` |
 |  3.0% | 39.2 MiB |                 215 | `Matcher::xform`             | `libjvm.dylib` |
 
+##### `Chunk::operator new` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Caller        | Location       |
+| -----: | ------: | ------------------: | ------------- | -------------- |
+| 100.0% | 1.3 GiB |               8,246 | `Arena::grow` | `libjvm.dylib` |
+
 ##### `Thread::call_run` (`libjvm.dylib`)
 
 |      % |    Size | Sampled allocations | Caller                | Location       |
 | -----: | ------: | ------------------: | --------------------- | -------------- |
 | 100.0% | 1.3 GiB |               8,268 | `thread_native_entry` | `libjvm.dylib` |
 
-##### `thread_native_entry` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Caller           | Location                  |
-| -----: | ------: | ------------------: | ---------------- | ------------------------- |
-| 100.0% | 1.3 GiB |               8,268 | `_pthread_start` | `libsystem_pthread.dylib` |
-
 ##### `_pthread_start` (`libsystem_pthread.dylib`)
 
 |      % |    Size | Sampled allocations | Caller         | Location                  |
 | -----: | ------: | ------------------: | -------------- | ------------------------- |
 | 100.0% | 1.3 GiB |               8,268 | `thread_start` | `libsystem_pthread.dylib` |
+
+##### `thread_native_entry` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Caller           | Location                  |
+| -----: | ------: | ------------------: | ---------------- | ------------------------- |
+| 100.0% | 1.3 GiB |               8,268 | `_pthread_start` | `libsystem_pthread.dylib` |
 
 ##### `CompileBroker::compiler_thread_loop` (`libjvm.dylib`)
 
@@ -270,17 +270,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ------------------: | ------------------------------------- | -------------- |
 | 100.0% | 1.3 GiB |               8,256 | `CompileBroker::compiler_thread_loop` | `libjvm.dylib` |
 
-##### `Compile::Compile` (`libjvm.dylib`)
-
-|      % |     Size | Sampled allocations | Caller                       | Location       |
-| -----: | -------: | ------------------: | ---------------------------- | -------------- |
-| 100.0% | 1.29 GiB |               8,166 | `C2Compiler::compile_method` | `libjvm.dylib` |
-
 ##### `C2Compiler::compile_method` (`libjvm.dylib`)
 
 |      % |     Size | Sampled allocations | Caller                                     | Location       |
 | -----: | -------: | ------------------: | ------------------------------------------ | -------------- |
 | 100.0% | 1.29 GiB |               8,166 | `CompileBroker::invoke_compiler_on_method` | `libjvm.dylib` |
+
+##### `Compile::Compile` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Caller                       | Location       |
+| -----: | -------: | ------------------: | ---------------------------- | -------------- |
+| 100.0% | 1.29 GiB |               8,166 | `C2Compiler::compile_method` | `libjvm.dylib` |
 
 ##### `Compile::Optimize` (`libjvm.dylib`)
 
@@ -295,17 +295,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 50.9% | 347 MiB |               2,132 | `Compile::Optimize`       | `libjvm.dylib` |
 | 49.1% | 335 MiB |               1,767 | `Compile::optimize_loops` | `libjvm.dylib` |
 
-##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Caller                           | Location       |
-| -----: | ------: | ------------------: | -------------------------------- | -------------- |
-| 100.0% | 678 MiB |               3,855 | `PhaseIdealLoop::PhaseIdealLoop` | `libjvm.dylib` |
-
 ##### `PhaseIdealLoop::PhaseIdealLoop` (`libjvm.dylib`)
 
 |      % |    Size | Sampled allocations | Caller                     | Location       |
 | -----: | ------: | ------------------: | -------------------------- | -------------- |
 | 100.0% | 678 MiB |               3,855 | `PhaseIdealLoop::optimize` | `libjvm.dylib` |
+
+##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Caller                           | Location       |
+| -----: | ------: | ------------------: | -------------------------------- | -------------- |
+| 100.0% | 678 MiB |               3,855 | `PhaseIdealLoop::PhaseIdealLoop` | `libjvm.dylib` |
 
 ##### `PhaseIdealLoop::Dominators` (`libjvm.dylib`)
 
@@ -348,17 +348,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 99.3% | 18.9 MiB |                 326 | `PhaseIdealLoop::build_and_optimize`                 | `libjvm.dylib` |
 |  0.7% |  128 KiB |                   2 | `PhaseIdealLoop::dom_lca_for_get_late_ctrl_internal` | `libjvm.dylib` |
 
-##### `Parse::do_all_blocks` (`libjvm.dylib`)
-
-|      % |     Size | Sampled allocations | Caller         | Location       |
-| -----: | -------: | ------------------: | -------------- | -------------- |
-| 100.0% | 17.6 MiB |                 254 | `Parse::Parse` | `libjvm.dylib` |
-
 ##### `Parse::Parse` (`libjvm.dylib`)
 
 |      % |     Size | Sampled allocations | Caller                     | Location       |
 | -----: | -------: | ------------------: | -------------------------- | -------------- |
 | 100.0% | 17.6 MiB |                 254 | `ParseGenerator::generate` | `libjvm.dylib` |
+
+##### `Parse::do_all_blocks` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Caller         | Location       |
+| -----: | -------: | ------------------: | -------------- | -------------- |
+| 100.0% | 17.6 MiB |                 254 | `Parse::Parse` | `libjvm.dylib` |
 
 ##### `ParseGenerator::generate` (`libjvm.dylib`)
 
@@ -429,17 +429,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ---: | ------: | ------------------: | ------------ | -------------- |
 | 0.1% | 914 KiB |                   3 | `os::malloc` | `libjvm.dylib` |
 
-##### `Chunk::operator new` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Callee       | Location       |
-| -----: | ------: | ------------------: | ------------ | -------------- |
-| 100.0% | 1.3 GiB |               8,246 | `os::malloc` | `libjvm.dylib` |
-
 ##### `Arena::grow` (`libjvm.dylib`)
 
 |      % |    Size | Sampled allocations | Callee                | Location       |
 | -----: | ------: | ------------------: | --------------------- | -------------- |
 | 100.0% | 1.3 GiB |               8,246 | `Chunk::operator new` | `libjvm.dylib` |
+
+##### `Chunk::operator new` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Callee       | Location       |
+| -----: | ------: | ------------------: | ------------ | -------------- |
+| 100.0% | 1.3 GiB |               8,246 | `os::malloc` | `libjvm.dylib` |
 
 ##### `Thread::call_run` (`libjvm.dylib`)
 
@@ -449,17 +449,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  <0.1% |   40 KiB |                   5 | `VMThread::run`                 | `libjvm.dylib` |
 |  <0.1% | 35.6 KiB |                   6 | `WorkerThread::run`             | `libjvm.dylib` |
 
-##### `thread_native_entry` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Callee             | Location       |
-| -----: | ------: | ------------------: | ------------------ | -------------- |
-| 100.0% | 1.3 GiB |               8,268 | `Thread::call_run` | `libjvm.dylib` |
-
 ##### `_pthread_start` (`libsystem_pthread.dylib`)
 
 |      % |    Size | Sampled allocations | Callee                | Location       |
 | -----: | ------: | ------------------: | --------------------- | -------------- |
 | 100.0% | 1.3 GiB |               8,268 | `thread_native_entry` | `libjvm.dylib` |
+
+##### `thread_native_entry` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Callee             | Location       |
+| -----: | ------: | ------------------: | ------------------ | -------------- |
+| 100.0% | 1.3 GiB |               8,268 | `Thread::call_run` | `libjvm.dylib` |
 
 ##### `thread_start` (`libsystem_pthread.dylib`)
 
@@ -489,6 +489,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | <0.1% |   64 KiB |                   2 | `ciEnv::ciEnv`                | `libjvm.dylib` |
 | <0.1% |      7 B |                   1 | `CompilationLog::log_compile` | `libjvm.dylib` |
 
+##### `C2Compiler::compile_method` (`libjvm.dylib`)
+
+|      % |     Size | Sampled allocations | Callee             | Location       |
+| -----: | -------: | ------------------: | ------------------ | -------------- |
+| 100.0% | 1.29 GiB |               8,166 | `Compile::Compile` | `libjvm.dylib` |
+
 ##### `Compile::Compile` (`libjvm.dylib`)
 
 |     % |     Size | Sampled allocations | Callee                                   | Location       |
@@ -498,12 +504,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  1.3% | 17.3 MiB |                 249 | `ParseGenerator::generate`               | `libjvm.dylib` |
 |  0.5% | 7.06 MiB |                  70 | `PhaseRemoveUseless::PhaseRemoveUseless` | `libjvm.dylib` |
 |  0.2% | 2.31 MiB |                  20 | `Compile::inline_string_calls`           | `libjvm.dylib` |
-
-##### `C2Compiler::compile_method` (`libjvm.dylib`)
-
-|      % |     Size | Sampled allocations | Callee             | Location       |
-| -----: | -------: | ------------------: | ------------------ | -------------- |
-| 100.0% | 1.29 GiB |               8,166 | `Compile::Compile` | `libjvm.dylib` |
 
 ##### `Compile::Optimize` (`libjvm.dylib`)
 
@@ -522,6 +522,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.4% |  678 MiB |               3,855 | `PhaseIdealLoop::PhaseIdealLoop` | `libjvm.dylib` |
 |  0.6% | 4.33 MiB |                  44 | `PhaseIterGVN::optimize`         | `libjvm.dylib` |
 
+##### `PhaseIdealLoop::PhaseIdealLoop` (`libjvm.dylib`)
+
+|      % |    Size | Sampled allocations | Callee                               | Location       |
+| -----: | ------: | ------------------: | ------------------------------------ | -------------- |
+| 100.0% | 678 MiB |               3,855 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
+
 ##### `PhaseIdealLoop::build_and_optimize` (`libjvm.dylib`)
 
 |     % |     Size | Sampled allocations | Callee                                                             | Location       |
@@ -531,12 +537,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  2.8% | 18.9 MiB |                 307 | `Node_Array::grow`                                                 | `libjvm.dylib` |
 |  2.0% | 13.6 MiB |                 238 | `Arena::grow`                                                      | `libjvm.dylib` |
 |  1.6% | 10.8 MiB |                 210 | `IdealLoopTree::loop_predication`                                  | `libjvm.dylib` |
-
-##### `PhaseIdealLoop::PhaseIdealLoop` (`libjvm.dylib`)
-
-|      % |    Size | Sampled allocations | Callee                               | Location       |
-| -----: | ------: | ------------------: | ------------------------------------ | -------------- |
-| 100.0% | 678 MiB |               3,855 | `PhaseIdealLoop::build_and_optimize` | `libjvm.dylib` |
 
 ##### `PhaseIdealLoop::Dominators` (`libjvm.dylib`)
 
@@ -582,15 +582,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------------------: | ------------- | -------------- |
 | 100.0% | 19.1 MiB |                 328 | `Arena::grow` | `libjvm.dylib` |
 
-##### `Parse::do_all_blocks` (`libjvm.dylib`)
-
-|     % |     Size | Sampled allocations | Callee                          | Location       |
-| ----: | -------: | ------------------: | ------------------------------- | -------------- |
-| 99.6% | 17.5 MiB |                 253 | `Parse::do_one_block`           | `libjvm.dylib` |
-|  3.2% |  576 KiB |                  10 | `Parse::merge_common`           | `libjvm.dylib` |
-|  0.9% |  160 KiB |                   3 | `GraphKit::clone_map`           | `libjvm.dylib` |
-|  0.4% |   64 KiB |                   1 | `Parse::ensure_phis_everywhere` | `libjvm.dylib` |
-
 ##### `Parse::Parse` (`libjvm.dylib`)
 
 |      % |     Size | Sampled allocations | Callee                    | Location       |
@@ -599,6 +590,15 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  10.9% | 1.91 MiB |                  24 | `Parse::build_exits`      | `libjvm.dylib` |
 |   3.0% |  544 KiB |                   8 | `GraphKit::set_map_clone` | `libjvm.dylib` |
 |   0.7% |  128 KiB |                   4 | `Parse::create_entry_map` | `libjvm.dylib` |
+
+##### `Parse::do_all_blocks` (`libjvm.dylib`)
+
+|     % |     Size | Sampled allocations | Callee                          | Location       |
+| ----: | -------: | ------------------: | ------------------------------- | -------------- |
+| 99.6% | 17.5 MiB |                 253 | `Parse::do_one_block`           | `libjvm.dylib` |
+|  3.2% |  576 KiB |                  10 | `Parse::merge_common`           | `libjvm.dylib` |
+|  0.9% |  160 KiB |                   3 | `GraphKit::clone_map`           | `libjvm.dylib` |
+|  0.4% |   64 KiB |                   1 | `Parse::ensure_phis_everywhere` | `libjvm.dylib` |
 
 ##### `ParseGenerator::generate` (`libjvm.dylib`)
 

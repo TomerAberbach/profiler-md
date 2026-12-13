@@ -1348,19 +1348,19 @@ Functions with the largest increase in time spent within the function and its ca
 | +93.8% | +571.35ms |   3.8% → 7.0% |   609.2ms → 1.18s |      57 → 111 | `Kernel.require [c function]`                           | `<unknown>`                                                                                        |
 | +93.8% | +571.35ms |   3.8% → 7.0% |   609.2ms → 1.18s |      57 → 111 | `block (2 levels) in replace_require`                   | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                                                        |
 | +96.1% | +500.36ms |   3.2% → 6.0% |   520.7ms → 1.02s |      50 → 102 | `BasicObject#instance_exec [c function]`                | `<unknown>`                                                                                        |
-| +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |       46 → 89 | `Rails::Initializable#run_initializers`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |       46 → 89 | `Rails::Application#initialize!`                        | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb`                                   |
+| +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |       46 → 89 | `Rails::Initializable#run_initializers`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `Method#call [c function]`                              | `<unknown>`                                                                                        |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `Rails::Initializable::Collection#each`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `Rails::Initializable::Initializer#run`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort#tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.each_strongly_connected_component`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.each_strongly_connected_component_from`          | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block (2 levels) in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block in each_strongly_connected_component`            | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block in run_initializers`                             | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block in tsort_each`                                   | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block (2 levels) in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.each_strongly_connected_component_from`          | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `block in each_strongly_connected_component`            | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `Rails::Initializable::Collection#each`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `Method#call [c function]`                              | `<unknown>`                                                                                        |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.each_strongly_connected_component`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort.tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |       46 → 88 | `TSort#tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
 | +41.8% | +402.67ms |   6.0% → 8.1% |   962.5ms → 1.37s |      95 → 135 | `Nokogiri::HTML5::DocumentFragment#initialize`          | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
 
 ##### Native
@@ -1392,18 +1392,18 @@ Functions with the largest increase in time spent within the function and its ca
 
 | Change |     Delta |             % |              Time |   Samples | Function                                                | Location                                                                                           |
 | -----: | --------: | ------------: | ----------------: | --------: | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |   46 → 89 | `Rails::Initializable#run_initializers`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |   46 → 89 | `Rails::Application#initialize!`                        | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb`                                   |
+| +86.0% | +415.34ms |   3.0% → 5.3% | 483.2ms → 898.6ms |   46 → 89 | `Rails::Initializable#run_initializers`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `Rails::Initializable::Collection#each`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `Rails::Initializable::Initializer#run`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort#tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.each_strongly_connected_component`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.each_strongly_connected_component_from`          | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block (2 levels) in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
+| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block in each_strongly_connected_component`            | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block in run_initializers`                             | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
 | +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block in tsort_each`                                   | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block (2 levels) in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.each_strongly_connected_component_from`          | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `block in each_strongly_connected_component`            | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `Rails::Initializable::Collection#each`                 | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`                                 |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.each_strongly_connected_component`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort.tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
-| +83.5% | +403.38ms |   3.0% → 5.2% | 483.2ms → 886.6ms |   46 → 88 | `TSort#tsort_each`                                      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                                                  |
 | +41.8% | +402.67ms |   6.0% → 8.1% |   962.5ms → 1.37s |  95 → 135 | `Nokogiri::HTML5::DocumentFragment#initialize`          | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb` |
 |  +4.0% | +345.00ms | 53.8% → 53.2% |     8.65s → 8.99s | 843 → 880 | `ActionView::Helpers::SanitizeHelper#sanitize`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/sanitize_helper.rb`               |
 | +16.0% | +324.39ms | 12.6% → 13.9% |     2.03s → 2.36s | 200 → 235 | `Loofah::HtmlFragmentBehavior::ClassMethods#parse`      | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                      |
@@ -1415,28 +1415,28 @@ Functions with the largest increase in time spent within the function and its ca
 
 ##### Standard library
 
-|  Change |     Delta |           % |              Time |  Samples | Function                                  | Location                                                    |
-| ------: | --------: | ----------: | ----------------: | -------: | ----------------------------------------- | ----------------------------------------------------------- |
-|  +93.8% | +571.35ms | 3.8% → 7.0% |   609.2ms → 1.18s | 57 → 111 | `block (2 levels) in replace_require`     | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`                 |
-| +200.3% |  +55.04ms | 0.2% → 0.5% |   27.5ms → 82.5ms |   3 → 11 | `Random::Formatter#random_bytes`          | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`             |
-|  +29.5% |  +33.70ms | 0.7% → 0.9% | 114.2ms → 147.9ms |  12 → 13 | `Integer#times`                           | `<internal:numeric>`                                        |
-|     new |  +31.52ms | 0.0% → 0.2% |      0ms → 31.5ms |    0 → 4 | `Random::Formatter#uuid`                  | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`             |
-|     new |  +23.17ms | 0.0% → 0.1% |      0ms → 23.2ms |    0 → 4 | `Random::Formatter#hex`                   | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`             |
-| +144.0% |  +14.48ms |        0.1% |   10.1ms → 24.5ms |    1 → 3 | `Random::Formatter#urlsafe_base64`        | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`             |
-|  +27.6% |  +13.50ms | 0.3% → 0.4% |   48.9ms → 62.4ms |    5 → 6 | `OpenSSL::HMAC.digest`                    | `/usr/local/lib/ruby/3.4.0/openssl/hmac.rb`                 |
-|     new |  +13.33ms | 0.0% → 0.1% |      0ms → 13.3ms |    0 → 1 | `Enumerable#to_set`                       | `<internal:prelude>`                                        |
-| +105.6% |  +11.16ms |        0.1% |   10.6ms → 21.7ms |    1 → 2 | `IO#readline`                             | `<internal:io>`                                             |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#expand`                 | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`        |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `block in split_gem_path`                 | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`        |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#split_gem_path`         | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`        |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#initialize`             | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`        |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem.paths`                               | `/usr/local/lib/ruby/3.4.0/rubygems.rb`                     |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem.path`                                | `/usr/local/lib/ruby/3.4.0/rubygems.rb`                     |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.gem_path`             | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`       |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.dirs`                 | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`       |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.specification_record` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`       |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.all=`                 | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`       |
-|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `block in stub_rubygems`                  | `/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb` |
+|  Change |     Delta |           % |              Time |  Samples | Function                                  | Location                                              |
+| ------: | --------: | ----------: | ----------------: | -------: | ----------------------------------------- | ----------------------------------------------------- |
+|  +93.8% | +571.35ms | 3.8% → 7.0% |   609.2ms → 1.18s | 57 → 111 | `block (2 levels) in replace_require`     | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb`           |
+| +200.3% |  +55.04ms | 0.2% → 0.5% |   27.5ms → 82.5ms |   3 → 11 | `Random::Formatter#random_bytes`          | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`       |
+|  +29.5% |  +33.70ms | 0.7% → 0.9% | 114.2ms → 147.9ms |  12 → 13 | `Integer#times`                           | `<internal:numeric>`                                  |
+|     new |  +31.52ms | 0.0% → 0.2% |      0ms → 31.5ms |    0 → 4 | `Random::Formatter#uuid`                  | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`       |
+|     new |  +23.17ms | 0.0% → 0.1% |      0ms → 23.2ms |    0 → 4 | `Random::Formatter#hex`                   | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`       |
+| +144.0% |  +14.48ms |        0.1% |   10.1ms → 24.5ms |    1 → 3 | `Random::Formatter#urlsafe_base64`        | `/usr/local/lib/ruby/3.4.0/random/formatter.rb`       |
+|  +27.6% |  +13.50ms | 0.3% → 0.4% |   48.9ms → 62.4ms |    5 → 6 | `OpenSSL::HMAC.digest`                    | `/usr/local/lib/ruby/3.4.0/openssl/hmac.rb`           |
+|     new |  +13.33ms | 0.0% → 0.1% |      0ms → 13.3ms |    0 → 1 | `Enumerable#to_set`                       | `<internal:prelude>`                                  |
+| +105.6% |  +11.16ms |        0.1% |   10.6ms → 21.7ms |    1 → 2 | `IO#readline`                             | `<internal:io>`                                       |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem.clear_paths`                         | `/usr/local/lib/ruby/3.4.0/rubygems.rb`               |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem.path`                                | `/usr/local/lib/ruby/3.4.0/rubygems.rb`               |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem.paths`                               | `/usr/local/lib/ruby/3.4.0/rubygems.rb`               |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#expand`                 | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`  |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#initialize`             | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`  |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::PathSupport#split_gem_path`         | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`  |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.all=`                 | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.dirs`                 | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.gem_path`             | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.reset`                | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+|     new |  +10.13ms | 0.0% → 0.1% |      0ms → 10.1ms |    0 → 1 | `Gem::Specification.specification_record` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
 ##### Ours
 
@@ -1469,8 +1469,8 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -8.1% | -230.16ms | 17.7% → 15.5% |   2.85s → 2.62s | 274 → 248 | `block in delegate_number_helper_method`                                    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`                             |
 |  -8.4% | -225.99ms | 16.7% → 14.6% |   2.68s → 2.46s | 258 → 232 | `ActiveSupport::NumberHelper::NumberConverter#execute`                      | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`              |
 |  -8.3% | -209.63ms | 15.7% → 13.7% |   2.53s → 2.32s | 243 → 219 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`             | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
-|  -6.4% | -204.11ms | 19.9% → 17.7% |   3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                         | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
 |  -6.4% | -204.11ms | 19.9% → 17.7% |   3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse`                                                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
+|  -6.4% | -204.11ms | 19.9% → 17.7% |   3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                         | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
 
 ##### Native
 
@@ -1515,12 +1515,12 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -8.1% | -230.16ms | 17.7% → 15.5% |    2.85s → 2.62s | 274 → 248 | `block in delegate_number_helper_method`                                    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb`                             |
 |  -8.4% | -225.99ms | 16.7% → 14.6% |    2.68s → 2.46s | 258 → 232 | `ActiveSupport::NumberHelper::NumberConverter#execute`                      | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`              |
 |  -8.3% | -209.63ms | 15.7% → 13.7% |    2.53s → 2.32s | 243 → 219 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`             | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
-|  -6.4% | -204.11ms | 19.9% → 17.7% |    3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                         | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
 |  -6.4% | -204.11ms | 19.9% → 17.7% |    3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse`                                                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
+|  -6.4% | -204.11ms | 19.9% → 17.7% |    3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up`                         | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`                                                  |
 |  -5.8% | -201.72ms | 21.6% → 19.3% |    3.46s → 3.26s | 337 → 314 | `Loofah::ScrubBehavior::NodeSet#scrub!`                                     | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb`                                                  |
 | -87.2% | -194.96ms |   1.4% → 0.2% | 223.7ms → 28.7ms |    21 → 3 | `I18n::Utils.except`                                                        | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/utils.rb`                                                         |
-|  -7.0% | -193.43ms | 17.3% → 15.3% |    2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper::NumberConverter.convert`                      | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`              |
 |  -7.0% | -193.43ms | 17.3% → 15.3% |    2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper#number_to_delimited`                           | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb`                               |
+|  -7.0% | -193.43ms | 17.3% → 15.3% |    2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper::NumberConverter.convert`                      | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`              |
 
 ##### Standard library
 
@@ -1531,21 +1531,21 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -68.8% | -25.33ms |   0.2% → 0.1% | 36.8ms → 11.5ms |         4 → 1 | `OpenSSL::Cipher#random_iv`                   | `/usr/local/lib/ruby/3.4.0/openssl/cipher.rb`                |
 |  -32.4% | -21.36ms |   0.4% → 0.3% | 65.8ms → 44.5ms |         6 → 5 | `Set#include?`                                | `/usr/local/lib/ruby/3.4.0/set.rb`                           |
 |  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `Bundler.setup`                               | `/usr/local/lib/ruby/3.4.0/bundler.rb`                       |
-|  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `block in <top (required)>`                   | `/usr/local/lib/ruby/3.4.0/bundler/setup.rb`                 |
-|  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `Bundler::UI::Shell#with_level`               | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`              |
 |  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `Bundler::UI::Shell#silence`                  | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`              |
-| removed | -10.56ms |   0.1% → 0.0% |    10.6ms → 0ms |             1 | `block in map_stubs`                          | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
-| removed | -10.56ms |   0.1% → 0.0% |    10.6ms → 0ms |             1 | `Gem::SpecificationRecord#map_stubs`          | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
+|  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `Bundler::UI::Shell#with_level`               | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`              |
+|  -13.4% | -10.80ms |   0.5% → 0.4% | 80.5ms → 69.7ms |         8 → 7 | `block in <top (required)>`                   | `/usr/local/lib/ruby/3.4.0/bundler/setup.rb`                 |
 | removed | -10.56ms |   0.1% → 0.0% |    10.6ms → 0ms |             1 | `Gem::SpecificationRecord#installed_stubs`    | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
-| removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `block in partition_segments`                 | `/usr/local/lib/ruby/3.4.0/rubygems/version.rb`              |
+| removed | -10.56ms |   0.1% → 0.0% |    10.6ms → 0ms |             1 | `Gem::SpecificationRecord#map_stubs`          | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
+| removed | -10.56ms |   0.1% → 0.0% |    10.6ms → 0ms |             1 | `block in map_stubs`                          | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
+| removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `Bundler::Definition#converge_dependencies`   | `/usr/local/lib/ruby/3.4.0/bundler/definition.rb`            |
 | removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `Gem::Requirement#none?`                      | `/usr/local/lib/ruby/3.4.0/rubygems/requirement.rb`          |
 | removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `block in converge_dependencies`              | `/usr/local/lib/ruby/3.4.0/bundler/definition.rb`            |
-| removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `Bundler::Definition#converge_dependencies`   | `/usr/local/lib/ruby/3.4.0/bundler/definition.rb`            |
-| removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `Gem::StubSpecification::StubLine#initialize` | `/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`   |
+| removed | -10.42ms |   0.1% → 0.0% |    10.4ms → 0ms |         1 → 0 | `block in partition_segments`                 | `/usr/local/lib/ruby/3.4.0/rubygems/version.rb`              |
 | removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `Bundler::RubygemsIntegration#default_specs`  | `/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb`  |
-| removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `block in default_specs`                      | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`       |
 | removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `Bundler::Source::Rubygems#default_specs`     | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`       |
-| removed | -10.04ms |   0.1% → 0.0% |    10.0ms → 0ms |         1 → 0 | `Gem::Dependency#initialize`                  | `/usr/local/lib/ruby/3.4.0/rubygems/dependency.rb`           |
+| removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `Gem::StubSpecification::StubLine#initialize` | `/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`   |
+| removed | -10.32ms |   0.1% → 0.0% |    10.3ms → 0ms |         1 → 0 | `block in default_specs`                      | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`       |
+| removed | -10.04ms |   0.1% → 0.0% |    10.0ms → 0ms |         1 → 0 | `Bundler::Dependency#initialize`              | `/usr/local/lib/ruby/3.4.0/bundler/dependency.rb`            |
 
 ##### Ours
 
@@ -1603,23 +1603,74 @@ Callers with the largest change in contribution to each function's total time. I
 |  +83.5% | +403.38ms | 92.8% → 86.8% | 483.2ms → 886.6ms | 46 → 88 | `Rails::Initializable::Initializer#run` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`           |
 | +258.9% |  +96.99ms |  7.2% → 13.2% |  37.5ms → 134.4ms |  4 → 14 | `block in make_lambda`                  | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/callbacks.rb` |
 
-##### `Rails::Initializable#run_initializers` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller                           | Location                                                         |
-| -----: | --------: | -----: | ----------------: | ------: | -------------------------------- | ---------------------------------------------------------------- |
-| +86.0% | +415.34ms | 100.0% | 483.2ms → 898.6ms | 46 → 89 | `Rails::Application#initialize!` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb` |
-
 ##### `Rails::Application#initialize!` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb`)
 
 | Change |     Delta |      % |              Time | Samples | Caller                                 | Location    |
 | -----: | --------: | -----: | ----------------: | ------: | -------------------------------------- | ----------- |
 | +86.0% | +415.34ms | 100.0% | 483.2ms → 898.6ms | 46 → 89 | `Kernel#require_relative [c function]` | `<unknown>` |
 
+##### `Rails::Initializable#run_initializers` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller                           | Location                                                         |
+| -----: | --------: | -----: | ----------------: | ------: | -------------------------------- | ---------------------------------------------------------------- |
+| +86.0% | +415.34ms | 100.0% | 483.2ms → 898.6ms | 46 → 89 | `Rails::Application#initialize!` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb` |
+
+##### `Method#call [c function]` (`<unknown>`)
+
+| Change |     Delta |           % |              Time | Samples | Caller                                         | Location                                          |
+| -----: | --------: | ----------: | ----------------: | ------: | ---------------------------------------------- | ------------------------------------------------- |
+| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `TSort.each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `Rails::Initializable::Collection#each` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller                     | Location    |
+| -----: | --------: | -----: | ----------------: | ------: | -------------------------- | ----------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Method#call [c function]` | `<unknown>` |
+
 ##### `Rails::Initializable::Initializer#run` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
 
 | Change |     Delta |      % |              Time | Samples | Caller                      | Location                                                           |
 | -----: | --------: | -----: | ----------------: | ------: | --------------------------- | ------------------------------------------------------------------ |
 | +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+
+##### `TSort#tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller                                  | Location                                                           |
+| -----: | --------: | -----: | ----------------: | ------: | --------------------------------------- | ------------------------------------------------------------------ |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Rails::Initializable#run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+
+##### `TSort.each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller             | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `TSort.each_strongly_connected_component_from` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |           % |              Time | Samples | Caller                                            | Location                                          |
+| -----: | --------: | ----------: | ----------------: | ------: | ------------------------------------------------- | ------------------------------------------------- |
+| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `TSort.tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller             | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort#tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `block (2 levels) in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |              % |              Time | Samples | Caller                                                       | Location                                          |
+| -----: | --------: | -------------: | ----------------: | ------: | ------------------------------------------------------------ | ------------------------------------------------- |
+| +81.7% | +394.59ms | 100.0% → 99.0% | 483.2ms → 877.8ms | 46 → 87 | `TSort.each_strongly_connected_component_from`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block (2 levels) in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `block in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Caller                    | Location    |
+| -----: | --------: | -----: | ----------------: | ------: | ------------------------- | ----------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Array#each [c function]` | `<unknown>` |
 
 ##### `block in run_initializers` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
 
@@ -1632,57 +1683,6 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |     Delta |      % |              Time | Samples | Caller                                                  | Location                                          |
 | -----: | --------: | -----: | ----------------: | ------: | ------------------------------------------------------- | ------------------------------------------------- |
 | +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `block (2 levels) in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `block (2 levels) in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |              % |              Time | Samples | Caller                                                       | Location                                          |
-| -----: | --------: | -------------: | ----------------: | ------: | ------------------------------------------------------------ | ------------------------------------------------- |
-| +81.7% | +394.59ms | 100.0% → 99.0% | 483.2ms → 877.8ms | 46 → 87 | `TSort.each_strongly_connected_component_from`               | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block (2 levels) in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort.each_strongly_connected_component_from` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |           % |              Time | Samples | Caller                                            | Location                                          |
-| -----: | --------: | ----------: | ----------------: | ------: | ------------------------------------------------- | ------------------------------------------------- |
-| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `block in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller                    | Location    |
-| -----: | --------: | -----: | ----------------: | ------: | ------------------------- | ----------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Array#each [c function]` | `<unknown>` |
-
-##### `Rails::Initializable::Collection#each` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller                     | Location    |
-| -----: | --------: | -----: | ----------------: | ------: | -------------------------- | ----------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Method#call [c function]` | `<unknown>` |
-
-##### `Method#call [c function]` (`<unknown>`)
-
-| Change |     Delta |           % |              Time | Samples | Caller                                         | Location                                          |
-| -----: | --------: | ----------: | ----------------: | ------: | ---------------------------------------------- | ------------------------------------------------- |
-| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `TSort.each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort.each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller             | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort.tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller             | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort#tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort#tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Caller                                  | Location                                                           |
-| -----: | --------: | -----: | ----------------: | ------: | --------------------------------------- | ------------------------------------------------------------------ |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Rails::Initializable#run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
 
 ##### `Nokogiri::HTML5::DocumentFragment#initialize` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`)
 
@@ -1902,35 +1902,11 @@ Callers with the largest change in contribution to each function's total time. I
 |    new | +10.19ms |   0.0% → 46.9% |    0ms → 10.2ms |   0 → 1 | `TZInfo::DataSources::ZoneinfoReader#parse` | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_sources/zoneinfo_reader.rb` |
 |  +9.1% |  +0.96ms | 100.0% → 53.1% | 10.6ms → 11.5ms |       1 | `block in data`                             | `/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`                       |
 
-##### `Gem::PathSupport#expand` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
+##### `Gem.clear_paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                             |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ---------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `block in split_gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
-
-##### `block in split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Array#map [c function]` | `<unknown>` |
-
-##### `Gem::PathSupport#split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Caller                        | Location                                             |
-| -----: | -------: | ------------: | -----------: | ------: | ----------------------------- | ---------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::PathSupport#initialize` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
-
-##### `Gem::PathSupport#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Class#new [c function]` | `<unknown>` |
-
-##### `Gem.paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Caller     | Location                                |
-| -----: | -------: | ------------: | -----------: | ------: | ---------- | --------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.path` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
+| Change |    Delta |             % |         Time | Samples | Caller                                             | Location                                                    |
+| -----: | -------: | ------------: | -----------: | ------: | -------------------------------------------------- | ----------------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Bundler::RubygemsIntegration#replace_entrypoints` | `/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb` |
 
 ##### `Gem.path` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
@@ -1938,23 +1914,29 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | ----------------------------- | ----------------------------------------------------- |
 |    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
-##### `Gem::Specification.gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem.paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                              |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.dirs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+| Change |    Delta |             % |         Time | Samples | Caller     | Location                                |
+| -----: | -------: | ------------: | -----------: | ------: | ---------- | --------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.path` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
 
-##### `Gem::Specification.dirs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem::PathSupport#expand` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                                    | Location                                              |
-| -----: | -------: | ------------: | -----------: | ------: | ----------------------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.specification_record` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                             |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ---------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `block in split_gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
 
-##### `Gem::Specification.specification_record` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem::PathSupport#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                              |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.all=` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+| Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Class#new [c function]` | `<unknown>` |
+
+##### `Gem::PathSupport#split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Caller                        | Location                                             |
+| -----: | -------: | ------------: | -----------: | ------: | ----------------------------- | ---------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::PathSupport#initialize` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
 
 ##### `Gem::Specification.all=` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
 
@@ -1962,11 +1944,29 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------------------------------------------------------- |
 |    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `block in stub_rubygems` | `/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb` |
 
-##### `block in stub_rubygems` (`/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb`)
+##### `Gem::Specification.dirs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Caller                    | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Array#each [c function]` | `<unknown>` |
+| Change |    Delta |             % |         Time | Samples | Caller                                    | Location                                              |
+| -----: | -------: | ------------: | -----------: | ------: | ----------------------------------------- | ----------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.specification_record` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+
+##### `Gem::Specification.gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                              |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.dirs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+
+##### `Gem::Specification.reset` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Caller            | Location                                |
+| -----: | -------: | ------------: | -----------: | ------: | ----------------- | --------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.clear_paths` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
+
+##### `Gem::Specification.specification_record` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Caller                    | Location                                              |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.all=` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
 ##### `block (2 levels) in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`./app/views/statuses/index.html.erb`)
 
@@ -2092,18 +2092,18 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | --------: | -----: | ------------: | --------: | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 |  -8.3% | -209.63ms | 100.0% | 2.53s → 2.32s | 243 → 219 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#convert` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb` |
 
+##### `Loofah::Scrubber#traverse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
+
+| Change |     Delta |      % |          Time |   Samples | Caller                               | Location                                                      |
+| -----: | --------: | -----: | ------------: | --------: | ------------------------------------ | ------------------------------------------------------------- |
+|  -6.4% | -204.11ms | 100.0% | 3.20s → 2.99s | 310 → 287 | `Loofah::ScrubBehavior::Node#scrub!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
+
 ##### `Loofah::Scrubber#traverse_conditionally_bottom_up` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
 
 | Change |     Delta |             % |              Time |   Samples | Caller                                      | Location                                                      |
 | -----: | --------: | ------------: | ----------------: | --------: | ------------------------------------------- | ------------------------------------------------------------- |
 |  -6.4% | -204.11ms |        100.0% |     3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse`                 | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
 | +10.8% |  +49.48ms | 14.3% → 17.0% | 458.0ms → 507.5ms |   45 → 50 | `block in traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
-
-##### `Loofah::Scrubber#traverse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
-
-| Change |     Delta |      % |          Time |   Samples | Caller                               | Location                                                      |
-| -----: | --------: | -----: | ------------: | --------: | ------------------------------------ | ------------------------------------------------------------- |
-|  -6.4% | -204.11ms | 100.0% | 3.20s → 2.99s | 310 → 287 | `Loofah::ScrubBehavior::Node#scrub!` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/concerns.rb` |
 
 ##### `Kernel#public_send [c function]` (`<unknown>`)
 
@@ -2228,17 +2228,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | --------: | -----: | ---------------: | ------: | ------------------------------- | ------------------------------------------------------------- |
 | -87.2% | -194.96ms | 100.0% | 223.7ms → 28.7ms |  21 → 3 | `I18n::Backend::Base#translate` | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb` |
 
-##### `ActiveSupport::NumberHelper::NumberConverter.convert` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`)
-
-| Change |     Delta |      % |          Time |   Samples | Caller                                            | Location                                                                         |
-| -----: | --------: | -----: | ------------: | --------: | ------------------------------------------------- | -------------------------------------------------------------------------------- |
-|  -7.0% | -193.43ms | 100.0% | 2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper#number_to_delimited` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb` |
-
 ##### `ActiveSupport::NumberHelper#number_to_delimited` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb`)
 
 | Change |     Delta |      % |          Time |   Samples | Caller                            | Location    |
 | -----: | --------: | -----: | ------------: | --------: | --------------------------------- | ----------- |
 |  -7.0% | -193.43ms | 100.0% | 2.77s → 2.58s | 267 → 245 | `Kernel#public_send [c function]` | `<unknown>` |
+
+##### `ActiveSupport::NumberHelper::NumberConverter.convert` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`)
+
+| Change |     Delta |      % |          Time |   Samples | Caller                                            | Location                                                                         |
+| -----: | --------: | -----: | ------------: | --------: | ------------------------------------------------- | -------------------------------------------------------------------------------- |
+|  -7.0% | -193.43ms | 100.0% | 2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper#number_to_delimited` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb` |
 
 ##### `Array#each` (`<internal:array>`)
 
@@ -2278,11 +2278,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | --------------: | ------: | --------------------------- | -------------------------------------------- |
 | -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `block in <top (required)>` | `/usr/local/lib/ruby/3.4.0/bundler/setup.rb` |
 
-##### `block in <top (required)>` (`/usr/local/lib/ruby/3.4.0/bundler/setup.rb`)
+##### `Bundler::UI::Shell#silence` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
 
-| Change |    Delta |      % |            Time | Samples | Caller                          | Location                                        |
-| -----: | -------: | -----: | --------------: | ------: | ------------------------------- | ----------------------------------------------- |
-| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler::UI::Shell#with_level` | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb` |
+| Change |    Delta |      % |            Time | Samples | Caller                        | Location    |
+| -----: | -------: | -----: | --------------: | ------: | ----------------------------- | ----------- |
+| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Kernel#require [c function]` | `<unknown>` |
 
 ##### `Bundler::UI::Shell#with_level` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
 
@@ -2290,23 +2290,11 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | --------------: | ------: | ---------------------------- | ----------------------------------------------- |
 | -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler::UI::Shell#silence` | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb` |
 
-##### `Bundler::UI::Shell#silence` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
+##### `block in <top (required)>` (`/usr/local/lib/ruby/3.4.0/bundler/setup.rb`)
 
-| Change |    Delta |      % |            Time | Samples | Caller                        | Location    |
-| -----: | -------: | -----: | --------------: | ------: | ----------------------------- | ----------- |
-| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Kernel#require [c function]` | `<unknown>` |
-
-##### `block in map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `(unknown) [c function]` | `<unknown>` |
-
-##### `Gem::SpecificationRecord#map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller                                     | Location                                                     |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------------------------ | ------------------------------------------------------------ |
-| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::SpecificationRecord#installed_stubs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
+| Change |    Delta |      % |            Time | Samples | Caller                          | Location                                        |
+| -----: | -------: | -----: | --------------: | ------: | ------------------------------- | ----------------------------------------------- |
+| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler::UI::Shell#with_level` | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb` |
 
 ##### `Gem::SpecificationRecord#installed_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
 
@@ -2314,11 +2302,23 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | -------------------------------------------- | ------------------------------------------------------------ |
 | removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::SpecificationRecord#stubs_for_pattern` | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
 
-##### `block in partition_segments` (`/usr/local/lib/ruby/3.4.0/rubygems/version.rb`)
+##### `Gem::SpecificationRecord#map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Caller                    | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
-| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Array#map! [c function]` | `<unknown>` |
+|  Change |    Delta |             % |         Time | Samples | Caller                                     | Location                                                     |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------------------------ | ------------------------------------------------------------ |
+| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::SpecificationRecord#installed_stubs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
+
+##### `block in map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `(unknown) [c function]` | `<unknown>` |
+
+##### `Bundler::Definition#converge_dependencies` (`/usr/local/lib/ruby/3.4.0/bundler/definition.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller                           | Location                                          |
+| ------: | -------: | ------------: | -----------: | ------: | -------------------------------- | ------------------------------------------------- |
+| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Bundler::Definition#initialize` | `/usr/local/lib/ruby/3.4.0/bundler/definition.rb` |
 
 ##### `Gem::Requirement#none?` (`/usr/local/lib/ruby/3.4.0/rubygems/requirement.rb`)
 
@@ -2332,17 +2332,11 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
 | removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Array#each [c function]` | `<unknown>` |
 
-##### `Bundler::Definition#converge_dependencies` (`/usr/local/lib/ruby/3.4.0/bundler/definition.rb`)
+##### `block in partition_segments` (`/usr/local/lib/ruby/3.4.0/rubygems/version.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Caller                           | Location                                          |
-| ------: | -------: | ------------: | -----------: | ------: | -------------------------------- | ------------------------------------------------- |
-| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Bundler::Definition#initialize` | `/usr/local/lib/ruby/3.4.0/bundler/definition.rb` |
-
-##### `Gem::StubSpecification::StubLine#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Class#new [c function]` | `<unknown>` |
+|  Change |    Delta |             % |         Time | Samples | Caller                    | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
+| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Array#map! [c function]` | `<unknown>` |
 
 ##### `Bundler::RubygemsIntegration#default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb`)
 
@@ -2350,23 +2344,29 @@ Callers with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ------------------------------------------------------ |
 | removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `block in default_specs` | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb` |
 
-##### `block in default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Caller                 | Location                                     |
-| ------: | -------: | ------------: | -----------: | ------: | ---------------------- | -------------------------------------------- |
-| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::Index.build` | `/usr/local/lib/ruby/3.4.0/bundler/index.rb` |
-
 ##### `Bundler::Source::Rubygems#default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
 
 |  Change |    Delta |             % |         Time | Samples | Caller                            | Location                                               |
 | ------: | -------: | ------------: | -----------: | ------: | --------------------------------- | ------------------------------------------------------ |
 | removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::Source::Rubygems#specs` | `/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb` |
 
-##### `Gem::Dependency#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/dependency.rb`)
+##### `Gem::StubSpecification::StubLine#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Caller                           | Location                                          |
-| ------: | -------: | ------------: | -----------: | ------: | -------------------------------- | ------------------------------------------------- |
-| removed | -10.04ms | 100.0% → 0.0% | 10.0ms → 0ms |   1 → 0 | `Bundler::Dependency#initialize` | `/usr/local/lib/ruby/3.4.0/bundler/dependency.rb` |
+|  Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Class#new [c function]` | `<unknown>` |
+
+##### `block in default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller                 | Location                                     |
+| ------: | -------: | ------------: | -----------: | ------: | ---------------------- | -------------------------------------------- |
+| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::Index.build` | `/usr/local/lib/ruby/3.4.0/bundler/index.rb` |
+
+##### `Bundler::Dependency#initialize` (`/usr/local/lib/ruby/3.4.0/bundler/dependency.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Caller                   | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+| removed | -10.04ms | 100.0% → 0.0% | 10.0ms → 0ms |   1 → 0 | `Class#new [c function]` | `<unknown>` |
 
 ##### `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`./app/views/statuses/index.html.erb`)
 
@@ -2451,6 +2451,12 @@ Callees with the largest change in contribution to each function's total time. I
 | +171.0% |  +13.84ms |   1.6% → 2.1% |    8.1ms → 21.9ms |   1 → 2 | `block in <class:Railtie>`   | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/railtie.rb`               |
 |     new |  +13.47ms |   0.0% → 1.3% |      0ms → 13.5ms |   0 → 1 | `block in <class:Railtie>`   | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/railtie.rb`                   |
 
+##### `Rails::Application#initialize!` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                                  | Location                                                           |
+| -----: | --------: | -----: | ----------------: | ------: | --------------------------------------- | ------------------------------------------------------------------ |
+| +86.0% | +415.34ms | 100.0% | 483.2ms → 898.6ms | 46 → 89 | `Rails::Initializable#run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+
 ##### `Rails::Initializable#run_initializers` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
 
 | Change |     Delta |              % |              Time | Samples | Callee                            | Location                                                         |
@@ -2458,17 +2464,62 @@ Callees with the largest change in contribution to each function's total time. I
 | +83.5% | +403.38ms | 100.0% → 98.7% | 483.2ms → 886.6ms | 46 → 88 | `TSort#tsort_each`                | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                |
 |    new |  +11.96ms |    0.0% → 1.3% |      0ms → 12.0ms |   0 → 1 | `Rails::Application#initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb` |
 
-##### `Rails::Application#initialize!` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/application.rb`)
+##### `Method#call [c function]` (`<unknown>`)
 
-| Change |     Delta |      % |              Time | Samples | Callee                                  | Location                                                           |
-| -----: | --------: | -----: | ----------------: | ------: | --------------------------------------- | ------------------------------------------------------------------ |
-| +86.0% | +415.34ms | 100.0% | 483.2ms → 898.6ms | 46 → 89 | `Rails::Initializable#run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+| Change |     Delta |           % |              Time | Samples | Callee                                              | Location                                                           |
+| -----: | --------: | ----------: | ----------------: | ------: | --------------------------------------------------- | ------------------------------------------------------------------ |
+| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `Rails::Initializable::Collection#each`             | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `Rails::Initializable::Collection#tsort_each_child` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
+
+##### `Rails::Initializable::Collection#each` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                    | Location    |
+| -----: | --------: | -----: | ----------------: | ------: | ------------------------- | ----------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Array#each [c function]` | `<unknown>` |
 
 ##### `Rails::Initializable::Initializer#run` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
 
 | Change |     Delta |      % |              Time | Samples | Callee                                   | Location    |
 | -----: | --------: | -----: | ----------------: | ------: | ---------------------------------------- | ----------- |
 | +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `BasicObject#instance_exec [c function]` | `<unknown>` |
+
+##### `TSort#tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee             | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `TSort.each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                     | Location    |
+| -----: | --------: | -----: | ----------------: | ------: | -------------------------- | ----------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Method#call [c function]` | `<unknown>` |
+
+##### `TSort.each_strongly_connected_component_from` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |              % |              Time | Samples | Callee                                                       | Location                                          |
+| -----: | --------: | -------------: | ----------------: | ------: | ------------------------------------------------------------ | ------------------------------------------------- |
+| +81.7% | +394.59ms | 100.0% → 99.0% | 483.2ms → 877.8ms | 46 → 87 | `block (2 levels) in each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `Method#call [c function]`                                   | `<unknown>`                                       |
+|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block (2 levels) in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `TSort.tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                                    | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | ----------------------------------------- | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `block (2 levels) in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | --------------------- | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
+
+##### `block in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
+
+| Change |     Delta |      % |              Time | Samples | Callee                                         | Location                                          |
+| -----: | --------: | -----: | ----------------: | ------: | ---------------------------------------------- | ------------------------------------------------- |
+| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
 
 ##### `block in run_initializers` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
 
@@ -2481,57 +2532,6 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |     Delta |      % |              Time | Samples | Callee                      | Location                                                           |
 | -----: | --------: | -----: | ----------------: | ------: | --------------------------- | ------------------------------------------------------------------ |
 | +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in run_initializers` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
-
-##### `block (2 levels) in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee                | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | --------------------- | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `block in tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort.each_strongly_connected_component_from` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |              % |              Time | Samples | Callee                                                       | Location                                          |
-| -----: | --------: | -------------: | ----------------: | ------: | ------------------------------------------------------------ | ------------------------------------------------- |
-| +81.7% | +394.59ms | 100.0% → 99.0% | 483.2ms → 877.8ms | 46 → 87 | `block (2 levels) in each_strongly_connected_component`      | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `block (2 levels) in each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-|    new |   +8.79ms |    0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `Method#call [c function]`                                   | `<unknown>`                                       |
-
-##### `block in each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee                                         | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | ---------------------------------------------- | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component_from` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `Rails::Initializable::Collection#each` (`/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee                    | Location    |
-| -----: | --------: | -----: | ----------------: | ------: | ------------------------- | ----------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Array#each [c function]` | `<unknown>` |
-
-##### `Method#call [c function]` (`<unknown>`)
-
-| Change |     Delta |           % |              Time | Samples | Callee                                              | Location                                                           |
-| -----: | --------: | ----------: | ----------------: | ------: | --------------------------------------------------- | ------------------------------------------------------------------ |
-| +83.5% | +403.38ms |      100.0% | 483.2ms → 886.6ms | 46 → 88 | `Rails::Initializable::Collection#each`             | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
-|    new |   +8.79ms | 0.0% → 1.0% |       0ms → 8.8ms |   0 → 1 | `Rails::Initializable::Collection#tsort_each_child` | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/initializable.rb` |
-
-##### `TSort.each_strongly_connected_component` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee                     | Location    |
-| -----: | --------: | -----: | ----------------: | ------: | -------------------------- | ----------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `Method#call [c function]` | `<unknown>` |
-
-##### `TSort.tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee                                    | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | ----------------------------------------- | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
-
-##### `TSort#tsort_each` (`/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`)
-
-| Change |     Delta |      % |              Time | Samples | Callee             | Location                                          |
-| -----: | --------: | -----: | ----------------: | ------: | ------------------ | ------------------------------------------------- |
-| +83.5% | +403.38ms | 100.0% | 483.2ms → 886.6ms | 46 → 88 | `TSort.tsort_each` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb` |
 
 ##### `Nokogiri::HTML5::DocumentFragment#initialize` (`/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/html5/document_fragment.rb`)
 
@@ -2548,10 +2548,10 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |     Delta |             % |              Time | Samples | Callee                                       | Location                                                                   |
 | -----: | --------: | ------------: | ----------------: | ------: | -------------------------------------------- | -------------------------------------------------------------------------- |
 | +83.5% | +403.38ms | 87.4% → 94.4% | 483.2ms → 886.6ms | 46 → 88 | `block in each_strongly_connected_component` | `/usr/local/bundle/gems/tsort-0.2.0/lib/tsort.rb`                          |
-| +67.5% | +203.68ms | 54.6% → 53.8% | 301.5ms → 505.2ms | 30 → 50 | `block in eager_load!`                       | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_source.rb`            |
 | +67.5% | +203.68ms | 54.6% → 53.8% | 301.5ms → 505.2ms | 30 → 50 | `TZInfo.eager_load!`                         | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo.rb`                        |
-| +96.7% |  +28.69ms |   5.4% → 6.2% |   29.7ms → 58.4ms |   2 → 6 | `block in ls`                                | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb` |
+| +67.5% | +203.68ms | 54.6% → 53.8% | 301.5ms → 505.2ms | 30 → 50 | `block in eager_load!`                       | `/usr/local/bundle/gems/tzinfo-2.0.6/lib/tzinfo/data_source.rb`            |
 | +96.7% |  +28.69ms |   5.4% → 6.2% |   29.7ms → 58.4ms |   2 → 6 | `block in eager_load_all`                    | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader.rb`             |
+| +96.7% |  +28.69ms |   5.4% → 6.2% |   29.7ms → 58.4ms |   2 → 6 | `block in ls`                                | `/usr/local/bundle/gems/zeitwerk-2.8.3/lib/zeitwerk/loader/file_system.rb` |
 
 ##### `Enumerable#map [c function]` (`<unknown>`)
 
@@ -2734,35 +2734,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | ------------------------------------- | ------------------------------------------- |
 |    new | +13.33ms | 0.0% → 100.0% | 0ms → 13.3ms |   0 → 1 | `block (2 levels) in replace_require` | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb` |
 
-##### `Gem::PathSupport#expand` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
+##### `Gem.clear_paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Callee                       | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ---------------------------- | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `File.realpath [c function]` | `<unknown>` |
-
-##### `block in split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Callee                    | Location                                             |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ---------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::PathSupport#expand` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
-
-##### `Gem::PathSupport#split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Array#map [c function]` | `<unknown>` |
-
-##### `Gem::PathSupport#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Callee                            | Location                                             |
-| -----: | -------: | ------------: | -----------: | ------: | --------------------------------- | ---------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::PathSupport#split_gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
-
-##### `Gem.paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
-
-| Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Class#new [c function]` | `<unknown>` |
+| Change |    Delta |             % |         Time | Samples | Callee                     | Location                                              |
+| -----: | -------: | ------------: | -----------: | ------: | -------------------------- | ----------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.reset` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
 ##### `Gem.path` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
@@ -2770,23 +2746,29 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | ----------- | --------------------------------------- |
 |    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.paths` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
 
-##### `Gem::Specification.gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem.paths` (`/usr/local/lib/ruby/3.4.0/rubygems.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Callee     | Location                                |
-| -----: | -------: | ------------: | -----------: | ------: | ---------- | --------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.path` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
+| Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Class#new [c function]` | `<unknown>` |
 
-##### `Gem::Specification.dirs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem::PathSupport#expand` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Callee                        | Location                                              |
-| -----: | -------: | ------------: | -----------: | ------: | ----------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+| Change |    Delta |             % |         Time | Samples | Callee                       | Location    |
+| -----: | -------: | ------------: | -----------: | ------: | ---------------------------- | ----------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `File.realpath [c function]` | `<unknown>` |
 
-##### `Gem::Specification.specification_record` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+##### `Gem::PathSupport#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
 
-| Change |    Delta |             % |         Time | Samples | Callee                    | Location                                              |
-| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.dirs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+| Change |    Delta |             % |         Time | Samples | Callee                            | Location                                             |
+| -----: | -------: | ------------: | -----------: | ------: | --------------------------------- | ---------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::PathSupport#split_gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb` |
+
+##### `Gem::PathSupport#split_gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/path_support.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Array#map [c function]` | `<unknown>` |
 
 ##### `Gem::Specification.all=` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
 
@@ -2794,11 +2776,29 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -----------: | ------: | ----------------------------------------- | ----------------------------------------------------- |
 |    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.specification_record` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
-##### `block in stub_rubygems` (`/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb`)
+##### `Gem::Specification.dirs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Callee                        | Location                                              |
+| -----: | -------: | ------------: | -----------: | ------: | ----------------------------- | ----------------------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.gem_path` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+
+##### `Gem::Specification.gem_path` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Callee     | Location                                |
+| -----: | -------: | ------------: | -----------: | ------: | ---------- | --------------------------------------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem.path` | `/usr/local/lib/ruby/3.4.0/rubygems.rb` |
+
+##### `Gem::Specification.reset` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
+
+| Change |    Delta |             % |         Time | Samples | Callee                    | Location    |
+| -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Array#each [c function]` | `<unknown>` |
+
+##### `Gem::Specification.specification_record` (`/usr/local/lib/ruby/3.4.0/rubygems/specification.rb`)
 
 | Change |    Delta |             % |         Time | Samples | Callee                    | Location                                              |
 | -----: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------------------------------------------------- |
-|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.all=` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+|    new | +10.13ms | 0.0% → 100.0% | 0ms → 10.1ms |   0 → 1 | `Gem::Specification.dirs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
 ##### `block (2 levels) in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`./app/views/statuses/index.html.erb`)
 
@@ -2933,6 +2933,12 @@ Callees with the largest change in contribution to each function's total time. I
 |     new |  +32.21ms |   0.0% → 1.4% |   0ms → 32.2ms |     0 → 3 | `Array#compact [c function]`                                                | `<unknown>`                                                                                                    |
 | +324.1% |  +30.04ms |   0.4% → 1.7% | 9.3ms → 39.3ms |     1 → 4 | `Integer#to_s [c function]`                                                 | `<unknown>`                                                                                                    |
 
+##### `Loofah::Scrubber#traverse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
+
+| Change |     Delta |      % |          Time |   Samples | Callee                                              | Location                                                      |
+| -----: | --------: | -----: | ------------: | --------: | --------------------------------------------------- | ------------------------------------------------------------- |
+|  -6.4% | -204.11ms | 100.0% | 3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
+
 ##### `Loofah::Scrubber#traverse_conditionally_bottom_up` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
 
 | Change |     Delta |             % |              Time |   Samples | Callee                                      | Location                                                                                |
@@ -2940,12 +2946,6 @@ Callees with the largest change in contribution to each function's total time. I
 | -38.4% | -252.84ms | 20.6% → 13.6% | 659.0ms → 406.1ms |   64 → 39 | `Nokogiri::XML::Node#children [c function]` | `<unknown>`                                                                             |
 | +14.1% |  +80.11ms | 17.8% → 21.7% | 569.9ms → 650.0ms |   56 → 65 | `Nokogiri::XML::NodeSet#each`               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb` |
 |  -1.1% |  -25.12ms | 69.8% → 73.7% |     2.23s → 2.21s | 216 → 210 | `Rails::HTML::PermitScrubber#scrub`         | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb`         |
-
-##### `Loofah::Scrubber#traverse` (`/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb`)
-
-| Change |     Delta |      % |          Time |   Samples | Callee                                              | Location                                                      |
-| -----: | --------: | -----: | ------------: | --------: | --------------------------------------------------- | ------------------------------------------------------------- |
-|  -6.4% | -204.11ms | 100.0% | 3.20s → 2.99s | 310 → 287 | `Loofah::Scrubber#traverse_conditionally_bottom_up` | `/usr/local/bundle/gems/loofah-2.25.3/lib/loofah/scrubber.rb` |
 
 ##### `Kernel#public_send [c function]` (`<unknown>`)
 
@@ -3000,18 +3000,18 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | --------: | -------------: | ---------------: | ------: | -------------------------- | ----------- |
 | -84.3% | -153.99ms | 81.7% → 100.0% | 182.7ms → 28.7ms |  17 → 3 | `Hash#except [c function]` | `<unknown>` |
 
+##### `ActiveSupport::NumberHelper#number_to_delimited` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb`)
+
+| Change |     Delta |      % |          Time |   Samples | Callee                                                 | Location                                                                                          |
+| -----: | --------: | -----: | ------------: | --------: | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+|  -7.0% | -193.43ms | 100.0% | 2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper::NumberConverter.convert` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
+
 ##### `ActiveSupport::NumberHelper::NumberConverter.convert` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb`)
 
 | Change |     Delta |             % |             Time |   Samples | Callee                                                 | Location                                                                                          |
 | -----: | --------: | ------------: | ---------------: | --------: | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 |  -8.4% | -225.99ms | 96.7% → 95.2% |    2.68s → 2.46s | 258 → 232 | `ActiveSupport::NumberHelper::NumberConverter#execute` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
 | +24.5% |  +22.19ms |   3.3% → 4.4% | 90.5ms → 112.7ms |    9 → 12 | `Class#new [c function]`                               | `<unknown>`                                                                                       |
-
-##### `ActiveSupport::NumberHelper#number_to_delimited` (`/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb`)
-
-| Change |     Delta |      % |          Time |   Samples | Callee                                                 | Location                                                                                          |
-| -----: | --------: | -----: | ------------: | --------: | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-|  -7.0% | -193.43ms | 100.0% | 2.77s → 2.58s | 267 → 245 | `ActiveSupport::NumberHelper::NumberConverter.convert` | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_converter.rb` |
 
 ##### `Array#each` (`<internal:array>`)
 
@@ -3043,11 +3043,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -18.9% | -9.44ms | 62.0% → 58.0% | 49.9ms → 40.4ms |   5 → 4 | `Bundler.definition`     | `/usr/local/lib/ruby/3.4.0/bundler.rb`         |
 |  -4.4% | -1.36ms | 38.0% → 42.0% | 30.6ms → 29.2ms |       3 | `Bundler::Runtime#setup` | `/usr/local/lib/ruby/3.4.0/bundler/runtime.rb` |
 
-##### `block in <top (required)>` (`/usr/local/lib/ruby/3.4.0/bundler/setup.rb`)
+##### `Bundler::UI::Shell#silence` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
 
-| Change |    Delta |      % |            Time | Samples | Callee          | Location                               |
-| -----: | -------: | -----: | --------------: | ------: | --------------- | -------------------------------------- |
-| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler.setup` | `/usr/local/lib/ruby/3.4.0/bundler.rb` |
+| Change |    Delta |      % |            Time | Samples | Callee                          | Location                                        |
+| -----: | -------: | -----: | --------------: | ------: | ------------------------------- | ----------------------------------------------- |
+| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler::UI::Shell#with_level` | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb` |
 
 ##### `Bundler::UI::Shell#with_level` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
 
@@ -3055,23 +3055,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | -----: | --------------: | ------: | --------------------------- | -------------------------------------------- |
 | -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `block in <top (required)>` | `/usr/local/lib/ruby/3.4.0/bundler/setup.rb` |
 
-##### `Bundler::UI::Shell#silence` (`/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb`)
+##### `block in <top (required)>` (`/usr/local/lib/ruby/3.4.0/bundler/setup.rb`)
 
-| Change |    Delta |      % |            Time | Samples | Callee                          | Location                                        |
-| -----: | -------: | -----: | --------------: | ------: | ------------------------------- | ----------------------------------------------- |
-| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler::UI::Shell#with_level` | `/usr/local/lib/ruby/3.4.0/bundler/ui/shell.rb` |
-
-##### `block in map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Callee                                | Location                                              |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------------------- | ----------------------------------------------------- |
-| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::Specification.gemspec_stubs_in` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
-
-##### `Gem::SpecificationRecord#map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Callee                             | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ---------------------------------- | ----------- |
-| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Enumerable#flat_map [c function]` | `<unknown>` |
+| Change |    Delta |      % |            Time | Samples | Callee          | Location                               |
+| -----: | -------: | -----: | --------------: | ------: | --------------- | -------------------------------------- |
+| -13.4% | -10.80ms | 100.0% | 80.5ms → 69.7ms |   8 → 7 | `Bundler.setup` | `/usr/local/lib/ruby/3.4.0/bundler.rb` |
 
 ##### `Gem::SpecificationRecord#installed_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
 
@@ -3079,11 +3067,23 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | ------------------------------------ | ------------------------------------------------------------ |
 | removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::SpecificationRecord#map_stubs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb` |
 
-##### `block in partition_segments` (`/usr/local/lib/ruby/3.4.0/rubygems/version.rb`)
+##### `Gem::SpecificationRecord#map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Callee                     | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | -------------------------- | ----------- |
-| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `String#to_i [c function]` | `<unknown>` |
+|  Change |    Delta |             % |         Time | Samples | Callee                             | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ---------------------------------- | ----------- |
+| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Enumerable#flat_map [c function]` | `<unknown>` |
+
+##### `block in map_stubs` (`/usr/local/lib/ruby/3.4.0/rubygems/specification_record.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Callee                                | Location                                              |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------------------- | ----------------------------------------------------- |
+| removed | -10.56ms | 100.0% → 0.0% | 10.6ms → 0ms |       1 | `Gem::Specification.gemspec_stubs_in` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
+
+##### `Bundler::Definition#converge_dependencies` (`/usr/local/lib/ruby/3.4.0/bundler/definition.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Callee                    | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
+| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Array#each [c function]` | `<unknown>` |
 
 ##### `Gem::Requirement#none?` (`/usr/local/lib/ruby/3.4.0/rubygems/requirement.rb`)
 
@@ -3097,17 +3097,11 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | ------------------------------- | -------------------------------------------------- |
 | removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Gem::Dependency#matches_spec?` | `/usr/local/lib/ruby/3.4.0/rubygems/dependency.rb` |
 
-##### `Bundler::Definition#converge_dependencies` (`/usr/local/lib/ruby/3.4.0/bundler/definition.rb`)
+##### `block in partition_segments` (`/usr/local/lib/ruby/3.4.0/rubygems/version.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Callee                    | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------- | ----------- |
-| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `Array#each [c function]` | `<unknown>` |
-
-##### `Gem::StubSpecification::StubLine#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`)
-
-|  Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
-| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
-| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `String#[] [c function]` | `<unknown>` |
+|  Change |    Delta |             % |         Time | Samples | Callee                     | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | -------------------------- | ----------- |
+| removed | -10.42ms | 100.0% → 0.0% | 10.4ms → 0ms |   1 → 0 | `String#to_i [c function]` | `<unknown>` |
 
 ##### `Bundler::RubygemsIntegration#default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb`)
 
@@ -3115,17 +3109,29 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | -------: | ------------: | -----------: | ------: | ---------------------------------- | ----------------------------------------------------- |
 | removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Gem::Specification.default_stubs` | `/usr/local/lib/ruby/3.4.0/rubygems/specification.rb` |
 
+##### `Bundler::Source::Rubygems#default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Callee                 | Location                                     |
+| ------: | -------: | ------------: | -----------: | ------: | ---------------------- | -------------------------------------------- |
+| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::Index.build` | `/usr/local/lib/ruby/3.4.0/bundler/index.rb` |
+
+##### `Gem::StubSpecification::StubLine#initialize` (`/usr/local/lib/ruby/3.4.0/rubygems/stub_specification.rb`)
+
+|  Change |    Delta |             % |         Time | Samples | Callee                   | Location    |
+| ------: | -------: | ------------: | -----------: | ------: | ------------------------ | ----------- |
+| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `String#[] [c function]` | `<unknown>` |
+
 ##### `block in default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
 
 |  Change |    Delta |             % |         Time | Samples | Callee                                       | Location                                                    |
 | ------: | -------: | ------------: | -----------: | ------: | -------------------------------------------- | ----------------------------------------------------------- |
 | removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::RubygemsIntegration#default_specs` | `/usr/local/lib/ruby/3.4.0/bundler/rubygems_integration.rb` |
 
-##### `Bundler::Source::Rubygems#default_specs` (`/usr/local/lib/ruby/3.4.0/bundler/source/rubygems.rb`)
+##### `Bundler::Dependency#initialize` (`/usr/local/lib/ruby/3.4.0/bundler/dependency.rb`)
 
-|  Change |    Delta |             % |         Time | Samples | Callee                 | Location                                     |
-| ------: | -------: | ------------: | -----------: | ------: | ---------------------- | -------------------------------------------- |
-| removed | -10.32ms | 100.0% → 0.0% | 10.3ms → 0ms |   1 → 0 | `Bundler::Index.build` | `/usr/local/lib/ruby/3.4.0/bundler/index.rb` |
+|  Change |    Delta |             % |         Time | Samples | Callee                       | Location                                           |
+| ------: | -------: | ------------: | -----------: | ------: | ---------------------------- | -------------------------------------------------- |
+| removed | -10.04ms | 100.0% → 0.0% | 10.0ms → 0ms |   1 → 0 | `Gem::Dependency#initialize` | `/usr/local/lib/ruby/3.4.0/rubygems/dependency.rb` |
 
 ##### `block in _app_views_statuses_index_html_erb___4544376073180091116_3128` (`./app/views/statuses/index.html.erb`)
 

@@ -27,8 +27,8 @@ Functions with the most bytes retained within the function body, excluding calle
 |  2.9% |  232 KiB | `json_decode`                                                         | `<unknown>`                                                                             |
 |  0.8% |   68 KiB | `include`                                                             | `./composer/src/Composer/Command/BumpCommand.php`                                       |
 |  0.8% | 67.1 KiB | `Composer\Autoload\AutoloadGenerator::getStaticFile`                  | `./composer/src/Composer/Autoload/AutoloadGenerator.php`                                |
-|  0.8% |   64 KiB | `JsonSchema\Constraints\Constraint::checkString`                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php` |
 |  0.8% |   64 KiB | `Composer\EventDispatcher\EventDispatcher::dispatch`                  | `./composer/src/Composer/EventDispatcher/EventDispatcher.php`                           |
+|  0.8% |   64 KiB | `JsonSchema\Constraints\Constraint::checkString`                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php` |
 |  0.7% | 52.8 KiB | `file_get_contents`                                                   | `<unknown>`                                                                             |
 |  0.4% | 33.1 KiB | `JsonSchema\SchemaStorage::expandRefs`                                | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`          |
 |  0.4% | 33.1 KiB | `ComposerAutoloaderInitComposerPhar1724333316::loadClassLoader`       | `./composer/vendor/composer/autoload_real.php`                                          |
@@ -93,10 +93,10 @@ Categories accounting for at least 1.0% of self size.
 | 0.1% | 5.33 KiB | `include`                                            | `./composer/src/Composer/Package/CompletePackageInterface.php` |
 | 0.1% | 4.36 KiB | `include`                                            | `./composer/src/Composer/Command/CreateProjectCommand.php`     |
 | 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/AboutCommand.php`             |
+| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/HomeCommand.php`              |
 | 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/InstallCommand.php`           |
-| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/UpdateCommand.php`            |
-| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/SuggestsCommand.php`          |
-| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/RemoveCommand.php`            |
+| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/OutdatedCommand.php`          |
+| 0.1% | 4.34 KiB | `include`                                            | `./composer/src/Composer/Command/ReinstallCommand.php`         |
 
 ###### Standard library
 
@@ -131,21 +131,21 @@ Functions with the most bytes retained within the function and its callees, excl
 | -----: | -------: | --------------------------------------------------------------------- | -------------------------------------------------------------- |
 | 100.0% | 7.82 MiB | `root`                                                                | `<unknown>`                                                    |
 |  99.8% | 7.81 MiB | `main`                                                                | `./profile-memory.php`                                         |
-|  90.1% | 7.05 MiB | `Symfony\Component\Console\Application::run`                          | `./composer/vendor/symfony/console/Application.php`            |
 |  90.1% | 7.05 MiB | `Composer\Console\Application::run`                                   | `./composer/src/Composer/Console/Application.php`              |
+|  90.1% | 7.05 MiB | `Symfony\Component\Console\Application::run`                          | `./composer/vendor/symfony/console/Application.php`            |
 |  90.1% | 7.05 MiB | `Composer\Console\Application::doRun`                                 | `./composer/src/Composer/Console/Application.php`              |
 |  89.8% | 7.03 MiB | `Composer\Autoload\ClassLoader::loadClass`                            | `./composer/vendor/composer/ClassLoader.php`                   |
 |  88.8% | 6.95 MiB | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `./composer/vendor/composer/ClassLoader.php:575`               |
 |  59.8% | 4.68 MiB | `Symfony\Component\Console\Application::doRun`                        | `./composer/vendor/symfony/console/Application.php`            |
-|  59.7% | 4.67 MiB | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`        |
 |  59.7% | 4.67 MiB | `Symfony\Component\Console\Application::doRunCommand`                 | `./composer/vendor/symfony/console/Application.php`            |
+|  59.7% | 4.67 MiB | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`        |
 |  55.6% | 4.35 MiB | `Composer\Command\BaseCommand::initialize`                            | `./composer/src/Composer/Command/BaseCommand.php`              |
-|  55.6% | 4.35 MiB | `Composer\Factory::createComposer`                                    | `./composer/src/Composer/Factory.php`                          |
-|  55.6% | 4.35 MiB | `Composer\Factory::create`                                            | `./composer/src/Composer/Factory.php`                          |
-|  55.6% | 4.35 MiB | `Composer\Console\Application::getComposer`                           | `./composer/src/Composer/Console/Application.php`              |
 |  55.6% | 4.35 MiB | `Composer\Command\BaseCommand::tryComposer`                           | `./composer/src/Composer/Command/BaseCommand.php`              |
-|  24.2% |  1.9 MiB | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`            |
+|  55.6% | 4.35 MiB | `Composer\Console\Application::getComposer`                           | `./composer/src/Composer/Console/Application.php`              |
+|  55.6% | 4.35 MiB | `Composer\Factory::create`                                            | `./composer/src/Composer/Factory.php`                          |
+|  55.6% | 4.35 MiB | `Composer\Factory::createComposer`                                    | `./composer/src/Composer/Factory.php`                          |
 |  24.2% |  1.9 MiB | `Symfony\Component\Console\Application::find`                         | `./composer/vendor/symfony/console/Application.php`            |
+|  24.2% |  1.9 MiB | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`            |
 |  23.8% | 1.86 MiB | `Composer\Console\Application::getDefaultCommands`                    | `./composer/src/Composer/Console/Application.php`              |
 |  12.0% |  961 KiB | `Composer\Package\Loader\RootPackageLoader::load`                     | `./composer/src/Composer/Package/Loader/RootPackageLoader.php` |
 |  12.0% |  960 KiB | `Composer\Factory::createHttpDownloader`                              | `./composer/src/Composer/Factory.php`                          |
@@ -162,12 +162,12 @@ Categories accounting for at least 1.0% of self size.
 | 89.8% | 7.03 MiB | `Composer\Autoload\ClassLoader::loadClass`                            | `./composer/vendor/composer/ClassLoader.php`                                                  |
 | 88.8% | 6.95 MiB | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `./composer/vendor/composer/ClassLoader.php:575`                                              |
 | 59.8% | 4.68 MiB | `Symfony\Component\Console\Application::doRun`                        | `./composer/vendor/symfony/console/Application.php`                                           |
-| 59.7% | 4.67 MiB | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`                                       |
 | 59.7% | 4.67 MiB | `Symfony\Component\Console\Application::doRunCommand`                 | `./composer/vendor/symfony/console/Application.php`                                           |
-| 24.2% |  1.9 MiB | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`                                           |
+| 59.7% | 4.67 MiB | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`                                       |
 | 24.2% |  1.9 MiB | `Symfony\Component\Console\Application::find`                         | `./composer/vendor/symfony/console/Application.php`                                           |
-|  7.3% |  581 KiB | `JsonSchema\Validator::validate`                                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
+| 24.2% |  1.9 MiB | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`                                           |
 |  7.3% |  581 KiB | `JsonSchema\Validator::check`                                         | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
+|  7.3% |  581 KiB | `JsonSchema\Validator::validate`                                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
 |  7.0% |  560 KiB | `JsonSchema\Constraints\Constraint::checkUndefined`                   | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`       |
 |  7.0% |  560 KiB | `JsonSchema\Constraints\SchemaConstraint::check`                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php` |
 |  4.4% |  350 KiB | `JsonSchema\SchemaStorage::addSchema`                                 | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`                |
@@ -187,10 +187,10 @@ Categories accounting for at least 1.0% of self size.
 | 90.1% | 7.05 MiB | `Composer\Console\Application::run`                        | `./composer/src/Composer/Console/Application.php`              |
 | 90.1% | 7.05 MiB | `Composer\Console\Application::doRun`                      | `./composer/src/Composer/Console/Application.php`              |
 | 55.6% | 4.35 MiB | `Composer\Command\BaseCommand::initialize`                 | `./composer/src/Composer/Command/BaseCommand.php`              |
-| 55.6% | 4.35 MiB | `Composer\Factory::createComposer`                         | `./composer/src/Composer/Factory.php`                          |
-| 55.6% | 4.35 MiB | `Composer\Factory::create`                                 | `./composer/src/Composer/Factory.php`                          |
-| 55.6% | 4.35 MiB | `Composer\Console\Application::getComposer`                | `./composer/src/Composer/Console/Application.php`              |
 | 55.6% | 4.35 MiB | `Composer\Command\BaseCommand::tryComposer`                | `./composer/src/Composer/Command/BaseCommand.php`              |
+| 55.6% | 4.35 MiB | `Composer\Console\Application::getComposer`                | `./composer/src/Composer/Console/Application.php`              |
+| 55.6% | 4.35 MiB | `Composer\Factory::create`                                 | `./composer/src/Composer/Factory.php`                          |
+| 55.6% | 4.35 MiB | `Composer\Factory::createComposer`                         | `./composer/src/Composer/Factory.php`                          |
 | 23.8% | 1.86 MiB | `Composer\Console\Application::getDefaultCommands`         | `./composer/src/Composer/Console/Application.php`              |
 | 12.0% |  961 KiB | `Composer\Package\Loader\RootPackageLoader::load`          | `./composer/src/Composer/Package/Loader/RootPackageLoader.php` |
 | 12.0% |  960 KiB | `Composer\Factory::createHttpDownloader`                   | `./composer/src/Composer/Factory.php`                          |
@@ -239,17 +239,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----: | ------ | ----------- |
 | 100.0% | 7.81 MiB |     1 | `root` | `<unknown>` |
 
-###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |     Size | Calls | Caller                              | Location                                          |
-| -----: | -------: | ----: | ----------------------------------- | ------------------------------------------------- |
-| 100.0% | 7.05 MiB |     1 | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
-
 ###### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
 
 |      % |     Size | Calls | Caller | Location               |
 | -----: | -------: | ----: | ------ | ---------------------- |
 | 100.0% | 7.05 MiB |     1 | `main` | `./profile-memory.php` |
+
+###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % |     Size | Calls | Caller                              | Location                                          |
+| -----: | -------: | ----: | ----------------------------------- | ------------------------------------------------- |
+| 100.0% | 7.05 MiB |     1 | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
@@ -279,23 +279,41 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ----: | ------------------------------------- | ------------------------------------------------- |
 | 100.0% | 4.68 MiB |     1 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
-###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
-
-|      % |     Size | Calls | Caller                                                | Location                                            |
-| -----: | -------: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 4.67 MiB |     1 | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
-
 ###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
 
 |      % |     Size | Calls | Caller                                         | Location                                            |
 | -----: | -------: | ----: | ---------------------------------------------- | --------------------------------------------------- |
 | 100.0% | 4.67 MiB |     1 | `Symfony\Component\Console\Application::doRun` | `./composer/vendor/symfony/console/Application.php` |
 
+###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
+
+|      % |     Size | Calls | Caller                                                | Location                                            |
+| -----: | -------: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 4.67 MiB |     1 | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
+
 ###### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
 
 |      % |     Size | Calls | Caller                                           | Location                                                |
 | -----: | -------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
 | 100.0% | 4.35 MiB |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
+
+###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % |     Size | Calls | Caller                                     | Location                                          |
+| -----: | -------: | ----: | ------------------------------------------ | ------------------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Command\BaseCommand::initialize` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
+
+|      % |     Size | Calls | Caller                                      | Location                                          |
+| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % |     Size | Calls | Caller                                      | Location                                          |
+| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
 
@@ -304,23 +322,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 4.35 MiB |     1 | `Composer\Factory::create`               | `./composer/src/Composer/Factory.php` |
 |      — |        — |     1 | `Composer\Factory::createGlobalComposer` | `./composer/src/Composer/Factory.php` |
 
-###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
 
-|      % |     Size | Calls | Caller                                      | Location                                          |
-| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
-
-###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |     Size | Calls | Caller                                      | Location                                          |
-| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
-
-###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % |     Size | Calls | Caller                                     | Location                                          |
-| -----: | -------: | ----: | ------------------------------------------ | ------------------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Command\BaseCommand::initialize` | `./composer/src/Composer/Command/BaseCommand.php` |
+|      % |    Size | Calls | Caller                                | Location                                          |
+| -----: | ------: | ----: | ------------------------------------- | ------------------------------------------------- |
+| 100.0% | 1.9 MiB |     2 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Symfony\Component\Console\Application::init` (`./composer/vendor/symfony/console/Application.php`)
 
@@ -328,12 +334,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ----: | --------------------------------------------- | --------------------------------------------------- |
 | 100.0% | 1.9 MiB |     3 | `Symfony\Component\Console\Application::find` | `./composer/vendor/symfony/console/Application.php` |
 |      — |       — |    34 | `Symfony\Component\Console\Application::add`  | `./composer/vendor/symfony/console/Application.php` |
-
-###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |    Size | Calls | Caller                                | Location                                          |
-| -----: | ------: | ----: | ------------------------------------- | ------------------------------------------------- |
-| 100.0% | 1.9 MiB |     2 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Console\Application::getDefaultCommands` (`./composer/src/Composer/Console/Application.php`)
 
@@ -377,17 +377,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | ----: | ------------------------------------------- | ------------------------------------------------- |
 | 100.0% | 678 KiB |     1 | `Composer\Util\HttpDownloader::__construct` | `./composer/src/Composer/Util/HttpDownloader.php` |
 
-###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
-
-|      % |    Size | Calls | Caller                        | Location                                                                   |
-| -----: | ------: | ----: | ----------------------------- | -------------------------------------------------------------------------- |
-| 100.0% | 581 KiB |     1 | `JsonSchema\Validator::check` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
-
 ###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
 
 |      % |    Size | Calls | Caller                                       | Location                                    |
 | -----: | ------: | ----: | -------------------------------------------- | ------------------------------------------- |
 | 100.0% | 581 KiB |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./composer/src/Composer/Json/JsonFile.php` |
+
+###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
+
+|      % |    Size | Calls | Caller                        | Location                                                                   |
+| -----: | ------: | ----: | ----------------------------- | -------------------------------------------------------------------------- |
+| 100.0% | 581 KiB |     1 | `JsonSchema\Validator::check` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
 
 ###### `JsonSchema\Constraints\Constraint::checkUndefined` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`)
 
@@ -532,8 +532,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 |     % |  Size | Calls | Caller                                        | Location                                            |
 | ----: | ----: | ----: | --------------------------------------------- | --------------------------------------------------- |
-| 50.0% | 376 B |     1 | `Composer\Util\RemoteFilesystem::__construct` | `./composer/src/Composer/Util/RemoteFilesystem.php` |
 | 50.0% | 376 B |     1 | `Composer\Util\HttpDownloader::__construct`   | `./composer/src/Composer/Util/HttpDownloader.php`   |
+| 50.0% | 376 B |     1 | `Composer\Util\RemoteFilesystem::__construct` | `./composer/src/Composer/Util/RemoteFilesystem.php` |
 
 ###### `date_default_timezone_get` (`<unknown>`)
 
@@ -558,8 +558,8 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 |     % |  Size | Calls | Caller                                                 | Location                                                      |
 | ----: | ----: | ----: | ------------------------------------------------------ | ------------------------------------------------------------- |
-| 50.0% | 216 B |     9 | `Seld\Signal\SignalHandler::create`                    | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
 | 50.0% | 216 B |     3 | `Composer\Installer\InstallationManager::addInstaller` | `./composer/src/Composer/Installer/InstallationManager.php`   |
+| 50.0% | 216 B |     9 | `Seld\Signal\SignalHandler::create`                    | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
 
 ###### `spl_autoload_register` (`<unknown>`)
 
@@ -637,6 +637,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  1.4% |  111 KiB |     1 | `require`                                                 | `./composer/src/bootstrap.php`                           |
 |  1.2% | 93.7 KiB |     1 | `Symfony\Component\Console\Input\ArrayInput::__construct` | `./composer/vendor/symfony/console/Input/ArrayInput.php` |
 
+###### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
+
+|      % |     Size | Calls | Callee                                       | Location                                            |
+| -----: | -------: | ----: | -------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 7.05 MiB |     1 | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
+
 ###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
 
 |      % |     Size | Calls | Callee                                               | Location                                            |
@@ -647,21 +653,15 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  <0.1% |    256 B |     2 | `set_exception_handler`                              | `<unknown>`                                         |
 |  <0.1% |     48 B |     1 | `Symfony\Component\Console\Terminal::getHeight`      | `./composer/vendor/symfony/console/Terminal.php`    |
 
-###### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |     Size | Calls | Callee                                       | Location                                            |
-| -----: | -------: | ----: | -------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 7.05 MiB |     1 | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
-
 ###### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
-|     % |     Size | Calls | Callee                                                    | Location                                                 |
-| ----: | -------: | ----: | --------------------------------------------------------- | -------------------------------------------------------- |
-| 66.4% | 4.68 MiB |     1 | `Symfony\Component\Console\Application::doRun`            | `./composer/vendor/symfony/console/Application.php`      |
-| 26.9% |  1.9 MiB |     2 | `Symfony\Component\Console\Application::find`             | `./composer/vendor/symfony/console/Application.php`      |
-|  6.6% |  479 KiB |     9 | `Composer\Autoload\ClassLoader::loadClass`                | `./composer/vendor/composer/ClassLoader.php`             |
-| <0.1% | 3.53 KiB |     2 | `Composer\Util\Silencer::call`                            | `./composer/src/Composer/Util/Silencer.php`              |
-| <0.1% |    376 B |     1 | `Symfony\Component\Console\Helper\HelperSet::__construct` | `./composer/vendor/symfony/console/Helper/HelperSet.php` |
+|     % |     Size | Calls | Callee                                         | Location                                            |
+| ----: | -------: | ----: | ---------------------------------------------- | --------------------------------------------------- |
+| 66.4% | 4.68 MiB |     1 | `Symfony\Component\Console\Application::doRun` | `./composer/vendor/symfony/console/Application.php` |
+| 26.9% |  1.9 MiB |     2 | `Symfony\Component\Console\Application::find`  | `./composer/vendor/symfony/console/Application.php` |
+|  6.6% |  479 KiB |     9 | `Composer\Autoload\ClassLoader::loadClass`     | `./composer/vendor/composer/ClassLoader.php`        |
+| <0.1% | 3.53 KiB |     2 | `Composer\Util\Silencer::call`                 | `./composer/src/Composer/Util/Silencer.php`         |
+| <0.1% |    376 B |     1 | `Composer\IO\ConsoleIO::__construct`           | `./composer/src/Composer/IO/ConsoleIO.php`          |
 
 ###### `Composer\Autoload\ClassLoader::loadClass` (`./composer/vendor/composer/ClassLoader.php`)
 
@@ -688,6 +688,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.1% | 4.17 KiB |     1 | `Symfony\Component\Console\Application::getDefinition` | `./composer/vendor/symfony/console/Application.php` |
 | <0.1% | 2.03 KiB |     1 | `Symfony\Component\Console\Input\Input::bind`          | `./composer/vendor/symfony/console/Input/Input.php` |
 
+###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % |     Size | Calls | Callee                                           | Location                                                |
+| -----: | -------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% | 4.67 MiB |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
+
 ###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
 
 |     % |     Size | Calls | Callee                                                                  | Location                                                  |
@@ -697,12 +703,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  0.1% | 2.97 KiB |     1 | `Symfony\Component\Console\Command\Command::mergeApplicationDefinition` | `./composer/vendor/symfony/console/Command/Command.php`   |
 | <0.1% |    792 B |     1 | `Symfony\Component\Console\Input\Input::bind`                           | `./composer/vendor/symfony/console/Input/Input.php`       |
 
-###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |     Size | Calls | Callee                                           | Location                                                |
-| -----: | -------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% | 4.67 MiB |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
-
 ###### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
 
 |     % |     Size | Calls | Callee                                               | Location                                                      |
@@ -710,6 +710,24 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 99.9% | 4.35 MiB |     1 | `Composer\Command\BaseCommand::tryComposer`          | `./composer/src/Composer/Command/BaseCommand.php`             |
 |  0.1% | 2.39 KiB |     1 | `Composer\Autoload\ClassLoader::loadClass`           | `./composer/vendor/composer/ClassLoader.php`                  |
 | <0.1% |    248 B |     1 | `Composer\EventDispatcher\EventDispatcher::dispatch` | `./composer/src/Composer/EventDispatcher/EventDispatcher.php` |
+
+###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % |     Size | Calls | Callee                                      | Location                                          |
+| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+
+###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
+
+|      % |     Size | Calls | Callee                     | Location                              |
+| -----: | -------: | ----: | -------------------------- | ------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
+
+###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % |     Size | Calls | Callee                             | Location                              |
+| -----: | -------: | ----: | ---------------------------------- | ------------------------------------- |
+| 100.0% | 4.35 MiB |     1 | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
 
 ###### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
 
@@ -721,23 +739,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 14.5% | 646 KiB |    11 | `Composer\Autoload\ClassLoader::loadClass`        | `./composer/vendor/composer/ClassLoader.php`                   |
 |  9.5% | 423 KiB |     1 | `Composer\Factory::createDownloadManager`         | `./composer/src/Composer/Factory.php`                          |
 
-###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
 
-|      % |     Size | Calls | Callee                             | Location                              |
-| -----: | -------: | ----: | ---------------------------------- | ------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
-
-###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |     Size | Calls | Callee                     | Location                              |
-| -----: | -------: | ----: | -------------------------- | ------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
-
-###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % |     Size | Calls | Callee                                      | Location                                          |
-| -----: | -------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 4.35 MiB |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+|      % |    Size | Calls | Callee                                        | Location                                            |
+| -----: | ------: | ----: | --------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 1.9 MiB |     3 | `Symfony\Component\Console\Application::init` | `./composer/vendor/symfony/console/Application.php` |
 
 ###### `Symfony\Component\Console\Application::init` (`./composer/vendor/symfony/console/Application.php`)
 
@@ -745,12 +751,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ----: | -------: | ----: | -------------------------------------------------- | --------------------------------------------------- |
 | 98.2% | 1.86 MiB |     1 | `Composer\Console\Application::getDefaultCommands` | `./composer/src/Composer/Console/Application.php`   |
 |     — |        — |    34 | `Symfony\Component\Console\Application::add`       | `./composer/vendor/symfony/console/Application.php` |
-
-###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |    Size | Calls | Callee                                        | Location                                            |
-| -----: | ------: | ----: | --------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.9 MiB |     3 | `Symfony\Component\Console\Application::init` | `./composer/vendor/symfony/console/Application.php` |
 
 ###### `Composer\Console\Application::getDefaultCommands` (`./composer/src/Composer/Console/Application.php`)
 
@@ -809,6 +809,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  <0.1% |   152 B |     1 | `curl_multi_init`                          | `<unknown>`                                  |
 |  <0.1% |    56 B |     1 | `curl_share_init`                          | `<unknown>`                                  |
 
+###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
+
+|      % |    Size | Calls | Callee                           | Location                                                                   |
+| -----: | ------: | ----: | -------------------------------- | -------------------------------------------------------------------------- |
+| 100.0% | 581 KiB |     1 | `JsonSchema\Validator::validate` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
+
 ###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
 
 |     % |     Size | Calls | Callee                                              | Location                                                                                      |
@@ -816,12 +822,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 96.3% |  560 KiB |     1 | `JsonSchema\Constraints\SchemaConstraint::check`    | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php` |
 |  1.9% |   11 KiB |     1 | `JsonSchema\Constraints\Factory::createInstanceFor` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php`          |
 |  1.9% | 10.8 KiB |     1 | `JsonSchema\SchemaStorage::addSchema`               | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`                |
-
-###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
-
-|      % |    Size | Calls | Callee                           | Location                                                                   |
-| -----: | ------: | ----: | -------------------------------- | -------------------------------------------------------------------------- |
-| 100.0% | 581 KiB |     1 | `JsonSchema\Validator::validate` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
 
 ###### `JsonSchema\Constraints\Constraint::checkUndefined` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`)
 
@@ -984,8 +984,8 @@ Functions with the most retained blocks recorded within the function body, exclu
 |  0.2% |              57 | `require`                                                             | `./composer/vendor/symfony/polyfill-intl-grapheme/bootstrap.php`               |
 |  0.1% |              50 | `Symfony\Component\Console\Input\InputDefinition::addArgument`        | `./composer/vendor/symfony/console/Input/InputDefinition.php`                  |
 |  0.1% |              43 | `include`                                                             | `./composer/vendor/autoload.php`                                               |
-|  0.1% |              34 | `Symfony\Component\Console\Command\Command::__construct`              | `./composer/vendor/symfony/console/Command/Command.php`                        |
 |  0.1% |              34 | `Composer\Console\Application::getDefaultCommands`                    | `./composer/src/Composer/Console/Application.php`                              |
+|  0.1% |              34 | `Symfony\Component\Console\Command\Command::__construct`              | `./composer/vendor/symfony/console/Command/Command.php`                        |
 |  0.1% |              29 | `Composer\Command\UpdateCommand::configure`                           | `./composer/src/Composer/Command/UpdateCommand.php`                            |
 |  0.1% |              28 | `Composer\Command\RequireCommand::configure`                          | `./composer/src/Composer/Command/RequireCommand.php`                           |
 |  0.1% |              24 | `Composer\Command\CreateProjectCommand::configure`                    | `./composer/src/Composer/Command/CreateProjectCommand.php`                     |
@@ -998,28 +998,28 @@ Categories accounting for at least 1.0% of self retained blocks.
 
 ###### Third-party
 
-|     % | Retained blocks | Function                                                                | Location                                                                             |
-| ----: | --------------: | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 80.5% |          28,503 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}`   | `./composer/vendor/composer/ClassLoader.php:575`                                     |
-|  3.0% |           1,060 | `JsonSchema\SchemaStorage::expandRefs`                                  | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`       |
-|  0.6% |             226 | `ComposerAutoloaderInitComposerPhar1724333316::loadClassLoader`         | `./composer/vendor/composer/autoload_real.php`                                       |
-|  0.6% |             219 | `ComposerAutoloaderInitComposerPhar1724333316::getLoader`               | `./composer/vendor/composer/autoload_real.php`                                       |
-|  0.5% |             173 | `require`                                                               | `./composer/vendor/react/promise/src/functions_include.php`                          |
-|  0.4% |             140 | `{closure:ComposerAutoloaderInitComposerPhar1724333316::getLoader()}`   | `./composer/vendor/composer/autoload_real.php:35`                                    |
-|  0.4% |             130 | `Symfony\Component\Console\Input\InputDefinition::addOption`            | `./composer/vendor/symfony/console/Input/InputDefinition.php`                        |
-|  0.2% |              57 | `require`                                                               | `./composer/vendor/symfony/polyfill-intl-grapheme/bootstrap.php`                     |
-|  0.1% |              50 | `Symfony\Component\Console\Input\InputDefinition::addArgument`          | `./composer/vendor/symfony/console/Input/InputDefinition.php`                        |
-|  0.1% |              43 | `include`                                                               | `./composer/vendor/autoload.php`                                                     |
-|  0.1% |              34 | `Symfony\Component\Console\Command\Command::__construct`                | `./composer/vendor/symfony/console/Command/Command.php`                              |
-|  0.1% |              19 | `require`                                                               | `./composer/vendor/symfony/polyfill-intl-normalizer/bootstrap.php`                   |
-|  0.1% |              19 | `JsonSchema\Entity\JsonPointer::__toString`                             | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Entity/JsonPointer.php`  |
-| <0.1% |              16 | `Composer\ClassMapGenerator\PhpFileCleaner::setTypeConfig`              | `./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`              |
-| <0.1% |              10 | `JsonSchema\Constraints\Factory::createInstanceFor`                     | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php` |
-| <0.1% |               9 | `Symfony\Component\Console\Application::getDefaultInputDefinition`      | `./composer/vendor/symfony/console/Application.php`                                  |
-| <0.1% |               6 | `Symfony\Component\Console\Color::parseColor`                           | `./composer/vendor/symfony/console/Color.php`                                        |
-| <0.1% |               5 | `Symfony\Component\Console\Formatter\OutputFormatterStyle::__construct` | `./composer/vendor/symfony/console/Formatter/OutputFormatterStyle.php`               |
-| <0.1% |               5 | `Symfony\Component\Console\Formatter\OutputFormatter::__construct`      | `./composer/vendor/symfony/console/Formatter/OutputFormatter.php`                    |
-| <0.1% |               5 | `include`                                                               | `./composer/vendor/symfony/console/Command/HelpCommand.php`                          |
+|     % | Retained blocks | Function                                                              | Location                                                                             |
+| ----: | --------------: | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 80.5% |          28,503 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `./composer/vendor/composer/ClassLoader.php:575`                                     |
+|  3.0% |           1,060 | `JsonSchema\SchemaStorage::expandRefs`                                | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`       |
+|  0.6% |             226 | `ComposerAutoloaderInitComposerPhar1724333316::loadClassLoader`       | `./composer/vendor/composer/autoload_real.php`                                       |
+|  0.6% |             219 | `ComposerAutoloaderInitComposerPhar1724333316::getLoader`             | `./composer/vendor/composer/autoload_real.php`                                       |
+|  0.5% |             173 | `require`                                                             | `./composer/vendor/react/promise/src/functions_include.php`                          |
+|  0.4% |             140 | `{closure:ComposerAutoloaderInitComposerPhar1724333316::getLoader()}` | `./composer/vendor/composer/autoload_real.php:35`                                    |
+|  0.4% |             130 | `Symfony\Component\Console\Input\InputDefinition::addOption`          | `./composer/vendor/symfony/console/Input/InputDefinition.php`                        |
+|  0.2% |              57 | `require`                                                             | `./composer/vendor/symfony/polyfill-intl-grapheme/bootstrap.php`                     |
+|  0.1% |              50 | `Symfony\Component\Console\Input\InputDefinition::addArgument`        | `./composer/vendor/symfony/console/Input/InputDefinition.php`                        |
+|  0.1% |              43 | `include`                                                             | `./composer/vendor/autoload.php`                                                     |
+|  0.1% |              34 | `Symfony\Component\Console\Command\Command::__construct`              | `./composer/vendor/symfony/console/Command/Command.php`                              |
+|  0.1% |              19 | `JsonSchema\Entity\JsonPointer::__toString`                           | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Entity/JsonPointer.php`  |
+|  0.1% |              19 | `require`                                                             | `./composer/vendor/symfony/polyfill-intl-normalizer/bootstrap.php`                   |
+| <0.1% |              16 | `Composer\ClassMapGenerator\PhpFileCleaner::setTypeConfig`            | `./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`              |
+| <0.1% |              10 | `JsonSchema\Constraints\Factory::createInstanceFor`                   | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php` |
+| <0.1% |               9 | `Symfony\Component\Console\Application::getDefaultInputDefinition`    | `./composer/vendor/symfony/console/Application.php`                                  |
+| <0.1% |               6 | `Symfony\Component\Console\Color::parseColor`                         | `./composer/vendor/symfony/console/Color.php`                                        |
+| <0.1% |               5 | `Composer\CaBundle\CaBundle::validateCaFile`                          | `./composer/vendor/composer/ca-bundle/src/CaBundle.php`                              |
+| <0.1% |               5 | `Symfony\Component\Console\Application::getDefaultHelperSet`          | `./composer/vendor/symfony/console/Application.php`                                  |
+| <0.1% |               5 | `Symfony\Component\Console\Command\Command::addOption`                | `./composer/vendor/symfony/console/Command/Command.php`                              |
 
 ###### Standard library
 
@@ -1034,17 +1034,17 @@ Categories accounting for at least 1.0% of self retained blocks.
 | <0.1% |               7 | `preg_match_all`             | `<unknown>`     |
 | <0.1% |               6 | `implode`                    | `<unknown>`     |
 | <0.1% |               5 | `ltrim`                      | `<unknown>`     |
-| <0.1% |               4 | `array_unshift`              | `<unknown>`     |
 | <0.1% |               4 | `array_replace_recursive`    | `<unknown>`     |
+| <0.1% |               4 | `array_unshift`              | `<unknown>`     |
 | <0.1% |               4 | `fopen`                      | `<unknown>`     |
-| <0.1% |               3 | `spl_autoload_register`      | `<unknown>`     |
 | <0.1% |               3 | `define`                     | `<unknown>`     |
-| <0.1% |               3 | `register_shutdown_function` | `<unknown>`     |
 | <0.1% |               3 | `file_put_contents`          | `<unknown>`     |
-| <0.1% |               2 | `bind`                       | `Closure`       |
+| <0.1% |               3 | `register_shutdown_function` | `<unknown>`     |
+| <0.1% |               3 | `spl_autoload_register`      | `<unknown>`     |
 | <0.1% |               2 | `array_map`                  | `<unknown>`     |
+| <0.1% |               2 | `array_push`                 | `<unknown>`     |
+| <0.1% |               2 | `bind`                       | `Closure`       |
 | <0.1% |               2 | `create`                     | `WeakReference` |
-| <0.1% |               2 | `set_error_handler`          | `<unknown>`     |
 
 ###### Ours
 
@@ -1059,8 +1059,8 @@ Categories accounting for at least 1.0% of self retained blocks.
 |  0.1% |              21 | `Composer\Command\InstallCommand::configure`             | `./composer/src/Composer/Command/InstallCommand.php`          |
 |  0.1% |              21 | `Composer\Command\RemoveCommand::configure`              | `./composer/src/Composer/Command/RemoveCommand.php`           |
 |  0.1% |              20 | `main`                                                   | `./profile-memory.php`                                        |
-| <0.1% |              17 | `Composer\Package\Loader\ArrayLoader::createObject`      | `./composer/src/Composer/Package/Loader/ArrayLoader.php`      |
 | <0.1% |              17 | `Composer\EventDispatcher\EventDispatcher::getListeners` | `./composer/src/Composer/EventDispatcher/EventDispatcher.php` |
+| <0.1% |              17 | `Composer\Package\Loader\ArrayLoader::createObject`      | `./composer/src/Composer/Package/Loader/ArrayLoader.php`      |
 | <0.1% |              16 | `Composer\Factory::createDownloadManager`                | `./composer/src/Composer/Factory.php`                         |
 | <0.1% |              15 | `Composer\Command\OutdatedCommand::configure`            | `./composer/src/Composer/Command/OutdatedCommand.php`         |
 | <0.1% |              13 | `Composer\Command\ConfigCommand::configure`              | `./composer/src/Composer/Command/ConfigCommand.php`           |
@@ -1069,7 +1069,7 @@ Categories accounting for at least 1.0% of self retained blocks.
 | <0.1% |              12 | `Composer\Util\PackageSorter::sortPackages`              | `./composer/src/Composer/Util/PackageSorter.php`              |
 | <0.1% |              11 | `Composer\Config::setSourceOfConfigValue`                | `./composer/src/Composer/Config.php`                          |
 | <0.1% |              11 | `Composer\Util\HttpDownloader::__construct`              | `./composer/src/Composer/Util/HttpDownloader.php`             |
-| <0.1% |              10 | `includeIfExists`                                        | `./composer/src/bootstrap.php`                                |
+| <0.1% |              10 | `Composer\Command\DumpAutoloadCommand::configure`        | `./composer/src/Composer/Command/DumpAutoloadCommand.php`     |
 
 #### Total retained blocks
 
@@ -1079,21 +1079,21 @@ Functions with the most retained blocks recorded within the function and its cal
 | -----: | --------------: | --------------------------------------------------------------------- | ------------------------------------------------------- |
 | 100.0% |          35,420 | `root`                                                                | `<unknown>`                                             |
 |  99.7% |          35,308 | `main`                                                                | `./profile-memory.php`                                  |
-|  86.5% |          30,641 | `Symfony\Component\Console\Application::run`                          | `./composer/vendor/symfony/console/Application.php`     |
 |  86.5% |          30,641 | `Composer\Console\Application::run`                                   | `./composer/src/Composer/Console/Application.php`       |
+|  86.5% |          30,641 | `Symfony\Component\Console\Application::run`                          | `./composer/vendor/symfony/console/Application.php`     |
 |  86.5% |          30,629 | `Composer\Console\Application::doRun`                                 | `./composer/src/Composer/Console/Application.php`       |
 |  81.2% |          28,753 | `Composer\Autoload\ClassLoader::loadClass`                            | `./composer/vendor/composer/ClassLoader.php`            |
 |  80.8% |          28,607 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `./composer/vendor/composer/ClassLoader.php:575`        |
 |  59.1% |          20,929 | `Symfony\Component\Console\Application::doRun`                        | `./composer/vendor/symfony/console/Application.php`     |
-|  58.9% |          20,877 | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php` |
 |  58.9% |          20,877 | `Symfony\Component\Console\Application::doRunCommand`                 | `./composer/vendor/symfony/console/Application.php`     |
+|  58.9% |          20,877 | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php` |
 |  52.9% |          18,751 | `Composer\Command\BaseCommand::initialize`                            | `./composer/src/Composer/Command/BaseCommand.php`       |
-|  52.9% |          18,727 | `Composer\Factory::createComposer`                                    | `./composer/src/Composer/Factory.php`                   |
-|  52.9% |          18,727 | `Composer\Factory::create`                                            | `./composer/src/Composer/Factory.php`                   |
-|  52.9% |          18,727 | `Composer\Console\Application::getComposer`                           | `./composer/src/Composer/Console/Application.php`       |
 |  52.9% |          18,727 | `Composer\Command\BaseCommand::tryComposer`                           | `./composer/src/Composer/Command/BaseCommand.php`       |
-|  20.8% |           7,359 | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`     |
+|  52.9% |          18,727 | `Composer\Console\Application::getComposer`                           | `./composer/src/Composer/Console/Application.php`       |
+|  52.9% |          18,727 | `Composer\Factory::create`                                            | `./composer/src/Composer/Factory.php`                   |
+|  52.9% |          18,727 | `Composer\Factory::createComposer`                                    | `./composer/src/Composer/Factory.php`                   |
 |  20.8% |           7,359 | `Symfony\Component\Console\Application::find`                         | `./composer/vendor/symfony/console/Application.php`     |
+|  20.8% |           7,359 | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`     |
 |  20.3% |           7,184 | `Composer\Console\Application::getDefaultCommands`                    | `./composer/src/Composer/Console/Application.php`       |
 |  15.6% |           5,528 | `Composer\Json\JsonFile::validateJsonSchema`                          | `./composer/src/Composer/Json/JsonFile.php`             |
 |  15.6% |           5,528 | `Composer\Json\JsonFile::validateSchema`                              | `./composer/src/Composer/Json/JsonFile.php`             |
@@ -1110,12 +1110,12 @@ Categories accounting for at least 1.0% of self retained blocks.
 | 81.2% |          28,753 | `Composer\Autoload\ClassLoader::loadClass`                            | `./composer/vendor/composer/ClassLoader.php`                                                  |
 | 80.8% |          28,607 | `{closure:Composer\Autoload\ClassLoader::initializeIncludeClosure()}` | `./composer/vendor/composer/ClassLoader.php:575`                                              |
 | 59.1% |          20,929 | `Symfony\Component\Console\Application::doRun`                        | `./composer/vendor/symfony/console/Application.php`                                           |
-| 58.9% |          20,877 | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`                                       |
 | 58.9% |          20,877 | `Symfony\Component\Console\Application::doRunCommand`                 | `./composer/vendor/symfony/console/Application.php`                                           |
-| 20.8% |           7,359 | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`                                           |
+| 58.9% |          20,877 | `Symfony\Component\Console\Command\Command::run`                      | `./composer/vendor/symfony/console/Command/Command.php`                                       |
 | 20.8% |           7,359 | `Symfony\Component\Console\Application::find`                         | `./composer/vendor/symfony/console/Application.php`                                           |
-| 13.3% |           4,720 | `JsonSchema\Validator::validate`                                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
+| 20.8% |           7,359 | `Symfony\Component\Console\Application::init`                         | `./composer/vendor/symfony/console/Application.php`                                           |
 | 13.3% |           4,720 | `JsonSchema\Validator::check`                                         | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
+| 13.3% |           4,720 | `JsonSchema\Validator::validate`                                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`                    |
 | 12.9% |           4,567 | `JsonSchema\Constraints\Constraint::checkUndefined`                   | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`       |
 | 12.9% |           4,567 | `JsonSchema\Constraints\SchemaConstraint::check`                      | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php` |
 | 11.2% |           3,955 | `JsonSchema\SchemaStorage::addSchema`                                 | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`                |
@@ -1141,16 +1141,16 @@ Categories accounting for at least 1.0% of self retained blocks.
 | <0.1% |               7 | `preg_match_all`             | `<unknown>`      |
 | <0.1% |               6 | `implode`                    | `<unknown>`      |
 | <0.1% |               5 | `ltrim`                      | `<unknown>`      |
-| <0.1% |               4 | `array_unshift`              | `<unknown>`      |
 | <0.1% |               4 | `array_replace_recursive`    | `<unknown>`      |
+| <0.1% |               4 | `array_unshift`              | `<unknown>`      |
 | <0.1% |               4 | `fopen`                      | `<unknown>`      |
-| <0.1% |               3 | `spl_autoload_register`      | `<unknown>`      |
 | <0.1% |               3 | `define`                     | `<unknown>`      |
-| <0.1% |               3 | `register_shutdown_function` | `<unknown>`      |
 | <0.1% |               3 | `file_put_contents`          | `<unknown>`      |
-| <0.1% |               2 | `bind`                       | `Closure`        |
+| <0.1% |               3 | `register_shutdown_function` | `<unknown>`      |
+| <0.1% |               3 | `spl_autoload_register`      | `<unknown>`      |
 | <0.1% |               2 | `array_map`                  | `<unknown>`      |
-| <0.1% |               2 | `create`                     | `WeakReference`  |
+| <0.1% |               2 | `array_push`                 | `<unknown>`      |
+| <0.1% |               2 | `bind`                       | `Closure`        |
 
 ###### Ours
 
@@ -1160,10 +1160,10 @@ Categories accounting for at least 1.0% of self retained blocks.
 | 86.5% |          30,641 | `Composer\Console\Application::run`                        | `./composer/src/Composer/Console/Application.php`              |
 | 86.5% |          30,629 | `Composer\Console\Application::doRun`                      | `./composer/src/Composer/Console/Application.php`              |
 | 52.9% |          18,751 | `Composer\Command\BaseCommand::initialize`                 | `./composer/src/Composer/Command/BaseCommand.php`              |
-| 52.9% |          18,727 | `Composer\Factory::createComposer`                         | `./composer/src/Composer/Factory.php`                          |
-| 52.9% |          18,727 | `Composer\Factory::create`                                 | `./composer/src/Composer/Factory.php`                          |
-| 52.9% |          18,727 | `Composer\Console\Application::getComposer`                | `./composer/src/Composer/Console/Application.php`              |
 | 52.9% |          18,727 | `Composer\Command\BaseCommand::tryComposer`                | `./composer/src/Composer/Command/BaseCommand.php`              |
+| 52.9% |          18,727 | `Composer\Console\Application::getComposer`                | `./composer/src/Composer/Console/Application.php`              |
+| 52.9% |          18,727 | `Composer\Factory::create`                                 | `./composer/src/Composer/Factory.php`                          |
+| 52.9% |          18,727 | `Composer\Factory::createComposer`                         | `./composer/src/Composer/Factory.php`                          |
 | 20.3% |           7,184 | `Composer\Console\Application::getDefaultCommands`         | `./composer/src/Composer/Console/Application.php`              |
 | 15.6% |           5,528 | `Composer\Json\JsonFile::validateJsonSchema`               | `./composer/src/Composer/Json/JsonFile.php`                    |
 | 15.6% |           5,528 | `Composer\Json\JsonFile::validateSchema`                   | `./composer/src/Composer/Json/JsonFile.php`                    |
@@ -1187,17 +1187,17 @@ Callers with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | ------ | ----------- |
 | 100.0% |          35,308 |     1 | `root` | `<unknown>` |
 
-###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % | Retained blocks | Calls | Caller                              | Location                                          |
-| -----: | --------------: | ----: | ----------------------------------- | ------------------------------------------------- |
-| 100.0% |          30,641 |     1 | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
-
 ###### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
 
 |      % | Retained blocks | Calls | Caller | Location               |
 | -----: | --------------: | ----: | ------ | ---------------------- |
 | 100.0% |          30,641 |     1 | `main` | `./profile-memory.php` |
+
+###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % | Retained blocks | Calls | Caller                              | Location                                          |
+| -----: | --------------: | ----: | ----------------------------------- | ------------------------------------------------- |
+| 100.0% |          30,641 |     1 | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
@@ -1227,23 +1227,41 @@ Callers with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | ------------------------------------- | ------------------------------------------------- |
 | 100.0% |          20,929 |     1 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
-###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
-
-|      % | Retained blocks | Calls | Caller                                                | Location                                            |
-| -----: | --------------: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
-| 100.0% |          20,877 |     1 | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
-
 ###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
 
 |      % | Retained blocks | Calls | Caller                                         | Location                                            |
 | -----: | --------------: | ----: | ---------------------------------------------- | --------------------------------------------------- |
 | 100.0% |          20,877 |     1 | `Symfony\Component\Console\Application::doRun` | `./composer/vendor/symfony/console/Application.php` |
 
+###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
+
+|      % | Retained blocks | Calls | Caller                                                | Location                                            |
+| -----: | --------------: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
+| 100.0% |          20,877 |     1 | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
+
 ###### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
 
 |      % | Retained blocks | Calls | Caller                                           | Location                                                |
 | -----: | --------------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
 | 100.0% |          18,751 |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
+
+###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % | Retained blocks | Calls | Caller                                     | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------------ | ------------------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Command\BaseCommand::initialize` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
+
+|      % | Retained blocks | Calls | Caller                                      | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % | Retained blocks | Calls | Caller                                      | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
 
@@ -1252,23 +1270,11 @@ Callers with the largest contribution to each function's total retained blocks. 
 | 100.0% |          18,727 |     1 | `Composer\Factory::create`               | `./composer/src/Composer/Factory.php` |
 |      — |               — |     1 | `Composer\Factory::createGlobalComposer` | `./composer/src/Composer/Factory.php` |
 
-###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
 
-|      % | Retained blocks | Calls | Caller                                      | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
-
-###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % | Retained blocks | Calls | Caller                                      | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
-
-###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % | Retained blocks | Calls | Caller                                     | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------------ | ------------------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Command\BaseCommand::initialize` | `./composer/src/Composer/Command/BaseCommand.php` |
+|      % | Retained blocks | Calls | Caller                                | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------- | ------------------------------------------------- |
+| 100.0% |           7,359 |     2 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Symfony\Component\Console\Application::init` (`./composer/vendor/symfony/console/Application.php`)
 
@@ -1276,12 +1282,6 @@ Callers with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | --------------------------------------------- | --------------------------------------------------- |
 | 100.0% |           7,359 |     3 | `Symfony\Component\Console\Application::find` | `./composer/vendor/symfony/console/Application.php` |
 |      — |               — |    34 | `Symfony\Component\Console\Application::add`  | `./composer/vendor/symfony/console/Application.php` |
-
-###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % | Retained blocks | Calls | Caller                                | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------- | ------------------------------------------------- |
-| 100.0% |           7,359 |     2 | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `Composer\Console\Application::getDefaultCommands` (`./composer/src/Composer/Console/Application.php`)
 
@@ -1301,17 +1301,17 @@ Callers with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | ---------------------------------- | ------------------------------------- |
 | 100.0% |           5,528 |     1 | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
 
-###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
-
-|      % | Retained blocks | Calls | Caller                        | Location                                                                   |
-| -----: | --------------: | ----: | ----------------------------- | -------------------------------------------------------------------------- |
-| 100.0% |           4,720 |     1 | `JsonSchema\Validator::check` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
-
 ###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
 
 |      % | Retained blocks | Calls | Caller                                       | Location                                    |
 | -----: | --------------: | ----: | -------------------------------------------- | ------------------------------------------- |
 | 100.0% |           4,720 |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./composer/src/Composer/Json/JsonFile.php` |
+
+###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
+
+|      % | Retained blocks | Calls | Caller                        | Location                                                                   |
+| -----: | --------------: | ----: | ----------------------------- | -------------------------------------------------------------------------- |
+| 100.0% |           4,720 |     1 | `JsonSchema\Validator::check` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
 
 ###### `JsonSchema\Constraints\Constraint::checkUndefined` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`)
 
@@ -1451,8 +1451,8 @@ Callers with the largest contribution to each function's total retained blocks. 
 | ----: | --------------: | ----: | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | 58.8% |              10 |   194 | `Symfony\Component\Console\Input\InputDefinition::addOption` | `./composer/vendor/symfony/console/Input/InputDefinition.php`                       |
 | 29.4% |               5 |     2 | `Symfony\Component\Console\Command\Command::__construct`     | `./composer/vendor/symfony/console/Command/Command.php`                             |
-|  5.9% |               1 |    25 | `JsonSchema\Entity\JsonPointer::__construct`                 | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Entity/JsonPointer.php` |
 |  5.9% |               1 |     1 | `Composer\ClassMapGenerator\PhpFileParser::getExtraTypes`    | `./composer/vendor/composer/class-map-generator/src/PhpFileParser.php`              |
+|  5.9% |               1 |    25 | `JsonSchema\Entity\JsonPointer::__construct`                 | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Entity/JsonPointer.php` |
 
 ###### `putenv` (`<unknown>`)
 
@@ -1460,8 +1460,8 @@ Callers with the largest contribution to each function's total retained blocks. 
 | ----: | --------------: | ----: | ---------------------------------------------------- | --------------------------------------------------- |
 | 40.0% |               6 |     3 | `Composer\Util\Platform::putEnv`                     | `./composer/src/Composer/Util/Platform.php`         |
 | 33.3% |               5 |     2 | `Symfony\Component\Console\Application::run`         | `./composer/vendor/symfony/console/Application.php` |
-| 13.3% |               2 |     1 | `Symfony\Component\Console\Application::configureIO` | `./composer/vendor/symfony/console/Application.php` |
 | 13.3% |               2 |     2 | `Composer\Util\Platform::clearEnv`                   | `./composer/src/Composer/Util/Platform.php`         |
+| 13.3% |               2 |     1 | `Symfony\Component\Console\Application::configureIO` | `./composer/vendor/symfony/console/Application.php` |
 
 ###### `substr` (`<unknown>`)
 
@@ -1502,25 +1502,43 @@ Callers with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | ---------------------------------------------------------- | --------------------------------------------------------- |
 | 100.0% |               5 |    89 | `Symfony\Component\Console\Input\InputOption::__construct` | `./composer/vendor/symfony/console/Input/InputOption.php` |
 
-###### `array_unshift` (`<unknown>`)
-
-|     % | Retained blocks | Calls | Caller                                                 | Location                                                      |
-| ----: | --------------: | ----: | ------------------------------------------------------ | ------------------------------------------------------------- |
-| 50.0% |               2 |     9 | `Seld\Signal\SignalHandler::create`                    | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
-| 50.0% |               2 |     3 | `Composer\Installer\InstallationManager::addInstaller` | `./composer/src/Composer/Installer/InstallationManager.php`   |
-
 ###### `array_replace_recursive` (`<unknown>`)
 
 |     % | Retained blocks | Calls | Caller                                        | Location                                            |
 | ----: | --------------: | ----: | --------------------------------------------- | --------------------------------------------------- |
-| 50.0% |               2 |     1 | `Composer\Util\RemoteFilesystem::__construct` | `./composer/src/Composer/Util/RemoteFilesystem.php` |
 | 50.0% |               2 |     1 | `Composer\Util\HttpDownloader::__construct`   | `./composer/src/Composer/Util/HttpDownloader.php`   |
+| 50.0% |               2 |     1 | `Composer\Util\RemoteFilesystem::__construct` | `./composer/src/Composer/Util/RemoteFilesystem.php` |
+
+###### `array_unshift` (`<unknown>`)
+
+|     % | Retained blocks | Calls | Caller                                                 | Location                                                      |
+| ----: | --------------: | ----: | ------------------------------------------------------ | ------------------------------------------------------------- |
+| 50.0% |               2 |     3 | `Composer\Installer\InstallationManager::addInstaller` | `./composer/src/Composer/Installer/InstallationManager.php`   |
+| 50.0% |               2 |     9 | `Seld\Signal\SignalHandler::create`                    | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
 
 ###### `fopen` (`<unknown>`)
 
 |      % | Retained blocks | Calls | Caller | Location               |
 | -----: | --------------: | ----: | ------ | ---------------------- |
 | 100.0% |               4 |     1 | `main` | `./profile-memory.php` |
+
+###### `define` (`<unknown>`)
+
+|      % | Retained blocks | Calls | Caller    | Location                                                           |
+| -----: | --------------: | ----: | --------- | ------------------------------------------------------------------ |
+| 100.0% |               3 |     3 | `require` | `./composer/vendor/symfony/polyfill-intl-grapheme/bootstrap80.php` |
+
+###### `file_put_contents` (`<unknown>`)
+
+|      % | Retained blocks | Calls | Caller                                                                          | Location                                              |
+| -----: | --------------: | ----: | ------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 100.0% |               3 |     1 | `Composer\Console\Application::{closure:Composer\Console\Application::doRun()}` | `./composer/src/Composer/Console/Application.php:349` |
+
+###### `register_shutdown_function` (`<unknown>`)
+
+|      % | Retained blocks | Calls | Caller                                      | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% |               3 |     1 | `Composer\Console\Application::__construct` | `./composer/src/Composer/Console/Application.php` |
 
 ###### `spl_autoload_register` (`<unknown>`)
 
@@ -1529,41 +1547,23 @@ Callers with the largest contribution to each function's total retained blocks. 
 | 66.7% |               2 |     1 | `ComposerAutoloaderInitComposerPhar1724333316::getLoader` | `./composer/vendor/composer/autoload_real.php` |
 | 33.3% |               1 |     1 | `Composer\Autoload\ClassLoader::register`                 | `./composer/vendor/composer/ClassLoader.php`   |
 
-###### `define` (`<unknown>`)
-
-|      % | Retained blocks | Calls | Caller    | Location                                                           |
-| -----: | --------------: | ----: | --------- | ------------------------------------------------------------------ |
-| 100.0% |               3 |     3 | `require` | `./composer/vendor/symfony/polyfill-intl-grapheme/bootstrap80.php` |
-
-###### `register_shutdown_function` (`<unknown>`)
-
-|      % | Retained blocks | Calls | Caller                                      | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% |               3 |     1 | `Composer\Console\Application::__construct` | `./composer/src/Composer/Console/Application.php` |
-
-###### `file_put_contents` (`<unknown>`)
-
-|      % | Retained blocks | Calls | Caller                                                                          | Location                                              |
-| -----: | --------------: | ----: | ------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 100.0% |               3 |     1 | `Composer\Console\Application::{closure:Composer\Console\Application::doRun()}` | `./composer/src/Composer/Console/Application.php:349` |
-
-###### `bind` (`Closure`)
-
-|      % | Retained blocks | Calls | Caller                                                    | Location                                     |
-| -----: | --------------: | ----: | --------------------------------------------------------- | -------------------------------------------- |
-| 100.0% |               2 |     1 | `Composer\Autoload\ClassLoader::initializeIncludeClosure` | `./composer/vendor/composer/ClassLoader.php` |
-
 ###### `array_map` (`<unknown>`)
 
 |      % | Retained blocks | Calls | Caller                              | Location                                                      |
 | -----: | --------------: | ----: | ----------------------------------- | ------------------------------------------------------------- |
 | 100.0% |               2 |     9 | `Seld\Signal\SignalHandler::create` | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
 
-###### `create` (`WeakReference`)
+###### `array_push` (`<unknown>`)
 
-|      % | Retained blocks | Calls | Caller                              | Location                                                      |
-| -----: | --------------: | ----: | ----------------------------------- | ------------------------------------------------------------- |
-| 100.0% |               2 |     9 | `Seld\Signal\SignalHandler::create` | `./composer/vendor/seld/signal-handler/src/SignalHandler.php` |
+|      % | Retained blocks | Calls | Caller                                                | Location                                                      |
+| -----: | --------------: | ----: | ----------------------------------------------------- | ------------------------------------------------------------- |
+| 100.0% |               2 |     5 | `Composer\EventDispatcher\EventDispatcher::pushEvent` | `./composer/src/Composer/EventDispatcher/EventDispatcher.php` |
+
+###### `bind` (`Closure`)
+
+|      % | Retained blocks | Calls | Caller                                                    | Location                                     |
+| -----: | --------------: | ----: | --------------------------------------------------------- | -------------------------------------------- |
+| 100.0% |               2 |     1 | `Composer\Autoload\ClassLoader::initializeIncludeClosure` | `./composer/vendor/composer/ClassLoader.php` |
 
 ##### Callees
 
@@ -1585,21 +1585,21 @@ Callees with the largest contribution to each function's total retained blocks. 
 |  2.6% |             903 |     1 | `require`                                              | `./composer/src/bootstrap.php`                        |
 |  1.5% |             543 |     1 | `Symfony\Component\Console\Output\Output::__construct` | `./composer/vendor/symfony/console/Output/Output.php` |
 
-###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % | Retained blocks | Calls | Callee                                               | Location                                            |
-| -----: | --------------: | ----: | ---------------------------------------------------- | --------------------------------------------------- |
-| 100.0% |          30,629 |     1 | `Composer\Console\Application::doRun`                | `./composer/src/Composer/Console/Application.php`   |
-|  <0.1% |               5 |     2 | `putenv`                                             | `<unknown>`                                         |
-|  <0.1% |               5 |     1 | `Symfony\Component\Console\Application::configureIO` | `./composer/vendor/symfony/console/Application.php` |
-|  <0.1% |               1 |     1 | `Symfony\Component\Console\Terminal::getHeight`      | `./composer/vendor/symfony/console/Terminal.php`    |
-|  <0.1% |               1 |     2 | `set_exception_handler`                              | `<unknown>`                                         |
-
 ###### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
 
 |      % | Retained blocks | Calls | Callee                                       | Location                                            |
 | -----: | --------------: | ----: | -------------------------------------------- | --------------------------------------------------- |
 | 100.0% |          30,641 |     1 | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
+
+###### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % | Retained blocks | Calls | Callee                                               | Location                                            |
+| -----: | --------------: | ----: | ---------------------------------------------------- | --------------------------------------------------- |
+| 100.0% |          30,629 |     1 | `Composer\Console\Application::doRun`                | `./composer/src/Composer/Console/Application.php`   |
+|  <0.1% |               5 |     1 | `Symfony\Component\Console\Application::configureIO` | `./composer/vendor/symfony/console/Application.php` |
+|  <0.1% |               5 |     2 | `putenv`                                             | `<unknown>`                                         |
+|  <0.1% |               1 |     1 | `Symfony\Component\Console\Terminal::getHeight`      | `./composer/vendor/symfony/console/Terminal.php`    |
+|  <0.1% |               1 |     2 | `set_exception_handler`                              | `<unknown>`                                         |
 
 ###### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
@@ -1623,10 +1623,10 @@ Callees with the largest contribution to each function's total retained blocks. 
 |     % | Retained blocks | Calls | Callee    | Location                                                   |
 | ----: | --------------: | ----: | --------- | ---------------------------------------------------------- |
 | <0.1% |               7 |     1 | `include` | `./composer/src/Composer/Command/RequireCommand.php`       |
-| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/ProhibitsCommand.php`     |
-| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/InstallCommand.php`       |
+| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/BumpCommand.php`          |
 | <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/CreateProjectCommand.php` |
-| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/UpdateCommand.php`        |
+| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/HomeCommand.php`          |
+| <0.1% |               5 |     1 | `include` | `./composer/src/Composer/Command/InstallCommand.php`       |
 
 ###### `Symfony\Component\Console\Application::doRun` (`./composer/vendor/symfony/console/Application.php`)
 
@@ -1635,6 +1635,12 @@ Callees with the largest contribution to each function's total retained blocks. 
 | 99.8% |          20,877 |     1 | `Symfony\Component\Console\Application::doRunCommand`  | `./composer/vendor/symfony/console/Application.php` |
 |  0.2% |              42 |     1 | `Symfony\Component\Console\Application::getDefinition` | `./composer/vendor/symfony/console/Application.php` |
 | <0.1% |              10 |     1 | `Symfony\Component\Console\Input\Input::bind`          | `./composer/vendor/symfony/console/Input/Input.php` |
+
+###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % | Retained blocks | Calls | Callee                                           | Location                                                |
+| -----: | --------------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% |          20,877 |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
 
 ###### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
 
@@ -1645,12 +1651,6 @@ Callees with the largest contribution to each function's total retained blocks. 
 |  0.1% |              12 |     1 | `Symfony\Component\Console\Command\Command::mergeApplicationDefinition` | `./composer/vendor/symfony/console/Command/Command.php`   |
 | <0.1% |               5 |     1 | `Symfony\Component\Console\Input\Input::bind`                           | `./composer/vendor/symfony/console/Input/Input.php`       |
 
-###### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % | Retained blocks | Calls | Callee                                           | Location                                                |
-| -----: | --------------: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% |          20,877 |     1 | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
-
 ###### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
 
 |     % | Retained blocks | Calls | Callee                                               | Location                                                      |
@@ -1658,6 +1658,24 @@ Callees with the largest contribution to each function's total retained blocks. 
 | 99.9% |          18,727 |     1 | `Composer\Command\BaseCommand::tryComposer`          | `./composer/src/Composer/Command/BaseCommand.php`             |
 |  0.1% |              21 |     1 | `Composer\Autoload\ClassLoader::loadClass`           | `./composer/vendor/composer/ClassLoader.php`                  |
 | <0.1% |               3 |     1 | `Composer\EventDispatcher\EventDispatcher::dispatch` | `./composer/src/Composer/EventDispatcher/EventDispatcher.php` |
+
+###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % | Retained blocks | Calls | Callee                                      | Location                                          |
+| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+
+###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
+
+|      % | Retained blocks | Calls | Callee                     | Location                              |
+| -----: | --------------: | ----: | -------------------------- | ------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
+
+###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % | Retained blocks | Calls | Callee                             | Location                              |
+| -----: | --------------: | ----: | ---------------------------------- | ------------------------------------- |
+| 100.0% |          18,727 |     1 | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
 
 ###### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
 
@@ -1669,23 +1687,11 @@ Callees with the largest contribution to each function's total retained blocks. 
 |  9.8% |           1,837 |     1 | `Composer\Factory::createDownloadManager`         | `./composer/src/Composer/Factory.php`                          |
 |  8.0% |           1,497 |     1 | `Composer\Factory::createHttpDownloader`          | `./composer/src/Composer/Factory.php`                          |
 
-###### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
 
-|      % | Retained blocks | Calls | Callee                             | Location                              |
-| -----: | --------------: | ----: | ---------------------------------- | ------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
-
-###### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % | Retained blocks | Calls | Callee                     | Location                              |
-| -----: | --------------: | ----: | -------------------------- | ------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
-
-###### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % | Retained blocks | Calls | Callee                                      | Location                                          |
-| -----: | --------------: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% |          18,727 |     1 | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+|      % | Retained blocks | Calls | Callee                                        | Location                                            |
+| -----: | --------------: | ----: | --------------------------------------------- | --------------------------------------------------- |
+| 100.0% |           7,359 |     3 | `Symfony\Component\Console\Application::init` | `./composer/vendor/symfony/console/Application.php` |
 
 ###### `Symfony\Component\Console\Application::init` (`./composer/vendor/symfony/console/Application.php`)
 
@@ -1693,12 +1699,6 @@ Callees with the largest contribution to each function's total retained blocks. 
 | ----: | --------------: | ----: | -------------------------------------------------- | --------------------------------------------------- |
 | 97.6% |           7,184 |     1 | `Composer\Console\Application::getDefaultCommands` | `./composer/src/Composer/Console/Application.php`   |
 |     — |               — |    34 | `Symfony\Component\Console\Application::add`       | `./composer/vendor/symfony/console/Application.php` |
-
-###### `Symfony\Component\Console\Application::find` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % | Retained blocks | Calls | Callee                                        | Location                                            |
-| -----: | --------------: | ----: | --------------------------------------------- | --------------------------------------------------- |
-| 100.0% |           7,359 |     3 | `Symfony\Component\Console\Application::init` | `./composer/vendor/symfony/console/Application.php` |
 
 ###### `Composer\Console\Application::getDefaultCommands` (`./composer/src/Composer/Console/Application.php`)
 
@@ -1722,6 +1722,12 @@ Callees with the largest contribution to each function's total retained blocks. 
 | -----: | --------------: | ----: | -------------------------------------------- | ------------------------------------------- |
 | 100.0% |           5,528 |     1 | `Composer\Json\JsonFile::validateJsonSchema` | `./composer/src/Composer/Json/JsonFile.php` |
 
+###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
+
+|      % | Retained blocks | Calls | Callee                           | Location                                                                   |
+| -----: | --------------: | ----: | -------------------------------- | -------------------------------------------------------------------------- |
+| 100.0% |           4,720 |     1 | `JsonSchema\Validator::validate` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
+
 ###### `JsonSchema\Validator::validate` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
 
 |     % | Retained blocks | Calls | Callee                                              | Location                                                                                      |
@@ -1729,12 +1735,6 @@ Callees with the largest contribution to each function's total retained blocks. 
 | 96.8% |           4,567 |     1 | `JsonSchema\Constraints\SchemaConstraint::check`    | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/SchemaConstraint.php` |
 |  2.3% |             109 |     1 | `JsonSchema\SchemaStorage::addSchema`               | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/SchemaStorage.php`                |
 |  0.9% |              44 |     1 | `JsonSchema\Constraints\Factory::createInstanceFor` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Factory.php`          |
-
-###### `JsonSchema\Validator::check` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php`)
-
-|      % | Retained blocks | Calls | Callee                           | Location                                                                   |
-| -----: | --------------: | ----: | -------------------------------- | -------------------------------------------------------------------------- |
-| 100.0% |           4,720 |     1 | `JsonSchema\Validator::validate` | `./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Validator.php` |
 
 ###### `JsonSchema\Constraints\Constraint::checkUndefined` (`./composer/vendor/justinrainbow/json-schema/src/JsonSchema/Constraints/Constraint.php`)
 
@@ -1827,8 +1827,8 @@ Callees with the largest contribution to each function's total retained blocks. 
 | 98.8% |           1,815 |    13 | `Composer\Autoload\ClassLoader::loadClass`           | `./composer/vendor/composer/ClassLoader.php`             |
 |  0.1% |               2 |     1 | `Composer\Cache::__construct`                        | `./composer/src/Composer/Cache.php`                      |
 |  0.1% |               2 |    13 | `Composer\Downloader\DownloadManager::setDownloader` | `./composer/src/Composer/Downloader/DownloadManager.php` |
-|  0.1% |               1 |     1 | `Composer\Downloader\GitDownloader::__construct`     | `./composer/src/Composer/Downloader/GitDownloader.php`   |
 |  0.1% |               1 |     8 | `Composer\Downloader\FileDownloader::__construct`    | `./composer/src/Composer/Downloader/FileDownloader.php`  |
+|  0.1% |               1 |     1 | `Composer\Downloader\GitDownloader::__construct`     | `./composer/src/Composer/Downloader/GitDownloader.php`   |
 
 ###### `Composer\Factory::createHttpDownloader` (`./composer/src/Composer/Factory.php`)
 

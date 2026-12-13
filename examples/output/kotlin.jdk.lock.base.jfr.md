@@ -378,25 +378,25 @@ Functions with the most time blocked within the function and its callees. Every 
 |      % |    Time | Contentions | Function                                                                                                          | Location                                                                          |
 | -----: | ------: | ----------: | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | 100.0% |   2.36s |         696 | `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFactory, JvmBackendContext, IrFile, List, boolean, List)` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory`                            |
-| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798` |
-| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `java.util.concurrent.CompletableFuture$AsyncRun`                                 |
-| 100.0% |   2.36s |         696 | `runWorker(ThreadPoolExecutor$Worker)`                                                                            | `java.util.concurrent.ThreadPoolExecutor`                                         |
-| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `java.util.concurrent.ThreadPoolExecutor$Worker`                                  |
-| 100.0% |   2.36s |         696 | `runWith(Object, Runnable)`                                                                                       | `java.lang.Thread`                                                                |
 | 100.0% |   2.36s |         696 | `run()`                                                                                                           | `java.lang.Thread`                                                                |
+| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `java.util.concurrent.CompletableFuture$AsyncRun`                                 |
+| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `java.util.concurrent.ThreadPoolExecutor$Worker`                                  |
+| 100.0% |   2.36s |         696 | `run()`                                                                                                           | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798` |
+| 100.0% |   2.36s |         696 | `runWith(Object, Runnable)`                                                                                       | `java.lang.Thread`                                                                |
+| 100.0% |   2.36s |         696 | `runWorker(ThreadPoolExecutor$Worker)`                                                                            | `java.util.concurrent.ThreadPoolExecutor`                                         |
 | 100.0% |   2.36s |         690 | `generateFile(JvmBackendContext, IrFile, List, boolean)`                                                          | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory`                            |
 |  95.2% |   2.25s |         508 | `generate()`                                                                                                      | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`                           |
 |  93.2% |   2.20s |         479 | `generateMethod(IrFunction, SourceMapper)`                                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`                           |
 |  84.3% |   1.99s |         319 | `generateMethodNode(IrFunction)`                                                                                  | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`                           |
 |  21.9% | 518.1ms |         244 | `doGenerate(ReifiedTypeParametersUsages)`                                                                         | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
-|  21.9% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)`                                                                           | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
 |  21.9% | 518.1ms |         244 | `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)`                                     | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
+|  21.9% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)`                                                                           | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
 |  15.0% | 353.7ms |         137 | `generate()`                                                                                                      | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  14.5% | 342.0ms |         120 | `visitStatementContainer(IrStatementContainer, BlockInfo)`                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
+|  14.5% | 342.0ms |         120 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrBlockBody`                                 |
 |  14.5% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, BlockInfo)`                                                                          | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
 |  14.5% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, Object)`                                                                             | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  14.5% | 342.0ms |         120 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrBlockBody`                                 |
-|  13.9% | 328.3ms |         115 | `visitReturn(IrReturn, BlockInfo)`                                                                                | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
+|  14.5% | 342.0ms |         120 | `visitStatementContainer(IrStatementContainer, BlockInfo)`                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
+|  13.9% | 328.3ms |         115 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrReturn`                                    |
 
 #### Categories
 
@@ -413,19 +413,19 @@ Categories accounting for at least 1.0% of self time.
 |  93.2% |   2.20s |         479 | `generateMethod(IrFunction, SourceMapper)`                                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`                           |
 |  84.3% |   1.99s |         319 | `generateMethodNode(IrFunction)`                                                                                  | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`                           |
 |  21.9% | 518.1ms |         244 | `doGenerate(ReifiedTypeParametersUsages)`                                                                         | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
-|  21.9% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)`                                                                           | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
 |  21.9% | 518.1ms |         244 | `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)`                                     | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
+|  21.9% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)`                                                                           | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`                        |
 |  15.0% | 353.7ms |         137 | `generate()`                                                                                                      | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  14.5% | 342.0ms |         120 | `visitStatementContainer(IrStatementContainer, BlockInfo)`                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
+|  14.5% | 342.0ms |         120 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrBlockBody`                                 |
 |  14.5% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, BlockInfo)`                                                                          | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
 |  14.5% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, Object)`                                                                             | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  14.5% | 342.0ms |         120 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrBlockBody`                                 |
+|  14.5% | 342.0ms |         120 | `visitStatementContainer(IrStatementContainer, BlockInfo)`                                                        | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
+|  13.9% | 328.3ms |         115 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrReturn`                                    |
 |  13.9% | 328.3ms |         115 | `visitReturn(IrReturn, BlockInfo)`                                                                                | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
 |  13.9% | 328.3ms |         115 | `visitReturn(IrReturn, Object)`                                                                                   | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  13.9% | 328.3ms |         115 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrReturn`                                    |
+|  12.5% | 295.6ms |          97 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrCall`                                      |
 |  12.5% | 295.6ms |          97 | `visitCall(IrCall, BlockInfo)`                                                                                    | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
 |  12.5% | 295.6ms |          97 | `visitCall(IrCall, Object)`                                                                                       | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`                      |
-|  12.5% | 295.6ms |          97 | `accept(IrVisitor, Object)`                                                                                       | `org.jetbrains.kotlin.ir.expressions.IrCall`                                      |
 
 #### Callers
 
@@ -437,23 +437,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | --------------------------------------------------------------------------------- |
 | 100.0% | 2.36s |         696 | `run()` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798` |
 
-##### `run()` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798`)
-
-|      % |  Time | Contentions | Caller  | Location                                          |
-| -----: | ----: | ----------: | ------- | ------------------------------------------------- |
-| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.CompletableFuture$AsyncRun` |
-
 ##### `run()` (`java.util.concurrent.CompletableFuture$AsyncRun`)
 
 |      % |  Time | Contentions | Caller                                 | Location                                  |
 | -----: | ----: | ----------: | -------------------------------------- | ----------------------------------------- |
 | 100.0% | 2.36s |         696 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
-
-##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
-
-|      % |  Time | Contentions | Caller  | Location                                         |
-| -----: | ----: | ----------: | ------- | ------------------------------------------------ |
-| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
 
 ##### `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`)
 
@@ -461,11 +449,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | --------------------------- | ------------------ |
 | 100.0% | 2.36s |         696 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
+##### `run()` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798`)
+
+|      % |  Time | Contentions | Caller  | Location                                          |
+| -----: | ----: | ----------: | ------- | ------------------------------------------------- |
+| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.CompletableFuture$AsyncRun` |
+
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
 |      % |  Time | Contentions | Caller  | Location           |
 | -----: | ----: | ----------: | ------- | ------------------ |
 | 100.0% | 2.36s |         696 | `run()` | `java.lang.Thread` |
+
+##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
+
+|      % |  Time | Contentions | Caller  | Location                                         |
+| -----: | ----: | ----------: | ------- | ------------------------------------------------ |
+| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
 
 ##### `generateFile(JvmBackendContext, IrFile, List, boolean)` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory`)
 
@@ -498,17 +498,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | --------------------------------------- | ---------------------------------------------------------- |
 | 100.0% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
 
-##### `generate(ReifiedTypeParametersUsages)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
-
-|      % |    Time | Contentions | Caller                                                                        | Location                                                   |
-| -----: | ------: | ----------: | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 100.0% | 518.1ms |         244 | `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
-
 ##### `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
 
 |      % |    Time | Contentions | Caller                           | Location                                                |
 | -----: | ------: | ----------: | -------------------------------- | ------------------------------------------------------- |
 | 100.0% | 518.1ms |         244 | `generateMethodNode(IrFunction)` | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen` |
+
+##### `generate(ReifiedTypeParametersUsages)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
+
+|      % |    Time | Contentions | Caller                                                                        | Location                                                   |
+| -----: | ------: | ----------: | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 100.0% | 518.1ms |         244 | `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
 
 ##### `generate()` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -516,12 +516,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | ----------------------------------------- | ---------------------------------------------------------- |
 | 100.0% | 353.7ms |         137 | `doGenerate(ReifiedTypeParametersUsages)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
 
-##### `visitStatementContainer(IrStatementContainer, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrBlockBody`)
 
-|      % |    Time | Contentions | Caller                                                       | Location                                                     |
-| -----: | ------: | ----------: | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 100.0% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, BlockInfo)`                     | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
-|   5.5% |  18.8ms |           9 | `visitContainerExpression(IrContainerExpression, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|      % |    Time | Contentions | Caller       | Location                                                     |
+| -----: | ------: | ----------: | ------------ | ------------------------------------------------------------ |
+| 100.0% | 342.0ms |         120 | `generate()` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitBlockBody(IrBlockBody, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -535,11 +534,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | --------------------------- | ------------------------------------------------- |
 | 100.0% | 342.0ms |         120 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrBlockBody` |
 
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrBlockBody`)
+##### `visitStatementContainer(IrStatementContainer, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
-|      % |    Time | Contentions | Caller       | Location                                                     |
-| -----: | ------: | ----------: | ------------ | ------------------------------------------------------------ |
-| 100.0% | 342.0ms |         120 | `generate()` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|      % |    Time | Contentions | Caller                                                       | Location                                                     |
+| -----: | ------: | ----------: | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 100.0% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, BlockInfo)`                     | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|   5.5% |  18.8ms |           9 | `visitContainerExpression(IrContainerExpression, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrReturn`)
+
+|      % |    Time | Contentions | Caller                                                     | Location                                                     |
+| -----: | ------: | ----------: | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| 100.0% | 328.3ms |         115 | `visitStatementContainer(IrStatementContainer, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitReturn(IrReturn, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -553,11 +559,13 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | --------------------------- | ---------------------------------------------- |
 | 100.0% | 328.3ms |         115 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrReturn` |
 
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrReturn`)
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrCall`)
 
-|      % |    Time | Contentions | Caller                                                     | Location                                                     |
-| -----: | ------: | ----------: | ---------------------------------------------------------- | ------------------------------------------------------------ |
-| 100.0% | 328.3ms |         115 | `visitStatementContainer(IrStatementContainer, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|     % |    Time | Contentions | Caller                                                     | Location                                                     |
+| ----: | ------: | ----------: | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| 80.1% | 236.8ms |          49 | `visitWhen(IrWhen, BlockInfo)`                             | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+| 19.8% |  58.6ms |          47 | `visitReturn(IrReturn, BlockInfo)`                         | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|  0.1% |   0.3ms |           1 | `visitStatementContainer(IrStatementContainer, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitCall(IrCall, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -571,14 +579,6 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | --------------------------- | -------------------------------------------- |
 | 100.0% | 295.6ms |          97 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrCall` |
 
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrCall`)
-
-|     % |    Time | Contentions | Caller                                                     | Location                                                     |
-| ----: | ------: | ----------: | ---------------------------------------------------------- | ------------------------------------------------------------ |
-| 80.1% | 236.8ms |          49 | `visitWhen(IrWhen, BlockInfo)`                             | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
-| 19.8% |  58.6ms |          47 | `visitReturn(IrReturn, BlockInfo)`                         | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
-|  0.1% |   0.3ms |           1 | `visitStatementContainer(IrStatementContainer, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
-
 #### Callees
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
@@ -590,11 +590,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 100.0% | 2.36s |         690 | `generateFile(JvmBackendContext, IrFile, List, boolean)` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory` |
 |  <0.1% | 0.4ms |           6 | `getUnitStats()`                                         | `org.jetbrains.kotlin.util.PerformanceManager`         |
 
-##### `run()` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798`)
+##### `run()` (`java.lang.Thread`)
 
-|      % |  Time | Contentions | Callee                                                                                                            | Location                                               |
-| -----: | ----: | ----------: | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 100.0% | 2.36s |         696 | `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFactory, JvmBackendContext, IrFile, List, boolean, List)` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory` |
+|      % |  Time | Contentions | Callee                      | Location           |
+| -----: | ----: | ----------: | --------------------------- | ------------------ |
+| 100.0% | 2.36s |         696 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
 ##### `run()` (`java.util.concurrent.CompletableFuture$AsyncRun`)
 
@@ -602,17 +602,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | --------------------------------------------------------------------------------- |
 | 100.0% | 2.36s |         696 | `run()` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798` |
 
-##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
-
-|      % |  Time | Contentions | Callee  | Location                                          |
-| -----: | ----: | ----------: | ------- | ------------------------------------------------- |
-| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.CompletableFuture$AsyncRun` |
-
 ##### `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`)
 
 |      % |  Time | Contentions | Callee                                 | Location                                  |
 | -----: | ----: | ----------: | -------------------------------------- | ----------------------------------------- |
 | 100.0% | 2.36s |         696 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
+
+##### `run()` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory$$Lambda.0x00000070018ad798`)
+
+|      % |  Time | Contentions | Callee                                                                                                            | Location                                               |
+| -----: | ----: | ----------: | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 100.0% | 2.36s |         696 | `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFactory, JvmBackendContext, IrFile, List, boolean, List)` | `org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
@@ -620,11 +620,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----------: | ------- | ------------------------------------------------ |
 | 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
 
-##### `run()` (`java.lang.Thread`)
+##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
 
-|      % |  Time | Contentions | Callee                      | Location           |
-| -----: | ----: | ----------: | --------------------------- | ------------------ |
-| 100.0% | 2.36s |         696 | `runWith(Object, Runnable)` | `java.lang.Thread` |
+|      % |  Time | Contentions | Callee  | Location                                          |
+| -----: | ----: | ----------: | ------- | ------------------------------------------------- |
+| 100.0% | 2.36s |         696 | `run()` | `java.util.concurrent.CompletableFuture$AsyncRun` |
 
 ##### `generateFile(JvmBackendContext, IrFile, List, boolean)` (`org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory`)
 
@@ -668,17 +668,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  2.9% |  15.2ms |           4 | `createFrameMapWithReceivers(IrFunction)`                                                            | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`       |
 |  2.1% |  10.9ms |          20 | `mapSignatureWithGeneric(IrFunction)`                                                                | `org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper` |
 
-##### `generate(ReifiedTypeParametersUsages)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
-
-|      % |    Time | Contentions | Callee                                    | Location                                                   |
-| -----: | ------: | ----------: | ----------------------------------------- | ---------------------------------------------------------- |
-| 100.0% | 518.1ms |         244 | `doGenerate(ReifiedTypeParametersUsages)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
-
 ##### `generate$default(FunctionCodegen, ReifiedTypeParametersUsages, int, Object)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
 
 |      % |    Time | Contentions | Callee                                  | Location                                                   |
 | -----: | ------: | ----------: | --------------------------------------- | ---------------------------------------------------------- |
 | 100.0% | 518.1ms |         244 | `generate(ReifiedTypeParametersUsages)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
+
+##### `generate(ReifiedTypeParametersUsages)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
+
+|      % |    Time | Contentions | Callee                                    | Location                                                   |
+| -----: | ------: | ----------: | ----------------------------------------- | ---------------------------------------------------------- |
+| 100.0% | 518.1ms |         244 | `doGenerate(ReifiedTypeParametersUsages)` | `org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen` |
 
 ##### `generate()` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -689,15 +689,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.8% |   2.7ms |           2 | `writeParameterInLocalVariableTable(Label, Label)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 |  0.2% |   0.8ms |           5 | `markNewLabel()`                                   | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
-##### `visitStatementContainer(IrStatementContainer, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrBlockBody`)
 
-|     % |    Time | Contentions | Callee                      | Location                                                 |
-| ----: | ------: | ----------: | --------------------------- | -------------------------------------------------------- |
-| 96.0% | 328.3ms |         115 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrReturn`           |
-|  2.8% |   9.6ms |           3 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrWhen`             |
-|  1.4% |   4.7ms |           5 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrTypeOperatorCall` |
-|  1.3% |   4.5ms |           1 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrWhileLoop`        |
-|  1.3% |   4.5ms |           1 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrBlock`            |
+|      % |    Time | Contentions | Callee                                | Location                                                     |
+| -----: | ------: | ----------: | ------------------------------------- | ------------------------------------------------------------ |
+| 100.0% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitBlockBody(IrBlockBody, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -711,11 +707,21 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | ---------------------------------------- | ------------------------------------------------------------ |
 | 100.0% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrBlockBody`)
+##### `visitStatementContainer(IrStatementContainer, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
-|      % |    Time | Contentions | Callee                                | Location                                                     |
-| -----: | ------: | ----------: | ------------------------------------- | ------------------------------------------------------------ |
-| 100.0% | 342.0ms |         120 | `visitBlockBody(IrBlockBody, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|     % |    Time | Contentions | Callee                      | Location                                                 |
+| ----: | ------: | ----------: | --------------------------- | -------------------------------------------------------- |
+| 96.0% | 328.3ms |         115 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrReturn`           |
+|  2.8% |   9.6ms |           3 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrWhen`             |
+|  1.4% |   4.7ms |           5 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrTypeOperatorCall` |
+|  1.3% |   4.5ms |           1 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrBlock`            |
+|  1.3% |   4.5ms |           1 | `accept(IrVisitor, Object)` | `org.jetbrains.kotlin.ir.expressions.IrWhileLoop`        |
+
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrReturn`)
+
+|      % |    Time | Contentions | Callee                          | Location                                                     |
+| -----: | ------: | ----------: | ------------------------------- | ------------------------------------------------------------ |
+| 100.0% | 328.3ms |         115 | `visitReturn(IrReturn, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitReturn(IrReturn, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -733,11 +739,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------: | ---------------------------------- | ------------------------------------------------------------ |
 | 100.0% | 328.3ms |         115 | `visitReturn(IrReturn, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrReturn`)
+##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrCall`)
 
-|      % |    Time | Contentions | Callee                          | Location                                                     |
-| -----: | ------: | ----------: | ------------------------------- | ------------------------------------------------------------ |
-| 100.0% | 328.3ms |         115 | `visitReturn(IrReturn, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
+|      % |    Time | Contentions | Callee                      | Location                                                     |
+| -----: | ------: | ----------: | --------------------------- | ------------------------------------------------------------ |
+| 100.0% | 295.6ms |          97 | `visitCall(IrCall, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ##### `visitCall(IrCall, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen`)
 
@@ -754,12 +760,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Contentions | Callee                         | Location                                                     |
 | -----: | ------: | ----------: | ------------------------------ | ------------------------------------------------------------ |
 | 100.0% | 295.6ms |          97 | `visitCall(IrCall, BlockInfo)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
-
-##### `accept(IrVisitor, Object)` (`org.jetbrains.kotlin.ir.expressions.IrCall`)
-
-|      % |    Time | Contentions | Callee                      | Location                                                     |
-| -----: | ------: | ----------: | --------------------------- | ------------------------------------------------------------ |
-| 100.0% | 295.6ms |          97 | `visitCall(IrCall, Object)` | `org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen` |
 
 ## Hottest call stacks
 
@@ -888,24 +888,24 @@ Categories accounting for at least 1.0% of self time.
 |      % |    Time | Parks | Function                                      | Location                                                                |
 | -----: | ------: | ----: | --------------------------------------------- | ----------------------------------------------------------------------- |
 | 100.0% |   3.18s |    45 | `park(boolean, long)`                         | `jdk.internal.misc.Unsafe`                                              |
-|  83.7% |   2.66s |    42 | `runWith(Object, Runnable)`                   | `java.lang.Thread`                                                      |
 |  83.7% |   2.66s |    42 | `run()`                                       | `java.lang.Thread`                                                      |
-|  71.2% |   2.26s |    28 | `unmanagedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool`                                     |
+|  83.7% |   2.66s |    42 | `runWith(Object, Runnable)`                   | `java.lang.Thread`                                                      |
 |  71.2% |   2.26s |    28 | `managedBlock(ForkJoinPool$ManagedBlocker)`   | `java.util.concurrent.ForkJoinPool`                                     |
+|  71.2% |   2.26s |    28 | `unmanagedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool`                                     |
 |  55.0% |   1.75s |    39 | `await()`                                     | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
-|  55.0% |   1.75s |    39 | `take()`                                      | `java.util.concurrent.LinkedBlockingQueue`                              |
 |  55.0% |   1.75s |    39 | `getTask()`                                   | `java.util.concurrent.ThreadPoolExecutor`                               |
-|  55.0% |   1.75s |    39 | `runWorker(ThreadPoolExecutor$Worker)`        | `java.util.concurrent.ThreadPoolExecutor`                               |
 |  55.0% |   1.75s |    39 | `run()`                                       | `java.util.concurrent.ThreadPoolExecutor$Worker`                        |
-|  54.9% |   1.75s |    26 | `park()`                                      | `java.util.concurrent.locks.LockSupport`                                |
+|  55.0% |   1.75s |    39 | `runWorker(ThreadPoolExecutor$Worker)`        | `java.util.concurrent.ThreadPoolExecutor`                               |
+|  55.0% |   1.75s |    39 | `take()`                                      | `java.util.concurrent.LinkedBlockingQueue`                              |
 |  54.9% |   1.75s |    26 | `block()`                                     | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode`   |
+|  54.9% |   1.75s |    26 | `park()`                                      | `java.util.concurrent.locks.LockSupport`                                |
 |  28.7% | 912.6ms |     4 | `parkNanos(Object, long)`                     | `java.util.concurrent.locks.LockSupport`                                |
-|  28.7% | 911.9ms |     3 | `await(long, TimeUnit)`                       | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 |  28.7% | 911.9ms |     3 | `await(long)`                                 | `java.lang.ref.ReferenceQueue`                                          |
-|  28.7% | 911.9ms |     3 | `remove0(long)`                               | `java.lang.ref.ReferenceQueue`                                          |
+|  28.7% | 911.9ms |     3 | `await(long, TimeUnit)`                       | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 |  28.7% | 911.9ms |     3 | `remove(long)`                                | `java.lang.ref.ReferenceQueue`                                          |
-|  28.7% | 911.9ms |     3 | `run()`                                       | `jdk.internal.ref.CleanerImpl`                                          |
+|  28.7% | 911.9ms |     3 | `remove0(long)`                               | `java.lang.ref.ReferenceQueue`                                          |
 |  28.7% | 911.9ms |     3 | `run()`                                       | `jdk.internal.misc.InnocuousThread`                                     |
+|  28.7% | 911.9ms |     3 | `run()`                                       | `jdk.internal.ref.CleanerImpl`                                          |
 |  16.4% | 519.7ms |    15 | `park(Object)`                                | `java.util.concurrent.locks.LockSupport`                                |
 
 #### Callers
@@ -920,23 +920,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 28.7% | 912.6ms |     4 | `parkNanos(Object, long)` | `java.util.concurrent.locks.LockSupport` |
 | 16.4% | 519.7ms |    15 | `park(Object)`            | `java.util.concurrent.locks.LockSupport` |
 
-##### `runWith(Object, Runnable)` (`java.lang.Thread`)
-
-|      % |  Time | Parks | Caller  | Location           |
-| -----: | ----: | ----: | ------- | ------------------ |
-| 100.0% | 2.66s |    42 | `run()` | `java.lang.Thread` |
-
 ##### `run()` (`java.lang.Thread`)
 
 |     % |    Time | Parks | Caller  | Location                            |
 | ----: | ------: | ----: | ------- | ----------------------------------- |
 | 34.3% | 911.9ms |     3 | `run()` | `jdk.internal.misc.InnocuousThread` |
 
-##### `unmanagedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
+##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
-|      % |  Time | Parks | Caller                                      | Location                            |
-| -----: | ----: | ----: | ------------------------------------------- | ----------------------------------- |
-| 100.0% | 2.26s |    28 | `managedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool` |
+|      % |  Time | Parks | Caller  | Location           |
+| -----: | ----: | ----: | ------- | ------------------ |
+| 100.0% | 2.66s |    42 | `run()` | `java.lang.Thread` |
 
 ##### `managedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -945,17 +939,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 77.1% |   1.75s |    26 | `await()`             | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 | 22.9% | 518.3ms |     2 | `waitingGet(boolean)` | `java.util.concurrent.CompletableFuture`                                |
 
+##### `unmanagedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
+
+|      % |  Time | Parks | Caller                                      | Location                            |
+| -----: | ----: | ----: | ------------------------------------------- | ----------------------------------- |
+| 100.0% | 2.26s |    28 | `managedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool` |
+
 ##### `await()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
 
 |      % |  Time | Parks | Caller   | Location                                   |
 | -----: | ----: | ----: | -------- | ------------------------------------------ |
 | 100.0% | 1.75s |    39 | `take()` | `java.util.concurrent.LinkedBlockingQueue` |
-
-##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
-
-|      % |  Time | Parks | Caller      | Location                                  |
-| -----: | ----: | ----: | ----------- | ----------------------------------------- |
-| 100.0% | 1.75s |    39 | `getTask()` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `getTask()` (`java.util.concurrent.ThreadPoolExecutor`)
 
@@ -963,29 +957,35 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----: | -------------------------------------- | ----------------------------------------- |
 | 100.0% | 1.75s |    39 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
 
-##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
-
-|      % |  Time | Parks | Caller  | Location                                         |
-| -----: | ----: | ----: | ------- | ------------------------------------------------ |
-| 100.0% | 1.75s |    39 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
-
 ##### `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`)
 
 |      % |  Time | Parks | Caller                      | Location           |
 | -----: | ----: | ----: | --------------------------- | ------------------ |
 | 100.0% | 1.75s |    39 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
-##### `park()` (`java.util.concurrent.locks.LockSupport`)
+##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
 
-|      % |  Time | Parks | Caller    | Location                                                              |
-| -----: | ----: | ----: | --------- | --------------------------------------------------------------------- |
-| 100.0% | 1.75s |    26 | `block()` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode` |
+|      % |  Time | Parks | Caller  | Location                                         |
+| -----: | ----: | ----: | ------- | ------------------------------------------------ |
+| 100.0% | 1.75s |    39 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
+
+##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
+
+|      % |  Time | Parks | Caller      | Location                                  |
+| -----: | ----: | ----: | ----------- | ----------------------------------------- |
+| 100.0% | 1.75s |    39 | `getTask()` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `block()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode`)
 
 |      % |  Time | Parks | Caller                                        | Location                            |
 | -----: | ----: | ----: | --------------------------------------------- | ----------------------------------- |
 | 100.0% | 1.75s |    26 | `unmanagedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool` |
+
+##### `park()` (`java.util.concurrent.locks.LockSupport`)
+
+|      % |  Time | Parks | Caller    | Location                                                              |
+| -----: | ----: | ----: | --------- | --------------------------------------------------------------------- |
+| 100.0% | 1.75s |    26 | `block()` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode` |
 
 ##### `parkNanos(Object, long)` (`java.util.concurrent.locks.LockSupport`)
 
@@ -994,29 +994,29 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 99.9% | 911.9ms |     3 | `await(long, TimeUnit)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 |  0.1% |   0.6ms |     1 | `awaitNanos(long)`      | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 
-##### `await(long, TimeUnit)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
-
-|      % |    Time | Parks | Caller        | Location                       |
-| -----: | ------: | ----: | ------------- | ------------------------------ |
-| 100.0% | 911.9ms |     3 | `await(long)` | `java.lang.ref.ReferenceQueue` |
-
 ##### `await(long)` (`java.lang.ref.ReferenceQueue`)
 
 |      % |    Time | Parks | Caller          | Location                       |
 | -----: | ------: | ----: | --------------- | ------------------------------ |
 | 100.0% | 911.9ms |     3 | `remove0(long)` | `java.lang.ref.ReferenceQueue` |
 
-##### `remove0(long)` (`java.lang.ref.ReferenceQueue`)
+##### `await(long, TimeUnit)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
 
-|      % |    Time | Parks | Caller         | Location                       |
-| -----: | ------: | ----: | -------------- | ------------------------------ |
-| 100.0% | 911.9ms |     3 | `remove(long)` | `java.lang.ref.ReferenceQueue` |
+|      % |    Time | Parks | Caller        | Location                       |
+| -----: | ------: | ----: | ------------- | ------------------------------ |
+| 100.0% | 911.9ms |     3 | `await(long)` | `java.lang.ref.ReferenceQueue` |
 
 ##### `remove(long)` (`java.lang.ref.ReferenceQueue`)
 
 |      % |    Time | Parks | Caller  | Location                       |
 | -----: | ------: | ----: | ------- | ------------------------------ |
 | 100.0% | 911.9ms |     3 | `run()` | `jdk.internal.ref.CleanerImpl` |
+
+##### `remove0(long)` (`java.lang.ref.ReferenceQueue`)
+
+|      % |    Time | Parks | Caller         | Location                       |
+| -----: | ------: | ----: | -------------- | ------------------------------ |
+| 100.0% | 911.9ms |     3 | `remove(long)` | `java.lang.ref.ReferenceQueue` |
 
 ##### `run()` (`jdk.internal.ref.CleanerImpl`)
 
@@ -1035,6 +1035,12 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `run()` (`java.lang.Thread`)
+
+|      % |  Time | Parks | Callee                      | Location           |
+| -----: | ----: | ----: | --------------------------- | ------------------ |
+| 100.0% | 2.66s |    42 | `runWith(Object, Runnable)` | `java.lang.Thread` |
+
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
 |     % |    Time | Parks | Callee  | Location                                         |
@@ -1042,11 +1048,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 65.7% |   1.75s |    39 | `run()` | `java.util.concurrent.ThreadPoolExecutor$Worker` |
 | 34.3% | 911.9ms |     3 | `run()` | `jdk.internal.ref.CleanerImpl`                   |
 
-##### `run()` (`java.lang.Thread`)
+##### `managedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
 
-|      % |  Time | Parks | Callee                      | Location           |
-| -----: | ----: | ----: | --------------------------- | ------------------ |
-| 100.0% | 2.66s |    42 | `runWith(Object, Runnable)` | `java.lang.Thread` |
+|      % |  Time | Parks | Callee                                        | Location                            |
+| -----: | ----: | ----: | --------------------------------------------- | ----------------------------------- |
+| 100.0% | 2.26s |    28 | `unmanagedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool` |
 
 ##### `unmanagedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
 
@@ -1055,12 +1061,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 77.1% |   1.75s |    26 | `block()` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode` |
 | 22.9% | 518.3ms |     2 | `block()` | `java.util.concurrent.CompletableFuture$Signaller`                    |
 
-##### `managedBlock(ForkJoinPool$ManagedBlocker)` (`java.util.concurrent.ForkJoinPool`)
-
-|      % |  Time | Parks | Callee                                        | Location                            |
-| -----: | ----: | ----: | --------------------------------------------- | ----------------------------------- |
-| 100.0% | 2.26s |    28 | `unmanagedBlock(ForkJoinPool$ManagedBlocker)` | `java.util.concurrent.ForkJoinPool` |
-
 ##### `await()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
 
 |     % |  Time | Parks | Callee                                            | Location                                                |
@@ -1068,23 +1068,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 99.9% | 1.75s |    26 | `managedBlock(ForkJoinPool$ManagedBlocker)`       | `java.util.concurrent.ForkJoinPool`                     |
 |  0.1% | 1.4ms |    13 | `reacquire(AbstractQueuedSynchronizer$Node, int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
-##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
-
-|      % |  Time | Parks | Callee    | Location                                                                |
-| -----: | ----: | ----: | --------- | ----------------------------------------------------------------------- |
-| 100.0% | 1.75s |    39 | `await()` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
-
 ##### `getTask()` (`java.util.concurrent.ThreadPoolExecutor`)
 
 |      % |  Time | Parks | Callee   | Location                                   |
 | -----: | ----: | ----: | -------- | ------------------------------------------ |
 | 100.0% | 1.75s |    39 | `take()` | `java.util.concurrent.LinkedBlockingQueue` |
-
-##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
-
-|      % |  Time | Parks | Callee      | Location                                  |
-| -----: | ----: | ----: | ----------- | ----------------------------------------- |
-| 100.0% | 1.75s |    39 | `getTask()` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`)
 
@@ -1092,11 +1080,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----: | -------------------------------------- | ----------------------------------------- |
 | 100.0% | 1.75s |    39 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
 
-##### `park()` (`java.util.concurrent.locks.LockSupport`)
+##### `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`)
 
-|      % |  Time | Parks | Callee                | Location                   |
-| -----: | ----: | ----: | --------------------- | -------------------------- |
-| 100.0% | 1.75s |    26 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
+|      % |  Time | Parks | Callee      | Location                                  |
+| -----: | ----: | ----: | ----------- | ----------------------------------------- |
+| 100.0% | 1.75s |    39 | `getTask()` | `java.util.concurrent.ThreadPoolExecutor` |
+
+##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
+
+|      % |  Time | Parks | Callee    | Location                                                                |
+| -----: | ----: | ----: | --------- | ----------------------------------------------------------------------- |
+| 100.0% | 1.75s |    39 | `await()` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 
 ##### `block()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode`)
 
@@ -1104,17 +1098,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ----: | -------- | ---------------------------------------- |
 | 100.0% | 1.75s |    26 | `park()` | `java.util.concurrent.locks.LockSupport` |
 
+##### `park()` (`java.util.concurrent.locks.LockSupport`)
+
+|      % |  Time | Parks | Callee                | Location                   |
+| -----: | ----: | ----: | --------------------- | -------------------------- |
+| 100.0% | 1.75s |    26 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
+
 ##### `parkNanos(Object, long)` (`java.util.concurrent.locks.LockSupport`)
 
 |      % |    Time | Parks | Callee                | Location                   |
 | -----: | ------: | ----: | --------------------- | -------------------------- |
 | 100.0% | 912.6ms |     4 | `park(boolean, long)` | `jdk.internal.misc.Unsafe` |
-
-##### `await(long, TimeUnit)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
-
-|      % |    Time | Parks | Callee                    | Location                                 |
-| -----: | ------: | ----: | ------------------------- | ---------------------------------------- |
-| 100.0% | 911.9ms |     3 | `parkNanos(Object, long)` | `java.util.concurrent.locks.LockSupport` |
 
 ##### `await(long)` (`java.lang.ref.ReferenceQueue`)
 
@@ -1122,11 +1116,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----: | ----------------------- | ----------------------------------------------------------------------- |
 | 100.0% | 911.9ms |     3 | `await(long, TimeUnit)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
 
-##### `remove0(long)` (`java.lang.ref.ReferenceQueue`)
+##### `await(long, TimeUnit)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)
 
-|      % |    Time | Parks | Callee        | Location                       |
-| -----: | ------: | ----: | ------------- | ------------------------------ |
-| 100.0% | 911.9ms |     3 | `await(long)` | `java.lang.ref.ReferenceQueue` |
+|      % |    Time | Parks | Callee                    | Location                                 |
+| -----: | ------: | ----: | ------------------------- | ---------------------------------------- |
+| 100.0% | 911.9ms |     3 | `parkNanos(Object, long)` | `java.util.concurrent.locks.LockSupport` |
 
 ##### `remove(long)` (`java.lang.ref.ReferenceQueue`)
 
@@ -1134,17 +1128,23 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----: | --------------- | ------------------------------ |
 | 100.0% | 911.9ms |     3 | `remove0(long)` | `java.lang.ref.ReferenceQueue` |
 
-##### `run()` (`jdk.internal.ref.CleanerImpl`)
+##### `remove0(long)` (`java.lang.ref.ReferenceQueue`)
 
-|      % |    Time | Parks | Callee         | Location                       |
-| -----: | ------: | ----: | -------------- | ------------------------------ |
-| 100.0% | 911.9ms |     3 | `remove(long)` | `java.lang.ref.ReferenceQueue` |
+|      % |    Time | Parks | Callee        | Location                       |
+| -----: | ------: | ----: | ------------- | ------------------------------ |
+| 100.0% | 911.9ms |     3 | `await(long)` | `java.lang.ref.ReferenceQueue` |
 
 ##### `run()` (`jdk.internal.misc.InnocuousThread`)
 
 |      % |    Time | Parks | Callee  | Location           |
 | -----: | ------: | ----: | ------- | ------------------ |
 | 100.0% | 911.9ms |     3 | `run()` | `java.lang.Thread` |
+
+##### `run()` (`jdk.internal.ref.CleanerImpl`)
+
+|      % |    Time | Parks | Callee         | Location                       |
+| -----: | ------: | ----: | -------------- | ------------------------------ |
+| 100.0% | 911.9ms |     3 | `remove(long)` | `java.lang.ref.ReferenceQueue` |
 
 ##### `park(Object)` (`java.util.concurrent.locks.LockSupport`)
 

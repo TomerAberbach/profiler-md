@@ -32,6 +32,14 @@ export const mapDiff = <Value extends object, Mapped>(
   current: current && map(current, `current`),
 })
 
+/** Compares diffs by their current values, or a removed one's base value. */
+export const compareDiffs =
+  <Value>(
+    compare: (left: Value, right: Value) => number,
+  ): ((left: Diff<Value>, right: Diff<Value>) => number) =>
+  (left, right) =>
+    compare((left.current ?? left.base)!, (right.current ?? right.base)!)
+
 export type DiffSides = {
   base: { context: ProfileToMdContext }
   current: { context: ProfileToMdContext }
@@ -734,10 +742,7 @@ const loneIndexOf = (
   return lone
 }
 
-/**
- * Returns the diffs in their groups' order, base entries first, so entries
- * whose values tie keep their order in a ranking.
- */
+/** Returns the diffs in their groups' order, base entries first. */
 const inGroupOrder = <Entry>(
   baseGroup: Entry[],
   currentGroup: Entry[],

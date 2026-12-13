@@ -116,7 +116,7 @@ Functions with the largest increase in bytes recorded within the function body, 
 |  +14.3% |  +16.054 KiB |          0.2% |   112 KiB → 128 KiB |         7 → 8 | `a`             | `./node_modules/d3/dist/d3.min.js:2:252634 → 2:252683` |
 |     new |  +16.054 KiB |  0.0% → <0.1% |      0 B → 16.1 KiB |         0 → 1 | `f.innerRadius` | `./node_modules/d3/dist/d3.min.js:2:220276`            |
 |     new |  +16.046 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `i`             | `./node_modules/d3/dist/d3.min.js:2:152407`            |
-|     new |  +16.031 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `(anonymous)`   | `./node_modules/d3/dist/d3.min.js:2:142656`            |
+|     new |  +16.031 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `(anonymous)`   | `./node_modules/d3/dist/d3.min.js:2:94333`             |
 
 ##### Standard library
 
@@ -365,11 +365,11 @@ Callers with the largest change in contribution to each function's self size. In
 | -----: | ----------: | ------------: | -----------: | ------: | ------------- | ----------------------- |
 |    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `(anonymous)` | `./workload.mjs:199:25` |
 
-##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:142656`)
+##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:94333`)
 
-| Change |       Delta |             % |         Size | Samples | Caller       | Location                                    |
-| -----: | ----------: | ------------: | -----------: | ------: | ------------ | ------------------------------------------- |
-|    new | +16.031 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `eachBefore` | `./node_modules/d3/dist/d3.min.js:2:141754` |
+| Change |       Delta |             % |         Size | Samples | Caller | Location                                   |
+| -----: | ----------: | ------------: | -----------: | ------: | ------ | ------------------------------------------ |
+|    new | +16.031 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `from` | `./node_modules/d3/dist/d3.min.js:2:94282` |
 
 ##### `(anonymous)` (`./workload.mjs:136:28`)
 
@@ -577,8 +577,8 @@ Functions with the largest increase in bytes recorded within the function and it
 |  +6.2% |   +2.348 MiB | 64.7% → 66.5% |   37.7 MiB → 40 MiB | 2,392 → 2,541 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:76982`             |
 |  +6.2% |   +2.348 MiB | 64.7% → 66.5% |   37.7 MiB → 40 MiB | 2,392 → 2,541 | `i`                            | `./node_modules/d3/dist/d3.min.js:2:76807`             |
 |  +6.1% |   +2.312 MiB | 64.8% → 66.6% |   37.7 MiB → 40 MiB | 2,395 → 2,542 | `d`                            | `./node_modules/d3/dist/d3.min.js:2:223501 → 2:223550` |
-|  +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77577 → 2:77576`   |
 |  +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:77113`             |
+|  +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77577 → 2:77576`   |
 |  +4.4% |   +2.147 MiB | 83.1% → 84.0% | 48.4 MiB → 50.5 MiB | 3,073 → 3,210 | `chartLayouts`                 | `./workload.mjs:116:24`                                |
 |  +3.6% |   +2.082 MiB | 98.2% → 98.5% | 57.1 MiB → 59.2 MiB | 3,628 → 3,760 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`                                  |
 |  +3.5% |   +1.988 MiB | 98.4% → 98.6% | 57.3 MiB → 59.3 MiB | 3,637 → 3,763 | `(anonymous)`                  | `<unknown>`                                            |
@@ -601,8 +601,8 @@ Functions with the largest increase in bytes recorded within the function and it
 |   +6.2% |   +2.348 MiB | 64.7% → 66.5% |   37.7 MiB → 40 MiB | 2,392 → 2,541 | `(anonymous)`       | `./node_modules/d3/dist/d3.min.js:2:76982`             |
 |   +6.2% |   +2.348 MiB | 64.7% → 66.5% |   37.7 MiB → 40 MiB | 2,392 → 2,541 | `i`                 | `./node_modules/d3/dist/d3.min.js:2:76807`             |
 |   +6.1% |   +2.312 MiB | 64.8% → 66.6% |   37.7 MiB → 40 MiB | 2,395 → 2,542 | `d`                 | `./node_modules/d3/dist/d3.min.js:2:223501 → 2:223550` |
-|   +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `p`                 | `./node_modules/d3/dist/d3.min.js:2:77577 → 2:77576`   |
 |   +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `(anonymous)`       | `./node_modules/d3/dist/d3.min.js:2:77113`             |
+|   +5.8% |   +2.156 MiB | 63.9% → 65.5% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `p`                 | `./node_modules/d3/dist/d3.min.js:2:77577 → 2:77576`   |
 |  +16.4% | +176.234 KiB |   1.8% → 2.0% | 1.05 MiB → 1.22 MiB |       67 → 78 | `d`                 | `./node_modules/d3/dist/d3.min.js:2:235836 → 2:235885` |
 |  +71.2% |     +161 KiB |   0.4% → 0.6% |   226 KiB → 387 KiB |       14 → 24 | `P`                 | `./node_modules/d3/dist/d3.min.js:2:4565`              |
 |  +14.7% | +160.218 KiB |   1.8% → 2.0% | 1.06 MiB → 1.22 MiB |       68 → 78 | `t.forceSimulation` | `./node_modules/d3/dist/d3.min.js:2:235388 → 2:235437` |
@@ -632,8 +632,8 @@ Functions with the largest increase in bytes recorded within the function and it
 |  +4.4% |   +2.147 MiB | 83.1% → 84.0% | 48.4 MiB → 50.5 MiB | 3,073 → 3,210 | `chartLayouts`                 | `./workload.mjs:116:24` |
 |  +3.6% |   +2.082 MiB | 98.2% → 98.5% | 57.1 MiB → 59.2 MiB | 3,628 → 3,760 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`   |
 |  +9.2% | +336.328 KiB |   6.1% → 6.5% | 3.57 MiB → 3.89 MiB |     228 → 249 | `(anonymous)`                  | `./workload.mjs:185:13` |
-|    new |  +16.046 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 |    new |  +16.046 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `(anonymous)`                  | `./workload.mjs:195:13` |
+|    new |  +16.046 KiB |  0.0% → <0.1% |        0 B → 16 KiB |         0 → 1 | `(anonymous)`                  | `./workload.mjs:199:25` |
 |    ~0% |        +48 B |          1.2% |             737 KiB |            46 | `(anonymous)`                  | `./workload.mjs:136:28` |
 
 ##### Native
@@ -665,8 +665,8 @@ Functions with the largest decrease in bytes recorded within the function and it
 |  -10.6% |  -80.156 KiB | 1.3% → 1.1% |   753 KiB → 673 KiB |   47 → 42 | `I_.s.copy`       | `./node_modules/d3/dist/d3.min.js:2:173715 → 2:173694` |
 |  -20.0% |  -80.125 KiB | 0.7% → 0.5% |   401 KiB → 321 KiB |   25 → 20 | `Ag`              | `./node_modules/d3/dist/d3.min.js:2:154800 → 2:154779` |
 |  -62.5% |  -80.078 KiB | 0.2% → 0.1% |    128 KiB → 48 KiB |     8 → 3 | `Tg`              | `./node_modules/d3/dist/d3.min.js:2:154671 → 2:154650` |
-|  -40.0% |  -64.187 KiB | 0.3% → 0.2% |  160 KiB → 96.3 KiB |    10 → 6 | `next`            | `<unknown>`                                            |
 |  -40.0% |  -64.187 KiB | 0.3% → 0.2% |  160 KiB → 96.3 KiB |    10 → 6 | `D`               | `./node_modules/d3/dist/d3.min.js:2:4759`              |
+|  -40.0% |  -64.187 KiB | 0.3% → 0.2% |  160 KiB → 96.3 KiB |    10 → 6 | `next`            | `<unknown>`                                            |
 |  -40.0% |  -64.144 KiB | 0.3% → 0.2% |  160 KiB → 96.3 KiB |    10 → 6 | `(compiler)`      | `<unknown>`                                            |
 
 ##### Third-party
@@ -749,18 +749,18 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | -----: | ----------------: | ------------: | -------------- | ----------------------- |
 |  +6.1% | +2.312 MiB | 100.0% | 37.7 MiB → 40 MiB | 2,395 → 2,542 | `chartLayouts` | `./workload.mjs:116:24` |
 
+##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
+
+| Change |      Delta |      % |                Size |       Samples | Caller | Location                                   |
+| -----: | ---------: | -----: | ------------------: | ------------: | ------ | ------------------------------------------ |
+|  +5.8% | +2.156 MiB | 100.0% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
 ##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
 
 | Change |       Delta |             % |                Size |       Samples | Caller        | Location                                   |
 | -----: | ----------: | ------------: | ------------------: | ------------: | ------------- | ------------------------------------------ |
 |  +6.0% |  +2.218 MiB | 99.7% → 99.9% | 37.1 MiB → 39.3 MiB | 2,357 → 2,498 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 | -66.7% | -64.031 KiB |   0.3% → 0.1% |     96 KiB → 32 KiB |         6 → 2 | `forEach`     | `<unknown>`                                |
-
-##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
-
-| Change |      Delta |      % |                Size |       Samples | Caller | Location                                   |
-| -----: | ---------: | -----: | ------------------: | ------------: | ------ | ------------------------------------------ |
-|  +5.8% | +2.156 MiB | 100.0% | 37.2 MiB → 39.4 MiB | 2,363 → 2,500 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
 
 ##### `chartLayouts` (`./workload.mjs:116:24`)
 
@@ -882,17 +882,17 @@ Callers with the largest change in contribution to each function's total size. I
 |    new | +18.75 KiB | 0.0% → 53.6% | 0 B → 18.8 KiB |   0 → 1 | `Jc`   | `./node_modules/d3/dist/d3.min.js:2:107030` |
 |    new | +16.25 KiB | 0.0% → 46.4% | 0 B → 16.3 KiB |   0 → 1 | `Dv`   | `./node_modules/d3/dist/d3.min.js:2:169110` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
-
-| Change |       Delta |             % |         Size | Samples | Caller        | Location                                   |
-| -----: | ----------: | ------------: | -----------: | ------: | ------------- | ------------------------------------------ |
-|    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
-
 ##### `(anonymous)` (`./workload.mjs:195:13`)
 
 | Change |       Delta |             % |         Size | Samples | Caller | Location                                   |
 | -----: | ----------: | ------------: | -----------: | ------: | ------ | ------------------------------------------ |
 |    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `call` | `./node_modules/d3/dist/d3.min.js:2:25192` |
+
+##### `(anonymous)` (`./workload.mjs:199:25`)
+
+| Change |       Delta |             % |         Size | Samples | Caller        | Location                                   |
+| -----: | ----------: | ------------: | -----------: | ------: | ------------- | ------------------------------------------ |
+|    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:18176` |
 
 ##### `(anonymous)` (`./workload.mjs:136:28`)
 
@@ -1017,20 +1017,20 @@ Callers with the largest change in contribution to each function's total size. I
 |  Change |       Delta |             % |            Size | Samples | Caller      | Location                                               |
 | ------: | ----------: | ------------: | --------------: | ------: | ----------- | ------------------------------------------------------ |
 | removed | -48.046 KiB |  37.5% → 0.0% |    48 KiB → 0 B |   3 → 0 | `n.copy`    | `./node_modules/d3/dist/d3.min.js:2:257518`            |
-|  -50.0% | -16.015 KiB | 25.0% → 33.3% | 32 KiB → 16 KiB |   2 → 1 | `n.copy`    | `./node_modules/d3/dist/d3.min.js:2:257398 → 2:257447` |
 |  -33.3% | -16.015 KiB | 37.5% → 66.7% | 48 KiB → 32 KiB |   3 → 2 | `I_.s.copy` | `./node_modules/d3/dist/d3.min.js:2:173715 → 2:173694` |
-
-##### `next` (`<unknown>`)
-
-| Change |       Delta |      % |               Size | Samples | Caller | Location    |
-| -----: | ----------: | -----: | -----------------: | ------: | ------ | ----------- |
-| -40.0% | -64.187 KiB | 100.0% | 160 KiB → 96.3 KiB |  10 → 6 | `from` | `<unknown>` |
+|  -50.0% | -16.015 KiB | 25.0% → 33.3% | 32 KiB → 16 KiB |   2 → 1 | `n.copy`    | `./node_modules/d3/dist/d3.min.js:2:257398 → 2:257447` |
 
 ##### `D` (`./node_modules/d3/dist/d3.min.js:2:4759`)
 
 | Change |       Delta |      % |               Size | Samples | Caller            | Location               |
 | -----: | ----------: | -----: | -----------------: | ------: | ----------------- | ---------------------- |
 | -40.0% | -64.187 KiB | 100.0% | 160 KiB → 96.3 KiB |  10 → 6 | `chartBreakdowns` | `./workload.mjs:39:27` |
+
+##### `next` (`<unknown>`)
+
+| Change |       Delta |      % |               Size | Samples | Caller | Location    |
+| -----: | ----------: | -----: | -----------------: | ------: | ------ | ----------- |
+| -40.0% | -64.187 KiB | 100.0% | 160 KiB → 96.3 KiB |  10 → 6 | `from` | `<unknown>` |
 
 ##### `I_` (`./node_modules/d3/dist/d3.min.js:2:173066`)
 
@@ -1138,19 +1138,19 @@ Callees with the largest change in contribution to each function's total size. I
 |  +6.2% |  +2.348 MiB | 99.9% → 100.0% | 37.7 MiB → 40 MiB | 2,392 → 2,541 | `i`    | `./node_modules/d3/dist/d3.min.js:2:76807`             |
 | -69.9% | -37.187 KiB |   0.1% → <0.1% | 53.2 KiB → 16 KiB |         3 → 1 | `h`    | `./node_modules/d3/dist/d3.min.js:2:223150 → 2:223199` |
 
-##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
-
-| Change |       Delta |           % |               Size | Samples | Callee        | Location                                             |
-| -----: | ----------: | ----------: | -----------------: | ------: | ------------- | ---------------------------------------------------- |
-| -20.6% | -224.25 KiB | 2.9% → 2.1% | 1.06 MiB → 865 KiB | 68 → 54 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78141 → 2:78140` |
-| +57.2% | +66.226 KiB | 0.3% → 0.5% |  116 KiB → 182 KiB |  7 → 11 | `push`        | `<unknown>`                                          |
-
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
 | Change |       Delta |             % |                Size |       Samples | Callee    | Location                                             |
 | -----: | ----------: | ------------: | ------------------: | ------------: | --------- | ---------------------------------------------------- |
 |  +6.0% |  +2.218 MiB | 99.7% → 99.9% | 37.1 MiB → 39.3 MiB | 2,357 → 2,498 | `p`       | `./node_modules/d3/dist/d3.min.js:2:77577 → 2:77576` |
 | -66.7% | -64.031 KiB |   0.3% → 0.1% |     96 KiB → 32 KiB |         6 → 2 | `forEach` | `<unknown>`                                          |
+
+##### `p` (`./node_modules/d3/dist/d3.min.js:2:77576`)
+
+| Change |       Delta |           % |               Size | Samples | Callee        | Location                                             |
+| -----: | ----------: | ----------: | -----------------: | ------: | ------------- | ---------------------------------------------------- |
+| -20.6% | -224.25 KiB | 2.9% → 2.1% | 1.06 MiB → 865 KiB | 68 → 54 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78141 → 2:78140` |
+| +57.2% | +66.226 KiB | 0.3% → 0.5% |  116 KiB → 182 KiB |  7 → 11 | `push`        | `<unknown>`                                          |
 
 ##### `chartLayouts` (`./workload.mjs:116:24`)
 
@@ -1252,17 +1252,17 @@ Callees with the largest change in contribution to each function's total size. I
 |  +1.1% | +48.109 KiB | 98.9% → 99.3% | 4.24 MiB → 4.29 MiB | 271 → 274 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16259` |
 | +94.1% | +15.554 KiB |   0.4% → 0.7% | 16.5 KiB → 32.1 KiB |     1 → 2 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16431` |
 
-##### `(anonymous)` (`./workload.mjs:199:25`)
-
-| Change |       Delta |             % |         Size | Samples | Callee | Location                                    |
-| -----: | ----------: | ------------: | -----------: | ------: | ------ | ------------------------------------------- |
-|    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `i`    | `./node_modules/d3/dist/d3.min.js:2:152407` |
-
 ##### `(anonymous)` (`./workload.mjs:195:13`)
 
 | Change |       Delta |             % |         Size | Samples | Callee | Location                                   |
 | -----: | ----------: | ------------: | -----------: | ------: | ------ | ------------------------------------------ |
 |    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `attr` | `./node_modules/d3/dist/d3.min.js:2:25709` |
+
+##### `(anonymous)` (`./workload.mjs:199:25`)
+
+| Change |       Delta |             % |         Size | Samples | Callee | Location                                    |
+| -----: | ----------: | ------------: | -----------: | ------: | ------ | ------------------------------------------- |
+|    new | +16.046 KiB | 0.0% → 100.0% | 0 B → 16 KiB |   0 → 1 | `i`    | `./node_modules/d3/dist/d3.min.js:2:152407` |
 
 ##### `chartBreakdowns` (`./workload.mjs:39:27`)
 
@@ -1362,8 +1362,8 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ----------: | ------------: | --------------: | ------: | ------------- | ------------------------------------------------------ |
 | removed | -48.046 KiB |  37.5% → 0.0% |    48 KiB → 0 B |   3 → 0 | `Fg.e.domain` | `./node_modules/d3/dist/d3.min.js:2:157350`            |
 |  -66.7% | -32.031 KiB | 37.5% → 33.3% | 48 KiB → 16 KiB |   3 → 1 | `Ag.l.range`  | `./node_modules/d3/dist/d3.min.js:2:155280 → 2:155259` |
-|  -50.0% | -16.015 KiB | 25.0% → 33.3% | 32 KiB → 16 KiB |   2 → 1 | `I_.s.domain` | `./node_modules/d3/dist/d3.min.js:2:173394 → 2:173373` |
 |     new | +16.015 KiB |  0.0% → 33.3% |    0 B → 16 KiB |   0 → 1 | `Ag.l.domain` | `./node_modules/d3/dist/d3.min.js:2:155179`            |
+|  -50.0% | -16.015 KiB | 25.0% → 33.3% | 32 KiB → 16 KiB |   2 → 1 | `I_.s.domain` | `./node_modules/d3/dist/d3.min.js:2:173394 → 2:173373` |
 
 ##### `D` (`./node_modules/d3/dist/d3.min.js:2:4759`)
 
@@ -1467,7 +1467,7 @@ Common call stack: `globalThis.buildAndRetainDom` (`./workload.mjs:1:32`) ← `(
 | removed |  -48.046 KiB |  0.1% → 0.0% |        48 KiB → 0 B |     3 → 0 | `from` ← `Ag.l.domain` (`./node_modules/d3/dist/d3.min.js:2:155200`) ← `Fg.e.domain` (2:157350) ← `Tg` (2:154671) ← `n.copy` (2:257518) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                 |
 |  -67.0% |  -33.363 KiB | 0.1% → <0.1% | 49.8 KiB → 16.5 KiB |     3 → 1 | `update` (`./node_modules/d3/dist/d3.min.js:2:82523`) ← `Su` (2:82034) ← `Lu` (2:94618) ← `from` (2:94282) ← `chartLayouts` (`./workload.mjs:116:24`)                                                                                                                                      |
 |  -40.0% |  -32.062 KiB |         0.1% | 80.2 KiB → 48.1 KiB |     5 → 3 | `Ag` (`./node_modules/d3/dist/d3.min.js:2:154779`) ← `t` (2:257411) ← `n.copy` (2:257447) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                                                               |
-| removed |  -32.031 KiB |  0.1% → 0.0% |        32 KiB → 0 B |     2 → 0 | `from` ← `Ag.l.range` (`./node_modules/d3/dist/d3.min.js:2:155280`) ← `Tg` (2:154671) ← `n.copy` (2:257398) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                                             |
+|  -66.7% |  -32.031 KiB | 0.1% → <0.1% |     48 KiB → 16 KiB |     3 → 1 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `append` (2:26726) ← `chartBreakdowns` (`./workload.mjs:39:27`)                                                                                                                |
 | removed |  -32.031 KiB |  0.1% → 0.0% |        32 KiB → 0 B |     2 → 0 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `append` (2:26726)                                                                                                                                                             |
 |  -40.0% |  -32.031 KiB |         0.1% | 80.2 KiB → 48.1 KiB |     5 → 3 | `Ag` (`./node_modules/d3/dist/d3.min.js:2:154779`) ← `Sg` (2:155611) ← `t` (2:257411) ← `n.copy` (2:257447) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                                             |
-|  -66.7% |  -32.031 KiB | 0.1% → <0.1% |     48 KiB → 16 KiB |     3 → 1 | `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:16259`) ← `(anonymous)` (2:26793) ← `select` (2:22328) ← `append` (2:26726) ← `chartBreakdowns` (`./workload.mjs:39:27`)                                                                                                                |
+| removed |  -32.031 KiB |  0.1% → 0.0% |        32 KiB → 0 B |     2 → 0 | `from` ← `Ag.l.range` (`./node_modules/d3/dist/d3.min.js:2:155280`) ← `Tg` (2:154671) ← `n.copy` (2:257398) ← `h` (2:12208) ← `call` (2:25192)                                                                                                                                             |

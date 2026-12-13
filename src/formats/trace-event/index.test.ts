@@ -254,8 +254,8 @@ describe(`convert`, () => {
             Count: `1`,
             Mean: `4.0ms`,
             Max: `4.0ms`,
-            Attribute: `phase`,
-            Value: `end`,
+            Attribute: `method`,
+            Value: `GET`,
           },
           {
             '%': `100.0%`,
@@ -263,8 +263,8 @@ describe(`convert`, () => {
             Count: `1`,
             Mean: `4.0ms`,
             Max: `4.0ms`,
-            Attribute: `method`,
-            Value: `GET`,
+            Attribute: `phase`,
+            Value: `end`,
           },
           {
             '%': `100.0%`,
@@ -498,7 +498,7 @@ describe(`convert`, () => {
             Count: `1`,
             Mean: `0ms`,
             Max: `0ms`,
-            Child: `atStart`,
+            Child: `atEnd`,
           },
           {
             '%': `0.0%`,
@@ -506,7 +506,7 @@ describe(`convert`, () => {
             Count: `1`,
             Mean: `0ms`,
             Max: `0ms`,
-            Child: `atEnd`,
+            Child: `atStart`,
           },
         ],
       ])
@@ -790,16 +790,6 @@ describe(`convert`, () => {
       expect(gaugeTables(md)).toStrictEqual([
         [
           {
-            Gauge: `memory[7] used`,
-            Readings: `2`,
-            Min: `10 at 0ms`,
-            Mean: `10`,
-            Max: `30 at 1.0ms`,
-            First: `10`,
-            Last: `30`,
-            Trend: `▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█`,
-          },
-          {
             Gauge: `memory[7] free`,
             Readings: `2`,
             Min: `70 at 1.0ms`,
@@ -808,6 +798,16 @@ describe(`convert`, () => {
             First: `90`,
             Last: `70`,
             Trend: `███████████████████▁`,
+          },
+          {
+            Gauge: `memory[7] used`,
+            Readings: `2`,
+            Min: `10 at 0ms`,
+            Mean: `10`,
+            Max: `30 at 1.0ms`,
+            First: `10`,
+            Last: `30`,
+            Trend: `▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█`,
           },
         ],
       ])

@@ -120,8 +120,8 @@ Categories accounting for at least 1.0% of self size.
 |     % |    Size | Instances | Constructor              |
 | ----: | ------: | --------: | ------------------------ |
 |  4.1% | 434 KiB |    13,414 | `Function`               |
-| <0.1% |   490 B |        14 | `GeneratorFunction`      |
 | <0.1% |   490 B |        14 | `AsyncGeneratorFunction` |
+| <0.1% |   490 B |        14 | `GeneratorFunction`      |
 | <0.1% |   483 B |        14 | `AsyncFunction`          |
 | <0.1% |   450 B |        14 | `CallbackObject`         |
 | <0.1% |   448 B |        14 | `Callee`                 |
@@ -177,13 +177,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `Object`
 
-|    % |     Size | Nodes | Path                                                                                                                                                     |
-| ---: | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.8% | 26.3 KiB |   294 | `Object ←(several paths)– (GC root)`                                                                                                                     |
-| 0.4% | 3.06 KiB |     4 | `Object ←(several paths)– Object ←.mediawiki.base– Object ←(several paths)– (GC root)`                                                                   |
-| 0.4% | 2.76 KiB |     2 | `Object ←.languages– Object ←.data– Object ←.uls– Function ←(several paths)– (GC root)`                                                                  |
-| 0.4% | 2.69 KiB |    28 | `Object ←.files– Object ←.script– Object ←(several paths)– (GC root)`                                                                                    |
-| 0.3% | 2.11 KiB |    27 | `Object ←[0]– Array ←.mouseover– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)` |
+|    % |     Size | Nodes | Path                                                                                                                                                    |
+| ---: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.8% | 26.3 KiB |   294 | `Object ←(several paths)– (GC root)`                                                                                                                    |
+| 0.4% | 3.06 KiB |     4 | `Object ←(several paths)– Object ←.mediawiki.base– Object ←(several paths)– (GC root)`                                                                  |
+| 0.4% | 2.76 KiB |     2 | `Object ←.languages– Object ←.data– Object ←.uls– Function ←(several paths)– (GC root)`                                                                 |
+| 0.4% | 2.69 KiB |    28 | `Object ←.files– Object ←.script– Object ←(several paths)– (GC root)`                                                                                   |
+| 0.3% | 2.11 KiB |    27 | `Object ←[0]– Array ←.mouseout– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)` |
 
 ##### `UnlinkedFunctionExecutable`
 
@@ -207,13 +207,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `DOMAttributeGetterSetter`
 
-|     % |  Size | Nodes | Path                                                                        |
-| ----: | ----: | ----: | --------------------------------------------------------------------------- |
-|  0.1% | 576 B |    12 | `DOMAttributeGetterSetter ←(several paths)– (GC root)`                      |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.prefix– Element ←(several paths)– (GC root)`    |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.localName– Element ←(several paths)– (GC root)` |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.tagName– Element ←(several paths)– (GC root)`   |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.id– Element ←(several paths)– (GC root)`        |
+|     % |  Size | Nodes | Path                                                                                          |
+| ----: | ----: | ----: | --------------------------------------------------------------------------------------------- |
+|  0.1% | 576 B |    12 | `DOMAttributeGetterSetter ←(several paths)– (GC root)`                                        |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.accessKey– HTMLElement ←(several paths)– (GC root)`               |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.accessKeyLabel– HTMLElement ←(several paths)– (GC root)`          |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.align– HTMLDivElement ←(several paths)– (GC root)`                |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.ariaActiveDescendantElement– Element ←(several paths)– (GC root)` |
 
 ##### `Function`
 
@@ -250,8 +250,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 |    % |     Size | Nodes | Path                                                                                                                                        |
 | ---: | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.9% | 1.01 KiB |    52 | `Array ←(several paths)– (GC root)`                                                                                                         |
-| 0.4% |    459 B |    27 | `Array ←.mouseover– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)` |
 | 0.4% |    459 B |    27 | `Array ←.mouseout– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)`  |
+| 0.4% |    459 B |    27 | `Array ←.mouseover– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)` |
 | 0.4% |    448 B |    28 | `Array ←.dependencies– Object ←(several paths)– (GC root)`                                                                                  |
 | 0.3% |    374 B |    22 | `Array ←.click– Object ←.events– Object ←.jQuery371070616879042118561– HTMLAnchorElement ← (GC root)`                                       |
 
@@ -272,8 +272,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 7.5% | 7.78 KiB |   166 | `PropertyTable ← Structure ←(several paths)– (GC root)`            |
 | 6.2% | 6.47 KiB |   138 | `PropertyTable ← Structure ← Object ←(several paths)– (GC root)`   |
 | 2.4% | 2.48 KiB |    53 | `PropertyTable (unreachable)`                                      |
-| 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 | 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← (GC root)`                            |
+| 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 
 ##### `SymbolTable`
 
@@ -303,27 +303,27 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.arguments– Function ←(several paths)– (GC root)`           |
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.caller– Function ←(several paths)– (GC root)`              |
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.constructor– EventTarget ←(several paths)– (GC root)`      |
-| 0.2% | 160 B |     5 | `CustomGetterSetter ←.GPUBuffer– Window ←(several paths)– (GC root)`             |
+| 0.2% | 160 B |     5 | `CustomGetterSetter ←.AbortSignal– Window ←(several paths)– (GC root)`           |
 
 ##### `NativeExecutable`
 
-|     % |     Size | Nodes | Path                                                                                            |
-| ----: | -------: | ----: | ----------------------------------------------------------------------------------------------- |
-| 92.8% | 55.6 KiB |   712 | `NativeExecutable ←(several paths)– (GC root)`                                                  |
-|  0.1% |     80 B |     1 | `NativeExecutable ← (GC root)`                                                                  |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.next– URLSearchParams Iterator ← Structure ← Window ← (GC root)` |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.item– DOMRectList ←(several paths)– (GC root)`                   |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.abort– AbortController ←(several paths)– (GC root)`              |
+|     % |     Size | Nodes | Path                                                                               |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------------- |
+| 92.8% | 55.6 KiB |   712 | `NativeExecutable ←(several paths)– (GC root)`                                     |
+|  0.1% |     80 B |     1 | `NativeExecutable ← (GC root)`                                                     |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.abort– AbortController ←(several paths)– (GC root)` |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.entries– Function ←(several paths)– (GC root)`      |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.item– DOMRectList ←(several paths)– (GC root)`      |
 
 ##### `DOMRect`
 
-|    % | Size | Nodes | Path                                                                                               |
-| ---: | ---: | ----: | -------------------------------------------------------------------------------------------------- |
-| 0.1% | 52 B |     1 | `DOMRect ← Window ←(several paths)– (GC root)`                                                     |
-| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLSpanElement ←[1120]– Array ←(several paths)– (GC root)` |
-| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLElement ←[1121]– Array ←(several paths)– (GC root)`     |
-| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLLIElement ←[1122]– Array ←(several paths)– (GC root)`   |
-| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLSpanElement ←[1123]– Array ←(several paths)– (GC root)` |
+|    % | Size | Nodes | Path                                                                                             |
+| ---: | ---: | ----: | ------------------------------------------------------------------------------------------------ |
+| 0.1% | 52 B |     1 | `DOMRect ← Window ←(several paths)– (GC root)`                                                   |
+| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLDivElement ←(several paths)– (GC root)`               |
+| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLElement ←(several paths)– (GC root)`                  |
+| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLHeadingElement ←(several paths)– (GC root)`           |
+| 0.1% | 32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLTableElement ←[1]– Array ←(several paths)– (GC root)` |
 
 ##### `UnlinkedEvalCodeBlock`
 
@@ -347,7 +347,7 @@ Retainer paths with the largest contribution to each constructor's self size.
 |  1.9% |    432 B |     9 | `HTMLSpanElement ←[0]– jQuery ←.prevObject– jQuery ←.prevObject– jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)` |
 |  0.2% |     54 B |     3 | `HTMLSpanElement ←(several paths)– (GC root)`                                                                                        |
 |  0.2% |     49 B |     1 | `HTMLSpanElement ←[22]– Array ←(several paths)– (GC root)`                                                                           |
-|  0.2% |     49 B |     1 | `HTMLSpanElement ←[863]– Array ←(several paths)– (GC root)`                                                                          |
+|  0.2% |     49 B |     1 | `HTMLSpanElement ←[32]– Array ←(several paths)– (GC root)`                                                                           |
 
 ##### `HTMLDivElement`
 
@@ -361,23 +361,23 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `FunctionRareData`
 
-|     % |     Size | Nodes | Path                                                                                   |
-| ----: | -------: | ----: | -------------------------------------------------------------------------------------- |
-| 31.9% | 5.78 KiB |    74 | `FunctionRareData ← Function ←(several paths)– (GC root)`                              |
-|  3.0% |    560 B |     7 | `FunctionRareData ← Function ←(several paths)– InjectedScript ← (GC root)`             |
-|  1.3% |    240 B |     3 | `FunctionRareData ← Function ←.init– Object ←(several paths)– (GC root)`               |
-|  0.9% |    160 B |     2 | `FunctionRareData ← Function ←.load– Object ←(several paths)– (GC root)`               |
-|  0.9% |    160 B |     2 | `FunctionRareData ← Function ←.Data– JSLexicalEnvironment ←(several paths)– (GC root)` |
+|     % |     Size | Nodes | Path                                                                                             |
+| ----: | -------: | ----: | ------------------------------------------------------------------------------------------------ |
+| 31.9% | 5.78 KiB |    74 | `FunctionRareData ← Function ←(several paths)– (GC root)`                                        |
+|  3.0% |    560 B |     7 | `FunctionRareData ← Function ←(several paths)– InjectedScript ← (GC root)`                       |
+|  1.3% |    240 B |     3 | `FunctionRareData ← Function ←.init– Object ←(several paths)– (GC root)`                         |
+|  0.9% |    160 B |     2 | `FunctionRareData ← Function ←.Data– JSLexicalEnvironment ←(several paths)– (GC root)`           |
+|  0.9% |    160 B |     2 | `FunctionRareData ← Function ←.ULSPreferences– JSLexicalEnvironment ←(several paths)– (GC root)` |
 
 ##### `EvalExecutable`
 
-|     % |   Size | Nodes | Path                                                                                                                             |
-| ----: | -----: | ----: | -------------------------------------------------------------------------------------------------------------------------------- |
-| 74.4% | 13 KiB |   119 | `EvalExecutable ←(several paths)– (GC root)`                                                                                     |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.checkUser.clientHints– Object ←(several paths)– (GC root)`                        |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.wikibase.client.vector-2022– Object ←(several paths)– (GC root)`                      |
-|  1.3% |  224 B |     2 | `EvalExecutable ← FunctionExecutable ← Function ←.declarator– Object ←.mediawiki.ForeignApi– Object ←(several paths)– (GC root)` |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.mediawiki.visibleTimeout– Object ←(several paths)– (GC root)`                         |
+|     % |   Size | Nodes | Path                                                                                                             |
+| ----: | -----: | ----: | ---------------------------------------------------------------------------------------------------------------- |
+| 74.4% | 13 KiB |   119 | `EvalExecutable ←(several paths)– (GC root)`                                                                     |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.centralNotice.choiceData– Object ←(several paths)– (GC root)`     |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.centralauth.centralautologin– Object ←(several paths)– (GC root)` |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.checkUser.clientHints– Object ←(several paths)– (GC root)`        |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.cite.referencePreviews– Object ←(several paths)– (GC root)`       |
 
 ##### `UnlinkedProgramCodeBlock`
 
@@ -391,9 +391,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ---: | ----: | ----: | -------------------------------------------------------------------------------------------- |
 | 2.8% | 384 B |     8 | `HTMLLIElement ← (GC root)`                                                                  |
 | 0.8% | 116 B |     3 | `HTMLLIElement ←(several paths)– (GC root)`                                                  |
+| 0.7% |  96 B |     2 | `HTMLLIElement ←.t– JSLexicalEnvironment ←(several paths)– (GC root)`                        |
 | 0.7% |  96 B |     2 | `HTMLLIElement ←[0]– Array ←.handledLinks– JSLexicalEnvironment ←(several paths)– (GC root)` |
 | 0.7% |  96 B |     2 | `HTMLLIElement ←[1]– Array ←.handledLinks– JSLexicalEnvironment ←(several paths)– (GC root)` |
-| 0.7% |  96 B |     2 | `HTMLLIElement ←.t– JSLexicalEnvironment ←(several paths)– (GC root)`                        |
 
 ##### `HTMLElement`
 
@@ -411,9 +411,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | -------: | ----: | --------------------------------------------------------------------- |
 | 98.8% | 9.18 KiB |   103 | `HTMLCollection ← (GC root)`                                          |
 |  0.5% |     44 B |     2 | `HTMLCollection ← Structure ← Window ←(several paths)– (GC root)`     |
-|  0.2% |     22 B |     1 | `HTMLCollection ← Structure ← (GC root)`                              |
 |  0.2% |     22 B |     1 | `HTMLCollection ←(several paths)– Window ←(several paths)– (GC root)` |
 |  0.2% |     22 B |     1 | `HTMLCollection ← Structure ←(several paths)– (GC root)`              |
+|  0.2% |     22 B |     1 | `HTMLCollection ← Structure ← (GC root)`                              |
 
 ##### `GetterSetter`
 
@@ -450,10 +450,10 @@ Retainer paths with the largest contribution to each constructor's self size.
 |    % |  Size | Nodes | Path                                                                                 |
 | ---: | ----: | ----: | ------------------------------------------------------------------------------------ |
 | 5.5% | 288 B |     9 | `Text ← (GC root)`                                                                   |
-| 0.8% |  42 B |     2 | `Text ← Structure ←(several paths)– (GC root)`                                       |
 | 0.8% |  42 B |     2 | `Text ←(several paths)– (GC root)`                                                   |
+| 0.8% |  42 B |     2 | `Text ← Structure ←(several paths)– (GC root)`                                       |
+| 0.6% |  33 B |     1 | `Text ←[0]– Array ←.textNodes– Object ←.article– Object ←(several paths)– (GC root)` |
 | 0.6% |  33 B |     1 | `Text ←[1]– Array ←.textNodes– Object ←.article– Object ←(several paths)– (GC root)` |
-| 0.6% |  33 B |     1 | `Text ←[2]– Array ←.textNodes– Object ←.article– Object ←(several paths)– (GC root)` |
 
 ##### `JSPropertyNameEnumerator`
 
@@ -461,8 +461,8 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 15.8% | 768 B |    16 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ← Object ←.messages– Object ←(several paths)– (GC root)`                                                                                                                                                                                         |
 |  7.9% | 384 B |     8 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ←(several paths)– (GC root)`                                                                                                                                                                                                                     |
-|  5.9% | 288 B |     6 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← StructureRareData ← Structure ← Object ←.methods– Function ←.CommandLineAPI– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– InjectedScript ← (GC root)` |
 |  5.9% | 288 B |     6 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ← Object ←.methods– Function ←.CommandLineAPI– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– InjectedScript ← (GC root)`                                                                                                         |
+|  5.9% | 288 B |     6 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← Structure ← StructureRareData ← Structure ← Object ←.methods– Function ←.CommandLineAPI– JSLexicalEnvironment ← JSLexicalEnvironment ←(several paths)– InjectedScript ← (GC root)` |
 |  4.0% | 192 B |     4 | `JSPropertyNameEnumerator ← StructureRareData ← Structure ← Object ←(several paths)– Object ←.mediawiki.base– Object ←(several paths)– (GC root)`                                                                                                                                                          |
 
 ##### `jQuery`
@@ -471,9 +471,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 18.9% | 864 B |    18 | `jQuery ←.$originalElement– TooltippedElement ←.te– JSLexicalEnvironment ←(several paths)– Object ←.events– Object ←.jQuery371070616879042118561– HTMLElement ←.elem– JSLexicalEnvironment ← Function ← (GC root)` |
 |  9.5% | 432 B |     9 | `jQuery ←.$collapsible– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                                          |
-|  9.5% | 432 B |     9 | `jQuery ←.prevObject– jQuery ←.prevObject– jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                     |
-|  9.5% | 432 B |     9 | `jQuery ←.prevObject– jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                          |
 |  9.5% | 432 B |     9 | `jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                                               |
+|  9.5% | 432 B |     9 | `jQuery ←.prevObject– jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                          |
+|  9.5% | 432 B |     9 | `jQuery ←.prevObject– jQuery ←.prevObject– jQuery ←.$toggle– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                     |
 
 ##### `StructureChain`
 
@@ -562,9 +562,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 |     % |  Size | Nodes | Path                                                                                                                      |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------- |
 | 53.3% | 896 B |     8 | `ProgramExecutable ←(several paths)– (GC root)`                                                                           |
-| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.user.options– Object ←(several paths)– (GC root)`                           |
-| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.hooks– JSLexicalEnvironment ←(several paths)– (GC root)`                    |
 | 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Window ←(several paths)– (GC root)`                                                  |
+| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.hooks– JSLexicalEnvironment ←(several paths)– (GC root)`                    |
+| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.user.options– Object ←(several paths)– (GC root)`                           |
 |  6.7% | 112 B |     1 | `ProgramExecutable ← FunctionExecutable ← Function ←.extractMediaServiceSubscription– Window ←(several paths)– (GC root)` |
 
 ##### `HashMapBucket`
@@ -573,18 +573,9 @@ Retainer paths with the largest contribution to each constructor's self size.
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 33.8% | 352 B |    11 | `HashMapBucket ←(several paths)– Set ←.SetOfCandidateTagNamesToIgnore– JSGlobalLexicalEnvironment ←(several paths)– (GC root)`                                                                                                 |
 | 12.3% | 128 B |     4 | `HashMapBucket ← Set ←.stacks– JSLexicalEnvironment ← Function ←.isFirst– JSLexicalEnvironment ← Function ←.maybeLog– JSLexicalEnvironment ←(several paths)– GetterSetter ←.eventInSample– Object ←(several paths)– (GC root)` |
-|  9.2% |  96 B |     2 | `HashMapBucket ← Map ←.state– Object ←(several paths)– (GC root)`                                                                                                                                                              |
 |  9.2% |  96 B |     2 | `HashMapBucket ← Map ←._mapOfUniqueIDToOriginalElement– Object ←(several paths)– (GC root)`                                                                                                                                    |
 |  9.2% |  96 B |     2 | `HashMapBucket ← Map ←.queues– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                                               |
-
-##### `GeneratorFunction`
-
-|     % |  Size | Nodes | Path                                                                                      |
-| ----: | ----: | ----: | ----------------------------------------------------------------------------------------- |
-| 52.0% | 255 B |     5 | `GeneratorFunction ←.constructor– GeneratorFunction ← Window ←(several paths)– (GC root)` |
-| 20.8% | 102 B |     2 | `GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                 |
-| 19.4% |  95 B |     5 | `GeneratorFunction ← Window ←(several paths)– (GC root)`                                  |
-|  7.8% |  38 B |     2 | `GeneratorFunction ← Window ← (GC root)`                                                  |
+|  9.2% |  96 B |     2 | `HashMapBucket ← Map ←.state– Object ←(several paths)– (GC root)`                                                                                                                                                              |
 
 ##### `AsyncGeneratorFunction`
 
@@ -594,6 +585,15 @@ Retainer paths with the largest contribution to each constructor's self size.
 | 20.8% | 102 B |     2 | `AsyncGeneratorFunction ←.constructor– AsyncGeneratorFunction ← Window ← (GC root)`                 |
 | 19.4% |  95 B |     5 | `AsyncGeneratorFunction ← Window ←(several paths)– (GC root)`                                       |
 |  7.8% |  38 B |     2 | `AsyncGeneratorFunction ← Window ← (GC root)`                                                       |
+
+##### `GeneratorFunction`
+
+|     % |  Size | Nodes | Path                                                                                      |
+| ----: | ----: | ----: | ----------------------------------------------------------------------------------------- |
+| 52.0% | 255 B |     5 | `GeneratorFunction ←.constructor– GeneratorFunction ← Window ←(several paths)– (GC root)` |
+| 20.8% | 102 B |     2 | `GeneratorFunction ←.constructor– GeneratorFunction ← Window ← (GC root)`                 |
+| 19.4% |  95 B |     5 | `GeneratorFunction ← Window ←(several paths)– (GC root)`                                  |
+|  7.8% |  38 B |     2 | `GeneratorFunction ← Window ← (GC root)`                                                  |
 
 ##### `AsyncFunction`
 
@@ -606,13 +606,13 @@ Retainer paths with the largest contribution to each constructor's self size.
 
 ##### `CallbackObject`
 
-|     % | Size | Nodes | Path                                                                                                                                                           |
-| ----: | ---: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 14.2% | 64 B |     2 | `CallbackObject ←.browser– Window ← (GC root)`                                                                                                                 |
-| 14.2% | 64 B |     2 | `CallbackObject ← Structure ← CallbackObject ←.browser– Window ← (GC root)`                                                                                    |
-| 14.2% | 64 B |     2 | `CallbackObject ←.pushNotification– Object ←.safari– Window ← (GC root)`                                                                                       |
-| 14.2% | 64 B |     2 | `CallbackObject ← Structure ← CallbackObject ←.pushNotification– Object ←.safari– Window ← (GC root)`                                                          |
-|  7.3% | 33 B |     1 | `CallbackObject ← Structure ← CallbackObject ←[0]– Array ←._oneTimeCodeFieldLabelPatternMatchers– Object ←.FormMetadataJS– Window ←(several paths)– (GC root)` |
+|     % | Size | Nodes | Path                                                                                                                |
+| ----: | ---: | ----: | ------------------------------------------------------------------------------------------------------------------- |
+| 14.2% | 64 B |     2 | `CallbackObject ←.browser– Window ← (GC root)`                                                                      |
+| 14.2% | 64 B |     2 | `CallbackObject ←.pushNotification– Object ←.safari– Window ← (GC root)`                                            |
+| 14.2% | 64 B |     2 | `CallbackObject ← Structure ← CallbackObject ←.browser– Window ← (GC root)`                                         |
+| 14.2% | 64 B |     2 | `CallbackObject ← Structure ← CallbackObject ←.pushNotification– Object ←.safari– Window ← (GC root)`               |
+|  7.3% | 33 B |     1 | `CallbackObject ← Structure ← CallbackObject ←.ReaderArticleFinderJSController– Window ←(several paths)– (GC root)` |
 
 ##### `JSGlobalLexicalEnvironment`
 
@@ -893,13 +893,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `DOMAttributeGetterSetter`
 
-|     % |  Size | Nodes | Path                                                                        |
-| ----: | ----: | ----: | --------------------------------------------------------------------------- |
-|  0.1% | 576 B |    12 | `DOMAttributeGetterSetter ←(several paths)– (GC root)`                      |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.prefix– Element ←(several paths)– (GC root)`    |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.localName– Element ←(several paths)– (GC root)` |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.tagName– Element ←(several paths)– (GC root)`   |
-| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.id– Element ←(several paths)– (GC root)`        |
+|     % |  Size | Nodes | Path                                                                                          |
+| ----: | ----: | ----: | --------------------------------------------------------------------------------------------- |
+|  0.1% | 576 B |    12 | `DOMAttributeGetterSetter ←(several paths)– (GC root)`                                        |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.accessKey– HTMLElement ←(several paths)– (GC root)`               |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.accessKeyLabel– HTMLElement ←(several paths)– (GC root)`          |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.align– HTMLDivElement ←(several paths)– (GC root)`                |
+| <0.1% | 192 B |     4 | `DOMAttributeGetterSetter ←.ariaActiveDescendantElement– Element ←(several paths)– (GC root)` |
 
 ##### `StructureRareData`
 
@@ -964,8 +964,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 7.5% | 7.78 KiB |   166 | `PropertyTable ← Structure ←(several paths)– (GC root)`            |
 | 6.2% | 6.47 KiB |   138 | `PropertyTable ← Structure ← Object ←(several paths)– (GC root)`   |
 | 2.4% | 2.48 KiB |    53 | `PropertyTable (unreachable)`                                      |
-| 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 | 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← (GC root)`                            |
+| 2.2% | 2.34 KiB |    50 | `PropertyTable ← Structure ← Function ←(several paths)– (GC root)` |
 
 ##### `UnlinkedProgramCodeBlock`
 
@@ -1009,7 +1009,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.arguments– Function ←(several paths)– (GC root)`           |
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.caller– Function ←(several paths)– (GC root)`              |
 | 0.3% | 224 B |     7 | `CustomGetterSetter ←.constructor– EventTarget ←(several paths)– (GC root)`      |
-| 0.2% | 160 B |     5 | `CustomGetterSetter ←.GPUBuffer– Window ←(several paths)– (GC root)`             |
+| 0.2% | 160 B |     5 | `CustomGetterSetter ←.AbortSignal– Window ←(several paths)– (GC root)`           |
 
 ##### `Element`
 
@@ -1022,13 +1022,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `NativeExecutable`
 
-|     % |     Size | Nodes | Path                                                                                            |
-| ----: | -------: | ----: | ----------------------------------------------------------------------------------------------- |
-| 92.8% | 55.6 KiB |   712 | `NativeExecutable ←(several paths)– (GC root)`                                                  |
-|  0.1% |     80 B |     1 | `NativeExecutable ← (GC root)`                                                                  |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.next– URLSearchParams Iterator ← Structure ← Window ← (GC root)` |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.item– DOMRectList ←(several paths)– (GC root)`                   |
-|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.abort– AbortController ←(several paths)– (GC root)`              |
+|     % |     Size | Nodes | Path                                                                               |
+| ----: | -------: | ----: | ---------------------------------------------------------------------------------- |
+| 92.8% | 55.6 KiB |   712 | `NativeExecutable ←(several paths)– (GC root)`                                     |
+|  0.1% |     80 B |     1 | `NativeExecutable ← (GC root)`                                                     |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.abort– AbortController ←(several paths)– (GC root)` |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.entries– Function ←(several paths)– (GC root)`      |
+|  0.1% |     80 B |     1 | `NativeExecutable ← Function ←.item– DOMRectList ←(several paths)– (GC root)`      |
 
 ##### `GetterSetter`
 
@@ -1042,13 +1042,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `DOMRect`
 
-|    % |  Size | Nodes | Path                                                                                               |
-| ---: | ----: | ----: | -------------------------------------------------------------------------------------------------- |
-| 1.7% | 751 B |     1 | `DOMRect ←(several paths)– Window ←(several paths)– (GC root)`                                     |
-| 1.2% | 525 B |     1 | `DOMRect ← Structure ←(several paths)– (GC root)`                                                  |
-| 1.0% | 429 B |     1 | `DOMRect ← Structure ← Window ← (GC root)`                                                         |
-| 0.8% | 367 B |     1 | `DOMRect ← Window ←(several paths)– (GC root)`                                                     |
-| 0.1% |  32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLSpanElement ←[1120]– Array ←(several paths)– (GC root)` |
+|    % |  Size | Nodes | Path                                                                               |
+| ---: | ----: | ----: | ---------------------------------------------------------------------------------- |
+| 1.7% | 751 B |     1 | `DOMRect ←(several paths)– Window ←(several paths)– (GC root)`                     |
+| 1.2% | 525 B |     1 | `DOMRect ← Structure ←(several paths)– (GC root)`                                  |
+| 1.0% | 429 B |     1 | `DOMRect ← Structure ← Window ← (GC root)`                                         |
+| 0.8% | 367 B |     1 | `DOMRect ← Window ←(several paths)– (GC root)`                                     |
+| 0.1% |  32 B |     1 | `DOMRect ←._cachedElementBoundingRect– HTMLDivElement ←(several paths)– (GC root)` |
 
 ##### `JSPropertyNameEnumerator`
 
@@ -1088,7 +1088,7 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 31.6% | 10.8 KiB |     2 | `Map ←.en– Object ←.data– Object ←(several paths)– (GC root)`      |
 |  3.8% |  1.3 KiB |     2 | `Map ←.tokens– Object ←.user– Object ←(several paths)– (GC root)`  |
 |  3.8% | 1.28 KiB |     2 | `Map ←.options– Object ←.user– Object ←(several paths)– (GC root)` |
-|  1.4% |    496 B |     2 | `Map ←.state– Object ←(several paths)– (GC root)`                  |
+|  1.4% |    496 B |     2 | `Map ←.queues– JSLexicalEnvironment ←(several paths)– (GC root)`   |
 
 ##### `UnlinkedEvalCodeBlock`
 
@@ -1119,9 +1119,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 | ---: | ----: | ----: | ---------------------------------------------------------------- |
 | 1.9% | 433 B |     3 | `HTMLLIElement ←(several paths)– (GC root)`                      |
 | 1.7% | 384 B |     8 | `HTMLLIElement ← (GC root)`                                      |
+| 1.5% | 337 B |     1 | `HTMLLIElement ← Structure ←(several paths)– (GC root)`          |
 | 1.5% | 337 B |     1 | `HTMLLIElement ← Structure ← (GC root)`                          |
 | 1.5% | 337 B |     1 | `HTMLLIElement ← Structure ← Window ←(several paths)– (GC root)` |
-| 1.5% | 337 B |     1 | `HTMLLIElement ← Structure ←(several paths)– (GC root)`          |
 
 ##### `HTMLInputElement`
 
@@ -1135,13 +1135,13 @@ Retainer paths with the largest contribution to each constructor's retained size
 
 ##### `EvalExecutable`
 
-|     % |   Size | Nodes | Path                                                                                                                             |
-| ----: | -----: | ----: | -------------------------------------------------------------------------------------------------------------------------------- |
-| 74.4% | 13 KiB |   119 | `EvalExecutable ←(several paths)– (GC root)`                                                                                     |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.checkUser.clientHints– Object ←(several paths)– (GC root)`                        |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.wikibase.client.vector-2022– Object ←(several paths)– (GC root)`                      |
-|  1.3% |  224 B |     2 | `EvalExecutable ← FunctionExecutable ← Function ←.declarator– Object ←.mediawiki.ForeignApi– Object ←(several paths)– (GC root)` |
-|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.mediawiki.visibleTimeout– Object ←(several paths)– (GC root)`                         |
+|     % |   Size | Nodes | Path                                                                                                             |
+| ----: | -----: | ----: | ---------------------------------------------------------------------------------------------------------------- |
+| 74.4% | 13 KiB |   119 | `EvalExecutable ←(several paths)– (GC root)`                                                                     |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.centralNotice.choiceData– Object ←(several paths)– (GC root)`     |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.centralauth.centralautologin– Object ←(several paths)– (GC root)` |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.checkUser.clientHints– Object ←(several paths)– (GC root)`        |
+|  1.3% |  224 B |     2 | `EvalExecutable ←(several paths)– Object ←.ext.cite.referencePreviews– Object ←(several paths)– (GC root)`       |
 
 ##### `HTMLButtonElement`
 
@@ -1269,9 +1269,9 @@ Retainer paths with the largest contribution to each constructor's retained size
 |     % |  Size | Nodes | Path                                                                                                                      |
 | ----: | ----: | ----: | ------------------------------------------------------------------------------------------------------------------------- |
 | 53.3% | 896 B |     8 | `ProgramExecutable ←(several paths)– (GC root)`                                                                           |
-| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.user.options– Object ←(several paths)– (GC root)`                           |
-| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.hooks– JSLexicalEnvironment ←(several paths)– (GC root)`                    |
 | 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Window ←(several paths)– (GC root)`                                                  |
+| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.hooks– JSLexicalEnvironment ←(several paths)– (GC root)`                    |
+| 13.3% | 224 B |     2 | `ProgramExecutable ←(several paths)– Object ←.user.options– Object ←(several paths)– (GC root)`                           |
 |  6.7% | 112 B |     1 | `ProgramExecutable ← FunctionExecutable ← Function ←.extractMediaServiceSubscription– Window ←(several paths)– (GC root)` |
 
 ##### `HashMapBucket`
@@ -1281,8 +1281,8 @@ Retainer paths with the largest contribution to each constructor's retained size
 | 27.3% | 406 B |     4 | `HashMapBucket ← Set ←.stacks– JSLexicalEnvironment ← Function ←.isFirst– JSLexicalEnvironment ← Function ←.maybeLog– JSLexicalEnvironment ←(several paths)– GetterSetter ←.eventInSample– Object ←(several paths)– (GC root)`                 |
 | 23.7% | 352 B |    11 | `HashMapBucket ←(several paths)– Set ←.SetOfCandidateTagNamesToIgnore– JSGlobalLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                 |
 | 15.7% | 234 B |     2 | `HashMapBucket ←(several paths)– Set ←.stacks– JSLexicalEnvironment ← Function ←.isFirst– JSLexicalEnvironment ← Function ←.maybeLog– JSLexicalEnvironment ←(several paths)– GetterSetter ←.eventInSample– Object ←(several paths)– (GC root)` |
-|  6.5% |  96 B |     2 | `HashMapBucket ← Map ←.state– Object ←(several paths)– (GC root)`                                                                                                                                                                              |
 |  6.5% |  96 B |     2 | `HashMapBucket ← Map ←._mapOfUniqueIDToOriginalElement– Object ←(several paths)– (GC root)`                                                                                                                                                    |
+|  6.5% |  96 B |     2 | `HashMapBucket ← Map ←.queues– JSLexicalEnvironment ←(several paths)– (GC root)`                                                                                                                                                               |
 
 ##### `JSWindowProxy`
 

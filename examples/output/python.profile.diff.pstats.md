@@ -457,8 +457,8 @@ Callers with the largest change in calls to each function. Inlining can make cal
 
 |  Change | Delta |   Calls | Caller                     | Location                          |
 | ------: | ----: | ------: | -------------------------- | --------------------------------- |
-| removed |    -6 |   6 → 0 | `bracket_split_build_line` | `./black/linegen.py:1082`         |
 |     new |    +6 |   0 → 6 | `_ensure_trailing_comma`   | `./black/linegen.py:1082`         |
+| removed |    -6 |   6 → 0 | `bracket_split_build_line` | `./black/linegen.py:1082`         |
 |   +4.5% |    +1 | 22 → 23 | `__setitem__`              | `/usr/lib/python3.11/enum.py:356` |
 
 ##### `getattr` (`<unknown>`)
@@ -509,8 +509,8 @@ Callers with the largest change in calls to each function. Inlining can make cal
 
 |  Change | Delta |   Calls | Caller                     | Location                  |
 | ------: | ----: | ------: | -------------------------- | ------------------------- |
-| removed |  -324 | 324 → 0 | `bracket_split_build_line` | `./black/linegen.py:1082` |
 |     new |  +324 | 0 → 324 | `_ensure_trailing_comma`   | `./black/linegen.py:1082` |
+| removed |  -324 | 324 → 0 | `bracket_split_build_line` | `./black/linegen.py:1082` |
 
 ##### `sub` (`<unknown>`)
 
@@ -549,8 +549,8 @@ Callers with the largest change in calls to each function. Inlining can make cal
 | removed |  -238 |   238 → 0 | `make_dfa`              | `./blib2to3/pgen2/pgen.py:200`     |
 |  -33.3% |   -73 | 219 → 146 | `enumerate_with_length` | `./black/lines.py:460 → 449`       |
 |  -35.7% |   -25 |   70 → 45 | `<module>`              | `./black/__init__.py:1`            |
-|  -63.2% |   -12 |    19 → 7 | `ParserGenerator`       | `./blib2to3/pgen2/pgen.py:28 → 17` |
 |  -54.5% |   -12 |   22 → 10 | `<module>`              | `./black/ranges.py:1`              |
+|  -63.2% |   -12 |    19 → 7 | `ParserGenerator`       | `./blib2to3/pgen2/pgen.py:28 → 17` |
 
 ##### `_compile` (`/usr/lib/python3.11/re/__init__.py:272`)
 
@@ -594,8 +594,8 @@ Callees with the largest change in calls from each function. Inlining can make c
 |  Change | Delta |             Calls | Callee      | Location                                 |
 | ------: | ----: | ----------------: | ----------- | ---------------------------------------- |
 |     ~0% |   -57 | 147,988 → 147,931 | `<genexpr>` | `./blib2to3/pgen2/tokenize.py:471 → 460` |
-| removed |   -12 |            12 → 0 | `<genexpr>` | `./black/linegen.py:1109`                |
 |     new |   +12 |            0 → 12 | `<genexpr>` | `./black/linegen.py:1096`                |
+| removed |   -12 |            12 → 0 | `<genexpr>` | `./black/linegen.py:1109`                |
 |   +4.5% |    +1 |           22 → 23 | `<genexpr>` | `/usr/lib/python3.11/enum.py:433`        |
 
 ##### `getattr` (`<unknown>`)
@@ -679,18 +679,18 @@ Callees with the largest change in calls from each function. Inlining can make c
 | -----: | ----: | --------: | --------------------- | ------------------------------------ |
 | -27.7% |  -216 | 780 → 564 | `__setattr__`         | `/usr/lib/python3.11/typing.py:1277` |
 | -31.0% |  -195 | 629 → 434 | `<genexpr>`           | `/usr/lib/python3.11/typing.py:1338` |
-| -30.6% |   -72 | 235 → 163 | `isinstance`          | `<unknown>`                          |
 | -30.6% |   -72 | 235 → 163 | `__init__`            | `/usr/lib/python3.11/typing.py:1238` |
 | -30.6% |   -72 | 235 → 163 | `_collect_parameters` | `/usr/lib/python3.11/typing.py:245`  |
+| -30.6% |   -72 | 235 → 163 | `isinstance`          | `<unknown>`                          |
 
 ##### `__getitem__` (`/usr/lib/python3.11/typing.py:1531`)
 
 | Change | Delta |    Calls | Callee           | Location                             |
 | -----: | ----: | -------: | ---------------- | ------------------------------------ |
 | -56.3% |  -111 | 197 → 86 | `<genexpr>`      | `/usr/lib/python3.11/typing.py:1536` |
-| -53.4% |   -47 |  88 → 41 | `isinstance`     | `<unknown>`                          |
 | -53.4% |   -47 |  88 → 41 | `_check_generic` | `/usr/lib/python3.11/typing.py:266`  |
 | -53.4% |   -47 |  88 → 41 | `copy_with`      | `/usr/lib/python3.11/typing.py:1540` |
+| -53.4% |   -47 |  88 → 41 | `isinstance`     | `<unknown>`                          |
 
 ##### `copy_with` (`/usr/lib/python3.11/typing.py:1540`)
 

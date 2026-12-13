@@ -191,17 +191,17 @@ Attribute amounts with the largest contribution to each span's total time.
 
 |      % |    Time | Count | Attribute         |    Total |    Mean |     Max |
 | -----: | ------: | ----: | ----------------- | -------: | ------: | ------: |
-| 100.0% | 102.7ms |    93 | `user CPU time`   |   50.0ms |   0.5ms |  30.0ms |
-| 100.0% | 102.7ms |    93 | `system CPU time` |   20.0ms |   0.2ms |  20.0ms |
 | 100.0% | 102.7ms |    93 | `reclaimed`       | 9.66 GiB | 106 MiB | 109 MiB |
+| 100.0% | 102.7ms |    93 | `system CPU time` |   20.0ms |   0.2ms |  20.0ms |
+| 100.0% | 102.7ms |    93 | `user CPU time`   |   50.0ms |   0.5ms |  30.0ms |
 
 ##### `Pause Full`
 
 |      % |   Time | Count | Attribute         |  Total |   Mean |    Max |
 | -----: | -----: | ----: | ----------------- | -----: | -----: | -----: |
-| 100.0% | 99.4ms |     1 | `user CPU time`   | 90.0ms | 90.0ms | 90.0ms |
-| 100.0% | 99.4ms |     1 | `system CPU time` |    0ms |    0ms |    0ms |
 | 100.0% | 99.4ms |     1 | `reclaimed`       | 61 MiB | 61 MiB | 61 MiB |
+| 100.0% | 99.4ms |     1 | `system CPU time` |    0ms |    0ms |    0ms |
+| 100.0% | 99.4ms |     1 | `user CPU time`   | 90.0ms | 90.0ms | 90.0ms |
 
 #### Parents
 
@@ -396,11 +396,11 @@ Thread spans with the most occurrences recorded.
 
 |     % | Count | Span                                    |
 | ----: | ----: | --------------------------------------- |
-| 16.6% |    96 | `Safepoint`                             |
-| 16.6% |    96 | `Reaching safepoint`                    |
-| 16.6% |    96 | `Safepoint cleanup`                     |
 | 16.6% |    96 | `At safepoint`                          |
 | 16.6% |    96 | `Leaving safepoint`                     |
+| 16.6% |    96 | `Reaching safepoint`                    |
+| 16.6% |    96 | `Safepoint`                             |
+| 16.6% |    96 | `Safepoint cleanup`                     |
 | 16.1% |    93 | `Pause Young`                           |
 |  0.2% |     1 | `Pause Full`                            |
 |  0.2% |     1 | `Phase 1: Mark live objects`            |
@@ -427,11 +427,11 @@ Categories accounting for at least 1.0% of self time.
 
 |     % | Count | Span                 |
 | ----: | ----: | -------------------- |
-| 16.6% |    96 | `Safepoint`          |
-| 16.6% |    96 | `Reaching safepoint` |
-| 16.6% |    96 | `Safepoint cleanup`  |
 | 16.6% |    96 | `At safepoint`       |
 | 16.6% |    96 | `Leaving safepoint`  |
+| 16.6% |    96 | `Reaching safepoint` |
+| 16.6% |    96 | `Safepoint`          |
+| 16.6% |    96 | `Safepoint cleanup`  |
 
 ## Gauges
 
@@ -439,7 +439,7 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                             | Readings |                 Min |     Mean |                Max |    First |     Last | Trend                  |
 | --------------------------------- | -------: | ------------------: | -------: | -----------------: | -------: | -------: | ---------------------- |
-| `Metaspace used after collection` |       94 | 8.61 MiB at 690.0ms | 11.4 MiB |  11.7 MiB at 4.16s | 8.61 MiB | 11.7 MiB | `··▁▁████████████████` |
-| `Heap used before collection`     |       94 |  107 MiB at 642.2ms |  184 MiB |   192 MiB at 1.23s |  107 MiB |  192 MiB | `··▄▄████████████████` |
-| `Heap used after collection`      |       94 |   36 MiB at 690.0ms | 82.4 MiB |    85 MiB at 1.16s |   36 MiB |   83 MiB | `··▁█████████████████` |
 | `Heap capacity after collection`  |       94 |  386 MiB at 690.0ms |  386 MiB | 386 MiB at 690.0ms |  386 MiB |  386 MiB | `··▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄` |
+| `Heap used after collection`      |       94 |   36 MiB at 690.0ms | 82.4 MiB |    85 MiB at 1.16s |   36 MiB |   83 MiB | `··▁█████████████████` |
+| `Heap used before collection`     |       94 |  107 MiB at 642.2ms |  184 MiB |   192 MiB at 1.23s |  107 MiB |  192 MiB | `··▄▄████████████████` |
+| `Metaspace used after collection` |       94 | 8.61 MiB at 690.0ms | 11.4 MiB |  11.7 MiB at 4.16s | 8.61 MiB | 11.7 MiB | `··▁▁████████████████` |

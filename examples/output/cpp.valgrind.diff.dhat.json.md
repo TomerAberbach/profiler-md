@@ -19,11 +19,11 @@ Call paths to the hottest and most changed functions.
     │   ├── 111 MiB → 0 B (92.9% → 0.0%) fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>) at ./format-inl.h
     │   │   └── 111 MiB → 0 B (92.9% → 0.0%) std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&) at ./format.h
     │   │       └── 111 MiB → 0 B (92.9% → 0.0%) basic_string at /usr/include/c++/12/bits/basic_string.h
-    │   │           └── 111 MiB → 0 B (92.9% → 0.0%) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
+    │   │           └── 111 MiB → 0 B (92.9% → 0.0%, self 99.9% globally) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
     │   └── 0 B → 111 MiB (0.0% → 92.9%) fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) at ./format-inl.h
     │       └── 0 B → 111 MiB (0.0% → 92.9%) std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) at ./format.h
     │           └── 0 B → 111 MiB (0.0% → 92.9%) basic_string at /usr/include/c++/12/bits/basic_string.h
-    │               └── 0 B → 111 MiB (0.0% → 92.9%, self 99.9% globally) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
+    │               └── 0 B → 111 MiB (0.0% → 92.9%) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
     └── 8.44 MiB (7.0%) format<char const* const&, int&> at ./format.h
         ├── 8.44 MiB → 0 B (7.0% → 0.0%) fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>) at ./format-inl.h
         │   └── 8.44 MiB → 0 B (7.0% → 0.0%) std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&) at ./format.h
@@ -51,8 +51,8 @@ Functions with the largest increase in bytes allocated within the function and i
 
 | Change |        Delta |            % |          Size |        Blocks | Function                                                                                                                                                                                            | Location         |
 | -----: | -----------: | -----------: | ------------: | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-|    new | +119.814 MiB | 0.0% → 99.9% | 0 B → 120 MiB | 0 → 1,998,000 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`     |
 |    new | +119.814 MiB | 0.0% → 99.9% | 0 B → 120 MiB | 0 → 1,998,000 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)`                                                                                   | `./format-inl.h` |
+|    new | +119.814 MiB | 0.0% → 99.9% | 0 B → 120 MiB | 0 → 1,998,000 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`     |
 
 #### Improvements
 
@@ -60,18 +60,12 @@ Functions with the largest decrease in bytes allocated within the function and i
 
 |  Change |        Delta |            % |          Size |        Blocks | Function                                                                                                                                                                                            | Location         |
 | ------: | -----------: | -----------: | ------------: | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| removed | -119.814 MiB | 99.9% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h`     |
 | removed | -119.814 MiB | 99.9% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)`                                                                                   | `./format-inl.h` |
+| removed | -119.814 MiB | 99.9% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h`     |
 
 #### Callers
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-| Change |        Delta |             % |          Size |        Blocks | Caller                                                                                                            | Location         |
-| -----: | -----------: | ------------: | ------------: | ------------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
-|    new | +119.814 MiB | 0.0% → 100.0% | 0 B → 120 MiB | 0 → 1,998,000 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
@@ -80,11 +74,11 @@ Callers with the largest change in contribution to each function's total size. I
 |    new | +111.378 MiB | 0.0% → 93.0% |  0 B → 111 MiB | 0 → 1,500,000 | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` | `./format.h` |
 |    new |   +8.436 MiB |  0.0% → 7.0% | 0 B → 8.44 MiB |   0 → 498,000 | `format<char const* const&, int&>`                                                                                                                      | `./format.h` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
 
-|  Change |        Delta |             % |          Size |        Blocks | Caller                                                                                                            | Location         |
-| ------: | -----------: | ------------: | ------------: | ------------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
-| removed | -119.814 MiB | 100.0% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` | `./format-inl.h` |
+| Change |        Delta |             % |          Size |        Blocks | Caller                                                                                                            | Location         |
+| -----: | -----------: | ------------: | ------------: | ------------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+|    new | +119.814 MiB | 0.0% → 100.0% | 0 B → 120 MiB | 0 → 1,998,000 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
 ##### `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` (`./format-inl.h`)
 
@@ -93,15 +87,15 @@ Callers with the largest change in contribution to each function's total size. I
 | removed | -111.378 MiB | 93.0% → 0.0% |  111 MiB → 0 B | 1,500,000 → 0 | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` | `./format.h` |
 | removed |   -8.436 MiB |  7.0% → 0.0% | 8.44 MiB → 0 B |   498,000 → 0 | `format<char const* const&, int&>`                                                                                                                      | `./format.h` |
 
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+
+|  Change |        Delta |             % |          Size |        Blocks | Caller                                                                                                            | Location         |
+| ------: | -----------: | ------------: | ------------: | ------------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+| removed | -119.814 MiB | 100.0% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` | `./format-inl.h` |
+
 #### Callees
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-| Change |        Delta |             % |          Size |        Blocks | Callee         | Location                                  |
-| -----: | -----------: | ------------: | ------------: | ------------: | -------------- | ----------------------------------------- |
-|    new | +119.814 MiB | 0.0% → 100.0% | 0 B → 120 MiB | 0 → 1,998,000 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
@@ -109,17 +103,23 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ------------: | ------------: | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 |    new | +119.814 MiB | 0.0% → 100.0% | 0 B → 120 MiB | 0 → 1,998,000 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
 
-|  Change |        Delta |             % |          Size |        Blocks | Callee         | Location                                  |
-| ------: | -----------: | ------------: | ------------: | ------------: | -------------- | ----------------------------------------- |
-| removed | -119.814 MiB | 100.0% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
+| Change |        Delta |             % |          Size |        Blocks | Callee         | Location                                  |
+| -----: | -----------: | ------------: | ------------: | ------------: | -------------- | ----------------------------------------- |
+|    new | +119.814 MiB | 0.0% → 100.0% | 0 B → 120 MiB | 0 → 1,998,000 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ##### `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` (`./format-inl.h`)
 
 |  Change |        Delta |             % |          Size |        Blocks | Callee                                                                                                                                                                                              | Location     |
 | ------: | -----------: | ------------: | ------------: | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | removed | -119.814 MiB | 100.0% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h` |
+
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+
+|  Change |        Delta |             % |          Size |        Blocks | Callee         | Location                                  |
+| ------: | -----------: | ------------: | ------------: | ------------: | -------------- | ----------------------------------------- |
+| removed | -119.814 MiB | 100.0% → 0.0% | 120 MiB → 0 B | 1,998,000 → 0 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ## Hottest call stacks
 
@@ -172,11 +172,11 @@ Call paths to the hottest and most changed functions.
     │   ├── 18 KiB → 0 B (18.5% → 0.0%) fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>) at ./format-inl.h
     │   │   └── 18 KiB → 0 B (18.5% → 0.0%) std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&) at ./format.h
     │   │       └── 18 KiB → 0 B (18.5% → 0.0%) basic_string at /usr/include/c++/12/bits/basic_string.h
-    │   │           └── 18 KiB → 0 B (18.5% → 0.0%) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
+    │   │           └── 18 KiB → 0 B (18.5% → 0.0%, self 18.5% globally) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
     │   └── 0 B → 18 KiB (0.0% → 18.5%) fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) at ./format-inl.h
     │       └── 0 B → 18 KiB (0.0% → 18.5%) std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) at ./format.h
     │           └── 0 B → 18 KiB (0.0% → 18.5%) basic_string at /usr/include/c++/12/bits/basic_string.h
-    │               └── 0 B → 18 KiB (0.0% → 18.5%, self 18.5% globally) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
+    │               └── 0 B → 18 KiB (0.0% → 18.5%) _M_construct<char const*> at /usr/include/c++/12/bits/basic_string.tcc
     └── 8 KiB (8.2%) reserve at /usr/include/c++/12/bits/vector.tcc
         └── 8 KiB (8.2%) _M_allocate at /usr/include/c++/12/bits/stl_vector.h
             └── 8 KiB (8.2%) allocate at /usr/include/c++/12/bits/alloc_traits.h
@@ -199,8 +199,8 @@ Functions with the largest increase in bytes held at peak memory within the func
 
 | Change |       Delta |            % |         Size |  Blocks | Function                                                                                                                                                                                            | Location         |
 | -----: | ----------: | -----------: | -----------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-|    new | +17.975 KiB | 0.0% → 18.5% | 0 B → 18 KiB | 0 → 252 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`     |
 |    new | +17.975 KiB | 0.0% → 18.5% | 0 B → 18 KiB | 0 → 252 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)`                                                                                   | `./format-inl.h` |
+|    new | +17.975 KiB | 0.0% → 18.5% | 0 B → 18 KiB | 0 → 252 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h`     |
 
 #### Improvements
 
@@ -208,18 +208,12 @@ Functions with the largest decrease in bytes held at peak memory within the func
 
 |  Change |       Delta |            % |         Size |  Blocks | Function                                                                                                                                                                                            | Location         |
 | ------: | ----------: | -----------: | -----------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| removed | -17.975 KiB | 18.5% → 0.0% | 18 KiB → 0 B | 252 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h`     |
 | removed | -17.975 KiB | 18.5% → 0.0% | 18 KiB → 0 B | 252 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)`                                                                                   | `./format-inl.h` |
+| removed | -17.975 KiB | 18.5% → 0.0% | 18 KiB → 0 B | 252 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h`     |
 
 #### Callers
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-| Change |       Delta |             % |         Size |  Blocks | Caller                                                                                                            | Location         |
-| -----: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
-|    new | +17.975 KiB | 0.0% → 100.0% | 0 B → 18 KiB | 0 → 252 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
@@ -228,11 +222,11 @@ Callers with the largest change in contribution to each function's total size. I
 |    new | +17.957 KiB | 0.0% → 99.9% | 0 B → 18 KiB | 0 → 251 | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` | `./format.h` |
 |    new |       +19 B |  0.0% → 0.1% |   0 B → 19 B |   0 → 1 | `format<char const* const&, int&>`                                                                                                                      | `./format.h` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
 
-|  Change |       Delta |             % |         Size |  Blocks | Caller                                                                                                            | Location         |
-| ------: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
-| removed | -17.975 KiB | 100.0% → 0.0% | 18 KiB → 0 B | 252 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` | `./format-inl.h` |
+| Change |       Delta |             % |         Size |  Blocks | Caller                                                                                                            | Location         |
+| -----: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+|    new | +17.975 KiB | 0.0% → 100.0% | 0 B → 18 KiB | 0 → 252 | `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` | `./format-inl.h` |
 
 ##### `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` (`./format-inl.h`)
 
@@ -241,15 +235,15 @@ Callers with the largest change in contribution to each function's total size. I
 | removed | -17.957 KiB | 99.9% → 0.0% | 18 KiB → 0 B | 251 → 0 | `format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >` | `./format.h` |
 | removed |       -19 B |  0.1% → 0.0% |   19 B → 0 B |   1 → 0 | `format<char const* const&, int&>`                                                                                                                      | `./format.h` |
 
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+
+|  Change |       Delta |             % |         Size |  Blocks | Caller                                                                                                            | Location         |
+| ------: | ----------: | ------------: | -----------: | ------: | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+| removed | -17.975 KiB | 100.0% → 0.0% | 18 KiB → 0 B | 252 → 0 | `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` | `./format-inl.h` |
+
 #### Callees
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
-
-| Change |       Delta |             % |         Size |  Blocks | Callee         | Location                                  |
-| -----: | ----------: | ------------: | -----------: | ------: | -------------- | ----------------------------------------- |
-|    new | +17.975 KiB | 0.0% → 100.0% | 0 B → 18 KiB | 0 → 252 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ##### `fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>)` (`./format-inl.h`)
 
@@ -257,17 +251,23 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | ------------: | -----------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 |    new | +17.975 KiB | 0.0% → 100.0% | 0 B → 18 KiB | 0 → 252 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` | `./format.h` |
 
-##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&)` (`./format.h`)
 
-|  Change |       Delta |             % |         Size |  Blocks | Callee         | Location                                  |
-| ------: | ----------: | ------------: | -----------: | ------: | -------------- | ----------------------------------------- |
-| removed | -17.975 KiB | 100.0% → 0.0% | 18 KiB → 0 B | 252 → 0 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
+| Change |       Delta |             % |         Size |  Blocks | Callee         | Location                                  |
+| -----: | ----------: | ------------: | -----------: | ------: | -------------- | ----------------------------------------- |
+|    new | +17.975 KiB | 0.0% → 100.0% | 0 B → 18 KiB | 0 → 252 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ##### `fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>)` (`./format-inl.h`)
 
 |  Change |       Delta |             % |         Size |  Blocks | Callee                                                                                                                                                                                              | Location     |
 | ------: | ----------: | ------------: | -----------: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | removed | -17.975 KiB | 100.0% → 0.0% | 18 KiB → 0 B | 252 → 0 | `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` | `./format.h` |
+
+##### `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&)` (`./format.h`)
+
+|  Change |       Delta |             % |         Size |  Blocks | Callee         | Location                                  |
+| ------: | ----------: | ------------: | -----------: | ------: | -------------- | ----------------------------------------- |
+| removed | -17.975 KiB | 100.0% → 0.0% | 18 KiB → 0 B | 252 → 0 | `basic_string` | `/usr/include/c++/12/bits/basic_string.h` |
 
 ## Hottest call stacks
 

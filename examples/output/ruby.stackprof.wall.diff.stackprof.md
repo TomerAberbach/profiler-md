@@ -1204,9 +1204,9 @@ Functions with the largest increase in wall time spent within the function and i
 | Change |     Delta |             % |          Time | Wall clock samples | Function                                                                                   | Location                              |
 | -----: | --------: | ------------: | ------------: | -----------------: | ------------------------------------------------------------------------------------------ | ------------------------------------- |
 | +13.2% | +193.13ms | 56.7% → 63.4% | 1.46s → 1.65s |      1,662 → 1,793 | `#<Class:0x0000ffff99075320>#_app_views_statuses_index_html_erb___484611854772200686_3136` | `./app/views/statuses/index.html.erb` |
+|  +9.4% | +182.43ms | 75.1% → 81.3% | 1.94s → 2.12s |      2,170 → 2,313 | `<main>`                                                                                   | `./stackprof.rb`                      |
 |  +9.4% | +182.43ms | 75.1% → 81.3% | 1.94s → 2.12s |      2,170 → 2,313 | `<top (required)>`                                                                         | `./profile.rb`                        |
 |  +9.4% | +182.43ms | 75.1% → 81.3% | 1.94s → 2.12s |      2,170 → 2,313 | `block in <main>`                                                                          | `./stackprof.rb:17`                   |
-|  +9.4% | +182.43ms | 75.1% → 81.3% | 1.94s → 2.12s |      2,170 → 2,313 | `<main>`                                                                                   | `./stackprof.rb`                      |
 
 #### Improvements
 
@@ -1310,8 +1310,8 @@ Functions with the largest decrease in wall time spent within the function and i
 |  -11.8% |  -0.21ms |         0.1% |   1.8ms → 1.6ms |                  2 | `OpenSSL::PKCS5.pbkdf2_hmac`         | `/usr/local/lib/ruby/3.4.0/openssl/pkcs5.rb:13`     |
 |   -4.7% |  -0.12ms |         0.1% |   2.6ms → 2.5ms |                  3 | `Gem::BUNDLED_GEMS.warning?`         | `/usr/local/lib/ruby/3.4.0/bundled_gems.rb:132`     |
 |   -7.0% |  -0.07ms |        <0.1% |   1.0ms → 0.9ms |                  1 | `Time.now`                           | `<internal:timev>:264`                              |
-|   -1.2% | -12.00µs |        <0.1% |           1.0ms |                  1 | `MonitorMixin#mon_initialize`        | `/usr/local/lib/ruby/3.4.0/monitor.rb:229`          |
 |   -1.2% | -12.00µs |        <0.1% |           1.0ms |                  1 | `MonitorMixin#initialize`            | `/usr/local/lib/ruby/3.4.0/monitor.rb:222`          |
+|   -1.2% | -12.00µs |        <0.1% |           1.0ms |                  1 | `MonitorMixin#mon_initialize`        | `/usr/local/lib/ruby/3.4.0/monitor.rb:229`          |
 
 ##### Ours
 
@@ -2110,17 +2110,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | -----------------: | ------------------ | -------------- |
 |  -7.0% | -0.07ms | 100.0% | 1.0ms → 0.9ms |                  1 | `<top (required)>` | `./profile.rb` |
 
-##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
-
-| Change |    Delta |      % |  Time | Wall clock samples | Caller                    | Location                                   |
-| -----: | -------: | -----: | ----: | -----------------: | ------------------------- | ------------------------------------------ |
-|  -1.2% | -12.00µs | 100.0% | 1.0ms |                  1 | `MonitorMixin#initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:222` |
-
 ##### `MonitorMixin#initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:222`)
 
 | Change |    Delta |      % |  Time | Wall clock samples | Caller                                | Location                                                                                 |
 | -----: | -------: | -----: | ----: | -----------------: | ------------------------------------- | ---------------------------------------------------------------------------------------- |
 |  -1.2% | -12.00µs | 100.0% | 1.0ms |                  1 | `ActionDispatch::Response#initialize` | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/http/response.rb:197 → 198` |
+
+##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
+
+| Change |    Delta |      % |  Time | Wall clock samples | Caller                    | Location                                   |
+| -----: | -------: | -----: | ----: | -----------------: | ------------------------- | ------------------------------------------ |
+|  -1.2% | -12.00µs | 100.0% | 1.0ms |                  1 | `MonitorMixin#initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:222` |
 
 ##### `#<Class:0x0000ffff99075320>#_app_views_layouts_application_html_erb___3679875224215552440_3960` (`./app/views/layouts/application.html.erb`)
 
@@ -2481,6 +2481,12 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----------: | ----------: | -----------------: | --------------------------------- | --------------------------------------------------- |
 |    new | +0.78ms | 0.0% → 47.2% | 0ms → 0.8ms |              0 → 1 | `Gem::Version#canonical_segments` | `/usr/local/lib/ruby/3.4.0/rubygems/version.rb:409` |
 
+##### `<main>` (`./stackprof.rb`)
+
+| Change |     Delta |      % |          Time | Wall clock samples | Callee          | Location    |
+| -----: | --------: | -----: | ------------: | -----------------: | --------------- | ----------- |
+|  +9.4% | +182.43ms | 100.0% | 1.94s → 2.12s |      2,170 → 2,313 | `StackProf.run` | `<unknown>` |
+
 ##### `<top (required)>` (`./profile.rb`)
 
 |  Change |     Delta |             % |           Time | Wall clock samples | Callee                  | Location                                                        |
@@ -2495,12 +2501,6 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |     Delta |      % |          Time | Wall clock samples | Callee        | Location    |
 | -----: | --------: | -----: | ------------: | -----------------: | ------------- | ----------- |
 |  +9.4% | +182.43ms | 100.0% | 1.94s → 2.12s |      2,170 → 2,313 | `Kernel#load` | `<unknown>` |
-
-##### `<main>` (`./stackprof.rb`)
-
-| Change |     Delta |      % |          Time | Wall clock samples | Callee          | Location    |
-| -----: | --------: | -----: | ------------: | -----------------: | --------------- | ----------- |
-|  +9.4% | +182.43ms | 100.0% | 1.94s → 2.12s |      2,170 → 2,313 | `StackProf.run` | `<unknown>` |
 
 ##### `(garbage collector)` (`<unknown>`)
 
@@ -2622,8 +2622,8 @@ Callees with the largest change in contribution to each function's total time. I
 
 |  Change |   Delta |             % |          Time | Wall clock samples | Callee                                           | Location                                                                             |
 | ------: | ------: | ------------: | ------------: | -----------------: | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-|  -59.4% | -3.78ms | 37.7% → 27.7% | 6.4ms → 2.6ms |              7 → 3 | `Rails::Rack::Logger#call_app`                   | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb:33`                  |
 |  -59.4% | -3.78ms | 37.7% → 27.7% | 6.4ms → 2.6ms |              7 → 3 | `Rack::BodyProxy#close`                          | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/body_proxy.rb:28`                        |
+|  -59.4% | -3.78ms | 37.7% → 27.7% | 6.4ms → 2.6ms |              7 → 3 | `Rails::Rack::Logger#call_app`                   | `/usr/local/bundle/gems/railties-8.1.4/lib/rails/rack/logger.rb:33`                  |
 | removed | -1.95ms |  11.6% → 0.0% |   2.0ms → 0ms |              2 → 0 | `ActionDispatch::Response::RackBody#close`       | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb:550` |
 | removed | -1.82ms |  10.8% → 0.0% |   1.8ms → 0ms |              2 → 0 | `ActionDispatch::Response::RackBody#respond_to?` | `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch/http/response.rb:562` |
 | removed | -0.89ms |   5.2% → 0.0% |   0.9ms → 0ms |              1 → 0 | `Rack::TempfileReaper#call`                      | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/tempfile_reaper.rb:16`                   |
@@ -2740,17 +2740,17 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----------: | ----------: | -----------------: | ----------- | ----------- |
 |    new | +0.56ms | 0.0% → 22.5% | 0ms → 0.6ms |              0 → 1 | `File.path` | `<unknown>` |
 
-##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
-
-| Change |   Delta |             % |        Time | Wall clock samples | Callee      | Location    |
-| -----: | ------: | ------------: | ----------: | -----------------: | ----------- | ----------- |
-|    new | +0.98ms | 0.0% → 100.0% | 0ms → 1.0ms |              0 → 1 | `Class#new` | `<unknown>` |
-
 ##### `MonitorMixin#initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:222`)
 
 | Change |    Delta |      % |  Time | Wall clock samples | Callee                        | Location                                   |
 | -----: | -------: | -----: | ----: | -----------------: | ----------------------------- | ------------------------------------------ |
 |  -1.2% | -12.00µs | 100.0% | 1.0ms |                  1 | `MonitorMixin#mon_initialize` | `/usr/local/lib/ruby/3.4.0/monitor.rb:229` |
+
+##### `MonitorMixin#mon_initialize` (`/usr/local/lib/ruby/3.4.0/monitor.rb:229`)
+
+| Change |   Delta |             % |        Time | Wall clock samples | Callee      | Location    |
+| -----: | ------: | ------------: | ----------: | -----------------: | ----------- | ----------- |
+|    new | +0.98ms | 0.0% → 100.0% | 0ms → 1.0ms |              0 → 1 | `Class#new` | `<unknown>` |
 
 ##### `#<Class:0x0000ffff99075320>#_app_views_layouts_application_html_erb___3679875224215552440_3960` (`./app/views/layouts/application.html.erb`)
 

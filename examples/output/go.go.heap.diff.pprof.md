@@ -556,20 +556,20 @@ Functions with the largest increase in bytes allocated within the function and i
 | Change |        Delta |             % |                Size |                 Objects | Function                                        | Location                                                                                          |
 | -----: | -----------: | ------------: | ------------------: | ----------------------: | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 |  +0.6% |   +9.991 MiB | 99.1% → 99.2% | 1.68 GiB → 1.69 GiB | 21,819,963 → 21,864,420 | `main.workload.func1`                           | `./profile.go:25`                                                                                 |
-|  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.growSlice`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
 |  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.(*Buffer).Write`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`          |
+|  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.growSlice`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
 |  +2.6% |    +9.21 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,974 → 5,479 | `bytes.(*Buffer).grow`                          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
-|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.mapEncoder.encode`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
-|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
 |  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).marshal`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
+|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
+|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.mapEncoder.encode`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
 |  +0.9% |   +8.844 MiB | 53.9% → 54.2% |   934 MiB → 943 MiB | 11,306,676 → 11,344,636 | `encoding/json.Marshal`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`  |
 |  +1.2% |   +8.831 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,303,793 → 11,341,120 | `encoding/json.interfaceEncoder`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`  |
 |  +1.2% |    +8.67 MiB | 43.3% → 43.6% |   750 MiB → 758 MiB | 11,295,047 → 11,327,573 | `encoding/json.arrayEncoder.encode`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 |  +1.2% |    +8.67 MiB | 43.3% → 43.6% |   750 MiB → 758 MiB | 11,295,047 → 11,327,573 | `encoding/json.sliceEncoder.encode`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`  |
 |  +2.5% |    +5.14 MiB | 11.7% → 11.9% |   202 MiB → 207 MiB |           2,212 → 2,947 | `encoding/json.stringEncoder`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
 |  +0.5% | +774.164 KiB |          8.3% |   143 MiB → 144 MiB |   4,114,545 → 4,136,011 | `encoding/json.(*decodeState).literalInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1129` |
-|  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.unsafe_New`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`       |
 |  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.copyVal`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881`        |
+|  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.unsafe_New`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`       |
 |  +0.4% | +360.703 KiB |          4.7% | 82.1 MiB → 82.5 MiB |   5,382,139 → 5,405,226 | `reflect.(*MapIter).Key`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245`           |
 |  +0.4% | +296.579 KiB |   4.8% → 4.7% | 82.3 MiB → 82.6 MiB |   5,396,502 → 5,415,484 | `reflect.(*MapIter).Value`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`           |
 |  +1.3% | +273.656 KiB |   1.1% → 1.2% | 19.8 MiB → 20.1 MiB |       127,224 → 128,153 | `encoding/json.unquoteBytes`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1193` |
@@ -580,26 +580,26 @@ Functions with the largest increase in bytes allocated within the function and i
 
 | Change |        Delta |             % |                Size |                 Objects | Function                                        | Location                                                                                          |
 | -----: | -----------: | ------------: | ------------------: | ----------------------: | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-|  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.growSlice`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
 |  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.(*Buffer).Write`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`          |
+|  +2.6% |   +9.214 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,523 → 5,092 | `bytes.growSlice`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
 |  +2.6% |    +9.21 MiB | 20.7% → 21.2% |   359 MiB → 368 MiB |           4,974 → 5,479 | `bytes.(*Buffer).grow`                          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
-|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.mapEncoder.encode`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
-|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
 |  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).marshal`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
+|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
+|  +1.2% |   +8.854 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.mapEncoder.encode`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
 |  +0.9% |   +8.844 MiB | 53.9% → 54.2% |   934 MiB → 943 MiB | 11,306,676 → 11,344,636 | `encoding/json.Marshal`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`  |
 |  +1.2% |   +8.831 MiB | 43.3% → 43.6% |   750 MiB → 759 MiB | 11,303,793 → 11,341,120 | `encoding/json.interfaceEncoder`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`  |
 |  +1.2% |    +8.67 MiB | 43.3% → 43.6% |   750 MiB → 758 MiB | 11,295,047 → 11,327,573 | `encoding/json.arrayEncoder.encode`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 |  +1.2% |    +8.67 MiB | 43.3% → 43.6% |   750 MiB → 758 MiB | 11,295,047 → 11,327,573 | `encoding/json.sliceEncoder.encode`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`  |
 |  +2.5% |    +5.14 MiB | 11.7% → 11.9% |   202 MiB → 207 MiB |           2,212 → 2,947 | `encoding/json.stringEncoder`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
 |  +0.5% | +774.164 KiB |          8.3% |   143 MiB → 144 MiB |   4,114,545 → 4,136,011 | `encoding/json.(*decodeState).literalInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1129` |
-|  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.unsafe_New`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`       |
 |  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.copyVal`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881`        |
+|  +0.4% | +657.282 KiB |          9.5% |   164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.unsafe_New`                            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`       |
 |  +0.4% | +360.703 KiB |          4.7% | 82.1 MiB → 82.5 MiB |   5,382,139 → 5,405,226 | `reflect.(*MapIter).Key`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245`           |
 |  +0.4% | +296.579 KiB |   4.8% → 4.7% | 82.3 MiB → 82.6 MiB |   5,396,502 → 5,415,484 | `reflect.(*MapIter).Value`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`           |
 |  +1.3% | +273.656 KiB |   1.1% → 1.2% | 19.8 MiB → 20.1 MiB |       127,224 → 128,153 | `encoding/json.unquoteBytes`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1193` |
 |    ~0% | +159.313 KiB | 45.8% → 45.6% |             794 MiB | 10,646,327 → 10,648,354 | `encoding/json.(*decodeState).valueInterface`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 |    ~0% | +147.802 KiB | 45.8% → 45.6% |             793 MiB | 10,634,576 → 10,639,503 | `encoding/json.(*decodeState).arrayInterface`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-|    ~0% | +118.072 KiB | 45.9% → 45.6% |             794 MiB | 10,648,236 → 10,649,363 | `encoding/json.(*decodeState).objectInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
+|    ~0% | +118.072 KiB | 45.9% → 45.6% |             794 MiB | 10,648,236 → 10,649,363 | `encoding/json.(*decodeState).object`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
 
 #### Improvements
 
@@ -616,11 +616,11 @@ Functions with the largest decrease in bytes allocated within the function and i
 |  -18.9% |  -47.268 KiB |         <0.1% |   251 KiB → 203 KiB |             182 → 147 | `sync.(*Pool).Get`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:131`                         |
 |  -15.7% |  -43.252 KiB |         <0.1% |   275 KiB → 231 KiB |             589 → 662 | `encoding/json.newEncodeState`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:315`              |
 |  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.(*scanner).pushParseState`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:180`             |
-|  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.stateBeginValue`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`             |
 |  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.checkValid`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33`              |
+|  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.stateBeginValue`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`             |
 |  -48.3% |  -22.387 KiB |         <0.1% | 46.3 KiB → 23.9 KiB |               50 → 17 | `runtime.park_m`                                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`                     |
-|   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pinSlow`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`                         |
 |   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pin`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:202`                         |
+|   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pinSlow`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`                         |
 |  -37.4% |  -17.305 KiB |         <0.1% |   46.3 KiB → 29 KiB |               50 → 19 | `runtime.mcall`                                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`                  |
 | removed |  -13.509 KiB |  <0.1% → 0.0% |      13.5 KiB → 0 B |                 2 → 0 | `runtime/pprof.(*protobuf).endMessage`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/protobuf.go:132`            |
 |  -50.0% |   -5.229 KiB |         <0.1% | 10.5 KiB → 5.23 KiB |                 4 → 2 | `compress/flate.(*huffmanBitWriter).indexTokens` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/compress/flate/huffman_bit_writer.go:530` |
@@ -638,11 +638,11 @@ Functions with the largest decrease in bytes allocated within the function and i
 |  -18.9% |  -47.268 KiB |         <0.1% |   251 KiB → 203 KiB |             182 → 147 | `sync.(*Pool).Get`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:131`                         |
 |  -15.7% |  -43.252 KiB |         <0.1% |   275 KiB → 231 KiB |             589 → 662 | `encoding/json.newEncodeState`                   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:315`              |
 |  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.(*scanner).pushParseState`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:180`             |
-|  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.stateBeginValue`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`             |
 |  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.checkValid`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33`              |
+|  -26.1% |  -28.502 KiB |         <0.1% |  109 KiB → 80.9 KiB |         1,420 → 1,256 | `encoding/json.stateBeginValue`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`             |
 |  -48.3% |  -22.387 KiB |         <0.1% | 46.3 KiB → 23.9 KiB |               50 → 17 | `runtime.park_m`                                 | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`                     |
-|   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pinSlow`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`                         |
 |   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pin`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:202`                         |
+|   -4.8% |  -18.907 KiB |         <0.1% |   397 KiB → 378 KiB |             288 → 273 | `sync.(*Pool).pinSlow`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`                         |
 |  -37.4% |  -17.305 KiB |         <0.1% |   46.3 KiB → 29 KiB |               50 → 19 | `runtime.mcall`                                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`                  |
 | removed |  -13.509 KiB |  <0.1% → 0.0% |      13.5 KiB → 0 B |                 2 → 0 | `runtime/pprof.(*protobuf).endMessage`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/protobuf.go:132`            |
 |  -50.0% |   -5.229 KiB |         <0.1% | 10.5 KiB → 5.23 KiB |                 4 → 2 | `compress/flate.(*huffmanBitWriter).indexTokens` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/compress/flate/huffman_bit_writer.go:530` |
@@ -657,12 +657,6 @@ Functions with the largest decrease in bytes allocated within the function and i
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`)
-
-| Change |      Delta |      % |              Size |       Objects | Caller                 | Location                                                                                 |
-| -----: | ---------: | -----: | ----------------: | ------------: | ---------------------- | ---------------------------------------------------------------------------------------- |
-|  +2.6% | +9.214 MiB | 100.0% | 359 MiB → 368 MiB | 4,523 → 5,092 | `bytes.(*Buffer).grow` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144` |
-
 ##### `bytes.(*Buffer).Write` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`)
 
 | Change |       Delta |     % |                Size |       Objects | Caller                              | Location                                                                                         |
@@ -671,6 +665,12 @@ Callers with the largest change in contribution to each function's total size. I
 |  +2.6% |  +4.065 MiB | 43.7% |   157 MiB → 161 MiB | 3,199 → 3,450 | `encoding/json.mapEncoder.encode`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765` |
 | +55.6% | +20.314 KiB | <0.1% | 36.6 KiB → 56.9 KiB |     292 → 455 | `encoding/json.floatEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:571` |
 
+##### `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`)
+
+| Change |      Delta |      % |              Size |       Objects | Caller                 | Location                                                                                 |
+| -----: | ---------: | -----: | ----------------: | ------------: | ---------------------- | ---------------------------------------------------------------------------------------- |
+|  +2.6% | +9.214 MiB | 100.0% | 359 MiB → 368 MiB | 4,523 → 5,092 | `bytes.(*Buffer).grow` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144` |
+
 ##### `bytes.(*Buffer).grow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`)
 
 | Change |      Delta |      % |                Size |       Objects | Caller                      | Location                                                                                 |
@@ -678,11 +678,11 @@ Callers with the largest change in contribution to each function's total size. I
 |  +2.6% | +9.214 MiB | 100.0% |   359 MiB → 368 MiB | 4,523 → 5,092 | `bytes.(*Buffer).Write`     | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193` |
 | -14.3% | -4.031 KiB |  <0.1% | 28.2 KiB → 24.2 KiB |     451 → 387 | `bytes.(*Buffer).WriteByte` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:303` |
 
-##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
+##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
 
-| Change |      Delta |      % |              Size |                 Objects | Caller                                      | Location                                                                                         |
-| -----: | ---------: | -----: | ----------------: | ----------------------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+| Change |      Delta |      % |              Size |                 Objects | Caller                  | Location                                                                                         |
+| -----: | ---------: | -----: | ----------------: | ----------------------: | ----------------------- | ------------------------------------------------------------------------------------------------ |
+|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.Marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205` |
 
 ##### `encoding/json.(*encodeState).reflectValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`)
 
@@ -691,11 +691,11 @@ Callers with the largest change in contribution to each function's total size. I
 |  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333` |
 |  +1.2% | +8.831 MiB | 100.0% | 750 MiB → 759 MiB | 11,303,793 → 11,341,120 | `encoding/json.interfaceEncoder`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
 
-##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
+##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
 
-| Change |      Delta |      % |              Size |                 Objects | Caller                  | Location                                                                                         |
-| -----: | ---------: | -----: | ----------------: | ----------------------: | ----------------------- | ------------------------------------------------------------------------------------------------ |
-|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.Marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205` |
+| Change |      Delta |      % |              Size |                 Objects | Caller                                      | Location                                                                                         |
+| -----: | ---------: | -----: | ----------------: | ----------------------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
 
 ##### `encoding/json.Marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`)
 
@@ -735,18 +735,18 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | ----------------: | --------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 |  +0.5% | +774.164 KiB | 100.0% | 143 MiB → 144 MiB | 4,114,545 → 4,136,011 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
-##### `reflect.unsafe_New` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`)
-
-| Change |        Delta |      % |              Size |                 Objects | Caller            | Location                                                                                   |
-| -----: | -----------: | -----: | ----------------: | ----------------------: | ----------------- | ------------------------------------------------------------------------------------------ |
-|  +0.4% | +657.282 KiB | 100.0% | 164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.copyVal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881` |
-
 ##### `reflect.copyVal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881`)
 
 | Change |        Delta |             % |                Size |               Objects | Caller                     | Location                                                                                |
 | -----: | -----------: | ------------: | ------------------: | --------------------: | -------------------------- | --------------------------------------------------------------------------------------- |
 |  +0.4% | +360.703 KiB | 49.9% → 50.0% | 82.1 MiB → 82.5 MiB | 5,382,139 → 5,405,226 | `reflect.(*MapIter).Key`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245` |
 |  +0.4% | +296.579 KiB | 50.1% → 50.0% | 82.3 MiB → 82.6 MiB | 5,396,502 → 5,415,484 | `reflect.(*MapIter).Value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289` |
+
+##### `reflect.unsafe_New` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`)
+
+| Change |        Delta |      % |              Size |                 Objects | Caller            | Location                                                                                   |
+| -----: | -----------: | -----: | ----------------: | ----------------------: | ----------------- | ------------------------------------------------------------------------------------------ |
+|  +0.4% | +657.282 KiB | 100.0% | 164 MiB → 165 MiB | 10,778,641 → 10,820,710 | `reflect.copyVal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881` |
 
 ##### `reflect.(*MapIter).Key` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245`)
 
@@ -779,12 +779,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | -----------: | -----: | ------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 |    ~0% | +147.802 KiB | 100.0% | 793 MiB | 10,634,576 → 10,639,503 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
+##### `encoding/json.(*decodeState).object` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`)
 
-| Change |        Delta |      % |    Size |                 Objects | Caller                                        | Location                                                                                          |
-| -----: | -----------: | -----: | ------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-|    ~0% | +197.641 KiB |  99.8% | 792 MiB | 10,643,268 → 10,644,393 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-|    ~0% | +118.072 KiB | 100.0% | 794 MiB | 10,648,236 → 10,649,363 | `encoding/json.(*decodeState).object`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
+| Change |        Delta |      % |    Size |                 Objects | Caller                               | Location                                                                                         |
+| -----: | -----------: | -----: | ------: | ----------------------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+|    ~0% | +118.072 KiB | 100.0% | 794 MiB | 10,648,236 → 10,649,363 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
 
 ##### `encoding/json.unquote` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1187`)
 
@@ -829,17 +828,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | -----------------: | ------------: | ------------------------------- | ------------------------------------------------------------------------------------------------- |
 | -26.1% | -28.502 KiB | 100.0% | 109 KiB → 80.9 KiB | 1,420 → 1,256 | `encoding/json.stateBeginValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217` |
 
-##### `encoding/json.stateBeginValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`)
-
-| Change |       Delta |             % |               Size |       Objects | Caller                     | Location                                                                                         |
-| -----: | ----------: | ------------: | -----------------: | ------------: | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| -27.1% | -28.502 KiB | 96.3% → 95.0% | 105 KiB → 76.9 KiB | 1,292 → 1,128 | `encoding/json.checkValid` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33` |
-
 ##### `encoding/json.checkValid` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33`)
 
 | Change |       Delta |      % |               Size |       Objects | Caller                    | Location                                                                                         |
 | -----: | ----------: | -----: | -----------------: | ------------: | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | -26.1% | -28.502 KiB | 100.0% | 109 KiB → 80.9 KiB | 1,420 → 1,256 | `encoding/json.Unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102` |
+
+##### `encoding/json.stateBeginValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`)
+
+| Change |       Delta |             % |               Size |       Objects | Caller                     | Location                                                                                         |
+| -----: | ----------: | ------------: | -----------------: | ------------: | -------------------------- | ------------------------------------------------------------------------------------------------ |
+| -27.1% | -28.502 KiB | 96.3% → 95.0% | 105 KiB → 76.9 KiB | 1,292 → 1,128 | `encoding/json.checkValid` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33` |
 
 ##### `runtime.park_m` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`)
 
@@ -847,18 +846,18 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
 | -48.3% | -22.387 KiB | 100.0% | 46.3 KiB → 23.9 KiB | 50 → 17 | `runtime.mcall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302` |
 
-##### `sync.(*Pool).pinSlow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`)
-
-| Change |       Delta |      % |              Size |   Objects | Caller             | Location                                                                              |
-| -----: | ----------: | -----: | ----------------: | --------: | ------------------ | ------------------------------------------------------------------------------------- |
-|  -4.8% | -18.907 KiB | 100.0% | 397 KiB → 378 KiB | 288 → 273 | `sync.(*Pool).pin` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:202` |
-
 ##### `sync.(*Pool).pin` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:202`)
 
 | Change |       Delta |             % |              Size |   Objects | Caller             | Location                                                                              |
 | -----: | ----------: | ------------: | ----------------: | --------: | ------------------ | ------------------------------------------------------------------------------------- |
 | -18.9% | -47.268 KiB | 63.1% → 53.7% | 251 KiB → 203 KiB | 182 → 147 | `sync.(*Pool).Get` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:131` |
 | +19.4% | +28.361 KiB | 36.9% → 46.3% | 147 KiB → 175 KiB | 106 → 126 | `sync.(*Pool).Put` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:99`  |
+
+##### `sync.(*Pool).pinSlow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:223`)
+
+| Change |       Delta |      % |              Size |   Objects | Caller             | Location                                                                              |
+| -----: | ----------: | -----: | ----------------: | --------: | ------------------ | ------------------------------------------------------------------------------------- |
+|  -4.8% | -18.907 KiB | 100.0% | 397 KiB → 378 KiB | 288 → 273 | `sync.(*Pool).pin` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:202` |
 
 ##### `runtime/pprof.(*protobuf).endMessage` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/protobuf.go:132`)
 
@@ -932,15 +931,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ---------: | -----: | ----------------: | ------------: | ----------------- | ---------------------------------------------------------------------------------------- |
 |  +2.6% | +9.214 MiB | 100.0% | 359 MiB → 368 MiB | 4,523 → 5,092 | `bytes.growSlice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247` |
 
-##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
+##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
 
-| Change |        Delta |             % |                Size |                 Objects | Callee                                        | Location                                                                                         |
-| -----: | -----------: | ------------: | ------------------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-|  +1.2% |   +8.831 MiB |        100.0% |   750 MiB → 759 MiB | 11,303,793 → 11,341,120 | `encoding/json.interfaceEncoder`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
-|  +2.6% |   +4.065 MiB | 20.9% → 21.2% |   157 MiB → 161 MiB |           3,199 → 3,450 | `bytes.(*Buffer).Write`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`         |
-|  +0.4% | +360.703 KiB |         10.9% | 82.1 MiB → 82.5 MiB |   5,382,139 → 5,405,226 | `reflect.(*MapIter).Key`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245`          |
-|  +0.4% | +296.579 KiB | 11.0% → 10.9% | 82.3 MiB → 82.6 MiB |   5,396,502 → 5,415,484 | `reflect.(*MapIter).Value`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`          |
-| +23.8% |  +20.058 KiB |         <0.1% |  84.3 KiB → 104 KiB |           3,463 → 4,362 | `encoding/json.appendString[go.shape.string]` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:999` |
+| Change |      Delta |      % |              Size |                 Objects | Callee                                      | Location                                                                                         |
+| -----: | ---------: | -----: | ----------------: | ----------------------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
 
 ##### `encoding/json.(*encodeState).reflectValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`)
 
@@ -952,11 +947,15 @@ Callees with the largest change in contribution to each function's total size. I
 | +46.2% | +24.298 KiB |         <0.1% | 52.6 KiB → 76.9 KiB |             806 → 1,609 | `encoding/json.floatEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:571` |
 |    new |  +4.007 KiB |  0.0% → <0.1% |      0 B → 4.01 KiB |                 0 → 256 | `encoding/json.valueEncoder`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:381` |
 
-##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
+##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
 
-| Change |      Delta |      % |              Size |                 Objects | Callee                                      | Location                                                                                         |
-| -----: | ---------: | -----: | ----------------: | ----------------------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-|  +1.2% | +8.854 MiB | 100.0% | 750 MiB → 759 MiB | 11,305,577 → 11,343,407 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+| Change |        Delta |             % |                Size |                 Objects | Callee                                        | Location                                                                                         |
+| -----: | -----------: | ------------: | ------------------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+|  +1.2% |   +8.831 MiB |        100.0% |   750 MiB → 759 MiB | 11,303,793 → 11,341,120 | `encoding/json.interfaceEncoder`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
+|  +2.6% |   +4.065 MiB | 20.9% → 21.2% |   157 MiB → 161 MiB |           3,199 → 3,450 | `bytes.(*Buffer).Write`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`         |
+|  +0.4% | +360.703 KiB |         10.9% | 82.1 MiB → 82.5 MiB |   5,382,139 → 5,405,226 | `reflect.(*MapIter).Key`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:245`          |
+|  +0.4% | +296.579 KiB | 11.0% → 10.9% | 82.3 MiB → 82.6 MiB |   5,396,502 → 5,415,484 | `reflect.(*MapIter).Value`                    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`          |
+| +23.8% |  +20.058 KiB |         <0.1% |  84.3 KiB → 104 KiB |           3,463 → 4,362 | `encoding/json.appendString[go.shape.string]` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:999` |
 
 ##### `encoding/json.Marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`)
 
@@ -1030,12 +1029,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | -----------: | ----: | ----------------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 |    ~0% | +182.119 KiB | 99.8% | 791 MiB → 792 MiB | 10,632,030 → 10,635,884 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
+##### `encoding/json.(*decodeState).object` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`)
 
-| Change |        Delta |           % |                Size |                 Objects | Callee                                        | Location                                                                                          |
-| -----: | -----------: | ----------: | ------------------: | ----------------------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-|  -1.0% |  -774.58 KiB | 9.9% → 9.8% | 78.2 MiB → 77.4 MiB |   4,074,102 → 4,044,179 | `encoding/json.unquote`                       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1187` |
-|    ~0% | +159.313 KiB |      100.0% |             794 MiB | 10,646,327 → 10,648,354 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
+| Change |        Delta |      % |    Size |                 Objects | Callee                                         | Location                                                                                          |
+| -----: | -----------: | -----: | ------: | ----------------------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+|    ~0% | +118.072 KiB | 100.0% | 794 MiB | 10,648,236 → 10,649,363 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 
 ##### `main.leakWorkers.func1` (`./profile.go:56`)
 
@@ -1079,17 +1077,17 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | ------------: | ----------------: | --------: | ------------------ | ------------------------------------------------------------------------------------- |
 | -18.9% | -47.268 KiB | 91.2% → 87.8% | 251 KiB → 203 KiB | 182 → 147 | `sync.(*Pool).Get` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/sync/pool.go:131` |
 
-##### `encoding/json.stateBeginValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`)
-
-| Change |       Delta |      % |               Size |       Objects | Callee                                    | Location                                                                                          |
-| -----: | ----------: | -----: | -----------------: | ------------: | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| -26.1% | -28.502 KiB | 100.0% | 109 KiB → 80.9 KiB | 1,420 → 1,256 | `encoding/json.(*scanner).pushParseState` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:180` |
-
 ##### `encoding/json.checkValid` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:33`)
 
 | Change |       Delta |             % |               Size |       Objects | Callee                          | Location                                                                                          |
 | -----: | ----------: | ------------: | -----------------: | ------------: | ------------------------------- | ------------------------------------------------------------------------------------------------- |
 | -27.1% | -28.502 KiB | 96.3% → 95.0% | 105 KiB → 76.9 KiB | 1,292 → 1,128 | `encoding/json.stateBeginValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217` |
+
+##### `encoding/json.stateBeginValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:217`)
+
+| Change |       Delta |      % |               Size |       Objects | Callee                                    | Location                                                                                          |
+| -----: | ----------: | -----: | -----------------: | ------------: | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| -26.1% | -28.502 KiB | 100.0% | 109 KiB → 80.9 KiB | 1,420 → 1,256 | `encoding/json.(*scanner).pushParseState` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/scanner.go:180` |
 
 ##### `runtime.park_m` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`)
 
@@ -1171,7 +1169,7 @@ Common call stack: `main.workload.func1` (`./profile.go:25`)
 |  +0.9% | +709.421 KiB |          4.7% | 81.4 MiB → 82.1 MiB |     275,578 → 278,025 | `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |  +1.1% | +685.056 KiB |          3.4% |   58.3 MiB → 59 MiB |     130,298 → 128,719 | `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205)                                                                                                                                                                                                                                                                                                                                                                      |
 |  +3.4% | +646.505 KiB |          1.1% | 18.4 MiB → 19.1 MiB |     208,471 → 216,273 | `encoding/json.unquote` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1187`) ← `encoding/json.(*decodeState).literalInterface` (1129) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  +2.8% | +639.999 KiB |          1.3% | 22.2 MiB → 22.8 MiB |             355 → 365 | `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`) ← `bytes.(*Buffer).grow` (144) ← `bytes.(*Buffer).Write` (193) ← `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205)                                                                                                                                                                                            |
+|  +2.8% |     +640 KiB |          1.3% | 22.2 MiB → 22.8 MiB |             355 → 365 | `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`) ← `bytes.(*Buffer).grow` (144) ← `bytes.(*Buffer).Write` (193) ← `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205)                                                                                                                                                                                            |
 |  +4.1% | +601.172 KiB |          0.8% | 14.2 MiB → 14.7 MiB |     927,505 → 965,980 | `reflect.unsafe_New` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2177`) ← `reflect.copyVal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/value.go:1881`) ← `reflect.(*MapIter).Value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/reflect/map.go:289`) ← `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205)                                                                                                                                                                                                                                                                                       |
 |  +4.5% | +584.997 KiB |   0.7% → 0.8% | 12.8 MiB → 13.4 MiB |         1,025 → 1,186 | `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`) ← `bytes.(*Buffer).grow` (144) ← `bytes.(*Buffer).Write` (193) ← `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.arrayEncoder.encode` (883) ← `encoding/json.sliceEncoder.encode` (843) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.interfaceEncoder` (695) ← `encoding/json.mapEncoder.encode` (765) ← `encoding/json.(*encodeState).reflectValue` (366) ← `encoding/json.(*encodeState).marshal` (333) ← `encoding/json.Marshal` (205)                                                                                                                                                                                                                                                                                                                               |
 |  +3.2% | +476.871 KiB |          0.9% | 14.8 MiB → 15.2 MiB |     952,331 → 984,134 | `encoding/json.(*decodeState).literalInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1129`) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).arrayInterface` (1052) ← `encoding/json.(*decodeState).valueInterface` (1035) ← `encoding/json.(*decodeState).objectInterface` (1078) ← `encoding/json.(*decodeState).object` (604) ← `encoding/json.(*decodeState).value` (363) ← `encoding/json.(*decodeState).unmarshal` (173) ← `encoding/json.Unmarshal` (102)                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1392,22 +1390,22 @@ Functions with the largest increase in bytes retained within the function and it
 
 |  Change |       Delta |            % |                Size |  Objects | Function                      | Location                                                                                     |
 | ------: | ----------: | -----------: | ------------------: | -------: | ----------------------------- | -------------------------------------------------------------------------------------------- |
-|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart1`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`    |
-|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart0`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`    |
 |  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
+|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart0`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`    |
+|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart1`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`    |
 |  +25.9% | +13.192 KiB | 2.4% → 70.8% | 50.9 KiB → 64.1 KiB | 65 → 141 | `runtime.newobject`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156`  |
 |  +19.1% | +13.191 KiB | 3.3% → 91.0% | 69.2 KiB → 82.4 KiB | 81 → 157 | `runtime.mallocgc`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`  |
-| +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc1`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`    |
 | +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc.func1`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298`    |
+| +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc1`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`    |
 | +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.systemstack`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
-| +190.6% |  +8.109 KiB | 0.2% → 13.7% | 4.25 KiB → 12.4 KiB |   8 → 82 | `runtime.gcBgMarkWorker`      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750`     |
 |     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.acquireSudog`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488`     |
-|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire1`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`     |
-|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`     |
+| +190.6% |  +8.109 KiB | 0.2% → 13.7% | 4.25 KiB → 12.4 KiB |   8 → 82 | `runtime.gcBgMarkWorker`      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750`     |
 |     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.gcMarkDone`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015`     |
-|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.goschedImpl`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`    |
-|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.gopreempt_m`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`    |
+|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`     |
+|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire1`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`     |
 |     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.asyncPreempt2.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`  |
+|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.gopreempt_m`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`    |
+|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.goschedImpl`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`    |
 |     new |  +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |   0 → 37 | `main.leakWorkers`            | `./profile.go:49`                                                                            |
 |     new |  +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |   0 → 37 | `main.main`                   | `./profile.go:82`                                                                            |
 |     new |  +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |   0 → 37 | `runtime.main`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`     |
@@ -1417,20 +1415,20 @@ Functions with the largest increase in bytes retained within the function and it
 
 |  Change |       Delta |            % |                Size |  Objects | Function                      | Location                                                                                     |
 | ------: | ----------: | -----------: | ------------------: | -------: | ----------------------------- | -------------------------------------------------------------------------------------------- |
-|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart1`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`    |
-|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart0`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`    |
 |  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
+|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart0`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`    |
+|  +96.6% | +13.909 KiB | 0.7% → 31.3% | 14.4 KiB → 28.3 KiB |  14 → 29 | `runtime.mstart1`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`    |
 |  +25.9% | +13.192 KiB | 2.4% → 70.8% | 50.9 KiB → 64.1 KiB | 65 → 141 | `runtime.newobject`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156`  |
 |  +19.1% | +13.191 KiB | 3.3% → 91.0% | 69.2 KiB → 82.4 KiB | 81 → 157 | `runtime.mallocgc`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`  |
-| +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc1`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`    |
 | +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc.func1`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298`    |
+| +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.newproc1`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`    |
 | +200.0% |  +8.478 KiB | 0.2% → 14.0% | 4.24 KiB → 12.7 KiB |   9 → 27 | `runtime.systemstack`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
 |     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.acquireSudog`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488`     |
-|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire1`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`     |
 |     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`     |
-|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.goschedImpl`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`    |
-|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.gopreempt_m`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`    |
+|     new |  +8.109 KiB |  0.0% → 9.0% |      0 B → 8.11 KiB |   0 → 74 | `runtime.semacquire1`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`     |
 |     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.asyncPreempt2.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`  |
+|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.gopreempt_m`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`    |
+|     new |  +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |    0 → 2 | `runtime.goschedImpl`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`    |
 |     new |  +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |   0 → 37 | `runtime.main`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`     |
 |     ~0% |        +1 B | 1.0% → 23.4% |            21.2 KiB |       45 | `runtime.malg`                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5273`    |
 
@@ -1447,50 +1445,50 @@ Functions with the largest decrease in bytes retained within the function and it
 
 |  Change |       Delta |            % |                Size | Objects | Function                                       | Location                                                                                          |
 | ------: | ----------: | -----------: | ------------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.growSlice`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).Write`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`          |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.growSlice`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).marshal`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue`    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.mapEncoder.encode`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.sliceEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`  |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).marshal`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `main.leakWorkers.func1`                       | `./profile.go:56`                                                                                 |
 |  -99.8% |  -1.996 MiB | 96.2% → 4.5% |    2 MiB → 4.05 KiB |  4 → 37 | `encoding/json.Marshal`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`  |
 |  -48.3% | -22.387 KiB | 2.2% → 26.4% | 46.3 KiB → 23.9 KiB | 50 → 17 | `runtime.park_m`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`         |
 |  -37.4% | -17.305 KiB | 2.2% → 32.1% |   46.3 KiB → 29 KiB | 50 → 19 | `runtime.mcall`                                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`      |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).unmarshal`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ##### Standard library
 
 |  Change |       Delta |            % |                Size | Objects | Function                                       | Location                                                                                          |
 | ------: | ----------: | -----------: | ------------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.growSlice`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).Write`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`          |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`          |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `bytes.growSlice`                              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`          |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).marshal`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue`    | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder`               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.mapEncoder.encode`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`  |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`  |
 | removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.sliceEncoder.encode`            | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`  |
-| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).marshal`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`  |
+| removed |      -2 MiB | 96.2% → 0.0% |         2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`                  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`  |
 |  -99.8% |  -1.996 MiB | 96.2% → 4.5% |    2 MiB → 4.05 KiB |  4 → 37 | `encoding/json.Marshal`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`  |
 |  -48.3% | -22.387 KiB | 2.2% → 26.4% | 46.3 KiB → 23.9 KiB | 50 → 17 | `runtime.park_m`                               | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`         |
 |  -37.4% | -17.305 KiB | 2.2% → 32.1% |   46.3 KiB → 29 KiB | 50 → 19 | `runtime.mcall`                                | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`      |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object`          | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
-| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).unmarshal`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value`           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`  |
+| removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 | removed | -12.164 KiB |  0.6% → 0.0% |      12.2 KiB → 0 B | 111 → 0 | `encoding/json.Unmarshal`                      | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`  |
 
 ##### Ours
@@ -1504,17 +1502,17 @@ Functions with the largest decrease in bytes retained within the function and it
 
 Callers with the largest change in contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
-
-| Change |       Delta |      % |                Size | Objects | Caller            | Location                                                                                  |
-| -----: | ----------: | -----: | ------------------: | ------: | ----------------- | ----------------------------------------------------------------------------------------- |
-| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
-
 ##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
 | Change |       Delta |      % |                Size | Objects | Caller           | Location                                                                                     |
 | -----: | ----------: | -----: | ------------------: | ------: | ---------------- | -------------------------------------------------------------------------------------------- |
 | +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258` |
+
+##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
+
+| Change |       Delta |      % |                Size | Objects | Caller            | Location                                                                                  |
+| -----: | ----------: | -----: | ------------------: | ------: | ----------------- | ----------------------------------------------------------------------------------------- |
+| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
 
 ##### `runtime.newobject` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156`)
 
@@ -1531,17 +1529,17 @@ Callers with the largest change in contribution to each function's total size. I
 | +25.9% | +13.192 KiB | 73.5% → 77.7% | 50.9 KiB → 64.1 KiB | 65 → 141 | `runtime.newobject` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156` |
 |    ~0% |        -1 B | 26.5% → 22.3% |            18.4 KiB |       16 | `runtime.makeslice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:102`   |
 
-##### `runtime.newproc1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`)
-
-|  Change |      Delta |      % |                Size | Objects | Caller                  | Location                                                                                  |
-| ------: | ---------: | -----: | ------------------: | ------: | ----------------------- | ----------------------------------------------------------------------------------------- |
-| +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.newproc.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298` |
-
 ##### `runtime.newproc.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298`)
 
 |  Change |      Delta |      % |                Size | Objects | Caller                | Location                                                                                     |
 | ------: | ---------: | -----: | ------------------: | ------: | --------------------- | -------------------------------------------------------------------------------------------- |
 | +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.systemstack` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353` |
+
+##### `runtime.newproc1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`)
+
+|  Change |      Delta |      % |                Size | Objects | Caller                  | Location                                                                                  |
+| ------: | ---------: | -----: | ------------------: | ------: | ----------------------- | ----------------------------------------------------------------------------------------- |
+| +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.newproc.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298` |
 
 ##### `runtime.acquireSudog` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488`)
 
@@ -1549,11 +1547,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ---------------------------------------------------------------------------------------- |
 |    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146` |
 
-##### `runtime.semacquire1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`)
+##### `runtime.gcMarkDone` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015`)
 
-| Change |      Delta |             % |           Size | Objects | Caller               | Location                                                                                 |
-| -----: | ---------: | ------------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
-|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142` |
+| Change |      Delta |             % |           Size | Objects | Caller                   | Location                                                                                 |
+| -----: | ---------: | ------------: | -------------: | ------: | ------------------------ | ---------------------------------------------------------------------------------------- |
+|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.gcBgMarkWorker` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750` |
 
 ##### `runtime.semacquire` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`)
 
@@ -1561,17 +1559,17 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
 |    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.gcMarkDone` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015` |
 
-##### `runtime.gcMarkDone` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015`)
+##### `runtime.semacquire1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`)
 
-| Change |      Delta |             % |           Size | Objects | Caller                   | Location                                                                                 |
-| -----: | ---------: | ------------: | -------------: | ------: | ------------------------ | ---------------------------------------------------------------------------------------- |
-|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.gcBgMarkWorker` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750` |
+| Change |      Delta |             % |           Size | Objects | Caller               | Location                                                                                 |
+| -----: | ---------: | ------------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
+|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142` |
 
-##### `runtime.goschedImpl` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`)
+##### `runtime.asyncPreempt2.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`)
 
-| Change |      Delta |             % |           Size | Objects | Caller                | Location                                                                                  |
-| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------------------------------- |
-|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.gopreempt_m` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361` |
+| Change |      Delta |             % |           Size | Objects | Caller          | Location                                                                                     |
+| -----: | ---------: | ------------: | -------------: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
+|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.mcall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302` |
 
 ##### `runtime.gopreempt_m` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`)
 
@@ -1579,11 +1577,11 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | -------------: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------- |
 |    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.asyncPreempt2.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320` |
 
-##### `runtime.asyncPreempt2.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`)
+##### `runtime.goschedImpl` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`)
 
-| Change |      Delta |             % |           Size | Objects | Caller          | Location                                                                                     |
-| -----: | ---------: | ------------: | -------------: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
-|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.mcall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302` |
+| Change |      Delta |             % |           Size | Objects | Caller                | Location                                                                                  |
+| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------------------------------- |
+|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.gopreempt_m` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361` |
 
 ##### `main.leakWorkers` (`./profile.go:49`)
 
@@ -1605,11 +1603,11 @@ Callers with the largest change in contribution to each function's total size. I
 |  -50.0% | -4.239 KiB | 40.0% → 20.0% | 8.48 KiB → 4.24 KiB |  18 → 9 | `runtime.mpreinit` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/os_darwin.go:328` |
 |  -50.0% | -4.238 KiB | 40.0% → 20.0% | 8.48 KiB → 4.24 KiB |  18 → 9 | `runtime.allocm`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2269`     |
 
-##### `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`)
+##### `bytes.(*Buffer).Write` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`)
 
-|  Change |  Delta |             % |        Size | Objects | Caller                 | Location                                                                                 |
-| ------: | -----: | ------------: | ----------: | ------: | ---------------------- | ---------------------------------------------------------------------------------------- |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144` |
+|  Change |  Delta |             % |        Size | Objects | Caller                        | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610` |
 
 ##### `bytes.(*Buffer).grow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`)
 
@@ -1617,37 +1615,24 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | -----: | ------------: | ----------: | ------: | ----------------------- | ---------------------------------------------------------------------------------------- |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).Write` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193` |
 
-##### `bytes.(*Buffer).Write` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`)
+##### `bytes.growSlice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247`)
 
-|  Change |  Delta |             % |        Size | Objects | Caller                        | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610` |
+|  Change |  Delta |             % |        Size | Objects | Caller                 | Location                                                                                 |
+| ------: | -----: | ------------: | ----------: | ------: | ---------------------- | ---------------------------------------------------------------------------------------- |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144` |
 
-##### `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`)
+##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
 
-|  Change |  Delta |             % |        Size | Objects | Caller                                      | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+|  Change |  Delta |             % |        Size | Objects | Caller                  | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.Marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205` |
 
 ##### `encoding/json.(*encodeState).reflectValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`)
 
 |  Change |  Delta |             % |        Size | Objects | Caller                                 | Location                                                                                         |
 | ------: | -----: | ------------: | ----------: | ------: | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333` |
-
-##### `encoding/json.interfaceEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`)
-
-|  Change |  Delta |             % |        Size | Objects | Caller                              | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.mapEncoder.encode`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765` |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883` |
-
-##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
-
-|  Change |  Delta |             % |        Size | Objects | Caller                                      | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
 
 ##### `encoding/json.arrayEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`)
 
@@ -1655,17 +1640,30 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | -----: | ------------: | ----------: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.sliceEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843` |
 
+##### `encoding/json.interfaceEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`)
+
+|  Change |  Delta |             % |        Size | Objects | Caller                              | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883` |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.mapEncoder.encode`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765` |
+
+##### `encoding/json.mapEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765`)
+
+|  Change |  Delta |             % |        Size | Objects | Caller                                      | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+
 ##### `encoding/json.sliceEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`)
 
 |  Change |  Delta |             % |        Size | Objects | Caller                                      | Location                                                                                         |
 | ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
 
-##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
+##### `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`)
 
-|  Change |  Delta |             % |        Size | Objects | Caller                  | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ----------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.Marshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205` |
+|  Change |  Delta |             % |        Size | Objects | Caller                                      | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
 
 ##### `encoding/json.Marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`)
 
@@ -1680,20 +1678,6 @@ Callers with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
 | -48.3% | -22.387 KiB | 100.0% | 46.3 KiB → 23.9 KiB | 50 → 17 | `runtime.mcall` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302` |
 
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
-
-|  Change |       Delta |             % |           Size | Objects | Caller                                        | Location                                                                                          |
-| ------: | ----------: | ------------: | -------------: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
-
-##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
-
-|  Change |       Delta |             % |           Size | Objects | Caller                                         | Location                                                                                          |
-| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
-
 ##### `encoding/json.(*decodeState).arrayInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052`)
 
 |  Change |       Delta |             % |           Size | Objects | Caller                                        | Location                                                                                          |
@@ -1706,17 +1690,31 @@ Callers with the largest change in contribution to each function's total size. I
 | ------: | ----------: | ------------: | -------------: | ------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
 
-##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
 
-|  Change |       Delta |             % |           Size | Objects | Caller                                   | Location                                                                                         |
-| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173` |
+|  Change |       Delta |             % |           Size | Objects | Caller                                        | Location                                                                                          |
+| ------: | ----------: | ------------: | -------------: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604`  |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ##### `encoding/json.(*decodeState).unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`)
 
 |  Change |       Delta |             % |           Size | Objects | Caller                    | Location                                                                                         |
 | ------: | ----------: | ------------: | -------------: | ------: | ------------------------- | ------------------------------------------------------------------------------------------------ |
 | removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.Unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102` |
+
+##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+
+|  Change |       Delta |             % |           Size | Objects | Caller                                   | Location                                                                                         |
+| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).unmarshal` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173` |
+
+##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
+
+|  Change |       Delta |             % |           Size | Objects | Caller                                         | Location                                                                                          |
+| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 
 ##### `encoding/json.Unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`)
 
@@ -1728,11 +1726,11 @@ Callers with the largest change in contribution to each function's total size. I
 
 Callees with the largest change in contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
+##### `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)
 
-| Change |       Delta |      % |                Size | Objects | Callee             | Location                                                                                  |
-| -----: | ----------: | -----: | ------------------: | ------: | ------------------ | ----------------------------------------------------------------------------------------- |
-| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
+| Change |       Delta |      % |                Size | Objects | Callee            | Location                                                                                  |
+| -----: | ----------: | -----: | ------------------: | ------: | ----------------- | ----------------------------------------------------------------------------------------- |
+| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
 
 ##### `runtime.mstart0` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862`)
 
@@ -1740,11 +1738,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | ------: | ----------------- | ----------------------------------------------------------------------------------------- |
 | +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904` |
 
-##### `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)
+##### `runtime.mstart1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1904`)
 
-| Change |       Delta |      % |                Size | Objects | Callee            | Location                                                                                  |
-| -----: | ----------: | -----: | ------------------: | ------: | ----------------- | ----------------------------------------------------------------------------------------- |
-| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.mstart0` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1862` |
+| Change |       Delta |      % |                Size | Objects | Callee             | Location                                                                                  |
+| -----: | ----------: | -----: | ------------------: | ------: | ------------------ | ----------------------------------------------------------------------------------------- |
+| +96.6% | +13.909 KiB | 100.0% | 14.4 KiB → 28.3 KiB | 14 → 29 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
 
 ##### `runtime.newobject` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156`)
 
@@ -1752,17 +1750,17 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----------: | -----: | ------------------: | -------: | ------------------ | ------------------------------------------------------------------------------------------- |
 | +25.9% | +13.192 KiB | 100.0% | 50.9 KiB → 64.1 KiB | 65 → 141 | `runtime.mallocgc` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067` |
 
-##### `runtime.newproc1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`)
-
-|  Change |      Delta |      % |                Size | Objects | Callee         | Location                                                                                  |
-| ------: | ---------: | -----: | ------------------: | ------: | -------------- | ----------------------------------------------------------------------------------------- |
-| +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.malg` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5273` |
-
 ##### `runtime.newproc.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298`)
 
 |  Change |      Delta |      % |                Size | Objects | Callee             | Location                                                                                  |
 | ------: | ---------: | -----: | ------------------: | ------: | ------------------ | ----------------------------------------------------------------------------------------- |
 | +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.newproc1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313` |
+
+##### `runtime.newproc1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5313`)
+
+|  Change |      Delta |      % |                Size | Objects | Callee         | Location                                                                                  |
+| ------: | ---------: | -----: | ------------------: | ------: | -------------- | ----------------------------------------------------------------------------------------- |
+| +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.malg` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5273` |
 
 ##### `runtime.systemstack` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:353`)
 
@@ -1770,29 +1768,17 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ---------: | -----: | ------------------: | ------: | ----------------------- | ----------------------------------------------------------------------------------------- |
 | +200.0% | +8.478 KiB | 100.0% | 4.24 KiB → 12.7 KiB |  9 → 27 | `runtime.newproc.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5298` |
 
-##### `runtime.gcBgMarkWorker` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750`)
-
-| Change |      Delta |            % |           Size | Objects | Callee               | Location                                                                                 |
-| -----: | ---------: | -----------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
-|    new | +8.109 KiB | 0.0% → 65.6% | 0 B → 8.11 KiB |  0 → 74 | `runtime.gcMarkDone` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015` |
-
 ##### `runtime.acquireSudog` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488`)
 
 | Change |      Delta |             % |           Size | Objects | Callee              | Location                                                                                    |
 | -----: | ---------: | ------------: | -------------: | ------: | ------------------- | ------------------------------------------------------------------------------------------- |
 |    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.newobject` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156` |
 
-##### `runtime.semacquire1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`)
+##### `runtime.gcBgMarkWorker` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1750`)
 
-| Change |      Delta |             % |           Size | Objects | Callee                 | Location                                                                                 |
-| -----: | ---------: | ------------: | -------------: | ------: | ---------------------- | ---------------------------------------------------------------------------------------- |
-|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.acquireSudog` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488` |
-
-##### `runtime.semacquire` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`)
-
-| Change |      Delta |             % |           Size | Objects | Callee                | Location                                                                                 |
-| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ---------------------------------------------------------------------------------------- |
-|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146` |
+| Change |      Delta |            % |           Size | Objects | Callee               | Location                                                                                 |
+| -----: | ---------: | -----------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
+|    new | +8.109 KiB | 0.0% → 65.6% | 0 B → 8.11 KiB |  0 → 74 | `runtime.gcMarkDone` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015` |
 
 ##### `runtime.gcMarkDone` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mgc.go:1015`)
 
@@ -1800,11 +1786,23 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | -------------: | ------: | -------------------- | ---------------------------------------------------------------------------------------- |
 |    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142` |
 
-##### `runtime.goschedImpl` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`)
+##### `runtime.semacquire` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:142`)
 
-| Change |      Delta |             % |           Size | Objects | Callee             | Location                                                                                  |
-| -----: | ---------: | ------------: | -------------: | ------: | ------------------ | ----------------------------------------------------------------------------------------- |
-|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
+| Change |      Delta |             % |           Size | Objects | Callee                | Location                                                                                 |
+| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ---------------------------------------------------------------------------------------- |
+|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.semacquire1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146` |
+
+##### `runtime.semacquire1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/sema.go:146`)
+
+| Change |      Delta |             % |           Size | Objects | Callee                 | Location                                                                                 |
+| -----: | ---------: | ------------: | -------------: | ------: | ---------------------- | ---------------------------------------------------------------------------------------- |
+|    new | +8.109 KiB | 0.0% → 100.0% | 0 B → 8.11 KiB |  0 → 74 | `runtime.acquireSudog` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:488` |
+
+##### `runtime.asyncPreempt2.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`)
+
+| Change |      Delta |             % |           Size | Objects | Callee                | Location                                                                                  |
+| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------------------------------- |
+|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.gopreempt_m` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361` |
 
 ##### `runtime.gopreempt_m` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361`)
 
@@ -1812,11 +1810,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------------------------------- |
 |    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.goschedImpl` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307` |
 
-##### `runtime.asyncPreempt2.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`)
+##### `runtime.goschedImpl` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4307`)
 
-| Change |      Delta |             % |           Size | Objects | Callee                | Location                                                                                  |
-| -----: | ---------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------------------------------- |
-|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.gopreempt_m` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4361` |
+| Change |      Delta |             % |           Size | Objects | Callee             | Location                                                                                  |
+| -----: | ---------: | ------------: | -------------: | ------: | ------------------ | ----------------------------------------------------------------------------------------- |
+|    new | +5.082 KiB | 0.0% → 100.0% | 0 B → 5.08 KiB |   0 → 2 | `runtime.schedule` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4135` |
 
 ##### `main.main` (`./profile.go:82`)
 
@@ -1836,31 +1834,37 @@ Callees with the largest change in contribution to each function's total size. I
 | -----: | ----: | -----: | -------: | ------: | ------------------- | ------------------------------------------------------------------------------------------- |
 |    ~0% |  +1 B | 100.0% | 21.2 KiB |      45 | `runtime.newobject` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:2156` |
 
-##### `bytes.(*Buffer).grow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`)
-
-|  Change |  Delta |             % |        Size | Objects | Callee            | Location                                                                                 |
-| ------: | -----: | ------------: | ----------: | ------: | ----------------- | ---------------------------------------------------------------------------------------- |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.growSlice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247` |
-
 ##### `bytes.(*Buffer).Write` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193`)
 
 |  Change |  Delta |             % |        Size | Objects | Callee                 | Location                                                                                 |
 | ------: | -----: | ------------: | ----------: | ------: | ---------------------- | ---------------------------------------------------------------------------------------- |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).grow` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144` |
 
-##### `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`)
+##### `bytes.(*Buffer).grow` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:144`)
 
-|  Change |  Delta |             % |        Size | Objects | Callee                  | Location                                                                                 |
-| ------: | -----: | ------------: | ----------: | ------: | ----------------------- | ---------------------------------------------------------------------------------------- |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).Write` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193` |
+|  Change |  Delta |             % |        Size | Objects | Callee            | Location                                                                                 |
+| ------: | -----: | ------------: | ----------: | ------: | ----------------- | ---------------------------------------------------------------------------------------- |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.growSlice` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:247` |
+
+##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
+
+|  Change |  Delta |             % |        Size | Objects | Callee                                      | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
 
 ##### `encoding/json.(*encodeState).reflectValue` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366`)
 
 |  Change |  Delta |             % |        Size | Objects | Callee                              | Location                                                                                         |
 | ------: | -----: | ------------: | ----------: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610` |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.mapEncoder.encode`   | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:765` |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.sliceEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843` |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.stringEncoder`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610` |
+
+##### `encoding/json.arrayEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`)
+
+|  Change |  Delta |             % |        Size | Objects | Callee                           | Location                                                                                         |
+| ------: | -----: | ------------: | ----------: | ------: | -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
 
 ##### `encoding/json.interfaceEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695`)
 
@@ -1874,23 +1878,17 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | -----: | ------------: | ----------: | ------: | -------------------------------- | ------------------------------------------------------------------------------------------------ |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
 
-##### `encoding/json.arrayEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883`)
-
-|  Change |  Delta |             % |        Size | Objects | Callee                           | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | -------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.interfaceEncoder` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:695` |
-
 ##### `encoding/json.sliceEncoder.encode` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:843`)
 
 |  Change |  Delta |             % |        Size | Objects | Callee                              | Location                                                                                         |
 | ------: | -----: | ------------: | ----------: | ------: | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
 | removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.arrayEncoder.encode` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:883` |
 
-##### `encoding/json.(*encodeState).marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:333`)
+##### `encoding/json.stringEncoder` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:610`)
 
-|  Change |  Delta |             % |        Size | Objects | Callee                                      | Location                                                                                         |
-| ------: | -----: | ------------: | ----------: | ------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `encoding/json.(*encodeState).reflectValue` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:366` |
+|  Change |  Delta |             % |        Size | Objects | Callee                  | Location                                                                                 |
+| ------: | -----: | ------------: | ----------: | ------: | ----------------------- | ---------------------------------------------------------------------------------------- |
+| removed | -2 MiB | 100.0% → 0.0% | 2 MiB → 0 B |   4 → 0 | `bytes.(*Buffer).Write` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/bytes/buffer.go:193` |
 
 ##### `main.leakWorkers.func1` (`./profile.go:56`)
 
@@ -1917,19 +1915,6 @@ Callees with the largest change in contribution to each function's total size. I
 | -48.3% | -22.387 KiB | 100.0% → 82.5% | 46.3 KiB → 23.9 KiB | 50 → 17 | `runtime.park_m`              | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:4253`   |
 |    new |  +5.082 KiB |   0.0% → 17.5% |      0 B → 5.08 KiB |   0 → 2 | `runtime.asyncPreempt2.func1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320` |
 
-##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
-
-|  Change |       Delta |             % |           Size | Objects | Callee                                        | Location                                                                                          |
-| ------: | ----------: | ------------: | -------------: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
-
-##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
-
-|  Change |       Delta |             % |           Size | Objects | Callee                                         | Location                                                                                          |
-| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
-
 ##### `encoding/json.(*decodeState).arrayInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052`)
 
 |  Change |       Delta |             % |           Size | Objects | Callee                                        | Location                                                                                          |
@@ -1942,17 +1927,30 @@ Callees with the largest change in contribution to each function's total size. I
 | ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 
-##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+##### `encoding/json.(*decodeState).objectInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078`)
 
-|  Change |       Delta |             % |           Size | Objects | Callee                                | Location                                                                                         |
-| ------: | ----------: | ------------: | -------------: | ------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
+|  Change |       Delta |             % |           Size | Objects | Callee                                        | Location                                                                                          |
+| ------: | ----------: | ------------: | -------------: | ------: | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ##### `encoding/json.(*decodeState).unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:173`)
 
 |  Change |       Delta |             % |           Size | Objects | Callee                               | Location                                                                                         |
 | ------: | ----------: | ------------: | -------------: | ------: | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).value` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363` |
+
+##### `encoding/json.(*decodeState).value` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:363`)
+
+|  Change |       Delta |             % |           Size | Objects | Callee                                | Location                                                                                         |
+| ------: | ----------: | ------------: | -------------: | ------: | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).object` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:604` |
+
+##### `encoding/json.(*decodeState).valueInterface` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035`)
+
+|  Change |       Delta |             % |           Size | Objects | Callee                                         | Location                                                                                          |
+| ------: | ----------: | ------------: | -------------: | ------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).arrayInterface`  | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1052` |
+| removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).objectInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1078` |
 
 ##### `encoding/json.Unmarshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:102`)
 
@@ -1981,8 +1979,8 @@ Call stacks with the largest increase in bytes retained in their leaf frame.
 |     new | +5.082 KiB |  0.0% → 5.6% |      0 B → 5.08 KiB |   0 → 2 | `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`) ← `runtime.newobject` (2156) ← `runtime.allocm` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:2269`) ← `runtime.newm` (2857) ← `runtime.startm` (3035) ← `runtime.wakep` (3212) ← `runtime.resetspinning` (4021) ← `runtime.schedule` (4135) ← `runtime.goschedImpl` (4307) ← `runtime.gopreempt_m` (4361) ← `runtime.asyncPreempt2.func1` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/preempt.go:320`) ← `runtime.mcall` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:302`)                                                                                                                            |
 |     new | +4.587 KiB |  0.0% → 5.1% |      0 B → 4.59 KiB |   0 → 4 | `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`) ← `runtime.makeslice` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/slice.go:102`) ← `runtime.makeProfStackFP` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:1056`) ← `runtime.mProfStackInit` (1043) ← `runtime.mcommoninit` (998) ← `runtime.allocm` (2269) ← `runtime.newm` (2857) ← `runtime.startm` (3035) ← `runtime.wakep` (3212) ← `runtime.resetspinning` (4021) ← `runtime.schedule` (4135) ← `runtime.mstart1` (1904) ← `runtime.mstart0` (1862) ← `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`)                                                                         |
 |     new | +4.238 KiB |  0.0% → 4.7% |      0 B → 4.24 KiB |   0 → 9 | `runtime.mallocgc` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/malloc.go:1067`) ← `runtime.newobject` (2156) ← `runtime.malg` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:5273`) ← `runtime.mpreinit` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/os_darwin.go:328`) ← `runtime.mcommoninit` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:998`) ← `runtime.allocm` (2269) ← `runtime.newm` (2857) ← `runtime.startm` (3035) ← `runtime.wakep` (3212) ← `runtime.resetspinning` (4021) ← `runtime.schedule` (4135) ← `runtime.mstart1` (1904) ← `runtime.mstart0` (1862) ← `runtime.mstart` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/asm_arm64.s:258`) |
-|     new | +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |  0 → 37 | `main.leakWorkers` (`./profile.go:49`) ← `main.main` (82) ← `runtime.main` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |     new | +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |  0 → 37 | `encoding/json.Marshal` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/encode.go:205`) ← `main.workload.func1` (`./profile.go:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|     new | +4.054 KiB |  0.0% → 4.5% |      0 B → 4.05 KiB |  0 → 37 | `main.leakWorkers` (`./profile.go:49`) ← `main.main` (82) ← `runtime.main` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### Improvements
 

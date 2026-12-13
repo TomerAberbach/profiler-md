@@ -132,23 +132,23 @@ Functions with the most bytes allocated within the function and its callees. Eve
 
 |      % |     Size | Blocks | Function                                                                                                                                                    | Location                                  |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::split_statuses`                                                                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}`                                                                                                                              | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                               | `src/sync/once_lock.rs`                   |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                | `src/sync/once_lock.rs`                   |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                       | `src/sync/once.rs`                        |
 | 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call`                                                                                                                 | `<unknown>`                               |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force`                                                                                                                    | `src/sync/once.rs`                        |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                             | `src/sync/once_lock.rs`                   |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                        | `src/sync/once_lock.rs`                   |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                                                                            | `src/sync/once_lock.rs`                   |
 | 100.0% | 3.34 MiB | 21,924 | `json_dhat::main`                                                                                                                                           | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}`                                                                                                                              | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::split_statuses`                                                                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force`                                                                                                                    | `src/sync/once.rs`                        |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                       | `src/sync/once.rs`                        |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                                                                            | `src/sync/once_lock.rs`                   |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                               | `src/sync/once_lock.rs`                   |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                        | `src/sync/once_lock.rs`                   |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                             | `src/sync/once_lock.rs`                   |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                | `src/sync/once_lock.rs`                   |
 |  89.5% | 2.99 MiB |  3,968 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                                                                | `alloc/src/alloc.rs`                      |
 |  59.3% | 1.98 MiB | 20,845 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any`                                                                   | `serde_json-1.0.140/src/de.rs`            |
-|  59.3% | 1.98 MiB | 20,845 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize`                                                       | `src/value/de.rs`                         |
 |  59.3% | 1.98 MiB | 20,845 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` | `src/value/de.rs`                         |
-|  59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                                                                                                | `serde_json-1.0.140/src/de.rs`            |
 |  59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_str`                                                                                                                                  | `serde_json-1.0.140/src/de.rs`            |
+|  59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                                                                                                | `serde_json-1.0.140/src/de.rs`            |
+|  59.3% | 1.98 MiB | 20,845 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize`                                                       | `src/value/de.rs`                         |
 |  59.3% | 1.98 MiB | 20,827 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` | `src/value/de.rs`                         |
 |  59.3% | 1.98 MiB | 20,827 | `serde_core::de::MapAccess::next_value`                                                                                                                     | `src/de/mod.rs`                           |
 |  59.1% | 1.97 MiB | 20,837 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize`                                                                            | `src/de/mod.rs`                           |
@@ -159,81 +159,51 @@ Categories accounting for at least 1.0% of self size.
 
 ##### Standard library
 
-|      % |     Size | Blocks | Function                                                                  | Location                   |
-| -----: | -------: | -----: | ------------------------------------------------------------------------- | -------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`             | `src/sync/once_lock.rs`    |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`              | `src/sync/once_lock.rs`    |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}`                     | `src/sync/once.rs`         |
-| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call`                               | `<unknown>`                |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force`                                  | `src/sync/once.rs`         |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize`                           | `src/sync/once_lock.rs`    |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                      | `src/sync/once_lock.rs`    |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init`                          | `src/sync/once_lock.rs`    |
-|  89.5% | 2.99 MiB |  3,968 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`              | `alloc/src/alloc.rs`       |
-|  47.4% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in`                               | `alloc/src/boxed.rs`       |
-|  47.4% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in`                                   | `alloc/src/boxed.rs`       |
-|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` | `btree/map/entry.rs`       |
-|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert`       | `btree/map/entry.rs`       |
-|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::BTreeMap<K,V,A>::insert`                 | `collections/btree/map.rs` |
-|  42.0% |  1.4 MiB |  1,395 | `alloc::raw_vec::RawVecInner<A>::finish_grow`                             | `src/raw_vec/mod.rs`       |
-|  42.0% |  1.4 MiB |  1,395 | `alloc::raw_vec::RawVecInner<A>::grow_amortized`                          | `src/raw_vec/mod.rs`       |
-|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`          | `src/raw_vec/mod.rs`       |
-|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve`                                 | `src/raw_vec/mod.rs`       |
-|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVec<T,A>::reserve`                                    | `src/raw_vec/mod.rs`       |
-|  40.5% | 1.35 MiB |  1,080 | `alloc::vec::Vec<T,A>::reserve`                                           | `src/vec/mod.rs`           |
+|      % |     Size | Blocks | Function                                                                                                    | Location                   |
+| -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call`                                                                 | `<unknown>`                |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force`                                                                    | `src/sync/once.rs`         |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}`                                                       | `src/sync/once.rs`         |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                            | `src/sync/once_lock.rs`    |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                               | `src/sync/once_lock.rs`    |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                        | `src/sync/once_lock.rs`    |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize`                                                             | `src/sync/once_lock.rs`    |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                | `src/sync/once_lock.rs`    |
+|  89.5% | 2.99 MiB |  3,968 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                | `alloc/src/alloc.rs`       |
+|  47.4% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in`                                                                     | `alloc/src/boxed.rs`       |
+|  47.4% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in`                                                                 | `alloc/src/boxed.rs`       |
+|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::BTreeMap<K,V,A>::insert`                                                   | `collections/btree/map.rs` |
+|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert`                                         | `btree/map/entry.rs`       |
+|  47.4% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry`                                   | `btree/map/entry.rs`       |
+|  42.0% |  1.4 MiB |  1,395 | `alloc::raw_vec::RawVecInner<A>::finish_grow`                                                               | `src/raw_vec/mod.rs`       |
+|  42.0% |  1.4 MiB |  1,395 | `alloc::raw_vec::RawVecInner<A>::grow_amortized`                                                            | `src/raw_vec/mod.rs`       |
+|  40.5% | 1.35 MiB |  1,080 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs`   |
+|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVec<T,A>::reserve`                                                                      | `src/raw_vec/mod.rs`       |
+|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve`                                                                   | `src/raw_vec/mod.rs`       |
+|  40.5% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                            | `src/raw_vec/mod.rs`       |
 
 ##### Third-party
 
 |     % |     Size | Blocks | Function                                                                                  | Location                           |
 | ----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ---------------------------------- |
 | 59.3% | 1.98 MiB | 20,845 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs`     |
-| 59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                              | `serde_json-1.0.140/src/de.rs`     |
 | 59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_str`                                                                | `serde_json-1.0.140/src/de.rs`     |
+| 59.3% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                              | `serde_json-1.0.140/src/de.rs`     |
 | 59.1% | 1.97 MiB | 20,821 | `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed`          | `serde_json-1.0.140/src/de.rs`     |
 | 49.3% | 1.64 MiB | 17,668 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed`            | `serde_json-1.0.140/src/de.rs`     |
 | 47.4% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert`            | `serde_json-1.0.140/src/map.rs`    |
-| 40.5% | 1.35 MiB |  1,073 | `serde_json::ser::Formatter::begin_object`                                                | `serde_json-1.0.140/src/ser.rs`    |
 | 40.5% | 1.35 MiB |  1,073 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map`   | `serde_json-1.0.140/src/ser.rs`    |
+| 40.5% | 1.35 MiB |  1,073 | `serde_json::ser::Formatter::begin_object`                                                | `serde_json-1.0.140/src/ser.rs`    |
 |  4.8% |  163 KiB | 13,345 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed`              | `serde_json-1.0.140/src/de.rs`     |
 |  4.5% |  155 KiB | 12,081 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_any`            | `serde_json-1.0.140/src/de.rs`     |
 |  4.5% |  155 KiB | 12,081 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_string`         | `serde_core-1.0.230/src/macros.rs` |
 |  0.3% | 8.64 KiB |  1,264 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_str`            | `serde_core-1.0.230/src/macros.rs` |
-| <0.1% | 1.24 KiB |      7 | `serde_json::read::SliceRead::parse_str_bytes`                                            | `serde_json-1.0.140/src/read.rs`   |
 | <0.1% | 1.24 KiB |      7 | `<serde_json::read::StrRead as serde_json::read::Read>::parse_str`                        | `serde_json-1.0.140/src/read.rs`   |
+| <0.1% | 1.24 KiB |      7 | `serde_json::read::SliceRead::parse_str_bytes`                                            | `serde_json-1.0.140/src/read.rs`   |
 
 #### Callers
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
-
-|      % |     Size | Blocks | Caller                         | Location                                  |
-| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
-
-|      % |     Size | Blocks | Caller                                                        | Location                |
-| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Caller                                                       | Location                |
-| -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Caller                                                | Location           |
-| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
-
-##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
-
-|      % |     Size | Blocks | Caller                                      | Location    |
-| -----: | -------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
 ##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
 
@@ -241,17 +211,41 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ---------------------------------------- | ------------------ |
 | 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
+##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Caller                                                        | Location                |
+| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
+
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Caller                         | Location                                  |
+| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
+
 ##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
 |      % |     Size | Blocks | Caller                                          | Location                |
 | -----: | -------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
+##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
-|      % |     Size | Blocks | Caller                                               | Location                |
-| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Caller                                      | Location    |
+| -----: | -------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
+
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller            | Location                                  |
+| -----: | -------: | -----: | ----------------- | ----------------------------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
+
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller                                                       | Location                |
+| -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -259,11 +253,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
 | 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Caller            | Location                                  |
-| -----: | -------: | -----: | ----------------- | ----------------------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |     Size | Blocks | Caller                                               | Location                |
+| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller                                                | Location           |
+| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
 
 ##### `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`)
 
@@ -278,19 +278,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 1.98 MiB | 20,845 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` | `src/value/de.rs` |
 
-##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
-
-|      % |     Size | Blocks | Caller                                                                           | Location                       |
-| -----: | -------: | -----: | -------------------------------------------------------------------------------- | ------------------------------ |
-| 100.0% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                     | `serde_json-1.0.140/src/de.rs` |
-|  99.9% | 1.98 MiB | 20,827 | `serde_core::de::MapAccess::next_value`                                          | `src/de/mod.rs`                |
-|  99.6% | 1.97 MiB | 20,836 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs`                |
-
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`)
 
 |      % |     Size | Blocks | Caller                                                                                    | Location                       |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
 | 100.0% | 1.98 MiB | 20,845 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
+
+##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+
+|      % |     Size | Blocks | Caller                      | Location                                  |
+| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
+| 100.0% | 1.98 MiB | 20,845 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`)
 
@@ -298,11 +296,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------- | ------------------------------ |
 | 100.0% | 1.98 MiB | 20,845 | `serde_json::de::from_str` | `serde_json-1.0.140/src/de.rs` |
 
-##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
 
-|      % |     Size | Blocks | Caller                      | Location                                  |
-| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
-| 100.0% | 1.98 MiB | 20,845 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |     Size | Blocks | Caller                                                                           | Location                       |
+| -----: | -------: | -----: | -------------------------------------------------------------------------------- | ------------------------------ |
+| 100.0% | 1.98 MiB | 20,845 | `serde_json::de::from_trait`                                                     | `serde_json-1.0.140/src/de.rs` |
+|  99.9% | 1.98 MiB | 20,827 | `serde_core::de::MapAccess::next_value`                                          | `src/de/mod.rs`                |
+|  99.6% | 1.97 MiB | 20,836 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs`                |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`)
 
@@ -336,12 +336,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------------------------- | --------------- |
 | 100.0% | 1.64 MiB | 17,668 | `serde_core::de::MapAccess::next_entry_seed` | `src/de/mod.rs` |
 
-##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
-
-|      % |     Size | Blocks | Caller                                  | Location             |
-| -----: | -------: | -----: | --------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in` | `alloc/src/boxed.rs` |
-
 ##### `alloc::boxed::Box<T,A>::new_uninit_in` (`alloc/src/boxed.rs`)
 
 |     % |     Size | Blocks | Caller                                                    | Location                    |
@@ -349,11 +343,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 84.6% | 1.34 MiB |  2,222 | `alloc::collections::btree::node::LeafNode<K,V>::new`     | `collections/btree/node.rs` |
 | 15.4% |  250 KiB |    351 | `alloc::collections::btree::node::InternalNode<K,V>::new` | `collections/btree/node.rs` |
 
-##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
+##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
 
-|      % |     Size | Blocks | Caller                                                              | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
+|      % |     Size | Blocks | Caller                                  | Location             |
+| -----: | -------: | -----: | --------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in` | `alloc/src/boxed.rs` |
+
+##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+
+|      % |     Size | Blocks | Caller                                                                         | Location                        |
+| -----: | -------: | -----: | ------------------------------------------------------------------------------ | ------------------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
 
 ##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` (`btree/map/entry.rs`)
 
@@ -361,11 +361,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | --------------------------------------------------------- | -------------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` | `collections/btree/map.rs` |
 
-##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
 
-|      % |     Size | Blocks | Caller                                                                         | Location                        |
-| -----: | -------: | -----: | ------------------------------------------------------------------------------ | ------------------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
+|      % |     Size | Blocks | Caller                                                              | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
 
 ##### `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`)
 
@@ -386,17 +386,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 96.4% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
 |  3.6% | 51.7 KiB |    315 | `alloc::raw_vec::RawVecInner<A>::grow_one`                       | `src/raw_vec/mod.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
-|      % |     Size | Blocks | Caller                                    | Location             |
-| -----: | -------: | -----: | ----------------------------------------- | -------------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
-
-##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
-
-|      % |     Size | Blocks | Caller                                 | Location             |
-| -----: | -------: | -----: | -------------------------------------- | -------------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
+|      % |     Size | Blocks | Caller                                    | Location         |
+| -----: | -------: | -----: | ----------------------------------------- | ---------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
 
 ##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
 
@@ -404,23 +398,29 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------- | ---------------- |
 | 100.0% | 1.35 MiB |  1,080 | `alloc::vec::Vec<T,A>::reserve` | `src/vec/mod.rs` |
 
-##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
+##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
 
-|      % |     Size | Blocks | Caller                                  | Location         |
-| -----: | -------: | -----: | --------------------------------------- | ---------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
+|      % |     Size | Blocks | Caller                                 | Location             |
+| -----: | -------: | -----: | -------------------------------------- | -------------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
 
-##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
 
-|      % |     Size | Blocks | Caller                                                                                  | Location                        |
-| -----: | -------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
-| 100.0% | 1.35 MiB |  1,073 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` | `serde_json-1.0.140/src/ser.rs` |
+|      % |     Size | Blocks | Caller                                    | Location             |
+| -----: | -------: | -----: | ----------------------------------------- | -------------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
 
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
 |      % |     Size | Blocks | Caller                                                                                              | Location           |
 | -----: | -------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
 | 100.0% | 1.35 MiB |  1,073 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
+
+##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |     Size | Blocks | Caller                                                                                  | Location                        |
+| -----: | -------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
+| 100.0% | 1.35 MiB |  1,073 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`)
 
@@ -447,21 +447,39 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ---------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 8.64 KiB |  1,264 | `<serde_json::value::de::KeyClassifier as serde_core::de::DeserializeSeed>::deserialize` | `src/value/de.rs` |
 
-##### `serde_json::read::SliceRead::parse_str_bytes` (`serde_json-1.0.140/src/read.rs`)
-
-|      % |     Size | Blocks | Caller                                                             | Location                         |
-| -----: | -------: | -----: | ------------------------------------------------------------------ | -------------------------------- |
-| 100.0% | 1.24 KiB |      7 | `<serde_json::read::StrRead as serde_json::read::Read>::parse_str` | `serde_json-1.0.140/src/read.rs` |
-
 ##### `<serde_json::read::StrRead as serde_json::read::Read>::parse_str` (`serde_json-1.0.140/src/read.rs`)
 
 |      % |     Size | Blocks | Caller                                                                                    | Location                       |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
 | 100.0% | 1.24 KiB |      7 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
 
+##### `serde_json::read::SliceRead::parse_str_bytes` (`serde_json-1.0.140/src/read.rs`)
+
+|      % |     Size | Blocks | Caller                                                             | Location                         |
+| -----: | -------: | -----: | ------------------------------------------------------------------ | -------------------------------- |
+| 100.0% | 1.24 KiB |      7 | `<serde_json::read::StrRead as serde_json::read::Read>::parse_str` | `serde_json-1.0.140/src/read.rs` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |     Size | Blocks | Callee                                                | Location           |
+| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+
+##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Callee                                           | Location                |
+| -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+
+##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Callee                      | Location                                  |
+| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
 
@@ -471,23 +489,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 40.5% | 1.35 MiB |  1,073 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`             |
 |  0.2% | 5.91 KiB |      6 | `alloc::vec::Vec<T,A>::push`                                                                        | `src/vec/mod.rs`               |
 
-##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
-|      % |     Size | Blocks | Callee                      | Location                                  |
-| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                         | Location                                  |
-| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                                                        | Location                |
-| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                      | Location    |
+| -----: | -------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
 ##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
@@ -495,23 +501,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
 | 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                                | Location           |
-| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+|      % |     Size | Blocks | Callee                                               | Location                |
+| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                      | Location    |
-| -----: | -------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 3.34 MiB | 21,924 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                                   | Location           |
-| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |     Size | Blocks | Callee                         | Location                                  |
+| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -519,17 +519,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                               | Location                |
-| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                   | Location           |
+| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
-##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                           | Location                |
-| -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
-| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                                        | Location                |
+| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 3.34 MiB | 21,924 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`)
 
@@ -538,12 +538,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 1.98 MiB | 20,845 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` | `src/value/de.rs`                |
 |  99.9% | 1.98 MiB | 20,827 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` | `src/value/de.rs`                |
 |   0.1% | 1.24 KiB |      7 | `<serde_json::read::StrRead as serde_json::read::Read>::parse_str`                                                                                          | `serde_json-1.0.140/src/read.rs` |
-
-##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
-
-|      % |     Size | Blocks | Callee                                                                                    | Location                       |
-| -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
-| 100.0% | 1.98 MiB | 20,845 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`)
 
@@ -554,17 +548,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 80.0% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
 |  0.4% | 8.64 KiB |  1,264 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed`   | `serde_json-1.0.140/src/de.rs`  |
 
+##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+
+|      % |     Size | Blocks | Callee                       | Location                       |
+| -----: | -------: | -----: | ---------------------------- | ------------------------------ |
+| 100.0% | 1.98 MiB | 20,845 | `serde_json::de::from_trait` | `serde_json-1.0.140/src/de.rs` |
+
 ##### `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`)
 
 |      % |     Size | Blocks | Callee                                                                                                | Location          |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 1.98 MiB | 20,845 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` | `src/value/de.rs` |
 
-##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
 
-|      % |     Size | Blocks | Callee                       | Location                       |
-| -----: | -------: | -----: | ---------------------------- | ------------------------------ |
-| 100.0% | 1.98 MiB | 20,845 | `serde_json::de::from_trait` | `serde_json-1.0.140/src/de.rs` |
+|      % |     Size | Blocks | Callee                                                                                    | Location                       |
+| -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
+| 100.0% | 1.98 MiB | 20,845 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`)
 
@@ -598,24 +598,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------------------------------------------------------------- | --------------- |
 | 100.0% | 1.64 MiB | 17,668 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs` |
 
-##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
-
-|      % |     Size | Blocks | Callee                                                       | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------ | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` | `alloc/src/alloc.rs` |
-
 ##### `alloc::boxed::Box<T,A>::new_uninit_in` (`alloc/src/boxed.rs`)
 
 |      % |     Size | Blocks | Callee                                      | Location             |
 | -----: | -------: | -----: | ------------------------------------------- | -------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in` | `alloc/src/boxed.rs` |
 
-##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
+##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
 
-|     % |    Size | Blocks | Callee                                                                                                                                                                                                                                              | Location                    |
-| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| 51.9% | 841 KiB |  1,309 | `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` | `collections/btree/node.rs` |
-| 48.1% | 780 KiB |  1,264 | `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf`                                                                                              | `collections/btree/node.rs` |
+|      % |     Size | Blocks | Callee                                                       | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------ | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` | `alloc/src/alloc.rs` |
+
+##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+
+|      % |     Size | Blocks | Callee                                                              | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
 
 ##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` (`btree/map/entry.rs`)
 
@@ -623,11 +622,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------------------- | -------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` | `btree/map/entry.rs` |
 
-##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
 
-|      % |     Size | Blocks | Callee                                                              | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
+|     % |    Size | Blocks | Callee                                                                                                                                                                                                                                              | Location                    |
+| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 51.9% | 841 KiB |  1,309 | `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` | `collections/btree/node.rs` |
+| 48.1% | 780 KiB |  1,264 | `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf`                                                                                              | `collections/btree/node.rs` |
 
 ##### `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`)
 
@@ -647,17 +647,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | --------------------------------------------- | -------------------- |
 | 100.0% | 1.4 MiB |  1,395 | `alloc::raw_vec::RawVecInner<A>::finish_grow` | `src/raw_vec/mod.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
-|      % |     Size | Blocks | Callee                                           | Location             |
-| -----: | -------: | -----: | ------------------------------------------------ | -------------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::grow_amortized` | `src/raw_vec/mod.rs` |
-
-##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
-
-|      % |     Size | Blocks | Callee                                                           | Location             |
-| -----: | -------: | -----: | ---------------------------------------------------------------- | -------------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
+|      % |     Size | Blocks | Callee                                  | Location         |
+| -----: | -------: | -----: | --------------------------------------- | ---------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
 
 ##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
 
@@ -665,23 +659,29 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------- | -------------------- |
 | 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
 
-##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
+##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
 
-|      % |     Size | Blocks | Callee                                 | Location             |
-| -----: | -------: | -----: | -------------------------------------- | -------------------- |
-| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
+|      % |     Size | Blocks | Callee                                                           | Location             |
+| -----: | -------: | -----: | ---------------------------------------------------------------- | -------------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
 
-##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
 
-|      % |     Size | Blocks | Callee                                                        | Location          |
-| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------- |
-| 100.0% | 1.35 MiB |  1,073 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
+|      % |     Size | Blocks | Callee                                           | Location             |
+| -----: | -------: | -----: | ------------------------------------------------ | -------------------- |
+| 100.0% | 1.35 MiB |  1,080 | `alloc::raw_vec::RawVecInner<A>::grow_amortized` | `src/raw_vec/mod.rs` |
 
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
 |      % |     Size | Blocks | Callee                                     | Location                        |
 | -----: | -------: | -----: | ------------------------------------------ | ------------------------------- |
 | 100.0% | 1.35 MiB |  1,073 | `serde_json::ser::Formatter::begin_object` | `serde_json-1.0.140/src/ser.rs` |
+
+##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |     Size | Blocks | Callee                                                        | Location          |
+| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------- |
+| 100.0% | 1.35 MiB |  1,073 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
 
 ##### `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`)
 
@@ -702,17 +702,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------------------------ | ----------------- |
 | 100.0% | 8.64 KiB |  1,264 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_any` | `src/value/de.rs` |
 
-##### `serde_json::read::SliceRead::parse_str_bytes` (`serde_json-1.0.140/src/read.rs`)
-
-|      % |     Size | Blocks | Callee                                    | Location         |
-| -----: | -------: | -----: | ----------------------------------------- | ---------------- |
-| 100.0% | 1.24 KiB |      7 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
-
 ##### `<serde_json::read::StrRead as serde_json::read::Read>::parse_str` (`serde_json-1.0.140/src/read.rs`)
 
 |      % |     Size | Blocks | Callee                                         | Location                         |
 | -----: | -------: | -----: | ---------------------------------------------- | -------------------------------- |
 | 100.0% | 1.24 KiB |      7 | `serde_json::read::SliceRead::parse_str_bytes` | `serde_json-1.0.140/src/read.rs` |
+
+##### `serde_json::read::SliceRead::parse_str_bytes` (`serde_json-1.0.140/src/read.rs`)
+
+|      % |     Size | Blocks | Callee                                    | Location         |
+| -----: | -------: | -----: | ----------------------------------------- | ---------------- |
+| 100.0% | 1.24 KiB |      7 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
 
 ## Hottest call stacks
 
@@ -733,9 +733,9 @@ Common call stack: `json_dhat::split_statuses` (`profiler-md-rust-profile/src/pr
 |  2.3% | 77.9 KiB |  5,806 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_string` (`serde_core-1.0.230/src/macros.rs`) ← `serde_core::de::impls::<impl serde_core::de::Deserialize for alloc::string::String>::deserialize` (`src/de/impls.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  2.1% | 71.1 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::InternalNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Internal>::new_internal` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level::{{closure}}` ← `alloc::collections::btree::mem::take_mut::{{closure}}` (`collections/btree/mem.rs`) ← `alloc::collections::btree::mem::replace` ← `alloc::collections::btree::mem::take_mut` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry::{{closure}}` (`btree/map/entry.rs`) ← `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.9% | 65.4 KiB |    106 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  1.8% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  1.8% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  1.8% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  1.8% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  1.8% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.5% | 51.9 KiB |     73 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::InternalNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Internal>::new_internal` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level::{{closure}}` ← `alloc::collections::btree::mem::take_mut::{{closure}}` (`collections/btree/mem.rs`) ← `alloc::collections::btree::mem::replace` ← `alloc::collections::btree::mem::take_mut` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry::{{closure}}` (`btree/map/entry.rs`) ← `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                              |
 |  1.5% | 51.8 KiB |     84 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.3% | 45.6 KiB |  1,195 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -877,23 +877,23 @@ Functions with the most bytes held at peak memory within the function and its ca
 
 |      % |     Size | Blocks | Function                                                                                                                                                    | Location                                  |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::split_statuses`                                                                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}`                                                                                                                              | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                               | `src/sync/once_lock.rs`                   |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                | `src/sync/once_lock.rs`                   |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                       | `src/sync/once.rs`                        |
 | 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call`                                                                                                                 | `<unknown>`                               |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force`                                                                                                                    | `src/sync/once.rs`                        |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                             | `src/sync/once_lock.rs`                   |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                        | `src/sync/once_lock.rs`                   |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                                                                            | `src/sync/once_lock.rs`                   |
 | 100.0% | 2.65 MiB | 20,934 | `json_dhat::main`                                                                                                                                           | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}`                                                                                                                              | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::split_statuses`                                                                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force`                                                                                                                    | `src/sync/once.rs`                        |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                       | `src/sync/once.rs`                        |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                                                                            | `src/sync/once_lock.rs`                   |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                               | `src/sync/once_lock.rs`                   |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                        | `src/sync/once_lock.rs`                   |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                             | `src/sync/once_lock.rs`                   |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                | `src/sync/once_lock.rs`                   |
 |  86.8% |  2.3 MiB |  2,978 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                                                                | `alloc/src/alloc.rs`                      |
 |  74.4% | 1.97 MiB | 20,833 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any`                                                                   | `serde_json-1.0.140/src/de.rs`            |
-|  74.4% | 1.97 MiB | 20,833 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize`                                                       | `src/value/de.rs`                         |
 |  74.4% | 1.97 MiB | 20,833 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` | `src/value/de.rs`                         |
-|  74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                                                                                                | `serde_json-1.0.140/src/de.rs`            |
 |  74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_str`                                                                                                                                  | `serde_json-1.0.140/src/de.rs`            |
+|  74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                                                                                                | `serde_json-1.0.140/src/de.rs`            |
+|  74.4% | 1.97 MiB | 20,833 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize`                                                       | `src/value/de.rs`                         |
 |  74.4% | 1.97 MiB | 20,815 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` | `src/value/de.rs`                         |
 |  74.4% | 1.97 MiB | 20,815 | `serde_core::de::MapAccess::next_value`                                                                                                                     | `src/de/mod.rs`                           |
 |  74.3% | 1.97 MiB | 20,830 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize`                                                                            | `src/de/mod.rs`                           |
@@ -906,39 +906,39 @@ Categories accounting for at least 1.0% of self size.
 
 |      % |     Size | Blocks | Function                                                                                                                                                                                                                                            | Location                    |
 | -----: | -------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                                                                                                                       | `src/sync/once_lock.rs`     |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                                                                                                        | `src/sync/once_lock.rs`     |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                                                                                                               | `src/sync/once.rs`          |
 | 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call`                                                                                                                                                                                                         | `<unknown>`                 |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force`                                                                                                                                                                                                            | `src/sync/once.rs`          |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                                                                                                                     | `src/sync/once_lock.rs`     |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                                                                                                                | `src/sync/once_lock.rs`     |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}`                                                                                                                                                                                               | `src/sync/once.rs`          |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                                                                                                                                                                    | `src/sync/once_lock.rs`     |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                                                                                                                                                                       | `src/sync/once_lock.rs`     |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                                                                                                                                                                | `src/sync/once_lock.rs`     |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize`                                                                                                                                                                                                     | `src/sync/once_lock.rs`     |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                                                                                                                                                        | `src/sync/once_lock.rs`     |
 |  86.8% |  2.3 MiB |  2,978 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                                                                                                                                                        | `alloc/src/alloc.rs`        |
-|  59.7% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in`                                                                                                                                                                                                         | `alloc/src/boxed.rs`        |
 |  59.7% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in`                                                                                                                                                                                                             | `alloc/src/boxed.rs`        |
-|  59.7% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry`                                                                                                                                                                           | `btree/map/entry.rs`        |
-|  59.7% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert`                                                                                                                                                                                 | `btree/map/entry.rs`        |
+|  59.7% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in`                                                                                                                                                                                                         | `alloc/src/boxed.rs`        |
 |  59.7% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::BTreeMap<K,V,A>::insert`                                                                                                                                                                                           | `collections/btree/map.rs`  |
+|  59.7% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert`                                                                                                                                                                                 | `btree/map/entry.rs`        |
+|  59.7% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry`                                                                                                                                                                           | `btree/map/entry.rs`        |
 |  50.5% | 1.34 MiB |  2,222 | `alloc::collections::btree::node::LeafNode<K,V>::new`                                                                                                                                                                                               | `collections/btree/node.rs` |
 |  30.9% |  841 KiB |  1,309 | `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` | `collections/btree/node.rs` |
 |  28.7% |  780 KiB |  1,264 | `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf`                                                                                              | `collections/btree/node.rs` |
 |  27.1% |  737 KiB |    405 | `alloc::raw_vec::RawVecInner<A>::finish_grow`                                                                                                                                                                                                       | `src/raw_vec/mod.rs`        |
 |  27.1% |  737 KiB |    405 | `alloc::raw_vec::RawVecInner<A>::grow_amortized`                                                                                                                                                                                                    | `src/raw_vec/mod.rs`        |
-|  25.5% |  692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                                                                                                                                                                    | `src/raw_vec/mod.rs`        |
+|  25.5% |  692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend`                                                                                                                                         | `src/vec/spec_extend.rs`    |
 
 ##### Third-party
 
 |     % |     Size | Blocks | Function                                                                                  | Location                           |
 | ----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ---------------------------------- |
 | 74.4% | 1.97 MiB | 20,833 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs`     |
-| 74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                              | `serde_json-1.0.140/src/de.rs`     |
 | 74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_str`                                                                | `serde_json-1.0.140/src/de.rs`     |
+| 74.4% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                              | `serde_json-1.0.140/src/de.rs`     |
 | 74.2% | 1.97 MiB | 20,814 | `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed`          | `serde_json-1.0.140/src/de.rs`     |
 | 61.9% | 1.64 MiB | 17,661 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed`            | `serde_json-1.0.140/src/de.rs`     |
 | 59.7% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert`            | `serde_json-1.0.140/src/map.rs`    |
-| 25.5% |  692 KiB |    100 | `serde_json::ser::Formatter::begin_object`                                                | `serde_json-1.0.140/src/ser.rs`    |
 | 25.5% |  692 KiB |    100 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map`   | `serde_json-1.0.140/src/ser.rs`    |
+| 25.5% |  692 KiB |    100 | `serde_json::ser::Formatter::begin_object`                                                | `serde_json-1.0.140/src/ser.rs`    |
 |  6.0% |  163 KiB | 13,345 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed`              | `serde_json-1.0.140/src/de.rs`     |
 |  5.7% |  155 KiB | 12,081 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_any`            | `serde_json-1.0.140/src/de.rs`     |
 |  5.7% |  155 KiB | 12,081 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_string`         | `serde_core-1.0.230/src/macros.rs` |
@@ -948,11 +948,11 @@ Categories accounting for at least 1.0% of self size.
 
 Callers with the largest contribution to each function's total size. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
 
-|      % |     Size | Blocks | Caller                         | Location                                  |
-| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |     Size | Blocks | Caller                                   | Location           |
+| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
 ##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
 
@@ -960,29 +960,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
 
-|      % |     Size | Blocks | Caller                                                       | Location                |
-| -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Caller                                                | Location           |
-| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
-
-##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
-
-|      % |     Size | Blocks | Caller                                      | Location    |
-| -----: | -------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
-
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
-
-|      % |     Size | Blocks | Caller                                   | Location           |
-| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |     Size | Blocks | Caller                         | Location                                  |
+| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
@@ -990,11 +972,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
+##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
-|      % |     Size | Blocks | Caller                                               | Location                |
-| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Caller                                      | Location    |
+| -----: | -------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
+
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller            | Location                                  |
+| -----: | -------: | -----: | ----------------- | ----------------------------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
+
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller                                                       | Location                |
+| -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -1002,11 +996,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Caller            | Location                                  |
-| -----: | -------: | -----: | ----------------- | ----------------------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |     Size | Blocks | Caller                                               | Location                |
+| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
+
+|      % |     Size | Blocks | Caller                                                | Location           |
+| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
 
 ##### `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`)
 
@@ -1021,19 +1021,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 1.97 MiB | 20,833 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` | `src/value/de.rs` |
 
-##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
-
-|      % |     Size | Blocks | Caller                                                                           | Location                       |
-| -----: | -------: | -----: | -------------------------------------------------------------------------------- | ------------------------------ |
-| 100.0% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                     | `serde_json-1.0.140/src/de.rs` |
-|  99.9% | 1.97 MiB | 20,815 | `serde_core::de::MapAccess::next_value`                                          | `src/de/mod.rs`                |
-|  99.8% | 1.97 MiB | 20,829 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs`                |
-
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`)
 
 |      % |     Size | Blocks | Caller                                                                                    | Location                       |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
 | 100.0% | 1.97 MiB | 20,833 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
+
+##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+
+|      % |     Size | Blocks | Caller                      | Location                                  |
+| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
+| 100.0% | 1.97 MiB | 20,833 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`)
 
@@ -1041,11 +1039,13 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------- | ------------------------------ |
 | 100.0% | 1.97 MiB | 20,833 | `serde_json::de::from_str` | `serde_json-1.0.140/src/de.rs` |
 
-##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
 
-|      % |     Size | Blocks | Caller                      | Location                                  |
-| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
-| 100.0% | 1.97 MiB | 20,833 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
+|      % |     Size | Blocks | Caller                                                                           | Location                       |
+| -----: | -------: | -----: | -------------------------------------------------------------------------------- | ------------------------------ |
+| 100.0% | 1.97 MiB | 20,833 | `serde_json::de::from_trait`                                                     | `serde_json-1.0.140/src/de.rs` |
+|  99.9% | 1.97 MiB | 20,815 | `serde_core::de::MapAccess::next_value`                                          | `src/de/mod.rs`                |
+|  99.8% | 1.97 MiB | 20,829 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs`                |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`)
 
@@ -1079,12 +1079,6 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------------------------- | --------------- |
 | 100.0% | 1.64 MiB | 17,661 | `serde_core::de::MapAccess::next_entry_seed` | `src/de/mod.rs` |
 
-##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
-
-|      % |     Size | Blocks | Caller                                  | Location             |
-| -----: | -------: | -----: | --------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in` | `alloc/src/boxed.rs` |
-
 ##### `alloc::boxed::Box<T,A>::new_uninit_in` (`alloc/src/boxed.rs`)
 
 |     % |     Size | Blocks | Caller                                                    | Location                    |
@@ -1092,11 +1086,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 84.6% | 1.34 MiB |  2,222 | `alloc::collections::btree::node::LeafNode<K,V>::new`     | `collections/btree/node.rs` |
 | 15.4% |  250 KiB |    351 | `alloc::collections::btree::node::InternalNode<K,V>::new` | `collections/btree/node.rs` |
 
-##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
+##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
 
-|      % |     Size | Blocks | Caller                                                              | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
+|      % |     Size | Blocks | Caller                                  | Location             |
+| -----: | -------: | -----: | --------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::new_uninit_in` | `alloc/src/boxed.rs` |
+
+##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+
+|      % |     Size | Blocks | Caller                                                                         | Location                        |
+| -----: | -------: | -----: | ------------------------------------------------------------------------------ | ------------------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
 
 ##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` (`btree/map/entry.rs`)
 
@@ -1104,11 +1104,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | --------------------------------------------------------- | -------------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` | `collections/btree/map.rs` |
 
-##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
 
-|      % |     Size | Blocks | Caller                                                                         | Location                        |
-| -----: | -------: | -----: | ------------------------------------------------------------------------------ | ------------------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
+|      % |     Size | Blocks | Caller                                                              | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
 
 ##### `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`)
 
@@ -1148,23 +1148,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 93.9% |  692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
 |  6.1% | 44.9 KiB |    305 | `alloc::raw_vec::RawVecInner<A>::grow_one`                       | `src/raw_vec/mod.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
-|      % |    Size | Blocks | Caller                                    | Location             |
-| -----: | ------: | -----: | ----------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
-
-##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
-
-|      % |    Size | Blocks | Caller                                                                                  | Location                        |
-| -----: | ------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
-| 100.0% | 692 KiB |    100 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` | `serde_json-1.0.140/src/ser.rs` |
+|      % |    Size | Blocks | Caller                                    | Location         |
+| -----: | ------: | -----: | ----------------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
 
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
 |      % |    Size | Blocks | Caller                                                                                              | Location           |
 | -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
 | 100.0% | 692 KiB |    100 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
+
+##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |    Size | Blocks | Caller                                                                                  | Location                        |
+| -----: | ------: | -----: | --------------------------------------------------------------------------------------- | ------------------------------- |
+| 100.0% | 692 KiB |    100 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`)
 
@@ -1195,6 +1195,24 @@ Callers with the largest contribution to each function's total size. Inlining ca
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |     Size | Blocks | Callee                                                | Location           |
+| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+
+##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Callee                                           | Location                |
+| -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+
+##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+
+|      % |     Size | Blocks | Callee                      | Location                                  |
+| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
+
 ##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
 
 |     % |     Size | Blocks | Callee                                                                                              | Location                       |
@@ -1203,23 +1221,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 25.5% |  692 KiB |    100 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs`             |
 |  0.1% |    3 KiB |      1 | `alloc::vec::Vec<T,A>::push`                                                                        | `src/vec/mod.rs`               |
 
-##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
-|      % |     Size | Blocks | Callee                      | Location                                  |
-| -----: | -------: | -----: | --------------------------- | ----------------------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                         | Location                                  |
-| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                                                        | Location                |
-| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                      | Location    |
+| -----: | -------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
 ##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
@@ -1227,23 +1233,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------ | ----------------------- |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                                | Location           |
-| -----: | -------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+|      % |     Size | Blocks | Callee                                               | Location                |
+| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                      | Location    |
-| -----: | -------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 2.65 MiB | 20,934 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
-
-|      % |     Size | Blocks | Callee                                   | Location           |
-| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |     Size | Blocks | Callee                         | Location                                  |
+| -----: | -------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
@@ -1251,17 +1251,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                               | Location                |
-| -----: | -------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                   | Location           |
+| -----: | -------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
-##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |     Size | Blocks | Callee                                           | Location                |
-| -----: | -------: | -----: | ------------------------------------------------ | ----------------------- |
-| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+|      % |     Size | Blocks | Callee                                                        | Location                |
+| -----: | -------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 2.65 MiB | 20,934 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`)
 
@@ -1269,12 +1269,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 1.97 MiB | 20,833 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` | `src/value/de.rs` |
 |  99.9% | 1.97 MiB | 20,815 | `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` | `src/value/de.rs` |
-
-##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
-
-|      % |     Size | Blocks | Callee                                                                                    | Location                       |
-| -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
-| 100.0% | 1.97 MiB | 20,833 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`)
 
@@ -1285,17 +1279,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 80.2% | 1.58 MiB |  2,573 | `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` | `serde_json-1.0.140/src/map.rs` |
 |  0.4% | 8.64 KiB |  1,264 | `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed`   | `serde_json-1.0.140/src/de.rs`  |
 
+##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+
+|      % |     Size | Blocks | Callee                       | Location                       |
+| -----: | -------: | -----: | ---------------------------- | ------------------------------ |
+| 100.0% | 1.97 MiB | 20,833 | `serde_json::de::from_trait` | `serde_json-1.0.140/src/de.rs` |
+
 ##### `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`)
 
 |      % |     Size | Blocks | Callee                                                                                                | Location          |
 | -----: | -------: | -----: | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 1.97 MiB | 20,833 | `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` | `src/value/de.rs` |
 
-##### `serde_json::de::from_str` (`serde_json-1.0.140/src/de.rs`)
+##### `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`)
 
-|      % |     Size | Blocks | Callee                       | Location                       |
-| -----: | -------: | -----: | ---------------------------- | ------------------------------ |
-| 100.0% | 1.97 MiB | 20,833 | `serde_json::de::from_trait` | `serde_json-1.0.140/src/de.rs` |
+|      % |     Size | Blocks | Callee                                                                                    | Location                       |
+| -----: | -------: | -----: | ----------------------------------------------------------------------------------------- | ------------------------------ |
+| 100.0% | 1.97 MiB | 20,833 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` | `serde_json-1.0.140/src/de.rs` |
 
 ##### `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`)
 
@@ -1329,24 +1329,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | -------------------------------------------------------------------------------- | --------------- |
 | 100.0% | 1.64 MiB | 17,661 | `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` | `src/de/mod.rs` |
 
-##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
-
-|      % |     Size | Blocks | Callee                                                       | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------ | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` | `alloc/src/alloc.rs` |
-
 ##### `alloc::boxed::Box<T,A>::new_uninit_in` (`alloc/src/boxed.rs`)
 
 |      % |     Size | Blocks | Callee                                      | Location             |
 | -----: | -------: | -----: | ------------------------------------------- | -------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::boxed::Box<T,A>::try_new_uninit_in` | `alloc/src/boxed.rs` |
 
-##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
+##### `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`)
 
-|     % |    Size | Blocks | Callee                                                                                                                                                                                                                                              | Location                    |
-| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| 51.9% | 841 KiB |  1,309 | `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` | `collections/btree/node.rs` |
-| 48.1% | 780 KiB |  1,264 | `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf`                                                                                              | `collections/btree/node.rs` |
+|      % |     Size | Blocks | Callee                                                       | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------ | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` | `alloc/src/alloc.rs` |
+
+##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+
+|      % |     Size | Blocks | Callee                                                              | Location             |
+| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
+| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
 
 ##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` (`btree/map/entry.rs`)
 
@@ -1354,11 +1353,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | -----: | ------------------------------------------------------------------------- | -------------------- |
 | 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` | `btree/map/entry.rs` |
 
-##### `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`)
+##### `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`)
 
-|      % |     Size | Blocks | Callee                                                              | Location             |
-| -----: | -------: | -----: | ------------------------------------------------------------------- | -------------------- |
-| 100.0% | 1.58 MiB |  2,573 | `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` | `btree/map/entry.rs` |
+|     % |    Size | Blocks | Callee                                                                                                                                                                                                                                              | Location                    |
+| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 51.9% | 841 KiB |  1,309 | `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` | `collections/btree/node.rs` |
+| 48.1% | 780 KiB |  1,264 | `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf`                                                                                              | `collections/btree/node.rs` |
 
 ##### `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`)
 
@@ -1397,23 +1397,23 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | --------------------------------------------- | -------------------- |
 | 100.0% | 737 KiB |    405 | `alloc::raw_vec::RawVecInner<A>::finish_grow` | `src/raw_vec/mod.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
-|      % |    Size | Blocks | Callee                                           | Location             |
-| -----: | ------: | -----: | ------------------------------------------------ | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::grow_amortized` | `src/raw_vec/mod.rs` |
-
-##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
-
-|      % |    Size | Blocks | Callee                                                        | Location          |
-| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------- |
-| 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
+|      % |    Size | Blocks | Callee                                  | Location         |
+| -----: | ------: | -----: | --------------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
 
 ##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
 |      % |    Size | Blocks | Callee                                     | Location                        |
 | -----: | ------: | -----: | ------------------------------------------ | ------------------------------- |
 | 100.0% | 692 KiB |    100 | `serde_json::ser::Formatter::begin_object` | `serde_json-1.0.140/src/ser.rs` |
+
+##### `serde_json::ser::Formatter::begin_object` (`serde_json-1.0.140/src/ser.rs`)
+
+|      % |    Size | Blocks | Callee                                                        | Location          |
+| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------- |
+| 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
 
 ##### `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`)
 
@@ -1453,9 +1453,9 @@ Common call stack: `json_dhat::split_statuses` (`profiler-md-rust-profile/src/pr
 |  2.9% | 77.9 KiB |  5,806 | `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `<serde_json::de::MapKey<R> as serde_core::de::Deserializer>::deserialize_string` (`serde_core-1.0.230/src/macros.rs`) ← `serde_core::de::impls::<impl serde_core::de::Deserialize for alloc::string::String>::deserialize` (`src/de/impls.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_key_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  2.6% | 71.1 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::InternalNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Internal>::new_internal` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level::{{closure}}` ← `alloc::collections::btree::mem::take_mut::{{closure}}` (`collections/btree/mem.rs`) ← `alloc::collections::btree::mem::replace` ← `alloc::collections::btree::mem::take_mut` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry::{{closure}}` (`btree/map/entry.rs`) ← `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  2.4% | 65.4 KiB |    106 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|  2.3% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  2.3% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 |  2.3% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|  2.3% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  2.3% | 61.7 KiB |    100 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.9% | 51.9 KiB |     73 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::InternalNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Internal>::new_internal` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level::{{closure}}` ← `alloc::collections::btree::mem::take_mut::{{closure}}` (`collections/btree/mem.rs`) ← `alloc::collections::btree::mem::replace` ← `alloc::collections::btree::mem::take_mut` ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::LeafOrInternal>::push_internal_level` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry::{{closure}}` (`btree/map/entry.rs`) ← `alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Mut,K,V,alloc::collections::btree::node::marker::Leaf>,alloc::collections::btree::node::marker::Edge>::insert_recursing` (`collections/btree/node.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                              |
 |  1.9% | 51.8 KiB |     84 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate` (`alloc/src/alloc.rs`) ← `alloc::boxed::Box<T,A>::try_new_uninit_in` (`alloc/src/boxed.rs`) ← `alloc::boxed::Box<T,A>::new_uninit_in` ← `alloc::collections::btree::node::LeafNode<K,V>::new` (`collections/btree/node.rs`) ← `alloc::collections::btree::node::NodeRef<alloc::collections::btree::node::marker::Owned,K,V,alloc::collections::btree::node::marker::Leaf>::new_leaf` ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert_entry` (`btree/map/entry.rs`) ← `alloc::collections::btree::map::entry::VacantEntry<K,V,A>::insert` ← `alloc::collections::btree::map::BTreeMap<K,V,A>::insert` (`collections/btree/map.rs`) ← `serde_json::map::Map<alloc::string::String,serde_json::value::Value>::insert` (`serde_json-1.0.140/src/map.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  1.7% | 45.6 KiB |  1,195 | `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::MapAccess<R> as serde_core::de::MapAccess>::next_value_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::MapAccess::next_entry_seed` (`src/de/mod.rs`) ← `serde_core::de::MapAccess::next_entry` ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `<core::marker::PhantomData<T> as serde_core::de::DeserializeSeed>::deserialize` (`src/de/mod.rs`) ← `<serde_json::de::SeqAccess<R> as serde_core::de::SeqAccess>::next_element_seed` (`serde_json-1.0.140/src/de.rs`) ← `serde_core::de::SeqAccess::next_element` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_seq` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_core::de::MapAccess::next_value` (`src/de/mod.rs`) ← `<serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize::ValueVisitor as serde_core::de::Visitor>::visit_map` (`src/value/de.rs`) ← `<&mut serde_json::de::Deserializer<R> as serde_core::de::Deserializer>::deserialize_any` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::value::de::<impl serde_core::de::Deserialize for serde_json::value::Value>::deserialize` (`src/value/de.rs`) ← `serde_json::de::from_trait` (`serde_json-1.0.140/src/de.rs`) ← `serde_json::de::from_str`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -1547,25 +1547,25 @@ Functions with the most bytes never freed within the function and its callees. E
 |      % |    Size | Blocks | Function                                                                                                    | Location                                  |
 | -----: | ------: | -----: | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | 100.0% | 695 KiB |    101 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                | `alloc/src/alloc.rs`                      |
+| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call`                                                                 | `<unknown>`                               |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::finish_grow`                                                               | `src/raw_vec/mod.rs`                      |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::grow_amortized`                                                            | `src/raw_vec/mod.rs`                      |
-| 100.0% | 695 KiB |    101 | `json_dhat::split_statuses`                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}`                                                                              | `profiler-md-rust-profile/src/profile.rs` |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                               | `src/sync/once_lock.rs`                   |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                | `src/sync/once_lock.rs`                   |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}`                                                       | `src/sync/once.rs`                        |
-| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call`                                                                 | `<unknown>`                               |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force`                                                                    | `src/sync/once.rs`                        |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize`                                                             | `src/sync/once_lock.rs`                   |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                        | `src/sync/once_lock.rs`                   |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                            | `src/sync/once_lock.rs`                   |
 | 100.0% | 695 KiB |    101 | `json_dhat::main`                                                                                           | `profiler-md-rust-profile/src/profile.rs` |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                            | `src/raw_vec/mod.rs`                      |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve`                                                                   | `src/raw_vec/mod.rs`                      |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve`                                                                      | `src/raw_vec/mod.rs`                      |
-|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve`                                                                             | `src/vec/mod.rs`                          |
-|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements`                                                                     | `src/vec/mod.rs`                          |
+| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}`                                                                              | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 695 KiB |    101 | `json_dhat::split_statuses`                                                                                 | `profiler-md-rust-profile/src/profile.rs` |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force`                                                                    | `src/sync/once.rs`                        |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}`                                                       | `src/sync/once.rs`                        |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                            | `src/sync/once_lock.rs`                   |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                               | `src/sync/once_lock.rs`                   |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                        | `src/sync/once_lock.rs`                   |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize`                                                             | `src/sync/once_lock.rs`                   |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                | `src/sync/once_lock.rs`                   |
+|  99.6% | 692 KiB |    100 | `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map`                     | `serde_json-1.0.140/src/ser.rs`           |
 |  99.6% | 692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs`                  |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve`                                                                      | `src/raw_vec/mod.rs`                      |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve`                                                                   | `src/raw_vec/mod.rs`                      |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                            | `src/raw_vec/mod.rs`                      |
+|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements`                                                                     | `src/vec/mod.rs`                          |
 
 #### Categories
 
@@ -1576,25 +1576,25 @@ Categories accounting for at least 1.0% of self size.
 |      % |    Size | Blocks | Function                                                                                                    | Location                 |
 | -----: | ------: | -----: | ----------------------------------------------------------------------------------------------------------- | ------------------------ |
 | 100.0% | 695 KiB |    101 | `<alloc::alloc::Global as core::alloc::Allocator>::allocate`                                                | `alloc/src/alloc.rs`     |
+| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call`                                                                 | `<unknown>`              |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::finish_grow`                                                               | `src/raw_vec/mod.rs`     |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::grow_amortized`                                                            | `src/raw_vec/mod.rs`     |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                               | `src/sync/once_lock.rs`  |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                | `src/sync/once_lock.rs`  |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}`                                                       | `src/sync/once.rs`       |
-| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call`                                                                 | `<unknown>`              |
 | 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force`                                                                    | `src/sync/once.rs`       |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize`                                                             | `src/sync/once_lock.rs`  |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                        | `src/sync/once_lock.rs`  |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}`                                                       | `src/sync/once.rs`       |
 | 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init`                                                            | `src/sync/once_lock.rs`  |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                            | `src/raw_vec/mod.rs`     |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve`                                                                   | `src/raw_vec/mod.rs`     |
-|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve`                                                                      | `src/raw_vec/mod.rs`     |
-|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve`                                                                             | `src/vec/mod.rs`         |
-|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements`                                                                     | `src/vec/mod.rs`         |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}`                                               | `src/sync/once_lock.rs`  |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init`                                                        | `src/sync/once_lock.rs`  |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize`                                                             | `src/sync/once_lock.rs`  |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}`                                                | `src/sync/once_lock.rs`  |
 |  99.6% | 692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs` |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve`                                                                      | `src/raw_vec/mod.rs`     |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve`                                                                   | `src/raw_vec/mod.rs`     |
+|  99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle`                                            | `src/raw_vec/mod.rs`     |
+|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements`                                                                     | `src/vec/mod.rs`         |
 |  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::extend_from_slice`                                                                   | `src/vec/mod.rs`         |
-|  99.6% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all`                                | `src/io/impls.rs`        |
+|  99.6% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve`                                                                             | `src/vec/mod.rs`         |
 |  99.6% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for &mut W>::write_all`                                               | `src/io/impls.rs`        |
+|  99.6% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all`                                | `src/io/impls.rs`        |
 
 #### Callers
 
@@ -1605,6 +1605,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 |      % |    Size | Blocks | Caller                                        | Location             |
 | -----: | ------: | -----: | --------------------------------------------- | -------------------- |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::finish_grow` | `src/raw_vec/mod.rs` |
+
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |    Size | Blocks | Caller                                   | Location           |
+| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
 ##### `alloc::raw_vec::RawVecInner<A>::finish_grow` (`src/raw_vec/mod.rs`)
 
@@ -1619,41 +1625,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 99.6% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
 |  0.4% |   3 KiB |      1 | `alloc::raw_vec::RawVecInner<A>::grow_one`                       | `src/raw_vec/mod.rs` |
 
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
-
-|      % |    Size | Blocks | Caller                         | Location                                  |
-| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
 ##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
 
 |      % |    Size | Blocks | Caller                                                        | Location                |
 | -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
 | 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
 
-|      % |    Size | Blocks | Caller                                                       | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |    Size | Blocks | Caller                                                | Location           |
-| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
-
-##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
-
-|      % |    Size | Blocks | Caller                                      | Location    |
-| -----: | ------: | -----: | ------------------------------------------- | ----------- |
-| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
-
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
-
-|      % |    Size | Blocks | Caller                                   | Location           |
-| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
+|      % |    Size | Blocks | Caller                         | Location                                  |
+| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
 ##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
@@ -1661,17 +1643,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
 | 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
+##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
-|      % |    Size | Blocks | Caller                                               | Location                |
-| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
-
-|      % |    Size | Blocks | Caller                                           | Location                |
-| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+|      % |    Size | Blocks | Caller                                      | Location    |
+| -----: | ------: | -----: | ------------------------------------------- | ----------- |
+| 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
@@ -1679,35 +1655,35 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ----------------- | ----------------------------------------- |
 | 100.0% | 695 KiB |    101 | `json_dhat::main` | `profiler-md-rust-profile/src/profile.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Caller                                    | Location             |
-| -----: | ------: | -----: | ----------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
+|      % |    Size | Blocks | Caller                                                       | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Caller                                 | Location             |
-| -----: | ------: | -----: | -------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
+|      % |    Size | Blocks | Caller                                           | Location                |
+| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
 
-##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Caller                          | Location         |
-| -----: | ------: | -----: | ------------------------------- | ---------------- |
-| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve` | `src/vec/mod.rs` |
+|      % |    Size | Blocks | Caller                                               | Location                |
+| -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
 
-##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Caller                                  | Location         |
-| -----: | ------: | -----: | --------------------------------------- | ---------------- |
-| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
+|      % |    Size | Blocks | Caller                                                | Location           |
+| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
 
-##### `alloc::vec::Vec<T,A>::append_elements` (`src/vec/mod.rs`)
+##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
-|      % |    Size | Blocks | Caller                                                                                                      | Location                 |
-| -----: | ------: | -----: | ----------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 100.0% | 692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs` |
+|      % |    Size | Blocks | Caller                                                                                              | Location           |
+| -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
+| 100.0% | 692 KiB |    100 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
 
 ##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
@@ -1715,17 +1691,41 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ----------------------------------------- | ---------------- |
 | 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
 
+##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Caller                          | Location         |
+| -----: | ------: | -----: | ------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve` | `src/vec/mod.rs` |
+
+##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Caller                                 | Location             |
+| -----: | ------: | -----: | -------------------------------------- | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
+
+##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Caller                                    | Location             |
+| -----: | ------: | -----: | ----------------------------------------- | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
+
+##### `alloc::vec::Vec<T,A>::append_elements` (`src/vec/mod.rs`)
+
+|      % |    Size | Blocks | Caller                                                                                                      | Location                 |
+| -----: | ------: | -----: | ----------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 100.0% | 692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs` |
+
 ##### `alloc::vec::Vec<T,A>::extend_from_slice` (`src/vec/mod.rs`)
 
 |      % |    Size | Blocks | Caller                                                                       | Location          |
 | -----: | ------: | -----: | ---------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` | `src/io/impls.rs` |
 
-##### `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` (`src/io/impls.rs`)
+##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
 
-|      % |    Size | Blocks | Caller                                                        | Location          |
-| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------- |
-| 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
+|      % |    Size | Blocks | Caller                                  | Location         |
+| -----: | ------: | -----: | --------------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
 
 ##### `std::io::impls::<impl std::io::Write for &mut W>::write_all` (`src/io/impls.rs`)
 
@@ -1733,9 +1733,21 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ------------------------------------------ | ------------------------------- |
 | 100.0% | 692 KiB |    100 | `serde_json::ser::Formatter::begin_object` | `serde_json-1.0.140/src/ser.rs` |
 
+##### `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` (`src/io/impls.rs`)
+
+|      % |    Size | Blocks | Caller                                                        | Location          |
+| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------- |
+| 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for &mut W>::write_all` | `src/io/impls.rs` |
+
 #### Callees
 
 Callees with the largest contribution to each function's total size. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
+
+|      % |    Size | Blocks | Callee                                                | Location           |
+| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
 
 ##### `alloc::raw_vec::RawVecInner<A>::finish_grow` (`src/raw_vec/mod.rs`)
 
@@ -1749,12 +1761,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | --------------------------------------------- | -------------------- |
 | 100.0% | 695 KiB |    101 | `alloc::raw_vec::RawVecInner<A>::finish_grow` | `src/raw_vec/mod.rs` |
 
-##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
+##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
 
-|     % |    Size | Blocks | Callee                                                                                              | Location           |
-| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
-| 99.6% | 692 KiB |    100 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
-|  0.4% |   3 KiB |      1 | `alloc::vec::Vec<T,A>::push`                                                                        | `src/vec/mod.rs`   |
+|      % |    Size | Blocks | Callee                                           | Location                |
+| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
 
 ##### `json_dhat::main::{{closure}}` (`profiler-md-rust-profile/src/profile.rs`)
 
@@ -1762,29 +1773,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | --------------------------- | ----------------------------------------- |
 | 100.0% | 695 KiB |    101 | `json_dhat::split_statuses` | `profiler-md-rust-profile/src/profile.rs` |
 
-##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
+##### `json_dhat::split_statuses` (`profiler-md-rust-profile/src/profile.rs`)
 
-|      % |    Size | Blocks | Callee                         | Location                                  |
-| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
-| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
-
-|      % |    Size | Blocks | Callee                                                        | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
-
-|      % |    Size | Blocks | Callee                                                       | Location                |
-| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
-
-##### `<std::sys::sync::once::queue::Once>::call` (`<unknown>`)
-
-|      % |    Size | Blocks | Callee                                                | Location           |
-| -----: | ------: | -----: | ----------------------------------------------------- | ------------------ |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force::{{closure}}` | `src/sync/once.rs` |
+|     % |    Size | Blocks | Callee                                                                                              | Location           |
+| ----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ------------------ |
+| 99.6% | 692 KiB |    100 | `serde_json::value::ser::<impl serde_core::ser::Serialize for serde_json::value::Value>::serialize` | `src/value/ser.rs` |
+|  0.4% |   3 KiB |      1 | `alloc::vec::Vec<T,A>::push`                                                                        | `src/vec/mod.rs`   |
 
 ##### `std::sync::once::Once::call_once_force` (`src/sync/once.rs`)
 
@@ -1792,17 +1786,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ------------------------------------------- | ----------- |
 | 100.0% | 695 KiB |    101 | `<std::sys::sync::once::queue::Once>::call` | `<unknown>` |
 
-##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
+##### `std::sync::once::Once::call_once_force::{{closure}}` (`src/sync/once.rs`)
 
-|      % |    Size | Blocks | Callee                                   | Location           |
-| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
-| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
-
-##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
-
-|      % |    Size | Blocks | Callee                                          | Location                |
-| -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
+|      % |    Size | Blocks | Callee                                                       | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------ | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` | `src/sync/once_lock.rs` |
 
 ##### `std::sync::once_lock::OnceLock<T>::get_or_init` (`src/sync/once_lock.rs`)
 
@@ -1810,41 +1798,35 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | ---------------------------------------------------- | ----------------------- |
 | 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_try_init` | `src/sync/once_lock.rs` |
 
-##### `json_dhat::main` (`profiler-md-rust-profile/src/profile.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Callee                                           | Location                |
-| -----: | ------: | -----: | ------------------------------------------------ | ----------------------- |
-| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init` | `src/sync/once_lock.rs` |
+|      % |    Size | Blocks | Callee                         | Location                                  |
+| -----: | ------: | -----: | ------------------------------ | ----------------------------------------- |
+| 100.0% | 695 KiB |    101 | `json_dhat::main::{{closure}}` | `profiler-md-rust-profile/src/profile.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::get_or_try_init` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Callee                                           | Location             |
-| -----: | ------: | -----: | ------------------------------------------------ | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::grow_amortized` | `src/raw_vec/mod.rs` |
+|      % |    Size | Blocks | Callee                                          | Location                |
+| -----: | ------: | -----: | ----------------------------------------------- | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::initialize` | `src/sync/once_lock.rs` |
 
-##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Callee                                                           | Location             |
-| -----: | ------: | -----: | ---------------------------------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
+|      % |    Size | Blocks | Callee                                   | Location           |
+| -----: | ------: | -----: | ---------------------------------------- | ------------------ |
+| 100.0% | 695 KiB |    101 | `std::sync::once::Once::call_once_force` | `src/sync/once.rs` |
 
-##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
+##### `std::sync::once_lock::OnceLock<T>::initialize::{{closure}}` (`src/sync/once_lock.rs`)
 
-|      % |    Size | Blocks | Callee                                    | Location             |
-| -----: | ------: | -----: | ----------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
+|      % |    Size | Blocks | Callee                                                        | Location                |
+| -----: | ------: | -----: | ------------------------------------------------------------- | ----------------------- |
+| 100.0% | 695 KiB |    101 | `std::sync::once_lock::OnceLock<T>::get_or_init::{{closure}}` | `src/sync/once_lock.rs` |
 
-##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
+##### `<&mut serde_json::ser::Serializer<W,F> as serde_core::ser::Serializer>::serialize_map` (`serde_json-1.0.140/src/ser.rs`)
 
-|      % |    Size | Blocks | Callee                                 | Location             |
-| -----: | ------: | -----: | -------------------------------------- | -------------------- |
-| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
-
-##### `alloc::vec::Vec<T,A>::append_elements` (`src/vec/mod.rs`)
-
-|      % |    Size | Blocks | Callee                          | Location         |
-| -----: | ------: | -----: | ------------------------------- | ---------------- |
-| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve` | `src/vec/mod.rs` |
+|      % |    Size | Blocks | Callee                                     | Location                        |
+| -----: | ------: | -----: | ------------------------------------------ | ------------------------------- |
+| 100.0% | 692 KiB |    100 | `serde_json::ser::Formatter::begin_object` | `serde_json-1.0.140/src/ser.rs` |
 
 ##### `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` (`src/vec/spec_extend.rs`)
 
@@ -1852,23 +1834,53 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -----: | --------------------------------------- | ---------------- |
 | 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::append_elements` | `src/vec/mod.rs` |
 
+##### `alloc::raw_vec::RawVec<T,A>::reserve` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Callee                                    | Location             |
+| -----: | ------: | -----: | ----------------------------------------- | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve` | `src/raw_vec/mod.rs` |
+
+##### `alloc::raw_vec::RawVecInner<A>::reserve` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Callee                                                           | Location             |
+| -----: | ------: | -----: | ---------------------------------------------------------------- | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` | `src/raw_vec/mod.rs` |
+
+##### `alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle` (`src/raw_vec/mod.rs`)
+
+|      % |    Size | Blocks | Callee                                           | Location             |
+| -----: | ------: | -----: | ------------------------------------------------ | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVecInner<A>::grow_amortized` | `src/raw_vec/mod.rs` |
+
+##### `alloc::vec::Vec<T,A>::append_elements` (`src/vec/mod.rs`)
+
+|      % |    Size | Blocks | Callee                          | Location         |
+| -----: | ------: | -----: | ------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::reserve` | `src/vec/mod.rs` |
+
 ##### `alloc::vec::Vec<T,A>::extend_from_slice` (`src/vec/mod.rs`)
 
 |      % |    Size | Blocks | Callee                                                                                                      | Location                 |
 | -----: | ------: | -----: | ----------------------------------------------------------------------------------------------------------- | ------------------------ |
 | 100.0% | 692 KiB |    100 | `<alloc::vec::Vec<T,A> as alloc::vec::spec_extend::SpecExtend<&T,core::slice::iter::Iter<T>>>::spec_extend` | `src/vec/spec_extend.rs` |
 
-##### `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` (`src/io/impls.rs`)
+##### `alloc::vec::Vec<T,A>::reserve` (`src/vec/mod.rs`)
 
-|      % |    Size | Blocks | Callee                                    | Location         |
-| -----: | ------: | -----: | ----------------------------------------- | ---------------- |
-| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
+|      % |    Size | Blocks | Callee                                 | Location             |
+| -----: | ------: | -----: | -------------------------------------- | -------------------- |
+| 100.0% | 692 KiB |    100 | `alloc::raw_vec::RawVec<T,A>::reserve` | `src/raw_vec/mod.rs` |
 
 ##### `std::io::impls::<impl std::io::Write for &mut W>::write_all` (`src/io/impls.rs`)
 
 |      % |    Size | Blocks | Callee                                                                       | Location          |
 | -----: | ------: | -----: | ---------------------------------------------------------------------------- | ----------------- |
 | 100.0% | 692 KiB |    100 | `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` | `src/io/impls.rs` |
+
+##### `std::io::impls::<impl std::io::Write for alloc::vec::Vec<u8,A>>::write_all` (`src/io/impls.rs`)
+
+|      % |    Size | Blocks | Callee                                    | Location         |
+| -----: | ------: | -----: | ----------------------------------------- | ---------------- |
+| 100.0% | 692 KiB |    100 | `alloc::vec::Vec<T,A>::extend_from_slice` | `src/vec/mod.rs` |
 
 ## Hottest call stacks
 

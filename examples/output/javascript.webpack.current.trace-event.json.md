@@ -1436,8 +1436,8 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |     62 | `ExternalModuleFactoryPlugin`         |
 | <0.1% |     61 | `AssetModulesPlugin`                  |
 | <0.1% |     61 | `SourceMapDevToolModuleOptionsPlugin` |
-| <0.1% |     41 | `mini-css-extract-plugin`             |
 | <0.1% |     41 | `UseStrictPlugin`                     |
+| <0.1% |     41 | `mini-css-extract-plugin`             |
 | <0.1% |     40 | `LoaderPlugin`                        |
 | <0.1% |     34 | `NormalModuleFactory`                 |
 
@@ -1584,7 +1584,7 @@ Functions with the most time spent within the function body, excluding callees.
 |  0.4% |  24.6ms |      30 | `writeBuffers`                | `<unknown>`                                                       |
 |  0.3% |  18.0ms |      22 | `FastBuffer`                  | `node:internal/buffer:960:14`                                     |
 |  0.3% |  18.0ms |      22 | `get`                         | `node:internal/bootstrap/node:436:8`                              |
-|  0.3% |  17.2ms |      21 | `begin`                       | `../node_modules/chrome-trace-event/dist/trace-event.js:114:10`   |
+|  0.3% |  17.2ms |      21 | `(program)`                   | `<unknown>`                                                       |
 
 #### Categories
 
@@ -1614,37 +1614,37 @@ Categories accounting for at least 1.0% of self time.
 | 0.2% |  12.3ms |      15 | `process`             | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:104:9`          |
 | 0.2% |  11.5ms |      14 | `analyzeScope`        | `../node_modules/webpack/lib/javascript/ScopeAnalyzer.js:1161:22`          |
 | 0.2% |  11.5ms |      14 | `findIdentifiers`     | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:153:25`        |
-| 0.2% |  10.7ms |      13 | `parseMaybeAssign`    | `../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`         |
 | 0.2% |  10.7ms |      13 | `asBool`              | `../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:600:8` |
+| 0.2% |  10.7ms |      13 | `parseMaybeAssign`    | `../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`         |
 | 0.2% |   9.0ms |      11 | `(anonymous)`         | `../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:753:9`      |
 | 0.2% |   9.0ms |      11 | `parseSubscripts`     | `../node_modules/webpack/lib/javascript/syntax-parser.js:10745:17`         |
-| 0.1% |   8.2ms |      10 | `fn`                  | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1681:10`       |
 | 0.1% |   8.2ms |      10 | `codeGeneration`      | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16`       |
+| 0.1% |   8.2ms |      10 | `fn`                  | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1681:10`       |
 
 ##### Standard library
 
-|    % |    Time | Samples | Function                       | Location                                   |
-| ---: | ------: | ------: | ------------------------------ | ------------------------------------------ |
-| 3.9% | 221.2ms |     270 | `wrapSafe`                     | `node:internal/modules/cjs/loader:1578:18` |
-| 1.5% |  85.2ms |     104 | `utf8Write`                    | `node:internal/buffer:1061:39`             |
-| 1.1% |  63.1ms |      77 | `fromList`                     | `node:internal/streams/readable:1582:18`   |
-| 0.3% |  18.0ms |      22 | `FastBuffer`                   | `node:internal/buffer:960:14`              |
-| 0.3% |  18.0ms |      22 | `get`                          | `node:internal/bootstrap/node:436:8`       |
-| 0.3% |  15.6ms |      19 | `flow`                         | `node:internal/streams/readable:1280:14`   |
-| 0.3% |  14.7ms |      18 | `Readable.read`                | `node:internal/streams/readable:647:35`    |
-| 0.2% |  13.1ms |      16 | `(anonymous)`                  | `node:internal/modules/cjs/loader:1152:24` |
-| 0.2% |  13.1ms |      16 | `readableAddChunkPushByteMode` | `node:internal/streams/readable:463:38`    |
-| 0.2% |  11.5ms |      14 | `_write`                       | `node:internal/streams/writable:453:16`    |
-| 0.2% |  10.7ms |      13 | `(anonymous)`                  | `node:internal/modules/cjs/loader:665:28`  |
-| 0.2% |  10.7ms |      13 | `readFileSync`                 | `node:fs:434:22`                           |
-| 0.2% |   9.0ms |      11 | `compileForInternalLoader`     | `node:internal/bootstrap/realm:384:27`     |
-| 0.2% |   9.0ms |      11 | `nextTick`                     | `node:internal/process/task_queues:113:18` |
-| 0.1% |   8.2ms |      10 | `realpathSync`                 | `node:fs:2710:22`                          |
-| 0.1% |   8.2ms |      10 | `fromStringFast`               | `node:buffer:447:24`                       |
-| 0.1% |   6.6ms |       8 | `addChunk`                     | `node:internal/streams/readable:550:18`    |
-| 0.1% |   6.6ms |       8 | `Writable.write`               | `node:internal/streams/writable:504:36`    |
-| 0.1% |   6.6ms |       8 | `createContext`                | `node:vm:225:23`                           |
-| 0.1% |   5.7ms |       7 | `ondata`                       | `node:internal/streams/readable:1007:18`   |
+|    % |    Time | Samples | Function                       | Location                                       |
+| ---: | ------: | ------: | ------------------------------ | ---------------------------------------------- |
+| 3.9% | 221.2ms |     270 | `wrapSafe`                     | `node:internal/modules/cjs/loader:1578:18`     |
+| 1.5% |  85.2ms |     104 | `utf8Write`                    | `node:internal/buffer:1061:39`                 |
+| 1.1% |  63.1ms |      77 | `fromList`                     | `node:internal/streams/readable:1582:18`       |
+| 0.3% |  18.0ms |      22 | `FastBuffer`                   | `node:internal/buffer:960:14`                  |
+| 0.3% |  18.0ms |      22 | `get`                          | `node:internal/bootstrap/node:436:8`           |
+| 0.3% |  15.6ms |      19 | `flow`                         | `node:internal/streams/readable:1280:14`       |
+| 0.3% |  14.7ms |      18 | `Readable.read`                | `node:internal/streams/readable:647:35`        |
+| 0.2% |  13.1ms |      16 | `(anonymous)`                  | `node:internal/modules/cjs/loader:1152:24`     |
+| 0.2% |  13.1ms |      16 | `readableAddChunkPushByteMode` | `node:internal/streams/readable:463:38`        |
+| 0.2% |  11.5ms |      14 | `_write`                       | `node:internal/streams/writable:453:16`        |
+| 0.2% |  10.7ms |      13 | `(anonymous)`                  | `node:internal/modules/cjs/loader:665:28`      |
+| 0.2% |  10.7ms |      13 | `readFileSync`                 | `node:fs:434:22`                               |
+| 0.2% |   9.0ms |      11 | `compileForInternalLoader`     | `node:internal/bootstrap/realm:384:27`         |
+| 0.2% |   9.0ms |      11 | `nextTick`                     | `node:internal/process/task_queues:113:18`     |
+| 0.1% |   8.2ms |      10 | `fromStringFast`               | `node:buffer:447:24`                           |
+| 0.1% |   8.2ms |      10 | `realpathSync`                 | `node:fs:2710:22`                              |
+| 0.1% |   6.6ms |       8 | `Writable.write`               | `node:internal/streams/writable:504:36`        |
+| 0.1% |   6.6ms |       8 | `addChunk`                     | `node:internal/streams/readable:550:18`        |
+| 0.1% |   6.6ms |       8 | `createContext`                | `node:vm:225:23`                               |
+| 0.1% |   5.7ms |       7 | `(anonymous)`                  | `node:internal/per_context/primordials:383:32` |
 
 ##### Native
 
@@ -1656,20 +1656,20 @@ Categories accounting for at least 1.0% of self time.
 |  0.6% | 36.0ms |      44 | `internalModuleStat`          | `<unknown>` |
 |  0.4% | 24.6ms |      30 | `writeBuffers`                | `<unknown>` |
 |  0.3% | 17.2ms |      21 | `(program)`                   | `<unknown>` |
-|  0.2% |  9.8ms |      12 | `open`                        | `<unknown>` |
 |  0.2% |  9.8ms |      12 | `hrtime`                      | `<unknown>` |
+|  0.2% |  9.8ms |      12 | `open`                        | `<unknown>` |
 |  0.2% |  9.0ms |      11 | `lstat`                       | `<unknown>` |
 |  0.1% |  8.2ms |      10 | `stat`                        | `<unknown>` |
 |  0.1% |  6.6ms |       8 | `readlink`                    | `<unknown>` |
 |  0.1% |  5.7ms |       7 | `FSReqCallback`               | `<unknown>` |
 |  0.1% |  5.7ms |       7 | `writeBuffer`                 | `<unknown>` |
-|  0.1% |  4.1ms |       5 | `readPackageJSON`             | `<unknown>` |
 |  0.1% |  4.1ms |       5 | `fstat`                       | `<unknown>` |
+|  0.1% |  4.1ms |       5 | `readPackageJSON`             | `<unknown>` |
 |  0.1% |  3.3ms |       4 | `read`                        | `<unknown>` |
 | <0.1% |  2.5ms |       3 | `existsSync`                  | `<unknown>` |
 | <0.1% |  1.6ms |       2 | `_next1`                      | `<unknown>` |
 | <0.1% |  1.6ms |       2 | `_resume`                     | `<unknown>` |
-| <0.1% |  0.8ms |       1 | `runMicrotasks`               | `<unknown>` |
+| <0.1% |  0.8ms |       1 | `_next0`                      | `<unknown>` |
 
 ##### Garbage collector
 
@@ -1701,8 +1701,8 @@ Lines with the largest contribution to each function's self time.
 | 51.1% | 57.3ms |      70 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:736` |
 | 29.2% | 32.8ms |      40 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:745` |
 | 18.2% | 20.5ms |      25 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:728` |
-|  0.7% |  0.8ms |       1 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:721` |
 |  0.7% |  0.8ms |       1 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:136` |
+|  0.7% |  0.8ms |       1 | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:721` |
 
 ##### `utf8Write` (`node:internal/buffer:1061:39`)
 
@@ -1715,8 +1715,8 @@ Lines with the largest contribution to each function's self time.
 |     % |   Time | Samples | Location                              |
 | ----: | -----: | ------: | ------------------------------------- |
 | 97.4% | 61.4ms |      75 | `node:internal/streams/readable:1673` |
-|  1.3% |  0.8ms |       1 | `node:internal/streams/readable:1679` |
 |  1.3% |  0.8ms |       1 | `node:internal/streams/readable:1582` |
+|  1.3% |  0.8ms |       1 | `node:internal/streams/readable:1679` |
 
 ##### `compileFunctionForCJSLoader` (`<unknown>`)
 
@@ -1742,9 +1742,9 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | -------- |
 | 41.3% | 15.6ms |      19 | 1068     |
 |  4.3% |  1.6ms |       2 | 8        |
+|  4.3% |  1.6ms |       2 | 10       |
 |  4.3% |  1.6ms |       2 | 112      |
 |  4.3% |  1.6ms |       2 | 474      |
-|  4.3% |  1.6ms |       2 | 10       |
 
 ##### `(anonymous)` (`../node_modules/chrome-trace-event/dist/trace-event.js:127:16`)
 
@@ -1776,9 +1776,9 @@ Lines with the largest contribution to each function's self time.
 | ----: | ----: | ------: | -------------------------------------------------------------- |
 | 15.6% | 4.1ms |       5 | `../node_modules/webpack/lib/javascript/syntax-parser.js:4137` |
 |  9.4% | 2.5ms |       3 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8868` |
-|  6.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8739` |
-|  6.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8743` |
+|  6.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8658` |
 |  6.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8669` |
+|  6.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:8739` |
 
 ##### `create` (`../node_modules/tapable/lib/HookCodeFactory.js:141:8`)
 
@@ -1786,8 +1786,8 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | ---------------------------------------------------- |
 | 54.8% | 13.9ms |      17 | `../node_modules/tapable/lib/HookCodeFactory.js:159` |
 | 38.7% |  9.8ms |      12 | `../node_modules/tapable/lib/HookCodeFactory.js:147` |
-|  3.2% |  0.8ms |       1 | `../node_modules/tapable/lib/HookCodeFactory.js:163` |
 |  3.2% |  0.8ms |       1 | `../node_modules/tapable/lib/HookCodeFactory.js:149` |
+|  3.2% |  0.8ms |       1 | `../node_modules/tapable/lib/HookCodeFactory.js:163` |
 
 ##### `writeBuffers` (`<unknown>`)
 
@@ -1812,10 +1812,10 @@ Lines with the largest contribution to each function's self time.
 
 |     % |  Time | Samples | Location                                                     |
 | ----: | ----: | ------: | ------------------------------------------------------------ |
-| 14.3% | 2.5ms |       3 | `../node_modules/chrome-trace-event/dist/trace-event.js:136` |
 | 14.3% | 2.5ms |       3 | `../node_modules/chrome-trace-event/dist/trace-event.js:12`  |
+| 14.3% | 2.5ms |       3 | `../node_modules/chrome-trace-event/dist/trace-event.js:136` |
 |  9.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:114` |
-|  9.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:141` |
+|  9.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:137` |
 |  9.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:138` |
 
 ##### `_walkExpressionNode` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:5313:21`)
@@ -1824,8 +1824,8 @@ Lines with the largest contribution to each function's self time.
 | ----: | ----: | ------: | ----------------------------------------------------------------- |
 | 25.0% | 4.1ms |       5 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5345` |
 | 15.0% | 2.5ms |       3 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5336` |
-| 10.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5329` |
 | 10.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5315` |
+| 10.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5329` |
 | 10.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5348` |
 
 ##### `flow` (`node:internal/streams/readable:1280:14`)
@@ -1839,10 +1839,10 @@ Lines with the largest contribution to each function's self time.
 |     % |  Time | Samples | Location                             |
 | ----: | ----: | ------: | ------------------------------------ |
 | 27.8% | 4.1ms |       5 | `node:internal/streams/readable:753` |
-| 11.1% | 1.6ms |       2 | `node:internal/streams/readable:782` |
 | 11.1% | 1.6ms |       2 | `node:internal/streams/readable:465` |
 | 11.1% | 1.6ms |       2 | `node:internal/streams/readable:660` |
-|  5.6% | 0.8ms |       1 | `node:internal/streams/readable:674` |
+| 11.1% | 1.6ms |       2 | `node:internal/streams/readable:782` |
+|  5.6% | 0.8ms |       1 | `node:internal/streams/readable:638` |
 
 ##### `parseExprSubscripts` (`../node_modules/webpack/lib/javascript/syntax-parser.js:12749:21`)
 
@@ -1856,31 +1856,31 @@ Lines with the largest contribution to each function's self time.
 
 |     % |  Time | Samples | Location                                                     |
 | ----: | ----: | ------: | ------------------------------------------------------------ |
-| 18.7% | 2.5ms |       3 | `../node_modules/chrome-trace-event/dist/trace-event.js:138` |
-| 12.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:118` |
+| 18.8% | 2.5ms |       3 | `../node_modules/chrome-trace-event/dist/trace-event.js:138` |
 | 12.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:117` |
+| 12.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:118` |
 | 12.5% | 1.6ms |       2 | `../node_modules/chrome-trace-event/dist/trace-event.js:390` |
-|  6.2% | 0.8ms |       1 | `../node_modules/chrome-trace-event/dist/trace-event.js:136` |
+|  6.3% | 0.8ms |       1 | `../node_modules/chrome-trace-event/dist/trace-event.js:12`  |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1152:24`)
 
 |     % |  Time | Samples | Location                                |
 | ----: | ----: | ------: | --------------------------------------- |
 | 56.3% | 7.4ms |       9 | `node:internal/modules/cjs/loader:1160` |
-| 18.7% | 2.5ms |       3 | `node:internal/modules/cjs/loader:1241` |
-|  6.2% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1232` |
-|  6.2% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1246` |
-|  6.2% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1175` |
+| 18.8% | 2.5ms |       3 | `node:internal/modules/cjs/loader:1241` |
+|  6.3% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1175` |
+|  6.3% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1189` |
+|  6.3% | 0.8ms |       1 | `node:internal/modules/cjs/loader:1232` |
 
 ##### `readableAddChunkPushByteMode` (`node:internal/streams/readable:463:38`)
 
 |     % |  Time | Samples | Location                             |
 | ----: | ----: | ------: | ------------------------------------ |
-| 56.2% | 7.4ms |       9 | `node:internal/streams/readable:463` |
-|  6.2% | 0.8ms |       1 | `node:internal/streams/readable:487` |
-|  6.2% | 0.8ms |       1 | `node:internal/streams/readable:465` |
-|  6.2% | 0.8ms |       1 | `node:internal/streams/readable:473` |
-|  6.2% | 0.8ms |       1 | `node:internal/streams/readable:572` |
+| 56.3% | 7.4ms |       9 | `node:internal/streams/readable:463` |
+|  6.3% | 0.8ms |       1 | `node:internal/streams/readable:465` |
+|  6.3% | 0.8ms |       1 | `node:internal/streams/readable:466` |
+|  6.3% | 0.8ms |       1 | `node:internal/streams/readable:472` |
+|  6.3% | 0.8ms |       1 | `node:internal/streams/readable:473` |
 
 ##### `parseExprAtom` (`../node_modules/webpack/lib/javascript/syntax-parser.js:13827:15`)
 
@@ -1889,28 +1889,18 @@ Lines with the largest contribution to each function's self time.
 | 26.7% | 3.3ms |       4 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13961` |
 | 20.0% | 2.5ms |       3 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13978` |
 | 13.3% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13848` |
-|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13846` |
 |  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10725` |
+|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13832` |
 
 ##### `process` (`../node_modules/webpack/lib/config/WebpackOptionsApply.js:104:9`)
 
 |     % |  Time | Samples | Location                                                        |
 | ----: | ----: | ------: | --------------------------------------------------------------- |
 | 13.3% | 1.6ms |       2 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:733` |
-|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:756` |
 |  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:329` |
+|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:472` |
 |  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:488` |
-|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:618` |
-
-##### `_write` (`node:internal/streams/writable:453:16`)
-
-|     % |  Time | Samples | Location                             |
-| ----: | ----: | ------: | ------------------------------------ |
-| 28.6% | 3.3ms |       4 | `node:internal/streams/writable:501` |
-| 14.3% | 1.6ms |       2 | `node:internal/streams/writable:473` |
-|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:551` |
-|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:569` |
-|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:556` |
+|  6.7% | 0.8ms |       1 | `../node_modules/webpack/lib/config/WebpackOptionsApply.js:523` |
 
 ##### `analyzeScope` (`../node_modules/webpack/lib/javascript/ScopeAnalyzer.js:1161:22`)
 
@@ -1929,15 +1919,15 @@ Lines with the largest contribution to each function's self time.
 | 64.3% | 7.4ms |       9 | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:161` |
 | 35.7% | 4.1ms |       5 | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:164` |
 
-##### `parseMaybeAssign` (`../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`)
+##### `_write` (`node:internal/streams/writable:453:16`)
 
-|     % |  Time | Samples | Location                                                        |
-| ----: | ----: | ------: | --------------------------------------------------------------- |
-| 30.8% | 3.3ms |       4 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13583` |
-| 15.4% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13631` |
-|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13676` |
-|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13691` |
-|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13637` |
+|     % |  Time | Samples | Location                             |
+| ----: | ----: | ------: | ------------------------------------ |
+| 28.6% | 3.3ms |       4 | `node:internal/streams/writable:501` |
+| 14.3% | 1.6ms |       2 | `node:internal/streams/writable:473` |
+|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:454` |
+|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:463` |
+|  7.1% | 0.8ms |       1 | `node:internal/streams/writable:467` |
 
 ##### `asBool` (`../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:600:8`)
 
@@ -1947,6 +1937,16 @@ Lines with the largest contribution to each function's self time.
 |  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:600` |
 |  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:605` |
 |  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:609` |
+
+##### `parseMaybeAssign` (`../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`)
+
+|     % |  Time | Samples | Location                                                        |
+| ----: | ----: | ------: | --------------------------------------------------------------- |
+| 30.8% | 3.3ms |       4 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13583` |
+| 15.4% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13631` |
+|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13637` |
+|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13641` |
+|  7.7% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:13651` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:665:28`)
 
@@ -1964,18 +1964,18 @@ Lines with the largest contribution to each function's self time.
 | -----: | -----: | ------: | ------------- |
 | 100.0% | 10.7ms |      13 | `node:fs:441` |
 
+##### `hrtime` (`<unknown>`)
+
+|      % |  Time | Samples | Location |
+| -----: | ----: | ------: | -------- |
+| 100.0% | 9.8ms |      12 | 82       |
+
 ##### `open` (`<unknown>`)
 
 |     % |  Time | Samples | Location |
 | ----: | ----: | ------: | -------- |
 | 83.3% | 8.2ms |      10 | 387      |
 | 16.7% | 1.6ms |       2 | 550      |
-
-##### `hrtime` (`<unknown>`)
-
-|      % |  Time | Samples | Location |
-| -----: | ----: | ------: | -------- |
-| 100.0% | 9.8ms |      12 | 82       |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:753:9`)
 
@@ -1989,10 +1989,10 @@ Lines with the largest contribution to each function's self time.
 |     % |  Time | Samples | Location                                                        |
 | ----: | ----: | ------: | --------------------------------------------------------------- |
 | 45.5% | 4.1ms |       5 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10810` |
-| 18.2% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10831` |
 | 18.2% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10745` |
-|  9.1% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10841` |
+| 18.2% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10831` |
 |  9.1% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10789` |
+|  9.1% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/syntax-parser.js:10841` |
 
 ##### `compileForInternalLoader` (`node:internal/bootstrap/realm:384:27`)
 
@@ -2005,24 +2005,14 @@ Lines with the largest contribution to each function's self time.
 |     % |  Time | Samples | Location                                |
 | ----: | ----: | ------: | --------------------------------------- |
 | 81.8% | 7.4ms |       9 | `node:internal/process/task_queues:136` |
-|  9.1% | 0.8ms |       1 | `node:internal/process/task_queues:140` |
 |  9.1% | 0.8ms |       1 | `node:internal/process/task_queues:114` |
+|  9.1% | 0.8ms |       1 | `node:internal/process/task_queues:140` |
 
 ##### `lstat` (`<unknown>`)
 
 |      % |  Time | Samples | Location |
 | -----: | ----: | ------: | -------- |
 | 100.0% | 9.0ms |      11 | 2786     |
-
-##### `fn` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1681:10`)
-
-|     % |  Time | Samples | Location                                                          |
-| ----: | ----: | ------: | ----------------------------------------------------------------- |
-| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1687` |
-| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1681` |
-| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:736`  |
-| 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:724`  |
-| 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:730`  |
 
 ##### `codeGeneration` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16`)
 
@@ -2033,6 +2023,26 @@ Lines with the largest contribution to each function's self time.
 | 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:2311` |
 | 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:2333` |
 
+##### `fn` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1681:10`)
+
+|     % |  Time | Samples | Location                                                          |
+| ----: | ----: | ------: | ----------------------------------------------------------------- |
+| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:736`  |
+| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1681` |
+| 20.0% | 1.6ms |       2 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1687` |
+| 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:724`  |
+| 10.0% | 0.8ms |       1 | `../node_modules/webpack/lib/javascript/JavascriptParser.js:730`  |
+
+##### `fromStringFast` (`node:buffer:447:24`)
+
+|     % |  Time | Samples | Location          |
+| ----: | ----: | ------: | ----------------- |
+| 50.0% | 4.1ms |       5 | `node:buffer:467` |
+| 20.0% | 1.6ms |       2 | `node:buffer:466` |
+| 10.0% | 0.8ms |       1 | `node:buffer:448` |
+| 10.0% | 0.8ms |       1 | `node:buffer:464` |
+| 10.0% | 0.8ms |       1 | `node:buffer:470` |
+
 ##### `realpathSync` (`node:fs:2710:22`)
 
 |     % |  Time | Samples | Location       |
@@ -2041,21 +2051,19 @@ Lines with the largest contribution to each function's self time.
 | 20.0% | 1.6ms |       2 | `node:fs:2720` |
 | 10.0% | 0.8ms |       1 | `node:fs:2710` |
 
-##### `fromStringFast` (`node:buffer:447:24`)
-
-|     % |  Time | Samples | Location          |
-| ----: | ----: | ------: | ----------------- |
-| 50.0% | 4.1ms |       5 | `node:buffer:467` |
-| 20.0% | 1.6ms |       2 | `node:buffer:466` |
-| 10.0% | 0.8ms |       1 | `node:buffer:464` |
-| 10.0% | 0.8ms |       1 | `node:buffer:470` |
-| 10.0% | 0.8ms |       1 | `node:buffer:448` |
-
 ##### `stat` (`<unknown>`)
 
 |      % |  Time | Samples | Location |
 | -----: | ----: | ------: | -------- |
 | 100.0% | 8.2ms |      10 | 1663     |
+
+##### `Writable.write` (`node:internal/streams/writable:504:36`)
+
+|     % |  Time | Samples | Location                             |
+| ----: | ----: | ------: | ------------------------------------ |
+| 75.0% | 4.9ms |       6 | `node:internal/streams/writable:510` |
+| 12.5% | 0.8ms |       1 | `node:internal/streams/writable:448` |
+| 12.5% | 0.8ms |       1 | `node:internal/streams/writable:467` |
 
 ##### `addChunk` (`node:internal/streams/readable:550:18`)
 
@@ -2064,14 +2072,6 @@ Lines with the largest contribution to each function's self time.
 | 62.5% | 4.1ms |       5 | `node:internal/streams/readable:572` |
 | 25.0% | 1.6ms |       2 | `node:internal/streams/readable:578` |
 | 12.5% | 0.8ms |       1 | `node:internal/streams/readable:561` |
-
-##### `Writable.write` (`node:internal/streams/writable:504:36`)
-
-|     % |  Time | Samples | Location                             |
-| ----: | ----: | ------: | ------------------------------------ |
-| 75.0% | 4.9ms |       6 | `node:internal/streams/writable:510` |
-| 12.5% | 0.8ms |       1 | `node:internal/streams/writable:467` |
-| 12.5% | 0.8ms |       1 | `node:internal/streams/writable:448` |
 
 ##### `createContext` (`node:vm:225:23`)
 
@@ -2085,6 +2085,12 @@ Lines with the largest contribution to each function's self time.
 | -----: | ----: | ------: | -------- |
 | 100.0% | 6.6ms |       8 | 1772     |
 
+##### `(anonymous)` (`node:internal/per_context/primordials:383:32`)
+
+|      % |  Time | Samples | Location                                    |
+| -----: | ----: | ------: | ------------------------------------------- |
+| 100.0% | 5.7ms |       7 | `node:internal/per_context/primordials:384` |
+
 ##### `FSReqCallback` (`<unknown>`)
 
 |     % |  Time | Samples | Location |
@@ -2093,32 +2099,23 @@ Lines with the largest contribution to each function's self time.
 | 28.6% | 1.6ms |       2 | 384      |
 | 14.3% | 0.8ms |       1 | 955      |
 
-##### `ondata` (`node:internal/streams/readable:1007:18`)
-
-|     % |  Time | Samples | Location                              |
-| ----: | ----: | ------: | ------------------------------------- |
-| 57.1% | 3.3ms |       4 | `node:internal/streams/readable:1007` |
-| 14.3% | 0.8ms |       1 | `node:internal/streams/readable:1012` |
-| 14.3% | 0.8ms |       1 | `node:internal/streams/readable:1009` |
-| 14.3% | 0.8ms |       1 | `node:internal/streams/readable:1008` |
-
 ##### `writeBuffer` (`<unknown>`)
 
 |      % |  Time | Samples | Location |
 | -----: | ----: | ------: | -------- |
 | 100.0% | 5.7ms |       7 | 845      |
 
-##### `readPackageJSON` (`<unknown>`)
-
-|      % |  Time | Samples | Location |
-| -----: | ----: | ------: | -------- |
-| 100.0% | 4.1ms |       5 | 110      |
-
 ##### `fstat` (`<unknown>`)
 
 |      % |  Time | Samples | Location |
 | -----: | ----: | ------: | -------- |
 | 100.0% | 4.1ms |       5 | 307      |
+
+##### `readPackageJSON` (`<unknown>`)
+
+|      % |  Time | Samples | Location |
+| -----: | ----: | ------: | -------- |
+| 100.0% | 4.1ms |       5 | 110      |
 
 ##### `read` (`<unknown>`)
 
@@ -2136,15 +2133,21 @@ Lines with the largest contribution to each function's self time.
 
 |     % |  Time | Samples | Location |
 | ----: | ----: | ------: | -------- |
-| 50.0% | 0.8ms |       1 | 113      |
 | 50.0% | 0.8ms |       1 | 80       |
+| 50.0% | 0.8ms |       1 | 113      |
 
 ##### `_resume` (`<unknown>`)
 
 |     % |  Time | Samples | Location |
 | ----: | ----: | ------: | -------- |
-| 50.0% | 0.8ms |       1 | 27       |
 | 50.0% | 0.8ms |       1 | 16       |
+| 50.0% | 0.8ms |       1 | 27       |
+
+##### `_next0` (`<unknown>`)
+
+|      % |  Time | Samples | Location |
+| -----: | ----: | ------: | -------- |
+| 100.0% | 0.8ms |       1 | 139      |
 
 #### Callers
 
@@ -2208,10 +2211,10 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |   Time | Samples | Caller                | Location                                                             |
 | ----: | -----: | ------: | --------------------- | -------------------------------------------------------------------- |
 | 41.3% | 15.6ms |      19 | `utf8Write`           | `node:internal/buffer:1061:39`                                       |
-|  8.7% |  3.3ms |       4 | `CALL_DELEGATE`       | `../node_modules/tapable/lib/Hook.js:148:23`                         |
 |  8.7% |  3.3ms |       4 | `CALL_ASYNC_DELEGATE` | `../node_modules/tapable/lib/Hook.js:156:29`                         |
+|  8.7% |  3.3ms |       4 | `CALL_DELEGATE`       | `../node_modules/tapable/lib/Hook.js:148:23`                         |
 |  8.7% |  3.3ms |       4 | `_evaluateNode`       | `../node_modules/webpack/lib/javascript/JavascriptParser.js:8552:15` |
-|  4.3% |  1.6ms |       2 | `doResolve`           | `../node_modules/enhanced-resolve/lib/Resolver.js:1198:11`           |
+|  4.3% |  1.6ms |       2 | `(anonymous)`         | `../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`           |
 
 ##### `(anonymous)` (`../node_modules/chrome-trace-event/dist/trace-event.js:127:16`)
 
@@ -2278,11 +2281,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 |     % |  Time | Samples | Caller                       | Location                                                             |
 | ----: | ----: | ------: | ---------------------------- | -------------------------------------------------------------------- |
-| 20.0% | 3.3ms |       4 | `_walkStatementOfTypeNode`   | `../node_modules/webpack/lib/javascript/JavascriptParser.js:4980:26` |
 | 20.0% | 3.3ms |       4 | `_walkLogicalExpressionNode` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5472:28` |
+| 20.0% | 3.3ms |       4 | `_walkStatementOfTypeNode`   | `../node_modules/webpack/lib/javascript/JavascriptParser.js:4980:26` |
 | 15.0% | 2.5ms |       3 | `_walkIfStatementNode`       | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5249:22` |
-| 10.0% | 1.6ms |       2 | `walkExpression`             | `../node_modules/webpack/lib/javascript/JavascriptParser.js:7231:16` |
 | 10.0% | 1.6ms |       2 | `_walkBinaryExpressionNode`  | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5459:27` |
+| 10.0% | 1.6ms |       2 | `_walkExpressionsNode`       | `../node_modules/webpack/lib/javascript/JavascriptParser.js:5297:22` |
 
 ##### `flow` (`node:internal/streams/readable:1280:14`)
 
@@ -2295,8 +2298,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |   Time | Samples | Caller                      | Location                                  |
 | ----: | -----: | ------: | --------------------------- | ----------------------------------------- |
 | 88.9% | 13.1ms |      16 | `flow`                      | `node:internal/streams/readable:1280:14`  |
-|  5.6% |  0.8ms |       1 | `resume_`                   | `node:internal/streams/readable:1254:17`  |
 |  5.6% |  0.8ms |       1 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35` |
+|  5.6% |  0.8ms |       1 | `resume_`                   | `node:internal/streams/readable:1254:17`  |
 
 ##### `parseExprSubscripts` (`../node_modules/webpack/lib/javascript/syntax-parser.js:12749:21`)
 
@@ -2310,7 +2313,7 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |   Time | Samples | Caller        | Location                                                      |
 | ----: | -----: | ------: | ------------- | ------------------------------------------------------------- |
 | 93.8% | 12.3ms |      15 | `(anonymous)` | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47` |
-|  6.2% |  0.8ms |       1 | `(anonymous)` | `<unknown>`                                                   |
+|  6.3% |  0.8ms |       1 | `(anonymous)` | `<unknown>`                                                   |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1152:24`)
 
@@ -2336,13 +2339,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ---------------- | ----------------------------------------------- |
 | 100.0% | 12.3ms |      15 | `createCompiler` | `../node_modules/webpack/lib/webpack.js:159:24` |
 
-##### `_write` (`node:internal/streams/writable:453:16`)
-
-|     % |   Time | Samples | Caller           | Location                                 |
-| ----: | -----: | ------: | ---------------- | ---------------------------------------- |
-| 92.9% | 10.7ms |      13 | `Writable.write` | `node:internal/streams/writable:504:36`  |
-|  7.1% |  0.8ms |       1 | `ondata`         | `node:internal/streams/readable:1007:18` |
-
 ##### `analyzeScope` (`../node_modules/webpack/lib/javascript/ScopeAnalyzer.js:1161:22`)
 
 |      % |   Time | Samples | Caller           | Location                                                             |
@@ -2355,15 +2351,12 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | -----: | ------: | ---------------- | -------------------------------------------------------------------- |
 | 100.0% | 11.5ms |      14 | `codeGeneration` | `../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16` |
 
-##### `parseMaybeAssign` (`../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`)
+##### `_write` (`node:internal/streams/writable:453:16`)
 
-|     % |  Time | Samples | Caller                               | Location                                                           |
-| ----: | ----: | ------: | ------------------------------------ | ------------------------------------------------------------------ |
-| 46.2% | 4.9ms |       6 | `parseExpression`                    | `../node_modules/webpack/lib/javascript/syntax-parser.js:13116:17` |
-| 15.4% | 1.6ms |       2 | `_readExprList`                      | `../node_modules/webpack/lib/javascript/syntax-parser.js:12830:15` |
-| 15.4% | 1.6ms |       2 | `parseMaybeAssign`                   | `../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18` |
-|  7.7% | 0.8ms |       1 | `parseParenAndDistinguishExpression` | `../node_modules/webpack/lib/javascript/syntax-parser.js:12930:36` |
-|  7.7% | 0.8ms |       1 | `parsePropertyValue`                 | `../node_modules/webpack/lib/javascript/syntax-parser.js:14793:20` |
+|     % |   Time | Samples | Caller           | Location                                 |
+| ----: | -----: | ------: | ---------------- | ---------------------------------------- |
+| 92.9% | 10.7ms |      13 | `Writable.write` | `node:internal/streams/writable:504:36`  |
+|  7.1% |  0.8ms |       1 | `ondata`         | `node:internal/streams/readable:1007:18` |
 
 ##### `asBool` (`../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:600:8`)
 
@@ -2372,6 +2365,16 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 76.9% | 8.2ms |      10 | `handleStrictEqualityComparison` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1037:40` |
 | 15.4% | 1.6ms |       2 | `(anonymous)`                    | `../node_modules/webpack/lib/javascript/JavascriptParser.js:2587:5`  |
 |  7.7% | 0.8ms |       1 | `(anonymous)`                    | `../node_modules/webpack/lib/javascript/JavascriptParser.js:2648:5`  |
+
+##### `parseMaybeAssign` (`../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18`)
+
+|     % |  Time | Samples | Caller                               | Location                                                           |
+| ----: | ----: | ------: | ------------------------------------ | ------------------------------------------------------------------ |
+| 46.2% | 4.9ms |       6 | `parseExpression`                    | `../node_modules/webpack/lib/javascript/syntax-parser.js:13116:17` |
+| 15.4% | 1.6ms |       2 | `_readExprList`                      | `../node_modules/webpack/lib/javascript/syntax-parser.js:12830:15` |
+| 15.4% | 1.6ms |       2 | `parseMaybeAssign`                   | `../node_modules/webpack/lib/javascript/syntax-parser.js:13581:18` |
+|  7.7% | 0.8ms |       1 | `_parseVarStatementAt`               | `../node_modules/webpack/lib/javascript/syntax-parser.js:11375:22` |
+|  7.7% | 0.8ms |       1 | `parseParenAndDistinguishExpression` | `../node_modules/webpack/lib/javascript/syntax-parser.js:12930:36` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:665:28`)
 
@@ -2386,18 +2389,18 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 92.3% | 9.8ms |      12 | `defaultLoadImpl` | `node:internal/modules/cjs/loader:1078:25`                             |
 |  7.7% | 0.8ms |       1 | `read`            | `../node_modules/@babel/core/lib/vendor/import-meta-resolve.js:271:14` |
 
+##### `hrtime` (`<unknown>`)
+
+|      % |  Time | Samples | Caller   | Location                                 |
+| -----: | ----: | ------: | -------- | ---------------------------------------- |
+| 100.0% | 9.8ms |      12 | `hrtime` | `node:internal/process/per_thread:81:16` |
+
 ##### `open` (`<unknown>`)
 
 |     % |  Time | Samples | Caller     | Location         |
 | ----: | ----: | ------: | ---------- | ---------------- |
 | 83.3% | 8.2ms |      10 | `readFile` | `node:fs:362:18` |
 | 16.7% | 1.6ms |       2 | `open`     | `node:fs:532:14` |
-
-##### `hrtime` (`<unknown>`)
-
-|      % |  Time | Samples | Caller   | Location                                 |
-| -----: | ----: | ------: | -------- | ---------------------------------------- |
-| 100.0% | 9.8ms |      12 | `hrtime` | `node:internal/process/per_thread:81:16` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:753:9`)
 
@@ -2424,14 +2427,20 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |  Time | Samples | Caller             | Location                                                               |
 | ----: | ----: | ------: | ------------------ | ---------------------------------------------------------------------- |
 | 81.8% | 7.4ms |       9 | `resume`           | `node:internal/streams/readable:1247:16`                               |
-|  9.1% | 0.8ms |       1 | `scheduleDispatch` | `../node_modules/enhanced-resolve/lib/CachedInputFileSystem.js:182:26` |
 |  9.1% | 0.8ms |       1 | `maybeReadMore`    | `node:internal/streams/readable:857:23`                                |
+|  9.1% | 0.8ms |       1 | `scheduleDispatch` | `../node_modules/enhanced-resolve/lib/CachedInputFileSystem.js:182:26` |
 
 ##### `lstat` (`<unknown>`)
 
 |      % |  Time | Samples | Caller         | Location          |
 | -----: | ----: | ------: | -------------- | ----------------- |
 | 100.0% | 9.0ms |      11 | `realpathSync` | `node:fs:2710:22` |
+
+##### `codeGeneration` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16`)
+
+|      % |  Time | Samples | Caller                  | Location                                             |
+| -----: | ----: | ------: | ----------------------- | ---------------------------------------------------- |
+| 100.0% | 8.2ms |      10 | `_codeGenerationModule` | `../node_modules/webpack/lib/Compilation.js:4773:23` |
 
 ##### `fn` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1681:10`)
 
@@ -2440,11 +2449,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 90.0% | 7.4ms |       9 | `(anonymous)`                     | `<unknown>`                                                          |
 | 10.0% | 0.8ms |       1 | `_preWalkVariableDeclarationNode` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:6908:33` |
 
-##### `codeGeneration` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16`)
+##### `fromStringFast` (`node:buffer:447:24`)
 
-|      % |  Time | Samples | Caller                  | Location                                             |
-| -----: | ----: | ------: | ----------------------- | ---------------------------------------------------- |
-| 100.0% | 8.2ms |      10 | `_codeGenerationModule` | `../node_modules/webpack/lib/Compilation.js:4773:23` |
+|      % |  Time | Samples | Caller       | Location             |
+| -----: | ----: | ------: | ------------ | -------------------- |
+| 100.0% | 8.2ms |      10 | `fromString` | `node:buffer:480:20` |
 
 ##### `realpathSync` (`node:fs:2710:22`)
 
@@ -2453,29 +2462,23 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 90.0% | 7.4ms |       9 | `toRealPath` | `node:internal/modules/helpers:60:20`     |
 | 10.0% | 0.8ms |       1 | `tryFile`    | `node:internal/modules/cjs/loader:527:17` |
 
-##### `fromStringFast` (`node:buffer:447:24`)
-
-|      % |  Time | Samples | Caller       | Location             |
-| -----: | ----: | ------: | ------------ | -------------------- |
-| 100.0% | 8.2ms |      10 | `fromString` | `node:buffer:480:20` |
-
 ##### `stat` (`<unknown>`)
 
 |      % |  Time | Samples | Caller | Location          |
 | -----: | ----: | ------: | ------ | ----------------- |
 | 100.0% | 8.2ms |      10 | `stat` | `node:fs:1654:14` |
 
-##### `addChunk` (`node:internal/streams/readable:550:18`)
-
-|      % |  Time | Samples | Caller                         | Location                                |
-| -----: | ----: | ------: | ------------------------------ | --------------------------------------- |
-| 100.0% | 6.6ms |       8 | `readableAddChunkPushByteMode` | `node:internal/streams/readable:463:38` |
-
 ##### `Writable.write` (`node:internal/streams/writable:504:36`)
 
 |      % |  Time | Samples | Caller   | Location                                 |
 | -----: | ----: | ------: | -------- | ---------------------------------------- |
 | 100.0% | 6.6ms |       8 | `ondata` | `node:internal/streams/readable:1007:18` |
+
+##### `addChunk` (`node:internal/streams/readable:550:18`)
+
+|      % |  Time | Samples | Caller                         | Location                                |
+| -----: | ----: | ------: | ------------------------------ | --------------------------------------- |
+| 100.0% | 6.6ms |       8 | `readableAddChunkPushByteMode` | `node:internal/streams/readable:463:38` |
 
 ##### `createContext` (`node:vm:225:23`)
 
@@ -2489,6 +2492,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ---------- | ----------------- |
 | 100.0% | 6.6ms |       8 | `readlink` | `node:fs:1767:18` |
 
+##### `(anonymous)` (`node:internal/per_context/primordials:383:32`)
+
+|     % |  Time | Samples | Caller                      | Location                                  |
+| ----: | ----: | ------: | --------------------------- | ----------------------------------------- |
+| 57.1% | 3.3ms |       4 | `processPromiseRejections`  | `node:internal/process/promises:439:34`   |
+| 42.9% | 2.5ms |       3 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35` |
+
 ##### `FSReqCallback` (`<unknown>`)
 
 |     % |  Time | Samples | Caller     | Location         |
@@ -2497,31 +2507,23 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 28.6% | 1.6ms |       2 | `readFile` | `node:fs:362:18` |
 | 14.3% | 0.8ms |       1 | `writev`   | `node:fs:940:16` |
 
-##### `ondata` (`node:internal/streams/readable:1007:18`)
-
-|     % |  Time | Samples | Caller     | Location                                 |
-| ----: | ----: | ------: | ---------- | ---------------------------------------- |
-| 57.1% | 3.3ms |       4 | `emit`     | `node:events:465:44`                     |
-| 28.6% | 1.6ms |       2 | `flow`     | `node:internal/streams/readable:1280:14` |
-| 14.3% | 0.8ms |       1 | `addChunk` | `node:internal/streams/readable:550:18`  |
-
 ##### `writeBuffer` (`<unknown>`)
 
 |      % |  Time | Samples | Caller  | Location         |
 | -----: | ----: | ------: | ------- | ---------------- |
 | 100.0% | 5.7ms |       7 | `write` | `node:fs:811:15` |
 
-##### `readPackageJSON` (`<unknown>`)
-
-|      % |  Time | Samples | Caller | Location                                           |
-| -----: | ----: | ------: | ------ | -------------------------------------------------- |
-| 100.0% | 4.1ms |       5 | `read` | `node:internal/modules/package_json_reader:107:14` |
-
 ##### `fstat` (`<unknown>`)
 
 |      % |  Time | Samples | Caller              | Location         |
 | -----: | ----: | ------: | ------------------- | ---------------- |
 | 100.0% | 4.1ms |       5 | `readFileAfterOpen` | `node:fs:294:27` |
+
+##### `readPackageJSON` (`<unknown>`)
+
+|      % |  Time | Samples | Caller | Location                                           |
+| -----: | ----: | ------: | ------ | -------------------------------------------------- |
+| 100.0% | 4.1ms |       5 | `read` | `node:internal/modules/package_json_reader:107:14` |
 
 ##### `read` (`<unknown>`)
 
@@ -2548,11 +2550,11 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------: | ------------- | ----------- |
 | 100.0% | 1.6ms |       2 | `(anonymous)` | `<unknown>` |
 
-##### `runMicrotasks` (`<unknown>`)
+##### `_next0` (`<unknown>`)
 
-|      % |  Time | Samples | Caller                      | Location                                  |
-| -----: | ----: | ------: | --------------------------- | ----------------------------------------- |
-| 100.0% | 0.8ms |       1 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35` |
+|      % |  Time | Samples | Caller    | Location    |
+| -----: | ----: | ------: | --------- | ----------- |
+| 100.0% | 0.8ms |       1 | `_resume` | `<unknown>` |
 
 ### Total time
 
@@ -2566,20 +2568,20 @@ Functions with the most time spent within the function and its callees. Every va
 | 19.3% |   1.09s |   1,331 | `processResource`           | `../node_modules/webpack/lib/module/NormalModule.js:1572:22`         |
 | 19.2% |   1.08s |   1,324 | `(anonymous)`               | `../node_modules/webpack/lib/loaders/LoaderRunner.js:627:55`         |
 | 16.2% | 917.5ms |   1,120 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35`                            |
-| 15.5% | 879.0ms |   1,073 | `processResult`             | `../node_modules/webpack/lib/module/NormalModule.js:1466:25`         |
-| 15.5% | 879.0ms |   1,073 | `(anonymous)`               | `../node_modules/webpack/lib/module/NormalModule.js:1652:4`          |
 | 15.5% | 879.0ms |   1,073 | `(anonymous)`               | `../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`        |
-| 15.5% | 877.4ms |   1,071 | `finishResult`              | `../node_modules/webpack/lib/module/NormalModule.js:1501:24`         |
+| 15.5% | 879.0ms |   1,073 | `(anonymous)`               | `../node_modules/webpack/lib/module/NormalModule.js:1652:4`          |
+| 15.5% | 879.0ms |   1,073 | `processResult`             | `../node_modules/webpack/lib/module/NormalModule.js:1466:25`         |
 | 15.5% | 877.4ms |   1,071 | `(anonymous)`               | `../node_modules/webpack/lib/module/NormalModule.js:1482:5`          |
+| 15.5% | 877.4ms |   1,071 | `finishResult`              | `../node_modules/webpack/lib/module/NormalModule.js:1501:24`         |
 | 15.5% | 874.9ms |   1,068 | `(anonymous)`               | `../node_modules/webpack/lib/module/NormalModule.js:1854:67`         |
 | 15.4% | 874.1ms |   1,067 | `(anonymous)`               | `../node_modules/webpack/lib/module/NormalModule.js:1992:38`         |
 | 15.1% | 856.9ms |   1,046 | `_parseAndWalk`             | `../node_modules/webpack/lib/javascript/JavascriptParser.js:8729:15` |
 | 15.1% | 856.9ms |   1,046 | `parse`                     | `../node_modules/webpack/lib/javascript/JavascriptParser.js:8692:7`  |
 | 12.1% | 687.3ms |     839 | `(anonymous)`               | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`        |
-| 12.0% | 677.5ms |     827 | `traceSync`                 | `node:diagnostics_channel:320:12`                                    |
-| 12.0% | 677.5ms |     827 | `wrapModuleLoad`            | `node:internal/modules/cjs/loader:228:24`                            |
 | 12.0% | 677.5ms |     827 | `(anonymous)`               | `node:internal/modules/cjs/loader:1437:36`                           |
 | 12.0% | 677.5ms |     827 | `require`                   | `node:internal/modules/helpers:134:19`                               |
+| 12.0% | 677.5ms |     827 | `traceSync`                 | `node:diagnostics_channel:320:12`                                    |
+| 12.0% | 677.5ms |     827 | `wrapModuleLoad`            | `node:internal/modules/cjs/loader:228:24`                            |
 
 #### Categories
 
@@ -2598,11 +2600,11 @@ Categories accounting for at least 1.0% of self time.
 | 20.3% |   1.15s |   1,404 | `iterateNormalLoaders`     | `../node_modules/webpack/lib/loaders/LoaderRunner.js:551:30`         |
 | 19.3% |   1.09s |   1,331 | `processResource`          | `../node_modules/webpack/lib/module/NormalModule.js:1572:22`         |
 | 19.2% |   1.08s |   1,324 | `(anonymous)`              | `../node_modules/webpack/lib/loaders/LoaderRunner.js:627:55`         |
-| 15.5% | 879.0ms |   1,073 | `processResult`            | `../node_modules/webpack/lib/module/NormalModule.js:1466:25`         |
-| 15.5% | 879.0ms |   1,073 | `(anonymous)`              | `../node_modules/webpack/lib/module/NormalModule.js:1652:4`          |
 | 15.5% | 879.0ms |   1,073 | `(anonymous)`              | `../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`        |
-| 15.5% | 877.4ms |   1,071 | `finishResult`             | `../node_modules/webpack/lib/module/NormalModule.js:1501:24`         |
+| 15.5% | 879.0ms |   1,073 | `(anonymous)`              | `../node_modules/webpack/lib/module/NormalModule.js:1652:4`          |
+| 15.5% | 879.0ms |   1,073 | `processResult`            | `../node_modules/webpack/lib/module/NormalModule.js:1466:25`         |
 | 15.5% | 877.4ms |   1,071 | `(anonymous)`              | `../node_modules/webpack/lib/module/NormalModule.js:1482:5`          |
+| 15.5% | 877.4ms |   1,071 | `finishResult`             | `../node_modules/webpack/lib/module/NormalModule.js:1501:24`         |
 | 15.5% | 874.9ms |   1,068 | `(anonymous)`              | `../node_modules/webpack/lib/module/NormalModule.js:1854:67`         |
 | 15.4% | 874.1ms |   1,067 | `(anonymous)`              | `../node_modules/webpack/lib/module/NormalModule.js:1992:38`         |
 | 15.1% | 856.9ms |   1,046 | `_parseAndWalk`            | `../node_modules/webpack/lib/javascript/JavascriptParser.js:8729:15` |
@@ -2621,10 +2623,10 @@ Categories accounting for at least 1.0% of self time.
 |     % |    Time | Samples | Function                    | Location                                   |
 | ----: | ------: | ------: | --------------------------- | ------------------------------------------ |
 | 16.2% | 917.5ms |   1,120 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35`  |
-| 12.0% | 677.5ms |     827 | `traceSync`                 | `node:diagnostics_channel:320:12`          |
-| 12.0% | 677.5ms |     827 | `wrapModuleLoad`            | `node:internal/modules/cjs/loader:228:24`  |
 | 12.0% | 677.5ms |     827 | `(anonymous)`               | `node:internal/modules/cjs/loader:1437:36` |
 | 12.0% | 677.5ms |     827 | `require`                   | `node:internal/modules/helpers:134:19`     |
+| 12.0% | 677.5ms |     827 | `traceSync`                 | `node:diagnostics_channel:320:12`          |
+| 12.0% | 677.5ms |     827 | `wrapModuleLoad`            | `node:internal/modules/cjs/loader:228:24`  |
 | 12.0% | 676.7ms |     826 | `(anonymous)`               | `node:internal/modules/cjs/loader:1152:24` |
 | 11.6% | 657.0ms |     802 | `(anonymous)`               | `node:internal/modules/cjs/loader:1414:33` |
 | 11.6% | 654.6ms |     799 | `(anonymous)`               | `node:internal/modules/cjs/loader:1785:37` |
@@ -2656,14 +2658,14 @@ Categories accounting for at least 1.0% of self time.
 | 0.6% |  36.0ms |      44 | `internalModuleStat`          | `<unknown>` |
 | 0.5% |  27.0ms |      33 | `_next1`                      | `<unknown>` |
 | 0.4% |  24.6ms |      30 | `writeBuffers`                | `<unknown>` |
-| 0.3% |  17.2ms |      21 | `get File`                    | `<unknown>` |
 | 0.3% |  17.2ms |      21 | `(program)`                   | `<unknown>` |
+| 0.3% |  17.2ms |      21 | `get File`                    | `<unknown>` |
 | 0.3% |  16.4ms |      20 | `_next19`                     | `<unknown>` |
 | 0.3% |  16.4ms |      20 | `runInContext`                | `<unknown>` |
 | 0.2% |  11.5ms |      14 | `_next4`                      | `<unknown>` |
 | 0.2% |  10.7ms |      13 | `_next41`                     | `<unknown>` |
-| 0.2% |   9.8ms |      12 | `open`                        | `<unknown>` |
 | 0.2% |   9.8ms |      12 | `hrtime`                      | `<unknown>` |
+| 0.2% |   9.8ms |      12 | `open`                        | `<unknown>` |
 | 0.2% |   9.0ms |      11 | `lstat`                       | `<unknown>` |
 
 ##### Garbage collector
@@ -2713,11 +2715,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ---: | ----: | ------: | -------------- | ----------------------------------------- |
 | 0.7% | 6.6ms |       8 | `runNextTicks` | `node:internal/process/task_queues:63:22` |
 
-##### `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`)
+##### `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`)
 
-|      % |    Time | Samples | Caller        | Location                                                    |
-| -----: | ------: | ------: | ------------- | ----------------------------------------------------------- |
-| 100.0% | 879.0ms |   1,073 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1652:4` |
+|      % |    Time | Samples | Caller                 | Location                                                     |
+| -----: | ------: | ------: | ---------------------- | ------------------------------------------------------------ |
+| 100.0% | 879.0ms |   1,073 | `iterateNormalLoaders` | `../node_modules/webpack/lib/loaders/LoaderRunner.js:551:30` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1652:4`)
 
@@ -2725,23 +2727,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | ------------- | ------------------------------------------------------------- |
 | 100.0% | 879.0ms |   1,073 | `(anonymous)` | `../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56` |
 
-##### `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`)
-
-|      % |    Time | Samples | Caller                 | Location                                                     |
-| -----: | ------: | ------: | ---------------------- | ------------------------------------------------------------ |
-| 100.0% | 879.0ms |   1,073 | `iterateNormalLoaders` | `../node_modules/webpack/lib/loaders/LoaderRunner.js:551:30` |
-
-##### `finishResult` (`../node_modules/webpack/lib/module/NormalModule.js:1501:24`)
+##### `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`)
 
 |      % |    Time | Samples | Caller        | Location                                                    |
 | -----: | ------: | ------: | ------------- | ----------------------------------------------------------- |
-| 100.0% | 877.4ms |   1,071 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1482:5` |
+| 100.0% | 879.0ms |   1,073 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1652:4` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1482:5`)
 
 |      % |    Time | Samples | Caller        | Location    |
 | -----: | ------: | ------: | ------------- | ----------- |
 | 100.0% | 877.4ms |   1,071 | `(anonymous)` | `<unknown>` |
+
+##### `finishResult` (`../node_modules/webpack/lib/module/NormalModule.js:1501:24`)
+
+|      % |    Time | Samples | Caller        | Location                                                    |
+| -----: | ------: | ------: | ------------- | ----------------------------------------------------------- |
+| 100.0% | 877.4ms |   1,071 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1482:5` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1854:67`)
 
@@ -2774,20 +2776,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 67.1% | 461.2ms |     563 | `(anonymous)` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1621:3` |
 | 27.2% | 186.8ms |     228 | `(anonymous)` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:1527:4` |
 | 17.8% | 122.1ms |     149 | `(anonymous)` | `<unknown>`                                                         |
-|  1.5% |  10.7ms |      13 | `_next41`     | `<unknown>`                                                         |
 |  1.5% |  10.7ms |      13 | `_next2`      | `<unknown>`                                                         |
-
-##### `traceSync` (`node:diagnostics_channel:320:12`)
-
-|      % |    Time | Samples | Caller           | Location                                  |
-| -----: | ------: | ------: | ---------------- | ----------------------------------------- |
-| 100.0% | 677.5ms |     827 | `wrapModuleLoad` | `node:internal/modules/cjs/loader:228:24` |
-
-##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`)
-
-|      % |    Time | Samples | Caller        | Location                                   |
-| -----: | ------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 677.5ms |     827 | `(anonymous)` | `node:internal/modules/cjs/loader:1437:36` |
+|  1.5% |  10.7ms |      13 | `_next41`     | `<unknown>`                                                         |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1437:36`)
 
@@ -2804,6 +2794,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 30.7% | 208.1ms |     254 | `loadLoader`                  | `../node_modules/webpack/lib/loaders/loadLoader.js:72:20`             |
 | 23.6% | 159.8ms |     195 | `(anonymous)`                 | `../node_modules/@babel/preset-env/lib/filter-items.js:1:1`           |
 | 23.3% | 158.1ms |     193 | `(anonymous)`                 | `../node_modules/@babel/preset-env/lib/available-plugins.js:1:1`      |
+
+##### `traceSync` (`node:diagnostics_channel:320:12`)
+
+|      % |    Time | Samples | Caller           | Location                                  |
+| -----: | ------: | ------: | ---------------- | ----------------------------------------- |
+| 100.0% | 677.5ms |     827 | `wrapModuleLoad` | `node:internal/modules/cjs/loader:228:24` |
+
+##### `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`)
+
+|      % |    Time | Samples | Caller        | Location                                   |
+| -----: | ------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 677.5ms |     827 | `(anonymous)` | `node:internal/modules/cjs/loader:1437:36` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1152:24`)
 
@@ -2911,8 +2913,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Samples | Caller                      | Location                                  |
 | ----: | ------: | ------: | --------------------------- | ----------------------------------------- |
 | 99.3% | 233.5ms |     285 | `flow`                      | `node:internal/streams/readable:1280:14`  |
-|  0.3% |   0.8ms |       1 | `resume_`                   | `node:internal/streams/readable:1254:17`  |
 |  0.3% |   0.8ms |       1 | `processTicksAndRejections` | `node:internal/process/task_queues:72:35` |
+|  0.3% |   0.8ms |       1 | `resume_`                   | `node:internal/streams/readable:1254:17`  |
 
 ##### `emit` (`node:events:465:44`)
 
@@ -2921,8 +2923,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 81.1% | 158.1ms |     193 | `Readable.read` | `node:internal/streams/readable:647:35` |
 | 10.1% |  19.7ms |      24 | `afterWrite`    | `node:internal/streams/writable:699:20` |
 |  6.3% |  12.3ms |      15 | `addChunk`      | `node:internal/streams/readable:550:18` |
-|  0.4% |   0.8ms |       1 | `doEmitWarning` | `node:internal/process/warning:84:23`   |
-|  0.4% |   0.8ms |       1 | `onConstruct`   | `node:internal/streams/destroy:272:23`  |
+|  0.4% |   0.8ms |       1 | `(anonymous)`   | `node:internal/worker:267:35`           |
+|  0.4% |   0.8ms |       1 | `(anonymous)`   | `node:internal/worker:300:12`           |
 
 ##### `_next0` (`<unknown>`)
 
@@ -3052,18 +3054,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | --------- | ----------- |
 | 100.0% | 10.7ms |      13 | `_next19` | `<unknown>` |
 
+##### `hrtime` (`<unknown>`)
+
+|      % |  Time | Samples | Caller   | Location                                 |
+| -----: | ----: | ------: | -------- | ---------------------------------------- |
+| 100.0% | 9.8ms |      12 | `hrtime` | `node:internal/process/per_thread:81:16` |
+
 ##### `open` (`<unknown>`)
 
 |     % |  Time | Samples | Caller     | Location         |
 | ----: | ----: | ------: | ---------- | ---------------- |
 | 83.3% | 8.2ms |      10 | `readFile` | `node:fs:362:18` |
 | 16.7% | 1.6ms |       2 | `open`     | `node:fs:532:14` |
-
-##### `hrtime` (`<unknown>`)
-
-|      % |  Time | Samples | Caller   | Location                                 |
-| -----: | ----: | ------: | -------- | ---------------------------------------- |
-| 100.0% | 9.8ms |      12 | `hrtime` | `node:internal/process/per_thread:81:16` |
 
 ##### `lstat` (`<unknown>`)
 
@@ -3115,12 +3117,11 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  5.9% |  54.1ms |      66 | `(anonymous)`     | `../node_modules/webpack/lib/Compiler.js:1684:23`                      |
 |  4.1% |  37.7ms |      46 | `runDispatch`     | `../node_modules/enhanced-resolve/lib/CachedInputFileSystem.js:110:21` |
 
-##### `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`)
+##### `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`)
 
-|     % |    Time | Samples | Callee                | Location                                     |
-| ----: | ------: | ------: | --------------------- | -------------------------------------------- |
-| 94.3% | 829.1ms |   1,012 | `(anonymous)`         | `<unknown>`                                  |
-|  5.7% |  50.0ms |      61 | `CALL_ASYNC_DELEGATE` | `../node_modules/tapable/lib/Hook.js:156:29` |
+|      % |    Time | Samples | Callee        | Location                                                    |
+| -----: | ------: | ------: | ------------- | ----------------------------------------------------------- |
+| 100.0% | 879.0ms |   1,073 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1652:4` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1652:4`)
 
@@ -3128,11 +3129,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------: | --------------- | ------------------------------------------------------------ |
 | 100.0% | 879.0ms |   1,073 | `processResult` | `../node_modules/webpack/lib/module/NormalModule.js:1466:25` |
 
-##### `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`)
+##### `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`)
 
-|      % |    Time | Samples | Callee        | Location                                                    |
-| -----: | ------: | ------: | ------------- | ----------------------------------------------------------- |
-| 100.0% | 879.0ms |   1,073 | `(anonymous)` | `../node_modules/webpack/lib/module/NormalModule.js:1652:4` |
+|     % |    Time | Samples | Callee                | Location                                     |
+| ----: | ------: | ------: | --------------------- | -------------------------------------------- |
+| 94.3% | 829.1ms |   1,012 | `(anonymous)`         | `<unknown>`                                  |
+|  5.7% |  50.0ms |      61 | `CALL_ASYNC_DELEGATE` | `../node_modules/tapable/lib/Hook.js:156:29` |
+
+##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1482:5`)
+
+|      % |    Time | Samples | Callee         | Location                                                     |
+| -----: | ------: | ------: | -------------- | ------------------------------------------------------------ |
+| 100.0% | 877.4ms |   1,071 | `finishResult` | `../node_modules/webpack/lib/module/NormalModule.js:1501:24` |
 
 ##### `finishResult` (`../node_modules/webpack/lib/module/NormalModule.js:1501:24`)
 
@@ -3140,12 +3148,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | ----: | ------: | ------: | -------------- | ------------------------------------------------------------ |
 | 99.7% | 874.9ms |   1,068 | `(anonymous)`  | `../node_modules/webpack/lib/module/NormalModule.js:1854:67` |
 |  0.3% |   2.5ms |       3 | `createSource` | `../node_modules/webpack/lib/module/NormalModule.js:1411:14` |
-
-##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1482:5`)
-
-|      % |    Time | Samples | Callee         | Location                                                     |
-| -----: | ------: | ------: | -------------- | ------------------------------------------------------------ |
-| 100.0% | 877.4ms |   1,071 | `finishResult` | `../node_modules/webpack/lib/module/NormalModule.js:1501:24` |
 
 ##### `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1854:67`)
 
@@ -3188,6 +3190,20 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  8.3% |  57.3ms |      70 | `(anonymous)` | `../node_modules/webpack/lib/javascript/ConstPlugin.js:429:7`       |
 |  7.0% |  48.3ms |      59 | `(anonymous)` | `../node_modules/webpack/lib/javascript/JavascriptParser.js:2587:5` |
 
+##### `(anonymous)` (`node:internal/modules/cjs/loader:1437:36`)
+
+|      % |    Time | Samples | Callee             | Location                                  |
+| -----: | ------: | ------: | ------------------ | ----------------------------------------- |
+| 100.0% | 677.5ms |     827 | `wrapModuleLoad`   | `node:internal/modules/cjs/loader:228:24` |
+|   0.1% |   0.8ms |       1 | `(anonymous)`      | `node:internal/validators:162:40`         |
+|   0.1% |   0.8ms |       1 | `internalEndTimer` | `node:internal/util/debuglog:415:28`      |
+
+##### `require` (`node:internal/modules/helpers:134:19`)
+
+|      % |    Time | Samples | Callee        | Location                                   |
+| -----: | ------: | ------: | ------------- | ------------------------------------------ |
+| 100.0% | 677.5ms |     827 | `(anonymous)` | `node:internal/modules/cjs/loader:1437:36` |
+
 ##### `traceSync` (`node:diagnostics_channel:320:12`)
 
 |     % |    Time | Samples | Callee                       | Location                                   |
@@ -3201,20 +3217,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |      % |    Time | Samples | Callee      | Location                          |
 | -----: | ------: | ------: | ----------- | --------------------------------- |
 | 100.0% | 677.5ms |     827 | `traceSync` | `node:diagnostics_channel:320:12` |
-
-##### `(anonymous)` (`node:internal/modules/cjs/loader:1437:36`)
-
-|      % |    Time | Samples | Callee             | Location                                  |
-| -----: | ------: | ------: | ------------------ | ----------------------------------------- |
-| 100.0% | 677.5ms |     827 | `wrapModuleLoad`   | `node:internal/modules/cjs/loader:228:24` |
-|   0.1% |   0.8ms |       1 | `internalEndTimer` | `node:internal/util/debuglog:415:28`      |
-|   0.1% |   0.8ms |       1 | `(anonymous)`      | `node:internal/validators:162:40`         |
-
-##### `require` (`node:internal/modules/helpers:134:19`)
-
-|      % |    Time | Samples | Callee        | Location                                   |
-| -----: | ------: | ------: | ------------- | ------------------------------------------ |
-| 100.0% | 677.5ms |     827 | `(anonymous)` | `node:internal/modules/cjs/loader:1437:36` |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1152:24`)
 
@@ -3231,9 +3233,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Samples | Callee                           | Location                                   |
 | ----: | ------: | ------: | -------------------------------- | ------------------------------------------ |
 | 99.6% | 654.6ms |     799 | `(anonymous)`                    | `node:internal/modules/cjs/loader:1785:37` |
-|  0.4% |   2.5ms |       3 | `findLongestRegisteredExtension` | `node:internal/modules/cjs/loader:557:40`  |
-|  0.4% |   2.5ms |       3 | `(anonymous)`                    | `node:internal/modules/cjs/loader:1828:39` |
 |  0.4% |   2.5ms |       3 | `(anonymous)`                    | `node:internal/modules/cjs/loader:838:37`  |
+|  0.4% |   2.5ms |       3 | `(anonymous)`                    | `node:internal/modules/cjs/loader:1828:39` |
+|  0.4% |   2.5ms |       3 | `findLongestRegisteredExtension` | `node:internal/modules/cjs/loader:557:40`  |
 
 ##### `(anonymous)` (`node:internal/modules/cjs/loader:1785:37`)
 
@@ -3358,13 +3360,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `emit` (`node:events:465:44`)
 
-|     % |    Time | Samples | Callee                      | Location                                 |
-| ----: | ------: | ------: | --------------------------- | ---------------------------------------- |
-| 86.6% | 168.8ms |     206 | `ondata`                    | `node:internal/streams/readable:1007:18` |
-|  8.8% |  17.2ms |      21 | `pipeOnDrainFunctionResult` | `node:internal/streams/readable:1070:44` |
-|  0.4% |   0.8ms |       1 | `onWarning`                 | `node:internal/process/warning:90:19`    |
-|  0.4% |   0.8ms |       1 | `onceWrapper`               | `node:events:627:21`                     |
-|  0.4% |   0.8ms |       1 | `Readable.resume`           | `node:internal/streams/readable:1227:37` |
+|     % |    Time | Samples | Callee                      | Location                                             |
+| ----: | ------: | ------: | --------------------------- | ---------------------------------------------------- |
+| 86.6% | 168.8ms |     206 | `ondata`                    | `node:internal/streams/readable:1007:18`             |
+|  8.8% |  17.2ms |      21 | `pipeOnDrainFunctionResult` | `node:internal/streams/readable:1070:44`             |
+|  0.4% |   0.8ms |       1 | `Readable.resume`           | `node:internal/streams/readable:1227:37`             |
+|  0.4% |   0.8ms |       1 | `_onExit`                   | `../node_modules/jest-worker/build/index.js:1277:10` |
+|  0.4% |   0.8ms |       1 | `_onMessage`                | `../node_modules/jest-worker/build/index.js:1227:13` |
 
 ##### `_next0` (`<unknown>`)
 
@@ -3381,9 +3383,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Samples | Callee           | Location                                |
 | ----: | ------: | ------: | ---------------- | --------------------------------------- |
 | 95.2% | 163.0ms |     199 | `Writable.write` | `node:internal/streams/writable:504:36` |
-|  0.5% |   0.8ms |       1 | `pause`          | `node:internal/streams/readable:980:17` |
-|  0.5% |   0.8ms |       1 | `noop`           | `node:internal/util/debuglog:57:14`     |
 |  0.5% |   0.8ms |       1 | `_write`         | `node:internal/streams/writable:453:16` |
+|  0.5% |   0.8ms |       1 | `noop`           | `node:internal/util/debuglog:57:14`     |
+|  0.5% |   0.8ms |       1 | `pause`          | `node:internal/streams/readable:980:17` |
 
 ##### `Writable.write` (`node:internal/streams/writable:504:36`)
 
@@ -3427,8 +3429,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |   Time | Samples | Callee        | Location                                                             |
 | ----: | -----: | ------: | ------------- | -------------------------------------------------------------------- |
 | 78.7% | 39.3ms |      48 | `id`          | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:695:52`        |
-|  9.8% |  4.9ms |       6 | `(anonymous)` | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`        |
 |  9.8% |  4.9ms |       6 | `(anonymous)` | `../node_modules/enhanced-resolve/lib/ExtensionAliasPlugin.js:34:38` |
+|  9.8% |  4.9ms |       6 | `(anonymous)` | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`        |
 |  1.6% |  0.8ms |       1 | `id`          | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:675:56`        |
 
 ##### `_next2` (`<unknown>`)
@@ -3449,7 +3451,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 27.3% |  7.4ms |       9 | `(anonymous)` | `../node_modules/webpack/lib/Compilation.js:3869:47`                 |
 | 21.2% |  5.7ms |       7 | `(anonymous)` | `../node_modules/enhanced-resolve/lib/RootsPlugin.js:33:29`          |
 |  9.1% |  2.5ms |       3 | `(anonymous)` | `../node_modules/enhanced-resolve/lib/AppendPlugin.js:30:30`         |
-|  6.1% |  1.6ms |       2 | `id`          | `../node_modules/webpack/lib/debug/ProfilingPlugin.js:675:56`        |
+|  6.1% |  1.6ms |       2 | `(anonymous)` | `../node_modules/enhanced-resolve/lib/JoinRequestPlugin.js:28:35`    |
 
 ##### `get File` (`<unknown>`)
 
@@ -3502,12 +3504,12 @@ Call stacks with the most time spent in their leaf frame.
 | 0.2% | 12.3ms |      15 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `parser` (`../node_modules/webpack/lib/html/syntax.js:33:16`) ← `get parser` (63:12) ← `(anonymous)` (`../node_modules/webpack/lib/html/HtmlParser.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/webpack/lib/html/HtmlModulesPlugin.js:49:34`) ← `get` (`../node_modules/webpack/lib/util/lazyModule.js:31:14`) ← `(anonymous)` (`../node_modules/webpack/lib/util/preloadModuleType.js:28:31`) ← `(anonymous)` (27:28) ← `id` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:675:56`) ← `(anonymous)` ← `CALL_ASYNC_DELEGATE` (`../node_modules/tapable/lib/Hook.js:156:29`) ← `_prepareModuleType` (`../node_modules/webpack/lib/module/NormalModuleFactory.js:1958:20`) ← `(anonymous)` (1094:44) ← `(anonymous)` (501:40) ← `(anonymous)` (1194:7) ← `resolveRequestArray` (1813:21) ← `(anonymous)` (973:43) ← `(anonymous)` (501:40) ← `(anonymous)` (1246:8) ← `(anonymous)` (1450:4) ← `finishResolved` (`../node_modules/enhanced-resolve/lib/Resolver.js:1057:26`) ← `(anonymous)` (1146:60) ← `(anonymous)` (1281:50) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/DescriptionFilePlugin.js:90:9`) ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/DescriptionFilePlugin.js:90:9`) ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/Resolver.js:1264:53`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/ResultPlugin.js:30:59`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/ResultPlugin.js:25:4`) ← `(anonymous)` ← `doResolve` (`../node_modules/enhanced-resolve/lib/Resolver.js:1198:11`) ← `(anonymous)` (`../node_modules/enhanced-resolve/lib/NextPlugin.js:28:28`) ← `_next0` ← `_resume` ← `(anonymous)` ← `finish` (`../node_modules/enhanced-resolve/lib/SymlinkPlugin.js:81:20`) ← `walk` (154:18) ← `(anonymous)` (194:30) ← `runCallbacks` (`../node_modules/enhanced-resolve/lib/CachedInputFileSystem.js:48:22`) ← `(anonymous)` (487:5) ← `(anonymous)` (`node:fs:187:10`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 0.2% | 11.5ms |      14 | `analyzeScope` (`../node_modules/webpack/lib/javascript/ScopeAnalyzer.js:1161:22`) ← `_analyseModule` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:3286:16`) ← `codeGeneration` (1922:16) ← `_codeGenerationModule` (`../node_modules/webpack/lib/Compilation.js:4773:23`) ← `(anonymous)` (4680:5) ← `dispatch` (`../node_modules/webpack/lib/util/async.js:109:19`) ← `eachLimit` (98:19) ← `runIteration` (`../node_modules/webpack/lib/Compilation.js:4670:24`) ← `_runCodeGenerationJobs` (4617:24) ← `codeGeneration` (4434:16) ← `(anonymous)` (4202:5) ← `(anonymous)` ← `args.<computed>` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:709:18`) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 0.2% | 11.5ms |      14 | `findIdentifiers` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:153:25`) ← `codeGeneration` (1922:16) ← `_codeGenerationModule` (`../node_modules/webpack/lib/Compilation.js:4773:23`) ← `(anonymous)` (4680:5) ← `dispatch` (`../node_modules/webpack/lib/util/async.js:109:19`) ← `eachLimit` (98:19) ← `runIteration` (`../node_modules/webpack/lib/Compilation.js:4670:24`) ← `_runCodeGenerationJobs` (4617:24) ← `codeGeneration` (4434:16) ← `(anonymous)` (4202:5) ← `(anonymous)` ← `args.<computed>` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:709:18`) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| 0.2% |  9.8ms |      12 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `process` (`../node_modules/webpack/lib/config/WebpackOptionsApply.js:104:9`) ← `createCompiler` (`../node_modules/webpack/lib/webpack.js:159:24`) ← `create` (282:17) ← `webpack` (281:17) ← `f` (`../node_modules/webpack/lib/index.js:150:12`) ← `createCompiler` (`../node_modules/webpack-cli/lib/webpack-cli.js:1906:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 0.2% |  9.8ms |      12 | `_pushString` (`../node_modules/chrome-trace-event/dist/trace-event.js:92:16`) ← `(anonymous)` (127:16) ← `end` (117:8) ← `(anonymous)` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`) ← `(anonymous)` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1621:3`) ← `_withNodeIds` (4003:14) ← `callPathTap` (1615:21) ← `fn` (1681:10) ← `(anonymous)` ← `_walkStatementNode` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:4959:20`) ← `_walkStatementsNode` (4933:21) ← `_walkBlockStatementNode` (5053:25) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkFunctionNode` (5924:19) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkStatementsNode` (4933:21) ← `_parseAndWalk` (8729:15) ← `parse` (8692:7) ← `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1992:38`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1854:67`) ← `finishResult` (1501:24) ← `(anonymous)` (1482:5) ← `(anonymous)` ← `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`) ← `(anonymous)` (1652:4) ← `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`) ← `iterateNormalLoaders` (551:30) ← `(anonymous)` (627:55) ← `processResource` (`../node_modules/webpack/lib/module/NormalModule.js:1572:22`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 0.2% |  9.8ms |      12 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `process` (`../node_modules/webpack/lib/config/WebpackOptionsApply.js:104:9`) ← `createCompiler` (`../node_modules/webpack/lib/webpack.js:159:24`) ← `create` (282:17) ← `webpack` (281:17) ← `f` (`../node_modules/webpack/lib/index.js:150:12`) ← `createCompiler` (`../node_modules/webpack-cli/lib/webpack-cli.js:1906:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | 0.2% |  9.0ms |      11 | `(anonymous)` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`) ← `(anonymous)` ← `CALL_DELEGATE` (`../node_modules/tapable/lib/Hook.js:148:23`) ← `newCompilation` (`../node_modules/webpack/lib/Compiler.js:1621:16`) ← `(anonymous)` (1665:46) ← `(anonymous)` ← `CALL_ASYNC_DELEGATE` (`../node_modules/tapable/lib/Hook.js:156:29`) ← `compile` (`../node_modules/webpack/lib/Compiler.js:1663:9`) ← `(anonymous)` (752:23) ← `(anonymous)` ← `CALL_ASYNC_DELEGATE` (`../node_modules/tapable/lib/Hook.js:156:29`) ← `readRecords` (`../node_modules/webpack/lib/Compiler.js:1435:13`) ← `(anonymous)` (749:36) ← `(anonymous)` ← `CALL_ASYNC_DELEGATE` (`../node_modules/tapable/lib/Hook.js:156:29`) ← `(anonymous)` (`../node_modules/webpack/lib/Compiler.js:746:41`) ← `(anonymous)` ← `CALL_ASYNC_DELEGATE` (`../node_modules/tapable/lib/Hook.js:156:29`) ← `run` (`../node_modules/webpack/lib/Compiler.js:745:15`) ← `run` (633:5) ← `webpack` (`../node_modules/webpack/lib/webpack.js:281:17`) ← `f` (`../node_modules/webpack/lib/index.js:150:12`) ← `createCompiler` (`../node_modules/webpack-cli/lib/webpack-cli.js:1906:25`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| 0.2% |  9.0ms |      11 | `FastBuffer` (`node:internal/buffer:960:14`) ← `createUnsafeBuffer` (1094:28) ← `createPool` (`node:buffer:155:20`) ← `fromStringFast` (447:24) ← `fromString` (480:20) ← `from` (298:28) ← `_write` (`node:internal/streams/writable:453:16`) ← `Writable.write` (504:36) ← `ondata` (`node:internal/streams/readable:1007:18`) ← `emit` (`node:events:465:44`) ← `Readable.read` (`node:internal/streams/readable:647:35`) ← `flow` (1280:14) ← `resume_` (1254:17) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.2% |  9.0ms |      11 | `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:753:9`) ← `each` (`../node_modules/webpack/lib/util/async.js:45:14`) ← `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:683:7`) ← `done` (`../node_modules/webpack/lib/util/async.js:53:15`) ← `(anonymous)` (18:9) ← `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:537:9`) ← `(anonymous)` (`../node_modules/webpack/lib/cache/Cache.js:101:59`) ← `(anonymous)` ← `get` (`../node_modules/webpack/lib/cache/Cache.js:98:5`) ← `get` (`../node_modules/webpack/lib/cache/CacheFacade.js:141:5`) ← `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:499:7`) ← `each` (`../node_modules/webpack/lib/util/async.js:45:14`) ← `(anonymous)` (`../node_modules/webpack/lib/devtool/SourceMapDevToolPlugin.js:457:5`) ← `fn` (`../node_modules/webpack/lib/Compilation.js:874:12`) ← `id` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:695:52`) ← `id` (695:52) ← `_next3` ← `(anonymous)` ← `runMicrotasks` ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| 0.2% |  9.0ms |      11 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `152` (`./index.html:6:1`) ← `__webpack_require__` (30:39) ← `(anonymous)` (2:11) ← `(anonymous)` (1:1) ← `runInContext` ← `runInContext` (`node:vm:140:15`) ← `evaluateCompilationResult` (`../node_modules/html-webpack-plugin/index.js:618:28`) ← `(anonymous)` (1383:62) ← `runMicrotasks` ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 0.2% |  9.0ms |      11 | `FastBuffer` (`node:internal/buffer:960:14`) ← `createUnsafeBuffer` (1094:28) ← `createPool` (`node:buffer:155:20`) ← `fromStringFast` (447:24) ← `fromString` (480:20) ← `from` (298:28) ← `_write` (`node:internal/streams/writable:453:16`) ← `Writable.write` (504:36) ← `ondata` (`node:internal/streams/readable:1007:18`) ← `emit` (`node:events:465:44`) ← `Readable.read` (`node:internal/streams/readable:647:35`) ← `flow` (1280:14) ← `resume_` (1254:17) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.2% |  9.0ms |      11 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/template/lib/parse.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/template/lib/string.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/template/lib/builder.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/template/lib/index.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/helper-wrap-function/lib/index.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/helper-remap-async-to-generator/lib/index.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/plugin-transform-async-generator-functions/lib/index.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/preset-env/lib/available-plugins.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/preset-env/lib/filter-items.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `(anonymous)` (`../node_modules/@babel/preset-env/lib/index.js:1:1`) ← `(anonymous)` (`node:internal/modules/cjs/loader:1638:37`) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `Object.defineProperty.value` (`../node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:54:41`) ← `loadCjsDefault` (`../node_modules/@babel/core/lib/config/files/module-types.js:49:24`) ← `loadCodeDefault` (91:26) ← `requireModule` (`../node_modules/@babel/core/lib/config/files/plugins.js:204:24`) ← `loadPreset` (64:21) ← `createDescriptor` (`../node_modules/@babel/core/lib/config/config-descriptors.js:110:27`) ← `step` (`../node_modules/gensync/index.js:258:17`) ← `evaluateAsync` (257:23) ← `(anonymous)` (43:23) ← `async` (33:22) ← `(anonymous)` (206:52) ← `createDescriptors` (`../node_modules/@babel/core/lib/config/config-descriptors.js:101:28`) ← `createPresetDescriptors` (95:34) ← `(anonymous)` (56:93) ← `(anonymous)` (`../node_modules/@babel/core/lib/gensync-utils/async.js:20:43`) ← `step` (`../node_modules/gensync/index.js:258:17`) ← `evaluateAsync` (257:23) ← `errback` (96:22) ← `errback` (`../node_modules/@babel/core/lib/gensync-utils/async.js:63:21`) ← `async` (`../node_modules/gensync/index.js:184:20`) ← `(anonymous)` (206:52) ← `cachedFunction` (`../node_modules/@babel/core/lib/config/caching.js:42:34`) ← `mergeChainOpts` (`../node_modules/@babel/core/lib/config/config-chain.js:343:25`) ← `chainWalker` (256:31) ← `buildRootChain` (53:25) ← `loadPrivatePartialConfig` (`../node_modules/@babel/core/lib/config/partial.js:47:35`) ← `loadPartialConfig` (105:28) ← `step` (`../node_modules/gensync/index.js:258:17`) ← `evaluateAsync` (257:23) ← `(anonymous)` (92:26) ← `async` (91:20) ← `Object.defineProperty.value` (`../node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:45:41`) ← `loadPartialConfigAsync` (`../node_modules/@babel/core/lib/config/index.js:33:32`) ← `loader` (`../node_modules/babel-loader/lib/index.js:109:22`) ← `webpackLoader` (91:34) ← `LOADER_EXECUTION` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:479:44`) ← `runSyncOrAsync` (430:24) ← `iterateNormalLoaders` (551:30) ← `(anonymous)` (627:55) ← `processResource` (`../node_modules/webpack/lib/module/NormalModule.js:1572:22`) |
+| 0.2% |  9.0ms |      11 | `wrapSafe` (`node:internal/modules/cjs/loader:1578:18`) ← `(anonymous)` (1638:37) ← `(anonymous)` (1785:37) ← `(anonymous)` (1414:33) ← `(anonymous)` (1152:24) ← `traceSync` (`node:diagnostics_channel:320:12`) ← `wrapModuleLoad` (`node:internal/modules/cjs/loader:228:24`) ← `(anonymous)` (1437:36) ← `require` (`node:internal/modules/helpers:134:19`) ← `152` (`./index.html:6:1`) ← `__webpack_require__` (30:39) ← `(anonymous)` (2:11) ← `(anonymous)` (1:1) ← `runInContext` ← `runInContext` (`node:vm:140:15`) ← `evaluateCompilationResult` (`../node_modules/html-webpack-plugin/index.js:618:28`) ← `(anonymous)` (1383:62) ← `runMicrotasks` ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 0.1% |  8.2ms |      10 | `_write` (`node:internal/streams/writable:453:16`) ← `Writable.write` (504:36) ← `ondata` (`node:internal/streams/readable:1007:18`) ← `emit` (`node:events:465:44`) ← `Readable.read` (`node:internal/streams/readable:647:35`) ← `flow` (1280:14) ← `resume_` (1254:17) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| 0.1% |  8.2ms |      10 | `codeGeneration` (`../node_modules/webpack/lib/optimize/ConcatenatedModule.js:1922:16`) ← `_codeGenerationModule` (`../node_modules/webpack/lib/Compilation.js:4773:23`) ← `(anonymous)` (4680:5) ← `dispatch` (`../node_modules/webpack/lib/util/async.js:109:19`) ← `eachLimit` (98:19) ← `runIteration` (`../node_modules/webpack/lib/Compilation.js:4670:24`) ← `_runCodeGenerationJobs` (4617:24) ← `codeGeneration` (4434:16) ← `(anonymous)` (4202:5) ← `(anonymous)` ← `args.<computed>` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:709:18`) ← `processTicksAndRejections` (`node:internal/process/task_queues:72:35`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 0.1% |  8.2ms |      10 | `asBool` (`../node_modules/webpack/lib/javascript/BasicEvaluatedExpression.js:600:8`) ← `handleStrictEqualityComparison` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1037:40`) ← `(anonymous)` (2648:5) ← `(anonymous)` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`) ← `(anonymous)` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1527:4`) ← `(anonymous)` ← `_evaluateNode` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:8552:15`) ← `evaluateExpression` (8408:20) ← `(anonymous)` (`../node_modules/webpack/lib/javascript/ConstPlugin.js:429:7`) ← `(anonymous)` (`../node_modules/webpack/lib/debug/ProfilingPlugin.js:720:47`) ← `(anonymous)` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:1621:3`) ← `_withNodeIds` (4003:14) ← `callPathTap` (1615:21) ← `fn` (1681:10) ← `(anonymous)` ← `_callNode` (`../node_modules/webpack/lib/javascript/JavascriptParser.js:6491:11`) ← `_walkLogicalExpressionNode` (5472:28) ← `_walkExpressionNode` (5313:21) ← `_walkIfStatementNode` (5249:22) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkStatementsNode` (4933:21) ← `_walkBlockStatementNode` (5053:25) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkFunctionNode` (5924:19) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkStatementsNode` (4933:21) ← `_walkBlockStatementNode` (5053:25) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkFunctionNode` (5924:19) ← `_walkStatementOfTypeNode` (4980:26) ← `_walkStatementNode` (4959:20) ← `_walkStatementsNode` (4933:21) ← `_parseAndWalk` (8729:15) ← `parse` (8692:7) ← `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1992:38`) ← `(anonymous)` ← `(anonymous)` (`../node_modules/webpack/lib/module/NormalModule.js:1854:67`) ← `finishResult` (1501:24) ← `(anonymous)` (1482:5) ← `(anonymous)` ← `processResult` (`../node_modules/webpack/lib/module/NormalModule.js:1466:25`) ← `(anonymous)` (1652:4) ← `(anonymous)` (`../node_modules/webpack/lib/loaders/LoaderRunner.js:1002:56`) ← `iterateNormalLoaders` (551:30) ← `(anonymous)` (627:55) ← `processResource` (`../node_modules/webpack/lib/module/NormalModule.js:1572:22`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |

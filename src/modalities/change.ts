@@ -1,3 +1,4 @@
+import { subtractSums } from '../helpers/compare.ts'
 import { formatPercent } from '../helpers/format.ts'
 
 /**
@@ -14,10 +15,10 @@ export const formatChange = (
   current: number,
   formatDeltaMagnitude: (magnitude: number) => string,
 ): string => {
-  if (base === current) {
+  const delta = subtractSums(current, base)
+  if (delta === 0) {
     return ``
   }
-  const delta = current - base
   return ` (${formatSigned(delta, formatDeltaMagnitude(Math.abs(delta)))}, ${formatPercentChange(
     base,
     current,
@@ -31,7 +32,7 @@ export const formatPercentChange = (base: number, current: number): string => {
   if (current === 0) {
     return `removed`
   }
-  const change = (current - base) / Math.abs(base)
+  const change = subtractSums(current, base) / Math.abs(base)
   const magnitude = formatPercent(Math.abs(change))
   return magnitude === `<0.1%`
     ? // A signed below-resolution bound (i.e. `+<0.1%`) would read awkwardly.

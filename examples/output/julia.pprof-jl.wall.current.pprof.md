@@ -103,17 +103,17 @@ Categories accounting for at least 1.0% of self samples.
 |  0.5% |     150 | `iterate`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:75`   |
 |  0.4% |     118 | `#write#81`                                                                                                                                                                                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:73`   |
 |  0.4% |     115 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{String})`                                                                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:142`   |
-|  0.3% |      87 | `var\"#write#98\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)`                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340`  |
 |  0.3% |      87 | `getvalue`                                                                                                                                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215`  |
+|  0.3% |      87 | `var\"#write#98\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)`                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340`  |
 |  0.3% |      83 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                                     | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`    |
 |  0.3% |      76 | `getvalue`                                                                                                                                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl`      |
 |  0.1% |      37 | `iterate`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl`      |
 |  0.1% |      31 | `write(::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)`                                                                                                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340`  |
 |  0.1% |      26 | `getvalue(::Type{JSON3.Array}, ::Base.CodeUnits{UInt8, String}, ::SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}, ::Int64, ::UInt64)`                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:131`  |
 |  0.1% |      25 | `unescape(::JSON3.PointerString)`                                                                                                                                                                                                | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:48` |
-|  0.1% |      24 | `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)`                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`  |
 |  0.1% |      24 | `macro expansion`                                                                                                                                                                                                                | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:14`   |
 |  0.1% |      24 | `macro expansion`                                                                                                                                                                                                                | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:23`   |
+|  0.1% |      24 | `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)`                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`  |
 |  0.1% |      23 | `populateinds!(::JSON3.Object{Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})`                                                                                               | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:40`   |
 |  0.1% |      23 | `write(::StructTypes.BoolType, ::Vector{UInt8}, ::Int64, ::Int64, ::Bool)`                                                                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:209`  |
 |  0.1% |      20 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`    |
@@ -302,6 +302,12 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ------------------------------------------------------------------------------------------ |
 | 100.0% |     100 | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/int.jl:418` |
 
+##### `getvalue` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215`)
+
+|      % | Samples | Location                                                           |
+| -----: | ------: | ------------------------------------------------------------------ |
+| 100.0% |      87 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215` |
+
 ##### `var\"#write#98\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340`)
 
 |     % | Samples | Location                                                           |
@@ -310,13 +316,7 @@ Lines with the largest contribution to each function's self samples.
 | 24.1% |      21 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:360` |
 | 13.8% |      12 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:351` |
 |  9.2% |       8 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340` |
-|  1.1% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:352` |
-
-##### `getvalue` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215`)
-
-|      % | Samples | Location                                                           |
-| -----: | ------: | ------------------------------------------------------------------ |
-| 100.0% |      87 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215` |
+|  1.1% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:61`  |
 
 ##### `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
@@ -326,7 +326,7 @@ Lines with the largest contribution to each function's self samples.
 | 26.5% |      22 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
 |  7.2% |       6 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:93`  |
 |  3.6% |       3 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:101` |
-|  1.2% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:119` |
+|  1.2% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:91`  |
 
 ##### `unsafe_string` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/strings/string.jl:126`)
 
@@ -384,19 +384,11 @@ Lines with the largest contribution to each function's self samples.
 
 |     % | Samples | Location                                                             |
 | ----: | ------: | -------------------------------------------------------------------- |
-| 12.0% |       3 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:60`  |
 | 12.0% |       3 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:54`  |
+| 12.0% |       3 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:60`  |
 | 12.0% |       3 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:116` |
 |  4.0% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:56`  |
 |  4.0% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/strings.jl:58`  |
-
-##### `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`)
-
-|     % | Samples | Location                                                           |
-| ----: | ------: | ------------------------------------------------------------------ |
-| 79.2% |      19 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:236` |
-| 16.7% |       4 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224` |
-|  4.2% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:231` |
 
 ##### `macro expansion` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:14`)
 
@@ -409,6 +401,14 @@ Lines with the largest contribution to each function's self samples.
 |      % | Samples | Location                                                          |
 | -----: | ------: | ----------------------------------------------------------------- |
 | 100.0% |      24 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:23` |
+
+##### `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`)
+
+|     % | Samples | Location                                                           |
+| ----: | ------: | ------------------------------------------------------------------ |
+| 79.2% |      19 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:236` |
+| 16.7% |       4 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224` |
+|  4.2% |       1 | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:231` |
 
 ##### `populateinds!(::JSON3.Object{Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:40`)
 
@@ -593,8 +593,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | --------------- | ------------------------------------------------------------------------------------------- |
 | 94.0% |      94 | `string`        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:88`                           |
 |  4.0% |       4 | `promoteeltype` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:96`                           |
-|  1.0% |       1 | `\|`            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/int.jl:1058` |
 |  1.0% |       1 | `parsefrac`     | `../profiler-md-julia-depot/packages/Parsers/05lwR/src/floats.jl:496`                       |
+|  1.0% |       1 | `\|`            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/int.jl:1058` |
 
 ##### `length_continued` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/pointer.jl`)
 
@@ -602,18 +602,18 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------ | ----------------------------------------------------------------------------------------------------- |
 | 100.0% |      95 | `length(::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/strings/string.jl:540` |
 
+##### `getvalue` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215`)
+
+|      % | Samples | Caller    | Location                                                          |
+| -----: | ------: | --------- | ----------------------------------------------------------------- |
+| 100.0% |      87 | `iterate` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:81` |
+
 ##### `var\"#write#98\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340`)
 
 |     % | Samples | Caller                                                                         | Location                                                           |
 | ----: | ------: | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | 71.3% |      62 | `write(::StructTypes.StringType, ::Vector{UInt8}, ::Int64, ::Int64, ::String)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:340` |
 | 28.7% |      25 | `#write#79`                                                                    | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157` |
-
-##### `getvalue` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:215`)
-
-|      % | Samples | Caller    | Location                                                          |
-| -----: | ------: | --------- | ----------------------------------------------------------------- |
-| 100.0% |      87 | `iterate` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:81` |
 
 ##### `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
@@ -637,13 +637,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `getproperty` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base_compiler.jl:57`)
 
-|     % | Samples | Caller                                                     | Location                                                                                    |
-| ----: | ------: | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 50.0% |      38 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:331` |
-| 13.2% |      10 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:325` |
-|  6.6% |       5 | `ht_keyindex2_shorthash!(::Dict{Symbol, Int64}, ::Symbol)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:267` |
-|  6.6% |       5 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:327` |
-|  5.3% |       4 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:328` |
+|     % | Samples | Caller                                                     | Location                                                                                      |
+| ----: | ------: | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 50.0% |      38 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:331`   |
+| 13.2% |      10 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:325`   |
+|  6.6% |       5 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:327`   |
+|  6.6% |       5 | `ht_keyindex2_shorthash!(::Dict{Symbol, Int64}, ::Symbol)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/dict.jl:267`   |
+|  5.3% |       4 | `_setindex!`                                               | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/array.jl:1025` |
 
 ##### `==` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/promotion.jl:641`)
 
@@ -704,13 +704,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ---------- | ------------------------------------------------------------------ |
 | 100.0% |      25 | `getvalue` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:193` |
 
-##### `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`)
-
-|     % | Samples | Caller                                                                        | Location                                                           |
-| ----: | ------: | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| 79.2% |      19 | `write(::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224` |
-| 20.8% |       5 | `#write#79`                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157` |
-
 ##### `macro expansion` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:14`)
 
 |     % | Samples | Caller                                                                                                                                                                                                                           | Location                                                          |
@@ -724,6 +717,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | 95.8% |      23 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
 |  4.2% |       1 | `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)`  | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312` |
+
+##### `var\"#write#86\"(::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.write), ::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224`)
+
+|     % | Samples | Caller                                                                        | Location                                                           |
+| ----: | ------: | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 79.2% |      19 | `write(::StructTypes.NumberType, ::Vector{UInt8}, ::Int64, ::Int64, ::Int64)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:224` |
+| 20.8% |       5 | `#write#79`                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157` |
 
 ##### `populateinds!(::JSON3.Object{Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:40`)
 
@@ -764,14 +764,14 @@ Functions with the most samples collected within the function and its callees.
 |     % | Samples | Function                                                           | Location                                                                                                          |
 | ----: | ------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | 78.2% |  23,397 | `[unknown function]`                                               | `<unknown>`                                                                                                       |
-| 78.2% |  23,397 | `macro expansion`                                                  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82` |
+| 78.2% |  23,397 | `_include(::Function, ::Module, ::String)`                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`                   |
+| 78.2% |  23,397 | `_start()`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570`                     |
 | 78.2% |  23,397 | `capture_wall`                                                     | `./profile.jl:43`                                                                                                 |
 | 78.2% |  23,397 | `eval(::Module, ::Any)`                                            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:489`                       |
-| 78.2% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`                   |
-| 78.2% |  23,397 | `_include(::Function, ::Module, ::String)`                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`                   |
-| 78.2% |  23,397 | `include(::Module, ::String)`                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`                       |
 | 78.2% |  23,397 | `exec_options(::Base.JLOptions)`                                   | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`                     |
-| 78.2% |  23,397 | `_start()`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570`                     |
+| 78.2% |  23,397 | `include(::Module, ::String)`                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`                       |
+| 78.2% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`                   |
+| 78.2% |  23,397 | `macro expansion`                                                  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82` |
 | 78.2% |  23,395 | `parse_workload`                                                   | `./profile.jl:18`                                                                                                 |
 | 72.5% |  21,716 | `#write#58`                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:40`                                                 |
 | 53.5% |  16,009 | `write`                                                            | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:147`                                                |
@@ -780,9 +780,9 @@ Functions with the most samples collected within the function and its callees.
 | 22.1% |   6,623 | `_symbol`                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:1`                                                  |
 | 22.1% |   6,623 | `getvalue`                                                         | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:187`                                                |
 | 21.8% |   6,535 | `(no call stack)`                                                  | `<unknown>`                                                                                                       |
-| 19.1% |   5,703 | `foldl_impl`                                                       | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`                      |
-| 19.1% |   5,703 | `mapfoldl_impl`                                                    | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`                      |
 | 19.1% |   5,703 | `#mapfoldl#271`                                                    | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`                     |
+| 19.1% |   5,703 | `#mapreduce#275`                                                   | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`                     |
+| 19.1% |   5,703 | `#sum#278`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`                     |
 
 #### Categories
 
@@ -804,38 +804,38 @@ Categories accounting for at least 1.0% of self samples.
 | 11.3% |   3,388 | `getvalue`                                                                                                                                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:214` |
 | 10.4% |   3,115 | `iterate`                                                                                                                                                                                                                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:78`  |
 |  5.5% |   1,652 | `getindex`                                                                                                                                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:163` |
-|  4.3% |   1,291 | `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)`                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`   |
 |  4.3% |   1,291 | `read`                                                                                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`   |
-|  3.9% |   1,164 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`  |
-|  3.9% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)`                                             | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`  |
-|  3.9% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                                     | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`   |
+|  4.3% |   1,291 | `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)`                                                                                                       | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`   |
 |  3.9% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`   |
+|  3.9% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)`                                             | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`  |
 |  3.9% |   1,164 | `read!`                                                                                                                                                                                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`   |
-|  3.9% |   1,163 | `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)`  | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`  |
+|  3.9% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                                     | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`   |
+|  3.9% |   1,164 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`  |
+|  3.9% |   1,163 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)`                                              | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`  |
 
 ##### Standard library
 
 |     % | Samples | Function                                                           | Location                                                                                                          |
 | ----: | ------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 78.2% |  23,397 | `macro expansion`                                                  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82` |
-| 78.2% |  23,397 | `eval(::Module, ::Any)`                                            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:489`                       |
-| 78.2% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`                   |
 | 78.2% |  23,397 | `_include(::Function, ::Module, ::String)`                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`                   |
-| 78.2% |  23,397 | `include(::Module, ::String)`                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`                       |
-| 78.2% |  23,397 | `exec_options(::Base.JLOptions)`                                   | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`                     |
 | 78.2% |  23,397 | `_start()`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570`                     |
+| 78.2% |  23,397 | `eval(::Module, ::Any)`                                            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:489`                       |
+| 78.2% |  23,397 | `exec_options(::Base.JLOptions)`                                   | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`                     |
+| 78.2% |  23,397 | `include(::Module, ::String)`                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`                       |
+| 78.2% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`                   |
+| 78.2% |  23,397 | `macro expansion`                                                  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82` |
 | 53.3% |  15,950 | `#write#81`                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl`               |
-| 19.1% |   5,703 | `foldl_impl`                                                       | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`                      |
-| 19.1% |   5,703 | `mapfoldl_impl`                                                    | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`                      |
 | 19.1% |   5,703 | `#mapfoldl#271`                                                    | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`                     |
-| 19.1% |   5,703 | `mapfoldl`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`                     |
 | 19.1% |   5,703 | `#mapreduce#275`                                                   | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`                     |
-| 19.1% |   5,703 | `mapreduce`                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`                     |
 | 19.1% |   5,703 | `#sum#278`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`                     |
-| 19.1% |   5,703 | `sum`                                                              | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`                     |
 | 19.1% |   5,703 | `#sum#279`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`                     |
-| 19.1% |   5,703 | `sum`                                                              | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`                     |
 | 19.1% |   5,703 | `_foldl_impl`                                                      | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:56`                      |
+| 19.1% |   5,703 | `foldl_impl`                                                       | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`                      |
+| 19.1% |   5,703 | `mapfoldl`                                                         | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`                     |
+| 19.1% |   5,703 | `mapfoldl_impl`                                                    | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`                      |
+| 19.1% |   5,703 | `mapreduce`                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`                     |
+| 19.1% |   5,703 | `sum`                                                              | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`                     |
+| 19.1% |   5,703 | `sum`                                                              | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`                     |
 | 19.0% |   5,698 | `MappingRF`                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:98`                      |
 
 ##### Unknown
@@ -862,11 +862,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  65.2% |  15,262 | `#write#81`                                                                  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl` |
 |  24.3% |   5,697 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` | `<unknown>`                                                                                         |
 
-##### `macro expansion` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82`)
+##### `_include(::Function, ::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`)
 
-|      % | Samples | Caller         | Location          |
-| -----: | ------: | -------------- | ----------------- |
-| 100.0% |  23,397 | `capture_wall` | `./profile.jl:43` |
+|      % | Samples | Caller                        | Location                                                                                    |
+| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `include(::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309` |
 
 ##### `capture_wall` (`./profile.jl:43`)
 
@@ -880,17 +880,11 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | 100.0% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989` |
 
-##### `include_string(::typeof(identity), ::Module, ::String, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`)
+##### `exec_options(::Base.JLOptions)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`)
 
-|      % | Samples | Caller                                     | Location                                                                                        |
-| -----: | ------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `_include(::Function, ::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083` |
-
-##### `_include(::Function, ::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`)
-
-|      % | Samples | Caller                        | Location                                                                                    |
-| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `include(::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309` |
+|      % | Samples | Caller     | Location                                                                                      |
+| -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `_start()` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570` |
 
 ##### `include(::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`)
 
@@ -898,11 +892,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |  23,397 | `exec_options(::Base.JLOptions)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234` |
 
-##### `exec_options(::Base.JLOptions)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`)
+##### `include_string(::typeof(identity), ::Module, ::String, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`)
 
-|      % | Samples | Caller     | Location                                                                                      |
-| -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `_start()` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570` |
+|      % | Samples | Caller                                     | Location                                                                                        |
+| -----: | ------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `_include(::Function, ::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083` |
+
+##### `macro expansion` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82`)
+
+|      % | Samples | Caller         | Location          |
+| -----: | ------: | -------------- | ----------------- |
+| 100.0% |  23,397 | `capture_wall` | `./profile.jl:43` |
 
 ##### `parse_workload` (`./profile.jl:18`)
 
@@ -951,23 +951,23 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 46.2% |   3,062 | `iterate`                                                                                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:78` |
 |  0.1% |       6 | `populateinds!(::JSON3.Object{Base.CodeUnits{UInt8, String}, Vector{UInt64}})`                                                     | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:40` |
 
-##### `foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`)
-
-|      % | Samples | Caller          | Location                                                                                     |
-| -----: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `mapfoldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42` |
-
-##### `mapfoldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`)
-
-|      % | Samples | Caller          | Location                                                                                      |
-| -----: | ------: | --------------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `#mapfoldl#271` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
-
 ##### `#mapfoldl#271` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
 
 |      % | Samples | Caller     | Location                                                                                      |
 | -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `mapfoldl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
+
+##### `#mapreduce#275` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
+
+|      % | Samples | Caller      | Location                                                                                      |
+| -----: | ------: | ----------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `mapreduce` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
+
+##### `#sum#278` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
+
+|      % | Samples | Caller | Location                                                                                      |
+| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
 
 ##### `defaultminimum` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:12`)
 
@@ -976,29 +976,41 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |   5,703 | `#write#58`          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:40` |
 |  89.3% |   5,095 | `#defaultminimum##0` | `<unknown>`                                                       |
 
+##### `#sum#279` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
+
+|      % | Samples | Caller | Location                                                                                      |
+| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564` |
+
+##### `_foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:56`)
+
+|      % | Samples | Caller       | Location                                                                                     |
+| -----: | ------: | ------------ | -------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `foldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46` |
+
+##### `foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`)
+
+|      % | Samples | Caller          | Location                                                                                     |
+| -----: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `mapfoldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42` |
+
 ##### `mapfoldl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
 
 |      % | Samples | Caller           | Location                                                                                      |
 | -----: | ------: | ---------------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `#mapreduce#275` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
 
-##### `#mapreduce#275` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
+##### `mapfoldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`)
 
-|      % | Samples | Caller      | Location                                                                                      |
-| -----: | ------: | ----------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `mapreduce` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
+|      % | Samples | Caller          | Location                                                                                      |
+| -----: | ------: | --------------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `#mapfoldl#271` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
 
 ##### `mapreduce` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
 
 |      % | Samples | Caller     | Location                                                                                      |
 | -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `#sum#278` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
-
-##### `#sum#278` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
-
-|      % | Samples | Caller | Location                                                                                      |
-| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
 
 ##### `sum` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
 
@@ -1008,24 +1020,12 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  99.8% |   5,694 | `[unknown function]`                                                                                                                      | `<unknown>`                                                                                   |
 |   0.1% |       7 | `defaultminimum(::JSON3.Array{Int64, Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:11`                             |
 
-##### `#sum#279` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
-
-|      % | Samples | Caller | Location                                                                                      |
-| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564` |
-
 ##### `sum` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
 
 |      % | Samples | Caller               | Location                                                          |
 | -----: | ------: | -------------------- | ----------------------------------------------------------------- |
 | 100.0% |   5,703 | `defaultminimum`     | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:12` |
 |  59.1% |   3,370 | `[unknown function]` | `<unknown>`                                                       |
-
-##### `_foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:56`)
-
-|      % | Samples | Caller       | Location                                                                                     |
-| -----: | ------: | ------------ | -------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `foldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46` |
 
 ##### `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` (`<unknown>`)
 
@@ -1094,38 +1094,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 22.8% |     377 | `#write#81`          | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/multidimensional.jl`      |
 | 17.9% |     295 | `#defaultminimum##0` | `<unknown>`                                                                                              |
 
-##### `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
-
-|      % | Samples | Caller | Location                                                         |
-| -----: | ------: | ------ | ---------------------------------------------------------------- |
-| 100.0% |   1,291 | `read` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30` |
-
 ##### `read` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
 
 |      % | Samples | Caller           | Location          |
 | -----: | ------: | ---------------- | ----------------- |
 | 100.0% |   1,291 | `parse_workload` | `./profile.jl:18` |
 
-##### `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
+##### `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
 
-|      % | Samples | Caller                                                                                                                                                                               | Location                                                          |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
-|   0.3% |       3 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                         | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
-
-##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
-
-|      % | Samples | Caller                                                                                                                                                       | Location                                                         |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87` |
-
-##### `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
-
-|      % | Samples | Caller                                                                                                                                                                                                                           | Location                                                          |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
-| 100.0% |   1,164 | `read!`                                                                                                                                                                                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
-|   1.5% |      18 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
+|      % | Samples | Caller | Location                                                         |
+| -----: | ------: | ------ | ---------------------------------------------------------------- |
+| 100.0% |   1,291 | `read` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30` |
 
 ##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
@@ -1135,18 +1114,38 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  99.9% |   1,163 | `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)`  | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312` |
 |   0.5% |       6 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)`                                             | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
 
+##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
+
+|      % | Samples | Caller                                                                                                                                                       | Location                                                         |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87` |
+
 ##### `read!` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
 |      % | Samples | Caller                                                                                                                     | Location                                                         |
 | -----: | ------: | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 100.0% |   1,164 | `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30` |
 
-##### `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`)
+##### `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
-|      % | Samples | Caller                                                                                                                                                                              | Location                                                          |
-| -----: | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 100.0% |   1,163 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312` |
-|   0.1% |       1 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                        | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+|      % | Samples | Caller                                                                                                                                                                                                                           | Location                                                          |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+| 100.0% |   1,164 | `read!`                                                                                                                                                                                                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+|   1.5% |      18 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
+
+##### `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
+
+|      % | Samples | Caller                                                                                                                                                                               | Location                                                          |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
+|   0.3% |       3 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                         | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+
+##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`)
+
+|      % | Samples | Caller                                                                                                                                                       | Location                                                         |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| 100.0% |   1,163 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87` |
 
 ##### `(::JSON3.var\"#defaultminimum##0#defaultminimum##1\"{JSON3.Array{Int64, Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}}})(::Int64)` (`<unknown>`)
 
@@ -1169,11 +1168,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  65.2% |  15,260 | `#write#79`    | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:157`                                  |
 |  24.3% |   5,694 | `sum`          | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`       |
 
-##### `macro expansion` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82`)
+##### `_include(::Function, ::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`)
 
-|      % | Samples | Callee           | Location          |
-| -----: | ------: | ---------------- | ----------------- |
-| 100.0% |  23,395 | `parse_workload` | `./profile.jl:18` |
+|      % | Samples | Callee                                                             | Location                                                                                        |
+| -----: | ------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989` |
+
+##### `_start()` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570`)
+
+|      % | Samples | Callee                           | Location                                                                                      |
+| -----: | ------: | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `exec_options(::Base.JLOptions)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234` |
 
 ##### `capture_wall` (`./profile.jl:43`)
 
@@ -1187,17 +1192,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------- | ----------- |
 | 100.0% |  23,397 | `[unknown function]` | `<unknown>` |
 
-##### `include_string(::typeof(identity), ::Module, ::String, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`)
+##### `exec_options(::Base.JLOptions)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`)
 
-|      % | Samples | Callee                  | Location                                                                                    |
-| -----: | ------: | ----------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `eval(::Module, ::Any)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:489` |
-
-##### `_include(::Function, ::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083`)
-
-|      % | Samples | Callee                                                             | Location                                                                                        |
-| -----: | ------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `include_string(::typeof(identity), ::Module, ::String, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989` |
+|      % | Samples | Callee                        | Location                                                                                    |
+| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `include(::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309` |
 
 ##### `include(::Module, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309`)
 
@@ -1205,17 +1204,17 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | 100.0% |  23,397 | `_include(::Function, ::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:3083` |
 
-##### `exec_options(::Base.JLOptions)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234`)
+##### `include_string(::typeof(identity), ::Module, ::String, ::String)` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/loading.jl:2989`)
 
-|      % | Samples | Callee                        | Location                                                                                    |
-| -----: | ------: | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `include(::Module, ::String)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/Base.jl:309` |
+|      % | Samples | Callee                  | Location                                                                                    |
+| -----: | ------: | ----------------------- | ------------------------------------------------------------------------------------------- |
+| 100.0% |  23,397 | `eval(::Module, ::Any)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:489` |
 
-##### `_start()` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:570`)
+##### `macro expansion` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/stdlib/v1.13/Profile/src/Profile.jl:82`)
 
-|      % | Samples | Callee                           | Location                                                                                      |
-| -----: | ------: | -------------------------------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |  23,397 | `exec_options(::Base.JLOptions)` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/client.jl:234` |
+|      % | Samples | Callee           | Location          |
+| -----: | ------: | ---------------- | ----------------- |
+| 100.0% |  23,395 | `parse_workload` | `./profile.jl:18` |
 
 ##### `parse_workload` (`./profile.jl:18`)
 
@@ -1265,6 +1264,45 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------- | ---------------------------------------------------------------- |
 | 100.0% |   6,623 | `_symbol` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:1` |
 
+##### `#mapfoldl#271` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
+
+|      % | Samples | Callee          | Location                                                                                     |
+| -----: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `mapfoldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42` |
+
+##### `#mapreduce#275` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
+
+|      % | Samples | Callee     | Location                                                                                      |
+| -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `mapfoldl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
+
+##### `#sum#278` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
+
+|      % | Samples | Callee      | Location                                                                                      |
+| -----: | ------: | ----------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `mapreduce` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
+
+##### `defaultminimum` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:12`)
+
+|      % | Samples | Callee                                                                                                                       | Location                                                                                           |
+| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `sum`                                                                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`      |
+|   1.1% |      60 | `isempty(::JSON3.Object{Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/essentials.jl:1127` |
+
+##### `#sum#279` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
+
+|      % | Samples | Callee | Location                                                                                      |
+| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
+
+##### `_foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:56`)
+
+|     % | Samples | Callee               | Location                                                                                         |
+| ----: | ------: | -------------------- | ------------------------------------------------------------------------------------------------ |
+| 99.9% |   5,697 | `MappingRF`          | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:98`     |
+|  0.1% |       3 | `[unknown function]` | `<unknown>`                                                                                      |
+|  0.1% |       3 | `iterate`            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/iterators.jl:697` |
+
 ##### `foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46`)
 
 |      % | Samples | Callee                                                                                                                                                    | Location                                                                                     |
@@ -1274,6 +1312,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  <0.1% |       2 | `getvalue(::Type{JSON3.Array}, ::Base.CodeUnits{UInt8, String}, ::SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}, ::Int64, ::UInt64)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:131`                           |
 |  <0.1% |       1 | `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})`                                                                              | `<unknown>`                                                                                  |
 
+##### `mapfoldl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
+
+|      % | Samples | Callee          | Location                                                                                      |
+| -----: | ------: | --------------- | --------------------------------------------------------------------------------------------- |
+| 100.0% |   5,703 | `#mapfoldl#271` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
+
 ##### `mapfoldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42`)
 
 |      % | Samples | Callee       | Location                                                                                     |
@@ -1281,42 +1325,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |   5,703 | `foldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:46` |
 |  <0.1% |       2 | `foldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:47` |
 
-##### `#mapfoldl#271` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
-
-|      % | Samples | Callee          | Location                                                                                     |
-| -----: | ------: | --------------- | -------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `mapfoldl_impl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:42` |
-
-##### `defaultminimum` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/write.jl:12`)
-
-|      % | Samples | Callee                                                                                                                       | Location                                                                                           |
-| -----: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `sum`                                                                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`      |
-|   1.1% |      60 | `isempty(::JSON3.Object{Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}})` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/essentials.jl:1127` |
-
-##### `mapfoldl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173`)
-
-|      % | Samples | Callee          | Location                                                                                      |
-| -----: | ------: | --------------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `#mapfoldl#271` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
-
-##### `#mapreduce#275` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
-
-|      % | Samples | Callee     | Location                                                                                      |
-| -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `mapfoldl` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:173` |
-
 ##### `mapreduce` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306`)
 
 |      % | Samples | Callee           | Location                                                                                      |
 | -----: | ------: | ---------------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `#mapreduce#275` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
-
-##### `#sum#278` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
-
-|      % | Samples | Callee      | Location                                                                                      |
-| -----: | ------: | ----------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `mapreduce` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:306` |
 
 ##### `sum` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535`)
 
@@ -1324,25 +1337,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `#sum#278` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
 
-##### `#sum#279` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
-
-|      % | Samples | Callee | Location                                                                                      |
-| -----: | ------: | ------ | --------------------------------------------------------------------------------------------- |
-| 100.0% |   5,703 | `sum`  | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:535` |
-
 ##### `sum` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564`)
 
 |      % | Samples | Callee     | Location                                                                                      |
 | -----: | ------: | ---------- | --------------------------------------------------------------------------------------------- |
 | 100.0% |   5,703 | `#sum#279` | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:564` |
-
-##### `_foldl_impl` (`/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:56`)
-
-|     % | Samples | Callee               | Location                                                                                         |
-| ----: | ------: | -------------------- | ------------------------------------------------------------------------------------------------ |
-| 99.9% |   5,697 | `MappingRF`          | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/reduce.jl:98`     |
-|  0.1% |       3 | `[unknown function]` | `<unknown>`                                                                                      |
-|  0.1% |       3 | `iterate`            | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/iterators.jl:697` |
 
 ##### `(::JSON3.var\"#defaultminimum##2#defaultminimum##3\")(::Pair{Symbol, Any})` (`<unknown>`)
 
@@ -1422,6 +1421,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.3% |   1,640 | `getvalue` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:127` |
 |  0.7% |      12 | `getvalue` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:126` |
 
+##### `read` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
+
+|      % | Samples | Callee                                                                                                                     | Location                                                         |
+| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 100.0% |   1,291 | `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30` |
+
 ##### `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
 
 |     % | Samples | Callee                                                                         | Location                                                                                    |
@@ -1430,21 +1435,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  9.4% |     121 | `Array`                                                                        | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/boot.jl:648` |
 |  0.5% |       6 | `populateinds!(::JSON3.Object{Base.CodeUnits{UInt8, String}, Vector{UInt64}})` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/JSON3.jl:40`                           |
 
-##### `read` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30`)
+##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
-|      % | Samples | Callee                                                                                                                     | Location                                                         |
-| -----: | ------: | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 100.0% |   1,291 | `var\"#read#6\"(::Bool, ::Nothing, ::Base.Pairs{Symbol, Union{}, Nothing, @NamedTuple{}}, ::typeof(JSON3.read), ::String)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:30` |
-
-##### `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
-
-|      % | Samples | Callee                                                                                                                                                                      | Location                                                          |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
-|  14.3% |     167 | `getbyte`                                                                                                                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:8`  |
-|   7.4% |      86 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:29` |
-|   5.5% |      64 | `string`                                                                                                                                                                    | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:88` |
-|   5.5% |      64 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:24` |
+|      % | Samples | Callee                                                                                                                                                       | Location                                                                  |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`          |
+|   0.7% |       8 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{String})`                                               | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:142`         |
+|   0.3% |       4 | `typeparser(::Type{Float64}, ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Int16, ::Parsers.Options)`                                        | `../profiler-md-julia-depot/packages/Parsers/05lwR/src/components.jl:392` |
+|   0.2% |       2 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.False})`                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:189`         |
+|   0.2% |       2 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Nothing})`                                              | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:204`         |
 
 ##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
 
@@ -1452,6 +1451,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | 100.0% |   1,164 | `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218` |
 |   0.5% |       6 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)`                                                      | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+
+##### `read!` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
+
+|      % | Samples | Callee                                                                                                                                                       | Location                                                         |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87` |
 
 ##### `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
 
@@ -1463,31 +1468,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 |   3.2% |      37 | `typeparser(::Type{Float64}, ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Int16, ::Parsers.Options)`                                                                | `../profiler-md-julia-depot/packages/Parsers/05lwR/src/components.jl:392` |
 |   2.1% |      25 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.False})`                                                                  | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:189`         |
 
-##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
+##### `var\"#read!#8\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Object}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:218`)
 
-|      % | Samples | Callee                                                                                                                                                       | Location                                                                  |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`          |
-|   0.7% |       8 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{String})`                                               | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:142`         |
-|   0.3% |       4 | `typeparser(::Type{Float64}, ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Int16, ::Parsers.Options)`                                        | `../profiler-md-julia-depot/packages/Parsers/05lwR/src/components.jl:392` |
-|   0.2% |       2 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Nothing})`                                              | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:204`         |
-|   0.2% |       2 | `read!(::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.False})`                                          | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:189`         |
+|      % | Samples | Callee                                                                                                                                                                      | Location                                                          |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 100.0% |   1,164 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`  |
+|  14.3% |     167 | `getbyte`                                                                                                                                                                   | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:8`  |
+|   7.4% |      86 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:29` |
+|   5.5% |      64 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:24` |
+|   5.5% |      64 | `string`                                                                                                                                                                    | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:88` |
 
-##### `read!` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`)
+##### `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`)
 
-|      % | Samples | Callee                                                                                                                                                       | Location                                                         |
-| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| 100.0% |   1,164 | `var\"#read!#7\"(::Bool, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87` |
-
-##### `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` (`../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312`)
-
-|      % | Samples | Callee                                                                                                                                                                      | Location                                                                                      |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 100.0% |   1,163 | `kwcall(::@NamedTuple{allow_inf::Bool}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{Any}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:87`                              |
-|   0.3% |       3 | `setindex!`                                                                                                                                                                 | `/nix/store/ym8ylm6flanrvach5h3g00yaw5ai75fn-julia-bin-1.13.1/share/julia/base/array.jl:1020` |
-|   0.3% |       3 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:29`                             |
-|   0.2% |       2 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:24`                             |
-|   0.1% |       1 | `macro expansion`                                                                                                                                                           | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/utils.jl:23`                             |
+|      % | Samples | Callee                                                                                                                                                                                                                          | Location                                                          |
+| -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| 100.0% |   1,163 | `var\"#read!#9\"(::Base.Pairs{Symbol, Bool, Nothing, @NamedTuple{allow_inf::Bool}}, ::typeof(JSON3.read!), ::Base.CodeUnits{UInt8, String}, ::Int64, ::Int64, ::UInt8, ::Vector{UInt64}, ::Int64, ::Type{JSON3.Array}, ::Bool)` | `../profiler-md-julia-depot/packages/JSON3/ntJon/src/read.jl:312` |
 
 ##### `(::JSON3.var\"#defaultminimum##0#defaultminimum##1\"{JSON3.Array{Int64, Base.CodeUnits{UInt8, String}, SubArray{UInt64, 1, Vector{UInt64}, Tuple{UnitRange{Int64}}, true}}})(::Int64)` (`<unknown>`)
 

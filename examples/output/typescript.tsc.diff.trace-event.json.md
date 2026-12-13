@@ -673,8 +673,8 @@ Thread spans with the largest increase in occurrences recorded. Categories accou
 
 |  Change | Delta |             % |     Count | Span                       |
 | ------: | ----: | ------------: | --------: | -------------------------- |
-|   +8.6% |    +7 |   4.6% → 4.9% |   81 → 88 | `checkVariableDeclaration` |
 |   +1.3% |    +7 | 31.5% → 31.7% | 558 → 565 | `checkExpression`          |
+|   +8.6% |    +7 |   4.6% → 4.9% |   81 → 88 | `checkVariableDeclaration` |
 |   +5.0% |    +3 |   3.4% → 3.5% |   60 → 63 | `findSourceFile`           |
 | +100.0% |    +2 |   0.1% → 0.2% |     2 → 4 | `resolveModuleNamesWorker` |
 |   +0.9% |    +1 |   6.5% → 6.6% | 116 → 117 | `checkDeferredNode`        |

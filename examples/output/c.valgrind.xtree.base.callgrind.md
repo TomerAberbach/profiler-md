@@ -49,9 +49,9 @@ Categories accounting for at least 1.0% of self currently allocated bytes.
 
 |      % | Currently allocated bytes | Function                        | Location               |
 | -----: | ------------------------: | ------------------------------- | ---------------------- |
-| 100.0% |                      54 B | `main`                          | `./programs/zstdcli.c` |
 | 100.0% |                      54 B | `FIO_compressMultipleFilenames` | `./programs/fileio.c`  |
 | 100.0% |                      54 B | `FIO_determineCompressedName`   | `./programs/fileio.c`  |
+| 100.0% |                      54 B | `main`                          | `./programs/zstdcli.c` |
 
 ##### Callers
 
@@ -73,17 +73,17 @@ Callers with the largest contribution to each function's total currently allocat
 
 Callees with the largest contribution to each function's total currently allocated bytes. Inlining can make callee attribution imprecise.
 
-###### `main` (`./programs/zstdcli.c`)
-
-|      % | Currently allocated bytes | Callee                          | Location              |
-| -----: | ------------------------: | ------------------------------- | --------------------- |
-| 100.0% |                      54 B | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
-
 ###### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
 |      % | Currently allocated bytes | Callee                        | Location              |
 | -----: | ------------------------: | ----------------------------- | --------------------- |
 | 100.0% |                      54 B | `FIO_determineCompressedName` | `./programs/fileio.c` |
+
+###### `main` (`./programs/zstdcli.c`)
+
+|      % | Currently allocated bytes | Callee                          | Location              |
+| -----: | ------------------------: | ------------------------------- | --------------------- |
+| 100.0% |                      54 B | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
 ## Currently allocated blocks
 
@@ -125,9 +125,9 @@ Categories accounting for at least 1.0% of self currently allocated blocks.
 
 |      % | Currently allocated blocks | Function                        | Location               |
 | -----: | -------------------------: | ------------------------------- | ---------------------- |
-| 100.0% |                          1 | `main`                          | `./programs/zstdcli.c` |
 | 100.0% |                          1 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`  |
 | 100.0% |                          1 | `FIO_determineCompressedName`   | `./programs/fileio.c`  |
+| 100.0% |                          1 | `main`                          | `./programs/zstdcli.c` |
 
 ##### Callers
 
@@ -149,17 +149,17 @@ Callers with the largest contribution to each function's total currently allocat
 
 Callees with the largest contribution to each function's total currently allocated blocks. Inlining can make callee attribution imprecise.
 
-###### `main` (`./programs/zstdcli.c`)
-
-|      % | Currently allocated blocks | Callee                          | Location              |
-| -----: | -------------------------: | ------------------------------- | --------------------- |
-| 100.0% |                          1 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
-
 ###### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
 |      % | Currently allocated blocks | Callee                        | Location              |
 | -----: | -------------------------: | ----------------------------- | --------------------- |
 | 100.0% |                          1 | `FIO_determineCompressedName` | `./programs/fileio.c` |
+
+###### `main` (`./programs/zstdcli.c`)
+
+|      % | Currently allocated blocks | Callee                          | Location              |
+| -----: | -------------------------: | ------------------------------- | --------------------- |
+| 100.0% |                          1 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
 ## Allocated bytes
 
@@ -334,17 +334,17 @@ Functions with the most allocated bytes recorded within the function and its cal
 |  40.4% |         1.5 MiB | `AIO_ReadPool_create`            | `./programs/fileio_asyncio.c`    |
 |  33.8% |        1.26 MiB | `AIO_WritePool_create`           | `./programs/fileio_asyncio.c`    |
 |  25.7% |         979 KiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`            |
-|  22.0% |         836 KiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_compressBegin_internal`    | `./lib/compress/zstd_compress.c` |
+|  22.0% |         836 KiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_resetCCtx_internal`        | `./lib/common/allocations.h`     |
 |   3.4% |         128 KiB | `_IO_file_doallocate`            | `libio/libio/filedoalloc.c`      |
 |   1.9% |        71.4 KiB | `FIO_openDstFile`                | `./programs/fileio.c`            |
-|   1.7% |          64 KiB | `AIO_ReadPool_setFile`           | `./programs/fileio_asyncio.c`    |
 |   1.7% |          64 KiB | `AIO_ReadPool_executeReadJob`    | `./programs/fileio_asyncio.c`    |
-|   1.7% |          64 KiB | `fread`                          | `libio/libio/iofread.c`          |
-|   1.7% |          64 KiB | `_IO_file_xsgetn`                | `libio/libio/fileops.c`          |
+|   1.7% |          64 KiB | `AIO_ReadPool_setFile`           | `./programs/fileio_asyncio.c`    |
 |   1.7% |          64 KiB | `_IO_doallocbuf`                 | `libio/libio/genops.c`           |
+|   1.7% |          64 KiB | `_IO_file_xsgetn`                | `libio/libio/fileops.c`          |
+|   1.7% |          64 KiB | `fread`                          | `libio/libio/iofread.c`          |
 |   1.7% |          64 KiB | `setvbuf`                        | `libio/libio/iosetvbuf.c`        |
 |   0.2% |        7.38 KiB | `FIO_openSrcFile`                | `./programs/fileio.c`            |
 
@@ -363,13 +363,13 @@ Categories accounting for at least 1.0% of self allocated bytes.
 |  40.4% |         1.5 MiB | `AIO_ReadPool_create`            | `./programs/fileio_asyncio.c`    |
 |  33.8% |        1.26 MiB | `AIO_WritePool_create`           | `./programs/fileio_asyncio.c`    |
 |  25.7% |         979 KiB | `FIO_compressFilename_srcFile`   | `./programs/fileio.c`            |
-|  22.0% |         836 KiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_compressBegin_internal`    | `./lib/compress/zstd_compress.c` |
+|  22.0% |         836 KiB | `ZSTD_compressStream2`           | `./lib/compress/zstd_compress.c` |
 |  22.0% |         836 KiB | `ZSTD_resetCCtx_internal`        | `./lib/common/allocations.h`     |
 |   1.9% |        71.4 KiB | `FIO_openDstFile`                | `./programs/fileio.c`            |
-|   1.7% |          64 KiB | `AIO_ReadPool_setFile`           | `./programs/fileio_asyncio.c`    |
 |   1.7% |          64 KiB | `AIO_ReadPool_executeReadJob`    | `./programs/fileio_asyncio.c`    |
+|   1.7% |          64 KiB | `AIO_ReadPool_setFile`           | `./programs/fileio_asyncio.c`    |
 |   0.2% |        7.38 KiB | `FIO_openSrcFile`                | `./programs/fileio.c`            |
 |   0.1% |        5.13 KiB | `ZSTD_createCCtx`                | `./lib/common/allocations.h`     |
 |  <0.1% |        1.31 KiB | `POOL_create`                    | `./lib/common/pool.c`            |
@@ -382,15 +382,15 @@ Categories accounting for at least 1.0% of self allocated bytes.
 |     % | Allocated bytes | Function                     | Location                    |
 | ----: | --------------: | ---------------------------- | --------------------------- |
 |  3.4% |         128 KiB | `_IO_file_doallocate`        | `libio/libio/filedoalloc.c` |
-|  1.7% |          64 KiB | `fread`                      | `libio/libio/iofread.c`     |
-|  1.7% |          64 KiB | `_IO_file_xsgetn`            | `libio/libio/fileops.c`     |
 |  1.7% |          64 KiB | `_IO_doallocbuf`             | `libio/libio/genops.c`      |
+|  1.7% |          64 KiB | `_IO_file_xsgetn`            | `libio/libio/fileops.c`     |
+|  1.7% |          64 KiB | `fread`                      | `libio/libio/iofread.c`     |
 |  1.7% |          64 KiB | `setvbuf`                    | `libio/libio/iosetvbuf.c`   |
 |  0.2% |        7.38 KiB | `__fopen_internal`           | `libio/libio/iofopen.c`     |
 |  0.2% |        7.38 KiB | `fdopen@@GLIBC_2.17`         | `libio/libio/iofdopen.c`    |
-| <0.1% |           544 B | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 | <0.1% |           544 B | `_dl_allocate_tls`           | `elf/elf/dl-tls.c`          |
 | <0.1% |           544 B | `allocate_dtv`               | `include/rtld-malloc.h`     |
+| <0.1% |           544 B | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 
 ##### Callers
 
@@ -433,12 +433,6 @@ Callers with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ------------------------------- | --------------------- |
 | 100.0% |         979 KiB | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-###### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
-
-|      % | Allocated bytes | Caller                         | Location              |
-| -----: | --------------: | ------------------------------ | --------------------- |
-| 100.0% |         836 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
 ###### `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`)
 
 |      % | Allocated bytes | Caller                 | Location                         |
@@ -450,6 +444,12 @@ Callers with the largest contribution to each function's total allocated bytes. 
 |      % | Allocated bytes | Caller                           | Location                         |
 | -----: | --------------: | -------------------------------- | -------------------------------- |
 | 100.0% |         836 KiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
+
+###### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+
+|      % | Allocated bytes | Caller                         | Location              |
+| -----: | --------------: | ------------------------------ | --------------------- |
+| 100.0% |         836 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ###### `ZSTD_resetCCtx_internal` (`./lib/common/allocations.h`)
 
@@ -470,23 +470,23 @@ Callers with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ------------------------------ | --------------------- |
 | 100.0% |        71.4 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
-###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
-
-|      % | Allocated bytes | Caller                         | Location              |
-| -----: | --------------: | ------------------------------ | --------------------- |
-| 100.0% |          64 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
 ###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
 
 |      % | Allocated bytes | Caller                 | Location                      |
 | -----: | --------------: | ---------------------- | ----------------------------- |
 | 100.0% |          64 KiB | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c` |
 
-###### `fread` (`libio/libio/iofread.c`)
+###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
 
-|      % | Allocated bytes | Caller                        | Location                      |
-| -----: | --------------: | ----------------------------- | ----------------------------- |
-| 100.0% |          64 KiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
+|      % | Allocated bytes | Caller                         | Location              |
+| -----: | --------------: | ------------------------------ | --------------------- |
+| 100.0% |          64 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
+###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+
+|      % | Allocated bytes | Caller            | Location                |
+| -----: | --------------: | ----------------- | ----------------------- |
+| 100.0% |          64 KiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
 ###### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -494,11 +494,11 @@ Callers with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ------- | ----------------------- |
 | 100.0% |          64 KiB | `fread` | `libio/libio/iofread.c` |
 
-###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+###### `fread` (`libio/libio/iofread.c`)
 
-|      % | Allocated bytes | Caller            | Location                |
-| -----: | --------------: | ----------------- | ----------------------- |
-| 100.0% |          64 KiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
+|      % | Allocated bytes | Caller                        | Location                      |
+| -----: | --------------: | ----------------------------- | ----------------------------- |
+| 100.0% |          64 KiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
 
 ###### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
@@ -548,12 +548,6 @@ Callers with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ------------- | --------------------- |
 | 100.0% |           544 B | `POOL_create` | `./lib/common/pool.c` |
 
-###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
-
-|      % | Allocated bytes | Caller                 | Location              |
-| -----: | --------------: | ---------------------- | --------------------- |
-| 100.0% |           544 B | `POOL_create_advanced` | `./lib/common/pool.c` |
-
 ###### `_dl_allocate_tls` (`elf/elf/dl-tls.c`)
 
 |      % | Allocated bytes | Caller                       | Location                    |
@@ -565,6 +559,12 @@ Callers with the largest contribution to each function's total allocated bytes. 
 |      % | Allocated bytes | Caller             | Location           |
 | -----: | --------------: | ------------------ | ------------------ |
 | 100.0% |           544 B | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
+
+###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
+
+|      % | Allocated bytes | Caller                 | Location              |
+| -----: | --------------: | ---------------------- | --------------------- |
+| 100.0% |           544 B | `POOL_create_advanced` | `./lib/common/pool.c` |
 
 ###### `FIO_determineCompressedName` (`./programs/fileio.c`)
 
@@ -629,12 +629,6 @@ Callees with the largest contribution to each function's total allocated bytes. 
 |  6.5% |          64 KiB | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c`    |
 |  0.8% |        7.38 KiB | `FIO_openSrcFile`      | `./programs/fileio.c`            |
 
-###### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
-
-|      % | Allocated bytes | Callee                           | Location                         |
-| -----: | --------------: | -------------------------------- | -------------------------------- |
-| 100.0% |         836 KiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
-
 ###### `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`)
 
 |      % | Allocated bytes | Callee                        | Location                         |
@@ -647,6 +641,12 @@ Callees with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ------------------------- | ---------------------------- |
 | 100.0% |         836 KiB | `ZSTD_resetCCtx_internal` | `./lib/common/allocations.h` |
 
+###### `ZSTD_compressStream2` (`./lib/compress/zstd_compress.c`)
+
+|      % | Allocated bytes | Callee                           | Location                         |
+| -----: | --------------: | -------------------------------- | -------------------------------- |
+| 100.0% |         836 KiB | `ZSTD_CCtx_init_compressStream2` | `./lib/compress/zstd_compress.c` |
+
 ###### `FIO_openDstFile` (`./programs/fileio.c`)
 
 |     % | Allocated bytes | Callee               | Location                  |
@@ -654,23 +654,23 @@ Callees with the largest contribution to each function's total allocated bytes. 
 | 89.7% |          64 KiB | `setvbuf`            | `libio/libio/iosetvbuf.c` |
 | 10.3% |        7.38 KiB | `fdopen@@GLIBC_2.17` | `libio/libio/iofdopen.c`  |
 
-###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
-
-|      % | Allocated bytes | Callee                        | Location                      |
-| -----: | --------------: | ----------------------------- | ----------------------------- |
-| 100.0% |          64 KiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
-
 ###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
 
 |      % | Allocated bytes | Callee  | Location                |
 | -----: | --------------: | ------- | ----------------------- |
 | 100.0% |          64 KiB | `fread` | `libio/libio/iofread.c` |
 
-###### `fread` (`libio/libio/iofread.c`)
+###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
 
-|      % | Allocated bytes | Callee            | Location                |
-| -----: | --------------: | ----------------- | ----------------------- |
-| 100.0% |          64 KiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
+|      % | Allocated bytes | Callee                        | Location                      |
+| -----: | --------------: | ----------------------------- | ----------------------------- |
+| 100.0% |          64 KiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
+
+###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+
+|      % | Allocated bytes | Callee                | Location                    |
+| -----: | --------------: | --------------------- | --------------------------- |
+| 100.0% |          64 KiB | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
 
 ###### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -678,11 +678,11 @@ Callees with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ---------------- | ---------------------- |
 | 100.0% |          64 KiB | `_IO_doallocbuf` | `libio/libio/genops.c` |
 
-###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+###### `fread` (`libio/libio/iofread.c`)
 
-|      % | Allocated bytes | Callee                | Location                    |
-| -----: | --------------: | --------------------- | --------------------------- |
-| 100.0% |          64 KiB | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
+|      % | Allocated bytes | Callee            | Location                |
+| -----: | --------------: | ----------------- | ----------------------- |
+| 100.0% |          64 KiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
 ###### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
@@ -709,17 +709,17 @@ Callees with the largest contribution to each function's total allocated bytes. 
 | -----: | --------------: | ---------------------------- | --------------------------- |
 | 100.0% |           544 B | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 
-###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
-
-|      % | Allocated bytes | Callee             | Location           |
-| -----: | --------------: | ------------------ | ------------------ |
-| 100.0% |           544 B | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
-
 ###### `_dl_allocate_tls` (`elf/elf/dl-tls.c`)
 
 |      % | Allocated bytes | Callee         | Location                |
 | -----: | --------------: | -------------- | ----------------------- |
 | 100.0% |           544 B | `allocate_dtv` | `include/rtld-malloc.h` |
+
+###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
+
+|      % | Allocated bytes | Callee             | Location           |
+| -----: | --------------: | ------------------ | ------------------ |
+| 100.0% |           544 B | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
 
 ###### `FIO_determineCompressedName` (`./programs/fileio.c`)
 
@@ -744,15 +744,15 @@ Functions with the most allocated blocks recorded within the function body, excl
 | 11.3% |               16 | `fdopen@@GLIBC_2.17`            | `libio/libio/iofdopen.c`      |
 |  4.3% |                6 | `POOL_create_advanced`          | `./lib/common/allocations.h`  |
 |  2.8% |                4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`           |
-|  1.4% |                2 | `allocate_dtv`                  | `include/rtld-malloc.h`       |
 |  1.4% |                2 | `AIO_ReadPool_create`           | `./programs/fileio_asyncio.c` |
-|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
-|  0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c`         |
-|  0.7% |                1 | `ZSTD_createCCtx`               | `./lib/common/allocations.h`  |
+|  1.4% |                2 | `allocate_dtv`                  | `include/rtld-malloc.h`       |
 |  0.7% |                1 | `AIO_WritePool_create`          | `./programs/fileio_asyncio.c` |
-|  0.7% |                1 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
-|  0.7% |                1 | `ZSTD_resetCCtx_internal`       | `./lib/common/allocations.h`  |
 |  0.7% |                1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
+|  0.7% |                1 | `ZSTD_createCCtx`               | `./lib/common/allocations.h`  |
+|  0.7% |                1 | `ZSTD_resetCCtx_internal`       | `./lib/common/allocations.h`  |
 
 ##### Categories
 
@@ -767,13 +767,13 @@ Categories accounting for at least 1.0% of self allocated blocks.
 |  4.3% |                6 | `POOL_create_advanced`          | `./lib/common/allocations.h`  |
 |  2.8% |                4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`           |
 |  1.4% |                2 | `AIO_ReadPool_create`           | `./programs/fileio_asyncio.c` |
-|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
-|  0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c`         |
-|  0.7% |                1 | `ZSTD_createCCtx`               | `./lib/common/allocations.h`  |
 |  0.7% |                1 | `AIO_WritePool_create`          | `./programs/fileio_asyncio.c` |
-|  0.7% |                1 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
-|  0.7% |                1 | `ZSTD_resetCCtx_internal`       | `./lib/common/allocations.h`  |
 |  0.7% |                1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
+|  0.7% |                1 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
+|  0.7% |                1 | `ZSTD_createCCtx`               | `./lib/common/allocations.h`  |
+|  0.7% |                1 | `ZSTD_resetCCtx_internal`       | `./lib/common/allocations.h`  |
 
 ###### Native
 
@@ -829,14 +829,8 @@ Lines with the largest contribution to each function's self allocated blocks.
 
 |     % | Allocated blocks | Location                |
 | ----: | ---------------: | ----------------------- |
-| 50.0% |                2 | `./programs/util.c:745` |
 | 50.0% |                2 | `./programs/util.c:720` |
-
-###### `allocate_dtv` (`include/rtld-malloc.h`)
-
-|      % | Allocated blocks | Location                   |
-| -----: | ---------------: | -------------------------- |
-| 100.0% |                2 | `include/rtld-malloc.h:44` |
+| 50.0% |                2 | `./programs/util.c:745` |
 
 ###### `AIO_ReadPool_create` (`./programs/fileio_asyncio.c`)
 
@@ -845,23 +839,11 @@ Lines with the largest contribution to each function's self allocated blocks.
 | 50.0% |                1 | `./programs/fileio_asyncio.c:548` |
 | 50.0% |                1 | `./programs/fileio_asyncio.c:552` |
 
-###### `FIO_createPreferences` (`./programs/fileio.c`)
+###### `allocate_dtv` (`include/rtld-malloc.h`)
 
-|      % | Allocated blocks | Location                  |
-| -----: | ---------------: | ------------------------- |
-| 100.0% |                1 | `./programs/fileio.c:280` |
-
-###### `FIO_createContext` (`./programs/fileio.c`)
-
-|      % | Allocated blocks | Location                  |
-| -----: | ---------------: | ------------------------- |
-| 100.0% |                1 | `./programs/fileio.c:316` |
-
-###### `ZSTD_createCCtx` (`./lib/common/allocations.h`)
-
-|      % | Allocated blocks | Location                        |
-| -----: | ---------------: | ------------------------------- |
-| 100.0% |                1 | `./lib/common/allocations.h:30` |
+|      % | Allocated blocks | Location                   |
+| -----: | ---------------: | -------------------------- |
+| 100.0% |                2 | `include/rtld-malloc.h:44` |
 
 ###### `AIO_WritePool_create` (`./programs/fileio_asyncio.c`)
 
@@ -869,23 +851,41 @@ Lines with the largest contribution to each function's self allocated blocks.
 | -----: | ---------------: | --------------------------------- |
 | 100.0% |                1 | `./programs/fileio_asyncio.c:383` |
 
+###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
+
+|      % | Allocated blocks | Location                  |
+| -----: | ---------------: | ------------------------- |
+| 100.0% |                1 | `./programs/fileio.c:875` |
+
+###### `FIO_createContext` (`./programs/fileio.c`)
+
+|      % | Allocated blocks | Location                  |
+| -----: | ---------------: | ------------------------- |
+| 100.0% |                1 | `./programs/fileio.c:316` |
+
+###### `FIO_createPreferences` (`./programs/fileio.c`)
+
+|      % | Allocated blocks | Location                  |
+| -----: | ---------------: | ------------------------- |
+| 100.0% |                1 | `./programs/fileio.c:280` |
+
 ###### `FIO_determineCompressedName` (`./programs/fileio.c`)
 
 |      % | Allocated blocks | Location                   |
 | -----: | ---------------: | -------------------------- |
 | 100.0% |                1 | `./programs/fileio.c:2184` |
 
-###### `ZSTD_resetCCtx_internal` (`./lib/common/allocations.h`)
+###### `ZSTD_createCCtx` (`./lib/common/allocations.h`)
 
 |      % | Allocated blocks | Location                        |
 | -----: | ---------------: | ------------------------------- |
 | 100.0% |                1 | `./lib/common/allocations.h:30` |
 
-###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
+###### `ZSTD_resetCCtx_internal` (`./lib/common/allocations.h`)
 
-|      % | Allocated blocks | Location                  |
-| -----: | ---------------: | ------------------------- |
-| 100.0% |                1 | `./programs/fileio.c:875` |
+|      % | Allocated blocks | Location                        |
+| -----: | ---------------: | ------------------------------- |
+| 100.0% |                1 | `./lib/common/allocations.h:30` |
 
 #### Total allocated blocks
 
@@ -898,20 +898,20 @@ Functions with the most allocated blocks recorded within the function and its ca
 |  46.1% |               65 | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`         |
 |  36.9% |               52 | `FIO_createCResources`          | `./programs/fileio.c`         |
 |  34.0% |               48 | `AIO_IOPool_init`               | `./programs/fileio_asyncio.c` |
-|  22.7% |               32 | `_IO_file_doallocate`           | `libio/libio/filedoalloc.c`   |
 |  22.7% |               32 | `FIO_openDstFile`               | `./programs/fileio.c`         |
+|  22.7% |               32 | `_IO_file_doallocate`           | `libio/libio/filedoalloc.c`   |
 |  18.4% |               26 | `AIO_ReadPool_create`           | `./programs/fileio_asyncio.c` |
 |  17.7% |               25 | `AIO_WritePool_create`          | `./programs/fileio_asyncio.c` |
 |  12.1% |               17 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
+|  11.3% |               16 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
+|  11.3% |               16 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
 |  11.3% |               16 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c`         |
 |  11.3% |               16 | `FIO_openSrcFile`               | `./programs/fileio.c`         |
-|  11.3% |               16 | `__fopen_internal`              | `libio/libio/iofopen.c`       |
-|  11.3% |               16 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
-|  11.3% |               16 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
-|  11.3% |               16 | `fread`                         | `libio/libio/iofread.c`       |
-|  11.3% |               16 | `_IO_file_xsgetn`               | `libio/libio/fileops.c`       |
 |  11.3% |               16 | `_IO_doallocbuf`                | `libio/libio/genops.c`        |
+|  11.3% |               16 | `_IO_file_xsgetn`               | `libio/libio/fileops.c`       |
+|  11.3% |               16 | `__fopen_internal`              | `libio/libio/iofopen.c`       |
 |  11.3% |               16 | `fdopen@@GLIBC_2.17`            | `libio/libio/iofdopen.c`      |
+|  11.3% |               16 | `fread`                         | `libio/libio/iofread.c`       |
 |  11.3% |               16 | `setvbuf`                       | `libio/libio/iosetvbuf.c`     |
 
 ##### Categories
@@ -931,32 +931,32 @@ Categories accounting for at least 1.0% of self allocated blocks.
 |  18.4% |               26 | `AIO_ReadPool_create`           | `./programs/fileio_asyncio.c` |
 |  17.7% |               25 | `AIO_WritePool_create`          | `./programs/fileio_asyncio.c` |
 |  12.1% |               17 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
+|  11.3% |               16 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
+|  11.3% |               16 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
 |  11.3% |               16 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c`         |
 |  11.3% |               16 | `FIO_openSrcFile`               | `./programs/fileio.c`         |
-|  11.3% |               16 | `AIO_ReadPool_setFile`          | `./programs/fileio_asyncio.c` |
-|  11.3% |               16 | `AIO_ReadPool_executeReadJob`   | `./programs/fileio_asyncio.c` |
 |   5.7% |                8 | `POOL_create`                   | `./lib/common/pool.c`         |
 |   4.3% |                6 | `POOL_create_advanced`          | `./lib/common/allocations.h`  |
 |   2.8% |                4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`           |
 |   1.4% |                2 | `POOL_create_advanced`          | `./lib/common/pool.c`         |
-|   0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
+|   0.7% |                1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
 |   0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c`         |
-|   0.7% |                1 | `ZSTD_createCCtx`               | `./lib/common/allocations.h`  |
+|   0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c`         |
 
 ###### Native
 
 |     % | Allocated blocks | Function                     | Location                    |
 | ----: | ---------------: | ---------------------------- | --------------------------- |
 | 22.7% |               32 | `_IO_file_doallocate`        | `libio/libio/filedoalloc.c` |
-| 11.3% |               16 | `__fopen_internal`           | `libio/libio/iofopen.c`     |
-| 11.3% |               16 | `fread`                      | `libio/libio/iofread.c`     |
-| 11.3% |               16 | `_IO_file_xsgetn`            | `libio/libio/fileops.c`     |
 | 11.3% |               16 | `_IO_doallocbuf`             | `libio/libio/genops.c`      |
+| 11.3% |               16 | `_IO_file_xsgetn`            | `libio/libio/fileops.c`     |
+| 11.3% |               16 | `__fopen_internal`           | `libio/libio/iofopen.c`     |
 | 11.3% |               16 | `fdopen@@GLIBC_2.17`         | `libio/libio/iofdopen.c`    |
+| 11.3% |               16 | `fread`                      | `libio/libio/iofread.c`     |
 | 11.3% |               16 | `setvbuf`                    | `libio/libio/iosetvbuf.c`   |
-|  1.4% |                2 | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 |  1.4% |                2 | `_dl_allocate_tls`           | `elf/elf/dl-tls.c`          |
 |  1.4% |                2 | `allocate_dtv`               | `include/rtld-malloc.h`     |
+|  1.4% |                2 | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 
 ##### Callers
 
@@ -984,8 +984,14 @@ Callers with the largest contribution to each function's total allocated blocks.
 
 |     % | Allocated blocks | Caller                 | Location                      |
 | ----: | ---------------: | ---------------------- | ----------------------------- |
-| 50.0% |               24 | `AIO_WritePool_create` | `./programs/fileio_asyncio.c` |
 | 50.0% |               24 | `AIO_ReadPool_create`  | `./programs/fileio_asyncio.c` |
+| 50.0% |               24 | `AIO_WritePool_create` | `./programs/fileio_asyncio.c` |
+
+###### `FIO_openDstFile` (`./programs/fileio.c`)
+
+|      % | Allocated blocks | Caller                         | Location              |
+| -----: | ---------------: | ------------------------------ | --------------------- |
+| 100.0% |               32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ###### `_IO_file_doallocate` (`libio/libio/filedoalloc.c`)
 
@@ -993,12 +999,6 @@ Callers with the largest contribution to each function's total allocated blocks.
 | ----: | ---------------: | ---------------- | ------------------------- |
 | 50.0% |               16 | `_IO_doallocbuf` | `libio/libio/genops.c`    |
 | 50.0% |               16 | `setvbuf`        | `libio/libio/iosetvbuf.c` |
-
-###### `FIO_openDstFile` (`./programs/fileio.c`)
-
-|      % | Allocated blocks | Caller                         | Location              |
-| -----: | ---------------: | ------------------------------ | --------------------- |
-| 100.0% |               32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ###### `AIO_ReadPool_create` (`./programs/fileio_asyncio.c`)
 
@@ -1018,6 +1018,18 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------------------------------- | --------------------- |
 | 100.0% |               17 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
+###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
+
+|      % | Allocated blocks | Caller                 | Location                      |
+| -----: | ---------------: | ---------------------- | ----------------------------- |
+| 100.0% |               16 | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c` |
+
+###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
+
+|      % | Allocated blocks | Caller                         | Location              |
+| -----: | ---------------: | ------------------------------ | --------------------- |
+| 100.0% |               16 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
 ###### `FIO_createFilename_fromOutDir` (`./programs/fileio.c`)
 
 |      % | Allocated blocks | Caller                        | Location              |
@@ -1030,29 +1042,11 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------------------------------ | --------------------- |
 | 100.0% |               16 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
-###### `__fopen_internal` (`libio/libio/iofopen.c`)
+###### `_IO_doallocbuf` (`libio/libio/genops.c`)
 
-|      % | Allocated blocks | Caller            | Location              |
-| -----: | ---------------: | ----------------- | --------------------- |
-| 100.0% |               16 | `FIO_openSrcFile` | `./programs/fileio.c` |
-
-###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
-
-|      % | Allocated blocks | Caller                         | Location              |
-| -----: | ---------------: | ------------------------------ | --------------------- |
-| 100.0% |               16 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
-###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
-
-|      % | Allocated blocks | Caller                 | Location                      |
-| -----: | ---------------: | ---------------------- | ----------------------------- |
-| 100.0% |               16 | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c` |
-
-###### `fread` (`libio/libio/iofread.c`)
-
-|      % | Allocated blocks | Caller                        | Location                      |
-| -----: | ---------------: | ----------------------------- | ----------------------------- |
-| 100.0% |               16 | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
+|      % | Allocated blocks | Caller            | Location                |
+| -----: | ---------------: | ----------------- | ----------------------- |
+| 100.0% |               16 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
 ###### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -1060,17 +1054,23 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------- | ----------------------- |
 | 100.0% |               16 | `fread` | `libio/libio/iofread.c` |
 
-###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+###### `__fopen_internal` (`libio/libio/iofopen.c`)
 
-|      % | Allocated blocks | Caller            | Location                |
-| -----: | ---------------: | ----------------- | ----------------------- |
-| 100.0% |               16 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
+|      % | Allocated blocks | Caller            | Location              |
+| -----: | ---------------: | ----------------- | --------------------- |
+| 100.0% |               16 | `FIO_openSrcFile` | `./programs/fileio.c` |
 
 ###### `fdopen@@GLIBC_2.17` (`libio/libio/iofdopen.c`)
 
 |      % | Allocated blocks | Caller            | Location              |
 | -----: | ---------------: | ----------------- | --------------------- |
 | 100.0% |               16 | `FIO_openDstFile` | `./programs/fileio.c` |
+
+###### `fread` (`libio/libio/iofread.c`)
+
+|      % | Allocated blocks | Caller                        | Location                      |
+| -----: | ---------------: | ----------------------------- | ----------------------------- |
+| 100.0% |               16 | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
 
 ###### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
@@ -1102,12 +1102,6 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------------- | --------------------- |
 | 100.0% |                2 | `POOL_create` | `./lib/common/pool.c` |
 
-###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
-
-|      % | Allocated blocks | Caller                 | Location              |
-| -----: | ---------------: | ---------------------- | --------------------- |
-| 100.0% |                2 | `POOL_create_advanced` | `./lib/common/pool.c` |
-
 ###### `_dl_allocate_tls` (`elf/elf/dl-tls.c`)
 
 |      % | Allocated blocks | Caller                       | Location                    |
@@ -1120,11 +1114,17 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------------------ | ------------------ |
 | 100.0% |                2 | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
 
-###### `FIO_createPreferences` (`./programs/fileio.c`)
+###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
 
-|      % | Allocated blocks | Caller | Location               |
-| -----: | ---------------: | ------ | ---------------------- |
-| 100.0% |                1 | `main` | `./programs/zstdcli.c` |
+|      % | Allocated blocks | Caller                 | Location              |
+| -----: | ---------------: | ---------------------- | --------------------- |
+| 100.0% |                2 | `POOL_create_advanced` | `./lib/common/pool.c` |
+
+###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
+
+|      % | Allocated blocks | Caller                          | Location              |
+| -----: | ---------------: | ------------------------------- | --------------------- |
+| 100.0% |                1 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
 ###### `FIO_createContext` (`./programs/fileio.c`)
 
@@ -1132,11 +1132,11 @@ Callers with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ------ | ---------------------- |
 | 100.0% |                1 | `main` | `./programs/zstdcli.c` |
 
-###### `ZSTD_createCCtx` (`./lib/common/allocations.h`)
+###### `FIO_createPreferences` (`./programs/fileio.c`)
 
-|      % | Allocated blocks | Caller                 | Location              |
-| -----: | ---------------: | ---------------------- | --------------------- |
-| 100.0% |                1 | `FIO_createCResources` | `./programs/fileio.c` |
+|      % | Allocated blocks | Caller | Location               |
+| -----: | ---------------: | ------ | ---------------------- |
+| 100.0% |                1 | `main` | `./programs/zstdcli.c` |
 
 ##### Callees
 
@@ -1148,8 +1148,8 @@ Callees with the largest contribution to each function's total allocated blocks.
 | ----: | ---------------: | ------------------------------- | --------------------- |
 | 95.7% |              135 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 |  2.8% |                4 | `UTIL_allocateFileNamesTable`   | `./programs/util.c`   |
-|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c` |
 |  0.7% |                1 | `FIO_createContext`             | `./programs/fileio.c` |
+|  0.7% |                1 | `FIO_createPreferences`         | `./programs/fileio.c` |
 
 ###### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
@@ -1165,8 +1165,8 @@ Callees with the largest contribution to each function's total allocated blocks.
 |     % | Allocated blocks | Callee                 | Location                         |
 | ----: | ---------------: | ---------------------- | -------------------------------- |
 | 49.2% |               32 | `FIO_openDstFile`      | `./programs/fileio.c`            |
-| 24.6% |               16 | `FIO_openSrcFile`      | `./programs/fileio.c`            |
 | 24.6% |               16 | `AIO_ReadPool_setFile` | `./programs/fileio_asyncio.c`    |
+| 24.6% |               16 | `FIO_openSrcFile`      | `./programs/fileio.c`            |
 |  1.5% |                1 | `ZSTD_compressStream2` | `./lib/compress/zstd_compress.c` |
 
 ###### `FIO_createCResources` (`./programs/fileio.c`)
@@ -1208,11 +1208,11 @@ Callees with the largest contribution to each function's total allocated blocks.
 | ----: | ---------------: | ------------------------------- | --------------------- |
 | 94.1% |               16 | `FIO_createFilename_fromOutDir` | `./programs/fileio.c` |
 
-###### `FIO_openSrcFile` (`./programs/fileio.c`)
+###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
 
-|      % | Allocated blocks | Callee             | Location                |
-| -----: | ---------------: | ------------------ | ----------------------- |
-| 100.0% |               16 | `__fopen_internal` | `libio/libio/iofopen.c` |
+|      % | Allocated blocks | Callee  | Location                |
+| -----: | ---------------: | ------- | ----------------------- |
+| 100.0% |               16 | `fread` | `libio/libio/iofread.c` |
 
 ###### `AIO_ReadPool_setFile` (`./programs/fileio_asyncio.c`)
 
@@ -1220,17 +1220,17 @@ Callees with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ----------------------------- | ----------------------------- |
 | 100.0% |               16 | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
 
-###### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
+###### `FIO_openSrcFile` (`./programs/fileio.c`)
 
-|      % | Allocated blocks | Callee  | Location                |
-| -----: | ---------------: | ------- | ----------------------- |
-| 100.0% |               16 | `fread` | `libio/libio/iofread.c` |
+|      % | Allocated blocks | Callee             | Location                |
+| -----: | ---------------: | ------------------ | ----------------------- |
+| 100.0% |               16 | `__fopen_internal` | `libio/libio/iofopen.c` |
 
-###### `fread` (`libio/libio/iofread.c`)
+###### `_IO_doallocbuf` (`libio/libio/genops.c`)
 
-|      % | Allocated blocks | Callee            | Location                |
-| -----: | ---------------: | ----------------- | ----------------------- |
-| 100.0% |               16 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
+|      % | Allocated blocks | Callee                | Location                    |
+| -----: | ---------------: | --------------------- | --------------------------- |
+| 100.0% |               16 | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
 
 ###### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -1238,11 +1238,11 @@ Callees with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ---------------- | ---------------------- |
 | 100.0% |               16 | `_IO_doallocbuf` | `libio/libio/genops.c` |
 
-###### `_IO_doallocbuf` (`libio/libio/genops.c`)
+###### `fread` (`libio/libio/iofread.c`)
 
-|      % | Allocated blocks | Callee                | Location                    |
-| -----: | ---------------: | --------------------- | --------------------------- |
-| 100.0% |               16 | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
+|      % | Allocated blocks | Callee            | Location                |
+| -----: | ---------------: | ----------------- | ----------------------- |
+| 100.0% |               16 | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
 ###### `setvbuf` (`libio/libio/iosetvbuf.c`)
 
@@ -1263,17 +1263,17 @@ Callees with the largest contribution to each function's total allocated blocks.
 | -----: | ---------------: | ---------------------------- | --------------------------- |
 | 100.0% |                2 | `pthread_create@@GLIBC_2.34` | `nptl/nptl/allocatestack.c` |
 
-###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
-
-|      % | Allocated blocks | Callee             | Location           |
-| -----: | ---------------: | ------------------ | ------------------ |
-| 100.0% |                2 | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
-
 ###### `_dl_allocate_tls` (`elf/elf/dl-tls.c`)
 
 |      % | Allocated blocks | Callee         | Location                |
 | -----: | ---------------: | -------------- | ----------------------- |
 | 100.0% |                2 | `allocate_dtv` | `include/rtld-malloc.h` |
+
+###### `pthread_create@@GLIBC_2.34` (`nptl/nptl/allocatestack.c`)
+
+|      % | Allocated blocks | Callee             | Location           |
+| -----: | ---------------: | ------------------ | ------------------ |
+| 100.0% |                2 | `_dl_allocate_tls` | `elf/elf/dl-tls.c` |
 
 ## Freed bytes
 
@@ -1419,17 +1419,17 @@ Functions with the most freed bytes recorded within the function and its callees
 |  33.8% |    1.26 MiB | `AIO_WritePool_free`            | `./programs/fileio_asyncio.c`         |
 |  22.1% |     841 KiB | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
 |   3.7% |     143 KiB | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`                 |
-|   3.4% |     128 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c`              |
 |   3.4% |     128 KiB | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c`               |
 |   3.4% |     128 KiB | `_IO_setb`                      | `libio/libio/genops.c`                |
+|   3.4% |     128 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c`              |
 |   0.4% |    14.8 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/libioP.h`                |
 |  <0.1% |       544 B | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h` |
-|  <0.1% |       544 B | `exit`                          | `stdlib/stdlib/exit.c`                |
-|  <0.1% |       544 B | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`                |
-|  <0.1% |       544 B | `_vgnU_freeres`                 | `UnknownFile???`                      |
 |  <0.1% |       544 B | `__libc_freeres`                | `UnknownFile???`                      |
 |  <0.1% |       544 B | `__nptl_free_stacks`            | `nptl/nptl/nptl-stack.c`              |
+|  <0.1% |       544 B | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`                |
 |  <0.1% |       544 B | `_dl_deallocate_tls`            | `include/rtld-malloc.h`               |
+|  <0.1% |       544 B | `_vgnU_freeres`                 | `UnknownFile???`                      |
+|  <0.1% |       544 B | `exit`                          | `stdlib/stdlib/exit.c`                |
 |  <0.1% |       400 B | `FIO_determineCompressedName`   | `./programs/fileio.c`                 |
 |  <0.1% |       368 B | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
 
@@ -1449,8 +1449,8 @@ Categories accounting for at least 1.0% of self freed bytes.
 |  22.1% |     841 KiB | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
 |   3.7% |     143 KiB | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`                 |
 |  <0.1% |       544 B | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h` |
-|  <0.1% |       544 B | `_vgnU_freeres`                 | `UnknownFile???`                      |
 |  <0.1% |       544 B | `__libc_freeres`                | `UnknownFile???`                      |
+|  <0.1% |       544 B | `_vgnU_freeres`                 | `UnknownFile???`                      |
 |  <0.1% |       400 B | `FIO_determineCompressedName`   | `./programs/fileio.c`                 |
 |  <0.1% |       368 B | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
 |  <0.1% |       304 B | `POOL_free.part.0`              | `./lib/common/allocations.h`          |
@@ -1460,14 +1460,14 @@ Categories accounting for at least 1.0% of self freed bytes.
 
 |     % | Freed bytes | Function                        | Location                 |
 | ----: | ----------: | ------------------------------- | ------------------------ |
-|  3.4% |     128 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c` |
 |  3.4% |     128 KiB | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c`  |
 |  3.4% |     128 KiB | `_IO_setb`                      | `libio/libio/genops.c`   |
+|  3.4% |     128 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c` |
 |  0.4% |    14.8 KiB | `fclose@@GLIBC_2.17`            | `libio/libio/libioP.h`   |
-| <0.1% |       544 B | `exit`                          | `stdlib/stdlib/exit.c`   |
-| <0.1% |       544 B | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`   |
 | <0.1% |       544 B | `__nptl_free_stacks`            | `nptl/nptl/nptl-stack.c` |
+| <0.1% |       544 B | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`   |
 | <0.1% |       544 B | `_dl_deallocate_tls`            | `include/rtld-malloc.h`  |
+| <0.1% |       544 B | `exit`                          | `stdlib/stdlib/exit.c`   |
 
 ##### Callers
 
@@ -1510,12 +1510,6 @@ Callers with the largest contribution to each function's total freed bytes. Inli
 | -----: | ----------: | ------------------------------- | --------------------- |
 | 100.0% |     143 KiB | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
-###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
-
-|      % | Freed bytes | Caller                         | Location              |
-| -----: | ----------: | ------------------------------ | --------------------- |
-| 100.0% |     128 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
 ###### `_IO_file_close_it@@GLIBC_2.17` (`libio/libio/fileops.c`)
 
 |      % | Freed bytes | Caller               | Location                 |
@@ -1528,29 +1522,17 @@ Callers with the largest contribution to each function's total freed bytes. Inli
 | -----: | ----------: | ------------------------------- | ----------------------- |
 | 100.0% |     128 KiB | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
+###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
+
+|      % | Freed bytes | Caller                         | Location              |
+| -----: | ----------: | ------------------------------ | --------------------- |
+| 100.0% |     128 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+
 ###### `fclose@@GLIBC_2.17` (`libio/libio/libioP.h`)
 
 |      % | Freed bytes | Caller                         | Location              |
 | -----: | ----------: | ------------------------------ | --------------------- |
 | 100.0% |    14.8 KiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
-
-###### `exit` (`stdlib/stdlib/exit.c`)
-
-|      % | Freed bytes | Caller         | Location                              |
-| -----: | ----------: | -------------- | ------------------------------------- |
-| 100.0% |       544 B | `(below main)` | `sysdeps/nptl/libc_start_call_main.h` |
-
-###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
-
-|      % | Freed bytes | Caller | Location               |
-| -----: | ----------: | ------ | ---------------------- |
-| 100.0% |       544 B | `exit` | `stdlib/stdlib/exit.c` |
-
-###### `_vgnU_freeres` (`UnknownFile???`)
-
-|      % | Freed bytes | Caller                | Location               |
-| -----: | ----------: | --------------------- | ---------------------- |
-| 100.0% |       544 B | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
 
 ###### `__libc_freeres` (`UnknownFile???`)
 
@@ -1564,11 +1546,29 @@ Callers with the largest contribution to each function's total freed bytes. Inli
 | -----: | ----------: | ---------------- | ---------------- |
 | 100.0% |       544 B | `__libc_freeres` | `UnknownFile???` |
 
+###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
+
+|      % | Freed bytes | Caller | Location               |
+| -----: | ----------: | ------ | ---------------------- |
+| 100.0% |       544 B | `exit` | `stdlib/stdlib/exit.c` |
+
 ###### `_dl_deallocate_tls` (`include/rtld-malloc.h`)
 
 |      % | Freed bytes | Caller               | Location                 |
 | -----: | ----------: | -------------------- | ------------------------ |
 | 100.0% |       544 B | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
+
+###### `_vgnU_freeres` (`UnknownFile???`)
+
+|      % | Freed bytes | Caller                | Location               |
+| -----: | ----------: | --------------------- | ---------------------- |
+| 100.0% |       544 B | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
+
+###### `exit` (`stdlib/stdlib/exit.c`)
+
+|      % | Freed bytes | Caller         | Location                              |
+| -----: | ----------: | -------------- | ------------------------------------- |
+| 100.0% |       544 B | `(below main)` | `sysdeps/nptl/libc_start_call_main.h` |
 
 ###### `FIO_determineCompressedName` (`./programs/fileio.c`)
 
@@ -1640,17 +1640,17 @@ Callees with the largest contribution to each function's total freed bytes. Inli
 | 89.7% |     128 KiB | `fclose@@GLIBC_2.17` | `libio/libio/iofclose.c` |
 | 10.3% |    14.8 KiB | `fclose@@GLIBC_2.17` | `libio/libio/libioP.h`   |
 
-###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
-
-|      % | Freed bytes | Callee                          | Location                |
-| -----: | ----------: | ------------------------------- | ----------------------- |
-| 100.0% |     128 KiB | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
-
 ###### `_IO_file_close_it@@GLIBC_2.17` (`libio/libio/fileops.c`)
 
 |      % | Freed bytes | Callee     | Location               |
 | -----: | ----------: | ---------- | ---------------------- |
 | 100.0% |     128 KiB | `_IO_setb` | `libio/libio/genops.c` |
+
+###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
+
+|      % | Freed bytes | Callee                          | Location                |
+| -----: | ----------: | ------------------------------- | ----------------------- |
+| 100.0% |     128 KiB | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
 ###### `(below main)` (`sysdeps/nptl/libc_start_call_main.h`)
 
@@ -1658,11 +1658,17 @@ Callees with the largest contribution to each function's total freed bytes. Inli
 | -----: | ----------: | ------ | ---------------------- |
 | 100.0% |       544 B | `exit` | `stdlib/stdlib/exit.c` |
 
-###### `exit` (`stdlib/stdlib/exit.c`)
+###### `__libc_freeres` (`UnknownFile???`)
 
-|      % | Freed bytes | Callee                | Location               |
-| -----: | ----------: | --------------------- | ---------------------- |
-| 100.0% |       544 B | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
+|      % | Freed bytes | Callee               | Location                 |
+| -----: | ----------: | -------------------- | ------------------------ |
+| 100.0% |       544 B | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
+
+###### `__nptl_free_stacks` (`nptl/nptl/nptl-stack.c`)
+
+|      % | Freed bytes | Callee               | Location                |
+| -----: | ----------: | -------------------- | ----------------------- |
+| 100.0% |       544 B | `_dl_deallocate_tls` | `include/rtld-malloc.h` |
 
 ###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
 
@@ -1676,17 +1682,11 @@ Callees with the largest contribution to each function's total freed bytes. Inli
 | -----: | ----------: | ---------------- | ---------------- |
 | 100.0% |       544 B | `__libc_freeres` | `UnknownFile???` |
 
-###### `__libc_freeres` (`UnknownFile???`)
+###### `exit` (`stdlib/stdlib/exit.c`)
 
-|      % | Freed bytes | Callee               | Location                 |
-| -----: | ----------: | -------------------- | ------------------------ |
-| 100.0% |       544 B | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
-
-###### `__nptl_free_stacks` (`nptl/nptl/nptl-stack.c`)
-
-|      % | Freed bytes | Callee               | Location                |
-| -----: | ----------: | -------------------- | ----------------------- |
-| 100.0% |       544 B | `_dl_deallocate_tls` | `include/rtld-malloc.h` |
+|      % | Freed bytes | Callee                | Location               |
+| -----: | ----------: | --------------------- | ---------------------- |
+| 100.0% |       544 B | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
 
 ## Freed blocks
 
@@ -1702,14 +1702,14 @@ Functions with the most freed blocks recorded within the function body, excludin
 | 22.9% |           32 | `_IO_setb`                      | `libio/libio/genops.c`        |
 | 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/libioP.h`        |
 | 11.4% |           16 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
-|  2.9% |            4 | `main`                          | `./programs/zstdcli.c`        |
 |  2.9% |            4 | `POOL_free.part.0`              | `./lib/common/allocations.h`  |
+|  2.9% |            4 | `main`                          | `./programs/zstdcli.c`        |
 |  1.4% |            2 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`         |
-|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`  |
 |  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`           |
+|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`  |
 |  1.4% |            2 | `_dl_deallocate_tls`            | `include/rtld-malloc.h`       |
-|  0.7% |            1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
 |  0.7% |            1 | `AIO_ReadPool_free`             | `./programs/fileio_asyncio.c` |
+|  0.7% |            1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
 
 ##### Categories
 
@@ -1721,13 +1721,13 @@ Categories accounting for at least 1.0% of self freed blocks.
 | ----: | -----------: | ------------------------------- | ----------------------------- |
 | 30.0% |           42 | `AIO_IOPool_destroy`            | `./programs/fileio_asyncio.c` |
 | 11.4% |           16 | `FIO_determineCompressedName`   | `./programs/fileio.c`         |
-|  2.9% |            4 | `main`                          | `./programs/zstdcli.c`        |
 |  2.9% |            4 | `POOL_free.part.0`              | `./lib/common/allocations.h`  |
+|  2.9% |            4 | `main`                          | `./programs/zstdcli.c`        |
 |  1.4% |            2 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`         |
-|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`  |
 |  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`           |
-|  0.7% |            1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
+|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`  |
 |  0.7% |            1 | `AIO_ReadPool_free`             | `./programs/fileio_asyncio.c` |
+|  0.7% |            1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`         |
 
 ###### Native
 
@@ -1767,6 +1767,12 @@ Lines with the largest contribution to each function's self freed blocks.
 | -----: | -----------: | -------------------------- |
 | 100.0% |           16 | `./programs/fileio.c:2193` |
 
+###### `POOL_free.part.0` (`./lib/common/allocations.h`)
+
+|      % | Freed blocks | Location                        |
+| -----: | -----------: | ------------------------------- |
+| 100.0% |            4 | `./lib/common/allocations.h:51` |
+
 ###### `main` (`./programs/zstdcli.c`)
 
 |     % | Freed blocks | Location                    |
@@ -1776,12 +1782,6 @@ Lines with the largest contribution to each function's self freed blocks.
 | 25.0% |            1 | `./programs/zstdcli.c:1618` |
 | 25.0% |            1 | `./programs/zstdcli.c:1619` |
 
-###### `POOL_free.part.0` (`./lib/common/allocations.h`)
-
-|      % | Freed blocks | Location                        |
-| -----: | -----------: | ------------------------------- |
-| 100.0% |            4 | `./lib/common/allocations.h:51` |
-
 ###### `FIO_compressMultipleFilenames` (`./programs/fileio.c`)
 
 |     % | Freed blocks | Location                   |
@@ -1789,17 +1789,17 @@ Lines with the largest contribution to each function's self freed blocks.
 | 50.0% |            1 | `./programs/fileio.c:1205` |
 | 50.0% |            1 | `./programs/fileio.c:1206` |
 
-###### `ZSTD_freeCStream` (`./lib/common/allocations.h`)
-
-|      % | Freed blocks | Location                        |
-| -----: | -----------: | ------------------------------- |
-| 100.0% |            2 | `./lib/common/allocations.h:51` |
-
 ###### `UTIL_freeFileNamesTable` (`./programs/util.c`)
 
 |      % | Freed blocks | Location                |
 | -----: | -----------: | ----------------------- |
 | 100.0% |            2 | `./programs/util.c:738` |
+
+###### `ZSTD_freeCStream` (`./lib/common/allocations.h`)
+
+|      % | Freed blocks | Location                        |
+| -----: | -----------: | ------------------------------- |
+| 100.0% |            2 | `./lib/common/allocations.h:51` |
 
 ###### `_dl_deallocate_tls` (`include/rtld-malloc.h`)
 
@@ -1807,17 +1807,17 @@ Lines with the largest contribution to each function's self freed blocks.
 | -----: | -----------: | -------------------------- |
 | 100.0% |            2 | `include/rtld-malloc.h:50` |
 
-###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
-
-|      % | Freed blocks | Location                  |
-| -----: | -----------: | ------------------------- |
-| 100.0% |            1 | `./programs/fileio.c:899` |
-
 ###### `AIO_ReadPool_free` (`./programs/fileio_asyncio.c`)
 
 |      % | Freed blocks | Location                          |
 | -----: | -----------: | --------------------------------- |
 | 100.0% |            1 | `./programs/fileio_asyncio.c:574` |
+
+###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
+
+|      % | Freed blocks | Location                  |
+| -----: | -----------: | ------------------------- |
+| 100.0% |            1 | `./programs/fileio.c:899` |
 
 #### Total freed blocks
 
@@ -1829,22 +1829,22 @@ Functions with the most freed blocks recorded within the function and its callee
 | 94.3% |          132 | `FIO_compressMultipleFilenames` | `./programs/fileio.c`                 |
 | 45.7% |           64 | `FIO_compressFilename_srcFile`  | `./programs/fileio.c`                 |
 | 32.9% |           46 | `AIO_IOPool_destroy`            | `./programs/fileio_asyncio.c`         |
-| 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c`              |
 | 22.9% |           32 | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c`               |
 | 22.9% |           32 | `_IO_setb`                      | `libio/libio/genops.c`                |
+| 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c`              |
 | 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/libioP.h`                |
 | 17.1% |           24 | `AIO_ReadPool_free`             | `./programs/fileio_asyncio.c`         |
 | 16.4% |           23 | `AIO_WritePool_free`            | `./programs/fileio_asyncio.c`         |
 | 11.4% |           16 | `FIO_determineCompressedName`   | `./programs/fileio.c`                 |
 |  2.9% |            4 | `POOL_free.part.0`              | `./lib/common/allocations.h`          |
-|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
-|  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
 |  1.4% |            2 | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h` |
-|  1.4% |            2 | `exit`                          | `stdlib/stdlib/exit.c`                |
-|  1.4% |            2 | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`                |
-|  1.4% |            2 | `_vgnU_freeres`                 | `UnknownFile???`                      |
+|  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
+|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
 |  1.4% |            2 | `__libc_freeres`                | `UnknownFile???`                      |
 |  1.4% |            2 | `__nptl_free_stacks`            | `nptl/nptl/nptl-stack.c`              |
+|  1.4% |            2 | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`                |
+|  1.4% |            2 | `_dl_deallocate_tls`            | `include/rtld-malloc.h`               |
+|  1.4% |            2 | `_vgnU_freeres`                 | `UnknownFile???`                      |
 
 ##### Categories
 
@@ -1862,25 +1862,25 @@ Categories accounting for at least 1.0% of self freed blocks.
 | 16.4% |           23 | `AIO_WritePool_free`            | `./programs/fileio_asyncio.c`         |
 | 11.4% |           16 | `FIO_determineCompressedName`   | `./programs/fileio.c`                 |
 |  2.9% |            4 | `POOL_free.part.0`              | `./lib/common/allocations.h`          |
-|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
-|  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
 |  1.4% |            2 | `(below main)`                  | `sysdeps/nptl/libc_start_call_main.h` |
-|  1.4% |            2 | `_vgnU_freeres`                 | `UnknownFile???`                      |
+|  1.4% |            2 | `UTIL_freeFileNamesTable`       | `./programs/util.c`                   |
+|  1.4% |            2 | `ZSTD_freeCStream`              | `./lib/common/allocations.h`          |
 |  1.4% |            2 | `__libc_freeres`                | `UnknownFile???`                      |
+|  1.4% |            2 | `_vgnU_freeres`                 | `UnknownFile???`                      |
 |  0.7% |            1 | `FIO_checkFilenameCollisions`   | `./programs/fileio.c`                 |
 
 ###### Native
 
 |     % | Freed blocks | Function                        | Location                 |
 | ----: | -----------: | ------------------------------- | ------------------------ |
-| 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c` |
 | 22.9% |           32 | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c`  |
 | 22.9% |           32 | `_IO_setb`                      | `libio/libio/genops.c`   |
+| 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/iofclose.c` |
 | 22.9% |           32 | `fclose@@GLIBC_2.17`            | `libio/libio/libioP.h`   |
-|  1.4% |            2 | `exit`                          | `stdlib/stdlib/exit.c`   |
-|  1.4% |            2 | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`   |
 |  1.4% |            2 | `__nptl_free_stacks`            | `nptl/nptl/nptl-stack.c` |
+|  1.4% |            2 | `__run_exit_handlers`           | `stdlib/stdlib/exit.c`   |
 |  1.4% |            2 | `_dl_deallocate_tls`            | `include/rtld-malloc.h`  |
+|  1.4% |            2 | `exit`                          | `stdlib/stdlib/exit.c`   |
 
 ##### Callers
 
@@ -1902,14 +1902,8 @@ Callers with the largest contribution to each function's total freed blocks. Inl
 
 |     % | Freed blocks | Caller               | Location                      |
 | ----: | -----------: | -------------------- | ----------------------------- |
-| 50.0% |           23 | `AIO_WritePool_free` | `./programs/fileio_asyncio.c` |
 | 50.0% |           23 | `AIO_ReadPool_free`  | `./programs/fileio_asyncio.c` |
-
-###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
-
-|      % | Freed blocks | Caller                         | Location              |
-| -----: | -----------: | ------------------------------ | --------------------- |
-| 100.0% |           32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
+| 50.0% |           23 | `AIO_WritePool_free` | `./programs/fileio_asyncio.c` |
 
 ###### `_IO_file_close_it@@GLIBC_2.17` (`libio/libio/fileops.c`)
 
@@ -1922,6 +1916,12 @@ Callers with the largest contribution to each function's total freed blocks. Inl
 |      % | Freed blocks | Caller                          | Location                |
 | -----: | -----------: | ------------------------------- | ----------------------- |
 | 100.0% |           32 | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
+
+###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
+
+|      % | Freed blocks | Caller                         | Location              |
+| -----: | -----------: | ------------------------------ | --------------------- |
+| 100.0% |           32 | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 
 ###### `fclose@@GLIBC_2.17` (`libio/libio/libioP.h`)
 
@@ -1953,35 +1953,17 @@ Callers with the largest contribution to each function's total freed blocks. Inl
 | -----: | -----------: | -------------------- | ----------------------------- |
 | 100.0% |            4 | `AIO_IOPool_destroy` | `./programs/fileio_asyncio.c` |
 
-###### `ZSTD_freeCStream` (`./lib/common/allocations.h`)
-
-|      % | Freed blocks | Caller                          | Location              |
-| -----: | -----------: | ------------------------------- | --------------------- |
-| 100.0% |            2 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
-
 ###### `UTIL_freeFileNamesTable` (`./programs/util.c`)
 
 |      % | Freed blocks | Caller | Location               |
 | -----: | -----------: | ------ | ---------------------- |
 | 100.0% |            2 | `main` | `./programs/zstdcli.c` |
 
-###### `exit` (`stdlib/stdlib/exit.c`)
+###### `ZSTD_freeCStream` (`./lib/common/allocations.h`)
 
-|      % | Freed blocks | Caller         | Location                              |
-| -----: | -----------: | -------------- | ------------------------------------- |
-| 100.0% |            2 | `(below main)` | `sysdeps/nptl/libc_start_call_main.h` |
-
-###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
-
-|      % | Freed blocks | Caller | Location               |
-| -----: | -----------: | ------ | ---------------------- |
-| 100.0% |            2 | `exit` | `stdlib/stdlib/exit.c` |
-
-###### `_vgnU_freeres` (`UnknownFile???`)
-
-|      % | Freed blocks | Caller                | Location               |
-| -----: | -----------: | --------------------- | ---------------------- |
-| 100.0% |            2 | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
+|      % | Freed blocks | Caller                          | Location              |
+| -----: | -----------: | ------------------------------- | --------------------- |
+| 100.0% |            2 | `FIO_compressMultipleFilenames` | `./programs/fileio.c` |
 
 ###### `__libc_freeres` (`UnknownFile???`)
 
@@ -1995,11 +1977,29 @@ Callers with the largest contribution to each function's total freed blocks. Inl
 | -----: | -----------: | ---------------- | ---------------- |
 | 100.0% |            2 | `__libc_freeres` | `UnknownFile???` |
 
+###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
+
+|      % | Freed blocks | Caller | Location               |
+| -----: | -----------: | ------ | ---------------------- |
+| 100.0% |            2 | `exit` | `stdlib/stdlib/exit.c` |
+
 ###### `_dl_deallocate_tls` (`include/rtld-malloc.h`)
 
 |      % | Freed blocks | Caller               | Location                 |
 | -----: | -----------: | -------------------- | ------------------------ |
 | 100.0% |            2 | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
+
+###### `_vgnU_freeres` (`UnknownFile???`)
+
+|      % | Freed blocks | Caller                | Location               |
+| -----: | -----------: | --------------------- | ---------------------- |
+| 100.0% |            2 | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
+
+###### `exit` (`stdlib/stdlib/exit.c`)
+
+|      % | Freed blocks | Caller         | Location                              |
+| -----: | -----------: | -------------- | ------------------------------------- |
+| 100.0% |            2 | `(below main)` | `sysdeps/nptl/libc_start_call_main.h` |
 
 ###### `FIO_checkFilenameCollisions` (`./programs/fileio.c`)
 
@@ -2041,17 +2041,17 @@ Callees with the largest contribution to each function's total freed blocks. Inl
 | ---: | -----------: | ------------------ | ---------------------------- |
 | 8.7% |            4 | `POOL_free.part.0` | `./lib/common/allocations.h` |
 
-###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
-
-|      % | Freed blocks | Callee                          | Location                |
-| -----: | -----------: | ------------------------------- | ----------------------- |
-| 100.0% |           32 | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
-
 ###### `_IO_file_close_it@@GLIBC_2.17` (`libio/libio/fileops.c`)
 
 |      % | Freed blocks | Callee     | Location               |
 | -----: | -----------: | ---------- | ---------------------- |
 | 100.0% |           32 | `_IO_setb` | `libio/libio/genops.c` |
+
+###### `fclose@@GLIBC_2.17` (`libio/libio/iofclose.c`)
+
+|      % | Freed blocks | Callee                          | Location                |
+| -----: | -----------: | ------------------------------- | ----------------------- |
+| 100.0% |           32 | `_IO_file_close_it@@GLIBC_2.17` | `libio/libio/fileops.c` |
 
 ###### `AIO_ReadPool_free` (`./programs/fileio_asyncio.c`)
 
@@ -2071,11 +2071,17 @@ Callees with the largest contribution to each function's total freed blocks. Inl
 | -----: | -----------: | ------ | ---------------------- |
 | 100.0% |            2 | `exit` | `stdlib/stdlib/exit.c` |
 
-###### `exit` (`stdlib/stdlib/exit.c`)
+###### `__libc_freeres` (`UnknownFile???`)
 
-|      % | Freed blocks | Callee                | Location               |
-| -----: | -----------: | --------------------- | ---------------------- |
-| 100.0% |            2 | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |
+|      % | Freed blocks | Callee               | Location                 |
+| -----: | -----------: | -------------------- | ------------------------ |
+| 100.0% |            2 | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
+
+###### `__nptl_free_stacks` (`nptl/nptl/nptl-stack.c`)
+
+|      % | Freed blocks | Callee               | Location                |
+| -----: | -----------: | -------------------- | ----------------------- |
+| 100.0% |            2 | `_dl_deallocate_tls` | `include/rtld-malloc.h` |
 
 ###### `__run_exit_handlers` (`stdlib/stdlib/exit.c`)
 
@@ -2089,14 +2095,8 @@ Callees with the largest contribution to each function's total freed blocks. Inl
 | -----: | -----------: | ---------------- | ---------------- |
 | 100.0% |            2 | `__libc_freeres` | `UnknownFile???` |
 
-###### `__libc_freeres` (`UnknownFile???`)
+###### `exit` (`stdlib/stdlib/exit.c`)
 
-|      % | Freed blocks | Callee               | Location                 |
-| -----: | -----------: | -------------------- | ------------------------ |
-| 100.0% |            2 | `__nptl_free_stacks` | `nptl/nptl/nptl-stack.c` |
-
-###### `__nptl_free_stacks` (`nptl/nptl/nptl-stack.c`)
-
-|      % | Freed blocks | Callee               | Location                |
-| -----: | -----------: | -------------------- | ----------------------- |
-| 100.0% |            2 | `_dl_deallocate_tls` | `include/rtld-malloc.h` |
+|      % | Freed blocks | Callee                | Location               |
+| -----: | -----------: | --------------------- | ---------------------- |
+| 100.0% |            2 | `__run_exit_handlers` | `stdlib/stdlib/exit.c` |

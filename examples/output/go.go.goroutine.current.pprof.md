@@ -82,18 +82,18 @@ Functions with the most goroutines recorded within the function and its callees.
 
 |     % | Goroutines | Function                                   | Location                                                                                        |
 | ----: | ---------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 75.0% |          3 | `runtime.gopark`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`        |
+| 75.0% |          3 | `main.leakWorkers.func1`                   | `./profile.go:56`                                                                               |
 | 75.0% |          3 | `runtime.chansend`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`        |
 | 75.0% |          3 | `runtime.chansend1`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160`        |
-| 75.0% |          3 | `main.leakWorkers.func1`                   | `./profile.go:56`                                                                               |
-| 25.0% |          1 | `runtime.goroutineProfileWithLabels`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254`      |
-| 25.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`      |
-| 25.0% |          1 | `runtime/pprof.writeRuntimeProfile`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
-| 25.0% |          1 | `runtime/pprof.writeGoroutine`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
-| 25.0% |          1 | `runtime/pprof.(*Profile).WriteTo`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
-| 25.0% |          1 | `main.writeProfile`                        | `./profile.go:67`                                                                               |
+| 75.0% |          3 | `runtime.gopark`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`        |
 | 25.0% |          1 | `main.main`                                | `./profile.go:82`                                                                               |
+| 25.0% |          1 | `main.writeProfile`                        | `./profile.go:67`                                                                               |
+| 25.0% |          1 | `runtime.goroutineProfileWithLabels`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254`      |
 | 25.0% |          1 | `runtime.main`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`        |
+| 25.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`      |
+| 25.0% |          1 | `runtime/pprof.(*Profile).WriteTo`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
+| 25.0% |          1 | `runtime/pprof.writeGoroutine`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
+| 25.0% |          1 | `runtime/pprof.writeRuntimeProfile`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
 
 #### Categories
 
@@ -103,25 +103,19 @@ Categories accounting for at least 1.0% of self goroutines.
 
 |     % | Goroutines | Function                                   | Location                                                                                        |
 | ----: | ---------: | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 75.0% |          3 | `runtime.gopark`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`        |
 | 75.0% |          3 | `runtime.chansend`                         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`        |
 | 75.0% |          3 | `runtime.chansend1`                        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160`        |
+| 75.0% |          3 | `runtime.gopark`                           | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`        |
 | 25.0% |          1 | `runtime.goroutineProfileWithLabels`       | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254`      |
-| 25.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`      |
-| 25.0% |          1 | `runtime/pprof.writeRuntimeProfile`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
-| 25.0% |          1 | `runtime/pprof.writeGoroutine`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
-| 25.0% |          1 | `runtime/pprof.(*Profile).WriteTo`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
 | 25.0% |          1 | `runtime.main`                             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`        |
+| 25.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`      |
+| 25.0% |          1 | `runtime/pprof.(*Profile).WriteTo`         | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
+| 25.0% |          1 | `runtime/pprof.writeGoroutine`             | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
+| 25.0% |          1 | `runtime/pprof.writeRuntimeProfile`        | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
 
 #### Callers
 
 Callers with the largest contribution to each function's total goroutines. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `runtime.gopark` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`)
-
-|      % | Goroutines | Caller             | Location                                                                                 |
-| -----: | ---------: | ------------------ | ---------------------------------------------------------------------------------------- |
-| 100.0% |          3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
 
 ##### `runtime.chansend` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`)
 
@@ -135,6 +129,24 @@ Callers with the largest contribution to each function's total goroutines. Inlin
 | -----: | ---------: | ------------------------ | ----------------- |
 | 100.0% |          3 | `main.leakWorkers.func1` | `./profile.go:56` |
 
+##### `runtime.gopark` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:445`)
+
+|      % | Goroutines | Caller             | Location                                                                                 |
+| -----: | ---------: | ------------------ | ---------------------------------------------------------------------------------------- |
+| 100.0% |          3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
+
+##### `main.main` (`./profile.go:82`)
+
+|      % | Goroutines | Caller         | Location                                                                                 |
+| -----: | ---------: | -------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% |          1 | `runtime.main` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149` |
+
+##### `main.writeProfile` (`./profile.go:67`)
+
+|      % | Goroutines | Caller      | Location          |
+| -----: | ---------: | ----------- | ----------------- |
+| 100.0% |          1 | `main.main` | `./profile.go:82` |
+
 ##### `runtime.goroutineProfileWithLabels` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254`)
 
 |      % | Goroutines | Caller                                     | Location                                                                                   |
@@ -147,11 +159,11 @@ Callers with the largest contribution to each function's total goroutines. Inlin
 | -----: | ---------: | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 100.0% |          1 | `runtime/pprof.writeRuntimeProfile` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
 
-##### `runtime/pprof.writeRuntimeProfile` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834`)
+##### `runtime/pprof.(*Profile).WriteTo` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403`)
 
-|      % | Goroutines | Caller                         | Location                                                                                        |
-| -----: | ---------: | ------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 100.0% |          1 | `runtime/pprof.writeGoroutine` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
+|      % | Goroutines | Caller              | Location          |
+| -----: | ---------: | ------------------- | ----------------- |
+| 100.0% |          1 | `main.writeProfile` | `./profile.go:67` |
 
 ##### `runtime/pprof.writeGoroutine` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780`)
 
@@ -159,27 +171,21 @@ Callers with the largest contribution to each function's total goroutines. Inlin
 | -----: | ---------: | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 100.0% |          1 | `runtime/pprof.(*Profile).WriteTo` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
 
-##### `runtime/pprof.(*Profile).WriteTo` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403`)
+##### `runtime/pprof.writeRuntimeProfile` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834`)
 
-|      % | Goroutines | Caller              | Location          |
-| -----: | ---------: | ------------------- | ----------------- |
-| 100.0% |          1 | `main.writeProfile` | `./profile.go:67` |
-
-##### `main.writeProfile` (`./profile.go:67`)
-
-|      % | Goroutines | Caller      | Location          |
-| -----: | ---------: | ----------- | ----------------- |
-| 100.0% |          1 | `main.main` | `./profile.go:82` |
-
-##### `main.main` (`./profile.go:82`)
-
-|      % | Goroutines | Caller         | Location                                                                                 |
-| -----: | ---------: | -------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |          1 | `runtime.main` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149` |
+|      % | Goroutines | Caller                         | Location                                                                                        |
+| -----: | ---------: | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 100.0% |          1 | `runtime/pprof.writeGoroutine` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total goroutines. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
+
+##### `main.leakWorkers.func1` (`./profile.go:56`)
+
+|      % | Goroutines | Callee              | Location                                                                                 |
+| -----: | ---------: | ------------------- | ---------------------------------------------------------------------------------------- |
+| 100.0% |          3 | `runtime.chansend1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
 
 ##### `runtime.chansend` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176`)
 
@@ -193,35 +199,11 @@ Callees with the largest contribution to each function's total goroutines. Inlin
 | -----: | ---------: | ------------------ | ---------------------------------------------------------------------------------------- |
 | 100.0% |          3 | `runtime.chansend` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:176` |
 
-##### `main.leakWorkers.func1` (`./profile.go:56`)
+##### `main.main` (`./profile.go:82`)
 
-|      % | Goroutines | Callee              | Location                                                                                 |
-| -----: | ---------: | ------------------- | ---------------------------------------------------------------------------------------- |
-| 100.0% |          3 | `runtime.chansend1` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/chan.go:160` |
-
-##### `runtime.pprof_goroutineProfileWithLabels` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`)
-
-|      % | Goroutines | Callee                               | Location                                                                                   |
-| -----: | ---------: | ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 100.0% |          1 | `runtime.goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254` |
-
-##### `runtime/pprof.writeRuntimeProfile` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834`)
-
-|      % | Goroutines | Callee                                     | Location                                                                                   |
-| -----: | ---------: | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 100.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249` |
-
-##### `runtime/pprof.writeGoroutine` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780`)
-
-|      % | Goroutines | Callee                              | Location                                                                                        |
-| -----: | ---------: | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 100.0% |          1 | `runtime/pprof.writeRuntimeProfile` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
-
-##### `runtime/pprof.(*Profile).WriteTo` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403`)
-
-|      % | Goroutines | Callee                         | Location                                                                                        |
-| -----: | ---------: | ------------------------------ | ----------------------------------------------------------------------------------------------- |
-| 100.0% |          1 | `runtime/pprof.writeGoroutine` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
+|      % | Goroutines | Callee              | Location          |
+| -----: | ---------: | ------------------- | ----------------- |
+| 100.0% |          1 | `main.writeProfile` | `./profile.go:67` |
 
 ##### `main.writeProfile` (`./profile.go:67`)
 
@@ -229,17 +211,35 @@ Callees with the largest contribution to each function's total goroutines. Inlin
 | -----: | ---------: | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 100.0% |          1 | `runtime/pprof.(*Profile).WriteTo` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403` |
 
-##### `main.main` (`./profile.go:82`)
-
-|      % | Goroutines | Callee              | Location          |
-| -----: | ---------: | ------------------- | ----------------- |
-| 100.0% |          1 | `main.writeProfile` | `./profile.go:67` |
-
 ##### `runtime.main` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/proc.go:149`)
 
 |      % | Goroutines | Callee      | Location          |
 | -----: | ---------: | ----------- | ----------------- |
 | 100.0% |          1 | `main.main` | `./profile.go:82` |
+
+##### `runtime.pprof_goroutineProfileWithLabels` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249`)
+
+|      % | Goroutines | Callee                               | Location                                                                                   |
+| -----: | ---------: | ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 100.0% |          1 | `runtime.goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1254` |
+
+##### `runtime/pprof.(*Profile).WriteTo` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:403`)
+
+|      % | Goroutines | Callee                         | Location                                                                                        |
+| -----: | ---------: | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 100.0% |          1 | `runtime/pprof.writeGoroutine` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780` |
+
+##### `runtime/pprof.writeGoroutine` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:780`)
+
+|      % | Goroutines | Callee                              | Location                                                                                        |
+| -----: | ---------: | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 100.0% |          1 | `runtime/pprof.writeRuntimeProfile` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834` |
+
+##### `runtime/pprof.writeRuntimeProfile` (`/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/pprof/pprof.go:834`)
+
+|      % | Goroutines | Callee                                     | Location                                                                                   |
+| -----: | ---------: | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 100.0% |          1 | `runtime.pprof_goroutineProfileWithLabels` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/runtime/mprof.go:1249` |
 
 ## Hottest call stacks
 

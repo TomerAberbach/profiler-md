@@ -1868,10 +1868,10 @@ Thread spans with the most occurrences recorded.
 |  0.9% |    203 | `sandbox.createInputs`                  |
 |  0.8% |    200 | `sandbox.createDirectories`             |
 |  0.8% |    199 | `sandbox.populateInputsAndDirsToCreate` |
-|  0.8% |    196 | `context.prefetchInputs`                |
 |  0.8% |    196 | `AbstractSpawnStrategy.getInputMapping` |
-|  0.8% |    193 | `sandbox.verifyPostCondition`           |
+|  0.8% |    196 | `context.prefetchInputs`                |
 |  0.8% |    193 | `sandbox.copyOutputs`                   |
+|  0.8% |    193 | `sandbox.verifyPostCondition`           |
 
 #### Categories
 
@@ -1890,13 +1890,13 @@ Categories accounting for at least 1.0% of self time.
 |  2.3% |    539 | `postprocessing.run`                                                                       |
 |  2.3% |    538 | `checkOutputs`                                                                             |
 |  2.3% |    534 | `outputService.finalizeAction`                                                             |
-|  0.8% |    196 | `context.prefetchInputs`                                                                   |
 |  0.8% |    196 | `AbstractSpawnStrategy.getInputMapping`                                                    |
+|  0.8% |    196 | `context.prefetchInputs`                                                                   |
 |  0.5% |    125 | `discoverInputs`                                                                           |
 |  0.1% |     34 | `Symlinking virtual headers for //src/google/protobuf:protobuf`                            |
 |  0.1% |     34 | `Symlinking virtual headers for //src/google/protobuf:protobuf [for tool]`                 |
-|  0.1% |     27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]`            |
 |  0.1% |     27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite`                       |
+|  0.1% |     27 | `Symlinking virtual headers for //src/google/protobuf:protobuf_lite [for tool]`            |
 |  0.1% |     15 | `Symlinking virtual headers for //src/google/protobuf/compiler/objectivec:objectivec`      |
 |  0.1% |     14 | `discovery`                                                                                |
 | <0.1% |      8 | `Symlinking virtual headers for //src/google/protobuf/compiler/java/lite:field_generators` |
@@ -1912,16 +1912,16 @@ Categories accounting for at least 1.0% of self time.
 |  0.3% |    74 | `3x various events`             |
 |  0.2% |    46 | `12x various events`            |
 |  0.1% |    23 | `7x various events`             |
-|  0.1% |    21 | `ParallelEvaluator.eval`        |
 |  0.1% |    21 | `13x various events`            |
+|  0.1% |    21 | `ParallelEvaluator.eval`        |
 |  0.1% |    20 | `15x various events`            |
 |  0.1% |    20 | `4x various events`             |
 |  0.1% |    14 | `9x various events`             |
 |  0.1% |    13 | `Parallel Evaluator evaluation` |
 | <0.1% |    11 | `5x various events`             |
 | <0.1% |    10 | `36x various events`            |
-| <0.1% |     7 | `8x various events`             |
 | <0.1% |     7 | `6x various events`             |
+| <0.1% |     7 | `8x various events`             |
 | <0.1% |     7 | `execute`                       |
 | <0.1% |     6 | `34x various events`            |
 | <0.1% |     5 | `28x various events`            |
@@ -1937,8 +1937,8 @@ Categories accounting for at least 1.0% of self time.
 |  0.9% |   203 | `sandbox.createInputs`                  |
 |  0.8% |   200 | `sandbox.createDirectories`             |
 |  0.8% |   199 | `sandbox.populateInputsAndDirsToCreate` |
-|  0.8% |   193 | `sandbox.verifyPostCondition`           |
 |  0.8% |   193 | `sandbox.copyOutputs`                   |
+|  0.8% |   193 | `sandbox.verifyPostCondition`           |
 |  0.8% |   192 | `sandbox.delete`                        |
 |  0.4% |    83 | `2x trashPath.deleteTree`               |
 |  0.2% |    49 | `4x trashPath.deleteTree`               |
@@ -1949,8 +1949,8 @@ Categories accounting for at least 1.0% of self time.
 |  0.1% |    13 | `download`                              |
 |  0.1% |    12 | `glob`                                  |
 | <0.1% |    11 | `@@com_google_protobuf_v25+`            |
-| <0.1% |     8 | `8x trashPath.deleteTree`               |
 | <0.1% |     8 | `7x trashPath.deleteTree`               |
+| <0.1% |     8 | `8x trashPath.deleteTree`               |
 
 ## Longest async spans
 
@@ -2107,16 +2107,16 @@ Async spans with the most occurrences recorded.
 
 |     % | Count | Span                                                                                        |
 | ----: | ----: | ------------------------------------------------------------------------------------------- |
-| 10.0% |     1 | `action 'Symlinking virtual headers for //src/google/protobuf/io:io [for tool]'`            |
+| 10.0% |     1 | `action 'Compiling src/google/protobuf/compiler/rust/generator.cc'`                         |
 | 10.0% |     1 | `action 'Compiling src/google/protobuf/descriptor.cc [for tool]'`                           |
+| 10.0% |     1 | `action 'Executing genrule //upb/reflection:gen_descriptor_upb_proto_upb_minitable_stage1'` |
+| 10.0% |     1 | `action 'Linking protoc'`                                                                   |
+| 10.0% |     1 | `action 'Linking src/google/protobuf/compiler/rust/librust_stage1.a'`                       |
 | 10.0% |     1 | `action 'Linking src/google/protobuf/libprotobuf.a [for tool]'`                             |
 | 10.0% |     1 | `action 'Linking upb_generator/minitable/protoc-gen-upb_minitable_stage0 [for tool]'`       |
-| 10.0% |     1 | `runfiles for //upb_generator/minitable:protoc-gen-upb_minitable_stage0`                    |
-| 10.0% |     1 | `action 'Executing genrule //upb/reflection:gen_descriptor_upb_proto_upb_minitable_stage1'` |
-| 10.0% |     1 | `action 'Compiling src/google/protobuf/compiler/rust/generator.cc'`                         |
-| 10.0% |     1 | `action 'Linking src/google/protobuf/compiler/rust/librust_stage1.a'`                       |
-| 10.0% |     1 | `action 'Linking protoc'`                                                                   |
+| 10.0% |     1 | `action 'Symlinking virtual headers for //src/google/protobuf/io:io [for tool]'`            |
 | 10.0% |     1 | `runfiles for //:protoc`                                                                    |
+| 10.0% |     1 | `runfiles for //upb_generator/minitable:protoc-gen-upb_minitable_stage0`                    |
 
 ## Most frequent instants
 
@@ -2132,17 +2132,17 @@ Categories accounting for at least 1.0% of instants.
 
 |     % | Count | Instant                                          |
 | ----: | ----: | ------------------------------------------------ |
-| 20.0% |     1 | `Initialize command`                             |
-| 20.0% |     1 | `Evaluate target patterns`                       |
-| 20.0% |     1 | `Load, analyze dependencies and build artifacts` |
 | 20.0% |     1 | `Complete build`                                 |
+| 20.0% |     1 | `Evaluate target patterns`                       |
 | 20.0% |     1 | `Finishing`                                      |
+| 20.0% |     1 | `Initialize command`                             |
+| 20.0% |     1 | `Load, analyze dependencies and build artifacts` |
 
 #### Threads
 
 Threads with the largest contribution to each instant's count.
 
-##### `Initialize command`
+##### `Complete build`
 
 |      % | Count | Thread        |
 | -----: | ----: | ------------- |
@@ -2154,19 +2154,19 @@ Threads with the largest contribution to each instant's count.
 | -----: | ----: | ------------- |
 | 100.0% |     1 | `Main Thread` |
 
-##### `Load, analyze dependencies and build artifacts`
-
-|      % | Count | Thread        |
-| -----: | ----: | ------------- |
-| 100.0% |     1 | `Main Thread` |
-
-##### `Complete build`
-
-|      % | Count | Thread        |
-| -----: | ----: | ------------- |
-| 100.0% |     1 | `Main Thread` |
-
 ##### `Finishing`
+
+|      % | Count | Thread        |
+| -----: | ----: | ------------- |
+| 100.0% |     1 | `Main Thread` |
+
+##### `Initialize command`
+
+|      % | Count | Thread        |
+| -----: | ----: | ------------- |
+| 100.0% |     1 | `Main Thread` |
+
+##### `Load, analyze dependencies and build artifacts`
 
 |      % | Count | Thread        |
 | -----: | ----: | ------------- |
@@ -2181,10 +2181,10 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 | `action count action`             |   11,796 |           0 at 36.88s |    4.885 |            5 at 50.88s |    0.475 |        0 | `████████████████████` |
 | `action count local action cache` |   11,796 |           0 at 36.48s |        0 |     0.31 at 31m 49.08s |        0 |        0 | `▃▂▂▁▃▁▁▄▁▁▁▆▁▆▁█▁▁▄▃` |
 | `action count (local)`            |   11,731 |       0 at 39m 55.28s |    4.887 |            5 at 54.88s |    0.785 |        0 | `████████████████████` |
-| `System load average`             |    2,386 |    3.44 at 39m 55.11s |   15.553 |    22.854 at 6m 50.11s |    6.344 |     3.44 | `▄▅▆█▇▇▇▆▅▅▅▆▇▆▅▆▆▅▆▆` |
-| `CPU usage (total)`               |    2,386 |   0.493 at 39m 55.11s |    9.356 |       10 at 22m 41.11s |    4.379 |    0.493 | `████████████████████` |
 | `CPU usage (Bazel)`               |    2,386 |        0 at 7m 11.11s |    0.208 |        6.264 at 42.11s |    2.625 |    0.414 | `█▂▃▂▂▃▂▂▂▂▂▂▂▂▃▃▂▂▂▄` |
+| `CPU usage (total)`               |    2,386 |   0.493 at 39m 55.11s |    9.356 |       10 at 22m 41.11s |    4.379 |    0.493 | `████████████████████` |
+| `Memory usage (Bazel)`            |    2,386 |    70.9 MiB at 10.11s |  246 MiB |   438 MiB at 9m 41.11s | 70.9 MiB | 83.7 MiB | `██▆▆█▄▄▄▄▄▄▄▄▄▄▄▄▅▆▄` |
 | `Memory usage (total)`            |    2,386 | 801 MiB at 39m 55.11s | 5.71 GiB | 7.32 GiB at 16m 22.11s | 1.42 GiB |  801 MiB | `▄▆▇█▇▇▇██▇▇████▇▇▇█▆` |
 | `Network Down usage (total)`      |    2,386 |           0 at 12.11s |    0.249 |      212.395 at 39.11s |    0.001 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |
-| `Memory usage (Bazel)`            |    2,386 |    70.9 MiB at 10.11s |  246 MiB |   438 MiB at 9m 41.11s | 70.9 MiB | 83.7 MiB | `██▆▆█▄▄▄▄▄▄▄▄▄▄▄▄▅▆▄` |
+| `System load average`             |    2,386 |    3.44 at 39m 55.11s |   15.553 |    22.854 at 6m 50.11s |    6.344 |     3.44 | `▄▅▆█▇▇▇▆▅▅▅▆▇▆▅▆▆▅▆▆` |
 | `Network Up usage (total)`        |    2,383 |           0 at 17.11s |    0.001 |        0.391 at 21.11s |    0.009 |        0 | `█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁` |

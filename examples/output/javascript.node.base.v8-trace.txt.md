@@ -65,8 +65,8 @@ Attribute values with the largest contribution to each span's total time.
 
 |      % |   Time | Count |  Mean |   Max | Attribute          | Value                                          |
 | -----: | -----: | ----: | ----: | ----: | ------------------ | ---------------------------------------------- |
-| 100.0% | 12.6ms |     2 | 6.3ms | 7.8ms | `collector reason` | `GC in old space requested`                    |
 | 100.0% | 12.6ms |     2 | 6.3ms | 7.8ms | `cause`            | `finalize incremental marking via stack guard` |
+| 100.0% | 12.6ms |     2 | 6.3ms | 7.8ms | `collector reason` | `GC in old space requested`                    |
 
 #### Attribute amounts
 
@@ -76,9 +76,9 @@ Attribute amounts with the largest contribution to each span's total time.
 
 |      % |  Time | Count | Attribute  |   Total |  Mean |    Max |
 | -----: | ----: | ----: | ---------- | ------: | ----: | -----: |
-| 100.0% | 5.18s | 1,587 | `prepare`  |   9.5ms | 6.0µs |  0.7ms |
 | 100.0% | 5.18s | 1,587 | `execute`  |   5.06s | 3.2ms | 45.0ms |
 | 100.0% | 5.18s | 1,587 | `finalize` | 106.2ms | 0.1ms |  8.5ms |
+| 100.0% | 5.18s | 1,587 | `prepare`  |   9.5ms | 6.0µs |  0.7ms |
 
 ##### `Scavenge`
 
@@ -96,9 +96,9 @@ Attribute amounts with the largest contribution to each span's total time.
 
 |      % |  Time | Count | Attribute  |  Total |   Mean |    Max |
 | -----: | ----: | ----: | ---------- | -----: | -----: | -----: |
-| 100.0% | 2.6ms |     2 | `prepare`  | 11.0µs |  5.5µs |  7.0µs |
 | 100.0% | 2.6ms |     2 | `execute`  |  2.5ms |  1.3ms |  1.6ms |
 | 100.0% | 2.6ms |     2 | `finalize` | 48.0µs | 24.0µs | 24.0µs |
+| 100.0% | 2.6ms |     2 | `prepare`  | 11.0µs |  5.5µs |  7.0µs |
 
 #### Functions
 
@@ -195,8 +195,8 @@ Thread spans with the most occurrences recorded.
 | ----: | ----: | --------------------- |
 | 92.6% | 1,587 | `turbofan`            |
 |  7.1% |   121 | `Scavenge`            |
-|  0.1% |     2 | `Mark-Compact`        |
 |  0.1% |     2 | `Incremental marking` |
+|  0.1% |     2 | `Mark-Compact`        |
 |  0.1% |     2 | `turbofan OSR`        |
 
 #### Categories
@@ -215,8 +215,8 @@ Categories accounting for at least 1.0% of self time.
 |    % | Count | Span                  |
 | ---: | ----: | --------------------- |
 | 7.1% |   121 | `Scavenge`            |
-| 0.1% |     2 | `Mark-Compact`        |
 | 0.1% |     2 | `Incremental marking` |
+| 0.1% |     2 | `Mark-Compact`        |
 
 ## Most frequent instants
 
@@ -237,10 +237,10 @@ Categories accounting for at least 1.0% of instants.
 |  6.3% |   147 | `deopt-lazy`                              |
 |  4.4% |   102 | `dependency-change`                       |
 |  0.9% |    20 | `OSR entry`                               |
-|  0.1% |     2 | `OSR setting osr urgency`                 |
-|  0.1% |     2 | `OSR compilation started`                 |
-|  0.1% |     2 | `OSR unavailable (failed or in progress)` |
 |  0.1% |     2 | `OSR compilation finished`                |
+|  0.1% |     2 | `OSR compilation started`                 |
+|  0.1% |     2 | `OSR setting osr urgency`                 |
+|  0.1% |     2 | `OSR unavailable (failed or in progress)` |
 
 #### Attribute values
 
@@ -250,8 +250,8 @@ Attribute values with the largest contribution to each instant's count.
 
 |      % | Count | Attribute | Value            |
 | -----: | ----: | --------- | ---------------- |
-| 100.0% | 1,598 | `tier`    | `turbofan`       |
 | 100.0% | 1,598 | `reason`  | `hot and stable` |
+| 100.0% | 1,598 | `tier`    | `turbofan`       |
 
 ##### `deopt-eager`
 
@@ -290,7 +290,7 @@ Functions with the largest contribution to each instant's count.
 | 0.8% |    12 | `bindWorker`            | `/zod/node_modules/typescript/lib/typescript.js` |
 | 0.6% |     9 | `bindChildren`          | `/zod/node_modules/typescript/lib/typescript.js` |
 | 0.5% |     8 | `isSimpleTypeRelatedTo` | `/zod/node_modules/typescript/lib/typescript.js` |
-| 0.4% |     7 | `scan`                  | `/zod/node_modules/typescript/lib/typescript.js` |
+| 0.4% |     7 | `inferFromTypes`        | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ##### `deopt-eager`
 
@@ -299,7 +299,7 @@ Functions with the largest contribution to each instant's count.
 | 2.5% |    11 | `bindWorker`            | `/zod/node_modules/typescript/lib/typescript.js` |
 | 1.8% |     8 | `bindChildren`          | `/zod/node_modules/typescript/lib/typescript.js` |
 | 1.6% |     7 | `isSimpleTypeRelatedTo` | `/zod/node_modules/typescript/lib/typescript.js` |
-| 1.4% |     6 | `scan`                  | `/zod/node_modules/typescript/lib/typescript.js` |
+| 1.4% |     6 | `(anonymous)`           | `/zod/node_modules/typescript/lib/typescript.js` |
 | 1.4% |     6 | `inferFromTypes`        | `/zod/node_modules/typescript/lib/typescript.js` |
 
 ##### `deopt-lazy`
@@ -317,10 +317,10 @@ Functions with the largest contribution to each instant's count.
 |    % | Count | Function                  | Location    |
 | ---: | ----: | ------------------------- | ----------- |
 | 3.9% |     4 | `createBaseNode`          | `<unknown>` |
-| 2.9% |     3 | `TokenOrIdentifierObject` | `<unknown>` |
 | 2.9% |     3 | `SymbolObject`            | `<unknown>` |
+| 2.9% |     3 | `TokenOrIdentifierObject` | `<unknown>` |
 | 2.9% |     3 | `createSymbol`            | `<unknown>` |
-| 2.0% |     2 | `parseIdentifierName`     | `<unknown>` |
+| 2.0% |     2 | `IdentifierObject`        | `<unknown>` |
 
 ##### `OSR entry`
 
@@ -328,7 +328,7 @@ Functions with the largest contribution to each instant's count.
 | -----: | ----: | ------------------- | ----------- |
 | 100.0% |    20 | `computeLineStarts` | `<unknown>` |
 
-##### `OSR setting osr urgency`
+##### `OSR compilation finished`
 
 |      % | Count | Function            | Location    |
 | -----: | ----: | ------------------- | ----------- |
@@ -340,13 +340,13 @@ Functions with the largest contribution to each instant's count.
 | -----: | ----: | ------------------- | ----------- |
 | 100.0% |     2 | `computeLineStarts` | `<unknown>` |
 
-##### `OSR unavailable (failed or in progress)`
+##### `OSR setting osr urgency`
 
 |      % | Count | Function            | Location    |
 | -----: | ----: | ------------------- | ----------- |
 | 100.0% |     2 | `computeLineStarts` | `<unknown>` |
 
-##### `OSR compilation finished`
+##### `OSR unavailable (failed or in progress)`
 
 |      % | Count | Function            | Location    |
 | -----: | ----: | ------------------- | ----------- |
@@ -358,6 +358,6 @@ Gauges with the most readings. Means are weighted by how long each level lasted.
 
 | Gauge                            | Readings |                 Min |    Mean |              Max |    First |    Last | Trend                  |
 | -------------------------------- | -------: | ------------------: | ------: | ---------------: | -------: | ------: | ---------------------- |
-| `Heap used before collection`    |      123 | 18.8 MiB at 507.0ms | 140 MiB | 279 MiB at 8.80s | 18.8 MiB | 279 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██` |
-| `Heap used after collection`     |      123 | 18.5 MiB at 511.0ms | 131 MiB | 264 MiB at 8.81s | 18.5 MiB | 264 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██` |
 | `Heap capacity after collection` |      123 | 20.6 MiB at 511.0ms | 162 MiB | 303 MiB at 8.81s | 20.6 MiB | 303 MiB | `·▁▂▂▂▃▃▃▃▄▅▅▆▆▆▇▇▇██` |
+| `Heap used after collection`     |      123 | 18.5 MiB at 511.0ms | 131 MiB | 264 MiB at 8.81s | 18.5 MiB | 264 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██` |
+| `Heap used before collection`    |      123 | 18.8 MiB at 507.0ms | 140 MiB | 279 MiB at 8.80s | 18.8 MiB | 279 MiB | `·▁▁▂▂▂▂▃▃▄▅▅▅▆▆▆▇▇██` |

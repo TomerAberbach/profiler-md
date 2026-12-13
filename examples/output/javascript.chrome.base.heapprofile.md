@@ -379,8 +379,8 @@ Functions with the most bytes recorded within the function and its callees. Ever
 | 64.7% | 37.7 MiB |   2,392 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 64.7% | 37.7 MiB |   2,392 | `i`                            | `./node_modules/d3/dist/d3.min.js:2:76807`  |
 | 64.7% | 37.6 MiB |   2,390 | `o`                            | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 63.9% | 37.2 MiB |   2,363 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 | 63.9% | 37.2 MiB |   2,363 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 63.9% | 37.2 MiB |   2,363 | `p`                            | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 | 14.6% | 8.51 MiB |     544 | `select`                       | `./node_modules/d3/dist/d3.min.js:2:22328`  |
 | 14.1% | 8.18 MiB |     523 | `append`                       | `./node_modules/d3/dist/d3.min.js:2:26726`  |
 | 12.5% | 7.27 MiB |     465 | `join`                         | `./node_modules/d3/dist/d3.min.js:2:24162`  |
@@ -388,8 +388,8 @@ Functions with the most bytes recorded within the function and its callees. Ever
 |  7.3% | 4.25 MiB |     272 | `(anonymous)`                  | `./node_modules/d3/dist/d3.min.js:2:16259`  |
 |  6.3% | 3.69 MiB |     236 | `Bp`                           | `./node_modules/d3/dist/d3.min.js:2:147464` |
 |  6.3% | 3.69 MiB |     236 | `e`                            | `./node_modules/d3/dist/d3.min.js:2:147925` |
-|  6.3% | 3.69 MiB |     236 | `l`                            | `./node_modules/d3/dist/d3.min.js:2:269815` |
 |  6.3% | 3.69 MiB |     236 | `eachBefore`                   | `./node_modules/d3/dist/d3.min.js:2:141773` |
+|  6.3% | 3.69 MiB |     236 | `l`                            | `./node_modules/d3/dist/d3.min.js:2:269815` |
 |  6.3% | 3.69 MiB |     236 | `s`                            | `./node_modules/d3/dist/d3.min.js:2:269724` |
 
 #### Categories
@@ -404,8 +404,8 @@ Categories accounting for at least 1.0% of self size.
 | 64.7% | 37.7 MiB |   2,392 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982`  |
 | 64.7% | 37.7 MiB |   2,392 | `i`           | `./node_modules/d3/dist/d3.min.js:2:76807`  |
 | 64.7% | 37.6 MiB |   2,390 | `o`           | `./node_modules/d3/dist/d3.min.js:2:77004`  |
-| 63.9% | 37.2 MiB |   2,363 | `p`           | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 | 63.9% | 37.2 MiB |   2,363 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113`  |
+| 63.9% | 37.2 MiB |   2,363 | `p`           | `./node_modules/d3/dist/d3.min.js:2:77577`  |
 | 14.6% | 8.51 MiB |     544 | `select`      | `./node_modules/d3/dist/d3.min.js:2:22328`  |
 | 14.1% | 8.18 MiB |     523 | `append`      | `./node_modules/d3/dist/d3.min.js:2:26726`  |
 | 12.5% | 7.27 MiB |     465 | `join`        | `./node_modules/d3/dist/d3.min.js:2:24162`  |
@@ -413,11 +413,11 @@ Categories accounting for at least 1.0% of self size.
 |  7.3% | 4.25 MiB |     272 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:16259`  |
 |  6.3% | 3.69 MiB |     236 | `Bp`          | `./node_modules/d3/dist/d3.min.js:2:147464` |
 |  6.3% | 3.69 MiB |     236 | `e`           | `./node_modules/d3/dist/d3.min.js:2:147925` |
-|  6.3% | 3.69 MiB |     236 | `l`           | `./node_modules/d3/dist/d3.min.js:2:269815` |
 |  6.3% | 3.69 MiB |     236 | `eachBefore`  | `./node_modules/d3/dist/d3.min.js:2:141773` |
+|  6.3% | 3.69 MiB |     236 | `l`           | `./node_modules/d3/dist/d3.min.js:2:269815` |
 |  6.3% | 3.69 MiB |     236 | `s`           | `./node_modules/d3/dist/d3.min.js:2:269724` |
-|  6.0% | 3.52 MiB |     225 | `h`           | `./node_modules/d3/dist/d3.min.js:2:12208`  |
 |  6.0% | 3.52 MiB |     225 | `call`        | `./node_modules/d3/dist/d3.min.js:2:25192`  |
+|  6.0% | 3.52 MiB |     225 | `h`           | `./node_modules/d3/dist/d3.min.js:2:12208`  |
 |  2.2% |  1.3 MiB |      83 | `Gd`          | `./node_modules/d3/dist/d3.min.js:2:140014` |
 |  1.8% | 1.06 MiB |      68 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78141`  |
 
@@ -500,18 +500,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 100.0% | 37.6 MiB |   2,390 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:76982` |
 
+##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
+
+|      % |     Size | Samples | Caller | Location                                   |
+| -----: | -------: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 37.2 MiB |   2,363 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
+
 ##### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
 
 |     % |     Size | Samples | Caller        | Location                                   |
 | ----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 99.7% | 37.1 MiB |   2,357 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 |  0.3% |   96 KiB |       6 | `forEach`     | `<unknown>`                                |
-
-##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
-
-|      % |     Size | Samples | Caller | Location                                   |
-| -----: | -------: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 37.2 MiB |   2,363 | `o`    | `./node_modules/d3/dist/d3.min.js:2:77004` |
 
 ##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -564,17 +564,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 3.69 MiB |     236 | `l`    | `./node_modules/d3/dist/d3.min.js:2:269815` |
 
-##### `l` (`./node_modules/d3/dist/d3.min.js:2:269815`)
-
-|      % |     Size | Samples | Caller       | Location                                    |
-| -----: | -------: | ------: | ------------ | ------------------------------------------- |
-| 100.0% | 3.69 MiB |     236 | `eachBefore` | `./node_modules/d3/dist/d3.min.js:2:141773` |
-
 ##### `eachBefore` (`./node_modules/d3/dist/d3.min.js:2:141773`)
 
 |      % |     Size | Samples | Caller | Location                                    |
 | -----: | -------: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 3.69 MiB |     236 | `s`    | `./node_modules/d3/dist/d3.min.js:2:269724` |
+
+##### `l` (`./node_modules/d3/dist/d3.min.js:2:269815`)
+
+|      % |     Size | Samples | Caller       | Location                                    |
+| -----: | -------: | ------: | ------------ | ------------------------------------------- |
+| 100.0% | 3.69 MiB |     236 | `eachBefore` | `./node_modules/d3/dist/d3.min.js:2:141773` |
 
 ##### `s` (`./node_modules/d3/dist/d3.min.js:2:269724`)
 
@@ -588,18 +588,18 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------ | ------------------------------------------ |
 | 100.0% | 3.57 MiB |     228 | `join` | `./node_modules/d3/dist/d3.min.js:2:24162` |
 
-##### `h` (`./node_modules/d3/dist/d3.min.js:2:12208`)
-
-|      % |     Size | Samples | Caller | Location                                   |
-| -----: | -------: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 3.52 MiB |     225 | `call` | `./node_modules/d3/dist/d3.min.js:2:25192` |
-
 ##### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
 
 |     % |     Size | Samples | Caller                         | Location               |
 | ----: | -------: | ------: | ------------------------------ | ---------------------- |
 | 72.4% | 2.55 MiB |     163 | `globalThis.buildAndRetainDom` | `./workload.mjs:1:32`  |
 | 27.6% |  994 KiB |      62 | `chartBreakdowns`              | `./workload.mjs:39:27` |
+
+##### `h` (`./node_modules/d3/dist/d3.min.js:2:12208`)
+
+|      % |     Size | Samples | Caller | Location                                   |
+| -----: | -------: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 3.52 MiB |     225 | `call` | `./node_modules/d3/dist/d3.min.js:2:25192` |
 
 ##### `chartBreakdowns` (`./workload.mjs:39:27`)
 
@@ -750,19 +750,19 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | ----: | -------: | ------: | ------------- | ------------------------------------------ |
 | 98.9% | 37.2 MiB |   2,363 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:77113` |
 
-##### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
-
-|    % |     Size | Samples | Callee        | Location                                   |
-| ---: | -------: | ------: | ------------- | ------------------------------------------ |
-| 2.9% | 1.06 MiB |      68 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78141` |
-| 0.3% |  116 KiB |       7 | `push`        | `<unknown>`                                |
-
 ##### `(anonymous)` (`./node_modules/d3/dist/d3.min.js:2:77113`)
 
 |     % |     Size | Samples | Callee    | Location                                   |
 | ----: | -------: | ------: | --------- | ------------------------------------------ |
 | 99.7% | 37.1 MiB |   2,357 | `p`       | `./node_modules/d3/dist/d3.min.js:2:77577` |
 |  0.3% |   96 KiB |       6 | `forEach` | `<unknown>`                                |
+
+##### `p` (`./node_modules/d3/dist/d3.min.js:2:77577`)
+
+|    % |     Size | Samples | Callee        | Location                                   |
+| ---: | -------: | ------: | ------------- | ------------------------------------------ |
+| 2.9% | 1.06 MiB |      68 | `(anonymous)` | `./node_modules/d3/dist/d3.min.js:2:78141` |
+| 0.3% |  116 KiB |       7 | `push`        | `<unknown>`                                |
 
 ##### `select` (`./node_modules/d3/dist/d3.min.js:2:22328`)
 
@@ -806,17 +806,17 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 3.69 MiB |     236 | `Bp`   | `./node_modules/d3/dist/d3.min.js:2:147464` |
 
-##### `l` (`./node_modules/d3/dist/d3.min.js:2:269815`)
-
-|      % |     Size | Samples | Callee | Location                                    |
-| -----: | -------: | ------: | ------ | ------------------------------------------- |
-| 100.0% | 3.69 MiB |     236 | `e`    | `./node_modules/d3/dist/d3.min.js:2:147925` |
-
 ##### `eachBefore` (`./node_modules/d3/dist/d3.min.js:2:141773`)
 
 |      % |     Size | Samples | Callee | Location                                    |
 | -----: | -------: | ------: | ------ | ------------------------------------------- |
 | 100.0% | 3.69 MiB |     236 | `l`    | `./node_modules/d3/dist/d3.min.js:2:269815` |
+
+##### `l` (`./node_modules/d3/dist/d3.min.js:2:269815`)
+
+|      % |     Size | Samples | Callee | Location                                    |
+| -----: | -------: | ------: | ------ | ------------------------------------------- |
+| 100.0% | 3.69 MiB |     236 | `e`    | `./node_modules/d3/dist/d3.min.js:2:147925` |
 
 ##### `s` (`./node_modules/d3/dist/d3.min.js:2:269724`)
 
@@ -830,6 +830,12 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------: | -------- | ------------------------------------------ |
 | 100.0% | 3.57 MiB |     228 | `append` | `./node_modules/d3/dist/d3.min.js:2:26726` |
 
+##### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
+
+|      % |     Size | Samples | Callee | Location                                   |
+| -----: | -------: | ------: | ------ | ------------------------------------------ |
+| 100.0% | 3.52 MiB |     225 | `h`    | `./node_modules/d3/dist/d3.min.js:2:12208` |
+
 ##### `h` (`./node_modules/d3/dist/d3.min.js:2:12208`)
 
 |     % |     Size | Samples | Callee      | Location                                    |
@@ -839,12 +845,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 20.9% |  753 KiB |      47 | `I_.s.copy` | `./node_modules/d3/dist/d3.min.js:2:173715` |
 |  9.8% |  353 KiB |      22 | `n.copy`    | `./node_modules/d3/dist/d3.min.js:2:257518` |
 |  7.1% |  256 KiB |      16 | `n.copy`    | `./node_modules/d3/dist/d3.min.js:2:257398` |
-
-##### `call` (`./node_modules/d3/dist/d3.min.js:2:25192`)
-
-|      % |     Size | Samples | Callee | Location                                   |
-| -----: | -------: | ------: | ------ | ------------------------------------------ |
-| 100.0% | 3.52 MiB |     225 | `h`    | `./node_modules/d3/dist/d3.min.js:2:12208` |
 
 ##### `chartBreakdowns` (`./workload.mjs:39:27`)
 

@@ -415,8 +415,8 @@ Thread spans with the most occurrences recorded.
 |  8.6% |  3,842 | `full-parse`          |
 |  5.5% |  2,465 | `baseline`            |
 |  3.3% |  1,504 | `turbofan`            |
-|  0.2% |     74 | `parse-eval`          |
 |  0.2% |     74 | `interpreter-eval`    |
+|  0.2% |     74 | `parse-eval`          |
 | <0.1% |      2 | `parse-script`        |
 
 #### Categories
@@ -582,8 +582,8 @@ Attribute values with the largest contribution to each instant's count.
 | ----: | ----: | ---------------- | ----------------------------- |
 | 97.4% | 3,192 | `previous state` | `megamorphic`                 |
 |  2.6% |    85 | `previous state` | `polymorphic`                 |
-|  6.3% |   206 | `key`            | `pos`                         |
 |  6.3% |   206 | `key`            | `end`                         |
+|  6.3% |   206 | `key`            | `pos`                         |
 |  6.0% |   198 | `key`            | `restrictiveInstantiation`    |
 |  5.7% |   187 | `key`            | `flags`                       |
 |  5.6% |   182 | `key`            | `properties`                  |
@@ -614,7 +614,7 @@ Attribute values with the largest contribution to each instant's count.
 |  2.2% |    19 | `key`            | `objectFlags`       |
 |  1.7% |    15 | `key`            | `type`              |
 |  1.1% |    10 | `key`            | `declaredType`      |
-|  1.0% |     9 | `key`            | `transformFlags`    |
+|  1.0% |     9 | `key`            | `flowNode`          |
 
 ##### `KeyedLoadIC monomorphic`
 
@@ -642,9 +642,9 @@ Attribute values with the largest contribution to each instant's count.
 |  1.4% |     8 | `reason`  | `SlowCopyForPreventExtensions` |
 |  2.6% |    15 | `key`     | `Symbol()`                     |
 |  0.5% |     3 | `key`     | `Symbol(Symbol.toStringTag)`   |
-|  0.4% |     2 | `key`     | `groupBy`                      |
-|  0.4% |     2 | `key`     | `next`                         |
-|  0.4% |     2 | `key`     | `return`                       |
+|  0.4% |     2 | `key`     | `Symbol(Symbol.asyncIterator)` |
+|  0.4% |     2 | `key`     | `compose`                      |
+|  0.4% |     2 | `key`     | `destroy`                      |
 
 ##### `deopt-eager`
 
@@ -678,23 +678,23 @@ Attribute values with the largest contribution to each instant's count.
 | 98.8% |   316 | `previous state` | `uninitialized` |
 |  1.3% |     4 | `previous state` | `monomorphic`   |
 | 94.7% |   303 | `key`            | `0`             |
-|  1.3% |     4 | `key`            | `2`             |
 |  1.3% |     4 | `key`            | `1`             |
-|  0.6% |     2 | `key`            | `3`             |
+|  1.3% |     4 | `key`            | `2`             |
 |  0.6% |     2 | `key`            | `21`            |
+|  0.6% |     2 | `key`            | `3`             |
 |  4.7% |    15 | `modifier`       | `.STORE+COW`    |
 
 ##### `InitialMap`
 
-|     % | Count | Attribute     | Value                    |
-| ----: | ----: | ------------- | ------------------------ |
-| 32.6% |    88 | `reason`      | `init class constructor` |
-| 32.6% |    88 | `reason`      | `init class prototype`   |
-|  1.5% |     4 | `constructor` | `SafeIterator`           |
-|  1.1% |     3 | `constructor` | `Performance`            |
-|  0.7% |     2 | `constructor` | `ModuleLoader`           |
-|  0.7% |     2 | `constructor` | `ResolveCache`           |
-|  0.7% |     2 | `constructor` | `LoadCache`              |
+|     % | Count | Attribute     | Value                          |
+| ----: | ----: | ------------- | ------------------------------ |
+| 32.6% |    88 | `reason`      | `init class constructor`       |
+| 32.6% |    88 | `reason`      | `init class prototype`         |
+|  1.5% |     4 | `constructor` | `SafeIterator`                 |
+|  1.1% |     3 | `constructor` | `Performance`                  |
+|  0.7% |     2 | `constructor` | `BinaryExpressionStateMachine` |
+|  0.7% |     2 | `constructor` | `IdentifierObject`             |
+|  0.7% |     2 | `constructor` | `LoadCache`                    |
 
 ##### `Normalize`
 
@@ -770,7 +770,7 @@ Attribute values with the largest contribution to each instant's count.
 |  9.6% |     5 | `key`            | `-2147483648`                 |
 |  7.7% |     4 | `key`            | `simplifiedForWriting`        |
 |  3.8% |     2 | `key`            | `-2147450880`                 |
-|  3.8% |     2 | `key`            | `lib`                         |
+|  3.8% |     2 | `key`            | `assertNotNode`               |
 
 #### Functions
 
@@ -828,13 +828,13 @@ Functions with the largest contribution to each instant's count.
 
 ##### `first-execution`
 
-|     % | Count | Function         | Location                                 |
-| ----: | ----: | ---------------- | ---------------------------------------- |
-| <0.1% |     2 | `logger`         | `node:internal/util/debuglog:120:18`     |
-| <0.1% |     2 | `debug`          | `node:internal/util/debuglog:92:15`      |
-| <0.1% |     2 | `init`           | `node:internal/util/debuglog:88:16`      |
-| <0.1% |     1 | `(anonymous)`    | `node:internal/main/run_main_module:1:1` |
-| <0.1% |     1 | `requireBuiltin` | `node:internal/bootstrap/realm:422:24`   |
+|     % | Count | Function                | Location                                  |
+| ----: | ----: | ----------------------- | ----------------------------------------- |
+| <0.1% |     2 | `debug`                 | `node:internal/util/debuglog:92:15`       |
+| <0.1% |     2 | `init`                  | `node:internal/util/debuglog:88:16`       |
+| <0.1% |     2 | `logger`                | `node:internal/util/debuglog:120:18`      |
+| <0.1% |     1 | `#cachedDefaultResolve` | `node:internal/modules/esm/loader:739:24` |
+| <0.1% |     1 | `#createModuleJob`      | `node:internal/modules/esm/loader:632:19` |
 
 ##### `StoreIC megamorphic`
 
@@ -871,8 +871,8 @@ Functions with the largest contribution to each instant's count.
 |    % | Count | Function                         | Location                                                |
 | ---: | ----: | -------------------------------- | ------------------------------------------------------- |
 | 1.4% |    11 | `inferFromObjectTypes`           | `./node_modules/typescript/lib/typescript.js:70332:34`  |
-| 1.3% |    10 | `processImportedModules`         | `./node_modules/typescript/lib/typescript.js:124378:34` |
 | 1.3% |    10 | `getUnionType`                   | `./node_modules/typescript/lib/typescript.js:62840:24`  |
+| 1.3% |    10 | `processImportedModules`         | `./node_modules/typescript/lib/typescript.js:124378:34` |
 | 1.1% |     9 | `(anonymous)`                    | `node:internal/crypto/hashnames:1:1`                    |
 | 1.1% |     9 | `removeConstrainedTypeVariables` | `./node_modules/typescript/lib/typescript.js:62785:42`  |
 
@@ -891,9 +891,9 @@ Functions with the largest contribution to each instant's count.
 |    % | Count | Function               | Location                                               |
 | ---: | ----: | ---------------------- | ------------------------------------------------------ |
 | 2.0% |     8 | `some`                 | `./node_modules/typescript/lib/typescript.js:2781:14`  |
-| 1.7% |     7 | `isTypeRelatedTo`      | `./node_modules/typescript/lib/typescript.js:66101:27` |
 | 1.7% |     7 | `bindWorker`           | `./node_modules/typescript/lib/typescript.js:46663:22` |
-| 1.2% |     5 | `setValueDeclaration`  | `./node_modules/typescript/lib/typescript.js:17651:29` |
+| 1.7% |     7 | `isTypeRelatedTo`      | `./node_modules/typescript/lib/typescript.js:66101:27` |
+| 1.2% |     5 | `bindChildren`         | `./node_modules/typescript/lib/typescript.js:45235:24` |
 | 1.2% |     5 | `getEffectiveRestType` | `./node_modules/typescript/lib/typescript.js:78957:32` |
 
 ##### `KeyedLoadIC megamorphic`
@@ -908,13 +908,13 @@ Functions with the largest contribution to each instant's count.
 
 ##### `StoreInArrayLiteralIC monomorphic`
 
-|     % | Count | Function            | Location                                               |
-| ----: | ----: | ------------------- | ------------------------------------------------------ |
-| 52.5% |   168 | `(anonymous)`       | `./node_modules/typescript/lib/typescript.js:16:15`    |
-|  2.8% |     9 | `createTypeChecker` | `./node_modules/typescript/lib/typescript.js:48842:27` |
-|  1.6% |     5 | `(anonymous)`       | `node:internal/crypto/keys:1:1`                        |
-|  1.6% |     5 | `getSpreadType`     | `./node_modules/typescript/lib/typescript.js:64292:25` |
-|  0.9% |     3 | `trampoline`        | `./node_modules/typescript/lib/typescript.js:30489:22` |
+|     % | Count | Function                          | Location                                               |
+| ----: | ----: | --------------------------------- | ------------------------------------------------------ |
+| 52.5% |   168 | `(anonymous)`                     | `./node_modules/typescript/lib/typescript.js:16:15`    |
+|  2.8% |     9 | `createTypeChecker`               | `./node_modules/typescript/lib/typescript.js:48842:27` |
+|  1.6% |     5 | `(anonymous)`                     | `node:internal/crypto/keys:1:1`                        |
+|  1.6% |     5 | `getSpreadType`                   | `./node_modules/typescript/lib/typescript.js:64292:25` |
+|  0.9% |     3 | `checkBinaryLikeExpressionWorker` | `./node_modules/typescript/lib/typescript.js:80609:43` |
 
 ##### `InitialMap`
 
@@ -924,7 +924,7 @@ Functions with the largest contribution to each instant's count.
 |  3.7% |    10 | `(anonymous)` | `node:internal/crypto/keys:103:32`                  |
 |  2.2% |     6 | `(anonymous)` | `node:internal/modules/esm/module_job:1:1`          |
 |  1.9% |     5 | `(anonymous)` | `node:internal/crypto/keys:1:1`                     |
-|  1.5% |     4 | `(anonymous)` | `node:internal/modules/esm/loader:1:1`              |
+|  1.5% |     4 | `(anonymous)` | `node:internal/abort_controller:1:1`                |
 
 ##### `deopt-lazy`
 
@@ -938,33 +938,33 @@ Functions with the largest contribution to each instant's count.
 
 ##### `Normalize`
 
-|    % | Count | Function          | Location                                            |
-| ---: | ----: | ----------------- | --------------------------------------------------- |
-| 2.7% |     4 | `(anonymous)`     | `node:internal/crypto/cipher:1:1`                   |
-| 2.7% |     4 | `(anonymous)`     | `./node_modules/typescript/lib/typescript.js:16:15` |
-| 2.0% |     3 | `(anonymous)`     | `node:internal/crypto/diffiehellman:1:1`            |
-| 1.4% |     2 | `defaultLoadSync` | `node:internal/modules/esm/load:140:25`             |
-| 1.4% |     2 | `(anonymous)`     | `node:internal/streams/readable:1:1`                |
+|    % | Count | Function      | Location                                            |
+| ---: | ----: | ------------- | --------------------------------------------------- |
+| 2.7% |     4 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:16:15` |
+| 2.7% |     4 | `(anonymous)` | `node:internal/crypto/cipher:1:1`                   |
+| 2.0% |     3 | `(anonymous)` | `node:internal/crypto/diffiehellman:1:1`            |
+| 1.4% |     2 | `(anonymous)` | `./tsc-workload.mjs:1:1`                            |
+| 1.4% |     2 | `(anonymous)` | `node:internal/crypto/hash:1:1`                     |
 
 ##### `LoadGlobalIC monomorphic`
 
-|    % | Count | Function                 | Location                                               |
-| ---: | ----: | ------------------------ | ------------------------------------------------------ |
-| 6.3% |     8 | `(anonymous)`            | `./node_modules/typescript/lib/typescript.js:16:15`    |
-| 1.6% |     2 | `getNodeSystem`          | `./node_modules/typescript/lib/typescript.js:8460:25`  |
-| 1.6% |     2 | `getWildcardDirectories` | `./node_modules/typescript/lib/typescript.js:41814:32` |
-| 1.6% |     2 | `processCommentPragmas`  | `./node_modules/typescript/lib/typescript.js:38564:31` |
-| 1.6% |     2 | `createTypeChecker`      | `./node_modules/typescript/lib/typescript.js:48842:27` |
+|    % | Count | Function                | Location                                               |
+| ---: | ----: | ----------------------- | ------------------------------------------------------ |
+| 6.3% |     8 | `(anonymous)`           | `./node_modules/typescript/lib/typescript.js:16:15`    |
+| 1.6% |     2 | `createTupleTargetType` | `./node_modules/typescript/lib/typescript.js:62486:33` |
+| 1.6% |     2 | `createTypeChecker`     | `./node_modules/typescript/lib/typescript.js:48842:27` |
+| 1.6% |     2 | `getIntersectionType`   | `./node_modules/typescript/lib/typescript.js:63112:31` |
+| 1.6% |     2 | `getNodeSystem`         | `./node_modules/typescript/lib/typescript.js:8460:25`  |
 
 ##### `dependency-change`
 
-|    % | Count | Function                   | Location                                                |
-| ---: | ----: | -------------------------- | ------------------------------------------------------- |
-| 3.1% |     3 | `TokenOrIdentifierObject`  | `./node_modules/typescript/lib/typescript.js:146346:14` |
-| 2.0% |     2 | `parseIdentifierName`      | `./node_modules/typescript/lib/typescript.js:32324:31`  |
-| 2.0% |     2 | `createBaseIdentifier`     | `./node_modules/typescript/lib/typescript.js:23922:32`  |
-| 2.0% |     2 | `createBaseIdentifierNode` | `./node_modules/typescript/lib/typescript.js:31395:31`  |
-| 2.0% |     2 | `parseNonArrayType`        | `./node_modules/typescript/lib/typescript.js:33781:29`  |
+|    % | Count | Function                  | Location                                                |
+| ---: | ----: | ------------------------- | ------------------------------------------------------- |
+| 3.1% |     3 | `TokenOrIdentifierObject` | `./node_modules/typescript/lib/typescript.js:146346:14` |
+| 2.0% |     2 | `SymbolObject`            | `./node_modules/typescript/lib/typescript.js:146406:14` |
+| 2.0% |     2 | `TokenObject`             | `./node_modules/typescript/lib/typescript.js:146499:14` |
+| 2.0% |     2 | `createBaseDeclaration`   | `./node_modules/typescript/lib/typescript.js:23826:33`  |
+| 2.0% |     2 | `createBaseIdentifier`    | `./node_modules/typescript/lib/typescript.js:23922:32`  |
 
 ##### `SlowToFast`
 
@@ -972,9 +972,9 @@ Functions with the largest contribution to each instant's count.
 | ---: | ----: | ------------------------- | ------------------------------------------------------- |
 | 5.7% |     5 | `Socket`                  | `node:net:363:16`                                       |
 | 4.6% |     4 | `TokenOrIdentifierObject` | `./node_modules/typescript/lib/typescript.js:146346:14` |
-| 3.4% |     3 | `(anonymous)`             | `node:internal/streams/readable:1:1`                    |
 | 3.4% |     3 | `(anonymous)`             | `node:internal/streams/duplex:1:1`                      |
-| 2.3% |     2 | `defaultLoadSync`         | `node:internal/modules/esm/load:140:25`                 |
+| 3.4% |     3 | `(anonymous)`             | `node:internal/streams/readable:1:1`                    |
+| 2.3% |     2 | `(anonymous)`             | `node:internal/abort_controller:1:1`                    |
 
 ##### `KeyedLoadIC polymorphic`
 
@@ -983,8 +983,8 @@ Functions with the largest contribution to each instant's count.
 | 7.4% |     6 | `(anonymous)`                    | `node:internal/crypto/hashnames:1:1`                   |
 | 6.2% |     5 | `getSimplifiedIndexedAccessType` | `./node_modules/typescript/lib/typescript.js:63803:42` |
 | 4.9% |     4 | `filter`                         | `./node_modules/typescript/lib/typescript.js:2533:16`  |
-| 3.7% |     3 | `readPackageJsonField`           | `./node_modules/typescript/lib/typescript.js:42107:30` |
-| 3.7% |     3 | `parsePackageName`               | `./node_modules/typescript/lib/typescript.js:43801:26` |
+| 3.7% |     3 | `getUnionType`                   | `./node_modules/typescript/lib/typescript.js:62840:24` |
+| 3.7% |     3 | `map`                            | `./node_modules/typescript/lib/typescript.js:2567:13`  |
 
 ##### `NormalizeCached`
 
@@ -994,7 +994,7 @@ Functions with the largest contribution to each instant's count.
 | 14.0% |     8 | `convertObjectLiteralExpressionToJson` | `./node_modules/typescript/lib/typescript.js:40755:48` |
 |  7.0% |     4 | `createNodeFactory`                    | `./node_modules/typescript/lib/typescript.js:23135:27` |
 |  5.3% |     3 | `__export`                             | `./node_modules/typescript/lib/typescript.js:22:16`    |
-|  1.8% |     1 | `(anonymous)`                          | `node:net:1:1`                                         |
+|  1.8% |     1 | `(anonymous)`                          | `./node_modules/typescript/lib/typescript.js:7129:39`  |
 
 ##### `KeyedStoreIC megamorphic`
 
@@ -1003,5 +1003,5 @@ Functions with the largest contribution to each instant's count.
 | 34.6% |    18 | `(anonymous)`                         | `./node_modules/typescript/lib/typescript.js:7129:39`  |
 |  7.7% |     4 | `getSimplifiedIndexedAccessType`      | `./node_modules/typescript/lib/typescript.js:63803:42` |
 |  3.8% |     2 | `(anonymous)`                         | `./node_modules/typescript/lib/typescript.js:6467:36`  |
-|  3.8% |     2 | `shouldAssertFunction`                | `./node_modules/typescript/lib/typescript.js:4008:32`  |
 |  3.8% |     2 | `getResolvedMembersOrExportsOfSymbol` | `./node_modules/typescript/lib/typescript.js:59124:47` |
+|  3.8% |     2 | `shouldAssertFunction`                | `./node_modules/typescript/lib/typescript.js:4008:32`  |

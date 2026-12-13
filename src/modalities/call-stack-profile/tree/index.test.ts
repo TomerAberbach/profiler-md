@@ -522,11 +522,11 @@ describe(`call tree`, () => {
         `└── 5.0ms (100.0%) truncated`,
         `    ├── 3.0ms (60.0%) a at ./src/main.ts:1`,
         `    │   ├── 2.0ms (40.0%) shared at 3`,
-        `    │   │   └── 2.0ms (40.0%) leaf at ./src/leaf.ts:5`,
+        `    │   │   └── 2.0ms (40.0%, self 80.0% globally) leaf at ./src/leaf.ts:5`,
         `    │   └── 1.0ms (20.0%) other at ./src/other.ts:7`,
         `    └── 2.0ms (40.0%) b at ./src/main.ts:2`,
         `        └── 2.0ms (40.0%) shared at 3`,
-        `            └── 2.0ms (40.0%, self 80.0% globally) leaf at ./src/leaf.ts:5`,
+        `            └── 2.0ms (40.0%) leaf at ./src/leaf.ts:5`,
       ],
     ])
     expect(markdown).toContain(
@@ -964,6 +964,54 @@ describe(`call tree of a diff`, () => {
     mdastToMarkdown(
       nodesUnderHeading(parseMd(md), `Call tree`) as RootContent[],
     )
+
+  test(`draws the path a function changed on when its values on another differ only by rounding error`, () => {
+    const callers = [
+      makeFunction(`main`, 0),
+      makeFunction(`changed`, 0),
+      makeFunction(`unchanged`, 0),
+    ]
+    const largerBranches = [
+      makeFunction(`parse`, 9, { stack: [7, 0] }),
+      makeFunction(`print`, 8, { stack: [8, 0] }),
+    ]
+    const callee = (name: string, value: number, index: number) => ({
+      ...makeFunction(name, 1, { stack: [index, 3, 2, 0] }),
+      selfValues: [value],
+    })
+
+    const md = formatDiff(
+      [
+        ...callers,
+        makeFunction(`format`, 1, { stack: [3, 1, 0] }),
+        callee(`first`, 0.1, 4),
+        callee(`second`, 0.3, 5),
+        callee(`third`, 0.2, 6),
+        ...largerBranches,
+        makeFunction(`inlined`, 1, { stack: [9, 3, 1, 0] }),
+      ],
+      [
+        ...callers,
+        makeFunction(`format`, 2, { stack: [3, 1, 0] }),
+        callee(`third`, 0.2, 4),
+        callee(`second`, 0.3, 5),
+        callee(`first`, 0.1, 6),
+        ...largerBranches,
+      ],
+      { topN: 3 },
+    )
+
+    expect(callTreeLines(md)).toStrictEqual([
+      [
+        `└── 19.6µs (100.0%) main at ./src/main.ts:1`,
+        `    ├── 9.0µs (45.9%) parse at ./src/parse.ts:1`,
+        `    ├── 2.0µs (10.2%) changed at ./src/changed.ts:1`,
+        `    │   └── 2.0µs (10.2%, self 5.1% → 10.2%) format at ./src/format.ts:1`,
+        `    │       └── 1.0µs → 0ms (5.1% → 0.0%) inlined at ./src/inlined.ts:1`,
+        `    └── 8.6µs (43.9%) 2 more callees, led by (40.8%) print at ./src/print.ts:1`,
+      ],
+    ])
+  })
 
   test(`pairs each node across the sides by its function`, () => {
     const md = formatDiff(

@@ -181,7 +181,7 @@ export type AggregatedTraceSpan = {
 }
 
 /** One span with a duration. */
-type AggregatedTraceInstance = {
+export type AggregatedTraceInstance = {
   /** Milliseconds from the trace's start, or `undefined` for an untimed span. */
   start: number | undefined
   time: number

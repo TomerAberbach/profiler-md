@@ -110,22 +110,22 @@ Functions with the most bytes of mapped pages held within the function and its c
 | 99.5% |  255 MiB | `__mmap64`                    | `sysdeps/unix/sysv/linux/mmap64.c`        |
 | 99.5% |  255 MiB | `mmap`                        | `sysdeps/unix/sysv/linux/mmap64.c`        |
 | 88.6% |  227 MiB | `malloc`                      | `malloc/malloc/malloc.c`                  |
-| 75.0% |  192 MiB | `alloc_new_heap`              | `malloc/malloc/arena.c`                   |
-| 75.0% |  192 MiB | `_int_new_arena`              | `malloc/malloc/arena.c`                   |
-| 75.0% |  192 MiB | `arena_get2`                  | `malloc/malloc/arena.c`                   |
-| 75.0% |  192 MiB | `tcache_init.part.0`          | `malloc/malloc/malloc.c`                  |
-| 75.0% |  192 MiB | `tcache_init`                 | `malloc/malloc/malloc.c`                  |
 | 75.0% |  192 MiB | `POOL_thread`                 | `./lib/common/pool.c`                     |
+| 75.0% |  192 MiB | `_int_new_arena`              | `malloc/malloc/arena.c`                   |
+| 75.0% |  192 MiB | `alloc_new_heap`              | `malloc/malloc/arena.c`                   |
+| 75.0% |  192 MiB | `arena_get2`                  | `malloc/malloc/arena.c`                   |
 | 75.0% |  192 MiB | `start_thread`                | `nptl/nptl/pthread_create.c`              |
+| 75.0% |  192 MiB | `tcache_init`                 | `malloc/malloc/malloc.c`                  |
+| 75.0% |  192 MiB | `tcache_init.part.0`          | `malloc/malloc/malloc.c`                  |
 | 75.0% |  192 MiB | `thread_start`                | `sysdeps/unix/sysv/linux/aarch64/clone.S` |
 | 62.5% |  160 MiB | `ZSTD_customMalloc`           | `./lib/common/allocations.h`              |
-| 50.0% |  128 MiB | `ZSTDMT_getBuffer`            | `./lib/compress/zstdmt_compress.c`        |
 | 50.0% |  128 MiB | `ZSTDMT_compressionJob`       | `./lib/compress/zstdmt_compress.c`        |
-| 25.0% |   64 MiB | `_IO_file_doallocate`         | `libio/libio/filedoalloc.c`               |
+| 50.0% |  128 MiB | `ZSTDMT_getBuffer`            | `./lib/compress/zstdmt_compress.c`        |
+| 25.0% |   64 MiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c`             |
 | 25.0% |   64 MiB | `_IO_doallocbuf`              | `libio/libio/genops.c`                    |
+| 25.0% |   64 MiB | `_IO_file_doallocate`         | `libio/libio/filedoalloc.c`               |
 | 25.0% |   64 MiB | `_IO_file_xsgetn`             | `libio/libio/fileops.c`                   |
 | 25.0% |   64 MiB | `fread`                       | `libio/libio/iofread.c`                   |
-| 25.0% |   64 MiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c`             |
 | 21.9% | 56.2 MiB | `FIO_compressFilename`        | `./programs/fileio.c`                     |
 
 #### Categories
@@ -139,20 +139,20 @@ Categories accounting for at least 1.0% of self size.
 | 99.5% |  255 MiB | `__mmap64`                   | `sysdeps/unix/sysv/linux/mmap64.c`        |
 | 99.5% |  255 MiB | `mmap`                       | `sysdeps/unix/sysv/linux/mmap64.c`        |
 | 88.6% |  227 MiB | `malloc`                     | `malloc/malloc/malloc.c`                  |
-| 75.0% |  192 MiB | `alloc_new_heap`             | `malloc/malloc/arena.c`                   |
 | 75.0% |  192 MiB | `_int_new_arena`             | `malloc/malloc/arena.c`                   |
+| 75.0% |  192 MiB | `alloc_new_heap`             | `malloc/malloc/arena.c`                   |
 | 75.0% |  192 MiB | `arena_get2`                 | `malloc/malloc/arena.c`                   |
-| 75.0% |  192 MiB | `tcache_init.part.0`         | `malloc/malloc/malloc.c`                  |
-| 75.0% |  192 MiB | `tcache_init`                | `malloc/malloc/malloc.c`                  |
 | 75.0% |  192 MiB | `start_thread`               | `nptl/nptl/pthread_create.c`              |
+| 75.0% |  192 MiB | `tcache_init`                | `malloc/malloc/malloc.c`                  |
+| 75.0% |  192 MiB | `tcache_init.part.0`         | `malloc/malloc/malloc.c`                  |
 | 75.0% |  192 MiB | `thread_start`               | `sysdeps/unix/sysv/linux/aarch64/clone.S` |
-| 25.0% |   64 MiB | `_IO_file_doallocate`        | `libio/libio/filedoalloc.c`               |
 | 25.0% |   64 MiB | `_IO_doallocbuf`             | `libio/libio/genops.c`                    |
+| 25.0% |   64 MiB | `_IO_file_doallocate`        | `libio/libio/filedoalloc.c`               |
 | 25.0% |   64 MiB | `_IO_file_xsgetn`            | `libio/libio/fileops.c`                   |
 | 25.0% |   64 MiB | `fread`                      | `libio/libio/iofread.c`                   |
-| 13.6% | 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c`                  |
-| 13.6% | 34.8 MiB | `sysmalloc`                  | `malloc/malloc/malloc.c`                  |
 | 13.6% | 34.8 MiB | `_int_malloc`                | `malloc/malloc/malloc.c`                  |
+| 13.6% | 34.8 MiB | `sysmalloc`                  | `malloc/malloc/malloc.c`                  |
+| 13.6% | 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c`                  |
 |  9.4% | 24.2 MiB | `allocate_stack`             | `nptl/nptl/allocatestack.c`               |
 |  9.4% | 24.2 MiB | `pthread_create@@GLIBC_2.34` | `nptl/nptl/pthread_create.c`              |
 
@@ -182,17 +182,24 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 28.2% |   64 MiB | `_IO_file_doallocate`    | `libio/libio/filedoalloc.c`   |
 |  1.1% | 2.58 MiB | `AIO_IOPool_createIoJob` | `./programs/fileio_asyncio.c` |
 
-##### `alloc_new_heap` (`malloc/malloc/arena.c`)
+##### `POOL_thread` (`./lib/common/pool.c`)
 
-|      % |    Size | Caller           | Location                |
-| -----: | ------: | ---------------- | ----------------------- |
-| 100.0% | 192 MiB | `_int_new_arena` | `malloc/malloc/arena.c` |
+|      % |    Size | Caller         | Location                     |
+| -----: | ------: | -------------- | ---------------------------- |
+| 100.0% | 192 MiB | `POOL_thread`  | `./lib/common/pool.c`        |
+| 100.0% | 192 MiB | `start_thread` | `nptl/nptl/pthread_create.c` |
 
 ##### `_int_new_arena` (`malloc/malloc/arena.c`)
 
 |      % |    Size | Caller       | Location                |
 | -----: | ------: | ------------ | ----------------------- |
 | 100.0% | 192 MiB | `arena_get2` | `malloc/malloc/arena.c` |
+
+##### `alloc_new_heap` (`malloc/malloc/arena.c`)
+
+|      % |    Size | Caller           | Location                |
+| -----: | ------: | ---------------- | ----------------------- |
+| 100.0% | 192 MiB | `_int_new_arena` | `malloc/malloc/arena.c` |
 
 ##### `arena_get2` (`malloc/malloc/arena.c`)
 
@@ -201,11 +208,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 100.0% | 192 MiB | `arena_get2`         | `malloc/malloc/arena.c`  |
 | 100.0% | 192 MiB | `tcache_init.part.0` | `malloc/malloc/malloc.c` |
 
-##### `tcache_init.part.0` (`malloc/malloc/malloc.c`)
+##### `start_thread` (`nptl/nptl/pthread_create.c`)
 
-|      % |    Size | Caller        | Location                 |
-| -----: | ------: | ------------- | ------------------------ |
-| 100.0% | 192 MiB | `tcache_init` | `malloc/malloc/malloc.c` |
+|      % |    Size | Caller         | Location                                  |
+| -----: | ------: | -------------- | ----------------------------------------- |
+| 100.0% | 192 MiB | `thread_start` | `sysdeps/unix/sysv/linux/aarch64/clone.S` |
 
 ##### `tcache_init` (`malloc/malloc/malloc.c`)
 
@@ -213,18 +220,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -------- | ------------------------ |
 | 100.0% | 192 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
-##### `POOL_thread` (`./lib/common/pool.c`)
+##### `tcache_init.part.0` (`malloc/malloc/malloc.c`)
 
-|      % |    Size | Caller         | Location                     |
-| -----: | ------: | -------------- | ---------------------------- |
-| 100.0% | 192 MiB | `POOL_thread`  | `./lib/common/pool.c`        |
-| 100.0% | 192 MiB | `start_thread` | `nptl/nptl/pthread_create.c` |
-
-##### `start_thread` (`nptl/nptl/pthread_create.c`)
-
-|      % |    Size | Caller         | Location                                  |
-| -----: | ------: | -------------- | ----------------------------------------- |
-| 100.0% | 192 MiB | `thread_start` | `sysdeps/unix/sysv/linux/aarch64/clone.S` |
+|      % |    Size | Caller        | Location                 |
+| -----: | ------: | ------------- | ------------------------ |
+| 100.0% | 192 MiB | `tcache_init` | `malloc/malloc/malloc.c` |
 
 ##### `ZSTD_customMalloc` (`./lib/common/allocations.h`)
 
@@ -233,23 +233,23 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 80.0% | 128 MiB | `ZSTDMT_getBuffer`            | `./lib/compress/zstdmt_compress.c` |
 | 20.0% |  32 MiB | `ZSTDMT_initCStream_internal` | `./lib/compress/zstdmt_compress.c` |
 
-##### `ZSTDMT_getBuffer` (`./lib/compress/zstdmt_compress.c`)
-
-|      % |    Size | Caller                  | Location                           |
-| -----: | ------: | ----------------------- | ---------------------------------- |
-| 100.0% | 128 MiB | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
-
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
 |      % |    Size | Caller        | Location              |
 | -----: | ------: | ------------- | --------------------- |
 | 100.0% | 128 MiB | `POOL_thread` | `./lib/common/pool.c` |
 
-##### `_IO_file_doallocate` (`libio/libio/filedoalloc.c`)
+##### `ZSTDMT_getBuffer` (`./lib/compress/zstdmt_compress.c`)
 
-|      % |   Size | Caller           | Location               |
-| -----: | -----: | ---------------- | ---------------------- |
-| 100.0% | 64 MiB | `_IO_doallocbuf` | `libio/libio/genops.c` |
+|      % |    Size | Caller                  | Location                           |
+| -----: | ------: | ----------------------- | ---------------------------------- |
+| 100.0% | 128 MiB | `ZSTDMT_compressionJob` | `./lib/compress/zstdmt_compress.c` |
+
+##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
+
+|      % |   Size | Caller        | Location              |
+| -----: | -----: | ------------- | --------------------- |
+| 100.0% | 64 MiB | `POOL_thread` | `./lib/common/pool.c` |
 
 ##### `_IO_doallocbuf` (`libio/libio/genops.c`)
 
@@ -257,6 +257,12 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------------- | ----------------------- |
 | 100.0% | 64 MiB | `_IO_doallocbuf`  | `libio/libio/genops.c`  |
 | 100.0% | 64 MiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
+
+##### `_IO_file_doallocate` (`libio/libio/filedoalloc.c`)
+
+|      % |   Size | Caller           | Location               |
+| -----: | -----: | ---------------- | ---------------------- |
+| 100.0% | 64 MiB | `_IO_doallocbuf` | `libio/libio/genops.c` |
 
 ##### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -270,23 +276,17 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------------------------- | ----------------------------- |
 | 100.0% | 64 MiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c` |
 
-##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
-
-|      % |   Size | Caller        | Location              |
-| -----: | -----: | ------------- | --------------------- |
-| 100.0% | 64 MiB | `POOL_thread` | `./lib/common/pool.c` |
-
 ##### `FIO_compressFilename` (`./programs/fileio.c`)
 
 |      % |     Size | Caller | Location               |
 | -----: | -------: | ------ | ---------------------- |
 | 100.0% | 56.2 MiB | `main` | `./programs/zstdcli.c` |
 
-##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
+##### `_int_malloc` (`malloc/malloc/malloc.c`)
 
-|      % |     Size | Caller      | Location                 |
-| -----: | -------: | ----------- | ------------------------ |
-| 100.0% | 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
+|      % |     Size | Caller   | Location                 |
+| -----: | -------: | -------- | ------------------------ |
+| 100.0% | 34.8 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
 ##### `sysmalloc` (`malloc/malloc/malloc.c`)
 
@@ -294,11 +294,11 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ------------- | ------------------------ |
 | 100.0% | 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
 
-##### `_int_malloc` (`malloc/malloc/malloc.c`)
+##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
 
-|      % |     Size | Caller   | Location                 |
-| -----: | -------: | -------- | ------------------------ |
-| 100.0% | 34.8 MiB | `malloc` | `malloc/malloc/malloc.c` |
+|      % |     Size | Caller      | Location                 |
+| -----: | -------: | ----------- | ------------------------ |
+| 100.0% | 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
 
 ##### `allocate_stack` (`nptl/nptl/allocatestack.c`)
 
@@ -329,37 +329,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 84.6% |  192 MiB | `tcache_init` | `malloc/malloc/malloc.c` |
 | 15.4% | 34.8 MiB | `_int_malloc` | `malloc/malloc/malloc.c` |
 
-##### `alloc_new_heap` (`malloc/malloc/arena.c`)
-
-|      % |    Size | Callee | Location                           |
-| -----: | ------: | ------ | ---------------------------------- |
-| 100.0% | 192 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
-
-##### `_int_new_arena` (`malloc/malloc/arena.c`)
-
-|      % |    Size | Callee           | Location                |
-| -----: | ------: | ---------------- | ----------------------- |
-| 100.0% | 192 MiB | `alloc_new_heap` | `malloc/malloc/arena.c` |
-
-##### `arena_get2` (`malloc/malloc/arena.c`)
-
-|      % |    Size | Callee           | Location                |
-| -----: | ------: | ---------------- | ----------------------- |
-| 100.0% | 192 MiB | `_int_new_arena` | `malloc/malloc/arena.c` |
-| 100.0% | 192 MiB | `arena_get2`     | `malloc/malloc/arena.c` |
-
-##### `tcache_init.part.0` (`malloc/malloc/malloc.c`)
-
-|      % |    Size | Callee       | Location                |
-| -----: | ------: | ------------ | ----------------------- |
-| 100.0% | 192 MiB | `arena_get2` | `malloc/malloc/arena.c` |
-
-##### `tcache_init` (`malloc/malloc/malloc.c`)
-
-|      % |    Size | Callee               | Location                 |
-| -----: | ------: | -------------------- | ------------------------ |
-| 100.0% | 192 MiB | `tcache_init.part.0` | `malloc/malloc/malloc.c` |
-
 ##### `POOL_thread` (`./lib/common/pool.c`)
 
 |      % |    Size | Callee                        | Location                           |
@@ -368,11 +337,42 @@ Callees with the largest contribution to each function's total size. Inlining ca
 |  66.7% | 128 MiB | `ZSTDMT_compressionJob`       | `./lib/compress/zstdmt_compress.c` |
 |  33.3% |  64 MiB | `AIO_ReadPool_executeReadJob` | `./programs/fileio_asyncio.c`      |
 
+##### `_int_new_arena` (`malloc/malloc/arena.c`)
+
+|      % |    Size | Callee           | Location                |
+| -----: | ------: | ---------------- | ----------------------- |
+| 100.0% | 192 MiB | `alloc_new_heap` | `malloc/malloc/arena.c` |
+
+##### `alloc_new_heap` (`malloc/malloc/arena.c`)
+
+|      % |    Size | Callee | Location                           |
+| -----: | ------: | ------ | ---------------------------------- |
+| 100.0% | 192 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
+
+##### `arena_get2` (`malloc/malloc/arena.c`)
+
+|      % |    Size | Callee           | Location                |
+| -----: | ------: | ---------------- | ----------------------- |
+| 100.0% | 192 MiB | `_int_new_arena` | `malloc/malloc/arena.c` |
+| 100.0% | 192 MiB | `arena_get2`     | `malloc/malloc/arena.c` |
+
 ##### `start_thread` (`nptl/nptl/pthread_create.c`)
 
 |      % |    Size | Callee        | Location              |
 | -----: | ------: | ------------- | --------------------- |
 | 100.0% | 192 MiB | `POOL_thread` | `./lib/common/pool.c` |
+
+##### `tcache_init` (`malloc/malloc/malloc.c`)
+
+|      % |    Size | Callee               | Location                 |
+| -----: | ------: | -------------------- | ------------------------ |
+| 100.0% | 192 MiB | `tcache_init.part.0` | `malloc/malloc/malloc.c` |
+
+##### `tcache_init.part.0` (`malloc/malloc/malloc.c`)
+
+|      % |    Size | Callee       | Location                |
+| -----: | ------: | ------------ | ----------------------- |
+| 100.0% | 192 MiB | `arena_get2` | `malloc/malloc/arena.c` |
 
 ##### `thread_start` (`sysdeps/unix/sysv/linux/aarch64/clone.S`)
 
@@ -386,30 +386,36 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | ------: | -------- | ------------------------ |
 | 100.0% | 160 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
-##### `ZSTDMT_getBuffer` (`./lib/compress/zstdmt_compress.c`)
-
-|      % |    Size | Callee              | Location                     |
-| -----: | ------: | ------------------- | ---------------------------- |
-| 100.0% | 128 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
-
 ##### `ZSTDMT_compressionJob` (`./lib/compress/zstdmt_compress.c`)
 
 |      % |    Size | Callee             | Location                           |
 | -----: | ------: | ------------------ | ---------------------------------- |
 | 100.0% | 128 MiB | `ZSTDMT_getBuffer` | `./lib/compress/zstdmt_compress.c` |
 
-##### `_IO_file_doallocate` (`libio/libio/filedoalloc.c`)
+##### `ZSTDMT_getBuffer` (`./lib/compress/zstdmt_compress.c`)
 
-|      % |   Size | Callee   | Location                 |
-| -----: | -----: | -------- | ------------------------ |
-| 100.0% | 64 MiB | `malloc` | `malloc/malloc/malloc.c` |
+|      % |    Size | Callee              | Location                     |
+| -----: | ------: | ------------------- | ---------------------------- |
+| 100.0% | 128 MiB | `ZSTD_customMalloc` | `./lib/common/allocations.h` |
+
+##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
+
+|      % |   Size | Callee  | Location                |
+| -----: | -----: | ------- | ----------------------- |
+| 100.0% | 64 MiB | `fread` | `libio/libio/iofread.c` |
 
 ##### `_IO_doallocbuf` (`libio/libio/genops.c`)
 
 |      % |   Size | Callee                | Location                    |
 | -----: | -----: | --------------------- | --------------------------- |
-| 100.0% | 64 MiB | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
 | 100.0% | 64 MiB | `_IO_doallocbuf`      | `libio/libio/genops.c`      |
+| 100.0% | 64 MiB | `_IO_file_doallocate` | `libio/libio/filedoalloc.c` |
+
+##### `_IO_file_doallocate` (`libio/libio/filedoalloc.c`)
+
+|      % |   Size | Callee   | Location                 |
+| -----: | -----: | -------- | ------------------------ |
+| 100.0% | 64 MiB | `malloc` | `malloc/malloc/malloc.c` |
 
 ##### `_IO_file_xsgetn` (`libio/libio/fileops.c`)
 
@@ -423,12 +429,6 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -----: | ----------------- | ----------------------- |
 | 100.0% | 64 MiB | `_IO_file_xsgetn` | `libio/libio/fileops.c` |
 
-##### `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`)
-
-|      % |   Size | Callee  | Location                |
-| -----: | -----: | ------- | ----------------------- |
-| 100.0% | 64 MiB | `fread` | `libio/libio/iofread.c` |
-
 ##### `FIO_compressFilename` (`./programs/fileio.c`)
 
 |     % |     Size | Callee                         | Location              |
@@ -436,11 +436,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 71.3% | 40.1 MiB | `FIO_compressFilename_srcFile` | `./programs/fileio.c` |
 | 28.7% | 16.1 MiB | `FIO_createCResources`         | `./programs/fileio.c` |
 
-##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
+##### `_int_malloc` (`malloc/malloc/malloc.c`)
 
-|      % |     Size | Callee | Location                           |
-| -----: | -------: | ------ | ---------------------------------- |
-| 100.0% | 34.8 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
+|      % |     Size | Callee      | Location                 |
+| -----: | -------: | ----------- | ------------------------ |
+| 100.0% | 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
 
 ##### `sysmalloc` (`malloc/malloc/malloc.c`)
 
@@ -448,11 +448,11 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | -----: | -------: | ---------------------------- | ------------------------ |
 | 100.0% | 34.8 MiB | `sysmalloc_mmap.constprop.0` | `malloc/malloc/malloc.c` |
 
-##### `_int_malloc` (`malloc/malloc/malloc.c`)
+##### `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`)
 
-|      % |     Size | Callee      | Location                 |
-| -----: | -------: | ----------- | ------------------------ |
-| 100.0% | 34.8 MiB | `sysmalloc` | `malloc/malloc/malloc.c` |
+|      % |     Size | Callee | Location                           |
+| -----: | -------: | ------ | ---------------------------------- |
+| 100.0% | 34.8 MiB | `mmap` | `sysdeps/unix/sysv/linux/mmap64.c` |
 
 ##### `allocate_stack` (`nptl/nptl/allocatestack.c`)
 
@@ -475,8 +475,8 @@ Call stacks with the most bytes of mapped pages held in their leaf frame.
 | 50.0% |  128 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `alloc_new_heap` (`malloc/malloc/arena.c`) ← `_int_new_arena` ← `arena_get2` ← `arena_get2` ← `tcache_init.part.0` (`malloc/malloc/malloc.c`) ← `tcache_init` ← `malloc` ← `ZSTD_customMalloc` (`./lib/common/allocations.h`) ← `ZSTDMT_getBuffer` (`./lib/compress/zstdmt_compress.c`) ← `ZSTDMT_compressionJob` ← `POOL_thread` (`./lib/common/pool.c`) ← `POOL_thread` ← `start_thread` (`nptl/nptl/pthread_create.c`) ← `thread_start` (`sysdeps/unix/sysv/linux/aarch64/clone.S`)                                                                                                                               |
 | 25.0% |   64 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `alloc_new_heap` (`malloc/malloc/arena.c`) ← `_int_new_arena` ← `arena_get2` ← `arena_get2` ← `tcache_init.part.0` (`malloc/malloc/malloc.c`) ← `tcache_init` ← `malloc` ← `_IO_file_doallocate` (`libio/libio/filedoalloc.c`) ← `_IO_doallocbuf` (`libio/libio/genops.c`) ← `_IO_doallocbuf` ← `_IO_file_xsgetn` (`libio/libio/fileops.c`) ← `fread` (`libio/libio/iofread.c`) ← `AIO_ReadPool_executeReadJob` (`./programs/fileio_asyncio.c`) ← `POOL_thread` (`./lib/common/pool.c`) ← `POOL_thread` ← `start_thread` (`nptl/nptl/pthread_create.c`) ← `thread_start` (`sysdeps/unix/sysv/linux/aarch64/clone.S`) |
 | 12.5% |   32 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`) ← `sysmalloc` ← `_int_malloc` ← `malloc` ← `ZSTD_customMalloc` (`./lib/common/allocations.h`) ← `ZSTDMT_initCStream_internal` (`./lib/compress/zstdmt_compress.c`) ← `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressZstdFrame` (`./programs/fileio.c`) ← `FIO_compressFilename_internal` ← `FIO_compressFilename_dstFile` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`)                                                                           |
-|  3.1% | 8.06 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `allocate_stack` (`nptl/nptl/allocatestack.c`) ← `pthread_create@@GLIBC_2.34` (`nptl/nptl/pthread_create.c`) ← `POOL_create_advanced` (`./lib/common/pool.c`) ← `POOL_create` ← `AIO_IOPool_createThreadPool` (`./programs/fileio_asyncio.c`) ← `AIO_IOPool_init` ← `AIO_WritePool_create` ← `FIO_createCResources` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`)                                                                                                                                                                                                               |
 |  3.1% | 8.06 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `allocate_stack` (`nptl/nptl/allocatestack.c`) ← `pthread_create@@GLIBC_2.34` (`nptl/nptl/pthread_create.c`) ← `POOL_create_advanced` (`./lib/common/pool.c`) ← `POOL_create` ← `AIO_IOPool_createThreadPool` (`./programs/fileio_asyncio.c`) ← `AIO_IOPool_init` ← `AIO_ReadPool_create` ← `FIO_createCResources` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`)                                                                                                                                                                                                                |
+|  3.1% | 8.06 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `allocate_stack` (`nptl/nptl/allocatestack.c`) ← `pthread_create@@GLIBC_2.34` (`nptl/nptl/pthread_create.c`) ← `POOL_create_advanced` (`./lib/common/pool.c`) ← `POOL_create` ← `AIO_IOPool_createThreadPool` (`./programs/fileio_asyncio.c`) ← `AIO_IOPool_init` ← `AIO_WritePool_create` ← `FIO_createCResources` (`./programs/fileio.c`) ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`)                                                                                                                                                                                                               |
 |  3.1% | 8.06 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `allocate_stack` (`nptl/nptl/allocatestack.c`) ← `pthread_create@@GLIBC_2.34` (`nptl/nptl/pthread_create.c`) ← `POOL_create_advanced` (`./lib/common/pool.c`) ← `ZSTDMT_createCCtx_advanced_internal` (`./lib/compress/zstdmt_compress.c`) ← `ZSTDMT_createCCtx_advanced` ← `ZSTD_CCtx_init_compressStream2` (`./lib/compress/zstd_compress.c`) ← `ZSTD_compressStream2` ← `FIO_compressZstdFrame` (`./programs/fileio.c`) ← `FIO_compressFilename_internal` ← `FIO_compressFilename_dstFile` ← `FIO_compressFilename_srcFile` ← `FIO_compressFilename` ← `main` (`./programs/zstdcli.c`)                            |
 |  1.5% | 3.72 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← truncated                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |  1.0% | 2.58 MiB | `__mmap64` (`sysdeps/unix/sysv/linux/mmap64.c`) ← `mmap` ← `sysmalloc_mmap.constprop.0` (`malloc/malloc/malloc.c`) ← `sysmalloc` ← `_int_malloc` ← `malloc` ← `AIO_IOPool_createIoJob` (`./programs/fileio_asyncio.c`) ← `AIO_IOPool_init` ← truncated                                                                                                                                                                                                                                                                                                                                                                                                                          |

@@ -75,18 +75,18 @@ Functions with the most samples collected within the function body, excluding ca
 | 1.3% |      21 | `IndexSetIterator::advance_and_next`                                                                                                                     | `<unknown>` |
 | 1.1% |      18 | `PhaseIdealLoop::build_loop_early`                                                                                                                       | `<unknown>` |
 | 1.1% |      17 | `java_lang_Throwable::fill_in_stack_trace`                                                                                                               | `<unknown>` |
-| 1.0% |      16 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
 | 1.0% |      16 | `PhaseChaitin::elide_copy`                                                                                                                               | `<unknown>` |
-| 0.9% |      15 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
+| 1.0% |      16 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
 | 0.9% |      15 | `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>` | `<unknown>` |
 | 0.9% |      15 | `PhaseLive::add_liveout`                                                                                                                                 | `<unknown>` |
+| 0.9% |      15 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
 | 0.9% |      14 | `ciObjectFactory::get_metadata`                                                                                                                          | `<unknown>` |
+| 0.8% |      13 | `Arena::contains`                                                                                                                                        | `<unknown>` |
 | 0.8% |      13 | `PhaseLive::compute`                                                                                                                                     | `<unknown>` |
 | 0.8% |      13 | `__psynch_cvwait`                                                                                                                                        | `<unknown>` |
-| 0.8% |      13 | `Arena::contains`                                                                                                                                        | `<unknown>` |
 | 0.7% |      12 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                                                          | `<unknown>` |
-| 0.7% |      12 | `PhaseIdealLoop::Dominators`                                                                                                                             | `<unknown>` |
 | 0.7% |      12 | `MultiNode::is_CFG`                                                                                                                                      | `<unknown>` |
+| 0.7% |      12 | `PhaseIdealLoop::Dominators`                                                                                                                             | `<unknown>` |
 | 0.7% |      11 | `PhaseIdealLoop::build_loop_late_post_work`                                                                                                              | `<unknown>` |
 
 #### Categories
@@ -105,18 +105,18 @@ Categories accounting for at least 1.0% of self samples.
 | 0.9% |      15 | `PhaseLive::add_liveout`                    | `<unknown>` |
 | 0.9% |      14 | `ciObjectFactory::get_metadata`             | `<unknown>` |
 | 0.8% |      13 | `PhaseLive::compute`                        | `<unknown>` |
-| 0.7% |      12 | `PhaseIdealLoop::Dominators`                | `<unknown>` |
 | 0.7% |      12 | `MultiNode::is_CFG`                         | `<unknown>` |
+| 0.7% |      12 | `PhaseIdealLoop::Dominators`                | `<unknown>` |
 | 0.7% |      11 | `PhaseIdealLoop::build_loop_late_post_work` | `<unknown>` |
-| 0.6% |      10 | `PhaseOutput::BuildOopMaps`                 | `<unknown>` |
-| 0.6% |      10 | `PhaseAggressiveCoalesce::insert_copies`    | `<unknown>` |
 | 0.6% |      10 | `Compile::identify_useful_nodes`            | `<unknown>` |
+| 0.6% |      10 | `PhaseAggressiveCoalesce::insert_copies`    | `<unknown>` |
+| 0.6% |      10 | `PhaseOutput::BuildOopMaps`                 | `<unknown>` |
+| 0.6% |       9 | `Matcher::match_tree`                       | `<unknown>` |
 | 0.6% |       9 | `NodeHash::hash_find_insert`                | `<unknown>` |
+| 0.6% |       9 | `Node_Backward_Iterator::next`              | `<unknown>` |
 | 0.6% |       9 | `PhaseChaitin::gather_lrg_masks`            | `<unknown>` |
 | 0.6% |       9 | `PhaseChaitin::post_allocate_copy_removal`  | `<unknown>` |
 | 0.6% |       9 | `PhaseIdealLoop::build_loop_late`           | `<unknown>` |
-| 0.6% |       9 | `Matcher::match_tree`                       | `<unknown>` |
-| 0.6% |       9 | `Node_Backward_Iterator::next`              | `<unknown>` |
 
 ##### Native
 
@@ -126,22 +126,22 @@ Categories accounting for at least 1.0% of self samples.
 | 1.4% |      23 | `__psynch_mutexwait`                                                                                                                                     | `<unknown>` |
 | 1.1% |      17 | `java_lang_Throwable::fill_in_stack_trace`                                                                                                               | `<unknown>` |
 | 1.0% |      16 | `pthread_jit_write_protect_np`                                                                                                                           | `<unknown>` |
-| 0.9% |      15 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
 | 0.9% |      15 | `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>` | `<unknown>` |
-| 0.8% |      13 | `__psynch_cvwait`                                                                                                                                        | `<unknown>` |
+| 0.9% |      15 | `vmSymbols::find_sid`                                                                                                                                    | `<unknown>` |
 | 0.8% |      13 | `Arena::contains`                                                                                                                                        | `<unknown>` |
+| 0.8% |      13 | `__psynch_cvwait`                                                                                                                                        | `<unknown>` |
 | 0.6% |      10 | `InstanceKlass::find_method_index`                                                                                                                       | `<unknown>` |
 | 0.6% |       9 | `_platform_memset`                                                                                                                                       | `<unknown>` |
-| 0.4% |       7 | `bsearch`                                                                                                                                                | `<unknown>` |
 | 0.4% |       7 | `SymbolTable::do_lookup`                                                                                                                                 | `<unknown>` |
+| 0.4% |       7 | `bsearch`                                                                                                                                                | `<unknown>` |
 | 0.4% |       6 | `frame::sender_raw`                                                                                                                                      | `<unknown>` |
 | 0.4% |       6 | `sys_icache_invalidate`                                                                                                                                  | `<unknown>` |
 | 0.3% |       5 | `BacktraceBuilder::push`                                                                                                                                 | `<unknown>` |
 | 0.3% |       5 | `Dict::Insert`                                                                                                                                           | `<unknown>` |
 | 0.3% |       5 | `inflate_fast`                                                                                                                                           | `<unknown>` |
+| 0.2% |       4 | `CodeCache::find_blob`                                                                                                                                   | `<unknown>` |
 | 0.2% |       4 | `_platform_memmove`                                                                                                                                      | `<unknown>` |
 | 0.2% |       4 | `resource_allocate_bytes`                                                                                                                                | `<unknown>` |
-| 0.2% |       4 | `CodeCache::find_blob`                                                                                                                                   | `<unknown>` |
 
 ##### Standard library
 
@@ -149,24 +149,24 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ---------------------- | ------------------------------------------------------ |
 | 0.4% |       6 | `invokeStatic`         | `java.lang.invoke.DirectMethodHandle$Holder`           |
 | 0.3% |       5 | `invokeBasic`          | `java.lang.invoke.MethodHandle`                        |
-| 0.2% |       4 | `closure`              | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 | 0.2% |       4 | `cast`                 | `java.lang.Class`                                      |
-| 0.2% |       3 | `invokeStatic`         | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800`   |
-| 0.2% |       3 | `getNode`              | `java.util.HashMap`                                    |
+| 0.2% |       4 | `closure`              | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 | 0.2% |       3 | `<init>`               | `java.lang.invoke.MethodHandle`                        |
-| 0.2% |       3 | `newInstance`          | `java.lang.reflect.Array`                              |
 | 0.2% |       3 | `checkCustomized`      | `java.lang.invoke.Invokers`                            |
-| 0.2% |       3 | `equals`               | `java.lang.String`                                     |
 | 0.2% |       3 | `collector`            | `java.lang.invoke.LambdaForm$MH.0x00000070010a1000`    |
-| 0.1% |       2 | `invokeVirtual`        | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400`   |
-| 0.1% |       2 | `invokeMethod`         | `groovy.lang.MetaClassImpl`                            |
-| 0.1% |       2 | `invoke`               | `java.lang.invoke.LambdaForm$MH.0x000000700108e000`    |
-| 0.1% |       2 | `putVal`               | `java.util.HashMap`                                    |
-| 0.1% |       2 | `invoke`               | `java.lang.invoke.LambdaForm$MH.0x000000700109b400`    |
-| 0.1% |       2 | `guardWithTest`        | `java.lang.invoke.MethodHandles`                       |
+| 0.2% |       3 | `equals`               | `java.lang.String`                                     |
+| 0.2% |       3 | `getNode`              | `java.util.HashMap`                                    |
+| 0.2% |       3 | `invokeStatic`         | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800`   |
+| 0.2% |       3 | `newInstance`          | `java.lang.reflect.Array`                              |
+| 0.1% |       2 | `<init>`               | `java.beans.PropertyDescriptor`                        |
+| 0.1% |       2 | `<init>`               | `java.math.MutableBigInteger`                          |
+| 0.1% |       2 | `divideOneWord`        | `java.math.MutableBigInteger`                          |
+| 0.1% |       2 | `equals`               | `java.lang.invoke.MethodType`                          |
 | 0.1% |       2 | `equals`               | `java.util.Objects`                                    |
-| 0.1% |       2 | `isParallel`           | `java.util.stream.AbstractPipeline`                    |
+| 0.1% |       2 | `guardWithTest`        | `java.lang.invoke.MethodHandles`                       |
 | 0.1% |       2 | `insertParameterTypes` | `java.lang.invoke.MethodType`                          |
+| 0.1% |       2 | `invoke`               | `java.lang.invoke.LambdaForm$MH.0x000000700108e000`    |
+| 0.1% |       2 | `invoke`               | `java.lang.invoke.LambdaForm$MH.0x000000700109b400`    |
 
 ##### Garbage collector
 
@@ -174,24 +174,24 @@ Categories accounting for at least 1.0% of self samples.
 | ---: | ------: | ---------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | 0.7% |      12 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                              | `<unknown>` |
 | 0.4% |       6 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                            | `<unknown>` |
-| 0.3% |       5 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
 | 0.3% |       5 | `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` | `<unknown>` |
+| 0.3% |       5 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                       | `<unknown>` |
 | 0.2% |       3 | `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                               | `<unknown>` |
 | 0.1% |       2 | `void OopOopIterateDispatch<G1ScanCardClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>`                            | `<unknown>` |
-| 0.1% |       1 | `G1CLDScanClosure::do_cld`                                                                                                   | `<unknown>` |
-| 0.1% |       1 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`                                              | `<unknown>` |
-| 0.1% |       1 | `G1CodeRootSet::add`                                                                                                         | `<unknown>` |
-| 0.1% |       1 | `void InstanceRefKlass::oop_oop_iterate_discovery<narrowOop, G1RootRegionScanClosure, AlwaysContains>`                       | `<unknown>` |
-| 0.1% |       1 | `G1CMBitMap::iterate`                                                                                                        | `<unknown>` |
 | 0.1% |       1 | `G1BarrierSetRuntime::write_ref_array_post_entry`                                                                            | `<unknown>` |
-| 0.1% |       1 | `void G1ScanCardClosure::do_oop_work<narrowOop>`                                                                             | `<unknown>` |
-| 0.1% |       1 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `<unknown>` |
+| 0.1% |       1 | `G1CLDScanClosure::do_cld`                                                                                                   | `<unknown>` |
+| 0.1% |       1 | `G1CMBitMap::iterate`                                                                                                        | `<unknown>` |
+| 0.1% |       1 | `G1CMTask::drain_local_queue`                                                                                                | `<unknown>` |
+| 0.1% |       1 | `G1CardTable::is_in_young`                                                                                                   | `<unknown>` |
+| 0.1% |       1 | `G1CodeRootSet::add`                                                                                                         | `<unknown>` |
 | 0.1% |       1 | `G1ConcurrentMark::mark_in_bitmap`                                                                                           | `<unknown>` |
-| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
-| 0.1% |       1 | `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>`                                                                     | `<unknown>` |
-| 0.1% |       1 | `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RootRegionScanClosure>`                                                 | `<unknown>` |
 | 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                            | `<unknown>` |
+| 0.1% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                                                     | `<unknown>` |
 | 0.1% |       1 | `G1SurvivorRegions::length`                                                                                                  | `<unknown>` |
+| 0.1% |       1 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>`                                              | `<unknown>` |
+| 0.1% |       1 | `g1_post_barrier_slow`                                                                                                       | `<unknown>` |
+| 0.1% |       1 | `void G1CMTask::process_grey_task_entry<true>`                                                                               | `<unknown>` |
+| 0.1% |       1 | `void G1ScanCardClosure::do_oop_work<narrowOop>`                                                                             | `<unknown>` |
 
 #### Callers
 
@@ -205,13 +205,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `tlv_get_addr` (`<unknown>`)
 
-|    % | Samples | Caller                              | Location    |
-| ---: | ------: | ----------------------------------- | ----------- |
-| 7.4% |       2 | `PhaseCFG::hoist_to_cheaper_block`  | `<unknown>` |
-| 3.7% |       1 | `PhaseLive::compute`                | `<unknown>` |
-| 3.7% |       1 | `TypeInstPtr::xmeet_helper`         | `<unknown>` |
-| 3.7% |       1 | `TypeInterfaces::intersection_with` | `<unknown>` |
-| 3.7% |       1 | `GraphKit::add_parse_predicate`     | `<unknown>` |
+|    % | Samples | Caller                             | Location    |
+| ---: | ------: | ---------------------------------- | ----------- |
+| 7.4% |       2 | `PhaseCFG::hoist_to_cheaper_block` | `<unknown>` |
+| 3.7% |       1 | `Compile::final_graph_reshaping`   | `<unknown>` |
+| 3.7% |       1 | `G1BarrierSetC2::post_barrier`     | `<unknown>` |
+| 3.7% |       1 | `GraphBuilder::try_inline_full`    | `<unknown>` |
+| 3.7% |       1 | `GraphKit::add_parse_predicate`    | `<unknown>` |
 
 ##### `__psynch_mutexwait` (`<unknown>`)
 
@@ -227,13 +227,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 ##### `IndexSetIterator::advance_and_next` (`<unknown>`)
 
-|     % | Samples | Caller                             | Location    |
-| ----: | ------: | ---------------------------------- | ----------- |
-| 23.8% |       5 | `PhaseChaitin::build_ifg_physical` | `<unknown>` |
-| 14.3% |       3 | `PhaseIFG::re_insert`              | `<unknown>` |
-|  9.5% |       2 | `PhaseChaitin::Simplify`           | `<unknown>` |
-|  9.5% |       2 | `PhaseLive::add_liveout`           | `<unknown>` |
-|  9.5% |       2 | `PhaseIFG::remove_node`            | `<unknown>` |
+|     % | Samples | Caller                                                             | Location    |
+| ----: | ------: | ------------------------------------------------------------------ | ----------- |
+| 23.8% |       5 | `PhaseChaitin::build_ifg_physical`                                 | `<unknown>` |
+| 14.3% |       3 | `PhaseIFG::re_insert`                                              | `<unknown>` |
+|  9.5% |       2 | `PhaseChaitin::Simplify`                                           | `<unknown>` |
+|  9.5% |       2 | `PhaseChaitin::remove_bound_register_from_interfering_live_ranges` | `<unknown>` |
+|  9.5% |       2 | `PhaseIFG::effective_degree`                                       | `<unknown>` |
 
 ##### `PhaseIdealLoop::build_loop_early` (`<unknown>`)
 
@@ -247,29 +247,21 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |      17 | `java_lang_Throwable::fill_in_stack_trace` | `<unknown>` |
 
-##### `pthread_jit_write_protect_np` (`<unknown>`)
-
-|     % | Samples | Caller                          | Location    |
-| ----: | ------: | ------------------------------- | ----------- |
-| 31.3% |       5 | `JVM_NewArray`                  | `<unknown>` |
-| 12.5% |       2 | `jni_GetStringUTFLength`        | `<unknown>` |
-|  6.3% |       1 | `JVM_FindLoadedClass`           | `<unknown>` |
-|  6.3% |       1 | `InterpreterRuntime::anewarray` | `<unknown>` |
-|  6.3% |       1 | `Unsafe_AllocateInstance`       | `<unknown>` |
-
 ##### `PhaseChaitin::elide_copy` (`<unknown>`)
 
 |      % | Samples | Caller                                     | Location    |
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |      16 | `PhaseChaitin::post_allocate_copy_removal` | `<unknown>` |
 
-##### `vmSymbols::find_sid` (`<unknown>`)
+##### `pthread_jit_write_protect_np` (`<unknown>`)
 
-|     % | Samples | Caller                                         | Location    |
-| ----: | ------: | ---------------------------------------------- | ----------- |
-| 86.7% |      13 | `ciObjectFactory::get_symbol`                  | `<unknown>` |
-|  6.7% |       1 | `AnnotationCollector::annotation_index`        | `<unknown>` |
-|  6.7% |       1 | `MethodHandles::signature_polymorphic_name_id` | `<unknown>` |
+|     % | Samples | Caller                          | Location    |
+| ----: | ------: | ------------------------------- | ----------- |
+| 31.3% |       5 | `JVM_NewArray`                  | `<unknown>` |
+| 12.5% |       2 | `jni_GetStringUTFLength`        | `<unknown>` |
+|  6.3% |       1 | `InterpreterRuntime::anewarray` | `<unknown>` |
+|  6.3% |       1 | `InterpreterRuntime::ldc`       | `<unknown>` |
+|  6.3% |       1 | `JVM_Clone`                     | `<unknown>` |
 
 ##### `DIR_Chunk* GrowableArrayWithAllocator<DIR_Chunk*, GrowableArray<DIR_Chunk*>>::insert_sorted<&DIR_Chunk::compare(DIR_Chunk* const&, DIR_Chunk* const&)>` (`<unknown>`)
 
@@ -284,6 +276,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | -------------------- | ----------- |
 | 100.0% |      15 | `PhaseLive::compute` | `<unknown>` |
 
+##### `vmSymbols::find_sid` (`<unknown>`)
+
+|     % | Samples | Caller                                         | Location    |
+| ----: | ------: | ---------------------------------------------- | ----------- |
+| 86.7% |      13 | `ciObjectFactory::get_symbol`                  | `<unknown>` |
+|  6.7% |       1 | `AnnotationCollector::annotation_index`        | `<unknown>` |
+|  6.7% |       1 | `MethodHandles::signature_polymorphic_name_id` | `<unknown>` |
+
 ##### `ciObjectFactory::get_metadata` (`<unknown>`)
 
 |     % | Samples | Caller                                             | Location    |
@@ -291,8 +291,14 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 28.6% |       4 | `ciBytecodeStream::get_method`                     | `<unknown>` |
 | 14.3% |       2 | `ciEnv::get_klass_by_index_impl`                   | `<unknown>` |
 | 14.3% |       2 | `ciReceiverTypeData::translate_receiver_data_from` | `<unknown>` |
-|  7.1% |       1 | `ciObjectFactory::get`                             | `<unknown>` |
-|  7.1% |       1 | `ciObjectFactory::create_new_metadata`             | `<unknown>` |
+|  7.1% |       1 | `CallDynamicJavaNode::Ideal`                       | `<unknown>` |
+|  7.1% |       1 | `ciMethod::ensure_method_data`                     | `<unknown>` |
+
+##### `Arena::contains` (`<unknown>`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |      13 | `Matcher::xform` | `<unknown>` |
 
 ##### `PhaseLive::compute` (`<unknown>`)
 
@@ -306,12 +312,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ----------------------- | ----------- |
 | 100.0% |      13 | `PlatformMonitor::wait` | `<unknown>` |
 
-##### `Arena::contains` (`<unknown>`)
-
-|      % | Samples | Caller           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |      13 | `Matcher::xform` | `<unknown>` |
-
 ##### `G1ParScanThreadState::trim_queue_to_threshold` (`<unknown>`)
 
 |     % | Samples | Caller                                                              | Location    |
@@ -320,6 +320,16 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 16.7% |       2 | `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>` | `<unknown>` |
 |  8.3% |       1 | `void G1ParCopyClosure<(G1Barrier)0, false>::do_oop_work<oopDesc*>` | `<unknown>` |
 
+##### `MultiNode::is_CFG` (`<unknown>`)
+
+|     % | Samples | Caller                                      | Location    |
+| ----: | ------: | ------------------------------------------- | ----------- |
+| 66.7% |       8 | `PhaseIdealLoop::build_and_optimize`        | `<unknown>` |
+|  8.3% |       1 | `PhaseIdealLoop::build_loop_late_post_work` | `<unknown>` |
+|  8.3% |       1 | `PhaseIdealLoop::build_loop_tree`           | `<unknown>` |
+|  8.3% |       1 | `ProjNode::is_uncommon_trap_proj`           | `<unknown>` |
+|  8.3% |       1 | `RegionNode::is_unreachable_from_root`      | `<unknown>` |
+
 ##### `PhaseIdealLoop::Dominators` (`<unknown>`)
 
 |     % | Samples | Caller                               | Location    |
@@ -327,33 +337,11 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 91.7% |      11 | `PhaseIdealLoop::build_and_optimize` | `<unknown>` |
 |  8.3% |       1 | `PhaseIdealLoop::PhaseIdealLoop`     | `<unknown>` |
 
-##### `MultiNode::is_CFG` (`<unknown>`)
-
-|     % | Samples | Caller                                      | Location    |
-| ----: | ------: | ------------------------------------------- | ----------- |
-| 66.7% |       8 | `PhaseIdealLoop::build_and_optimize`        | `<unknown>` |
-|  8.3% |       1 | `ProjNode::is_uncommon_trap_proj`           | `<unknown>` |
-|  8.3% |       1 | `PhaseIdealLoop::build_loop_late_post_work` | `<unknown>` |
-|  8.3% |       1 | `RegionNode::is_unreachable_from_root`      | `<unknown>` |
-|  8.3% |       1 | `PhaseIdealLoop::build_loop_tree`           | `<unknown>` |
-
 ##### `PhaseIdealLoop::build_loop_late_post_work` (`<unknown>`)
 
 |      % | Samples | Caller                            | Location    |
 | -----: | ------: | --------------------------------- | ----------- |
 | 100.0% |      11 | `PhaseIdealLoop::build_loop_late` | `<unknown>` |
-
-##### `PhaseOutput::BuildOopMaps` (`<unknown>`)
-
-|      % | Samples | Caller                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |      10 | `PhaseOutput::Output` | `<unknown>` |
-
-##### `PhaseAggressiveCoalesce::insert_copies` (`<unknown>`)
-
-|      % | Samples | Caller                            | Location    |
-| -----: | ------: | --------------------------------- | ----------- |
-| 100.0% |      10 | `PhaseChaitin::Register_Allocate` | `<unknown>` |
 
 ##### `Compile::identify_useful_nodes` (`<unknown>`)
 
@@ -362,11 +350,29 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 80.0% |       8 | `PhaseRemoveUseless::PhaseRemoveUseless`      | `<unknown>` |
 | 20.0% |       2 | `Matcher::specialize_generic_vector_operands` | `<unknown>` |
 
+##### `PhaseAggressiveCoalesce::insert_copies` (`<unknown>`)
+
+|      % | Samples | Caller                            | Location    |
+| -----: | ------: | --------------------------------- | ----------- |
+| 100.0% |      10 | `PhaseChaitin::Register_Allocate` | `<unknown>` |
+
+##### `PhaseOutput::BuildOopMaps` (`<unknown>`)
+
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |      10 | `PhaseOutput::Output` | `<unknown>` |
+
 ##### `InstanceKlass::find_method_index` (`<unknown>`)
 
 |      % | Samples | Caller                                  | Location    |
 | -----: | ------: | --------------------------------------- | ----------- |
 | 100.0% |      10 | `InstanceKlass::uncached_lookup_method` | `<unknown>` |
+
+##### `Matcher::match_tree` (`<unknown>`)
+
+|      % | Samples | Caller           | Location    |
+| -----: | ------: | ---------------- | ----------- |
+| 100.0% |       9 | `Matcher::xform` | `<unknown>` |
 
 ##### `NodeHash::hash_find_insert` (`<unknown>`)
 
@@ -375,6 +381,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 44.4% |       4 | `PhaseIterGVN::transform_old`    | `<unknown>` |
 | 33.3% |       3 | `PhaseGVN::transform_no_reclaim` | `<unknown>` |
 | 22.2% |       2 | `PhaseIdealLoop::fix_body_edges` | `<unknown>` |
+
+##### `Node_Backward_Iterator::next` (`<unknown>`)
+
+|     % | Samples | Caller                         | Location    |
+| ----: | ------: | ------------------------------ | ----------- |
+| 55.6% |       5 | `PhaseCFG::global_code_motion` | `<unknown>` |
+| 44.4% |       4 | `PhaseCFG::schedule_late`      | `<unknown>` |
 
 ##### `PhaseChaitin::gather_lrg_masks` (`<unknown>`)
 
@@ -394,34 +407,15 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------ | ----------- |
 | 100.0% |       9 | `PhaseIdealLoop::build_and_optimize` | `<unknown>` |
 
-##### `Matcher::match_tree` (`<unknown>`)
-
-|      % | Samples | Caller           | Location    |
-| -----: | ------: | ---------------- | ----------- |
-| 100.0% |       9 | `Matcher::xform` | `<unknown>` |
-
-##### `Node_Backward_Iterator::next` (`<unknown>`)
-
-|     % | Samples | Caller                         | Location    |
-| ----: | ------: | ------------------------------ | ----------- |
-| 55.6% |       5 | `PhaseCFG::global_code_motion` | `<unknown>` |
-| 44.4% |       4 | `PhaseCFG::schedule_late`      | `<unknown>` |
-
 ##### `_platform_memset` (`<unknown>`)
 
 |     % | Samples | Caller                          | Location    |
 | ----: | ------: | ------------------------------- | ----------- |
+| 11.1% |       1 | `ConstMethod::allocate`         | `<unknown>` |
+| 11.1% |       1 | `Matcher::Label_Root`           | `<unknown>` |
+| 11.1% |       1 | `Matcher::find_shared`          | `<unknown>` |
 | 11.1% |       1 | `Matcher::xform`                | `<unknown>` |
 | 11.1% |       1 | `MergeMemNode::iteration_setup` | `<unknown>` |
-| 11.1% |       1 | `MergeMemNode::set_memory_at`   | `<unknown>` |
-| 11.1% |       1 | `PhaseCCP::transform`           | `<unknown>` |
-| 11.1% |       1 | `Matcher::find_shared`          | `<unknown>` |
-
-##### `bsearch` (`<unknown>`)
-
-|      % | Samples | Caller                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       7 | `encoding_for_logical_immediate` | `<unknown>` |
 
 ##### `SymbolTable::do_lookup` (`<unknown>`)
 
@@ -430,6 +424,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 57.1% |       4 | `SymbolTable::lookup_only`                     | `<unknown>` |
 | 28.6% |       2 | `ClassFileParser::parse_constant_pool_entries` | `<unknown>` |
 | 14.3% |       1 | `SymbolTable::new_symbol`                      | `<unknown>` |
+
+##### `bsearch` (`<unknown>`)
+
+|      % | Samples | Caller                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       7 | `encoding_for_logical_immediate` | `<unknown>` |
 
 ##### `frame::sender_raw` (`<unknown>`)
 
@@ -451,8 +451,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller   | Location                                            |
 | ----: | ------: | -------- | --------------------------------------------------- |
-| 33.3% |       2 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001338c00` |
 | 33.3% |       2 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700109b800` |
+| 33.3% |       2 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001338c00` |
 | 16.7% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001188800` |
 | 16.7% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001515800` |
 
@@ -473,8 +473,8 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                      | Location    |
 | ----: | ------: | --------------------------- | ----------- |
 | 60.0% |       3 | `Type::hashcons`            | `<unknown>` |
-| 20.0% |       1 | `TypeInstPtr::xmeet_helper` | `<unknown>` |
 | 20.0% |       1 | `TypeAryPtr::add_offset`    | `<unknown>` |
+| 20.0% |       1 | `TypeInstPtr::xmeet_helper` | `<unknown>` |
 
 ##### `inflate_fast` (`<unknown>`)
 
@@ -487,10 +487,16 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller            | Location                                             |
 | ----: | ------: | ----------------- | ---------------------------------------------------- |
 | 20.0% |       1 | `collector`       | `java.lang.invoke.LambdaForm$MH.0x00000070010d2c00`  |
-| 20.0% |       1 | `invokeExact_MT`  | `java.lang.invoke.Invokers$Holder`                   |
 | 20.0% |       1 | `delegate`        | `java.lang.invoke.LambdaForm$MH.0x0000007001343400`  |
+| 20.0% |       1 | `invokeExact_MT`  | `java.lang.invoke.Invokers$Holder`                   |
 | 20.0% |       1 | `invokeInterface` | `java.lang.invoke.LambdaForm$DMH.0x0000007001095c00` |
 | 20.0% |       1 | `invokeStatic`    | `java.lang.invoke.LambdaForm$DMH.0x000000700102b400` |
+
+##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                            | Location    |
+| -----: | ------: | ------------------------------------------------- | ----------- |
+| 100.0% |       5 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
 
 ##### `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
 
@@ -499,11 +505,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 80.0% |       4 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`          | `<unknown>` |
 | 20.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
 
-##### `void OopOopIterateBackwardsDispatch<G1ScanEvacuatedObjClosure>::Table::oop_oop_iterate_backwards<InstanceKlass, narrowOop>` (`<unknown>`)
+##### `CodeCache::find_blob` (`<unknown>`)
 
-|      % | Samples | Caller                                            | Location    |
-| -----: | ------: | ------------------------------------------------- | ----------- |
-| 100.0% |       5 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
+|     % | Samples | Caller                                | Location    |
+| ----: | ------: | ------------------------------------- | ----------- |
+| 50.0% |       2 | `frame::sender_for_interpreter_frame` | `<unknown>` |
+| 25.0% |       1 | `JavaThread::pd_last_frame`           | `<unknown>` |
+| 25.0% |       1 | `NativeCall::destination`             | `<unknown>` |
 
 ##### `_platform_memmove` (`<unknown>`)
 
@@ -518,23 +526,9 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |     % | Samples | Caller                                  | Location    |
 | ----: | ------: | --------------------------------------- | ----------- |
 | 25.0% |       1 | `GraphBuilder::args_list_for_profiling` | `<unknown>` |
-| 25.0% |       1 | `ResourceBitMap::ResourceBitMap`        | `<unknown>` |
 | 25.0% |       1 | `IRScope::IRScope`                      | `<unknown>` |
 | 25.0% |       1 | `RangeCheckEliminator::calc_bounds`     | `<unknown>` |
-
-##### `CodeCache::find_blob` (`<unknown>`)
-
-|     % | Samples | Caller                                | Location    |
-| ----: | ------: | ------------------------------------- | ----------- |
-| 50.0% |       2 | `frame::sender_for_interpreter_frame` | `<unknown>` |
-| 25.0% |       1 | `JavaThread::pd_last_frame`           | `<unknown>` |
-| 25.0% |       1 | `NativeCall::destination`             | `<unknown>` |
-
-##### `closure` (`groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`)
-
-|      % | Samples | Caller    | Location                                               |
-| -----: | ------: | --------- | ------------------------------------------------------ |
-| 100.0% |       4 | `closure` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
+| 25.0% |       1 | `ResourceBitMap::ResourceBitMap`        | `<unknown>` |
 
 ##### `cast` (`java.lang.Class`)
 
@@ -542,32 +536,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------- | -------------------------------------------- |
 | 100.0% |       4 | `invokeSpecial` | `java.lang.invoke.DirectMethodHandle$Holder` |
 
-##### `invokeStatic` (`java.lang.invoke.LambdaForm$DMH.0x0000007001088800`)
+##### `closure` (`groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator`)
 
-|     % | Samples | Caller   | Location                                            |
-| ----: | ------: | -------- | --------------------------------------------------- |
-| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001336000` |
-| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010d8c00` |
-| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
-
-##### `getNode` (`java.util.HashMap`)
-
-|     % | Samples | Caller | Location                  |
-| ----: | ------: | ------ | ------------------------- |
-| 66.7% |       2 | `get`  | `java.util.HashMap`       |
-| 33.3% |       1 | `get`  | `java.util.LinkedHashMap` |
+|      % | Samples | Caller    | Location                                               |
+| -----: | ------: | --------- | ------------------------------------------------------ |
+| 100.0% |       4 | `closure` | `groovyjarjarantlr4.v4.runtime.atn.ParserATNSimulator` |
 
 ##### `<init>` (`java.lang.invoke.MethodHandle`)
 
 |      % | Samples | Caller   | Location                             |
 | -----: | ------: | -------- | ------------------------------------ |
 | 100.0% |       3 | `<init>` | `java.lang.invoke.BoundMethodHandle` |
-
-##### `newInstance` (`java.lang.reflect.Array`)
-
-|      % | Samples | Caller         | Location                                             |
-| -----: | ------: | -------------- | ---------------------------------------------------- |
-| 100.0% |       3 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x000000700102b400` |
 
 ##### `checkCustomized` (`java.lang.invoke.Invokers`)
 
@@ -576,14 +555,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700109a400` |
 | 33.3% |       1 | `invokeExact_MT` | `java.lang.invoke.Invokers$Holder`                  |
 
-##### `equals` (`java.lang.String`)
-
-|     % | Samples | Caller                           | Location                    |
-| ----: | ------: | -------------------------------- | --------------------------- |
-| 33.3% |       1 | `getNode`                        | `java.util.HashMap`         |
-| 33.3% |       1 | `inheritInterfaceNewMetaMethods` | `groovy.lang.MetaClassImpl` |
-| 33.3% |       1 | `getProperty`                    | `groovy.lang.Closure`       |
-
 ##### `collector` (`java.lang.invoke.LambdaForm$MH.0x00000070010a1000`)
 
 |     % | Samples | Caller   | Location                                            |
@@ -591,42 +562,71 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 66.7% |       2 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800` |
 | 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700138cc00` |
 
+##### `equals` (`java.lang.String`)
+
+|     % | Samples | Caller                           | Location                    |
+| ----: | ------: | -------------------------------- | --------------------------- |
+| 33.3% |       1 | `getNode`                        | `java.util.HashMap`         |
+| 33.3% |       1 | `getProperty`                    | `groovy.lang.Closure`       |
+| 33.3% |       1 | `inheritInterfaceNewMetaMethods` | `groovy.lang.MetaClassImpl` |
+
+##### `getNode` (`java.util.HashMap`)
+
+|     % | Samples | Caller | Location                  |
+| ----: | ------: | ------ | ------------------------- |
+| 66.7% |       2 | `get`  | `java.util.HashMap`       |
+| 33.3% |       1 | `get`  | `java.util.LinkedHashMap` |
+
+##### `invokeStatic` (`java.lang.invoke.LambdaForm$DMH.0x0000007001088800`)
+
+|     % | Samples | Caller   | Location                                            |
+| ----: | ------: | -------- | --------------------------------------------------- |
+| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
+| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010d8c00` |
+| 33.3% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001336000` |
+
+##### `newInstance` (`java.lang.reflect.Array`)
+
+|      % | Samples | Caller         | Location                                             |
+| -----: | ------: | -------------- | ---------------------------------------------------- |
+| 100.0% |       3 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x000000700102b400` |
+
 ##### `void OopOopIterateDispatch<G1CMOopClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
 
 |      % | Samples | Caller                                         | Location    |
 | -----: | ------: | ---------------------------------------------- | ----------- |
 | 100.0% |       3 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
 
-##### `invokeVirtual` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
+##### `<init>` (`java.beans.PropertyDescriptor`)
 
-|     % | Samples | Caller   | Location                                            |
-| ----: | ------: | -------- | --------------------------------------------------- |
-| 50.0% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800` |
-| 50.0% |       1 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010ca000` |
+|     % | Samples | Caller                       | Location                  |
+| ----: | ------: | ---------------------------- | ------------------------- |
+| 50.0% |       1 | `getTargetPropertyInfo`      | `java.beans.Introspector` |
+| 50.0% |       1 | `processPropertyDescriptors` | `java.beans.Introspector` |
 
-##### `invokeMethod` (`groovy.lang.MetaClassImpl`)
+##### `<init>` (`java.math.MutableBigInteger`)
 
-|      % | Samples | Caller            | Location                                             |
-| -----: | ------: | ----------------- | ---------------------------------------------------- |
-| 100.0% |       2 | `invokeInterface` | `java.lang.invoke.LambdaForm$DMH.0x0000007001095000` |
+|      % | Samples | Caller                    | Location               |
+| -----: | ------: | ------------------------- | ---------------------- |
+| 100.0% |       2 | `divideAndRemainderKnuth` | `java.math.BigInteger` |
 
-##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
+##### `divideOneWord` (`java.math.MutableBigInteger`)
 
-|      % | Samples | Caller           | Location                           |
-| -----: | ------: | ---------------- | ---------------------------------- |
-| 100.0% |       2 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder` |
+|      % | Samples | Caller        | Location                      |
+| -----: | ------: | ------------- | ----------------------------- |
+| 100.0% |       2 | `divideKnuth` | `java.math.MutableBigInteger` |
 
-##### `putVal` (`java.util.HashMap`)
+##### `equals` (`java.lang.invoke.MethodType`)
 
-|      % | Samples | Caller | Location            |
-| -----: | ------: | ------ | ------------------- |
-| 100.0% |       2 | `put`  | `java.util.HashMap` |
+|      % | Samples | Caller   | Location            |
+| -----: | ------: | -------- | ------------------- |
+| 100.0% |       2 | `equals` | `java.util.Objects` |
 
-##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700109b400`)
+##### `equals` (`java.util.Objects`)
 
-|      % | Samples | Caller           | Location                           |
-| -----: | ------: | ---------------- | ---------------------------------- |
-| 100.0% |       2 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder` |
+|      % | Samples | Caller       | Location                                                |
+| -----: | ------: | ------------ | ------------------------------------------------------- |
+| 100.0% |       2 | `getMethods` | `org.codehaus.groovy.runtime.metaclass.MetaMethodIndex` |
 
 ##### `guardWithTest` (`java.lang.invoke.MethodHandles`)
 
@@ -635,24 +635,24 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 50.0% |       1 | `guardWithTest` | `java.lang.invoke.SwitchPoint`                            |
 | 50.0% |       1 | `setGuards`     | `org.codehaus.groovy.vmplugin.v8.Selector$MethodSelector` |
 
-##### `equals` (`java.util.Objects`)
-
-|      % | Samples | Caller       | Location                                                |
-| -----: | ------: | ------------ | ------------------------------------------------------- |
-| 100.0% |       2 | `getMethods` | `org.codehaus.groovy.runtime.metaclass.MetaMethodIndex` |
-
-##### `isParallel` (`java.util.stream.AbstractPipeline`)
-
-|      % | Samples | Caller     | Location                            |
-| -----: | ------: | ---------- | ----------------------------------- |
-| 100.0% |       2 | `evaluate` | `java.util.stream.AbstractPipeline` |
-
 ##### `insertParameterTypes` (`java.lang.invoke.MethodType`)
 
 |     % | Samples | Caller                  | Location                         |
 | ----: | ------: | ----------------------- | -------------------------------- |
-| 50.0% |       1 | `replaceParameterTypes` | `java.lang.invoke.MethodType`    |
 | 50.0% |       1 | `dropArgumentsTrusted`  | `java.lang.invoke.MethodHandles` |
+| 50.0% |       1 | `replaceParameterTypes` | `java.lang.invoke.MethodType`    |
+
+##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
+
+|      % | Samples | Caller           | Location                           |
+| -----: | ------: | ---------------- | ---------------------------------- |
+| 100.0% |       2 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder` |
+
+##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700109b400`)
+
+|      % | Samples | Caller           | Location                           |
+| -----: | ------: | ---------------- | ---------------------------------- |
+| 100.0% |       2 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder` |
 
 ##### `void OopOopIterateDispatch<G1ScanCardClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` (`<unknown>`)
 
@@ -660,29 +660,17 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       2 | `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` | `<unknown>` |
 
+##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`<unknown>`)
+
+|      % | Samples | Caller                 | Location                      |
+| -----: | ------: | ---------------------- | ----------------------------- |
+| 100.0% |       1 | `insertParameterTypes` | `java.lang.invoke.MethodType` |
+
 ##### `G1CLDScanClosure::do_cld` (`<unknown>`)
 
 |      % | Samples | Caller                                | Location    |
 | -----: | ------: | ------------------------------------- | ----------- |
 | 100.0% |       1 | `G1RootProcessor::process_java_roots` | `<unknown>` |
-
-##### `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` (`<unknown>`)
-
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |       1 | `G1ScanHRForRegionClosure::scan_memregion` | `<unknown>` |
-
-##### `G1CodeRootSet::add` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |       1 | `G1CollectedHeap::register_nmethod` | `<unknown>` |
-
-##### `void InstanceRefKlass::oop_oop_iterate_discovery<narrowOop, G1RootRegionScanClosure, AlwaysContains>` (`<unknown>`)
-
-|      % | Samples | Caller                               | Location    |
-| -----: | ------: | ------------------------------------ | ----------- |
-| 100.0% |       1 | `G1ConcurrentMark::scan_root_region` | `<unknown>` |
 
 ##### `G1CMBitMap::iterate` (`<unknown>`)
 
@@ -690,23 +678,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | --------------------------- | ----------- |
 | 100.0% |       1 | `G1CMTask::do_marking_step` | `<unknown>` |
 
-##### `G1BarrierSetRuntime::write_ref_array_post_entry` (`<unknown>`)
+##### `G1CMTask::drain_local_queue` (`<unknown>`)
 
-|      % | Samples | Caller                 | Location                      |
-| -----: | ------: | ---------------------- | ----------------------------- |
-| 100.0% |       1 | `insertParameterTypes` | `java.lang.invoke.MethodType` |
+|      % | Samples | Caller                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |       1 | `G1CMBitMap::iterate` | `<unknown>` |
 
-##### `void G1ScanCardClosure::do_oop_work<narrowOop>` (`<unknown>`)
+##### `G1CardTable::is_in_young` (`<unknown>`)
 
-|      % | Samples | Caller                                                                                                | Location    |
-| -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate_ref_processing<narrowOop, G1ScanCardClosure, AlwaysContains>` | `<unknown>` |
+|      % | Samples | Caller                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |       1 | `OptoRuntime::new_instance_C` | `<unknown>` |
 
-##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+##### `G1CodeRootSet::add` (`<unknown>`)
 
-|      % | Samples | Caller                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 100.0% |       1 | `G1CMTask::do_marking_step` | `<unknown>` |
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |       1 | `G1CollectedHeap::register_nmethod` | `<unknown>` |
 
 ##### `G1ConcurrentMark::mark_in_bitmap` (`<unknown>`)
 
@@ -714,35 +702,47 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------------------------------------ | ----------- |
 | 100.0% |       1 | `void G1ParCopyClosure<(G1Barrier)1, true>::do_oop_work<oopDesc*>` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` (`<unknown>`)
-
-|      % | Samples | Caller                                                                            | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------- | ----------- |
-| 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
-
-##### `void G1ScanEvacuatedObjClosure::do_oop_work<narrowOop>` (`<unknown>`)
-
-|      % | Samples | Caller                                   | Location    |
-| -----: | ------: | ---------------------------------------- | ----------- |
-| 100.0% |       1 | `G1ParScanThreadState::do_partial_array` | `<unknown>` |
-
-##### `void InstanceRefKlass::oop_oop_iterate<narrowOop, G1RootRegionScanClosure>` (`<unknown>`)
-
-|      % | Samples | Caller                               | Location    |
-| -----: | ------: | ------------------------------------ | ----------- |
-| 100.0% |       1 | `G1ConcurrentMark::scan_root_region` | `<unknown>` |
-
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
 
 |      % | Samples | Caller                                                                             | Location    |
 | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 
+##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object` (`<unknown>`)
+
+|      % | Samples | Caller                                                                            | Location    |
+| -----: | ------: | --------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
+
 ##### `G1SurvivorRegions::length` (`<unknown>`)
 
 |      % | Samples | Caller                                     | Location    |
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |       1 | `G1Policy::should_allocate_mutator_region` | `<unknown>` |
+
+##### `HeapWordImpl** HeapRegion::oops_on_memregion_iterate<G1ScanCardClosure, true>` (`<unknown>`)
+
+|      % | Samples | Caller                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |       1 | `G1ScanHRForRegionClosure::scan_memregion` | `<unknown>` |
+
+##### `g1_post_barrier_slow` (`<unknown>`)
+
+|      % | Samples | Caller         | Location                                             |
+| -----: | ------: | -------------- | ---------------------------------------------------- |
+| 100.0% |       1 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
+
+##### `void G1CMTask::process_grey_task_entry<true>` (`<unknown>`)
+
+|      % | Samples | Caller                      | Location    |
+| -----: | ------: | --------------------------- | ----------- |
+| 100.0% |       1 | `G1CMTask::do_marking_step` | `<unknown>` |
+
+##### `void G1ScanCardClosure::do_oop_work<narrowOop>` (`<unknown>`)
+
+|      % | Samples | Caller                                                                                                | Location    |
+| -----: | ------: | ----------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |       1 | `void InstanceRefKlass::oop_oop_iterate_ref_processing<narrowOop, G1ScanCardClosure, AlwaysContains>` | `<unknown>` |
 
 ### Total samples
 
@@ -765,11 +765,11 @@ Functions with the most samples collected within the function and its callees.
 | 27.4% |     443 | `invokeExact_MT`                           | `java.lang.invoke.Invokers$Holder`                   |
 | 27.4% |     442 | `invokeStatic`                             | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
 | 27.3% |     441 | `invoke`                                   | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800`  |
-| 27.2% |     440 | `guardWithCatch`                           | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 27.2% |     440 | `guard`                                    | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00`  |
+| 27.2% |     440 | `guardWithCatch`                           | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 27.2% |     440 | `reinvoke`                                 | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800`  |
-| 26.6% |     430 | `invokeVirtual`                            | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
-| 26.6% |     430 | `invoke`                                   | `java.lang.invoke.LambdaForm$MH.0x00000070010c7400`  |
+| 26.6% |     430 | `execute`                                  | `org.codenarc.CodeNarc`                              |
+| 26.6% |     430 | `invoke`                                   | `java.lang.invoke.LambdaForm$MH.0x00000070010c6800`  |
 
 #### Categories
 
@@ -789,8 +789,8 @@ Categories accounting for at least 1.0% of self samples.
 | 12.4% |     200 | `PhaseIdealLoop::optimize`                 | `<unknown>` |
 | 10.6% |     172 | `PhaseIdealLoop::PhaseIdealLoop`           | `<unknown>` |
 | 10.6% |     171 | `PhaseIdealLoop::build_and_optimize`       | `<unknown>` |
-| 10.5% |     169 | `Compilation::compile_method`              | `<unknown>` |
 | 10.5% |     169 | `Compilation::Compilation`                 | `<unknown>` |
+| 10.5% |     169 | `Compilation::compile_method`              | `<unknown>` |
 |  9.4% |     152 | `Compilation::compile_java_method`         | `<unknown>` |
 |  6.9% |     111 | `PhaseIterGVN::optimize`                   | `<unknown>` |
 |  6.5% |     105 | `PhaseIterGVN::transform_old`              | `<unknown>` |
@@ -812,11 +812,11 @@ Categories accounting for at least 1.0% of self samples.
 | 10.5% |     170 | `Compiler::compile_method`                  | `<unknown>` |
 |  7.0% |     113 | `Parse::Parse`                              | `<unknown>` |
 |  7.0% |     113 | `ParseGenerator::generate`                  | `<unknown>` |
-|  6.9% |     111 | `Parse::do_one_block`                       | `<unknown>` |
 |  6.9% |     111 | `Parse::do_all_blocks`                      | `<unknown>` |
+|  6.9% |     111 | `Parse::do_one_block`                       | `<unknown>` |
 |  6.1% |      98 | `Parse::do_call`                            | `<unknown>` |
-|  3.8% |      61 | `IRScope::IRScope`                          | `<unknown>` |
 |  3.8% |      61 | `IR::IR`                                    | `<unknown>` |
+|  3.8% |      61 | `IRScope::IRScope`                          | `<unknown>` |
 |  3.8% |      61 | `PredictedCallGenerator::generate`          | `<unknown>` |
 |  3.6% |      58 | `WorkerThread::run`                         | `<unknown>` |
 |  2.7% |      43 | `JVM_FillInStackTrace`                      | `<unknown>` |
@@ -834,19 +834,19 @@ Categories accounting for at least 1.0% of self samples.
 | 27.4% |     443 | `invokeExact_MT` | `java.lang.invoke.Invokers$Holder`                   |
 | 27.4% |     442 | `invokeStatic`   | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
 | 27.3% |     441 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800`  |
-| 27.2% |     440 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 27.2% |     440 | `guard`          | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00`  |
+| 27.2% |     440 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000`  |
 | 27.2% |     440 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800`  |
-| 26.6% |     430 | `invokeVirtual`  | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
+| 26.6% |     430 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c6800`  |
 | 26.6% |     430 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c7400`  |
 | 26.6% |     430 | `invokeVirtual`  | `java.lang.invoke.DirectMethodHandle$Holder`         |
-| 26.6% |     430 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c6800`  |
+| 26.6% |     430 | `invokeVirtual`  | `java.lang.invoke.LambdaForm$DMH.0x0000007001094400` |
 | 26.5% |     429 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700108e000`  |
 | 26.5% |     428 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800`  |
 | 26.4% |     427 | `invokeSpecial`  | `java.lang.invoke.DirectMethodHandle$Holder`         |
+| 26.4% |     426 | `guard`          | `java.lang.invoke.LambdaForm$MH.0x000000700109a000`  |
 | 26.4% |     426 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x0000007001098400`  |
 | 26.4% |     426 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00`  |
-| 26.4% |     426 | `guard`          | `java.lang.invoke.LambdaForm$MH.0x000000700109a000`  |
 | 26.2% |     423 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700102b000`  |
 | 26.1% |     422 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700109bc00`  |
 
@@ -857,23 +857,23 @@ Categories accounting for at least 1.0% of self samples.
 | 2.4% |      38 | `G1EvacuateRegionsBaseTask::work`                                                                                                                               | `<unknown>` |
 | 2.2% |      36 | `G1EvacuateRegionsTask::scan_roots`                                                                                                                             | `<unknown>` |
 | 1.5% |      24 | `G1ParScanThreadState::trim_queue_to_threshold`                                                                                                                 | `<unknown>` |
+| 1.5% |      24 | `G1RemSet::scan_heap_roots`                                                                                                                                     | `<unknown>` |
+| 1.5% |      24 | `G1ScanHRForRegionClosure::do_heap_region`                                                                                                                      | `<unknown>` |
+| 1.5% |      24 | `G1ScanHRForRegionClosure::scan_heap_roots`                                                                                                                     | `<unknown>` |
 | 1.5% |      24 | `G1ScanHRForRegionClosure::scan_memregion`                                                                                                                      | `<unknown>` |
 | 1.5% |      24 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
-| 1.5% |      24 | `G1ScanHRForRegionClosure::scan_heap_roots`                                                                                                                     | `<unknown>` |
-| 1.5% |      24 | `G1ScanHRForRegionClosure::do_heap_region`                                                                                                                      | `<unknown>` |
-| 1.5% |      24 | `G1RemSet::scan_heap_roots`                                                                                                                                     | `<unknown>` |
-| 0.7% |      12 | `G1RootProcessor::process_java_roots`                                                                                                                           | `<unknown>` |
 | 0.7% |      12 | `G1RootProcessor::evacuate_roots`                                                                                                                               | `<unknown>` |
+| 0.7% |      12 | `G1RootProcessor::process_java_roots`                                                                                                                           | `<unknown>` |
 | 0.7% |      11 | `G1ParScanThreadState::do_copy_to_survivor_space`                                                                                                               | `<unknown>` |
 | 0.4% |       7 | `G1CLDScanClosure::do_cld`                                                                                                                                      | `<unknown>` |
 | 0.4% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region`                                                                              | `<unknown>` |
-| 0.4% |       7 | `HeapRegionManager::par_iterate`                                                                                                                                | `<unknown>` |
 | 0.4% |       7 | `G1RebuildRSAndScrubTask::work`                                                                                                                                 | `<unknown>` |
-| 0.4% |       6 | `G1CMTask::do_marking_step`                                                                                                                                     | `<unknown>` |
+| 0.4% |       7 | `HeapRegionManager::par_iterate`                                                                                                                                | `<unknown>` |
 | 0.4% |       6 | `G1CMConcurrentMarkingTask::work`                                                                                                                               | `<unknown>` |
+| 0.4% |       6 | `G1CMTask::do_marking_step`                                                                                                                                     | `<unknown>` |
 | 0.4% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb`                                                                               | `<unknown>` |
-| 0.3% |       5 | `G1ParallelCleaningTask::work`                                                                                                                                  | `<unknown>` |
 | 0.3% |       5 | `G1CMBitMap::iterate`                                                                                                                                           | `<unknown>` |
+| 0.3% |       5 | `G1ParallelCleaningTask::work`                                                                                                                                  | `<unknown>` |
 
 #### Callers
 
@@ -941,18 +941,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     444 | `main`             | `org.codenarc.CodeNarc`                          |
 |  96.2% |     427 | `execute`          | `org.codenarc.CodeNarc`                          |
 |  95.0% |     422 | `execute`          | `org.codenarc.CodeNarcRunner`                    |
-|  80.2% |     356 | `processDirectory` | `org.codenarc.analyzer.FilesystemSourceAnalyzer` |
 |  80.2% |     356 | `analyze`          | `org.codenarc.analyzer.FilesystemSourceAnalyzer` |
+|  80.2% |     356 | `processDirectory` | `org.codenarc.analyzer.FilesystemSourceAnalyzer` |
 
 ##### `invokeExact_MT` (`java.lang.invoke.Invokers$Holder`)
 
-|     % | Samples | Caller         | Location                                               |
-| ----: | ------: | -------------- | ------------------------------------------------------ |
-| 99.8% |     442 | `fromCache`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface`        |
-| 95.0% |     421 | `invokeImpl`   | `jdk.internal.reflect.DirectMethodHandleAccessor`      |
-| 70.4% |     312 | `selectMethod` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`        |
-|  5.9% |      26 | `invokeImpl`   | `jdk.internal.reflect.DirectConstructorHandleAccessor` |
-|  0.2% |       1 | `invoke`       | `java.lang.invoke.BootstrapMethodInvoker`              |
+|     % | Samples | Caller         | Location                                                   |
+| ----: | ------: | -------------- | ---------------------------------------------------------- |
+| 99.8% |     442 | `fromCache`    | `org.codehaus.groovy.vmplugin.v8.IndyInterface`            |
+| 95.0% |     421 | `invokeImpl`   | `jdk.internal.reflect.DirectMethodHandleAccessor`          |
+| 70.4% |     312 | `selectMethod` | `org.codehaus.groovy.vmplugin.v8.IndyInterface`            |
+|  5.9% |      26 | `invokeImpl`   | `jdk.internal.reflect.DirectConstructorHandleAccessor`     |
+|  0.2% |       1 | `get`          | `jdk.internal.reflect.MethodHandleObjectFieldAccessorImpl` |
 
 ##### `invokeStatic` (`java.lang.invoke.LambdaForm$DMH.0x0000007001088800`)
 
@@ -971,13 +971,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     441 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder`                  |
 |   8.2% |      36 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
 
-##### `guardWithCatch` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
-
-|      % | Samples | Caller     | Location                                            |
-| -----: | ------: | ---------- | --------------------------------------------------- |
-| 100.0% |     440 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
-|  85.7% |     377 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-
 ##### `guard` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
 
 |      % | Samples | Caller           | Location                                            |
@@ -985,6 +978,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     440 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
 |  85.7% |     377 | `delegate`       | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 |   0.2% |       1 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder`                  |
+
+##### `guardWithCatch` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
+
+|      % | Samples | Caller     | Location                                            |
+| -----: | ------: | ---------- | --------------------------------------------------- |
+| 100.0% |     440 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
+|  85.7% |     377 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
 
 ##### `reinvoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa800`)
 
@@ -996,15 +996,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  50.0% |     220 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010abc00` |
 |  14.3% |      63 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010dcc00` |
 
-##### `invokeVirtual` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
+##### `execute` (`org.codenarc.CodeNarc`)
 
-|     % | Samples | Caller           | Location                                            |
-| ----: | ------: | ---------------- | --------------------------------------------------- |
-| 99.5% |     428 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800` |
-| 80.0% |     344 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010d3000` |
-|  2.8% |      12 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c9c00` |
-|  2.3% |      10 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x0000007001332c00` |
-|  1.6% |       7 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070013d2c00` |
+|      % | Samples | Caller          | Location                                     |
+| -----: | ------: | --------------- | -------------------------------------------- |
+| 100.0% |     430 | `invokeVirtual` | `java.lang.invoke.DirectMethodHandle$Holder` |
+
+##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+
+|      % | Samples | Caller           | Location                                            |
+| -----: | ------: | ---------------- | --------------------------------------------------- |
+| 100.0% |     430 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
+|   0.2% |       1 | `invokeExact_MT` | `java.lang.invoke.Invokers$Holder`                  |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c7400`)
 
@@ -1022,12 +1025,15 @@ Callers with the largest contribution to each function's total samples. Inlining
 |   1.4% |       6 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c7800` |
 |   1.2% |       5 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010d8000` |
 
-##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+##### `invokeVirtual` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
 
-|      % | Samples | Caller           | Location                                            |
-| -----: | ------: | ---------------- | --------------------------------------------------- |
-| 100.0% |     430 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
-|   0.2% |       1 | `invokeExact_MT` | `java.lang.invoke.Invokers$Holder`                  |
+|     % | Samples | Caller           | Location                                            |
+| ----: | ------: | ---------------- | --------------------------------------------------- |
+| 99.5% |     428 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a9800` |
+| 80.0% |     344 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010d3000` |
+|  2.8% |      12 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010c9c00` |
+|  2.3% |      10 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x0000007001332c00` |
+|  1.6% |       7 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070013d2c00` |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
 
@@ -1058,6 +1064,14 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 50.1% |     214 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700149d400` |
 | 39.8% |     170 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x0000007001383800` |
 
+##### `guard` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
+
+|      % | Samples | Caller           | Location                                            |
+| -----: | ------: | ---------------- | --------------------------------------------------- |
+| 100.0% |     426 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
+|   9.2% |      39 | `delegate`       | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+|   2.3% |      10 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder`                  |
+
 ##### `guardWithCatch` (`java.lang.invoke.LambdaForm$MH.0x0000007001098400`)
 
 |      % | Samples | Caller     | Location                                            |
@@ -1072,14 +1086,6 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 100.0% |     426 | `guard`  | `java.lang.invoke.LambdaForm$MH.0x000000700109a000` |
 |  99.1% |     422 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700109bc00` |
 |  18.5% |      79 | `invoke` | `java.lang.invoke.LambdaForm$MH.0x000000700109ac00` |
-
-##### `guard` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
-
-|      % | Samples | Caller           | Location                                            |
-| -----: | ------: | ---------------- | --------------------------------------------------- |
-| 100.0% |     426 | `reinvoke`       | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
-|   9.2% |      39 | `delegate`       | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-|   2.3% |      10 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder`                  |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700102b000`)
 
@@ -1132,17 +1138,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |     170 | `CompileBroker::invoke_compiler_on_method` | `<unknown>` |
 
-##### `Compilation::compile_method` (`<unknown>`)
-
-|      % | Samples | Caller                     | Location    |
-| -----: | ------: | -------------------------- | ----------- |
-| 100.0% |     169 | `Compilation::Compilation` | `<unknown>` |
-
 ##### `Compilation::Compilation` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |     169 | `Compiler::compile_method` | `<unknown>` |
+
+##### `Compilation::compile_method` (`<unknown>`)
+
+|      % | Samples | Caller                     | Location    |
+| -----: | ------: | -------------------------- | ----------- |
+| 100.0% |     169 | `Compilation::Compilation` | `<unknown>` |
 
 ##### `Compilation::compile_java_method` (`<unknown>`)
 
@@ -1175,17 +1181,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 |  3.6% |       4 | `Compile::process_for_post_loop_opts_igvn` | `<unknown>` |
 |  1.8% |       2 | `Compile::remove_speculative_types`        | `<unknown>` |
 
-##### `Parse::do_one_block` (`<unknown>`)
-
-|      % | Samples | Caller                 | Location    |
-| -----: | ------: | ---------------------- | ----------- |
-| 100.0% |     111 | `Parse::do_all_blocks` | `<unknown>` |
-
 ##### `Parse::do_all_blocks` (`<unknown>`)
 
 |      % | Samples | Caller         | Location    |
 | -----: | ------: | -------------- | ----------- |
 | 100.0% |     111 | `Parse::Parse` | `<unknown>` |
+
+##### `Parse::do_one_block` (`<unknown>`)
+
+|      % | Samples | Caller                 | Location    |
+| -----: | ------: | ---------------------- | ----------- |
+| 100.0% |     111 | `Parse::do_all_blocks` | `<unknown>` |
 
 ##### `PhaseIterGVN::transform_old` (`<unknown>`)
 
@@ -1229,18 +1235,18 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------ | ----------- |
 | 100.0% |      61 | `IRScope::IRScope` | `<unknown>` |
 
+##### `IR::IR` (`<unknown>`)
+
+|      % | Samples | Caller                   | Location    |
+| -----: | ------: | ------------------------ | ----------- |
+| 100.0% |      61 | `Compilation::build_hir` | `<unknown>` |
+
 ##### `IRScope::IRScope` (`<unknown>`)
 
 |      % | Samples | Caller                     | Location    |
 | -----: | ------: | -------------------------- | ----------- |
 | 100.0% |      61 | `IR::IR`                   | `<unknown>` |
 |   1.6% |       1 | `GraphBuilder::push_scope` | `<unknown>` |
-
-##### `IR::IR` (`<unknown>`)
-
-|      % | Samples | Caller                   | Location    |
-| -----: | ------: | ------------------------ | ----------- |
-| 100.0% |      61 | `Compilation::build_hir` | `<unknown>` |
 
 ##### `PredictedCallGenerator::generate` (`<unknown>`)
 
@@ -1294,13 +1300,13 @@ Callers with the largest contribution to each function's total samples. Inlining
 
 ##### `tlv_get_addr` (`<unknown>`)
 
-|    % | Samples | Caller                              | Location    |
-| ---: | ------: | ----------------------------------- | ----------- |
-| 7.4% |       2 | `PhaseCFG::hoist_to_cheaper_block`  | `<unknown>` |
-| 3.7% |       1 | `PhaseLive::compute`                | `<unknown>` |
-| 3.7% |       1 | `TypeInstPtr::xmeet_helper`         | `<unknown>` |
-| 3.7% |       1 | `TypeInterfaces::intersection_with` | `<unknown>` |
-| 3.7% |       1 | `GraphKit::add_parse_predicate`     | `<unknown>` |
+|    % | Samples | Caller                             | Location    |
+| ---: | ------: | ---------------------------------- | ----------- |
+| 7.4% |       2 | `PhaseCFG::hoist_to_cheaper_block` | `<unknown>` |
+| 3.7% |       1 | `Compile::final_graph_reshaping`   | `<unknown>` |
+| 3.7% |       1 | `G1BarrierSetC2::post_barrier`     | `<unknown>` |
+| 3.7% |       1 | `GraphBuilder::try_inline_full`    | `<unknown>` |
+| 3.7% |       1 | `GraphKit::add_parse_predicate`    | `<unknown>` |
 
 ##### `G1ParScanThreadState::trim_queue_to_threshold` (`<unknown>`)
 
@@ -1309,6 +1315,24 @@ Callers with the largest contribution to each function's total samples. Inlining
 | 79.2% |      19 | `G1ScanHRForRegionClosure::scan_memregion`                          | `<unknown>` |
 | 16.7% |       4 | `void G1ParCopyClosure<(G1Barrier)1, false>::do_oop_work<oopDesc*>` | `<unknown>` |
 |  4.2% |       1 | `void G1ParCopyClosure<(G1Barrier)0, false>::do_oop_work<oopDesc*>` | `<unknown>` |
+
+##### `G1RemSet::scan_heap_roots` (`<unknown>`)
+
+|      % | Samples | Caller                              | Location    |
+| -----: | ------: | ----------------------------------- | ----------- |
+| 100.0% |      24 | `G1EvacuateRegionsTask::scan_roots` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region` (`<unknown>`)
+
+|      % | Samples | Caller                      | Location    |
+| -----: | ------: | --------------------------- | ----------- |
+| 100.0% |      24 | `G1RemSet::scan_heap_roots` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
+
+|      % | Samples | Caller                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |      24 | `G1ScanHRForRegionClosure::do_heap_region` | `<unknown>` |
 
 ##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
 
@@ -1322,35 +1346,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------- | ----------- |
 | 100.0% |      24 | `G1ScanHRForRegionClosure::scan_heap_roots` | `<unknown>` |
 
-##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
-
-|      % | Samples | Caller                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |      24 | `G1ScanHRForRegionClosure::do_heap_region` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::do_heap_region` (`<unknown>`)
-
-|      % | Samples | Caller                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 100.0% |      24 | `G1RemSet::scan_heap_roots` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots` (`<unknown>`)
+##### `G1RootProcessor::evacuate_roots` (`<unknown>`)
 
 |      % | Samples | Caller                              | Location    |
 | -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |      24 | `G1EvacuateRegionsTask::scan_roots` | `<unknown>` |
+| 100.0% |      12 | `G1EvacuateRegionsTask::scan_roots` | `<unknown>` |
 
 ##### `G1RootProcessor::process_java_roots` (`<unknown>`)
 
 |      % | Samples | Caller                            | Location    |
 | -----: | ------: | --------------------------------- | ----------- |
 | 100.0% |      12 | `G1RootProcessor::evacuate_roots` | `<unknown>` |
-
-##### `G1RootProcessor::evacuate_roots` (`<unknown>`)
-
-|      % | Samples | Caller                              | Location    |
-| -----: | ------: | ----------------------------------- | ----------- |
-| 100.0% |      12 | `G1EvacuateRegionsTask::scan_roots` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
@@ -1371,23 +1377,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | -------------------------------- | ----------- |
 | 100.0% |       7 | `HeapRegionManager::par_iterate` | `<unknown>` |
 
-##### `HeapRegionManager::par_iterate` (`<unknown>`)
-
-|      % | Samples | Caller                          | Location    |
-| -----: | ------: | ------------------------------- | ----------- |
-| 100.0% |       7 | `G1RebuildRSAndScrubTask::work` | `<unknown>` |
-
 ##### `G1RebuildRSAndScrubTask::work` (`<unknown>`)
 
 |      % | Samples | Caller              | Location    |
 | -----: | ------: | ------------------- | ----------- |
 | 100.0% |       7 | `WorkerThread::run` | `<unknown>` |
 
-##### `G1CMTask::do_marking_step` (`<unknown>`)
+##### `HeapRegionManager::par_iterate` (`<unknown>`)
 
-|      % | Samples | Caller                            | Location    |
-| -----: | ------: | --------------------------------- | ----------- |
-| 100.0% |       6 | `G1CMConcurrentMarkingTask::work` | `<unknown>` |
+|      % | Samples | Caller                          | Location    |
+| -----: | ------: | ------------------------------- | ----------- |
+| 100.0% |       7 | `G1RebuildRSAndScrubTask::work` | `<unknown>` |
 
 ##### `G1CMConcurrentMarkingTask::work` (`<unknown>`)
 
@@ -1395,23 +1395,29 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------- | ----------- |
 | 100.0% |       6 | `WorkerThread::run` | `<unknown>` |
 
+##### `G1CMTask::do_marking_step` (`<unknown>`)
+
+|      % | Samples | Caller                            | Location    |
+| -----: | ------: | --------------------------------- | ----------- |
+| 100.0% |       6 | `G1CMConcurrentMarkingTask::work` | `<unknown>` |
+
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
 
 |      % | Samples | Caller                                                                             | Location    |
 | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 
-##### `G1ParallelCleaningTask::work` (`<unknown>`)
-
-|      % | Samples | Caller              | Location    |
-| -----: | ------: | ------------------- | ----------- |
-| 100.0% |       5 | `WorkerThread::run` | `<unknown>` |
-
 ##### `G1CMBitMap::iterate` (`<unknown>`)
 
 |      % | Samples | Caller                      | Location    |
 | -----: | ------: | --------------------------- | ----------- |
 | 100.0% |       5 | `G1CMTask::do_marking_step` | `<unknown>` |
+
+##### `G1ParallelCleaningTask::work` (`<unknown>`)
+
+|      % | Samples | Caller              | Location    |
+| -----: | ------: | ------------------- | ----------- |
+| 100.0% |       5 | `WorkerThread::run` | `<unknown>` |
 
 #### Callees
 
@@ -1436,8 +1442,8 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------- | ----------- |
 | 94.7% |   1,087 | `JavaThread::thread_main_inner` | `<unknown>` |
 |  5.1% |      58 | `WorkerThread::run`             | `<unknown>` |
-|  0.1% |       1 | `VMThread::run`                 | `<unknown>` |
 |  0.1% |       1 | `ConcurrentGCThread::run`       | `<unknown>` |
+|  0.1% |       1 | `VMThread::run`                 | `<unknown>` |
 |  0.1% |       1 | `WatcherThread::run`            | `<unknown>` |
 
 ##### `thread_native_entry` (`<unknown>`)
@@ -1462,13 +1468,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `CompileBroker::invoke_compiler_on_method` (`<unknown>`)
 
-|     % | Samples | Callee                          | Location    |
-| ----: | ------: | ------------------------------- | ----------- |
-| 83.7% |     897 | `C2Compiler::compile_method`    | `<unknown>` |
-| 15.9% |     170 | `Compiler::compile_method`      | `<unknown>` |
-|  0.2% |       2 | `ciEnv::ciEnv`                  | `<unknown>` |
-|  0.1% |       1 | `CompilationLog::log_compile`   | `<unknown>` |
-|  0.1% |       1 | `ciEnv::get_method_from_handle` | `<unknown>` |
+|     % | Samples | Callee                                    | Location    |
+| ----: | ------: | ----------------------------------------- | ----------- |
+| 83.7% |     897 | `C2Compiler::compile_method`              | `<unknown>` |
+| 15.9% |     170 | `Compiler::compile_method`                | `<unknown>` |
+|  0.2% |       2 | `ciEnv::ciEnv`                            | `<unknown>` |
+|  0.1% |       1 | `CompilationLog::log_compile`             | `<unknown>` |
+|  0.1% |       1 | `CompileBroker::update_compile_perf_data` | `<unknown>` |
 
 ##### `C2Compiler::compile_method` (`<unknown>`)
 
@@ -1497,13 +1503,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `fromCache` (`org.codehaus.groovy.vmplugin.v8.IndyInterface`)
 
-|     % | Samples | Callee               | Location                                        |
-| ----: | ------: | -------------------- | ----------------------------------------------- |
-| 99.5% |     442 | `invokeExact_MT`     | `java.lang.invoke.Invokers$Holder`              |
-| 15.8% |      70 | `doWithCallSite`     | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
-|  0.5% |       2 | `bypassCache`        | `org.codehaus.groovy.vmplugin.v8.IndyInterface` |
-|  0.2% |       1 | `linkToTargetMethod` | `java.lang.invoke.Invokers$Holder`              |
-|  0.2% |       1 | `UncommonTrapBlob`   | `<unknown>`                                     |
+|     % | Samples | Callee             | Location                                                         |
+| ----: | ------: | ------------------ | ---------------------------------------------------------------- |
+| 99.5% |     442 | `invokeExact_MT`   | `java.lang.invoke.Invokers$Holder`                               |
+| 15.8% |      70 | `doWithCallSite`   | `org.codehaus.groovy.vmplugin.v8.IndyInterface`                  |
+|  0.5% |       2 | `bypassCache`      | `org.codehaus.groovy.vmplugin.v8.IndyInterface`                  |
+|  0.2% |       1 | `<init>`           | `org.codehaus.groovy.vmplugin.v8.IndyInterface$FallbackSupplier` |
+|  0.2% |       1 | `UncommonTrapBlob` | `<unknown>`                                                      |
 
 ##### `linkToCallSite` (`java.lang.invoke.Invokers$Holder`)
 
@@ -1541,6 +1547,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |     441 | `invokeStatic` | `java.lang.invoke.LambdaForm$DMH.0x0000007001088800` |
 |   1.1% |       5 | `collector`    | `java.lang.invoke.LambdaForm$MH.0x00000070010a1000`  |
 
+##### `guard` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
+
+|      % | Samples | Callee     | Location                                            |
+| -----: | ------: | ---------- | --------------------------------------------------- |
+| 100.0% |     440 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
+|  85.7% |     377 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+|   0.5% |       2 | `invoke`   | `java.lang.invoke.LambdaForm$MH.0x00000070010aa400` |
+
 ##### `guardWithCatch` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa000`)
 
 |     % | Samples | Callee            | Location                                             |
@@ -1551,33 +1565,30 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 45.2% |     199 | `invoke`          | `java.lang.invoke.LambdaForm$MH.0x00000070010d3800`  |
 | 11.8% |      52 | `invoke`          | `java.lang.invoke.LambdaForm$MH.0x0000007001121000`  |
 
-##### `guard` (`java.lang.invoke.LambdaForm$MH.0x00000070010aac00`)
-
-|      % | Samples | Callee     | Location                                            |
-| -----: | ------: | ---------- | --------------------------------------------------- |
-| 100.0% |     440 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa800` |
-|  85.7% |     377 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-|   0.5% |       2 | `invoke`   | `java.lang.invoke.LambdaForm$MH.0x00000070010aa400` |
-
 ##### `reinvoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010aa800`)
 
 |      % | Samples | Callee           | Location                                            |
 | -----: | ------: | ---------------- | --------------------------------------------------- |
-| 100.0% |     440 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 | 100.0% |     440 | `guard`          | `java.lang.invoke.LambdaForm$MH.0x00000070010aac00` |
+| 100.0% |     440 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x00000070010aa000` |
 |  40.5% |     178 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700138cc00` |
 |   8.2% |      36 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070010a1800` |
 |   7.3% |      32 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700132c800` |
 
-##### `invokeVirtual` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
+##### `execute` (`org.codenarc.CodeNarc`)
 
-|     % | Samples | Callee              | Location                                       |
-| ----: | ------: | ------------------- | ---------------------------------------------- |
-| 82.6% |     355 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$1076`         |
-| 79.8% |     343 | `collectViolations` | `org.codenarc.analyzer.AbstractSourceAnalyzer` |
-| 17.9% |      77 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$207`          |
-| 11.9% |      51 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$251`          |
-| 10.2% |      44 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$1008`         |
+|     % | Samples | Callee           | Location                                            |
+| ----: | ------: | ---------------- | --------------------------------------------------- |
+| 99.3% |     427 | `linkToCallSite` | `java.lang.invoke.Invokers$Holder`                  |
+|  0.5% |       2 | `linkToCallSite` | `java.lang.invoke.LambdaForm$MH.0x000000700163f400` |
+|  0.2% |       1 | `invokeClosure`  | `org.codehaus.groovy.runtime.ScriptBytecodeAdapter` |
+
+##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+
+|      % | Samples | Callee          | Location                                             |
+| -----: | ------: | --------------- | ---------------------------------------------------- |
+| 100.0% |     430 | `invokeVirtual` | `java.lang.invoke.DirectMethodHandle$Holder`         |
+|   0.2% |       1 | `invokeSpecial` | `java.lang.invoke.LambdaForm$DMH.0x0000007001084000` |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c7400`)
 
@@ -1588,20 +1599,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `invokeVirtual` (`java.lang.invoke.DirectMethodHandle$Holder`)
 
-|      % | Samples | Callee                  | Location                                   |
-| -----: | ------: | ----------------------- | ------------------------------------------ |
-| 100.0% |     430 | `execute`               | `org.codenarc.CodeNarc`                    |
-|  98.1% |     422 | `execute`               | `org.codenarc.CodeNarcRunner`              |
-|  10.5% |      45 | `createInitialRuleSet`  | `org.codenarc.CodeNarcRunner`              |
-|   0.9% |       4 | `parseArgs`             | `org.codenarc.CodeNarc`                    |
-|   0.5% |       2 | `getFormattedTimestamp` | `org.codenarc.report.AbstractReportWriter` |
+|      % | Samples | Callee                 | Location                                     |
+| -----: | ------: | ---------------------- | -------------------------------------------- |
+| 100.0% |     430 | `execute`              | `org.codenarc.CodeNarc`                      |
+|  98.1% |     422 | `execute`              | `org.codenarc.CodeNarcRunner`                |
+|  10.5% |      45 | `createInitialRuleSet` | `org.codenarc.CodeNarcRunner`                |
+|   0.9% |       4 | `parseArgs`            | `org.codenarc.CodeNarc`                      |
+|   0.5% |       2 | `createMetric`         | `org.codenarc.rule.size.AbcMetricAstVisitor` |
 
-##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x00000070010c6800`)
+##### `invokeVirtual` (`java.lang.invoke.LambdaForm$DMH.0x0000007001094400`)
 
-|      % | Samples | Callee          | Location                                             |
-| -----: | ------: | --------------- | ---------------------------------------------------- |
-| 100.0% |     430 | `invokeVirtual` | `java.lang.invoke.DirectMethodHandle$Holder`         |
-|   0.2% |       1 | `invokeSpecial` | `java.lang.invoke.LambdaForm$DMH.0x0000007001084000` |
+|     % | Samples | Callee              | Location                                       |
+| ----: | ------: | ------------------- | ---------------------------------------------- |
+| 82.6% |     355 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$1076`         |
+| 79.8% |     343 | `collectViolations` | `org.codenarc.analyzer.AbstractSourceAnalyzer` |
+| 17.9% |      77 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$207`          |
+| 11.9% |      51 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$251`          |
+| 10.2% |      44 | `doMethodInvoke`    | `org.codehaus.groovy.runtime.dgm$1008`         |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700108e000`)
 
@@ -1635,7 +1649,15 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 83.1% |     355 | `doCall`           | `org.codenarc.analyzer.FilesystemSourceAnalyzer$_processDirectory_closure1` |
 | 44.3% |     189 | `doCall`           | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure3`  |
 | 10.8% |      46 | `doCall`           | `org.codenarc.analyzer.AbstractSourceAnalyzer$_collectViolations_closure1`  |
-| 10.5% |      45 | `doCall`           | `org.codenarc.CodeNarcRunner$_createInitialRuleSetFromFiles_closure6`       |
+| 10.5% |      45 | `buildRuleSet`     | `org.codenarc.CodeNarcRunner`                                               |
+
+##### `guard` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
+
+|      % | Samples | Callee     | Location                                            |
+| -----: | ------: | ---------- | --------------------------------------------------- |
+| 100.0% |     426 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
+|   8.7% |      37 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
+|   0.2% |       1 | `invoke`   | `java.lang.invoke.LambdaForm$MH.0x000000700109a400` |
 
 ##### `guardWithCatch` (`java.lang.invoke.LambdaForm$MH.0x0000007001098400`)
 
@@ -1651,19 +1673,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 |      % | Samples | Callee           | Location                                            |
 | -----: | ------: | ---------------- | --------------------------------------------------- |
-| 100.0% |     426 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x0000007001098400` |
 | 100.0% |     426 | `guard`          | `java.lang.invoke.LambdaForm$MH.0x000000700109a000` |
+| 100.0% |     426 | `guardWithCatch` | `java.lang.invoke.LambdaForm$MH.0x0000007001098400` |
 |   1.4% |       6 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x00000070011eb800` |
 |   0.5% |       2 | `invoke`         | `java.lang.invoke.LambdaForm$MH.0x000000700108e000` |
 |   0.2% |       1 | `identity_L`     | `java.lang.invoke.LambdaForm$Holder`                |
-
-##### `guard` (`java.lang.invoke.LambdaForm$MH.0x000000700109a000`)
-
-|      % | Samples | Callee     | Location                                            |
-| -----: | ------: | ---------- | --------------------------------------------------- |
-| 100.0% |     426 | `reinvoke` | `java.lang.invoke.LambdaForm$MH.0x0000007001099c00` |
-|   8.7% |      37 | `delegate` | `java.lang.invoke.DelegatingMethodHandle$Holder`    |
-|   0.2% |       1 | `invoke`   | `java.lang.invoke.LambdaForm$MH.0x000000700109a400` |
 
 ##### `invoke` (`java.lang.invoke.LambdaForm$MH.0x000000700102b000`)
 
@@ -1732,6 +1746,12 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 99.4% |     169 | `Compilation::Compilation` | `<unknown>` |
 |  0.6% |       1 | `Chunk::next_chop`         | `<unknown>` |
 
+##### `Compilation::Compilation` (`<unknown>`)
+
+|      % | Samples | Callee                        | Location    |
+| -----: | ------: | ----------------------------- | ----------- |
+| 100.0% |     169 | `Compilation::compile_method` | `<unknown>` |
+
 ##### `Compilation::compile_method` (`<unknown>`)
 
 |     % | Samples | Callee                               | Location    |
@@ -1740,12 +1760,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  8.3% |      14 | `ciEnv::register_method`             | `<unknown>` |
 |  1.2% |       2 | `Dependencies::assert_common_1`      | `<unknown>` |
 |  0.6% |       1 | `Dependencies::encode_content_bytes` | `<unknown>` |
-
-##### `Compilation::Compilation` (`<unknown>`)
-
-|      % | Samples | Callee                        | Location    |
-| -----: | ------: | ----------------------------- | ----------- |
-| 100.0% |     169 | `Compilation::compile_method` | `<unknown>` |
 
 ##### `Compilation::compile_java_method` (`<unknown>`)
 
@@ -1775,13 +1789,20 @@ Callees with the largest contribution to each function's total samples. Inlining
 
 ##### `PhaseIterGVN::optimize` (`<unknown>`)
 
-|     % | Samples | Callee                                | Location    |
-| ----: | ------: | ------------------------------------- | ----------- |
-| 94.6% |     105 | `PhaseIterGVN::transform_old`         | `<unknown>` |
-|  0.9% |       1 | `PhiNode::hash`                       | `<unknown>` |
-|  0.9% |       1 | `PhaseIterGVN::add_users_to_worklist` | `<unknown>` |
-|  0.9% |       1 | `CProjNode::hash`                     | `<unknown>` |
-|  0.9% |       1 | `RegionNode::hash`                    | `<unknown>` |
+|     % | Samples | Callee                                    | Location    |
+| ----: | ------: | ----------------------------------------- | ----------- |
+| 94.6% |     105 | `PhaseIterGVN::transform_old`             | `<unknown>` |
+|  0.9% |       1 | `CProjNode::hash`                         | `<unknown>` |
+|  0.9% |       1 | `LoadUBNode::Ideal`                       | `<unknown>` |
+|  0.9% |       1 | `PhaseIterGVN::add_users_to_worklist`     | `<unknown>` |
+|  0.9% |       1 | `PhaseIterGVN::remove_globally_dead_node` | `<unknown>` |
+
+##### `Parse::do_all_blocks` (`<unknown>`)
+
+|      % | Samples | Callee                | Location    |
+| -----: | ------: | --------------------- | ----------- |
+| 100.0% |     111 | `Parse::do_one_block` | `<unknown>` |
+|   0.9% |       1 | `Parse::merge_common` | `<unknown>` |
 
 ##### `Parse::do_one_block` (`<unknown>`)
 
@@ -1793,20 +1814,13 @@ Callees with the largest contribution to each function's total samples. Inlining
 |  3.6% |       4 | `Parse::do_if`              | `<unknown>` |
 |  2.7% |       3 | `GraphKit::access_store_at` | `<unknown>` |
 
-##### `Parse::do_all_blocks` (`<unknown>`)
-
-|      % | Samples | Callee                | Location    |
-| -----: | ------: | --------------------- | ----------- |
-| 100.0% |     111 | `Parse::do_one_block` | `<unknown>` |
-|   0.9% |       1 | `Parse::merge_common` | `<unknown>` |
-
 ##### `PhaseIterGVN::transform_old` (`<unknown>`)
 
 |     % | Samples | Callee                       | Location    |
 | ----: | ------: | ---------------------------- | ----------- |
 | 12.4% |      13 | `NodeHash::hash_find_insert` | `<unknown>` |
-|  9.5% |      10 | `RegionNode::Ideal`          | `<unknown>` |
 |  9.5% |      10 | `PhaseIterGVN::subsume_node` | `<unknown>` |
+|  9.5% |      10 | `RegionNode::Ideal`          | `<unknown>` |
 |  8.6% |       9 | `PhiNode::Ideal`             | `<unknown>` |
 |  6.7% |       7 | `StoreNode::Ideal`           | `<unknown>` |
 
@@ -1818,7 +1832,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 62.2% |      61 | `PredictedCallGenerator::generate` | `<unknown>` |
 | 31.6% |      31 | `Compile::call_generator`          | `<unknown>` |
 |  6.1% |       6 | `LibraryIntrinsic::generate`       | `<unknown>` |
-|  2.0% |       2 | `ciBytecodeStream::get_method`     | `<unknown>` |
+|  2.0% |       2 | `GraphKit::kill_dead_locals`       | `<unknown>` |
 
 ##### `Compile::optimize_loops` (`<unknown>`)
 
@@ -1862,8 +1876,14 @@ Callees with the largest contribution to each function's total samples. Inlining
 | ----: | ------: | ------------------------------------ | ----------- |
 | 91.8% |      56 | `GraphBuilder::iterate_all_blocks`   | `<unknown>` |
 |  4.9% |       3 | `BlockListBuilder::BlockListBuilder` | `<unknown>` |
-|  1.6% |       1 | `GraphBuilder::setup_start_block`    | `<unknown>` |
 |  1.6% |       1 | `BlockBegin::iterate_preorder`       | `<unknown>` |
+|  1.6% |       1 | `GraphBuilder::setup_start_block`    | `<unknown>` |
+
+##### `IR::IR` (`<unknown>`)
+
+|      % | Samples | Callee             | Location    |
+| -----: | ------: | ------------------ | ----------- |
+| 100.0% |      61 | `IRScope::IRScope` | `<unknown>` |
 
 ##### `IRScope::IRScope` (`<unknown>`)
 
@@ -1872,12 +1892,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 100.0% |      61 | `GraphBuilder::GraphBuilder` | `<unknown>` |
 |   1.6% |       1 | `resource_allocate_bytes`    | `<unknown>` |
 
-##### `IR::IR` (`<unknown>`)
-
-|      % | Samples | Callee             | Location    |
-| -----: | ------: | ------------------ | ----------- |
-| 100.0% |      61 | `IRScope::IRScope` | `<unknown>` |
-
 ##### `PredictedCallGenerator::generate` (`<unknown>`)
 
 |     % | Samples | Callee                             | Location    |
@@ -1885,7 +1899,7 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 95.1% |      58 | `ParseGenerator::generate`         | `<unknown>` |
 | 21.3% |      13 | `PredictedCallGenerator::generate` | `<unknown>` |
 |  3.3% |       2 | `GraphKit::subtype_check_receiver` | `<unknown>` |
-|  1.6% |       1 | `TypePtr::speculative_maybe_null`  | `<unknown>` |
+|  1.6% |       1 | `DirectCallGenerator::generate`    | `<unknown>` |
 |  1.6% |       1 | `GraphKit::null_check_common`      | `<unknown>` |
 
 ##### `WorkerThread::run` (`<unknown>`)
@@ -1949,6 +1963,24 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 45.8% |      11 | `G1ParScanThreadState::do_copy_to_survivor_space` | `<unknown>` |
 |  4.2% |       1 | `G1ParScanThreadState::do_partial_array`          | `<unknown>` |
 
+##### `G1RemSet::scan_heap_roots` (`<unknown>`)
+
+|      % | Samples | Callee                                     | Location    |
+| -----: | ------: | ------------------------------------------ | ----------- |
+| 100.0% |      24 | `G1ScanHRForRegionClosure::do_heap_region` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::do_heap_region` (`<unknown>`)
+
+|      % | Samples | Callee                                      | Location    |
+| -----: | ------: | ------------------------------------------- | ----------- |
+| 100.0% |      24 | `G1ScanHRForRegionClosure::scan_heap_roots` | `<unknown>` |
+
+##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
+
+|      % | Samples | Callee                                                                                                                                                          | Location    |
+| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 100.0% |      24 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
+
 ##### `G1ScanHRForRegionClosure::scan_memregion` (`<unknown>`)
 
 |     % | Samples | Callee                                                                          | Location    |
@@ -1963,23 +1995,11 @@ Callees with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | ------------------------------------------ | ----------- |
 | 100.0% |      24 | `G1ScanHRForRegionClosure::scan_memregion` | `<unknown>` |
 
-##### `G1ScanHRForRegionClosure::scan_heap_roots` (`<unknown>`)
+##### `G1RootProcessor::evacuate_roots` (`<unknown>`)
 
-|      % | Samples | Callee                                                                                                                                                          | Location    |
-| -----: | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 100.0% |      24 | `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` | `<unknown>` |
-
-##### `G1ScanHRForRegionClosure::do_heap_region` (`<unknown>`)
-
-|      % | Samples | Callee                                      | Location    |
-| -----: | ------: | ------------------------------------------- | ----------- |
-| 100.0% |      24 | `G1ScanHRForRegionClosure::scan_heap_roots` | `<unknown>` |
-
-##### `G1RemSet::scan_heap_roots` (`<unknown>`)
-
-|      % | Samples | Callee                                     | Location    |
-| -----: | ------: | ------------------------------------------ | ----------- |
-| 100.0% |      24 | `G1ScanHRForRegionClosure::do_heap_region` | `<unknown>` |
+|      % | Samples | Callee                                | Location    |
+| -----: | ------: | ------------------------------------- | ----------- |
+| 100.0% |      12 | `G1RootProcessor::process_java_roots` | `<unknown>` |
 
 ##### `G1RootProcessor::process_java_roots` (`<unknown>`)
 
@@ -1988,12 +2008,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 50.0% |       6 | `ClassLoaderDataGraph::roots_cld_do` | `<unknown>` |
 | 41.7% |       5 | `Threads::possibly_parallel_oops_do` | `<unknown>` |
 |  8.3% |       1 | `G1CLDScanClosure::do_cld`           | `<unknown>` |
-
-##### `G1RootProcessor::evacuate_roots` (`<unknown>`)
-
-|      % | Samples | Callee                                | Location    |
-| -----: | ------: | ------------------------------------- | ----------- |
-| 100.0% |      12 | `G1RootProcessor::process_java_roots` | `<unknown>` |
 
 ##### `G1ParScanThreadState::do_copy_to_survivor_space` (`<unknown>`)
 
@@ -2014,17 +2028,23 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 85.7% |       6 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` | `<unknown>` |
 | 14.3% |       1 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`          | `<unknown>` |
 
+##### `G1RebuildRSAndScrubTask::work` (`<unknown>`)
+
+|      % | Samples | Callee                           | Location    |
+| -----: | ------: | -------------------------------- | ----------- |
+| 100.0% |       7 | `HeapRegionManager::par_iterate` | `<unknown>` |
+
 ##### `HeapRegionManager::par_iterate` (`<unknown>`)
 
 |      % | Samples | Callee                                                                             | Location    |
 | -----: | ------: | ---------------------------------------------------------------------------------- | ----------- |
 | 100.0% |       7 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_region` | `<unknown>` |
 
-##### `G1RebuildRSAndScrubTask::work` (`<unknown>`)
+##### `G1CMConcurrentMarkingTask::work` (`<unknown>`)
 
-|      % | Samples | Callee                           | Location    |
-| -----: | ------: | -------------------------------- | ----------- |
-| 100.0% |       7 | `HeapRegionManager::par_iterate` | `<unknown>` |
+|      % | Samples | Callee                      | Location    |
+| -----: | ------: | --------------------------- | ----------- |
+| 100.0% |       6 | `G1CMTask::do_marking_step` | `<unknown>` |
 
 ##### `G1CMTask::do_marking_step` (`<unknown>`)
 
@@ -2033,12 +2053,6 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 83.3% |       5 | `G1CMBitMap::iterate`                          | `<unknown>` |
 | 16.7% |       1 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
 
-##### `G1CMConcurrentMarkingTask::work` (`<unknown>`)
-
-|      % | Samples | Callee                      | Location    |
-| -----: | ------: | --------------------------- | ----------- |
-| 100.0% |       6 | `G1CMTask::do_marking_step` | `<unknown>` |
-
 ##### `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_and_scrub_to_pb` (`<unknown>`)
 
 |     % | Samples | Callee                                                                                                 | Location    |
@@ -2046,18 +2060,18 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 66.7% |       4 | `G1RebuildRSAndScrubTask::G1RebuildRSAndScrubRegionClosure::scan_object`                               | `<unknown>` |
 | 16.7% |       1 | `void OopOopIterateDispatch<G1RebuildRemSetClosure>::Table::oop_oop_iterate<InstanceKlass, narrowOop>` | `<unknown>` |
 
-##### `G1ParallelCleaningTask::work` (`<unknown>`)
-
-|      % | Samples | Callee                         | Location    |
-| -----: | ------: | ------------------------------ | ----------- |
-| 100.0% |       5 | `CodeCacheUnloadingTask::work` | `<unknown>` |
-
 ##### `G1CMBitMap::iterate` (`<unknown>`)
 
 |     % | Samples | Callee                                         | Location    |
 | ----: | ------: | ---------------------------------------------- | ----------- |
 | 60.0% |       3 | `void G1CMTask::process_grey_task_entry<true>` | `<unknown>` |
 | 20.0% |       1 | `G1CMTask::drain_local_queue`                  | `<unknown>` |
+
+##### `G1ParallelCleaningTask::work` (`<unknown>`)
+
+|      % | Samples | Callee                         | Location    |
+| -----: | ------: | ------------------------------ | ----------- |
+| 100.0% |       5 | `CodeCacheUnloadingTask::work` | `<unknown>` |
 
 ## Hottest call stacks
 
@@ -2071,19 +2085,19 @@ Common call stack: `Thread::call_run` ← `thread_native_entry` ← `_pthread_st
 | 1.4% |      22 | `PhaseChaitin::build_ifg_physical` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                     |
 | 1.0% |      16 | `PhaseChaitin::elide_copy` ← `PhaseChaitin::post_allocate_copy_removal` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                |
 | 0.9% |      15 | `PhaseLive::add_liveout` ← `PhaseLive::compute` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                        |
-| 0.8% |      13 | `PhaseLive::compute` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                   |
 | 0.8% |      13 | `Arena::contains` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                    |
-| 0.6% |      10 | `__psynch_cvwait` ← `PlatformMonitor::wait` ← `Monitor::wait` ← `CompileQueue::get` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                                                                                                               |
-| 0.6% |      10 | `PhaseIdealLoop::build_loop_early` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                      |
+| 0.8% |      13 | `PhaseLive::compute` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                   |
 | 0.6% |      10 | `PhaseAggressiveCoalesce::insert_copies` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                               |
+| 0.6% |      10 | `PhaseIdealLoop::build_loop_early` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                      |
 | 0.6% |      10 | `PhaseOutput::BuildOopMaps` ← `PhaseOutput::Output` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                        |
-| 0.6% |       9 | `PhaseChaitin::post_allocate_copy_removal` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                             |
-| 0.6% |       9 | `PhaseIdealLoop::build_loop_late_post_work` ← `PhaseIdealLoop::build_loop_late` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                     |
-| 0.6% |       9 | `PhaseChaitin::gather_lrg_masks` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                       |
+| 0.6% |      10 | `__psynch_cvwait` ← `PlatformMonitor::wait` ← `Monitor::wait` ← `CompileQueue::get` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                                                                                                               |
 | 0.6% |       9 | `G1ParScanThreadState::trim_queue_to_threshold` ← `G1ScanHRForRegionClosure::scan_memregion` ← `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` ← `G1ScanHRForRegionClosure::scan_heap_roots` ← `G1ScanHRForRegionClosure::do_heap_region` ← `G1RemSet::scan_heap_roots` ← `G1EvacuateRegionsTask::scan_roots` ← `G1EvacuateRegionsBaseTask::work` ← `WorkerThread::run`                                                     |
 | 0.6% |       9 | `Matcher::match_tree` ← `Matcher::xform` ← `Matcher::match` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                |
+| 0.6% |       9 | `PhaseChaitin::gather_lrg_masks` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                       |
+| 0.6% |       9 | `PhaseChaitin::post_allocate_copy_removal` ← `PhaseChaitin::Register_Allocate` ← `Compile::Code_Gen` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                             |
+| 0.6% |       9 | `PhaseIdealLoop::build_loop_late_post_work` ← `PhaseIdealLoop::build_loop_late` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                     |
 | 0.5% |       8 | `PhaseIdealLoop::build_loop_early` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                  |
 | 0.4% |       7 | `LinearScanWalker::free_collect_inactive_fixed` ← `LinearScanWalker::alloc_free_reg` ← `LinearScanWalker::activate_current` ← `IntervalWalker::walk_to` ← `LinearScan::allocate_registers` ← `LinearScan::do_linear_scan` ← `Compilation::emit_lir` ← `Compilation::compile_java_method` ← `Compilation::compile_method` ← `Compilation::Compilation` ← `Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                   |
 | 0.4% |       6 | `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::optimize_loops` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                            |
+| 0.3% |       5 | `Compile::identify_useful_nodes` ← `PhaseRemoveUseless::PhaseRemoveUseless` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                                                                                                      |
 | 0.3% |       5 | `G1ParScanThreadState::do_copy_to_survivor_space` ← `G1ParScanThreadState::trim_queue_to_threshold` ← `G1ScanHRForRegionClosure::scan_memregion` ← `void G1ScanHRForRegionClosure::ChunkScanner::on_dirty_cards<G1ScanHRForRegionClosure::scan_heap_roots(HeapRegion*)::'lambda'(unsigned char*, unsigned char*)>` ← `G1ScanHRForRegionClosure::scan_heap_roots` ← `G1ScanHRForRegionClosure::do_heap_region` ← `G1RemSet::scan_heap_roots` ← `G1EvacuateRegionsTask::scan_roots` ← `G1EvacuateRegionsBaseTask::work` ← `WorkerThread::run` |
-| 0.3% |       5 | `PhaseIdealLoop::Dominators` ← `PhaseIdealLoop::build_and_optimize` ← `PhaseIdealLoop::PhaseIdealLoop` ← `PhaseIdealLoop::optimize` ← `Compile::Optimize` ← `Compile::Compile` ← `C2Compiler::compile_method` ← `CompileBroker::invoke_compiler_on_method` ← `CompileBroker::compiler_thread_loop` ← `JavaThread::thread_main_inner`                                                                                                                                                                                                        |

@@ -81,8 +81,8 @@ Categories accounting for at least 1.0% of self samples.
 |  5.4% |     199 | `call`                  | `Composer\Util\Silencer`                                       |
 |  4.8% |     177 | `matchAll`              | `Composer\Pcre\Preg`                                           |
 |  4.8% |     177 | `skipString`            | `Composer\ClassMapGenerator\PhpFileCleaner`                    |
-|  4.2% |     157 | `match`                 | `Composer\Pcre\Preg`                                           |
 |  4.2% |     157 | `isMatchStrictGroups`   | `Composer\Pcre\Preg`                                           |
+|  4.2% |     157 | `match`                 | `Composer\Pcre\Preg`                                           |
 |  3.9% |     145 | `matchStrictGroups`     | `Composer\Pcre\Preg`                                           |
 |  3.8% |     140 | `enforceNonNullMatches` | `Composer\Pcre\Preg`                                           |
 |  2.5% |      93 | `checkOffsetCapture`    | `Composer\Pcre\Preg`                                           |
@@ -91,9 +91,9 @@ Categories accounting for at least 1.0% of self samples.
 |  1.2% |      43 | `normalizePath`         | `Composer\Util\Filesystem`                                     |
 |  1.1% |      42 | `__construct`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
 |  1.1% |      40 | `hasChildren`           | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator` |
-|  0.5% |      18 | `start`                 | `Symfony\Component\Process\Process`                            |
 |  0.5% |      18 | `normalizePath`         | `Composer\ClassMapGenerator\ClassMapGenerator`                 |
-|  0.5% |      17 | `loadClass`             | `Composer\Autoload\ClassLoader`                                |
+|  0.5% |      18 | `start`                 | `Symfony\Component\Process\Process`                            |
+|  0.5% |      17 | `getPathCode`           | `Composer\Autoload\AutoloadGenerator`                          |
 
 #### Callers
 
@@ -143,13 +143,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------- | ------------------------------------------- |
 | 100.0% |     177 | `clean` | `Composer\ClassMapGenerator\PhpFileCleaner` |
 
-##### `match` (`Composer\Pcre\Preg`)
-
-|     % | Samples | Caller              | Location             |
-| ----: | ------: | ------------------- | -------------------- |
-| 96.2% |     151 | `matchStrictGroups` | `Composer\Pcre\Preg` |
-|  3.8% |       6 | `isMatch`           | `Composer\Pcre\Preg` |
-
 ##### `isMatchStrictGroups` (`Composer\Pcre\Preg`)
 
 |     % | Samples | Caller          | Location                                       |
@@ -157,6 +150,13 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | 98.1% |     154 | `match`         | `Composer\ClassMapGenerator\PhpFileCleaner`    |
 |  1.3% |       2 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 |  0.6% |       1 | `normalizePath` | `Composer\Util\Filesystem`                     |
+
+##### `match` (`Composer\Pcre\Preg`)
+
+|     % | Samples | Caller              | Location             |
+| ----: | ------: | ------------------- | -------------------- |
+| 96.2% |     151 | `matchStrictGroups` | `Composer\Pcre\Preg` |
+|  3.8% |       6 | `isMatch`           | `Composer\Pcre\Preg` |
 
 ##### `matchStrictGroups` (`Composer\Pcre\Preg`)
 
@@ -211,27 +211,23 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------- | ------------------------------------------------------------------ |
 | 100.0% |      40 | `hasChildren` | `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator` |
 
-##### `start` (`Symfony\Component\Process\Process`)
-
-|      % | Samples | Caller | Location                            |
-| -----: | ------: | ------ | ----------------------------------- |
-| 100.0% |      18 | `run`  | `Symfony\Component\Process\Process` |
-
 ##### `normalizePath` (`Composer\ClassMapGenerator\ClassMapGenerator`)
 
 |      % | Samples | Caller      | Location                                       |
 | -----: | ------: | ----------- | ---------------------------------------------- |
 | 100.0% |      18 | `scanPaths` | `Composer\ClassMapGenerator\ClassMapGenerator` |
 
-##### `loadClass` (`Composer\Autoload\ClassLoader`)
+##### `start` (`Symfony\Component\Process\Process`)
 
-|     % | Samples | Caller               | Location                                |
-| ----: | ------: | -------------------- | --------------------------------------- |
-| 17.6% |       3 | `doRun`              | `Composer\Console\Application`          |
-| 17.6% |       3 | `getDefaultCommands` | `Composer\Console\Application`          |
-| 11.8% |       2 | `__construct`        | `Composer\Util\HttpDownloader`          |
-| 11.8% |       2 | `createComposer`     | `Composer\Factory`                      |
-|  5.9% |       1 | `__construct`        | `Symfony\Component\Console\Application` |
+|      % | Samples | Caller | Location                            |
+| -----: | ------: | ------ | ----------------------------------- |
+| 100.0% |      18 | `run`  | `Symfony\Component\Process\Process` |
+
+##### `getPathCode` (`Composer\Autoload\AutoloadGenerator`)
+
+|      % | Samples | Caller | Location                              |
+| -----: | ------: | ------ | ------------------------------------- |
+| 100.0% |      17 | `dump` | `Composer\Autoload\AutoloadGenerator` |
 
 ### Total samples
 
@@ -260,8 +256,8 @@ Categories accounting for at least 1.0% of self samples.
 | 26.9% |     994 | `match`               | `Composer\ClassMapGenerator\PhpFileCleaner`    |
 | 25.3% |     934 | `isMatchStrictGroups` | `Composer\Pcre\Preg`                           |
 | 21.0% |     777 | `matchStrictGroups`   | `Composer\Pcre\Preg`                           |
-| 16.7% |     619 | `createComposer`      | `Composer\Factory`                             |
 | 16.7% |     619 | `create`              | `Composer\Factory`                             |
+| 16.7% |     619 | `createComposer`      | `Composer\Factory`                             |
 | 16.7% |     619 | `getComposer`         | `Composer\Console\Application`                 |
 | 16.6% |     615 | `tryComposer`         | `Composer\Command\BaseCommand`                 |
 | 16.3% |     604 | `initialize`          | `Composer\Command\BaseCommand`                 |
@@ -348,8 +344,8 @@ Callers with the largest contribution to each function's total samples. Inlining
 |     % | Samples | Caller          | Location                                       |
 | ----: | ------: | --------------- | ---------------------------------------------- |
 | 96.6% |     902 | `match`         | `Composer\ClassMapGenerator\PhpFileCleaner`    |
-|  1.7% |      16 | `normalizePath` | `Composer\Util\Filesystem`                     |
 |  1.7% |      16 | `normalizePath` | `Composer\ClassMapGenerator\ClassMapGenerator` |
+|  1.7% |      16 | `normalizePath` | `Composer\Util\Filesystem`                     |
 
 ##### `matchStrictGroups` (`Composer\Pcre\Preg`)
 
@@ -357,17 +353,17 @@ Callers with the largest contribution to each function's total samples. Inlining
 | -----: | ------: | --------------------- | -------------------- |
 | 100.0% |     777 | `isMatchStrictGroups` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|      % | Samples | Caller   | Location           |
-| -----: | ------: | -------- | ------------------ |
-| 100.0% |     619 | `create` | `Composer\Factory` |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Caller        | Location                       |
 | -----: | ------: | ------------- | ------------------------------ |
 | 100.0% |     619 | `getComposer` | `Composer\Console\Application` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|      % | Samples | Caller   | Location           |
+| -----: | ------: | -------- | ------------------ |
+| 100.0% |     619 | `create` | `Composer\Factory` |
 
 ##### `getComposer` (`Composer\Console\Application`)
 
@@ -510,21 +506,21 @@ Callees with the largest contribution to each function's total samples. Inlining
 | 63.3% |     492 | `match`                 | `Composer\Pcre\Preg` |
 | 18.0% |     140 | `enforceNonNullMatches` | `Composer\Pcre\Preg` |
 
-##### `createComposer` (`Composer\Factory`)
-
-|     % | Samples | Callee                 | Location                                    |
-| ----: | ------: | ---------------------- | ------------------------------------------- |
-| 94.5% |     585 | `load`                 | `Composer\Package\Loader\RootPackageLoader` |
-|  2.1% |      13 | `validateSchema`       | `Composer\Json\JsonFile`                    |
-|  1.0% |       6 | `createHttpDownloader` | `Composer\Factory`                          |
-|  0.6% |       4 | `createConfig`         | `Composer\Factory`                          |
-|  0.3% |       2 | `loadClass`            | `Composer\Autoload\ClassLoader`             |
-
 ##### `create` (`Composer\Factory`)
 
 |      % | Samples | Callee           | Location           |
 | -----: | ------: | ---------------- | ------------------ |
 | 100.0% |     619 | `createComposer` | `Composer\Factory` |
+
+##### `createComposer` (`Composer\Factory`)
+
+|     % | Samples | Callee                  | Location                                    |
+| ----: | ------: | ----------------------- | ------------------------------------------- |
+| 94.5% |     585 | `load`                  | `Composer\Package\Loader\RootPackageLoader` |
+|  2.1% |      13 | `validateSchema`        | `Composer\Json\JsonFile`                    |
+|  1.0% |       6 | `createHttpDownloader`  | `Composer\Factory`                          |
+|  0.6% |       4 | `createConfig`          | `Composer\Factory`                          |
+|  0.3% |       2 | `createDownloadManager` | `Composer\Factory`                          |
 
 ##### `getComposer` (`Composer\Console\Application`)
 

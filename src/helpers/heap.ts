@@ -1,16 +1,32 @@
+import { compareLargestFirst, roundSum } from './compare.ts'
+
+/**
+ * Returns the {@link topN} values for which {@link select} returns the largest
+ * numbers, largest first.
+ *
+ * {@link compareTied} orders the values whose numbers tie once rounded by
+ * {@link roundSum}. Compare what identifies a value, never its place in the
+ * input, so inputs that record the same data in different orders select the same
+ * values. The values it calls equal keep their order in {@link values}.
+ */
 export const selectTopN = <Value>(
   values: readonly Value[],
   topN: number,
   select: (value: Value) => number,
+  compareTied: (left: Value, right: Value) => number,
 ): Value[] => {
   if (topN === 0) {
     return []
   }
   if (values.length <= topN) {
-    return values.toSorted((value1, value2) => select(value2) - select(value1))
+    return values.toSorted(
+      (left, right) =>
+        compareLargestFirst(select(left), select(right)) ||
+        compareTied(left, right),
+    )
   }
 
-  const heap = new MaxHeap(values, select)
+  const heap = new MaxHeap(values, select, compareTied)
   const top = new Array<Value>(topN)
   for (let i = 0; i < topN; i++) {
     top[i] = heap.pop()
@@ -21,6 +37,7 @@ export const selectTopN = <Value>(
 class MaxHeap<Value> {
   readonly #keys: Float64Array
   readonly #values: readonly Value[]
+  readonly #compareTied: (left: Value, right: Value) => number
 
   /** Indices into {@link MaxHeap#keys} and {@link MaxHeap#values}. */
   readonly #heap: Int32Array
@@ -30,17 +47,19 @@ class MaxHeap<Value> {
   public constructor(
     values: readonly Value[],
     select: (value: Value) => number,
+    compareTied: (left: Value, right: Value) => number,
   ) {
     const count = values.length
     const heap = new Int32Array(count)
     const keys = new Float64Array(count)
     for (let i = 0; i < count; i++) {
       heap[i] = i
-      keys[i] = select(values[i]!)
+      keys[i] = roundSum(select(values[i]!))
     }
 
     this.#keys = keys
     this.#values = values
+    this.#compareTied = compareTied
     this.#heap = heap
     this.#size = count
     for (let i = Math.floor(count / 2) - 1; i >= 0; i--) {
@@ -63,23 +82,10 @@ class MaxHeap<Value> {
         break
       }
       const right = largest + 1
-      if (right < this.#size) {
-        const leftKey = this.#keys[this.#heap[largest]!]!
-        const rightKey = this.#keys[this.#heap[right]!]!
-        // Lower original index wins ties (stable sort).
-        if (
-          rightKey > leftKey ||
-          (rightKey === leftKey && this.#heap[right]! < this.#heap[largest]!)
-        ) {
-          largest = right
-        }
+      if (right < this.#size && this.#isBefore(right, largest)) {
+        largest = right
       }
-      const largestKey = this.#keys[this.#heap[largest]!]!
-      const indexKey = this.#keys[this.#heap[index]!]!
-      if (
-        largestKey < indexKey ||
-        (largestKey === indexKey && this.#heap[largest]! > this.#heap[index]!)
-      ) {
+      if (this.#isBefore(index, largest)) {
         break
       }
       const tmp = this.#heap[index]!
@@ -87,5 +93,21 @@ class MaxHeap<Value> {
       this.#heap[largest] = tmp
       index = largest
     }
+  }
+
+  /** Whether the value at one index of the heap pops before another's. */
+  #isBefore(left: number, right: number): boolean {
+    const leftIndex = this.#heap[left]!
+    const rightIndex = this.#heap[right]!
+    const leftKey = this.#keys[leftIndex]!
+    const rightKey = this.#keys[rightIndex]!
+    if (leftKey !== rightKey) {
+      return leftKey > rightKey
+    }
+    const order = this.#compareTied(
+      this.#values[leftIndex]!,
+      this.#values[rightIndex]!,
+    )
+    return order === 0 ? leftIndex < rightIndex : order < 0
   }
 }

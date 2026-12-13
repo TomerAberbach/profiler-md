@@ -59,7 +59,7 @@ Call paths to the hottest functions.
 │   │   └── 767.4ms (4.8%) 3 more callees, led by (4.7%) (anonymous) at 124971:26
 │   └── 2.04s (12.7%) 4 more callees, led by (11.9%) createProgram at ./node_modules/typescript/lib/typescript.js
 ├── 2.02s (12.6%) (garbage collector)
-└── 161.8ms (1.0%) 42 more root frames, led by (0.1%) structuredTypeRelatedToWorker at ./node_modules/typescript/lib/typescript.js
+└── 161.8ms (1.0%) 42 more root frames, led by (0.1%) structuredTypeRelatedTo at ./node_modules/typescript/lib/typescript.js
 ```
 
 ## Hottest functions
@@ -84,11 +84,11 @@ Functions with the most wall time spent within the function body, excluding call
 |  0.8% | 122.9ms |      98 | `createInstantiatedSymbolTable`        | `./node_modules/typescript/lib/typescript.js` |
 |  0.7% | 119.1ms |      95 | `inferFromTypes`                       | `./node_modules/typescript/lib/typescript.js` |
 |  0.7% | 116.6ms |      93 | `bind`                                 | `./node_modules/typescript/lib/typescript.js` |
-|  0.7% | 112.9ms |      90 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js` |
 |  0.7% | 112.9ms |      90 | `invokeOnce`                           | `./node_modules/typescript/lib/typescript.js` |
+|  0.7% | 112.9ms |      90 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js` |
 |  0.7% | 107.8ms |      86 | `getReducedApparentType`               | `./node_modules/typescript/lib/typescript.js` |
-|  0.6% | 102.8ms |      82 | `getSymbolLinks`                       | `./node_modules/typescript/lib/typescript.js` |
 |  0.6% | 102.8ms |      82 | `bindWorker`                           | `./node_modules/typescript/lib/typescript.js` |
+|  0.6% | 102.8ms |      82 | `getSymbolLinks`                       | `./node_modules/typescript/lib/typescript.js` |
 |  0.6% | 101.6ms |      81 | `instantiateType`                      | `./node_modules/typescript/lib/typescript.js` |
 
 #### Categories
@@ -112,11 +112,11 @@ Categories accounting for at least 1.0% of self time.
 | 0.8% | 122.9ms |      98 | `createInstantiatedSymbolTable`        | `./node_modules/typescript/lib/typescript.js` |
 | 0.7% | 119.1ms |      95 | `inferFromTypes`                       | `./node_modules/typescript/lib/typescript.js` |
 | 0.7% | 116.6ms |      93 | `bind`                                 | `./node_modules/typescript/lib/typescript.js` |
-| 0.7% | 112.9ms |      90 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js` |
 | 0.7% | 112.9ms |      90 | `invokeOnce`                           | `./node_modules/typescript/lib/typescript.js` |
+| 0.7% | 112.9ms |      90 | `structuredTypeRelatedToWorker`        | `./node_modules/typescript/lib/typescript.js` |
 | 0.7% | 107.8ms |      86 | `getReducedApparentType`               | `./node_modules/typescript/lib/typescript.js` |
-| 0.6% | 102.8ms |      82 | `getSymbolLinks`                       | `./node_modules/typescript/lib/typescript.js` |
 | 0.6% | 102.8ms |      82 | `bindWorker`                           | `./node_modules/typescript/lib/typescript.js` |
+| 0.6% | 102.8ms |      82 | `getSymbolLinks`                       | `./node_modules/typescript/lib/typescript.js` |
 | 0.6% | 101.6ms |      81 | `instantiateType`                      | `./node_modules/typescript/lib/typescript.js` |
 | 0.6% |  90.3ms |      72 | `instantiateList`                      | `./node_modules/typescript/lib/typescript.js` |
 
@@ -147,8 +147,8 @@ Lines with the largest contribution to each function's self time.
 | 63.9% | 270.9ms |     216 | `./node_modules/typescript/lib/typescript.js:67445` |
 | 26.3% | 111.6ms |      89 | `./node_modules/typescript/lib/typescript.js:67464` |
 |  6.2% |  26.3ms |      21 | `./node_modules/typescript/lib/typescript.js:67528` |
-|  0.6% |   2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:67525` |
 |  0.6% |   2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:67463` |
+|  0.6% |   2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:67525` |
 
 ##### `getObjectTypeInstantiation` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -221,8 +221,8 @@ Lines with the largest contribution to each function's self time.
 | 49.1% | 66.5ms |      53 | `./node_modules/typescript/lib/typescript.js:67421` |
 | 14.8% | 20.1ms |      16 | `./node_modules/typescript/lib/typescript.js:67417` |
 |  5.6% |  7.5ms |       6 | `./node_modules/typescript/lib/typescript.js:67228` |
-|  4.6% |  6.3ms |       5 | `./node_modules/typescript/lib/typescript.js:67432` |
 |  4.6% |  6.3ms |       5 | `./node_modules/typescript/lib/typescript.js:67416` |
+|  4.6% |  6.3ms |       5 | `./node_modules/typescript/lib/typescript.js:67432` |
 
 ##### `createInstantiatedSymbolTable` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -247,9 +247,19 @@ Lines with the largest contribution to each function's self time.
 | ----: | -----: | ------: | --------------------------------------------------- |
 | 28.0% | 32.6ms |      26 | `./node_modules/typescript/lib/typescript.js:47801` |
 | 18.3% | 21.3ms |      17 | `./node_modules/typescript/lib/typescript.js:47807` |
-|  8.6% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:48751` |
 |  8.6% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:47809` |
+|  8.6% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:48751` |
 |  6.5% |  7.5ms |       6 | `./node_modules/typescript/lib/typescript.js:47793` |
+
+##### `invokeOnce` (`./node_modules/typescript/lib/typescript.js`)
+
+|     % |   Time | Samples | Location                                            |
+| ----: | -----: | ------: | --------------------------------------------------- |
+| 21.1% | 23.8ms |      19 | `./node_modules/typescript/lib/typescript.js:71376` |
+| 15.6% | 17.6ms |      14 | `./node_modules/typescript/lib/typescript.js:71381` |
+| 15.6% | 17.6ms |      14 | `./node_modules/typescript/lib/typescript.js:71387` |
+| 14.4% | 16.3ms |      13 | `./node_modules/typescript/lib/typescript.js:71375` |
+| 11.1% | 12.5ms |      10 | `./node_modules/typescript/lib/typescript.js:71392` |
 
 ##### `structuredTypeRelatedToWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -261,16 +271,6 @@ Lines with the largest contribution to each function's self time.
 |  8.9% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:68980` |
 |  8.9% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:69026` |
 
-##### `invokeOnce` (`./node_modules/typescript/lib/typescript.js`)
-
-|     % |   Time | Samples | Location                                            |
-| ----: | -----: | ------: | --------------------------------------------------- |
-| 21.1% | 23.8ms |      19 | `./node_modules/typescript/lib/typescript.js:71376` |
-| 15.6% | 17.6ms |      14 | `./node_modules/typescript/lib/typescript.js:71387` |
-| 15.6% | 17.6ms |      14 | `./node_modules/typescript/lib/typescript.js:71381` |
-| 14.4% | 16.3ms |      13 | `./node_modules/typescript/lib/typescript.js:71375` |
-| 11.1% | 12.5ms |      10 | `./node_modules/typescript/lib/typescript.js:71392` |
-
 ##### `getReducedApparentType` (`./node_modules/typescript/lib/typescript.js`)
 
 |     % |   Time | Samples | Location                                            |
@@ -279,15 +279,7 @@ Lines with the largest contribution to each function's self time.
 |  7.0% |  7.5ms |       6 | `./node_modules/typescript/lib/typescript.js:61748` |
 |  3.5% |  3.8ms |       3 | `./node_modules/typescript/lib/typescript.js:61750` |
 |  3.5% |  3.8ms |       3 | `./node_modules/typescript/lib/typescript.js:61934` |
-|  2.3% |  2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:61936` |
-
-##### `getSymbolLinks` (`./node_modules/typescript/lib/typescript.js`)
-
-|     % |   Time | Samples | Location                                            |
-| ----: | -----: | ------: | --------------------------------------------------- |
-| 92.7% | 95.3ms |      76 | `./node_modules/typescript/lib/typescript.js:51497` |
-|  6.1% |  6.3ms |       5 | `./node_modules/typescript/lib/typescript.js:51493` |
-|  1.2% |  1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:50064` |
+|  2.3% |  2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:61747` |
 
 ##### `bindWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -298,6 +290,14 @@ Lines with the largest contribution to each function's self time.
 |  4.9% |  5.0ms |       4 | `./node_modules/typescript/lib/typescript.js:47978` |
 |  2.4% |  2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:47956` |
 |  2.4% |  2.5ms |       2 | `./node_modules/typescript/lib/typescript.js:48048` |
+
+##### `getSymbolLinks` (`./node_modules/typescript/lib/typescript.js`)
+
+|     % |   Time | Samples | Location                                            |
+| ----: | -----: | ------: | --------------------------------------------------- |
+| 92.7% | 95.3ms |      76 | `./node_modules/typescript/lib/typescript.js:51497` |
+|  6.1% |  6.3ms |       5 | `./node_modules/typescript/lib/typescript.js:51493` |
+|  1.2% |  1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:50064` |
 
 ##### `instantiateType` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -317,7 +317,7 @@ Lines with the largest contribution to each function's self time.
 | 19.4% | 17.6ms |      14 | `./node_modules/typescript/lib/typescript.js:65884` |
 | 11.1% | 10.0ms |       8 | `./node_modules/typescript/lib/typescript.js:65887` |
 |  4.2% |  3.8ms |       3 | `./node_modules/typescript/lib/typescript.js:65878` |
-|  1.4% |  1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:65880` |
+|  1.4% |  1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:65879` |
 
 #### Callers
 
@@ -336,8 +336,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 98.5% | 417.6ms |     333 | `isTypeRelatedTo`         | `./node_modules/typescript/lib/typescript.js`          |
 |  0.6% |   2.5ms |       2 | `checkTypeAssignableTo`   | `./node_modules/typescript/lib/typescript.js`          |
 |  0.3% |   1.3ms |       1 | `(anonymous)`             | `./node_modules/typescript/lib/typescript.js:83625:30` |
-|  0.3% |   1.3ms |       1 | `inferFromMatchingTypes`  | `./node_modules/typescript/lib/typescript.js`          |
 |  0.3% |   1.3ms |       1 | `checkTemplateExpression` | `./node_modules/typescript/lib/typescript.js`          |
+|  0.3% |   1.3ms |       1 | `inferFromMatchingTypes`  | `./node_modules/typescript/lib/typescript.js`          |
 
 ##### `getObjectTypeInstantiation` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -367,8 +367,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |    Time | Samples | Caller                  | Location                                      |
 | ----: | ------: | ------: | ----------------------- | --------------------------------------------- |
 | 99.1% | 267.1ms |     213 | `nextTokenWithoutCheck` | `./node_modules/typescript/lib/typescript.js` |
-|  0.5% |   1.3ms |       1 | `scanTokenAtPosition`   | `./node_modules/typescript/lib/typescript.js` |
 |  0.5% |   1.3ms |       1 | `parseTypeAnnotation`   | `./node_modules/typescript/lib/typescript.js` |
+|  0.5% |   1.3ms |       1 | `scanTokenAtPosition`   | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getNodeLinks` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -415,20 +415,26 @@ Callers with the largest contribution to each function's self time. Inlining can
 |     % |   Time | Samples | Caller                        | Location                                      |
 | ----: | -----: | ------: | ----------------------------- | --------------------------------------------- |
 | 17.9% | 21.3ms |      17 | `inferFromContravariantTypes` | `./node_modules/typescript/lib/typescript.js` |
-| 15.8% | 18.8ms |      15 | `inferFromTypes`              | `./node_modules/typescript/lib/typescript.js` |
 | 15.8% | 18.8ms |      15 | `applyToReturnTypes`          | `./node_modules/typescript/lib/typescript.js` |
+| 15.8% | 18.8ms |      15 | `inferFromTypes`              | `./node_modules/typescript/lib/typescript.js` |
 | 13.7% | 16.3ms |      13 | `inferFromMatchingTypes`      | `./node_modules/typescript/lib/typescript.js` |
 |  9.5% | 11.3ms |       9 | `inferFromTypeArguments`      | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `bind` (`./node_modules/typescript/lib/typescript.js`)
 
-|     % |   Time | Samples | Caller                    | Location                                               |
-| ----: | -----: | ------: | ------------------------- | ------------------------------------------------------ |
-| 44.1% | 51.4ms |      41 | `visitNode2`              | `./node_modules/typescript/lib/typescript.js`          |
-| 39.8% | 46.4ms |      37 | `forEach`                 | `./node_modules/typescript/lib/typescript.js`          |
-|  8.6% | 10.0ms |       8 | `bindParameterFlow`       | `./node_modules/typescript/lib/typescript.js`          |
-|  2.2% |  2.5ms |       2 | `(anonymous)`             | `./node_modules/typescript/lib/typescript.js:46416:16` |
-|  2.2% |  2.5ms |       2 | `bindExpressionStatement` | `./node_modules/typescript/lib/typescript.js`          |
+|     % |   Time | Samples | Caller              | Location                                               |
+| ----: | -----: | ------: | ------------------- | ------------------------------------------------------ |
+| 44.1% | 51.4ms |      41 | `visitNode2`        | `./node_modules/typescript/lib/typescript.js`          |
+| 39.8% | 46.4ms |      37 | `forEach`           | `./node_modules/typescript/lib/typescript.js`          |
+|  8.6% | 10.0ms |       8 | `bindParameterFlow` | `./node_modules/typescript/lib/typescript.js`          |
+|  2.2% |  2.5ms |       2 | `(anonymous)`       | `./node_modules/typescript/lib/typescript.js:46416:16` |
+|  2.2% |  2.5ms |       2 | `(anonymous)`       | `./node_modules/typescript/lib/typescript.js:46417:16` |
+
+##### `invokeOnce` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |    Time | Samples | Caller           | Location                                      |
+| -----: | ------: | ------: | ---------------- | --------------------------------------------- |
+| 100.0% | 112.9ms |      90 | `inferFromTypes` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `structuredTypeRelatedToWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -436,12 +442,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | ----: | ------: | ------: | ------------------------- | --------------------------------------------- |
 | 97.8% | 110.4ms |      88 | `structuredTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js` |
 |  2.2% |   2.5ms |       2 | `recursiveTypeRelatedTo`  | `./node_modules/typescript/lib/typescript.js` |
-
-##### `invokeOnce` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |    Time | Samples | Caller           | Location                                      |
-| -----: | ------: | ------: | ---------------- | --------------------------------------------- |
-| 100.0% | 112.9ms |      90 | `inferFromTypes` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getReducedApparentType` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -453,6 +453,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 |  3.5% |  3.8ms |       3 | `getPropertiesOfType`  | `./node_modules/typescript/lib/typescript.js` |
 |  2.3% |  2.5ms |       2 | `getIndexedAccessType` | `./node_modules/typescript/lib/typescript.js` |
 
+##### `bindWorker` (`./node_modules/typescript/lib/typescript.js`)
+
+|     % |    Time | Samples | Caller    | Location                                      |
+| ----: | ------: | ------: | --------- | --------------------------------------------- |
+| 98.8% | 101.6ms |      81 | `bind`    | `./node_modules/typescript/lib/typescript.js` |
+|  1.2% |   1.3ms |       1 | `forEach` | `./node_modules/typescript/lib/typescript.js` |
+
 ##### `getSymbolLinks` (`./node_modules/typescript/lib/typescript.js`)
 
 |     % |   Time | Samples | Caller                                     | Location                                      |
@@ -460,15 +467,8 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 30.5% | 31.4ms |      25 | `getTypeOfVariableOrParameterOrProperty`   | `./node_modules/typescript/lib/typescript.js` |
 | 25.6% | 26.3ms |      21 | `getResolvedMembersOrExportsOfSymbol`      | `./node_modules/typescript/lib/typescript.js` |
 | 20.7% | 21.3ms |      17 | `instantiateSymbol`                        | `./node_modules/typescript/lib/typescript.js` |
-|  3.7% |  3.8ms |       3 | `getTypeOfFuncClassEnumModule`             | `./node_modules/typescript/lib/typescript.js` |
 |  3.7% |  3.8ms |       3 | `getContextualTypeForObjectLiteralElement` | `./node_modules/typescript/lib/typescript.js` |
-
-##### `bindWorker` (`./node_modules/typescript/lib/typescript.js`)
-
-|     % |    Time | Samples | Caller    | Location                                      |
-| ----: | ------: | ------: | --------- | --------------------------------------------- |
-| 98.8% | 101.6ms |      81 | `bind`    | `./node_modules/typescript/lib/typescript.js` |
-|  1.2% |   1.3ms |       1 | `forEach` | `./node_modules/typescript/lib/typescript.js` |
+|  3.7% |  3.8ms |       3 | `getTypeOfFuncClassEnumModule`             | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `instantiateType` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -482,13 +482,13 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 ##### `instantiateList` (`./node_modules/typescript/lib/typescript.js`)
 
-|     % |   Time | Samples | Caller                        | Location                                      |
-| ----: | -----: | ------: | ----------------------------- | --------------------------------------------- |
-| 55.6% | 50.2ms |      40 | `instantiateTypes`            | `./node_modules/typescript/lib/typescript.js` |
-| 25.0% | 22.6ms |      18 | `instantiateSignature`        | `./node_modules/typescript/lib/typescript.js` |
-| 12.5% | 11.3ms |       9 | `instantiateSignatures`       | `./node_modules/typescript/lib/typescript.js` |
-|  4.2% |  3.8ms |       3 | `instantiateIndexInfos`       | `./node_modules/typescript/lib/typescript.js` |
-|  1.4% |  1.3ms |       1 | `resolveTypeReferenceMembers` | `./node_modules/typescript/lib/typescript.js` |
+|     % |   Time | Samples | Caller                         | Location                                      |
+| ----: | -----: | ------: | ------------------------------ | --------------------------------------------- |
+| 55.6% | 50.2ms |      40 | `instantiateTypes`             | `./node_modules/typescript/lib/typescript.js` |
+| 25.0% | 22.6ms |      18 | `instantiateSignature`         | `./node_modules/typescript/lib/typescript.js` |
+| 12.5% | 11.3ms |       9 | `instantiateSignatures`        | `./node_modules/typescript/lib/typescript.js` |
+|  4.2% |  3.8ms |       3 | `instantiateIndexInfos`        | `./node_modules/typescript/lib/typescript.js` |
+|  1.4% |  1.3ms |       1 | `resolveStructuredTypeMembers` | `./node_modules/typescript/lib/typescript.js` |
 
 ### Total time
 
@@ -496,16 +496,16 @@ Functions with the most wall time spent within the function and its callees. Eve
 
 |     % |   Time | Samples | Function                                   | Location                                                |
 | ----: | -----: | ------: | ------------------------------------------ | ------------------------------------------------------- |
-| 86.4% | 13.87s |  11,057 | `typeCheckProject`                         | `./tsc-workload.mjs`                                    |
 | 86.4% | 13.87s |  11,057 | `(anonymous)`                              | `./datadog-pprof.mjs:3:33`                              |
 | 86.4% | 13.87s |  11,057 | `run`                                      | `node:internal/modules/esm/module_job`                  |
+| 86.4% | 13.87s |  11,057 | `typeCheckProject`                         | `./tsc-workload.mjs`                                    |
 | 82.1% | 13.18s |  10,514 | `forEach`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.84s |   9,439 | `getAndCacheDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,437 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,437 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,436 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
-| 73.7% | 11.83s |   9,435 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,435 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:124903:41` |
+| 73.7% | 11.83s |   9,435 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,433 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,432 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,430 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
@@ -530,8 +530,8 @@ Categories accounting for at least 1.0% of self time.
 | 73.7% | 11.83s |   9,437 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,437 | `getSemanticDiagnosticsForFile`            | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,436 | `runWithCancellationToken`                 | `./node_modules/typescript/lib/typescript.js`           |
-| 73.7% | 11.83s |   9,435 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,435 | `(anonymous)`                              | `./node_modules/typescript/lib/typescript.js:124903:41` |
+| 73.7% | 11.83s |   9,435 | `getBindAndCheckDiagnosticsForFile`        | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,433 | `flatMap`                                  | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,432 | `getDiagnosticsHelper`                     | `./node_modules/typescript/lib/typescript.js`           |
 | 73.7% | 11.83s |   9,430 | `getSemanticDiagnostics`                   | `./node_modules/typescript/lib/typescript.js`           |
@@ -556,17 +556,17 @@ Categories accounting for at least 1.0% of self time.
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `typeCheckProject` (`./tsc-workload.mjs`)
-
-|      % |   Time | Samples | Caller        | Location                   |
-| -----: | -----: | ------: | ------------- | -------------------------- |
-| 100.0% | 13.87s |  11,057 | `(anonymous)` | `./datadog-pprof.mjs:3:33` |
-
 ##### `(anonymous)` (`./datadog-pprof.mjs:3:33`)
 
 |      % |   Time | Samples | Caller | Location                               |
 | -----: | -----: | ------: | ------ | -------------------------------------- |
 | 100.0% | 13.86s |  11,056 | `run`  | `node:internal/modules/esm/module_job` |
+
+##### `typeCheckProject` (`./tsc-workload.mjs`)
+
+|      % |   Time | Samples | Caller        | Location                   |
+| -----: | -----: | ------: | ------------- | -------------------------- |
+| 100.0% | 13.87s |  11,057 | `(anonymous)` | `./datadog-pprof.mjs:3:33` |
 
 ##### `forEach` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -603,17 +603,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ------------------------------------------ | --------------------------------------------- |
 | 100.0% | 11.83s |   9,436 | `getBindAndCheckDiagnosticsForFileNoCache` | `./node_modules/typescript/lib/typescript.js` |
 
-##### `getBindAndCheckDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |   Time | Samples | Caller                          | Location                                      |
-| -----: | -----: | ------: | ------------------------------- | --------------------------------------------- |
-| 100.0% | 11.83s |   9,435 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
-
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:124903:41`)
 
 |      % |   Time | Samples | Caller    | Location                                      |
 | -----: | -----: | ------: | --------- | --------------------------------------------- |
 | 100.0% | 11.83s |   9,431 | `flatMap` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `getBindAndCheckDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |   Time | Samples | Caller                          | Location                                      |
+| -----: | -----: | ------: | ------------------------------- | --------------------------------------------- |
+| 100.0% | 11.83s |   9,435 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -701,24 +701,14 @@ Callers with the largest contribution to each function's total time. Inlining ca
 |      % |  Time | Samples | Caller                         | Location                                      |
 | -----: | ----: | ------: | ------------------------------ | --------------------------------------------- |
 | 100.0% | 8.43s |   6,725 | `checkExpression`              | `./node_modules/typescript/lib/typescript.js` |
+|  <0.1% | 1.3ms |       1 | `checkExpressionStatement`     | `./node_modules/typescript/lib/typescript.js` |
 |  <0.1% | 1.3ms |       1 | `checkExpressionWorker`        | `./node_modules/typescript/lib/typescript.js` |
 |  <0.1% | 1.3ms |       1 | `checkVariableLikeDeclaration` | `./node_modules/typescript/lib/typescript.js` |
 |  <0.1% | 1.3ms |       1 | `inferTypeArguments`           | `./node_modules/typescript/lib/typescript.js` |
-|  <0.1% | 1.3ms |       1 | `checkExpressionStatement`     | `./node_modules/typescript/lib/typescript.js` |
 
 #### Callees
 
 Callees with the largest contribution to each function's total time. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `typeCheckProject` (`./tsc-workload.mjs`)
-
-|     % |   Time | Samples | Callee                             | Location                                      |
-| ----: | -----: | ------: | ---------------------------------- | --------------------------------------------- |
-| 85.3% | 11.83s |   9,430 | `getSemanticDiagnostics`           | `./node_modules/typescript/lib/typescript.js` |
-| 13.8% |  1.92s |   1,528 | `createProgram`                    | `./node_modules/typescript/lib/typescript.js` |
-|  0.7% | 96.6ms |      77 | `require`                          | `node:internal/modules/helpers`               |
-|  0.2% | 25.1ms |      20 | `getParsedCommandLineOfConfigFile` | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  1.3ms |       1 | `getSyntacticDiagnostics`          | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `(anonymous)` (`./datadog-pprof.mjs:3:33`)
 
@@ -732,6 +722,16 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | -----: | ------: | ------------- | --------------------------- |
 | 100.0% | 13.86s |  11,056 | `(anonymous)` | `./datadog-pprof.mjs:3:33`  |
 |  <0.1% |  1.3ms |       1 | `(anonymous)` | `./datadog-pprof.mjs:72:14` |
+
+##### `typeCheckProject` (`./tsc-workload.mjs`)
+
+|     % |   Time | Samples | Callee                             | Location                                      |
+| ----: | -----: | ------: | ---------------------------------- | --------------------------------------------- |
+| 85.3% | 11.83s |   9,430 | `getSemanticDiagnostics`           | `./node_modules/typescript/lib/typescript.js` |
+| 13.8% |  1.92s |   1,528 | `createProgram`                    | `./node_modules/typescript/lib/typescript.js` |
+|  0.7% | 96.6ms |      77 | `require`                          | `node:internal/modules/helpers`               |
+|  0.2% | 25.1ms |      20 | `getParsedCommandLineOfConfigFile` | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  1.3ms |       1 | `getSyntacticDiagnostics`          | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `forEach` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -771,17 +771,17 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.1% |   7.5ms |       6 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:124984:44` |
 | <0.1% |   1.3ms |       1 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:124984`    |
 
-##### `getBindAndCheckDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
-
-|      % |   Time | Samples | Callee                   | Location                                      |
-| -----: | -----: | ------: | ------------------------ | --------------------------------------------- |
-| 100.0% | 11.83s |   9,435 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
-
 ##### `(anonymous)` (`./node_modules/typescript/lib/typescript.js:124903:41`)
 
 |      % |   Time | Samples | Callee                          | Location                                      |
 | -----: | -----: | ------: | ------------------------------- | --------------------------------------------- |
 | 100.0% | 11.83s |   9,435 | `getSemanticDiagnosticsForFile` | `./node_modules/typescript/lib/typescript.js` |
+
+##### `getBindAndCheckDiagnosticsForFile` (`./node_modules/typescript/lib/typescript.js`)
+
+|      % |   Time | Samples | Callee                   | Location                                      |
+| -----: | -----: | ------: | ------------------------ | --------------------------------------------- |
+| 100.0% | 11.83s |   9,435 | `getAndCacheDiagnostics` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `flatMap` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -809,8 +809,8 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 57.5% |  6.38s |   5,085 | `checkDeferredNodes`         | `./node_modules/typescript/lib/typescript.js` |
 | 42.2% |  4.68s |   3,734 | `forEach`                    | `./node_modules/typescript/lib/typescript.js` |
 |  0.2% | 18.8ms |      15 | `addLazyDiagnostic`          | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  2.5ms |       2 | `checkSourceElement`         | `./node_modules/typescript/lib/typescript.js` |
 | <0.1% |  2.5ms |       2 | `checkExternalModuleExports` | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  2.5ms |       2 | `checkSourceElement`         | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkSourceFile` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -845,13 +845,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `checkSourceElement` (`./node_modules/typescript/lib/typescript.js`)
 
-|     % |   Time | Samples | Callee                      | Location                                      |
-| ----: | -----: | ------: | --------------------------- | --------------------------------------------- |
-| 99.9% | 10.90s |   8,691 | `checkSourceElementWorker`  | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  2.5ms |       2 | `isReachableFlowNodeWorker` | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  2.5ms |       2 | `checkImportDeclaration`    | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  1.3ms |       1 | `forEach`                   | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |  1.3ms |       1 | `checkTypeQuery`            | `./node_modules/typescript/lib/typescript.js` |
+|     % |   Time | Samples | Callee                                  | Location                                      |
+| ----: | -----: | ------: | --------------------------------------- | --------------------------------------------- |
+| 99.9% | 10.90s |   8,691 | `checkSourceElementWorker`              | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  2.5ms |       2 | `checkImportDeclaration`                | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  2.5ms |       2 | `isReachableFlowNodeWorker`             | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  1.3ms |       1 | `checkExpressionStatement`              | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |  1.3ms |       1 | `checkGrammarForAtLeastOneTypeArgument` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkSourceElementWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -871,7 +871,7 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  1.3% | 110.4ms |      88 | `instantiateTypeWithSingleGenericCallSignature` | `./node_modules/typescript/lib/typescript.js` |
 |  0.3% |  25.1ms |      20 | `checkIfStatement`                              | `./node_modules/typescript/lib/typescript.js` |
 | <0.1% |   2.5ms |       2 | `checkIdentifier`                               | `./node_modules/typescript/lib/typescript.js` |
-| <0.1% |   1.3ms |       1 | `checkPropertyAccessExpressionOrQualifiedName`  | `./node_modules/typescript/lib/typescript.js` |
+| <0.1% |   1.3ms |       1 | `checkArrayLiteral`                             | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `checkExpressionWorker` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -904,10 +904,10 @@ Common call stack: `typeCheckProject` (`./tsc-workload.mjs`) ← `(anonymous)` (
 | 0.2% | 25.1ms |      20 | `recursiveTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                             |
 | 0.1% | 21.3ms |      17 | `checkTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 0.1% | 21.3ms |      17 | `getNormalizedUnionOrIntersectionType` (`./node_modules/typescript/lib/typescript.js`) ← `getNormalizedType` ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| 0.1% | 20.1ms |      16 | `getUnionOrIntersectionProperty` (`./node_modules/typescript/lib/typescript.js`) ← `getPropertyOfUnionOrIntersectionType` ← `getPropertiesOfUnionOrIntersectionType` ← `getReducedType` ← `getReducedApparentType` ← `getPropertyOfType` ← `checkPropertyAccessExpressionOrQualifiedName` ← `checkPropertyAccessExpression` ← `checkExpressionWorker` ← `checkExpression` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 0.1% | 20.1ms |      16 | `getNormalizedUnionOrIntersectionType` (`./node_modules/typescript/lib/typescript.js`) ← `getNormalizedType` ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkArrayLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics` |
+| 0.1% | 20.1ms |      16 | `getUnionOrIntersectionProperty` (`./node_modules/typescript/lib/typescript.js`) ← `getPropertyOfUnionOrIntersectionType` ← `getPropertiesOfUnionOrIntersectionType` ← `getReducedType` ← `getReducedApparentType` ← `getPropertyOfType` ← `checkPropertyAccessExpressionOrQualifiedName` ← `checkPropertyAccessExpression` ← `checkExpressionWorker` ← `checkExpression` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 0.1% | 20.1ms |      16 | `isRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 0.1% | 18.8ms |      15 | `getNormalizedType` (`./node_modules/typescript/lib/typescript.js`) ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkArrayLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                          |
-| 0.1% | 17.6ms |      14 | `recursiveTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.1% | 17.6ms |      14 | `isRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 0.1% | 17.6ms |      14 | `recursiveTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `isRelatedTo` ← `checkTypeRelatedTo` ← `isTypeRelatedTo` ← `isTypeIdenticalTo` ← `isTypeOrBaseIdenticalTo` ← `inferFromMatchingTypes` ← `inferFromTypes` ← `inferFromContravariantTypes` ← `inferFromContravariantTypesIfStrictFunctionTypes` ← `applyToParameterTypes` ← `inferFromSignature` ← `inferFromSignatures` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferFromProperties` ← `inferFromObjectTypes` ← `invokeOnce` ← `inferFromTypes` ← `inferTypes` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionForMutableLocation` ← `checkPropertyAssignment` ← `checkObjectLiteral` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionWithContextualType` ← `inferTypeArguments` ← `chooseOverload` ← `resolveCall` ← `resolveCallExpression` ← `resolveSignature` ← `getResolvedSignature` ← `checkCallExpression` ← `checkExpressionWorker` ← `checkExpression` ← `checkExpressionCached` ← `checkDeclarationInitializer` ← `getTypeForVariableLikeDeclaration` ← `getWidenedTypeForVariableLikeDeclaration` ← `getTypeOfVariableOrParameterOrPropertyWorker` ← `getTypeOfVariableOrParameterOrProperty` ← `getTypeOfSymbol` ← `checkVariableLikeDeclaration` ← `checkVariableDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkVariableDeclarationList` ← `checkVariableStatement` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 0.1% | 16.3ms |      13 | `recursiveTypeRelatedTo` (`./node_modules/typescript/lib/typescript.js`) ← `isRelatedTo` ← `isRelatedToWorker2` ← `compareSignaturesRelated` ← `signatureRelatedTo` ← `signaturesRelatedTo` ← `structuredTypeRelatedToWorker` ← `structuredTypeRelatedTo` ← `recursiveTypeRelatedTo` ← `isRelatedTo` ← `isPropertySymbolTypeRelated` ← `propertyRelatedTo` ← `propertiesRelatedTo` ← `structuredTypeRelatedToWorker` ← `structuredTypeRelatedTo` ← `recursiveTypeRelatedTo` ← `isRelatedTo` ← `checkTypeRelatedTo` ← `checkTypeAssignableTo` ← `checkTypeArgumentConstraints` ← `(anonymous)` (83536:40) ← `addLazyDiagnostic` ← `checkTypeReferenceOrImport` ← `checkTypeReferenceNode` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkTypeAliasDeclaration` ← `checkSourceElementWorker` ← `checkSourceElement` ← `forEach` ← `checkBlock` ← `checkSourceElementWorker` ← `checkSourceElement` ← `checkFunctionExpressionOrObjectLiteralMethodDeferred` ← `checkDeferredNode` ← `checkDeferredNodes` ← `checkSourceFileWorker` ← `checkSourceFile` ← `checkSourceFileWithEagerDiagnostics` ← `getDiagnosticsWorker` ← `getDiagnostics2` ← `(anonymous)` (124979:27) ← `runWithCancellationToken` ← `getBindAndCheckDiagnosticsForFileNoCache` ← `getAndCacheDiagnostics` ← `getBindAndCheckDiagnosticsForFile` ← `getSemanticDiagnosticsForFile` ← `(anonymous)` (124903:41) ← `flatMap` ← `getDiagnosticsHelper` ← `getSemanticDiagnostics`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |

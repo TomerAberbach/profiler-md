@@ -1,3 +1,4 @@
+import { compareStrings } from './helpers/compare.ts'
 import { formatArrow } from './helpers/format.ts'
 import type { DeepReadonly } from './helpers/types.ts'
 import type { FormattingProfileToMdOptions } from './options.ts'
@@ -62,6 +63,21 @@ export const sourceReferenceKind = (
   sourceReference: DeepReadonly<SourceReference>,
 ): `file` | `logical` =>
   sourceReference.type === `logical` ? `logical` : `file`
+
+/**
+ * Compares by source, then position. A missing location comes first, as does a
+ * missing line or column.
+ */
+export const compareSourceLocations = (
+  left: DeepReadonly<SourceLocation> | undefined,
+  right: DeepReadonly<SourceLocation> | undefined,
+): number =>
+  left && right
+    ? compareStrings(sourceReferenceId(left), sourceReferenceId(right)) ||
+      compareStrings(sourceReferenceKind(left), sourceReferenceKind(right)) ||
+      (left.line ?? 0) - (right.line ?? 0) ||
+      (left.column ?? 0) - (right.column ?? 0)
+    : Number(left !== undefined) - Number(right !== undefined)
 
 export type UnresolvedSourceReference =
   | {

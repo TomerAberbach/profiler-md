@@ -127,19 +127,19 @@ Categories accounting for at least 1.0% of self time.
 |  0.2% |  10.0ms | `Composer\Autoload\AutoloadGenerator::getPathCode`   | `./composer/src/Composer/Autoload/AutoloadGenerator.php`       |
 |  0.1% |   6.0ms | `Composer\Autoload\AutoloadGenerator::dump`          | `./composer/src/Composer/Autoload/AutoloadGenerator.php`       |
 |  0.1% |   4.0ms | `Composer\Util\Filesystem::filesAreEqual`            | `./composer/src/Composer/Util/Filesystem.php`                  |
-|  0.1% |   3.0ms | `Composer\Util\Http\CurlDownloader::__construct`     | `./composer/src/Composer/Util/Http/CurlDownloader.php`         |
 |  0.1% |   3.0ms | `Composer\Autoload\AutoloadGenerator::getStaticFile` | `./composer/src/Composer/Autoload/AutoloadGenerator.php`       |
+|  0.1% |   3.0ms | `Composer\Util\Http\CurlDownloader::__construct`     | `./composer/src/Composer/Util/Http/CurlDownloader.php`         |
 | <0.1% |   2.0ms | `Composer\Json\JsonFile::validateSchema`             | `./composer/src/Composer/Json/JsonFile.php`                    |
 | <0.1% |   2.0ms | `Composer\Util\Filesystem::isReadable`               | `./composer/src/Composer/Util/Filesystem.php`                  |
-| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/IO/BaseIO.php`                        |
-| <0.1% |   1.0ms | `Composer\Console\Application::doRun`                | `./composer/src/Composer/Console/Application.php`              |
 | <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Command/InitCommand.php`              |
 | <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Command/SuggestsCommand.php`          |
-| <0.1% |   1.0ms | `Composer\IO\ConsoleIO::isVerbose`                   | `./composer/src/Composer/IO/ConsoleIO.php`                     |
-| <0.1% |   1.0ms | `Composer\Util\ErrorHandler::handle`                 | `./composer/src/Composer/Util/ErrorHandler.php`                |
-| <0.1% |   1.0ms | `Composer\Util\Silencer::suppress`                   | `./composer/src/Composer/Util/Silencer.php`                    |
-| <0.1% |   1.0ms | `Composer\Factory::createConfig`                     | `./composer/src/Composer/Factory.php`                          |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Downloader/ArchiveDownloader.php`     |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Downloader/GitDownloader.php`         |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/IO/BaseIO.php`                        |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Installer/LibraryInstaller.php`       |
 | <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Package/Loader/RootPackageLoader.php` |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Repository/ComposerRepository.php`    |
+| <0.1% |   1.0ms | `(file scope)`                                       | `./composer/src/Composer/Repository/FilesystemRepository.php`  |
 
 #### Callers
 
@@ -320,17 +320,17 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------------------------------------ | --------------------------------------------- |
 | 100.0% | 4.0ms | `Composer\Util\Filesystem::safeCopy` | `./composer/src/Composer/Util/Filesystem.php` |
 
-##### `Composer\Util\Http\CurlDownloader::__construct` (`./composer/src/Composer/Util/Http/CurlDownloader.php`)
-
-|      % |  Time | Caller                                      | Location                                          |
-| -----: | ----: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 3.0ms | `Composer\Util\HttpDownloader::__construct` | `./composer/src/Composer/Util/HttpDownloader.php` |
-
 ##### `Composer\Autoload\AutoloadGenerator::getStaticFile` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`)
 
 |      % |  Time | Caller                                      | Location                                                 |
 | -----: | ----: | ------------------------------------------- | -------------------------------------------------------- |
 | 100.0% | 3.0ms | `Composer\Autoload\AutoloadGenerator::dump` | `./composer/src/Composer/Autoload/AutoloadGenerator.php` |
+
+##### `Composer\Util\Http\CurlDownloader::__construct` (`./composer/src/Composer/Util/Http/CurlDownloader.php`)
+
+|      % |  Time | Caller                                      | Location                                          |
+| -----: | ----: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 3.0ms | `Composer\Util\HttpDownloader::__construct` | `./composer/src/Composer/Util/HttpDownloader.php` |
 
 ##### `Composer\Json\JsonFile::validateSchema` (`./composer/src/Composer/Json/JsonFile.php`)
 
@@ -345,18 +345,6 @@ Callers with the largest contribution to each function's self time. Inlining can
 | 50.0% | 1.0ms | `Composer\Autoload\AutoloadGenerator::dump` | `./composer/src/Composer/Autoload/AutoloadGenerator.php` |
 | 50.0% | 1.0ms | `Composer\Json\JsonFile::read`              | `./composer/src/Composer/Json/JsonFile.php`              |
 
-##### `(file scope)` (`./composer/src/Composer/IO/BaseIO.php`)
-
-|      % |  Time | Caller        | Location                                         |
-| -----: | ----: | ------------- | ------------------------------------------------ |
-| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
-
-##### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |  Time | Caller                                       | Location                                            |
-| -----: | ----: | -------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 1.0ms | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
-
 ##### `(file scope)` (`./composer/src/Composer/Command/InitCommand.php`)
 
 |      % |  Time | Caller        | Location                                         |
@@ -369,31 +357,43 @@ Callers with the largest contribution to each function's self time. Inlining can
 | -----: | ----: | ------------- | ------------------------------------------------ |
 | 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
 
-##### `Composer\IO\ConsoleIO::isVerbose` (`./composer/src/Composer/IO/ConsoleIO.php`)
-
-|      % |  Time | Caller                               | Location                                        |
-| -----: | ----: | ------------------------------------ | ----------------------------------------------- |
-| 100.0% | 1.0ms | `Composer\Util\ErrorHandler::handle` | `./composer/src/Composer/Util/ErrorHandler.php` |
-
-##### `Composer\Util\ErrorHandler::handle` (`./composer/src/Composer/Util/ErrorHandler.php`)
+##### `(file scope)` (`./composer/src/Composer/Downloader/ArchiveDownloader.php`)
 
 |      % |  Time | Caller        | Location                                         |
 | -----: | ----: | ------------- | ------------------------------------------------ |
 | 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
 
-##### `Composer\Util\Silencer::suppress` (`./composer/src/Composer/Util/Silencer.php`)
+##### `(file scope)` (`./composer/src/Composer/Downloader/GitDownloader.php`)
 
-|      % |  Time | Caller                         | Location                                    |
-| -----: | ----: | ------------------------------ | ------------------------------------------- |
-| 100.0% | 1.0ms | `Composer\Util\Silencer::call` | `./composer/src/Composer/Util/Silencer.php` |
+|      % |  Time | Caller        | Location                                         |
+| -----: | ----: | ------------- | ------------------------------------------------ |
+| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
 
-##### `Composer\Factory::createConfig` (`./composer/src/Composer/Factory.php`)
+##### `(file scope)` (`./composer/src/Composer/IO/BaseIO.php`)
 
-|      % |  Time | Caller                             | Location                              |
-| -----: | ----: | ---------------------------------- | ------------------------------------- |
-| 100.0% | 1.0ms | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
+|      % |  Time | Caller        | Location                                         |
+| -----: | ----: | ------------- | ------------------------------------------------ |
+| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
+
+##### `(file scope)` (`./composer/src/Composer/Installer/LibraryInstaller.php`)
+
+|      % |  Time | Caller        | Location                                         |
+| -----: | ----: | ------------- | ------------------------------------------------ |
+| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
 
 ##### `(file scope)` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`)
+
+|      % |  Time | Caller        | Location                                         |
+| -----: | ----: | ------------- | ------------------------------------------------ |
+| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
+
+##### `(file scope)` (`./composer/src/Composer/Repository/ComposerRepository.php`)
+
+|      % |  Time | Caller        | Location                                         |
+| -----: | ----: | ------------- | ------------------------------------------------ |
+| 100.0% | 1.0ms | `(anonymous)` | `./composer/vendor/composer/ClassLoader.php:575` |
+
+##### `(file scope)` (`./composer/src/Composer/Repository/FilesystemRepository.php`)
 
 |      % |  Time | Caller        | Location                                         |
 | -----: | ----: | ------------- | ------------------------------------------------ |
@@ -406,12 +406,12 @@ Functions with the most time spent within the function and its callees.
 |      % |    Time | Function                                                  | Location                                                                   |
 | -----: | ------: | --------------------------------------------------------- | -------------------------------------------------------------------------- |
 | 100.0% |   4.16s | `(file scope)`                                            | `./profile.php`                                                            |
-|  99.8% |   4.16s | `Symfony\Component\Console\Application::run`              | `./composer/vendor/symfony/console/Application.php`                        |
 |  99.8% |   4.16s | `Composer\Console\Application::run`                       | `./composer/src/Composer/Console/Application.php`                          |
+|  99.8% |   4.16s | `Symfony\Component\Console\Application::run`              | `./composer/vendor/symfony/console/Application.php`                        |
 |  95.8% |   3.99s | `Composer\Console\Application::doRun`                     | `./composer/src/Composer/Console/Application.php`                          |
 |  88.7% |   3.69s | `Symfony\Component\Console\Application::doRun`            | `./composer/vendor/symfony/console/Application.php`                        |
-|  88.7% |   3.69s | `Symfony\Component\Console\Command\Command::run`          | `./composer/vendor/symfony/console/Command/Command.php`                    |
 |  88.7% |   3.69s | `Symfony\Component\Console\Application::doRunCommand`     | `./composer/vendor/symfony/console/Application.php`                        |
+|  88.7% |   3.69s | `Symfony\Component\Console\Command\Command::run`          | `./composer/vendor/symfony/console/Command/Command.php`                    |
 |  70.7% |   2.94s | `Composer\Autoload\AutoloadGenerator::dump`               | `./composer/src/Composer/Autoload/AutoloadGenerator.php`                   |
 |  70.7% |   2.94s | `Composer\Command\DumpAutoloadCommand::execute`           | `./composer/src/Composer/Command/DumpAutoloadCommand.php`                  |
 |  66.9% |   2.78s | `Composer\ClassMapGenerator\ClassMapGenerator::scanPaths` | `./composer/vendor/composer/class-map-generator/src/ClassMapGenerator.php` |
@@ -420,11 +420,11 @@ Functions with the most time spent within the function and its callees.
 |  23.8% | 989.0ms | `Composer\ClassMapGenerator\PhpFileCleaner::match`        | `./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`    |
 |  21.9% | 911.0ms | `Composer\Pcre\Preg::isMatchStrictGroups`                 | `./composer/vendor/composer/pcre/src/Preg.php`                             |
 |  18.5% | 769.0ms | `Composer\Pcre\Preg::matchStrictGroups`                   | `./composer/vendor/composer/pcre/src/Preg.php`                             |
-|  18.0% | 748.0ms | `Composer\Factory::createComposer`                        | `./composer/src/Composer/Factory.php`                                      |
-|  18.0% | 748.0ms | `Composer\Factory::create`                                | `./composer/src/Composer/Factory.php`                                      |
-|  18.0% | 748.0ms | `Composer\Console\Application::getComposer`               | `./composer/src/Composer/Console/Application.php`                          |
-|  18.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer`               | `./composer/src/Composer/Command/BaseCommand.php`                          |
 |  18.0% | 748.0ms | `Composer\Command\BaseCommand::initialize`                | `./composer/src/Composer/Command/BaseCommand.php`                          |
+|  18.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer`               | `./composer/src/Composer/Command/BaseCommand.php`                          |
+|  18.0% | 748.0ms | `Composer\Console\Application::getComposer`               | `./composer/src/Composer/Console/Application.php`                          |
+|  18.0% | 748.0ms | `Composer\Factory::create`                                | `./composer/src/Composer/Factory.php`                                      |
+|  18.0% | 748.0ms | `Composer\Factory::createComposer`                        | `./composer/src/Composer/Factory.php`                                      |
 
 #### Categories
 
@@ -436,8 +436,8 @@ Categories accounting for at least 1.0% of self time.
 | ----: | ------: | --------------------------------------------------------- | -------------------------------------------------------------------------- |
 | 99.8% |   4.16s | `Symfony\Component\Console\Application::run`              | `./composer/vendor/symfony/console/Application.php`                        |
 | 88.7% |   3.69s | `Symfony\Component\Console\Application::doRun`            | `./composer/vendor/symfony/console/Application.php`                        |
-| 88.7% |   3.69s | `Symfony\Component\Console\Command\Command::run`          | `./composer/vendor/symfony/console/Command/Command.php`                    |
 | 88.7% |   3.69s | `Symfony\Component\Console\Application::doRunCommand`     | `./composer/vendor/symfony/console/Application.php`                        |
+| 88.7% |   3.69s | `Symfony\Component\Console\Command\Command::run`          | `./composer/vendor/symfony/console/Command/Command.php`                    |
 | 66.9% |   2.78s | `Composer\ClassMapGenerator\ClassMapGenerator::scanPaths` | `./composer/vendor/composer/class-map-generator/src/ClassMapGenerator.php` |
 | 60.5% |   2.52s | `Composer\ClassMapGenerator\PhpFileParser::findClasses`   | `./composer/vendor/composer/class-map-generator/src/PhpFileParser.php`     |
 | 39.9% |   1.66s | `Composer\ClassMapGenerator\PhpFileCleaner::clean`        | `./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`    |
@@ -452,8 +452,8 @@ Categories accounting for at least 1.0% of self time.
 |  6.6% | 276.0ms | `Composer\Pcre\Preg::pregMatch`                           | `./composer/vendor/composer/pcre/src/Preg.php`                             |
 |  4.9% | 203.0ms | `Composer\ClassMapGenerator\PhpFileCleaner::skipString`   | `./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`    |
 |  4.7% | 197.0ms | `Composer\Pcre\Preg::matchAll`                            | `./composer/vendor/composer/pcre/src/Preg.php`                             |
-|  4.0% | 167.0ms | `Symfony\Component\Console\Terminal::readFromProcess`     | `./composer/vendor/symfony/console/Terminal.php`                           |
 |  4.0% | 167.0ms | `Symfony\Component\Console\Terminal::getSttyColumns`      | `./composer/vendor/symfony/console/Terminal.php`                           |
+|  4.0% | 167.0ms | `Symfony\Component\Console\Terminal::initDimensions`      | `./composer/vendor/symfony/console/Terminal.php`                           |
 
 ##### Ours
 
@@ -464,11 +464,11 @@ Categories accounting for at least 1.0% of self time.
 |  95.8% |   3.99s | `Composer\Console\Application::doRun`                         | `./composer/src/Composer/Console/Application.php`              |
 |  70.7% |   2.94s | `Composer\Autoload\AutoloadGenerator::dump`                   | `./composer/src/Composer/Autoload/AutoloadGenerator.php`       |
 |  70.7% |   2.94s | `Composer\Command\DumpAutoloadCommand::execute`               | `./composer/src/Composer/Command/DumpAutoloadCommand.php`      |
-|  18.0% | 748.0ms | `Composer\Factory::createComposer`                            | `./composer/src/Composer/Factory.php`                          |
-|  18.0% | 748.0ms | `Composer\Factory::create`                                    | `./composer/src/Composer/Factory.php`                          |
-|  18.0% | 748.0ms | `Composer\Console\Application::getComposer`                   | `./composer/src/Composer/Console/Application.php`              |
-|  18.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer`                   | `./composer/src/Composer/Command/BaseCommand.php`              |
 |  18.0% | 748.0ms | `Composer\Command\BaseCommand::initialize`                    | `./composer/src/Composer/Command/BaseCommand.php`              |
+|  18.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer`                   | `./composer/src/Composer/Command/BaseCommand.php`              |
+|  18.0% | 748.0ms | `Composer\Console\Application::getComposer`                   | `./composer/src/Composer/Console/Application.php`              |
+|  18.0% | 748.0ms | `Composer\Factory::create`                                    | `./composer/src/Composer/Factory.php`                          |
+|  18.0% | 748.0ms | `Composer\Factory::createComposer`                            | `./composer/src/Composer/Factory.php`                          |
 |  17.1% | 710.0ms | `Composer\Package\Loader\RootPackageLoader::load`             | `./composer/src/Composer/Package/Loader/RootPackageLoader.php` |
 |  16.9% | 705.0ms | `Composer\Package\Version\VersionGuesser::guessVersion`       | `./composer/src/Composer/Package/Version/VersionGuesser.php`   |
 |  16.9% | 703.0ms | `Composer\Util\ProcessExecutor::doExecute`                    | `./composer/src/Composer/Util/ProcessExecutor.php`             |
@@ -484,17 +484,17 @@ Categories accounting for at least 1.0% of self time.
 
 Callers with the largest contribution to each function's total time. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
 
-##### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |  Time | Caller                              | Location                                          |
-| -----: | ----: | ----------------------------------- | ------------------------------------------------- |
-| 100.0% | 4.16s | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
-
 ##### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
 
 |      % |  Time | Caller         | Location        |
 | -----: | ----: | -------------- | --------------- |
 | 100.0% | 4.16s | `(file scope)` | `./profile.php` |
+
+##### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % |  Time | Caller                              | Location                                          |
+| -----: | ----: | ----------------------------------- | ------------------------------------------------- |
+| 100.0% | 4.16s | `Composer\Console\Application::run` | `./composer/src/Composer/Console/Application.php` |
 
 ##### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
@@ -508,17 +508,17 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ----: | ------------------------------------- | ------------------------------------------------- |
 | 100.0% | 3.69s | `Composer\Console\Application::doRun` | `./composer/src/Composer/Console/Application.php` |
 
-##### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
-
-|      % |  Time | Caller                                                | Location                                            |
-| -----: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 3.69s | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
-
 ##### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
 
 |      % |  Time | Caller                                         | Location                                            |
 | -----: | ----: | ---------------------------------------------- | --------------------------------------------------- |
 | 100.0% | 3.69s | `Symfony\Component\Console\Application::doRun` | `./composer/vendor/symfony/console/Application.php` |
+
+##### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
+
+|      % |  Time | Caller                                                | Location                                            |
+| -----: | ----: | ----------------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 3.69s | `Symfony\Component\Console\Application::doRunCommand` | `./composer/vendor/symfony/console/Application.php` |
 
 ##### `Composer\Autoload\AutoloadGenerator::dump` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`)
 
@@ -570,23 +570,11 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------------------------------------- | ---------------------------------------------- |
 | 100.0% | 769.0ms | `Composer\Pcre\Preg::isMatchStrictGroups` | `./composer/vendor/composer/pcre/src/Preg.php` |
 
-##### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
+##### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
 
-|      % |    Time | Caller                     | Location                              |
-| -----: | ------: | -------------------------- | ------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
-
-##### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
-
-|      % |    Time | Caller                                      | Location                                          |
-| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
-
-##### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |    Time | Caller                                      | Location                                          |
-| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
+|      % |    Time | Caller                                           | Location                                                |
+| -----: | ------: | ------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% | 748.0ms | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
 
 ##### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
 
@@ -594,11 +582,23 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ------------------------------------------ | ------------------------------------------------- |
 | 100.0% | 748.0ms | `Composer\Command\BaseCommand::initialize` | `./composer/src/Composer/Command/BaseCommand.php` |
 
-##### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
+##### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
 
-|      % |    Time | Caller                                           | Location                                                |
-| -----: | ------: | ------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% | 748.0ms | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
+|      % |    Time | Caller                                      | Location                                          |
+| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+##### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % |    Time | Caller                                      | Location                                          |
+| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+
+##### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
+
+|      % |    Time | Caller                     | Location                              |
+| -----: | ------: | -------------------------- | ------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
 
 ##### `Composer\Package\Loader\RootPackageLoader::load` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`)
 
@@ -678,8 +678,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | ----: | ------: | ----------------------------------------------------- | ------------------------------------------------- |
 | 97.2% | 279.0ms | `Composer\Console\Application::doRun`                 | `./composer/src/Composer/Console/Application.php` |
 |  1.4% |   4.0ms | `Composer\Util\Filesystem::filePutContentsIfModified` | `./composer/src/Composer/Util/Filesystem.php`     |
-|  0.7% |   2.0ms | `Composer\Factory::getHomeDir`                        | `./composer/src/Composer/Factory.php`             |
 |  0.7% |   2.0ms | `Composer\Console\Application::__construct`           | `./composer/src/Composer/Console/Application.php` |
+|  0.7% |   2.0ms | `Composer\Factory::getHomeDir`                        | `./composer/src/Composer/Factory.php`             |
 
 ##### `Composer\Pcre\Preg::pregMatch` (`./composer/vendor/composer/pcre/src/Preg.php`)
 
@@ -700,17 +700,18 @@ Callers with the largest contribution to each function's total time. Inlining ca
 | 78.7% | 155.0ms | `Composer\Pcre\Preg::matchAllStrictGroups`              | `./composer/vendor/composer/pcre/src/Preg.php`                         |
 | 21.3% |  42.0ms | `Composer\ClassMapGenerator\PhpFileParser::findClasses` | `./composer/vendor/composer/class-map-generator/src/PhpFileParser.php` |
 
-##### `Symfony\Component\Console\Terminal::readFromProcess` (`./composer/vendor/symfony/console/Terminal.php`)
-
-|      % |    Time | Caller                                               | Location                                         |
-| -----: | ------: | ---------------------------------------------------- | ------------------------------------------------ |
-| 100.0% | 167.0ms | `Symfony\Component\Console\Terminal::getSttyColumns` | `./composer/vendor/symfony/console/Terminal.php` |
-
 ##### `Symfony\Component\Console\Terminal::getSttyColumns` (`./composer/vendor/symfony/console/Terminal.php`)
 
 |      % |    Time | Caller                                                        | Location                                         |
 | -----: | ------: | ------------------------------------------------------------- | ------------------------------------------------ |
 | 100.0% | 167.0ms | `Symfony\Component\Console\Terminal::initDimensionsUsingStty` | `./composer/vendor/symfony/console/Terminal.php` |
+
+##### `Symfony\Component\Console\Terminal::initDimensions` (`./composer/vendor/symfony/console/Terminal.php`)
+
+|     % |    Time | Caller                                          | Location                                         |
+| ----: | ------: | ----------------------------------------------- | ------------------------------------------------ |
+| 96.4% | 161.0ms | `Symfony\Component\Console\Terminal::getHeight` | `./composer/vendor/symfony/console/Terminal.php` |
+|  3.6% |   6.0ms | `Symfony\Component\Console\Terminal::getWidth`  | `./composer/vendor/symfony/console/Terminal.php` |
 
 ##### `Composer\Package\Version\VersionGuesser::versionFromGitTags` (`./composer/src/Composer/Package/Version/VersionGuesser.php`)
 
@@ -744,6 +745,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | <0.1% | 1.0ms | `(file scope)`                                         | `./composer/src/bootstrap.php`                        |
 | <0.1% | 1.0ms | `Symfony\Component\Console\Output\Output::__construct` | `./composer/vendor/symfony/console/Output/Output.php` |
 
+##### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
+
+|      % |  Time | Callee                                       | Location                                            |
+| -----: | ----: | -------------------------------------------- | --------------------------------------------------- |
+| 100.0% | 4.16s | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
+
 ##### `Symfony\Component\Console\Application::run` (`./composer/vendor/symfony/console/Application.php`)
 
 |     % |    Time | Callee                                          | Location                                          |
@@ -751,12 +758,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 96.0% |   3.99s | `Composer\Console\Application::doRun`           | `./composer/src/Composer/Console/Application.php` |
 |  3.9% | 161.0ms | `Symfony\Component\Console\Terminal::getHeight` | `./composer/vendor/symfony/console/Terminal.php`  |
 |  0.1% |   6.0ms | `Symfony\Component\Console\Terminal::getWidth`  | `./composer/vendor/symfony/console/Terminal.php`  |
-
-##### `Composer\Console\Application::run` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |  Time | Callee                                       | Location                                            |
-| -----: | ----: | -------------------------------------------- | --------------------------------------------------- |
-| 100.0% | 4.16s | `Symfony\Component\Console\Application::run` | `./composer/vendor/symfony/console/Application.php` |
 
 ##### `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)
 
@@ -774,18 +775,18 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 99.9% | 3.69s | `Symfony\Component\Console\Application::doRunCommand`  | `./composer/vendor/symfony/console/Application.php` |
 |  0.1% | 2.0ms | `Symfony\Component\Console\Application::getDefinition` | `./composer/vendor/symfony/console/Application.php` |
 
+##### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
+
+|      % |  Time | Callee                                           | Location                                                |
+| -----: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
+| 100.0% | 3.69s | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
+
 ##### `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`)
 
 |     % |    Time | Callee                                          | Location                                                  |
 | ----: | ------: | ----------------------------------------------- | --------------------------------------------------------- |
 | 79.7% |   2.94s | `Composer\Command\DumpAutoloadCommand::execute` | `./composer/src/Composer/Command/DumpAutoloadCommand.php` |
 | 20.3% | 748.0ms | `Composer\Command\BaseCommand::initialize`      | `./composer/src/Composer/Command/BaseCommand.php`         |
-
-##### `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`)
-
-|      % |  Time | Callee                                           | Location                                                |
-| -----: | ----: | ------------------------------------------------ | ------------------------------------------------------- |
-| 100.0% | 3.69s | `Symfony\Component\Console\Command\Command::run` | `./composer/vendor/symfony/console/Command/Command.php` |
 
 ##### `Composer\Autoload\AutoloadGenerator::dump` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`)
 
@@ -851,6 +852,30 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | 63.1% | 485.0ms | `Composer\Pcre\Preg::match`                 | `./composer/vendor/composer/pcre/src/Preg.php` |
 | 18.3% | 141.0ms | `Composer\Pcre\Preg::enforceNonNullMatches` | `./composer/vendor/composer/pcre/src/Preg.php` |
 
+##### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % |    Time | Callee                                      | Location                                          |
+| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
+
+##### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
+
+|      % |    Time | Callee                                      | Location                                          |
+| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
+
+##### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
+
+|      % |    Time | Callee                     | Location                              |
+| -----: | ------: | -------------------------- | ------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
+
+##### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
+
+|      % |    Time | Callee                             | Location                              |
+| -----: | ------: | ---------------------------------- | ------------------------------------- |
+| 100.0% | 748.0ms | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
+
 ##### `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`)
 
 |     % |    Time | Callee                                            | Location                                                       |
@@ -860,30 +885,6 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |  0.7% |   5.0ms | `Composer\Factory::createHttpDownloader`          | `./composer/src/Composer/Factory.php`                          |
 |  0.4% |   3.0ms | `Composer\Factory::createConfig`                  | `./composer/src/Composer/Factory.php`                          |
 |  0.3% |   2.0ms | `Composer\Autoload\ClassLoader::loadClass`        | `./composer/vendor/composer/ClassLoader.php`                   |
-
-##### `Composer\Factory::create` (`./composer/src/Composer/Factory.php`)
-
-|      % |    Time | Callee                             | Location                              |
-| -----: | ------: | ---------------------------------- | ------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Factory::createComposer` | `./composer/src/Composer/Factory.php` |
-
-##### `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`)
-
-|      % |    Time | Callee                     | Location                              |
-| -----: | ------: | -------------------------- | ------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Factory::create` | `./composer/src/Composer/Factory.php` |
-
-##### `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % |    Time | Callee                                      | Location                                          |
-| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Console\Application::getComposer` | `./composer/src/Composer/Console/Application.php` |
-
-##### `Composer\Command\BaseCommand::initialize` (`./composer/src/Composer/Command/BaseCommand.php`)
-
-|      % |    Time | Callee                                      | Location                                          |
-| -----: | ------: | ------------------------------------------- | ------------------------------------------------- |
-| 100.0% | 748.0ms | `Composer\Command\BaseCommand::tryComposer` | `./composer/src/Composer/Command/BaseCommand.php` |
 
 ##### `Composer\Package\Loader\RootPackageLoader::load` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`)
 
@@ -938,9 +939,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 |     % |    Time | Callee                                            | Location                                        |
 | ----: | ------: | ------------------------------------------------- | ----------------------------------------------- |
 | 99.2% | 645.0ms | `Symfony\Component\Process\Process::readPipes`    | `./composer/vendor/symfony/process/Process.php` |
+|  0.2% |   1.0ms | `Symfony\Component\Process\Process::checkTimeout` | `./composer/vendor/symfony/process/Process.php` |
 |  0.2% |   1.0ms | `Symfony\Component\Process\Process::isRunning`    | `./composer/vendor/symfony/process/Process.php` |
 |  0.2% |   1.0ms | `Symfony\Component\Process\Process::updateStatus` | `./composer/vendor/symfony/process/Process.php` |
-|  0.2% |   1.0ms | `Symfony\Component\Process\Process::checkTimeout` | `./composer/vendor/symfony/process/Process.php` |
 
 ##### `Symfony\Component\Process\Process::readPipes` (`./composer/vendor/symfony/process/Process.php`)
 
@@ -991,6 +992,12 @@ Callees with the largest contribution to each function's total time. Inlining ca
 | -----: | ------: | ----------------------------------------------------- | ------------------------------------------------ |
 | 100.0% | 167.0ms | `Symfony\Component\Console\Terminal::readFromProcess` | `./composer/vendor/symfony/console/Terminal.php` |
 
+##### `Symfony\Component\Console\Terminal::initDimensions` (`./composer/vendor/symfony/console/Terminal.php`)
+
+|      % |    Time | Callee                                                        | Location                                         |
+| -----: | ------: | ------------------------------------------------------------- | ------------------------------------------------ |
+| 100.0% | 167.0ms | `Symfony\Component\Console\Terminal::initDimensionsUsingStty` | `./composer/vendor/symfony/console/Terminal.php` |
+
 ##### `Composer\Package\Version\VersionGuesser::versionFromGitTags` (`./composer/src/Composer/Package/Version/VersionGuesser.php`)
 
 |      % |    Time | Callee                                   | Location                                           |
@@ -1037,5 +1044,5 @@ Common call stack: `Symfony\Component\Console\Application::run` (`./composer/ven
 |  1.8% |  77.0ms | `Composer\ClassMapGenerator\ClassMapGenerator::scanPaths` (`./composer/vendor/composer/class-map-generator/src/ClassMapGenerator.php`) ← `Composer\Autoload\AutoloadGenerator::dump` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`) ← `Composer\Command\DumpAutoloadCommand::execute` (`./composer/src/Composer/Command/DumpAutoloadCommand.php`) ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 |  1.8% |  75.0ms | `Composer\Pcre\Preg::checkOffsetCapture` (`./composer/vendor/composer/pcre/src/Preg.php`) ← `Composer\Pcre\Preg::match` ← `Composer\Pcre\Preg::matchStrictGroups` ← `Composer\Pcre\Preg::isMatchStrictGroups` ← `Composer\ClassMapGenerator\PhpFileCleaner::match` (`./composer/vendor/composer/class-map-generator/src/PhpFileCleaner.php`) ← `Composer\ClassMapGenerator\PhpFileCleaner::clean` ← `Composer\ClassMapGenerator\PhpFileParser::findClasses` (`./composer/vendor/composer/class-map-generator/src/PhpFileParser.php`) ← `Composer\ClassMapGenerator\ClassMapGenerator::scanPaths` (`./composer/vendor/composer/class-map-generator/src/ClassMapGenerator.php`) ← `Composer\Autoload\AutoloadGenerator::dump` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`) ← `Composer\Command\DumpAutoloadCommand::execute` (`./composer/src/Composer/Command/DumpAutoloadCommand.php`) ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                                                                                                                                                                                                                                                                                           |
 |  1.3% |  56.0ms | `Symfony\Component\Process\Pipes\UnixPipes::readAndWrite` (`./composer/vendor/symfony/process/Pipes/UnixPipes.php`) ← `Symfony\Component\Process\Process::readPipes` (`./composer/vendor/symfony/process/Process.php`) ← `Symfony\Component\Process\Process::wait` ← `Symfony\Component\Process\Process::run` ← `Composer\Util\ProcessExecutor::runProcess` (`./composer/src/Composer/Util/ProcessExecutor.php`) ← `Composer\Util\ProcessExecutor::doExecute` ← `Composer\Util\ProcessExecutor::execute` ← `Composer\Package\Version\VersionGuesser::guessSvnVersion` (`./composer/src/Composer/Package/Version/VersionGuesser.php`) ← `Composer\Package\Version\VersionGuesser::guessVersion` ← `Composer\Package\Loader\RootPackageLoader::load` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`) ← `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`) ← `Composer\Factory::create` ← `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`) ← `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`) ← `Composer\Command\BaseCommand::initialize` ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                 |
-|  1.3% |  55.0ms | `Symfony\Component\Process\Pipes\UnixPipes::readAndWrite` (`./composer/vendor/symfony/process/Pipes/UnixPipes.php`) ← `Symfony\Component\Process\Process::readPipes` (`./composer/vendor/symfony/process/Process.php`) ← `Symfony\Component\Process\Process::wait` ← `Symfony\Component\Process\Process::run` ← `Composer\Util\ProcessExecutor::runProcess` (`./composer/src/Composer/Util/ProcessExecutor.php`) ← `Composer\Util\ProcessExecutor::doExecute` ← `Composer\Util\ProcessExecutor::execute` ← `Composer\Package\Version\VersionGuesser::guessHgVersion` (`./composer/src/Composer/Package/Version/VersionGuesser.php`) ← `Composer\Package\Version\VersionGuesser::guessVersion` ← `Composer\Package\Loader\RootPackageLoader::load` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`) ← `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`) ← `Composer\Factory::create` ← `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`) ← `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`) ← `Composer\Command\BaseCommand::initialize` ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                  |
 |  1.3% |  55.0ms | `Symfony\Component\Finder\Iterator\RecursiveDirectoryIterator::hasChildren` (`./composer/vendor/symfony/finder/Iterator/RecursiveDirectoryIterator.php`) ← `Symfony\Component\Finder\Iterator\ExcludeDirectoryFilterIterator::hasChildren` (`./composer/vendor/symfony/finder/Iterator/ExcludeDirectoryFilterIterator.php`) ← `Composer\ClassMapGenerator\ClassMapGenerator::scanPaths` (`./composer/vendor/composer/class-map-generator/src/ClassMapGenerator.php`) ← `Composer\Autoload\AutoloadGenerator::dump` (`./composer/src/Composer/Autoload/AutoloadGenerator.php`) ← `Composer\Command\DumpAutoloadCommand::execute` (`./composer/src/Composer/Command/DumpAutoloadCommand.php`) ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|  1.3% |  55.0ms | `Symfony\Component\Process\Pipes\UnixPipes::readAndWrite` (`./composer/vendor/symfony/process/Pipes/UnixPipes.php`) ← `Symfony\Component\Process\Process::readPipes` (`./composer/vendor/symfony/process/Process.php`) ← `Symfony\Component\Process\Process::wait` ← `Symfony\Component\Process\Process::run` ← `Composer\Util\ProcessExecutor::runProcess` (`./composer/src/Composer/Util/ProcessExecutor.php`) ← `Composer\Util\ProcessExecutor::doExecute` ← `Composer\Util\ProcessExecutor::execute` ← `Composer\Package\Version\VersionGuesser::guessHgVersion` (`./composer/src/Composer/Package/Version/VersionGuesser.php`) ← `Composer\Package\Version\VersionGuesser::guessVersion` ← `Composer\Package\Loader\RootPackageLoader::load` (`./composer/src/Composer/Package/Loader/RootPackageLoader.php`) ← `Composer\Factory::createComposer` (`./composer/src/Composer/Factory.php`) ← `Composer\Factory::create` ← `Composer\Console\Application::getComposer` (`./composer/src/Composer/Console/Application.php`) ← `Composer\Command\BaseCommand::tryComposer` (`./composer/src/Composer/Command/BaseCommand.php`) ← `Composer\Command\BaseCommand::initialize` ← `Symfony\Component\Console\Command\Command::run` (`./composer/vendor/symfony/console/Command/Command.php`) ← `Symfony\Component\Console\Application::doRunCommand` (`./composer/vendor/symfony/console/Application.php`) ← `Symfony\Component\Console\Application::doRun` ← `Composer\Console\Application::doRun` (`./composer/src/Composer/Console/Application.php`)                                                                  |

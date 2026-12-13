@@ -72,21 +72,21 @@ Functions with the largest increase in time spent within the function body, excl
 |     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1`          | `zstd_preSplit.c` |
 | +133.3% |  +4.00ms |  <0.1% → 0.1% |     3.0ms → 7.0ms |           3 → 7 | `ZSTD_XXH64_update`                 | `xxhash.h`        |
 |  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1`                    | `zstd_opt.c`      |
-|  +50.0% |  +3.00ms |  <0.1% → 0.1% |     6.0ms → 9.0ms |           6 → 9 | `unknown (libc.so.6)`               | `<unknown>`       |
 |  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost`              | `zstd_opt.c`      |
 |     new |  +3.00ms |  0.0% → <0.1% |       0ms → 3.0ms |           0 → 3 | `ZSTD_splitBlock`                   | `zstd_preSplit.c` |
+|  +50.0% |  +3.00ms |  <0.1% → 0.1% |     6.0ms → 9.0ms |           6 → 9 | `unknown (libc.so.6)`               | `<unknown>`       |
 |   +1.7% |  +2.00ms |          1.0% | 115.0ms → 117.0ms |       115 → 117 | `ZSTD_litLengthPrice`               | `zstd_opt.c`      |
 |  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate` | `zstd_opt.c`      |
-|   +4.2% |  +1.00ms |          0.2% |   24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c`      |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_writeCTable_wksp`              | `huf_compress.c`  |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_optimalTableLog`               | `huf_compress.c`  |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `folio_add_lru_vma ([kernel])`      | `<unknown>`       |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `get_page_from_freelist ([kernel])` | `<unknown>`       |
 |     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `FSE_compress_usingCTable_generic`  | `fse_compress.c`  |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `folios_put_refs ([kernel])`        | `<unknown>`       |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `caches_clean_inval_pou ([kernel])` | `<unknown>`       |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_optimalTableLog`               | `huf_compress.c`  |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_writeCTable_wksp`              | `huf_compress.c`  |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
+|   +4.2% |  +1.00ms |          0.2% |   24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c`      |
 |     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `__arm64_sys_write ([kernel])`      | `<unknown>`       |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `caches_clean_inval_pou ([kernel])` | `<unknown>`       |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `folio_add_lru_vma ([kernel])`      | `<unknown>`       |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `folios_put_refs ([kernel])`        | `<unknown>`       |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `get_page_from_freelist ([kernel])` | `<unknown>`       |
 
 ##### Ours
 
@@ -101,11 +101,11 @@ Functions with the largest increase in time spent within the function body, excl
 |     new |  +3.00ms |  0.0% → <0.1% |       0ms → 3.0ms |           0 → 3 | `ZSTD_splitBlock`                   | `zstd_preSplit.c` |
 |   +1.7% |  +2.00ms |          1.0% | 115.0ms → 117.0ms |       115 → 117 | `ZSTD_litLengthPrice`               | `zstd_opt.c`      |
 |  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate` | `zstd_opt.c`      |
-|   +4.2% |  +1.00ms |          0.2% |   24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c`      |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_writeCTable_wksp`              | `huf_compress.c`  |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_optimalTableLog`               | `huf_compress.c`  |
 |     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `FSE_compress_usingCTable_generic`  | `fse_compress.c`  |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_optimalTableLog`               | `huf_compress.c`  |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_writeCTable_wksp`              | `huf_compress.c`  |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
+|   +4.2% |  +1.00ms |          0.2% |   24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c`      |
 
 #### Improvements
 
@@ -121,18 +121,18 @@ Functions with the largest decrease in time spent within the function body, excl
 |  -33.3% |  -3.00ms |  0.1% → <0.1% |   9.0ms → 6.0ms |         9 → 6 | `__arch_copy_to_user ([kernel])`         | `<unknown>`                 |
 | removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `FSE_writeNCount_generic`                | `fse_compress.c`            |
 |  -28.6% |  -2.00ms |  0.1% → <0.1% |   7.0ms → 5.0ms |         7 → 5 | `ZSTD_seqToCodes`                        | `zstd_compress.c`           |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `count_memcg_events ([kernel])`          | `<unknown>`                 |
-|  -25.0% |  -1.00ms |         <0.1% |   4.0ms → 3.0ms |         4 → 3 | `clear_page ([kernel])`                  | `<unknown>`                 |
 | removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `ZSTD_deriveBlockSplitsHelper`           | `zstd_compress.c`           |
 |  -12.5% |  -1.00ms |          0.1% |   8.0ms → 7.0ms |         8 → 7 | `ZSTD_encodeSequences`                   | `zstd_compress_sequences.c` |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `htab_map_hash ([kernel])`               | `<unknown>`                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `handle_softirqs ([kernel])`             | `<unknown>`                 |
 | removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `__pthread_mutex_lock (libc.so.6)`       | `<unknown>`                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `kthread_blkcg ([kernel])`               | `<unknown>`                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `bio_add_page ([kernel])`                | `<unknown>`                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `el0_svc ([kernel])`                     | `<unknown>`                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `folio_add_file_rmap_ptes ([kernel])`    | `<unknown>`                 |
 | removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `_raw_spin_unlock_irqrestore ([kernel])` | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `bio_add_page ([kernel])`                | `<unknown>`                 |
+|  -25.0% |  -1.00ms |         <0.1% |   4.0ms → 3.0ms |         4 → 3 | `clear_page ([kernel])`                  | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `count_memcg_events ([kernel])`          | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `el0_svc ([kernel])`                     | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `filemap_get_read_batch ([kernel])`      | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `finish_task_switch.isra.0 ([kernel])`   | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `folio_add_file_rmap_ptes ([kernel])`    | `<unknown>`                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `handle_softirqs ([kernel])`             | `<unknown>`                 |
 
 ##### Ours
 
@@ -224,6 +224,30 @@ Lines with the largest change in contribution to each function's self time.
 | removed | -4.00ms |  80.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `zstd_opt.c:1028` |
 | removed | -1.00ms |  20.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `zstd_opt.c:1044` |
 
+##### `FSE_compress_usingCTable_generic` (`fse_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Location             |
+| -----: | ------: | ------------: | ----------: | ------: | -------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `fse_compress.c:599` |
+
+##### `HUF_optimalTableLog` (`huf_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Location              |
+| -----: | ------: | ------------: | ----------: | ------: | --------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `huf_compress.c:1292` |
+
+##### `HUF_writeCTable_wksp` (`huf_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Location             |
+| -----: | ------: | ------------: | ----------: | ------: | -------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `huf_compress.c:274` |
+
+##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Location               |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `zstd_compress.c:4122` |
+
 ##### `ZSTD_insertAndFindFirstIndexHash3` (`zstd_opt.c`)
 
 |  Change |   Delta |             % |           Time | Samples | Location         |
@@ -232,30 +256,6 @@ Lines with the largest change in contribution to each function's self time.
 |  -60.0% | -3.00ms |  20.8% → 8.0% |  5.0ms → 2.0ms |   5 → 2 | `zstd_opt.c:423` |
 |  -60.0% | -3.00ms |  20.8% → 8.0% |  5.0ms → 2.0ms |   5 → 2 | `zstd_opt.c:430` |
 |  +25.0% | +2.00ms | 33.3% → 40.0% | 8.0ms → 10.0ms |  8 → 10 | `zstd_opt.c:424` |
-
-##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Location               |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `zstd_compress.c:4122` |
-
-##### `HUF_writeCTable_wksp` (`huf_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Location             |
-| -----: | ------: | ------------: | ----------: | ------: | -------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `huf_compress.c:274` |
-
-##### `HUF_optimalTableLog` (`huf_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Location              |
-| -----: | ------: | ------------: | ----------: | ------: | --------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `huf_compress.c:1292` |
-
-##### `FSE_compress_usingCTable_generic` (`fse_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Location             |
-| -----: | ------: | ------------: | ----------: | ------: | -------------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `fse_compress.c:599` |
 
 ##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
 
@@ -360,13 +360,6 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | --------------: | ------: | ------------------------------- | ------------ |
 | +14.8% | +4.00ms | 100.0% | 27.0ms → 31.0ms | 27 → 31 | `ZSTD_btGetAllMatches_noDict_3` | `zstd_opt.c` |
 
-##### `unknown (libc.so.6)` (`<unknown>`)
-
-|  Change |   Delta |             % |          Time | Samples | Caller                              | Location          |
-| ------: | ------: | ------------: | ------------: | ------: | ----------------------------------- | ----------------- |
-| +166.7% | +5.00ms | 50.0% → 88.9% | 3.0ms → 8.0ms |   3 → 8 | `ZSTD_compressStream2`              | `zstd_compress.c` |
-| removed | -2.00ms |  33.3% → 0.0% |   2.0ms → 0ms |   2 → 0 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c` |
-
 ##### `ZSTD_rawLiteralsCost` (`zstd_opt.c`)
 
 | Change |   Delta |      % |            Time | Samples | Caller               | Location          |
@@ -378,6 +371,13 @@ Callers with the largest change in contribution to each function's self time. In
 | Change |   Delta |             % |        Time | Samples | Caller                           | Location          |
 | -----: | ------: | ------------: | ----------: | ------: | -------------------------------- | ----------------- |
 |    new | +3.00ms | 0.0% → 100.0% | 0ms → 3.0ms |   0 → 3 | `ZSTD_compressContinue_internal` | `zstd_compress.c` |
+
+##### `unknown (libc.so.6)` (`<unknown>`)
+
+|  Change |   Delta |             % |          Time | Samples | Caller                              | Location          |
+| ------: | ------: | ------------: | ------------: | ------: | ----------------------------------- | ----------------- |
+| +166.7% | +5.00ms | 50.0% → 88.9% | 3.0ms → 8.0ms |   3 → 8 | `ZSTD_compressStream2`              | `zstd_compress.c` |
+| removed | -2.00ms |  33.3% → 0.0% |   2.0ms → 0ms |   2 → 0 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c` |
 
 ##### `ZSTD_litLengthPrice` (`zstd_opt.c`)
 
@@ -391,23 +391,11 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | ------------: | ------: | -------------------- | ----------------- |
 | +40.0% | +2.00ms | 100.0% | 5.0ms → 7.0ms |   5 → 7 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
 
-##### `ZSTD_insertAndFindFirstIndexHash3` (`zstd_opt.c`)
+##### `FSE_compress_usingCTable_generic` (`fse_compress.c`)
 
-| Change |   Delta |      % |            Time | Samples | Caller                    | Location     |
-| -----: | ------: | -----: | --------------: | ------: | ------------------------- | ------------ |
-|  +4.2% | +1.00ms | 100.0% | 24.0ms → 25.0ms | 24 → 25 | `ZSTD_compressBlock_opt2` | `zstd_opt.c` |
-
-##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Caller                           | Location          |
-| -----: | ------: | ------------: | ----------: | ------: | -------------------------------- | ----------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `ZSTD_compressContinue_internal` | `zstd_compress.c` |
-
-##### `HUF_writeCTable_wksp` (`huf_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Caller                | Location         |
-| -----: | ------: | ------------: | ----------: | ------: | --------------------- | ---------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `HUF_optimalTableLog` | `huf_compress.c` |
+| Change |   Delta |             % |        Time | Samples | Caller                 | Location         |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------------- | ---------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `HUF_writeCTable_wksp` | `huf_compress.c` |
 
 ##### `HUF_optimalTableLog` (`huf_compress.c`)
 
@@ -415,29 +403,29 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | ----------------------------- | ----------------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
 
-##### `folio_add_lru_vma ([kernel])` (`<unknown>`)
+##### `HUF_writeCTable_wksp` (`huf_compress.c`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                         | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ------------------------------ | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__handle_mm_fault ([kernel])` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller                | Location         |
+| -----: | ------: | ------------: | ----------: | ------: | --------------------- | ---------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `HUF_optimalTableLog` | `huf_compress.c` |
 
-##### `get_page_from_freelist ([kernel])` (`<unknown>`)
+##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                                   | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------------------------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__alloc_frozen_pages_noprof ([kernel])` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller                           | Location          |
+| -----: | ------: | ------------: | ----------: | ------: | -------------------------------- | ----------------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `ZSTD_compressContinue_internal` | `zstd_compress.c` |
 
-##### `FSE_compress_usingCTable_generic` (`fse_compress.c`)
+##### `ZSTD_insertAndFindFirstIndexHash3` (`zstd_opt.c`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                 | Location         |
-| -----: | ------: | ------------: | ----------: | ------: | ---------------------- | ---------------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `HUF_writeCTable_wksp` | `huf_compress.c` |
+| Change |   Delta |      % |            Time | Samples | Caller                    | Location     |
+| -----: | ------: | -----: | --------------: | ------: | ------------------------- | ------------ |
+|  +4.2% | +1.00ms | 100.0% | 24.0ms → 25.0ms | 24 → 25 | `ZSTD_compressBlock_opt2` | `zstd_opt.c` |
 
-##### `folios_put_refs ([kernel])` (`<unknown>`)
+##### `__arm64_sys_write ([kernel])` (`<unknown>`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                                  | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | --------------------------------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__folio_batch_add_and_move ([kernel])` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller                  | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `do_el0_svc ([kernel])` | `<unknown>` |
 
 ##### `caches_clean_inval_pou ([kernel])` (`<unknown>`)
 
@@ -445,11 +433,23 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ----------: | ------: | --------------------------------- | ----------- |
 |    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__sync_icache_dcache ([kernel])` | `<unknown>` |
 
-##### `__arm64_sys_write ([kernel])` (`<unknown>`)
+##### `folio_add_lru_vma ([kernel])` (`<unknown>`)
 
-| Change |   Delta |             % |        Time | Samples | Caller                  | Location    |
-| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ----------- |
-|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `do_el0_svc ([kernel])` | `<unknown>` |
+| Change |   Delta |             % |        Time | Samples | Caller                         | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ------------------------------ | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__handle_mm_fault ([kernel])` | `<unknown>` |
+
+##### `folios_put_refs ([kernel])` (`<unknown>`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                                  | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | --------------------------------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__folio_batch_add_and_move ([kernel])` | `<unknown>` |
+
+##### `get_page_from_freelist ([kernel])` (`<unknown>`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                                   | Location    |
+| -----: | ------: | ------------: | ----------: | ------: | ---------------------------------------- | ----------- |
+|    new | +1.00ms | 0.0% → 100.0% | 0ms → 1.0ms |   0 → 1 | `__alloc_frozen_pages_noprof ([kernel])` | `<unknown>` |
 
 ##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
 
@@ -503,18 +503,6 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | ------------: | ------------: | ------: | ----------------------------- | ----------------- |
 | -40.0% | -2.00ms | 71.4% → 60.0% | 5.0ms → 3.0ms |   5 → 3 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
 
-##### `count_memcg_events ([kernel])` (`<unknown>`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                       | Location    |
-| ------: | ------: | ------------: | ----------: | ------: | ---------------------------- | ----------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `handle_mm_fault ([kernel])` | `<unknown>` |
-
-##### `clear_page ([kernel])` (`<unknown>`)
-
-| Change |   Delta |             % |          Time | Samples | Caller                                | Location    |
-| -----: | ------: | ------------: | ------------: | ------: | ------------------------------------- | ----------- |
-| -33.3% | -1.00ms | 75.0% → 66.7% | 3.0ms → 2.0ms |   3 → 2 | `vma_alloc_anon_folio_pmd ([kernel])` | `<unknown>` |
-
 ##### `ZSTD_deriveBlockSplitsHelper` (`zstd_compress.c`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                           | Location          |
@@ -527,29 +515,17 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | ------: | -----: | ------------: | ------: | --------------------------------------- | ----------------- |
 | -12.5% | -1.00ms | 100.0% | 8.0ms → 7.0ms |   8 → 7 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
 
-##### `htab_map_hash ([kernel])` (`<unknown>`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                                            | Location    |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------------------------------- | ----------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `bpf_prog_197ceaf961e0cb1e_trace_task ([kernel])` | `<unknown>` |
-
-##### `handle_softirqs ([kernel])` (`<unknown>`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                    | Location    |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ----------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `__do_softirq ([kernel])` | `<unknown>` |
-
 ##### `__pthread_mutex_lock (libc.so.6)` (`<unknown>`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                  | Location           |
 | ------: | ------: | ------------: | ----------: | ------: | ----------------------- | ------------------ |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `AIO_IOPool_acquireJob` | `fileio_asyncio.c` |
 
-##### `kthread_blkcg ([kernel])` (`<unknown>`)
+##### `_raw_spin_unlock_irqrestore ([kernel])` (`<unknown>`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller                                 | Location    |
-| ------: | ------: | ------------: | ----------: | ------: | -------------------------------------- | ----------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `__folio_throttle_swaprate ([kernel])` | `<unknown>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                 | Location    |
+| ------: | ------: | ------------: | ----------: | ------: | ---------------------- | ----------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `wake_up_q ([kernel])` | `<unknown>` |
 
 ##### `bio_add_page ([kernel])` (`<unknown>`)
 
@@ -557,11 +533,35 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | -------------------------- | ----------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `bio_add_folio ([kernel])` | `<unknown>` |
 
+##### `clear_page ([kernel])` (`<unknown>`)
+
+| Change |   Delta |             % |          Time | Samples | Caller                                | Location    |
+| -----: | ------: | ------------: | ------------: | ------: | ------------------------------------- | ----------- |
+| -33.3% | -1.00ms | 75.0% → 66.7% | 3.0ms → 2.0ms |   3 → 2 | `vma_alloc_anon_folio_pmd ([kernel])` | `<unknown>` |
+
+##### `count_memcg_events ([kernel])` (`<unknown>`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                       | Location    |
+| ------: | ------: | ------------: | ----------: | ------: | ---------------------------- | ----------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `handle_mm_fault ([kernel])` | `<unknown>` |
+
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                            | Location    |
 | ------: | ------: | ------------: | ----------: | ------: | --------------------------------- | ----------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `filemap_get_read_batch ([kernel])` (`<unknown>`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                         | Location    |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------------ | ----------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `filemap_get_pages ([kernel])` | `<unknown>` |
+
+##### `finish_task_switch.isra.0 ([kernel])` (`<unknown>`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                  | Location    |
+| ------: | ------: | ------------: | ----------: | ------: | ----------------------- | ----------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `__schedule ([kernel])` | `<unknown>` |
 
 ##### `folio_add_file_rmap_ptes ([kernel])` (`<unknown>`)
 
@@ -569,11 +569,11 @@ Callers with the largest change in contribution to each function's self time. In
 | ------: | ------: | ------------: | ----------: | ------: | ------------------------------ | ----------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `filemap_map_pages ([kernel])` | `<unknown>` |
 
-##### `_raw_spin_unlock_irqrestore ([kernel])` (`<unknown>`)
+##### `handle_softirqs ([kernel])` (`<unknown>`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller                 | Location    |
-| ------: | ------: | ------------: | ----------: | ------: | ---------------------- | ----------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `wake_up_q ([kernel])` | `<unknown>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                    | Location    |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ----------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `__do_softirq ([kernel])` | `<unknown>` |
 
 ### Total time
 
@@ -583,53 +583,53 @@ Every value includes callees.
 
 Functions with the largest increase in time spent within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-|  Change |    Delta |             % |              Time |         Samples | Function                                | Location            |
-| ------: | -------: | ------------: | ----------------: | --------------: | --------------------------------------- | ------------------- |
-|   +0.2% | +20.00ms | 84.2% → 84.4% |   10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`         | `zstd_opt.c`        |
-|     new | +15.00ms |   0.0% → 0.1% |      0ms → 15.0ms |          0 → 15 | `ZSTD_entropyCompressSeqStore`          | `zstd_compress.c`   |
-|     new | +11.00ms |   0.0% → 0.1% |      0ms → 11.0ms |          0 → 11 | `ZSTD_splitBlock`                       | `zstd_preSplit.c`   |
-|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,982 → 11,991 | `ZSTDMT_compressionJob`                 | `zstdmt_compress.c` |
-|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,976 → 11,985 | `ZSTD_compressContinue_internal`        | `zstd_compress.c`   |
-| +200.0% |  +8.00ms |  <0.1% → 0.1% |    4.0ms → 12.0ms |          4 → 12 | `HIST_count_parallel_wksp`              | `hist.c`            |
-|     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1`              | `zstd_preSplit.c`   |
-|     ~0% |  +6.00ms |        100.0% |   12.00s → 12.01s | 12,003 → 12,009 | `unknown (libc.so.6)`                   | `<unknown>`         |
-| +133.3% |  +4.00ms |  <0.1% → 0.1% |     3.0ms → 7.0ms |           3 → 7 | `ZSTD_XXH64_update`                     | `xxhash.h`          |
-|  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1`                        | `zstd_opt.c`        |
-|     ~0% |  +3.00ms |         99.9% |            12.00s | 11,996 → 11,999 | `POOL_thread`                           | `pool.c`            |
-|  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost`                  | `zstd_opt.c`        |
-|  +23.1% |  +3.00ms |          0.1% |   13.0ms → 16.0ms |         13 → 16 | `ZSTD_compressSeqStore_singleBlock`     | `zstd_compress.c`   |
-|  +50.0% |  +3.00ms |  <0.1% → 0.1% |     6.0ms → 9.0ms |           6 → 9 | `ZSTD_compressStream2`                  | `zstd_compress.c`   |
-|  +42.9% |  +3.00ms |          0.1% |    7.0ms → 10.0ms |          7 → 10 | `__libc_start_main (libc.so.6)`         | `<unknown>`         |
-|  +42.9% |  +3.00ms |          0.1% |    7.0ms → 10.0ms |          7 → 10 | `_start (zstd)`                         | `<unknown>`         |
-|   +1.7% |  +2.00ms |          1.0% | 115.0ms → 117.0ms |       115 → 117 | `ZSTD_litLengthPrice`                   | `zstd_opt.c`        |
-|  +15.4% |  +2.00ms |          0.1% |   13.0ms → 15.0ms |         13 → 15 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c`   |
-|  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate`     | `zstd_opt.c`        |
-|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename_srcFile`          | `fileio.c`          |
+|  Change |    Delta |             % |            Time |         Samples | Function                            | Location            |
+| ------: | -------: | ------------: | --------------: | --------------: | ----------------------------------- | ------------------- |
+|   +0.2% | +20.00ms | 84.2% → 84.4% | 10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`     | `zstd_opt.c`        |
+|     new | +15.00ms |   0.0% → 0.1% |    0ms → 15.0ms |          0 → 15 | `ZSTD_entropyCompressSeqStore`      | `zstd_compress.c`   |
+|     new | +11.00ms |   0.0% → 0.1% |    0ms → 11.0ms |          0 → 11 | `ZSTD_splitBlock`                   | `zstd_preSplit.c`   |
+|   +0.1% |  +9.00ms |         99.8% | 11.98s → 11.99s | 11,982 → 11,991 | `ZSTDMT_compressionJob`             | `zstdmt_compress.c` |
+|   +0.1% |  +9.00ms |         99.8% | 11.98s → 11.99s | 11,976 → 11,985 | `ZSTD_compressContinue_internal`    | `zstd_compress.c`   |
+| +200.0% |  +8.00ms |  <0.1% → 0.1% |  4.0ms → 12.0ms |          4 → 12 | `HIST_count_parallel_wksp`          | `hist.c`            |
+|     new |  +8.00ms |   0.0% → 0.1% |     0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1`          | `zstd_preSplit.c`   |
+|     ~0% |  +6.00ms |        100.0% | 12.00s → 12.01s | 12,003 → 12,009 | `unknown (libc.so.6)`               | `<unknown>`         |
+| +133.3% |  +4.00ms |  <0.1% → 0.1% |   3.0ms → 7.0ms |           3 → 7 | `ZSTD_XXH64_update`                 | `xxhash.h`          |
+|  +14.8% |  +4.00ms |   0.2% → 0.3% | 27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1`                    | `zstd_opt.c`        |
+|     ~0% |  +3.00ms |         99.9% |          12.00s | 11,996 → 11,999 | `POOL_thread`                       | `pool.c`            |
+|  +23.1% |  +3.00ms |          0.1% | 13.0ms → 16.0ms |         13 → 16 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c`   |
+|  +50.0% |  +3.00ms |  <0.1% → 0.1% |   6.0ms → 9.0ms |           6 → 9 | `ZSTD_compressStream2`              | `zstd_compress.c`   |
+|  +10.7% |  +3.00ms |   0.2% → 0.3% | 28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost`              | `zstd_opt.c`        |
+|  +42.9% |  +3.00ms |          0.1% |  7.0ms → 10.0ms |          7 → 10 | `__libc_start_main (libc.so.6)`     | `<unknown>`         |
+|  +42.9% |  +3.00ms |          0.1% |  7.0ms → 10.0ms |          7 → 10 | `_start (zstd)`                     | `<unknown>`         |
+|  +28.6% |  +2.00ms |          0.1% |   7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename`              | `fileio.c`          |
+|  +28.6% |  +2.00ms |          0.1% |   7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename_srcFile`      | `fileio.c`          |
+|     new |  +2.00ms |  0.0% → <0.1% |     0ms → 2.0ms |           0 → 2 | `HUF_compress4X_repeat`             | `huf_compress.c`    |
+|     new |  +2.00ms |  0.0% → <0.1% |     0ms → 2.0ms |           0 → 2 | `HUF_compress_internal`             | `huf_compress.c`    |
 
 ##### Ours
 
-|  Change |    Delta |             % |              Time |         Samples | Function                                | Location            |
-| ------: | -------: | ------------: | ----------------: | --------------: | --------------------------------------- | ------------------- |
-|   +0.2% | +20.00ms | 84.2% → 84.4% |   10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`         | `zstd_opt.c`        |
-|     new | +15.00ms |   0.0% → 0.1% |      0ms → 15.0ms |          0 → 15 | `ZSTD_entropyCompressSeqStore`          | `zstd_compress.c`   |
-|     new | +11.00ms |   0.0% → 0.1% |      0ms → 11.0ms |          0 → 11 | `ZSTD_splitBlock`                       | `zstd_preSplit.c`   |
-|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,982 → 11,991 | `ZSTDMT_compressionJob`                 | `zstdmt_compress.c` |
-|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,976 → 11,985 | `ZSTD_compressContinue_internal`        | `zstd_compress.c`   |
-| +200.0% |  +8.00ms |  <0.1% → 0.1% |    4.0ms → 12.0ms |          4 → 12 | `HIST_count_parallel_wksp`              | `hist.c`            |
-|     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1`              | `zstd_preSplit.c`   |
-| +133.3% |  +4.00ms |  <0.1% → 0.1% |     3.0ms → 7.0ms |           3 → 7 | `ZSTD_XXH64_update`                     | `xxhash.h`          |
-|  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1`                        | `zstd_opt.c`        |
-|     ~0% |  +3.00ms |         99.9% |            12.00s | 11,996 → 11,999 | `POOL_thread`                           | `pool.c`            |
-|  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost`                  | `zstd_opt.c`        |
-|  +23.1% |  +3.00ms |          0.1% |   13.0ms → 16.0ms |         13 → 16 | `ZSTD_compressSeqStore_singleBlock`     | `zstd_compress.c`   |
-|  +50.0% |  +3.00ms |  <0.1% → 0.1% |     6.0ms → 9.0ms |           6 → 9 | `ZSTD_compressStream2`                  | `zstd_compress.c`   |
-|   +1.7% |  +2.00ms |          1.0% | 115.0ms → 117.0ms |       115 → 117 | `ZSTD_litLengthPrice`                   | `zstd_opt.c`        |
-|  +15.4% |  +2.00ms |          0.1% |   13.0ms → 15.0ms |         13 → 15 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c`   |
-|  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate`     | `zstd_opt.c`        |
-|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename_srcFile`          | `fileio.c`          |
-|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename`                  | `fileio.c`          |
-|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `main`                                  | `zstdcli.c`         |
-|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `HUF_compress_internal`                 | `huf_compress.c`    |
+|  Change |    Delta |             % |              Time |         Samples | Function                                | Location                   |
+| ------: | -------: | ------------: | ----------------: | --------------: | --------------------------------------- | -------------------------- |
+|   +0.2% | +20.00ms | 84.2% → 84.4% |   10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`         | `zstd_opt.c`               |
+|     new | +15.00ms |   0.0% → 0.1% |      0ms → 15.0ms |          0 → 15 | `ZSTD_entropyCompressSeqStore`          | `zstd_compress.c`          |
+|     new | +11.00ms |   0.0% → 0.1% |      0ms → 11.0ms |          0 → 11 | `ZSTD_splitBlock`                       | `zstd_preSplit.c`          |
+|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,982 → 11,991 | `ZSTDMT_compressionJob`                 | `zstdmt_compress.c`        |
+|   +0.1% |  +9.00ms |         99.8% |   11.98s → 11.99s | 11,976 → 11,985 | `ZSTD_compressContinue_internal`        | `zstd_compress.c`          |
+| +200.0% |  +8.00ms |  <0.1% → 0.1% |    4.0ms → 12.0ms |          4 → 12 | `HIST_count_parallel_wksp`              | `hist.c`                   |
+|     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1`              | `zstd_preSplit.c`          |
+| +133.3% |  +4.00ms |  <0.1% → 0.1% |     3.0ms → 7.0ms |           3 → 7 | `ZSTD_XXH64_update`                     | `xxhash.h`                 |
+|  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1`                        | `zstd_opt.c`               |
+|     ~0% |  +3.00ms |         99.9% |            12.00s | 11,996 → 11,999 | `POOL_thread`                           | `pool.c`                   |
+|  +23.1% |  +3.00ms |          0.1% |   13.0ms → 16.0ms |         13 → 16 | `ZSTD_compressSeqStore_singleBlock`     | `zstd_compress.c`          |
+|  +50.0% |  +3.00ms |  <0.1% → 0.1% |     6.0ms → 9.0ms |           6 → 9 | `ZSTD_compressStream2`                  | `zstd_compress.c`          |
+|  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost`                  | `zstd_opt.c`               |
+|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename`                  | `fileio.c`                 |
+|  +28.6% |  +2.00ms |          0.1% |     7.0ms → 9.0ms |           7 → 9 | `FIO_compressFilename_srcFile`          | `fileio.c`                 |
+|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `HUF_compress4X_repeat`                 | `huf_compress.c`           |
+|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `HUF_compress_internal`                 | `huf_compress.c`           |
+|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `ZSTD_compressLiterals`                 | `zstd_compress_literals.c` |
+|  +15.4% |  +2.00ms |          0.1% |   13.0ms → 15.0ms |         13 → 15 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c`          |
+|   +1.7% |  +2.00ms |          1.0% | 115.0ms → 117.0ms |       115 → 117 | `ZSTD_litLengthPrice`                   | `zstd_opt.c`               |
 
 #### Improvements
 
@@ -640,23 +640,23 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -33.3% | -10.00ms |         0.2% | 30.0ms → 20.0ms | 30 → 20 | `ZSTD_deriveBlockSplitsHelper`                       | `zstd_compress.c`           |
 |  -31.0% |  -9.00ms |         0.2% | 29.0ms → 20.0ms | 29 → 20 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c`           |
 |  -36.4% |  -8.00ms |  0.2% → 0.1% | 22.0ms → 14.0ms | 22 → 14 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c`           |
-|  -33.3% |  -7.00ms |  0.2% → 0.1% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync_handler ([kernel])`                    | `<unknown>`                 |
 |  -33.3% |  -7.00ms |  0.2% → 0.1% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync ([kernel])`                            | `<unknown>`                 |
+|  -33.3% |  -7.00ms |  0.2% → 0.1% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync_handler ([kernel])`                    | `<unknown>`                 |
 |  -33.3% |  -6.00ms |         0.1% | 18.0ms → 12.0ms | 18 → 12 | `ZSTD_updateStats`                                   | `zstd_opt.c`                |
-|  -42.9% |  -6.00ms |         0.1% |  14.0ms → 8.0ms |  14 → 8 | `invoke_syscall.constprop.0 ([kernel])`              | `<unknown>`                 |
 |  -40.0% |  -6.00ms |         0.1% |  15.0ms → 9.0ms |  15 → 9 | `el0_svc ([kernel])`                                 | `<unknown>`                 |
+|  -42.9% |  -6.00ms |         0.1% |  14.0ms → 8.0ms |  14 → 8 | `invoke_syscall.constprop.0 ([kernel])`              | `<unknown>`                 |
 | removed |  -5.00ms | <0.1% → 0.0% |     5.0ms → 0ms |   5 → 0 | `FSE_buildCTable_wksp`                               | `fse_compress.c`            |
 |  -35.7% |  -5.00ms |         0.1% |  14.0ms → 9.0ms |  14 → 9 | `do_el0_svc ([kernel])`                              | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `AIO_ReadPool_executeReadJob`                        | `fileio_asyncio.c`          |
 | removed |  -4.00ms | <0.1% → 0.0% |     4.0ms → 0ms |   4 → 0 | `ZSTD_selectEncodingType`                            | `zstd_compress_sequences.c` |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `filemap_read ([kernel])`                            | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])`                  | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])`                     | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `do_iter_readv_writev ([kernel])`                    | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `vfs_iter_read ([kernel])`                           | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `__arm64_sys_read ([kernel])`                        | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `__read (libc.so.6)`                                 | `<unknown>`                 |
 |  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `backing_file_read_iter ([kernel])`                  | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `ovl_read_iter ([kernel])`                           | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `vfs_read ([kernel])`                                | `<unknown>`                 |
-|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `ksys_read ([kernel])`                               | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `do_iter_readv_writev ([kernel])`                    | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])`                     | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `filemap_read ([kernel])`                            | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `fread (libc.so.6)`                                  | `<unknown>`                 |
+|  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])`                  | `<unknown>`                 |
 
 ##### Ours
 
@@ -667,21 +667,21 @@ Functions with the largest decrease in time spent within the function and its ca
 |  -36.4% |  -8.00ms |  0.2% → 0.1% | 22.0ms → 14.0ms |         22 → 14 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c`           |
 |  -33.3% |  -6.00ms |         0.1% | 18.0ms → 12.0ms |         18 → 12 | `ZSTD_updateStats`                                   | `zstd_opt.c`                |
 | removed |  -5.00ms | <0.1% → 0.0% |     5.0ms → 0ms |           5 → 0 | `FSE_buildCTable_wksp`                               | `fse_compress.c`            |
-| removed |  -4.00ms | <0.1% → 0.0% |     4.0ms → 0ms |           4 → 0 | `ZSTD_selectEncodingType`                            | `zstd_compress_sequences.c` |
 |  -36.4% |  -4.00ms |         0.1% |  11.0ms → 7.0ms |          11 → 7 | `AIO_ReadPool_executeReadJob`                        | `fileio_asyncio.c`          |
-| removed |  -3.00ms | <0.1% → 0.0% |     3.0ms → 0ms |           3 → 0 | `ZSTD_buildCTable`                                   | `zstd_compress_sequences.c` |
+| removed |  -4.00ms | <0.1% → 0.0% |     4.0ms → 0ms |           4 → 0 | `ZSTD_selectEncodingType`                            | `zstd_compress_sequences.c` |
 |  -75.0% |  -3.00ms |        <0.1% |   4.0ms → 1.0ms |           4 → 1 | `HIST_count_simple`                                  | `hist.c`                    |
-|  -10.5% |  -2.00ms |  0.2% → 0.1% | 19.0ms → 17.0ms |         19 → 17 | `ZSTD_compressBlock_btultra2`                        | `zstd_opt.c`                |
+| removed |  -3.00ms | <0.1% → 0.0% |     3.0ms → 0ms |           3 → 0 | `ZSTD_buildCTable`                                   | `zstd_compress_sequences.c` |
 | removed |  -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |           2 → 0 | `FSE_writeNCount_generic`                            | `fse_compress.c`            |
-|  -40.0% |  -2.00ms |        <0.1% |   5.0ms → 3.0ms |           5 → 3 | `HUF_writeCTable_wksp`                               | `huf_compress.c`            |
-|  -28.6% |  -2.00ms | 0.1% → <0.1% |   7.0ms → 5.0ms |           7 → 5 | `ZSTD_seqToCodes`                                    | `zstd_compress.c`           |
 | removed |  -2.00ms | <0.1% → 0.0% |     2.0ms → 0ms |           2 → 0 | `HIST_count_wksp`                                    | `hist.c`                    |
-|     ~0% |  -1.00ms |        98.0% |          11.77s | 11,767 → 11,766 | `ZSTD_compressBlock_opt2`                            | `zstd_opt.c`                |
-|   -9.1% |  -1.00ms |         0.1% | 11.0ms → 10.0ms |         11 → 10 | `ZSTD_buildSequencesStatistics`                      | `zstd_compress.c`           |
-|  -12.5% |  -1.00ms |         0.1% |   8.0ms → 7.0ms |           8 → 7 | `ZSTD_encodeSequences`                               | `zstd_compress_sequences.c` |
-| removed |  -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |           1 → 0 | `ZSTD_NCountCost`                                    | `zstd_compress_sequences.c` |
+|  -40.0% |  -2.00ms |        <0.1% |   5.0ms → 3.0ms |           5 → 3 | `HUF_writeCTable_wksp`                               | `huf_compress.c`            |
+|  -10.5% |  -2.00ms |  0.2% → 0.1% | 19.0ms → 17.0ms |         19 → 17 | `ZSTD_compressBlock_btultra2`                        | `zstd_opt.c`                |
+|  -28.6% |  -2.00ms | 0.1% → <0.1% |   7.0ms → 5.0ms |           7 → 5 | `ZSTD_seqToCodes`                                    | `zstd_compress.c`           |
 | removed |  -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |           1 → 0 | `AIO_IOPool_acquireJob`                              | `fileio_asyncio.c`          |
 | removed |  -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |           1 → 0 | `AIO_ReadPool_fillBuffer`                            | `fileio_asyncio.c`          |
+| removed |  -1.00ms | <0.1% → 0.0% |     1.0ms → 0ms |           1 → 0 | `ZSTD_NCountCost`                                    | `zstd_compress_sequences.c` |
+|   -9.1% |  -1.00ms |         0.1% | 11.0ms → 10.0ms |         11 → 10 | `ZSTD_buildSequencesStatistics`                      | `zstd_compress.c`           |
+|     ~0% |  -1.00ms |        98.0% |          11.77s | 11,767 → 11,766 | `ZSTD_compressBlock_opt2`                            | `zstd_opt.c`                |
+|  -12.5% |  -1.00ms |         0.1% |   8.0ms → 7.0ms |           8 → 7 | `ZSTD_encodeSequences`                               | `zstd_compress_sequences.c` |
 
 #### Callers
 
@@ -735,9 +735,9 @@ Callers with the largest change in contribution to each function's total time. I
 |  Change |   Delta |            % |           Time |         Samples | Caller                              | Location          |
 | ------: | ------: | -----------: | -------------: | --------------: | ----------------------------------- | ----------------- |
 |  -36.4% | -4.00ms |         0.1% | 11.0ms → 7.0ms |          11 → 7 | `fread (libc.so.6)`                 | `<unknown>`       |
-|     ~0% | +3.00ms |        99.9% |         12.00s | 11,996 → 11,999 | `unknown (libc.so.6)`               | `<unknown>`       |
 |  +50.0% | +3.00ms | <0.1% → 0.1% |  6.0ms → 9.0ms |           6 → 9 | `ZSTD_compressStream2`              | `zstd_compress.c` |
 |  +42.9% | +3.00ms |         0.1% | 7.0ms → 10.0ms |          7 → 10 | `__libc_start_main (libc.so.6)`     | `<unknown>`       |
+|     ~0% | +3.00ms |        99.9% |         12.00s | 11,996 → 11,999 | `unknown (libc.so.6)`               | `<unknown>`       |
 | removed | -2.00ms | <0.1% → 0.0% |    2.0ms → 0ms |           2 → 0 | `ZSTD_estimateBlockSize_symbolType` | `zstd_compress.c` |
 
 ##### `ZSTD_XXH64_update` (`xxhash.h`)
@@ -759,12 +759,6 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -----: | --------------: | --------------------- | ----------- |
 |    ~0% | +3.00ms | 100.0% | 12.00s | 11,996 → 11,999 | `unknown (libc.so.6)` | `<unknown>` |
 
-##### `ZSTD_rawLiteralsCost` (`zstd_opt.c`)
-
-| Change |   Delta |      % |            Time | Samples | Caller               | Location          |
-| -----: | ------: | -----: | --------------: | ------: | -------------------- | ----------------- |
-| +10.7% | +3.00ms | 100.0% | 28.0ms → 31.0ms | 28 → 31 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
-
 ##### `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`)
 
 | Change |   Delta |      % |            Time | Samples | Caller                           | Location          |
@@ -777,17 +771,47 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | ------------: | ------: | ------------------------------ | ---------- |
 | +50.0% | +3.00ms | 100.0% | 6.0ms → 9.0ms |   6 → 9 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
+##### `ZSTD_rawLiteralsCost` (`zstd_opt.c`)
+
+| Change |   Delta |      % |            Time | Samples | Caller               | Location          |
+| -----: | ------: | -----: | --------------: | ------: | -------------------- | ----------------- |
+| +10.7% | +3.00ms | 100.0% | 28.0ms → 31.0ms | 28 → 31 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
+
 ##### `__libc_start_main (libc.so.6)` (`<unknown>`)
 
 | Change |   Delta |      % |           Time | Samples | Caller          | Location    |
 | -----: | ------: | -----: | -------------: | ------: | --------------- | ----------- |
 | +42.9% | +3.00ms | 100.0% | 7.0ms → 10.0ms |  7 → 10 | `_start (zstd)` | `<unknown>` |
 
-##### `ZSTD_litLengthPrice` (`zstd_opt.c`)
+##### `FIO_compressFilename` (`fileio.c`)
 
-| Change |   Delta |     % |              Time |   Samples | Caller               | Location          |
-| -----: | ------: | ----: | ----------------: | --------: | -------------------- | ----------------- |
-|  +1.8% | +2.00ms | 99.1% | 114.0ms → 116.0ms | 114 → 116 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
+| Change |   Delta |      % |          Time | Samples | Caller | Location    |
+| -----: | ------: | -----: | ------------: | ------: | ------ | ----------- |
+| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `main` | `zstdcli.c` |
+
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
+
+| Change |   Delta |      % |          Time | Samples | Caller                 | Location   |
+| -----: | ------: | -----: | ------------: | ------: | ---------------------- | ---------- |
+| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `FIO_compressFilename` | `fileio.c` |
+
+##### `HUF_compress4X_repeat` (`huf_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                  | Location                   |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | -------------------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `ZSTD_compressLiterals` | `zstd_compress_literals.c` |
+
+##### `HUF_compress_internal` (`huf_compress.c`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                  | Location         |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ---------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `HUF_compress4X_repeat` | `huf_compress.c` |
+
+##### `ZSTD_compressLiterals` (`zstd_compress_literals.c`)
+
+| Change |   Delta |             % |        Time | Samples | Caller                                  | Location          |
+| -----: | ------: | ------------: | ----------: | ------: | --------------------------------------- | ----------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
 
 ##### `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`)
 
@@ -796,35 +820,11 @@ Callers with the largest change in contribution to each function's total time. I
 |     new | +15.00ms | 0.0% → 100.0% | 0ms → 15.0ms |  0 → 15 | `ZSTD_entropyCompressSeqStore`      | `zstd_compress.c` |
 | removed | -13.00ms | 100.0% → 0.0% | 13.0ms → 0ms |  13 → 0 | `ZSTD_compressSeqStore_singleBlock` | `zstd_compress.c` |
 
-##### `ZSTD_optLdm_processMatchCandidate` (`zstd_opt.c`)
+##### `ZSTD_litLengthPrice` (`zstd_opt.c`)
 
-| Change |   Delta |      % |          Time | Samples | Caller               | Location          |
-| -----: | ------: | -----: | ------------: | ------: | -------------------- | ----------------- |
-| +40.0% | +2.00ms | 100.0% | 5.0ms → 7.0ms |   5 → 7 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
-
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-| Change |   Delta |      % |          Time | Samples | Caller                 | Location   |
-| -----: | ------: | -----: | ------------: | ------: | ---------------------- | ---------- |
-| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `FIO_compressFilename` | `fileio.c` |
-
-##### `FIO_compressFilename` (`fileio.c`)
-
-| Change |   Delta |      % |          Time | Samples | Caller | Location    |
-| -----: | ------: | -----: | ------------: | ------: | ------ | ----------- |
-| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `main` | `zstdcli.c` |
-
-##### `main` (`zstdcli.c`)
-
-| Change |   Delta |      % |          Time | Samples | Caller                | Location    |
-| -----: | ------: | -----: | ------------: | ------: | --------------------- | ----------- |
-| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `unknown (libc.so.6)` | `<unknown>` |
-
-##### `HUF_compress_internal` (`huf_compress.c`)
-
-| Change |   Delta |             % |        Time | Samples | Caller                  | Location         |
-| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ---------------- |
-|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `HUF_compress4X_repeat` | `huf_compress.c` |
+| Change |   Delta |     % |              Time |   Samples | Caller               | Location          |
+| -----: | ------: | ----: | ----------------: | --------: | -------------------- | ----------------- |
+|  +1.8% | +2.00ms | 99.1% | 114.0ms → 116.0ms | 114 → 116 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
 
 ##### `ZSTD_deriveBlockSplitsHelper` (`zstd_compress.c`)
 
@@ -845,21 +845,21 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | ---------------------------------------------------- | ----------------- |
 | -36.4% | -8.00ms | 100.0% | 22.0ms → 14.0ms | 22 → 14 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c` |
 
-##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |            Time | Samples | Caller                    | Location    |
-| -----: | ------: | -----: | --------------: | ------: | ------------------------- | ----------- |
-| -33.3% | -7.00ms | 100.0% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync ([kernel])` | `<unknown>` |
-
 ##### `el0t_64_sync ([kernel])` (`<unknown>`)
 
 |  Change |   Delta |             % |           Time | Samples | Caller                            | Location    |
 | ------: | ------: | ------------: | -------------: | ------: | --------------------------------- | ----------- |
 |  -36.4% | -4.00ms | 52.4% → 50.0% | 11.0ms → 7.0ms |  11 → 7 | `__read (libc.so.6)`              | `<unknown>` |
 |  -33.3% | -2.00ms |         28.6% |  6.0ms → 4.0ms |   6 → 4 | `unknown (libc.so.6)`             | `<unknown>` |
-| removed | -1.00ms |   4.8% → 0.0% |    1.0ms → 0ms |   1 → 0 | `unknown ([unmapped])`            | `<unknown>` |
-| removed | -1.00ms |   4.8% → 0.0% |    1.0ms → 0ms |   1 → 0 | `unknown (ld-linux-aarch64.so.1)` | `<unknown>` |
+|     new | +1.00ms |   0.0% → 7.1% |    0ms → 1.0ms |   0 → 1 | `FIO_createPreferences`           | `fileio.c`  |
 | removed | -1.00ms |   4.8% → 0.0% |    1.0ms → 0ms |   1 → 0 | `pthread_cond_signal (libc.so.6)` | `<unknown>` |
+|     new | +1.00ms |   0.0% → 7.1% |    0ms → 1.0ms |   0 → 1 | `unknown ([anon])`                | `<unknown>` |
+
+##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |            Time | Samples | Caller                    | Location    |
+| -----: | ------: | -----: | --------------: | ------: | ------------------------- | ----------- |
+| -33.3% | -7.00ms | 100.0% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
 ##### `ZSTD_updateStats` (`zstd_opt.c`)
 
@@ -867,17 +867,17 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | --------------: | ------: | -------------------- | ----------------- |
 | -33.3% | -6.00ms | 100.0% | 18.0ms → 12.0ms | 18 → 12 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
 
-##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Caller                  | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------- | ----------- |
-| -42.9% | -6.00ms | 100.0% | 14.0ms → 8.0ms |  14 → 8 | `do_el0_svc ([kernel])` | `<unknown>` |
-
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 | Change |   Delta |      % |           Time | Samples | Caller                            | Location    |
 | -----: | ------: | -----: | -------------: | ------: | --------------------------------- | ----------- |
 | -40.0% | -6.00ms | 100.0% | 15.0ms → 9.0ms |  15 → 9 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Caller                  | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ----------------------- | ----------- |
+| -42.9% | -6.00ms | 100.0% | 14.0ms → 8.0ms |  14 → 8 | `do_el0_svc ([kernel])` | `<unknown>` |
 
 ##### `FSE_buildCTable_wksp` (`fse_compress.c`)
 
@@ -892,41 +892,29 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -------------: | ------: | -------------------- | ----------- |
 | -35.7% | -5.00ms | 100.0% | 14.0ms → 9.0ms |  14 → 9 | `el0_svc ([kernel])` | `<unknown>` |
 
+##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
+
+| Change |   Delta |      % |           Time | Samples | Caller        | Location |
+| -----: | ------: | -----: | -------------: | ------: | ------------- | -------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `POOL_thread` | `pool.c` |
+
 ##### `ZSTD_selectEncodingType` (`zstd_compress_sequences.c`)
 
 |  Change |   Delta |             % |        Time | Samples | Caller                          | Location          |
 | ------: | ------: | ------------: | ----------: | ------: | ------------------------------- | ----------------- |
 | removed | -4.00ms | 100.0% → 0.0% | 4.0ms → 0ms |   4 → 0 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
 
-##### `filemap_read ([kernel])` (`<unknown>`)
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller                              | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
+| Change |   Delta |      % |           Time | Samples | Caller                                  | Location    |
+| -----: | ------: | -----: | -------------: | ------: | --------------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
-##### `generic_file_read_iter ([kernel])` (`<unknown>`)
+##### `__read (libc.so.6)` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller                           | Location    |
-| -----: | ------: | -----: | -------------: | ------: | -------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Caller                            | Location    |
-| -----: | ------: | -----: | -------------: | ------: | --------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
-
-##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Caller                     | Location    |
-| -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
-
-##### `vfs_iter_read ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Caller                              | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `backing_file_read_iter ([kernel])` | `<unknown>` |
+| Change |   Delta |      % |           Time | Samples | Caller                | Location    |
+| -----: | ------: | -----: | -------------: | ------: | --------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `unknown (libc.so.6)` | `<unknown>` |
 
 ##### `backing_file_read_iter ([kernel])` (`<unknown>`)
 
@@ -934,35 +922,35 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
 | -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ovl_read_iter ([kernel])` | `<unknown>` |
 
-##### `ovl_read_iter ([kernel])` (`<unknown>`)
+##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller                | Location    |
-| -----: | ------: | -----: | -------------: | ------: | --------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_read ([kernel])` | `<unknown>` |
+| Change |   Delta |      % |           Time | Samples | Caller                     | Location    |
+| -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
 
-##### `vfs_read ([kernel])` (`<unknown>`)
+##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller                 | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ---------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ksys_read ([kernel])` | `<unknown>` |
+| Change |   Delta |      % |           Time | Samples | Caller                            | Location    |
+| -----: | ------: | -----: | -------------: | ------: | --------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
 
-##### `ksys_read ([kernel])` (`<unknown>`)
+##### `filemap_read ([kernel])` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller                        | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `__arm64_sys_read ([kernel])` | `<unknown>` |
+| Change |   Delta |      % |           Time | Samples | Caller                              | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
 
-##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
+##### `fread (libc.so.6)` (`<unknown>`)
 
-| Change |   Delta |      % |           Time | Samples | Caller        | Location |
-| -----: | ------: | -----: | -------------: | ------: | ------------- | -------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `POOL_thread` | `pool.c` |
+| Change |   Delta |      % |           Time | Samples | Caller                        | Location           |
+| -----: | ------: | -----: | -------------: | ------: | ----------------------------- | ------------------ |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `AIO_ReadPool_executeReadJob` | `fileio_asyncio.c` |
 
-##### `ZSTD_buildCTable` (`zstd_compress_sequences.c`)
+##### `generic_file_read_iter ([kernel])` (`<unknown>`)
 
-|  Change |   Delta |             % |        Time | Samples | Caller                          | Location          |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------------- | ----------------- |
-| removed | -3.00ms | 100.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
+| Change |   Delta |      % |           Time | Samples | Caller                           | Location    |
+| -----: | ------: | -----: | -------------: | ------: | -------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
 
 ##### `HIST_count_simple` (`hist.c`)
 
@@ -971,11 +959,11 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -2.00ms |   50.0% → 0.0% |   2.0ms → 0ms |   2 → 0 | `HIST_count_wksp`      | `hist.c`         |
 |  -50.0% | -1.00ms | 50.0% → 100.0% | 2.0ms → 1.0ms |   2 → 1 | `HUF_writeCTable_wksp` | `huf_compress.c` |
 
-##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
+##### `ZSTD_buildCTable` (`zstd_compress_sequences.c`)
 
-| Change |   Delta |      % |            Time | Samples | Caller               | Location          |
-| -----: | ------: | -----: | --------------: | ------: | -------------------- | ----------------- |
-| -10.5% | -2.00ms | 100.0% | 19.0ms → 17.0ms | 19 → 17 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
+|  Change |   Delta |             % |        Time | Samples | Caller                          | Location          |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------------- | ----------------- |
+| removed | -3.00ms | 100.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
 
 ##### `FSE_writeNCount_generic` (`fse_compress.c`)
 
@@ -984,51 +972,31 @@ Callers with the largest change in contribution to each function's total time. I
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `HUF_writeCTable_wksp` | `huf_compress.c`            |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_NCountCost`      | `zstd_compress_sequences.c` |
 
+##### `HIST_count_wksp` (`hist.c`)
+
+|  Change |   Delta |            % |        Time | Samples | Caller                                               | Location          |
+| ------: | ------: | -----------: | ----------: | ------: | ---------------------------------------------------- | ----------------- |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c` |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c` |
+
 ##### `HUF_writeCTable_wksp` (`huf_compress.c`)
 
 |  Change |   Delta |              % |          Time | Samples | Caller                        | Location          |
 | ------: | ------: | -------------: | ------------: | ------: | ----------------------------- | ----------------- |
-| removed | -1.00ms |   20.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
 |  -25.0% | -1.00ms | 80.0% → 100.0% | 4.0ms → 3.0ms |   4 → 3 | `HUF_optimalTableLog`         | `huf_compress.c`  |
+| removed | -1.00ms |   20.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
+
+##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
+
+| Change |   Delta |      % |            Time | Samples | Caller               | Location          |
+| -----: | ------: | -----: | --------------: | ------: | -------------------- | ----------------- |
+| -10.5% | -2.00ms | 100.0% | 19.0ms → 17.0ms | 19 → 17 | `ZSTD_buildSeqStore` | `zstd_compress.c` |
 
 ##### `ZSTD_seqToCodes` (`zstd_compress.c`)
 
 | Change |   Delta |             % |          Time | Samples | Caller                        | Location          |
 | -----: | ------: | ------------: | ------------: | ------: | ----------------------------- | ----------------- |
 | -40.0% | -2.00ms | 71.4% → 60.0% | 5.0ms → 3.0ms |   5 → 3 | `ZSTD_buildBlockEntropyStats` | `zstd_compress.c` |
-
-##### `HIST_count_wksp` (`hist.c`)
-
-|  Change |   Delta |            % |        Time | Samples | Caller                                               | Location          |
-| ------: | ------: | -----------: | ----------: | ------: | ---------------------------------------------------- | ----------------- |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` | `zstd_compress.c` |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_buildBlockEntropyStats`                        | `zstd_compress.c` |
-
-##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
-
-| Change |   Delta |             % |            Time |         Samples | Caller                        | Location          |
-| -----: | ------: | ------------: | --------------: | --------------: | ----------------------------- | ----------------- |
-| -11.1% | -2.00ms |   0.2% → 0.1% | 18.0ms → 16.0ms |         18 → 16 | `ZSTD_compressBlock_btultra2` | `zstd_opt.c`      |
-|    ~0% | +1.00ms | 99.8% → 99.9% |          11.75s | 11,749 → 11,750 | `ZSTD_buildSeqStore`          | `zstd_compress.c` |
-
-##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
-
-| Change |   Delta |             % |          Time | Samples | Caller                                  | Location          |
-| -----: | ------: | ------------: | ------------: | ------: | --------------------------------------- | ----------------- |
-| -25.0% | -2.00ms | 72.7% → 60.0% | 8.0ms → 6.0ms |   8 → 6 | `ZSTD_buildBlockEntropyStats`           | `zstd_compress.c` |
-| +33.3% | +1.00ms | 27.3% → 40.0% | 3.0ms → 4.0ms |   3 → 4 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
-
-##### `ZSTD_encodeSequences` (`zstd_compress_sequences.c`)
-
-| Change |   Delta |      % |          Time | Samples | Caller                                  | Location          |
-| -----: | ------: | -----: | ------------: | ------: | --------------------------------------- | ----------------- |
-| -12.5% | -1.00ms | 100.0% | 8.0ms → 7.0ms |   8 → 7 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
-
-##### `ZSTD_NCountCost` (`zstd_compress_sequences.c`)
-
-|  Change |   Delta |             % |        Time | Samples | Caller                    | Location                    |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | --------------------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_selectEncodingType` | `zstd_compress_sequences.c` |
 
 ##### `AIO_IOPool_acquireJob` (`fileio_asyncio.c`)
 
@@ -1041,6 +1009,32 @@ Callers with the largest change in contribution to each function's total time. I
 |  Change |   Delta |             % |        Time | Samples | Caller                         | Location   |
 | ------: | ------: | ------------: | ----------: | ------: | ------------------------------ | ---------- |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `FIO_compressFilename_srcFile` | `fileio.c` |
+
+##### `ZSTD_NCountCost` (`zstd_compress_sequences.c`)
+
+|  Change |   Delta |             % |        Time | Samples | Caller                    | Location                    |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | --------------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_selectEncodingType` | `zstd_compress_sequences.c` |
+
+##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
+
+| Change |   Delta |             % |          Time | Samples | Caller                                  | Location          |
+| -----: | ------: | ------------: | ------------: | ------: | --------------------------------------- | ----------------- |
+| -25.0% | -2.00ms | 72.7% → 60.0% | 8.0ms → 6.0ms |   8 → 6 | `ZSTD_buildBlockEntropyStats`           | `zstd_compress.c` |
+| +33.3% | +1.00ms | 27.3% → 40.0% | 3.0ms → 4.0ms |   3 → 4 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
+
+##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
+
+| Change |   Delta |             % |            Time |         Samples | Caller                        | Location          |
+| -----: | ------: | ------------: | --------------: | --------------: | ----------------------------- | ----------------- |
+| -11.1% | -2.00ms |   0.2% → 0.1% | 18.0ms → 16.0ms |         18 → 16 | `ZSTD_compressBlock_btultra2` | `zstd_opt.c`      |
+|    ~0% | +1.00ms | 99.8% → 99.9% |          11.75s | 11,749 → 11,750 | `ZSTD_buildSeqStore`          | `zstd_compress.c` |
+
+##### `ZSTD_encodeSequences` (`zstd_compress_sequences.c`)
+
+| Change |   Delta |      % |          Time | Samples | Caller                                  | Location          |
+| -----: | ------: | -----: | ------------: | ------: | --------------------------------------- | ----------------- |
+| -12.5% | -1.00ms | 100.0% | 8.0ms → 7.0ms |   8 → 7 | `ZSTD_entropyCompressSeqStore_internal` | `zstd_compress.c` |
 
 #### Callees
 
@@ -1070,8 +1064,8 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |   Delta |            % |            Time |         Samples | Callee                           | Location            |
 | -----: | ------: | -----------: | --------------: | --------------: | -------------------------------- | ------------------- |
 |  +0.1% | +9.00ms |        99.9% | 11.98s → 11.99s | 11,976 → 11,985 | `ZSTD_compressContinue_internal` | `zstd_compress.c`   |
-| -33.3% | -1.00ms |        <0.1% |   3.0ms → 2.0ms |           3 → 2 | `ZSTD_XXH64_update`              | `xxhash.h`          |
 |    new | +1.00ms | 0.0% → <0.1% |     0ms → 1.0ms |           0 → 1 | `ZSTDMT_getBuffer`               | `zstdmt_compress.c` |
+| -33.3% | -1.00ms |        <0.1% |   3.0ms → 2.0ms |           3 → 2 | `ZSTD_XXH64_update`              | `xxhash.h`          |
 
 ##### `ZSTD_compressContinue_internal` (`zstd_compress.c`)
 
@@ -1126,13 +1120,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | ------: | -----: | -------------: | ------: | ------------------------------- | ----------- |
 | +42.9% | +3.00ms | 100.0% | 7.0ms → 10.0ms |  7 → 10 | `__libc_start_main (libc.so.6)` | `<unknown>` |
 
-##### `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`)
+##### `FIO_compressFilename` (`fileio.c`)
 
-| Change |   Delta |             % |          Time | Samples | Callee                          | Location                    |
-| -----: | ------: | ------------: | ------------: | ------: | ------------------------------- | --------------------------- |
-|    new | +2.00ms |  0.0% → 13.3% |   0ms → 2.0ms |   0 → 2 | `ZSTD_compressLiterals`         | `zstd_compress_literals.c`  |
-| -12.5% | -1.00ms | 61.5% → 46.7% | 8.0ms → 7.0ms |   8 → 7 | `ZSTD_encodeSequences`          | `zstd_compress_sequences.c` |
-| +33.3% | +1.00ms | 23.1% → 26.7% | 3.0ms → 4.0ms |   3 → 4 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c`           |
+| Change |   Delta |      % |          Time | Samples | Callee                         | Location   |
+| -----: | ------: | -----: | ------------: | ------: | ------------------------------ | ---------- |
+| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
 ##### `FIO_compressFilename_srcFile` (`fileio.c`)
 
@@ -1141,23 +1133,31 @@ Callees with the largest change in contribution to each function's total time. I
 |  +50.0% | +3.00ms | 85.7% → 100.0% | 6.0ms → 9.0ms |   6 → 9 | `ZSTD_compressStream2`    | `zstd_compress.c`  |
 | removed | -1.00ms |   14.3% → 0.0% |   1.0ms → 0ms |   1 → 0 | `AIO_ReadPool_fillBuffer` | `fileio_asyncio.c` |
 
-##### `FIO_compressFilename` (`fileio.c`)
+##### `HUF_compress4X_repeat` (`huf_compress.c`)
 
-| Change |   Delta |      % |          Time | Samples | Callee                         | Location   |
-| -----: | ------: | -----: | ------------: | ------: | ------------------------------ | ---------- |
-| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `FIO_compressFilename_srcFile` | `fileio.c` |
-
-##### `main` (`zstdcli.c`)
-
-| Change |   Delta |      % |          Time | Samples | Callee                 | Location   |
-| -----: | ------: | -----: | ------------: | ------: | ---------------------- | ---------- |
-| +28.6% | +2.00ms | 100.0% | 7.0ms → 9.0ms |   7 → 9 | `FIO_compressFilename` | `fileio.c` |
+| Change |   Delta |             % |        Time | Samples | Callee                  | Location         |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ---------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `HUF_compress_internal` | `huf_compress.c` |
 
 ##### `HUF_compress_internal` (`huf_compress.c`)
 
 | Change |   Delta |             % |        Time | Samples | Callee                | Location         |
 | -----: | ------: | ------------: | ----------: | ------: | --------------------- | ---------------- |
 |    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `HUF_optimalTableLog` | `huf_compress.c` |
+
+##### `ZSTD_compressLiterals` (`zstd_compress_literals.c`)
+
+| Change |   Delta |             % |        Time | Samples | Callee                  | Location         |
+| -----: | ------: | ------------: | ----------: | ------: | ----------------------- | ---------------- |
+|    new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `HUF_compress4X_repeat` | `huf_compress.c` |
+
+##### `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`)
+
+| Change |   Delta |             % |          Time | Samples | Callee                          | Location                    |
+| -----: | ------: | ------------: | ------------: | ------: | ------------------------------- | --------------------------- |
+|    new | +2.00ms |  0.0% → 13.3% |   0ms → 2.0ms |   0 → 2 | `ZSTD_compressLiterals`         | `zstd_compress_literals.c`  |
+| +33.3% | +1.00ms | 23.1% → 26.7% | 3.0ms → 4.0ms |   3 → 4 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c`           |
+| -12.5% | -1.00ms | 61.5% → 46.7% | 8.0ms → 7.0ms |   8 → 7 | `ZSTD_encodeSequences`          | `zstd_compress_sequences.c` |
 
 ##### `ZSTD_deriveBlockSplitsHelper` (`zstd_compress.c`)
 
@@ -1179,9 +1179,15 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | ------------: | ------: | ------------------------------- | ----------------- |
 |  -25.0% | -2.00ms | 36.4% → 42.9% | 8.0ms → 6.0ms |   8 → 6 | `ZSTD_buildSequencesStatistics` | `zstd_compress.c` |
 |  -40.0% | -2.00ms | 22.7% → 21.4% | 5.0ms → 3.0ms |   5 → 3 | `ZSTD_seqToCodes`               | `zstd_compress.c` |
-| removed | -1.00ms |   4.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `HUF_writeCTable_wksp`          | `huf_compress.c`  |
-|  -16.7% | -1.00ms | 27.3% → 35.7% | 6.0ms → 5.0ms |   6 → 5 | `HUF_optimalTableLog`           | `huf_compress.c`  |
 | removed | -1.00ms |   4.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `HIST_count_wksp`               | `hist.c`          |
+| removed | -1.00ms |   4.5% → 0.0% |   1.0ms → 0ms |   1 → 0 | `HUF_buildCTable_wksp`          | `huf_compress.c`  |
+|  -16.7% | -1.00ms | 27.3% → 35.7% | 6.0ms → 5.0ms |   6 → 5 | `HUF_optimalTableLog`           | `huf_compress.c`  |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |            Time | Samples | Callee                            | Location    |
+| -----: | ------: | -----: | --------------: | ------: | --------------------------------- | ----------- |
+| -33.3% | -7.00ms | 100.0% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
 ##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
 
@@ -1191,11 +1197,11 @@ Callees with the largest change in contribution to each function's total time. I
 | -33.3% | -2.00ms |         28.6% |  6.0ms → 4.0ms |   6 → 4 | `el0_da ([kernel])`  | `<unknown>` |
 |    new | +1.00ms |   0.0% → 7.1% |    0ms → 1.0ms |   0 → 1 | `el0_ia ([kernel])`  | `<unknown>` |
 
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
+##### `el0_svc ([kernel])` (`<unknown>`)
 
-| Change |   Delta |      % |            Time | Samples | Callee                            | Location    |
-| -----: | ------: | -----: | --------------: | ------: | --------------------------------- | ----------- |
-| -33.3% | -7.00ms | 100.0% | 21.0ms → 14.0ms | 21 → 14 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+| Change |   Delta |              % |           Time | Samples | Callee                  | Location    |
+| -----: | ------: | -------------: | -------------: | ------: | ----------------------- | ----------- |
+| -35.7% | -5.00ms | 93.3% → 100.0% | 14.0ms → 9.0ms |  14 → 9 | `do_el0_svc ([kernel])` | `<unknown>` |
 
 ##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
 
@@ -1204,12 +1210,6 @@ Callees with the largest change in contribution to each function's total time. I
 |  -36.4% | -4.00ms | 78.6% → 87.5% | 11.0ms → 7.0ms |  11 → 7 | `__arm64_sys_read ([kernel])`  | `<unknown>` |
 | removed | -2.00ms |  14.3% → 0.0% |    2.0ms → 0ms |   2 → 0 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
 
-##### `el0_svc ([kernel])` (`<unknown>`)
-
-| Change |   Delta |              % |           Time | Samples | Callee                  | Location    |
-| -----: | ------: | -------------: | -------------: | ------: | ----------------------- | ----------- |
-| -35.7% | -5.00ms | 93.3% → 100.0% | 14.0ms → 9.0ms |  14 → 9 | `do_el0_svc ([kernel])` | `<unknown>` |
-
 ##### `do_el0_svc ([kernel])` (`<unknown>`)
 
 | Change |   Delta |              % |           Time | Samples | Callee                                  | Location    |
@@ -1217,11 +1217,47 @@ Callees with the largest change in contribution to each function's total time. I
 | -42.9% | -6.00ms | 100.0% → 88.9% | 14.0ms → 8.0ms |  14 → 8 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 |    new | +1.00ms |   0.0% → 11.1% |    0ms → 1.0ms |   0 → 1 | `__arm64_sys_write ([kernel])`          | `<unknown>` |
 
+##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
+
+| Change |   Delta |      % |           Time | Samples | Callee              | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `fread (libc.so.6)` | `<unknown>` |
+
 ##### `ZSTD_selectEncodingType` (`zstd_compress_sequences.c`)
 
 |  Change |   Delta |            % |        Time | Samples | Callee            | Location                    |
 | ------: | ------: | -----------: | ----------: | ------: | ----------------- | --------------------------- |
 | removed | -1.00ms | 25.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `ZSTD_NCountCost` | `zstd_compress_sequences.c` |
+
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                 | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ---------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ksys_read ([kernel])` | `<unknown>` |
+
+##### `__read (libc.so.6)` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                    | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `el0t_64_sync ([kernel])` | `<unknown>` |
+
+##### `backing_file_read_iter ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                     | Location    |
+| -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
+
+##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                           | Location    |
+| -----: | ------: | -----: | -------------: | ------: | -------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
+
+##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                              | Location    |
+| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
 
 ##### `filemap_read ([kernel])` (`<unknown>`)
 
@@ -1230,59 +1266,17 @@ Callees with the largest change in contribution to each function's total time. I
 |  -30.0% | -3.00ms | 90.9% → 100.0% | 10.0ms → 7.0ms |  10 → 7 | `copy_page_to_iter ([kernel])` | `<unknown>` |
 | removed | -1.00ms |    9.1% → 0.0% |    1.0ms → 0ms |   1 → 0 | `filemap_get_pages ([kernel])` | `<unknown>` |
 
+##### `fread (libc.so.6)` (`<unknown>`)
+
+| Change |   Delta |      % |           Time | Samples | Callee                | Location    |
+| -----: | ------: | -----: | -------------: | ------: | --------------------- | ----------- |
+| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `unknown (libc.so.6)` | `<unknown>` |
+
 ##### `generic_file_read_iter ([kernel])` (`<unknown>`)
 
 | Change |   Delta |      % |           Time | Samples | Callee                    | Location    |
 | -----: | ------: | -----: | -------------: | ------: | ------------------------- | ----------- |
 | -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `filemap_read ([kernel])` | `<unknown>` |
-
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                              | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                           | Location    |
-| -----: | ------: | -----: | -------------: | ------: | -------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `vfs_iter_read ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                            | Location    |
-| -----: | ------: | -----: | -------------: | ------: | --------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
-
-##### `backing_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                     | Location    |
-| -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
-
-##### `ovl_read_iter ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                              | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ----------------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `backing_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `vfs_read ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                     | Location    |
-| -----: | ------: | -----: | -------------: | ------: | -------------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `ovl_read_iter ([kernel])` | `<unknown>` |
-
-##### `ksys_read ([kernel])` (`<unknown>`)
-
-| Change |   Delta |      % |           Time | Samples | Callee                | Location    |
-| -----: | ------: | -----: | -------------: | ------: | --------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `vfs_read ([kernel])` | `<unknown>` |
-
-##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
-
-| Change |   Delta |      % |           Time | Samples | Callee              | Location    |
-| -----: | ------: | -----: | -------------: | ------: | ------------------- | ----------- |
-| -36.4% | -4.00ms | 100.0% | 11.0ms → 7.0ms |  11 → 7 | `fread (libc.so.6)` | `<unknown>` |
 
 ##### `ZSTD_buildCTable` (`zstd_compress_sequences.c`)
 
@@ -1290,47 +1284,26 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | ----------: | ------: | ---------------------- | ---------------- |
 | removed | -3.00ms | 100.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `FSE_buildCTable_wksp` | `fse_compress.c` |
 
-##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
-
-| Change |   Delta |             % |            Time | Samples | Callee                    | Location     |
-| -----: | ------: | ------------: | --------------: | ------: | ------------------------- | ------------ |
-| -11.1% | -2.00ms | 94.7% → 94.1% | 18.0ms → 16.0ms | 18 → 16 | `ZSTD_compressBlock_opt2` | `zstd_opt.c` |
-
-##### `HUF_writeCTable_wksp` (`huf_compress.c`)
-
-|  Change |   Delta |             % |          Time | Samples | Callee                             | Location         |
-| ------: | ------: | ------------: | ------------: | ------: | ---------------------------------- | ---------------- |
-| removed | -2.00ms |  40.0% → 0.0% |   2.0ms → 0ms |   2 → 0 | `FSE_buildCTable_wksp`             | `fse_compress.c` |
-| removed | -1.00ms |  20.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `FSE_writeNCount_generic`          | `fse_compress.c` |
-|  -50.0% | -1.00ms | 40.0% → 33.3% | 2.0ms → 1.0ms |   2 → 1 | `HIST_count_simple`                | `hist.c`         |
-|     new | +1.00ms |  0.0% → 33.3% |   0ms → 1.0ms |   0 → 1 | `FSE_compress_usingCTable_generic` | `fse_compress.c` |
-
 ##### `HIST_count_wksp` (`hist.c`)
 
 |  Change |   Delta |             % |        Time | Samples | Callee              | Location |
 | ------: | ------: | ------------: | ----------: | ------: | ------------------- | -------- |
 | removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `HIST_count_simple` | `hist.c` |
 
-##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
+##### `HUF_writeCTable_wksp` (`huf_compress.c`)
 
-| Change |    Delta |             % |            Time |         Samples | Callee                              | Location     |
-| -----: | -------: | ------------: | --------------: | --------------: | ----------------------------------- | ------------ |
-|  +0.2% | +20.00ms | 85.9% → 86.1% | 10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`     | `zstd_opt.c` |
-|  +4.2% |  +1.00ms |          0.2% | 24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c` |
+|  Change |   Delta |             % |          Time | Samples | Callee                             | Location         |
+| ------: | ------: | ------------: | ------------: | ------: | ---------------------------------- | ---------------- |
+| removed | -2.00ms |  40.0% → 0.0% |   2.0ms → 0ms |   2 → 0 | `FSE_buildCTable_wksp`             | `fse_compress.c` |
+|     new | +1.00ms |  0.0% → 33.3% |   0ms → 1.0ms |   0 → 1 | `FSE_compress_usingCTable_generic` | `fse_compress.c` |
+| removed | -1.00ms |  20.0% → 0.0% |   1.0ms → 0ms |   1 → 0 | `FSE_writeNCount_generic`          | `fse_compress.c` |
+|  -50.0% | -1.00ms | 40.0% → 33.3% | 2.0ms → 1.0ms |   2 → 1 | `HIST_count_simple`                | `hist.c`         |
 
-##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
+##### `ZSTD_compressBlock_btultra2` (`zstd_opt.c`)
 
-|  Change |   Delta |              % |           Time | Samples | Callee                     | Location                    |
-| ------: | ------: | -------------: | -------------: | ------: | -------------------------- | --------------------------- |
-| +150.0% | +6.00ms | 36.4% → 100.0% | 4.0ms → 10.0ms |  4 → 10 | `HIST_count_parallel_wksp` | `hist.c`                    |
-| removed | -4.00ms |   36.4% → 0.0% |    4.0ms → 0ms |   4 → 0 | `ZSTD_selectEncodingType`  | `zstd_compress_sequences.c` |
-| removed | -3.00ms |   27.3% → 0.0% |    3.0ms → 0ms |   3 → 0 | `ZSTD_buildCTable`         | `zstd_compress_sequences.c` |
-
-##### `ZSTD_NCountCost` (`zstd_compress_sequences.c`)
-
-|  Change |   Delta |             % |        Time | Samples | Callee                    | Location         |
-| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ---------------- |
-| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `FSE_writeNCount_generic` | `fse_compress.c` |
+| Change |   Delta |             % |            Time | Samples | Callee                    | Location     |
+| -----: | ------: | ------------: | --------------: | ------: | ------------------------- | ------------ |
+| -11.1% | -2.00ms | 94.7% → 94.1% | 18.0ms → 16.0ms | 18 → 16 | `ZSTD_compressBlock_opt2` | `zstd_opt.c` |
 
 ##### `AIO_IOPool_acquireJob` (`fileio_asyncio.c`)
 
@@ -1344,34 +1317,55 @@ Callees with the largest change in contribution to each function's total time. I
 | ------: | ------: | ------------: | ----------: | ------: | ----------------------- | ------------------ |
 | removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `AIO_IOPool_acquireJob` | `fileio_asyncio.c` |
 
+##### `ZSTD_NCountCost` (`zstd_compress_sequences.c`)
+
+|  Change |   Delta |             % |        Time | Samples | Callee                    | Location         |
+| ------: | ------: | ------------: | ----------: | ------: | ------------------------- | ---------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `FSE_writeNCount_generic` | `fse_compress.c` |
+
+##### `ZSTD_buildSequencesStatistics` (`zstd_compress.c`)
+
+|  Change |   Delta |              % |           Time | Samples | Callee                     | Location                    |
+| ------: | ------: | -------------: | -------------: | ------: | -------------------------- | --------------------------- |
+| +150.0% | +6.00ms | 36.4% → 100.0% | 4.0ms → 10.0ms |  4 → 10 | `HIST_count_parallel_wksp` | `hist.c`                    |
+| removed | -4.00ms |   36.4% → 0.0% |    4.0ms → 0ms |   4 → 0 | `ZSTD_selectEncodingType`  | `zstd_compress_sequences.c` |
+| removed | -3.00ms |   27.3% → 0.0% |    3.0ms → 0ms |   3 → 0 | `ZSTD_buildCTable`         | `zstd_compress_sequences.c` |
+
+##### `ZSTD_compressBlock_opt2` (`zstd_opt.c`)
+
+| Change |    Delta |             % |            Time |         Samples | Callee                              | Location     |
+| -----: | -------: | ------------: | --------------: | --------------: | ----------------------------------- | ------------ |
+|  +0.2% | +20.00ms | 85.9% → 86.1% | 10.11s → 10.13s | 10,111 → 10,131 | `ZSTD_btGetAllMatches_noDict_3`     | `zstd_opt.c` |
+|  +4.2% |  +1.00ms |          0.2% | 24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` | `zstd_opt.c` |
+
 ## Hottest call stacks
 
 ### Regressions
 
 Call stacks with the largest increase in time spent in their leaf frame.
 
-|  Change |    Delta |             % |              Time |         Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------: | -------: | ------------: | ----------------: | --------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   +0.2% | +21.00ms | 83.9% → 84.0% |   10.07s → 10.09s | 10,070 → 10,091 | `ZSTD_btGetAllMatches_noDict_3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1` (`zstd_preSplit.c`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|     new |  +7.00ms |   0.0% → 0.1% |       0ms → 7.0ms |           0 → 7 | `ZSTD_encodeSequences` (`zstd_compress_sequences.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| +166.7% |  +5.00ms |  <0.1% → 0.1% |     3.0ms → 8.0ms |           3 → 8 | `unknown (libc.so.6)` ← `ZSTD_compressStream2` (`zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` (`zstdcli.c`) ← `unknown (libc.so.6)` ← `__libc_start_main (libc.so.6)` ← `_start (zstd)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|     new |  +5.00ms |  0.0% → <0.1% |       0ms → 5.0ms |           0 → 5 | `ZSTD_XXH64_update` (`xxhash.h`) ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1` (`zstd_opt.c`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|     new |  +4.00ms |  0.0% → <0.1% |       0ms → 4.0ms |           0 → 4 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| +100.0% |  +3.00ms |         <0.1% |     3.0ms → 6.0ms |           3 → 6 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|     new |  +3.00ms |  0.0% → <0.1% |       0ms → 3.0ms |           0 → 3 | `ZSTD_splitBlock` (`zstd_preSplit.c`) ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|   +1.8% |  +2.00ms |   0.9% → 1.0% | 114.0ms → 116.0ms |       114 → 116 | `ZSTD_litLengthPrice` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  +16.7% |  +1.00ms |  <0.1% → 0.1% |     6.0ms → 7.0ms |           6 → 7 | `ZSTD_compressBlock_opt2` (`zstd_opt.c`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|   +4.2% |  +1.00ms |          0.2% |   24.0ms → 25.0ms |         24 → 25 | `ZSTD_insertAndFindFirstIndexHash3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `folio_add_lru_vma ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el1_abort ([kernel])` ← `el1h_64_sync_handler ([kernel])` ← `el1h_64_sync ([kernel])` ← `__arch_copy_to_user ([kernel])` ← `copy_page_to_iter ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `unknown (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `get_page_from_freelist ([kernel])` ← `__alloc_frozen_pages_noprof ([kernel])` ← `__folio_alloc_noprof ([kernel])` ← `vma_alloc_zeroed_movable_folio ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el0_da ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` ← `malloc (libc.so.6)` ← `ZSTDMT_getBuffer` (`zstdmt_compress.c`) ← `ZSTDMT_compressionJob` ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                 |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `clear_page ([kernel])` ← `__alloc_frozen_pages_noprof ([kernel])` ← `__folio_alloc_noprof ([kernel])` ← `vma_alloc_zeroed_movable_folio ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el0_da ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown (libc.so.6)` ← `ZSTD_resetCCtx_internal` (`zstd_compress.c`) ← `ZSTD_compressBegin_internal` ← `ZSTD_compressBegin_advanced_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                |
-|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `FSE_compress_usingCTable_generic` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|  Change |    Delta |             % |              Time |         Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------: | -------: | ------------: | ----------------: | --------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   +0.2% | +21.00ms | 83.9% → 84.0% |   10.07s → 10.09s | 10,070 → 10,091 | `ZSTD_btGetAllMatches_noDict_3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                             |
+|     new |  +8.00ms |   0.0% → 0.1% |       0ms → 8.0ms |           0 → 8 | `ZSTD_recordFingerprint_1` (`zstd_preSplit.c`) ← `ZSTD_splitBlock` ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                            |
+|     new |  +7.00ms |   0.0% → 0.1% |       0ms → 7.0ms |           0 → 7 | `ZSTD_encodeSequences` (`zstd_compress_sequences.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                         |
+|     new |  +5.00ms |  0.0% → <0.1% |       0ms → 5.0ms |           0 → 5 | `ZSTD_XXH64_update` (`xxhash.h`) ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                              |
+| +166.7% |  +5.00ms |  <0.1% → 0.1% |     3.0ms → 8.0ms |           3 → 8 | `unknown (libc.so.6)` ← `ZSTD_compressStream2` (`zstd_compress.c`) ← `FIO_compressFilename_srcFile` (`fileio.c`) ← `FIO_compressFilename` ← `main` (`zstdcli.c`) ← `unknown (libc.so.6)` ← `__libc_start_main (libc.so.6)` ← `_start (zstd)`                                                                                                                                                                                                                                    |
+|     new |  +4.00ms |  0.0% → <0.1% |       0ms → 4.0ms |           0 → 4 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                      |
+|  +14.8% |  +4.00ms |   0.2% → 0.3% |   27.0ms → 31.0ms |         27 → 31 | `ZSTD_insertBt1` (`zstd_opt.c`) ← `ZSTD_btGetAllMatches_noDict_3` ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                          |
+| +100.0% |  +3.00ms |         <0.1% |     3.0ms → 6.0ms |           3 → 6 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                               |
+|  +10.7% |  +3.00ms |   0.2% → 0.3% |   28.0ms → 31.0ms |         28 → 31 | `ZSTD_rawLiteralsCost` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                  |
+|     new |  +3.00ms |  0.0% → <0.1% |       0ms → 3.0ms |           0 → 3 | `ZSTD_splitBlock` (`zstd_preSplit.c`) ← `ZSTD_compressContinue_internal` (`zstd_compress.c`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                         |
+|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                           |
+|   +1.8% |  +2.00ms |   0.9% → 1.0% | 114.0ms → 116.0ms |       114 → 116 | `ZSTD_litLengthPrice` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                   |
+|  +40.0% |  +2.00ms |  <0.1% → 0.1% |     5.0ms → 7.0ms |           5 → 7 | `ZSTD_optLdm_processMatchCandidate` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                     |
+|     new |  +2.00ms |  0.0% → <0.1% |       0ms → 2.0ms |           0 → 2 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                            |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `FSE_compress_usingCTable_generic` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                             |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_buildCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `HUF_compress_internal` ← `HUF_compress4X_repeat` ← `ZSTD_compressLiterals` (`zstd_compress_literals.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_optimalTableLog` (`huf_compress.c`) ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                              |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `HUF_compress_internal` ← `HUF_compress4X_repeat` ← `ZSTD_compressLiterals` (`zstd_compress_literals.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` |
+|  +16.7% |  +1.00ms |  <0.1% → 0.1% |     6.0ms → 7.0ms |           6 → 7 | `ZSTD_compressBlock_opt2` (`zstd_opt.c`) ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                               |
+|     new |  +1.00ms |  0.0% → <0.1% |       0ms → 1.0ms |           0 → 1 | `ZSTD_compressSeqStore_singleBlock` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                                                                                                                                                                           |
 
 ### Improvements
 
@@ -1379,28 +1373,28 @@ Call stacks with the largest decrease in time spent in their leaf frame.
 
 Common call stack: `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`
 
-|  Change |    Delta |             % |            Time |       Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------: | -------: | ------------: | --------------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-|   -1.4% | -23.00ms | 13.5% → 13.3% |   1.63s → 1.60s | 1,626 → 1,603 | `ZSTD_compressBlock_opt2` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| removed |  -8.00ms |   0.1% → 0.0% |     8.0ms → 0ms |         8 → 0 | `ZSTD_encodeSequences` (`zstd_compress_sequences.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|  -33.3% |  -6.00ms |          0.1% | 18.0ms → 12.0ms |       18 → 12 | `ZSTD_updateStats` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  -25.0% |  -3.00ms |          0.1% |  12.0ms → 9.0ms |        12 → 9 | `ZSTD_btGetAllMatches_noDict_3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| removed |  -3.00ms |  <0.1% → 0.0% |     3.0ms → 0ms |         3 → 0 | `ZSTD_selectEncodingType` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|  -33.3% |  -3.00ms |  0.1% → <0.1% |   9.0ms → 6.0ms |         9 → 6 | `__arch_copy_to_user ([kernel])` ← `copy_page_to_iter ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `unknown (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)                                                                                                                                                                 |
-| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `unknown (libc.so.6)` ← `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|  -40.0% |  -2.00ms |         <0.1% |   5.0ms → 3.0ms |         5 → 3 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `ZSTD_buildCTable` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `count_memcg_events ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el0_da ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown (libc.so.6)` ← `ZSTD_resetCCtx_internal` (`zstd_compress.c`) ← `ZSTD_compressBegin_internal` ← `ZSTD_compressBegin_advanced_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                               |
-|  -33.3% |  -1.00ms |         <0.1% |   3.0ms → 2.0ms |         3 → 2 | `ZSTD_XXH64_update` (`xxhash.h`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `ZSTD_buildCTable` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                 |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `FSE_writeNCount_generic` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|  -50.0% |  -1.00ms |         <0.1% |   2.0ms → 1.0ms |         2 → 1 | `HIST_count_simple` (`hist.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HIST_count_simple` (`hist.c`) ← `HIST_count_wksp` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`zstd_compress.c`) ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `ZSTD_deriveBlockSplitsHelper` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `htab_map_hash ([kernel])` ← `bpf_prog_197ceaf961e0cb1e_trace_task ([kernel])` ← `bpf_prog_cf48b33a8d719a91_trace_softirq_event ([kernel])` ← `bpf_prog_348091dbf34d40b2_systing_softirq_exit ([kernel])` ← `bpf_trace_run1 ([kernel])` ← `__bpf_trace_softirq ([kernel])` ← `handle_softirqs ([kernel])` ← `__do_softirq ([kernel])` ← `____do_softirq ([kernel])` ← `call_on_irq_stack ([kernel])` ← `do_softirq_own_stack ([kernel])` ← `__irq_exit_rcu ([kernel])` ← `irq_exit_rcu ([kernel])` ← `el0_interrupt ([kernel])` ← `__el0_irq_handler_common ([kernel])` ← `el0t_64_irq_handler ([kernel])` ← `el0t_64_irq ([kernel])` ← `ZSTD_btGetAllMatches_noDict_3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`) |
+|  Change |    Delta |             % |            Time |       Samples | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------: | -------: | ------------: | --------------: | ------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   -1.4% | -23.00ms | 13.5% → 13.3% |   1.63s → 1.60s | 1,626 → 1,603 | `ZSTD_compressBlock_opt2` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| removed |  -8.00ms |   0.1% → 0.0% |     8.0ms → 0ms |         8 → 0 | `ZSTD_encodeSequences` (`zstd_compress_sequences.c`) ← `ZSTD_entropyCompressSeqStore_internal` (`zstd_compress.c`) ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  -33.3% |  -6.00ms |          0.1% | 18.0ms → 12.0ms |       18 → 12 | `ZSTD_updateStats` (`zstd_opt.c`) ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|  -25.0% |  -3.00ms |          0.1% |  12.0ms → 9.0ms |        12 → 9 | `ZSTD_btGetAllMatches_noDict_3` (`zstd_opt.c`) ← `ZSTD_compressBlock_opt2` ← `ZSTD_compressBlock_btultra2` ← `ZSTD_buildSeqStore` (`zstd_compress.c`) ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| removed |  -3.00ms |  <0.1% → 0.0% |     3.0ms → 0ms |         3 → 0 | `ZSTD_selectEncodingType` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                         |
+|  -33.3% |  -3.00ms |  0.1% → <0.1% |   9.0ms → 6.0ms |         9 → 6 | `__arch_copy_to_user ([kernel])` ← `copy_page_to_iter ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `unknown (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) |
+| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                     |
+| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `ZSTD_buildCTable` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                            |
+|  -40.0% |  -2.00ms |         <0.1% |   5.0ms → 3.0ms |         5 → 3 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `ZSTD_seqToCodes` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| removed |  -2.00ms |  <0.1% → 0.0% |     2.0ms → 0ms |         2 → 0 | `unknown (libc.so.6)` ← `ZSTD_estimateBlockSize_symbolType` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `FSE_buildCTable_wksp` (`fse_compress.c`) ← `ZSTD_buildCTable` (`zstd_compress_sequences.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                 |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `FSE_writeNCount_generic` (`fse_compress.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                          |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `FSE_writeNCount_generic` (`fse_compress.c`) ← `ZSTD_NCountCost` (`zstd_compress_sequences.c`) ← `ZSTD_selectEncodingType` ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_buildBlockEntropyStats` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                     |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HIST_count_parallel_wksp` (`hist.c`) ← `ZSTD_buildSequencesStatistics` (`zstd_compress.c`) ← `ZSTD_entropyCompressSeqStore_internal` ← `ZSTD_compressSeqStore_singleBlock` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HIST_count_simple` (`hist.c`) ← `HIST_count_wksp` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HIST_count_simple` (`hist.c`) ← `HIST_count_wksp` ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` (`zstd_compress.c`) ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|  -50.0% |  -1.00ms |         <0.1% |   2.0ms → 1.0ms |         2 → 1 | `HIST_count_simple` (`hist.c`) ← `HUF_writeCTable_wksp` (`huf_compress.c`) ← `HUF_optimalTableLog` ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                |
+| removed |  -1.00ms |  <0.1% → 0.0% |     1.0ms → 0ms |         1 → 0 | `HUF_buildCTable_wksp` (`huf_compress.c`) ← `ZSTD_buildBlockEntropyStats` (`zstd_compress.c`) ← `ZSTD_buildEntropyStatisticsAndEstimateSubBlockSize` ← `ZSTD_deriveBlockSplitsHelper` ← `ZSTD_compressContinue_internal` ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                         |
+|  -33.3% |  -1.00ms |         <0.1% |   3.0ms → 2.0ms |         3 → 2 | `ZSTD_XXH64_update` (`xxhash.h`) ← `ZSTDMT_compressionJob` (`zstdmt_compress.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 # Uninterruptible sleep profile diff
 
@@ -1489,53 +1483,53 @@ Callers with the largest change in contribution to each function's self sleeps. 
 
 Functions with the largest increase in uninterruptible sleeps entered within the function and its callees. Categories account for at least 1.0% of self sleeps on the base or the current side.
 
-|  Change | Delta |             % | Sleeps | Function                               | Location    |
-| ------: | ----: | ------------: | -----: | -------------------------------------- | ----------- |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_page_fault ([kernel])`             | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_translation_fault ([kernel])`      | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_mem_abort ([kernel])`              | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1_abort ([kernel])`                 | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])`      | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync ([kernel])`              | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])`  | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `down_read_killable ([kernel])`        | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `lock_mm_and_find_vma ([kernel])`      | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `__arch_copy_to_user ([kernel])`       | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `copy_page_to_iter ([kernel])`         | `<unknown>` |
-|     new |    +2 |  0.0% → 25.0% |  0 → 2 | `unknown ([anon])`                     | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `bpf_trace_run4 ([kernel])`            | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])`  | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `__schedule ([kernel])`                | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `schedule ([kernel])`                  | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `filemap_read ([kernel])`              | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `generic_file_read_iter ([kernel])`    | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `ext4_file_read_iter ([kernel])`       | `<unknown>` |
+|  Change | Delta |             % | Sleeps | Function                               | Location           |
+| ------: | ----: | ------------: | -----: | -------------------------------------- | ------------------ |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `__arch_copy_to_user ([kernel])`       | `<unknown>`        |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `copy_page_to_iter ([kernel])`         | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_mem_abort ([kernel])`              | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_page_fault ([kernel])`             | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_translation_fault ([kernel])`      | `<unknown>`        |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `down_read_killable ([kernel])`        | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1_abort ([kernel])`                 | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync ([kernel])`              | `<unknown>`        |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])`      | `<unknown>`        |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `lock_mm_and_find_vma ([kernel])`      | `<unknown>`        |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])`  | `<unknown>`        |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>`        |
+|     new |    +2 |  0.0% → 25.0% |  0 → 2 | `unknown ([anon])`                     | `<unknown>`        |
+|  +20.0% |    +1 | 71.4% → 75.0% |  5 → 6 | `AIO_ReadPool_executeReadJob`          | `fileio_asyncio.c` |
+|  +20.0% |    +1 | 71.4% → 75.0% |  5 → 6 | `POOL_thread`                          | `pool.c`           |
+|  +20.0% |    +1 | 71.4% → 75.0% |  5 → 6 | `__arm64_sys_read ([kernel])`          | `<unknown>`        |
+|  +14.3% |    +1 |        100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])`  | `<unknown>`        |
+|  +20.0% |    +1 | 71.4% → 75.0% |  5 → 6 | `__read (libc.so.6)`                   | `<unknown>`        |
+|  +14.3% |    +1 |        100.0% |  7 → 8 | `__schedule ([kernel])`                | `<unknown>`        |
+|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `backing_file_read_iter ([kernel])`    | `<unknown>`        |
 
 ##### Kernel
 
 |  Change | Delta |             % | Sleeps | Function                               | Location    |
 | ------: | ----: | ------------: | -----: | -------------------------------------- | ----------- |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_page_fault ([kernel])`             | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_translation_fault ([kernel])`      | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_mem_abort ([kernel])`              | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1_abort ([kernel])`                 | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])`      | `<unknown>` |
-| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync ([kernel])`              | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])`  | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `down_read_killable ([kernel])`        | `<unknown>` |
-|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `lock_mm_and_find_vma ([kernel])`      | `<unknown>` |
 |     new |    +3 |  0.0% → 37.5% |  0 → 3 | `__arch_copy_to_user ([kernel])`       | `<unknown>` |
 |     new |    +3 |  0.0% → 37.5% |  0 → 3 | `copy_page_to_iter ([kernel])`         | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `bpf_trace_run4 ([kernel])`            | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_mem_abort ([kernel])`              | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_page_fault ([kernel])`             | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `do_translation_fault ([kernel])`      | `<unknown>` |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `down_read_killable ([kernel])`        | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1_abort ([kernel])`                 | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync ([kernel])`              | `<unknown>` |
+| +300.0% |    +3 | 14.3% → 50.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])`      | `<unknown>` |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `lock_mm_and_find_vma ([kernel])`      | `<unknown>` |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])`  | `<unknown>` |
+|     new |    +3 |  0.0% → 37.5% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
+|  +20.0% |    +1 | 71.4% → 75.0% |  5 → 6 | `__arm64_sys_read ([kernel])`          | `<unknown>` |
 |  +14.3% |    +1 |        100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])`  | `<unknown>` |
 |  +14.3% |    +1 |        100.0% |  7 → 8 | `__schedule ([kernel])`                | `<unknown>` |
-|  +14.3% |    +1 |        100.0% |  7 → 8 | `schedule ([kernel])`                  | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `filemap_read ([kernel])`              | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `generic_file_read_iter ([kernel])`    | `<unknown>` |
-|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `ext4_file_read_iter ([kernel])`       | `<unknown>` |
+|  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `backing_file_read_iter ([kernel])`    | `<unknown>` |
+|  +14.3% |    +1 |        100.0% |  7 → 8 | `bpf_trace_run4 ([kernel])`            | `<unknown>` |
+|  +14.3% |    +1 |        100.0% |  7 → 8 | `do_el0_svc ([kernel])`                | `<unknown>` |
 |  +16.7% |    +1 | 85.7% → 87.5% |  6 → 7 | `do_iter_readv_writev ([kernel])`      | `<unknown>` |
+|  +14.3% |    +1 |        100.0% |  7 → 8 | `el0_svc ([kernel])`                   | `<unknown>` |
 
 #### Improvements
 
@@ -1543,82 +1537,22 @@ Functions with the largest decrease in uninterruptible sleeps entered within the
 
 | Change | Delta |              % | Sleeps | Function                           | Location    |
 | -----: | ----: | -------------: | -----: | ---------------------------------- | ----------- |
-| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `io_schedule ([kernel])`           | `<unknown>` |
-| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
 | -33.3% |    -2 |  85.7% → 50.0% |  6 → 4 | `filemap_get_pages ([kernel])`     | `<unknown>` |
+| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
+| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `io_schedule ([kernel])`           | `<unknown>` |
 | -50.0% |    -1 |  28.6% → 12.5% |  2 → 1 | `unknown ([unmapped])`             | `<unknown>` |
 
 ##### Kernel
 
 | Change | Delta |              % | Sleeps | Function                           | Location    |
 | -----: | ----: | -------------: | -----: | ---------------------------------- | ----------- |
-| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `io_schedule ([kernel])`           | `<unknown>` |
-| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
 | -33.3% |    -2 |  85.7% → 50.0% |  6 → 4 | `filemap_get_pages ([kernel])`     | `<unknown>` |
+| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
+| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `io_schedule ([kernel])`           | `<unknown>` |
 
 #### Callers
 
 Callers with the largest change in contribution to each function's total sleeps. Inlining can make caller attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `do_page_fault ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Caller                            | Location    |
-| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `do_translation_fault ([kernel])` | `<unknown>` |
-
-##### `do_translation_fault ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Caller                    | Location    |
-| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `do_mem_abort ([kernel])` | `<unknown>` |
-
-##### `do_mem_abort ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Caller                 | Location    |
-| ------: | ----: | -----: | -----: | ---------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `el1_abort ([kernel])` | `<unknown>` |
-
-##### `el1_abort ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Caller                            | Location    |
-| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])` | `<unknown>` |
-
-##### `el1h_64_sync_handler ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Caller                    | Location    |
-| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync ([kernel])` | `<unknown>` |
-
-##### `el1h_64_sync ([kernel])` (`<unknown>`)
-
-| Change | Delta |            % | Sleeps | Caller                           | Location    |
-| -----: | ----: | -----------: | -----: | -------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 75.0% |  0 → 3 | `__arch_copy_to_user ([kernel])` | `<unknown>` |
-
-##### `schedule_preempt_disabled ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Caller                                | Location    |
-| -----: | ----: | ------------: | -----: | ------------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])` | `<unknown>` |
-
-##### `rwsem_down_read_slowpath ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Caller                          | Location    |
-| -----: | ----: | ------------: | -----: | ------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `down_read_killable ([kernel])` | `<unknown>` |
-
-##### `down_read_killable ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Caller                            | Location    |
-| -----: | ----: | ------------: | -----: | --------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `lock_mm_and_find_vma ([kernel])` | `<unknown>` |
-
-##### `lock_mm_and_find_vma ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Caller                     | Location    |
-| -----: | ----: | ------------: | -----: | -------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `do_page_fault ([kernel])` | `<unknown>` |
 
 ##### `__arch_copy_to_user ([kernel])` (`<unknown>`)
 
@@ -1632,18 +1566,90 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | ------------: | -----: | ------------------------- | ----------- |
 |    new |    +3 | 0.0% → 100.0% |  0 → 3 | `filemap_read ([kernel])` | `<unknown>` |
 
+##### `do_mem_abort ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Caller                 | Location    |
+| ------: | ----: | -----: | -----: | ---------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `el1_abort ([kernel])` | `<unknown>` |
+
+##### `do_page_fault ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Caller                            | Location    |
+| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `do_translation_fault ([kernel])` | `<unknown>` |
+
+##### `do_translation_fault ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Caller                    | Location    |
+| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `do_mem_abort ([kernel])` | `<unknown>` |
+
+##### `down_read_killable ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Caller                            | Location    |
+| -----: | ----: | ------------: | -----: | --------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `lock_mm_and_find_vma ([kernel])` | `<unknown>` |
+
+##### `el1_abort ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Caller                            | Location    |
+| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `el1h_64_sync ([kernel])` (`<unknown>`)
+
+| Change | Delta |            % | Sleeps | Caller                           | Location    |
+| -----: | ----: | -----------: | -----: | -------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 75.0% |  0 → 3 | `__arch_copy_to_user ([kernel])` | `<unknown>` |
+
+##### `el1h_64_sync_handler ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Caller                    | Location    |
+| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync ([kernel])` | `<unknown>` |
+
+##### `lock_mm_and_find_vma ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Caller                     | Location    |
+| -----: | ----: | ------------: | -----: | -------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `do_page_fault ([kernel])` | `<unknown>` |
+
+##### `rwsem_down_read_slowpath ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Caller                          | Location    |
+| -----: | ----: | ------------: | -----: | ------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `down_read_killable ([kernel])` | `<unknown>` |
+
+##### `schedule_preempt_disabled ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Caller                                | Location    |
+| -----: | ----: | ------------: | -----: | ------------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])` | `<unknown>` |
+
 ##### `unknown ([anon])` (`<unknown>`)
 
 | Change | Delta |            % | Sleeps | Caller                 | Location    |
 | -----: | ----: | -----------: | -----: | ---------------------- | ----------- |
-|    new |    +1 | 0.0% → 50.0% |  0 → 1 | `unknown ([unmapped])` | `<unknown>` |
 |    new |    +1 | 0.0% → 50.0% |  0 → 1 | `unknown ([anon])`     | `<unknown>` |
+|    new |    +1 | 0.0% → 50.0% |  0 → 1 | `unknown ([unmapped])` | `<unknown>` |
 
-##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
+##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
 
-| Change | Delta |      % | Sleeps | Caller                                | Location    |
-| -----: | ----: | -----: | -----: | ------------------------------------- | ----------- |
-| +14.3% |    +1 | 100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller        | Location |
+| -----: | ----: | -----: | -----: | ------------- | -------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `POOL_thread` | `pool.c` |
+
+##### `POOL_thread` (`pool.c`)
+
+| Change | Delta |      % | Sleeps | Caller                | Location    |
+| -----: | ----: | -----: | -----: | --------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `unknown (libc.so.6)` | `<unknown>` |
+
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Caller                                  | Location    |
+| -----: | ----: | -----: | -----: | --------------------------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
 ##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
@@ -1651,36 +1657,35 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -----: | ----------------------- | ----------- |
 | +14.3% |    +1 | 100.0% |  7 → 8 | `__schedule ([kernel])` | `<unknown>` |
 
+##### `__read (libc.so.6)` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Caller                | Location    |
+| -----: | ----: | -----: | -----: | --------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `unknown (libc.so.6)` | `<unknown>` |
+
 ##### `__schedule ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % | Sleeps | Caller                | Location    |
 | -----: | ----: | -----: | -----: | --------------------- | ----------- |
 | +14.3% |    +1 | 100.0% |  7 → 8 | `schedule ([kernel])` | `<unknown>` |
 
-##### `schedule ([kernel])` (`<unknown>`)
+##### `backing_file_read_iter ([kernel])` (`<unknown>`)
 
-| Change | Delta |              % | Sleeps | Caller                                 | Location    |
-| -----: | ----: | -------------: | -----: | -------------------------------------- | ----------- |
-|    new |    +3 |   0.0% → 37.5% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
-| -28.6% |    -2 | 100.0% → 62.5% |  7 → 5 | `io_schedule ([kernel])`               | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller                     | Location    |
+| -----: | ----: | -----: | -----: | -------------------------- | ----------- |
+| +16.7% |    +1 | 100.0% |  6 → 7 | `ovl_read_iter ([kernel])` | `<unknown>` |
 
-##### `filemap_read ([kernel])` (`<unknown>`)
+##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Caller                              | Location    |
-| -----: | ----: | -----: | -----: | ----------------------------------- | ----------- |
-| +16.7% |    +1 | 100.0% |  6 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller                                | Location    |
+| -----: | ----: | -----: | -----: | ------------------------------------- | ----------- |
+| +14.3% |    +1 | 100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
-##### `generic_file_read_iter ([kernel])` (`<unknown>`)
+##### `do_el0_svc ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Caller                           | Location    |
-| -----: | ----: | -----: | -----: | -------------------------------- | ----------- |
-| +16.7% |    +1 | 100.0% |  6 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
-
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % | Sleeps | Caller                            | Location    |
-| -----: | ----: | -----: | -----: | --------------------------------- | ----------- |
-| +16.7% |    +1 | 100.0% |  6 → 7 | `do_iter_readv_writev ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller               | Location    |
+| -----: | ----: | -----: | -----: | -------------------- | ----------- |
+| +14.3% |    +1 | 100.0% |  7 → 8 | `el0_svc ([kernel])` | `<unknown>` |
 
 ##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
 
@@ -1688,11 +1693,17 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -----: | -------------------------- | ----------- |
 | +16.7% |    +1 | 100.0% |  6 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
 
-##### `io_schedule ([kernel])` (`<unknown>`)
+##### `el0_svc ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Caller                             | Location    |
-| -----: | ----: | -----: | -----: | ---------------------------------- | ----------- |
-| -28.6% |    -2 | 100.0% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller                            | Location    |
+| -----: | ----: | -----: | -----: | --------------------------------- | ----------- |
+| +14.3% |    +1 | 100.0% |  7 → 8 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `filemap_get_pages ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Caller                    | Location    |
+| -----: | ----: | -----: | -----: | ------------------------- | ----------- |
+| -33.3% |    -2 | 100.0% |  6 → 4 | `filemap_read ([kernel])` | `<unknown>` |
 
 ##### `folio_wait_bit_common ([kernel])` (`<unknown>`)
 
@@ -1700,11 +1711,11 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | ------------: | -----: | ------------------------------ | ----------- |
 | -33.3% |    -2 | 85.7% → 80.0% |  6 → 4 | `filemap_get_pages ([kernel])` | `<unknown>` |
 
-##### `filemap_get_pages ([kernel])` (`<unknown>`)
+##### `io_schedule ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Caller                    | Location    |
-| -----: | ----: | -----: | -----: | ------------------------- | ----------- |
-| -33.3% |    -2 | 100.0% |  6 → 4 | `filemap_read ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Caller                             | Location    |
+| -----: | ----: | -----: | -----: | ---------------------------------- | ----------- |
+| -28.6% |    -2 | 100.0% |  7 → 5 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
 
 ##### `unknown ([unmapped])` (`<unknown>`)
 
@@ -1715,66 +1726,6 @@ Callers with the largest change in contribution to each function's total sleeps.
 #### Callees
 
 Callees with the largest change in contribution to each function's total sleeps. Inlining can make callee attribution imprecise, and percentages can sum to more than 100% for recursive calls.
-
-##### `do_page_fault ([kernel])` (`<unknown>`)
-
-| Change | Delta |            % | Sleeps | Callee                            | Location    |
-| -----: | ----: | -----------: | -----: | --------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 75.0% |  0 → 3 | `lock_mm_and_find_vma ([kernel])` | `<unknown>` |
-
-##### `do_translation_fault ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Callee                     | Location    |
-| ------: | ----: | -----: | -----: | -------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `do_page_fault ([kernel])` | `<unknown>` |
-
-##### `do_mem_abort ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Callee                            | Location    |
-| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `do_translation_fault ([kernel])` | `<unknown>` |
-
-##### `el1_abort ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Callee                    | Location    |
-| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `do_mem_abort ([kernel])` | `<unknown>` |
-
-##### `el1h_64_sync_handler ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Callee                 | Location    |
-| ------: | ----: | -----: | -----: | ---------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `el1_abort ([kernel])` | `<unknown>` |
-
-##### `el1h_64_sync ([kernel])` (`<unknown>`)
-
-|  Change | Delta |      % | Sleeps | Callee                            | Location    |
-| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
-| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])` | `<unknown>` |
-
-##### `schedule_preempt_disabled ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Callee                | Location    |
-| -----: | ----: | ------------: | -----: | --------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `schedule ([kernel])` | `<unknown>` |
-
-##### `rwsem_down_read_slowpath ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Callee                                 | Location    |
-| -----: | ----: | ------------: | -----: | -------------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
-
-##### `down_read_killable ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Callee                                | Location    |
-| -----: | ----: | ------------: | -----: | ------------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])` | `<unknown>` |
-
-##### `lock_mm_and_find_vma ([kernel])` (`<unknown>`)
-
-| Change | Delta |             % | Sleeps | Callee                          | Location    |
-| -----: | ----: | ------------: | -----: | ------------------------------- | ----------- |
-|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `down_read_killable ([kernel])` | `<unknown>` |
 
 ##### `__arch_copy_to_user ([kernel])` (`<unknown>`)
 
@@ -1788,13 +1739,91 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | ------------: | -----: | -------------------------------- | ----------- |
 |    new |    +3 | 0.0% → 100.0% |  0 → 3 | `__arch_copy_to_user ([kernel])` | `<unknown>` |
 
+##### `do_mem_abort ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Callee                            | Location    |
+| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `do_translation_fault ([kernel])` | `<unknown>` |
+
+##### `do_page_fault ([kernel])` (`<unknown>`)
+
+| Change | Delta |            % | Sleeps | Callee                            | Location    |
+| -----: | ----: | -----------: | -----: | --------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 75.0% |  0 → 3 | `lock_mm_and_find_vma ([kernel])` | `<unknown>` |
+
+##### `do_translation_fault ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Callee                     | Location    |
+| ------: | ----: | -----: | -----: | -------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `do_page_fault ([kernel])` | `<unknown>` |
+
+##### `down_read_killable ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Callee                                | Location    |
+| -----: | ----: | ------------: | -----: | ------------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `rwsem_down_read_slowpath ([kernel])` | `<unknown>` |
+
+##### `el1_abort ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Callee                    | Location    |
+| ------: | ----: | -----: | -----: | ------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `do_mem_abort ([kernel])` | `<unknown>` |
+
+##### `el1h_64_sync ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Callee                            | Location    |
+| ------: | ----: | -----: | -----: | --------------------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `el1h_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `el1h_64_sync_handler ([kernel])` (`<unknown>`)
+
+|  Change | Delta |      % | Sleeps | Callee                 | Location    |
+| ------: | ----: | -----: | -----: | ---------------------- | ----------- |
+| +300.0% |    +3 | 100.0% |  1 → 4 | `el1_abort ([kernel])` | `<unknown>` |
+
+##### `lock_mm_and_find_vma ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Callee                          | Location    |
+| -----: | ----: | ------------: | -----: | ------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `down_read_killable ([kernel])` | `<unknown>` |
+
+##### `rwsem_down_read_slowpath ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Callee                                 | Location    |
+| -----: | ----: | ------------: | -----: | -------------------------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `schedule_preempt_disabled ([kernel])` | `<unknown>` |
+
+##### `schedule_preempt_disabled ([kernel])` (`<unknown>`)
+
+| Change | Delta |             % | Sleeps | Callee                | Location    |
+| -----: | ----: | ------------: | -----: | --------------------- | ----------- |
+|    new |    +3 | 0.0% → 100.0% |  0 → 3 | `schedule ([kernel])` | `<unknown>` |
+
 ##### `unknown ([anon])` (`<unknown>`)
 
 | Change | Delta |             % | Sleeps | Callee                    | Location    |
 | -----: | ----: | ------------: | -----: | ------------------------- | ----------- |
 |    new |    +2 | 0.0% → 100.0% |  0 → 2 | `el0t_64_sync ([kernel])` | `<unknown>` |
-|    new |    +1 |  0.0% → 50.0% |  0 → 1 | `unknown ([unmapped])`    | `<unknown>` |
 |    new |    +1 |  0.0% → 50.0% |  0 → 1 | `unknown ([anon])`        | `<unknown>` |
+|    new |    +1 |  0.0% → 50.0% |  0 → 1 | `unknown ([unmapped])`    | `<unknown>` |
+
+##### `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`)
+
+| Change | Delta |      % | Sleeps | Callee              | Location    |
+| -----: | ----: | -----: | -----: | ------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `fread (libc.so.6)` | `<unknown>` |
+
+##### `POOL_thread` (`pool.c`)
+
+| Change | Delta |      % | Sleeps | Callee                        | Location           |
+| -----: | ----: | -----: | -----: | ----------------------------- | ------------------ |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `AIO_ReadPool_executeReadJob` | `fileio_asyncio.c` |
+
+##### `__arm64_sys_read ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Callee                 | Location    |
+| -----: | ----: | -----: | -----: | ---------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `ksys_read ([kernel])` | `<unknown>` |
 
 ##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
@@ -1802,36 +1831,29 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -----: | --------------------------- | ----------- |
 | +14.3% |    +1 | 100.0% |  7 → 8 | `bpf_trace_run4 ([kernel])` | `<unknown>` |
 
+##### `__read (libc.so.6)` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Callee                    | Location    |
+| -----: | ----: | -----: | -----: | ------------------------- | ----------- |
+| +20.0% |    +1 | 100.0% |  5 → 6 | `el0t_64_sync ([kernel])` | `<unknown>` |
+
 ##### `__schedule ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % | Sleeps | Callee                                | Location    |
 | -----: | ----: | -----: | -----: | ------------------------------------- | ----------- |
 | +14.3% |    +1 | 100.0% |  7 → 8 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
-##### `schedule ([kernel])` (`<unknown>`)
+##### `backing_file_read_iter ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Callee                  | Location    |
-| -----: | ----: | -----: | -----: | ----------------------- | ----------- |
-| +14.3% |    +1 | 100.0% |  7 → 8 | `__schedule ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Callee                     | Location    |
+| -----: | ----: | -----: | -----: | -------------------------- | ----------- |
+| +16.7% |    +1 | 100.0% |  6 → 7 | `vfs_iter_read ([kernel])` | `<unknown>` |
 
-##### `filemap_read ([kernel])` (`<unknown>`)
+##### `do_el0_svc ([kernel])` (`<unknown>`)
 
-| Change | Delta |              % | Sleeps | Callee                         | Location    |
-| -----: | ----: | -------------: | -----: | ------------------------------ | ----------- |
-|    new |    +3 |   0.0% → 42.9% |  0 → 3 | `copy_page_to_iter ([kernel])` | `<unknown>` |
-| -33.3% |    -2 | 100.0% → 57.1% |  6 → 4 | `filemap_get_pages ([kernel])` | `<unknown>` |
-
-##### `generic_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % | Sleeps | Callee                    | Location    |
-| -----: | ----: | -----: | -----: | ------------------------- | ----------- |
-| +16.7% |    +1 | 100.0% |  6 → 7 | `filemap_read ([kernel])` | `<unknown>` |
-
-##### `ext4_file_read_iter ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % | Sleeps | Callee                              | Location    |
-| -----: | ----: | -----: | -----: | ----------------------------------- | ----------- |
-| +16.7% |    +1 | 100.0% |  6 → 7 | `generic_file_read_iter ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Callee                                  | Location    |
+| -----: | ----: | -----: | -----: | --------------------------------------- | ----------- |
+| +14.3% |    +1 | 100.0% |  7 → 8 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
 ##### `do_iter_readv_writev ([kernel])` (`<unknown>`)
 
@@ -1839,11 +1861,17 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -----: | -------------------------------- | ----------- |
 | +16.7% |    +1 | 100.0% |  6 → 7 | `ext4_file_read_iter ([kernel])` | `<unknown>` |
 
-##### `io_schedule ([kernel])` (`<unknown>`)
+##### `el0_svc ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Callee                | Location    |
-| -----: | ----: | -----: | -----: | --------------------- | ----------- |
-| -28.6% |    -2 | 100.0% |  7 → 5 | `schedule ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Callee                  | Location    |
+| -----: | ----: | -----: | -----: | ----------------------- | ----------- |
+| +14.3% |    +1 | 100.0% |  7 → 8 | `do_el0_svc ([kernel])` | `<unknown>` |
+
+##### `filemap_get_pages ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % | Sleeps | Callee                             | Location    |
+| -----: | ----: | -----: | -----: | ---------------------------------- | ----------- |
+| -33.3% |    -2 | 100.0% |  6 → 4 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
 
 ##### `folio_wait_bit_common ([kernel])` (`<unknown>`)
 
@@ -1851,11 +1879,11 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -----: | ------------------------ | ----------- |
 | -28.6% |    -2 | 100.0% |  7 → 5 | `io_schedule ([kernel])` | `<unknown>` |
 
-##### `filemap_get_pages ([kernel])` (`<unknown>`)
+##### `io_schedule ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % | Sleeps | Callee                             | Location    |
-| -----: | ----: | -----: | -----: | ---------------------------------- | ----------- |
-| -33.3% |    -2 | 100.0% |  6 → 4 | `folio_wait_bit_common ([kernel])` | `<unknown>` |
+| Change | Delta |      % | Sleeps | Callee                | Location    |
+| -----: | ----: | -----: | -----: | --------------------- | ----------- |
+| -28.6% |    -2 | 100.0% |  7 → 5 | `schedule ([kernel])` | `<unknown>` |
 
 ##### `unknown ([unmapped])` (`<unknown>`)
 
@@ -1873,8 +1901,8 @@ Call stacks with the largest increase in uninterruptible sleeps entered in their
 | Change | Delta |            % | Sleeps | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | -----: | ----: | -----------: | -----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |    new |    +3 | 0.0% → 37.5% |  0 → 3 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `schedule_preempt_disabled ([kernel])` ← `rwsem_down_read_slowpath ([kernel])` ← `down_read_killable ([kernel])` ← `lock_mm_and_find_vma ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el1_abort ([kernel])` ← `el1h_64_sync_handler ([kernel])` ← `el1h_64_sync ([kernel])` ← `__arch_copy_to_user ([kernel])` ← `copy_page_to_iter ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `unknown (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)` |
-|    new |    +1 | 0.0% → 12.5% |  0 → 1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([anon])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([anon])` ← `unknown ([anon])` ← `unknown ([unmapped])`                                                                                                                                                                                                                           |
 |    new |    +1 | 0.0% → 12.5% |  0 → 1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_fault ([kernel])` ← `__do_fault ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el1_abort ([kernel])` ← `el1h_64_sync_handler ([kernel])` ← `el1h_64_sync ([kernel])` ← `__arch_clear_user ([kernel])` ← `load_elf_binary ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([anon])`                                                                                                                                                                                                                                                                                                                                                                                |
+|    new |    +1 | 0.0% → 12.5% |  0 → 1 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([anon])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([anon])` ← `unknown ([anon])` ← `unknown ([unmapped])`                                                                                                                                                                                                                           |
 
 ### Improvements
 
@@ -1883,8 +1911,8 @@ Call stacks with the largest decrease in uninterruptible sleeps entered in their
 |  Change | Delta |             % | Sleeps | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ------: | ----: | ------------: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 |  -40.0% |    -2 | 71.4% → 37.5% |  5 → 3 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `vfs_read ([kernel])` ← `ksys_read ([kernel])` ← `__arm64_sys_read ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `__read (libc.so.6)` ← `unknown (libc.so.6)` ← `fread (libc.so.6)` ← `AIO_ReadPool_executeReadJob` (`fileio_asyncio.c`) ← `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unknown (libc.so.6)`                                                                                                   |
-| removed |    -1 |  14.3% → 0.0% |  1 → 0 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` |
 | removed |    -1 |  14.3% → 0.0% |  1 → 0 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_fault ([kernel])` ← `__do_fault ([kernel])` ← `__handle_mm_fault ([kernel])` ← `handle_mm_fault ([kernel])` ← `do_page_fault ([kernel])` ← `do_translation_fault ([kernel])` ← `do_mem_abort ([kernel])` ← `el1_abort ([kernel])` ← `el1h_64_sync_handler ([kernel])` ← `el1h_64_sync ([kernel])` ← `__arch_clear_user ([kernel])` ← `load_elf_binary ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])`                                                                                                                                                              |
+| removed |    -1 |  14.3% → 0.0% |  1 → 0 | `bpf_trace_run4 ([kernel])` ← `__bpf_trace_sched_switch ([kernel])` ← `__schedule ([kernel])` ← `schedule ([kernel])` ← `io_schedule ([kernel])` ← `folio_wait_bit_common ([kernel])` ← `filemap_get_pages ([kernel])` ← `filemap_read ([kernel])` ← `generic_file_read_iter ([kernel])` ← `ext4_file_read_iter ([kernel])` ← `do_iter_readv_writev ([kernel])` ← `vfs_iter_read ([kernel])` ← `backing_file_read_iter ([kernel])` ← `ovl_read_iter ([kernel])` ← `__kernel_read ([kernel])` ← `kernel_read ([kernel])` ← `bprm_execve ([kernel])` ← `do_execveat_common ([kernel])` ← `__arm64_sys_execve ([kernel])` ← `invoke_syscall.constprop.0 ([kernel])` ← `do_el0_svc ([kernel])` ← `el0_svc ([kernel])` ← `el0t_64_sync_handler ([kernel])` ← `el0t_64_sync ([kernel])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` ← `unknown ([unmapped])` |
 
 # Interruptible sleep profile diff
 
@@ -1969,40 +1997,40 @@ Functions with the largest increase in interruptible sleeps entered within the f
 | ------: | ----: | -------------: | --------: | --------------------------------------- | ----------- |
 | +240.4% |  +125 |  33.8% → 75.3% |  52 → 177 | `POOL_thread`                           | `pool.c`    |
 |  +53.6% |   +82 | 99.4% → 100.0% | 153 → 235 | `pthread_cond_wait (libc.so.6)`         | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `__schedule ([kernel])`                 | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `schedule ([kernel])`                   | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `futex_do_wait ([kernel])`              | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `__futex_wait ([kernel])`               | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `futex_wait ([kernel])`                 | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `do_futex ([kernel])`                   | `<unknown>` |
 |  +52.6% |   +81 |         100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])`          | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `__futex_wait ([kernel])`               | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `__schedule ([kernel])`                 | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 |  +52.6% |   +81 |         100.0% | 154 → 235 | `do_el0_svc ([kernel])`                 | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `do_futex ([kernel])`                   | `<unknown>` |
 |  +52.6% |   +81 |         100.0% | 154 → 235 | `el0_svc ([kernel])`                    | `<unknown>` |
-|  +52.6% |   +81 |         100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
 |  +52.6% |   +81 |         100.0% | 154 → 235 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `futex_do_wait ([kernel])`              | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `futex_wait ([kernel])`                 | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+|  +52.6% |   +81 |         100.0% | 154 → 235 | `schedule ([kernel])`                   | `<unknown>` |
 |  +52.6% |   +81 |         100.0% | 154 → 235 | `unknown (libc.so.6)`                   | `<unknown>` |
 
 ##### Kernel
 
 | Change | Delta |      % |    Sleeps | Function                                | Location    |
 | -----: | ----: | -----: | --------: | --------------------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__schedule ([kernel])`                 | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])`                   | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_do_wait ([kernel])`              | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])`               | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_wait ([kernel])`                 | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])`                   | `<unknown>` |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])`          | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])`   | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])`               | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__schedule ([kernel])`                 | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `bpf_trace_run4 ([kernel])`             | `<unknown>` |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `do_el0_svc ([kernel])`                 | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])`                   | `<unknown>` |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0_svc ([kernel])`                    | `<unknown>` |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync ([kernel])`               | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])`       | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_do_wait ([kernel])`              | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_wait ([kernel])`                 | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])`                   | `<unknown>` |
 
 #### Improvements
 
@@ -2010,15 +2038,15 @@ Functions with the largest decrease in interruptible sleeps entered within the f
 
 |  Change | Delta |             % |   Sleeps | Function                           | Location           |
 | ------: | ----: | ------------: | -------: | ---------------------------------- | ------------------ |
-|  -69.8% |   -44 |  40.9% → 8.1% |  63 → 19 | `POOL_add`                         | `pool.c`           |
 |  -72.1% |   -44 |  39.6% → 7.2% |  61 → 17 | `AIO_ReadPool_fillBuffer`          | `fileio_asyncio.c` |
-|  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `FIO_compressFilename_srcFile`     | `fileio.c`         |
 |  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `FIO_compressFilename`             | `fileio.c`         |
-|  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `main`                             | `zstdcli.c`        |
+|  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `FIO_compressFilename_srcFile`     | `fileio.c`         |
+|  -69.8% |   -44 |  40.9% → 8.1% |  63 → 19 | `POOL_add`                         | `pool.c`           |
 |  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `__libc_start_main (libc.so.6)`    | `<unknown>`        |
 |  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `_start (zstd)`                    | `<unknown>`        |
-| removed |    -1 |   0.6% → 0.0% |    1 → 0 | `__pthread_mutex_lock (libc.so.6)` | `<unknown>`        |
+|  -43.1% |   -44 | 66.2% → 24.7% | 102 → 58 | `main`                             | `zstdcli.c`        |
 | removed |    -1 |   0.6% → 0.0% |    1 → 0 | `AIO_ReadPool_addJobToCompleted`   | `fileio_asyncio.c` |
+| removed |    -1 |   0.6% → 0.0% |    1 → 0 | `__pthread_mutex_lock (libc.so.6)` | `<unknown>`        |
 
 #### Callers
 
@@ -2037,11 +2065,11 @@ Callers with the largest change in contribution to each function's total sleeps.
 | +247.1% |  +126 | 33.3% → 75.3% | 51 → 177 | `POOL_thread` | `pool.c` |
 |  -69.8% |   -44 |  41.2% → 8.1% |  63 → 19 | `POOL_add`    | `pool.c` |
 
-##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
+##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % |    Sleeps | Caller                                | Location    |
-| -----: | ----: | -----: | --------: | ------------------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
+| Change | Delta |      % |    Sleeps | Caller                                  | Location    |
+| -----: | ----: | -----: | --------: | --------------------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
 ##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
@@ -2049,53 +2077,23 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | ----------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `__schedule ([kernel])` | `<unknown>` |
 
-##### `__schedule ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Caller                | Location    |
-| -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])` | `<unknown>` |
-
-##### `schedule ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Caller                     | Location    |
-| -----: | ----: | -----: | --------: | -------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_do_wait ([kernel])` | `<unknown>` |
-
-##### `futex_do_wait ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Caller                    | Location    |
-| -----: | ----: | -----: | --------: | ------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])` | `<unknown>` |
-
 ##### `__futex_wait ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Caller                  | Location    |
 | -----: | ----: | -----: | --------: | ----------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `futex_wait ([kernel])` | `<unknown>` |
 
-##### `futex_wait ([kernel])` (`<unknown>`)
+##### `__schedule ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Caller                | Location    |
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])` | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])` | `<unknown>` |
 
-##### `do_futex ([kernel])` (`<unknown>`)
+##### `bpf_trace_run4 ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % |    Sleeps | Caller                         | Location    |
-| -----: | ----: | -----: | --------: | ------------------------------ | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
-
-##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Caller                                  | Location    |
-| -----: | ----: | -----: | --------: | --------------------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
-
-##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Caller                  | Location    |
-| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `do_el0_svc ([kernel])` | `<unknown>` |
+| Change | Delta |      % |    Sleeps | Caller                                | Location    |
+| -----: | ----: | -----: | --------: | ------------------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
 ##### `do_el0_svc ([kernel])` (`<unknown>`)
 
@@ -2103,11 +2101,23 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | -------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0_svc ([kernel])` | `<unknown>` |
 
+##### `do_futex ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Caller                         | Location    |
+| -----: | ----: | -----: | --------: | ------------------------------ | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Caller                            | Location    |
 | -----: | ----: | -----: | --------: | --------------------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Caller                | Location    |
+| -----: | ----: | -----: | --------: | --------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `unknown (libc.so.6)` | `<unknown>` |
 
 ##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
 
@@ -2115,11 +2125,29 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | ------------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync ([kernel])` | `<unknown>` |
 
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
+##### `futex_do_wait ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Caller                    | Location    |
+| -----: | ----: | -----: | --------: | ------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])` | `<unknown>` |
+
+##### `futex_wait ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Caller                | Location    |
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `unknown (libc.so.6)` | `<unknown>` |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])` | `<unknown>` |
+
+##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Caller                  | Location    |
+| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `do_el0_svc ([kernel])` | `<unknown>` |
+
+##### `schedule ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Caller                     | Location    |
+| -----: | ----: | -----: | --------: | -------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_do_wait ([kernel])` | `<unknown>` |
 
 ##### `unknown (libc.so.6)` (`<unknown>`)
 
@@ -2130,23 +2158,11 @@ Callers with the largest change in contribution to each function's total sleeps.
 |  -43.1% |   -44 |  66.2% → 24.7% |  102 → 58 | `__libc_start_main (libc.so.6)`    | `<unknown>` |
 | removed |    -1 |    0.6% → 0.0% |     1 → 0 | `__pthread_mutex_lock (libc.so.6)` | `<unknown>` |
 
-##### `POOL_add` (`pool.c`)
-
-| Change | Delta |             % |  Sleeps | Caller                    | Location           |
-| -----: | ----: | ------------: | ------: | ------------------------- | ------------------ |
-| -72.1% |   -44 | 96.8% → 89.5% | 61 → 17 | `AIO_ReadPool_fillBuffer` | `fileio_asyncio.c` |
-
 ##### `AIO_ReadPool_fillBuffer` (`fileio_asyncio.c`)
 
 | Change | Delta |      % |  Sleeps | Caller                         | Location   |
 | -----: | ----: | -----: | ------: | ------------------------------ | ---------- |
 | -72.1% |   -44 | 100.0% | 61 → 17 | `FIO_compressFilename_srcFile` | `fileio.c` |
-
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-| Change | Delta |      % |   Sleeps | Caller                 | Location   |
-| -----: | ----: | -----: | -------: | ---------------------- | ---------- |
-| -43.1% |   -44 | 100.0% | 102 → 58 | `FIO_compressFilename` | `fileio.c` |
 
 ##### `FIO_compressFilename` (`fileio.c`)
 
@@ -2154,11 +2170,17 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -------: | ------ | ----------- |
 | -43.1% |   -44 | 100.0% | 102 → 58 | `main` | `zstdcli.c` |
 
-##### `main` (`zstdcli.c`)
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
 
-| Change | Delta |      % |   Sleeps | Caller                | Location    |
-| -----: | ----: | -----: | -------: | --------------------- | ----------- |
-| -43.1% |   -44 | 100.0% | 102 → 58 | `unknown (libc.so.6)` | `<unknown>` |
+| Change | Delta |      % |   Sleeps | Caller                 | Location   |
+| -----: | ----: | -----: | -------: | ---------------------- | ---------- |
+| -43.1% |   -44 | 100.0% | 102 → 58 | `FIO_compressFilename` | `fileio.c` |
+
+##### `POOL_add` (`pool.c`)
+
+| Change | Delta |             % |  Sleeps | Caller                    | Location           |
+| -----: | ----: | ------------: | ------: | ------------------------- | ------------------ |
+| -72.1% |   -44 | 96.8% → 89.5% | 61 → 17 | `AIO_ReadPool_fillBuffer` | `fileio_asyncio.c` |
 
 ##### `__libc_start_main (libc.so.6)` (`<unknown>`)
 
@@ -2166,17 +2188,23 @@ Callers with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -------: | --------------- | ----------- |
 | -43.1% |   -44 | 100.0% | 102 → 58 | `_start (zstd)` | `<unknown>` |
 
-##### `__pthread_mutex_lock (libc.so.6)` (`<unknown>`)
+##### `main` (`zstdcli.c`)
 
-|  Change | Delta |             % | Sleeps | Caller                           | Location           |
-| ------: | ----: | ------------: | -----: | -------------------------------- | ------------------ |
-| removed |    -1 | 100.0% → 0.0% |  1 → 0 | `AIO_ReadPool_addJobToCompleted` | `fileio_asyncio.c` |
+| Change | Delta |      % |   Sleeps | Caller                | Location    |
+| -----: | ----: | -----: | -------: | --------------------- | ----------- |
+| -43.1% |   -44 | 100.0% | 102 → 58 | `unknown (libc.so.6)` | `<unknown>` |
 
 ##### `AIO_ReadPool_addJobToCompleted` (`fileio_asyncio.c`)
 
 |  Change | Delta |             % | Sleeps | Caller        | Location |
 | ------: | ----: | ------------: | -----: | ------------- | -------- |
 | removed |    -1 | 100.0% → 0.0% |  1 → 0 | `POOL_thread` | `pool.c` |
+
+##### `__pthread_mutex_lock (libc.so.6)` (`<unknown>`)
+
+|  Change | Delta |             % | Sleeps | Caller                           | Location           |
+| ------: | ----: | ------------: | -----: | -------------------------------- | ------------------ |
+| removed |    -1 | 100.0% → 0.0% |  1 → 0 | `AIO_ReadPool_addJobToCompleted` | `fileio_asyncio.c` |
 
 #### Callees
 
@@ -2195,29 +2223,17 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | --------------------- | ----------- |
 | +53.6% |   +82 | 100.0% | 153 → 235 | `unknown (libc.so.6)` | `<unknown>` |
 
+##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                | Location    |
+| -----: | ----: | -----: | --------: | --------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])` | `<unknown>` |
+
 ##### `__bpf_trace_sched_switch ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Callee                      | Location    |
 | -----: | ----: | -----: | --------: | --------------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `bpf_trace_run4 ([kernel])` | `<unknown>` |
-
-##### `__schedule ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                                | Location    |
-| -----: | ----: | -----: | --------: | ------------------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
-
-##### `schedule ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                  | Location    |
-| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__schedule ([kernel])` | `<unknown>` |
-
-##### `futex_do_wait ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                | Location    |
-| -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])` | `<unknown>` |
 
 ##### `__futex_wait ([kernel])` (`<unknown>`)
 
@@ -2225,29 +2241,11 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | -------------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `futex_do_wait ([kernel])` | `<unknown>` |
 
-##### `futex_wait ([kernel])` (`<unknown>`)
+##### `__schedule ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % |    Sleeps | Callee                    | Location    |
-| -----: | ----: | -----: | --------: | ------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])` | `<unknown>` |
-
-##### `do_futex ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                  | Location    |
-| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_wait ([kernel])` | `<unknown>` |
-
-##### `__arm64_sys_futex ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                | Location    |
-| -----: | ----: | -----: | --------: | --------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `do_futex ([kernel])` | `<unknown>` |
-
-##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
-
-| Change | Delta |      % |    Sleeps | Callee                         | Location    |
-| -----: | ----: | -----: | --------: | ------------------------------ | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+| Change | Delta |      % |    Sleeps | Callee                                | Location    |
+| -----: | ----: | -----: | --------: | ------------------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__bpf_trace_sched_switch ([kernel])` | `<unknown>` |
 
 ##### `do_el0_svc ([kernel])` (`<unknown>`)
 
@@ -2255,11 +2253,23 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | --------------------------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `invoke_syscall.constprop.0 ([kernel])` | `<unknown>` |
 
+##### `do_futex ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                  | Location    |
+| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `futex_wait ([kernel])` | `<unknown>` |
+
 ##### `el0_svc ([kernel])` (`<unknown>`)
 
 | Change | Delta |      % |    Sleeps | Callee                  | Location    |
 | -----: | ----: | -----: | --------: | ----------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `do_el0_svc ([kernel])` | `<unknown>` |
+
+##### `el0t_64_sync ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                            | Location    |
+| -----: | ----: | -----: | --------: | --------------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
 
 ##### `el0t_64_sync_handler ([kernel])` (`<unknown>`)
 
@@ -2267,11 +2277,29 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | --------: | -------------------- | ----------- |
 | +52.6% |   +81 | 100.0% | 154 → 235 | `el0_svc ([kernel])` | `<unknown>` |
 
-##### `el0t_64_sync ([kernel])` (`<unknown>`)
+##### `futex_do_wait ([kernel])` (`<unknown>`)
 
-| Change | Delta |      % |    Sleeps | Callee                            | Location    |
-| -----: | ----: | -----: | --------: | --------------------------------- | ----------- |
-| +52.6% |   +81 | 100.0% | 154 → 235 | `el0t_64_sync_handler ([kernel])` | `<unknown>` |
+| Change | Delta |      % |    Sleeps | Callee                | Location    |
+| -----: | ----: | -----: | --------: | --------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `schedule ([kernel])` | `<unknown>` |
+
+##### `futex_wait ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                    | Location    |
+| -----: | ----: | -----: | --------: | ------------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__futex_wait ([kernel])` | `<unknown>` |
+
+##### `invoke_syscall.constprop.0 ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                         | Location    |
+| -----: | ----: | -----: | --------: | ------------------------------ | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__arm64_sys_futex ([kernel])` | `<unknown>` |
+
+##### `schedule ([kernel])` (`<unknown>`)
+
+| Change | Delta |      % |    Sleeps | Callee                  | Location    |
+| -----: | ----: | -----: | --------: | ----------------------- | ----------- |
+| +52.6% |   +81 | 100.0% | 154 → 235 | `__schedule ([kernel])` | `<unknown>` |
 
 ##### `unknown (libc.so.6)` (`<unknown>`)
 
@@ -2282,23 +2310,11 @@ Callees with the largest change in contribution to each function's total sleeps.
 |  +52.6% |   +81 |        100.0% | 154 → 235 | `el0t_64_sync ([kernel])` | `<unknown>` |
 |  -43.1% |   -44 | 66.2% → 24.7% |  102 → 58 | `main`                    | `zstdcli.c` |
 
-##### `POOL_add` (`pool.c`)
-
-| Change | Delta |      % |  Sleeps | Callee                          | Location    |
-| -----: | ----: | -----: | ------: | ------------------------------- | ----------- |
-| -69.8% |   -44 | 100.0% | 63 → 19 | `pthread_cond_wait (libc.so.6)` | `<unknown>` |
-
 ##### `AIO_ReadPool_fillBuffer` (`fileio_asyncio.c`)
 
 | Change | Delta |      % |  Sleeps | Callee     | Location |
 | -----: | ----: | -----: | ------: | ---------- | -------- |
 | -72.1% |   -44 | 100.0% | 61 → 17 | `POOL_add` | `pool.c` |
-
-##### `FIO_compressFilename_srcFile` (`fileio.c`)
-
-| Change | Delta |             % |  Sleeps | Callee                    | Location           |
-| -----: | ----: | ------------: | ------: | ------------------------- | ------------------ |
-| -72.1% |   -44 | 59.8% → 29.3% | 61 → 17 | `AIO_ReadPool_fillBuffer` | `fileio_asyncio.c` |
 
 ##### `FIO_compressFilename` (`fileio.c`)
 
@@ -2306,11 +2322,17 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -------: | ------------------------------ | ---------- |
 | -43.1% |   -44 | 100.0% | 102 → 58 | `FIO_compressFilename_srcFile` | `fileio.c` |
 
-##### `main` (`zstdcli.c`)
+##### `FIO_compressFilename_srcFile` (`fileio.c`)
 
-| Change | Delta |      % |   Sleeps | Callee                 | Location   |
-| -----: | ----: | -----: | -------: | ---------------------- | ---------- |
-| -43.1% |   -44 | 100.0% | 102 → 58 | `FIO_compressFilename` | `fileio.c` |
+| Change | Delta |             % |  Sleeps | Callee                    | Location           |
+| -----: | ----: | ------------: | ------: | ------------------------- | ------------------ |
+| -72.1% |   -44 | 59.8% → 29.3% | 61 → 17 | `AIO_ReadPool_fillBuffer` | `fileio_asyncio.c` |
+
+##### `POOL_add` (`pool.c`)
+
+| Change | Delta |      % |  Sleeps | Callee                          | Location    |
+| -----: | ----: | -----: | ------: | ------------------------------- | ----------- |
+| -69.8% |   -44 | 100.0% | 63 → 19 | `pthread_cond_wait (libc.so.6)` | `<unknown>` |
 
 ##### `__libc_start_main (libc.so.6)` (`<unknown>`)
 
@@ -2324,17 +2346,23 @@ Callees with the largest change in contribution to each function's total sleeps.
 | -----: | ----: | -----: | -------: | ------------------------------- | ----------- |
 | -43.1% |   -44 | 100.0% | 102 → 58 | `__libc_start_main (libc.so.6)` | `<unknown>` |
 
-##### `__pthread_mutex_lock (libc.so.6)` (`<unknown>`)
+##### `main` (`zstdcli.c`)
 
-|  Change | Delta |             % | Sleeps | Callee                | Location    |
-| ------: | ----: | ------------: | -----: | --------------------- | ----------- |
-| removed |    -1 | 100.0% → 0.0% |  1 → 0 | `unknown (libc.so.6)` | `<unknown>` |
+| Change | Delta |      % |   Sleeps | Callee                 | Location   |
+| -----: | ----: | -----: | -------: | ---------------------- | ---------- |
+| -43.1% |   -44 | 100.0% | 102 → 58 | `FIO_compressFilename` | `fileio.c` |
 
 ##### `AIO_ReadPool_addJobToCompleted` (`fileio_asyncio.c`)
 
 |  Change | Delta |             % | Sleeps | Callee                             | Location    |
 | ------: | ----: | ------------: | -----: | ---------------------------------- | ----------- |
 | removed |    -1 | 100.0% → 0.0% |  1 → 0 | `__pthread_mutex_lock (libc.so.6)` | `<unknown>` |
+
+##### `__pthread_mutex_lock (libc.so.6)` (`<unknown>`)
+
+|  Change | Delta |             % | Sleeps | Callee                | Location    |
+| ------: | ----: | ------------: | -----: | --------------------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |  1 → 0 | `unknown (libc.so.6)` | `<unknown>` |
 
 ## Hottest call stacks
 
