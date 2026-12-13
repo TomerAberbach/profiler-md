@@ -130,23 +130,23 @@ Functions with the largest increase in time spent within the function body, excl
 
 ##### Standard library
 
-|  Change |   Delta |            % |            Time | Samples | Function      | Location           |
-| ------: | ------: | -----------: | --------------: | ------: | ------------- | ------------------ |
-| +101.5% | +6.79ms |  0.1% → 0.2% |  6.7ms → 13.5ms |  5 → 10 | `set`         | `<unknown>`        |
-| +202.3% | +5.42ms | <0.1% → 0.1% |   2.7ms → 8.1ms |   2 → 6 | `next`        | `<unknown>`        |
-|     new | +4.05ms |  0.0% → 0.1% |     0ms → 4.0ms |   0 → 3 | `map`         | `<unknown>`        |
-| +101.5% | +2.72ms | <0.1% → 0.1% |   2.7ms → 5.4ms |   2 → 4 | `unshift`     | `<unknown>`        |
-|     new | +2.70ms | 0.0% → <0.1% |     0ms → 2.7ms |   0 → 2 | `has`         | `<unknown>`        |
-|  +13.4% | +1.43ms |         0.2% | 10.7ms → 12.1ms |   8 → 9 | `get`         | `<unknown>`        |
-|  +51.1% | +1.37ms | <0.1% → 0.1% |   2.7ms → 4.0ms |   2 → 3 | `filter`      | `<unknown>`        |
-| +101.5% | +1.36ms |        <0.1% |   1.3ms → 2.7ms |   1 → 2 | `push`        | `<unknown>`        |
-| +101.5% | +1.36ms |        <0.1% |   1.3ms → 2.7ms |   1 → 2 | `some`        | `<unknown>`        |
-|     new | +1.35ms | 0.0% → <0.1% |     0ms → 1.3ms |   0 → 1 | `Set`         | `<unknown>`        |
-|   +0.8% | +0.01ms |        <0.1% |           1.3ms |       1 | `shift`       | `<unknown>`        |
-|   +0.8% | +0.01ms |        <0.1% |           1.3ms |       1 | `test`        | `<unknown>`        |
-|   +0.8% | +0.01ms |        <0.1% |           1.3ms |       1 | `(anonymous)` | `node:crypto:1:11` |
-|   +0.8% | +0.01ms |        <0.1% |           1.3ms |       1 | `values`      | `<unknown>`        |
-|   +0.8% | +0.01ms |        <0.1% |           1.3ms |       1 | `startsWith`  | `<unknown>`        |
+|  Change |    Delta |            % |            Time | Samples | Function      | Location           |
+| ------: | -------: | -----------: | --------------: | ------: | ------------- | ------------------ |
+| +101.5% |  +6.79ms |  0.1% → 0.2% |  6.7ms → 13.5ms |  5 → 10 | `set`         | `<unknown>`        |
+| +202.3% |  +5.42ms | <0.1% → 0.1% |   2.7ms → 8.1ms |   2 → 6 | `next`        | `<unknown>`        |
+|     new |  +4.05ms |  0.0% → 0.1% |     0ms → 4.0ms |   0 → 3 | `map`         | `<unknown>`        |
+| +101.5% |  +2.72ms | <0.1% → 0.1% |   2.7ms → 5.4ms |   2 → 4 | `unshift`     | `<unknown>`        |
+|     new |  +2.70ms | 0.0% → <0.1% |     0ms → 2.7ms |   0 → 2 | `has`         | `<unknown>`        |
+|  +13.4% |  +1.43ms |         0.2% | 10.7ms → 12.1ms |   8 → 9 | `get`         | `<unknown>`        |
+|  +51.1% |  +1.37ms | <0.1% → 0.1% |   2.7ms → 4.0ms |   2 → 3 | `filter`      | `<unknown>`        |
+| +101.5% |  +1.36ms |        <0.1% |   1.3ms → 2.7ms |   1 → 2 | `push`        | `<unknown>`        |
+| +101.5% |  +1.36ms |        <0.1% |   1.3ms → 2.7ms |   1 → 2 | `some`        | `<unknown>`        |
+|     new |  +1.35ms | 0.0% → <0.1% |     0ms → 1.3ms |   0 → 1 | `Set`         | `<unknown>`        |
+|   +0.8% | +10.19µs |        <0.1% |           1.3ms |       1 | `shift`       | `<unknown>`        |
+|   +0.8% | +10.19µs |        <0.1% |           1.3ms |       1 | `test`        | `<unknown>`        |
+|   +0.8% | +10.19µs |        <0.1% |           1.3ms |       1 | `(anonymous)` | `node:crypto:1:11` |
+|   +0.8% | +10.19µs |        <0.1% |           1.3ms |       1 | `values`      | `<unknown>`        |
+|   +0.8% | +10.19µs |        <0.1% |           1.3ms |       1 | `startsWith`  | `<unknown>`        |
 
 #### Improvements
 
@@ -327,13 +327,13 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `declareSymbol` (`./node_modules/typescript/lib/typescript.js:46190:25`)
 
-|  Change |   Delta |             % |            Time | Samples | Location                                                    |
-| ------: | ------: | ------------: | --------------: | ------: | ----------------------------------------------------------- |
-|  +88.9% | +9.52ms | 57.1% → 68.2% | 10.7ms → 20.2ms |  8 → 15 | `./node_modules/typescript/lib/typescript.js:45010 → 46203` |
-| +303.0% | +4.06ms |  7.1% → 18.2% |   1.3ms → 5.4ms |   1 → 4 | `./node_modules/typescript/lib/typescript.js:45000 → 46193` |
-|  -66.4% | -2.67ms |  21.4% → 4.5% |   4.0ms → 1.3ms |   3 → 1 | `./node_modules/typescript/lib/typescript.js:45007 → 46200` |
-| removed | -1.34ms |   7.1% → 0.0% |     1.3ms → 0ms |   1 → 0 | `./node_modules/typescript/lib/typescript.js:45063`         |
-|   +0.8% | +0.01ms |   7.1% → 4.5% |           1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:44998 → 46191` |
+|  Change |    Delta |             % |            Time | Samples | Location                                                    |
+| ------: | -------: | ------------: | --------------: | ------: | ----------------------------------------------------------- |
+|  +88.9% |  +9.52ms | 57.1% → 68.2% | 10.7ms → 20.2ms |  8 → 15 | `./node_modules/typescript/lib/typescript.js:45010 → 46203` |
+| +303.0% |  +4.06ms |  7.1% → 18.2% |   1.3ms → 5.4ms |   1 → 4 | `./node_modules/typescript/lib/typescript.js:45000 → 46193` |
+|  -66.4% |  -2.67ms |  21.4% → 4.5% |   4.0ms → 1.3ms |   3 → 1 | `./node_modules/typescript/lib/typescript.js:45007 → 46200` |
+| removed |  -1.34ms |   7.1% → 0.0% |     1.3ms → 0ms |   1 → 0 | `./node_modules/typescript/lib/typescript.js:45063`         |
+|   +0.8% | +10.19µs |   7.1% → 4.5% |           1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:44998 → 46191` |
 
 ##### `scanJSDocCommentTextToken` (`./node_modules/typescript/lib/typescript.js:14434:37`)
 
@@ -357,10 +357,10 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `getSymbolLinks` (`./node_modules/typescript/lib/typescript.js:51493:26`)
 
-| Change |   Delta |             % |            Time | Samples | Location                                                    |
-| -----: | ------: | ------------: | --------------: | ------: | ----------------------------------------------------------- |
-| +37.4% | +5.51ms | 73.3% → 68.2% | 14.7ms → 20.2ms | 11 → 15 | `./node_modules/typescript/lib/typescript.js:50256 → 51497` |
-|  +0.8% | +0.04ms | 26.7% → 18.2% |           5.4ms |       4 | `./node_modules/typescript/lib/typescript.js:50253 → 51494` |
+| Change |    Delta |             % |            Time | Samples | Location                                                    |
+| -----: | -------: | ------------: | --------------: | ------: | ----------------------------------------------------------- |
+| +37.4% |  +5.51ms | 73.3% → 68.2% | 14.7ms → 20.2ms | 11 → 15 | `./node_modules/typescript/lib/typescript.js:50256 → 51497` |
+|  +0.8% | +40.77µs | 26.7% → 18.2% |           5.4ms |       4 | `./node_modules/typescript/lib/typescript.js:50253 → 51494` |
 
 ##### `resolveStructuredTypeMembers` (`./node_modules/typescript/lib/typescript.js:61345:40`)
 
@@ -455,9 +455,9 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `(anonymous)` (`node:crypto:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Location         |
-| -----: | ------: | -----: | ----: | ------: | ---------------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `node:crypto:74` |
+| Change |    Delta |      % |  Time | Samples | Location         |
+| -----: | -------: | -----: | ----: | ------: | ---------------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `node:crypto:74` |
 
 ##### `getFlowTypeOfReference` (`./node_modules/typescript/lib/typescript.js:72917:34`)
 
@@ -498,13 +498,13 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `instantiateSignature` (`./node_modules/typescript/lib/typescript.js:65988:32`)
 
-|  Change |   Delta |             % |           Time | Samples | Location                                                    |
-| ------: | ------: | ------------: | -------------: | ------: | ----------------------------------------------------------- |
-|  -87.4% | -9.36ms | 53.3% → 25.0% | 10.7ms → 1.3ms |   8 → 1 | `./node_modules/typescript/lib/typescript.js:64751 → 66006` |
-|  -74.8% | -4.01ms | 26.7% → 25.0% |  5.4ms → 1.3ms |   4 → 1 | `./node_modules/typescript/lib/typescript.js:64735 → 65990` |
-| removed | -2.68ms |  13.3% → 0.0% |    2.7ms → 0ms |   2 → 0 | `./node_modules/typescript/lib/typescript.js:64746`         |
-|     new | +1.35ms |  0.0% → 25.0% |    0ms → 1.3ms |   0 → 1 | `./node_modules/typescript/lib/typescript.js:65997`         |
-|   +0.8% | +0.01ms |  6.7% → 25.0% |          1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:64737 → 65992` |
+|  Change |    Delta |             % |           Time | Samples | Location                                                    |
+| ------: | -------: | ------------: | -------------: | ------: | ----------------------------------------------------------- |
+|  -87.4% |  -9.36ms | 53.3% → 25.0% | 10.7ms → 1.3ms |   8 → 1 | `./node_modules/typescript/lib/typescript.js:64751 → 66006` |
+|  -74.8% |  -4.01ms | 26.7% → 25.0% |  5.4ms → 1.3ms |   4 → 1 | `./node_modules/typescript/lib/typescript.js:64735 → 65990` |
+| removed |  -2.68ms |  13.3% → 0.0% |    2.7ms → 0ms |   2 → 0 | `./node_modules/typescript/lib/typescript.js:64746`         |
+|     new |  +1.35ms |  0.0% → 25.0% |    0ms → 1.3ms |   0 → 1 | `./node_modules/typescript/lib/typescript.js:65997`         |
+|   +0.8% | +10.19µs |  6.7% → 25.0% |          1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:64737 → 65992` |
 
 ##### `setStructuredTypeMembers` (`./node_modules/typescript/lib/typescript.js:53743:36`)
 
@@ -770,12 +770,12 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `createNodeArray` (`./node_modules/typescript/lib/typescript.js:24844:27`)
 
-| Change |   Delta |             % |            Time | Samples | Caller                 | Location                                                          |
-| -----: | ------: | ------------: | --------------: | ------: | ---------------------- | ----------------------------------------------------------------- |
-| +46.6% | +6.86ms | 91.7% → 84.2% | 14.7ms → 21.6ms | 11 → 16 | `createNodeArray`      | `./node_modules/typescript/lib/typescript.js:32232:27 → 33287:27` |
-|    new | +1.35ms |   0.0% → 5.3% |     0ms → 1.3ms |   0 → 1 | `asNodeArray`          | `./node_modules/typescript/lib/typescript.js:28348:23`            |
-|    new | +1.35ms |   0.0% → 5.3% |     0ms → 1.3ms |   0 → 1 | `createCallExpression` | `./node_modules/typescript/lib/typescript.js:25978:32`            |
-|  +0.8% | +0.01ms |   8.3% → 5.3% |           1.3ms |       1 | `createBlock`          | `./node_modules/typescript/lib/typescript.js:25392:23 → 26442:23` |
+| Change |    Delta |             % |            Time | Samples | Caller                 | Location                                                          |
+| -----: | -------: | ------------: | --------------: | ------: | ---------------------- | ----------------------------------------------------------------- |
+| +46.6% |  +6.86ms | 91.7% → 84.2% | 14.7ms → 21.6ms | 11 → 16 | `createNodeArray`      | `./node_modules/typescript/lib/typescript.js:32232:27 → 33287:27` |
+|    new |  +1.35ms |   0.0% → 5.3% |     0ms → 1.3ms |   0 → 1 | `asNodeArray`          | `./node_modules/typescript/lib/typescript.js:28348:23`            |
+|    new |  +1.35ms |   0.0% → 5.3% |     0ms → 1.3ms |   0 → 1 | `createCallExpression` | `./node_modules/typescript/lib/typescript.js:25978:32`            |
+|  +0.8% | +10.19µs |   8.3% → 5.3% |           1.3ms |       1 | `createBlock`          | `./node_modules/typescript/lib/typescript.js:25392:23 → 26442:23` |
 
 ##### `getIndexedAccessTypeOrUndefined` (`./node_modules/typescript/lib/typescript.js:65149:43`)
 
@@ -817,8 +817,8 @@ Callers with the largest change in contribution to each function's self time. In
 | +605.3% | +16.20ms | 15.4% → 73.7% | 2.7ms → 18.9ms |  2 → 14 | `getIntersectionTypeFacts`          | `./node_modules/typescript/lib/typescript.js:71006:36 → 72289:36` |
 |  -56.8% |  -5.32ms | 53.8% → 15.8% |  9.4ms → 4.0ms |   7 → 3 | `maybeTypeOfKind`                   | `./node_modules/typescript/lib/typescript.js:80168:27 → 81463:27` |
 | removed |  -2.68ms |  15.4% → 0.0% |    2.7ms → 0ms |   2 → 0 | `shouldDeferIndexType`              | `./node_modules/typescript/lib/typescript.js:63345:32`            |
-|   +0.8% |  +0.01ms |   7.7% → 5.3% |          1.3ms |       1 | `instantiateContextualType`         | `./node_modules/typescript/lib/typescript.js:74222:37 → 75505:37` |
-|   +0.8% |  +0.01ms |   7.7% → 5.3% |          1.3ms |       1 | `checkExpressionWithContextualType` | `./node_modules/typescript/lib/typescript.js:81122:45 → 82417:45` |
+|   +0.8% | +10.19µs |   7.7% → 5.3% |          1.3ms |       1 | `instantiateContextualType`         | `./node_modules/typescript/lib/typescript.js:74222:37 → 75505:37` |
+|   +0.8% | +10.19µs |   7.7% → 5.3% |          1.3ms |       1 | `checkExpressionWithContextualType` | `./node_modules/typescript/lib/typescript.js:81122:45 → 82417:45` |
 
 ##### `statSync` (`<unknown>`)
 
@@ -942,9 +942,9 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `(anonymous)` (`node:crypto:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Caller      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Caller      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
 
 ##### `values` (`<unknown>`)
 
@@ -955,9 +955,9 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `startsWith` (`<unknown>`)
 
-| Change |   Delta |      % |  Time | Samples | Caller                   | Location                                                          |
-| -----: | ------: | -----: | ----: | ------: | ------------------------ | ----------------------------------------------------------------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `recursiveTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:67063:36 → 68323:36` |
+| Change |    Delta |      % |  Time | Samples | Caller                   | Location                                                          |
+| -----: | -------: | -----: | ----: | ------: | ------------------------ | ----------------------------------------------------------------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `recursiveTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:67063:36 → 68323:36` |
 
 ##### `getFlowTypeOfReference` (`./node_modules/typescript/lib/typescript.js:72917:34`)
 
@@ -990,7 +990,7 @@ Callers with the largest change in contribution to each function's self time. In
 | removed |  -2.68ms |   5.4% → 0.0% |     2.7ms → 0ms |   2 → 0 | `(anonymous)`                                  | `./node_modules/typescript/lib/typescript.js:74215:9`             |
 | +101.5% |  +1.36ms |  2.7% → 10.0% |   1.3ms → 2.7ms |   1 → 2 | `inferFromTypes`                               | `./node_modules/typescript/lib/typescript.js:69901:28 → 71184:28` |
 | removed |  -1.34ms |   2.7% → 0.0% |     1.3ms → 0ms |   1 → 0 | `checkPropertyAccessExpressionOrQualifiedName` | `./node_modules/typescript/lib/typescript.js:75918:56 → 77201:56` |
-|   +0.8% |  +0.01ms |   2.7% → 5.0% |           1.3ms |       1 | `structuredTypeRelatedToWorker`                | `./node_modules/typescript/lib/typescript.js:67277:43 → 68537:43` |
+|   +0.8% | +10.19µs |   2.7% → 5.0% |           1.3ms |       1 | `structuredTypeRelatedToWorker`                | `./node_modules/typescript/lib/typescript.js:67277:43 → 68537:43` |
 
 ##### `getAliasId` (`./node_modules/typescript/lib/typescript.js:62776:22`)
 
@@ -1006,7 +1006,7 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | -------: | ------------: | -------------: | ------: | ------------------------------ | ----------------------------------------------------------------- |
 | -85.6% | -16.04ms | 93.3% → 50.0% | 18.7ms → 2.7ms |  14 → 2 | `instantiateList`              | `./node_modules/typescript/lib/typescript.js:64623:27 → 65878:27` |
 |    new |  +1.35ms |  0.0% → 25.0% |    0ms → 1.3ms |   0 → 1 | `createErasedSignature`        | `./node_modules/typescript/lib/typescript.js:61320:33 → 62575:33` |
-|  +0.8% |  +0.01ms |  6.7% → 25.0% |          1.3ms |       1 | `createSignatureInstantiation` | `./node_modules/typescript/lib/typescript.js:61306:40 → 62561:40` |
+|  +0.8% | +10.19µs |  6.7% → 25.0% |          1.3ms |       1 | `createSignatureInstantiation` | `./node_modules/typescript/lib/typescript.js:61306:40 → 62561:40` |
 
 ##### `setStructuredTypeMembers` (`./node_modules/typescript/lib/typescript.js:53743:36`)
 
@@ -1027,12 +1027,12 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `forEach` (`<unknown>`)
 
-|  Change |   Delta |             % |           Time | Samples | Caller                | Location                                                          |
-| ------: | ------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------- |
-|  -45.7% | -7.96ms | 76.5% → 77.8% | 17.4ms → 9.4ms |  13 → 7 | `getNamedMembers`     | `./node_modules/typescript/lib/typescript.js:52485:27 → 53726:27` |
-| removed | -1.34ms |   5.9% → 0.0% |    1.3ms → 0ms |   1 → 0 | `visit`               | `./node_modules/typescript/lib/typescript.js:52216:19 → 53457:19` |
-|  -49.6% | -1.33ms | 11.8% → 11.1% |  2.7ms → 1.3ms |   2 → 1 | `checkDeferredNodes`  | `./node_modules/typescript/lib/typescript.js:87179:30 → 88492:30` |
-|   +0.8% | +0.01ms |  5.9% → 11.1% |          1.3ms |       1 | `extendExportSymbols` | `./node_modules/typescript/lib/typescript.js:52179:31 → 53420:31` |
+|  Change |    Delta |             % |           Time | Samples | Caller                | Location                                                          |
+| ------: | -------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------- |
+|  -45.7% |  -7.96ms | 76.5% → 77.8% | 17.4ms → 9.4ms |  13 → 7 | `getNamedMembers`     | `./node_modules/typescript/lib/typescript.js:52485:27 → 53726:27` |
+| removed |  -1.34ms |   5.9% → 0.0% |    1.3ms → 0ms |   1 → 0 | `visit`               | `./node_modules/typescript/lib/typescript.js:52216:19 → 53457:19` |
+|  -49.6% |  -1.33ms | 11.8% → 11.1% |  2.7ms → 1.3ms |   2 → 1 | `checkDeferredNodes`  | `./node_modules/typescript/lib/typescript.js:87179:30 → 88492:30` |
+|   +0.8% | +10.19µs |  5.9% → 11.1% |          1.3ms |       1 | `extendExportSymbols` | `./node_modules/typescript/lib/typescript.js:52179:31 → 53420:31` |
 
 ##### `getMappedType` (`./node_modules/typescript/lib/typescript.js:65907:25`)
 
@@ -1082,7 +1082,7 @@ Callers with the largest change in contribution to each function's self time. In
 | -----: | -------: | ------------: | -------------: | ------: | -------------------- | ----------------------------------------------------------------- |
 | -79.8% | -10.69ms | 90.9% → 50.0% | 13.4ms → 2.7ms |  10 → 2 | `doJSDocScan`        | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 |    new |  +1.35ms |  0.0% → 25.0% |    0ms → 1.3ms |   0 → 1 | `getPathWithoutRoot` | `./node_modules/typescript/lib/typescript.js:9179:28`             |
-|  +0.8% |  +0.01ms |  9.1% → 25.0% |          1.3ms |       1 | `parseTagComments`   | `./node_modules/typescript/lib/typescript.js:37509:32 → 38564:32` |
+|  +0.8% | +10.19µs |  9.1% → 25.0% |          1.3ms |       1 | `parseTagComments`   | `./node_modules/typescript/lib/typescript.js:37509:32 → 38564:32` |
 
 ##### `getConditionalFlowTypeOfType` (`./node_modules/typescript/lib/typescript.js:63079:40`)
 
@@ -1213,11 +1213,11 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `lastIndexOf` (`<unknown>`)
 
-|  Change |   Delta |              % |        Time | Samples | Caller            | Location                                                          |
-| ------: | ------: | -------------: | ----------: | ------: | ----------------- | ----------------------------------------------------------------- |
-| removed | -2.68ms |   50.0% → 0.0% | 2.7ms → 0ms |   2 → 0 | `startsWith`      | `./node_modules/typescript/lib/typescript.js:3819:20`             |
-| removed | -1.34ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `getBaseFileName` | `./node_modules/typescript/lib/typescript.js:9026:25`             |
-|   +0.8% | +0.01ms | 25.0% → 100.0% |       1.3ms |       1 | `doJSDocScan`     | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
+|  Change |    Delta |              % |        Time | Samples | Caller            | Location                                                          |
+| ------: | -------: | -------------: | ----------: | ------: | ----------------- | ----------------------------------------------------------------- |
+| removed |  -2.68ms |   50.0% → 0.0% | 2.7ms → 0ms |   2 → 0 | `startsWith`      | `./node_modules/typescript/lib/typescript.js:3819:20`             |
+| removed |  -1.34ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `getBaseFileName` | `./node_modules/typescript/lib/typescript.js:9026:25`             |
+|   +0.8% | +10.19µs | 25.0% → 100.0% |       1.3ms |       1 | `doJSDocScan`     | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 
 ##### `resolve` (`<unknown>`)
 
@@ -1401,15 +1401,15 @@ Functions with the largest increase in time spent within the function and its ca
 | +101.5% |  +1.36ms |         <0.1% |   1.3ms → 2.7ms |         1 → 2 | `push`        | `<unknown>`                       |
 |     new |  +1.35ms |  0.0% → <0.1% |     0ms → 1.3ms |         0 → 1 | `Set`         | `<unknown>`                       |
 |     new |  +1.35ms |  0.0% → <0.1% |     0ms → 1.3ms |         0 → 1 | `every`       | `<unknown>`                       |
-|   +0.8% |  +0.03ms |          0.1% |           4.0ms |             3 | `sort`        | `<unknown>`                       |
-|   +0.8% |  +0.02ms |         <0.1% |           2.7ms |             2 | `(anonymous)` | `internal:streams/compose:1:11`   |
-|   +0.8% |  +0.02ms |         <0.1% |           2.7ms |             2 | `(anonymous)` | `internal:streams/operators:1:11` |
-|   +0.8% |  +0.02ms |         <0.1% |           2.7ms |             2 | `replace`     | `<unknown>`                       |
-|   +0.8% |  +0.01ms |         <0.1% |           1.3ms |             1 | `(anonymous)` | `internal:streams/duplex:1:11`    |
-|   +0.8% |  +0.01ms |         <0.1% |           1.3ms |             1 | `shift`       | `<unknown>`                       |
-|   +0.8% |  +0.01ms |         <0.1% |           1.3ms |             1 | `(anonymous)` | `node:crypto:1:11`                |
-|   +0.8% |  +0.01ms |         <0.1% |           1.3ms |             1 | `values`      | `<unknown>`                       |
-|   +0.8% |  +0.01ms |         <0.1% |           1.3ms |             1 | `startsWith`  | `<unknown>`                       |
+|   +0.8% | +30.58µs |          0.1% |           4.0ms |             3 | `sort`        | `<unknown>`                       |
+|   +0.8% | +20.38µs |         <0.1% |           2.7ms |             2 | `(anonymous)` | `internal:streams/compose:1:11`   |
+|   +0.8% | +20.38µs |         <0.1% |           2.7ms |             2 | `(anonymous)` | `internal:streams/operators:1:11` |
+|   +0.8% | +20.38µs |         <0.1% |           2.7ms |             2 | `replace`     | `<unknown>`                       |
+|   +0.8% | +10.19µs |         <0.1% |           1.3ms |             1 | `(anonymous)` | `internal:streams/duplex:1:11`    |
+|   +0.8% | +10.19µs |         <0.1% |           1.3ms |             1 | `shift`       | `<unknown>`                       |
+|   +0.8% | +10.19µs |         <0.1% |           1.3ms |             1 | `(anonymous)` | `node:crypto:1:11`                |
+|   +0.8% | +10.19µs |         <0.1% |           1.3ms |             1 | `values`      | `<unknown>`                       |
+|   +0.8% | +10.19µs |         <0.1% |           1.3ms |             1 | `startsWith`  | `<unknown>`                       |
 
 #### Improvements
 
@@ -1721,11 +1721,11 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `filter` (`<unknown>`)
 
-|  Change |   Delta |             % |          Time | Samples | Caller                                  | Location                                                            |
-| ------: | ------: | ------------: | ------------: | ------: | --------------------------------------- | ------------------------------------------------------------------- |
-| +202.3% | +2.71ms | 33.3% → 60.0% | 1.3ms → 4.0ms |   1 → 3 | `discriminateTypeByDiscriminableItems`  | `./node_modules/typescript/lib/typescript.js:68568:48 → 69828:48`   |
-|   +0.8% | +0.01ms | 33.3% → 20.0% |         1.3ms |       1 | `(anonymous)`                           | `./node_modules/typescript/lib/typescript.js:16:15`                 |
-|   +0.8% | +0.01ms | 33.3% → 20.0% |         1.3ms |       1 | `getDiagnosticsWithPrecedingDirectives` | `./node_modules/typescript/lib/typescript.js:123417:49 → 124999:49` |
+|  Change |    Delta |             % |          Time | Samples | Caller                                  | Location                                                            |
+| ------: | -------: | ------------: | ------------: | ------: | --------------------------------------- | ------------------------------------------------------------------- |
+| +202.3% |  +2.71ms | 33.3% → 60.0% | 1.3ms → 4.0ms |   1 → 3 | `discriminateTypeByDiscriminableItems`  | `./node_modules/typescript/lib/typescript.js:68568:48 → 69828:48`   |
+|   +0.8% | +10.19µs | 33.3% → 20.0% |         1.3ms |       1 | `(anonymous)`                           | `./node_modules/typescript/lib/typescript.js:16:15`                 |
+|   +0.8% | +10.19µs | 33.3% → 20.0% |         1.3ms |       1 | `getDiagnosticsWithPrecedingDirectives` | `./node_modules/typescript/lib/typescript.js:123417:49 → 124999:49` |
 
 ##### `unshift` (`<unknown>`)
 
@@ -1782,21 +1782,21 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `sort` (`<unknown>`)
 
-| Change |   Delta |      % |  Time | Samples | Caller              | Location                                                        |
-| -----: | ------: | -----: | ----: | ------: | ------------------- | --------------------------------------------------------------- |
-|  +0.8% | +0.03ms | 100.0% | 4.0ms |       3 | `stableSortIndices` | `./node_modules/typescript/lib/typescript.js:3009:27 → 3022:27` |
+| Change |    Delta |      % |  Time | Samples | Caller              | Location                                                        |
+| -----: | -------: | -----: | ----: | ------: | ------------------- | --------------------------------------------------------------- |
+|  +0.8% | +30.58µs | 100.0% | 4.0ms |       3 | `stableSortIndices` | `./node_modules/typescript/lib/typescript.js:3009:27 → 3022:27` |
 
 ##### `(anonymous)` (`internal:streams/compose:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Caller      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.02ms | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Caller      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +20.38µs | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
 
 ##### `(anonymous)` (`internal:streams/operators:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Caller      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.02ms | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Caller      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +20.38µs | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
 
 ##### `replace` (`<unknown>`)
 
@@ -1809,9 +1809,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `(anonymous)` (`internal:streams/duplex:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Caller      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Caller      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
 
 ##### `shift` (`<unknown>`)
 
@@ -1822,9 +1822,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `(anonymous)` (`node:crypto:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Caller      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Caller      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
 
 ##### `values` (`<unknown>`)
 
@@ -1835,9 +1835,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `startsWith` (`<unknown>`)
 
-| Change |   Delta |      % |  Time | Samples | Caller                   | Location                                                          |
-| -----: | ------: | -----: | ----: | ------: | ------------------------ | ----------------------------------------------------------------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `recursiveTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:67063:36 → 68323:36` |
+| Change |    Delta |      % |  Time | Samples | Caller                   | Location                                                          |
+| -----: | -------: | -----: | ----: | ------: | ------------------------ | ----------------------------------------------------------------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `recursiveTypeRelatedTo` | `./node_modules/typescript/lib/typescript.js:67063:36 → 68323:36` |
 
 ##### `checkTypeAssignableTo` (`./node_modules/typescript/lib/typescript.js:66493:33`)
 
@@ -2105,7 +2105,7 @@ Callers with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | -------------: | ------: | -------------------- | ----------------------------------------------------------------- |
 | -79.8% | -10.69ms | 90.9% → 50.0% | 13.4ms → 2.7ms |  10 → 2 | `doJSDocScan`        | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 |    new |  +1.35ms |  0.0% → 25.0% |    0ms → 1.3ms |   0 → 1 | `getPathWithoutRoot` | `./node_modules/typescript/lib/typescript.js:9179:28`             |
-|  +0.8% |  +0.01ms |  9.1% → 25.0% |          1.3ms |       1 | `parseTagComments`   | `./node_modules/typescript/lib/typescript.js:37509:32 → 38564:32` |
+|  +0.8% | +10.19µs |  9.1% → 25.0% |          1.3ms |       1 | `parseTagComments`   | `./node_modules/typescript/lib/typescript.js:37509:32 → 38564:32` |
 
 ##### `trimEnd` (`<unknown>`)
 
@@ -2116,11 +2116,11 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `lastIndexOf` (`<unknown>`)
 
-|  Change |   Delta |              % |        Time | Samples | Caller            | Location                                                          |
-| ------: | ------: | -------------: | ----------: | ------: | ----------------- | ----------------------------------------------------------------- |
-| removed | -2.68ms |   50.0% → 0.0% | 2.7ms → 0ms |   2 → 0 | `startsWith`      | `./node_modules/typescript/lib/typescript.js:3819:20`             |
-| removed | -1.34ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `getBaseFileName` | `./node_modules/typescript/lib/typescript.js:9026:25`             |
-|   +0.8% | +0.01ms | 25.0% → 100.0% |       1.3ms |       1 | `doJSDocScan`     | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
+|  Change |    Delta |              % |        Time | Samples | Caller            | Location                                                          |
+| ------: | -------: | -------------: | ----------: | ------: | ----------------- | ----------------------------------------------------------------- |
+| removed |  -2.68ms |   50.0% → 0.0% | 2.7ms → 0ms |   2 → 0 | `startsWith`      | `./node_modules/typescript/lib/typescript.js:3819:20`             |
+| removed |  -1.34ms |   25.0% → 0.0% | 1.3ms → 0ms |   1 → 0 | `getBaseFileName` | `./node_modules/typescript/lib/typescript.js:9026:25`             |
+|   +0.8% | +10.19µs | 25.0% → 100.0% |       1.3ms |       1 | `doJSDocScan`     | `./node_modules/typescript/lib/typescript.js:37253:27 → 38308:27` |
 
 ##### `resolve` (`<unknown>`)
 
@@ -2291,7 +2291,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | --------: | ------------: | ----------------: | ------------: | ---------------------------------- | ------------------------------------------------------------------- |
 |  +3.1% | +127.09ms | 93.6% → 93.5% |     4.11s → 4.24s | 3,074 → 3,145 | `getDiagnostics2`                  | `./node_modules/typescript/lib/typescript.js:87322:27 → 88635:27`   |
 |  +3.7% |  +10.21ms |   6.3% → 6.4% | 278.4ms → 288.6ms |     208 → 214 | `getTypeChecker`                   | `./node_modules/typescript/lib/typescript.js:123266:26 → 124848:26` |
-|  +0.8% |   +0.02ms |          0.1% |             2.7ms |             2 | `getMergedBindAndCheckDiagnostics` | `./node_modules/typescript/lib/typescript.js:123405:44 → 124987:44` |
+|  +0.8% |  +20.38µs |          0.1% |             2.7ms |             2 | `getMergedBindAndCheckDiagnostics` | `./node_modules/typescript/lib/typescript.js:123405:44 → 124987:44` |
 
 ##### `runWithCancellationToken` (`./node_modules/typescript/lib/typescript.js:124947:36`)
 
@@ -2476,21 +2476,21 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `sort` (`<unknown>`)
 
-| Change |   Delta |      % |  Time | Samples | Callee        | Location                                                        |
-| -----: | ------: | -----: | ----: | ------: | ------------- | --------------------------------------------------------------- |
-|  +0.8% | +0.03ms | 100.0% | 4.0ms |       3 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:3010:16 → 3023:16` |
+| Change |    Delta |      % |  Time | Samples | Callee        | Location                                                        |
+| -----: | -------: | -----: | ----: | ------: | ------------- | --------------------------------------------------------------- |
+|  +0.8% | +30.58µs | 100.0% | 4.0ms |       3 | `(anonymous)` | `./node_modules/typescript/lib/typescript.js:3010:16 → 3023:16` |
 
 ##### `(anonymous)` (`internal:streams/compose:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Callee      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.02ms | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Callee      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +20.38µs | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
 
 ##### `(anonymous)` (`internal:streams/operators:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Callee      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.02ms | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Callee      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +20.38µs | 100.0% | 2.7ms |       2 | `anonymous` | `<unknown>` |
 
 ##### `replace` (`<unknown>`)
 
@@ -2501,9 +2501,9 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `(anonymous)` (`internal:streams/duplex:1:11`)
 
-| Change |   Delta |      % |  Time | Samples | Callee      | Location    |
-| -----: | ------: | -----: | ----: | ------: | ----------- | ----------- |
-|  +0.8% | +0.01ms | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
+| Change |    Delta |      % |  Time | Samples | Callee      | Location    |
+| -----: | -------: | -----: | ----: | ------: | ----------- | ----------- |
+|  +0.8% | +10.19µs | 100.0% | 1.3ms |       1 | `anonymous` | `<unknown>` |
 
 ##### `checkTypeAssignableTo` (`./node_modules/typescript/lib/typescript.js:66493:33`)
 
@@ -2526,7 +2526,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |     % |              Time |   Samples | Callee                                      | Location                                                          |
 | -----: | -------: | ----: | ----------------: | --------: | ------------------------------------------- | ----------------------------------------------------------------- |
 |  -5.4% | -39.03ms | 99.8% | 718.8ms → 679.7ms | 537 → 504 | `checkTypeArgumentConstraints`              | `./node_modules/typescript/lib/typescript.js:82186:40 → 83481:40` |
-|  +0.8% |  +0.01ms |  0.2% |             1.3ms |         1 | `getTypeParametersForTypeReferenceOrImport` | `./node_modules/typescript/lib/typescript.js:82213:53 → 83508:53` |
+|  +0.8% | +10.19µs |  0.2% |             1.3ms |         1 | `getTypeParametersForTypeReferenceOrImport` | `./node_modules/typescript/lib/typescript.js:82213:53 → 83508:53` |
 
 ##### `checkTypeArgumentConstraints` (`./node_modules/typescript/lib/typescript.js:83481:40`)
 
@@ -2567,7 +2567,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |           Time | Samples | Callee                | Location                                                          |
 | -----: | -------: | ------------: | -------------: | ------: | --------------------- | ----------------------------------------------------------------- |
 | -95.6% | -29.44ms | 92.0% → 25.0% | 30.8ms → 1.3ms |  23 → 1 | `getTypeOfExpression` | `./node_modules/typescript/lib/typescript.js:81411:31 → 82706:31` |
-|  +0.8% |  +0.01ms |  4.0% → 25.0% |          1.3ms |       1 | `getReferenceRoot`    | `./node_modules/typescript/lib/typescript.js:71168:28 → 72451:28` |
+|  +0.8% | +10.19µs |  4.0% → 25.0% |          1.3ms |       1 | `getReferenceRoot`    | `./node_modules/typescript/lib/typescript.js:71168:28 → 72451:28` |
 
 ##### `trampoline` (`./node_modules/typescript/lib/typescript.js:31541:22`)
 

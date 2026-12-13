@@ -86,12 +86,12 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 
 ##### Compilation
 
-| Change |   Delta |           % |          Time | Count |          Mean |           Max | Span               |
-| -----: | ------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
-|  -4.8% | -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
-|  -1.2% | -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
-| -28.7% | -0.05ms |       <0.1% | 0.2ms → 0.1ms |     1 | 0.2ms → 0.1ms | 0.2ms → 0.1ms | `SimplifyCFGPass`  |
-|  -6.5% | -0.04ms |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
+| Change |    Delta |           % |          Time | Count |          Mean |           Max | Span               |
+| -----: | -------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
+|  -4.8% |  -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
+|  -1.2% |  -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
+| -28.7% |  -0.05ms |       <0.1% | 0.2ms → 0.1ms |     1 | 0.2ms → 0.1ms | 0.2ms → 0.1ms | `SimplifyCFGPass`  |
+|  -6.5% | -38.00µs |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
 
 #### Parents
 
@@ -244,9 +244,9 @@ Parent spans with the largest change in contribution to each span's self time.
 
 ##### `TargetIRAnalysis`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent            |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------------- |
-|  -6.5% | -0.04ms | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `SimplifyCFGPass` |
+| Change |    Delta |      % |          Time | Count |          Mean |           Max | Parent            |
+| -----: | -------: | -----: | ------------: | ----: | ------------: | ------------: | ----------------- |
+|  -6.5% | -38.00µs | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `SimplifyCFGPass` |
 
 ### Total time
 
@@ -315,12 +315,12 @@ Thread spans with the largest decrease in time, including child spans. Categorie
 
 ##### Compilation
 
-| Change |   Delta |           % |          Time | Count |          Mean |           Max | Span               |
-| -----: | ------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
-|  -4.8% | -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
-| -11.7% | -0.09ms |        0.1% | 0.8ms → 0.7ms |     1 | 0.8ms → 0.7ms | 0.8ms → 0.7ms | `SimplifyCFGPass`  |
-|  -1.2% | -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
-|  -6.5% | -0.04ms |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
+| Change |    Delta |           % |          Time | Count |          Mean |           Max | Span               |
+| -----: | -------: | ----------: | ------------: | ----: | ------------: | ------------: | ------------------ |
+|  -4.8% |  -0.18ms | 0.5% → 0.4% | 3.7ms → 3.5ms |     2 |         1.8ms | 2.7ms → 2.6ms | `GlobalOptPass`    |
+| -11.7% |  -0.09ms |        0.1% | 0.8ms → 0.7ms |     1 | 0.8ms → 0.7ms | 0.8ms → 0.7ms | `SimplifyCFGPass`  |
+|  -1.2% |  -0.09ms | 1.0% → 0.8% | 7.3ms → 7.2ms |     1 | 7.3ms → 7.2ms | 7.3ms → 7.2ms | `IPSCCPPass`       |
+|  -6.5% | -38.00µs |        0.1% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
 
 #### Attribute values
 
@@ -500,9 +500,9 @@ Attribute values with the largest change in contribution to each span's total ti
 
 ##### `TargetIRAnalysis`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Attribute | Value                |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | --------- | -------------------- |
-|  -6.5% | -0.04ms | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `detail`  | `ZSTD_compressBound` |
+| Change |    Delta |      % |          Time | Count |          Mean |           Max | Attribute | Value                |
+| -----: | -------: | -----: | ------------: | ----: | ------------: | ------------: | --------- | -------------------- |
+|  -6.5% | -38.00µs | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `detail`  | `ZSTD_compressBound` |
 
 #### Threads
 
@@ -660,9 +660,9 @@ Threads with the largest change in contribution to each span's total time.
 
 ##### `TargetIRAnalysis`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Thread  |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ------- |
-|  -6.5% | -0.04ms | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `clang` |
+| Change |    Delta |      % |          Time | Count |          Mean |           Max | Thread  |
+| -----: | -------: | -----: | ------------: | ----: | ------------: | ------------: | ------- |
+|  -6.5% | -38.00µs | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `clang` |
 
 #### Parents
 
@@ -815,9 +815,9 @@ Parent spans with the largest change in contribution to each span's total time.
 
 ##### `TargetIRAnalysis`
 
-| Change |   Delta |      % |          Time | Count |          Mean |           Max | Parent            |
-| -----: | ------: | -----: | ------------: | ----: | ------------: | ------------: | ----------------- |
-|  -6.5% | -0.04ms | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `SimplifyCFGPass` |
+| Change |    Delta |      % |          Time | Count |          Mean |           Max | Parent            |
+| -----: | -------: | -----: | ------------: | ----: | ------------: | ------------: | ----------------- |
+|  -6.5% | -38.00µs | 100.0% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `SimplifyCFGPass` |
 
 #### Children
 
@@ -946,9 +946,9 @@ Child spans with the largest change in contribution to each span's total time.
 
 ##### `SimplifyCFGPass`
 
-| Change |   Delta |             % |          Time | Count |          Mean |           Max | Child              |
-| -----: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | ------------------ |
-|  -6.5% | -0.04ms | 76.4% → 80.9% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
+| Change |    Delta |             % |          Time | Count |          Mean |           Max | Child              |
+| -----: | -------: | ------------: | ------------: | ----: | ------------: | ------------: | ------------------ |
+|  -6.5% | -38.00µs | 76.4% → 80.9% | 0.6ms → 0.5ms |     1 | 0.6ms → 0.5ms | 0.6ms → 0.5ms | `TargetIRAnalysis` |
 
 ### Count
 

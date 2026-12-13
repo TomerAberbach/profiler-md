@@ -150,7 +150,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | +11.7% |  +39.24ms | 32.9% → 31.5% | 335.2ms → 374.4ms |     408 → 461 |         0.8ms | 13.3ms → 12.4ms | `PerformPendingInstantiations` |
 | +84.8% |   +5.75ms |   0.7% → 1.1% |    6.8ms → 12.5ms |       43 → 46 | 0.2ms → 0.3ms |   0.6ms → 5.4ms | `InstantiateClass`             |
 |  -9.2% |   -0.73ms |   0.8% → 0.6% |     7.9ms → 7.1ms |             7 | 1.1ms → 1.0ms |   2.6ms → 1.7ms | `ParseClass`                   |
-|  -0.5% |   -0.01ms |   0.3% → 0.2% |             2.6ms |         5 → 4 | 0.5ms → 0.7ms |   0.8ms → 1.1ms | `ParseFunctionDefinition`      |
+|  -0.5% |  -12.00µs |   0.3% → 0.2% |             2.6ms |         5 → 4 | 0.5ms → 0.7ms |   0.8ms → 1.1ms | `ParseFunctionDefinition`      |
 
 ##### `PassManager<Function>`
 
@@ -158,7 +158,7 @@ Parent spans with the largest change in contribution to each span's self time.
 | -----: | -------: | ------------: | ----------------: | --------: | ------------: | --------------: | ----------------------------- |
 | +10.1% | +76.43ms | 76.0% → 75.6% | 755.9ms → 832.4ms | 593 → 641 |         1.3ms |   4.9ms → 5.4ms | `CGSCCToFunctionPassAdaptor`  |
 | +12.8% | +30.46ms | 23.9% → 24.4% | 238.1ms → 268.5ms | 204 → 225 |         1.2ms |   3.1ms → 4.2ms | `ModuleToFunctionPassAdaptor` |
-| +86.7% |  +0.01ms |         <0.1% |   15.0µs → 28.0µs |     2 → 3 | 7.5µs → 9.3µs | 13.0µs → 14.0µs | `FunctionToLoopPassAdaptor`   |
+| +86.7% | +13.00µs |         <0.1% |   15.0µs → 28.0µs |     2 → 3 | 7.5µs → 9.3µs | 13.0µs → 14.0µs | `FunctionToLoopPassAdaptor`   |
 
 ##### `ParseFunctionDefinition`
 
@@ -799,13 +799,13 @@ Attribute values with the largest change in contribution to each span's total ti
 
 ##### `ReassociatePass`
 
-| Change |   Delta |             % |          Time | Count |          Mean |           Max | Attribute | Value                                                |
-| -----: | ------: | ------------: | ------------: | ----: | ------------: | ------------: | --------- | ---------------------------------------------------- |
-| -20.8% | -0.58ms | 44.1% → 37.7% | 2.8ms → 2.2ms |     1 | 2.8ms → 2.2ms | 2.8ms → 2.2ms | `detail`  | `_GLOBAL__sub_I_format_test.cc`                      |
-| +11.8% | +0.13ms | 17.4% → 21.0% | 1.1ms → 1.2ms |     1 | 1.1ms → 1.2ms | 1.1ms → 1.2ms | `detail`  | `_ZN26format_test_precision_Test8TestBodyEv`         |
-|  -1.2% | -0.01ms | 16.1% → 17.2% |         1.0ms |     1 |         1.0ms |         1.0ms | `detail`  | `_ZN34format_test_runtime_precision_Test8TestBodyEv` |
-|  -0.1% | -1.00µs | 10.9% → 11.7% |         0.7ms |     1 |         0.7ms |         0.7ms | `detail`  | `_ZN26format_test_hash_flag_Test8TestBodyEv`         |
-|  +0.1% | +1.00µs | 11.5% → 12.4% |         0.7ms |     1 |         0.7ms |         0.7ms | `detail`  | `_ZN30format_test_runtime_width_Test8TestBodyEv`     |
+| Change |    Delta |             % |          Time | Count |          Mean |           Max | Attribute | Value                                                |
+| -----: | -------: | ------------: | ------------: | ----: | ------------: | ------------: | --------- | ---------------------------------------------------- |
+| -20.8% |  -0.58ms | 44.1% → 37.7% | 2.8ms → 2.2ms |     1 | 2.8ms → 2.2ms | 2.8ms → 2.2ms | `detail`  | `_GLOBAL__sub_I_format_test.cc`                      |
+| +11.8% |  +0.13ms | 17.4% → 21.0% | 1.1ms → 1.2ms |     1 | 1.1ms → 1.2ms | 1.1ms → 1.2ms | `detail`  | `_ZN26format_test_precision_Test8TestBodyEv`         |
+|  -1.2% | -12.00µs | 16.1% → 17.2% |         1.0ms |     1 |         1.0ms |         1.0ms | `detail`  | `_ZN34format_test_runtime_precision_Test8TestBodyEv` |
+|  -0.1% |  -1.00µs | 10.9% → 11.7% |         0.7ms |     1 |         0.7ms |         0.7ms | `detail`  | `_ZN26format_test_hash_flag_Test8TestBodyEv`         |
+|  +0.1% |  +1.00µs | 11.5% → 12.4% |         0.7ms |     1 |         0.7ms |         0.7ms | `detail`  | `_ZN30format_test_runtime_width_Test8TestBodyEv`     |
 
 ##### `AAManager`
 

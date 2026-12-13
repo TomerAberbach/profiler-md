@@ -41,34 +41,34 @@ Thread spans with the largest increase in time, excluding child spans. Categorie
 
 Thread spans with the largest decrease in time, excluding child spans. Categories account for at least 1.0% of self time on the base or the current side.
 
-|  Change |   Delta |             % |              Time |     Count |            Mean |               Max | Span                                       |
-| ------: | ------: | ------------: | ----------------: | --------: | --------------: | ----------------: | ------------------------------------------ |
-|   -0.8% | -9.48ms | 29.5% → 29.2% |     1.15s → 1.14s |        83 | 13.8ms → 13.7ms | 407.7ms → 420.4ms | `checkSourceFile`                          |
-|  -46.6% | -8.04ms |   0.4% → 0.2% |    17.2ms → 9.2ms |         1 |  17.2ms → 9.2ms |    17.2ms → 9.2ms | `createProgram`                            |
-|  -10.9% | -7.06ms |   1.7% → 1.5% |   64.8ms → 57.8ms |   28 → 24 |   2.3ms → 2.4ms |     7.4ms → 9.5ms | `getVariancesWorker`                       |
-|   -1.5% | -6.60ms | 11.1% → 10.9% | 431.5ms → 424.9ms | 279 → 278 |           1.5ms |   31.4ms → 33.5ms | `structuredTypeRelatedTo`                  |
-| removed | -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |     2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
-|   -0.7% | -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |           1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
-|   -0.5% | -1.95ms | 11.1% → 11.0% | 432.9ms → 431.0ms |       276 |           1.6ms |   79.8ms → 75.8ms | `createSourceFile`                         |
-|   -7.0% | -1.33ms |          0.5% |   18.9ms → 17.6ms |         1 | 18.9ms → 17.6ms |   18.9ms → 17.6ms | `processRootFiles`                         |
-| removed | -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |     0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                           |
-|  -28.1% | -0.17ms |         <0.1% |     0.6ms → 0.4ms |         1 |   0.6ms → 0.4ms |     0.6ms → 0.4ms | `emitBuildInfo`                            |
-|   -4.1% | -0.03ms |         <0.1% |             0.6ms |         1 |           0.6ms |             0.6ms | `emit`                                     |
+|  Change |    Delta |             % |              Time |     Count |            Mean |               Max | Span                                       |
+| ------: | -------: | ------------: | ----------------: | --------: | --------------: | ----------------: | ------------------------------------------ |
+|   -0.8% |  -9.48ms | 29.5% → 29.2% |     1.15s → 1.14s |        83 | 13.8ms → 13.7ms | 407.7ms → 420.4ms | `checkSourceFile`                          |
+|  -46.6% |  -8.04ms |   0.4% → 0.2% |    17.2ms → 9.2ms |         1 |  17.2ms → 9.2ms |    17.2ms → 9.2ms | `createProgram`                            |
+|  -10.9% |  -7.06ms |   1.7% → 1.5% |   64.8ms → 57.8ms |   28 → 24 |   2.3ms → 2.4ms |     7.4ms → 9.5ms | `getVariancesWorker`                       |
+|   -1.5% |  -6.60ms | 11.1% → 10.9% | 431.5ms → 424.9ms | 279 → 278 |           1.5ms |   31.4ms → 33.5ms | `structuredTypeRelatedTo`                  |
+| removed |  -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |     2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
+|   -0.7% |  -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |           1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
+|   -0.5% |  -1.95ms | 11.1% → 11.0% | 432.9ms → 431.0ms |       276 |           1.6ms |   79.8ms → 75.8ms | `createSourceFile`                         |
+|   -7.0% |  -1.33ms |          0.5% |   18.9ms → 17.6ms |         1 | 18.9ms → 17.6ms |   18.9ms → 17.6ms | `processRootFiles`                         |
+| removed |  -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |     0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                           |
+|  -28.1% |  -0.17ms |         <0.1% |     0.6ms → 0.4ms |         1 |   0.6ms → 0.4ms |     0.6ms → 0.4ms | `emitBuildInfo`                            |
+|   -4.1% | -26.75µs |         <0.1% |             0.6ms |         1 |           0.6ms |             0.6ms | `emit`                                     |
 
 ##### Compilation
 
-|  Change |   Delta |             % |              Time |     Count |            Mean |               Max | Span                                       |
-| ------: | ------: | ------------: | ----------------: | --------: | --------------: | ----------------: | ------------------------------------------ |
-|   -0.8% | -9.48ms | 29.5% → 29.2% |     1.15s → 1.14s |        83 | 13.8ms → 13.7ms | 407.7ms → 420.4ms | `checkSourceFile`                          |
-|  -46.6% | -8.04ms |   0.4% → 0.2% |    17.2ms → 9.2ms |         1 |  17.2ms → 9.2ms |    17.2ms → 9.2ms | `createProgram`                            |
-|  -10.9% | -7.06ms |   1.7% → 1.5% |   64.8ms → 57.8ms |   28 → 24 |   2.3ms → 2.4ms |     7.4ms → 9.5ms | `getVariancesWorker`                       |
-|   -1.5% | -6.60ms | 11.1% → 10.9% | 431.5ms → 424.9ms | 279 → 278 |           1.5ms |   31.4ms → 33.5ms | `structuredTypeRelatedTo`                  |
-| removed | -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |     2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
-|   -0.7% | -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |           1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
-|   -7.0% | -1.33ms |          0.5% |   18.9ms → 17.6ms |         1 | 18.9ms → 17.6ms |   18.9ms → 17.6ms | `processRootFiles`                         |
-| removed | -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |     0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                           |
-|  -28.1% | -0.17ms |         <0.1% |     0.6ms → 0.4ms |         1 |   0.6ms → 0.4ms |     0.6ms → 0.4ms | `emitBuildInfo`                            |
-|   -4.1% | -0.03ms |         <0.1% |             0.6ms |         1 |           0.6ms |             0.6ms | `emit`                                     |
+|  Change |    Delta |             % |              Time |     Count |            Mean |               Max | Span                                       |
+| ------: | -------: | ------------: | ----------------: | --------: | --------------: | ----------------: | ------------------------------------------ |
+|   -0.8% |  -9.48ms | 29.5% → 29.2% |     1.15s → 1.14s |        83 | 13.8ms → 13.7ms | 407.7ms → 420.4ms | `checkSourceFile`                          |
+|  -46.6% |  -8.04ms |   0.4% → 0.2% |    17.2ms → 9.2ms |         1 |  17.2ms → 9.2ms |    17.2ms → 9.2ms | `createProgram`                            |
+|  -10.9% |  -7.06ms |   1.7% → 1.5% |   64.8ms → 57.8ms |   28 → 24 |   2.3ms → 2.4ms |     7.4ms → 9.5ms | `getVariancesWorker`                       |
+|   -1.5% |  -6.60ms | 11.1% → 10.9% | 431.5ms → 424.9ms | 279 → 278 |           1.5ms |   31.4ms → 33.5ms | `structuredTypeRelatedTo`                  |
+| removed |  -2.28ms |   0.1% → 0.0% |       2.3ms → 0ms |     1 → 0 |     2.3ms → 0ms |       2.3ms → 0ms | `resolveTypeReferenceDirectiveNamesWorker` |
+|   -0.7% |  -2.09ms |   8.3% → 8.2% | 321.2ms → 319.1ms |       275 |           1.2ms |   59.5ms → 61.0ms | `bindSourceFile`                           |
+|   -7.0% |  -1.33ms |          0.5% |   18.9ms → 17.6ms |         1 | 18.9ms → 17.6ms |   18.9ms → 17.6ms | `processRootFiles`                         |
+| removed |  -0.23ms |  <0.1% → 0.0% |       0.2ms → 0ms |     2 → 0 |     0.1ms → 0ms |       0.2ms → 0ms | `resolveLibrary`                           |
+|  -28.1% |  -0.17ms |         <0.1% |     0.6ms → 0.4ms |         1 |   0.6ms → 0.4ms |     0.6ms → 0.4ms | `emitBuildInfo`                            |
+|   -4.1% | -26.75µs |         <0.1% |             0.6ms |         1 |           0.6ms |             0.6ms | `emit`                                     |
 
 ##### Parsing
 

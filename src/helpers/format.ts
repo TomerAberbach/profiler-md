@@ -60,9 +60,7 @@ const formatMillisecondsToDigits = (
   milliseconds: number,
   decimalDigits: number,
 ): string =>
-  // A nonzero time that pretty-ms would round to `0ms` reads as absent, so
-  // drop down to microseconds instead.
-  milliseconds !== 0 && Math.abs(milliseconds) < 0.5 * 10 ** -decimalDigits
+  milliseconds !== 0 && Math.abs(milliseconds) < MIN_MILLISECONDS
     ? formatMicrosecondsToDigits(milliseconds * 1000, decimalDigits)
     : prettyMilliseconds(
         roundToSecondsDigits(milliseconds, decimalDigits + 1),
@@ -73,6 +71,16 @@ const formatMillisecondsToDigits = (
           unitCount: 2,
         },
       )
+
+/**
+ * The shortest nonzero time shown in milliseconds rather than microseconds.
+ *
+ * A shorter one is under half of {@link formatMilliseconds}' 0.1ms resolution.
+ * {@link formatMillisecondsDelta} switches units at the same time despite its
+ * finer resolution, so a delta between two endpoints in microseconds is in
+ * microseconds too, unless their signs differ.
+ */
+const MIN_MILLISECONDS = 0.05
 
 /** Rounds a time to its displayed seconds digits, which pretty-ms truncates. */
 const roundToSecondsDigits = (

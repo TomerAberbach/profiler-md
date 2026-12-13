@@ -310,7 +310,7 @@ Lines with the largest change in contribution to each function's self time.
 |  +56.9% | +20.01ms | 49.1% → 62.9% | 35.2ms → 55.2ms | 28 → 44 | `./node_modules/typescript/lib/typescript.js:66135 → 67395` |
 |  -10.1% |  -2.55ms | 35.1% → 25.7% | 25.1ms → 22.6ms | 20 → 18 | `./node_modules/typescript/lib/typescript.js:66122 → 67382` |
 | removed |  -1.26ms |   1.8% → 0.0% |     1.3ms → 0ms |   1 → 0 | `./node_modules/typescript/lib/typescript.js:66118`         |
-|   -0.2% |  -0.01ms |  10.5% → 8.6% |           7.5ms |       6 | `./node_modules/typescript/lib/typescript.js:66112 → 67372` |
+|   -0.2% | -12.00µs |  10.5% → 8.6% |           7.5ms |       6 | `./node_modules/typescript/lib/typescript.js:66112 → 67372` |
 |   -0.2% |  -2.00µs |   1.8% → 1.4% |           1.3ms |       1 | `./node_modules/typescript/lib/typescript.js:64409 → 65664` |
 
 ##### `invokeOnce` (`./node_modules/typescript/lib/typescript.js`)
