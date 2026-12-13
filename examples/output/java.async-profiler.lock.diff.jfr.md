@@ -1,6 +1,6 @@
 # Lock contention profile diff
 
-Blocked 1.7ms → 1.9ms (+0.22ms, +13.1%) over 10 → 27 contentions (166.4µs → 69.7µs per contention).
+Blocked 1.7ms → 1.9ms (+0.22ms, +13.1%) over 10 → 27 contentions (166.4µs → 69.7µs per contention) in a 7.31s → 14.49s recording.
 
 | Category         | Change |   Delta |      % |          Time | Contentions |
 | ---------------- | -----: | ------: | -----: | ------------: | ----------: |

@@ -1,6 +1,6 @@
 # Lock contention profile
 
-Blocked 1.1ms over 6 contentions (177.5µs per contention).
+Blocked 1.1ms over 6 contentions (177.5µs per contention) in a 6.88s recording.
 
 | Category         |     % |   Time | Contentions |
 | ---------------- | ----: | -----: | ----------: |
@@ -534,7 +534,7 @@ Call stacks with the most time blocked in their leaf frame.
 
 # Thread park profile
 
-Parked 41.49s over 74,932 parks (553.7µs per park).
+Parked 41.49s over 74,932 parks (553.7µs per park) in a 6.88s recording.
 
 | Category         |      % |   Time |  Parks |
 | ---------------- | -----: | -----: | -----: |

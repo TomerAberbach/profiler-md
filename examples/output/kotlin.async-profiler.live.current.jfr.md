@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 668 MiB over 1,329 samples (514 KiB per sample).
+Allocated 668 MiB over 1,329 samples (514 KiB per sample) in a 4.65s recording.
 
 | Category         |     % |    Size | Samples |
 | ---------------- | ----: | ------: | ------: |
@@ -1295,7 +1295,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Retained heap profile
 
-Retained 8.45 MiB over 370 sampled objects (23.4 KiB per sampled object).
+Retained 8.45 MiB over 370 sampled objects (23.4 KiB per sampled object) in a 4.65s recording.
 
 | Category         |     % |    Size | Sampled objects |
 | ---------------- | ----: | ------: | --------------: |

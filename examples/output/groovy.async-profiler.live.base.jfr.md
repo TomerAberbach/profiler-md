@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 1.61 GiB over 3,299 samples (512 KiB per sample).
+Allocated 1.61 GiB over 3,299 samples (512 KiB per sample) in a 5.22s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -789,7 +789,7 @@ Common call stack: `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.I
 
 # Retained heap profile
 
-Retained 92.6 KiB over 371 sampled objects (256 B per sampled object).
+Retained 92.6 KiB over 371 sampled objects (256 B per sampled object) in a 5.22s recording.
 
 | Category         |     % |     Size | Sampled objects |
 | ---------------- | ----: | -------: | --------------: |

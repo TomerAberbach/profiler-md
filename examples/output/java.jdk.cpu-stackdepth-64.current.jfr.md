@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,433 samples.
+Collected 1,433 samples in a 16.14s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1153,7 +1153,7 @@ Common call stack: `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$Range
 
 # Native method sample profile
 
-Collected 21 samples.
+Collected 21 samples in a 16.14s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |

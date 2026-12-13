@@ -1,6 +1,6 @@
 # Lock contention profile diff
 
-Blocked 1.2ms → 1.1ms (-0.15ms, -12.1%) over 13 → 6 contentions (93.2µs → 177.5µs per contention).
+Blocked 1.2ms → 1.1ms (-0.15ms, -12.1%) over 13 → 6 contentions (93.2µs → 177.5µs per contention) in a 7.09s → 6.88s recording.
 
 | Category         | Change |   Delta |              % |          Time | Contentions |
 | ---------------- | -----: | ------: | -------------: | ------------: | ----------: |
@@ -702,7 +702,7 @@ Call stacks with the largest decrease in time blocked in their leaf frame.
 
 # Thread park profile diff
 
-Parked 40.76s → 41.49s (+734.35ms, +1.8%) over 72,057 → 74,932 parks (565.6µs → 553.7µs per park).
+Parked 40.76s → 41.49s (+734.35ms, +1.8%) over 72,057 → 74,932 parks (565.6µs → 553.7µs per park) in a 7.09s → 6.88s recording.
 
 | Category         | Change |     Delta |      % |            Time |           Parks |
 | ---------------- | -----: | --------: | -----: | --------------: | --------------: |

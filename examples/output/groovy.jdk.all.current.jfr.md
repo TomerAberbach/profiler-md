@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 51 samples.
+Collected 51 samples in a 5.06s recording.
 
 | Category         |      % | Samples |
 | ---------------- | -----: | ------: |
@@ -714,7 +714,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Native method sample profile
 
-Collected 11 samples.
+Collected 11 samples in a 5.06s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |
@@ -1233,7 +1233,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Allocated heap profile
 
-Allocated 1.66 GiB over 1,228 samples (1.39 MiB per sample).
+Allocated 1.66 GiB over 1,228 samples (1.39 MiB per sample) in a 5.06s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -1998,7 +1998,7 @@ Call stacks with the most bytes allocated in their leaf frame.
 
 # Retained heap profile
 
-Retained 45.3 KiB over 86 sampled objects (539 B per sampled object).
+Retained 45.3 KiB over 86 sampled objects (539 B per sampled object) in a 5.06s recording.
 
 | Category         |     % |     Size | Sampled objects |
 | ---------------- | ----: | -------: | --------------: |
@@ -2736,7 +2736,7 @@ Call stacks with the most bytes retained in their leaf frame.
 
 # Lock contention profile
 
-Blocked 0.8ms over 2 contentions (421.6µs per contention).
+Blocked 0.8ms over 2 contentions (421.6µs per contention) in a 5.06s recording.
 
 | Category         |      % |  Time | Contentions |
 | ---------------- | -----: | ----: | ----------: |

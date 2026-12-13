@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,684 samples.
+Collected 1,684 samples in a 5.20s recording.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
@@ -2165,7 +2165,7 @@ Common call stack: `CompileBroker::compiler_thread_loop` (`libjvm.dylib`) ← `J
 
 # Allocated heap profile
 
-Allocated 1.62 GiB over 3,323 samples (513 KiB per sample).
+Allocated 1.62 GiB over 3,323 samples (513 KiB per sample) in a 5.20s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -2945,7 +2945,7 @@ Common call stack: `execute()` (`org.codenarc.CodeNarcRunner`) ← `invokeVirtua
 
 # Lock contention profile
 
-Blocked 2.4ms over 36 contentions (67.7µs per contention).
+Blocked 2.4ms over 36 contentions (67.7µs per contention) in a 5.20s recording.
 
 | Category         |      % |  Time | Contentions |
 | ---------------- | -----: | ----: | ----------: |

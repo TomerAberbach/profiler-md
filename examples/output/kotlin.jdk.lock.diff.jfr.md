@@ -1,6 +1,6 @@
 # Lock contention profile diff
 
-Blocked 2.36s → 1.23s (-1.136s, -48.1%) over 697 → 1,035 contentions (3.4ms → 1.2ms per contention).
+Blocked 2.36s → 1.23s (-1.136s, -48.1%) over 697 → 1,035 contentions (3.4ms → 1.2ms per contention) in a 9.04s → 4.19s recording.
 
 | Category         |  Change |   Delta |              % |          Time | Contentions |
 | ---------------- | ------: | ------: | -------------: | ------------: | ----------: |
@@ -1376,7 +1376,7 @@ Common call stack: `generateFile(JvmBackendContext, IrFile, List, boolean)` (`or
 
 # Thread park profile diff
 
-Parked 3.18s → 1.94s (-1.237s, -38.9%) over 45 → 40 parks (70.6ms → 48.5ms per park).
+Parked 3.18s → 1.94s (-1.237s, -38.9%) over 45 → 40 parks (70.6ms → 48.5ms per park) in a 9.04s → 4.19s recording.
 
 | Category         | Change |   Delta |      % |          Time |   Parks |
 | ---------------- | -----: | ------: | -----: | ------------: | ------: |

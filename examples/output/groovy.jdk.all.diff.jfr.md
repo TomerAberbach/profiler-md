@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 37 → 51 samples (+14 samples, +37.8%).
+Collected 37 → 51 samples (+14 samples, +37.8%) in a 5.13s → 5.06s recording.
 
 | Category         | Change | Delta |      % | Samples |
 | ---------------- | -----: | ----: | -----: | ------: |
@@ -1343,7 +1343,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Native method sample profile diff
 
-Collected 14 → 11 samples (-3 samples, -21.4%).
+Collected 14 → 11 samples (-3 samples, -21.4%) in a 5.13s → 5.06s recording.
 
 | Category         | Change | Delta |      % | Native method samples |
 | ---------------- | -----: | ----: | -----: | --------------------: |
@@ -2186,7 +2186,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Allocated heap profile diff
 
-Allocated 1.68 GiB → 1.66 GiB (-17.567 MiB, -1.0%) over 1,225 → 1,228 samples (1.4 MiB → 1.39 MiB per sample).
+Allocated 1.68 GiB → 1.66 GiB (-17.567 MiB, -1.0%) over 1,225 → 1,228 samples (1.4 MiB → 1.39 MiB per sample) in a 5.13s → 5.06s recording.
 
 | Category         | Change |       Delta |             % |                Size |       Samples |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | ------------: |
@@ -3541,7 +3541,7 @@ Common call stack: `execute()` (`org.codenarc.CodeNarcRunner`) ← `invokeVirtua
 
 # Retained heap profile diff
 
-Retained 8.73 KiB → 45.3 KiB (+36.546 KiB, +418.8%) over 81 → 86 sampled objects (110 B → 539 B per sampled object).
+Retained 8.73 KiB → 45.3 KiB (+36.546 KiB, +418.8%) over 81 → 86 sampled objects (110 B → 539 B per sampled object) in a 5.13s → 5.06s recording.
 
 | Category         |  Change |       Delta |              % |                Size | Sampled objects |
 | ---------------- | ------: | ----------: | -------------: | ------------------: | --------------: |
@@ -4820,7 +4820,7 @@ Call stacks with the largest decrease in bytes retained in their leaf frame.
 
 # Lock contention profile diff
 
-Blocked 0.9ms → 0.8ms (-0.06ms, -6.5%) over 2 contentions (450.7µs → 421.6µs per contention).
+Blocked 0.9ms → 0.8ms (-0.06ms, -6.5%) over 2 contentions (450.7µs → 421.6µs per contention) in a 5.13s → 5.06s recording.
 
 | Category         | Change |   Delta |      % |          Time | Contentions |
 | ---------------- | -----: | ------: | -----: | ------------: | ----------: |

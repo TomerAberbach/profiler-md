@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 5,345 → 5,393 samples (+48 samples, +0.9%).
+Collected 5,345 → 5,393 samples (+48 samples, +0.9%) in an 8.46s → 8.17s recording.
 
 | Category          | Change | Delta |             % |       Samples |
 | ----------------- | -----: | ----: | ------------: | ------------: |
@@ -4862,7 +4862,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Allocated heap profile diff
 
-Allocated 37 GiB → 36.9 GiB (-114.877 MiB, -0.3%) over 75,504 → 75,277 samples (514 KiB per sample).
+Allocated 37 GiB → 36.9 GiB (-114.877 MiB, -0.3%) over 75,504 → 75,277 samples (514 KiB per sample) in an 8.46s → 8.17s recording.
 
 | Category         | Change |        Delta |             % |                Size |         Samples |
 | ---------------- | -----: | -----------: | ------------: | ------------------: | --------------: |
@@ -6924,7 +6924,7 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 # Lock contention profile diff
 
-Blocked 14.8ms → 1.2ms (-13.58ms, -91.9%) over 15 → 23 contentions (985.3µs → 52.2µs per contention).
+Blocked 14.8ms → 1.2ms (-13.58ms, -91.9%) over 15 → 23 contentions (985.3µs → 52.2µs per contention) in an 8.46s → 8.17s recording.
 
 | Category         | Change |    Delta |              % |           Time | Contentions |
 | ---------------- | -----: | -------: | -------------: | -------------: | ----------: |

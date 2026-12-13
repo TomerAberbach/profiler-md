@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 45 samples.
+Collected 45 samples in a 4.67s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -993,7 +993,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Native method sample profile
 
-Collected 14 samples.
+Collected 14 samples in a 4.67s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |

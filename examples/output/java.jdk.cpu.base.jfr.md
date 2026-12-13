@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,254 samples.
+Collected 1,254 samples in a 7.72s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1109,7 +1109,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Native method sample profile
 
-Collected 20 samples.
+Collected 20 samples in a 7.72s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |

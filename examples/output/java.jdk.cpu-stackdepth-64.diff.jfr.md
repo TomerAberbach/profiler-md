@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 1,114 → 1,433 samples (+319 samples, +28.6%).
+Collected 1,114 → 1,433 samples (+319 samples, +28.6%) in a 6.98s → 16.14s recording.
 
 | Category         | Change | Delta |             % |       Samples |
 | ---------------- | -----: | ----: | ------------: | ------------: |
@@ -1289,7 +1289,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Native method sample profile diff
 
-Collected 15 → 21 samples (+6 samples, +40.0%).
+Collected 15 → 21 samples (+6 samples, +40.0%) in a 6.98s → 16.14s recording.
 
 | Category         | Change | Delta |      % | Native method samples |
 | ---------------- | -----: | ----: | -----: | --------------------: |

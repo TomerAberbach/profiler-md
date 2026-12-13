@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 1,300 → 1,353 samples (+53 samples, +4.1%).
+Collected 1,300 → 1,353 samples (+53 samples, +4.1%) in a 4.68s → 4.66s recording.
 
 | Category          | Change | Delta |             % |   Samples |
 | ----------------- | -----: | ----: | ------------: | --------: |
@@ -5253,7 +5253,7 @@ Common call stack: `Thread::call_run` (`libjvm.dylib`) ← `thread_native_entry`
 
 # Allocated heap profile diff
 
-Allocated 670 MiB → 678 MiB (+7.686 MiB, +1.1%) over 1,334 → 1,349 samples (514 KiB per sample).
+Allocated 670 MiB → 678 MiB (+7.686 MiB, +1.1%) over 1,334 → 1,349 samples (514 KiB per sample) in a 4.68s → 4.66s recording.
 
 | Category         | Change |      Delta |             % |              Size |       Samples |
 | ---------------- | -----: | ---------: | ------------: | ----------------: | ------------: |
@@ -7791,7 +7791,7 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 # Lock contention profile diff
 
-Blocked 1.35s → 1.26s (-94.31ms, -7.0%) over 1,254 → 1,446 contentions (1.1ms → 869.7µs per contention).
+Blocked 1.35s → 1.26s (-94.31ms, -7.0%) over 1,254 → 1,446 contentions (1.1ms → 869.7µs per contention) in a 4.68s → 4.66s recording.
 
 | Category         |  Change |    Delta |              % |          Time |   Contentions |
 | ---------------- | ------: | -------: | -------------: | ------------: | ------------: |
@@ -9144,7 +9144,7 @@ Common call stack: `generate()` (`org.jetbrains.kotlin.backend.jvm.codegen.Class
 
 # Thread park profile diff
 
-Parked 0.5ms → 7.6ms (+7.17ms, +1484.0%) over 5 → 8 parks (96.6µs → 956.0µs per park).
+Parked 0.5ms → 7.6ms (+7.17ms, +1484.0%) over 5 → 8 parks (96.6µs → 956.0µs per park) in a 4.68s → 4.66s recording.
 
 | Category         |   Change |   Delta |      % |          Time | Parks |
 | ---------------- | -------: | ------: | -----: | ------------: | ----: |

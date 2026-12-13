@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 37.2 GiB over 75,882 samples (514 KiB per sample).
+Allocated 37.2 GiB over 75,882 samples (514 KiB per sample) in a 7.74s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -1217,7 +1217,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Retained heap profile
 
-Retained 10.9 MiB over 296 sampled objects (37.8 KiB per sampled object).
+Retained 10.9 MiB over 296 sampled objects (37.8 KiB per sampled object) in a 7.74s recording.
 
 | Category         |     % |     Size | Sampled objects |
 | ---------------- | ----: | -------: | --------------: |

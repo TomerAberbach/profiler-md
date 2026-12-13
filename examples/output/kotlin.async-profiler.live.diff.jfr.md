@@ -1,6 +1,6 @@
 # Allocated heap profile diff
 
-Allocated 695 MiB → 668 MiB (-27.686 MiB, -4.0%) over 1,384 → 1,329 samples (514 KiB per sample).
+Allocated 695 MiB → 668 MiB (-27.686 MiB, -4.0%) over 1,384 → 1,329 samples (514 KiB per sample) in a 9.65s → 4.65s recording.
 
 | Category         | Change |       Delta |             % |              Size |       Samples |
 | ---------------- | -----: | ----------: | ------------: | ----------------: | ------------: |
@@ -2516,7 +2516,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Retained heap profile diff
 
-Retained 10.2 MiB → 8.45 MiB (-1.71 MiB, -16.8%) over 494 → 370 sampled objects (21.1 KiB → 23.4 KiB per sampled object).
+Retained 10.2 MiB → 8.45 MiB (-1.71 MiB, -16.8%) over 494 → 370 sampled objects (21.1 KiB → 23.4 KiB per sampled object) in a 9.65s → 4.65s recording.
 
 | Category         | Change |       Delta |             % |               Size | Sampled objects |
 | ---------------- | -----: | ----------: | ------------: | -----------------: | --------------: |

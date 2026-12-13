@@ -1,6 +1,6 @@
 # Wall clock sample profile diff
 
-Collected 2,686 → 2,910 samples (+224 samples, +8.3%).
+Collected 2,686 → 2,910 samples (+224 samples, +8.3%) in a 4.44s → 4.81s recording.
 
 | Category          |  Change | Delta |             % | Wall clock samples |
 | ----------------- | ------: | ----: | ------------: | -----------------: |

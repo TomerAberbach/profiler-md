@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,370 samples.
+Collected 1,370 samples in an 8.14s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1064,7 +1064,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Native method sample profile
 
-Collected 9 samples.
+Collected 9 samples in an 8.14s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |
@@ -1573,7 +1573,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Allocated heap profile
 
-Allocated 37.8 GiB over 2,406 samples (16.1 MiB per sample).
+Allocated 37.8 GiB over 2,406 samples (16.1 MiB per sample) in an 8.14s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -2686,7 +2686,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Retained heap profile
 
-Retained 2.5 MiB over 9 sampled objects (285 KiB per sampled object).
+Retained 2.5 MiB over 9 sampled objects (285 KiB per sampled object) in an 8.14s recording.
 
 | Category         |      % |    Size | Sampled objects |
 | ---------------- | -----: | ------: | --------------: |
@@ -3241,7 +3241,7 @@ Call stacks with the most bytes retained in their leaf frame.
 
 # Lock contention profile
 
-Blocked 3.3ms over 7 contentions (468.8µs per contention).
+Blocked 3.3ms over 7 contentions (468.8µs per contention) in an 8.14s recording.
 
 | Category         |      % |  Time | Contentions |
 | ---------------- | -----: | ----: | ----------: |
@@ -3708,7 +3708,7 @@ Call stacks with the most time blocked in their leaf frame.
 
 # Thread park profile
 
-Parked 46.87s over 72,938 parks (642.6µs per park).
+Parked 46.87s over 72,938 parks (642.6µs per park) in an 8.14s recording.
 
 | Category         |      % |   Time |  Parks |
 | ---------------- | -----: | -----: | -----: |

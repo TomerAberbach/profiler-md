@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,363 samples.
+Collected 1,363 samples in a 7.68s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1045,7 +1045,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Native method sample profile
 
-Collected 7 samples.
+Collected 7 samples in a 7.68s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |
@@ -1560,7 +1560,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Allocated heap profile
 
-Allocated 37.9 GiB over 2,301 samples (16.9 MiB per sample).
+Allocated 37.9 GiB over 2,301 samples (16.9 MiB per sample) in a 7.68s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -2689,7 +2689,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Retained heap profile
 
-Retained 2.56 MiB over 14 sampled objects (187 KiB per sampled object).
+Retained 2.56 MiB over 14 sampled objects (187 KiB per sampled object) in a 7.68s recording.
 
 | Category         |      % |     Size | Sampled objects |
 | ---------------- | -----: | -------: | --------------: |
@@ -3275,7 +3275,7 @@ Common call stack: `invokeStatic(Object, Object)` (`java.lang.invoke.LambdaForm$
 
 # Lock contention profile
 
-Blocked 7.4ms over 13 contentions (569.3µs per contention).
+Blocked 7.4ms over 13 contentions (569.3µs per contention) in a 7.68s recording.
 
 | Category         |     % |  Time | Contentions |
 | ---------------- | ----: | ----: | ----------: |
@@ -3839,7 +3839,7 @@ Call stacks with the most time blocked in their leaf frame.
 
 # Thread park profile
 
-Parked 46.88s over 77,974 parks (601.3µs per park).
+Parked 46.88s over 77,974 parks (601.3µs per park) in a 7.68s recording.
 
 | Category         |      % |   Time |  Parks |
 | ---------------- | -----: | -----: | -----: |

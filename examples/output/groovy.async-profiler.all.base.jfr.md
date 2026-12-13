@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,732 samples.
+Collected 1,732 samples in a 5.24s recording.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
@@ -2202,7 +2202,7 @@ Common call stack: `Thread::call_run` (`libjvm.dylib`) ← `thread_native_entry`
 
 # Allocated heap profile
 
-Allocated 1.59 GiB over 3,244 samples (513 KiB per sample).
+Allocated 1.59 GiB over 3,244 samples (513 KiB per sample) in a 5.24s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -2978,7 +2978,7 @@ Common call stack: `invokeExact_MT(Object, Object, Object)` (`java.lang.invoke.I
 
 # Lock contention profile
 
-Blocked 2.9ms over 43 contentions (66.7µs per contention).
+Blocked 2.9ms over 43 contentions (66.7µs per contention) in a 5.24s recording.
 
 | Category         |      % |  Time | Contentions |
 | ---------------- | -----: | ----: | ----------: |

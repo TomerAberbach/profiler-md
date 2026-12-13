@@ -1,6 +1,6 @@
 # Retained heap profile diff
 
-Retained 2.36 MiB → 2.58 MiB (+222.64 KiB, +9.2%) over 9 → 13 sampled objects (268 KiB → 203 KiB per sampled object).
+Retained 2.36 MiB → 2.58 MiB (+222.64 KiB, +9.2%) over 9 → 13 sampled objects (268 KiB → 203 KiB per sampled object) in a 6.94s → 6.67s recording.
 
 | Category         |  Change |        Delta |      % |                Size | Sampled objects |
 | ---------------- | ------: | -----------: | -----: | ------------------: | --------------: |

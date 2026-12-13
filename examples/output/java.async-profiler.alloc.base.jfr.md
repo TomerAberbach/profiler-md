@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 37 GiB over 75,545 samples (514 KiB per sample).
+Allocated 37 GiB over 75,545 samples (514 KiB per sample) in an 8.43s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |

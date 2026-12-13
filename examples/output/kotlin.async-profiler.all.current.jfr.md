@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,353 samples.
+Collected 1,353 samples in a 4.66s recording.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
@@ -2755,7 +2755,7 @@ Call stacks with the most samples collected in their leaf frame.
 
 # Allocated heap profile
 
-Allocated 678 MiB over 1,349 samples (514 KiB per sample).
+Allocated 678 MiB over 1,349 samples (514 KiB per sample) in a 4.66s recording.
 
 | Category         |     % |    Size | Samples |
 | ---------------- | ----: | ------: | ------: |
@@ -4029,7 +4029,7 @@ Call stacks with the most bytes allocated in their leaf frame.
 
 # Lock contention profile
 
-Blocked 1.26s over 1,446 contentions (869.7µs per contention).
+Blocked 1.26s over 1,446 contentions (869.7µs per contention) in a 4.66s recording.
 
 | Category         |     % |  Time | Contentions |
 | ---------------- | ----: | ----: | ----------: |
@@ -4826,7 +4826,7 @@ Common call stack: `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFacto
 
 # Thread park profile
 
-Parked 7.6ms over 8 parks (956.0µs per park).
+Parked 7.6ms over 8 parks (956.0µs per park) in a 4.66s recording.
 
 | Category         |      % |  Time | Parks |
 | ---------------- | -----: | ----: | ----: |
