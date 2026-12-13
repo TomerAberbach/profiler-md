@@ -301,6 +301,29 @@ describe(`categorizeModules`, () => {
     ])
   })
 
+  test(`categorizes assemblies by entry points that share a name and a type name`, () => {
+    const roots = [
+      `Contoso.Web!Program.Main()`,
+      `Contoso.Worker!Program.Main()`,
+    ]
+
+    const md = convertJsonToMd(
+      speedscopeFormatSpec,
+      makeThreads([
+        [...roots, `Contoso.Data!Contoso.Data.Store.Load()`],
+        [...roots, `Newtonsoft.Json!Newtonsoft.Json.JsonConvert.Parse()`],
+      ]),
+      options,
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        { Category: `Ours`, '%': `50.0%`, Samples: `1`, Time: `1.0ms` },
+        { Category: `Third-party`, '%': `50.0%`, Samples: `1`, Time: `1.0ms` },
+      ],
+    ])
+  })
+
   test.each([
     {
       scenario: `no entry point`,

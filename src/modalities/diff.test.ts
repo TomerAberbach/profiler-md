@@ -131,6 +131,35 @@ describe(`entries`, () => {
     })
   })
 
+  test(`pairs a function with the one of its own module when another module's is at the same line`, () => {
+    const strcmp = (module: string, count: number) => ({
+      ...sampledFunc(`strcmp`, `file:///glibc/strcmp.c`, { line: 10, count }),
+      module,
+    })
+    const base = [strcmp(`/nix/store/aaa-glibc/lib/ld.so`, 1)]
+    const current = [
+      strcmp(`/nix/store/bbb-glibc/lib/libc.so.6`, 100),
+      strcmp(`/nix/store/bbb-glibc/lib/ld.so`, 1),
+    ]
+
+    expect(pairingTables(base, current)).toStrictEqual({
+      regressions: {
+        Ours: [
+          {
+            Change: `new`,
+            Delta: `+0.10ms`,
+            '%': `0.0% → 99.0%`,
+            Time: `0ms → 0.1ms`,
+            Samples: `0 → 100`,
+            Function: `strcmp (libc.so.6)`,
+            Location: `/glibc/strcmp.c:10`,
+          },
+        ],
+      },
+      improvements: {},
+    })
+  })
+
   test(`pairs the same-key function at an unchanged line when the other side has one more`, () => {
     const method = (line: number, count: number) =>
       sampledFunc(`mapfoldl_impl`, `file:///julia/base/reduce.jl`, {

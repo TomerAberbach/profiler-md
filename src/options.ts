@@ -316,9 +316,9 @@ export type ProfileEntry = {
    * The name the Markdown shows a function by.
    *
    * It is {@link name}, ended with text that tells the function apart where the
-   * input has others with its name and location, such as a JVM method's return
-   * type (`run(): Map`). Set only for a function of a call stack profile or call
-   * graph.
+   * input has others with its name and location: a JVM method's return type
+   * (`run(): Map`), or the file name of the module (`strcmp (libc.so.6)`). Set
+   * only for a function of a call stack profile or call graph.
    */
   displayName?: string
 

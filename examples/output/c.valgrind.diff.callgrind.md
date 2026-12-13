@@ -90,7 +90,7 @@ Functions with the largest decrease in instructions recorded within the function
 |   -8.4% |     -820 |         <0.1% |           9,792 → 8,972 | `HUF_simpleQuickSort`                             | `./lib/compress/huf_compress.c`           |
 |     ~0% |     -279 |   3.5% → 3.4% |   1,370,282 → 1,370,003 | `ZSTD_seqToCodes`                                 | `./lib/compress/zstd_compress_internal.h` |
 |  -23.8% |     -146 |         <0.1% |               613 → 467 | `ZSTD_compress_frameChunk`                        | `./lib/compress/zstd_compress.c`          |
-|   -1.1% |     -125 |         <0.1% |         11,871 → 11,746 | `strcmp`                                          | `sysdeps/aarch64/strcmp.S`                |
+|  -33.0% |     -125 |         <0.1% |               379 → 254 | `strcmp (libc.so.6)`                              | `sysdeps/aarch64/strcmp.S`                |
 |  -50.0% |      -86 |         <0.1% |                172 → 86 | `getenv`                                          | `stdlib/stdlib/getenv.c`                  |
 |  -62.2% |      -79 |         <0.1% |                127 → 48 | `ZSTD_compressBegin_advanced_internal`            | `./lib/compress/zstd_compress.c`          |
 |     ~0% |      -64 |          0.5% |       183,023 → 182,959 | `__GI_memcpy`                                     | `sysdeps/aarch64/memcpy.S`                |
@@ -134,7 +134,7 @@ Functions with the largest decrease in instructions recorded within the function
 
 |  Change | Delta |            % |      Instructions | Function                         | Location                           |
 | ------: | ----: | -----------: | ----------------: | -------------------------------- | ---------------------------------- |
-|   -1.1% |  -125 |        <0.1% |   11,871 → 11,746 | `strcmp`                         | `sysdeps/aarch64/strcmp.S`         |
+|  -33.0% |  -125 |        <0.1% |         379 → 254 | `strcmp (libc.so.6)`             | `sysdeps/aarch64/strcmp.S`         |
 |  -50.0% |   -86 |        <0.1% |          172 → 86 | `getenv`                         | `stdlib/stdlib/getenv.c`           |
 |     ~0% |   -64 |         0.5% | 183,023 → 182,959 | `__GI_memcpy`                    | `sysdeps/aarch64/memcpy.S`         |
 |  -50.0% |   -20 |        <0.1% |           40 → 20 | `__GI_strlen`                    | `sysdeps/aarch64/strlen.S`         |
@@ -414,15 +414,15 @@ Lines with the largest change in contribution to each function's self instructio
 | -86.8% |   -46 |  8.6% → 1.5% |       53 → 7 | `./lib/compress/zstd_compress_internal.h:1209 → 1315` |
 |    new |   +35 |  0.0% → 7.5% |       0 → 35 | `./lib/compress/zstd_compress.c:4581`                 |
 
-##### `strcmp` (`sysdeps/aarch64/strcmp.S`)
+##### `strcmp (libc.so.6)` (`sysdeps/aarch64/strcmp.S`)
 
 | Change | Delta |           % | Instructions | Location                       |
 | -----: | ----: | ----------: | -----------: | ------------------------------ |
-|  -5.9% |   -10 |        1.4% |    170 → 160 | `sysdeps/aarch64/strcmp.S:158` |
-|  -2.3% |    -5 | 1.9% → 1.8% |    220 → 215 | `sysdeps/aarch64/strcmp.S:98`  |
-|  -2.3% |    -5 | 1.9% → 1.8% |    220 → 215 | `sysdeps/aarch64/strcmp.S:99`  |
-|  -2.3% |    -5 | 1.9% → 1.8% |    220 → 215 | `sysdeps/aarch64/strcmp.S:100` |
-|  -2.3% |    -5 | 1.9% → 1.8% |    220 → 215 | `sysdeps/aarch64/strcmp.S:102` |
+| -83.3% |   -10 | 3.2% → 0.8% |       12 → 2 | `sysdeps/aarch64/strcmp.S:158` |
+| -71.4% |    -5 | 1.8% → 0.8% |        7 → 2 | `sysdeps/aarch64/strcmp.S:98`  |
+| -71.4% |    -5 | 1.8% → 0.8% |        7 → 2 | `sysdeps/aarch64/strcmp.S:99`  |
+| -71.4% |    -5 | 1.8% → 0.8% |        7 → 2 | `sysdeps/aarch64/strcmp.S:100` |
+| -71.4% |    -5 | 1.8% → 0.8% |        7 → 2 | `sysdeps/aarch64/strcmp.S:102` |
 
 ##### `getenv` (`stdlib/stdlib/getenv.c`)
 
@@ -689,7 +689,7 @@ Functions with the largest decrease in instructions recorded within the function
 |   -0.1% |  -241 |         0.7% | 274,544 → 274,303 | `(below main)`                   | `sysdeps/nptl/libc_start_call_main.h` |
 |   -0.1% |  -186 |         0.9% | 363,936 → 363,750 | `_dl_start`                      | `elf/elf/rtld.c`                      |
 |   -0.1% |  -186 |         0.9% | 363,941 → 363,755 | `(below main)`                   | `sysdeps/aarch64/dl-start.S`          |
-|   -1.1% |  -125 |        <0.1% |   11,871 → 11,746 | `strcmp`                         | `sysdeps/aarch64/strcmp.S`            |
+|  -33.0% |  -125 |        <0.1% |         379 → 254 | `strcmp (libc.so.6)`             | `sysdeps/aarch64/strcmp.S`            |
 |  -50.0% |  -106 |        <0.1% |         212 → 106 | `getenv`                         | `stdlib/stdlib/getenv.c`              |
 |     ~0% |   -64 |         0.5% | 183,023 → 182,959 | `__GI_memcpy`                    | `sysdeps/aarch64/memcpy.S`            |
 |   -1.7% |   -32 |        <0.1% |     1,866 → 1,834 | `new_do_write`                   | `libio/libio/fileops.c`               |
@@ -1034,14 +1034,14 @@ Callers with the largest change in contribution to each function's total instruc
 |  -0.1% |  -186 | 100.0% | 363,936 → 363,750 |     1 | `(below main)` | `sysdeps/aarch64/dl-start.S` |
 |  +0.1% |   +55 |  23.7% |   86,071 → 86,126 |     1 | `_dl_start`    | `elf/elf/do-rel.h`           |
 
-##### `strcmp` (`sysdeps/aarch64/strcmp.S`)
+##### `strcmp (libc.so.6)` (`sysdeps/aarch64/strcmp.S`)
 
-| Change | Delta |           % | Instructions | Calls | Caller                         | Location                      |
-| -----: | ----: | ----------: | -----------: | ----: | ------------------------------ | ----------------------------- |
-| -54.3% |   -50 | 0.8% → 0.4% |      92 → 42 |     2 | `FIO_openSrcFile`              | `./programs/fileio.c`         |
-| -28.4% |   -25 | 0.7% → 0.5% |      88 → 63 |     3 | `main`                         | `./programs/zstdcli.c`        |
-| -54.3% |   -25 | 0.4% → 0.2% |      46 → 21 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c`         |
-| -37.3% |   -25 | 0.6% → 0.4% |      67 → 42 |     2 | `AIO_ReadPool_setFile`         | `./programs/fileio_asyncio.c` |
+| Change | Delta |             % | Instructions | Calls | Caller                         | Location                      |
+| -----: | ----: | ------------: | -----------: | ----: | ------------------------------ | ----------------------------- |
+| -54.3% |   -50 | 24.3% → 16.5% |      92 → 42 |     2 | `FIO_openSrcFile`              | `./programs/fileio.c`         |
+| -28.4% |   -25 | 23.2% → 24.8% |      88 → 63 |     3 | `main`                         | `./programs/zstdcli.c`        |
+| -54.3% |   -25 |  12.1% → 8.3% |      46 → 21 |     1 | `FIO_compressFilename_srcFile` | `./programs/fileio.c`         |
+| -37.3% |   -25 | 17.7% → 16.5% |      67 → 42 |     2 | `AIO_ReadPool_setFile`         | `./programs/fileio_asyncio.c` |
 
 ##### `getenv` (`stdlib/stdlib/getenv.c`)
 
@@ -1361,7 +1361,7 @@ Callees with the largest change in contribution to each function's total instruc
 | Change | Delta |     % |      Instructions | Calls | Callee                  | Location                   |
 | -----: | ----: | ----: | ----------------: | ----: | ----------------------- | -------------------------- |
 |  -0.1% |  -241 | 99.0% | 271,657 → 271,416 |     1 | `FIO_createPreferences` | `./programs/fileio.c`      |
-| -28.4% |   -25 | <0.1% |           88 → 63 |     3 | `strcmp`                | `sysdeps/aarch64/strcmp.S` |
+| -28.4% |   -25 | <0.1% |           88 → 63 |     3 | `strcmp (libc.so.6)`    | `sysdeps/aarch64/strcmp.S` |
 
 ##### `FIO_createPreferences` (`./programs/fileio.c`)
 
@@ -1412,7 +1412,7 @@ Callees with the largest change in contribution to each function's total instruc
 | Change | Delta |     % |      Instructions | Calls | Callee                 | Location                   |
 | -----: | ----: | ----: | ----------------: | ----: | ---------------------- | -------------------------- |
 |    ~0% |   -75 | 93.9% | 221,565 → 221,490 |     1 | `UTIL_stat`            | `./programs/util.c`        |
-| -54.3% |   -25 | <0.1% |           46 → 21 |     1 | `strcmp`               | `sysdeps/aarch64/strcmp.S` |
+| -54.3% |   -25 | <0.1% |           46 → 21 |     1 | `strcmp (libc.so.6)`   | `sysdeps/aarch64/strcmp.S` |
 |    ~0% |    +2 |  5.8% |   13,756 → 13,758 |     1 | `FIO_compressFilename` | `./programs/fileio.c`      |
 
 ##### `UTIL_getFileSize` (`./programs/util.c`)
