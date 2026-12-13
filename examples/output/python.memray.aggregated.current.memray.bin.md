@@ -1,6 +1,6 @@
 # Peak memory profile
 
-Held 78.6 MiB over 22,706 allocations (3.54 KiB per allocation).
+Held 78.6 MiB over 22,706 allocations (3.54 KiB per allocation) in a 4.43s recording.
 
 | Category         |     % |     Size | Allocations |
 | ---------------- | ----: | -------: | ----------: |
@@ -1383,7 +1383,7 @@ Common call stack: `run_module` (`<frozen runpy>:201`) ← `_run_tracker` (`/ven
 
 # Leaked memory profile
 
-Leaked 55.9 MiB over 22,502 allocations (2.55 KiB per allocation).
+Leaked 55.9 MiB over 22,502 allocations (2.55 KiB per allocation) in a 4.43s recording.
 
 | Category         |     % |     Size | Allocations |
 | ---------------- | ----: | -------: | ----------: |

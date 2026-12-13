@@ -160,6 +160,12 @@ type MemrayHeader = {
 
   fileFormat: FileFormat
 
+  /**
+   * How many milliseconds tracking lasted, or `undefined` for a capture whose
+   * process was killed before memray wrote the end time.
+   */
+  duration: number | undefined
+
   /** The thread that started tracking. */
   mainThreadId: number
 
@@ -189,9 +195,9 @@ const readHeader = (reader: ByteReader): MemrayHeader => {
   const nativeTraces = reader.byte() !== 0
   const fileFormat = readFileFormat(reader)
 
-  // The tracker's statistics: allocation and frame counts, then the start and
-  // end times. The records contain the allocations, and no output shows a time.
-  reader.skip(32)
+  reader.skip(16) // Allocation and frame counts
+  const startTime = reader.uint64()
+  const endTime = reader.uint64()
 
   reader.string() // Command line
   reader.skip(4) // PID
@@ -209,6 +215,7 @@ const readHeader = (reader: ByteReader): MemrayHeader => {
     pythonVersion,
     nativeTraces,
     fileFormat,
+    duration: endTime === 0 ? undefined : endTime - startTime,
     mainThreadId,
     skippedFramesOnMainThread,
   }
@@ -407,6 +414,7 @@ class Capture {
   }
 
   public toProfiles(): CallStackProfile[] {
+    const { duration } = this.#header
     this.#recordTally.skipped(
       `allocation`,
       `naming an address no earlier record wrote`,
@@ -427,6 +435,7 @@ class Capture {
         frames,
         metrics: [PEAK_MEMORY_METRIC],
         countMetric: ALLOCATIONS,
+        duration,
         observations: observationsOf(stacks, `peak`),
       },
       {
@@ -434,6 +443,7 @@ class Capture {
         frames,
         metrics: [LEAKED_MEMORY_METRIC],
         countMetric: ALLOCATIONS,
+        duration,
         observations: observationsOf(stacks, `leaked`),
       },
     ]

@@ -10,6 +10,12 @@ type MemrayTestHeader = {
 
   /** Whether records contain the native frames `--native` traces. */
   nativeTraces?: boolean
+
+  /** Milliseconds since the epoch, defaulting to `0`. */
+  startTime?: number
+
+  /** Defaults to `0`, which a killed process leaves. */
+  endTime?: number
 }
 
 /** The thread a test's records are on unless they name another. */
@@ -269,6 +275,8 @@ const writeHeader = (
     mainThreadId = MAIN_THREAD_ID,
     skippedFramesOnMainThread = 0,
     nativeTraces = false,
+    startTime = 0,
+    endTime = 0,
   }: MemrayTestHeader,
   fileFormat: number,
 ): void => {
@@ -277,9 +285,10 @@ const writeHeader = (
   writer.uint32(pythonVersion)
   writer.byte(nativeTraces ? 1 : 0) // Whether native frames were traced
   writer.byte(fileFormat)
-  for (let index = 0; index < 4; index++) {
-    writer.uint64(0) // The allocation and frame counts, then the start and end times
-  }
+  writer.uint64(0) // Allocation count
+  writer.uint64(0) // Frame count
+  writer.uint64(startTime)
+  writer.uint64(endTime)
   writer.string(`memray run -m test`)
   writer.uint32(4321) // PID
   writer.uint64(mainThreadId)

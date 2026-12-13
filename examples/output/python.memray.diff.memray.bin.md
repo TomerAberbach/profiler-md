@@ -1,6 +1,6 @@
 # Peak memory profile diff
 
-Held 72.4 MiB (-1,022 B, ~0%) over 23,709 allocations (3.13 KiB per allocation).
+Held 72.4 MiB (-1,022 B, ~0%) over 23,709 allocations (3.13 KiB per allocation) in a 4.19s → 4.51s recording.
 
 | Category         | Change |      Delta |     % |     Size | Allocations |
 | ---------------- | -----: | ---------: | ----: | -------: | ----------: |
@@ -1364,7 +1364,7 @@ Common call stack: `_format_str_once` (`./black/__init__.py:1215`) ← `format_s
 
 # Leaked memory profile diff
 
-Leaked 57.1 MiB → 58.1 MiB (+1,023.001 KiB, +1.8%) over 22,698 → 22,699 allocations (2.58 KiB → 2.62 KiB per allocation).
+Leaked 57.1 MiB → 58.1 MiB (+1,023.001 KiB, +1.8%) over 22,698 → 22,699 allocations (2.58 KiB → 2.62 KiB per allocation) in a 4.19s → 4.51s recording.
 
 | Category         | Change |          Delta |             % |                Size |     Allocations |
 | ---------------- | -----: | -------------: | ------------: | ------------------: | --------------: |
