@@ -26,6 +26,18 @@ const isWebKitTimelineRecording = object({
   version: isUnknown,
 
   recording: object({
+    /** Seconds, or null for a recording of no records. */
+    startTime: isUnknown,
+
+    /** Seconds. */
+    endTime: isUnknown,
+
+    /**
+     * The periods between a stop of the recording and its resumption, which
+     * {@link isWebKitDiscontinuity} decodes.
+     */
+    discontinuities: optional(isArray),
+
     /**
      * The samples per profiled target (the page and each worker), which
      * {@link isWebKitTarget} decodes.
@@ -51,6 +63,9 @@ const isWebKitTimelineRecording = object({
 })
 
 export type WebKitTimelineRecording = Decoded<typeof isWebKitTimelineRecording>
+
+/** Times are in seconds. */
+const isWebKitDiscontinuity = object({ startTime: isNumber, endTime: isNumber })
 
 export const isWebKitTarget = object({
   /**
@@ -160,6 +175,7 @@ export const parseWebKitTimelineRecording = (
       })
     }
   }
+  const duration = recordedDuration(recording.recording, recordTally)
   recordTally.skipped(`sample`, `without a duration`, durationlessSamples)
   recordTally.skipped(`sample`, `of another shape`, undecodedSamples)
 
@@ -169,9 +185,34 @@ export const parseWebKitTimelineRecording = (
       frames,
       metrics: [SECONDS_METRIC],
       countMetric: SAMPLES,
+      duration,
       observations,
     },
   ]
+}
+
+/** Returns milliseconds, excluding the periods the recording was stopped. */
+const recordedDuration = (
+  { startTime, endTime, discontinuities }: WebKitTimelineRecording[`recording`],
+  recordTally: RecordTally,
+): number | undefined => {
+  if (!isNumber(startTime) || !isNumber(endTime)) {
+    return undefined
+  }
+  let seconds = endTime - startTime
+  for (const discontinuity of discontinuities ?? []) {
+    if (!isWebKitDiscontinuity(discontinuity)) {
+      recordTally.skipped(`discontinuity`, `of another shape`)
+      continue
+    }
+    // `endTime` is the last record's, which a resumption that recorded nothing
+    // leaves before the discontinuity.
+    seconds -= Math.max(
+      0,
+      Math.min(discontinuity.endTime, endTime) - discontinuity.startTime,
+    )
+  }
+  return seconds * 1000
 }
 
 const decodeStackFrames = (

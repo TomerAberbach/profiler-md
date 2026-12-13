@@ -1,6 +1,6 @@
 # CPU profile diff
 
-Spent 101.6ms → 102.2ms (+0.55ms, +0.5%) over 89 → 91 samples (1.1ms per sample).
+Spent 101.6ms → 102.2ms (+0.55ms, +0.5%) over 89 → 91 samples (1.1ms per sample) in a 20.16s → 20.31s recording.
 
 | Category         | Change |   Delta |             % |            Time | Samples |
 | ---------------- | -----: | ------: | ------------: | --------------: | ------: |
