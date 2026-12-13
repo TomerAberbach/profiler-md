@@ -16,10 +16,7 @@ import { lintSource } from '@secretlint/core'
 import { presetRecommend } from '@secretlint/core/builtin'
 import { parseCookie, parseSetCookie } from 'cookie'
 import { Address4, Address6 } from 'ip-address'
-import {
-  decompressIdentified,
-  tryDecompressBrotli,
-} from '../src/formats/compression.ts'
+import { decompress } from '../src/formats/compression.ts'
 import { runOnWorkers } from './helpers/worker-pool.ts'
 
 /** A rule's matches in an input, in a form a worker thread can send. */
@@ -94,6 +91,7 @@ const checkInput = async (
   path: string,
   allowed: Set<string>,
 ): Promise<Finding[]> => {
+  // Strips what the pipeline strips, so the check reads what the parsers read.
   const bytes = decompress(new Uint8Array(readFileSync(path)))
   const text = [textOf(bytes), ...embeddedTexts(bytes)].join(`\n`)
   const findings: Finding[] = []
@@ -108,12 +106,6 @@ const checkInput = async (
     }
   }
   return findings
-}
-
-/** Strips what the pipeline strips, so the check reads what the parsers read. */
-const decompress = (bytes: Uint8Array): Uint8Array => {
-  const { data, compressed } = decompressIdentified(bytes)
-  return compressed ? data : (tryDecompressBrotli(data) ?? data)
 }
 
 /**
@@ -145,7 +137,7 @@ const embeddedTexts = (bytes: Uint8Array): string[] => {
 const streamTexts = (stream: Uint8Array): string[] => {
   let bytes
   try {
-    bytes = decompressIdentified(stream).data
+    bytes = decompress(stream)
   } catch {
     return []
   }

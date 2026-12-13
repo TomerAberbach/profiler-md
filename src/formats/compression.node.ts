@@ -8,7 +8,7 @@ import {
 } from 'node:zlib'
 import type { ZlibOptions } from 'node:zlib'
 import { SizeLimitError } from '../helpers/bytes.ts'
-import { literal, object } from '../helpers/decode.ts'
+import { isNumber, literal, object } from '../helpers/decode.ts'
 import type { CompressionRuntime } from './compression.ts'
 
 export const decompressGzip: CompressionRuntime[`decompressGzip`] = (
@@ -25,7 +25,7 @@ export const tryDecompressBrotli: CompressionRuntime[`tryDecompressBrotli`] = (
 ) => {
   try {
     return decodeLimited(
-      options => brotliDecompressSync(bytes, options),
+      options => decompressWholeBrotli(bytes, options),
       maxSize,
     )
   } catch (error: unknown) {
@@ -36,9 +36,43 @@ export const tryDecompressBrotli: CompressionRuntime[`tryDecompressBrotli`] = (
   }
 }
 
+const decompressWholeBrotli = (
+  bytes: Uint8Array,
+  options: ZlibOptions,
+): Buffer => {
+  // The types omit that `info` changes the result.
+  const result: unknown = brotliDecompressSync(bytes, {
+    ...options,
+    info: true,
+  })
+  if (!isDecodeInfo(result) || result.engine.bytesWritten !== bytes.length) {
+    throw trailingBytesError()
+  }
+  return result.buffer
+}
+
+const isDecodeInfo = object({
+  buffer: (value): value is Buffer => Buffer.isBuffer(value),
+  engine: object({ bytesWritten: isNumber }),
+})
+
 export const decompressBrotliStream: CompressionRuntime[`decompressBrotliStream`] =
-  stream =>
-    pipeThrough(stream, createBrotliDecompress({ chunkSize: CHUNK_SIZE }))
+  (stream, size) => {
+    const decoder = createBrotliDecompress({ chunkSize: CHUNK_SIZE })
+    return pipeThrough(stream, decoder).pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        flush: () => {
+          if (decoder.bytesWritten !== size) {
+            throw trailingBytesError()
+          }
+        },
+      }),
+    )
+  }
+
+/** Zlib ignores what follows the end of a brotli stream instead of failing. */
+const trailingBytesError = (): Error =>
+  new Error(`bytes follow the end of the brotli stream`)
 
 /**
  * Runs {@link decode}, throwing a {@link SizeLimitError} where it would produce

@@ -132,7 +132,8 @@ export type ProfileToMdOptions = {
    *
    * Set it when converting inputs from an untrusted source, because a small
    * compressed input can decompress to gigabytes. It does not limit an
-   * uncompressed input.
+   * uncompressed input, except one whose first bytes happen to decode as brotli
+   * past the limit.
    *
    * Must be a positive integer or `Infinity`. Defaults to `Infinity`.
    */

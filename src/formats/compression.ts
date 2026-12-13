@@ -6,6 +6,7 @@ import {
   SizeLimitError,
   startsWith,
   streamChunks,
+  streamOf,
   streamToUint8Array,
 } from '../helpers/bytes.ts'
 import {
@@ -25,29 +26,33 @@ export type CompressionRuntime = {
     stream: ReadableStream<Uint8Array>,
   ) => ReadableStream<Uint8Array>
 
-  /** Throws a {@link SizeLimitError} past `maxSize` bytes. */
+  /**
+   * Returns `undefined` unless the bytes are one whole brotli stream. Throws a
+   * {@link SizeLimitError} past `maxSize` bytes.
+   */
   tryDecompressBrotli: (
     bytes: Uint8Array,
     maxSize: number,
   ) => Uint8Array | undefined
 
-  /** Throws where the runtime cannot decode brotli, like a failed decode. */
+  /**
+   * Fails unless the stream's `size` bytes are one whole brotli stream. Throws
+   * where the runtime cannot decode brotli.
+   */
   decompressBrotliStream: (
     stream: ReadableStream<Uint8Array>,
+    size: number,
   ) => ReadableStream<Uint8Array>
 }
 
 /**
  * Runs {@link attempt} on {@link data} with its compression stripped.
  *
- * Because a brotli retry reads the data a second time, it runs only for data
- * that can be read twice. A generator or other `Iterable` that is its own
- * iterator can be read only once, so it streams into the attempt as
- * {@link withDecompressedAsync} streams a `ReadableStream`. Any other
- * `Iterable` returns a fresh iterator each time and is buffered like bytes.
- * Use {@link withBufferedDecompressed} where the attempt itself reads the data
- * several times. A string is passed through, because a compressed input
- * arrives as bytes.
+ * A generator or other `Iterable` that is its own iterator can be read only
+ * once, so an uncompressed one streams into the attempt, as
+ * {@link withDecompressedAsync} streams a `ReadableStream`. Brotli has no magic
+ * bytes to identify it by, so the attempt receives a one-shot iterable of
+ * brotli as it is. Any other data is buffered.
  *
  * Throws where the data decompresses to more than {@link maxSize} bytes.
  */
@@ -57,7 +62,7 @@ export const withDecompressed = <Result>(
   maxSize: number = Number.POSITIVE_INFINITY,
 ): Result => {
   if (!isOneShot(data)) {
-    return withBufferedDecompressed(data, attempt, maxSize)
+    return attempt(bufferDecompressed(data, maxSize))
   }
 
   try {
@@ -66,9 +71,11 @@ export const withDecompressed = <Result>(
       yield* chunks
       yield* data
     })()
-    return isGzip(head) || isLz4Frame(head)
-      ? withBufferedDecompressed(rest, attempt, maxSize)
-      : attempt(rest)
+    return attempt(
+      isGzip(head) || isLz4Frame(head)
+        ? bufferDecompressed(rest, maxSize)
+        : rest,
+    )
   } finally {
     // Closes the iterator wherever the attempt stopped reading it, so a
     // generator's `finally` block runs.
@@ -86,107 +93,60 @@ const isOneShot = (
   (data[Symbol.iterator]() as object) === data
 
 /**
- * The {@link withDecompressed} version for an attempt that reads the data
- * several times, buffering an `Iterable` so every read returns the same bytes.
- */
-export const withBufferedDecompressed = <Result>(
-  data: ProfileData,
-  attempt: (data: string | Uint8Array) => Result,
-  maxSize: number = Number.POSITIVE_INFINITY,
-): Result =>
-  attemptBuffered(bufferDecompressed(data, maxSize), attempt, maxSize)
-
-/**
- * Strips the compression {@link data}'s magic bytes identify, and buffers the
- * rest so that several calls of {@link attemptBuffered} can read it.
+ * Strips {@link data}'s compression and buffers the rest, so it can be read
+ * several times. A string is passed through, because a compressed input arrives
+ * as bytes.
  */
 export const bufferDecompressed = (
   data: ProfileData,
-  maxSize: number,
-): Decompressed<string | Uint8Array> =>
-  typeof data === `string`
-    ? { data, compressed: false }
-    : decompressIdentified(dataToBytes(data), maxSize)
-
-/** Runs {@link attempt}, retrying it on the data decoded as brotli. */
-export const attemptBuffered = <Result>(
-  { data, compressed }: Decompressed<string | Uint8Array>,
-  attempt: (data: string | Uint8Array) => Result,
-  maxSize: number,
-): Result => {
-  try {
-    return attempt(data)
-  } catch (error: unknown) {
-    if (compressed || typeof data === `string`) {
-      throw error
-    }
-    return retryAsBrotli(data, error, attempt, maxSize)
-  }
-}
+  maxSize: number = Number.POSITIVE_INFINITY,
+): string | Uint8Array =>
+  typeof data === `string` ? data : decompress(dataToBytes(data), maxSize)
 
 /**
- * The async version of {@link withDecompressed}, streaming the data through
- * the decoder.
+ * The async version of {@link withDecompressed}, streaming gzip and LZ4 through
+ * their decoders.
  *
- * A brotli retry re-reads the data, so it runs only for an uncompressed
- * `Blob`. Use {@link bufferDecompressedAsync} where the attempt itself reads
- * the data several times.
+ * Brotli is stripped only from a `Blob`, because identifying it reads the data
+ * an extra time. Use {@link bufferDecompressedAsync} to strip it from a stream.
  */
 export const withDecompressedAsync = async <Result>(
   data: AsyncProfileData,
   attempt: (data: AsyncProfileData) => Promise<Result>,
   maxSize: number = Number.POSITIVE_INFINITY,
 ): Promise<Result> => {
-  const { data: decompressed, compressed } = await decompressIdentifiedAsync(
-    data,
-    maxSize,
-  )
+  const { data: decompressed } = await decompressAsync(data, maxSize)
   try {
     return await attempt(decompressed)
   } catch (error: unknown) {
-    if (compressed || !(decompressed instanceof Blob)) {
-      await cancelUnread(decompressed)
-      throw error
-    }
-    return await retryAsBrotliAsync(decompressed, error, attempt, maxSize)
+    await cancelUnread(decompressed)
+    throw error
   }
 }
 
 /**
- * The async version of {@link bufferDecompressed}. A `Blob` is left unread,
- * because it can be read several times.
+ * The async version of {@link bufferDecompressed}. A `Blob` stays a `Blob` unless
+ * it is gzip or LZ4, because it can be read several times.
  */
 export const bufferDecompressedAsync = async (
   data: AsyncProfileData,
-  maxSize: number,
-): Promise<Decompressed<Blob | Uint8Array>> => {
-  const { data: decompressed, compressed } = await decompressIdentifiedAsync(
+  maxSize: number = Number.POSITIVE_INFINITY,
+): Promise<Blob | Uint8Array> => {
+  const { data: decompressed, mayBeBrotli } = await decompressAsync(
     data,
     maxSize,
   )
-  return {
-    data:
-      decompressed instanceof Blob
-        ? decompressed
-        : await streamToUint8Array(decompressed),
-    compressed,
+  if (decompressed instanceof Blob) {
+    return decompressed
   }
-}
-
-/** The async version of {@link attemptBuffered}. */
-export const attemptBufferedAsync = async <Result>(
-  { data, compressed }: Decompressed<Blob | Uint8Array>,
-  attempt: (data: Blob | Uint8Array) => Promise<Result>,
-  maxSize: number,
-): Promise<Result> => {
-  try {
-    return await attempt(data)
-  } catch (error: unknown) {
-    if (compressed) {
-      throw error
-    }
-    return await retryAsBrotliAsync(data, error, attempt, maxSize)
-  }
+  const bytes = await streamToUint8Array(decompressed)
+  return mayBeBrotli
+    ? ((await tryDecompressBrotliAsync(
+        streamOf(bytes),
+        bytes.length,
+        maxSize,
+      )) ?? bytes)
+    : bytes
 }
 
 /**
@@ -200,60 +160,66 @@ const cancelUnread = async (data: AsyncProfileData): Promise<void> => {
   await data.cancel()
 }
 
-/**
- * The result of stripping the compression the magic bytes identified.
- *
- * `compressed` states whether a codec was stripped, so an attempt that fails
- * on data known to be gzip or LZ4 skips the brotli retry.
- */
-export type Decompressed<Data> = { data: Data; compressed: boolean }
-
-export const decompressIdentified = (
+/** Strips the compression of {@link bytes}, or returns them when they have none. */
+export const decompress = (
   bytes: Uint8Array,
   maxSize: number = Number.POSITIVE_INFINITY,
-): Decompressed<Uint8Array> => {
+): Uint8Array => {
   if (isGzip(bytes)) {
-    return { data: decompressGzip(bytes, maxSize), compressed: true }
+    return decompressGzip(bytes, maxSize)
   }
   return isLz4Frame(bytes)
-    ? { data: decompressLz4(bytes, maxSize), compressed: true }
-    : { data: bytes, compressed: false }
+    ? decompressLz4(bytes, maxSize)
+    : (tryDecompressBrotli(bytes, maxSize) ?? bytes)
 }
 
 /**
- * The async version of {@link decompressIdentified}.
+ * The async version of {@link decompress}. `mayBeBrotli` is set for a stream
+ * whose first bytes identify no codec, because identifying brotli requires
+ * reading the whole stream.
  *
- * A compressed input streams through its decoder, so the decompressed bytes
- * are never held whole. The decoder reports a truncation only when the stream
- * is read to its end, so an attempt that stops reading early misses one past
- * the bytes it read. The stream returned for an uncompressed input begins with
- * the bytes read to identify it.
+ * Gzip and LZ4 stream through their decoders, so the decompressed bytes are
+ * never held whole. The decoder reports a truncation only when the stream is
+ * read to its end, so an attempt that stops reading early misses one past the
+ * bytes it read. The stream returned for an uncompressed stream begins with the
+ * bytes read to identify it.
  */
-const decompressIdentifiedAsync = async (
+const decompressAsync = async (
   data: AsyncProfileData,
   maxSize: number,
-): Promise<Decompressed<AsyncProfileData>> => {
+): Promise<{ data: AsyncProfileData; mayBeBrotli: boolean }> => {
   if (data instanceof Blob) {
     const head = new Uint8Array(await data.slice(0, MAGIC_LENGTH).arrayBuffer())
-    if (isGzip(head)) {
-      return {
-        data: decompressGzipStream(data.stream(), maxSize),
-        compressed: true,
-      }
+    return {
+      data:
+        decompressIdentifiedStream(head, () => data.stream(), maxSize) ??
+        (await tryDecompressBrotliAsync(data.stream(), data.size, maxSize)) ??
+        data,
+      mayBeBrotli: false,
     }
-    return isLz4Frame(head)
-      ? { data: decompressLz4Stream(data.stream(), maxSize), compressed: true }
-      : { data, compressed: false }
   }
 
   const { head, chunks } = await peekStream(data, MAGIC_LENGTH)
   const stream = prependChunks(chunks, data)
+  const decompressed = decompressIdentifiedStream(head, () => stream, maxSize)
+  return {
+    data: decompressed ?? stream,
+    mayBeBrotli: decompressed === undefined,
+  }
+}
+
+/** Decodes the stream with the codec the magic bytes in {@link head} identify. */
+const decompressIdentifiedStream = (
+  head: Uint8Array,
+  openStream: () => ReadableStream<Uint8Array>,
+  maxSize: number,
+): ReadableStream<Uint8Array> | undefined => {
   if (isGzip(head)) {
-    return { data: decompressGzipStream(stream, maxSize), compressed: true }
+    return decompressGzipStream(openStream(), maxSize)
   }
   return isLz4Frame(head)
-    ? { data: decompressLz4Stream(stream, maxSize), compressed: true }
-    : { data: stream, compressed: false }
+    ? decompressLz4Stream(openStream(), maxSize)
+    : undefined
 }
 
 /**
@@ -312,63 +278,18 @@ const sizeLimitError = (maxSize: number): ProfilerMdError =>
   )
 
 /**
- * Retries {@link attempt} on the bytes decoded as brotli, once it has failed
- * on them as they are. Brotli has no magic bytes to identify it by, and a
- * decoder accepts some bytes that are not brotli.
- */
-const retryAsBrotli = <Result>(
-  bytes: Uint8Array,
-  failure: unknown,
-  attempt: (bytes: Uint8Array) => Result,
-  maxSize: number,
-): Result => {
-  const brotli = tryDecompressBrotli(bytes, maxSize)
-  if (brotli === undefined) {
-    throw failure
-  }
-  try {
-    return attempt(brotli)
-  } catch {
-    throw failure
-  }
-}
-
-const retryAsBrotliAsync = async <Result>(
-  data: Blob | Uint8Array,
-  failure: unknown,
-  attempt: (data: Blob) => Promise<Result>,
-  maxSize: number,
-): Promise<Result> => {
-  const brotli = await tryDecompressBrotliAsync(data, maxSize)
-  if (brotli === undefined) {
-    throw failure
-  }
-  try {
-    return await attempt(brotli)
-  } catch {
-    throw failure
-  }
-}
-
-/**
  * Decodes {@link bytes} as brotli, or returns `undefined` when they are not a
  * brotli stream or the runtime cannot decode one.
- *
- * A decoder accepts some bytes that are not brotli: an uncompressed profile can
- * decode to nothing, because its first byte reads as an empty stream. An empty
- * result therefore counts as not brotli.
  */
-export const tryDecompressBrotli = (
+const tryDecompressBrotli = (
   bytes: Uint8Array,
-  maxSize: number = Number.POSITIVE_INFINITY,
+  maxSize: number,
 ): Uint8Array | undefined => {
-  let decompressed: Uint8Array | undefined
   try {
-    decompressed = runtime.tryDecompressBrotli(bytes, maxSize)
+    return runtime.tryDecompressBrotli(bytes, maxSize)
   } catch (error: unknown) {
     throw error instanceof SizeLimitError ? sizeLimitError(maxSize) : error
   }
-  return decompressed?.length ? decompressed : undefined
 }
 
 /**
@@ -376,14 +297,13 @@ export const tryDecompressBrotli = (
  * stream, except passing {@link maxSize}, means the bytes are not brotli.
  */
 const tryDecompressBrotliAsync = async (
-  data: Blob | Uint8Array,
+  stream: ReadableStream<Uint8Array>,
+  size: number,
   maxSize: number,
 ): Promise<Blob | undefined> => {
-  const blob = data instanceof Blob ? data : new Blob([data])
-  let decompressed
   try {
-    decompressed = await collectBlob(
-      limitStreamSize(runtime.decompressBrotliStream(blob.stream()), maxSize),
+    return await collectBlob(
+      limitStreamSize(runtime.decompressBrotliStream(stream, size), maxSize),
     )
   } catch (error: unknown) {
     if (error instanceof SizeLimitError) {
@@ -391,7 +311,6 @@ const tryDecompressBrotliAsync = async (
     }
     return undefined
   }
-  return decompressed.size > 0 ? decompressed : undefined
 }
 
 /** {@link filename} without the extension of a codec this package strips. */

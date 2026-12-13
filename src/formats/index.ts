@@ -25,14 +25,11 @@ import {
 } from './aggregate.ts'
 import type { PreparedInputs } from './aggregate.ts'
 import {
-  attemptBuffered,
-  attemptBufferedAsync,
   bufferDecompressed,
   bufferDecompressedAsync,
   withDecompressed,
   withDecompressedAsync,
 } from './compression.ts'
-import type { Decompressed } from './compression.ts'
 import {
   binaryFormatSpecs,
   detectFormatOf,
@@ -329,18 +326,13 @@ const detectInput = (
   name: string | undefined,
   options: AggregationProfileToMdOptions,
 ): DetectedInput => {
-  const { maxDecompressedSize } = options
-  const buffered = bufferDecompressed(data, maxDecompressedSize)
+  const buffered = bufferDecompressed(data, options.maxDecompressedSize)
   try {
-    const detected = attemptBuffered(
-      buffered,
-      decompressed => detectFormat(decompressed, options),
-      maxDecompressedSize,
-    )
+    const detected = detectFormat(buffered, options)
     logFormat(detected.format, `detected`, options)
     return detected
   } catch (error: unknown) {
-    const formatSpec = fallbackFormatSpecOf(name, buffered.data.length, error)
+    const formatSpec = fallbackFormatSpecOf(name, buffered.length, error)
     if (!formatSpec) {
       throw error
     }
@@ -351,16 +343,12 @@ const detectInput = (
 /** Parses the input as the format its name states, after detection failed. */
 const parseAsFallback = (
   formatSpec: RegisteredFormatSpec,
-  buffered: Decompressed<string | Uint8Array>,
+  buffered: string | Uint8Array,
   detectError: unknown,
   options: AggregationProfileToMdOptions,
 ): DetectedInput => {
   try {
-    const result = attemptBuffered(
-      buffered,
-      decompressed => parseAsFormat(formatSpec, decompressed),
-      options.maxDecompressedSize,
-    )
+    const result = parseAsFormat(formatSpec, buffered)
     logFormat(formatSpec.id, `fallback`, options)
     return { ...result, format: formatSpec.id, detectError }
   } catch (error: unknown) {
@@ -373,19 +361,16 @@ const detectInputAsync = async (
   name: string | undefined,
   options: AggregationProfileToMdOptions,
 ): Promise<DetectedInput> => {
-  const { maxDecompressedSize } = options
-  const buffered = await bufferDecompressedAsync(data, maxDecompressedSize)
+  const buffered = await bufferDecompressedAsync(
+    data,
+    options.maxDecompressedSize,
+  )
   try {
-    const detected = await attemptBufferedAsync(
-      buffered,
-      decompressed => detectFormatAsync(decompressed, options),
-      maxDecompressedSize,
-    )
+    const detected = await detectFormatAsync(buffered, options)
     logFormat(detected.format, `detected`, options)
     return detected
   } catch (error: unknown) {
-    const { data } = buffered
-    const size = data instanceof Blob ? data.size : data.length
+    const size = buffered instanceof Blob ? buffered.size : buffered.length
     const formatSpec = fallbackFormatSpecOf(name, size, error)
     if (!formatSpec) {
       throw error
@@ -396,19 +381,15 @@ const detectInputAsync = async (
 
 const parseAsFallbackAsync = async (
   formatSpec: RegisteredFormatSpec,
-  buffered: Decompressed<Blob | Uint8Array>,
+  buffered: Blob | Uint8Array,
   detectError: unknown,
   options: AggregationProfileToMdOptions,
 ): Promise<DetectedInput> => {
   try {
-    const result = await attemptBufferedAsync(
-      buffered,
-      async decompressed =>
-        decompressed instanceof Blob
-          ? parseAsFormatAsync(formatSpec, decompressed)
-          : parseAsFormat(formatSpec, decompressed),
-      options.maxDecompressedSize,
-    )
+    const result =
+      buffered instanceof Blob
+        ? await parseAsFormatAsync(formatSpec, buffered)
+        : parseAsFormat(formatSpec, buffered)
     logFormat(formatSpec.id, `fallback`, options)
     return { ...result, format: formatSpec.id, detectError }
   } catch (error: unknown) {
