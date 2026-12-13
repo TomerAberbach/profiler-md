@@ -150,7 +150,7 @@ describe(`convert`, () => {
       }),
     )
 
-    expect(summaryLines(md)).toStrictEqual([`Took 15.0ms.`])
+    expect(summaryLines(md)).toStrictEqual([`Spent 15.0ms.`])
     expect(selfTimeTables(md)).toStrictEqual([
       [
         {
@@ -240,7 +240,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 30.0ms over 2 samples (15.0ms per sample).`,
+      `Spent 30.0ms over 2 samples (15.0ms per sample).`,
     ])
   })
 
@@ -322,7 +322,7 @@ describe(`malformed profiles`, () => {
     })
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+      `Spent 2.0ms over 1 sample (2.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 samples referencing a missing frame`])
   })
@@ -336,7 +336,7 @@ describe(`malformed profiles`, () => {
     })
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+      `Spent 2.0ms over 1 sample (2.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 samples without a weight`])
   })
@@ -400,7 +400,7 @@ describe(`malformed profiles`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+      `Spent 2.0ms over 1 sample (2.0ms per sample).`,
     ])
     expectWarnings([`warn: ${warning}`])
   })
@@ -421,7 +421,7 @@ describe(`malformed profiles`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+      `Spent 2.0ms over 1 sample (2.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 profiles of another shape`])
   })

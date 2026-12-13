@@ -213,7 +213,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 150.0ms over 2 samples (75.0ms per sample).`,
+      `Spent 150.0ms over 2 samples (75.0ms per sample).`,
     ])
   })
 
@@ -249,7 +249,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 100.0ms over 2 samples (50.0ms per sample).`,
+      `Spent 100.0ms over 2 samples (50.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 samples without a duration`])
   })
@@ -284,7 +284,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 50.0ms over 1 sample (50.0ms per sample).`,
+      `Spent 50.0ms over 1 sample (50.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 1 target of another shape`,

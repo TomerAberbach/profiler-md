@@ -56,7 +56,7 @@ describe(`formatCallStackProfile`, () => {
     })
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took -0.3ms over 2 samples (-150.0µs per sample).`,
+      `Spent -0.3ms over 2 samples (-150.0µs per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [
@@ -794,7 +794,7 @@ describe(`formatCallStackProfile`, () => {
 
     const md = callStackProfileToMd(profile)
 
-    expect(summaryLines(md)).toStrictEqual([`Took 0.3ms.`])
+    expect(summaryLines(md)).toStrictEqual([`Spent 0.3ms.`])
     expect(categoryTables(md)).toStrictEqual([
       [{ Category: `Ours`, '%': `100.0%`, Time: `0.3ms` }],
     ])
@@ -977,7 +977,7 @@ describe(`formatCallStackProfileDiff`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`CPU profile diff`])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 0.1ms → 0.2ms (+0.10ms, +100.0%) over 5 → 10 samples (20.0µs per sample).`,
+      `Spent 0.1ms → 0.2ms (+0.10ms, +100.0%) over 5 → 10 samples (20.0µs per sample).`,
     ])
     expect(categoryTables(md)).toStrictEqual([
       [
@@ -1009,7 +1009,7 @@ describe(`formatCallStackProfileDiff`, () => {
     const md = callStackProfileDiffToMd(profile, profile)
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 0.1ms over 5 samples (20.0µs per sample).`,
+      `Spent 0.1ms over 5 samples (20.0µs per sample).`,
     ])
     expect(categoryTables(md)).toStrictEqual([
       [

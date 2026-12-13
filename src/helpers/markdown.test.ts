@@ -144,7 +144,7 @@ test(`an empty code span stays a code span and cannot open a later one`, () => {
 })
 
 test(`trusted formatter characters serialize unescaped`, () => {
-  const line = `Took 1.2ms → 3.4ms (Δ +2.2ms, <0.1%, 5\u{A0}µs per sample) ← done`
+  const line = `Spent 1.2ms → 3.4ms (Δ +2.2ms, <0.1%, 5\u{A0}µs per sample) ← done`
 
   const md = mdastToMarkdown([paragraph(line)])
 

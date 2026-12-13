@@ -35,7 +35,7 @@ const timeMetric = (milliseconds: number): Metric => ({
     titleNoun: `CPU`,
     columnNoun: `time`,
     proseNoun: `time`,
-    pastTenseVerb: `took`,
+    pastTenseVerb: `spent`,
     pastParticipleVerbPhrase: `time spent`,
   },
 })

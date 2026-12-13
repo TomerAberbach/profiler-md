@@ -74,7 +74,7 @@ describe(`parse`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 2 samples referencing a missing cost centre`,
@@ -93,7 +93,7 @@ describe(`parse`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 2 samples whose event ends before its stack`,
@@ -153,7 +153,7 @@ describe(`parse`, () => {
     const md = convertBytesToMd(ghcEventlogFormatSpec, bytes, options())
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 4 samples (1.0ms per sample).`,
+      `Spent 4.0ms over 4 samples (1.0ms per sample).`,
     ])
     expectWarnings([`warn: the input ends before the end-of-data marker`])
   })
@@ -176,7 +176,7 @@ describe(`convert`, () => {
     const md = convertBytesToMd(ghcEventlogFormatSpec, eventlog(), options())
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 5.0ms over 5 samples (1.0ms per sample).`,
+      `Spent 5.0ms over 5 samples (1.0ms per sample).`,
     ])
     // The module qualifies the label, and the parser splits GHC's source span
     // into the binding's location.

@@ -408,7 +408,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 5.0ms over 1 sample (5.0ms per sample).`,
+      `Spent 5.0ms over 1 sample (5.0ms per sample).`,
     ])
   })
 
@@ -519,7 +519,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took -40.0ms over 1 sample (-40.0ms per sample).`,
+      `Spent -40.0ms over 1 sample (-40.0ms per sample).`,
     ])
   })
 
@@ -682,7 +682,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 50.0ms over 5 samples (10.0ms per sample).`,
+      `Spent 50.0ms over 5 samples (10.0ms per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [

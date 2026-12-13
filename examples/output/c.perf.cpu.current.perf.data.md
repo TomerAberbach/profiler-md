@@ -1,6 +1,6 @@
 # CPU profile
 
-Took 1.81s over 1,807 samples (1.0ms per sample).
+Spent 1.81s over 1,807 samples (1.0ms per sample).
 
 | Category |     % |  Time | Samples |
 | -------- | ----: | ----: | ------: |

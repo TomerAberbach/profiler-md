@@ -115,7 +115,7 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`CPU profile`])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 4 samples (1.0ms per sample).`,
+      `Spent 4.0ms over 4 samples (1.0ms per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [
@@ -169,7 +169,7 @@ describe(`convert`, () => {
       `Interruptible sleep profile`,
     ])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 6.0ms over 6 samples (1.0ms per sample).`,
+      `Spent 6.0ms over 6 samples (1.0ms per sample).`,
       `Slept 2 times.`,
       `Slept 5 times.`,
     ])
@@ -240,7 +240,7 @@ describe(`convert`, () => {
       `Uninterruptible sleep profile`,
     ])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
       `Slept 3 times.`,
     ])
   })
@@ -259,7 +259,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 records with an unknown tag`])
   })
@@ -312,7 +312,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expectWarnings([warning])
   })
@@ -332,7 +332,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 3 samples of a stack referencing a missing frame`,
@@ -354,7 +354,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 3 samples of a stack referencing a missing frame`,
@@ -383,7 +383,7 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`CPU profile`])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 5 samples of an unknown event type`])
   })

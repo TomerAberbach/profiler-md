@@ -97,7 +97,7 @@ describe(`convert`, () => {
       `Allocated heap and entries profile`,
     ])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 4 samples (1.0ms per sample).`,
+      `Spent 4.0ms over 4 samples (1.0ms per sample).`,
       `Allocated 1,000\u{A0}B and recorded 7 entries.`,
     ])
   })
@@ -195,7 +195,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 4 samples (1.0ms per sample).`,
+      `Spent 4.0ms over 4 samples (1.0ms per sample).`,
       `Allocated 1,000\u{A0}B and recorded 5 entries.`,
     ])
     expect(selfSizeTables(md, `Allocated heap`)).toStrictEqual([
@@ -379,7 +379,7 @@ describe(`malformed profiles`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 3.0ms over 3 samples (1.0ms per sample).`,
+      `Spent 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
     expectWarnings([
@@ -406,7 +406,7 @@ describe(`malformed profiles`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 3.0ms over 3 samples (1.0ms per sample).`,
+      `Spent 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
   })
@@ -441,7 +441,7 @@ describe(`malformed profiles`, () => {
     })
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 3.0ms over 3 samples (1.0ms per sample).`,
+      `Spent 3.0ms over 3 samples (1.0ms per sample).`,
       `Allocated 800\u{A0}B and recorded 0 entries.`,
     ])
     expectWarnings([

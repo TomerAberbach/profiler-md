@@ -50,7 +50,7 @@
 ````md
 # CPU profile
 
-Took 2.52s over 1,984 samples (1.3ms per sample).
+Spent 2.52s over 1,984 samples (1.3ms per sample).
 
 | Category           |     % |    Time | Samples |
 | ------------------ | ----: | ------: | ------: |

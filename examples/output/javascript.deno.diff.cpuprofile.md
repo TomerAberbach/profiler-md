@@ -1,6 +1,6 @@
 # CPU profile diff
 
-Took 2.14s → 2.15s (+17.50ms, +0.8%) over 1,684 → 1,701 samples (1.3ms per sample).
+Spent 2.14s → 2.15s (+17.50ms, +0.8%) over 1,684 → 1,701 samples (1.3ms per sample).
 
 | Category           |  Change |    Delta |             % |              Time |       Samples |
 | ------------------ | ------: | -------: | ------------: | ----------------: | ------------: |

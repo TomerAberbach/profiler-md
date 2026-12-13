@@ -1,6 +1,6 @@
 # Wall time profile
 
-Took 27.9ms.
+Spent 27.9ms.
 
 | Category         |     % |   Time |
 | ---------------- | ----: | -----: |

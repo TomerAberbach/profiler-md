@@ -41,7 +41,7 @@ describe(`parseMetric`, () => {
 
   test.each([
     { name: `delay`, titleNoun: `contention`, pastTenseVerb: `blocked` },
-    { name: `nanoseconds`, titleNoun: `sampling`, pastTenseVerb: `took` },
+    { name: `nanoseconds`, titleNoun: `sampling`, pastTenseVerb: `spent` },
   ])(
     `titles the time metric named $name as $titleNoun`,
     ({ name, titleNoun, pastTenseVerb }) => {

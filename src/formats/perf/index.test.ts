@@ -234,7 +234,7 @@ describe(`convert`, () => {
 
     expect(profileTitles(md)).toStrictEqual([`CPU profile`])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 2 samples (1.0ms per sample).`,
+      `Spent 2.0ms over 2 samples (1.0ms per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [
@@ -796,7 +796,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 3.0ms over 3 samples (1.0ms per sample).`,
+      `Spent 3.0ms over 3 samples (1.0ms per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [
@@ -931,7 +931,7 @@ describe(`convert`, () => {
       `Page fault profile`,
     ])
     expect(summaryLines(md)).toStrictEqual([
-      `Took 2.0ms over 1 sample (2.0ms per sample).`,
+      `Spent 2.0ms over 1 sample (2.0ms per sample).`,
       `Recorded 7 page faults over 1 sample (7 page faults per sample).`,
     ])
   })
@@ -1009,7 +1009,7 @@ describe(`malformed recordings`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([
       `warn: skipped 1 sample with an event ID no attribute lists`,
@@ -1043,7 +1043,7 @@ describe(`malformed recordings`, () => {
       )
 
       expect(summaryLines(md)).toStrictEqual([
-        `Took 2.0ms over 2 samples (1.0ms per sample).`,
+        `Spent 2.0ms over 2 samples (1.0ms per sample).`,
       ])
     },
   )
@@ -1066,7 +1066,7 @@ describe(`malformed recordings`, () => {
       )
 
       expect(summaryLines(md)).toStrictEqual([
-        `Took 1.0ms over 1 sample (1.0ms per sample).`,
+        `Spent 1.0ms over 1 sample (1.0ms per sample).`,
       ])
       expectWarnings([`warn: skipped 1 sample ${reason}`])
     },
@@ -1084,7 +1084,7 @@ describe(`malformed recordings`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 1 sample ending before its event ID`])
   })
@@ -1153,7 +1153,7 @@ describe(`malformed recordings`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([`warn: ${warning}`])
   })
@@ -1172,7 +1172,7 @@ describe(`malformed recordings`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 1.0ms over 1 sample (1.0ms per sample).`,
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 4 bytes after the last record`])
   })

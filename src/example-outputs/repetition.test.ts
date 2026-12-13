@@ -5,7 +5,7 @@ import { repeatedSentences } from './repetition.ts'
 test(`a sentence restated in a nested section is repeated`, () => {
   const markdown = [
     `# Profile`,
-    `Took 2s. Paths are relative.`,
+    `Spent 2s. Paths are relative.`,
     `## Functions`,
     `### Self`,
     `Largest first. Paths are relative.`,
@@ -17,11 +17,11 @@ test(`a sentence restated in a nested section is repeated`, () => {
 })
 
 test(`a sentence restated in its own section is repeated`, () => {
-  const markdown = [`# Profile`, `Took 2s.`, `Took 2s.`].join(`\n\n`)
+  const markdown = [`# Profile`, `Spent 2s.`, `Spent 2s.`].join(`\n\n`)
 
   const repeated = repeatedSentences(markdown)
 
-  expect(repeated).toStrictEqual([`Took 2s.`])
+  expect(repeated).toStrictEqual([`Spent 2s.`])
 })
 
 test(`a sentence that opens sibling sections is not repeated`, () => {

@@ -156,7 +156,7 @@ test(`attributes every observation with no call stack to one function`, () => {
   })
 
   expect(summaryLines(md)).toStrictEqual([
-    `Took 0.3ms over 3 samples (83.3µs per sample).`,
+    `Spent 0.3ms over 3 samples (83.3µs per sample).`,
   ])
   expect(selfTimeTables(md)).toStrictEqual([
     [
@@ -189,7 +189,7 @@ test(`counts an observation whose value is 0`, () => {
   })
 
   expect(summaryLines(md)).toStrictEqual([
-    `Took 0.3ms over 2 samples (150.0µs per sample).`,
+    `Spent 0.3ms over 2 samples (150.0µs per sample).`,
   ])
 })
 

@@ -1,6 +1,6 @@
 # Sampling profile
 
-Took 34.00s over 340 samples (100.0ms per sample).
+Spent 34.00s over 340 samples (100.0ms per sample).
 
 | Category         |     % |   Time | Samples |
 | ---------------- | ----: | -----: | ------: |
