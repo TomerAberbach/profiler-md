@@ -4,8 +4,8 @@ Spent 5.29s over 5,285 samples (1.0ms per sample).
 
 | Category         |     % |    Time | Samples |
 | ---------------- | ----: | ------: | ------: |
-| Native           | 46.9% |   2.48s |   2,477 |
-| Ours             | 42.8% |   2.26s |   2,264 |
+| Native           | 46.9% |   2.48s |   2,478 |
+| Ours             | 42.8% |   2.26s |   2,263 |
 | Standard library | 10.3% | 544.0ms |     544 |
 
 Paths starting with `./` or `../` are relative to `/src/`.
@@ -55,8 +55,8 @@ Call paths to the hottest functions.
 │   │           ├── … 171.0ms (3.2%, self 3.2%) swift_release_n
 │   │           └── 868.0ms (16.4%) 128 more callees, led by (2.1%) $s11SwiftSyntax0B7VisitorC9visitImpl33_F966D2E530B0A562820FA4876E472C28LLyyAA0B0Vz_xmAA0bC12ContinueKindOxXEyxXEtAA0B8ProtocolRzlFAA017DeclReferenceExprB0V_Tt0g5 at ./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:3488
 │   └── 53.0ms (1.0%) profile_main …
-├── 113.0ms (2.1%) _init at crtstuff.c
-└── 283.0ms (5.4%) 5 more root frames, led by (1.7%) $ss6HasherV9_finalizeSiyF
+├── 112.0ms (2.1%) _init (profile) at crtstuff.c
+└── 284.0ms (5.4%) 6 more root frames, led by (1.7%) $ss6HasherV9_finalizeSiyF
 ```
 
 ## Hottest functions
@@ -73,7 +73,7 @@ Functions with the most time spent within the function body, excluding callees.
 | 3.2% | 168.0ms |     168 | `swift_release_n`                                                                                                                                  | `<unknown>`                                                                   |
 | 3.2% | 167.0ms |     167 | `$s11SwiftParser5LexerO6CursorV9lexTrivia33_40499B5A26053AEB2F96A7C76320F673LL4modeAE0F6ResultVAE0F10LexingModeO_tF`                               | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:1155` |
 | 2.7% | 145.0ms |     145 | `$s11SwiftParser5LexerO6CursorV9nextToken17sourceBufferStart14stateAllocatorAC6LexemeVAE_0A6Syntax07BumpPtrK0CtF`                                  | `./.build/checkouts/swift-syntax/Sources/SwiftParser/Lexer/Cursor.swift:427`  |
-| 2.1% | 113.0ms |     113 | `_init`                                                                                                                                            | `crtstuff.c`                                                                  |
+| 2.1% | 112.0ms |     112 | `_init (profile)`                                                                                                                                  | `crtstuff.c`                                                                  |
 | 2.0% | 106.0ms |     106 | `$s11SwiftSyntax13compareMemory33_132B404099BC4B0D33927A976564E3D3LLySbSPys5UInt8VG_AFSitF`                                                        | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxText.swift:289`    |
 | 1.9% | 100.0ms |     100 | `$s11SwiftSyntax0B4TextV2eeoiySbAC_ACtFZTf4nnd_n`                                                                                                  | `./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxText.swift:200`    |
 | 1.7% |  91.0ms |      91 | `$ss6HasherV9_finalizeSiyF`                                                                                                                        | `<unknown>`                                                                   |
@@ -99,7 +99,7 @@ Categories accounting for at least 1.0% of self time.
 | 6.2% | 329.0ms |     329 | `swift_release`                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `<unknown>`                            |
 | 4.8% | 255.0ms |     255 | `swift_retain`                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `<unknown>`                            |
 | 3.2% | 168.0ms |     168 | `swift_release_n`                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `<unknown>`                            |
-| 2.1% | 113.0ms |     113 | `_init`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | `crtstuff.c`                           |
+| 2.1% | 112.0ms |     112 | `_init (profile)`                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `crtstuff.c`                           |
 | 1.4% |  76.0ms |      76 | `swift_isUniquelyReferenced_nonNull_native`                                                                                                                                                                                                                                                                                                                                                                                                                                               | `<unknown>`                            |
 | 1.4% |  74.0ms |      74 | `swift_beginAccess`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `<unknown>`                            |
 | 1.4% |  72.0ms |      72 | `swift_endAccess`                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `<unknown>`                            |

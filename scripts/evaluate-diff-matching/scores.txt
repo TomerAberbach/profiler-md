@@ -82,8 +82,8 @@ ruby.rbspy.cpu.collapsed	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.pprof	570	570	570	570	100.0%	100.0%
 ruby.rbspy.cpu.speedscope.json	570	570	570	570	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	68	68	68	68	100.0%	100.0%
-swift.gperftools.cpu.pprof	513	513	514	513	100.0%	100.0%
-swift.gperftools.heap.pprof	350	350	350	350	100.0%	100.0%
+swift.gperftools.cpu.pprof	514	514	515	514	100.0%	100.0%
+swift.gperftools.heap.pprof	352	352	352	352	100.0%	100.0%
 zig.gperftools.cpu.pprof	230	230	255	230	100.0%	93.1%
 zig.gperftools.heap.pprof	134	134	147	134	100.0%	95.4%
 

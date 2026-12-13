@@ -350,7 +350,7 @@ const metricsOf = (
 })
 
 /**
- * Each distinct (function, executing position) pair is a frame.
+ * Each distinct (function, mapping, executing position) triple is a frame.
  * `Function.start_line` is the definition line. `Line.line` and `Line.column`
  * are where the frame was when sampled: the executing position in the leaf,
  * and the call site in a caller.
@@ -388,19 +388,16 @@ const parseStackFrames = (
   let missingFunctionLines = 0
   let missingMappingLocations = 0
   for (const location of profile.location) {
+    const { mappingId } = location
+    const mapping = mappingById.get(mappingId) ?? unmapped
+    if (mapping === unmapped && mappingId !== 0 && mappingId !== 0n) {
+      missingMappingLocations++
+    }
     if (
       location.line.every(
         ({ functionId }) => functionById.get(functionId)?.isUnsymbolized,
       )
     ) {
-      const { mappingId } = location
-      let mapping = mappingById.get(mappingId)
-      if (mapping === undefined) {
-        if (mappingId !== 0 && mappingId !== 0n) {
-          missingMappingLocations++
-        }
-        mapping = unmapped
-      }
       framesByLocationId.set(location.id, [
         mapping.frameFor(location.address, frames),
       ])
@@ -413,7 +410,7 @@ const parseStackFrames = (
         missingFunctionLines++
       } else {
         frameIndices.push(
-          func.frameFor(knownPprofPosition(line, column), frames),
+          func.frameFor(mapping, knownPprofPosition(line, column), frames),
         )
       }
     }
@@ -440,11 +437,11 @@ class PprofFunction {
   readonly #frame: Pick<StackFrame, `name` | `definition`>
 
   /**
-   * An executing position to its index in the profile's frames, keyed by line
-   * and then column. 0 stands for an unknown line or column because
-   * `knownPprofLine` returns only positive numbers.
+   * An executing position to its index in the profile's frames, keyed by
+   * mapping, line, and then column. 0 stands for an unknown line or column
+   * because `knownPprofLine` returns only positive numbers.
    */
-  readonly #frames = new Map<number, Map<number, number>>()
+  readonly #frames = new Map<PprofMapping, Map<number, Map<number, number>>>()
 
   public constructor(frame: Pick<StackFrame, `name` | `definition`>) {
     this.#frame = frame
@@ -455,23 +452,33 @@ class PprofFunction {
   }
 
   public frameFor(
+    mapping: PprofMapping,
     executing: SourcePosition | undefined,
     frames: StackFrame[],
   ): number {
+    let byLine = this.#frames.get(mapping)
+    if (!byLine) {
+      byLine = new Map()
+      this.#frames.set(mapping, byLine)
+    }
+
     const lineKey = executing?.line ?? 0
-    let byColumn = this.#frames.get(lineKey)
+    let byColumn = byLine.get(lineKey)
     if (!byColumn) {
       byColumn = new Map()
-      this.#frames.set(lineKey, byColumn)
+      byLine.set(lineKey, byColumn)
     }
 
     const columnKey = executing?.column ?? 0
     let index = byColumn.get(columnKey)
     if (index === undefined) {
       index = frames.length
-      frames.push(
-        executing === undefined ? this.#frame : { ...this.#frame, executing },
-      )
+      const { module } = mapping
+      frames.push({
+        ...this.#frame,
+        ...(executing && { executing }),
+        ...(module !== undefined && { module }),
+      })
       byColumn.set(columnKey, index)
     }
     return index
@@ -558,7 +565,8 @@ const signedPprofInt64 = (value: number | bigint): number =>
  * same offset into two anonymous mappings is two different pieces of code.
  */
 class PprofMapping {
-  readonly #source: StackFrame[`definition`]
+  /** The mapped file, or `undefined` for an anonymous mapping. */
+  public readonly module: string | undefined
 
   /**
    * Subtracted from an address to give its offset into the file, or `0n` for
@@ -574,9 +582,9 @@ class PprofMapping {
     string: StringReader,
   ) {
     const filename = mapping ? string(mapping.filename) : ``
-    this.#source = filename ? { type: `file`, urlOrPath: filename } : undefined
+    this.module = filename === `` ? undefined : filename
     this.#offsetDelta =
-      mapping && filename
+      mapping && this.module !== undefined
         ? BigInt(mapping.memoryStart) - BigInt(mapping.fileOffset)
         : 0n
   }
@@ -588,7 +596,10 @@ class PprofMapping {
       index = frames.length
       frames.push({
         name: `0x${key.toString(16)}`,
-        ...(this.#source && { definition: this.#source }),
+        ...(this.module !== undefined && {
+          definition: { type: `file`, urlOrPath: this.module },
+          module: this.module,
+        }),
       })
       this.#frames.set(key, index)
     }
