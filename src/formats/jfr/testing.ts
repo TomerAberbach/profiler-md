@@ -37,6 +37,12 @@ type JfrTestMethod = {
   name: string
   className: string
 
+  /**
+   * The module of the method's class, which the first method of a class sets for
+   * all of them. Defaults to an unnamed module.
+   */
+  module?: string
+
   /** The JVM method descriptor, e.g. `(Ljava/lang/Object;)Z`. */
   descriptor?: string
 }
@@ -197,27 +203,28 @@ export const makeJfr = ({
     return key
   }
 
-  const classKeys = new Map<string, number>()
-  const classKey = (className: string): number => {
-    let key = classKeys.get(className)
-    if (key === undefined) {
-      key = classKeys.size + 1
-      classKeys.set(className, key)
+  const classes = new Map<string, { key: number; module: string }>()
+  const classKey = (className: string, module: string): number => {
+    let entry = classes.get(className)
+    if (entry === undefined) {
+      entry = { key: classes.size + 1, module }
+      classes.set(className, entry)
     }
-    return key
+    return entry.key
   }
 
   const methodEntries = methods.map((method, index) => ({
     key: index + 1,
-    classKey: classKey(method.className),
+    classKey: classKey(method.className, method.module ?? ``),
     nameKey: symbolKey(method.name),
     descriptorKey: symbolKey(method.descriptor ?? ``),
   }))
 
-  // Class names are referenced as symbols, so intern them before the symbol
+  // Class and module names are referenced as symbols, so intern them before the symbol
   // pool is emitted below.
-  for (const className of classKeys.keys()) {
+  for (const [className, { module }] of classes) {
     symbolKey(className)
+    symbolKey(module)
   }
 
   // Constant pool event.
@@ -227,7 +234,7 @@ export const makeJfr = ({
   pool.varint(0) // Delta
   pool.byte(0) // Flush flags
   pool.varint(
-    4 +
+    6 +
       emptyUnknownPools.length +
       (doublingTypes ? 1 : 0) +
       (emptyElementArrays > 0 ? 1 : 0) +
@@ -251,10 +258,26 @@ export const makeJfr = ({
   }
 
   pool.varint(CLASS)
-  pool.varint(classKeys.size)
-  for (const [className, key] of classKeys) {
+  pool.varint(classes.size)
+  for (const [className, { key }] of classes) {
     pool.varint(key)
     pool.varint(symbolKey(className)) // Name symbol reference
+    pool.varint(key) // Package reference
+  }
+
+  // Each class has its own package and module, which share its key.
+  pool.varint(PACKAGE)
+  pool.varint(classes.size)
+  for (const { key } of classes.values()) {
+    pool.varint(key)
+    pool.varint(key) // Module reference
+  }
+
+  pool.varint(MODULE)
+  pool.varint(classes.size)
+  for (const { key, module } of classes.values()) {
+    pool.varint(key)
+    pool.varint(symbolKey(module)) // Name symbol reference
   }
 
   pool.varint(METHOD)
@@ -522,6 +545,13 @@ const makeMetadata = (
     ]),
     type(CLASS, `java.lang.Class`, [
       field(`name`, SYMBOL, { constantPool: true }),
+      field(`package`, PACKAGE, { constantPool: true }),
+    ]),
+    type(PACKAGE, `jdk.types.Package`, [
+      field(`module`, MODULE, { constantPool: true }),
+    ]),
+    type(MODULE, `jdk.types.Module`, [
+      field(`name`, SYMBOL, { constantPool: true }),
     ]),
     type(STACK_FRAME, `jdk.types.StackFrame`, [
       field(`method`, METHOD, { constantPool: true }),
@@ -670,6 +700,8 @@ const METHOD = 7
 const CLASS = 8
 const STACK_FRAME = 9
 const STACK_TRACE = 10
+const PACKAGE = 11
+const MODULE = 12
 const EXECUTION_SAMPLE = 20
 const OBJECT_ALLOCATION_SAMPLE = 21
 const JAVA_MONITOR_ENTER = 22

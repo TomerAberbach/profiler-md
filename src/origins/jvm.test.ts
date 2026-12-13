@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   categorizeJvmEntry,
+  categorizeJvmModule,
   jvmConstructorCategory,
   jvmMatchEntry,
   jvmMethodFrame,
@@ -235,5 +236,15 @@ describe(`jvmMethodFrame`, () => {
     },
   ])(`keeps the bare name for $scenario`, ({ descriptor }) => {
     expect(jvmMethodFrame(`run`, descriptor)).toStrictEqual({ name: `run` })
+  })
+})
+
+describe(`categorizeJvmModule`, () => {
+  test.each([
+    [`java.xml`, `stdlib`],
+    [`jdk.jfr`, `stdlib`],
+    [`javaparser.core`, undefined],
+  ])(`the module %s is %s`, (module, category) => {
+    expect(categorizeJvmModule(module)).toBe(category)
   })
 })

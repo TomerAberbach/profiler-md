@@ -4,8 +4,8 @@ Collected 697 samples in a 34.31s → 33.28s recording.
 
 | Category         | Change | Delta |             % |   Samples |
 | ---------------- | -----: | ----: | ------------: | --------: |
-| Standard library |  -2.4% |   -13 | 79.2% → 77.3% | 552 → 539 |
-| Ours             |  +9.0% |   +13 | 20.8% → 22.7% | 145 → 158 |
+| Standard library |  -1.4% |    -8 | 80.2% → 79.1% | 559 → 551 |
+| Ours             |  +5.8% |    +8 | 19.8% → 20.9% | 138 → 146 |
 
 `…` stands for omitted frames.
 
@@ -93,6 +93,7 @@ Functions with the largest increase in samples collected within the function bod
 | ------: | ----: | ----------: | ------: | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | +240.0% |   +12 | 0.7% → 2.4% |  5 → 17 | `scanAttribute(XMLAttributesImpl)`                  | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
 | +240.0% |   +12 | 0.7% → 2.4% |  5 → 17 | `hashCode()`                                        | `java.lang.String`                                                                             |
+|     new |   +11 | 0.0% → 1.6% |  0 → 11 | `ensureCapacity(int)`                               | `org.xml.sax.helpers.AttributesImpl`                                                           |
 | +114.3% |    +8 | 1.0% → 2.2% |  7 → 15 | `scanStartElement()`                                | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
 |     new |    +8 | 0.0% → 1.1% |   0 → 8 | `reset()`                                           | `java.util.regex.Matcher`                                                                      |
 | +200.0% |    +4 | 0.3% → 0.9% |   2 → 6 | `write(String)`                                     | `com.sun.org.apache.xml.internal.serializer.WriterToUTF8Buffered`                              |
@@ -110,14 +111,12 @@ Functions with the largest increase in samples collected within the function bod
 |   +7.4% |    +2 | 3.9% → 4.2% | 27 → 29 | `scanContent(XMLString)`                            | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
 |     new |    +2 | 0.0% → 0.3% |   0 → 2 | `scanEndElement()`                                  | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl`                       |
 |     new |    +2 | 0.0% → 0.3% |   0 → 2 | `closeStartTag()`                                   | `com.sun.org.apache.xml.internal.serializer.ToStream`                                          |
-|  +40.0% |    +2 | 0.7% → 1.0% |   5 → 7 | `clear()`                                           | `com.sun.org.apache.xerces.internal.util.AugmentationsImpl$SmallContainer`                     |
 
 ##### Ours
 
 |  Change | Delta |           % | Samples | Function                                                                                                   | Location                                                                 |
 | ------: | ----: | ----------: | ------: | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | +462.5% |   +37 | 1.1% → 6.5% |  8 → 45 | `detect(InputStream, Metadata)`                                                                            | `org.apache.tika.detect.MagicDetector`                                   |
-|     new |   +11 | 0.0% → 1.6% |  0 → 11 | `ensureCapacity(int)`                                                                                      | `org.xml.sax.helpers.AttributesImpl`                                     |
 | +100.0% |    +4 | 0.6% → 1.1% |   4 → 8 | `get()`                                                                                                    | `org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder` |
 | +100.0% |    +3 | 0.4% → 0.9% |   3 → 6 | `endElement(String, String, String)`                                                                       | `org.apache.tika.sax.ContentHandlerDecorator`                            |
 | +200.0% |    +2 | 0.1% → 0.4% |   1 → 3 | `updateStyleTags()`                                                                                        | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`                     |
@@ -169,6 +168,7 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |   -46 | 6.6% → 0.0% |  46 → 0 | `toLowerCase(int)`                                                                               | `java.lang.Character`                                                    |
 |  -37.1% |   -13 | 5.0% → 3.2% | 35 → 22 | `scanLiteral(int, XMLString, boolean)`                                                           | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`               |
 |  -90.9% |   -10 | 1.6% → 0.1% |  11 → 1 | `equals(Object)`                                                                                 | `javax.xml.namespace.QName`                                              |
+|  -85.7% |    -6 | 1.0% → 0.1% |   7 → 1 | `addAttribute(String, String, String, String, String)`                                           | `org.xml.sax.helpers.AttributesImpl`                                     |
 |  -71.4% |    -5 | 1.0% → 0.3% |   7 → 2 | `read(char[], int, int)`                                                                         | `com.sun.org.apache.xerces.internal.impl.io.UTF8Reader`                  |
 |   -8.9% |    -5 | 8.0% → 7.3% | 56 → 51 | `scanQName(QName, XMLScanner$NameType)`                                                          | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`               |
 |  -38.5% |    -5 | 1.9% → 1.1% |  13 → 8 | `match(int, int)`                                                                                | `java.util.regex.Matcher`                                                |
@@ -185,7 +185,6 @@ Functions with the largest decrease in samples collected within the function bod
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `zipCoderFor(byte[], int, ZipCoder)`                                                             | `java.util.zip.ZipFile`                                                  |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `getEntryPos(String, boolean, ZipCoder)`                                                         | `java.util.zip.ZipFile$Source`                                           |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `append(String)`                                                                                 | `java.lang.StringBuilder`                                                |
-| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `getAttributes(String)`                                                                          | `java.util.jar.Manifest`                                                 |
 
 ##### Ours
 
@@ -194,7 +193,6 @@ Functions with the largest decrease in samples collected within the function bod
 |  -25.9% |    -7 | 3.9% → 2.9% | 27 → 20 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.parser.odf.NSNormalizerContentHandler` |
 |  -46.2% |    -6 | 1.9% → 1.0% |  13 → 7 | `characters(char[], int, int)`                               | `org.apache.tika.sax.ContentHandlerDecorator`           |
 |  -85.7% |    -6 | 1.0% → 0.1% |   7 → 1 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`    |
-|  -85.7% |    -6 | 1.0% → 0.1% |   7 → 1 | `addAttribute(String, String, String, String, String)`       | `org.xml.sax.helpers.AttributesImpl`                    |
 |  -35.7% |    -5 | 2.0% → 1.3% |  14 → 9 | `isInvalid(String)`                                          | `org.apache.tika.sax.SafeContentHandler`                |
 |  -42.9% |    -3 | 1.0% → 0.6% |   7 → 4 | `endElement(String, String, String)`                         | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`    |
 | removed |    -3 | 0.4% → 0.0% |   3 → 0 | `parse(InputStream, ContentHandler, Metadata, ParseContext)` | `org.apache.tika.parser.microsoft.WMFParser`            |
@@ -211,6 +209,7 @@ Functions with the largest decrease in samples collected within the function bod
 |  -25.0% |    -1 | 0.6% → 0.4% |   4 → 3 | `read(byte[], int, int)`                                     | `org.apache.commons.io.input.ProxyInputStream`          |
 | removed |    -1 | 0.1% → 0.0% |   1 → 0 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.sax.xpath.MatchingContentHandler`      |
 |  -50.0% |    -1 | 0.3% → 0.1% |   2 → 1 | `needsCompleteFiltering(String, String)`                     | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`    |
+| removed |    -1 | 0.1% → 0.0% |   1 → 0 | `matches(String)`                                            | `org.apache.tika.mime.Patterns`                         |
 
 #### Lines
 
@@ -375,12 +374,6 @@ Lines with the largest change in contribution to each function's self samples.
 | Change | Delta |             % | Samples | Location                                                   |
 | -----: | ----: | ------------: | ------: | ---------------------------------------------------------- |
 |    new |    +2 | 0.0% → 100.0% |   0 → 2 | `com.sun.org.apache.xml.internal.serializer.ToStream:2536` |
-
-##### `clear()` (`com.sun.org.apache.xerces.internal.util.AugmentationsImpl$SmallContainer`)
-
-| Change | Delta |      % | Samples | Location                                                                       |
-| -----: | ----: | -----: | ------: | ------------------------------------------------------------------------------ |
-| +40.0% |    +2 | 100.0% |   5 → 7 | `com.sun.org.apache.xerces.internal.util.AugmentationsImpl$SmallContainer:175` |
 
 ##### `updateStyleTags()` (`org.apache.tika.parser.odf.OpenDocumentBodyHandler`)
 
@@ -643,12 +636,6 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ----------------------------- |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `java.lang.StringBuilder:179` |
 
-##### `getAttributes(String)` (`java.util.jar.Manifest`)
-
-|  Change | Delta |             % | Samples | Location                     |
-| ------: | ----: | ------------: | ------: | ---------------------------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `java.util.jar.Manifest:160` |
-
 ##### `filter(char[], int, int, SafeContentHandler$Output)` (`org.apache.tika.sax.SafeContentHandler`)
 
 | Change | Delta |              % | Samples | Location                                    |
@@ -729,6 +716,12 @@ Lines with the largest change in contribution to each function's self samples.
 | Change | Delta |      % | Samples | Location                                                 |
 | -----: | ----: | -----: | ------: | -------------------------------------------------------- |
 | -50.0% |    -1 | 100.0% |   2 → 1 | `org.apache.tika.parser.odf.OpenDocumentBodyHandler:187` |
+
+##### `matches(String)` (`org.apache.tika.mime.Patterns`)
+
+|  Change | Delta |             % | Samples | Location                            |
+| ------: | ----: | ------------: | ------: | ----------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `org.apache.tika.mime.Patterns:153` |
 
 #### Callers
 
@@ -885,12 +878,6 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -----------: | ------: | -------------------------------------------------- | ----------------------------------------------------- |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `characters(char[], int, int)`                     | `com.sun.org.apache.xml.internal.serializer.ToStream` |
 |    new |    +1 | 0.0% → 50.0% |   0 → 1 | `startElement(String, String, String, Attributes)` | `com.sun.org.apache.xml.internal.serializer.ToStream` |
-
-##### `clear()` (`com.sun.org.apache.xerces.internal.util.AugmentationsImpl$SmallContainer`)
-
-| Change | Delta |      % | Samples | Caller             | Location                                                    |
-| -----: | ----: | -----: | ------: | ------------------ | ----------------------------------------------------------- |
-| +40.0% |    +2 | 100.0% |   5 → 7 | `removeAllItems()` | `com.sun.org.apache.xerces.internal.util.AugmentationsImpl` |
 
 ##### `updateStyleTags()` (`org.apache.tika.parser.odf.OpenDocumentBodyHandler`)
 
@@ -1142,12 +1129,6 @@ Callers with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ------: | ------------------------------------------- | ------------------------------------------ |
 | removed |    -1 | 100.0% → 0.0% |   1 → 0 | `loadNode(Metadata, Node, String, boolean)` | `org.apache.tika.parser.image.ImageParser` |
 
-##### `getAttributes(String)` (`java.util.jar.Manifest`)
-
-|  Change | Delta |             % | Samples | Caller                         | Location                 |
-| ------: | ----: | ------------: | ------: | ------------------------------ | ------------------------ |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `getTrustedAttributes(String)` | `java.util.jar.Manifest` |
-
 ##### `filter(char[], int, int, SafeContentHandler$Output)` (`org.apache.tika.sax.SafeContentHandler`)
 
 | Change | Delta |      % | Samples | Caller                         | Location                                 |
@@ -1229,6 +1210,12 @@ Callers with the largest change in contribution to each function's self samples.
 | removed |    -2 | 100.0% → 0.0% |   2 → 0 | `endElement(String, String, String)`               | `org.apache.tika.parser.odf.OpenDocumentBodyHandler` |
 |     new |    +1 | 0.0% → 100.0% |   0 → 1 | `startElement(String, String, String, Attributes)` | `org.apache.tika.parser.odf.OpenDocumentBodyHandler` |
 
+##### `matches(String)` (`org.apache.tika.mime.Patterns`)
+
+|  Change | Delta |             % | Samples | Caller                | Location                         |
+| ------: | ----: | ------------: | ------: | --------------------- | -------------------------------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `getMimeType(String)` | `org.apache.tika.mime.MimeTypes` |
+
 ### Total samples
 
 #### Regressions
@@ -1260,28 +1247,28 @@ Functions with the largest increase in samples collected within the function and
 
 ##### Standard library
 
-|  Change | Delta |             % |   Samples | Function                             | Location                                                                                       |
-| ------: | ----: | ------------: | --------: | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-|   +3.3% |   +17 | 73.6% → 76.0% | 513 → 530 | `scanDocument(boolean)`              | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl`                       |
-|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(boolean)`                     | `com.sun.org.apache.xerces.internal.parsers.XML11Configuration`                                |
-|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(XMLInputSource)`              | `com.sun.org.apache.xerces.internal.parsers.XML11Configuration`                                |
-|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(XMLInputSource)`              | `com.sun.org.apache.xerces.internal.parsers.XMLParser`                                         |
-|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource)`                 | `com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser`                                 |
-|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource)`                 | `com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl$JAXPSAXParser`                          |
-|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource, DefaultHandler)` | `com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl`                                        |
-|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputStream, DefaultHandler)` | `javax.xml.parsers.SAXParser`                                                                  |
-|   +3.3% |   +15 | 65.4% → 67.6% | 456 → 471 | `next()`                             | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
-|   +2.8% |   +13 | 65.7% → 67.6% | 458 → 471 | `next()`                             | `com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl`                               |
-| +240.0% |   +12 |   0.7% → 2.4% |    5 → 17 | `hashCode()`                         | `java.lang.String`                                                                             |
-|   +2.4% |   +11 | 65.3% → 66.9% | 455 → 466 | `next()`                             | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver` |
-| +114.3% |    +8 |   1.0% → 2.2% |    7 → 15 | `hash(Object)`                       | `java.util.HashMap`                                                                            |
-|     new |    +8 |   0.0% → 1.1% |     0 → 8 | `hashCode()`                         | `javax.xml.namespace.QName`                                                                    |
-|   +1.7% |    +6 | 49.4% → 50.2% | 344 → 350 | `scanStartElement()`                 | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
-|  +19.2% |    +5 |   3.7% → 4.4% |   26 → 31 | `characters(char[], int, int)`       | `com.sun.org.apache.xalan.internal.xsltc.trax.TransformerHandlerImpl`                          |
-| +125.0% |    +5 |   0.6% → 1.3% |     4 → 9 | `invokeExact_MT(Object, Object)`     | `java.lang.invoke.Invokers$Holder`                                                             |
-|  +36.4% |    +4 |   1.6% → 2.2% |   11 → 15 | `skipSpaces()`                       | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-|  +11.4% |    +4 |   5.0% → 5.6% |   35 → 39 | `getURI(String)`                     | `com.sun.org.apache.xerces.internal.util.NamespaceSupport`                                     |
-| +200.0% |    +4 |   0.3% → 0.9% |     2 → 6 | `newInvokeSpecial(Object)`           | `java.lang.invoke.DirectMethodHandle$Holder`                                                   |
+|  Change | Delta |             % |   Samples | Function                                               | Location                                                                                       |
+| ------: | ----: | ------------: | --------: | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+|   +3.3% |   +17 | 73.6% → 76.0% | 513 → 530 | `scanDocument(boolean)`                                | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl`                       |
+|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(boolean)`                                       | `com.sun.org.apache.xerces.internal.parsers.XML11Configuration`                                |
+|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(XMLInputSource)`                                | `com.sun.org.apache.xerces.internal.parsers.XML11Configuration`                                |
+|   +3.1% |   +16 | 73.7% → 76.0% | 514 → 530 | `parse(XMLInputSource)`                                | `com.sun.org.apache.xerces.internal.parsers.XMLParser`                                         |
+|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource)`                                   | `com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser`                                 |
+|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource)`                                   | `com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl$JAXPSAXParser`                          |
+|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputSource, DefaultHandler)`                   | `com.sun.org.apache.xerces.internal.jaxp.SAXParserImpl`                                        |
+|   +2.9% |   +15 | 73.7% → 75.9% | 514 → 529 | `parse(InputStream, DefaultHandler)`                   | `javax.xml.parsers.SAXParser`                                                                  |
+|   +3.3% |   +15 | 65.4% → 67.6% | 456 → 471 | `next()`                                               | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
+|   +2.8% |   +13 | 65.7% → 67.6% | 458 → 471 | `next()`                                               | `com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl`                               |
+| +240.0% |   +12 |   0.7% → 2.4% |    5 → 17 | `hashCode()`                                           | `java.lang.String`                                                                             |
+|   +2.4% |   +11 | 65.3% → 66.9% | 455 → 466 | `next()`                                               | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver` |
+|     new |   +11 |   0.0% → 1.6% |    0 → 11 | `ensureCapacity(int)`                                  | `org.xml.sax.helpers.AttributesImpl`                                                           |
+| +114.3% |    +8 |   1.0% → 2.2% |    7 → 15 | `hash(Object)`                                         | `java.util.HashMap`                                                                            |
+|     new |    +8 |   0.0% → 1.1% |     0 → 8 | `hashCode()`                                           | `javax.xml.namespace.QName`                                                                    |
+|   +1.7% |    +6 | 49.4% → 50.2% | 344 → 350 | `scanStartElement()`                                   | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
+|  +19.2% |    +5 |   3.7% → 4.4% |   26 → 31 | `characters(char[], int, int)`                         | `com.sun.org.apache.xalan.internal.xsltc.trax.TransformerHandlerImpl`                          |
+| +125.0% |    +5 |   0.6% → 1.3% |     4 → 9 | `invokeExact_MT(Object, Object)`                       | `java.lang.invoke.Invokers$Holder`                                                             |
+|  +71.4% |    +5 |   1.0% → 1.7% |    7 → 12 | `addAttribute(String, String, String, String, String)` | `org.xml.sax.helpers.AttributesImpl`                                                           |
+|  +36.4% |    +4 |   1.6% → 2.2% |   11 → 15 | `skipSpaces()`                                         | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
 
 ##### Ours
 
@@ -1291,7 +1278,6 @@ Functions with the largest increase in samples collected within the function and
 | +580.0% |   +29 |   0.7% → 4.9% |    5 → 34 | `access$001(SafeContentHandler, char[], int, int)`                   | `org.apache.tika.sax.SafeContentHandler`                                 |
 |   +4.2% |   +21 | 72.2% → 75.2% | 503 → 524 | `parseInternal(InputStream, ContentHandler, Metadata, ParseContext)` | `org.apache.tika.parser.odf.OpenDocumentContentParser`                   |
 |   +3.3% |   +17 | 73.5% → 75.9% | 512 → 529 | `parseSAX(InputStream, ContentHandler, ParseContext)`                | `org.apache.tika.utils.XMLReaderUtils`                                   |
-|     new |   +11 |   0.0% → 1.6% |    0 → 11 | `ensureCapacity(int)`                                                | `org.xml.sax.helpers.AttributesImpl`                                     |
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `read(InputStream)`                                                  | `org.apache.tika.parser.external.ExternalParsersConfigReader`            |
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `create(URL[])`                                                      | `org.apache.tika.parser.external.ExternalParsersFactory`                 |
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `create(String, ServiceLoader)`                                      | `org.apache.tika.parser.external.ExternalParsersFactory`                 |
@@ -1299,7 +1285,6 @@ Functions with the largest increase in samples collected within the function and
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `create()`                                                           | `org.apache.tika.parser.external.ExternalParsersFactory`                 |
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `<init>(MediaTypeRegistry)`                                          | `org.apache.tika.parser.external.CompositeExternalParser`                |
 | +500.0% |    +5 |   0.1% → 0.9% |     1 → 6 | `<init>()`                                                           | `org.apache.tika.parser.external.CompositeExternalParser`                |
-|  +71.4% |    +5 |   1.0% → 1.7% |    7 → 12 | `addAttribute(String, String, String, String, String)`               | `org.xml.sax.helpers.AttributesImpl`                                     |
 |  +80.0% |    +4 |   0.7% → 1.3% |     5 → 9 | `newInstance(Class, ServiceLoader)`                                  | `org.apache.tika.utils.ServiceLoaderUtils`                               |
 |  +14.8% |    +4 |   3.9% → 4.4% |   27 → 31 | `characters(char[], int, int)`                                       | `org.apache.tika.sax.SecureContentHandler`                               |
 |  +40.0% |    +4 |   1.4% → 2.0% |   10 → 14 | `startElement(String, String, String, Attributes)`                   | `org.apache.tika.sax.ElementMappingContentHandler`                       |
@@ -1307,6 +1292,8 @@ Functions with the largest increase in samples collected within the function and
 |  +22.2% |    +4 |   2.6% → 3.2% |   18 → 22 | `getSupportedTypes(ParseContext)`                                    | `org.apache.tika.parser.CompositeParser`                                 |
 |  +22.2% |    +4 |   2.6% → 3.2% |   18 → 22 | `getParser(Metadata, ParseContext)`                                  | `org.apache.tika.parser.CompositeParser`                                 |
 | +100.0% |    +4 |   0.6% → 1.1% |     4 → 8 | `get()`                                                              | `org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder` |
+|     new |    +4 |   0.0% → 0.6% |     0 → 4 | `<init>(MediaType, Map)`                                             | `org.apache.tika.mime.MediaType`                                         |
+|   +6.3% |    +3 |   6.9% → 7.3% |   48 → 51 | `characters(char[], int, int)`                                       | `org.apache.tika.sax.XHTMLContentHandler`                                |
 
 #### Improvements
 
@@ -1531,6 +1518,14 @@ Callers with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | ---------------------- | ------------------------------------------------------ |
 | +125.0% |    +5 | 100.0% |   4 → 9 | `invokeImpl(Object[])` | `jdk.internal.reflect.DirectConstructorHandleAccessor` |
 
+##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
+
+|  Change | Delta |             % | Samples | Caller                                                 | Location                                                              |
+| ------: | ----: | ------------: | ------: | ------------------------------------------------------ | --------------------------------------------------------------------- |
+|  +83.3% |    +5 | 85.7% → 91.7% |  6 → 11 | `startElement(String, String, String, Attributes)`     | `org.apache.tika.parser.odf.NSNormalizerContentHandler`               |
+| removed |    -1 |  14.3% → 0.0% |   1 → 0 | `addAttributes(Attributes)`                            | `com.sun.org.apache.xml.internal.serializer.SerializerBase`           |
+|     new |    +1 |   0.0% → 8.3% |   0 → 1 | `addAttribute(String, String, String, String, String)` | `com.sun.org.apache.xml.internal.serializer.AttributesImplSerializer` |
+
 ##### `skipSpaces()` (`com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`)
 
 |  Change | Delta |             % | Samples | Caller                                     | Location                                                                 |
@@ -1539,18 +1534,6 @@ Callers with the largest change in contribution to each function's total samples
 |  +50.0% |    +1 | 18.2% → 20.0% |   2 → 3 | `scanEndElement()`                         | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl` |
 | +100.0% |    +1 |  9.1% → 13.3% |   1 → 2 | `scanAttribute(XMLAttributesImpl)`         | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`       |
 | removed |    -1 |   9.1% → 0.0% |   1 → 0 | `scanXMLDeclOrTextDecl(boolean, String[])` | `com.sun.org.apache.xerces.internal.impl.XMLScanner`                     |
-
-##### `getURI(String)` (`com.sun.org.apache.xerces.internal.util.NamespaceSupport`)
-
-| Change | Delta |             % | Samples | Caller               | Location                                                           |
-| -----: | ----: | ------------: | ------: | -------------------- | ------------------------------------------------------------------ |
-| +16.7% |    +4 | 68.6% → 71.8% | 24 → 28 | `scanStartElement()` | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl` |
-
-##### `newInvokeSpecial(Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
-
-|  Change | Delta |      % | Samples | Caller                           | Location                           |
-| ------: | ----: | -----: | ------: | -------------------------------- | ---------------------------------- |
-| +200.0% |    +4 | 100.0% |   2 → 6 | `invokeExact_MT(Object, Object)` | `java.lang.invoke.Invokers$Holder` |
 
 ##### `read(InputStream)` (`org.apache.tika.parser.external.ExternalParsersConfigReader`)
 
@@ -1595,14 +1578,6 @@ Callers with the largest change in contribution to each function's total samples
 | +300.0% |    +3 | 100.0% → 66.7% |   1 → 4 | `newInvokeSpecial(Object)` | `java.lang.invoke.DirectMethodHandle$Holder`         |
 |     new |    +2 |   0.0% → 33.3% |   0 → 2 | `newInvokeSpecial(Object)` | `java.lang.invoke.LambdaForm$DMH.0x00000080012c1800` |
 
-##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
-
-|  Change | Delta |             % | Samples | Caller                                                 | Location                                                              |
-| ------: | ----: | ------------: | ------: | ------------------------------------------------------ | --------------------------------------------------------------------- |
-|  +83.3% |    +5 | 85.7% → 91.7% |  6 → 11 | `startElement(String, String, String, Attributes)`     | `org.apache.tika.parser.odf.NSNormalizerContentHandler`               |
-| removed |    -1 |  14.3% → 0.0% |   1 → 0 | `addAttributes(Attributes)`                            | `com.sun.org.apache.xml.internal.serializer.SerializerBase`           |
-|     new |    +1 |   0.0% → 8.3% |   0 → 1 | `addAttribute(String, String, String, String, String)` | `com.sun.org.apache.xml.internal.serializer.AttributesImplSerializer` |
-
 ##### `newInstance(Class, ServiceLoader)` (`org.apache.tika.utils.ServiceLoaderUtils`)
 
 | Change | Delta |      % | Samples | Caller                                          | Location                               |
@@ -1645,6 +1620,18 @@ Callers with the largest change in contribution to each function's total samples
 |  Change | Delta |      % | Samples | Caller         | Location                          |
 | ------: | ----: | -----: | ------: | -------------- | --------------------------------- |
 | +100.0% |    +4 | 100.0% |   4 → 8 | `eval(byte[])` | `org.apache.tika.mime.MagicMatch` |
+
+##### `<init>(MediaType, Map)` (`org.apache.tika.mime.MediaType`)
+
+| Change | Delta |             % | Samples | Caller                 | Location                                 |
+| -----: | ----: | ------------: | ------: | ---------------------- | ---------------------------------------- |
+|    new |    +4 | 0.0% → 100.0% |   0 → 4 | `normalize(MediaType)` | `org.apache.tika.mime.MediaTypeRegistry` |
+
+##### `characters(char[], int, int)` (`org.apache.tika.sax.XHTMLContentHandler`)
+
+| Change | Delta |      % | Samples | Caller                         | Location                                      |
+| -----: | ----: | -----: | ------: | ------------------------------ | --------------------------------------------- |
+|  +6.3% |    +3 | 100.0% | 48 → 51 | `characters(char[], int, int)` | `org.apache.tika.sax.ContentHandlerDecorator` |
 
 ##### `toLowerCase(int)` (`java.lang.Character`)
 
@@ -2062,12 +2049,11 @@ Callees with the largest change in contribution to each function's total samples
 |     new |    +2 |  0.0% → 22.2% |   0 → 2 | `newInvokeSpecial(Object)`      | `java.lang.invoke.LambdaForm$DMH.0x00000080012c1800` |
 | removed |    -1 |  25.0% → 0.0% |   1 → 0 | `checkCustomized(MethodHandle)` | `java.lang.invoke.Invokers`                          |
 
-##### `newInvokeSpecial(Object)` (`java.lang.invoke.DirectMethodHandle$Holder`)
+##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
 
-|  Change | Delta |             % | Samples | Callee     | Location                                                  |
-| ------: | ----: | ------------: | ------: | ---------- | --------------------------------------------------------- |
-| +300.0% |    +3 | 50.0% → 66.7% |   1 → 4 | `<init>()` | `org.apache.tika.parser.external.CompositeExternalParser` |
-|     new |    +1 |  0.0% → 16.7% |   0 → 1 | `<init>()` | `org.apache.tika.parser.code.SourceCodeParser`            |
+| Change | Delta |            % | Samples | Callee                | Location                             |
+| -----: | ----: | -----------: | ------: | --------------------- | ------------------------------------ |
+|    new |   +11 | 0.0% → 91.7% |  0 → 11 | `ensureCapacity(int)` | `org.xml.sax.helpers.AttributesImpl` |
 
 ##### `read(InputStream)` (`org.apache.tika.parser.external.ExternalParsersConfigReader`)
 
@@ -2113,12 +2099,6 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | -----: | ------: | --------------------------- | --------------------------------------------------------- |
 | +500.0% |    +5 | 100.0% |   1 → 6 | `<init>(MediaTypeRegistry)` | `org.apache.tika.parser.external.CompositeExternalParser` |
 
-##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
-
-| Change | Delta |            % | Samples | Callee                | Location                             |
-| -----: | ----: | -----------: | ------: | --------------------- | ------------------------------------ |
-|    new |   +11 | 0.0% → 91.7% |  0 → 11 | `ensureCapacity(int)` | `org.xml.sax.helpers.AttributesImpl` |
-
 ##### `newInstance(Class, ServiceLoader)` (`org.apache.tika.utils.ServiceLoaderUtils`)
 
 |  Change | Delta |              % | Samples | Callee                            | Location                        |
@@ -2157,6 +2137,20 @@ Callees with the largest change in contribution to each function's total samples
 | ------: | ----: | -------------: | ------: | -------------------------- | ---------------------------------------- |
 |  +37.5% |    +6 | 88.9% → 100.0% | 16 → 22 | `getParsers(ParseContext)` | `org.apache.tika.parser.CompositeParser` |
 | removed |    -2 |   11.1% → 0.0% |   2 → 0 | `getParsers(ParseContext)` | `org.apache.tika.parser.DefaultParser`   |
+
+##### `<init>(MediaType, Map)` (`org.apache.tika.mime.MediaType`)
+
+| Change | Delta |            % | Samples | Callee                        | Location                         |
+| -----: | ----: | -----------: | ------: | ----------------------------- | -------------------------------- |
+|    new |    +3 | 0.0% → 75.0% |   0 → 3 | `<init>(String, String, Map)` | `org.apache.tika.mime.MediaType` |
+|    new |    +1 | 0.0% → 25.0% |   0 → 1 | `union(Map, Map)`             | `org.apache.tika.mime.MediaType` |
+
+##### `characters(char[], int, int)` (`org.apache.tika.sax.XHTMLContentHandler`)
+
+| Change | Delta |              % | Samples | Callee                         | Location                                  |
+| -----: | ----: | -------------: | ------: | ------------------------------ | ----------------------------------------- |
+|  +4.2% |    +2 | 100.0% → 98.0% | 48 → 50 | `characters(char[], int, int)` | `org.apache.tika.sax.SafeContentHandler`  |
+|    new |    +1 |    0.0% → 2.0% |   0 → 1 | `lazyEndHead(boolean)`         | `org.apache.tika.sax.XHTMLContentHandler` |
 
 ##### `lambda$new$0(char[], int, int)` (`org.apache.tika.sax.SafeContentHandler`)
 

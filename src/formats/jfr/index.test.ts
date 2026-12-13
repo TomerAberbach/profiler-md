@@ -12,6 +12,7 @@ import {
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   callersTables,
+  categoryTables,
   expectWarnings,
   linesTables,
   profileTitles,
@@ -415,6 +416,38 @@ describe(`convert`, () => {
           Function: `park`,
           Location: `com.example.L`,
         },
+      ],
+    ])
+  })
+
+  test(`a class of a JDK module is standard library, whatever its package`, () => {
+    const bytes = makeJfr({
+      methods: [
+        {
+          name: `startElement`,
+          className: `org/xml/sax/helpers/XMLFilterImpl`,
+          module: `java.xml`,
+        },
+        { name: `startElement`, className: `org/example/Handler` },
+      ],
+      stackTraces: [
+        { frames: [{ method: 0, line: 5 }] },
+        { frames: [{ method: 1, line: 7 }] },
+      ],
+      events: [
+        { type: `cpu`, stack: 0 },
+        { type: `cpu`, stack: 0 },
+        { type: `cpu`, stack: 0 },
+        { type: `cpu`, stack: 1 },
+      ],
+    })
+
+    const md = convertBytesToMd(jfrFormatSpec, bytes, options)
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        { Category: `Standard library`, '%': `75.0%`, Samples: `3` },
+        { Category: `Ours`, '%': `25.0%`, Samples: `1` },
       ],
     ])
   })

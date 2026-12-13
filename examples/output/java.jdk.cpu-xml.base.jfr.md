@@ -4,8 +4,8 @@ Collected 697 samples in a 34.31s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
-| Standard library | 79.2% |     552 |
-| Ours             | 20.8% |     145 |
+| Standard library | 80.2% |     559 |
+| Ours             | 19.8% |     138 |
 
 `…` stands for omitted frames.
 
@@ -125,7 +125,6 @@ Categories accounting for at least 1.0% of self samples.
 | 1.1% |       8 | `detect(InputStream, Metadata)`                              | `org.apache.tika.detect.MagicDetector`                                   |
 | 1.0% |       7 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`                     |
 | 1.0% |       7 | `endElement(String, String, String)`                         | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`                     |
-| 1.0% |       7 | `addAttribute(String, String, String, String, String)`       | `org.xml.sax.helpers.AttributesImpl`                                     |
 | 0.6% |       4 | `get()`                                                      | `org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder` |
 | 0.6% |       4 | `read(byte[], int, int)`                                     | `org.apache.commons.io.input.ProxyInputStream`                           |
 | 0.4% |       3 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.sax.ContentHandlerDecorator`                            |
@@ -138,6 +137,7 @@ Categories accounting for at least 1.0% of self samples.
 | 0.3% |       2 | `needsCompleteFiltering(String, String)`                     | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`                     |
 | 0.1% |       1 | `startElement(String, String, String, Attributes)`           | `org.apache.tika.sax.SafeContentHandler`                                 |
 | 0.1% |       1 | `<init>()`                                                   | `org.apache.tika.config.TikaConfig`                                      |
+| 0.1% |       1 | `eval(byte[])`                                               | `org.apache.tika.mime.MagicMatch`                                        |
 
 #### Lines
 
@@ -338,12 +338,6 @@ Lines with the largest contribution to each function's self samples.
 | 14.3% |       1 | `org.apache.tika.parser.odf.OpenDocumentBodyHandler:478` |
 | 14.3% |       1 | `org.apache.tika.parser.odf.OpenDocumentBodyHandler:481` |
 
-##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
-
-|      % | Samples | Location                                 |
-| -----: | ------: | ---------------------------------------- |
-| 100.0% |       7 | `org.xml.sax.helpers.AttributesImpl:395` |
-
 ##### `get()` (`org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder`)
 
 |      % | Samples | Location                                                                     |
@@ -421,6 +415,12 @@ Lines with the largest contribution to each function's self samples.
 |      % | Samples | Location                                |
 | -----: | ------: | --------------------------------------- |
 | 100.0% |       1 | `org.apache.tika.config.TikaConfig:260` |
+
+##### `eval(byte[])` (`org.apache.tika.mime.MagicMatch`)
+
+|      % | Samples | Location                             |
+| -----: | ------: | ------------------------------------ |
+| 100.0% |       1 | `org.apache.tika.mime.MagicMatch:60` |
 
 #### Callers
 
@@ -600,13 +600,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------------------------ | --------------------------------------------- |
 | 100.0% |       7 | `endElement(String, String, String)` | `org.apache.tika.sax.ContentHandlerDecorator` |
 
-##### `addAttribute(String, String, String, String, String)` (`org.xml.sax.helpers.AttributesImpl`)
-
-|     % | Samples | Caller                                             | Location                                                    |
-| ----: | ------: | -------------------------------------------------- | ----------------------------------------------------------- |
-| 85.7% |       6 | `startElement(String, String, String, Attributes)` | `org.apache.tika.parser.odf.NSNormalizerContentHandler`     |
-| 14.3% |       1 | `addAttributes(Attributes)`                        | `com.sun.org.apache.xml.internal.serializer.SerializerBase` |
-
 ##### `get()` (`org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder`)
 
 |      % | Samples | Caller         | Location                          |
@@ -684,6 +677,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller               | Location                            |
 | -----: | ------: | -------------------- | ----------------------------------- |
 | 100.0% |       1 | `getDefaultConfig()` | `org.apache.tika.config.TikaConfig` |
+
+##### `eval(byte[])` (`org.apache.tika.mime.MagicMatch`)
+
+|      % | Samples | Caller         | Location                     |
+| -----: | ------: | -------------- | ---------------------------- |
+| 100.0% |       1 | `eval(byte[])` | `org.apache.tika.mime.Magic` |
 
 ### Total samples
 
