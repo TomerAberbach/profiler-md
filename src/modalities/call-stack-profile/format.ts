@@ -3,7 +3,9 @@ import {
   capitalizeFirst,
   formatBytes,
   formatMicroseconds,
+  formatMilliseconds,
   formatPercent,
+  indefiniteArticleOf,
 } from '../../helpers/format.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import {
@@ -48,8 +50,9 @@ import {
   phraseOf,
   proseUnitOf,
 } from '../measure.ts'
-import type { Metric } from '../metric.ts'
+import type { Metric, TimeMetric } from '../metric.ts'
 import { formatRanking } from '../ranking.ts'
+import { EMPTY } from '../table.ts'
 import {
   formatMeasures,
   formatRows,
@@ -186,23 +189,30 @@ const formatSummaryLine = (
   diff: AggregatedCallStackProfileDiff,
   measures: DiffMeasure[],
 ): Phrase => {
-  const { type } = view
   const { base, current, metrics, countMetric } = diff
+  const recording = formatRecording(view, diff)
   if (metrics.length === 0) {
     const { metric } = measures[0]!
     return phrasing`${capitalizeFirst(metric.phrases.pastTenseVerb)} ${formatProseSides(
-      type,
+      view.type,
       base.totalCount,
       current.totalCount,
       metric,
-    )}.`
+    )}${recording}.`
   }
 
-  const totalsSummary = formatMetricTotals(view, diff)
-  if (!countMetric) {
-    return phrasing`${totalsSummary}.`
-  }
+  const totals = formatMetricTotals(view, diff)
+  return countMetric
+    ? phrasing`${totals} over ${formatCounted(view, diff, countMetric)}${recording}.`
+    : phrasing`${totals}${recording}.`
+}
 
+/** The counts, with the rate per counted unit where they have one. */
+const formatCounted = (
+  { type }: View,
+  { base, current, metrics }: AggregatedCallStackProfileDiff,
+  countMetric: Metric,
+): Phrase => {
   const counted =
     type === `single`
       ? formatProseValue(current.totalCount, countMetric)
@@ -213,7 +223,7 @@ const formatSummaryLine = (
     countMetric.type !== `count` ||
     (base.totalCount === 0 && current.totalCount === 0)
   ) {
-    return phrasing`${totalsSummary} over ${counted}.`
+    return counted
   }
 
   const rates = metrics.map(({ metric, baseIndex, currentIndex }) => {
@@ -222,7 +232,7 @@ const formatSummaryLine = (
       ? rate
       : formatArrowPhrase(formatSideRate(base, baseIndex, metric), rate)
   })
-  return phrasing`${totalsSummary} over ${counted} (${conjunctionPhrase(rates)} per ${proseUnitOf(countMetric)}).`
+  return phrasing`${counted} (${conjunctionPhrase(rates)} per ${proseUnitOf(countMetric)})`
 }
 
 /**
@@ -247,6 +257,84 @@ const formatRate = (rate: number, metric: Metric): Phrase => {
     case `count`:
       return formatProseCount(rate, metric)
   }
+}
+
+/**
+ * The end of the summary line, stating how long the recording lasted and how
+ * many cores CPU time kept busy. Formats as nothing where neither side records
+ * a duration.
+ */
+const formatRecording = (
+  view: View,
+  { base, current, metrics }: AggregatedCallStackProfileDiff,
+): string => {
+  if (base.duration === undefined && current.duration === undefined) {
+    return ``
+  }
+
+  const duration = formatSides(
+    view,
+    formatSideDuration(base),
+    formatSideDuration(current),
+  )
+  const recording = ` in ${indefiniteArticleOf(duration)} ${duration} recording`
+
+  // The sides of one diffed metric can differ in whether it is CPU time.
+  const cpuMetric = metrics.find(
+    ({ baseIndex, currentIndex }) =>
+      isCpuTime(base.metrics[baseIndex]) ||
+      isCpuTime(current.metrics[currentIndex]),
+  )
+  const baseCores = cpuMetric && busyCoresOf(base, cpuMetric.baseIndex)
+  const currentCores = cpuMetric && busyCoresOf(current, cpuMetric.currentIndex)
+  if (baseCores === undefined && currentCores === undefined) {
+    return recording
+  }
+  const cores = formatSides(
+    view,
+    formatCores(baseCores),
+    formatCores(currentCores),
+  )
+  return `${recording} (${cores} cores busy on average)`
+}
+
+const formatSideDuration = ({
+  duration,
+}: AggregatedCallStackProfile): string =>
+  duration === undefined ? EMPTY : formatMilliseconds(duration)
+
+/**
+ * The time {@link metricIndex} indexes per unit of elapsed time, or `undefined`
+ * where it is not CPU time or the profile has no duration. A profile made by
+ * subtracting another has negative values, and the difference of two CPU times
+ * kept no core busy.
+ */
+const busyCoresOf = (
+  {
+    metrics,
+    totalValues,
+    absoluteTotalValues,
+    duration,
+  }: AggregatedCallStackProfile,
+  metricIndex: number,
+): number | undefined => {
+  const metric = metrics[metricIndex]
+  return !isCpuTime(metric) ||
+    duration === undefined ||
+    totalValues[metricIndex] !== absoluteTotalValues[metricIndex]
+    ? undefined
+    : (totalValues[metricIndex]! * metric.milliseconds) / duration
+}
+
+const isCpuTime = (metric: Metric | undefined): metric is TimeMetric =>
+  metric?.type === `time` && metric.clock === `cpu`
+
+const formatCores = (cores: number | undefined): string => {
+  if (cores === undefined) {
+    return EMPTY
+  }
+  // A nonzero number that rounds to `0.00` would read as idle.
+  return cores > 0 && cores < 0.005 ? `<0.01` : cores.toFixed(2)
 }
 
 const formatTruncatedNote = (

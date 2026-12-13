@@ -1,6 +1,6 @@
 # Allocated heap profile diff
 
-Allocated 59.8 MiB → 59.5 MiB (-301.182 KiB, -0.5%) over 1,127,628 → 1,122,120 objects (55.6 B per object).
+Allocated 59.8 MiB → 59.5 MiB (-301.182 KiB, -0.5%) over 1,127,628 → 1,122,120 objects (55.6 B per object) in a 4.01s recording.
 
 | Category         |  Change |        Delta |            % |                Size |               Objects |
 | ---------------- | ------: | -----------: | -----------: | ------------------: | --------------------: |
@@ -1191,7 +1191,7 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 # Retained heap profile diff
 
-Retained -37.9 MiB → -38.3 MiB (-342.448 KiB, -0.9%) over -976,326 → -977,077 objects (40.7 B → 41.1 B per object).
+Retained -37.9 MiB → -38.3 MiB (-342.448 KiB, -0.9%) over -976,326 → -977,077 objects (40.7 B → 41.1 B per object) in a 4.01s recording.
 
 | Category         |   Change |        Delta |               % |                  Size |             Objects |
 | ---------------- | -------: | -----------: | --------------: | --------------------: | ------------------: |

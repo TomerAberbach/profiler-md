@@ -19,6 +19,7 @@ export const parsePprof = (
   const string = makeStringReader(profile)
 
   const originHint = pprofOriginHint(profile, string)
+  const duration = Number(profile.durationNanos) / 1e6
   const layouts = parseValueLayouts(profile, string)
   const { frames, framesByLocationId } = parseStackFrames(
     profile,
@@ -33,6 +34,7 @@ export const parsePprof = (
       frames,
       metrics,
       countMetric,
+      duration,
       observations: parseObservations(
         profile,
         framesByLocationId,

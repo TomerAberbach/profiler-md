@@ -49,6 +49,9 @@ export type AggregatedCallStackProfile = {
    */
   countMetric: Metric | null
 
+  /** @see {@link CallStackProfile.duration} */
+  duration: number | undefined
+
   totalCount: number
 
   /** The summed magnitudes of the observations' counts. */
@@ -108,7 +111,7 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
     context: ProfileToMdContext,
     otherSide?: OtherSideInput,
   ): AggregatedCallStackProfile {
-    const { frames, observations, lineMetrics } = this.#profile
+    const { frames, observations, lineMetrics, duration } = this.#profile
     const { metrics, countMetric } = callStackProfileMeasuresOf(
       this.#profile,
       context,
@@ -118,6 +121,7 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
     const aggregator = new ObservationsAggregator(
       metrics,
       countMetric,
+      duration && Number.isFinite(duration) ? duration : undefined,
       functions,
       options,
       context,
@@ -241,6 +245,7 @@ export type AggregatedCallStackProfileCallStack = {
 class ObservationsAggregator {
   readonly #metrics: Metric[]
   readonly #countMetric: Metric | null
+  readonly #duration: number | undefined
 
   /** Indexed by {@link Observation.frameIndices}. */
   readonly #functions: StackFrameFunctionTable
@@ -290,6 +295,7 @@ class ObservationsAggregator {
   public constructor(
     metrics: Metric[],
     countMetric: Metric | null,
+    duration: number | undefined,
     functions: StackFrameFunctionTable,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
@@ -297,6 +303,7 @@ class ObservationsAggregator {
   ) {
     this.#metrics = metrics
     this.#countMetric = countMetric
+    this.#duration = duration
     this.#functions = functions
     this.#options = options
     this.#context = context
@@ -531,6 +538,7 @@ class ObservationsAggregator {
       context: this.#context,
       metrics: this.#metrics,
       countMetric: this.#countMetric,
+      duration: this.#duration,
       totalCount: this.#totalCount,
       absoluteTotalCount: this.#absoluteTotalCount,
       totalValues: this.#totalValues,

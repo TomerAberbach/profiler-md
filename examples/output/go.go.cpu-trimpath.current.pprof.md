@@ -1,6 +1,6 @@
 # CPU profile
 
-Spent 3.36s over 336 samples (10.0ms per sample).
+Spent 3.36s over 336 samples (10.0ms per sample) in a 3.33s recording (1.01 cores busy on average).
 
 | Category         |      % |  Time | Samples |
 | ---------------- | -----: | ----: | ------: |

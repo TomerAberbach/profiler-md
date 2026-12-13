@@ -1,6 +1,6 @@
 # CPU profile diff
 
-Spent 3.31s → 3.36s (+50.00ms, +1.5%) over 331 → 336 samples (10.0ms per sample).
+Spent 3.31s → 3.36s (+50.00ms, +1.5%) over 331 → 336 samples (10.0ms per sample) in a 3.35s → 3.33s recording (0.99 → 1.01 cores busy on average).
 
 | Category          |  Change |    Delta |              % |          Time |   Samples |
 | ----------------- | ------: | -------: | -------------: | ------------: | --------: |

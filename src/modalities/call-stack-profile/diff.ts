@@ -82,6 +82,7 @@ export const currentCallStackProfile = (
     ...currentFunctionInput(
       {
         ...profile,
+        duration: undefined,
         totalCount: 0,
         absoluteTotalCount: 0,
         totalValues: zeros,
