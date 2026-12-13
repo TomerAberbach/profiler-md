@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 1,732 → 1,684 samples (-48 samples, -2.8%).
+Collected 1,732 → 1,684 samples (-48 samples, -2.8%) in a 5.24s → 5.20s recording.
 
 | Category          | Change | Delta |             % |   Samples |
 | ----------------- | -----: | ----: | ------------: | --------: |
@@ -4061,7 +4061,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Allocated heap profile diff
 
-Allocated 1.59 GiB → 1.62 GiB (+39.499 MiB, +2.4%) over 3,244 → 3,323 samples (513 KiB per sample).
+Allocated 1.59 GiB → 1.62 GiB (+39.499 MiB, +2.4%) over 3,244 → 3,323 samples (513 KiB per sample) in a 5.24s → 5.20s recording.
 
 | Category         | Change |       Delta |             % |                Size |       Samples |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | ------------: |
@@ -5487,7 +5487,7 @@ Common call stack: `reinvoke(Object, Object, Object)` (`java.lang.invoke.LambdaF
 
 # Lock contention profile diff
 
-Blocked 2.9ms → 2.4ms (-0.43ms, -15.0%) over 43 → 36 contentions (66.7µs → 67.7µs per contention).
+Blocked 2.9ms → 2.4ms (-0.43ms, -15.0%) over 43 → 36 contentions (66.7µs → 67.7µs per contention) in a 5.24s → 5.20s recording.
 
 | Category         | Change |   Delta |      % |          Time | Contentions |
 | ---------------- | -----: | ------: | -----: | ------------: | ----------: |

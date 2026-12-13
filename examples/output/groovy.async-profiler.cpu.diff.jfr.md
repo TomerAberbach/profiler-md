@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 1,510 → 1,627 samples (+117 samples, +7.7%).
+Collected 1,510 → 1,627 samples (+117 samples, +7.7%) in a 4.52s → 4.94s recording.
 
 | Category          | Change | Delta |             % |   Samples |
 | ----------------- | -----: | ----: | ------------: | --------: |

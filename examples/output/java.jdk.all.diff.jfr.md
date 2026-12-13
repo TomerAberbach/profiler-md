@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 1,370 → 1,363 samples (-7 samples, -0.5%).
+Collected 1,370 → 1,363 samples (-7 samples, -0.5%) in an 8.14s → 7.68s recording.
 
 | Category         | Change | Delta |     % |       Samples |
 | ---------------- | -----: | ----: | ----: | ------------: |
@@ -1720,7 +1720,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Native method sample profile diff
 
-Collected 9 → 7 samples (-2 samples, -22.2%).
+Collected 9 → 7 samples (-2 samples, -22.2%) in an 8.14s → 7.68s recording.
 
 | Category         | Change | Delta |      % | Native method samples |
 | ---------------- | -----: | ----: | -----: | --------------------: |
@@ -2594,7 +2594,7 @@ Call stacks with the largest decrease in samples collected in their leaf frame.
 
 # Allocated heap profile diff
 
-Allocated 37.8 GiB → 37.9 GiB (+22.972 MiB, +0.1%) over 2,406 → 2,301 samples (16.1 MiB → 16.9 MiB per sample).
+Allocated 37.8 GiB → 37.9 GiB (+22.972 MiB, +0.1%) over 2,406 → 2,301 samples (16.1 MiB → 16.9 MiB per sample) in an 8.14s → 7.68s recording.
 
 | Category         | Change |      Delta |             % |                Size |       Samples |
 | ---------------- | -----: | ---------: | ------------: | ------------------: | ------------: |
@@ -4609,7 +4609,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Retained heap profile diff
 
-Retained 2.5 MiB → 2.56 MiB (+59.46 KiB, +2.3%) over 9 → 14 sampled objects (285 KiB → 187 KiB per sampled object).
+Retained 2.5 MiB → 2.56 MiB (+59.46 KiB, +2.3%) over 9 → 14 sampled objects (285 KiB → 187 KiB per sampled object) in an 8.14s → 7.68s recording.
 
 | Category         | Change |      Delta |      % |               Size | Sampled objects |
 | ---------------- | -----: | ---------: | -----: | -----------------: | --------------: |
@@ -5525,7 +5525,7 @@ Call stacks with the largest decrease in bytes retained in their leaf frame.
 
 # Lock contention profile diff
 
-Blocked 3.3ms → 7.4ms (+4.12ms, +125.5%) over 7 → 13 contentions (468.8µs → 569.3µs per contention).
+Blocked 3.3ms → 7.4ms (+4.12ms, +125.5%) over 7 → 13 contentions (468.8µs → 569.3µs per contention) in an 8.14s → 7.68s recording.
 
 | Category         |  Change |   Delta |              % |          Time | Contentions |
 | ---------------- | ------: | ------: | -------------: | ------------: | ----------: |
@@ -6384,7 +6384,7 @@ Call stacks with the largest decrease in time blocked in their leaf frame.
 
 # Thread park profile diff
 
-Parked 46.87s → 46.88s (+15.51ms, ~0%) over 72,938 → 77,974 parks (642.6µs → 601.3µs per park).
+Parked 46.87s → 46.88s (+15.51ms, ~0%) over 72,938 → 77,974 parks (642.6µs → 601.3µs per park) in an 8.14s → 7.68s recording.
 
 | Category         | Change |    Delta |      % |            Time |           Parks |
 | ---------------- | -----: | -------: | -----: | --------------: | --------------: |

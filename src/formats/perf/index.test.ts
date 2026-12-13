@@ -936,6 +936,47 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`states the time from the first sample to the last of any event on each profile`, () => {
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        events: [
+          { config: 0, ids: [1], sampleType: MULTI_EVENT_SAMPLE_TYPE },
+          { config: 2, ids: [2], sampleType: MULTI_EVENT_SAMPLE_TYPE },
+        ],
+        records: [
+          sampleRecord({ id: 1, time: 3_000_000_000, period: 500_000_000 }),
+          sampleRecord({ id: 2, time: 5_000_000_000, period: 7 }),
+          sampleRecord({ id: 1, time: 1_000_000_000, period: 500_000_000 }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 1.00s over 2 samples (500.0ms per sample) in a 4.00s recording (0.25 cores busy on average).`,
+      `Recorded 7 page faults over 1 sample (7 page faults per sample) in a 4.00s recording.`,
+    ])
+  })
+
+  test(`states no busy cores for clock samples of an idle CPU`, () => {
+    const md = convertBytesToMd(
+      perfFormatSpec,
+      makePerf({
+        events: [{ config: 0 }],
+        records: [
+          sampleRecord({ time: 1_000_000_000, period: 500_000_000 }),
+          sampleRecord({ pid: 0, time: 3_000_000_000, period: 500_000_000 }),
+        ],
+      }),
+      options(),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 1.00s over 2 samples (500.0ms per sample) in a 2.00s recording.`,
+    ])
+  })
+
   test(`an event's PMU and modifiers don't change what it measures`, () => {
     const md = convertBytesToMd(
       perfFormatSpec,

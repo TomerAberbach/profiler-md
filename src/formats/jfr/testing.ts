@@ -25,6 +25,12 @@ export type JfrTestInput = {
 
   /** The `nativemem` setting, in bytes, when the recorder states one. */
   nativeMemoryInterval?: number
+
+  /** How long the chunk states it lasted, defaulting to `0`. */
+  durationNanos?: number
+
+  /** When the chunk started, since the epoch. */
+  startNanos?: number
 }
 
 type JfrTestMethod = {
@@ -177,6 +183,8 @@ export const makeJfr = ({
   unrecognizedFrameLayout = false,
   untruncatableStackTraces = false,
   nativeMemoryInterval,
+  durationNanos = 0,
+  startNanos = 0,
 }: JfrTestInput): Uint8Array => {
   // Intern symbols and classes into 1-based constant pool keys.
   const symbolKeys = new Map<string, number>()
@@ -408,6 +416,8 @@ export const makeJfr = ({
   view.setBigInt64(8, BigInt(chunkSize))
   view.setBigInt64(16, BigInt(HEADER_SIZE + metadata.toBytes().length)) // Constant pool offset
   view.setBigInt64(24, BigInt(HEADER_SIZE)) // Metadata offset
+  view.setBigInt64(32, BigInt(startNanos))
+  view.setBigInt64(40, BigInt(durationNanos))
   view.setBigInt64(56, 1_000_000_000n) // Ticks per second
 
   let offset = HEADER_SIZE

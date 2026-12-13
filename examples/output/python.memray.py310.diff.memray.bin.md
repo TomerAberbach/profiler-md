@@ -1,6 +1,6 @@
 # Peak memory profile diff
 
-Held 66.3 MiB (-6.596 KiB, ~0%) over 28,448 → 28,443 allocations (2.39 KiB per allocation).
+Held 66.3 MiB (-6.596 KiB, ~0%) over 28,448 → 28,443 allocations (2.39 KiB per allocation) in a 4.03s → 3.99s recording.
 
 | Category         | Change |      Delta |     % |     Size |     Allocations |
 | ---------------- | -----: | ---------: | ----: | -------: | --------------: |
@@ -1278,7 +1278,7 @@ Common call stack: `run_module` (`/usr/local/lib/python3.10/runpy.py:199`) ← `
 
 # Leaked memory profile diff
 
-Leaked 57.6 MiB → 58.7 MiB (+1.048 MiB, +1.8%) over 27,439 → 27,468 allocations (2.15 KiB → 2.19 KiB per allocation).
+Leaked 57.6 MiB → 58.7 MiB (+1.048 MiB, +1.8%) over 27,439 → 27,468 allocations (2.15 KiB → 2.19 KiB per allocation) in a 4.03s → 3.99s recording.
 
 | Category         | Change |       Delta |             % |                Size |     Allocations |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | --------------: |

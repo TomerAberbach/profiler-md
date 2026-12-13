@@ -241,6 +241,42 @@ describe(`convert`, () => {
     ).toStrictEqual(convertBytesToMd(memrayFormatSpec, version12, options()))
   })
 
+  test.each([
+    {
+      scenario: `states how long tracking lasted`,
+      endTime: 1_700_000_004_500,
+      duration: ` in a 4.50s recording`,
+    },
+    {
+      scenario: `states no duration without an end time`,
+      endTime: 0,
+      duration: ``,
+    },
+  ])(`$scenario`, ({ endTime, duration }) => {
+    const bytes = makeMemray({
+      startTime: 1_700_000_000_000,
+      endTime,
+      codeObjects: CODE_OBJECTS,
+      records: [
+        { type: `thread`, threadId: MAIN_THREAD_ID },
+        { type: `push`, codeObjectId: 1 },
+        {
+          type: `alloc`,
+          allocator: MEMRAY_MALLOC,
+          address: 0x1000,
+          size: 1024,
+        },
+      ],
+    })
+
+    const md = convertBytesToMd(memrayFormatSpec, bytes, options())
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Held 1\u{A0}KiB over 1 allocation (1\u{A0}KiB per allocation)${duration}.`,
+      `Leaked 1\u{A0}KiB over 1 allocation (1\u{A0}KiB per allocation)${duration}.`,
+    ])
+  })
+
   test(`measures the memory live at the peak and at the end`, () => {
     const md = convertBytesToMd(memrayFormatSpec, risesThenFalls, options())
 

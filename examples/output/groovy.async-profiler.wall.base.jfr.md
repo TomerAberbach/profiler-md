@@ -1,6 +1,6 @@
 # Wall clock sample profile
 
-Collected 2,686 samples.
+Collected 2,686 samples in a 4.44s recording.
 
 | Category          |     % | Wall clock samples |
 | ----------------- | ----: | -----------------: |

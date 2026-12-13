@@ -217,6 +217,27 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`states the time from the first sample to the last on each profile`, () => {
+    const md = convertBytesToMd(
+      systingFormatSpec,
+      makeSysting(
+        [
+          [`f`, 0, `work`],
+          [`s`, 0, [0]],
+          [`x`, 1, 0, 1, 500],
+          [`x`, 1, 0, 2, 3],
+        ],
+        { ...systingHeader, start_ts: 1_000_000_000, end_ts: 3_000_000_000 },
+      ),
+      normalizeProfileToMdOptions({}),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 500.0ms over 500 samples (1.0ms per sample) in a 2.00s recording (0.25 cores busy on average).`,
+      `Slept 3 times in a 2.00s recording.`,
+    ])
+  })
+
   test(`event type ids resolve through the header's legend`, () => {
     const md = convertBytesToMd(
       systingFormatSpec,

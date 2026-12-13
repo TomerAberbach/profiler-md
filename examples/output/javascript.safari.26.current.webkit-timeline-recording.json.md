@@ -1,6 +1,6 @@
 # CPU profile
 
-Spent 189.0ms over 190 samples (995.0µs per sample).
+Spent 189.0ms over 190 samples (995.0µs per sample) in a 6.55s recording.
 
 | Category         |     % |    Time | Samples |
 | ---------------- | ----: | ------: | ------: |

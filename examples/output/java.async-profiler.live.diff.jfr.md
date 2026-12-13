@@ -1,6 +1,6 @@
 # Allocated heap profile diff
 
-Allocated 37.1 GiB → 37.2 GiB (+153.038 MiB, +0.4%) over 75,577 → 75,882 samples (514 KiB per sample).
+Allocated 37.1 GiB → 37.2 GiB (+153.038 MiB, +0.4%) over 75,577 → 75,882 samples (514 KiB per sample) in a 7.37s → 7.74s recording.
 
 | Category         | Change |       Delta |             % |                Size |         Samples |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | --------------: |
@@ -2051,7 +2051,7 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 # Retained heap profile diff
 
-Retained 5.96 MiB → 10.9 MiB (+4.966 MiB, +83.3%) over 271 → 296 sampled objects (22.5 KiB → 37.8 KiB per sampled object).
+Retained 5.96 MiB → 10.9 MiB (+4.966 MiB, +83.3%) over 271 → 296 sampled objects (22.5 KiB → 37.8 KiB per sampled object) in a 7.37s → 7.74s recording.
 
 | Category         | Change |      Delta |             % |                Size | Sampled objects |
 | ---------------- | -----: | ---------: | ------------: | ------------------: | --------------: |

@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 680 MiB over 567 samples (1.2 MiB per sample).
+Allocated 680 MiB over 567 samples (1.2 MiB per sample) in a 4.32s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |

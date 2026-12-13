@@ -17,11 +17,14 @@ import {
   totalCallersTables,
 } from '../../testing.ts'
 import { countMetricOf } from '../metric.ts'
+import type { Metric } from '../metric.ts'
 import {
   BYTES_METRIC,
   INTERRUPTIBLE_SLEEPS_METRIC,
   MEGABYTES_METRIC,
   MICROSECONDS_METRIC,
+  MILLISECONDS_METRIC,
+  parseMetric,
   RETAINED_HEAP_METRIC,
 } from '../metrics.ts'
 import {
@@ -40,6 +43,11 @@ import {
  * contains a hidden frame.
  */
 const ELLIPSIS_NOTE = `\`…\` stands for omitted frames.`
+
+const CPU_MILLISECONDS_METRIC = parseMetric({
+  name: `cpu`,
+  unit: `milliseconds`,
+})
 
 /** A function that is only a caller in the profile. */
 const unsampled = { selfCount: 0, selfValues: [] }
@@ -75,6 +83,75 @@ describe(`formatCallStackProfile`, () => {
           Location: `<unknown>`,
         },
       ],
+    ])
+  })
+
+  test.each([
+    {
+      scenario: `the cores CPU time kept busy`,
+      metric: CPU_MILLISECONDS_METRIC,
+      values: [2000, 1000],
+      summary: `Spent 3.00s over 2 samples (1.50s per sample) in a 2.00s recording (1.50 cores busy on average).`,
+    },
+    {
+      scenario: `a nonzero number of cores that rounds to zero`,
+      metric: CPU_MILLISECONDS_METRIC,
+      values: [1, 1],
+      summary: `Spent 2.0ms over 2 samples (1.0ms per sample) in a 2.00s recording (<0.01 cores busy on average).`,
+    },
+    {
+      scenario: `no cores for CPU time with a negative value`,
+      metric: CPU_MILLISECONDS_METRIC,
+      values: [2000, -1000],
+      summary: `Spent 1.00s over 2 samples (500.0ms per sample) in a 2.00s recording.`,
+    },
+    {
+      scenario: `no cores for a metric other than CPU time`,
+      metric: BYTES_METRIC,
+      values: [512, 512],
+      summary: `Allocated 1\u{A0}KiB over 2 samples (512\u{A0}B per sample) in a 2.00s recording.`,
+    },
+  ])(
+    `states how long the recording lasted, and $scenario`,
+    ({ metric, values, summary }) => {
+      const md = convertCallStackProfile({
+        frames: [{ name: `work` }],
+        metrics: [metric],
+        duration: 2000,
+        observations: values.map(value => ({
+          values: [value],
+          frameIndices: [0],
+        })),
+      })
+
+      expect(summaryLines(md)).toStrictEqual([summary])
+    },
+  )
+
+  test.each([0, Infinity])(`states no recording of duration %d`, duration => {
+    const md = convertCallStackProfile({
+      frames: [{ name: `work` }],
+      metrics: [CPU_MILLISECONDS_METRIC],
+      duration,
+      observations: [{ values: [1], frameIndices: [0] }],
+    })
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 1.0ms over 1 sample (1.0ms per sample).`,
+    ])
+  })
+
+  test(`states how long the recording lasted alone when the counts measure nothing`, () => {
+    const md = convertCallStackProfile({
+      frames: [{ name: `work` }],
+      metrics: [MICROSECONDS_METRIC],
+      countMetric: null,
+      duration: 2000,
+      observations: [{ values: [300], frameIndices: [0] }],
+    })
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 0.3ms in a 2.00s recording.`,
     ])
   })
 
@@ -1024,6 +1101,76 @@ describe(`formatCallStackProfileDiff`, () => {
       ],
     ])
   })
+
+  test.each([
+    {
+      scenario: `both sides' durations`,
+      baseDuration: 1000,
+      currentDuration: 4000,
+      duration: `1.00s → 4.00s recording (2.00 → 0.50 cores busy on average)`,
+    },
+    {
+      scenario: `an unchanged duration once`,
+      baseDuration: 1000,
+      currentDuration: 1000,
+      duration: `1.00s recording (2.00 cores busy on average)`,
+    },
+    {
+      scenario: `a dash for a side with no duration`,
+      baseDuration: undefined,
+      currentDuration: 4000,
+      duration: `— → 4.00s recording (— → 0.50 cores busy on average)`,
+    },
+  ])(`states $scenario`, ({ baseDuration, currentDuration, duration }) => {
+    const profile = makeAggregatedCallStackProfile(
+      [CPU_MILLISECONDS_METRIC],
+      [{ name: `work`, selfCount: 2, selfValues: [2000] }],
+    )
+
+    const md = callStackProfileDiffToMd(
+      { ...profile, duration: baseDuration },
+      { ...profile, duration: currentDuration },
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 2.00s over 2 samples (1.00s per sample) in a ${duration}.`,
+    ])
+  })
+
+  test.each([
+    {
+      side: `base`,
+      baseMetric: CPU_MILLISECONDS_METRIC,
+      currentMetric: MILLISECONDS_METRIC,
+      cores: `2.00 → —`,
+    },
+    {
+      side: `current`,
+      baseMetric: MILLISECONDS_METRIC,
+      currentMetric: CPU_MILLISECONDS_METRIC,
+      cores: `— → 2.00`,
+    },
+  ])(
+    `states busy cores for the $side alone when only its time is CPU time`,
+    ({ baseMetric, currentMetric, cores }) => {
+      const profileOf = (metric: Metric) => ({
+        ...makeAggregatedCallStackProfile(
+          [metric],
+          [{ name: `work`, selfCount: 2, selfValues: [2000] }],
+        ),
+        duration: 1000,
+      })
+
+      const md = callStackProfileDiffToMd(
+        profileOf(baseMetric),
+        profileOf(currentMetric),
+      )
+
+      expect(summaryLines(md)).toStrictEqual([
+        `Spent 2.00s over 2 samples (1.00s per sample) in a 1.00s recording (${cores} cores busy on average).`,
+      ])
+    },
+  )
 
   test(`states the change in the counts of a profile with no metrics`, () => {
     const profileOf = (selfCount: number) =>

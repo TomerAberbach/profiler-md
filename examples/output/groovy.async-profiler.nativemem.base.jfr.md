@@ -1,6 +1,6 @@
 # Allocated native memory profile
 
-Allocated 1.3 GiB over 8,454 sampled allocations (161 KiB per sampled allocation).
+Allocated 1.3 GiB over 8,454 sampled allocations (161 KiB per sampled allocation) in a 4.78s recording.
 
 | Category |      % |    Size | Sampled allocations |
 | -------- | -----: | ------: | ------------------: |

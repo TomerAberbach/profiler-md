@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 5,393 samples.
+Collected 5,393 samples in an 8.17s recording.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
@@ -2707,7 +2707,7 @@ Common call stack: `runWorker(ForkJoinPool$WorkQueue)` (`java.util.concurrent.Fo
 
 # Allocated heap profile
 
-Allocated 36.9 GiB over 75,277 samples (514 KiB per sample).
+Allocated 36.9 GiB over 75,277 samples (514 KiB per sample) in an 8.17s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -3885,7 +3885,7 @@ Common call stack: `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLeve
 
 # Lock contention profile
 
-Blocked 1.2ms over 23 contentions (52.2µs per contention).
+Blocked 1.2ms over 23 contentions (52.2µs per contention) in an 8.17s recording.
 
 | Category         |     % |   Time | Contentions |
 | ---------------- | ----: | -----: | ----------: |

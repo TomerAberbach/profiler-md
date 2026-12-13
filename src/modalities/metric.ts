@@ -8,6 +8,8 @@ export type Metric = (
 
       /** The number of milliseconds this time unit takes up. */
       milliseconds: number
+
+      clock: MetricClock
     }
   | {
       type: `size`
@@ -35,7 +37,17 @@ export type Metric = (
   improvement: MetricImprovement
 }
 
+export type TimeMetric = Extract<Metric, { type: `time` }>
 export type CountMetric = Extract<Metric, { type: `count` }>
+
+/**
+ * Which clock the profiler states it measured a time with.
+ *
+ * Every core adds to CPU time at once, and a waiting thread adds nothing. Wall
+ * time passes whether or not a thread runs. A metric titled "CPU" can have an
+ * `unknown` clock, because V8's CPU profiles include idle time.
+ */
+export type MetricClock = `cpu` | `wall` | `unknown`
 
 /**
  * Which direction of change in a metric's value is an improvement.
@@ -191,7 +203,8 @@ export const matchDiffedMetric = (
 /**
  * Metrics that disagree on which direction is an improvement are unequal
  * whatever their units, because a diff pairing them would rank every change by
- * one side's direction alone.
+ * one side's direction alone. Metrics that differ only in their clock are equal,
+ * because one profiler can state the clock for one input and not for another.
  */
 export const metricsEqual = (left: Metric, right: Metric): boolean => {
   if (

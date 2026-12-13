@@ -1,6 +1,6 @@
 # CPU profile diff
 
-Spent 12.01s (+5.00ms, ~0%) over 12,005 → 12,010 samples (1.0ms per sample).
+Spent 12.01s (+5.00ms, ~0%) over 12,005 → 12,010 samples (1.0ms per sample) in a 12.00s recording (1.00 cores busy on average).
 
 | Category | Change |    Delta |           % |            Time |         Samples |
 | -------- | -----: | -------: | ----------: | --------------: | --------------: |
@@ -1402,7 +1402,7 @@ Common call stack: `POOL_thread` (`pool.c`) ← `unknown (libc.so.6)` ← `unkno
 
 # Uninterruptible sleep profile diff
 
-Slept 7 → 8 times (+1 time, +14.3%).
+Slept 7 → 8 times (+1 time, +14.3%) in a 12.00s recording.
 
 | Category | Change | Delta |      % | Sleeps |
 | -------- | -----: | ----: | -----: | -----: |
@@ -1886,7 +1886,7 @@ Call stacks with the largest decrease in uninterruptible sleeps entered in their
 
 # Interruptible sleep profile diff
 
-Slept 154 → 235 times (+81 times, +52.6%).
+Slept 154 → 235 times (+81 times, +52.6%) in a 12.00s recording.
 
 | Category | Change | Delta |      % |    Sleeps |
 | -------- | -----: | ----: | -----: | --------: |

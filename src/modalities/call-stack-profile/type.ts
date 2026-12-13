@@ -31,6 +31,13 @@ export type CallStackProfile = {
    */
   countMetric: Metric | null
 
+  /**
+   * How many milliseconds elapsed while the profiler recorded, where the format
+   * records it. Profiles of one input share it. The Markdown leaves out a
+   * duration that is 0 or not finite.
+   */
+  duration?: number
+
   /** Consumed lazily. */
   observations: Iterable<Observation>
 

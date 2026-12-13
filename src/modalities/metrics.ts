@@ -2,8 +2,10 @@ import { countMetricOf, metricWithPhrases } from './metric.ts'
 import type {
   CountMetric,
   Metric,
+  MetricClock,
   MetricImprovement,
   MetricPhrases,
+  TimeMetric,
 } from './metric.ts'
 import { nameOrUnnamed } from './name.ts'
 
@@ -27,9 +29,10 @@ export const qualifiedSamples = (qualifier: string): CountMetric =>
     columnNoun: `${qualifier} samples`,
   })
 
-const timeMetric = (milliseconds: number): Metric => ({
+const timeMetric = (milliseconds: number): TimeMetric => ({
   type: `time`,
   milliseconds,
+  clock: `unknown`,
   improvement: `decrease`,
   phrases: {
     titleNoun: `CPU`,
@@ -45,16 +48,24 @@ export const MICROSECONDS_METRIC = timeMetric(0.001)
 export const MILLISECONDS_METRIC = timeMetric(1)
 export const SECONDS_METRIC = timeMetric(1000)
 
+export const CPU_TIME_METRIC: TimeMetric = {
+  ...NANOSECONDS_METRIC,
+  clock: `cpu`,
+}
+
 /**
  * Wall-clock time, named because a bare time unit titles a profile `sampling`.
  */
-export const WALL_TIME_METRIC: Metric = metricWithPhrases(MICROSECONDS_METRIC, {
-  titleNoun: `wall time`,
-  pastParticipleVerbPhrase: `wall time spent`,
-})
+export const WALL_TIME_METRIC: TimeMetric = metricWithPhrases(
+  { ...MICROSECONDS_METRIC, clock: `wall` },
+  {
+    titleNoun: `wall time`,
+    pastParticipleVerbPhrase: `wall time spent`,
+  },
+)
 
-export const THREAD_PARK_TIME_METRIC: Metric = metricWithPhrases(
-  NANOSECONDS_METRIC,
+export const THREAD_PARK_TIME_METRIC: TimeMetric = metricWithPhrases(
+  { ...NANOSECONDS_METRIC, clock: `wall` },
   {
     titleNoun: `thread park`,
     pastTenseVerb: `parked`,
@@ -62,8 +73,8 @@ export const THREAD_PARK_TIME_METRIC: Metric = metricWithPhrases(
   },
 )
 
-export const LOCK_CONTENTION_TIME_METRIC: Metric = metricWithPhrases(
-  NANOSECONDS_METRIC,
+export const LOCK_CONTENTION_TIME_METRIC: TimeMetric = metricWithPhrases(
+  { ...NANOSECONDS_METRIC, clock: `wall` },
   {
     titleNoun: `lock contention`,
     pastTenseVerb: `blocked`,
@@ -72,11 +83,14 @@ export const LOCK_CONTENTION_TIME_METRIC: Metric = metricWithPhrases(
 )
 
 /** Time spent blocked in contention, as Go's block and mutex profiles record. */
-const CONTENTION_TIME_METRIC: Metric = metricWithPhrases(NANOSECONDS_METRIC, {
-  titleNoun: `contention`,
-  pastTenseVerb: `blocked`,
-  pastParticipleVerbPhrase: `time blocked`,
-})
+const CONTENTION_TIME_METRIC: TimeMetric = metricWithPhrases(
+  { ...NANOSECONDS_METRIC, clock: `wall` },
+  {
+    titleNoun: `contention`,
+    pastTenseVerb: `blocked`,
+    pastParticipleVerbPhrase: `time blocked`,
+  },
+)
 
 const sizeMetric = (bytes: number): Metric => ({
   type: `size`,
@@ -217,10 +231,25 @@ export const parseMetric = ({
       pastParticipleVerbPhrase: `${noun} recorded`,
     },
   }
-  const phrases = NAME_PHRASES.get(metric.type)?.get(name.toLowerCase())
   return {
-    ...(phrases ? metricWithPhrases(metric, phrases) : metric),
+    ...namedMetric(metric, name.toLowerCase()),
     improvement: improvement ?? metric.improvement,
+  }
+}
+
+/** The metric with what its lowercase name states beyond its unit. */
+const namedMetric = (metric: Metric, name: string): Metric => {
+  switch (metric.type) {
+    case `time`: {
+      const named = TIME_NAMES.get(name)
+      return named
+        ? metricWithPhrases({ ...metric, clock: named.clock }, named.phrases)
+        : metric
+    }
+    case `size`:
+      return metricWithPhrases(metric, SIZE_NAMES.get(name)?.phrases ?? {})
+    case `count`:
+      return metric
   }
 }
 
@@ -286,36 +315,35 @@ const UNIT_METRICS: ReadonlyMap<string, Metric> = new Map<string, Metric>([
 ])
 
 /**
- * The phrases for the metric names profilers write, for a name that states
- * more than its unit does (e.g. `alloc_space` states what the bytes are). Add a
- * name when a committed input writes it and its unit's default phrases misstate
- * it. Keyed by the metric type the phrases fit, so a name matches only the
- * units of that type. Within that type it matches every unit (e.g.
- * `alloc_space` in kilobytes keeps kilobytes).
+ * The clock and the phrases for the names profilers write for a time, for a name
+ * that states more than its unit does (e.g. `wall` states what the nanoseconds
+ * are). Add a name when a committed input writes it and its unit's defaults
+ * misstate it. A name matches every time unit (e.g. `wall` in milliseconds keeps
+ * milliseconds).
  */
-const NAME_PHRASES: ReadonlyMap<
-  Metric[`type`],
-  ReadonlyMap<string, Partial<MetricPhrases>>
-> = new Map([
-  [
-    `time`,
-    new Map<string, Partial<MetricPhrases>>([
-      // A name that is only a time unit states nothing about what was
-      // measured, so call it a "sampling" profile.
-      ...[...UNIT_METRICS]
-        .filter(([, metric]) => metric.type === `time`)
-        .map(([alias]) => [alias, { titleNoun: `sampling` }] as const),
-      [`block_time`, LOCK_CONTENTION_TIME_METRIC.phrases],
-      [`delay`, CONTENTION_TIME_METRIC.phrases],
-      [`wall`, WALL_TIME_METRIC.phrases],
-    ]),
-  ],
-  [
-    `size`,
-    new Map<string, Partial<MetricPhrases>>([
-      [`alloc_space`, ALLOCATED_HEAP_METRIC.phrases],
-      [`inuse_space`, RETAINED_HEAP_METRIC.phrases],
-      [`space`, SAMPLED_HEAP_METRIC.phrases],
-    ]),
-  ],
+const TIME_NAMES: ReadonlyMap<string, TimeName> = new Map<string, TimeName>([
+  // A name that is only a time unit states nothing about what was measured, so
+  // call it a "sampling" profile.
+  ...[...UNIT_METRICS]
+    .filter(([, metric]) => metric.type === `time`)
+    .map(
+      ([alias]) =>
+        [
+          alias,
+          { clock: `unknown`, phrases: { titleNoun: `sampling` } },
+        ] as const,
+    ),
+  [`block_time`, LOCK_CONTENTION_TIME_METRIC],
+  [`cpu`, CPU_TIME_METRIC],
+  [`delay`, CONTENTION_TIME_METRIC],
+  [`wall`, WALL_TIME_METRIC],
+])
+
+type TimeName = { clock: MetricClock; phrases: Partial<MetricPhrases> }
+
+/** Like {@link TIME_NAMES}, for the names profilers write for a size. */
+const SIZE_NAMES: ReadonlyMap<string, { phrases: MetricPhrases }> = new Map([
+  [`alloc_space`, ALLOCATED_HEAP_METRIC],
+  [`inuse_space`, RETAINED_HEAP_METRIC],
+  [`space`, SAMPLED_HEAP_METRIC],
 ])

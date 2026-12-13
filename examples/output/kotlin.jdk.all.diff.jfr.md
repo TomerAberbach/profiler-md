@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 113 → 72 samples (-41 samples, -36.3%).
+Collected 113 → 72 samples (-41 samples, -36.3%) in a 7.06s → 4.24s recording.
 
 | Category         | Change | Delta |             % | Samples |
 | ---------------- | -----: | ----: | ------------: | ------: |
@@ -2279,7 +2279,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Native method sample profile diff
 
-Collected 63 → 45 samples (-18 samples, -28.6%).
+Collected 63 → 45 samples (-18 samples, -28.6%) in a 7.06s → 4.24s recording.
 
 | Category         | Change | Delta |      % | Native method samples |
 | ---------------- | -----: | ----: | -----: | --------------------: |
@@ -3341,7 +3341,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Allocated heap profile diff
 
-Allocated 682 MiB → 681 MiB (-665.992 KiB, -0.1%) over 1,043 → 868 samples (670 KiB → 804 KiB per sample).
+Allocated 682 MiB → 681 MiB (-665.992 KiB, -0.1%) over 1,043 → 868 samples (670 KiB → 804 KiB per sample) in a 7.06s → 4.24s recording.
 
 | Category         | Change |       Delta |             % |                Size |   Samples |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | --------: |
@@ -5768,7 +5768,7 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 # Retained heap profile diff
 
-Retained 18.3 MiB → 19.2 MiB (+902.414 KiB, +4.8%) over 195 → 203 sampled objects (96.3 KiB → 96.9 KiB per sampled object).
+Retained 18.3 MiB → 19.2 MiB (+902.414 KiB, +4.8%) over 195 → 203 sampled objects (96.3 KiB → 96.9 KiB per sampled object) in a 7.06s → 4.24s recording.
 
 | Category         | Change |        Delta |             % |               Size | Sampled objects |
 | ---------------- | -----: | -----------: | ------------: | -----------------: | --------------: |
@@ -7410,7 +7410,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Lock contention profile diff
 
-Blocked 1.42s → 1.20s (-220.12ms, -15.5%) over 1,112 → 1,026 contentions (1.3ms → 1.2ms per contention).
+Blocked 1.42s → 1.20s (-220.12ms, -15.5%) over 1,112 → 1,026 contentions (1.3ms → 1.2ms per contention) in a 7.06s → 4.24s recording.
 
 | Category         | Change |     Delta |             % |          Time |   Contentions |
 | ---------------- | -----: | --------: | ------------: | ------------: | ------------: |
@@ -8784,7 +8784,7 @@ Common call stack: `generateFile(JvmBackendContext, IrFile, List, boolean)` (`or
 
 # Thread park profile diff
 
-Parked 2.43s → 1.82s (-602.14ms, -24.8%) over 39 → 41 parks (62.2ms → 44.5ms per park).
+Parked 2.43s → 1.82s (-602.14ms, -24.8%) over 39 → 41 parks (62.2ms → 44.5ms per park) in a 7.06s → 4.24s recording.
 
 | Category         | Change |     Delta |      % |          Time |   Parks |
 | ---------------- | -----: | --------: | -----: | ------------: | ------: |

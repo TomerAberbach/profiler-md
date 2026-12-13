@@ -191,6 +191,52 @@ describe(`convert`, () => {
     ])
   })
 
+  test.each([
+    { scenario: `consecutive chunks`, secondStart: 12, duration: `3.50s` },
+    { scenario: `overlapping chunks`, secondStart: 11, duration: `2.50s` },
+    { scenario: `a chunk within another`, secondStart: 10, duration: `2.00s` },
+    {
+      scenario: `chunks with a gap between`,
+      secondStart: 20,
+      duration: `3.50s`,
+    },
+    { scenario: `chunks out of order`, secondStart: 5, duration: `3.50s` },
+  ])(
+    `states the time $scenario cover on each kind's profile`,
+    ({ secondStart, duration }) => {
+      const recording = {
+        methods: [{ name: `run`, className: `com.example.A` }],
+        stackTraces: [{ frames: [{ method: 0 }] }],
+        events: [
+          { type: `cpu` as const, stack: 0 },
+          { type: `alloc` as const, stack: 0, value: 1024 },
+        ],
+      }
+
+      const md = convertBytesToMd(
+        jfrFormatSpec,
+        concatUint8Arrays([
+          makeJfr({
+            ...recording,
+            startNanos: 10_000_000_000,
+            durationNanos: 2_000_000_000,
+          }),
+          makeJfr({
+            ...recording,
+            startNanos: secondStart * 1_000_000_000,
+            durationNanos: 1_500_000_000,
+          }),
+        ]),
+        options,
+      )
+
+      expect(summaryLines(md)).toStrictEqual([
+        `Collected 2 samples in a ${duration} recording.`,
+        `Allocated 2\u{A0}KiB over 2 samples (1\u{A0}KiB per sample) in a ${duration} recording.`,
+      ])
+    },
+  )
+
   test(`live-object samples are measured by retained bytes`, () => {
     const bytes = makeJfr({
       methods: [

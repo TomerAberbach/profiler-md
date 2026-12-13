@@ -274,6 +274,32 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`states the duration on each profile split from the input`, () => {
+    const data = makePprof({
+      valueTypes: [
+        { type: `alloc_objects`, unit: `count` },
+        { type: `alloc_space`, unit: `bytes` },
+        { type: `inuse_objects`, unit: `count` },
+        { type: `inuse_space`, unit: `bytes` },
+      ],
+      functions: [{ id: 1, name: `funcA` }],
+      locations: [{ id: 1, lines: [{ functionId: 1, line: 5 }] }],
+      samples: [{ locationIds: [1], values: [8, 4096, 2, 512] }],
+      durationNanos: 4_000_000_000,
+    })
+
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      data,
+      normalizeProfileToMdOptions({}),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Allocated 4\u{A0}KiB over 8 objects (512\u{A0}B per object) in a 4.00s recording.`,
+      `Retained 512\u{A0}B over 2 objects (256\u{A0}B per object) in a 4.00s recording.`,
+    ])
+  })
+
   test(`splits a count the prefixes pair with no metric into a profile of its own`, () => {
     const data = makePprof({
       valueTypes: [

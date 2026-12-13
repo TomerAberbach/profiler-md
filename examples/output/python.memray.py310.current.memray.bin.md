@@ -1,6 +1,6 @@
 # Peak memory profile
 
-Held 66.3 MiB over 28,443 allocations (2.39 KiB per allocation).
+Held 66.3 MiB over 28,443 allocations (2.39 KiB per allocation) in a 3.99s recording.
 
 | Category         |     % |     Size | Allocations |
 | ---------------- | ----: | -------: | ----------: |
@@ -1382,7 +1382,7 @@ Common call stack: `run_module` (`/usr/local/lib/python3.10/runpy.py:199`) ← `
 
 # Leaked memory profile
 
-Leaked 58.7 MiB over 27,468 allocations (2.19 KiB per allocation).
+Leaked 58.7 MiB over 27,468 allocations (2.19 KiB per allocation) in a 3.99s recording.
 
 | Category         |     % |     Size | Allocations |
 | ---------------- | ----: | -------: | ----------: |

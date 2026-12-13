@@ -190,6 +190,49 @@ describe(`convert`, () => {
     ])
   })
 
+  test.each([
+    {
+      scenario: `its start to its end`,
+      discontinuities: [],
+      duration: `6.00s`,
+    },
+    {
+      scenario: `its start to its end without the time it was stopped`,
+      discontinuities: [{ startTime: 12, endTime: 13.5 }],
+      duration: `4.50s`,
+    },
+    {
+      scenario: `its start to its end when it recorded nothing after resuming`,
+      discontinuities: [{ startTime: 16, endTime: 20 }],
+      duration: `6.00s`,
+    },
+  ])(`states the time from $scenario`, ({ discontinuities, duration }) => {
+    const { version, recording } = makeWebKitRecording({
+      sampleStackTraces: [
+        { stackFrames: [makeWebKitStackFrame({ name: `work`, url: `` })] },
+      ],
+      sampleDurations: [0.01],
+    })
+
+    const md = convertJsonToMd(
+      webkitTimelineRecordingFormatSpec,
+      {
+        version,
+        recording: {
+          ...recording,
+          startTime: 10,
+          endTime: 16,
+          discontinuities,
+        },
+      },
+      normalizeProfileToMdOptions({}),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Spent 10.0ms over 1 sample (10.0ms per sample) in a ${duration} recording.`,
+    ])
+  })
+
   test(`counts a sample with no frames`, () => {
     const recording = makeWebKitRecording({
       sampleStackTraces: [

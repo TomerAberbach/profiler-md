@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 67 samples.
+Collected 67 samples in a 5.11s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1065,7 +1065,7 @@ Common call stack: `exec(PrintStream, Services, MessageRenderer, String[])` (`or
 
 # Native method sample profile
 
-Collected 66 samples.
+Collected 66 samples in a 5.11s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |

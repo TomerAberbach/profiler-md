@@ -1,6 +1,6 @@
 # Retained heap profile
 
-Retained 2.36 MiB over 9 sampled objects (268 KiB per sampled object).
+Retained 2.36 MiB over 9 sampled objects (268 KiB per sampled object) in a 6.94s recording.
 
 | Category         |      % |     Size | Sampled objects |
 | ---------------- | -----: | -------: | --------------: |

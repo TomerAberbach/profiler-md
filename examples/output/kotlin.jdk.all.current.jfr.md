@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 72 samples.
+Collected 72 samples in a 4.24s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
@@ -1126,7 +1126,7 @@ Common call stack: `main(String[])` (`org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
 
 # Native method sample profile
 
-Collected 45 samples.
+Collected 45 samples in a 4.24s recording.
 
 | Category         |      % | Native method samples |
 | ---------------- | -----: | --------------------: |
@@ -1670,7 +1670,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Allocated heap profile
 
-Allocated 681 MiB over 868 samples (804 KiB per sample).
+Allocated 681 MiB over 868 samples (804 KiB per sample) in a 4.24s recording.
 
 | Category         |     % |     Size | Samples |
 | ---------------- | ----: | -------: | ------: |
@@ -2934,7 +2934,7 @@ Call stacks with the most bytes allocated in their leaf frame.
 
 # Retained heap profile
 
-Retained 19.2 MiB over 203 sampled objects (96.9 KiB per sampled object).
+Retained 19.2 MiB over 203 sampled objects (96.9 KiB per sampled object) in a 4.24s recording.
 
 | Category         |     % |     Size | Sampled objects |
 | ---------------- | ----: | -------: | --------------: |
@@ -3910,7 +3910,7 @@ Common call stack: `run(String[])` (`org.jetbrains.kotlin.preloading.Preloader`)
 
 # Lock contention profile
 
-Blocked 1.20s over 1,026 contentions (1.2ms per contention).
+Blocked 1.20s over 1,026 contentions (1.2ms per contention) in a 4.24s recording.
 
 | Category         |     % |  Time | Contentions |
 | ---------------- | ----: | ----: | ----------: |
@@ -4713,7 +4713,7 @@ Common call stack: `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFacto
 
 # Thread park profile
 
-Parked 1.82s over 41 parks (44.5ms per park).
+Parked 1.82s over 41 parks (44.5ms per park) in a 4.24s recording.
 
 | Category         |      % |  Time | Parks |
 | ---------------- | -----: | ----: | ----: |

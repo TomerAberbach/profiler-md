@@ -1,6 +1,6 @@
 # CPU profile
 
-Spent 12.01s over 12,010 samples (1.0ms per sample).
+Spent 12.01s over 12,010 samples (1.0ms per sample) in a 12.00s recording (1.00 cores busy on average).
 
 | Category |     % |   Time | Samples |
 | -------- | ----: | -----: | ------: |
@@ -789,7 +789,7 @@ Call stacks with the most time spent in their leaf frame.
 
 # Uninterruptible sleep profile
 
-Slept 8 times.
+Slept 8 times in a 12.00s recording.
 
 | Category |      % | Sleeps |
 | -------- | -----: | -----: |
@@ -1198,7 +1198,7 @@ Call stacks with the most uninterruptible sleeps entered in their leaf frame.
 
 # Interruptible sleep profile
 
-Slept 235 times.
+Slept 235 times in a 12.00s recording.
 
 | Category |      % | Sleeps |
 | -------- | -----: | -----: |

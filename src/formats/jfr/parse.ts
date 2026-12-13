@@ -71,6 +71,7 @@ const jfrToProfiles = ({
   isAsyncProfiler,
   metriclessKinds,
   unsampledKinds,
+  duration,
 }: Jfr): CallStackProfile[] => {
   // Methods are a dense table whose index is the method id.
   const frames = methods.map(methodToStackFrame)
@@ -104,6 +105,7 @@ const jfrToProfiles = ({
       countMetric: unsampledKinds.has(kind)
         ? unsampledCountMetric
         : countMetric,
+      duration,
       observations: kindObservations(kindEvents, metric, stackTraces),
     })
   }
@@ -232,6 +234,9 @@ type Jfr = {
    * async-profiler states its native memory interval from v4.2.
    */
   unsampledKinds: Set<JfrSampleKind>
+
+  /** Milliseconds. */
+  duration: number
 }
 
 /** A Java method observed in a stack frame, resolved via the constant pools. */
@@ -514,6 +519,9 @@ class JfrParser {
   // Accumulated across all chunks, indexed by global sequential IDs.
   #isAsyncProfiler = false
   #recordsEveryMalloc: boolean | undefined
+
+  /** When each chunk read started and how long it lasted, in nanoseconds. */
+  readonly #chunkPeriods: ChunkPeriod[] = []
   readonly #methods: JfrMethod[] = []
   readonly #methodIndexByIdentity = new Map<string, number>()
   readonly #stackInterner = new HashInterner<JfrStackTrace, JfrStackTrace>(
@@ -587,6 +595,11 @@ class JfrParser {
       this.#recordTally.skipped(`chunk`, skipReason)
       return
     }
+    // A skipped chunk's period is left out along with its events.
+    this.#chunkPeriods.push({
+      start: this.#readInt64(START_TIME_FIELD),
+      duration: this.#readInt64(DURATION_FIELD),
+    })
     const { pools, stackPool, rawEvents } = this.#readChunkBody()
     this.#resolve(pools, stackPool, rawEvents)
   }
@@ -608,6 +621,7 @@ class JfrParser {
       isAsyncProfiler: this.#isAsyncProfiler,
       metriclessKinds: this.#metriclessKinds,
       unsampledKinds: new Set(this.#recordsEveryMalloc ? [`nativemem`] : []),
+      duration: coveredDuration(this.#chunkPeriods) / 1e6,
     }
   }
 
@@ -1290,6 +1304,28 @@ class JfrParser {
   }
 }
 
+type ChunkPeriod = { start: number; duration: number }
+
+/**
+ * Returns how long at least one of the periods covers.
+ *
+ * The JDK's chunks cover consecutive periods, but `asprof --jfrsync` appends a
+ * chunk covering the same period as the JDK's chunks before it:
+ * https://github.com/async-profiler/async-profiler/blob/master/src/flightRecorder.cpp
+ */
+const coveredDuration = (periods: readonly ChunkPeriod[]): number => {
+  let covered = 0
+  let coveredUntil = -Infinity
+  for (const { start, duration } of periods.toSorted(
+    (period1, period2) => period1.start - period2.start,
+  )) {
+    const end = start + duration
+    covered += Math.max(0, end - Math.max(start, coveredUntil))
+    coveredUntil = Math.max(coveredUntil, end)
+  }
+  return covered
+}
+
 /**
  * Resolves one chunk's constant-pool references into the global sequential
  * indices accumulated across every chunk. Methods and stacks recur across
@@ -1581,6 +1617,8 @@ const CHUNK_HEADER_SIZE = 68
 /** Byte offsets of the chunk header fields this parser reads. */
 const CHUNK_SIZE_FIELD = 8
 const METADATA_OFFSET_FIELD = 24
+const START_TIME_FIELD = 32
+const DURATION_FIELD = 40
 const FREQUENCY_FIELD = 56
 
 /** Reserved event type IDs present in every chunk. */

@@ -14,6 +14,7 @@ export const makePprof = ({
   mappings = [],
   locations,
   samples,
+  durationNanos = 0,
 }: {
   valueTypes?: { type: string; unit: string }[]
   functions: {
@@ -36,12 +37,14 @@ export const makePprof = ({
     lines: { functionId: number | bigint; line: number }[]
   }[]
   samples: { locationIds: (number | bigint)[]; values: number[] }[]
+  durationNanos?: number
 }): Uint8Array => {
   const stringTable = new StringTable()
   const stringIndex = (string: string) => BigInt(stringTable.dedup(string))
 
   const profile = new Profile({
     stringTable,
+    durationNanos,
     sampleType: valueTypes.map(
       ({ type, unit }) =>
         new ValueType({ type: stringIndex(type), unit: stringIndex(unit) }),

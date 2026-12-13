@@ -1,6 +1,6 @@
 # Allocated heap profile diff
 
-Allocated 1.61 GiB → 1.66 GiB (+52.785 MiB, +3.2%) over 3,299 → 3,404 samples (512 KiB → 513 KiB per sample).
+Allocated 1.61 GiB → 1.66 GiB (+52.785 MiB, +3.2%) over 3,299 → 3,404 samples (512 KiB → 513 KiB per sample) in a 5.22s → 5.16s recording.
 
 | Category         | Change |       Delta |             % |                Size |       Samples |
 | ---------------- | -----: | ----------: | ------------: | ------------------: | ------------: |
@@ -1457,7 +1457,7 @@ Common call stack: `execute()` (`org.codenarc.CodeNarcRunner`) ← `invokeVirtua
 
 # Retained heap profile diff
 
-Retained 92.6 KiB → 1.09 MiB (+1,019.523 KiB, +1100.6%) over 371 → 367 sampled objects (256 B → 3.03 KiB per sampled object).
+Retained 92.6 KiB → 1.09 MiB (+1,019.523 KiB, +1100.6%) over 371 → 367 sampled objects (256 B → 3.03 KiB per sampled object) in a 5.22s → 5.16s recording.
 
 | Category         |   Change |        Delta |              % |                Size | Sampled objects |
 | ---------------- | -------: | -----------: | -------------: | ------------------: | --------------: |

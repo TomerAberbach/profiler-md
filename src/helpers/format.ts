@@ -125,6 +125,13 @@ export const formatPercent = (fraction: number): string => {
 export const formatArrow = (left: string, right: string): string =>
   left === right ? left : `${left} → ${right}`
 
+/** The article before a number in prose, e.g. "a 7.58s recording". */
+export const indefiniteArticleOf = (formattedNumber: string): `a` | `an` =>
+  STARTS_WITH_VOWEL_SOUND.test(formattedNumber) ? `an` : `a`
+
+/** Eight, eleven, eighteen, and the eighties and eight hundreds. */
+const STARTS_WITH_VOWEL_SOUND = /^(?:8|1[18](?!\d))/u
+
 export const formatConjunction = (strings: Iterable<string>): string =>
   conjunctionFormat().format(strings)
 

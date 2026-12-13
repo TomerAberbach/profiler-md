@@ -1,6 +1,6 @@
 # Allocated heap profile
 
-Allocated 59.8 MiB over 1,127,628 objects (55.6 B per object).
+Allocated 59.8 MiB over 1,127,628 objects (55.6 B per object) in a 4.01s recording.
 
 | Category         |      % |     Size |   Objects |
 | ---------------- | -----: | -------: | --------: |
@@ -703,7 +703,7 @@ Call stacks with the most bytes allocated in their leaf frame.
 
 # Retained heap profile
 
-Retained -37.9 MiB over -976,326 objects (40.7 B per object).
+Retained -37.9 MiB over -976,326 objects (40.7 B per object) in a 4.01s recording.
 
 | Category         |      % |      Size |  Objects |
 | ---------------- | -----: | --------: | -------: |

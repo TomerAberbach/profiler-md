@@ -6,6 +6,7 @@ import {
   formatMilliseconds,
   formatMillisecondsDelta,
   formatPercent,
+  indefiniteArticleOf,
 } from './format.ts'
 
 test.each([
@@ -76,4 +77,18 @@ test.each([
   [1, `100.0%`],
 ])(`formatPercent formats %f as %s`, (fraction, expected) => {
   expect(formatPercent(fraction)).toBe(expected)
+})
+
+test.each([
+  [`7.58s`, `a`],
+  [`8.35s`, `an`],
+  [`11.00s`, `an`],
+  [`18.2ms`, `an`],
+  [`1.80s`, `a`],
+  [`110.0ms`, `a`],
+  [`180.0ms`, `a`],
+  [`800.0ms`, `an`],
+  [`0.8ms`, `a`],
+])(`indefiniteArticleOf %s is %s`, (formattedNumber, expected) => {
+  expect(indefiniteArticleOf(formattedNumber)).toBe(expected)
 })

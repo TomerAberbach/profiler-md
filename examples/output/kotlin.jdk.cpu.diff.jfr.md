@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Collected 67 samples.
+Collected 67 samples in a 5.11s → 4.44s recording.
 
 | Category         | Change | Delta |             % | Samples |
 | ---------------- | -----: | ----: | ------------: | ------: |
@@ -2037,7 +2037,7 @@ Common call stack: `exec(PrintStream, Services, MessageRenderer, String[])` (`or
 
 # Native method sample profile diff
 
-Collected 66 → 68 samples (+2 samples, +3.0%).
+Collected 66 → 68 samples (+2 samples, +3.0%) in a 5.11s → 4.44s recording.
 
 | Category         | Change | Delta |      % | Native method samples |
 | ---------------- | -----: | ----: | -----: | --------------------: |

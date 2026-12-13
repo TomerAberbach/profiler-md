@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import {
   ALLOCATED_HEAP_METRIC,
   BYTES_METRIC,
+  CPU_TIME_METRIC,
   LOCK_CONTENTION_TIME_METRIC,
   NANOSECONDS_METRIC,
   parseMetric,
@@ -17,7 +18,7 @@ describe(`parseMetric`, () => {
     { name: `space`, unit: `bytes`, expected: SAMPLED_HEAP_METRIC },
     { name: `foo`, unit: `bytes`, expected: BYTES_METRIC },
     { name: `foo`, unit: `nanoseconds`, expected: NANOSECONDS_METRIC },
-    { name: `cpu`, unit: `nanoseconds`, expected: NANOSECONDS_METRIC },
+    { name: `cpu`, unit: `nanoseconds`, expected: CPU_TIME_METRIC },
     { name: `wall`, unit: `microseconds`, expected: WALL_TIME_METRIC },
     {
       name: `block_time`,

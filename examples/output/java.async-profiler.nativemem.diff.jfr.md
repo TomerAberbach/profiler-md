@@ -1,6 +1,6 @@
 # Allocated native memory profile diff
 
-Allocated 167 MiB → 162 MiB (-4.394 MiB, -2.6%) over 674 → 675 sampled allocations (254 KiB → 247 KiB per sampled allocation).
+Allocated 167 MiB → 162 MiB (-4.394 MiB, -2.6%) over 674 → 675 sampled allocations (254 KiB → 247 KiB per sampled allocation) in a 7.48s → 7.87s recording.
 
 | Category | Change |      Delta |      % |              Size | Sampled allocations |
 | -------- | -----: | ---------: | -----: | ----------------: | ------------------: |

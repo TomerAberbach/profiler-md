@@ -1,6 +1,6 @@
 # Lock contention profile
 
-Blocked 3.6ms over 45 contentions (79.9µs per contention).
+Blocked 3.6ms over 45 contentions (79.9µs per contention) in a 4.67s recording.
 
 | Category         |      % |  Time | Contentions |
 | ---------------- | -----: | ----: | ----------: |

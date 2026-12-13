@@ -20,7 +20,5 @@ export const systingHeader = {
     '2': `interruptible_sleep`,
   },
   stack_order: `leaf_first`,
-  start_ts: 1_000_000_000,
-  end_ts: 2_000_000_000,
   system: { sysname: `Linux`, release: `6.12.0`, machine: `x86_64` },
 }

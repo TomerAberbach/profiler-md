@@ -1,6 +1,6 @@
 # Sampling profile
 
-Collected 1,308 samples.
+Collected 1,308 samples in a 4.70s recording.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |

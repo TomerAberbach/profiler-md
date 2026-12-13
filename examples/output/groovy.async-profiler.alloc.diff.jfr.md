@@ -1,6 +1,6 @@
 # Allocated heap profile diff
 
-Allocated 1.71 GiB → 1.66 GiB (-53.957 MiB, -3.1%) over 3,505 → 3,395 samples (512 KiB → 513 KiB per sample).
+Allocated 1.71 GiB → 1.66 GiB (-53.957 MiB, -3.1%) over 3,505 → 3,395 samples (512 KiB → 513 KiB per sample) in a 5.22s → 5.20s recording.
 
 | Category         | Change |          Delta |     % |                Size |       Samples |
 | ---------------- | -----: | -------------: | ----: | ------------------: | ------------: |

@@ -1,6 +1,6 @@
 # Lock contention profile
 
-Blocked 1.23s over 1,035 contentions (1.2ms per contention).
+Blocked 1.23s over 1,035 contentions (1.2ms per contention) in a 4.19s recording.
 
 | Category         |     % |  Time | Contentions |
 | ---------------- | ----: | ----: | ----------: |
@@ -801,7 +801,7 @@ Common call stack: `invokeCodegen$lambda$0(PerformanceManager, JvmIrCodegenFacto
 
 # Thread park profile
 
-Parked 1.94s over 40 parks (48.5ms per park).
+Parked 1.94s over 40 parks (48.5ms per park) in a 4.19s recording.
 
 | Category         |      % |  Time | Parks |
 | ---------------- | -----: | ----: | ----: |

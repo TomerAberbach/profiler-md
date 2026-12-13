@@ -1,6 +1,6 @@
 # Wall time profile
 
-Spent 16.44s over 13,109 samples (1.3ms per sample).
+Spent 16.44s over 13,109 samples (1.3ms per sample) in a 16.45s recording.
 
 | Category           |     % |    Time | Samples |
 | ------------------ | ----: | ------: | ------: |
