@@ -7,6 +7,9 @@ export const callgrindFormatSpec = {
   id: `callgrind`,
   title: `Callgrind`,
   extension: `callgrind`,
+  // Valgrind appends the process ID, then a dump's number and thread ID, see
+  // https://valgrind.org/docs/manual/cl-manual.html.
+  filenamePattern: /^callgrind\.out(?:\.|$)/u,
   languages: [`c`, `ruby`],
   // Valgrind's callgrind tool defines the format, and other profilers (e.g.
   // rbspy) export it to match. The parser sets an origin hint from the file's

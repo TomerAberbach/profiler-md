@@ -46,11 +46,18 @@ console.log(
 )
 ```
 
-The same object takes a `name` for the data's source. The message of a failure
-the input causes begins with it, so a diff states which of its two inputs
+The same object takes a `name` for the data's source. It's used for detecting
+the format when the data is ambiguous and for stating which of a diff's inputs
 failed:
 
 ```js
+console.log(
+  await profileToMdAsync({
+    data: await openAsBlob(`example.collapsed`),
+    name: `example.collapsed`,
+  }),
+)
+
 // Error: base.pprof: pprof: invalid protobuf encoding: …
 console.log(
   await diffProfilesAsync(

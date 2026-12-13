@@ -15,7 +15,7 @@ export class FormatParseError extends ProfilerMdError {
 
 /**
  * Thrown when a format rejected the input: the one the caller specified, or
- * the only one auto-detection recognized.
+ * the only one that auto-detection recognized or fell back to.
  *
  * The message is `<format>: <reason>`, where the format is
  * {@link FormatRejectionError.format}, and {@link FormatRejectionError.cause}
@@ -55,10 +55,11 @@ export const toFormatRejectionError = (
  * Thrown when auto-detection resolves no format.
  *
  * {@link FormatDetectError.rejections} contains the rejection from each format
- * that recognized the input and then rejected it, in detection order. It is
- * empty when no format recognized the input. When it contains one rejection,
- * the input is that format, so the error repeats the rejection's message and
- * wraps it as the cause.
+ * that recognized the input and then rejected it, in detection order, and then
+ * from the fallback format, the one the input's name states. It is empty when
+ * no format recognized the input and there was no fallback format. When it
+ * contains one rejection, the error repeats the rejection's message and wraps
+ * it as the cause.
  */
 export class FormatDetectError extends ProfilerMdError {
   public readonly rejections: readonly FormatRejectionError[]

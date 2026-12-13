@@ -6,8 +6,9 @@ import type { ProfileData } from '../options.ts'
 import * as node from './compression.node.ts'
 import type { CompressionRuntime } from './compression.ts'
 import {
+  attemptBufferedAsync,
+  bufferDecompressedAsync,
   withBufferedDecompressed,
-  withBufferedDecompressedAsync,
   withDecompressed,
   withDecompressedAsync,
 } from './compression.ts'
@@ -43,6 +44,17 @@ const readText = (data: ProfileData): string => {
 function* oneShot(bytes: Uint8Array): Iterable<Uint8Array> {
   yield* chunk(bytes, 3)
 }
+
+const attemptOnStream = async <Result>(
+  stream: ReadableStream<Uint8Array>,
+  attempt: (data: Blob | Uint8Array) => Promise<Result>,
+  maxSize = Number.POSITIVE_INFINITY,
+): Promise<Result> =>
+  attemptBufferedAsync(
+    await bufferDecompressedAsync(stream, maxSize),
+    attempt,
+    maxSize,
+  )
 
 // Vitest runs on Node, so `#compression` resolves to the Node runtime here.
 describe(`withDecompressed`, () => {
@@ -283,13 +295,10 @@ describe(`withDecompressedAsync`, () => {
   })
 })
 
-describe(`withBufferedDecompressedAsync`, () => {
+describe(`attemptBufferedAsync`, () => {
   test(`buffers a stream, so brotli is stripped from one too`, async () => {
     await expect(
-      withBufferedDecompressedAsync(
-        streamOf(...chunk(brotlied, 5)),
-        readTextAsync,
-      ),
+      attemptOnStream(streamOf(...chunk(brotlied, 5)), readTextAsync),
     ).resolves.toBe(new TextDecoder().decode(text))
   })
 
@@ -298,19 +307,13 @@ describe(`withBufferedDecompressedAsync`, () => {
     [`an LZ4 frame`, lz4ed],
   ])(`strips %s`, async (_, compressed) => {
     await expect(
-      withBufferedDecompressedAsync(
-        streamOf(...chunk(compressed, 5)),
-        readTextAsync,
-      ),
+      attemptOnStream(streamOf(...chunk(compressed, 5)), readTextAsync),
     ).resolves.toBe(new TextDecoder().decode(text))
   })
 
   test(`reports the attempt's failure when the bytes are not brotli`, async () => {
     await expect(
-      withBufferedDecompressedAsync(
-        streamOf(Uint8Array.from([1, 2, 3])),
-        readTextAsync,
-      ),
+      attemptOnStream(streamOf(Uint8Array.from([1, 2, 3])), readTextAsync),
     ).rejects.toThrow(`unreadable`)
   })
 
@@ -318,7 +321,7 @@ describe(`withBufferedDecompressedAsync`, () => {
     const attempt = vi.fn(readTextAsync)
 
     await expect(
-      withBufferedDecompressedAsync(streamOf(gzippedBrotlied), attempt),
+      attemptOnStream(streamOf(gzippedBrotlied), attempt),
     ).rejects.toThrow(`unreadable`)
     expect(attempt).toHaveBeenCalledExactlyOnceWith(brotlied)
   })
@@ -374,7 +377,7 @@ describe(`maxSize`, () => {
     `rejects a stream of %s that decompresses past it when buffering`,
     async (_, compressed) => {
       await expect(
-        withBufferedDecompressedAsync(
+        attemptOnStream(
           streamOf(...chunk(compressed, 5)),
           readTextAsync,
           text.length - 1,
