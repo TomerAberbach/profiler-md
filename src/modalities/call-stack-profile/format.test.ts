@@ -1664,7 +1664,7 @@ describe(`formatCallStackProfileDiff call stacks`, () => {
         ``,
         `|  Change |   Delta |              % |          Time | Samples | Call stack                 |`,
         `| ------: | ------: | -------------: | ------------: | ------: | -------------------------- |`,
-        `| removed | -0.01ms |   62.5% → 0.0% |   5.0µs → 0ms |   5 → 0 | \`gone\` (\`./src/gone.ts:1\`) |`,
+        `| removed | -5.00µs |   62.5% → 0.0% |   5.0µs → 0ms |   5 → 0 | \`gone\` (\`./src/gone.ts:1\`) |`,
         `|  -66.7% | -2.00µs | 37.5% → 100.0% | 3.0µs → 1.0µs |   3 → 1 | \`leaf\` (\`./src/leaf.ts:1\`) |`,
         ``,
       ].join(`\n`),

@@ -542,7 +542,7 @@ Callers with the largest change in contribution to each function's self time. In
 | +106.6% | +18.77ms | 45.2% → 65.9% | 17.6ms → 36.4ms | 14 → 29 | `lookAhead`        | `./node_modules/typescript/lib/typescript.js` |
 |  -21.6% |  -3.80ms | 45.2% → 25.0% | 17.6ms → 13.8ms | 14 → 11 | `tryParse`         | `./node_modules/typescript/lib/typescript.js` |
 |     new |  +1.25ms |   0.0% → 2.3% |     0ms → 1.3ms |   0 → 1 | `parseListElement` | `./node_modules/typescript/lib/typescript.js` |
-|   -0.2% |  -0.01ms |   9.7% → 6.8% |           3.8ms |       3 | `tryScan`          | `./node_modules/typescript/lib/typescript.js` |
+|   -0.2% |  -9.00µs |   9.7% → 6.8% |           3.8ms |       3 | `tryScan`          | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `getPropertyOfType` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -781,7 +781,7 @@ Callers with the largest change in contribution to each function's self time. In
 | Change |    Delta |             % |              Time |  Samples | Caller                        | Location                                      |
 | -----: | -------: | ------------: | ----------------: | -------: | ----------------------------- | --------------------------------------------- |
 | -17.2% | -21.62ms | 97.1% → 96.5% | 125.7ms → 104.1ms | 100 → 83 | `resolveObjectTypeMembers`    | `./node_modules/typescript/lib/typescript.js` |
-|  -0.2% |  -0.01ms |   2.9% → 3.5% |             3.8ms |        3 | `resolveAnonymousTypeMembers` | `./node_modules/typescript/lib/typescript.js` |
+|  -0.2% |  -9.00µs |   2.9% → 3.5% |             3.8ms |        3 | `resolveAnonymousTypeMembers` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `propertiesRelatedTo` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1059,7 +1059,7 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |    Delta |     % |            Time |       Samples | Caller                     | Location                                      |
 | -----: | -------: | ----: | --------------: | ------------: | -------------------------- | --------------------------------------------- |
 |  +2.2% | +40.64ms | 99.5% |   1.89s → 1.93s | 1,500 → 1,536 | `checkSourceElementWorker` | `./node_modules/typescript/lib/typescript.js` |
-|  -0.2% |  -0.02ms |  0.5% | 10.1ms → 10.0ms |             8 | `forEach`                  | `./node_modules/typescript/lib/typescript.js` |
+|  -0.2% | -24.00µs |  0.5% | 10.1ms → 10.0ms |             8 | `forEach`                  | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `resolveEntityName` (`./node_modules/typescript/lib/typescript.js`)
 
@@ -1479,7 +1479,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |              Time |   Samples | Callee                        | Location                                      |
 | -----: | -------: | ------------: | ----------------: | --------: | ----------------------------- | --------------------------------------------- |
 |  +8.1% | +32.89ms | 94.2% → 93.6% | 407.3ms → 440.2ms | 324 → 351 | `instantiateType`             | `./node_modules/typescript/lib/typescript.js` |
-|  -0.2% |  -0.02ms |   1.7% → 1.6% |             7.5ms |         6 | `getDefaultFromTypeParameter` | `./node_modules/typescript/lib/typescript.js` |
+|  -0.2% | -18.00µs |   1.7% → 1.6% |             7.5ms |         6 | `getDefaultFromTypeParameter` | `./node_modules/typescript/lib/typescript.js` |
 
 ##### `forEachChildInConditionalType` (`./node_modules/typescript/lib/typescript.js`)
 

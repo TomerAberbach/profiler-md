@@ -6929,7 +6929,7 @@ Blocked 14.8ms → 1.2ms (-13.58ms, -91.9%) over 15 → 23 contentions (985.3µs
 | Category         | Change |    Delta |              % |           Time | Contentions |
 | ---------------- | -----: | -------: | -------------: | -------------: | ----------: |
 | Standard library | -92.0% | -13.60ms | 100.0% → 97.9% | 14.8ms → 1.2ms |     15 → 20 |
-| Ours             |    new |  +0.02ms |    0.0% → 2.1% |   0ms → 24.8µs |       0 → 3 |
+| Ours             |    new | +24.83µs |    0.0% → 2.1% |   0ms → 24.8µs |       0 → 3 |
 
 `…` stands for omitted frames.
 
@@ -6988,38 +6988,38 @@ Call paths to the hottest and most changed functions.
 
 Functions with the largest increase in time blocked within the function body, excluding callees. Categories account for at least 1.0% of self time on the base or the current side.
 
-| Change |   Delta |            % |         Time | Contentions | Function                                         | Location                                               |
-| -----: | ------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
-|    new | +0.02ms |  0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)`                                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-|    new | +0.02ms |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)`               | `org.renaissance.core.DirUtils`                        |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
-|    new | +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)`                  | `java.nio.file.FileTreeWalker`                         |
-|    new | +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
-|    new | +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
-|    new | +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
-|    new | +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)`                       | `java.nio.file.Files`                                  |
+| Change |    Delta |            % |         Time | Contentions | Function                                         | Location                                               |
+| -----: | -------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
+|    new | +17.29µs |  0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)`                                  | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+|    new | +17.21µs |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
+|    new |  +7.54µs |  0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)`               | `org.renaissance.core.DirUtils`                        |
+|    new |  +6.67µs |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
+|    new |  +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)`                  | `java.nio.file.FileTreeWalker`                         |
+|    new |  +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
+|    new |  +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
+|    new |  +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
+|    new |  +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)`                       | `java.nio.file.Files`                                  |
 
 ##### Standard library
 
-| Change |   Delta |            % |         Time | Contentions | Function                                         | Location                                               |
-| -----: | ------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
-|    new | +0.02ms |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
-|    new | +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)`                  | `java.nio.file.FileTreeWalker`                         |
-|    new | +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
-|    new | +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
-|    new | +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
-|    new | +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)`                       | `java.nio.file.Files`                                  |
+| Change |    Delta |            % |         Time | Contentions | Function                                         | Location                                               |
+| -----: | -------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
+|    new | +17.21µs |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
+|    new |  +6.67µs |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
+|    new |  +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)`                  | `java.nio.file.FileTreeWalker`                         |
+|    new |  +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
+|    new |  +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
+|    new |  +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
+|    new |  +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)`                       | `java.nio.file.Files`                                  |
 
 ##### Ours
 
-| Change |   Delta |           % |         Time | Contentions | Function                           | Location                                               |
-| -----: | ------: | ----------: | -----------: | ----------: | ---------------------------------- | ------------------------------------------------------ |
-|    new | +0.02ms | 0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)`                    | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
-|    new | +0.01ms | 0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils`                        |
+| Change |    Delta |           % |         Time | Contentions | Function                           | Location                                               |
+| -----: | -------: | ----------: | -----------: | ----------: | ---------------------------------- | ------------------------------------------------------ |
+|    new | +17.29µs | 0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)`                    | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+|    new |  +7.54µs | 0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils`                        |
 
 #### Improvements
 
@@ -7031,10 +7031,10 @@ Functions with the largest decrease in time blocked within the function body, ex
 | ------: | -------: | ------------: | --------------: | ----------: | ------------------------------------------------ | --------------------------------------------------- |
 |  -94.0% | -13.48ms | 97.0% → 71.2% |  14.3ms → 0.9ms |       5 → 4 | `loadClass(String, boolean)`                     | `java.lang.ClassLoader`                             |
 | removed |  -0.08ms |   0.5% → 0.0% |     0.1ms → 0ms |       2 → 0 | `doubleStream(Spliterator$OfDouble, boolean)`    | `java.util.stream.StreamSupport`                    |
-|  -21.1% |  -0.05ms |  1.6% → 15.5% |           0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)`               | `jdk.internal.loader.BuiltinClassLoader`            |
-|  -24.9% |  -0.02ms |   0.7% → 6.0% |           0.1ms |       2 → 4 | `<init>(boolean)`                                | `java.util.concurrent.locks.ReentrantReadWriteLock` |
-|  -63.5% |  -0.01ms |   0.1% → 0.5% |  15.4µs → 5.6µs |           1 | `walkFileTree(Path, Set, int, FileVisitor)`      | `java.nio.file.Files`                               |
-| removed |  -0.01ms |  <0.1% → 0.0% |     5.8µs → 0ms |       2 → 0 | `opWrapSink(int, Sink)`                          | `java.util.stream.DoublePipeline$1`                 |
+|  -21.1% | -49.63µs |  1.6% → 15.5% |           0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)`               | `jdk.internal.loader.BuiltinClassLoader`            |
+|  -24.9% | -23.96µs |   0.7% → 6.0% |           0.1ms |       2 → 4 | `<init>(boolean)`                                | `java.util.concurrent.locks.ReentrantReadWriteLock` |
+|  -63.5% |  -9.79µs |   0.1% → 0.5% |  15.4µs → 5.6µs |           1 | `walkFileTree(Path, Set, int, FileVisitor)`      | `java.nio.file.Files`                               |
+| removed |  -5.75µs |  <0.1% → 0.0% |     5.8µs → 0ms |       2 → 0 | `opWrapSink(int, Sink)`                          | `java.util.stream.DoublePipeline$1`                 |
 |  -10.7% |  -1.42µs |   0.1% → 1.0% | 13.3µs → 11.9µs |           1 | `<init>(UnixPath, long, DirectoryStream$Filter)` | `sun.nio.fs.UnixDirectoryStream`                    |
 
 #### Lines
@@ -7043,27 +7043,27 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-| Change |   Delta |             % |         Time | Contentions | Location                                                   |
-| -----: | ------: | ------------: | -----------: | ----------: | ---------------------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.3µs |       0 → 1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:332` |
+| Change |    Delta |             % |         Time | Contentions | Location                                                   |
+| -----: | -------: | ------------: | -----------: | ----------: | ---------------------------------------------------------- |
+|    new | +17.29µs | 0.0% → 100.0% | 0ms → 17.3µs |       0 → 1 | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask:332` |
 
 ##### `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`)
 
-| Change |   Delta |             % |         Time | Contentions | Location                             |
-| -----: | ------: | ------------: | -----------: | ----------: | ------------------------------------ |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.2µs |       0 → 2 | `sun.nio.fs.UnixDirectoryStream:119` |
+| Change |    Delta |             % |         Time | Contentions | Location                             |
+| -----: | -------: | ------------: | -----------: | ----------: | ------------------------------------ |
+|    new | +17.21µs | 0.0% → 100.0% | 0ms → 17.2µs |       0 → 2 | `sun.nio.fs.UnixDirectoryStream:119` |
 
 ##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
 
 | Change |   Delta |             % |        Time | Contentions | Location                           |
 | -----: | ------: | ------------: | ----------: | ----------: | ---------------------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 7.5µs |       0 → 2 | `org.renaissance.core.DirUtils:28` |
+|    new | +7.54µs | 0.0% → 100.0% | 0ms → 7.5µs |       0 → 2 | `org.renaissance.core.DirUtils:28` |
 
 ##### `<clinit>()` (`java.nio.file.FileVisitResult`)
 
 | Change |   Delta |             % |        Time | Contentions | Location                           |
 | -----: | ------: | ------------: | ----------: | ----------: | ---------------------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `java.nio.file.FileVisitResult:42` |
+|    new | +6.67µs | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `java.nio.file.FileVisitResult:42` |
 
 ##### `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`)
 
@@ -7109,29 +7109,29 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Location                                     |
-| -----: | ------: | -----: | ----: | ----------: | -------------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `jdk.internal.loader.BuiltinClassLoader:651` |
+| Change |    Delta |      % |  Time | Contentions | Location                                     |
+| -----: | -------: | -----: | ----: | ----------: | -------------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `jdk.internal.loader.BuiltinClassLoader:651` |
 
 ##### `<init>(boolean)` (`java.util.concurrent.locks.ReentrantReadWriteLock`)
 
-| Change |   Delta |             % |           Time | Contentions | Location                                                |
-| -----: | ------: | ------------: | -------------: | ----------: | ------------------------------------------------------- |
-| -85.4% | -0.04ms |  48.1% → 9.3% | 46.3µs → 6.8µs |           1 | `java.util.concurrent.locks.ReentrantReadWriteLock:243` |
-| +17.5% | +0.01ms | 51.9% → 81.2% | 50.0µs → 0.1ms |           1 | `java.util.concurrent.locks.ReentrantReadWriteLock:241` |
-|    new | +0.01ms |   0.0% → 9.5% |    0ms → 6.8µs |       0 → 2 | `java.util.concurrent.locks.ReentrantReadWriteLock:242` |
+| Change |    Delta |             % |           Time | Contentions | Location                                                |
+| -----: | -------: | ------------: | -------------: | ----------: | ------------------------------------------------------- |
+| -85.4% | -39.54µs |  48.1% → 9.3% | 46.3µs → 6.8µs |           1 | `java.util.concurrent.locks.ReentrantReadWriteLock:243` |
+| +17.5% |  +8.75µs | 51.9% → 81.2% | 50.0µs → 0.1ms |           1 | `java.util.concurrent.locks.ReentrantReadWriteLock:241` |
+|    new |  +6.83µs |   0.0% → 9.5% |    0ms → 6.8µs |       0 → 2 | `java.util.concurrent.locks.ReentrantReadWriteLock:242` |
 
 ##### `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`)
 
 | Change |   Delta |      % |           Time | Contentions | Location                   |
 | -----: | ------: | -----: | -------------: | ----------: | -------------------------- |
-| -63.5% | -0.01ms | 100.0% | 15.4µs → 5.6µs |           1 | `java.nio.file.Files:2791` |
+| -63.5% | -9.79µs | 100.0% | 15.4µs → 5.6µs |           1 | `java.nio.file.Files:2791` |
 
 ##### `opWrapSink(int, Sink)` (`java.util.stream.DoublePipeline$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Location                                |
 | ------: | ------: | ------------: | ----------: | ----------: | --------------------------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 5.8µs → 0ms |       2 → 0 | `java.util.stream.DoublePipeline$1:173` |
+| removed | -5.75µs | 100.0% → 0.0% | 5.8µs → 0ms |       2 → 0 | `java.util.stream.DoublePipeline$1:173` |
 
 ##### `<init>(UnixPath, long, DirectoryStream$Filter)` (`sun.nio.fs.UnixDirectoryStream`)
 
@@ -7145,33 +7145,33 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
-| Change |   Delta |             % |         Time | Contentions | Caller                     | Location                                               |
-| -----: | ------: | ------------: | -----------: | ----------: | -------------------------- | ------------------------------------------------------ |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.3µs |       0 → 1 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
+| Change |    Delta |             % |         Time | Contentions | Caller                     | Location                                               |
+| -----: | -------: | ------------: | -----------: | ----------: | -------------------------- | ------------------------------------------------------ |
+|    new | +17.29µs | 0.0% → 100.0% | 0ms → 17.3µs |       0 → 1 | `computeClusterAverages()` | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask` |
 
 ##### `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`)
 
-| Change |   Delta |             % |         Time | Contentions | Caller       | Location                         |
-| -----: | ------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.2µs |       0 → 2 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
+| Change |    Delta |             % |         Time | Contentions | Caller       | Location                         |
+| -----: | -------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
+|    new | +17.21µs | 0.0% → 100.0% | 0ms → 17.2µs |       0 → 2 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
 
 ##### `getDeclaredMethods0(boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                               | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------ | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
 
 ##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                    | Location                        |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------- | ------------------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
+|    new | +7.54µs | 0.0% → 100.0% | 0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
 
 ##### `<clinit>()` (`java.nio.file.FileVisitResult`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                                           | Location                          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------------------ | --------------------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor` |
+|    new | +6.67µs | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor` |
 
 ##### `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`)
 
@@ -7217,27 +7217,27 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Caller                       | Location                                 |
-| -----: | ------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Caller                       | Location                                 |
+| -----: | -------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
 
 ##### `<init>(boolean)` (`java.util.concurrent.locks.ReentrantReadWriteLock`)
 
-| Change |   Delta |      % |  Time | Contentions | Caller                                           | Location                         |
-| -----: | ------: | -----: | ----: | ----------: | ------------------------------------------------ | -------------------------------- |
-| -24.9% | -0.02ms | 100.0% | 0.1ms |       2 → 4 | `<init>(UnixPath, long, DirectoryStream$Filter)` | `sun.nio.fs.UnixDirectoryStream` |
+| Change |    Delta |      % |  Time | Contentions | Caller                                           | Location                         |
+| -----: | -------: | -----: | ----: | ----------: | ------------------------------------------------ | -------------------------------- |
+| -24.9% | -23.96µs | 100.0% | 0.1ms |       2 → 4 | `<init>(UnixPath, long, DirectoryStream$Filter)` | `sun.nio.fs.UnixDirectoryStream` |
 
 ##### `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`)
 
 | Change |   Delta |      % |           Time | Contentions | Caller                            | Location              |
 | -----: | ------: | -----: | -------------: | ----------: | --------------------------------- | --------------------- |
-| -63.5% | -0.01ms | 100.0% | 15.4µs → 5.6µs |           1 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
+| -63.5% | -9.79µs | 100.0% | 15.4µs → 5.6µs |           1 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `opWrapSink(int, Sink)` (`java.util.stream.DoublePipeline$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Caller           | Location                            |
 | ------: | ------: | ------------: | ----------: | ----------: | ---------------- | ----------------------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 5.8µs → 0ms |       2 → 0 | `wrapSink(Sink)` | `java.util.stream.AbstractPipeline` |
+| removed | -5.75µs | 100.0% → 0.0% | 5.8µs → 0ms |       2 → 0 | `wrapSink(Sink)` | `java.util.stream.AbstractPipeline` |
 
 ##### `<init>(UnixPath, long, DirectoryStream$Filter)` (`sun.nio.fs.UnixDirectoryStream`)
 
@@ -7253,25 +7253,25 @@ Functions with the largest increase in time blocked within the function and its 
 
 ##### Standard library
 
-| Change |   Delta |            % |         Time | Contentions | Function                                         | Location                                               |
-| -----: | ------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
-|    new | +0.02ms |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
-|    new | +0.02ms |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `iterator()`                                     | `sun.nio.fs.UnixDirectoryStream`                       |
-|    new | +0.02ms |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `<init>(Path, Object, DirectoryStream)`          | `java.nio.file.FileTreeWalker$DirectoryNode`           |
-|    new | +0.01ms |  0.0% → 0.8% |  0ms → 9.8µs |       0 → 2 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)`             | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)`  | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])`                    | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])`                     | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()`                       | `java.lang.Class`                                      |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)`                  | `java.lang.System$2`                                   |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getUniverse(Class)`                             | `java.util.EnumSet`                                    |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `noneOf(Class)`                                  | `java.util.EnumSet`                                    |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
-|    new | +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
-|  +0.9% | +1.17µs | 0.9% → 11.2% |        0.1ms |      5 → 15 | `walkFileTree(Path, FileVisitor)`                | `java.nio.file.Files`                                  |
-|    new | +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
+| Change |    Delta |            % |         Time | Contentions | Function                                         | Location                                               |
+| -----: | -------: | -----------: | -----------: | ----------: | ------------------------------------------------ | ------------------------------------------------------ |
+|    new | +17.63µs |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `iterator(DirectoryStream)`                      | `sun.nio.fs.UnixDirectoryStream`                       |
+|    new | +17.63µs |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `iterator()`                                     | `sun.nio.fs.UnixDirectoryStream`                       |
+|    new | +17.63µs |  0.0% → 1.5% | 0ms → 17.6µs |       0 → 3 | `<init>(Path, Object, DirectoryStream)`          | `java.nio.file.FileTreeWalker$DirectoryNode`           |
+|    new |  +9.83µs |  0.0% → 0.8% |  0ms → 9.8µs |       0 → 2 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor`                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)`                   | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)`             | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)`  | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])`                    | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])`                     | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()`                       | `java.lang.Class`                                      |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)`                  | `java.lang.System$2`                                   |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getUniverse(Class)`                             | `java.util.EnumSet`                                    |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `noneOf(Class)`                                  | `java.util.EnumSet`                                    |
+|    new |  +6.67µs |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()`                                     | `java.nio.file.FileVisitResult`                        |
+|    new |  +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)`                        | `java.nio.file.FileTreeWalker`                         |
+|  +0.9% |  +1.17µs | 0.9% → 11.2% |        0.1ms |      5 → 15 | `walkFileTree(Path, FileVisitor)`                | `java.nio.file.Files`                                  |
+|    new |  +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()`                                     | `sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator` |
 
 #### Improvements
 
@@ -7320,10 +7320,10 @@ Functions with the largest decrease in time blocked within the function and its 
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       2 → 0 | `doubleStream(Spliterator$OfDouble, boolean)`        | `java.util.stream.StreamSupport`                    |
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       2 → 0 | `stream(double[], int, int)`                         | `java.util.Arrays`                                  |
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       2 → 0 | `stream(double[])`                                   | `java.util.Arrays`                                  |
-|  -21.1% |  -0.05ms |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)`                   | `jdk.internal.loader.BuiltinClassLoader`            |
-|  -21.1% |  -0.05ms |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClass(String, boolean)`                         | `jdk.internal.loader.BuiltinClassLoader`            |
-|  -21.1% |  -0.05ms |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClass(String, boolean)`                         | `jdk.internal.loader.ClassLoaders$AppClassLoader`   |
-|   -9.0% |  -0.03ms |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `runWith(Object, Runnable)`                          | `java.lang.Thread`                                  |
+|  -21.1% | -49.63µs |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)`                   | `jdk.internal.loader.BuiltinClassLoader`            |
+|  -21.1% | -49.63µs |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClass(String, boolean)`                         | `jdk.internal.loader.BuiltinClassLoader`            |
+|  -21.1% | -49.63µs |  1.6% → 15.5% |          0.2ms |       2 → 1 | `loadClass(String, boolean)`                         | `jdk.internal.loader.ClassLoaders$AppClassLoader`   |
+|   -9.0% | -32.58µs |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `runWith(Object, Runnable)`                          | `java.lang.Thread`                                  |
 
 ##### Ours
 
@@ -7337,12 +7337,12 @@ Functions with the largest decrease in time blocked within the function and its 
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       4 → 0 | `boxed(double[])`                        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`                 |
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       3 → 0 | `lambda$run$0(int, List, int)`           | `org.renaissance.jdk.concurrent.JavaKMeans`                            |
 | removed |  -0.08ms |   0.5% → 0.0% |    0.1ms → 0ms |       3 → 0 | `call()`                                 | `org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000007001183d68` |
-|   -9.0% |  -0.03ms |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path, boolean)`       | `org.renaissance.core.DirUtils`                                        |
-|   -9.0% |  -0.03ms |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)`                | `org.renaissance.core.DirUtils`                                        |
-|   -9.0% |  -0.03ms |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)`  | `org.renaissance.core.DirUtils`                                        |
-|   -9.0% |  -0.03ms |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `run()`                                  | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`             |
-| removed |  -0.01ms |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)`   | `org.renaissance.core.DirUtils$1`                                      |
-| removed |  -0.01ms |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Object, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1`                                      |
+|   -9.0% | -32.58µs |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path, boolean)`       | `org.renaissance.core.DirUtils`                                        |
+|   -9.0% | -32.58µs |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)`                | `org.renaissance.core.DirUtils`                                        |
+|   -9.0% | -32.58µs |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)`  | `org.renaissance.core.DirUtils`                                        |
+|   -9.0% | -32.58µs |  2.4% → 27.3% |  0.4ms → 0.3ms |      6 → 18 | `run()`                                  | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`             |
+| removed |  -8.33µs |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)`   | `org.renaissance.core.DirUtils$1`                                      |
+| removed |  -8.33µs |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Object, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1`                                      |
 | removed |  -0.87µs |  <0.1% → 0.0% |    0.9µs → 0ms |       1 → 0 | `collectClusters(int[])`                 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | removed |  -0.87µs |  <0.1% → 0.0% |    0.9µs → 0ms |       1 → 0 | `computeDirectly(): Map`                 | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
 | removed |  -0.87µs |  <0.1% → 0.0% |    0.9µs → 0ms |       1 → 0 | `computeDirectly(): Object`              | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`             |
@@ -7353,87 +7353,87 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`)
 
-| Change |   Delta |             % |         Time | Contentions | Caller       | Location                         |
-| -----: | ------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
+| Change |    Delta |             % |         Time | Contentions | Caller       | Location                         |
+| -----: | -------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
+|    new | +17.63µs | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
 
 ##### `iterator()` (`sun.nio.fs.UnixDirectoryStream`)
 
-| Change |   Delta |             % |         Time | Contentions | Caller                                  | Location                                     |
-| -----: | ------: | ------------: | -----------: | ----------: | --------------------------------------- | -------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `<init>(Path, Object, DirectoryStream)` | `java.nio.file.FileTreeWalker$DirectoryNode` |
+| Change |    Delta |             % |         Time | Contentions | Caller                                  | Location                                     |
+| -----: | -------: | ------------: | -----------: | ----------: | --------------------------------------- | -------------------------------------------- |
+|    new | +17.63µs | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `<init>(Path, Object, DirectoryStream)` | `java.nio.file.FileTreeWalker$DirectoryNode` |
 
 ##### `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`)
 
-| Change |   Delta |             % |         Time | Contentions | Caller                          | Location                       |
-| -----: | ------: | ------------: | -----------: | ----------: | ------------------------------- | ------------------------------ |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `visit(Path, boolean, boolean)` | `java.nio.file.FileTreeWalker` |
+| Change |    Delta |             % |         Time | Contentions | Caller                          | Location                       |
+| -----: | -------: | ------------: | -----------: | ----------: | ------------------------------- | ------------------------------ |
+|    new | +17.63µs | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `visit(Path, boolean, boolean)` | `java.nio.file.FileTreeWalker` |
 
 ##### `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                                      | Location              |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------------- | --------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 9.8µs |       0 → 2 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
+|    new | +9.83µs | 0.0% → 100.0% | 0ms → 9.8µs |       0 → 2 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `getDeclaredMethods0(boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                               | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------ | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
 
 ##### `privateGetDeclaredMethods(boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                                          | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ----------------------------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)` | `java.lang.Class` |
 
 ##### `getMethodsRecursive(String, Class[], boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                        | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ----------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])` | `java.lang.Class` |
 
 ##### `getMethod0(String, Class[])` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                       | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ---------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])` | `java.lang.Class` |
 
 ##### `getMethod(String, Class[])` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                     | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | -------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()` | `java.lang.Class` |
 
 ##### `getEnumConstantsShared()` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                          | Location             |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------- | -------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)` | `java.lang.System$2` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)` | `java.lang.System$2` |
 
 ##### `getEnumConstantsShared(Class)` (`java.lang.System$2`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller               | Location            |
 | -----: | ------: | ------------: | ----------: | ----------: | -------------------- | ------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getUniverse(Class)` | `java.util.EnumSet` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getUniverse(Class)` | `java.util.EnumSet` |
 
 ##### `getUniverse(Class)` (`java.util.EnumSet`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller          | Location            |
 | -----: | ------: | ------------: | ----------: | ----------: | --------------- | ------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `noneOf(Class)` | `java.util.EnumSet` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `noneOf(Class)` | `java.util.EnumSet` |
 
 ##### `noneOf(Class)` (`java.util.EnumSet`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                            | Location              |
 | -----: | ------: | ------------: | ----------: | ----------: | --------------------------------- | --------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `<clinit>()` (`java.nio.file.FileVisitResult`)
 
 | Change |   Delta |             % |        Time | Contentions | Caller                                           | Location                          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------------------ | --------------------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor` |
+|    new | +6.67µs | 0.0% → 100.0% | 0ms → 6.7µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` | `java.nio.file.SimpleFileVisitor` |
 
 ##### `<init>(Collection, int)` (`java.nio.file.FileTreeWalker`)
 
@@ -7514,8 +7514,8 @@ Callers with the largest change in contribution to each function's total time. I
 |  Change |    Delta |             % |           Time | Contentions | Caller                                 | Location                                                   |
 | ------: | -------: | ------------: | -------------: | ----------: | -------------------------------------- | ---------------------------------------------------------- |
 |  -94.0% | -13.48ms | 98.4% → 82.1% | 14.3ms → 0.9ms |           4 | `average(List)`                        | `org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`     |
-|  -18.2% |  -0.04ms |  1.6% → 17.9% |          0.2ms |           1 | `deleteRecursively(Path, boolean)`     | `org.renaissance.core.DirUtils`                            |
-| removed |  -0.01ms |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1`                          |
+|  -18.2% | -41.29µs |  1.6% → 17.9% |          0.2ms |           1 | `deleteRecursively(Path, boolean)`     | `org.renaissance.core.DirUtils`                            |
+| removed |  -8.33µs |   0.1% → 0.0% |    8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1`                          |
 | removed |  -0.87µs |  <0.1% → 0.0% |    0.9µs → 0ms |       1 → 0 | `collectClusters(int[])`               | `org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask` |
 
 ##### `loadClass(String, boolean)` (`java.lang.ClassLoader`)
@@ -7598,63 +7598,63 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Caller                       | Location                                 |
-| -----: | ------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Caller                       | Location                                 |
+| -----: | -------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
 
 ##### `loadClass(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Caller                       | Location                                          |
-| -----: | ------: | -----: | ----: | ----------: | ---------------------------- | ------------------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.ClassLoaders$AppClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Caller                       | Location                                          |
+| -----: | -------: | -----: | ----: | ----------: | ---------------------------- | ------------------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.ClassLoaders$AppClassLoader` |
 
 ##### `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Caller              | Location                |
-| -----: | ------: | -----: | ----: | ----------: | ------------------- | ----------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClass(String)` | `java.lang.ClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Caller              | Location                |
+| -----: | -------: | -----: | ----: | ----------: | ------------------- | ----------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClass(String)` | `java.lang.ClassLoader` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller  | Location           |
-| -----: | ------: | -----: | ------------: | ----------: | ------- | ------------------ |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `java.lang.Thread` |
+| Change |    Delta |      % |          Time | Contentions | Caller  | Location           |
+| -----: | -------: | -----: | ------------: | ----------: | ------- | ------------------ |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `java.lang.Thread` |
 
 ##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller                    | Location                        |
-| -----: | ------: | -----: | ------------: | ----------: | ------------------------- | ------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
+| Change |    Delta |      % |          Time | Contentions | Caller                    | Location                        |
+| -----: | -------: | -----: | ------------: | ----------: | ------------------------- | ------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
 
 ##### `deleteRecursively(Path)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller                                  | Location                        |
-| -----: | ------: | -----: | ------------: | ----------: | --------------------------------------- | ------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
+| Change |    Delta |      % |          Time | Contentions | Caller                                  | Location                        |
+| -----: | -------: | -----: | ------------: | ----------: | --------------------------------------- | ------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
 
 ##### `lambda$createScratchDirectory$1(Path)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller  | Location                                                   |
-| -----: | ------: | -----: | ------------: | ----------: | ------- | ---------------------------------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
+| Change |    Delta |      % |          Time | Contentions | Caller  | Location                                                   |
+| -----: | -------: | -----: | ------------: | ----------: | ------- | ---------------------------------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
 
 ##### `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`)
 
-| Change |   Delta |      % |          Time | Contentions | Caller                      | Location           |
-| -----: | ------: | -----: | ------------: | ----------: | --------------------------- | ------------------ |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `runWith(Object, Runnable)` | `java.lang.Thread` |
+| Change |    Delta |      % |          Time | Contentions | Caller                      | Location           |
+| -----: | -------: | -----: | ------------: | ----------: | --------------------------- | ------------------ |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `runWith(Object, Runnable)` | `java.lang.Thread` |
 
 ##### `visitFile(Path, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Caller                                   | Location                          |
 | ------: | ------: | ------------: | ----------: | ----------: | ---------------------------------------- | --------------------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `visitFile(Object, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1` |
+| removed | -8.33µs | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `visitFile(Object, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1` |
 
 ##### `visitFile(Object, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Caller                                      | Location              |
 | ------: | ------: | ------------: | ----------: | ----------: | ------------------------------------------- | --------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
+| removed | -8.33µs | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `collectClusters(int[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -7686,76 +7686,76 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `iterator()` (`sun.nio.fs.UnixDirectoryStream`)
 
-| Change |   Delta |             % |         Time | Contentions | Callee                      | Location                         |
-| -----: | ------: | ------------: | -----------: | ----------: | --------------------------- | -------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator(DirectoryStream)` | `sun.nio.fs.UnixDirectoryStream` |
+| Change |    Delta |             % |         Time | Contentions | Callee                      | Location                         |
+| -----: | -------: | ------------: | -----------: | ----------: | --------------------------- | -------------------------------- |
+|    new | +17.63µs | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator(DirectoryStream)` | `sun.nio.fs.UnixDirectoryStream` |
 
 ##### `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`)
 
-| Change |   Delta |             % |         Time | Contentions | Callee       | Location                         |
-| -----: | ------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
+| Change |    Delta |             % |         Time | Contentions | Callee       | Location                         |
+| -----: | -------: | ------------: | -----------: | ----------: | ------------ | -------------------------------- |
+|    new | +17.63µs | 0.0% → 100.0% | 0ms → 17.6µs |       0 → 3 | `iterator()` | `sun.nio.fs.UnixDirectoryStream` |
 
 ##### `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`)
 
 | Change |   Delta |            % |        Time | Contentions | Callee       | Location                        |
 | -----: | ------: | -----------: | ----------: | ----------: | ------------ | ------------------------------- |
-|    new | +0.01ms | 0.0% → 67.8% | 0ms → 6.7µs |       0 → 1 | `<clinit>()` | `java.nio.file.FileVisitResult` |
+|    new | +6.67µs | 0.0% → 67.8% | 0ms → 6.7µs |       0 → 1 | `<clinit>()` | `java.nio.file.FileVisitResult` |
 
 ##### `privateGetDeclaredMethods(boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                         | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------ | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)` | `java.lang.Class` |
 
 ##### `getMethodsRecursive(String, Class[], boolean)` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                               | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------------ | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `privateGetDeclaredMethods(boolean)` | `java.lang.Class` |
 
 ##### `getMethod0(String, Class[])` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                                          | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ----------------------------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethodsRecursive(String, Class[], boolean)` | `java.lang.Class` |
 
 ##### `getMethod(String, Class[])` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                        | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ----------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod0(String, Class[])` | `java.lang.Class` |
 
 ##### `getEnumConstantsShared()` (`java.lang.Class`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                       | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | ---------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getMethod(String, Class[])` | `java.lang.Class` |
 
 ##### `getEnumConstantsShared(Class)` (`java.lang.System$2`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                     | Location          |
 | -----: | ------: | ------------: | ----------: | ----------: | -------------------------- | ----------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()` | `java.lang.Class` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared()` | `java.lang.Class` |
 
 ##### `getUniverse(Class)` (`java.util.EnumSet`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee                          | Location             |
 | -----: | ------: | ------------: | ----------: | ----------: | ------------------------------- | -------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)` | `java.lang.System$2` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getEnumConstantsShared(Class)` | `java.lang.System$2` |
 
 ##### `noneOf(Class)` (`java.util.EnumSet`)
 
 | Change |   Delta |             % |        Time | Contentions | Callee               | Location            |
 | -----: | ------: | ------------: | ----------: | ----------: | -------------------- | ------------------- |
-|    new | +0.01ms | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getUniverse(Class)` | `java.util.EnumSet` |
+|    new | +8.04µs | 0.0% → 100.0% | 0ms → 8.0µs |       0 → 1 | `getUniverse(Class)` | `java.util.EnumSet` |
 
 ##### `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`)
 
 | Change |   Delta |              % |        Time | Contentions | Callee                                      | Location              |
 | -----: | ------: | -------------: | ----------: | ----------: | ------------------------------------------- | --------------------- |
-|    new | +0.01ms |    0.0% → 6.0% | 0ms → 8.0µs |       0 → 1 | `noneOf(Class)`                             | `java.util.EnumSet`   |
-|  -5.2% | -0.01ms | 100.0% → 94.0% |       0.1ms |      5 → 14 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
+|    new | +8.04µs |    0.0% → 6.0% | 0ms → 8.0µs |       0 → 1 | `noneOf(Class)`                             | `java.util.EnumSet`   |
+|  -5.2% | -6.87µs | 100.0% → 94.0% |       0.1ms |      5 → 14 | `walkFileTree(Path, Set, int, FileVisitor)` | `java.nio.file.Files` |
 
 ##### `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`)
 
@@ -7826,7 +7826,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |           Time | Contentions | Callee                       | Location                                          |
 | -----: | -------: | ------------: | -------------: | ----------: | ---------------------------- | ------------------------------------------------- |
 | -94.0% | -13.48ms | 98.4% → 82.1% | 14.3ms → 0.9ms |       5 → 4 | `loadClass(String, boolean)` | `java.lang.ClassLoader`                           |
-| -21.1% |  -0.05ms |  1.6% → 17.9% |          0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.ClassLoaders$AppClassLoader` |
+| -21.1% | -49.63µs |  1.6% → 17.9% |          0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.ClassLoaders$AppClassLoader` |
 
 ##### `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`)
 
@@ -7857,7 +7857,7 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |   Delta |            % |        Time | Contentions | Callee                 | Location                             |
 | ------: | ------: | -----------: | ----------: | ----------: | ---------------------- | ------------------------------------ |
 | removed | -0.08ms | 92.9% → 0.0% | 0.1ms → 0ms |       2 → 0 | `stream(double[])`     | `java.util.Arrays`                   |
-| removed | -0.01ms |  7.1% → 0.0% | 5.8µs → 0ms |       2 → 0 | `toArray(IntFunction)` | `java.util.stream.ReferencePipeline` |
+| removed | -5.75µs |  7.1% → 0.0% | 5.8µs → 0ms |       2 → 0 | `toArray(IntFunction)` | `java.util.stream.ReferencePipeline` |
 
 ##### `invoke()` (`java.util.concurrent.ForkJoinTask`)
 
@@ -7897,58 +7897,58 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `loadClass(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Callee                             | Location                                 |
-| -----: | ------: | -----: | ----: | ----------: | ---------------------------------- | ---------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Callee                             | Location                                 |
+| -----: | -------: | -----: | ----: | ----------: | ---------------------------------- | ---------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClassOrNull(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
 
 ##### `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`)
 
-| Change |   Delta |      % |  Time | Contentions | Callee                       | Location                                 |
-| -----: | ------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
-| -21.1% | -0.05ms | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
+| Change |    Delta |      % |  Time | Contentions | Callee                       | Location                                 |
+| -----: | -------: | -----: | ----: | ----------: | ---------------------------- | ---------------------------------------- |
+| -21.1% | -49.63µs | 100.0% | 0.2ms |       2 → 1 | `loadClass(String, boolean)` | `jdk.internal.loader.BuiltinClassLoader` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee  | Location                                                   |
-| -----: | ------: | -----: | ------------: | ----------: | ------- | ---------------------------------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
+| Change |    Delta |      % |          Time | Contentions | Callee  | Location                                                   |
+| -----: | -------: | -----: | ------------: | ----------: | ------- | ---------------------------------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `run()` | `org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68` |
 
 ##### `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |             % |  Time | Contentions | Callee                            | Location                |
-| -----: | ------: | ------------: | ----: | ----------: | --------------------------------- | ----------------------- |
-| -18.2% | -0.04ms | 63.0% → 56.7% | 0.2ms |           1 | `loadClass(String)`               | `java.lang.ClassLoader` |
-|  +0.9% | +1.17µs | 37.0% → 41.0% | 0.1ms |      5 → 15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files`   |
+| Change |    Delta |             % |  Time | Contentions | Callee                            | Location                |
+| -----: | -------: | ------------: | ----: | ----------: | --------------------------------- | ----------------------- |
+| -18.2% | -41.29µs | 63.0% → 56.7% | 0.2ms |           1 | `loadClass(String)`               | `java.lang.ClassLoader` |
+|  +0.9% |  +1.17µs | 37.0% → 41.0% | 0.1ms |      5 → 15 | `walkFileTree(Path, FileVisitor)` | `java.nio.file.Files`   |
 
 ##### `deleteRecursively(Path)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee                             | Location                        |
-| -----: | ------: | -----: | ------------: | ----------: | ---------------------------------- | ------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils` |
+| Change |    Delta |      % |          Time | Contentions | Callee                             | Location                        |
+| -----: | -------: | -----: | ------------: | ----------: | ---------------------------------- | ------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path, boolean)` | `org.renaissance.core.DirUtils` |
 
 ##### `lambda$createScratchDirectory$1(Path)` (`org.renaissance.core.DirUtils`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee                    | Location                        |
-| -----: | ------: | -----: | ------------: | ----------: | ------------------------- | ------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
+| Change |    Delta |      % |          Time | Contentions | Callee                    | Location                        |
+| -----: | -------: | -----: | ------------: | ----------: | ------------------------- | ------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `deleteRecursively(Path)` | `org.renaissance.core.DirUtils` |
 
 ##### `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`)
 
-| Change |   Delta |      % |          Time | Contentions | Callee                                  | Location                        |
-| -----: | ------: | -----: | ------------: | ----------: | --------------------------------------- | ------------------------------- |
-|  -9.0% | -0.03ms | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
+| Change |    Delta |      % |          Time | Contentions | Callee                                  | Location                        |
+| -----: | -------: | -----: | ------------: | ----------: | --------------------------------------- | ------------------------------- |
+|  -9.0% | -32.58µs | 100.0% | 0.4ms → 0.3ms |      6 → 18 | `lambda$createScratchDirectory$1(Path)` | `org.renaissance.core.DirUtils` |
 
 ##### `visitFile(Path, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Callee              | Location                |
 | ------: | ------: | ------------: | ----------: | ----------: | ------------------- | ----------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `loadClass(String)` | `java.lang.ClassLoader` |
+| removed | -8.33µs | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `loadClass(String)` | `java.lang.ClassLoader` |
 
 ##### `visitFile(Object, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`)
 
 |  Change |   Delta |             % |        Time | Contentions | Callee                                 | Location                          |
 | ------: | ------: | ------------: | ----------: | ----------: | -------------------------------------- | --------------------------------- |
-| removed | -0.01ms | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1` |
+| removed | -8.33µs | 100.0% → 0.0% | 8.3µs → 0ms |       1 → 0 | `visitFile(Path, BasicFileAttributes)` | `org.renaissance.core.DirUtils$1` |
 
 ##### `collectClusters(int[])` (`org.renaissance.jdk.concurrent.JavaKMeans$AssignmentTask`)
 
@@ -7974,18 +7974,18 @@ Callees with the largest change in contribution to each function's total time. I
 
 Call stacks with the largest increase in time blocked in their leaf frame.
 
-| Change |   Delta |            % |         Time | Contentions | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -----: | ------: | -----------: | -----------: | ----------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|    new | +0.02ms |  0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                            |
-|    new | +0.02ms |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`) ← `iterator()` ← `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                         |
-|    new | +0.01ms |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)` (`java.lang.Class`) ← `privateGetDeclaredMethods(boolean)` ← `getMethodsRecursive(String, Class[], boolean)` ← `getMethod0(String, Class[])` ← `getMethod(String, Class[])` ← `getEnumConstantsShared()` ← `getEnumConstantsShared(Class)` (`java.lang.System$2`) ← `getUniverse(Class)` (`java.util.EnumSet`) ← `noneOf(Class)` ← `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`) ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|    new | +0.01ms |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()` (`java.nio.file.FileVisitResult`) ← `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                            |
-|    new | +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                  |
-|    new | +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)` (`java.nio.file.FileTreeWalker`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                       |
-|    new | +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                             |
-|    new | +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()` (`sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator`) ← `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`) ← `iterator()` ← `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()` |
-|    new | +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)` (`java.nio.file.Files`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                             |
+| Change |    Delta |            % |         Time | Contentions | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -----: | -------: | -----------: | -----------: | ----------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|    new | +17.29µs |  0.0% → 1.4% | 0ms → 17.3µs |       0 → 1 | `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                            |
+|    new | +17.21µs |  0.0% → 1.4% | 0ms → 17.2µs |       0 → 2 | `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`) ← `iterator()` ← `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                         |
+|    new |  +8.04µs |  0.0% → 0.7% |  0ms → 8.0µs |       0 → 1 | `getDeclaredMethods0(boolean)` (`java.lang.Class`) ← `privateGetDeclaredMethods(boolean)` ← `getMethodsRecursive(String, Class[], boolean)` ← `getMethod0(String, Class[])` ← `getMethod(String, Class[])` ← `getEnumConstantsShared()` ← `getEnumConstantsShared(Class)` (`java.lang.System$2`) ← `getUniverse(Class)` (`java.util.EnumSet`) ← `noneOf(Class)` ← `walkFileTree(Path, FileVisitor)` (`java.nio.file.Files`) ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                |
+|    new |  +7.54µs |  0.0% → 0.6% |  0ms → 7.5µs |       0 → 2 | `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|    new |  +6.67µs |  0.0% → 0.6% |  0ms → 6.7µs |       0 → 1 | `<clinit>()` (`java.nio.file.FileVisitResult`) ← `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                            |
+|    new |  +4.79µs |  0.0% → 0.4% |  0ms → 4.8µs |       0 → 1 | `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                  |
+|    new |  +4.08µs |  0.0% → 0.3% |  0ms → 4.1µs |       0 → 1 | `<init>(Collection, int)` (`java.nio.file.FileTreeWalker`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                       |
+|    new |  +3.17µs |  0.0% → 0.3% |  0ms → 3.2µs |       0 → 1 | `preVisitDirectory(Object, BasicFileAttributes)` (`java.nio.file.SimpleFileVisitor`) ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                             |
+|    new |  +0.42µs | 0.0% → <0.1% |  0ms → 0.4µs |       0 → 1 | `<clinit>()` (`sun.nio.fs.UnixDirectoryStream$UnixDirectoryIterator`) ← `iterator(DirectoryStream)` (`sun.nio.fs.UnixDirectoryStream`) ← `iterator()` ← `<init>(Path, Object, DirectoryStream)` (`java.nio.file.FileTreeWalker$DirectoryNode`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()` |
+|    new |  +0.29µs | 0.0% → <0.1% |  0ms → 0.3µs |       0 → 1 | `newDirectoryStream(Path)` (`java.nio.file.Files`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                             |
 
 ### Improvements
 
@@ -7996,10 +7996,10 @@ Call stacks with the largest decrease in time blocked in their leaf frame.
 |  -97.3% | -11.12ms | 77.3% → 25.3% |  11.4ms → 0.3ms |           2 | `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |  -81.0% |  -2.36ms | 19.7% → 46.0% |   2.9ms → 0.6ms |           2 | `loadClass(String, boolean)` (`java.lang.ClassLoader`) ← `loadClass(String)` ← `average(List)` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | removed |  -0.07ms |   0.5% → 0.0% |     0.1ms → 0ms |       1 → 0 | `doubleStream(Spliterator$OfDouble, boolean)` (`java.util.stream.StreamSupport`) ← `stream(double[], int, int)` (`java.util.Arrays`) ← `stream(double[])` ← `boxed(double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000007001183d68`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|  -18.2% |  -0.04ms |  1.5% → 15.5% |           0.2ms |           1 | `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`) ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|  -24.9% |  -0.02ms |   0.7% → 6.0% |           0.1ms |       2 → 4 | `<init>(boolean)` (`java.util.concurrent.locks.ReentrantReadWriteLock`) ← `<init>(UnixPath, long, DirectoryStream$Filter)` (`sun.nio.fs.UnixDirectoryStream`) ← `newDirectoryStream(Path, DirectoryStream$Filter)` (`sun.nio.fs.UnixFileSystemProvider`) ← `newDirectoryStream(Path)` (`java.nio.file.Files`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|  -63.5% |  -0.01ms |   0.1% → 0.5% |  15.4µs → 5.6µs |           1 | `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| removed |  -0.01ms |   0.1% → 0.0% |     8.3µs → 0ms |       1 → 0 | `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`) ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `visitFile(Path, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`) ← `visitFile(Object, BasicFileAttributes)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|  -18.2% | -41.29µs |  1.5% → 15.5% |           0.2ms |           1 | `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`) ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|  -24.9% | -23.96µs |   0.7% → 6.0% |           0.1ms |       2 → 4 | `<init>(boolean)` (`java.util.concurrent.locks.ReentrantReadWriteLock`) ← `<init>(UnixPath, long, DirectoryStream$Filter)` (`sun.nio.fs.UnixDirectoryStream`) ← `newDirectoryStream(Path, DirectoryStream$Filter)` (`sun.nio.fs.UnixFileSystemProvider`) ← `newDirectoryStream(Path)` (`java.nio.file.Files`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|  -63.5% |  -9.79µs |   0.1% → 0.5% |  15.4µs → 5.6µs |           1 | `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| removed |  -8.33µs |   0.1% → 0.0% |     8.3µs → 0ms |       1 → 0 | `loadClassOrNull(String, boolean)` (`jdk.internal.loader.BuiltinClassLoader`) ← `loadClass(String, boolean)` ← `loadClass(String, boolean)` (`jdk.internal.loader.ClassLoaders$AppClassLoader`) ← `loadClass(String)` (`java.lang.ClassLoader`) ← `visitFile(Path, BasicFileAttributes)` (`org.renaissance.core.DirUtils$1`) ← `visitFile(Object, BasicFileAttributes)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | removed |  -4.96µs |  <0.1% → 0.0% |     5.0µs → 0ms |       1 → 0 | `opWrapSink(int, Sink)` (`java.util.stream.DoublePipeline$1`) ← `wrapSink(Sink)` (`java.util.stream.AbstractPipeline`) ← `wrapAndCopyInto(Sink, Spliterator)` ← `evaluate(Spliterator, boolean, IntFunction)` ← `evaluateToArrayNode(IntFunction)` ← `toArray(IntFunction)` (`java.util.stream.ReferencePipeline`) ← `boxed(double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `invoke()` ← `lambda$run$0(int, List, int)` (`org.renaissance.jdk.concurrent.JavaKMeans`) ← `call()` (`org.renaissance.jdk.concurrent.JavaKMeans$$Lambda.0x0000007001183d68`) ← `exec()` (`java.util.concurrent.ForkJoinTask$AdaptedCallable`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | removed |  -1.50µs |  <0.1% → 0.0% |     1.5µs → 0ms |       1 → 0 | `doubleStream(Spliterator$OfDouble, boolean)` (`java.util.stream.StreamSupport`) ← `stream(double[], int, int)` (`java.util.Arrays`) ← `stream(double[])` ← `boxed(double[])` (`org.renaissance.jdk.concurrent.JavaKMeans$UpdateTask`) ← `computeClusterAverages()` ← `computeDirectly(): Map` ← `computeDirectly(): Object` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `tryRemoveAndExec(ForkJoinTask, boolean)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `awaitDone(int, long)` (`java.util.concurrent.ForkJoinTask`) ← `join()` ← `compute()` (`org.renaissance.jdk.concurrent.JavaKMeans$RangedTask`) ← `exec()` (`java.util.concurrent.RecursiveTask`) ← `doExec()` (`java.util.concurrent.ForkJoinTask`) ← `topLevelExec(ForkJoinTask, ForkJoinPool$WorkQueue)` (`java.util.concurrent.ForkJoinPool$WorkQueue`) ← `scan(ForkJoinPool$WorkQueue, int, int)` (`java.util.concurrent.ForkJoinPool`) ← `runWorker(ForkJoinPool$WorkQueue)` ← `run()` (`java.util.concurrent.ForkJoinWorkerThread`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 |  -10.7% |  -1.42µs |   0.1% → 1.0% | 13.3µs → 11.9µs |           1 | `<init>(UnixPath, long, DirectoryStream$Filter)` (`sun.nio.fs.UnixDirectoryStream`) ← `newDirectoryStream(Path, DirectoryStream$Filter)` (`sun.nio.fs.UnixFileSystemProvider`) ← `newDirectoryStream(Path)` (`java.nio.file.Files`) ← `visit(Path, boolean, boolean)` (`java.nio.file.FileTreeWalker`) ← `walk(Path)` ← `walkFileTree(Path, Set, int, FileVisitor)` (`java.nio.file.Files`) ← `walkFileTree(Path, FileVisitor)` ← `deleteRecursively(Path, boolean)` (`org.renaissance.core.DirUtils`) ← `deleteRecursively(Path)` ← `lambda$createScratchDirectory$1(Path)` ← `run()` (`org.renaissance.core.DirUtils$$Lambda.0x0000007001003a68`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

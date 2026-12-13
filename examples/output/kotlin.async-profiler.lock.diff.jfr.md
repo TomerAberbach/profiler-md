@@ -576,12 +576,12 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `desiredAssertionStatus()` (`java.lang.Class`)
 
-|  Change |   Delta |            % |         Time | Contentions | Caller       | Location                                                          |
-| ------: | ------: | -----------: | -----------: | ----------: | ------------ | ----------------------------------------------------------------- |
-| removed | -6.27ms | 97.4% → 0.0% |  6.3ms → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.inline.RemapVisitor`                |
-| removed | -0.14ms |  2.2% → 0.0% |  0.1ms → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.StackValue`                         |
-| removed | -0.02ms |  0.3% → 0.0% | 17.5µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.types.TypeUtils`                            |
-| removed | -0.01ms |  0.2% → 0.0% |  9.7µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.inline.InternalFinallyBlockInliner` |
+|  Change |    Delta |            % |         Time | Contentions | Caller       | Location                                                          |
+| ------: | -------: | -----------: | -----------: | ----------: | ------------ | ----------------------------------------------------------------- |
+| removed |  -6.27ms | 97.4% → 0.0% |  6.3ms → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.inline.RemapVisitor`                |
+| removed |  -0.14ms |  2.2% → 0.0% |  0.1ms → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.StackValue`                         |
+| removed | -17.54µs |  0.3% → 0.0% | 17.5µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.types.TypeUtils`                            |
+| removed |  -9.67µs |  0.2% → 0.0% |  9.7µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.codegen.inline.InternalFinallyBlockInliner` |
 
 ##### `preprocessNodeBeforeInline(MethodNode, Map)` (`org.jetbrains.kotlin.codegen.inline.MethodInliner`)
 
@@ -1114,10 +1114,10 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `writeInlineParameterNullCheckRequirement(MutableVersionRequirementTable, Function1)` (`org.jetbrains.kotlin.fir.backend.jvm.FirJvmSerializerExtension`)
 
-|   Change |   Delta |             % |          Time | Contentions | Callee                                                                                                            | Location                                                            |
-| -------: | ------: | ------------: | ------------: | ----------: | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| +8746.9% | +6.61ms | 33.6% → 94.6% | 0.1ms → 6.7ms |       1 → 9 | `writeVersionRequirement(int, int, int, ProtoBuf$VersionRequirement$VersionKind, MutableVersionRequirementTable)` | `org.jetbrains.kotlin.serialization.DescriptorSerializer$Companion` |
-|      new | +0.03ms |   0.0% → 0.5% |  0ms → 33.4µs |       0 → 1 | `<clinit>()`                                                                                                      | `org.jetbrains.kotlin.serialization.DescriptorSerializer`           |
+|   Change |    Delta |             % |          Time | Contentions | Callee                                                                                                            | Location                                                            |
+| -------: | -------: | ------------: | ------------: | ----------: | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| +8746.9% |  +6.61ms | 33.6% → 94.6% | 0.1ms → 6.7ms |       1 → 9 | `writeVersionRequirement(int, int, int, ProtoBuf$VersionRequirement$VersionKind, MutableVersionRequirementTable)` | `org.jetbrains.kotlin.serialization.DescriptorSerializer$Companion` |
+|      new | +33.42µs |   0.0% → 0.5% |  0ms → 33.4µs |       0 → 1 | `<clinit>()`                                                                                                      | `org.jetbrains.kotlin.serialization.DescriptorSerializer`           |
 
 ##### `writeVersionRequirement(int, int, int, ProtoBuf$VersionRequirement$VersionKind, MutableVersionRequirementTable)` (`org.jetbrains.kotlin.serialization.DescriptorSerializer$Companion`)
 

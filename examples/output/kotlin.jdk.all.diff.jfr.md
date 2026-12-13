@@ -7630,12 +7630,12 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `generate()` (`org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator`)
 
-|  Change |   Delta |             % |          Time | Contentions | Location                                                       |
-| ------: | ------: | ------------: | ------------: | ----------: | -------------------------------------------------------------- |
-| +292.5% | +1.07ms | 13.8% → 38.8% | 0.4ms → 1.4ms |           2 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:37`  |
-|  -31.2% | -0.65ms | 78.7% → 38.9% | 2.1ms → 1.4ms |       3 → 4 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:35`  |
-|     new | +0.61ms |  0.0% → 16.3% |   0ms → 0.6ms |       0 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:38`  |
-|   +9.9% | +0.02ms |   7.5% → 5.9% |         0.2ms |       1 → 2 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:490` |
+|  Change |    Delta |             % |          Time | Contentions | Location                                                       |
+| ------: | -------: | ------------: | ------------: | ----------: | -------------------------------------------------------------- |
+| +292.5% |  +1.07ms | 13.8% → 38.8% | 0.4ms → 1.4ms |           2 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:37`  |
+|  -31.2% |  -0.65ms | 78.7% → 38.9% | 2.1ms → 1.4ms |       3 → 4 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:35`  |
+|     new |  +0.61ms |  0.0% → 16.3% |   0ms → 0.6ms |       0 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:38`  |
+|   +9.9% | +19.92µs |   7.5% → 5.9% |         0.2ms |       1 → 2 | `org.jetbrains.kotlin.backend.jvm.codegen.SwitchGenerator:490` |
 
 ##### `mapNewInterval(int, int, int, SourcePosition)` (`org.jetbrains.kotlin.codegen.inline.FileMapping`)
 
@@ -8228,10 +8228,10 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `allOverridden$default(IrOverridableDeclaration, boolean, int, Object)` (`org.jetbrains.kotlin.ir.util.IrUtilsKt`)
 
-|  Change |   Delta |              % |           Time | Contentions | Caller                                                | Location                                                                   |
-| ------: | ------: | -------------: | -------------: | ----------: | ----------------------------------------------------- | -------------------------------------------------------------------------- |
-| +307.2% | +1.87ms | 94.0% → 100.0% |  0.6ms → 2.5ms |       3 → 5 | `forceFoxedReturnTypeOnOverride(IrFunction)`          | `org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper`           |
-|  -98.7% | -0.04ms |   6.0% → <0.1% | 38.9µs → 0.5µs |           1 | `isMethodWithDeclarationSiteWildcards(IrDeclaration)` | `org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper$Companion` |
+|  Change |    Delta |              % |           Time | Contentions | Caller                                                | Location                                                                   |
+| ------: | -------: | -------------: | -------------: | ----------: | ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| +307.2% |  +1.87ms | 94.0% → 100.0% |  0.6ms → 2.5ms |       3 → 5 | `forceFoxedReturnTypeOnOverride(IrFunction)`          | `org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper`           |
+|  -98.7% | -38.42µs |   6.0% → <0.1% | 38.9µs → 0.5µs |           1 | `isMethodWithDeclarationSiteWildcards(IrDeclaration)` | `org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper$Companion` |
 
 ##### `getValue(Object, KProperty)` (`org.jetbrains.kotlin.fir.backend.MappedLazyVar`)
 
@@ -8873,15 +8873,15 @@ Functions with the largest increase in time parked within the function and its c
 
 ##### Standard library
 
-|  Change |   Delta |            % |          Time | Parks | Function                                                | Location                                                |
-| ------: | ------: | -----------: | ------------: | ----: | ------------------------------------------------------- | ------------------------------------------------------- |
-| +293.6% | +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `acquireInterruptibly(int)`                             | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
-| +293.6% | +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `lockInterruptibly()`                                   | `java.util.concurrent.locks.ReentrantLock$Sync`         |
-| +293.6% | +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `lockInterruptibly()`                                   | `java.util.concurrent.locks.ReentrantLock`              |
-|     new | +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `acquire(int)`                                          | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
-|     new | +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `lock()`                                                | `java.util.concurrent.locks.ReentrantLock$Sync`         |
-|     new | +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `lock()`                                                | `java.util.concurrent.locks.ReentrantLock`              |
-|     new | +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor`               |
+|  Change |    Delta |            % |          Time | Parks | Function                                                | Location                                                |
+| ------: | -------: | -----------: | ------------: | ----: | ------------------------------------------------------- | ------------------------------------------------------- |
+| +293.6% |  +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `acquireInterruptibly(int)`                             | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+| +293.6% |  +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `lockInterruptibly()`                                   | `java.util.concurrent.locks.ReentrantLock$Sync`         |
+| +293.6% |  +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `lockInterruptibly()`                                   | `java.util.concurrent.locks.ReentrantLock`              |
+|     new | +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `acquire(int)`                                          | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+|     new | +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `lock()`                                                | `java.util.concurrent.locks.ReentrantLock$Sync`         |
+|     new | +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `lock()`                                                | `java.util.concurrent.locks.ReentrantLock`              |
+|     new | +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor`               |
 
 #### Improvements
 
@@ -8936,27 +8936,27 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `acquire(int)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`)
 
-| Change |   Delta |             % |         Time | Parks | Caller   | Location                                        |
-| -----: | ------: | ------------: | -----------: | ----: | -------- | ----------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
+| Change |    Delta |             % |         Time | Parks | Caller   | Location                                        |
+| -----: | -------: | ------------: | -----------: | ----: | -------- | ----------------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
 
 ##### `lock()` (`java.util.concurrent.locks.ReentrantLock$Sync`)
 
-| Change |   Delta |             % |         Time | Parks | Caller   | Location                                   |
-| -----: | ------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock` |
+| Change |    Delta |             % |         Time | Parks | Caller   | Location                                   |
+| -----: | -------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock` |
 
 ##### `lock()` (`java.util.concurrent.locks.ReentrantLock`)
 
-| Change |   Delta |             % |         Time | Parks | Caller                                                  | Location                                  |
-| -----: | ------: | ------------: | -----------: | ----: | ------------------------------------------------------- | ----------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor` |
+| Change |    Delta |             % |         Time | Parks | Caller                                                  | Location                                  |
+| -----: | -------: | ------------: | -----------: | ----: | ------------------------------------------------------- | ----------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` (`java.util.concurrent.ThreadPoolExecutor`)
 
-| Change |   Delta |             % |         Time | Parks | Caller                                 | Location                                  |
-| -----: | ------: | ------------: | -----------: | ----: | -------------------------------------- | ----------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
+| Change |    Delta |             % |         Time | Parks | Caller                                 | Location                                  |
+| -----: | -------: | ------------: | -----------: | ----: | -------------------------------------- | ----------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `runWorker(ThreadPoolExecutor$Worker)` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `park(boolean, long)` (`jdk.internal.misc.Unsafe`)
 
@@ -9101,27 +9101,27 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `acquire(int)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`)
 
-| Change |   Delta |             % |         Time | Parks | Callee                                                                           | Location                                                |
-| -----: | ------: | ------------: | -----------: | ----: | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+| Change |    Delta |             % |         Time | Parks | Callee                                                                           | Location                                                |
+| -----: | -------: | ------------: | -----------: | ----: | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
 ##### `lock()` (`java.util.concurrent.locks.ReentrantLock$Sync`)
 
-| Change |   Delta |             % |         Time | Parks | Callee         | Location                                                |
-| -----: | ------: | ------------: | -----------: | ----: | -------------- | ------------------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `acquire(int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+| Change |    Delta |             % |         Time | Parks | Callee         | Location                                                |
+| -----: | -------: | ------------: | -----------: | ----: | -------------- | ------------------------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `acquire(int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
 ##### `lock()` (`java.util.concurrent.locks.ReentrantLock`)
 
-| Change |   Delta |             % |         Time | Parks | Callee   | Location                                        |
-| -----: | ------: | ------------: | -----------: | ----: | -------- | ----------------------------------------------- |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
+| Change |    Delta |             % |         Time | Parks | Callee   | Location                                        |
+| -----: | -------: | ------------: | -----------: | ----: | -------- | ----------------------------------------------- |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
 
 ##### `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` (`java.util.concurrent.ThreadPoolExecutor`)
 
-| Change |   Delta |             % |         Time | Parks | Callee   | Location                                   |
-| -----: | ------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
-|    new | +0.02ms | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock` |
+| Change |    Delta |             % |         Time | Parks | Callee   | Location                                   |
+| -----: | -------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
+|    new | +18.67µs | 0.0% → 100.0% | 0ms → 18.7µs | 0 → 2 | `lock()` | `java.util.concurrent.locks.ReentrantLock` |
 
 ##### `runWith(Object, Runnable)` (`java.lang.Thread`)
 
@@ -9216,7 +9216,7 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |     Delta |            % |          Time |   Parks | Callee                                                  | Location                                  |
 | -----: | --------: | -----------: | ------------: | ------: | ------------------------------------------------------- | ----------------------------------------- |
 | -16.6% | -209.34ms |       100.0% | 1.26s → 1.05s | 33 → 34 | `getTask()`                                             | `java.util.concurrent.ThreadPoolExecutor` |
-|    new |   +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs |   0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor` |
+|    new |  +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs |   0 → 2 | `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` | `java.util.concurrent.ThreadPoolExecutor` |
 
 ##### `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`)
 
@@ -9250,10 +9250,10 @@ Call stacks with the largest increase in time parked in their leaf frame.
 
 Common call stack: `runWorker(ThreadPoolExecutor$Worker)` (`java.util.concurrent.ThreadPoolExecutor`) ← `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`
 
-|  Change |   Delta |            % |          Time | Parks | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------: | ------: | -----------: | ------------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| +293.6% | +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquireInterruptibly(int)` ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`) ← `take()` (`java.util.concurrent.LinkedBlockingQueue`) ← `getTask()` (`java.util.concurrent.ThreadPoolExecutor`) |
-|     new | +0.02ms | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquire(int)` ← `lock()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lock()` (`java.util.concurrent.locks.ReentrantLock`) ← `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` (`java.util.concurrent.ThreadPoolExecutor`)                                                    |
+|  Change |    Delta |            % |          Time | Parks | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------: | -------: | -----------: | ------------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| +293.6% |  +0.22ms |        <0.1% | 0.1ms → 0.3ms | 1 → 6 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquireInterruptibly(int)` ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`) ← `take()` (`java.util.concurrent.LinkedBlockingQueue`) ← `getTask()` (`java.util.concurrent.ThreadPoolExecutor`) |
+|     new | +18.67µs | 0.0% → <0.1% |  0ms → 18.7µs | 0 → 2 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquire(int)` ← `lock()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lock()` (`java.util.concurrent.locks.ReentrantLock`) ← `processWorkerExit(ThreadPoolExecutor$Worker, boolean)` (`java.util.concurrent.ThreadPoolExecutor`)                                                    |
 
 ### Improvements
 

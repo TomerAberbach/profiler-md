@@ -109,7 +109,7 @@ describe(`entries`, () => {
         Ours: [
           {
             Change: `+3.4%`,
-            Delta: `+0.01ms`,
+            Delta: `+11.00µs`,
             '%': `86.6% → 84.7%`,
             Time: `0.3ms`,
             Samples: `322 → 333`,
@@ -118,7 +118,7 @@ describe(`entries`, () => {
           },
           {
             Change: `+20.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `13.4% → 15.3%`,
             Time: `0.1ms`,
             Samples: `50 → 60`,
@@ -154,7 +154,7 @@ describe(`entries`, () => {
           },
           {
             Change: `new`,
-            Delta: `+0.01ms`,
+            Delta: `+12.00µs`,
             '%': `0.0% → 0.2%`,
             Time: `0ms → 12.0µs`,
             Samples: `0 → 12`,
@@ -176,7 +176,7 @@ describe(`entries`, () => {
           Ours: [
             {
               Change: `+10.0%`,
-              Delta: `+0.01ms`,
+              Delta: `+10.00µs`,
               '%': `94.3% → 90.2%`,
               Time: `0.1ms`,
               Samples: `100 → 110`,
@@ -236,7 +236,7 @@ describe(`entries`, () => {
             },
             {
               Change: `+600.0%`,
-              Delta: `+0.01ms`,
+              Delta: `+6.00µs`,
               '%': `0.9% → 5.7%`,
               Time: `1.0µs → 7.0µs`,
               Samples: `1 → 7`,
@@ -341,7 +341,7 @@ describe(`entries`, () => {
           Ours: [
             {
               Change: `new`,
-              Delta: `+0.01ms`,
+              Delta: `+5.00µs`,
               '%': `0.0% → 55.6%`,
               Time: `0ms → 5.0µs`,
               Samples: `0 → 5`,
@@ -410,7 +410,7 @@ describe(`entries`, () => {
         Ours: [
           {
             Change: `new`,
-            Delta: `+0.01ms`,
+            Delta: `+5.00µs`,
             '%': `0.0% → 55.6%`,
             Time: `0ms → 5.0µs`,
             Samples: `0 → 5`,
@@ -571,7 +571,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `+100.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+9.00µs`,
             '%': `42.9%`,
             Time: `9.0µs → 18.0µs`,
             Samples: `9 → 18`,
@@ -580,7 +580,7 @@ describe(`entries`, () => {
           },
           {
             Change: `+100.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+7.00µs`,
             '%': `33.3%`,
             Time: `7.0µs → 14.0µs`,
             Samples: `7 → 14`,
@@ -589,7 +589,7 @@ describe(`entries`, () => {
           },
           {
             Change: `+100.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+5.00µs`,
             '%': `23.8%`,
             Time: `5.0µs → 10.0µs`,
             Samples: `5 → 10`,
@@ -623,7 +623,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `+10.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `87.0% → 91.7%`,
             Time: `0.1ms`,
             Samples: `100 → 110`,
@@ -632,7 +632,7 @@ describe(`entries`, () => {
           },
           {
             Change: `new`,
-            Delta: `+0.01ms`,
+            Delta: `+7.00µs`,
             '%': `0.0% → 5.8%`,
             Time: `0ms → 7.0µs`,
             Samples: `0 → 7`,
@@ -654,7 +654,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `removed`,
-            Delta: `-0.01ms`,
+            Delta: `-9.00µs`,
             '%': `7.8% → 0.0%`,
             Time: `9.0µs → 0ms`,
             Samples: `9 → 0`,
@@ -663,7 +663,7 @@ describe(`entries`, () => {
           },
           {
             Change: `removed`,
-            Delta: `-0.01ms`,
+            Delta: `-5.00µs`,
             '%': `4.3% → 0.0%`,
             Time: `5.0µs → 0ms`,
             Samples: `5 → 0`,
@@ -695,7 +695,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `new`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `0.0% → 25.0%`,
             Time: `0ms → 10.0µs`,
             Samples: `0 → 10`,
@@ -708,7 +708,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `removed`,
-            Delta: `-0.01ms`,
+            Delta: `-10.00µs`,
             '%': `25.0% → 0.0%`,
             Time: `10.0µs → 0ms`,
             Samples: `10 → 0`,
@@ -738,7 +738,7 @@ describe(`entries`, () => {
         'Standard library': [
           {
             Change: `+10.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `95.2% → 94.0%`,
             Time: `0.1ms`,
             Samples: `100 → 110`,
@@ -819,7 +819,7 @@ describe(`entries`, () => {
         Ours: [
           {
             Change: `+10.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `95.2% → 94.0%`,
             Time: `0.1ms`,
             Samples: `100 → 110`,
@@ -867,7 +867,7 @@ describe(`entries`, () => {
         Ours: [
           {
             Change: `+200.0%`,
-            Delta: `+0.02ms`,
+            Delta: `+20.00µs`,
             '%': `25.0% → 42.9%`,
             Time: `10.0µs → 30.0µs`,
             Samples: `10 → 30`,
@@ -876,7 +876,7 @@ describe(`entries`, () => {
           },
           {
             Change: `+100.0%`,
-            Delta: `+0.01ms`,
+            Delta: `+10.00µs`,
             '%': `25.0% → 28.6%`,
             Time: `10.0µs → 20.0µs`,
             Samples: `10 → 20`,
@@ -1034,7 +1034,7 @@ describe(`lines`, () => {
       [
         {
           Change: `new`,
-          Delta: `+0.01ms`,
+          Delta: `+6.00µs`,
           '%': `0.0% → 50.0%`,
           Time: `0ms → 6.0µs`,
           Samples: `0 → 6`,
@@ -1112,7 +1112,7 @@ describe(`lines`, () => {
       [
         {
           Change: `new`,
-          Delta: `+0.01ms`,
+          Delta: `+6.00µs`,
           '%': `0.0% → 30.0%`,
           Time: `0ms → 6.0µs`,
           Samples: `0 → 6`,
@@ -1120,7 +1120,7 @@ describe(`lines`, () => {
         },
         {
           Change: `+125.0%`,
-          Delta: `+0.01ms`,
+          Delta: `+5.00µs`,
           '%': `40.0% → 45.0%`,
           Time: `4.0µs → 9.0µs`,
           Samples: `4 → 9`,

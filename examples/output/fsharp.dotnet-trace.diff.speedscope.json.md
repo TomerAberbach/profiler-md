@@ -85,7 +85,7 @@ Functions with the largest increase in time spent within the function body, excl
 |           new |  +1.34ms | 0.0% → <0.1% |    0ms → 1.3ms | `Invoke(InputState)`                                                                 | `Microsoft.FSharp.Quotations.PatternsModule+b@1962`                                                           |
 | +643056892.9% |  +1.33ms |        <0.1% | <0.1µs → 1.3ms | `CreateManifestAndDescriptors(Type, String, EventSource, EventManifestOptions)`      | `System.Diagnostics.Tracing.EventSource`                                                                      |
 |           new |  +1.32ms | 0.0% → <0.1% |    0ms → 1.3ms | ``tryGetValue(IComparer`1<!!0>, !!0, !!1&, MapTree`2<!!0, !!1>)``                    | `Microsoft.FSharp.Collections.MapTreeModule`                                                                  |
-|         +1.7% |  +0.02ms |        <0.1% |          1.3ms | `Invoke(InputState)`                                                                 | `Microsoft.FSharp.Quotations.PatternsModule+u_dtype@1905-2`                                                   |
+|         +1.7% | +22.54µs |        <0.1% |          1.3ms | `Invoke(InputState)`                                                                 | `Microsoft.FSharp.Quotations.PatternsModule+u_dtype@1905-2`                                                   |
 |           new |  +0.01µs | 0.0% → <0.1% |   0ms → <0.1µs | `Invoke(Unit)`                                                                       | `<StartupCode$Argu>.$ArgumentParser+-cctor@87-1[System.__Canon]`                                              |
 |        +56.0% | +<0.01µs |        <0.1% |         <0.1µs | `deserialize(Type, Type[], Type[], FSharpExpr[], unsigned int8[])`                   | `Microsoft.FSharp.Quotations.PatternsModule`                                                                  |
 
@@ -231,9 +231,9 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `Invoke(InputState)` (`Microsoft.FSharp.Quotations.PatternsModule+u_dtype@1905-2`)
 
-| Change |   Delta |      % |  Time | Caller                | Location                                     |
-| -----: | ------: | -----: | ----: | --------------------- | -------------------------------------------- |
-|  +1.7% | +0.02ms | 100.0% | 1.3ms | `u_dtype(InputState)` | `Microsoft.FSharp.Quotations.PatternsModule` |
+| Change |    Delta |      % |  Time | Caller                | Location                                     |
+| -----: | -------: | -----: | ----: | --------------------- | -------------------------------------------- |
+|  +1.7% | +22.54µs | 100.0% | 1.3ms | `u_dtype(InputState)` | `Microsoft.FSharp.Quotations.PatternsModule` |
 
 ##### `Invoke(Unit)` (`<StartupCode$Argu>.$ArgumentParser+-cctor@87-1[System.__Canon]`)
 
@@ -691,7 +691,7 @@ Callers with the largest change in contribution to each function's total time. I
 | Change |    Delta |             % |           Time | Caller                                                     | Location                                    |
 | -----: | -------: | ------------: | -------------: | ---------------------------------------------------------- | ------------------------------------------- |
 | -89.1% | -10.93ms | 90.0% → 50.5% | 12.3ms → 1.3ms | `get_Name()`                                               | `Microsoft.FSharp.Reflection.UnionCaseInfo` |
-|  -3.2% |  -0.04ms | 10.0% → 49.5% |  1.4ms → 1.3ms | `getUnionCaseConstructorMethod(Type, int32, BindingFlags)` | `Microsoft.FSharp.Reflection.Impl`          |
+|  -3.2% | -43.13µs | 10.0% → 49.5% |  1.4ms → 1.3ms | `getUnionCaseConstructorMethod(Type, int32, BindingFlags)` | `Microsoft.FSharp.Reflection.Impl`          |
 
 ##### `get_Name()` (`Microsoft.FSharp.Reflection.UnionCaseInfo`)
 
@@ -778,7 +778,7 @@ Callees with the largest change in contribution to each function's total time. I
 | -----: | -------: | ------------: | ----------------: | ------------------------------------- | ---------------------------------- |
 |  +1.9% | +74.56ms | 82.1% → 83.4% |     3.90s → 3.98s | `isExceptionRepr(Type, BindingFlags)` | `Microsoft.FSharp.Reflection.Impl` |
 |  -6.5% | -55.48ms | 17.8% → 16.6% | 847.5ms → 792.0ms | `get@472-1(BindingFlags, Type)`       | `Microsoft.FSharp.Reflection.Impl` |
-|  -1.9% |  -0.03ms |         <0.1% |     1.4ms → 1.3ms | `.cctor()`                            | `Microsoft.FSharp.Reflection.Impl` |
+|  -1.9% | -25.58µs |         <0.1% |     1.4ms → 1.3ms | `.cctor()`                            | `Microsoft.FSharp.Reflection.Impl` |
 
 ##### ``Invoke(FSharpList`1<Type>)`` (`Microsoft.FSharp.Quotations.PatternsModule+u_UnionCaseInfo@2017`)
 

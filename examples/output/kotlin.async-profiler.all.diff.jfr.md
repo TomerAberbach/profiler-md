@@ -8055,12 +8055,12 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `generateMethodNode(IrFunction)` (`org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen`)
 
-| Change |   Delta |             % |              Time | Contentions | Location                                                    |
-| -----: | ------: | ------------: | ----------------: | ----------: | ----------------------------------------------------------- |
-|  -0.7% | -6.94ms | 99.4% → 99.5% | 931.7ms → 924.7ms |     74 → 71 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:427` |
-| -22.0% | -0.73ms |   0.4% → 0.3% |     3.3ms → 2.6ms |          11 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:422` |
-| -21.5% | -0.39ms |          0.2% |     1.8ms → 1.4ms |           9 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:416` |
-| -16.4% | -0.04ms |         <0.1% |             0.2ms |           1 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:428` |
+| Change |    Delta |             % |              Time | Contentions | Location                                                    |
+| -----: | -------: | ------------: | ----------------: | ----------: | ----------------------------------------------------------- |
+|  -0.7% |  -6.94ms | 99.4% → 99.5% | 931.7ms → 924.7ms |     74 → 71 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:427` |
+| -22.0% |  -0.73ms |   0.4% → 0.3% |     3.3ms → 2.6ms |          11 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:422` |
+| -21.5% |  -0.39ms |          0.2% |     1.8ms → 1.4ms |           9 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:416` |
+| -16.4% | -40.71µs |         <0.1% |             0.2ms |           1 | `org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen:428` |
 
 ##### `<init>(SourceMapper, SMAP, MethodVisitor)` (`org.jetbrains.kotlin.codegen.inline.SourceMapCopyingMethodVisitor`)
 
@@ -8130,13 +8130,13 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `genValueAndPut(IrValueParameter, IrExpression, Type, ExpressionCodegen, BlockInfo)` (`org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen`)
 
-|  Change |   Delta |             % |           Time | Contentions | Location                                                       |
-| ------: | ------: | ------------: | -------------: | ----------: | -------------------------------------------------------------- |
-|  -83.0% | -1.23ms | 51.1% → 68.9% |  1.5ms → 0.3ms |       5 → 3 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:149` |
-| removed | -0.73ms |  25.3% → 0.0% |    0.7ms → 0ms |       3 → 0 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:178` |
-|  -92.7% | -0.41ms |  15.2% → 8.8% | 0.4ms → 32.4µs |       2 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:192` |
-|  -77.6% | -0.19ms |  8.4% → 14.9% |  0.2ms → 0.1ms |           1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:152` |
-|     new | +0.03ms |   0.0% → 7.4% |   0ms → 27.1µs |       0 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:118` |
+|  Change |    Delta |             % |           Time | Contentions | Location                                                       |
+| ------: | -------: | ------------: | -------------: | ----------: | -------------------------------------------------------------- |
+|  -83.0% |  -1.23ms | 51.1% → 68.9% |  1.5ms → 0.3ms |       5 → 3 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:149` |
+| removed |  -0.73ms |  25.3% → 0.0% |    0.7ms → 0ms |       3 → 0 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:178` |
+|  -92.7% |  -0.41ms |  15.2% → 8.8% | 0.4ms → 32.4µs |       2 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:192` |
+|  -77.6% |  -0.19ms |  8.4% → 14.9% |  0.2ms → 0.1ms |           1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:152` |
+|     new | +27.08µs |   0.0% → 7.4% |   0ms → 27.1µs |       0 → 1 | `org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen:118` |
 
 ##### `isLocalWithNoBoxing(StackValue, JvmKotlinType, KotlinTypeMapperBase)` (`org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen$Companion`)
 
@@ -8793,13 +8793,13 @@ Callees with the largest change in contribution to each function's total time. I
 |  Change |   Delta |             % |          Time | Contentions | Callee                                                               | Location                                                             |
 | ------: | ------: | ------------: | ------------: | ----------: | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | +190.2% | +2.44ms | 48.3% → 53.2% | 1.3ms → 3.7ms |           4 | `isBuiltInSuspendCoroutineUninterceptedOrReturn(FunctionDescriptor)` | `org.jetbrains.kotlin.codegen.inline.InlineIntrinsicsKt`             |
-|   +0.5% | +0.01ms | 37.7% → 14.4% |         1.0ms |           1 | `<clinit>()`                                                         | `org.jetbrains.kotlin.resolve.calls.checkers.CoroutineCallCheckerKt` |
+|   +0.5% | +5.04µs | 37.7% → 14.4% |         1.0ms |           1 | `<clinit>()`                                                         | `org.jetbrains.kotlin.resolve.calls.checkers.CoroutineCallCheckerKt` |
 
 ##### `getThrownExceptions(IrFunction)` (`org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen`)
 
 |  Change |   Delta |           % |        Time | Contentions | Callee       | Location                                               |
 | ------: | ------: | ----------: | ----------: | ----------: | ------------ | ------------------------------------------------------ |
-| removed | -0.01ms | 6.8% → 0.0% | 9.8µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.resolve.annotations.ThrowUtilKt` |
+| removed | -9.79µs | 6.8% → 0.0% | 9.8µs → 0ms |       1 → 0 | `<clinit>()` | `org.jetbrains.kotlin.resolve.annotations.ThrowUtilKt` |
 
 ##### `addDeclarationProto(ProtoBuf$Package$Builder, FirDeclaration, Set, Function1)` (`org.jetbrains.kotlin.fir.serialization.FirElementSerializer`)
 
@@ -9206,22 +9206,22 @@ Functions with the largest increase in time parked within the function and its c
 
 ##### Standard library
 
-|   Change |   Delta |              % |          Time | Parks | Function                                                                         | Location                                                                |
-| -------: | ------: | -------------: | ------------: | ----: | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `park(boolean, long)`                                                            | `jdk.internal.misc.Unsafe`                                              |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `park(Object)`                                                                   | `java.util.concurrent.locks.LockSupport`                                |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `take()`                                                                         | `java.util.concurrent.LinkedBlockingQueue`                              |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `getTask()`                                                                      | `java.util.concurrent.ThreadPoolExecutor`                               |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `runWorker(ThreadPoolExecutor$Worker)`                                           | `java.util.concurrent.ThreadPoolExecutor`                               |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `run()`                                                                          | `java.util.concurrent.ThreadPoolExecutor$Worker`                        |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `runWith(Object, Runnable)`                                                      | `java.lang.Thread`                                                      |
-| +1484.0% | +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `run()`                                                                          | `java.lang.Thread`                                                      |
-| +1474.1% | +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `reacquire(AbstractQueuedSynchronizer$Node, int)`                                | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
-| +1474.1% | +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `await()`                                                                        | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)`                                                      | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()`                                                            | `java.util.concurrent.locks.ReentrantLock$Sync`                         |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()`                                                            | `java.util.concurrent.locks.ReentrantLock`                              |
+|   Change |    Delta |              % |          Time | Parks | Function                                                                         | Location                                                                |
+| -------: | -------: | -------------: | ------------: | ----: | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `park(boolean, long)`                                                            | `jdk.internal.misc.Unsafe`                                              |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `park(Object)`                                                                   | `java.util.concurrent.locks.LockSupport`                                |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `take()`                                                                         | `java.util.concurrent.LinkedBlockingQueue`                              |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `getTask()`                                                                      | `java.util.concurrent.ThreadPoolExecutor`                               |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `runWorker(ThreadPoolExecutor$Worker)`                                           | `java.util.concurrent.ThreadPoolExecutor`                               |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `run()`                                                                          | `java.util.concurrent.ThreadPoolExecutor$Worker`                        |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `runWith(Object, Runnable)`                                                      | `java.lang.Thread`                                                      |
+| +1484.0% |  +7.17ms |         100.0% | 0.5ms → 7.6ms | 5 → 8 | `run()`                                                                          | `java.lang.Thread`                                                      |
+| +1474.1% |  +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `reacquire(AbstractQueuedSynchronizer$Node, int)`                                | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
+| +1474.1% |  +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `await()`                                                                        | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)`                                                      | `java.util.concurrent.locks.AbstractQueuedSynchronizer`                 |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()`                                                            | `java.util.concurrent.locks.ReentrantLock$Sync`                         |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()`                                                            | `java.util.concurrent.locks.ReentrantLock`                              |
 
 #### Callers
 
@@ -9241,10 +9241,10 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`)
 
-|   Change |   Delta |              % |          Time | Parks | Caller                                            | Location                                                |
-| -------: | ------: | -------------: | ------------: | ----: | ------------------------------------------------- | ------------------------------------------------------- |
-| +1474.1% | +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `reacquire(AbstractQueuedSynchronizer$Node, int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)`                       | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+|   Change |    Delta |              % |          Time | Parks | Caller                                            | Location                                                |
+| -------: | -------: | -------------: | ------------: | ----: | ------------------------------------------------- | ------------------------------------------------------- |
+| +1474.1% |  +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `reacquire(AbstractQueuedSynchronizer$Node, int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)`                       | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
 ##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
 
@@ -9290,21 +9290,21 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `acquireInterruptibly(int)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`)
 
-| Change |   Delta |             % |         Time | Parks | Caller                | Location                                        |
-| -----: | ------: | ------------: | -----------: | ----: | --------------------- | ----------------------------------------------- |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
+| Change |    Delta |             % |         Time | Parks | Caller                | Location                                        |
+| -----: | -------: | ------------: | -----------: | ----: | --------------------- | ----------------------------------------------- |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
 
 ##### `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`)
 
-| Change |   Delta |             % |         Time | Parks | Caller                | Location                                   |
-| -----: | ------: | ------------: | -----------: | ----: | --------------------- | ------------------------------------------ |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock` |
+| Change |    Delta |             % |         Time | Parks | Caller                | Location                                   |
+| -----: | -------: | ------------: | -----------: | ----: | --------------------- | ------------------------------------------ |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock` |
 
 ##### `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`)
 
-| Change |   Delta |             % |         Time | Parks | Caller   | Location                                   |
-| -----: | ------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `take()` | `java.util.concurrent.LinkedBlockingQueue` |
+| Change |    Delta |             % |         Time | Parks | Caller   | Location                                   |
+| -----: | -------: | ------------: | -----------: | ----: | -------- | ------------------------------------------ |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `take()` | `java.util.concurrent.LinkedBlockingQueue` |
 
 #### Callees
 
@@ -9324,10 +9324,10 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `take()` (`java.util.concurrent.LinkedBlockingQueue`)
 
-|   Change |   Delta |              % |          Time | Parks | Callee                | Location                                                                |
-| -------: | ------: | -------------: | ------------: | ----: | --------------------- | ----------------------------------------------------------------------- |
-| +1474.1% | +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `await()`             | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock`                              |
+|   Change |    Delta |              % |          Time | Parks | Callee                | Location                                                                |
+| -------: | -------: | -------------: | ------------: | ----: | --------------------- | ----------------------------------------------------------------------- |
+| +1474.1% |  +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `await()`             | `java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject` |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock`                              |
 
 ##### `getTask()` (`java.util.concurrent.ThreadPoolExecutor`)
 
@@ -9373,21 +9373,21 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `acquireInterruptibly(int)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`)
 
-| Change |   Delta |             % |         Time | Parks | Callee                                                                           | Location                                                |
-| -----: | ------: | ------------: | -----------: | ----: | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+| Change |    Delta |             % |         Time | Parks | Callee                                                                           | Location                                                |
+| -----: | -------: | ------------: | -----------: | ----: | -------------------------------------------------------------------------------- | ------------------------------------------------------- |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
 ##### `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`)
 
-| Change |   Delta |             % |         Time | Parks | Callee                      | Location                                                |
-| -----: | ------: | ------------: | -----------: | ----: | --------------------------- | ------------------------------------------------------- |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
+| Change |    Delta |             % |         Time | Parks | Callee                      | Location                                                |
+| -----: | -------: | ------------: | -----------: | ----: | --------------------------- | ------------------------------------------------------- |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `acquireInterruptibly(int)` | `java.util.concurrent.locks.AbstractQueuedSynchronizer` |
 
 ##### `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`)
 
-| Change |   Delta |             % |         Time | Parks | Callee                | Location                                        |
-| -----: | ------: | ------------: | -----------: | ----: | --------------------- | ----------------------------------------------- |
-|    new | +0.05ms | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
+| Change |    Delta |             % |         Time | Parks | Callee                | Location                                        |
+| -----: | -------: | ------------: | -----------: | ----: | --------------------- | ----------------------------------------------- |
+|    new | +47.71µs | 0.0% → 100.0% | 0ms → 47.7µs | 0 → 4 | `lockInterruptibly()` | `java.util.concurrent.locks.ReentrantLock$Sync` |
 
 ## Hottest call stacks
 
@@ -9397,7 +9397,7 @@ Call stacks with the largest increase in time parked in their leaf frame.
 
 Common call stack: `take()` (`java.util.concurrent.LinkedBlockingQueue`) ← `getTask()` (`java.util.concurrent.ThreadPoolExecutor`) ← `runWorker(ThreadPoolExecutor$Worker)` ← `run()` (`java.util.concurrent.ThreadPoolExecutor$Worker`) ← `runWith(Object, Runnable)` (`java.lang.Thread`) ← `run()`
 
-|   Change |   Delta |              % |          Time | Parks | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------: | ------: | -------------: | ------------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| +1474.1% | +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `reacquire(AbstractQueuedSynchronizer$Node, int)` ← `await()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)                                    |
-|      new | +0.05ms |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquireInterruptibly(int)` ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`) |
+|   Change |    Delta |              % |          Time | Parks | Call stack                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------: | -------: | -------------: | ------------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| +1474.1% |  +7.12ms | 100.0% → 99.4% | 0.5ms → 7.6ms | 5 → 4 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `reacquire(AbstractQueuedSynchronizer$Node, int)` ← `await()` (`java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject`)                                    |
+|      new | +47.71µs |    0.0% → 0.6% |  0ms → 47.7µs | 0 → 4 | `park(boolean, long)` (`jdk.internal.misc.Unsafe`) ← `park(Object)` (`java.util.concurrent.locks.LockSupport`) ← `acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long)` (`java.util.concurrent.locks.AbstractQueuedSynchronizer`) ← `acquireInterruptibly(int)` ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock$Sync`) ← `lockInterruptibly()` (`java.util.concurrent.locks.ReentrantLock`) |

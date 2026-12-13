@@ -216,7 +216,7 @@ describe(`a diff ranking`, () => {
       },
       {
         Change: `new`,
-        Delta: `+0.04ms`,
+        Delta: `+40.00µs`,
         '%': `0.0% → 16.7%`,
         Time: `0ms → 40.0µs`,
         Samples: `0 → 2`,
