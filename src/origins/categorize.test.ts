@@ -41,6 +41,37 @@ describe(`categorizeGenericEntry`, () => {
     ).toBe(`native`)
   })
 
+  test.each([
+    [`/usr/lib/aarch64-linux-gnu/libc.so.6`, `native`],
+    [`/src/zstd/lib/libzstd.so.1`, `ours`],
+    [`/usr/lib/postgresql/16/bin/postgres`, `ours`],
+  ])(`a source relative to where %s was built is %s`, (module, category) => {
+    expect(
+      categorizeGenericEntry({
+        ...relativeEntry(`strcmp`, `./string/../sysdeps/aarch64/strcmp.S`),
+        module: { name: module },
+      }),
+    ).toBe(category)
+  })
+
+  test(`an absolute source of a library installed in a system directory is ours`, () => {
+    expect(
+      categorizeGenericEntry({
+        ...absoluteEntry(`parse`, `file:///home/u/parser/src/parse.c`),
+        module: { name: `/usr/local/lib/libparser.so` },
+      }),
+    ).toBe(`ours`)
+  })
+
+  test(`a system header inlined into a system library is stdlib`, () => {
+    expect(
+      categorizeGenericEntry({
+        ...relativeEntry(`std::string::size`, `/usr/include/c++/12/string`),
+        module: { name: `/usr/lib/aarch64-linux-gnu/libstdc++.so.6` },
+      }),
+    ).toBe(`stdlib`)
+  })
+
   test(`a project directory named like a system one is ours`, () => {
     expect(
       categorizeGenericEntry(

@@ -18,6 +18,7 @@ export const categorizeGenericEntry = (
 ): FunctionCategory =>
   syntheticFrameCategory(entry) ??
   systemDirectoryCategory(entry) ??
+  systemModuleCategory(entry) ??
   toolchainObjectCategory(entry) ??
   locationlessCategory(entry) ??
   `ours`
@@ -91,6 +92,27 @@ export const systemDirectoryCategory: CategoryRule = ({ location }) => {
   }
   return SYSTEM_LIBRARY_DIRECTORY.test(pathOrName) ? `native` : undefined
 }
+
+/**
+ * Categorizes a frame whose module is a shared library in an OS system
+ * directory, and whose source path is relative to where that library was built
+ * (glibc's `./string/../sysdeps/aarch64/strcmp.S`).
+ *
+ * Misses a library whose debug info records absolute paths, because a project
+ * installed to `/usr/local/lib` records its own checkout there. Misses an
+ * executable (`/usr/lib/postgresql/16/bin/postgres`), which can be the profiled
+ * program.
+ *
+ * Apply this after {@link systemDirectoryCategory}, so a header inlined into a
+ * library keeps the header's category.
+ */
+const systemModuleCategory: CategoryRule = ({ location, module }) =>
+  module &&
+  location?.type === `relative` &&
+  SYSTEM_LIBRARY_DIRECTORY.test(module.name) &&
+  NATIVE_LIBRARY.test(module.name)
+    ? `native`
+    : undefined
 
 const SYSTEM_INCLUDE_DIRECTORY = /^\/usr\/(?:local\/)?include\//u
 

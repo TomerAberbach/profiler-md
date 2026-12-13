@@ -331,6 +331,7 @@ export const packedLocationNormalizer =
 
     const { func, file, line } = frame.groups!
     return {
+      ...input,
       name: func!,
       definition: { type: `file`, urlOrPath: file! },
       ...(line === undefined ? {} : { executing: { line: Number(line) } }),
@@ -346,13 +347,16 @@ export const packedLocationNormalizer =
  */
 export const placeholderPathNormalizer =
   (paths: ReadonlySet<string>) =>
-  (input: StackFrame): StackFrame =>
-    input.definition?.type === `file` && paths.has(input.definition.urlOrPath)
-      ? {
-          name: input.name,
-          ...(input.executing && { executing: input.executing }),
-        }
-      : input
+  (input: StackFrame): StackFrame => {
+    if (
+      input.definition?.type !== `file` ||
+      !paths.has(input.definition.urlOrPath)
+    ) {
+      return input
+    }
+    const { definition, ...frame } = input
+    return frame
+  }
 
 /**
  * A pattern for a run-varying identifier, and the replacement that strips it.
@@ -425,7 +429,7 @@ export const normalizeSpeedscopeExecutingLine = (
   }
   const { position, ...reference } = input.definition
   return {
-    name: input.name,
+    ...input,
     definition: reference,
     executing: { line: position.line },
   }
