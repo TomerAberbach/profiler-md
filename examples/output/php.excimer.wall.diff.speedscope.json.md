@@ -1,6 +1,6 @@
 # Sampling profile diff
 
-Took 4.16s → 3.94s (-220.00ms, -5.3%).
+Spent 4.16s → 3.94s (-220.00ms, -5.3%).
 
 | Category    | Change |     Delta |             % |              Time |
 | ----------- | -----: | --------: | ------------: | ----------------: |

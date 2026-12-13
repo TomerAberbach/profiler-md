@@ -1,6 +1,6 @@
 # Wall time profile diff
 
-Took 28.0ms → 27.9ms (-0.06ms, -0.2%).
+Spent 28.0ms → 27.9ms (-0.06ms, -0.2%).
 
 | Category         | Change |   Delta |             % |            Time |
 | ---------------- | -----: | ------: | ------------: | --------------: |

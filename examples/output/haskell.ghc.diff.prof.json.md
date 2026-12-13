@@ -1,6 +1,6 @@
 # Wall time profile diff
 
-Took 3.76s → 4.19s (+427.00ms, +11.4%) over 3,759 → 4,186 samples (1.0ms per sample).
+Spent 3.76s → 4.19s (+427.00ms, +11.4%) over 3,759 → 4,186 samples (1.0ms per sample).
 
 | Category          | Change |     Delta |             % |            Time |       Samples |
 | ----------------- | -----: | --------: | ------------: | --------------: | ------------: |

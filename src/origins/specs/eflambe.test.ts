@@ -36,7 +36,7 @@ describe(`countMetric`, () => {
     )
 
     expect(profileTitles(md)).toStrictEqual([`Wall time profile`])
-    expect(summaryLines(md)).toStrictEqual([`Took 2.0ms.`])
+    expect(summaryLines(md)).toStrictEqual([`Spent 2.0ms.`])
   })
 })
 

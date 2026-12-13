@@ -146,7 +146,7 @@ describe(`convert`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 4 samples (1.0ms per sample).`,
+      `Spent 4.0ms over 4 samples (1.0ms per sample).`,
     ])
     expect(selfTimeTables(md)).toStrictEqual([
       [
@@ -284,7 +284,7 @@ describe(`malformed profiles`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 5.0µs over 1 sample (5.0µs per sample).`,
+      `Spent 5.0µs over 1 sample (5.0µs per sample).`,
     ])
     expectWarnings([
       `warn: skipped 2 nodes of another shape`,
@@ -367,12 +367,12 @@ describe(`malformed profiles`, () => {
     {
       scenario: `its own child`,
       children: [[2], [2]],
-      summary: `Took 5.0µs over 2 samples (2.5µs per sample).`,
+      summary: `Spent 5.0µs over 2 samples (2.5µs per sample).`,
     },
     {
       scenario: `the parent of its parent`,
       children: [[2], [3], [2]],
-      summary: `Took 5.0µs over 3 samples (1.7µs per sample).`,
+      summary: `Spent 5.0µs over 3 samples (1.7µs per sample).`,
     },
   ])(
     `skips a child reference to a node that is $scenario, with a warning`,
@@ -474,7 +474,7 @@ describe(`a profile whose nodes state no hit count`, () => {
     )
 
     expect(summaryLines(md)).toStrictEqual([
-      `Took 4.0ms over 1 sample (4.0ms per sample).`,
+      `Spent 4.0ms over 1 sample (4.0ms per sample).`,
     ])
     expectWarnings([`warn: skipped 2 samples referencing a missing node`])
   })

@@ -62,7 +62,7 @@ export type MetricPhrases = {
    */
   proseNoun: string
 
-  /** A verb to use in prose like "took", "allocated", etc. */
+  /** A verb to use in prose like "spent", "allocated", etc. */
   pastTenseVerb: string
 
   /** A verb phrase to use in prose like "time spent", "bytes allocated", etc. */

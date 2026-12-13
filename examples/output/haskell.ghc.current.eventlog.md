@@ -1,6 +1,6 @@
 # Wall time profile
 
-Took 4.19s over 4,186 samples (1.0ms per sample).
+Spent 4.19s over 4,186 samples (1.0ms per sample).
 
 | Category          |     % |   Time | Samples |
 | ----------------- | ----: | -----: | ------: |

@@ -1,6 +1,6 @@
 # Sampling profile
 
-Took 4.73s.
+Spent 4.73s.
 
 | Category         |     % |    Time |
 | ---------------- | ----: | ------: |
