@@ -1,12 +1,12 @@
 import { fc, test } from '@fast-check/vitest'
 import { describe, expect } from 'vitest'
-import { SizeLimitError } from './bytes.ts'
+import { SizeLimitError, streamOf } from './bytes.ts'
 import {
   decompressLz4Frame,
   decompressLz4FrameStream,
   isLz4Frame,
 } from './lz4.ts'
-import { bytesOf, chunk, lz4FrameOf, streamOf } from './testing.ts'
+import { bytesOf, chunk, lz4FrameOf } from './testing.ts'
 
 describe(`isLz4Frame`, () => {
   test.each([

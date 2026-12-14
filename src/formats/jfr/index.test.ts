@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { concatUint8Arrays } from '../../helpers/bytes.ts'
-import { chunk, streamOf } from '../../helpers/testing.ts'
+import { concatUint8Arrays, streamOf } from '../../helpers/bytes.ts'
+import { chunk } from '../../helpers/testing.ts'
 import {
   callStackTables,
   callTreeLines,
