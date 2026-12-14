@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { streamOf } from '../helpers/testing.ts'
+import { streamOf } from '../helpers/bytes.ts'
 import type { CallStackProfile } from '../modalities/call-stack-profile/index.ts'
 import { SAMPLES } from '../modalities/metrics.ts'
 import { lineParsers } from './lines.ts'

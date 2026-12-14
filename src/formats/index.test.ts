@@ -1,7 +1,7 @@
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { ProfilerMdError } from '../error.ts'
-import { streamOf } from '../helpers/testing.ts'
+import { streamOf } from '../helpers/bytes.ts'
 import { selfTimeTables } from '../modalities/call-stack-profile/testing.ts'
 import type { ProfileToMdOptions } from '../options.ts'
 import {

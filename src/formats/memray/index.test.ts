@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { chunk, streamOf } from '../../helpers/testing.ts'
+import { streamOf } from '../../helpers/bytes.ts'
+import { chunk } from '../../helpers/testing.ts'
 import { diffProfiles } from '../../index.ts'
 import {
   selfSizeTables,

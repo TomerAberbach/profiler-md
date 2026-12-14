@@ -1,3 +1,13 @@
+export const streamOf = (...chunks: Uint8Array[]): ReadableStream<Uint8Array> =>
+  new ReadableStream({
+    start(controller) {
+      for (const chunk of chunks) {
+        controller.enqueue(chunk)
+      }
+      controller.close()
+    },
+  })
+
 export const streamToUint8Array = async (
   stream: ReadableStream<Uint8Array>,
 ): Promise<Uint8Array> => {

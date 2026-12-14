@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { chunk, streamOf } from '../../helpers/testing.ts'
+import { streamOf } from '../../helpers/bytes.ts'
+import { chunk } from '../../helpers/testing.ts'
 import { selfValuesTables } from '../../modalities/call-graph/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {

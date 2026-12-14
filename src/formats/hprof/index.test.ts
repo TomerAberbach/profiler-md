@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { streamOf } from '../../helpers/testing.ts'
+import { streamOf } from '../../helpers/bytes.ts'
 import {
   selfSizeRetainerPathTables,
   selfSizeTables,

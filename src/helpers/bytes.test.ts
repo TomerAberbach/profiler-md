@@ -5,8 +5,9 @@ import {
   decodeUtf8Lines,
   decodeUtf8LinesAsync,
   startsWith,
+  streamOf,
 } from './bytes.ts'
-import { chunk, streamOf } from './testing.ts'
+import { chunk } from './testing.ts'
 
 // Text built from line separators alongside 1-, 2-, 3-, and 4-byte UTF-8
 // characters, so chunk boundaries fall on newlines and inside multi-byte

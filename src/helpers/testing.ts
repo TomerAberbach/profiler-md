@@ -5,16 +5,6 @@ import { gfm } from 'micromark-extension-gfm'
 import { DynamicTypedArray } from './array.ts'
 import { nodeText } from './markdown.ts'
 
-export const streamOf = (...chunks: Uint8Array[]): ReadableStream<Uint8Array> =>
-  new ReadableStream({
-    start(controller) {
-      for (const chunk of chunks) {
-        controller.enqueue(chunk)
-      }
-      controller.close()
-    },
-  })
-
 export const bytesOf = async (
   data: Blob | ReadableStream<Uint8Array>,
 ): Promise<Uint8Array> => new Uint8Array(await new Response(data).arrayBuffer())
