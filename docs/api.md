@@ -184,4 +184,5 @@ The available codecs depend on the runtime:
 | Other (web) | LZ4               | gzip, LZ4, and brotli where the runtime supports it |
 
 When you pass a format, pass a brotli input as a `Uint8Array`, an array of
-chunks, or a `Blob`. A generator or `ReadableStream` of brotli fails to convert.
+chunks, or a `Blob`. A generator or `ReadableStream` of brotli is not
+decompressed, so it fails to convert or converts to wrong output.

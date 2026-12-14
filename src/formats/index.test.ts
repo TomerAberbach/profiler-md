@@ -17,6 +17,7 @@ import {
   profileToMdAsync,
 } from './index.ts'
 import type { Format } from './index.ts'
+import { makeJfr } from './jfr/testing.ts'
 import { makePprof } from './pprof/testing.ts'
 import { parserCrashes } from './testing.ts'
 import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
@@ -39,6 +40,12 @@ const speedscopeProfile = (weight: number): string =>
       },
     ],
   })
+
+const jfrProfile = makeJfr({
+  methods: [{ name: `work`, className: `App` }],
+  stackTraces: [{ frames: [{ method: 0 }] }],
+  events: [{ type: `cpu`, stack: 0 }],
+})
 
 const pprofProfile = (value: number): Uint8Array =>
   makePprof({
@@ -183,8 +190,36 @@ describe(`compressed inputs`, () => {
     },
   )
 
-  // Detection reads the data several times, so it buffers a stream and can
-  // retry the bytes as brotli, which has no magic bytes.
+  // Each format's parser skips the compressed bytes as malformed records
+  // instead of throwing.
+  test.each([
+    {
+      format: `collapsed` as const,
+      data: new TextEncoder().encode(profile.repeat(100)),
+    },
+    {
+      format: `jfr` as const,
+      data: jfrProfile,
+    },
+  ])(
+    `brotli is stripped from a specified $format input`,
+    async ({ format, data }) => {
+      const brotlied = new Uint8Array(brotliCompressSync(data))
+
+      const md = profileToMd({ data: brotlied, format })
+      const asyncMd = await profileToMdAsync({
+        data: new Blob([brotlied]),
+        format,
+      })
+
+      const expected = profileToMd(data)
+      expect(md).toBe(expected)
+      expect(asyncMd).toBe(expected)
+    },
+  )
+
+  // Detection reads the data several times, so it buffers a stream, which
+  // identifying brotli requires too.
   test(`profileToMdAsync strips brotli from a stream of a detected format`, async () => {
     const json = speedscopeProfile(5)
     const brotlied = new Uint8Array(brotliCompressSync(json))
@@ -486,6 +521,14 @@ describe(`inputs named like a format's files`, () => {
       convert: () => profileToMd({ data: gzipSync(bytes), name: `${name}.gz` }),
     },
     {
+      scenario: `a brotlied Blob`,
+      convert: () =>
+        profileToMdAsync({
+          data: new Blob([new Uint8Array(brotliCompressSync(bytes))]),
+          name: `${name}.br`,
+        }),
+    },
+    {
       scenario: `a gzipped Blob`,
       convert: () =>
         profileToMdAsync({
@@ -565,6 +608,14 @@ describe(`inputs named like a format's files`, () => {
       )
     },
   )
+
+  test(`report the reason of a format that recognized them and found no records`, () => {
+    const data = jfrProfile.subarray(0, -1)
+
+    expect(() => profileToMd({ data, name })).toThrow(
+      `jfr: no usable records because the parser skipped 1 chunk cut off by the end of the input`,
+    )
+  })
 
   test(`report that format once when it recognized them`, () => {
     const data = JSON.stringify(almostV8CpuProfile)

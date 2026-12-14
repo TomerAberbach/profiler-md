@@ -1,15 +1,14 @@
 import { brotliCompressSync, gzipSync } from 'node:zlib'
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { ProfilerMdError } from '../error.ts'
-import { streamOf } from '../helpers/bytes.ts'
+import { concatUint8Arrays, streamOf } from '../helpers/bytes.ts'
 import { asLz4Frame, bytesOf, chunk } from '../helpers/testing.ts'
 import type { ProfileData } from '../options.ts'
 import * as node from './compression.node.ts'
 import type { CompressionRuntime } from './compression.ts'
 import {
-  attemptBufferedAsync,
+  bufferDecompressed,
   bufferDecompressedAsync,
-  withBufferedDecompressed,
   withDecompressed,
   withDecompressedAsync,
 } from './compression.ts'
@@ -21,56 +20,38 @@ const gzipped = new Uint8Array(gzipSync(text))
 const brotlied = new Uint8Array(brotliCompressSync(text))
 const lz4ed = asLz4Frame(text)
 
-/**
- * Text a caller compressed twice. The attempt fails on the brotli bytes gzip
- * wraps, so a brotli retry after a stripped codec would convert it.
- */
+/** Text a caller compressed twice, of which one codec is stripped. */
 const gzippedBrotlied = new Uint8Array(gzipSync(brotlied))
 
-/**
- * Reads the decompressed text, failing on anything else the way a parser
- * fails on compressed bytes.
- */
-const readText = (data: ProfileData): string => {
-  const decoded =
-    typeof data === `string`
-      ? data
-      : new TextDecoder().decode(dataToBytes(data))
-  if (!decoded.startsWith(`{`)) {
-    throw new Error(`unreadable`)
-  }
-  return decoded
-}
+/** Bytes a brotli decoder rejects, or accepts after decoding only their start. */
+const notBrotli = [
+  { scenario: `bytes that are not brotli`, bytes: text },
+  {
+    // An uncompressed pprof profile can begin with these bytes.
+    scenario: `bytes that begin with an empty brotli stream`,
+    bytes: Uint8Array.from([0x0a, 0x05, 0x01, 0x02]),
+  },
+  {
+    scenario: `bytes that begin with a brotli stream longer than them`,
+    bytes: concatUint8Arrays([
+      brotlied,
+      new TextEncoder().encode(`main;work 5\n`),
+    ]),
+  },
+]
 
 function* oneShot(bytes: Uint8Array): Iterable<Uint8Array> {
   yield* chunk(bytes, 3)
 }
 
-const attemptOnStream = async <Result>(
-  stream: ReadableStream<Uint8Array>,
-  attempt: (data: Blob | Uint8Array) => Promise<Result>,
-  maxSize = Number.POSITIVE_INFINITY,
-): Promise<Result> =>
-  attemptBufferedAsync(
-    await bufferDecompressedAsync(stream, maxSize),
-    attempt,
-    maxSize,
-  )
-
 // Vitest runs on Node, so `#compression` resolves to the Node runtime here.
 describe(`withDecompressed`, () => {
   test(`passes a string through`, () => {
-    expect(withDecompressed(`{"a": 1}`, readText)).toBe(`{"a": 1}`)
-  })
-
-  test(`passes uncompressed bytes through`, () => {
-    expect(withDecompressed(text, data => data)).toBe(text)
+    expect(withDecompressed(`{"a": 1}`, data => data)).toBe(`{"a": 1}`)
   })
 
   test(`buffers an array of chunks`, () => {
-    expect(withDecompressed(chunk(gzipped, 5), readText)).toBe(
-      new TextDecoder().decode(text),
-    )
+    expect(withDecompressed(chunk(gzipped, 5), dataToBytes)).toStrictEqual(text)
   })
 
   test(`streams an uncompressed one-shot iterable into the attempt`, () => {
@@ -85,19 +66,17 @@ describe(`withDecompressed`, () => {
     let pulledBeforeAttempt
     const attempt = (data: ProfileData) => {
       pulledBeforeAttempt = pulled
-      return readText(data)
+      return dataToBytes(data)
     }
 
-    expect(withDecompressed(source, attempt)).toBe(
-      new TextDecoder().decode(text),
-    )
+    expect(withDecompressed(source, attempt)).toStrictEqual(text)
     expect(pulledBeforeAttempt).toBeLessThan(chunks.length)
   })
 
-  test(`buffers an iterable that returns a fresh iterator, retrying it as brotli`, () => {
-    expect(withDecompressed(new Set(chunk(brotlied, 5)), readText)).toBe(
-      new TextDecoder().decode(text),
-    )
+  test(`buffers an iterable that returns a fresh iterator, stripping brotli`, () => {
+    expect(
+      withDecompressed(new Set(chunk(brotlied, 5)), dataToBytes),
+    ).toStrictEqual(text)
   })
 
   test(`closes a one-shot iterable the attempt left unread`, () => {
@@ -122,15 +101,15 @@ describe(`withDecompressed`, () => {
     [`gzip`, gzipped],
     [`an LZ4 frame`, lz4ed],
   ])(`strips %s from a one-shot iterable`, (_, compressed) => {
-    expect(withDecompressed(oneShot(compressed), readText)).toBe(
-      new TextDecoder().decode(text),
+    expect(withDecompressed(oneShot(compressed), dataToBytes)).toStrictEqual(
+      text,
     )
   })
 
-  // Like a stream, a one-shot iterable can't be read a second time to retry.
-  test(`does not retry a one-shot iterable as brotli`, () => {
-    expect(() => withDecompressed(oneShot(brotlied), readText)).toThrow(
-      `unreadable`,
+  // Identifying brotli takes a second read, which a one-shot iterable lacks.
+  test(`passes a one-shot iterable of brotli through`, () => {
+    expect(withDecompressed(oneShot(brotlied), dataToBytes)).toStrictEqual(
+      brotlied,
     )
   })
 
@@ -139,47 +118,26 @@ describe(`withDecompressed`, () => {
     [`an LZ4 frame`, lz4ed],
     [`brotli`, brotlied],
   ])(`strips %s`, (_, compressed) => {
-    expect(withDecompressed(compressed, readText)).toBe(
-      new TextDecoder().decode(text),
+    expect(withDecompressed(compressed, dataToBytes)).toStrictEqual(text)
+  })
+
+  test.each(notBrotli)(`passes $scenario through`, ({ bytes }) => {
+    expect(withDecompressed(bytes, data => data)).toBe(bytes)
+  })
+
+  test(`strips one codec from data compressed twice`, () => {
+    expect(withDecompressed(gzippedBrotlied, data => data)).toStrictEqual(
+      brotlied,
     )
-  })
-
-  test(`reports the attempt's failure when the bytes are not brotli`, () => {
-    expect(() =>
-      withDecompressed(Uint8Array.from([1, 2, 3]), readText),
-    ).toThrow(`unreadable`)
-  })
-
-  // An uncompressed pprof profile begins with a byte a brotli decoder reads as
-  // an empty stream.
-  test(`reports the attempt's failure when the bytes decode to nothing`, () => {
-    const pprofLike = Uint8Array.from([0x0a, 0x05, 0x01, 0x02])
-
-    expect(() => withDecompressed(pprofLike, readText)).toThrow(`unreadable`)
-  })
-
-  test(`reports the first failure when the brotli decoding fails too`, () => {
-    const brotliedGarbage = new Uint8Array(brotliCompressSync(`garbage`))
-
-    expect(() => withDecompressed(brotliedGarbage, readText)).toThrow(
-      `unreadable`,
-    )
-  })
-
-  test(`does not retry a stripped codec as brotli`, () => {
-    const attempt = vi.fn(readText)
-
-    expect(() => withDecompressed(gzippedBrotlied, attempt)).toThrow(
-      `unreadable`,
-    )
-    expect(attempt).toHaveBeenCalledExactlyOnceWith(brotlied)
   })
 
   test(`reports a corrupt gzip input as the caller's`, () => {
     const corrupt = gzipped.slice(0, 20)
 
-    expect(() => withDecompressed(corrupt, readText)).toThrow(ProfilerMdError)
-    expect(() => withDecompressed(corrupt, readText)).toThrow(
+    expect(() => withDecompressed(corrupt, dataToBytes)).toThrow(
+      ProfilerMdError,
+    )
+    expect(() => withDecompressed(corrupt, dataToBytes)).toThrow(
       `cannot decompress the gzip input`,
     )
   })
@@ -187,39 +145,26 @@ describe(`withDecompressed`, () => {
   test(`reports a corrupt LZ4 input as the caller's`, () => {
     const corrupt = lz4ed.slice(0, 12)
 
-    expect(() => withDecompressed(corrupt, readText)).toThrow(ProfilerMdError)
-    expect(() => withDecompressed(corrupt, readText)).toThrow(
+    expect(() => withDecompressed(corrupt, dataToBytes)).toThrow(
+      ProfilerMdError,
+    )
+    expect(() => withDecompressed(corrupt, dataToBytes)).toThrow(
       `cannot decompress the LZ4 input`,
     )
   })
 })
 
-describe(`withBufferedDecompressed`, () => {
-  test(`buffers a one-shot iterable, retrying it as brotli`, () => {
-    expect(withBufferedDecompressed(oneShot(brotlied), readText)).toBe(
-      new TextDecoder().decode(text),
-    )
+describe(`bufferDecompressed`, () => {
+  test(`strips brotli from a one-shot iterable`, () => {
+    expect(bufferDecompressed(oneShot(brotlied))).toStrictEqual(text)
   })
 })
 
-const readTextAsync = async (
-  data: Blob | ReadableStream<Uint8Array> | Uint8Array,
-): Promise<string> =>
-  readText(ArrayBuffer.isView(data) ? data : await bytesOf(data))
-
 describe(`withDecompressedAsync`, () => {
-  test(`passes an uncompressed blob through`, async () => {
-    const blob = new Blob([text])
-
-    await expect(
-      withDecompressedAsync(blob, data => Promise.resolve(data)),
-    ).resolves.toBe(blob)
-  })
-
   test(`passes an uncompressed stream through, with the peeked bytes`, async () => {
     await expect(
-      withDecompressedAsync(streamOf(...chunk(text, 3)), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
+      withDecompressedAsync(streamOf(...chunk(text, 3)), bytesOf),
+    ).resolves.toStrictEqual(text)
   })
 
   test.each([
@@ -227,41 +172,42 @@ describe(`withDecompressedAsync`, () => {
     [`an LZ4 frame`, lz4ed],
   ])(`strips %s from a blob and a stream`, async (_, compressed) => {
     await expect(
-      withDecompressedAsync(new Blob([compressed]), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
+      withDecompressedAsync(new Blob([compressed]), bytesOf),
+    ).resolves.toStrictEqual(text)
     await expect(
-      withDecompressedAsync(streamOf(...chunk(compressed, 5)), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
+      withDecompressedAsync(streamOf(...chunk(compressed, 5)), bytesOf),
+    ).resolves.toStrictEqual(text)
   })
 
-  // The first attempt consumes a stream, and the brotli attempt runs only
-  // after it fails.
+  // Identifying brotli takes a second read, which a stream lacks.
   test(`strips brotli from a blob, not a stream`, async () => {
     await expect(
-      withDecompressedAsync(new Blob([brotlied]), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
+      withDecompressedAsync(new Blob([brotlied]), bytesOf),
+    ).resolves.toStrictEqual(text)
     await expect(
-      withDecompressedAsync(streamOf(...chunk(brotlied, 5)), readTextAsync),
-    ).rejects.toThrow(`unreadable`)
+      withDecompressedAsync(streamOf(...chunk(brotlied, 5)), bytesOf),
+    ).resolves.toStrictEqual(brotlied)
   })
 
-  test(`reports the attempt's failure when the blob is not brotli`, async () => {
-    await expect(
-      withDecompressedAsync(
-        new Blob([Uint8Array.from([1, 2, 3])]),
-        readTextAsync,
-      ),
-    ).rejects.toThrow(`unreadable`)
-  })
+  test.each(notBrotli)(
+    `passes a blob of $scenario through`,
+    async ({ bytes }) => {
+      const blob = new Blob([bytes])
+
+      await expect(
+        withDecompressedAsync(blob, data => Promise.resolve(data)),
+      ).resolves.toBe(blob)
+    },
+  )
 
   test(`reports a corrupt gzip input as the caller's`, async () => {
     const corrupt = gzipped.slice(0, 20)
 
     await expect(
-      withDecompressedAsync(new Blob([corrupt]), readTextAsync),
+      withDecompressedAsync(new Blob([corrupt]), bytesOf),
     ).rejects.toThrow(`cannot decompress the gzip input`)
     await expect(
-      withDecompressedAsync(streamOf(corrupt), readTextAsync),
+      withDecompressedAsync(streamOf(corrupt), bytesOf),
     ).rejects.toThrow(ProfilerMdError)
   })
 
@@ -269,10 +215,10 @@ describe(`withDecompressedAsync`, () => {
     const corrupt = lz4ed.slice(0, 12)
 
     await expect(
-      withDecompressedAsync(new Blob([corrupt]), readTextAsync),
+      withDecompressedAsync(new Blob([corrupt]), bytesOf),
     ).rejects.toThrow(`cannot decompress the LZ4 input`)
     await expect(
-      withDecompressedAsync(streamOf(corrupt), readTextAsync),
+      withDecompressedAsync(streamOf(corrupt), bytesOf),
     ).rejects.toThrow(ProfilerMdError)
   })
 
@@ -286,45 +232,44 @@ describe(`withDecompressedAsync`, () => {
     await expect(bytesOf(decompressed)).resolves.toStrictEqual(text)
   })
 
-  test(`does not retry a stripped codec as brotli`, async () => {
-    const attempt = vi.fn(readTextAsync)
+  test(`strips one codec from data compressed twice`, async () => {
+    const decompressed = await withDecompressedAsync(
+      new Blob([gzippedBrotlied]),
+      data => Promise.resolve(data),
+    )
 
-    await expect(
-      withDecompressedAsync(new Blob([gzippedBrotlied]), attempt),
-    ).rejects.toThrow(`unreadable`)
-    expect(attempt).toHaveBeenCalledExactlyOnceWith(expect.any(ReadableStream))
+    await expect(bytesOf(decompressed)).resolves.toStrictEqual(brotlied)
   })
 })
 
-describe(`attemptBufferedAsync`, () => {
-  test(`buffers a stream, so brotli is stripped from one too`, async () => {
-    await expect(
-      attemptOnStream(streamOf(...chunk(brotlied, 5)), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
-  })
-
+describe(`bufferDecompressedAsync`, () => {
   test.each([
     [`gzip`, gzipped],
     [`an LZ4 frame`, lz4ed],
-  ])(`strips %s`, async (_, compressed) => {
-    await expect(
-      attemptOnStream(streamOf(...chunk(compressed, 5)), readTextAsync),
-    ).resolves.toBe(new TextDecoder().decode(text))
+    [`brotli`, brotlied],
+  ])(`strips %s from a stream`, async (_, compressed) => {
+    const decompressed = await bufferDecompressedAsync(
+      streamOf(...chunk(compressed, 5)),
+    )
+
+    await expect(new Response(decompressed).bytes()).resolves.toStrictEqual(
+      text,
+    )
   })
 
-  test(`reports the attempt's failure when the bytes are not brotli`, async () => {
-    await expect(
-      attemptOnStream(streamOf(Uint8Array.from([1, 2, 3])), readTextAsync),
-    ).rejects.toThrow(`unreadable`)
-  })
+  test.each(notBrotli)(
+    `passes a stream of $scenario through`,
+    async ({ bytes }) => {
+      await expect(
+        bufferDecompressedAsync(streamOf(bytes)),
+      ).resolves.toStrictEqual(bytes)
+    },
+  )
 
-  test(`does not retry a stripped codec as brotli`, async () => {
-    const attempt = vi.fn(readTextAsync)
-
+  test(`strips one codec from data compressed twice`, async () => {
     await expect(
-      attemptOnStream(streamOf(gzippedBrotlied), attempt),
-    ).rejects.toThrow(`unreadable`)
-    expect(attempt).toHaveBeenCalledExactlyOnceWith(brotlied)
+      bufferDecompressedAsync(streamOf(gzippedBrotlied)),
+    ).resolves.toStrictEqual(brotlied)
   })
 })
 
@@ -337,14 +282,14 @@ describe(`maxSize`, () => {
   const error = `the decompressed input must be at most maxDecompressedSize bytes, got: more than ${text.length - 1} bytes`
 
   test.each(codecs)(`allows %s that decompresses to it`, (_, compressed) => {
-    expect(withDecompressed(compressed, readText, text.length)).toBe(
-      new TextDecoder().decode(text),
-    )
+    expect(
+      withDecompressed(compressed, dataToBytes, text.length),
+    ).toStrictEqual(text)
   })
 
   test.each(codecs)(`rejects %s that decompresses past it`, (_, compressed) => {
     expect(() =>
-      withDecompressed(compressed, readText, text.length - 1),
+      withDecompressed(compressed, dataToBytes, text.length - 1),
     ).toThrow(new ProfilerMdError(error))
   })
 
@@ -352,12 +297,8 @@ describe(`maxSize`, () => {
     `allows a blob of %s that decompresses to it`,
     async (_, compressed) => {
       await expect(
-        withDecompressedAsync(
-          new Blob([compressed]),
-          readTextAsync,
-          text.length,
-        ),
-      ).resolves.toBe(new TextDecoder().decode(text))
+        withDecompressedAsync(new Blob([compressed]), bytesOf, text.length),
+      ).resolves.toStrictEqual(text)
     },
   )
 
@@ -365,11 +306,7 @@ describe(`maxSize`, () => {
     `rejects a blob of %s that decompresses past it`,
     async (_, compressed) => {
       await expect(
-        withDecompressedAsync(
-          new Blob([compressed]),
-          readTextAsync,
-          text.length - 1,
-        ),
+        withDecompressedAsync(new Blob([compressed]), bytesOf, text.length - 1),
       ).rejects.toThrow(new ProfilerMdError(error))
     },
   )
@@ -378,9 +315,8 @@ describe(`maxSize`, () => {
     `rejects a stream of %s that decompresses past it when buffering`,
     async (_, compressed) => {
       await expect(
-        attemptOnStream(
+        bufferDecompressedAsync(
           streamOf(...chunk(compressed, 5)),
-          readTextAsync,
           text.length - 1,
         ),
       ).rejects.toThrow(new ProfilerMdError(error))
@@ -388,15 +324,13 @@ describe(`maxSize`, () => {
   )
 
   test(`allows uncompressed data past it`, () => {
-    expect(withDecompressed(text, readText, 1)).toBe(
-      new TextDecoder().decode(text),
-    )
+    expect(withDecompressed(text, dataToBytes, 1)).toStrictEqual(text)
   })
 
   test(`allows a size past the largest buffer`, () => {
-    expect(withDecompressed(gzipped, readText, Number.MAX_SAFE_INTEGER)).toBe(
-      new TextDecoder().decode(text),
-    )
+    expect(
+      withDecompressed(gzipped, dataToBytes, Number.MAX_SAFE_INTEGER),
+    ).toStrictEqual(text)
   })
 })
 
@@ -408,7 +342,7 @@ describe(`maxSize`, () => {
  */
 const decodesBrotliStreams = (runtime: CompressionRuntime): boolean => {
   try {
-    runtime.decompressBrotliStream(streamOf())
+    runtime.decompressBrotliStream(streamOf(), 0)
     return true
   } catch {
     return false
@@ -436,11 +370,14 @@ describe.each<[string, CompressionRuntime]>([
     async () => {
       await expect(
         bytesOf(
-          runtime.decompressBrotliStream(streamOf(...chunk(brotlied, 7))),
+          runtime.decompressBrotliStream(
+            streamOf(...chunk(brotlied, 7)),
+            brotlied.length,
+          ),
         ),
       ).resolves.toStrictEqual(text)
       await expect(
-        bytesOf(runtime.decompressBrotliStream(streamOf(text))),
+        bytesOf(runtime.decompressBrotliStream(streamOf(text), text.length)),
       ).rejects.toHaveProperty(
         `code`,
         expect.stringMatching(/^ERR__ERROR_FORMAT_/u),
