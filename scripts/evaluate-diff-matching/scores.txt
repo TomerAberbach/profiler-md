@@ -73,7 +73,7 @@ julia.pprof-jl.wall.pprof	279	279	280	279	100.0%	100.0%
 nix.nix.collapsed	1333	1325	1344	1325	99.8%	100.0%
 php.excimer.wall-maxdepth-16.collapsed	166	166	166	166	100.0%	100.0%
 php.excimer.wall-maxdepth-16.speedscope.json	74	74	74	74	100.0%	100.0%
-php.excimer.wall.collapsed	165	165	165	165	100.0%	100.0%
+php.excimer.wall.collapsed	165	165	166	165	100.0%	100.0%
 php.excimer.wall.speedscope.json	70	70	70	70	100.0%	100.0%
 python.cprofile.pstats	1535	1535	1535	1535	100.0%	100.0%
 python.memray.aggregated.memray.bin	621	621	621	621	100.0%	100.0%

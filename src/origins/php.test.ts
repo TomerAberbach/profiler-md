@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { splitPhpQualifier } from './php.ts'
+import { matchPhpEntry, splitPhpQualifier } from './php.ts'
 
 describe(`splitPhpQualifier`, () => {
   test.each([
@@ -36,5 +36,49 @@ describe(`splitPhpQualifier`, () => {
     },
   ])(`$scenario stays the same`, ({ name }) => {
     expect(splitPhpQualifier({ name })).toStrictEqual({ name })
+  })
+})
+
+describe(`matchPhpEntry`, () => {
+  test.each([
+    {
+      scenario: `a class located by its name`,
+      entry: {
+        name: `getLoader`,
+        location: {
+          type: `logical`,
+          name: `ComposerAutoloaderInit5f2b1c0d9e8f7a6b`,
+        },
+      } as const,
+      match: { location: `ComposerAutoloaderInit` },
+    },
+    {
+      scenario: `a class that packs a build's own suffix`,
+      entry: {
+        name: `{closure:ComposerAutoloaderInitComposerPhar1718050272::getLoader()}`,
+        location: {
+          type: `logical`,
+          name: String.raw`Composer\Autoload\ComposerStaticInitComposerPhar1718050272`,
+        },
+      } as const,
+      match: {
+        name: `{closure:ComposerAutoloaderInit::getLoader()}`,
+        location: String.raw`Composer\Autoload\ComposerStaticInit`,
+      },
+    },
+  ])(`strips the generated suffix of $scenario`, ({ entry, match }) => {
+    expect(matchPhpEntry(entry)).toStrictEqual(match)
+  })
+
+  test(`matches any other class by its own name`, () => {
+    expect(
+      matchPhpEntry({
+        name: `loadClass`,
+        location: {
+          type: `logical`,
+          name: String.raw`Composer\Autoload\ClassLoader`,
+        },
+      }),
+    ).toBeUndefined()
   })
 })
