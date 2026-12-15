@@ -8,11 +8,12 @@ import { resolveProfileToMdOptions } from '../../options.ts'
 import { diffFunctionInputs } from '../function/index.ts'
 import { countMetricOf } from '../metric.ts'
 import type { Metric } from '../metric.ts'
+import { CALLS } from '../metrics.ts'
 import { CallGraphAggregator } from './aggregate.ts'
 import type { AggregatedCallGraph } from './aggregate.ts'
 import { matchCallGraphs } from './diff.ts'
 import type { AggregatedCallGraphDiff } from './diff.ts'
-import type { CallGraphFunction } from './type.ts'
+import type { ArcCosts, CallGraphFunction } from './type.ts'
 
 export const INSTRUCTIONS = countMetricOf(`instruction`, {
   improvement: `decrease`,
@@ -23,7 +24,10 @@ export const INSTRUCTIONS = countMetricOf(`instruction`, {
  * reference their callees by index.
  */
 export const makeAggregatedCallGraph = (
-  functions: (Pick<CallGraphFunction, `selfValues` | `inlinedLines`> &
+  functions: (Pick<
+    CallGraphFunction,
+    `selfValues` | `totalValues` | `inlinedLines`
+  > &
     Partial<Pick<CallGraphFunction, `lineToValues` | `arcs`>> & {
       name: string
       url?: string
@@ -31,19 +35,32 @@ export const makeAggregatedCallGraph = (
   {
     metrics = [INSTRUCTIONS],
     origin = `unknown`,
-  }: { metrics?: Metric[]; origin?: ProfileToMdContext[`origin`] } = {},
+    arcCosts = `all-calls`,
+  }: {
+    metrics?: Metric[]
+    origin?: ProfileToMdContext[`origin`]
+    arcCosts?: ArcCosts
+  } = {},
 ): AggregatedCallGraph =>
   new CallGraphAggregator({
     type: `call-graph`,
     metrics,
-    callCountMetric: countMetricOf(`call`, { improvement: `decrease` }),
+    callCountMetric: CALLS,
+    arcCosts,
     frames: functions.map(({ name, url = `file:///project/src/a.c` }) => ({
       name,
       definition: { type: `file`, urlOrPath: url },
     })),
     functions: functions.map(
-      ({ selfValues, lineToValues = new Map(), inlinedLines, arcs = [] }) => ({
+      ({
         selfValues,
+        totalValues,
+        lineToValues = new Map(),
+        inlinedLines,
+        arcs = [],
+      }) => ({
+        selfValues,
+        totalValues,
         lineToValues,
         inlinedLines,
         arcs,

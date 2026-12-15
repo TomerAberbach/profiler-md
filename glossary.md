@@ -144,12 +144,12 @@ of any modality.
 
 ## Call graph
 
-| Term                     | Definition                                                                         | Aliases to avoid |
-| ------------------------ | ---------------------------------------------------------------------------------- | ---------------- |
-| **Arc**                  | A directed caller→callee record of the calls' count and total cost                 | edge, call       |
-| **Call count**           | The number of calls an arc records                                                 | —                |
-| **Recursion cycle**      | A strongly connected component of the parsed call graph                            | —                |
-| **Runtime-inserted arc** | An arc an origin marks as coming from the runtime rather than the profiled program | —                |
+| Term                     | Definition                                                                                                  | Aliases to avoid |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Arc**                  | A directed caller→callee record of the calls' count, and of their total cost where the profiler records one | edge, call       |
+| **Call count**           | The number of calls an arc records                                                                          | —                |
+| **Recursion cycle**      | A strongly connected component of the parsed call graph                                                     | —                |
+| **Runtime-inserted arc** | An arc an origin marks as coming from the runtime rather than the profiled program                          | —                |
 
 ## Heap snapshot
 
@@ -335,8 +335,9 @@ of any modality.
   unit to state a **rate** per
 - A **call graph** contains **functions** connected by **arcs**. It has at least
   one **metric** because it counts nothing to fall back on
-- **Totals** exclude **arcs** inside a **recursion cycle**, and cycle detection
-  ignores **runtime-inserted arcs**
+- A **call graph** **function**'s **total** is the one its **input** records, or
+  else derives from its **arcs**. A derived **total** excludes **arcs** inside a
+  **recursion cycle**, and cycle detection ignores **runtime-inserted arcs**
 - A **heap snapshot** contains **nodes** connected by **edges**
 - A **node**'s **retained size** is computed via the **dominator** graph
 - A **heap snapshot** **node**'s or **retainer**'s **entry** `id` is its
