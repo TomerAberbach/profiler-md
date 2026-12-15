@@ -1,8 +1,11 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type { ProfileEntry } from '../../options.ts'
-import type { CategoryRule } from '../categorize.ts'
-import { locationlessCategory, pathCategory } from '../categorize.ts'
-import { RUST_LOCATION_MATCH_RULES, RUSTC_COMMIT_HASH_PATH } from '../rust.ts'
+import { locationlessCategory } from '../categorize.ts'
+import {
+  cargoRegistryCategory,
+  RUST_LOCATION_MATCH_RULES,
+  rustStdlibCategory,
+} from '../rust.ts'
 import { matchEntryFromRules, placeholderPathNormalizer } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
 
@@ -31,26 +34,7 @@ export const pprofRsOriginSpec = {
   normalizeStackFrame: placeholderPathNormalizer(UNKNOWN_PATHS),
 } as const satisfies OriginSpec
 
-const rustStdlibCategory: CategoryRule = entry =>
-  pathCategory(entry, `stdlib`, RUST_STDLIB_PATH)
-
-/**
- * Rust stdlib sources come from the rustc build, under a `/rustc/` path bearing
- * the commit hash, or from a local rustup toolchain, under a
- * `/lib/rustlib/src/rust/` path.
- */
-const RUST_STDLIB_PATH = new RegExp(
-  `/${RUSTC_COMMIT_HASH_PATH}/|/lib/rustlib/src/rust/`,
-  `u`,
-)
-
 /** Whether the entry's name contains Rust's demangled closure syntax. */
 const isRustName = ({ name }: DeepReadonly<ProfileEntry>): boolean =>
   name !== undefined &&
   (name.includes(`{{closure}}`) || /::\{closure#\d/u.test(name))
-
-const cargoRegistryCategory: CategoryRule = entry =>
-  pathCategory(entry, `third-party`, CARGO_REGISTRY_SOURCE)
-
-/** A crate Cargo unpacked from a registry, e.g. `…/registry/src/index…/serde-1.0.0/`. */
-const CARGO_REGISTRY_SOURCE = /\/registry\/src\//u
