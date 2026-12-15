@@ -3,6 +3,7 @@ import type { PartialResult } from 'jumbo-json'
 import {
   classifyStreamFailures,
   concatUint8Arrays,
+  startsWith,
   streamToUint8Array,
 } from '../helpers/bytes.ts'
 import { isRecord } from '../helpers/decode.ts'
@@ -13,7 +14,9 @@ import { RecordTallyCounts } from './record-tally.ts'
 import { anyIndex } from './spec.ts'
 import type {
   BinaryFormatSpec,
+  DecodedInput,
   FormatSpec,
+  JsonFormatSpec,
   Parse,
   RecordPath,
   RecordTally,
@@ -35,10 +38,10 @@ export const parseAsFormat = (
   formatSpec: FormatSpec,
   data: ProfileData,
 ): ParseResult => {
-  if (formatSpec.type === `binary`) {
+  if (readsBytes(formatSpec)) {
     const bytes = dataToBytes(data)
     try {
-      return parseDecoded(formatSpec, { value: bytes })
+      return parseBytes(formatSpec, bytes)
     } catch (error: unknown) {
       throw toFormatRejectionError(formatSpec, error)
     }
@@ -57,19 +60,67 @@ export const parseAsFormatAsync = async (
   data: AsyncProfileData,
 ): Promise<ParseResult> => {
   try {
-    return formatSpec.type === `json`
-      ? parseDecoded(formatSpec, await parseJsonDocumentAsync(data))
-      : await runParseAsync(formatSpec, recordTally =>
-          parseBinaryStream(
+    if (formatSpec.type === `json`) {
+      return readsBytes(formatSpec)
+        ? parseBytes(
             formatSpec,
-            guardStreamReads(dataToStream(data)),
-            recordTally,
-          ),
-        )
+            await streamToUint8Array(guardStreamReads(dataToStream(data))),
+          )
+        : parseDecoded(formatSpec, await parseJsonDocumentAsync(data))
+    }
+    return await runParseAsync(formatSpec, recordTally =>
+      parseBinaryStream(
+        formatSpec,
+        guardStreamReads(dataToStream(data)),
+        recordTally,
+      ),
+    )
   } catch (error: unknown) {
     rethrowInputReadFailure(error)
     throw toFormatRejectionError(formatSpec, error)
   }
+}
+
+/**
+ * A format whose parse can start from bytes that are not JSON text: a binary
+ * format, or a JSON format whose document has a binary encoding too.
+ */
+export type BytesFormatSpec =
+  | BinaryFormatSpec
+  | (JsonFormatSpec & Required<Pick<JsonFormatSpec, `binaryEncoding`>>)
+
+export const readsBytes = (
+  formatSpec: FormatSpec,
+): formatSpec is BytesFormatSpec =>
+  formatSpec.type === `binary` || formatSpec.binaryEncoding !== undefined
+
+/** Whether the bytes are in the format's binary form. */
+export const matchesBytes = (
+  formatSpec: BytesFormatSpec,
+  bytes: Uint8Array,
+): boolean =>
+  formatSpec.type === `binary`
+    ? formatSpec.matches(bytes)
+    : formatSpec.binaryEncoding.matches(bytes)
+
+/**
+ * Parses the bytes as the format. The bytes of a JSON format are JSON text
+ * where they don't start with its binary encoding's signature.
+ */
+export const parseBytes = (
+  formatSpec: BytesFormatSpec,
+  bytes: Uint8Array,
+): ParseResult => {
+  if (formatSpec.type === `binary`) {
+    return parseDecoded(formatSpec, { value: bytes })
+  }
+  const { binaryEncoding } = formatSpec
+  return parseDecoded(
+    formatSpec,
+    startsWith(bytes, binaryEncoding.signature)
+      ? binaryEncoding.decode(bytes)
+      : parseJsonDocument(bytes),
+  )
 }
 
 export const parseBinaryStream = async (
@@ -80,24 +131,6 @@ export const parseBinaryStream = async (
   formatSpec.parseAsync
     ? formatSpec.parseAsync(stream, recordTally)
     : formatSpec.parse(await streamToUint8Array(stream), recordTally)
-
-export type DecodedInput<Input> = {
-  value: Input
-
-  /**
-   * Where decoding found that the input is cut short.
-   * {@link DecodedInput.value} is then the part that decoded.
-   */
-  cutShort?: {
-    endsBefore: string
-
-    /**
-     * The keys and indexes from {@link DecodedInput.value} to the innermost
-     * array or object that the cut left open.
-     */
-    openPath: readonly (string | number)[]
-  }
-}
 
 /**
  * Parses a decoded input as the format, without the record it was cut short

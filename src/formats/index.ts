@@ -31,10 +31,9 @@ import {
   withDecompressedAsync,
 } from './compression.ts'
 import {
-  binaryFormatSpecs,
-  detectFormatOf,
+  detectBytesFormat,
+  detectJsonFormat,
   fallbackFormatSpecOf,
-  jsonFormatSpecs,
   toUndetectedFormatError,
   withFallbackRejection,
 } from './detect.ts'
@@ -51,10 +50,10 @@ import {
   parseJsonDocumentAsync,
   rethrowInputReadFailure,
 } from './parse.ts'
-import type { DecodedInput } from './parse.ts'
 import { endsBeforeReason } from './record-tally.ts'
 import { formatToSpec } from './registry.ts'
 import type { Format, RegisteredFormatSpec } from './registry.ts'
+import type { DecodedInput } from './spec.ts'
 
 export { formatToSpec, formats } from './registry.ts'
 export type { Format } from './registry.ts'
@@ -429,13 +428,8 @@ const detectFormat = (
   const detected =
     (json === undefined
       ? undefined
-      : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
-    detectFormatOf(
-      binaryFormatSpecs,
-      { value: dataToBytes(buffered) },
-      rejections,
-      options,
-    )
+      : detectJsonFormat(json, rejections, options)) ??
+    detectBytesFormat(dataToBytes(buffered), rejections, options)
   if (!detected) {
     throw toUndetectedFormatError(
       rejections,
@@ -469,13 +463,8 @@ const detectFormatAsync = async (
   const detected =
     (json === undefined
       ? undefined
-      : detectFormatOf(jsonFormatSpecs, json, rejections, options)) ??
-    detectFormatOf(
-      binaryFormatSpecs,
-      { value: await buffered.bytes() },
-      rejections,
-      options,
-    )
+      : detectJsonFormat(json, rejections, options)) ??
+    detectBytesFormat(await buffered.bytes(), rejections, options)
   if (!detected) {
     throw toUndetectedFormatError(
       rejections,

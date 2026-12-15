@@ -7,11 +7,11 @@ import {
   FormatRejectionError,
   toFormatRejectionError,
 } from './error.ts'
-import { parseDecoded } from './parse.ts'
-import type { DecodedInput, ParseResult } from './parse.ts'
+import { matchesBytes, parseBytes, parseDecoded, readsBytes } from './parse.ts'
+import type { ParseResult } from './parse.ts'
 import { formats, formatSpecs } from './registry.ts'
 import type { Format, RegisteredFormatSpec } from './registry.ts'
-import type { Detect, FormatSpec, Parse } from './spec.ts'
+import type { DecodedInput, FormatSpec } from './spec.ts'
 
 export type DetectedInput = ParseResult & {
   format: Format
@@ -21,24 +21,62 @@ export type DetectedInput = ParseResult & {
 }
 
 /**
- * Detects and parses {@link input} with the first of {@link formatSpecs} that
+ * Detects and parses a decoded JSON document with the first JSON format that
  * accepts it, recording a rejection for each that matches it but fails to
  * parse it.
  */
-export const detectFormatOf = <Input>(
-  formatSpecs: readonly (Detect<Input> &
-    Parse<Input> &
-    FormatSpec & { id: Format })[],
-  input: DecodedInput<Input>,
+export const detectJsonFormat = (
+  json: DecodedInput<unknown>,
+  rejections: FormatRejectionError[],
+  options: AggregationProfileToMdOptions,
+): DetectedInput | undefined =>
+  detectFormatOf(
+    jsonFormatSpecs,
+    {
+      matches: formatSpec => formatSpec.matches(json.value),
+      parse: formatSpec => parseDecoded(formatSpec, json),
+    },
+    rejections,
+    options,
+  )
+
+/**
+ * Like {@link detectJsonFormat}, for bytes in a binary format or in a JSON
+ * format's binary encoding.
+ */
+export const detectBytesFormat = (
+  bytes: Uint8Array,
+  rejections: FormatRejectionError[],
+  options: AggregationProfileToMdOptions,
+): DetectedInput | undefined =>
+  detectFormatOf(
+    bytesFormatSpecs,
+    {
+      matches: formatSpec => matchesBytes(formatSpec, bytes),
+      parse: formatSpec => parseBytes(formatSpec, bytes),
+    },
+    rejections,
+    options,
+  )
+
+const detectFormatOf = <Spec extends FormatSpec & { id: Format }>(
+  formatSpecs: readonly Spec[],
+  {
+    matches,
+    parse,
+  }: {
+    matches: (formatSpec: Spec) => boolean
+    parse: (formatSpec: Spec) => ParseResult
+  },
   rejections: FormatRejectionError[],
   { logger }: AggregationProfileToMdOptions,
 ): DetectedInput | undefined => {
   for (const formatSpec of formatSpecs) {
-    if (!formatSpec.matches(input.value)) {
+    if (!matches(formatSpec)) {
       continue
     }
     try {
-      return { ...parseDecoded(formatSpec, input), format: formatSpec.id }
+      return { ...parse(formatSpec), format: formatSpec.id }
     } catch (error: unknown) {
       logger.debug?.(
         `${formatSpec.id} recognized the input but rejected it: ${reasonOf(error)}`,
@@ -49,12 +87,12 @@ export const detectFormatOf = <Input>(
   return undefined
 }
 
-export const jsonFormatSpecs = formatSpecs.filter(
+const jsonFormatSpecs = formatSpecs.filter(
   formatSpec => formatSpec.type === `json`,
 )
 
-export const binaryFormatSpecs = formatSpecs.filter(
-  formatSpec => formatSpec.type === `binary`,
+const bytesFormatSpecs = formatSpecs.filter(formatSpec =>
+  readsBytes(formatSpec),
 )
 
 /**
