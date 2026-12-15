@@ -16,6 +16,8 @@ RBSPY_URL="https://github.com/rbspy/rbspy/releases/download/v$RBSPY_VERSION/rbsp
 
 VERNIER_VERSION="1.12.0"
 
+STACKPROF_VERSION="0.2.28"
+
 REQUEST_SECONDS=15
 # Shorter than rbspy's run, because Vernier also writes a marker each time the
 # thread releases the interpreter lock.
@@ -55,6 +57,10 @@ CREATE_RAILS_APP='
       cp /out/routes.rb config/routes.rb
       cp /out/statuses.rb config/initializers/
       cp /out/twitter.json /out/profile.rb ./
+
+      # Production mode renders like a deployed app: templates compile once and
+      # the request log stays out of the profile.
+      export RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 RAILS_LOG_LEVEL=warn
 '
 
 # Each side records once and renders the recording into every format. A
@@ -77,9 +83,6 @@ run_rbspy() {
         "$(find /tmp -maxdepth 1 -name "rbspy*" -type f -perm -u+x | head -1)" \
         /usr/local/bin/rbspy
 
-      # Production mode renders like a deployed app: templates compile once and
-      # the request log stays out of the profile.
-      export RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 RAILS_LOG_LEVEL=warn
       rbspy record --silent \
         --raw-file /out/ruby.raw.gz \
         --format collapsed --file /out/ruby.collapsed \
@@ -107,7 +110,6 @@ run_vernier() {
   docker_capture "$dir" "$CREATE_RAILS_APP"'
       bundle add vernier --version "$VERNIER_VERSION" --quiet
 
-      export RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 RAILS_LOG_LEVEL=warn
       bundle exec ruby -r ./config/environment -r vernier -e "
         Vernier.profile(
           mode: :wall, interval: 1000, allocation_interval: 1000,
@@ -128,6 +130,41 @@ run_vernier() {
     -e VERNIER_REQUEST_SECONDS="$VERNIER_REQUEST_SECONDS"
 }
 
+# A dump with `raw: true` grows with every sampled call stack, to about 1 MB a
+# second.
+STACKPROF_SECONDS=3
+
+# The cpu and object dumps contain per-frame totals alone, which StackProf
+# records without `raw: true`. The object dump is the JSON that its CLI prints,
+# and the cpu-combined dump is two dumps that its CLI combined.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_stackprof() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  cp "$assets"/* "$TWITTER_JSON" "$dir" || return 1
+
+  notice "Profiling rails with StackProf ($side) in docker ($DOCKER_PLATFORM)"
+  docker_capture "$dir" "$CREATE_RAILS_APP"'
+      echo "gem \"stackprof\", \"$STACKPROF_VERSION\"" >>Gemfile
+      bundle install --quiet
+      cp /out/stackprof.rb ./
+
+      ruby stackprof.rb wall /out/wall.stackprof 1000 raw "$STACKPROF_SECONDS"
+      ruby stackprof.rb cpu /out/cpu.stackprof 1000 totals "$STACKPROF_SECONDS"
+      ruby stackprof.rb object /out/object.dump 1 totals "$STACKPROF_SECONDS"
+      bundle exec stackprof --json /out/object.dump >/out/object.stackprof
+      for run in first second; do
+        ruby stackprof.rb cpu "/out/$run.dump" 1000 totals "$STACKPROF_SECONDS"
+      done
+      bundle exec stackprof --dump /out/first.dump /out/second.dump \
+        >/out/cpu-combined.stackprof
+    ' \
+    -e RAILS_VERSION="${RAILS_VERSION[$side]}" \
+    -e STACKPROF_VERSION="$STACKPROF_VERSION" \
+    -e STACKPROF_SECONDS="$STACKPROF_SECONDS"
+}
+
 ensure_docker
 
 for side in base current; do
@@ -138,6 +175,12 @@ for side in base current; do
     copy_from_run default.json run_vernier "$side"
   try emit "$GENERATED_INPUTS/ruby.vernier.retained.$side.firefox-profile.json" \
     copy_from_run retained.json run_vernier "$side"
+done
+
+for side in base current; do
+  for mode in wall cpu cpu-combined object; do
+    try emit "$GENERATED_INPUTS/ruby.stackprof.$mode.$side.stackprof" copy_from_run "$mode.stackprof" run_stackprof "$side"
+  done
 done
 
 verify_pairs

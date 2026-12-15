@@ -19,6 +19,7 @@ import {
 import type { Format } from './index.ts'
 import { makeJfr } from './jfr/testing.ts'
 import { makePprof } from './pprof/testing.ts'
+import { encodeMarshal, makeStackprofDump } from './stackprof/testing.ts'
 import { parserCrashes } from './testing.ts'
 import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
 
@@ -54,6 +55,14 @@ const pprofProfile = (value: number): Uint8Array =>
     samples: [{ locationIds: [1], values: [value] }],
   })
 
+const stackprofProfile = (samples: number): Uint8Array =>
+  encodeMarshal(
+    makeStackprofDump({
+      samples,
+      frames: { 1: { total_samples: samples, samples } },
+    }),
+  )
+
 type InputCase = {
   scenario: string
   format: Format
@@ -61,14 +70,20 @@ type InputCase = {
   current: Uint8Array
 }
 
-// The pipeline reads JSON, a format that parses a stream, and a format that
-// parses only whole bytes in separate code.
+// The pipeline reads JSON, a JSON format's binary encoding, a format that
+// parses a stream, and a format that parses only whole bytes in separate code.
 const INPUTS: InputCase[] = [
   {
     scenario: `JSON`,
     format: `speedscope`,
     base: new TextEncoder().encode(speedscopeProfile(5)),
     current: new TextEncoder().encode(speedscopeProfile(8)),
+  },
+  {
+    scenario: `JSON format's binary encoding`,
+    format: `stackprof`,
+    base: stackprofProfile(5),
+    current: stackprofProfile(8),
   },
   {
     scenario: `streamable binary`,

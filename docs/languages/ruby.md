@@ -6,7 +6,8 @@ Periodically samples the call stack. Useful for finding CPU hot spots.
 
 ### rbspy
 
-Install [rbspy](https://rbspy.github.io), then record:
+[rbspy](https://rbspy.github.io) samples a process from outside it, so the
+program needs no change.
 
 ```sh
 # Profile a command (speedscope format)
@@ -31,31 +32,65 @@ rbspy record --format speedscope --file cpu.speedscope.json --duration 30 --pid 
 rbspy record --format speedscope --file cpu.speedscope.json --subprocesses --pid <pid>
 ```
 
+### StackProf
+
+[StackProf](https://github.com/tmm1/stackprof) samples a block of the program,
+such as a single request, from inside its process. Install it with
+`gem install stackprof`.
+
+#### Programmatic API
+
+```ruby
+require "stackprof"
+
+StackProf.run(mode: :cpu, raw: true, out: "cpu.stackprof") do
+  # Code to profile...
+end
+```
+
+Set `raw: true` to record whole call stacks, which the call tree requires.
+
+#### Rack middleware
+
+```ruby
+# config.ru
+require "stackprof"
+use StackProf::Middleware,
+  enabled: true, mode: :cpu, raw: true, path: "tmp/", save_every: 5
+```
+
+The middleware writes a file under `path` once per `save_every` requests.
+
 ## Wall-clock profiling
 
-Samples every thread on a schedule, including time threads spend waiting. Useful
-for I/O-bound or latency-sensitive code.
+Samples wall-clock time rather than CPU time, including time threads spend
+waiting. Useful for I/O-bound or latency-sensitive code.
 
-[Vernier](https://github.com/jhawthorn/vernier) samples from inside the process,
-on Ruby 3.3 or later.
+### StackProf
 
-### CLI
+```ruby
+require "stackprof"
+
+StackProf.run(mode: :wall, raw: true, out: "wall.stackprof") do
+  # Code to profile...
+end
+```
+
+Set `raw: true` to also record the time between samples, which the output then
+shows instead of sample counts alone.
+
+### Vernier
+
+[Vernier](https://github.com/jhawthorn/vernier) samples every thread from inside
+the process, on Ruby 3.3 or later. Install it with `gem install vernier`.
+
+#### CLI
 
 ```sh
 vernier run --output wall.vernier.json.gz -- ruby script.rb
 ```
 
-#### Flags
-
-| Flag                    | Default   | Description                                               |
-| ----------------------- | --------- | --------------------------------------------------------- |
-| `--output`              | see below | Output file path                                          |
-| `--interval`            | `500`     | Sampling interval in microseconds                         |
-| `--allocation-interval` | —         | Also sample the call stack once per this many allocations |
-
-Vernier names the profile `profile-<timestamp>-<pid>.vernier.json.gz`.
-
-### Programmatic API
+#### Programmatic API
 
 ```ruby
 require "vernier"
@@ -67,8 +102,27 @@ end
 
 ## Memory profiling
 
-Records every object a block of code allocates that is still alive once the
-block ends. Useful for finding what a program loads and never frees.
+Samples heap allocations by call stack, or records the objects that a block of
+code allocates and never frees. Useful for reducing GC pressure and for finding
+what a program loads and keeps.
+
+### StackProf
+
+```ruby
+require "stackprof"
+
+StackProf.run(mode: :object, interval: 1, out: "object.stackprof") do
+  # Code to profile...
+end
+```
+
+An `interval` of 1 records every allocated object. Raise it for a program that
+allocates enough for the recording to slow it down.
+
+### Vernier
+
+Vernier's `:retained` mode records every object the block allocates that is
+still alive once the block ends.
 
 ```ruby
 require "vernier"
@@ -101,3 +155,25 @@ rbspy snapshot --nonblocking --pid <pid>
 | `-f` / `--file`     | —            | Output file path                                                                                           |
 | `--subprocesses`    | —            | Also profile child processes                                                                               |
 | `--nonblocking`     | —            | Read the stack without pausing the process (lower overhead, may miss frames)                               |
+
+## Vernier CLI flags
+
+| Flag                    | Default   | Description                                               |
+| ----------------------- | --------- | --------------------------------------------------------- |
+| `--output`              | see below | Output file path                                          |
+| `--interval`            | `500`     | Sampling interval in microseconds                         |
+| `--allocation-interval` | —         | Also sample the call stack once per this many allocations |
+
+Without `--output`, Vernier writes the profile to
+`profile-<timestamp>-<pid>.vernier.json.gz`.
+
+## StackProf options
+
+| Option      | Default                      | Description                                                                 |
+| ----------- | ---------------------------- | --------------------------------------------------------------------------- |
+| `mode`      | `:wall`                      | What to sample by: `:wall`, `:cpu`, `:object`, or `:custom`                 |
+| `interval`  | `1000`, or `1` for `:object` | Microseconds between samples, or allocated objects per sample for `:object` |
+| `raw`       | `false`                      | Record each sample's call stack                                             |
+| `aggregate` | `true`                       | Record each method's lines, callers, and callees                            |
+| `ignore_gc` | `false`                      | Leave out the samples taken during garbage collection                       |
+| `out`       | —                            | Output file path, or the profile is returned as a hash if omitted           |

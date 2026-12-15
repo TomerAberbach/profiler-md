@@ -30,6 +30,7 @@ import { safariOriginSpec } from './safari.ts'
 import { sampleOriginSpec } from './sample.ts'
 import { samplyOriginSpec } from './samply.ts'
 import { simpleperfOriginSpec } from './simpleperf.ts'
+import { stackprofOriginSpec } from './stackprof.ts'
 import { systingOriginSpec } from './systing.ts'
 import { tachyonOriginSpec } from './tachyon.ts'
 import { tscOriginSpec } from './tsc.ts'
@@ -91,5 +92,6 @@ export const originSpecs = [
   sampleOriginSpec,
   simpleperfOriginSpec,
   perfOriginSpec,
+  stackprofOriginSpec,
   unknownOriginSpec,
 ]
