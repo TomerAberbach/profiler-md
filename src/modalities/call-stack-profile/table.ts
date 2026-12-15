@@ -117,7 +117,7 @@ export const formatCallStack = (
     }
 
     parts.push(
-      inlineCode(frame.name),
+      inlineCode(frame.displayName),
       ...formatFrameLocation(frame, previousFunction, options),
     )
     previousFunction = frame

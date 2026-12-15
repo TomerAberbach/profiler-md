@@ -22,6 +22,7 @@ import {
 } from '../formats/v8/cpu-profile/testing.ts'
 import { languageExtensionToPrimary } from '../languages.ts'
 import {
+  categoryRankingTables,
   categorySubsectionTables,
   categoryTables,
   profileTitles,
@@ -83,6 +84,43 @@ const cpuProfileContent = Buffer.from(
 )
 const cpuProfilePath = join(testCliDirectory, `profile.cpuprofile`)
 await writeFile(cpuProfilePath, cpuProfileContent)
+
+const RUN_MAP = {
+  '%': `50.0%`,
+  Samples: `5`,
+  Function: `run(): Map`,
+  Location: `com.app.Task`,
+}
+const RUN_OBJECT = {
+  '%': `30.0%`,
+  Samples: `3`,
+  Function: `run(): Object`,
+  Location: `com.app.Task`,
+}
+const CLOSE = {
+  '%': `20.0%`,
+  Samples: `2`,
+  Function: `close()`,
+  Location: `com.app.Task`,
+}
+const overloadsPath = join(testCliDirectory, `overloads.collapsed`)
+await writeFile(
+  overloadsPath,
+  [
+    `com/app/Task.run()Ljava/util/Map|_[j] 5`,
+    `com/app/Task.run()Ljava/lang/Object|_[j] 3`,
+    `com/app/Task.close()V_[j] 2`,
+  ].join(`\n`),
+)
+const renamedOverloadsPath = join(testCliDirectory, `renamed.collapsed`)
+await writeFile(
+  renamedOverloadsPath,
+  [
+    `com/app/Task.execute()Ljava/util/Map|_[j] 6`,
+    `com/app/Task.run()Ljava/lang/Object|_[j] 3`,
+    `com/app/Task.close()V_[j] 2`,
+  ].join(`\n`),
+)
 // Exceeds the pipe buffer, so the CLI reads it in several chunks.
 const pipedCpuProfileContent = Buffer.concat([
   cpuProfileContent,
@@ -482,6 +520,101 @@ test.concurrent(`--hide matches a location's URL`, async () => {
   expect(unfiltered).toContain(`typescript.js`)
   expect(filtered).not.toContain(`typescript.js`)
 })
+
+test.concurrent.each([
+  {
+    flag: `--show`,
+    regex: String.raw`^run\(\)$`,
+    shown: { Ours: [RUN_MAP, RUN_OBJECT] },
+  },
+  { flag: `--show`, regex: `: Map$`, shown: { Ours: [RUN_MAP] } },
+  {
+    flag: `--hide`,
+    regex: String.raw`^run\(\)$`,
+    shown: { Ours: [CLOSE] },
+  },
+  { flag: `--hide`, regex: `: Map$`, shown: { Ours: [RUN_OBJECT, CLOSE] } },
+])(
+  `$flag $regex matches a function's name or display name`,
+  async ({ flag, regex, shown }) => {
+    const { stdout } = await runCli([
+      overloadsPath,
+      `--origin`,
+      `async-profiler`,
+      flag,
+      regex,
+    ])
+
+    expect(categorySubsectionTables(stdout, `Self samples`)).toStrictEqual(
+      shown,
+    )
+  },
+)
+
+test.concurrent(`--category matches a function's display name`, async () => {
+  const { stdout } = await runCli([
+    overloadsPath,
+    `--origin`,
+    `async-profiler`,
+    `--category`,
+    `: Map$=third-party`,
+  ])
+
+  expect(categoryTables(stdout)).toStrictEqual([
+    [
+      { Category: `Third-party`, '%': `50.0%`, Samples: `5` },
+      { Category: `Ours`, '%': `50.0%`, Samples: `5` },
+    ],
+  ])
+})
+
+test.concurrent.each([
+  {
+    scenario: `a display name`,
+    rule: String.raw`^run\(\): Map$=execute()`,
+    regressions: [
+      {
+        Change: `+20.0%`,
+        Delta: `+1`,
+        '%': `50.0% → 54.5%`,
+        Samples: `5 → 6`,
+        Function: `execute()`,
+        Location: `com.app.Task`,
+      },
+    ],
+  },
+  {
+    scenario: `a name`,
+    rule: String.raw`^run\(\)$=execute()`,
+    regressions: [
+      {
+        Change: `+12.5%`,
+        Delta: `+1`,
+        '%': `80.0% → 81.8%`,
+        Samples: `8 → 9`,
+        Function: `execute()`,
+        Location: `com.app.Task`,
+      },
+    ],
+  },
+])(
+  `--match-name pairs functions by a rule matching $scenario`,
+  async ({ rule, regressions }) => {
+    const { stdout, stderr } = await runCli([
+      overloadsPath,
+      renamedOverloadsPath,
+      `--origin`,
+      `async-profiler`,
+      `--match-name`,
+      rule,
+    ])
+
+    expect(stderr).toBe(``)
+    expect(
+      categoryRankingTables(stdout, `Self samples`, `Regressions`),
+    ).toStrictEqual({ Ours: regressions })
+  },
+)
 
 test.concurrent(`--hide overrides --show`, async () => {
   const [{ stdout: both }, { stdout: none }] = await Promise.all([

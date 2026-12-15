@@ -204,13 +204,6 @@ describe(`jvmMatchEntry`, () => {
       ),
     ).toStrictEqual({ location: `jansi-2.4.0-libjansi.jnilib` })
   })
-
-  // A diff's side shows a return type only where it has several.
-  test(`strips the return type that distinguishes a method`, () => {
-    expect(
-      jvmMatchEntry(logicalEntry(`run(int): Map`, `java.util.Task`)),
-    ).toStrictEqual({ name: `run(int)` })
-  })
 })
 
 describe(`jvmMethodFrame`, () => {

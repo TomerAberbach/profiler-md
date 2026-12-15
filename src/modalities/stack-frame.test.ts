@@ -222,6 +222,34 @@ describe(`functions with no line on a diff side`, () => {
     ])
   })
 
+  test(`merge where only their return types tell them apart and the other side has one of them`, () => {
+    const collapsedInput = (data: string) => ({
+      data,
+      format: `collapsed` as const,
+      origin: `async-profiler` as const,
+    })
+    const base = collapsedInput(`com/app/Task.run()Ljava/lang/Object|_[j] 4\n`)
+    const current = collapsedInput(
+      `com/app/Task.run()Ljava/lang/Object|_[j] 5\n` +
+        `com/app/Task.run()Ljava/util/Map|_[j] 3\n`,
+    )
+
+    const md = diffProfiles(base, current, { baseURL: null })
+
+    expect(rankingTables(md, `Self samples`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+4`,
+          '%': `100.0%`,
+          Samples: `4 → 8`,
+          Function: `run()`,
+          Location: `com.app.Task`,
+        },
+      ],
+    ])
+  })
+
   test(`merge at the entry match's absolute file path`, () => {
     const base = speedscopeInput([{ name: `call`, file: `/app/chunk.3.js` }])
     const current = speedscopeInput([
@@ -356,6 +384,36 @@ describe(`functions with no line on a diff side`, () => {
       ],
     ])
   })
+})
+
+test(`a caller's options receive the name and the display name of a function`, () => {
+  const task = { type: `logical`, name: `java.util.Task` } as const
+  const received: [string | undefined, string | undefined][] = []
+
+  convertCallStackProfile(
+    {
+      frames: [
+        { name: `run()`, distinguisher: `: Map`, definition: task },
+        { name: `run()`, distinguisher: `: Object`, definition: task },
+        { name: `close()`, distinguisher: `: void`, definition: task },
+      ],
+      metrics: [],
+      observations: [{ values: [], count: 1, frameIndices: [0, 1, 2] }],
+    },
+    {
+      categorizeFunctions: entries =>
+        entries.map(({ name, displayName }) => {
+          received.push([name, displayName])
+          return `ours`
+        }),
+    },
+  )
+
+  expect(received).toStrictEqual([
+    [`run()`, `run(): Map`],
+    [`run()`, `run(): Object`],
+    [`close()`, `close()`],
+  ])
 })
 
 test(`a distinguisher ends the name of only the functions that share a name and a location`, () => {

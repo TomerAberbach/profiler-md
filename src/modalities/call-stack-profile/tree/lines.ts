@@ -332,8 +332,9 @@ const formatSelf = (
 const nameOf = (func: NodeFunction, formatted: FormattedCallTree): string => {
   if (func.type === `placeholder`) {
     formatted.notation[func.notation] = true
+    return func.name
   }
-  return func.name
+  return func.displayName
 }
 
 /**

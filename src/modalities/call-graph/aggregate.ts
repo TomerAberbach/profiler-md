@@ -66,6 +66,8 @@ export type AggregatedCallGraphFunction = {
 
   name: string
 
+  displayName: string
+
   location?: SourceLocation
 
   module?: ProfileEntryModule
@@ -231,12 +233,13 @@ class FunctionsAggregator {
 
   #registerFunction(
     key: string | symbol,
-    { name, location, module }: StackFrameFunction,
+    { name, displayName, location, module }: StackFrameFunction,
   ): AggregatedCallGraphFunction {
     const func: AggregatedCallGraphFunction = {
       type: `function`,
       id: this.#keyToFunction.size,
       name,
+      displayName,
       location,
       module,
       // `aggregate` assigns this in one pass over every function.

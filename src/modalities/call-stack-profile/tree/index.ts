@@ -199,11 +199,13 @@ const diffCallTreeInput = (
   measure: DiffMeasure,
   options: FormattingProfileToMdOptions,
 ): CallTreeInput => {
-  const treeFunctions = diff.functions.map(({ name }, id): TreeFunction => ({
-    type: `function`,
-    id,
-    name,
-  }))
+  const treeFunctions = diff.functions.map(
+    ({ displayName }, id): TreeFunction => ({
+      type: `function`,
+      id,
+      displayName,
+    }),
+  )
   const sides = [`base`, `current`] as const
   // Reused across call stacks, so mapping a stack's frames allocates nothing.
   const frames: TreeFunction[] = []

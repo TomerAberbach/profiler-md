@@ -47,18 +47,11 @@ const JVM_ENTRY_MATCH_RULES: EntryMatchRule[] = [
 const JANSI_LIBRARY_ID_REGEX =
   /(?<kept>\bjansi-[^-/]+)-[0-9a-f]{1,16}(?=-[^/]*$)/u
 
-/** The return type {@link jvmMethodFrame} distinguishes a method by. */
-const RETURN_TYPE_REGEX = /(?<=\)): [^():]+$/u
-
 export const jvmMatchEntry = matchEntryFromRules({
   // A runtime address can sit in the name (`I2C/C2I adapters(0xba)`, or a
   // hidden class in a heap dump) or in the location (a hidden class reported
   // as the declaring class).
-  // The return type that distinguishes a method ends its name only where an
-  // input has several, which can be one side of a diff. The methods it
-  // distinguishes share a match key, and because they have no line, a call stack
-  // profile diff merges the ones the other side lacks into one row.
-  name: [...JVM_ENTRY_MATCH_RULES, [RETURN_TYPE_REGEX, ``]],
+  name: JVM_ENTRY_MATCH_RULES,
   location: [...JVM_ENTRY_MATCH_RULES, [JANSI_LIBRARY_ID_REGEX, `$<kept>`]],
 })
 

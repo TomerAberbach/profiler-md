@@ -313,6 +313,15 @@ export type ProfileEntry = {
   name?: string
 
   /**
+   * The name the Markdown shows a function by.
+   *
+   * It is {@link name}, ended with text that tells the function apart where the
+   * input has others with its name and location, such as a JVM method's return
+   * type (`run(): Map`). Undefined for an entry other than a function.
+   */
+  displayName?: string
+
+  /**
    * The location where the entity corresponding to this entry was defined: a
    * file, or a logical name such as a JVM class or a BEAM module when the
    * runtime reports no file. Undefined if unknown.
@@ -597,7 +606,7 @@ type EntryMatchKeys = {
   nameAndLocation: string
 
   /**
-   * The key built from the entry's own name and location, ignoring its
+   * The key built from the entry's own display name and location, ignoring its
    * {@link EntryMatch}.
    */
   ownNameAndLocation: string
@@ -606,7 +615,7 @@ type EntryMatchKeys = {
 export const ownEntryMatchKey = (entry: ProfileEntry): string =>
   nameAndLocationKey(
     entry,
-    entry.name ?? ``,
+    entry.displayName ?? entry.name ?? ``,
     entry.location && sourceReferenceId(entry.location),
   )
 
@@ -623,9 +632,12 @@ const entryMatchKeys = (
   return {
     name,
     location,
-    nameAndLocation: match
-      ? nameAndLocationKey(entry, name, location)
-      : ownNameAndLocation,
+    // One side of a diff can lack the functions that a display name tells its
+    // function apart from, so an entry match pairs by the name.
+    nameAndLocation:
+      match || (entry.displayName ?? entry.name) !== entry.name
+        ? nameAndLocationKey(entry, name, location)
+        : ownNameAndLocation,
     ownNameAndLocation,
   }
 }

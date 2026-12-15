@@ -72,6 +72,6 @@ export const formatZeroTotalNote = (
   )
 
 export type NamedFunction = {
-  name: string
+  displayName: string
   location?: SourceLocation
 }

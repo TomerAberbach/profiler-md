@@ -76,6 +76,7 @@ export const matchLocationOf = ({
 export const copyMergedIdentities = <
   Entry extends {
     name?: string
+    displayName?: string
     nameLocation?: FileReference
     location?: SourceLocation
     merged?: boolean
@@ -89,8 +90,11 @@ export const copyMergedIdentities = <
     if (merged && other) {
       other.name = merged.name
       other.location = merged.location
-      // Assigns a name location only when either entry has one, so an entry
-      // type that has no name location never gains the property.
+      // Assigns a display name or a name location only when an entry has one,
+      // so an entry type that has none never gains the property.
+      if (merged.displayName !== undefined) {
+        other.displayName = merged.displayName
+      }
       if (merged.nameLocation || other.nameLocation) {
         other.nameLocation = merged.nameLocation
       }

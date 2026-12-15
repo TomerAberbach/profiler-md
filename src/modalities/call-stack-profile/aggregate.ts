@@ -169,6 +169,8 @@ export type AggregatedCallStackProfileFunction = {
 
   name: string
 
+  displayName: string
+
   location?: SourceLocation
 
   module?: ProfileEntryModule
@@ -502,12 +504,13 @@ class ObservationsAggregator {
 
   #registerFunction(
     key: number | string | symbol,
-    { name, location, module }: StackFrameFunction,
+    { name, displayName, location, module }: StackFrameFunction,
   ): AggregatedCallStackProfileFunction {
     const func: AggregatedCallStackProfileFunction = {
       type: `function`,
       id: this.#keyToFunction.size,
       name,
+      displayName,
       location,
       module,
       // `aggregate` assigns this in one pass over every function.

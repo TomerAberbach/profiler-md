@@ -33,7 +33,7 @@ export const functionNameColumns = (
   entity: string,
   options: FormattingProfileToMdOptions,
 ): Table<{ func: NamedFunction }> => [
-  { header: entity, cellOf: row => codeCell(row.func.name) },
+  { header: entity, cellOf: row => codeCell(row.func.displayName) },
   {
     header: `Location`,
     cellOf: row => locationCell(row.func.location, options),
@@ -41,11 +41,11 @@ export const functionNameColumns = (
 ]
 
 export const formatFunctionName = (
-  { name, location }: NamedFunction,
+  { displayName, location }: NamedFunction,
   options: FormattingProfileToMdOptions,
 ): Phrase =>
   nameLocationPhrasing(
-    name,
+    displayName,
     inlineCode(formatSourceLocation(location, options)),
   )
 
