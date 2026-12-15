@@ -9,7 +9,11 @@ import type {
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
 import type { Metric } from '../modalities/metric.ts'
-import type { FunctionIdentity, StackFrame } from '../modalities/stack-frame.ts'
+import type {
+  FunctionIdentity,
+  ModuleCategorizer,
+  StackFrame,
+} from '../modalities/stack-frame.ts'
 import type {
   TraceEvent,
   TraceEventCategory,
@@ -76,6 +80,21 @@ export type OriginSpec = {
    * which denote external dependencies (`third-party`).
    */
   categorizeEntry: (entry: DeepReadonly<ProfileEntry>) => FunctionCategory
+
+  /**
+   * Returns a function from a {@link StackFrame.module} of a raw input to its
+   * category, or to `undefined` where the input doesn't determine one.
+   * {@link categorizeEntry} receives the category in `entry.module.category`.
+   *
+   * Receives every normalized frame of the input, because a module's category
+   * can depend on another frame, such as the program's entry point. A thread's
+   * own profile can lack that frame.
+   *
+   * Defaults to categorizing no module when omitted.
+   */
+  categorizeModules?: (
+    frames: readonly (StackFrame | null)[],
+  ) => ModuleCategorizer
 
   /**
    * Returns the heap snapshot category of a constructor named {@link name}

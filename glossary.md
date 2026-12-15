@@ -78,6 +78,7 @@ of any modality.
 | **Call site**                   | The position in the caller where a function was called; part of its identity only under a call-site origin | invocation site                |
 | **File reference**              | An absolute URL or a relative file path                                                                    | path                           |
 | **Logical reference**           | A named class, module, namespace, assembly, or library                                                     | path, file, logical source     |
+| **Module**                      | The assembly, library, or executable a profiler records as containing a function's code                    | —                              |
 | **Name location**               | The file reference a URL-shaped entity or retainer name parses as, shown in place of the name              | name URL                       |
 | **Base URL**                    | The URL or directory relative to which the Markdown shows file references                                  | root, cwd                      |
 | **Source map**                  | A mapping from generated-file positions to original source positions                                       | —                              |

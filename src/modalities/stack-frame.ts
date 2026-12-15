@@ -13,6 +13,7 @@ import type {
 import type {
   AggregationProfileToMdOptions,
   ProfileEntry,
+  ProfileEntryModule,
   ProfileToMdContext,
 } from '../options.ts'
 import {
@@ -21,6 +22,7 @@ import {
 } from '../origins/categorize.ts'
 import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
+import type { FunctionCategory } from './category-sets.ts'
 
 /**
  * A frame record: a parser's record of one function reference.
@@ -65,6 +67,13 @@ export type StackFrame = {
   distinguisher?: string
 
   /**
+   * The module (e.g. an assembly or a shared library) that contains the
+   * function's code, if the profiler recorded it. Not part of the function's
+   * identity, so a function takes the module of its first frame.
+   */
+  module?: string
+
+  /**
    * Where this function was called: a position in the caller's source, if the
    * profiler recorded it.
    *
@@ -80,6 +89,8 @@ export type StackFrameFunction = {
 
   /** The definition, or the call site under `call-site` identity. */
   location: SourceLocation | undefined
+
+  module?: ProfileEntryModule
 
   /** The identity key. Frames that parse to the same key are one function. */
   key: string
@@ -127,6 +138,7 @@ export class StackFrameTable {
       frames,
       `definition`,
       reference => reference,
+      () => undefined,
     )
   }
 
@@ -139,8 +151,8 @@ export class StackFrameTable {
 
     const { length } = this.#frames
     for (let index = 0; !detector.decided && index < length; index++) {
-      const { name, location } = this.#functions.get(index)!
-      detector.add({ name, location })
+      const { name, location, module } = this.#functions.get(index)!
+      detector.add({ name, location, module })
     }
   }
 
@@ -153,6 +165,7 @@ export class StackFrameTable {
 
   #normalize(context: ProfileToMdContext): StackFrameFunctionTable {
     const {
+      categorizeModules,
       functionIdentity,
       isTruncationMarker,
       normalizeStackFrame,
@@ -170,6 +183,7 @@ export class StackFrameTable {
         frames,
         functionIdentity,
         normalizeSourceReference,
+        categorizeModules(frames),
       ),
       index => isTruncationMarker(this.#frames[index]!),
     )
@@ -303,18 +317,22 @@ class StackFrameFunctions {
   readonly #frames: readonly (StackFrame | null)[]
   readonly #identity: FunctionIdentity
   readonly #normalizeSourceReference: SourceReferenceNormalizer
+  readonly #categorizeModule: ModuleCategorizer
 
   readonly #functions: StackFrameFunction[] = []
   readonly #keyToFunction = new Map<string, StackFrameFunction>()
+  readonly #nameToModule = new Map<string, ProfileEntryModule>()
 
   public constructor(
     frames: readonly (StackFrame | null)[],
     identity: FunctionIdentity,
     normalizeSourceReference: SourceReferenceNormalizer,
+    categorizeModule: ModuleCategorizer,
   ) {
     this.#frames = frames
     this.#identity = identity
     this.#normalizeSourceReference = normalizeSourceReference
+    this.#categorizeModule = categorizeModule
   }
 
   public get(index: number): StackFrameFunction | undefined {
@@ -333,6 +351,7 @@ class StackFrameFunctions {
           identifying,
           key,
           this.#normalizeSourceReference,
+          this.#module(frame.module),
         )
         this.#keyToFunction.set(key, func)
       }
@@ -340,7 +359,21 @@ class StackFrameFunctions {
     }
     return func
   }
+
+  #module(name: string | undefined): ProfileEntryModule | undefined {
+    if (name === undefined) {
+      return undefined
+    }
+    let module = this.#nameToModule.get(name)
+    if (!module) {
+      module = { name, category: this.#categorizeModule(name) }
+      this.#nameToModule.set(name, module)
+    }
+    return module
+  }
 }
+
+export type ModuleCategorizer = (module: string) => FunctionCategory | undefined
 
 const identifyingReference = (
   frame: StackFrame,
@@ -353,6 +386,7 @@ const makeStackFrameFunction = (
   identifying: StackFrame[`definition`],
   key: string,
   normalizeSourceReference: SourceReferenceNormalizer,
+  module: ProfileEntryModule | undefined,
 ): StackFrameFunction => {
   const location = makeSourceLocation(identifying, identifying?.position)
   return {
@@ -360,6 +394,7 @@ const makeStackFrameFunction = (
     name: frame.name || ANONYMOUS_FUNCTION_NAME,
     location:
       location && normalizeSourceLocation(location, normalizeSourceReference),
+    module,
     key,
   }
 }
@@ -449,7 +484,7 @@ export class FunctionMerger {
     }
 
     const keys = this.#options.entryMatchKeys(
-      { name: func.name, location: func.location },
+      { name: func.name, location: func.location, module: func.module },
       this.#context,
     )
     const match = {

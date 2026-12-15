@@ -318,6 +318,26 @@ export type ProfileEntry = {
    * runtime reports no file. Undefined if unknown.
    */
   location?: SourceLocation
+
+  /**
+   * The module (e.g. an assembly or a shared library) that contains the
+   * function's code. Undefined where the input doesn't record one.
+   */
+  module?: ProfileEntryModule
+}
+
+export type ProfileEntryModule = {
+  /**
+   * The name the profiler recorded, lowercased where the profiler writes one
+   * module in several casings (e.g. `newtonsoft.json` for `dotnet-trace`).
+   */
+  name: string
+
+  /**
+   * The category of the module's code. Undefined where the input doesn't
+   * determine one.
+   */
+  category?: FunctionCategory
 }
 
 export type ProfileToMdContext = {

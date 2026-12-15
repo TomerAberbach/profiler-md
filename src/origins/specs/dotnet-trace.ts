@@ -1,4 +1,8 @@
 import { logicalReferenceName } from '../../location.ts'
+import type {
+  ModuleCategorizer,
+  StackFrame,
+} from '../../modalities/stack-frame.ts'
 import type { CategoryRule } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import { matchEntryFromRules } from '../spec.ts'
@@ -30,10 +34,12 @@ export const dotnetTraceOriginSpec = {
   isOriginHint: hint =>
     hint.startsWith(`Microsoft.Diagnostics.Tracing.TraceEvent`),
   categorizeEntry: entry =>
-    dotnetNamespaceCategory(entry) ??
+    dotnetFrameworkCategory(entry) ??
+    entry.module?.category ??
     unknownAssemblyCategory(entry) ??
     locationlessCategory(entry) ??
     `ours`,
+  categorizeModules: frames => categorizeAssemblies(frames),
   matchEntry: matchEntryFromRules({ name: DOTNET_NAME_MATCH_RULES }),
   normalizeStackFrame: input => {
     if (input.definition) {
@@ -52,11 +58,13 @@ export const dotnetTraceOriginSpec = {
       return input
     }
 
-    // Drop the assembly because TraceEvent emits it in inconsistent casings
-    // (`System.Private.CoreLib` and `system.private.corelib`, sometimes for the
-    // same method within one profile), while the qualified method is
-    // consistently cased. The parameter list stays in the name so overloads
-    // stay distinguishable, the way JFR's `add(Object, Object[], int)` does.
+    // TraceEvent writes one assembly in several casings
+    // (`System.Private.CoreLib` and `system.private.corelib`), sometimes for
+    // the same method within one profile.
+    const module = name.slice(0, bang).toLowerCase()
+
+    // The parameter list stays in the name so overloads stay distinguishable,
+    // the way JFR's `add(Object, Object[], int)` does.
     const qualified = name.slice(bang + 1)
     const paren = qualified.indexOf(`(`)
     const path = paren === -1 ? qualified : qualified.slice(0, paren)
@@ -69,8 +77,9 @@ export const dotnetTraceOriginSpec = {
         name: path + signature,
         definition: {
           type: `logical`,
-          name: name.slice(0, bang).toLowerCase(),
+          name: module,
         },
+        module,
       }
     }
     // A constructor frame is `Type..ctor()`; keep the leading dot with the
@@ -82,6 +91,7 @@ export const dotnetTraceOriginSpec = {
     return {
       name: path.slice(dot + 1) + signature,
       definition: { type: `logical`, name: path.slice(0, dot) },
+      module,
     }
   },
 } as const satisfies OriginSpec
@@ -99,18 +109,92 @@ const isDotnetTraceStackFrame = (name: string | undefined): boolean =>
 const ASSEMBLY_BANG_METHOD = /^[\w.]+!\S[^\s(]*\(.*\)$/u
 
 /**
- * A frame located in a file has a path, which says nothing about a namespace,
- * so it falls through.
+ * Categorizes the .NET framework's assemblies, and the rest by whether they are
+ * the program's, where the frames identify the program's assembly.
  *
- * NuGet dependencies (e.g. `Newtonsoft.Json`) have no marker distinguishing
- * them from application namespaces, so they fall to `ours`.
+ * Nothing in the input distinguishes a package from a class library of the
+ * program, so an assembly is the program's when its name starts with the same
+ * dotted segment as the entry point's (`Contoso.Web` and `Contoso.Data`). A
+ * class library named otherwise categorizes as `third-party`.
  */
-const dotnetNamespaceCategory: CategoryRule = ({ location }) => {
-  const namespace = location && logicalReferenceName(location)
-  if (namespace === undefined) {
-    return undefined
+const categorizeAssemblies = (
+  frames: readonly (StackFrame | null)[],
+): ModuleCategorizer => {
+  const programPrefix = programAssemblyPrefix(frames)
+  return assembly => {
+    if (DOTNET_STDLIB_ASSEMBLY.test(assembly)) {
+      return `stdlib`
+    }
+    if (programPrefix === undefined) {
+      return undefined
+    }
+    return firstSegment(assembly) === programPrefix ? `ours` : `third-party`
   }
-  return DOTNET_STDLIB_NAMESPACE.test(namespace) ? `stdlib` : `ours`
+}
+
+/** The framework's assemblies, lowercased, and F#'s core library. */
+const DOTNET_STDLIB_ASSEMBLY =
+  /^(?:(?:system|microsoft)(?:\.|$)|(?:fsharp\.core|mscorlib|netstandard)$)/u
+
+/**
+ * Returns the first dotted segment of the name of the assembly with the
+ * program's entry point, or `undefined` when no assembly or several have one.
+ */
+const programAssemblyPrefix = (
+  frames: readonly (StackFrame | null)[],
+): string | undefined => {
+  const prefixes = new Set<string>()
+  for (const frame of frames) {
+    if (frame?.module !== undefined && isProgramEntryPoint(frame)) {
+      prefixes.add(firstSegment(frame.module))
+    }
+  }
+  return prefixes.size === 1 ? [...prefixes][0] : undefined
+}
+
+const firstSegment = (assembly: string): string => assembly.split(`.`, 1)[0]!
+
+const isProgramEntryPoint = ({ name, definition }: StackFrame): boolean =>
+  name !== undefined &&
+  ENTRY_POINT.test(name) &&
+  !(definition?.type === `logical` && HOST_NAMESPACE.test(definition.name))
+
+/**
+ * An entry point's name and parameters: `Main` in C#, `main` by convention in
+ * F#, and the ones the compilers synthesize.
+ *
+ * Roslyn names the one for top-level statements `<Main>$` and the one that
+ * awaits an async `Main` `<Main>`. F# names the one for a file without an
+ * explicit entry point `main@`.
+ *
+ * @see https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/Symbols/WellKnownMemberNames.cs
+ * @see https://github.com/dotnet/roslyn/blob/main/src/Compilers/CSharp/Portable/Symbols/Synthesized/SynthesizedEntryPointSymbol.cs
+ * @see https://github.com/dotnet/fsharp/blob/main/src/Compiler/CodeGen/IlxGen.fs
+ */
+const ENTRY_POINT = /^(?:[Mm]ain|<Main>\$?|main@)\((?:String\[\])?\)$/u
+
+/**
+ * The namespaces whose entry point hosts the program's code instead of being
+ * part of it: `dotnet test`'s test host, the xUnit and NUnit console runners,
+ * and the executable BenchmarkDotNet generates per benchmark.
+ *
+ * @see https://github.com/microsoft/vstest/blob/main/src/testhost.x86/Program.cs
+ * @see https://github.com/xunit/xunit/blob/v2-2.9.3/src/xunit.console/Program.cs
+ * @see https://github.com/nunit/nunit-console/blob/main/src/NUnitConsole/nunit4-console/Program.cs
+ * @see https://github.com/dotnet/BenchmarkDotNet/blob/master/src/BenchmarkDotNet/Templates/BenchmarkProgram.txt
+ */
+const HOST_NAMESPACE =
+  /^(?:Microsoft|BenchmarkDotNet|Xunit\.ConsoleClient|NUnit\.ConsoleRunner)\./u
+
+/**
+ * Applies before an assembly's category, because some framework assemblies are
+ * named unlike the rest (e.g. WPF's `WindowsBase`).
+ */
+const dotnetFrameworkCategory: CategoryRule = ({ location }) => {
+  const namespace = location && logicalReferenceName(location)
+  return namespace !== undefined && DOTNET_STDLIB_NAMESPACE.test(namespace)
+    ? `stdlib`
+    : undefined
 }
 
 /**

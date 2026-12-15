@@ -238,6 +238,7 @@ const ORIGIN_SPEC_DEFAULTS = {
   normalizeStackFrame: frame => frame,
   isTruncationMarker: () => false,
   functionIdentity: `definition`,
+  categorizeModules: () => () => undefined,
   categorizeTraceEvent: () => undefined,
   normalizeTraceEvent: event => event,
 } as const satisfies Partial<OriginSpec>

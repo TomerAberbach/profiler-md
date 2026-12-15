@@ -19,6 +19,7 @@ export type {
   FunctionCategory,
   EntryMatch,
   ProfileEntry,
+  ProfileEntryModule,
   AggregatedProfileEntry,
   ProfileToMdContext,
   ProfileToMdOptions,
