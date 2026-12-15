@@ -61,6 +61,7 @@ export const makeAggregatedCallStackProfile = (
     logicalName?: string
     line?: number
     column?: number
+    module?: string
     selfValues: number[]
     /**
      * Leaf-to-root frame indices of each observation, defaulting to the
@@ -88,6 +89,7 @@ export const makeAggregatedCallStackProfile = (
   const frames: StackFrame[] = functions.map(func => ({
     name: func.name,
     definition: makeDefinition(func),
+    module: func.module,
   }))
   const observations = functions.flatMap((func, index) => {
     const selfCount =

@@ -8,6 +8,7 @@ import type {
   ProfileToMdContext,
 } from '../options.ts'
 import { originSpecOf } from '../origins/index.ts'
+import { moduleFileName } from './stack-frame.ts'
 
 /**
  * A diff of matched entries.
@@ -104,6 +105,7 @@ export const copyMergedIdentities = <
 
 type DiffableEntry = {
   location?: DeepReadonly<SourceLocation> | undefined
+  module?: DeepReadonly<ProfileEntry[`module`]>
 }
 
 export type DiffedMatchKeys = {
@@ -174,6 +176,7 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   const locate = (entry: Entry) => ({
     entry,
     location: leftoverLocationOf(entry),
+    module: entry.module,
   })
   const leftoverMatched = matchEntryGroups(
     realignableBase.map(locate),
@@ -404,9 +407,11 @@ const sourceKeyOf = (location: DeepReadonly<SourceLocation>): string =>
  * rest of its file moved with it. A member the alignment leaves unpaired
  * therefore pairs at the offset of the anchor just before or after it.
  *
- * Members at one position pair in order, as do members without a line. When one
- * member is left on each side and one of them has no line, they pair, because
- * the alignment excludes members without a line.
+ * Members at one position pair with a member of a module with the same
+ * file name first, then in order, so a function stays paired when its module is
+ * renamed. Members without a line pair alike. When one member is left on each
+ * side and one of them has no line, they pair, because the alignment excludes
+ * members without a line.
  *
  * Other profilers' diffs pair no functions by position. pprof, Pyroscope,
  * Parca, and async-profiler merge the functions that share a name. The Firefox
@@ -433,8 +438,16 @@ const pairGroups = <Entry extends DiffableEntry>(
   const base = groupByPosition(baseGroup, lineWeight)
   const current = groupByPosition(currentGroup, lineWeight)
   const pairs = new Int32Array(baseGroup.length).fill(-1)
-  zipAlignedIndices(base, current, pairs, groupAnchors)
-  zipIndices(base.lineless, current.lineless, pairs)
+  const pairIndices = (baseIndices: number[], currentIndices: number[]) =>
+    zipIndicesByModule(
+      baseGroup,
+      currentGroup,
+      baseIndices,
+      currentIndices,
+      pairs,
+    )
+  zipAlignedIndices(base, current, pairIndices, groupAnchors)
+  pairIndices(base.lineless, current.lineless)
   const isPairedCurrent = pairedCurrentFlags(pairs, currentGroup.length)
   if (base.lineless.length > 0 || current.lineless.length > 0) {
     pairLoneLeftoversWithoutLine(base, current, pairs, isPairedCurrent)
@@ -489,7 +502,7 @@ const packedPosition = (
 const zipAlignedIndices = (
   base: { positions: number[]; indices: number[][] },
   current: { positions: number[]; indices: number[][] },
-  pairs: Int32Array,
+  pairIndices: (baseIndices: number[], currentIndices: number[]) => void,
   anchors: readonly Anchor[],
 ) => {
   const positionPairs = alignPositions(base.positions, current.positions, {
@@ -499,7 +512,7 @@ const zipAlignedIndices = (
   for (let index = 0; index < positionPairs.length; index++) {
     const pair = positionPairs[index]!
     if (pair !== -1) {
-      zipIndices(base.indices[index]!, current.indices[pair]!, pairs)
+      pairIndices(base.indices[index]!, current.indices[pair]!)
     }
   }
 }
@@ -612,6 +625,47 @@ const anchorIndexAtOrAfter = (
     }
   }
   return low
+}
+
+/**
+ * Pairs the indices of members whose modules share a file name in order, then
+ * the rest in order.
+ */
+const zipIndicesByModule = (
+  baseGroup: DiffableEntry[],
+  currentGroup: DiffableEntry[],
+  baseIndices: number[],
+  currentIndices: number[],
+  pairs: Int32Array,
+) => {
+  if (baseIndices.length === 0 || currentIndices.length === 0) {
+    return
+  }
+  if (baseIndices.length === 1 && currentIndices.length === 1) {
+    zipIndices(baseIndices, currentIndices, pairs)
+    return
+  }
+
+  const moduleOf = ({ module }: DiffableEntry) =>
+    module && moduleFileName(module.name)
+  const baseByModule = Map.groupBy(baseIndices, index =>
+    moduleOf(baseGroup[index]!),
+  )
+  const currentByModule = Map.groupBy(currentIndices, index =>
+    moduleOf(currentGroup[index]!),
+  )
+  const pairedCurrent = new Set<number>()
+  for (const [module, baseModuleIndices] of baseByModule) {
+    zipIndices(baseModuleIndices, currentByModule.get(module) ?? [], pairs)
+    for (const index of baseModuleIndices) {
+      pairedCurrent.add(pairs[index]!)
+    }
+  }
+  zipIndices(
+    baseIndices.filter(index => pairs[index] === -1),
+    currentIndices.filter(index => !pairedCurrent.has(index)),
+    pairs,
+  )
 }
 
 const zipIndices = (

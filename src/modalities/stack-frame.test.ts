@@ -5,7 +5,7 @@ import {
   makeSpeedscopeProfile,
 } from '../formats/speedscope/testing.ts'
 import { diffProfiles } from '../index.ts'
-import { callersTables, rankingTables } from '../testing.ts'
+import { callersTables, categoryTables, rankingTables } from '../testing.ts'
 import {
   convertCallStackProfile,
   selfSamplesTables,
@@ -304,6 +304,30 @@ describe(`functions with no line on a diff side`, () => {
     ])
   })
 
+  test(`merge where only their module tells them apart and the other side has one of them`, () => {
+    const base = speedscopeInput([{ name: `Lib!Shared.Run()` }])
+    const current = speedscopeInput([
+      { name: `Lib!Shared.Run()` },
+      { name: `App!Shared.Run()` },
+    ])
+
+    const md = diffProfiles(base, current, { baseURL: null })
+
+    expect(rankingTables(md, `Self time`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+100.0%`,
+          Delta: `+5.00ms`,
+          '%': `100.0%`,
+          Time: `5.0ms → 10.0ms`,
+          Samples: `1 → 2`,
+          Function: `Run()`,
+          Location: `Shared`,
+        },
+      ],
+    ])
+  })
+
   test(`merge by a match key built from their module`, () => {
     const base = speedscopeInput([
       { name: `Lib!Lib.A.Run()` },
@@ -453,6 +477,128 @@ test(`a distinguisher ends the name of only the functions that share a name and 
         Samples: `1`,
         Function: `run()`,
         Location: `java.util.Other`,
+      },
+    ],
+  ])
+})
+
+test(`a module ends the name of only the functions that share a name and a location`, () => {
+  const strcmp = { type: `file`, urlOrPath: `/glibc/strcmp.S` } as const
+  const main = { type: `file`, urlOrPath: `/app/main.c` } as const
+
+  const md = convertCallStackProfile({
+    frames: [
+      { name: `strcmp`, definition: strcmp, module: `/lib/libc.so.6` },
+      { name: `strcmp`, definition: strcmp, module: `/lib/ld-linux.so.1` },
+      { name: `main`, definition: main, module: `/app/program` },
+    ],
+    metrics: [],
+    observations: [
+      { values: [], count: 3, frameIndices: [0] },
+      { values: [], count: 2, frameIndices: [1] },
+      { values: [], count: 1, frameIndices: [2] },
+    ],
+  })
+
+  expect(selfSamplesTables(md)).toStrictEqual([
+    [
+      {
+        '%': `50.0%`,
+        Samples: `3`,
+        Function: `strcmp (libc.so.6)`,
+        Location: `/glibc/strcmp.S`,
+      },
+      {
+        '%': `33.3%`,
+        Samples: `2`,
+        Function: `strcmp (ld-linux.so.1)`,
+        Location: `/glibc/strcmp.S`,
+      },
+      {
+        '%': `16.7%`,
+        Samples: `1`,
+        Function: `main`,
+        Location: `/app/main.c`,
+      },
+    ],
+  ])
+})
+
+test(`a module that ends a display name does not change the function's category`, () => {
+  const definition = {
+    type: `file`,
+    urlOrPath: `/usr/local/go/src/internal/bytealg/compare_arm64.s`,
+  } as const
+
+  const md = convertCallStackProfile(
+    {
+      frames: [
+        { name: `cmpbody`, definition, module: `/tmp/go-build1/b001/app.test` },
+        { name: `cmpbody`, definition, module: `/tmp/go-build1/b002/lib.test` },
+      ],
+      metrics: [],
+      observations: [
+        { values: [], count: 1, frameIndices: [0] },
+        { values: [], count: 1, frameIndices: [1] },
+      ],
+    },
+    { context: { format: `pprof`, origin: `go` } },
+  )
+
+  expect(categoryTables(md)).toStrictEqual([
+    [{ Category: `Standard library`, '%': `100.0%`, Samples: `2` }],
+  ])
+})
+
+test(`unnamed functions of several modules are one anonymous function`, () => {
+  const definition = { type: `file`, urlOrPath: `/app/inlined.h` } as const
+
+  const md = convertCallStackProfile({
+    frames: [
+      { definition, module: `/app/a.so` },
+      { definition, module: `/app/b.so` },
+    ],
+    metrics: [],
+    observations: [
+      { values: [], count: 1, frameIndices: [0] },
+      { values: [], count: 1, frameIndices: [1] },
+    ],
+  })
+
+  expect(selfSamplesTables(md)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Samples: `2`,
+        Function: `(anonymous)`,
+        Location: `/app/inlined.h`,
+      },
+    ],
+  ])
+})
+
+test(`a function of one program at several build paths is one function`, () => {
+  const definition = { type: `file`, urlOrPath: `/app/main.go` } as const
+
+  const md = convertCallStackProfile({
+    frames: [
+      { name: `work`, definition, module: `/tmp/go-build1/b001/app.test` },
+      { name: `work`, definition, module: `/tmp/go-build2/b001/app.test` },
+    ],
+    metrics: [],
+    observations: [
+      { values: [], count: 1, frameIndices: [0] },
+      { values: [], count: 1, frameIndices: [1] },
+    ],
+  })
+
+  expect(selfSamplesTables(md)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Samples: `2`,
+        Function: `work`,
+        Location: `/app/main.go`,
       },
     ],
   ])

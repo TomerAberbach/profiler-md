@@ -67,8 +67,9 @@ export type StackFrame = {
 
   /**
    * The module (e.g. an assembly or a shared library) that contains the
-   * function's code, if the profiler recorded it. Not part of the function's
-   * identity, so a function takes the module of its first frame.
+   * function's code, if the profiler recorded it. Its file name ends the
+   * display name of a function that shares its name and identifying reference
+   * with a function of a module with another file name.
    */
   module?: string
 
@@ -174,10 +175,16 @@ export class StackFrameTable {
       normalizeSourceReference,
     } = originSpecOf(context.origin)
     const frames = distinguishFunctions(
-      this.#frames.map(frame =>
-        dropLocationName(frame, normalizeStackFrame(frame, context.format)),
+      distinguishFunctions(
+        this.#frames.map(frame =>
+          dropLocationName(frame, normalizeStackFrame(frame, context.format)),
+        ),
+        functionIdentity,
+        frame => frame.distinguisher,
       ),
       functionIdentity,
+      // An unnamed function has no name for the module to end.
+      frame => frame.name && frame.module && moduleDistinguisher(frame.module),
     )
     return new StackFrameFunctionTable(
       frames,
@@ -217,41 +224,63 @@ const dropLocationName = (
 type DistinguishedStackFrame = StackFrame & { displayName?: string }
 
 /**
- * Sets the display name of each frame whose function shares its name and
- * identifying reference with another to end with the frame's
- * {@link StackFrame.distinguisher}.
+ * Ends the display name of each frame whose function shares its display name and
+ * identifying reference with another with the frame's {@link distinguisherOf}.
  */
 const distinguishFunctions = (
-  frames: (StackFrame | null)[],
+  frames: (DistinguishedStackFrame | null)[],
   identity: FunctionIdentity,
+  distinguisherOf: (frame: StackFrame) => string | undefined,
 ): (DistinguishedStackFrame | null)[] => {
-  const keyOf = (frame: StackFrame) =>
-    functionIdentityKey(frame.name, identifyingReference(frame, identity))
+  const keyOf = (frame: DistinguishedStackFrame) =>
+    functionIdentityKey(
+      frame.displayName ?? frame.name,
+      identifyingReference(frame, identity),
+    )
   const keyToDistinguisher = new Map<string, string>()
   const sharedKeys = new Set<string>()
   for (const frame of frames) {
-    if (frame?.distinguisher === undefined) {
+    const distinguisher = frame && distinguisherOf(frame)
+    if (!distinguisher) {
       continue
     }
     const key = keyOf(frame)
-    const distinguisher = keyToDistinguisher.get(key)
-    if (distinguisher === undefined) {
-      keyToDistinguisher.set(key, frame.distinguisher)
-    } else if (distinguisher !== frame.distinguisher) {
+    const otherDistinguisher = keyToDistinguisher.get(key)
+    if (otherDistinguisher === undefined) {
+      keyToDistinguisher.set(key, distinguisher)
+    } else if (otherDistinguisher !== distinguisher) {
       sharedKeys.add(key)
     }
   }
   return sharedKeys.size === 0
     ? frames
-    : frames.map(frame =>
-        frame?.distinguisher !== undefined && sharedKeys.has(keyOf(frame))
+    : frames.map(frame => {
+        const distinguisher = frame && distinguisherOf(frame)
+        return distinguisher && sharedKeys.has(keyOf(frame))
           ? {
               ...frame,
-              displayName: `${frame.name ?? ``}${frame.distinguisher}`,
+              displayName: `${frame.displayName ?? frame.name ?? ``}${distinguisher}`,
             }
-          : frame,
-      )
+          : frame
+      })
 }
+
+/**
+ * The text that ends the display name of a function in {@link module} when
+ * functions of several modules share a name and an identifying reference.
+ */
+const moduleDistinguisher = (module: string): string =>
+  ` (${moduleFileName(module)})`
+
+/**
+ * Returns the part of a module's path that identifies the module across builds.
+ *
+ * One program's directories can differ per build (Go's
+ * `/tmp/go-build123/b001/app.test`). Its functions then stay one function in a
+ * profile that merges or subtracts several builds, and pair across a diff.
+ */
+export const moduleFileName = (module: string): string =>
+  module.slice(Math.max(module.lastIndexOf(`/`), module.lastIndexOf(`\\`)) + 1)
 
 export class StackFrameFunctionTable {
   /**

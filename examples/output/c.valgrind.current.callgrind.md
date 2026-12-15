@@ -79,7 +79,7 @@ Categories accounting for at least 1.0% of self instructions.
 |  0.1% |       22,361 | `_dl_lookup_symbol_x`             | `elf/elf/dl-lookup.c`                  |
 | <0.1% |       12,385 | `_int_malloc`                     | `malloc/malloc/malloc.c`               |
 | <0.1% |       12,384 | `_dl_relocate_object`             | `sysdeps/generic/ldsodefs.h`           |
-| <0.1% |       11,746 | `strcmp`                          | `sysdeps/aarch64/strcmp.S`             |
+| <0.1% |       11,492 | `strcmp (ld-linux-aarch64.so.1)`  | `sysdeps/aarch64/strcmp.S`             |
 | <0.1% |        8,433 | `__pthread_mutex_unlock_usercnt`  | `nptl/nptl/pthread_mutex_unlock.c`     |
 | <0.1% |        6,442 | `pthread_mutex_lock@@GLIBC_2.17`  | `nptl/nptl/pthread_mutex_lock.c`       |
 | <0.1% |        6,431 | `check_match`                     | `elf/elf/dl-lookup.c`                  |
@@ -308,15 +308,15 @@ Lines with the largest contribution to each function's self instructions.
 |  0.2% |           27 | `elf/elf/dl-reloc.c:182`           |
 |  0.2% |           24 | `elf/elf/dl-reloc.c:174`           |
 
-##### `strcmp` (`sysdeps/aarch64/strcmp.S`)
+##### `strcmp (ld-linux-aarch64.so.1)` (`sysdeps/aarch64/strcmp.S`)
 
 |    % | Instructions | Location                       |
 | ---: | -----------: | ------------------------------ |
-| 3.5% |          415 | `sysdeps/aarch64/strcmp.S:136` |
-| 3.5% |          415 | `sysdeps/aarch64/strcmp.S:137` |
-| 3.5% |          415 | `sysdeps/aarch64/strcmp.S:138` |
-| 3.5% |          415 | `sysdeps/aarch64/strcmp.S:139` |
-| 3.5% |          415 | `sysdeps/aarch64/strcmp.S:140` |
+| 3.5% |          397 | `sysdeps/aarch64/strcmp.S:136` |
+| 3.5% |          397 | `sysdeps/aarch64/strcmp.S:137` |
+| 3.5% |          397 | `sysdeps/aarch64/strcmp.S:138` |
+| 3.5% |          397 | `sysdeps/aarch64/strcmp.S:139` |
+| 3.5% |          397 | `sysdeps/aarch64/strcmp.S:140` |
 
 ##### `HUF_simpleQuickSort` (`./lib/compress/huf_compress.c`)
 
@@ -1082,13 +1082,13 @@ Callees with the largest contribution to each function's total instructions. Inl
 
 ##### `dl_main` (`elf/elf/rtld.c`)
 
-|     % | Instructions | Calls | Callee                     | Location                            |
-| ----: | -----------: | ----: | -------------------------- | ----------------------------------- |
-| 99.9% |       80,777 |     1 | `dl_main`                  | `elf/elf/rtld.c`                    |
-|  1.5% |        1,212 |     1 | `_dl_call_libc_early_init` | `elf/elf/dl-call-libc-early-init.c` |
-|  0.1% |           90 |     3 | `_dl_next_ld_env_entry`    | `elf/elf/dl-environ.c`              |
-| <0.1% |           39 |     1 | `strcmp`                   | `sysdeps/aarch64/strcmp.S`          |
-| <0.1% |           20 |     1 | `__tls_pre_init_tp`        | `sysdeps/nptl/dl-tls_init_tp.c`     |
+|     % | Instructions | Calls | Callee                           | Location                            |
+| ----: | -----------: | ----: | -------------------------------- | ----------------------------------- |
+| 99.9% |       80,777 |     1 | `dl_main`                        | `elf/elf/rtld.c`                    |
+|  1.5% |        1,212 |     1 | `_dl_call_libc_early_init`       | `elf/elf/dl-call-libc-early-init.c` |
+|  0.1% |           90 |     3 | `_dl_next_ld_env_entry`          | `elf/elf/dl-environ.c`              |
+| <0.1% |           39 |     1 | `strcmp (ld-linux-aarch64.so.1)` | `sysdeps/aarch64/strcmp.S`          |
+| <0.1% |           20 |     1 | `__tls_pre_init_tp`              | `sysdeps/nptl/dl-tls_init_tp.c`     |
 
 ##### `malloc` (`malloc/malloc/malloc.c`)
 
