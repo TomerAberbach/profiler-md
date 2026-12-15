@@ -10,6 +10,7 @@ source scripts/inputs/_common.sh
 SWIFT_IMAGE="swift:6.1-noble"
 
 profile_dir="$REPO/scripts/inputs/assets/swift/profile"
+async_main="$REPO/scripts/inputs/assets/swift/profile-async/main.swift"
 
 # Base and current profile consecutive swift-syntax releases, so a diff
 # compares two versions of the same code. The committed manifest pins base's.
@@ -103,11 +104,55 @@ run_swift() {
     '
 }
 
+# run function for copy_from_run: $1=dir
+run_sample() {
+  local dir pkg temp_dir side
+  dir="$(realpath "$1")" || return 1
+  pkg="$dir/src"
+  temp_dir="$(with_apple_toolchain getconf DARWIN_USER_TEMP_DIR)" || return 1
+  cp -R "$profile_dir" "$pkg" || return 1
+  cp "$async_main" "$pkg/Sources/profile/main.swift" || return 1
+
+  notice "Profiling swift-syntax with sample (base + current; builds swift-syntax from source)"
+
+  # Both sides build and run in one directory and parse the sources base's build
+  # checked out, as in run_swift.
+  for side in base current; do
+    sed -i "s/exact: \"[^\"]*\"/exact: \"${SWIFT_SYNTAX_VERSION[$side]}\"/" "$pkg/Package.swift" || return 1
+    if [[ "$side" == current ]]; then
+      rm -rf "$pkg/.build" "$pkg/Package.resolved" || return 1
+    fi
+
+    # The prefix maps record the source paths of the container captures instead
+    # of this machine's. Some are relative to the package's parent directory,
+    # and the compiler writes expanded macros to a directory named for the user.
+    #
+    # macOS caches the source paths of a binary by its UUID, which the linker
+    # derives from the code in this build. A binary built again in another
+    # directory would get the first one's paths.
+    with_apple_toolchain swift build --package-path "$pkg" -c release -Xswiftc -g \
+      -Xswiftc -file-prefix-map -Xswiftc "$pkg=/src" \
+      -Xswiftc -file-prefix-map -Xswiftc "$dir=/" \
+      -Xswiftc -file-prefix-map -Xswiftc "$temp_dir=/tmp/" \
+      -Xlinker -random_uuid || return 1
+    with_apple_toolchain dsymutil "$pkg/.build/release/profile" || return 1
+
+    if [[ "$side" == base ]]; then
+      cp -R "$pkg/.build/checkouts/swift-syntax/Sources" "$dir/sources" || return 1
+    fi
+
+    # Four tasks leave some of the thread pool idle.
+    sample_capture "$dir/$side.sample.txt" 2 \
+      "$pkg/.build/release/profile" "$dir/sources" 40 4 || return 1
+  done
+}
+
 ensure_docker
 
 for side in base current; do
   try emit "$GENERATED_INPUTS/swift.gperftools.cpu.$side.pprof"  copy_from_run "cpu.$side.pprof" run_swift
   try emit "$GENERATED_INPUTS/swift.gperftools.heap.$side.pprof" copy_from_run "heap.$side.pprof" run_swift
+  try emit "$GENERATED_INPUTS/swift.sample.$side.sample.txt"     copy_from_run "$side.sample.txt" run_sample
 done
 
 verify_pairs

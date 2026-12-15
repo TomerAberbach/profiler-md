@@ -25,6 +25,7 @@ import { pySpyOriginSpec } from './py-spy.ts'
 import { pyinstrumentOriginSpec } from './pyinstrument.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
 import { safariOriginSpec } from './safari.ts'
+import { sampleOriginSpec } from './sample.ts'
 import { samplyOriginSpec } from './samply.ts'
 import { simpleperfOriginSpec } from './simpleperf.ts'
 import { systingOriginSpec } from './systing.ts'
@@ -81,6 +82,7 @@ export const originSpecs = [
   vernierOriginSpec,
   samplyOriginSpec,
   wasmtimeOriginSpec,
+  sampleOriginSpec,
   simpleperfOriginSpec,
   perfOriginSpec,
   unknownOriginSpec,

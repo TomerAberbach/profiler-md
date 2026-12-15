@@ -156,6 +156,28 @@ capture_clang_time_trace() {
   cp "$dir/format-test.json" "$out"
 }
 
+# capture_fn for emit: $1=out  $2=side
+capture_sample() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/cpp-sample"
+  rm -rf "$dir" && mkdir -p "$dir" || return 1
+
+  notice "Profiling fmt with sample ($side)"
+
+  git clone -q --depth 1 --branch "${FMT_TAG[$side]}" "$FMT_REPO" "$dir/fmt" || return 1
+
+  # The harness finishes before the sampling does, so it repeats its loop more.
+  sed "s/1'500'000/15'000'000/" "$profile" >"$dir/profile.cpp" || return 1
+
+  # The prefix map records the source paths of the container captures instead of
+  # this machine's.
+  with_apple_toolchain clang++ -O2 -g -std=c++17 -DFMT_HEADER_ONLY \
+    -ffile-prefix-map="$dir=/src" -I "$dir/fmt/include" \
+    "$dir/profile.cpp" -o "$dir/binary" || return 1
+
+  sample_capture "$out" 3 "$dir/binary"
+}
+
 ensure_docker
 
 for side in base current; do
@@ -165,6 +187,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/cpp.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/cpp.valgrind.$side.massif"       copy_from_run heap.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/cpp.clang.$side.trace-event.json" capture_clang_time_trace "$side"
+  try emit "$GENERATED_INPUTS/cpp.sample.$side.sample.txt"     capture_sample "$side"
 done
 
 verify_pairs

@@ -14,6 +14,7 @@ import { memrayFormatSpec } from './memray/index.ts'
 import { nettraceFormatSpec } from './nettrace/index.ts'
 import { perfFormatSpec } from './perf/index.ts'
 import { pprofFormatSpec } from './pprof/index.ts'
+import { sampleFormatSpec } from './sample/index.ts'
 import type { FormatSpec } from './spec.ts'
 import { speedscopeFormatSpec } from './speedscope/index.ts'
 import { systingFormatSpec } from './systing/index.ts'
@@ -48,6 +49,7 @@ export const formatSpecs = [
   nettraceFormatSpec,
   perfFormatSpec,
   pprofFormatSpec,
+  sampleFormatSpec,
   speedscopeFormatSpec,
   systingFormatSpec,
   traceEventFormatSpec,

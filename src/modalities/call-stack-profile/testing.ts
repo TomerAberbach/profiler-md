@@ -247,6 +247,12 @@ export const selfSamplesTables = (md: string): Table[] =>
 export const totalSamplesTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Total samples`)
 
+export const selfWallClockSamplesTables = (md: string): Table[] =>
+  allTablesAfterHeading(parseMd(md), `Self wall clock samples`)
+
+export const totalWallClockSamplesTables = (md: string): Table[] =>
+  allTablesAfterHeading(parseMd(md), `Total wall clock samples`)
+
 export const selfSleepsTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self sleeps`)
 

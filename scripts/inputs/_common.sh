@@ -163,6 +163,35 @@ stage_profiler_edit() {
   cp "$build/profiler-edit.js" "$dir/"
 }
 
+# with_apple_toolchain <command> [args...]
+#   Runs <command> with Apple's compilers and tools, whose binaries `sample`
+#   symbolizes, instead of the dev shell's.
+with_apple_toolchain() {
+  env -i HOME="$HOME" PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 "$@"
+}
+
+# sample_capture <out> <seconds> <command> [args...]
+#   Starts <command> and writes <seconds> of its call stacks to <out> with
+#   macOS's `sample`, from half a second after the start. <command> must run for
+#   longer, because it is then killed.
+sample_capture() {
+  local out=$1 seconds=$2 pid
+  shift 2
+  # Not through a function, whose background job is a shell that waits for
+  # the command.
+  env -i "$@" >/dev/null &
+  pid=$!
+  sleep 0.5
+  # -mayDie reads the symbols first. -fullPaths writes a source file's path
+  # instead of its name.
+  with_apple_toolchain sample "$pid" "$seconds" -mayDie -fullPaths -file "$out"
+  local sampled=$?
+  kill "$pid" \
+    || { echo "  EXITED before sampling ended: $1" >&2; return 1; }
+  wait "$pid" || true
+  return "$sampled"
+}
+
 # Debian publishes the image's SHA-512 `3622c990…`. fetch_asset takes a
 # SHA-256, so the one here is of the same bytes.
 X86_64_VM_IMAGE_RELEASE="20260806-2562"
