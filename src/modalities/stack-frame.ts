@@ -59,10 +59,9 @@ export type StackFrame = {
 
   /**
    * Text that tells the function apart from others with its name and identifying
-   * reference (e.g. a JVM method's return type, `: Map`). It ends the name of a
-   * function that shares both with another of the input's frames whose text
-   * differs, and is dropped from every other function. An origin that sets it
-   * strips it in `OriginSpec.matchEntry`, because one side of a diff can lack it.
+   * reference (e.g. a JVM method's return type, `: Map`). It ends the display
+   * name of a function that shares both with another of the input's frames whose
+   * text differs, and is dropped from every other function.
    */
   distinguisher?: string
 
@@ -86,6 +85,9 @@ export type StackFrame = {
 
 export type StackFrameFunction = {
   name: string
+
+  /** The {@link ProfileEntry.displayName}. */
+  displayName: string
 
   /** The definition, or the call site under `call-site` identity. */
   location: SourceLocation | undefined
@@ -211,14 +213,18 @@ const dropLocationName = (
     ? { ...normalized, name: undefined }
     : normalized
 
+/** A normalized frame, with a display name where its name is ambiguous. */
+type DistinguishedStackFrame = StackFrame & { displayName?: string }
+
 /**
- * Ends the name of each frame whose function shares its name and identifying
- * reference with another with the frame's {@link StackFrame.distinguisher}.
+ * Sets the display name of each frame whose function shares its name and
+ * identifying reference with another to end with the frame's
+ * {@link StackFrame.distinguisher}.
  */
 const distinguishFunctions = (
   frames: (StackFrame | null)[],
   identity: FunctionIdentity,
-): (StackFrame | null)[] => {
+): (DistinguishedStackFrame | null)[] => {
   const keyOf = (frame: StackFrame) =>
     functionIdentityKey(frame.name, identifyingReference(frame, identity))
   const keyToDistinguisher = new Map<string, string>()
@@ -239,7 +245,10 @@ const distinguishFunctions = (
     ? frames
     : frames.map(frame =>
         frame?.distinguisher !== undefined && sharedKeys.has(keyOf(frame))
-          ? { ...frame, name: `${frame.name ?? ``}${frame.distinguisher}` }
+          ? {
+              ...frame,
+              displayName: `${frame.name ?? ``}${frame.distinguisher}`,
+            }
           : frame,
       )
 }
@@ -296,6 +305,7 @@ export class StackFrameFunctionTable {
 
 export const STACKLESS_FUNCTION: StackFrameFunction = {
   name: STACKLESS_FUNCTION_NAME,
+  displayName: STACKLESS_FUNCTION_NAME,
   location: undefined,
   key: ``,
 }
@@ -303,6 +313,7 @@ export const STACKLESS_FUNCTION: StackFrameFunction = {
 /** The function a frame with no name or location parses to. */
 export const ANONYMOUS_STACK_FRAME_FUNCTION: StackFrameFunction = {
   name: ANONYMOUS_FUNCTION_NAME,
+  displayName: ANONYMOUS_FUNCTION_NAME,
   location: undefined,
   key: ``,
 }
@@ -314,7 +325,7 @@ export const ANONYMOUS_STACK_FRAME_FUNCTION: StackFrameFunction = {
  * location is resolved once.
  */
 class StackFrameFunctions {
-  readonly #frames: readonly (StackFrame | null)[]
+  readonly #frames: readonly (DistinguishedStackFrame | null)[]
   readonly #identity: FunctionIdentity
   readonly #normalizeSourceReference: SourceReferenceNormalizer
   readonly #categorizeModule: ModuleCategorizer
@@ -324,7 +335,7 @@ class StackFrameFunctions {
   readonly #nameToModule = new Map<string, ProfileEntryModule>()
 
   public constructor(
-    frames: readonly (StackFrame | null)[],
+    frames: readonly (DistinguishedStackFrame | null)[],
     identity: FunctionIdentity,
     normalizeSourceReference: SourceReferenceNormalizer,
     categorizeModule: ModuleCategorizer,
@@ -343,7 +354,10 @@ class StackFrameFunctions {
         return undefined
       }
       const identifying = identifyingReference(frame, this.#identity)
-      const key = functionIdentityKey(frame.name, identifying)
+      const key = functionIdentityKey(
+        frame.displayName ?? frame.name,
+        identifying,
+      )
       func = this.#keyToFunction.get(key)
       if (!func) {
         func = makeStackFrameFunction(
@@ -382,16 +396,18 @@ const identifyingReference = (
   identity === `call-site` ? frame.callSite : frame.definition
 
 const makeStackFrameFunction = (
-  frame: StackFrame,
+  frame: DistinguishedStackFrame,
   identifying: StackFrame[`definition`],
   key: string,
   normalizeSourceReference: SourceReferenceNormalizer,
   module: ProfileEntryModule | undefined,
 ): StackFrameFunction => {
   const location = makeSourceLocation(identifying, identifying?.position)
+  // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+  const name = frame.name || ANONYMOUS_FUNCTION_NAME
   return {
-    // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
-    name: frame.name || ANONYMOUS_FUNCTION_NAME,
+    name,
+    displayName: frame.displayName ?? name,
     location:
       location && normalizeSourceLocation(location, normalizeSourceReference),
     module,
@@ -463,6 +479,7 @@ export class FunctionMerger {
       this.#keyToFirstOwnKey.get(match.key) !== frameFunction.key
     ) {
       func.name = match.name
+      func.displayName = match.name
       func.location = match.location
       func.merged = true
     }
@@ -484,7 +501,12 @@ export class FunctionMerger {
     }
 
     const keys = this.#options.entryMatchKeys(
-      { name: func.name, location: func.location, module: func.module },
+      {
+        name: func.name,
+        displayName: func.displayName,
+        location: func.location,
+        module: func.module,
+      },
       this.#context,
     )
     const match = {
@@ -499,6 +521,7 @@ export class FunctionMerger {
 
 type MergeableFunction = {
   name: string
+  displayName: string
   location?: SourceLocation
   merged?: boolean
 }

@@ -39,7 +39,11 @@ export type SideValues = {
  * A function a node stands for: a profile's function, or a diff's function
  * diff with its index as its ID.
  */
-export type TreeFunction = { type: `function`; id: number; name: string }
+export type TreeFunction = {
+  type: `function`
+  id: number
+  displayName: string
+}
 
 /** The drawn callees every node shares until its first is drawn. */
 export const NO_DRAWN_CALLEES: CallTreeNode[] = []

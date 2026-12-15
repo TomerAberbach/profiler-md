@@ -12,8 +12,8 @@ import {
 } from '../index.ts'
 import type {
   AggregatedProfileEntry,
+  ProfileEntry,
   ProfileToMdOptions,
-  SourceLocation,
   SourceMap,
 } from '../index.ts'
 import {
@@ -155,7 +155,11 @@ const buildMatchEntry = (
   return {
     option: (entry, context) => {
       const match = defaultMatchEntry(entry, context)
-      const name = applyReplacements(match?.name ?? entry.name, nameFlagRules)
+      const name = applyNameReplacements(
+        match?.name ?? entry.name,
+        entry.displayName?.slice(entry.name?.length) ?? ``,
+        nameFlagRules,
+      )
       const location = applyReplacements(
         match?.location ??
           (entry.location ? sourceReferenceId(entry.location) : undefined),
@@ -316,6 +320,33 @@ const warnIgnoredWithoutDiff = (
   }
 }
 
+/**
+ * Applies each rule to the name, or to the name with the {@link ending} its
+ * display name adds where the rule matches only that, so a rule can match the
+ * name the Markdown shows.
+ */
+const applyNameReplacements = (
+  name: string | undefined,
+  ending: string,
+  flagRules: FlagRules<RegexReplacement>,
+): string | undefined => {
+  if (name === undefined || ending === ``) {
+    return applyReplacements(name, flagRules)
+  }
+  for (const rule of flagRules.rules) {
+    const [regex, replacement] = rule
+    if (hasMatch(name, regex)) {
+      name = name.replace(regex, replacement)
+      flagRules.recordMatch(rule)
+    } else if (hasMatch(`${name}${ending}`, regex)) {
+      name = `${name}${ending}`.replace(regex, replacement)
+      ending = ``
+      flagRules.recordMatch(rule)
+    }
+  }
+  return name
+}
+
 const applyReplacements = (
   value: string | undefined,
   flagRules: FlagRules<RegexReplacement>,
@@ -325,15 +356,18 @@ const applyReplacements = (
   }
   for (const rule of flagRules.rules) {
     const [regex, replacement] = rule
-    // `search` ignores the global regex's `lastIndex`, which `test` advances.
-    // eslint-disable-next-line unicorn/prefer-regexp-test
-    if (flagRules.wouldRecordMatch(rule) && value.search(regex) !== -1) {
+    if (flagRules.wouldRecordMatch(rule) && hasMatch(value, regex)) {
       flagRules.recordMatch(rule)
     }
     value = value.replace(regex, replacement)
   }
   return value
 }
+
+const hasMatch = (value: string, regex: RegExp): boolean =>
+  // `search` ignores the global regex's `lastIndex`, which `test` advances.
+  // eslint-disable-next-line unicorn/prefer-regexp-test
+  value.search(regex) !== -1
 
 const formatRegex = (regex: RegExp): string => regex.source
 
@@ -362,18 +396,19 @@ const testRules = (
 }
 
 /**
- * Returns whether the regex matches the entry's name, its location's URL, path,
- * or logical name, or an absolute URL's pathname alone, so a pattern written
- * for a path matches whether or not the reference carries a protocol and host.
+ * Returns whether the regex matches the entry's name, its display name, its
+ * location's URL, path, or logical name, or an absolute URL's pathname alone, so
+ * a pattern written for a path matches whether or not the reference carries a
+ * protocol and host.
  */
 const matchesEntry = (
   regex: RegExp,
-  {
-    name,
-    location,
-  }: { name?: string; location?: DeepReadonly<SourceLocation> },
+  { name, displayName, location }: DeepReadonly<ProfileEntry>,
 ): boolean =>
   (name !== undefined && regex.test(name)) ||
+  (displayName !== undefined &&
+    displayName !== name &&
+    regex.test(displayName)) ||
   (location !== undefined &&
     (regex.test(sourceReferenceId(location)) ||
       regex.test(sourceReferencePathOrName(location))))

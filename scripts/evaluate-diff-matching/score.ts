@@ -93,7 +93,9 @@ export const evaluate = (
       return mapped
         ? {
             expected:
-              currentByPosition.get(positionKey(baseFunc.name, mapped)) ?? [],
+              currentByPosition.get(
+                positionKey(baseFunc.displayName, mapped),
+              ) ?? [],
             sourceReference: position.sourceReference,
             byPosition: true,
           }
@@ -226,7 +228,8 @@ const emptyScore = (): Score => ({
 const functionsByPosition = (input: FunctionInput): Map<string, Func[]> =>
   Map.groupBy(
     input.functions.filter(func => positionOf(func.location)),
-    func => positionKey(func.name, sourceReferencePositionOf(func.location)!),
+    func =>
+      positionKey(func.displayName, sourceReferencePositionOf(func.location)!),
   )
 
 const functionsBySourceReference = (

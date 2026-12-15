@@ -85,19 +85,20 @@ of any modality.
 
 ## Costs and functions
 
-| Term                      | Definition                                                                                                | Aliases to avoid                 |
-| ------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| **Metric**                | A measured dimension with a unit: time, size, or a count (e.g. instructions)                              | dimension, value type, measures  |
-| **Improvement direction** | Which direction of change in a metric's value is an improvement: a decrease, an increase, or unknown      | polarity, goodness               |
-| **Value**                 | A numeric measurement for one metric, summed across the observations or costs it aggregates               | measurement, weight              |
-| **Self**                  | Aggregated from a function's body, excluding its callees                                                  | exclusive, direction             |
-| **Total**                 | Aggregated from a function's body and its transitive callees                                              | inclusive, cumulative, direction |
-| **Absolute total**        | The sum of an input's values for one metric, ignoring their signs                                         | —                                |
-| **Function**              | A unique function, identified by name and location, aggregating every observation or cost recorded for it | node, call frame, function node  |
-| **Caller**                | A function that calls another                                                                             | parent                           |
-| **Callee**                | A function another calls                                                                                  | child                            |
-| **Neighbor**              | A function's caller or callee, measured over the frame pairs or arcs it shares with that function         | adjacent function, relative      |
-| **Hottest**               | Describes the entities with the highest measure in a call stack profile or call graph                     | top                              |
+| Term                      | Definition                                                                                                                                   | Aliases to avoid                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| **Metric**                | A measured dimension with a unit: time, size, or a count (e.g. instructions)                                                                 | dimension, value type, measures  |
+| **Improvement direction** | Which direction of change in a metric's value is an improvement: a decrease, an increase, or unknown                                         | polarity, goodness               |
+| **Value**                 | A numeric measurement for one metric, summed across the observations or costs it aggregates                                                  | measurement, weight              |
+| **Self**                  | Aggregated from a function's body, excluding its callees                                                                                     | exclusive, direction             |
+| **Total**                 | Aggregated from a function's body and its transitive callees                                                                                 | inclusive, cumulative, direction |
+| **Absolute total**        | The sum of an input's values for one metric, ignoring their signs                                                                            | —                                |
+| **Function**              | A unique function, identified by name and location, aggregating every observation or cost recorded for it                                    | node, call frame, function node  |
+| **Display name**          | The name the Markdown shows a function by: its name, ended with text that tells it apart where several functions share its name and location | full name, label                 |
+| **Caller**                | A function that calls another                                                                                                                | parent                           |
+| **Callee**                | A function another calls                                                                                                                     | child                            |
+| **Neighbor**              | A function's caller or callee, measured over the frame pairs or arcs it shares with that function                                            | adjacent function, relative      |
+| **Hottest**               | Describes the entities with the highest measure in a call stack profile or call graph                                                        | top                              |
 
 ## Call stack profile
 
@@ -111,20 +112,20 @@ of any modality.
 
 ### Call stacks
 
-| Term                     | Definition                                                                                                                                                        | Aliases to avoid             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| **Call stack**           | A unique callee-to-caller sequence of functions, aggregating all observations with that exact sequence                                                            | stack                        |
-| **Frame record**         | A parser's record of one function reference, its name and positions, which observations and functions reference by index                                          | frame universe               |
-| **Stack frame**          | A function's position within a specific call stack                                                                                                                | call frame                   |
-| **Pseudo-frame**         | A profiler-inserted stack entry that is not a function, dropped during normalization                                                                              | scaffolding, wrapper         |
-| **Hidden frame**         | A stack frame whose function the entry filter hides, which the Markdown omits                                                                                     | —                            |
-| **Omitted frame**        | A stack frame the Markdown leaves out, because the entry filter hides it or a call tree line stands in for it, shown as `…`                                       | elided frame, skipped frame  |
-| **Common call stack**    | The longest run of root-side callers shared by every complete call stack a ranking shows, printed once above its table                                            | shared suffix, common prefix |
-| **Leaf frame**           | The first frame in a call stack (callee-to-caller order); the function executing when it was recorded                                                             | top frame, bottom frame      |
-| **Root frame**           | The last frame in a call stack (callee-to-caller order); the outermost caller                                                                                     | top frame, bottom frame      |
-| **Truncated call stack** | A call stack whose outermost frames the profiler dropped                                                                                                          | —                            |
-| **Frame pair**           | An adjacent caller–callee pairing within a call stack; the unit of caller/callee attribution                                                                      | edge, call edge              |
-| **Identity key**         | The key a call stack profile or call graph identifies a function by within one input, built from its normalized name and unresolved source reference and position | function key                 |
+| Term                     | Definition                                                                                                                                                     | Aliases to avoid             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| **Call stack**           | A unique callee-to-caller sequence of functions, aggregating all observations with that exact sequence                                                         | stack                        |
+| **Frame record**         | A parser's record of one function reference, its name and positions, which observations and functions reference by index                                       | frame universe               |
+| **Stack frame**          | A function's position within a specific call stack                                                                                                             | call frame                   |
+| **Pseudo-frame**         | A profiler-inserted stack entry that is not a function, dropped during normalization                                                                           | scaffolding, wrapper         |
+| **Hidden frame**         | A stack frame whose function the entry filter hides, which the Markdown omits                                                                                  | —                            |
+| **Omitted frame**        | A stack frame the Markdown leaves out, because the entry filter hides it or a call tree line stands in for it, shown as `…`                                    | elided frame, skipped frame  |
+| **Common call stack**    | The longest run of root-side callers shared by every complete call stack a ranking shows, printed once above its table                                         | shared suffix, common prefix |
+| **Leaf frame**           | The first frame in a call stack (callee-to-caller order); the function executing when it was recorded                                                          | top frame, bottom frame      |
+| **Root frame**           | The last frame in a call stack (callee-to-caller order); the outermost caller                                                                                  | top frame, bottom frame      |
+| **Truncated call stack** | A call stack whose outermost frames the profiler dropped                                                                                                       | —                            |
+| **Frame pair**           | An adjacent caller–callee pairing within a call stack; the unit of caller/callee attribution                                                                   | edge, call edge              |
+| **Identity key**         | The key a call stack profile or call graph identifies a function by within one input, built from its display name and unresolved source reference and position | function key                 |
 
 ### Call tree
 
@@ -296,6 +297,9 @@ of any modality.
   reason
 - **Detection** collects one **rejection** per **format** that recognized the
   **input** but failed to **parse** it
+- A **function** has exactly one name and one **display name**, which differ
+  only where another **function** of the **input** shares its name and
+  **location**
 - A **call stack profile** contains zero or more **observations**
 - An **observation** has exactly one **call stack** and one **value** per
   **metric**

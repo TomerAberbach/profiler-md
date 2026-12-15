@@ -22,6 +22,7 @@ type FunctionInput = {
   functions: {
     id: number
     name: string
+    displayName: string
     location?: SourceLocation
     merged?: boolean
     category: FunctionCategory
@@ -44,12 +45,12 @@ export type FunctionInputDiff<Input extends FunctionInput> = {
 }
 
 /**
- * The name, location, and category come from the current input when the
+ * The names, location, and category come from the current input when the
  * function is present in it, and from the base input otherwise.
  */
 type FunctionDiff<Func extends FunctionInput[`functions`][number]> = Pick<
   Func,
-  `name` | `location` | `category`
+  `name` | `displayName` | `location` | `category`
 > &
   Diff<Func>
 
@@ -121,6 +122,6 @@ const functionDiffOf = <Func extends FunctionInput[`functions`][number]>(
   base: Func | undefined,
   current: Func | undefined,
 ): FunctionDiff<Func> => {
-  const { name, location, category } = (current ?? base)!
-  return { name, location, category, base, current }
+  const { name, displayName, location, category } = (current ?? base)!
+  return { name, displayName, location, category, base, current }
 }
