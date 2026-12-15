@@ -8,10 +8,17 @@ export type Trace = {
   originHint?: string
 
   /**
-   * How many milliseconds one unit of every start, time, duration, and CPU
-   * duration below takes up.
+   * How many milliseconds one unit of every start, end, time, duration, and
+   * CPU duration below takes up.
    */
   millisecondsPerTimeUnit: number
+
+  /**
+   * When the recording began and ended, where the input states it. Without
+   * them, the recording spans its first event to its last.
+   */
+  recordingStart?: number
+  recordingEnd?: number
 
   /** The threads the events reference by index. */
   threads: TraceThread[]
