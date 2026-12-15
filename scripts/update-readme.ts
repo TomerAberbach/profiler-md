@@ -94,6 +94,7 @@ const configNames: Record<string, string> = {
   cpu: `CPU`,
   [`cpu-trimpath`]: `CPU (-trimpath)`,
   [`cpu-lines`]: `CPU (line numbers)`,
+  [`cpu-xml`]: `CPU (XML)`,
   [`cpu-threads-ann-sig`]: `CPU (threads, ann, sig)`,
   [`cpu-dot`]: `CPU (dot)`,
   [`alloc-dot`]: `alloc (dot)`,
