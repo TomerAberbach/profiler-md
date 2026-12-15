@@ -62,7 +62,8 @@ setup_node() {
     "d3@${D3_VERSION[$side]}" >&2 || return 1
 
   cp "$assets/cpuprofile-run.mjs" "$assets/tsc-run.mjs" \
-    "$assets/tsc-workload.mjs" "$assets/heapprofile-run.mjs" \
+    "$assets/tsc-killed-run.mjs" "$assets/tsc-workload.mjs" \
+    "$assets/heapprofile-run.mjs" \
     "$assets/datadog-pprof.mjs" \
     "$assets/datadog-pprof-heap.mjs" \
     "$assets/chrome-workload.mjs" "$assets/chrome-cpu.mjs" \
@@ -119,6 +120,19 @@ capture_node_trace_events() {
   node --trace-event-categories "$NODE_TRACE_EVENT_CATEGORIES" \
     --trace-event-file-pattern "$out" \
     "$node_proj/tsc-run.mjs" "$node_proj" >&2
+}
+
+# A process that is killed leaves the trace without its closing `]}`.
+capture_node_trace_events_killed() {
+  local out=$1 side=$2
+  setup_node "$side" || return 1
+  notice "Tracing zod type-check events using node, then killing it ($side)"
+  node --trace-event-categories "$NODE_TRACE_EVENT_CATEGORIES" \
+    --trace-event-file-pattern "$out" \
+    "$node_proj/tsc-killed-run.mjs" "$node_proj" >&2
+  local exit_code=$?
+  # 128 + SIGKILL's number
+  [[ $exit_code -eq 137 ]]
 }
 
 capture_pprof_cpu() {
@@ -271,6 +285,8 @@ for side in base current; do
     capture_node_heap_all_allocations "$side"
   try emit "$GENERATED_INPUTS/javascript.node.$side.trace-event.json" \
     capture_node_trace_events "$side"
+  try emit "$GENERATED_INPUTS/javascript.node.killed.$side.trace-event.json" \
+    capture_node_trace_events_killed "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu.$side.pprof" \
     capture_pprof_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu-lines.$side.pprof" \

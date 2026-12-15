@@ -86,7 +86,9 @@ formats
   parser doesn't support (e.g. an event type or string encoding outside those it
   reads), or reaches the end of an input cut short, record it on the
   `recordTally` argument of `parse` (`recordTally.skipped(...)`,
-  `recordTally.endsBefore(...)`). NEVER record a record the parser reads
+  `recordTally.endsBefore(...)`). NEVER record a record the parser reads. The
+  pipeline decodes a JSON document cut short to the part before its end, and
+  records the early end itself
 - Tally a skip in the loop that already reads the record, either in `parse` or
   in a parsed input's lazy iterable, by calling `recordTally.skipped(...)` at
   the skip. Where a loop skips most of the records it reads (e.g. every record

@@ -1,6 +1,6 @@
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { ProfilerMdError } from '../error.ts'
+import { causeChainOf, messageOf, ProfilerMdError } from '../error.ts'
 import { streamOf } from '../helpers/bytes.ts'
 import { selfTimeTables } from '../modalities/call-stack-profile/testing.ts'
 import type { ProfileToMdOptions } from '../options.ts'
@@ -233,6 +233,96 @@ describe(`compressed inputs`, () => {
 /** Passes the format's `matches` and fails its `parse`. */
 const almostV8CpuProfile = { nodes: [], timeDeltas: [] }
 const V8_CPU_PROFILE_REASON = `nodes must be an array and startTime and endTime must be numbers`
+
+const thrownMessages = (convert: () => unknown): string[] => {
+  try {
+    convert()
+    return []
+  } catch (error: unknown) {
+    return causeChainOf(error).map(messageOf)
+  }
+}
+
+describe(`JSON inputs cut short`, () => {
+  const CUT_SHORT_WARNING = `warn: the input ends before the end of its JSON document`
+
+  // The specification makes the array's closing bracket optional.
+  const unclosedTrace = `[{"ph":"X","name":"task","ts":0,"dur":5000},\n`
+  const closedTrace = `[{"ph":"X","name":"task","ts":0,"dur":5000}]`
+  const unclosedBytes = new TextEncoder().encode(unclosedTrace)
+
+  describe.each([
+    { scenario: `detected`, format: undefined },
+    { scenario: `specified`, format: `trace-event` as const },
+  ])(`with their format $scenario`, ({ format }) => {
+    test.each([
+      { scenario: `a string`, data: () => unclosedTrace },
+      { scenario: `bytes`, data: () => unclosedBytes },
+      {
+        scenario: `a one-shot iterable`,
+        data: () => [unclosedBytes].values(),
+      },
+    ])(`convert from $scenario, with a warning`, ({ data }) => {
+      const md = profileToMd({ data: data(), format })
+
+      expect(md).toBe(profileToMd(closedTrace))
+      expectWarnings([CUT_SHORT_WARNING])
+    })
+
+    test.each([
+      { scenario: `a Blob`, data: () => new Blob([unclosedTrace]) },
+      {
+        scenario: `a ReadableStream`,
+        data: () => new Blob([unclosedTrace]).stream(),
+      },
+    ])(`convert from $scenario, with a warning`, async ({ data }) => {
+      const md = await profileToMdAsync({ data: data(), format })
+
+      expect(md).toBe(profileToMd(closedTrace))
+      expectWarnings([CUT_SHORT_WARNING])
+    })
+  })
+
+  test.each([
+    {
+      scenario: `before the fields its parser requires`,
+      format: `v8-cpu-profile` as const,
+      data: `{"nodes": [`,
+      cause: `nodes must be an array and startTime and endTime must be numbers`,
+    },
+    {
+      scenario: `before the frames its records reference`,
+      format: `speedscope` as const,
+      data: `{"profiles":[{"type":"evented","unit":"none","events":[{"type":"O","at":0,"frame":1},{"type":"C","at":1,"frame":1}]}],"shared":{"frames":[{"name":"a"},`,
+      cause: `event references a missing frame, got: 1`,
+    },
+  ])(
+    `are rejected for ending early when they end $scenario`,
+    ({ format, data, cause }) => {
+      const causes = [
+        `${format}: the input ends before the end of its JSON document`,
+        `the input ends before the end of its JSON document`,
+        cause,
+      ]
+
+      expect(thrownMessages(() => profileToMd({ data, format }))).toStrictEqual(
+        causes,
+      )
+    },
+  )
+
+  test.each([``, ` \n`])(
+    `are rejected when they end before any value: %j`,
+    data => {
+      const convert = () => profileToMd({ data, format: `trace-event` })
+
+      expect(thrownMessages(convert)).toStrictEqual([
+        `trace-event: the input ends before its JSON document starts`,
+        `the input ends before its JSON document starts`,
+      ])
+    },
+  )
+})
 
 describe(`inputs no format accepts`, () => {
   // Each passes a format's cheap `matches` and fails its `parse`.
@@ -577,7 +667,7 @@ describe(`inputs named like a format's files`, () => {
   })
 
   test(`report that format's reason for rejecting them`, async () => {
-    const data = `{"nodes": [`
+    const data = `{"nodes": ]`
     const name = `example.cpuprofile`
     const message = `example.cpuprofile: v8-cpu-profile: invalid JSON`
 

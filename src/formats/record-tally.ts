@@ -24,8 +24,15 @@ export class RecordTallyCounts implements RecordTally, RecordReader {
 
   readonly #missing = new Set<string>()
 
-  public constructor(formatSpec: FormatSpec) {
+  /** What the input ends before, where decoding it found that it is cut short. */
+  readonly #decodedEndsBefore: string | undefined
+
+  public constructor(formatSpec: FormatSpec, decodedEndsBefore?: string) {
     this.#formatSpec = formatSpec
+    this.#decodedEndsBefore = decodedEndsBefore
+    if (decodedEndsBefore !== undefined) {
+      this.endsBefore(decodedEndsBefore)
+    }
   }
 
   public skipped(unit: string, reason: string, count = 1): void {
@@ -59,6 +66,21 @@ export class RecordTallyCounts implements RecordTally, RecordReader {
     }
   }
 
+  /**
+   * Returns the error to report for a parse that threw {@link error}. Where
+   * decoding found the input cut short, the early end is the reason for a
+   * violation the parser identified, because what is missing may have caused it.
+   * An error the parser did not classify stays as it is, because it may be a bug.
+   */
+  public explainFailure(error: unknown): unknown {
+    return this.#decodedEndsBefore !== undefined &&
+      error instanceof FormatParseError
+      ? new FormatParseError(endsBeforeReason(this.#decodedEndsBefore), {
+          cause: error,
+        })
+      : error
+  }
+
   // A plain iterator object, because a delegating generator costs more per
   // item.
   #classifyFailures<Value>(
@@ -77,7 +99,10 @@ export class RecordTallyCounts implements RecordTally, RecordReader {
               }
               return result
             } catch (error: unknown) {
-              throw toFormatRejectionError(this.#formatSpec, error)
+              throw toFormatRejectionError(
+                this.#formatSpec,
+                this.explainFailure(error),
+              )
             }
           },
           return: value =>
@@ -137,7 +162,10 @@ export class RecordTallyCounts implements RecordTally, RecordReader {
 
   *#missingDescriptions(): Iterable<string> {
     for (const missing of this.#missing) {
-      yield `the input ends before ${missing}`
+      yield endsBeforeReason(missing)
     }
   }
 }
+
+export const endsBeforeReason = (missing: string): string =>
+  `the input ends before ${missing}`

@@ -595,6 +595,15 @@ describe(`malformed snapshots`, () => {
     ])
   })
 
+  test(`names a node by its type where the strings end before its name, with a warning`, () => {
+    const md = convert({ ...makeSnapshot(), strings: [``] })
+
+    expect(selfSizeTables(md)).toStrictEqual([
+      [{ '%': `100.0%`, Size: `16 B`, Instances: `1`, Constructor: `object` }],
+    ])
+    expectWarnings([`warn: skipped 1 node name referencing a missing string`])
+  })
+
   test.each([
     { case: `past the nodes`, toNode: 600 },
     { case: `inside a node`, toNode: 7 },

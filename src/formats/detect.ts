@@ -7,8 +7,8 @@ import {
   FormatRejectionError,
   toFormatRejectionError,
 } from './error.ts'
-import { runParse } from './parse.ts'
-import type { ParseResult } from './parse.ts'
+import { parseDecoded } from './parse.ts'
+import type { DecodedInput, ParseResult } from './parse.ts'
 import { formats, formatSpecs } from './registry.ts'
 import type { Format, RegisteredFormatSpec } from './registry.ts'
 import type { Detect, FormatSpec, Parse } from './spec.ts'
@@ -29,19 +29,16 @@ export const detectFormatOf = <Input>(
   formatSpecs: readonly (Detect<Input> &
     Parse<Input> &
     FormatSpec & { id: Format })[],
-  input: Input,
+  input: DecodedInput<Input>,
   rejections: FormatRejectionError[],
   { logger }: AggregationProfileToMdOptions,
 ): DetectedInput | undefined => {
   for (const formatSpec of formatSpecs) {
-    if (!formatSpec.matches(input)) {
+    if (!formatSpec.matches(input.value)) {
       continue
     }
     try {
-      const result = runParse(formatSpec, recordTally =>
-        formatSpec.parse(input, recordTally),
-      )
-      return { ...result, format: formatSpec.id }
+      return { ...parseDecoded(formatSpec, input), format: formatSpec.id }
     } catch (error: unknown) {
       logger.debug?.(
         `${formatSpec.id} recognized the input but rejected it: ${reasonOf(error)}`,

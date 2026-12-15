@@ -135,7 +135,7 @@ export const parseSpeedscope = (
     if (isSampledProfile(subProfile)) {
       callStackProfile = parseSampled(frames, subProfile, recordTally)
     } else if (isEventedProfile(subProfile)) {
-      callStackProfile = parseEvented(frames, subProfile)
+      callStackProfile = parseEvented(frames, subProfile, recordTally)
     } else {
       recordTally.skipped(`profile`, `of another shape`)
       continue
@@ -248,6 +248,7 @@ const decodeFrameIndices = (
 const parseEvented = (
   frames: StackFrame[],
   profile: SpeedscopeEventedProfile,
+  recordTally: RecordTally,
 ): CallStackProfile => ({
   type: `call-stack-profile`,
   frames,
@@ -256,7 +257,7 @@ const parseEvented = (
   // profiler recorded, so counting them would report a rate per record it
   // never measured.
   countMetric: null,
-  observations: eventedObservations(profile, frames.length),
+  observations: eventedObservations(profile, frames.length, recordTally),
 })
 
 /**
@@ -266,6 +267,7 @@ const parseEvented = (
 function* eventedObservations(
   profile: SpeedscopeEventedProfile,
   frameCount: number,
+  recordTally: RecordTally,
 ): Iterable<Observation> {
   const stack: { frame: number; lastCalleeClosed: number }[] = []
 
@@ -286,14 +288,29 @@ function* eventedObservations(
     leaf.lastCalleeClosed = at
   }
 
-  for (const event of profile.events) {
-    // Without the event, the stack is unknown from there on.
+  // Without an event, the stack is unknown from there on, so only the last one
+  // can be skipped.
+  const skipLast = (index: number, reason: string): boolean => {
+    const isLast = index === profile.events.length - 1
+    if (isLast) {
+      recordTally.skipped(`event`, reason)
+    }
+    return isLast
+  }
+
+  for (const [index, event] of profile.events.entries()) {
     if (!isSpeedscopeEvent(event)) {
+      if (skipLast(index, `of another shape`)) {
+        return
+      }
       throw new FormatParseError(
         `event must have an O or C type, a numeric at, and a numeric frame`,
       )
     }
     if (!isFrameIndex(event.frame, frameCount)) {
+      if (skipLast(index, `referencing a missing frame`)) {
+        return
+      }
       throw new FormatParseError(
         `event references a missing frame, got: ${event.frame}`,
       )
