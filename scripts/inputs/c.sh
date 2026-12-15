@@ -10,7 +10,7 @@ ZSTD_REPO="https://github.com/facebook/zstd"
 # worker count from reading as a change in the code.
 declare -A ZSTD_TAG=([base]="v1.5.6" [current]="v1.5.7")
 # The two releases allocate almost the same bytes for one input, leaving the
-# heap diff with nothing to report, so the current side's heap capture compresses
+# heap diff with nothing to report, so the current side's heap captures compress
 # more of the text.
 declare -A HEAP_INPUT_BYTES=([base]=4194304 [current]=8388608)
 # systing is not published to crates.io, so cargo installs it from its repository.
@@ -210,6 +210,47 @@ capture_callgrind() {
   cp "$dir/callgrind.out" "$out"
 }
 
+# run function for copy_from_run: $1=dir  $2=side
+#   Runs both DHAT modes over one build.
+run_dhat() {
+  local dir=$1 side=$2
+
+  notice "Profiling zstd with DHAT ($side)"
+
+  docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends \
+        valgrind build-essential git ca-certificates curl unzip
+
+      git clone --depth 1 --branch "'"${ZSTD_TAG[$side]}"'" "'"$ZSTD_REPO"'" /src/zstd
+      make -C /src/zstd -j"$(nproc)" zstd MOREFLAGS="-g"
+      ZSTD=/src/zstd/zstd
+      [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
+
+      # Extracted in two steps as in run_gperftools, then split, because zstd
+      # allocates its buffers per file, not per byte.
+      mkdir -p /work
+      curl -fsSL --retry 5 -o /work/dickens.zip "'"$SILESIA_DICKENS_URL"'"
+      unzip -p /work/dickens.zip dickens >/work/dickens.full
+      head -c "'"$((${HEAP_INPUT_BYTES[$side]} / 4))"'" /work/dickens.full >/work/input.bin
+      rm -f /work/dickens.full
+      split -b 65536 -d /work/input.bin /work/chapter-
+
+      # Valgrind records a source file by its basename unless
+      # --fullpath-after is set. An empty prefix keeps the whole path.
+      profile() {
+        valgrind --fullpath-after= "$@" \
+          "$ZSTD" -3 -T1 -f -q /work/chapter-* --output-dir-flat /work/out
+      }
+      mkdir -p /work/out
+      profile --tool=dhat --num-callers=50 --dhat-out-file=/out/heap.dhat.json
+      profile --tool=dhat --num-callers=50 --mode=copy \
+        --dhat-out-file=/out/copy.dhat.json
+    '
+}
+
 # capture_fn for emit: $1=out  $2=side
 #   Runs in its own container, so regenerating it skips the other captures.
 capture_perf() {
@@ -356,6 +397,8 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/c.systing.cpu.$side.systing"   copy_from_run "cpu.$side.systing" run_systing
   try emit "$GENERATED_INPUTS/c.valgrind.$side.callgrind"    capture_callgrind "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_dhat "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.copy.$side.dhat.json" copy_from_run copy.dhat.json run_dhat "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"

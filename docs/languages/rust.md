@@ -35,6 +35,43 @@ std::fs::write("cpu.pprof", &buf)?;
 | `.frequency(hz)`     | `99`    | Samples per second                       |
 | `.blocklist(frames)` | `[]`    | Stack frames to exclude from the profile |
 
+## Memory profiling
+
+Records every heap allocation by call stack: all of them, those live at the
+peak, and those never freed. Useful for finding allocation hot spots and what
+holds memory.
+
+Add [dhat-rs](https://github.com/nnethercote/dhat-rs) to `Cargo.toml`:
+
+```toml
+[dependencies]
+dhat = "0.3"
+```
+
+### Programmatic API
+
+```rust
+#[global_allocator]
+static ALLOC: dhat::Alloc = dhat::Alloc;
+
+fn main() {
+    // Writes dhat-heap.json when dropped, so the program must return from
+    // `main` instead of calling `std::process::exit`.
+    let _profiler = dhat::Profiler::builder()
+        .trim_backtraces(Some(64))
+        .build();
+
+    // Code to profile...
+}
+```
+
+Raise `trim_backtraces`, because dhat-rs records only the innermost 10 frames of
+each call stack by default, which rarely reach `main`.
+
+To count something other than allocations, build the profiler with `.ad_hoc()`
+and call `dhat::ad_hoc_event(weight)` where it happens. The profile totals the
+events and their weights by call stack, in `dhat-ad-hoc.json`.
+
 ## System profiling
 
 Samples on-CPU stacks and records a stack each time a thread sleeps, across user

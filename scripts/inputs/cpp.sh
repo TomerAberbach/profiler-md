@@ -59,6 +59,37 @@ run_gperftools() {
 }
 
 # capture_fn for emit: $1=out  $2=side
+#   Runs in its own container, so regenerating it skips the other captures.
+capture_dhat() {
+  local out=$1 side=$2
+  notice "Profiling fmt with DHAT ($side)"
+
+  local dir="$WORKDIR/cpp-dhat-$side"
+  mkdir -p "$dir" || return 1
+  cp "$profile" "$dir/profile.cpp" || return 1
+
+  docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends \
+        valgrind build-essential git ca-certificates
+
+      git clone --depth 1 --branch "'"${FMT_TAG[$side]}"'" "'"$FMT_REPO"'" /src/fmt
+
+      g++ -O2 -g -std=c++17 -DFMT_HEADER_ONLY -I /src/fmt/include \
+        /out/profile.cpp -o /tmp/binary
+
+      # Valgrind records a source file by its basename unless
+      # --fullpath-after is set. An empty prefix keeps the whole path.
+      valgrind --fullpath-after= --tool=dhat --num-callers=50 \
+        --dhat-out-file=/out/heap.dhat.json /tmp/binary
+    ' || return 1
+
+  cp "$dir/heap.dhat.json" "$out"
+}
+
+# capture_fn for emit: $1=out  $2=side
 #   Runs in its own container, so regenerating it skips the gperftools
 #   captures.
 capture_perf() {
@@ -133,6 +164,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/cpp.gperftools.cpu.$side.pprof"  copy_from_run cpu.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/cpp.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/cpp.perf.cpu.$side.perf.data"    capture_perf "$side"
+  try emit "$GENERATED_INPUTS/cpp.valgrind.$side.dhat.json"    capture_dhat "$side"
   try emit "$GENERATED_INPUTS/cpp.clang.$side.trace-event.json" capture_clang_time_trace "$side"
 done
 

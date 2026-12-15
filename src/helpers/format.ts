@@ -3,9 +3,15 @@ import prettyBytes from 'pretty-bytes'
 import type { Options as PrettyBytesOptions } from 'pretty-bytes'
 import prettyMilliseconds from 'pretty-ms'
 
-export const formatCount = (count: number, unit?: string): string =>
+export const formatCount = (
+  count: number,
+  unit?: string,
+  plural?: string,
+): string =>
   (countFormatter ??= new Intl.NumberFormat(`en-US`)).format(count) +
-  (unit ? ` ${plur(unit, count)}` : ``)
+  (unit
+    ? ` ${plural === undefined ? plur(unit, count) : plur(unit, plural, count)}`
+    : ``)
 
 let countFormatter: Intl.NumberFormat | undefined
 
@@ -17,10 +23,11 @@ export const formatCountArrow = (
   base: number,
   current: number,
   unit: string,
+  plural?: string,
 ): string =>
   base === current
-    ? formatCount(current, unit)
-    : `${formatCount(base)} → ${formatCount(current, unit)}`
+    ? formatCount(current, unit, plural)
+    : `${formatCount(base)} → ${formatCount(current, unit, plural)}`
 
 export const formatMicroseconds = (microseconds: number): string =>
   formatMicrosecondsToDigits(microseconds, 1)

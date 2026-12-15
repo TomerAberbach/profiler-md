@@ -1,0 +1,152 @@
+{"dhatFileVersion":2
+,"mode":"copy","verb":"Copied"
+,"bklt":false,"bkacc":false
+,"tu":"instrs","Mtu":"Minstr"
+,"cmd":"/src/zstd/zstd -3 -T1 -f -q /work/chapter-00 /work/chapter-01 /work/chapter-02 /work/chapter-03 /work/chapter-04 /work/chapter-05 /work/chapter-06 /work/chapter-07 /work/chapter-08 /work/chapter-09 /work/chapter-10 /work/chapter-11 /work/chapter-12 /work/chapter-13 /work/chapter-14 /work/chapter-15 --output-dir-flat /work/out"
+,"pid":4060
+,"te":44707354
+,"pps":
+ [{"tb":144,"tbk":16
+  ,"fs":[1,2,3,4,5]
+  }
+ ,{"tb":160,"tbk":16
+  ,"fs":[1,6,3,4,5]
+  }
+ ,{"tb":320,"tbk":16
+  ,"fs":[1,7,4,5]
+  }
+ ,{"tb":80,"tbk":16
+  ,"fs":[1,8,4,5]
+  }
+ ,{"tb":78,"tbk":16
+  ,"fs":[1,9,10,11,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":33024,"tbk":16
+  ,"fs":[1,22,23,24,25,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":16384,"tbk":16
+  ,"fs":[26,27,28,29,30,23,24,25,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":32896,"tbk":16
+  ,"fs":[1,31,29,30,23,24,25,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":2304,"tbk":16
+  ,"fs":[26,27,32,33,34,35,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":2048,"tbk":16
+  ,"fs":[26,27,36,33,34,35,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":3392,"tbk":16
+  ,"fs":[26,27,37,33,34,35,12,13,14,15,16,17,18,19,20,21,5]
+  }
+ ,{"tb":29773,"tbk":16
+  ,"fs":[1,38,39,40,41,42,43,44,45,46,47,48,49,50,21,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,51,52,51,52,51,52,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,57,58,51,52,51,52,53,54,55,56,5]
+  }
+ ,{"tb":16,"tbk":1
+  ,"fs":[1,51,52,51,52,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,51,52,57,58,51,52,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,57,58,57,58,51,52,53,54,55,56,5]
+  }
+ ,{"tb":16,"tbk":1
+  ,"fs":[1,57,58,51,52,53,54,55,56,5]
+  }
+ ,{"tb":32,"tbk":1
+  ,"fs":[1,51,52,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,51,52,51,52,57,58,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,57,58,51,52,57,58,53,54,55,56,5]
+  }
+ ,{"tb":16,"tbk":1
+  ,"fs":[1,51,52,57,58,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,51,52,57,58,57,58,53,54,55,56,5]
+  }
+ ,{"tb":8,"tbk":1
+  ,"fs":[1,57,58,57,58,57,58,53,54,55,56,5]
+  }
+ ,{"tb":16,"tbk":1
+  ,"fs":[1,57,58,57,58,53,54,55,56,5]
+  }
+ ,{"tb":32,"tbk":1
+  ,"fs":[1,57,58,53,54,55,56,5]
+  }
+ ,{"tb":64,"tbk":1
+  ,"fs":[1,53,54,55,56,5]
+  }
+ ]
+,"ftbl":
+ ["[root]"
+ ,"0x488CB98: __GI_memcpy (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x1C73B3: FIO_createFilename_fromOutDir (/src/zstd/programs/fileio.c:939)"
+ ,"0x1C756F: FIO_determineCompressedName (/src/zstd/programs/fileio.c:2175)"
+ ,"0x1CF807: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2273)"
+ ,"0x10E943: main (/src/zstd/programs/zstdcli.c:1593)"
+ ,"0x1C73DB: FIO_createFilename_fromOutDir (/src/zstd/programs/fileio.c:944)"
+ ,"0x1C75AF: FIO_determineCompressedName (/src/zstd/programs/fileio.c:2192)"
+ ,"0x1C75C7: FIO_determineCompressedName (/src/zstd/programs/fileio.c:2197)"
+ ,"0x11A7DF: ZSTD_storeLastLiterals (/src/zstd/lib//compress/zstd_compress.c:3123)"
+ ,"0x11A7DF: ZSTD_buildSeqStore (/src/zstd/lib//compress/zstd_compress.c:3361)"
+ ,"0x12043F: ZSTD_compressBlock_internal (/src/zstd/lib//compress/zstd_compress.c:4335)"
+ ,"0x121B87: ZSTD_compress_frameChunk (/src/zstd/lib//compress/zstd_compress.c:4541)"
+ ,"0x124A9B: ZSTD_compressContinue_internal (/src/zstd/lib//compress/zstd_compress.c:4712)"
+ ,"0x124A9B: ZSTD_compressEnd_public (/src/zstd/lib//compress/zstd_compress.c:5287)"
+ ,"0x12529F: ZSTD_compressStream_generic (/src/zstd/lib//compress/zstd_compress.c:6024)"
+ ,"0x1292C7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6407)"
+ ,"0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)"
+ ,"0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)"
+ ,"0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)"
+ ,"0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)"
+ ,"0x1CF7B7: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2275)"
+ ,"0x12AD53: ZSTD_compressLiterals (/src/zstd/lib//compress/zstd_compress_literals.c:152)"
+ ,"0x1205A3: ZSTD_entropyCompressSeqStore_internal (/src/zstd/lib//compress/zstd_compress.c:2916)"
+ ,"0x1205A3: ZSTD_entropyCompressSeqStore (/src/zstd/lib//compress/zstd_compress.c:3006)"
+ ,"0x1205A3: ZSTD_compressBlock_internal (/src/zstd/lib//compress/zstd_compress.c:4351)"
+ ,"0x488EC88: __GI_memmove (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x1148BF: HIST_count_parallel_wksp (/src/zstd/lib//compress/hist.c:130)"
+ ,"0x1189DF: HUF_compress_internal (/src/zstd/lib//compress/huf_compress.c:1382)"
+ ,"0x118E2B: HUF_compress4X_repeat (/src/zstd/lib//compress/huf_compress.c:1460)"
+ ,"0x12AE07: ZSTD_compressLiterals (/src/zstd/lib//compress/zstd_compress_literals.c:173)"
+ ,"0x118B3F: HUF_compress_internal (/src/zstd/lib//compress/huf_compress.c:1429)"
+ ,"0x12009F: ZSTD_buildSequencesStatistics (/src/zstd/lib//compress/zstd_compress.c:2776)"
+ ,"0x12061F: ZSTD_entropyCompressSeqStore_internal (/src/zstd/lib//compress/zstd_compress.c:2952)"
+ ,"0x12061F: ZSTD_entropyCompressSeqStore (/src/zstd/lib//compress/zstd_compress.c:3006)"
+ ,"0x12061F: ZSTD_compressBlock_internal (/src/zstd/lib//compress/zstd_compress.c:4351)"
+ ,"0x12017F: ZSTD_buildSequencesStatistics (/src/zstd/lib//compress/zstd_compress.c:2806)"
+ ,"0x120277: ZSTD_buildSequencesStatistics (/src/zstd/lib//compress/zstd_compress.c:2838)"
+ ,"0x493BB07: _IO_default_xsputn (libio/./libio/genops.c:386)"
+ ,"0x493BB07: _IO_default_xsputn (libio/./libio/genops.c:370)"
+ ,"0x4939ED3: _IO_new_file_xsputn (libio/./libio/fileops.c:1264)"
+ ,"0x4939ED3: _IO_file_xsputn@@GLIBC_2.17 (libio/./libio/fileops.c:1196)"
+ ,"0x492E6AF: fwrite (libio/./libio/iofwrite.c:39)"
+ ,"0x1D19C3: AIO_fwriteSparse (/src/zstd/programs/fileio_asyncio.c:47)"
+ ,"0x1D19C3: AIO_WritePool_executeWriteJob (/src/zstd/programs/fileio_asyncio.c:376)"
+ ,"0x1D20F7: AIO_IOPool_enqueueJob (/src/zstd/programs/fileio_asyncio.c:306)"
+ ,"0x1D20F7: AIO_WritePool_enqueueAndReacquireWriteJob (/src/zstd/programs/fileio_asyncio.c:325)"
+ ,"0x1CC517: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1579)"
+ ,"0x1CC517: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)"
+ ,"0x1CC517: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)"
+ ,"0x1CC517: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)"
+ ,"0x48FE487: msort_with_tmp (stdlib/./stdlib/msort.c:44)"
+ ,"0x48FE487: msort_with_tmp.part.0 (stdlib/./stdlib/msort.c:52)"
+ ,"0x48FE7EF: msort_with_tmp (stdlib/./stdlib/msort.c:44)"
+ ,"0x48FE7EF: qsort_r (stdlib/./stdlib/msort.c:296)"
+ ,"0x1CEF2F: FIO_checkFilenameCollisions (/src/zstd/programs/fileio.c:890)"
+ ,"0x1CF7F3: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2281)"
+ ,"0x48FE49F: msort_with_tmp (stdlib/./stdlib/msort.c:44)"
+ ,"0x48FE49F: msort_with_tmp.part.0 (stdlib/./stdlib/msort.c:53)"
+ ]
+}

@@ -116,8 +116,12 @@ Both write a `perf.data` that contains addresses rather than function names. See
 
 ## Memory profiling
 
-Periodically dumps the live heap, capturing allocation stack traces. Useful for
-finding memory leaks and allocation hot spots.
+Records which call stacks allocate memory and which hold it. Useful for finding
+memory leaks and allocation hot spots.
+
+### gperftools
+
+Periodically dumps the live heap.
 
 Install gperftools and link with `-ltcmalloc`:
 
@@ -126,7 +130,7 @@ gcc -O2 -Wl,--no-as-needed -ltcmalloc -o program program.c    # C
 g++ -O2 -Wl,--no-as-needed -ltcmalloc -o program program.cpp  # C++
 ```
 
-### CLI
+#### CLI
 
 ```sh
 # Generate heap profiles (written as <prefix>.0001.heap, .0002.heap, …)
@@ -136,20 +140,7 @@ TCMALLOC_STACKTRACE_METHOD=libgcc HEAPPROFILE=heap.prof ./program
 pprof --proto ./program heap.prof.0001.heap > heap.pprof
 ```
 
-#### Environment variables
-
-| Variable                           | Default      | Description                                                                                                                                                                 |
-| ---------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `HEAPPROFILE`                      | —            | Output filename prefix that enables heap profiling when set                                                                                                                 |
-| `TCMALLOC_STACKTRACE_METHOD`       | —            | Stack unwinder. `libgcc` reads unwind tables, so it walks through libraries built without frame pointers, such as libc, where the frame-pointer walk ends in invalid frames |
-| `HEAP_PROFILE_ALLOCATION_INTERVAL` | `1073741824` | Dump a profile after every this many bytes allocated (default 1 GB)                                                                                                         |
-| `HEAP_PROFILE_INUSE_INTERVAL`      | `104857600`  | Dump a profile each time the in-use high-water mark grows by this many bytes (default 100 MB)                                                                               |
-| `HEAP_PROFILE_TIME_INTERVAL`       | `0`          | Dump a profile every this many seconds (disabled by default)                                                                                                                |
-| `HEAPPROFILESIGNAL`                | —            | Signal number to dump a profile on demand                                                                                                                                   |
-| `HEAP_PROFILE_MMAP`                | `false`      | Also profile `mmap`/`mremap`/`sbrk` calls                                                                                                                                   |
-| `HEAP_PROFILE_ONLY_MMAP`           | `false`      | Profile only `mmap`/`mremap`/`sbrk`, skipping `malloc`/`new`                                                                                                                |
-
-### Programmatic API
+#### Programmatic API
 
 ```c
 #include <gperftools/heap-profiler.h>
@@ -161,6 +152,47 @@ HeapProfilerStart("heap.prof");
 HeapProfilerDump("checkpoint"); // optional mid-run profile dump
 HeapProfilerStop();
 ```
+
+### DHAT
+
+[DHAT](https://valgrind.org/docs/manual/dh-manual.html) is the
+[Valgrind](https://valgrind.org) tool that records every heap block, the blocks
+live at the peak, and those never freed. Exact instead of sampled, but runs the
+program many times slower. Requires Linux or another Valgrind-supported
+platform.
+
+Build with debug info (`-g`) so functions resolve to source files and lines.
+
+```sh
+valgrind --tool=dhat --fullpath-after= --num-callers=50 \
+  --dhat-out-file=program.dhat.json ./program
+```
+
+Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
+of each source path. Raise `--num-callers`, because Valgrind drops the callers
+past it and a stack then begins below `main`.
+
+## DHAT CLI flags
+
+| Flag               | Default       | Description                                                            |
+| ------------------ | ------------- | ---------------------------------------------------------------------- |
+| `--mode`           | `heap`        | What to record: `heap`, `copy` (calls such as `memcpy`), or `ad-hoc`   |
+| `--num-callers`    | `12`          | Most frames to record per call stack                                   |
+| `--fullpath-after` | —             | Record source paths after this prefix, or whole paths when it is empty |
+| `--dhat-out-file`  | `dhat.out.%p` | Output filename (`%p` expands to the PID)                              |
+
+## gperftools memory profiling environment variables
+
+| Variable                           | Default      | Description                                                                                                                                                                 |
+| ---------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HEAPPROFILE`                      | —            | Output filename prefix that enables heap profiling when set                                                                                                                 |
+| `TCMALLOC_STACKTRACE_METHOD`       | —            | Stack unwinder. `libgcc` reads unwind tables, so it walks through libraries built without frame pointers, such as libc, where the frame-pointer walk ends in invalid frames |
+| `HEAP_PROFILE_ALLOCATION_INTERVAL` | `1073741824` | Dump a profile after every this many bytes allocated (default 1 GB)                                                                                                         |
+| `HEAP_PROFILE_INUSE_INTERVAL`      | `104857600`  | Dump a profile each time the in-use high-water mark grows by this many bytes (default 100 MB)                                                                               |
+| `HEAP_PROFILE_TIME_INTERVAL`       | `0`          | Dump a profile every this many seconds (disabled by default)                                                                                                                |
+| `HEAPPROFILESIGNAL`                | —            | Signal number to dump a profile on demand                                                                                                                                   |
+| `HEAP_PROFILE_MMAP`                | `false`      | Also profile `mmap`/`mremap`/`sbrk` calls                                                                                                                                   |
+| `HEAP_PROFILE_ONLY_MMAP`           | `false`      | Profile only `mmap`/`mremap`/`sbrk`, skipping `malloc`/`new`                                                                                                                |
 
 ## Callgrind profiling
 

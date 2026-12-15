@@ -292,15 +292,16 @@ Log levels:
   none, error, warn, info, debug
 
 Formats:
-  callgrind, collapsed, ghc-eventlog, ghc-json-profile, hotspot-gc-log, hprof,
-  jfr, jsc-heap-snapshot, memray, perf, pprof, speedscope, systing, trace-event,
-  v8-cpu-profile, v8-heap-profile, v8-heap-snapshot, webkit-timeline-recording
+  callgrind, collapsed, dhat, ghc-eventlog, ghc-json-profile, hotspot-gc-log,
+  hprof, jfr, jsc-heap-snapshot, memray, perf, pprof, speedscope, systing,
+  trace-event, v8-cpu-profile, v8-heap-profile, v8-heap-snapshot,
+  webkit-timeline-recording
 
 Origins:
-  async-profiler, bun, chrome, clang, deno, dotnet-trace, eflambe, excimer, ghc,
-  go, gperftools, jdk, memray, nix, node, node-pprof, perf, pprof-jl, pprof-rs,
-  profile-jl, py-spy, pyinstrument, rbspy, safari, simpleperf, systing, tachyon,
-  tsc, unknown, valgrind
+  async-profiler, bun, chrome, clang, deno, dhat-rs, dotnet-trace, eflambe,
+  excimer, ghc, go, gperftools, jdk, memray, nix, node, node-pprof, perf,
+  pprof-jl, pprof-rs, profile-jl, py-spy, pyinstrument, rbspy, safari,
+  simpleperf, systing, tachyon, tsc, unknown, valgrind
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -414,7 +415,7 @@ generate and read it.
 
 <table>
 <tr>
-<td align="center" width="25%"><br /><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40" /><br /><b>C⁠/⁠C++</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40" /><br /><b>C⁠/⁠C++</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="40" height="40" /><br /><b>C#⁠/⁠F#</b></a><br /><sub><a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/elixir.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" alt="Elixir" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/erlang/erlang-original.svg" alt="Erlang" width="40" height="40" /><br /><b>Elixir⁠/⁠Erlang</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/fortran.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fortran/fortran-original.svg" alt="Fortran" width="40" height="40" /><br /><b>Fortran</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
@@ -433,7 +434,7 @@ generate and read it.
 </tr>
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="40" height="40" /><br /><b>Ruby</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/zig.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zig/zig-original.svg" alt="Zig" width="40" height="40" /><br /><b>Zig</b></a><br /><sub><a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
 </tr>
@@ -445,14 +446,17 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 153 examples</b></summary>
+<summary><b>Browse 158 examples</b></summary>
 <br />
 <table>
 <thead>
 <tr><th>Language</th><th>Profile</th><th>Format</th><th>Markdown</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="11" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
+<tr><td rowspan="14" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
+<tr><td>C Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.dhat.json.md">diff</a></td></tr>
+<tr><td>C Valgrind copy</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.copy.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.diff.dhat.json.md">diff</a></td></tr>
+<tr><td>C++ Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/cpp.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.diff.dhat.json.md">diff</a></td></tr>
 <tr><td>C perf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/c.perf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.perf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.perf.cpu.diff.perf.data.md">diff</a></td></tr>
 <tr><td>C simpleperf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/c.simpleperf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.simpleperf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.simpleperf.cpu.diff.perf.data.md">diff</a></td></tr>
 <tr><td>C++ perf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/cpp.perf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.perf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.perf.cpu.diff.perf.data.md">diff</a></td></tr>
@@ -599,7 +603,9 @@ the diff between them.
 <tr><td>rbspy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>rbspy CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.pprof.md">diff</a></td></tr>
 <tr><td>rbspy CPU</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.speedscope.json.md">diff</a></td></tr>
-<tr><td rowspan="1" align="center"><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="32" height="32" /><br /><sub><b>Rust</b></sub></a></td><td>pprof-rs CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/rust.pprof-rs.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.diff.pprof.md">diff</a></td></tr>
+<tr><td rowspan="3" align="center"><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="32" height="32" /><br /><sub><b>Rust</b></sub></a></td><td>dhat-rs ad-hoc</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/rust.dhat-rs.ad-hoc.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.dhat-rs.ad-hoc.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.dhat-rs.ad-hoc.diff.dhat.json.md">diff</a></td></tr>
+<tr><td>dhat-rs heap</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/rust.dhat-rs.heap.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.dhat-rs.heap.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.dhat-rs.heap.diff.dhat.json.md">diff</a></td></tr>
+<tr><td>pprof-rs CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/rust.pprof-rs.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rust.pprof-rs.cpu.diff.pprof.md">diff</a></td></tr>
 <tr><td rowspan="2" align="center"><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="32" height="32" /><br /><sub><b>Swift</b></sub></a></td><td>gperftools CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/swift.gperftools.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.cpu.diff.pprof.md">diff</a></td></tr>
 <tr><td>gperftools heap</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/swift.gperftools.heap.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.heap.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/swift.gperftools.heap.diff.pprof.md">diff</a></td></tr>
 <tr><td rowspan="3" align="center"><a href="docs/languages/zig.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zig/zig-original.svg" alt="Zig" width="32" height="32" /><br /><sub><b>Zig</b></sub></a></td><td>perf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/zig.perf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/zig.perf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/zig.perf.cpu.diff.perf.data.md">diff</a></td></tr>

@@ -1,0 +1,362 @@
+{"dhatFileVersion":2
+,"mode":"heap","verb":"Allocated"
+,"bklt":true,"bkacc":true
+,"tu":"instrs","Mtu":"Minstr"
+,"tuth":500
+,"cmd":"/src/zstd/zstd -3 -T1 -f -q /work/chapter-00 /work/chapter-01 /work/chapter-02 /work/chapter-03 /work/chapter-04 /work/chapter-05 /work/chapter-06 /work/chapter-07 /work/chapter-08 /work/chapter-09 /work/chapter-10 /work/chapter-11 /work/chapter-12 /work/chapter-13 /work/chapter-14 /work/chapter-15 --output-dir-flat /work/out"
+,"pid":4057
+,"te":44704532
+,"tg":41828513
+,"pps":
+ [{"tb":136,"tbk":1
+  ,"tl":44595193
+  ,"mb":136,"mbk":1
+  ,"gb":136,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":984,"wb":220
+  ,"acc":[-4,18,-4,66,-8,2,-4,3,-4,2,-4,19,-4,2,-4,3,-8,2,-4,19,-8,3,-16,2,-4,3,-4,2,-4,3,-4,65,-4,3,-4,18,-4,2,-4,3,-4,2,-4,3,-4,17,-4,3,-4,2,-4,18,-4,1,-4,2]
+  ,"fs":[1,2,3]
+  }
+ ,{"tb":40,"tbk":1
+  ,"tl":44595144
+  ,"mb":40,"mbk":1
+  ,"gb":40,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":556,"wb":428
+  ,"acc":[-4,37,-4,1,-4,2,-8,34,-4,0,-8,35,-8,34]
+  ,"fs":[1,4,5]
+  }
+ ,{"tb":184,"tbk":1
+  ,"tl":44594383
+  ,"mb":184,"mbk":1
+  ,"gb":184,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":512,"wb":128
+  ,"acc":[-128,5,-56,0]
+  ,"fs":[1,6,7]
+  }
+ ,{"tb":32,"tbk":1
+  ,"tl":44594390
+  ,"mb":32,"mbk":1
+  ,"gb":32,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":460,"wb":160
+  ,"acc":[-8,20,-8,2,-4,39,-4,38,-8,17]
+  ,"fs":[1,8,9,10,7]
+  }
+ ,{"tb":184,"tbk":1
+  ,"tl":44594370
+  ,"mb":184,"mbk":1
+  ,"gb":184,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":0
+  ,"acc":[-184,0]
+  ,"fs":[1,6,11]
+  }
+ ,{"tb":32,"tbk":1
+  ,"tl":44594377
+  ,"mb":32,"mbk":1
+  ,"gb":32,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":24,"wb":32
+  ,"acc":[-24,2,-8,1]
+  ,"fs":[1,8,9,10,11]
+  }
+ ,{"tb":5256,"tbk":1
+  ,"tl":44580396
+  ,"mb":5256,"mbk":1
+  ,"gb":5256,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":2841432,"wb":2938560
+  ,"fs":[12,13,14,15,16,17,18]
+  }
+ ,{"tb":192,"tbk":1
+  ,"tl":44577988
+  ,"mb":192,"mbk":1
+  ,"gb":192,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":5308,"wb":1104
+  ,"acc":[-8,213,-4,228,-4,66,-8,49,-8,17,-8,147,-12,1,-4,2,-4,4,-28,1,-72,2,-8,66,-4,173,-4,0,-8,1,-4,98,-4,0]
+  ,"fs":[1,19,20,17,18]
+  }
+ ,{"tb":248,"tbk":1
+  ,"tl":44576312
+  ,"mb":248,"mbk":1
+  ,"gb":248,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":472,"wb":432
+  ,"acc":[-8,1,-16,4,-8,3,-8,4,-8,1,-8,3,-24,1,-8,2,-4,4,-4,0,-4,24,-4,1,-4,13,-4,14,-4,19,-56,1,-4,5,-16,1,-8,8,-8,6,-4,5,-4,2,-4,12,-4,11,-4,13,-12,1,-4,4,-4,0]
+  ,"fs":[12,21,22,23,24,25,26,27,20,17,18]
+  }
+ ,{"tb":144,"tbk":1
+  ,"tl":44576172
+  ,"mb":144,"mbk":1
+  ,"gb":144,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":0
+  ,"acc":[-144,0]
+  ,"fs":[12,28,29,30,24,25,26,27,20,17,18]
+  }
+ ,{"tb":8,"tbk":1
+  ,"tl":44575395
+  ,"mb":8,"mbk":1
+  ,"gb":8,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":8,"wb":8
+  ,"acc":[-8,2]
+  ,"fs":[12,31,32,33,24,25,26,27,20,17,18]
+  }
+ ,{"tb":272,"tbk":1
+  ,"tl":44584901
+  ,"mb":272,"mbk":1
+  ,"gb":272,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":256,"wb":40
+  ,"acc":[-8,18,-8,0,-8,1,-8,0,-16,2,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1]
+  ,"fs":[12,34,35,36,37,38,39,24,25,26,27,20,17,18]
+  }
+ ,{"tb":480,"tbk":10
+  ,"tl":445726875
+  ,"mb":480,"mbk":10
+  ,"gb":480,"gbk":10
+  ,"eb":0,"ebk":0
+  ,"rb":1360,"wb":1376
+  ,"acc":[-8,90,-8,58,-8,52,-8,26,-8,74,-8,42]
+  ,"fs":[1,40,41,27,20,17,18]
+  }
+ ,{"tb":1315910,"tbk":10
+  ,"tl":445726055
+  ,"mb":1315910,"mbk":10
+  ,"gb":1315910,"gbk":10
+  ,"eb":0,"ebk":0
+  ,"rb":422989,"wb":1277326
+  ,"fs":[1,42,43,27,20,17,18]
+  }
+ ,{"tb":376,"tbk":1
+  ,"tl":44574648
+  ,"mb":376,"mbk":1
+  ,"gb":376,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":28568,"wb":8740
+  ,"acc":[-8,1223,-4,1236,-4,194,-8,1,-8,161,-8,371,-12,1,-4,2,-4,4,-28,1,-80,34,-4,685,-4,0,-8,17,-4,208,-4,0,-8,352,-8,64,-8,81,-8,34,-8,97,-8,113,-8,64,-72,32,-4,561,-4,0,-28,1,-4,4,-16,1]
+  ,"fs":[1,44,45,17,18]
+  }
+ ,{"tb":248,"tbk":1
+  ,"tl":44573640
+  ,"mb":248,"mbk":1
+  ,"gb":248,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":472,"wb":432
+  ,"acc":[-8,1,-16,4,-8,3,-8,4,-8,1,-8,3,-24,1,-8,2,-4,4,-4,0,-4,24,-4,1,-4,13,-4,14,-4,19,-56,1,-4,5,-16,1,-8,8,-8,6,-4,5,-4,2,-4,12,-4,11,-4,13,-12,1,-4,4,-4,0]
+  ,"fs":[12,21,22,23,24,25,26,46,45,17,18]
+  }
+ ,{"tb":144,"tbk":1
+  ,"tl":44573500
+  ,"mb":144,"mbk":1
+  ,"gb":144,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":0
+  ,"acc":[-144,0]
+  ,"fs":[12,28,29,30,24,25,26,46,45,17,18]
+  }
+ ,{"tb":8,"tbk":1
+  ,"tl":44573393
+  ,"mb":8,"mbk":1
+  ,"gb":8,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":8,"wb":8
+  ,"acc":[-8,2]
+  ,"fs":[12,31,32,33,24,25,26,46,45,17,18]
+  }
+ ,{"tb":272,"tbk":1
+  ,"tl":44582908
+  ,"mb":272,"mbk":1
+  ,"gb":272,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":256,"wb":40
+  ,"acc":[-8,18,-8,0,-8,1,-8,0,-16,2,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1,-8,0,-8,1]
+  ,"fs":[12,34,35,36,37,38,39,24,25,26,46,45,17,18]
+  }
+ ,{"tb":480,"tbk":10
+  ,"tl":445724555
+  ,"mb":480,"mbk":10
+  ,"gb":480,"gbk":10
+  ,"eb":0,"ebk":0
+  ,"rb":7760,"wb":5600
+  ,"acc":[-8,650,-8,218,-8,52,-8,202,-8,346,-8,202]
+  ,"fs":[1,40,41,46,45,17,18]
+  }
+ ,{"tb":1310720,"tbk":10
+  ,"tl":445723735
+  ,"mb":1310720,"mbk":10
+  ,"gb":1310720,"gbk":10
+  ,"eb":0,"ebk":0
+  ,"rb":16901078,"wb":1048576
+  ,"fs":[1,42,43,46,45,17,18]
+  }
+ ,{"tb":262144,"tbk":1
+  ,"tl":44572267
+  ,"mb":262144,"mbk":1
+  ,"gb":262144,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":0
+  ,"fs":[1,47,45,17,18]
+  }
+ ,{"tb":400,"tbk":16
+  ,"tl":8349
+  ,"mb":25,"mbk":1
+  ,"gb":0,"gbk":0
+  ,"eb":0,"ebk":0
+  ,"rb":656,"wb":320
+  ,"acc":[-20,48,16,-4,0]
+  ,"fs":[12,48,49,50,18]
+  }
+ ,{"tb":54,"tbk":1
+  ,"tl":44578769
+  ,"mb":54,"mbk":1
+  ,"gb":54,"gbk":1
+  ,"eb":54,"ebk":1
+  ,"rb":1904,"wb":400
+  ,"acc":[-2,128,-21,96,-2,16,-29,0]
+  ,"fs":[1,51,50,18]
+  }
+ ,{"tb":7552,"tbk":16
+  ,"tl":44533411
+  ,"mb":472,"mbk":1
+  ,"gb":472,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":11200,"wb":10912
+  ,"acc":[-4,608,-4,16,-16,96,-32,64,-8,160,-8,80,-16,48,-8,16,-16,48,-4,176,-4,128,-8,0,-2,16,-6,0,-8,272,-8,48,-8,0,-16,16,-16,0,-4,48,-20,0,-8,128,-4,496,-12,304,-88,16,-136,0,-8,16]
+  ,"fs":[1,52,53,54,55,18]
+  }
+ ,{"tb":65536,"tbk":16
+  ,"tl":44513876
+  ,"mb":4096,"mbk":1
+  ,"gb":4096,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":0
+  ,"fs":[1,56,57,58,59,60,61,62,63,64,65,66,55,18]
+  }
+ ,{"tb":7552,"tbk":16
+  ,"tl":44473518
+  ,"mb":472,"mbk":1
+  ,"gb":472,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":12864,"wb":12000
+  ,"acc":[-4,672,-4,32,-8,96,-8,128,-8,96,-8,160,-8,144,-8,112,-8,192,-8,112,-8,32,-8,48,-8,16,-16,48,-4,176,-4,64,-8,0,-2,48,-6,0,-8,256,-8,64,-8,0,-16,16,-16,0,-4,144,-20,0,-8,144,-4,416,-4,336,-8,256,-88,16,-136,0,-8,16]
+  ,"fs":[1,67,68,69,70,55,18]
+  }
+ ,{"tb":65536,"tbk":16
+  ,"tl":44463778
+  ,"mb":4096,"mbk":1
+  ,"gb":4096,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":29773,"wb":29773
+  ,"fs":[1,56,71,72,69,70,55,18]
+  }
+ ,{"tb":856217,"tbk":1
+  ,"tl":44555741
+  ,"mb":856217,"mbk":1
+  ,"gb":856217,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":14437271,"wb":11463442
+  ,"fs":[1,73,74,75,76,77,78,79,80,81,82,55,18]
+  }
+ ,{"tb":128,"tbk":1
+  ,"tl":7970
+  ,"mb":0,"mbk":0
+  ,"gb":0,"gbk":0
+  ,"eb":0,"ebk":0
+  ,"rb":896,"wb":384
+  ,"acc":[-8,14,-8,12,-8,13,-8,9,-8,15,-8,9,-8,10,-8,6,-8,19,-8,9,-8,10,-8,6,-8,12,-8,6,-8,7,-8,3]
+  ,"fs":[1,83,84,18]
+  }
+ ]
+,"ftbl":
+ ["[root]"
+ ,"0x48850C8: malloc (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x1CE683: FIO_createPreferences (/src/zstd/programs/fileio.c:280)"
+ ,"0x10CA83: main (/src/zstd/programs/zstdcli.c:863)"
+ ,"0x1CE7FF: FIO_createContext (/src/zstd/programs/fileio.c:316)"
+ ,"0x10CA8B: main (/src/zstd/programs/zstdcli.c:864)"
+ ,"0x1D70B7: UTIL_allocateFileNamesTable (/src/zstd/programs/util.c:745)"
+ ,"0x10CB5F: main (/src/zstd/programs/zstdcli.c:872)"
+ ,"0x1D70C7: UTIL_assembleFileNamesTable2 (/src/zstd/programs/util.c:720)"
+ ,"0x1D70C7: UTIL_assembleFileNamesTable (/src/zstd/programs/util.c:732)"
+ ,"0x1D70C7: UTIL_allocateFileNamesTable (/src/zstd/programs/util.c:748)"
+ ,"0x10CB77: main (/src/zstd/programs/zstdcli.c:873)"
+ ,"0x4889F94: calloc (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x127C63: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)"
+ ,"0x127C63: ZSTD_createCCtx_advanced (/src/zstd/lib//compress/zstd_compress.c:118)"
+ ,"0x127C63: ZSTD_createCCtx (/src/zstd/lib//compress/zstd_compress.c:98)"
+ ,"0x1C8BCB: FIO_createCResources (/src/zstd/programs/fileio.c:1121)"
+ ,"0x1CF473: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2229)"
+ ,"0x10E943: main (/src/zstd/programs/zstdcli.c:1593)"
+ ,"0x1D291F: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:383)"
+ ,"0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)"
+ ,"0x112193: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:42)"
+ ,"0x112193: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:33)"
+ ,"0x112193: POOL_create_advanced (/src/zstd/lib//common/pool.c:122)"
+ ,"0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)"
+ ,"0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)"
+ ,"0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)"
+ ,"0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)"
+ ,"0x1121AF: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:42)"
+ ,"0x1121AF: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:33)"
+ ,"0x1121AF: POOL_create_advanced (/src/zstd/lib//common/pool.c:129)"
+ ,"0x1121EF: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:42)"
+ ,"0x1121EF: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:33)"
+ ,"0x1121EF: POOL_create_advanced (/src/zstd/lib//common/pool.c:143)"
+ ,"0x400F4E3: calloc (elf/../include/rtld-malloc.h:44)"
+ ,"0x400F4E3: allocate_dtv (elf/./elf/dl-tls.c:401)"
+ ,"0x400FF8F: _dl_allocate_tls (elf/./elf/dl-tls.c:670)"
+ ,"0x4942443: allocate_stack (nptl/./nptl/allocatestack.c:423)"
+ ,"0x4942443: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)"
+ ,"0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)"
+ ,"0x1D14D7: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:147)"
+ ,"0x1D14D7: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)"
+ ,"0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)"
+ ,"0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)"
+ ,"0x1D2E4F: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:548)"
+ ,"0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)"
+ ,"0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)"
+ ,"0x1D2E73: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:552)"
+ ,"0x1C739B: FIO_createFilename_fromOutDir (/src/zstd/programs/fileio.c:934)"
+ ,"0x1C756F: FIO_determineCompressedName (/src/zstd/programs/fileio.c:2175)"
+ ,"0x1CF807: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2273)"
+ ,"0x1C75F7: FIO_determineCompressedName (/src/zstd/programs/fileio.c:2184)"
+ ,"0x492DB77: __fopen_internal (libio/./libio/iofopen.c:65)"
+ ,"0x1C718F: FIO_openSrcFile (/src/zstd/programs/fileio.c:569)"
+ ,"0x1CBD03: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2062)"
+ ,"0x1CF7B7: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2275)"
+ ,"0x492D12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)"
+ ,"0x493B93F: _IO_doallocbuf (libio/./libio/genops.c:347)"
+ ,"0x493B93F: _IO_doallocbuf (libio/./libio/genops.c:342)"
+ ,"0x4939BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)"
+ ,"0x492E127: fread (libio/./libio/iofread.c:38)"
+ ,"0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)"
+ ,"0x1D2D77: AIO_IOPool_enqueueJob (/src/zstd/programs/fileio_asyncio.c:306)"
+ ,"0x1D2D77: AIO_ReadPool_enqueueRead (/src/zstd/programs/fileio_asyncio.c:513)"
+ ,"0x1D2D77: AIO_ReadPool_startReading (/src/zstd/programs/fileio_asyncio.c:518)"
+ ,"0x1D2D77: AIO_ReadPool_setFile (/src/zstd/programs/fileio_asyncio.c:540)"
+ ,"0x1CBD47: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)"
+ ,"0x492D4A3: fdopen@@GLIBC_2.17 (libio/./libio/iofdopen.c:122)"
+ ,"0x1CB90B: FIO_openDstFile (/src/zstd/programs/fileio.c:654)"
+ ,"0x1CC1BB: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1856)"
+ ,"0x1CC1BB: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)"
+ ,"0x492FFBB: setvbuf (libio/./libio/iosetvbuf.c:60)"
+ ,"0x1CB923: FIO_openDstFile (/src/zstd/programs/fileio.c:673)"
+ ,"0x11BFE7: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)"
+ ,"0x11BFE7: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:669)"
+ ,"0x11BFE7: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2163)"
+ ,"0x1234C3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5139)"
+ ,"0x126AF3: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6289)"
+ ,"0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)"
+ ,"0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)"
+ ,"0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)"
+ ,"0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)"
+ ,"0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)"
+ ,"0x1CEED7: FIO_checkFilenameCollisions (/src/zstd/programs/fileio.c:875)"
+ ,"0x1CF7F3: FIO_compressMultipleFilenames (/src/zstd/programs/fileio.c:2281)"
+ ]
+}

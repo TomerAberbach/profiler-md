@@ -154,6 +154,13 @@ export const LEAKED_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   pastParticipleVerbPhrase: `bytes never freed`,
 })
 
+/** Bytes that calls such as `memcpy` copied. */
+export const COPIED_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
+  titleNoun: `copied memory`,
+  pastTenseVerb: `copied`,
+  pastParticipleVerbPhrase: `bytes copied`,
+})
+
 /**
  * CPU cycles, counted rather than timed, because converting cycles to time
  * needs a clock frequency the profile omits.
@@ -277,6 +284,8 @@ const UNIT_METRICS: ReadonlyMap<string, Metric> = new Map<string, Metric>([
   [`micros`, MICROSECONDS_METRIC],
   [`us`, MICROSECONDS_METRIC],
   [`μs`, MICROSECONDS_METRIC],
+  // The micro sign (U+00B5), where the spelling above has the Greek letter.
+  [`µs`, MICROSECONDS_METRIC],
 
   [`milliseconds`, MILLISECONDS_METRIC],
   [`millisecond`, MILLISECONDS_METRIC],
