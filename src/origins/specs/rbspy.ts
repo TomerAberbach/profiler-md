@@ -1,29 +1,11 @@
 import type { CategoryRule } from '../categorize.ts'
-import { oursIfLocatedCategory, pathCategory } from '../categorize.ts'
-import { RUBY_NAME_MATCH_RULES } from '../ruby.ts'
+import { oursIfLocatedCategory } from '../categorize.ts'
+import { matchRubyEntry, rubyLibraryCategory } from '../ruby.ts'
 import {
-  matchEntryFromRules,
   normalizeSpeedscopeExecutingLine,
   placeholderPathNormalizer,
 } from '../spec.ts'
-import type { EntryMatchRule, OriginSpec } from '../spec.ts'
-
-/**
- * The version of an installed gem's directory, e.g. the `-8.1.3.1` of
- * `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch.rb`, and a
- * platform gem's platform after it (`nokogiri-1.16.0-arm64-darwin`). The path
- * without the version, `/usr/local/bundle/gems/actionpack/lib/action_dispatch.rb`,
- * identifies the file across versions, because RubyGems installs each gem
- * version to its own `<name>-<version>` directory. Bundler activates one
- * version of a gem per process, so no two entries of one profile share a match
- * key once the rule strips the version. The rule requires the gem name to start
- * with a letter, so it skips the Ruby version directory in `gems/3.4.0/gems/`.
- */
-const GEM_VERSION_REGEX = /(?<prefix>\/gems\/[A-Za-z][\w.-]*?)-\d[^/]*(?=\/)/u
-
-const RUBY_LOCATION_MATCH_RULES: EntryMatchRule[] = [
-  [GEM_VERSION_REGEX, `$<prefix>`],
-]
+import type { OriginSpec } from '../spec.ts'
 
 /**
  * `rbspy`, the sampling profiler for Ruby.
@@ -51,14 +33,10 @@ export const rbspyOriginSpec = {
   // `exporter` field.
   isOriginHint: (hint, format) =>
     format === `speedscope` && hint.startsWith(`rbspy@`),
-  matchEntry: matchEntryFromRules({
-    name: RUBY_NAME_MATCH_RULES,
-    location: RUBY_LOCATION_MATCH_RULES,
-  }),
+  matchEntry: matchRubyEntry,
   categorizeEntry: entry =>
     cFunctionCategory(entry) ??
-    pathCategory(entry, `third-party`, GEM_SOURCE) ??
-    rubyStdlibCategory(entry) ??
+    rubyLibraryCategory(entry) ??
     // Rbspy records a file for every Ruby method, and normalization strips the
     // `unknown` it writes for one it could not attribute (a `class_eval`
     // method). After cFunctionCategory has categorized the C functions, a frame
@@ -122,22 +100,6 @@ const cFunctionCategory: CategoryRule = ({ name }) =>
   name?.includes(C_FUNCTION) ? `native` : undefined
 
 const C_FUNCTION = `[c function]`
-
-/** An installed gem's source, e.g. `…/gems/rake-13.0.6/lib/rake.rb`. */
-const GEM_SOURCE = /\/gems\//u
-
-const rubyStdlibCategory: CategoryRule = entry =>
-  pathCategory(entry, `stdlib`, RUBY_STDLIB_SOURCE)
-
-/**
- * A source in a Ruby library directory, e.g. `/ruby/3.1.0/psych.rb`, or one
- * compiled into the interpreter, e.g. `<internal:kernel>` for a method written
- * in Ruby inside it, or
- * `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>`
- * for one of its prelude files.
- */
-const RUBY_STDLIB_SOURCE =
-  /^<internal:|\/usr\/lib\/ruby\/|vendor_ruby|\/ruby\/\d/u
 
 /**
  * The paths rbspy writes for a frame without a source file.
