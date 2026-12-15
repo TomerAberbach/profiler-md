@@ -177,12 +177,20 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
   },
   {
     // Each gem is installed in a directory named with its version, and is a
-    // directory of the Rails repository.
+    // directory of the Rails repository. Vernier records a gem's file as
+    // `gem:<name>-<version>:<path>`.
     name: `rails`,
-    path: /\/gems\/(?<directory>action(?:cable|mailbox|mailer|pack|text|view)|active(?:job|model|record|storage|support)|railties)-[\d.]+\/(?<path>.+\.rb)$/u,
+    path: /(?:\/gems\/|^)(?<directory>action(?:cable|mailbox|mailer|pack|text|view)|active(?:job|model|record|storage|support)|railties)-[\d.]+[/:](?<path>.+\.rb)$/u,
     script: `ruby`,
     pin: `RAILS_VERSION`,
     download: githubDownload(`rails/rails`, `v`),
+  },
+  {
+    name: `ripgrep`,
+    path: /^\/src\/ripgrep\/(?<path>crates\/.+\.rs)$/u,
+    script: `rust`,
+    pin: `RIPGREP_VERSION`,
+    download: githubDownload(`BurntSushi/ripgrep`),
   },
   {
     name: `serde_json`,

@@ -73,6 +73,18 @@ See
 [Connect DevTools](#connecting-an-inspector), open the **Performance** panel,
 and click **Record**. Stop recording when done.
 
+### Firefox Profiler
+
+[Firefox's profiler](https://profiler.firefox.com/docs/#/./guide-getting-started)
+samples the page's JavaScript and Firefox's native code:
+
+1. Open [profiler.firefox.com](https://profiler.firefox.com) in Firefox and
+   click **Enable Firefox Profiler Menu Button**.
+2. Click the button in the toolbar, then **Start Recording**.
+3. Reproduce the scenario to profile.
+4. Click the button again, then **Capture**. The profile opens in a tab.
+5. Save the profile from the tab.
+
 ### Linux perf
 
 [Linux `perf`](https://perfwiki.github.io/main/) samples every thread of the
@@ -167,6 +179,13 @@ await writeFile(`heap.pb.gz`, await encode(await heap.profile()))
 
 [Connect DevTools](#connecting-an-inspector), open the **Memory** panel, select
 **Allocation sampling**, and click **Start**. Stop when done.
+
+### Firefox Profiler
+
+[Record a CPU profile](#firefox-profiler) with **JavaScript Allocations** or
+**Native Allocations** enabled in the recording settings of Firefox Nightly.
+Firefox samples the allocations, and the sizes in the profile are of the sampled
+ones alone.
 
 ## Heap snapshots
 

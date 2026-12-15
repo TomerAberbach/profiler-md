@@ -2,7 +2,6 @@
 
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
-import puppeteer from 'puppeteer'
 
 /**
  * Charts the statuses with d3, the page's `globalThis.d3`: a scatter plot of
@@ -260,12 +259,11 @@ const D3_PATH = `/node_modules/d3/dist/d3.min.js`
 
 /**
  * Serves the workload as a real web page (a bare HTML document loading d3's
- * minified bundle and this module's workload function over `http:`) and
- * launches a headless Chrome with a page open on it, so profiled frames carry
- * the web-page script URLs a genuine browser profile has instead of
- * injected-script placeholders. The caller closes the returned browser.
+ * minified bundle and this module's workload function over `http:`), so
+ * profiled frames carry the web-page script URLs a genuine browser profile has
+ * instead of injected-script placeholders. Returns the page's URL.
  */
-export const launchWorkloadPage = async () => {
+export const serveWorkloadPage = async () => {
   const script = `globalThis.buildAndRetainDom = ${buildAndRetainDom.toString()}\n`
   const d3 = readFileSync(new URL(D3_PATH.slice(1), import.meta.url), `utf8`)
   const html = `<!doctype html><html><head><script src="${D3_PATH}"></script><script type="module" src="/workload.mjs"></script></head><body></body></html>`
@@ -285,6 +283,17 @@ export const launchWorkloadPage = async () => {
     server.listen(WORKLOAD_PORT, `127.0.0.1`, resolve)
   })
   server.unref()
+  return `http://127.0.0.1:${WORKLOAD_PORT}/`
+}
+
+/**
+ * Launches a headless Chrome with {@link serveWorkloadPage}'s page open. The
+ * caller closes the returned browser.
+ */
+export const launchWorkloadPage = async () => {
+  const url = await serveWorkloadPage()
+  // Imported here because the Firefox capture runs without puppeteer.
+  const { default: puppeteer } = await import(`puppeteer`)
 
   // A fresh headless Chrome's networking intermittently stops responding,
   // hanging every navigation past puppeteer's timeout for the browser's whole
@@ -298,7 +307,7 @@ export const launchWorkloadPage = async () => {
     })
     try {
       const page = await browser.newPage()
-      await page.goto(`http://127.0.0.1:${WORKLOAD_PORT}/`, {
+      await page.goto(url, {
         waitUntil: `domcontentloaded`,
       })
       await page.waitForFunction(
@@ -320,6 +329,8 @@ export const launchWorkloadPage = async () => {
 // environment and would keep the wrapper frame from diff-matching across
 // base and current profiles.
 export const runInPage = (page, data, passes, options = {}) =>
-  page.evaluate(
-    `globalThis.buildAndRetainDom(${JSON.stringify(data)}, ${passes}, ${JSON.stringify(options)})\n//# sourceURL=http://127.0.0.1:${WORKLOAD_PORT}/run.mjs`,
-  )
+  page.evaluate(workloadScript(data, passes, options))
+
+/** The script that runs the workload on {@link serveWorkloadPage}'s page. */
+export const workloadScript = (data, passes, options = {}) =>
+  `globalThis.buildAndRetainDom(${JSON.stringify(data)}, ${passes}, ${JSON.stringify(options)})\n//# sourceURL=http://127.0.0.1:${WORKLOAD_PORT}/run.mjs`

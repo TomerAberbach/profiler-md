@@ -147,6 +147,16 @@ export const ALLOCATED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
   },
 )
 
+/** Bytes allocated outside the managed heap and never freed while recording. */
+export const RETAINED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
+  BYTES_METRIC,
+  {
+    titleNoun: `retained native memory`,
+    pastTenseVerb: `retained`,
+    pastParticipleVerbPhrase: `native bytes retained`,
+  },
+)
+
 /** Bytes live at the moment the profile's total memory was highest. */
 export const PEAK_MEMORY_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   titleNoun: `peak memory`,

@@ -4,6 +4,8 @@
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
+### rbspy
+
 Install [rbspy](https://rbspy.github.io), then record:
 
 ```sh
@@ -27,6 +29,53 @@ rbspy record --format speedscope --file cpu.speedscope.json --duration 30 --pid 
 
 # Profile including child processes
 rbspy record --format speedscope --file cpu.speedscope.json --subprocesses --pid <pid>
+```
+
+## Wall-clock profiling
+
+Samples every thread on a schedule, including time threads spend waiting. Useful
+for I/O-bound or latency-sensitive code.
+
+[Vernier](https://github.com/jhawthorn/vernier) samples from inside the process,
+on Ruby 3.3 or later.
+
+### CLI
+
+```sh
+vernier run --output wall.vernier.json.gz -- ruby script.rb
+```
+
+#### Flags
+
+| Flag                    | Default   | Description                                               |
+| ----------------------- | --------- | --------------------------------------------------------- |
+| `--output`              | see below | Output file path                                          |
+| `--interval`            | `500`     | Sampling interval in microseconds                         |
+| `--allocation-interval` | —         | Also sample the call stack once per this many allocations |
+
+Vernier names the profile `profile-<timestamp>-<pid>.vernier.json.gz`.
+
+### Programmatic API
+
+```ruby
+require "vernier"
+
+Vernier.profile(out: "wall.vernier.json.gz", allocation_interval: 1000) do
+  # Code to profile...
+end
+```
+
+## Memory profiling
+
+Records every object a block of code allocates that is still alive once the
+block ends. Useful for finding what a program loads and never frees.
+
+```ruby
+require "vernier"
+
+Vernier.profile(mode: :retained, out: "retained.vernier.json.gz") do
+  require "my_app"
+end
 ```
 
 ## Call stack dump

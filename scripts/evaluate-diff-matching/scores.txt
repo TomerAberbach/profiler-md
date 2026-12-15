@@ -57,6 +57,8 @@ javascript.bun.cpuprofile	1677	1676	1676	1676	100.0%	100.0%
 javascript.chrome.cpuprofile	154	154	154	154	100.0%	100.0%
 javascript.chrome.heapprofile	89	89	89	89	100.0%	100.0%
 javascript.deno.cpuprofile	1236	1236	1236	1236	100.0%	100.0%
+javascript.firefox.allocations.firefox-profile.json	4895	4893	4894	4893	100.0%	100.0%
+javascript.firefox.firefox-profile.json	761	761	761	761	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	2066	2061	2062	2061	100.0%	100.0%
 javascript.node-pprof.cpu.pprof	1961	1955	1955	1955	100.0%	100.0%
 javascript.node-pprof.heap.pprof	612	611	611	611	99.9%	100.0%
@@ -88,9 +90,12 @@ ruby.rbspy.cpu.callgrind	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.collapsed	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.pprof	570	570	570	570	100.0%	100.0%
 ruby.rbspy.cpu.speedscope.json	570	570	570	570	100.0%	100.0%
+ruby.vernier.firefox-profile.json	691	691	692	691	100.0%	100.0%
+ruby.vernier.retained.firefox-profile.json	5480	5474	5483	5474	100.0%	100.0%
 rust.dhat-rs.ad-hoc.dhat.json	30	30	30	30	100.0%	100.0%
 rust.dhat-rs.heap.dhat.json	167	167	167	167	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	68	68	68	68	100.0%	100.0%
+rust.samply.firefox-profile.json	205	205	205	205	100.0%	100.0%
 swift.gperftools.cpu.pprof	514	514	515	514	100.0%	100.0%
 swift.gperftools.heap.pprof	352	352	352	352	100.0%	100.0%
 zig.gperftools.cpu.pprof	230	230	255	230	100.0%	93.1%
@@ -105,6 +110,8 @@ javascript.bun.cpuprofile	154	153	153	153	100.0%	100.0%
 javascript.chrome.cpuprofile	73	73	73	73	100.0%	100.0%
 javascript.chrome.heapprofile	41	41	41	41	100.0%	100.0%
 javascript.deno.cpuprofile	103	103	103	103	100.0%	100.0%
+javascript.firefox.allocations.firefox-profile.json	156	154	154	154	99.9%	100.0%
+javascript.firefox.firefox-profile.json	36	36	36	36	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	240	235	235	235	99.9%	100.0%
 javascript.node-pprof.cpu.pprof	150	144	144	144	99.4%	100.0%
 javascript.node-pprof.heap.pprof	42	41	41	41	99.2%	100.0%
@@ -121,6 +128,8 @@ python.memray.native.memray.bin	49	49	49	49	100.0%	100.0%
 python.memray.py310.memray.bin	44	44	44	44	100.0%	100.0%
 python.memray.v13.memray.bin	49	49	49	49	100.0%	100.0%
 python.pyinstrument.speedscope.json	2	2	2	2	100.0%	100.0%
+ruby.vernier.firefox-profile.json	1	1	1	1	100.0%	100.0%
+ruby.vernier.retained.firefox-profile.json	253	247	254	247	99.8%	99.8%
 zig.gperftools.cpu.pprof	0	0	7	0	-	0.0%
 zig.gperftools.heap.pprof	0	0	10	0	-	0.0%
 
@@ -139,6 +148,8 @@ fortran.gperftools.heap.pprof	33	31	31	31	100.0%	100.0%
 javascript.bun.cpuprofile	638	631	632	631	99.2%	100.0%
 javascript.chrome.cpuprofile	12	12	12	12	100.0%	100.0%
 javascript.deno.cpuprofile	300	290	291	290	97.6%	99.9%
+javascript.firefox.allocations.firefox-profile.json	25	25	25	25	100.0%	100.0%
+javascript.firefox.firefox-profile.json	28	28	28	28	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	1936	1867	1897	1867	96.5%	98.3%
 javascript.node-pprof.cpu.pprof	1069	1061	1061	1061	99.3%	100.0%
 javascript.node-pprof.heap.pprof	77	71	71	71	97.1%	100.0%
@@ -161,8 +172,11 @@ ruby.rbspy.cpu.callgrind	549	545	545	545	99.4%	100.0%
 ruby.rbspy.cpu.collapsed	95	92	92	92	94.7%	100.0%
 ruby.rbspy.cpu.pprof	104	101	101	101	95.1%	100.0%
 ruby.rbspy.cpu.speedscope.json	104	101	101	101	95.1%	100.0%
+ruby.vernier.firefox-profile.json	13	13	13	13	100.0%	100.0%
+ruby.vernier.retained.firefox-profile.json	21587	21541	21552	21541	99.8%	100.0%
 rust.dhat-rs.heap.dhat.json	3	3	3	3	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	14	12	12	12	97.9%	100.0%
+rust.samply.firefox-profile.json	19	19	19	19	100.0%	100.0%
 swift.gperftools.cpu.pprof	149	146	146	146	99.7%	100.0%
 zig.gperftools.cpu.pprof	214	197	200	197	98.0%	99.9%
 

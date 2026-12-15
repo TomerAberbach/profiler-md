@@ -121,6 +121,48 @@ docker_capture() {
     bash -euo pipefail -c "$script"
 }
 
+SAMPLY_VERSION="0.13.1"
+SAMPLY_URL="https://github.com/mstange/samply/releases/download/samply-v$SAMPLY_VERSION/samply-aarch64-unknown-linux-gnu.tar.xz"
+SAMPLY_SHA256="aa465162b62830168775b7ff4804bc35049436dcbc29bb3d1ea9f580380ea06a"
+
+# stage_container_samply <dir>
+#   Copies a samply built for DOCKER_PLATFORM to <dir>/samply.
+stage_container_samply() {
+  local dir=$1
+  local archive="$WORKDIR/samply.tar.xz"
+  fetch_asset "samply $SAMPLY_VERSION" "$SAMPLY_URL" "$SAMPLY_SHA256" "$archive" \
+    || return 1
+  tar -xJf "$archive" -C "$dir" --strip-components 1 \
+    samply-aarch64-unknown-linux-gnu/samply
+}
+
+FIREFOX_PROFILER_REV="f57639ea6c2ac15d43ac8b69f166d4bbeecbf61c"
+
+# stage_profiler_edit <dir>
+#   Copies the Firefox Profiler's profiler-edit.js to <dir>. It runs the web
+#   app's own code to load a profile in any format the app opens, symbolicate
+#   it, and save it as the app's download button does. It is unpublished, so
+#   this builds it from source.
+stage_profiler_edit() {
+  local dir=$1
+  local build="$WORKDIR/firefox-profiler"
+  if [[ ! -f "$build/profiler-edit.js" ]]; then
+    notice "Building the Firefox Profiler's profiler-edit"
+    mkdir -p "$build" || return 1
+    DOCKER_IMAGE="node:24-bookworm" docker_capture "$build" '
+        mkdir /src
+        curl -fsSL --retry 5 \
+          "https://github.com/firefox-devtools/profiler/archive/$FIREFOX_PROFILER_REV.tar.gz" \
+          | tar -xz -C /src --strip-components 1
+        cd /src
+        HUSKY=0 yarn install --silent --frozen-lockfile --network-timeout 600000
+        yarn --silent build-node-tools
+        cp node-tools-dist/profiler-edit.js /out/
+      ' -e FIREFOX_PROFILER_REV="$FIREFOX_PROFILER_REV" || return 1
+  fi
+  cp "$build/profiler-edit.js" "$dir/"
+}
+
 # Debian publishes the image's SHA-512 `3622c990…`. fetch_asset takes a
 # SHA-256, so the one here is of the same bytes.
 X86_64_VM_IMAGE_RELEASE="20260806-2562"

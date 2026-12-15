@@ -14,37 +14,27 @@ declare -A RAILS_VERSION=([base]="8.1.3.1" [current]="8.1.4")
 RBSPY_VERSION="0.53.0"
 RBSPY_URL="https://github.com/rbspy/rbspy/releases/download/v$RBSPY_VERSION/rbspy-aarch64-unknown-linux-musl.tar.gz"
 
+VERNIER_VERSION="1.12.0"
+
 REQUEST_SECONDS=15
+# Shorter than rbspy's run, because Vernier also writes a marker each time the
+# thread releases the interpreter lock.
+VERNIER_REQUEST_SECONDS=2
 
 EXTS=(speedscope.json collapsed pprof callgrind)
 
 assets="$REPO/scripts/inputs/assets/ruby"
 
-# Each side records once and renders the recording into every format. A
-# partial regeneration records again, so formats emitted by separate runs come
-# from separate recordings.
-#
-# run function for copy_from_run: $1=dir  $2=side
-run_rbspy() {
-  local dir=$1 side=$2
-  fetch_twitter_json || return 1
-  cp "$assets"/* "$TWITTER_JSON" "$dir" || return 1
-
-  notice "Profiling rails with rbspy ($side) in docker ($DOCKER_PLATFORM)"
-  docker_capture "$dir" '
+# The start of a container script that creates a Rails app whose page lists
+# tweets, and enters its directory.
+CREATE_RAILS_APP='
       export DEBIAN_FRONTEND=noninteractive
 
-      # Debian lacks an rbspy package, so install the pinned linux/arm64 release
-      # binary. Rails requires git to generate an app and a compiler for gems
-      # without a prebuilt extension.
+      # Rails requires git to generate an app and a compiler for gems without a
+      # prebuilt extension.
       apt-get update -qq
       apt-get install -y -qq --no-install-recommends \
         curl ca-certificates git build-essential
-      curl -fsSL --retry 5 "$RBSPY_URL" -o /tmp/rbspy.tgz
-      tar -xzf /tmp/rbspy.tgz -C /tmp
-      install -m755 \
-        "$(find /tmp -maxdepth 1 -name "rbspy*" -type f -perm -u+x | head -1)" \
-        /usr/local/bin/rbspy
 
       # A minimal app has only the request stack: no database, asset pipeline,
       # or background jobs. Generate the app under /src so its frames
@@ -65,6 +55,27 @@ run_rbspy() {
       cp /out/routes.rb config/routes.rb
       cp /out/statuses.rb config/initializers/
       cp /out/twitter.json /out/profile.rb ./
+'
+
+# Each side records once and renders the recording into every format. A
+# partial regeneration records again, so formats emitted by separate runs come
+# from separate recordings.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_rbspy() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  cp "$assets"/* "$TWITTER_JSON" "$dir" || return 1
+
+  notice "Profiling rails with rbspy ($side) in docker ($DOCKER_PLATFORM)"
+  docker_capture "$dir" "$CREATE_RAILS_APP"'
+      # Debian lacks an rbspy package, so install the pinned linux/arm64 release
+      # binary.
+      curl -fsSL --retry 5 "$RBSPY_URL" -o /tmp/rbspy.tgz
+      tar -xzf /tmp/rbspy.tgz -C /tmp
+      install -m755 \
+        "$(find /tmp -maxdepth 1 -name "rbspy*" -type f -perm -u+x | head -1)" \
+        /usr/local/bin/rbspy
 
       # Production mode renders like a deployed app: templates compile once and
       # the request log stays out of the profile.
@@ -84,12 +95,49 @@ run_rbspy() {
     -e REQUEST_SECONDS="$REQUEST_SECONDS"
 }
 
+# Both recordings of a side come from one container.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_vernier() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  cp "$assets"/* "$TWITTER_JSON" "$dir" || return 1
+
+  notice "Profiling rails with vernier ($side) in docker ($DOCKER_PLATFORM)"
+  docker_capture "$dir" "$CREATE_RAILS_APP"'
+      bundle add vernier --version "$VERNIER_VERSION" --quiet
+
+      export RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 RAILS_LOG_LEVEL=warn
+      bundle exec ruby -r ./config/environment -r vernier -e "
+        Vernier.profile(
+          mode: :wall, interval: 1000, allocation_interval: 1000,
+          out: %(/out/default.json),
+        ) { load %(profile.rb) }
+      " "$VERNIER_REQUEST_SECONDS"
+      # The objects Rails allocates while it boots and still holds once every
+      # class is loaded.
+      bundle exec ruby -r vernier -e "
+        Vernier.profile(mode: :retained, out: %(/out/retained.json)) do
+          require %(./config/environment)
+          Rails.application.eager_load!
+        end
+      "
+    ' \
+    -e RAILS_VERSION="${RAILS_VERSION[$side]}" \
+    -e VERNIER_VERSION="$VERNIER_VERSION" \
+    -e VERNIER_REQUEST_SECONDS="$VERNIER_REQUEST_SECONDS"
+}
+
 ensure_docker
 
 for side in base current; do
   for ext in "${EXTS[@]}"; do
     try emit "$GENERATED_INPUTS/ruby.rbspy.cpu.$side.$ext" copy_from_run "ruby.$ext" run_rbspy "$side"
   done
+  try emit "$GENERATED_INPUTS/ruby.vernier.$side.firefox-profile.json" \
+    copy_from_run default.json run_vernier "$side"
+  try emit "$GENERATED_INPUTS/ruby.vernier.retained.$side.firefox-profile.json" \
+    copy_from_run retained.json run_vernier "$side"
 done
 
 verify_pairs
