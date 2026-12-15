@@ -1,3 +1,4 @@
+import { anyIndex } from '../spec.ts'
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesSpeedscope } from './matches.ts'
 import { parseSpeedscope } from './parse.ts'
@@ -12,6 +13,10 @@ export const speedscopeFormatSpec = {
   // file's `exporter` field.
   fallbackOrigin: `unknown`,
   type: `json`,
+  recordPaths: [
+    [`profiles`, anyIndex, `samples`, anyIndex],
+    [`profiles`, anyIndex, `events`, anyIndex],
+  ],
   matches: matchesSpeedscope,
   parse: parseSpeedscope,
 } as const satisfies JsonFormatSpec

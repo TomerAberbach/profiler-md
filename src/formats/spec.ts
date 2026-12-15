@@ -4,7 +4,26 @@ import type { ParsedInput } from '../modalities/registry.ts'
 export type FormatSpec = JsonFormatSpec | BinaryFormatSpec
 
 export type JsonFormatSpec = FormatMeta &
-  Detect<unknown> & { type: `json` } & Parse<unknown>
+  Detect<unknown> & {
+    type: `json`
+
+    /**
+     * The paths from the document's root to the arrays whose elements are
+     * records, with {@link anyIndex} for each array index along the way. When
+     * a document is cut short inside a record, the pipeline drops that record
+     * before {@link Parse.parse} reads the document, so its missing fields
+     * cannot read as absent.
+     */
+    recordPaths: readonly RecordPath[]
+  } & Parse<unknown>
+
+/** Matches every index of an array in a {@link RecordPath}. */
+export const anyIndex = Symbol(`anyIndex`)
+
+export type RecordPath = readonly [
+  ...(string | typeof anyIndex)[],
+  typeof anyIndex,
+]
 
 export type BinaryFormatSpec = FormatMeta &
   Detect<Uint8Array> & {

@@ -15,6 +15,7 @@ export const v8HeapSnapshotFormatSpec = {
   // openable there.
   fallbackOrigin: `chrome`,
   type: `json`,
+  recordPaths: [],
   matches: matchesV8HeapSnapshot,
   parse: parseV8HeapSnapshot,
 } as const satisfies JsonFormatSpec

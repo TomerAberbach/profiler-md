@@ -495,9 +495,9 @@ const unusableJsonError = (
   if (!startsJsonDocument(prefix)) {
     return undefined
   }
-  return json?.endsBefore === undefined
+  return json?.cutShort === undefined
     ? jsonError
-    : new FormatParseError(endsBeforeReason(json.endsBefore))
+    : new FormatParseError(endsBeforeReason(json.cutShort.endsBefore))
 }
 
 const logFormat = (

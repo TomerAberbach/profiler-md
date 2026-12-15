@@ -1,3 +1,4 @@
+import { anyIndex } from '../../spec.ts'
 import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesV8HeapProfile } from './matches.ts'
 import { parseV8HeapProfile } from './parse.ts'
@@ -11,6 +12,7 @@ export const v8HeapProfileFormatSpec = {
   // there.
   fallbackOrigin: `chrome`,
   type: `json`,
+  recordPaths: [[`samples`, anyIndex]],
   matches: matchesV8HeapProfile,
   parse: parseV8HeapProfile,
 } as const satisfies JsonFormatSpec

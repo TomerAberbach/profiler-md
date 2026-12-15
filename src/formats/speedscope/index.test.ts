@@ -429,18 +429,12 @@ describe(`malformed profiles`, () => {
   test.each([
     {
       scenario: `a missing frame`,
-      events: [
-        { type: `O` as const, frame: 7, at: 0 },
-        { type: `C` as const, frame: 7, at: 1 },
-      ],
+      events: [{ type: `O` as const, frame: 7, at: 0 }],
       message: `event references a missing frame, got: 7`,
     },
     {
       scenario: `a fractional frame index`,
-      events: [
-        { type: `O` as const, frame: 0.5, at: 0 },
-        { type: `C` as const, frame: 0.5, at: 1 },
-      ],
+      events: [{ type: `O` as const, frame: 0.5, at: 0 }],
       message: `event references a missing frame, got: 0.5`,
     },
   ])(`rejects an evented profile with $scenario`, ({ events, message }) => {
@@ -455,12 +449,7 @@ describe(`malformed profiles`, () => {
         speedscopeFormatSpec,
         {
           $schema: `https://www.speedscope.app/file-format-schema.json`,
-          profiles: [
-            {
-              ...makeEventedProfile({ events: [] }),
-              events: [null, { type: `O`, frame: 0, at: 0 }],
-            },
-          ],
+          profiles: [{ ...makeEventedProfile({ events: [] }), events: [null] }],
           shared: { frames },
         },
         normalizeProfileToMdOptions(),
@@ -469,43 +458,4 @@ describe(`malformed profiles`, () => {
       `event must have an O or C type, a numeric at, and a numeric frame`,
     )
   })
-
-  test.each([
-    {
-      scenario: `of another shape`,
-      lastEvent: { type: `C`, at: 9 },
-      warning: `warn: skipped 1 event of another shape`,
-    },
-    {
-      scenario: `referencing a missing frame`,
-      lastEvent: { type: `C`, at: 9, frame: 7 },
-      warning: `warn: skipped 1 event referencing a missing frame`,
-    },
-  ])(
-    `skips an evented profile's last event $scenario, with a warning`,
-    ({ lastEvent, warning }) => {
-      const md = convertJsonToMd(
-        speedscopeFormatSpec,
-        {
-          $schema: `https://www.speedscope.app/file-format-schema.json`,
-          profiles: [
-            {
-              ...makeEventedProfile({ events: [] }),
-              events: [
-                { type: `O`, frame: 0, at: 0 },
-                { type: `O`, frame: 1, at: 2 },
-                { type: `C`, frame: 1, at: 5 },
-                lastEvent,
-              ],
-            },
-          ],
-          shared: { frames },
-        },
-        normalizeProfileToMdOptions(),
-      )
-
-      expect(summaryLines(md)).toStrictEqual([`Spent 5.0ms.`])
-      expectWarnings([warning])
-    },
-  )
 })

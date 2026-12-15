@@ -45,6 +45,7 @@ describe(`origin detection`, () => {
       languages: [],
       fallbackOrigin: `unknown`,
       type: `json`,
+      recordPaths: [],
       matches: () => true,
       parse: () => [markerProfile, markerlessProfile],
     }

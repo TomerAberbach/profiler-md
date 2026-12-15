@@ -1,3 +1,4 @@
+import { anyIndex } from '../../spec.ts'
 import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesV8CpuProfile } from './matches.ts'
 import { parseV8CpuProfile } from './parse.ts'
@@ -11,6 +12,7 @@ export const v8CpuProfileFormatSpec = {
   // be openable there.
   fallbackOrigin: `chrome`,
   type: `json`,
+  recordPaths: [[`nodes`, anyIndex]],
   matches: matchesV8CpuProfile,
   parse: parseV8CpuProfile,
 } as const satisfies JsonFormatSpec
