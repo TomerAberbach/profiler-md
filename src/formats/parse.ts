@@ -5,14 +5,17 @@ import {
   concatUint8Arrays,
   streamToUint8Array,
 } from '../helpers/bytes.ts'
+import { isRecord } from '../helpers/decode.ts'
 import type { ParsedInput } from '../modalities/registry.ts'
 import type { AsyncProfileData, ProfileData } from '../options.ts'
 import { FormatParseError, toFormatRejectionError } from './error.ts'
 import { RecordTallyCounts } from './record-tally.ts'
+import { anyIndex } from './spec.ts'
 import type {
   BinaryFormatSpec,
   FormatSpec,
   Parse,
+  RecordPath,
   RecordTally,
 } from './spec.ts'
 
@@ -82,23 +85,90 @@ export type DecodedInput<Input> = {
   value: Input
 
   /**
-   * What the input ends before, where decoding it found that it is cut short.
+   * Where decoding found that the input is cut short.
    * {@link DecodedInput.value} is then the part that decoded.
    */
-  endsBefore?: string
+  cutShort?: {
+    endsBefore: string
+
+    /**
+     * The keys and indexes from {@link DecodedInput.value} to the innermost
+     * array or object that the cut left open.
+     */
+    openPath: readonly (string | number)[]
+  }
 }
 
+/**
+ * Parses a decoded input as the format, without the record it was cut short
+ * inside. Restores that record when the format rejects the input, because
+ * detection passes the same value to the next format.
+ */
 export const parseDecoded = <Input>(
   formatSpec: FormatSpec & Parse<Input>,
-  { value, endsBefore }: DecodedInput<Input>,
+  { value, cutShort }: DecodedInput<Input>,
 ): ParseResult => {
-  const recordTally = new RecordTallyCounts(formatSpec, endsBefore)
+  const recordTally = new RecordTallyCounts(formatSpec, cutShort?.endsBefore)
+  const restoreCutRecord =
+    cutShort && formatSpec.type === `json`
+      ? dropCutRecord(value, cutShort.openPath, formatSpec.recordPaths)
+      : undefined
   try {
     return { parsed: formatSpec.parse(value, recordTally), recordTally }
   } catch (error: unknown) {
+    restoreCutRecord?.()
     throw recordTally.explainFailure(error)
   }
 }
+
+const dropCutRecord = (
+  value: unknown,
+  openPath: readonly (string | number)[],
+  recordPaths: readonly RecordPath[],
+): (() => void) | undefined => {
+  const recordPath = deepestRecordPathOn(openPath, recordPaths)
+  if (!recordPath) {
+    return undefined
+  }
+
+  let records: unknown = value
+  for (const key of openPath.slice(0, recordPath.length - 1)) {
+    if (!isRecord(records)) {
+      return undefined
+    }
+    records = records[key]
+  }
+  if (!Array.isArray(records)) {
+    return undefined
+  }
+  const array: unknown[] = records
+  // The cut leaves the record it is inside last in its array
+  const record = array.pop()
+  return () => array.push(record)
+}
+
+const deepestRecordPathOn = (
+  openPath: readonly (string | number)[],
+  recordPaths: readonly RecordPath[],
+): RecordPath | undefined =>
+  recordPaths
+    .filter(recordPath => isOnRecordPath(openPath, recordPath))
+    .reduce<RecordPath | undefined>(
+      (deepest, recordPath) =>
+        deepest && deepest.length >= recordPath.length ? deepest : recordPath,
+      undefined,
+    )
+
+const isOnRecordPath = (
+  openPath: readonly (string | number)[],
+  recordPath: RecordPath,
+): boolean =>
+  recordPath.length <= openPath.length &&
+  recordPath.every((step, index) =>
+    step === anyIndex
+      ? typeof openPath[index] === `number`
+      : step === openPath[index],
+  )
 
 export const runParseAsync = async (
   formatSpec: FormatSpec,
@@ -159,17 +229,20 @@ export const parseJsonDocumentAsync = async (
   }
 }
 
-const toDecodedJson = ({
-  complete,
-  value,
-}: PartialResult<unknown>): DecodedInput<unknown> => {
-  if (complete) {
-    return { value }
+const toDecodedJson = (
+  result: PartialResult<unknown>,
+): DecodedInput<unknown> => {
+  if (result.complete) {
+    return { value: result.value }
   }
+  const { value, path } = result
   if (value === undefined) {
     throw new FormatParseError(`the input ends before its JSON document starts`)
   }
-  return { value, endsBefore: `the end of its JSON document` }
+  return {
+    value,
+    cutShort: { endsBefore: `the end of its JSON document`, openPath: path },
+  }
 }
 
 function* guardIterableReads(

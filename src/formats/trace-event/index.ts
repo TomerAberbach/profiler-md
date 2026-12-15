@@ -1,3 +1,4 @@
+import { anyIndex } from '../spec.ts'
 import type { JsonFormatSpec } from '../spec.ts'
 import { matchesTraceEvent } from './matches.ts'
 import { parseTraceEvent } from './parse.ts'
@@ -11,6 +12,7 @@ export const traceEventFormatSpec = {
   // to be openable there.
   fallbackOrigin: `chrome`,
   type: `json`,
+  recordPaths: [[`traceEvents`, anyIndex], [anyIndex]],
   matches: matchesTraceEvent,
   parse: parseTraceEvent,
 } as const satisfies JsonFormatSpec

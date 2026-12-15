@@ -32,6 +32,8 @@ of any modality.
 | **Parse**           | Convert raw input bytes to a parsed input                                                                                | deserialize                   |
 | **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                               | row, item                     |
 | **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                               | skip count                    |
+| **Open path**       | The keys and indexes from a JSON document cut short to the innermost array or object the cut leaves open                 | cut path                      |
+| **Record path**     | A path from a JSON document's root to an array whose elements are records, matching every index of an array along it     | record pattern                |
 | **Rejection**       | A format's failure to parse an input it was specified for, recognized, or was the fallback format for                    | refusal                       |
 | **Placeholder**     | A value a profiler writes in a frame's or node's field to mean the information is unknown                                | sentinel, dummy               |
 | **Detect**          | Infer an input's format or origin when the user doesn't specify one                                                      | sniff, guess                  |
@@ -292,6 +294,9 @@ of any modality.
   **inputs**, each **formatted** as its own **profile section**
 - A raw **input** is **prepared** before it is **aggregated**. A **diff**
   **prepares** both raw **inputs** before **aggregating** either
+- A JSON **input** cut short has exactly one **open path**. Before a **format**
+  **parses** it, the pipeline drops the **record** at the deepest of the
+  **format**'s **record paths** the **open path** passes through, if any
 - A **parse** has exactly one **record tally**. The pipeline rejects an
   **input** with no **records** and something tallied, and otherwise warns per
   reason

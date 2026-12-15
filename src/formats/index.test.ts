@@ -311,6 +311,94 @@ describe(`JSON inputs cut short`, () => {
     },
   )
 
+  const spanA = `{"ph":"X","name":"a","ts":0,"dur":5,"pid":1,"tid":1}`
+  const speedscopeStart = `{"$schema":"https://www.speedscope.app/file-format-schema.json","shared":{"frames":[{"name":"a"}]},"profiles":[{"type":"evented","name":"p","unit":"milliseconds","startValue":0,"endValue":5,"events":[{"type":"O","at":0,"frame":0},{"type":"C","at":5,"frame":0}`
+
+  test.each([
+    {
+      scenario: `a trace event of the object form`,
+      format: `trace-event` as const,
+      cut: `{"traceEvents":[${spanA},{"ph":"X","name":"b","ts":2`,
+      whole: `{"traceEvents":[${spanA}]}`,
+    },
+    {
+      scenario: `a trace event of the array form`,
+      format: `trace-event` as const,
+      cut: `[${spanA},{"ph":"X","name":"b","args":{"data":[`,
+      whole: `[${spanA}]`,
+    },
+    {
+      scenario: `an evented speedscope profile's event`,
+      format: `speedscope` as const,
+      cut: `${speedscopeStart},{"type":"O","at":5`,
+      whole: `${speedscopeStart}]}]}`,
+    },
+    {
+      scenario: `a sampled speedscope profile's sample`,
+      format: `speedscope` as const,
+      cut: `{"$schema":"https://www.speedscope.app/file-format-schema.json","shared":{"frames":[{"name":"a"},{"name":"b"}]},"profiles":[{"type":"sampled","name":"p","unit":"milliseconds","startValue":0,"endValue":2,"weights":[1,1],"samples":[[0],[0,1`,
+      whole: `{"$schema":"https://www.speedscope.app/file-format-schema.json","shared":{"frames":[{"name":"a"},{"name":"b"}]},"profiles":[{"type":"sampled","name":"p","unit":"milliseconds","startValue":0,"endValue":2,"weights":[1,1],"samples":[[0]]}]}`,
+    },
+    {
+      scenario: `a V8 CPU profile's node`,
+      format: `v8-cpu-profile` as const,
+      cut: `{"startTime":0,"endTime":10,"nodes":[{"id":1,"hitCount":1,"callFrame":{"functionName":"a","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"children":[]},{"id":2,"hitCount":5,"callFrame":{"functionName":"b","url":"/s`,
+      whole: `{"startTime":0,"endTime":10,"nodes":[{"id":1,"hitCount":1,"callFrame":{"functionName":"a","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"children":[]}]}`,
+    },
+    {
+      scenario: `a V8 heap profile's sample`,
+      format: `v8-heap-profile` as const,
+      cut: `{"head":{"callFrame":{"functionName":"(root)","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"selfSize":0,"id":1,"children":[{"callFrame":{"functionName":"a","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"selfSize":150,"id":2,"children":[]}]},"samples":[{"size":100,"nodeId":2,"ordinal":1},{"size":50,"nodeId":2`,
+      whole: `{"head":{"callFrame":{"functionName":"(root)","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"selfSize":0,"id":1,"children":[{"callFrame":{"functionName":"a","scriptId":"0","url":"","lineNumber":0,"columnNumber":0},"selfSize":150,"id":2,"children":[]}]},"samples":[{"size":100,"nodeId":2,"ordinal":1}]}`,
+    },
+    {
+      scenario: `a GHC JSON profile's cost centre`,
+      format: `ghc-json-profile` as const,
+      cut: `{"program":"p","arguments":[],"rts_arguments":[],"total_time":0.01,"total_ticks":1,"tick_interval":10000,"total_alloc":0,"profile":{"id":1,"entries":1,"ticks":1,"alloc":0,"children":[]},"cost_centres":[{"id":1,"label":"main","module":"Main","src_loc":"Main.hs:1:1","is_caf":false},{"id":2,"label":"f","module":"Main"`,
+      whole: `{"program":"p","arguments":[],"rts_arguments":[],"total_time":0.01,"total_ticks":1,"tick_interval":10000,"total_alloc":0,"profile":{"id":1,"entries":1,"ticks":1,"alloc":0,"children":[]},"cost_centres":[{"id":1,"label":"main","module":"Main","src_loc":"Main.hs:1:1","is_caf":false}]}`,
+    },
+    {
+      scenario: `a WebKit recording's stack trace`,
+      format: `webkit-timeline-recording` as const,
+      cut: `{"version":1,"recording":{"sampleDurations":[0.001,0.001],"sampleStackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]},{"stackFrames":[{"sourceID":"1","name":"b","line":1,"column":1,"url":"https://a.test/a.js"},{"sourceID":"1","name":"c"`,
+      whole: `{"version":1,"recording":{"sampleDurations":[0.001,0.001],"sampleStackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]}]}}`,
+    },
+    {
+      scenario: `a WebKit target's stack trace`,
+      format: `webkit-timeline-recording` as const,
+      cut: `{"version":1,"recording":{"samples":[{"durations":[0.001,0.001],"stackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]},{"stackFrames":[{"sourceID":"1","name":"b","line":1,"column":1,"url":"https://a.test/a.js"},{"sourceID":"1","name":"c"`,
+      whole: `{"version":1,"recording":{"samples":[{"durations":[0.001,0.001],"stackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]}]}]}}`,
+    },
+    {
+      scenario: `a WebKit recording's discontinuity`,
+      format: `webkit-timeline-recording` as const,
+      cut: `{"version":1,"recording":{"startTime":0,"endTime":1,"sampleDurations":[0.001],"sampleStackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]}],"discontinuities":[{"startTime":0.1,"endTime":0.2},{"startTime":0.5`,
+      whole: `{"version":1,"recording":{"startTime":0,"endTime":1,"sampleDurations":[0.001],"sampleStackTraces":[{"stackFrames":[{"sourceID":"1","name":"a","line":1,"column":1,"url":"https://a.test/a.js"}]}],"discontinuities":[{"startTime":0.1,"endTime":0.2}]}}`,
+    },
+  ])(
+    `drop the record they end inside, when it is $scenario`,
+    ({ format, cut, whole }) => {
+      const md = profileToMd({ data: cut, format })
+
+      expect(md).toBe(profileToMd({ data: whole, format }))
+      expectWarnings([
+        `warn: the input ends before the end of its JSON document`,
+      ])
+    },
+  )
+
+  test(`keep a speedscope frame they end inside, because events reference it by index`, () => {
+    const start = `{"$schema":"https://www.speedscope.app/file-format-schema.json","profiles":[{"type":"evented","name":"p","unit":"milliseconds","startValue":0,"endValue":5,"events":[{"type":"O","at":0,"frame":0},{"type":"C","at":5,"frame":0}]}],"shared":{"frames":[{"name":"a"`
+
+    const md = profileToMd({
+      data: `${start},"file":"/s`,
+      format: `speedscope`,
+    })
+
+    expect(md).toBe(profileToMd({ data: `${start}}]}}`, format: `speedscope` }))
+    expectWarnings([`warn: the input ends before the end of its JSON document`])
+  })
+
   test.each([``, ` \n`])(
     `are rejected when they end before any value: %j`,
     data => {

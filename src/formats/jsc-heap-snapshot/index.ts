@@ -11,6 +11,7 @@ export const jscHeapSnapshotFormatSpec = {
   // there.
   fallbackOrigin: `safari`,
   type: `json`,
+  recordPaths: [],
   matches: matchesJSCHeapSnapshot,
   parse: parseJSCHeapSnapshot,
 } as const satisfies JsonFormatSpec

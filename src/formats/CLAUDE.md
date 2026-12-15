@@ -89,6 +89,12 @@ formats
   `recordTally.endsBefore(...)`). NEVER record a record the parser reads. The
   pipeline decodes a JSON document cut short to the part before its end, and
   records the early end itself
+- List in a JSON format's `recordPaths` every array whose elements its parser
+  reads one at a time as records, so the pipeline drops the record a cut leaves
+  half read. Leave out an array other records reference by index (e.g.
+  speedscope's frames), because dropping its last element turns references to it
+  into missing ones. Leave out an array of a tree's child nodes, whose parent
+  keeps its own fields when the cut is inside its children
 - Tally a skip in the loop that already reads the record, either in `parse` or
   in a parsed input's lazy iterable, by calling `recordTally.skipped(...)` at
   the skip. Where a loop skips most of the records it reads (e.g. every record

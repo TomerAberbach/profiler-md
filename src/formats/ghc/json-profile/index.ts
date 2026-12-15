@@ -1,3 +1,4 @@
+import { anyIndex } from '../../spec.ts'
 import type { JsonFormatSpec } from '../../spec.ts'
 import { matchesGhcJsonProfile } from './matches.ts'
 import { parseGhcJsonProfile } from './parse.ts'
@@ -11,6 +12,7 @@ export const ghcJsonProfileFormatSpec = {
   languages: [`haskell`],
   fallbackOrigin: `ghc`,
   type: `json`,
+  recordPaths: [[`cost_centres`, anyIndex]],
   matches: matchesGhcJsonProfile,
   parse: parseGhcJsonProfile,
 } as const satisfies JsonFormatSpec
