@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { summaryLines } from '../../testing.ts'
 import {
   instant,
   makeAggregatedTrace,
@@ -92,4 +93,18 @@ test(`labels an event with no name in a diff`, () => {
       },
     ],
   ])
+})
+
+test(`measures shares of a recording that outlasts its events`, () => {
+  const md = traceMd(
+    makeAggregatedTrace([span(`a`, { start: 40, duration: 10 })], {
+      recordingStart: 0,
+      recordingEnd: 100,
+    }),
+  )
+
+  expect(summaryLines(md)).toStrictEqual([`Recorded 1 event over 100.0ms.`])
+  expect(
+    tablesAt(md, [`Longest thread spans`, `Total time`, `Longest instances`]),
+  ).toStrictEqual([[{ '%': `100.0%`, Time: `10.0ms`, Start: `40.0ms` }]])
 })

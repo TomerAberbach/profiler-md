@@ -31,8 +31,8 @@ export type AggregatedTrace = {
   eventCount: number
 
   /**
-   * The milliseconds from the earliest time any event or reading records to
-   * the latest, or `undefined` when the input times none of them.
+   * The milliseconds from the earliest time the recording, an event, or a
+   * reading states to the latest, or `undefined` when the input times none.
    */
   duration: number | undefined
 
@@ -334,6 +334,8 @@ class EventsAggregator {
   }
 
   public aggregate(): AggregatedTrace {
+    this.#time(this.#trace.recordingStart)
+    this.#time(this.#trace.recordingEnd)
     this.#aggregateEvents()
     this.#closeSpansOutside(undefined)
     this.#categorizeAsyncWork()

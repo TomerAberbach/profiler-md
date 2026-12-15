@@ -93,11 +93,20 @@ export const makeAggregatedTrace = (
   {
     threads = [],
     context = { format: `trace-event`, origin: `unknown` },
-  }: { threads?: string[]; context?: ProfileToMdContext } = {},
+    recordingStart,
+    recordingEnd,
+  }: {
+    threads?: string[]
+    context?: ProfileToMdContext
+    recordingStart?: number
+    recordingEnd?: number
+  } = {},
 ): AggregatedTrace =>
   new TraceAggregator({
     type: `trace`,
     millisecondsPerTimeUnit: 1,
+    recordingStart,
+    recordingEnd,
     threads: threads.map(name => ({ name })),
     events,
   }).aggregate(resolveProfileToMdOptions(), context)

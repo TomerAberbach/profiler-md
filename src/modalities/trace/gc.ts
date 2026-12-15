@@ -16,6 +16,8 @@ export const gcEvents = ({
   cause,
   heapUsedBefore,
   heapUsedAfter,
+  heapCapacityAfter,
+  concurrent = false,
 }: {
   span: TraceSpan
 
@@ -27,6 +29,12 @@ export const gcEvents = ({
 
   /** The bytes in use when the collection ended. */
   heapUsedAfter?: number
+
+  /** The bytes the heap could hold without growing when the collection ended. */
+  heapCapacityAfter?: number
+
+  /** Whether the collection ran beside the program instead of pausing it. */
+  concurrent?: boolean
 }): TraceEventWithReadings => {
   const attributes: TraceAttribute[] = [...(span.attributes ?? [])]
   if (cause !== undefined) {
@@ -68,11 +76,21 @@ export const gcEvents = ({
       value: heapUsedAfter,
     })
   }
+  if (heapCapacityAfter !== undefined) {
+    readings.push({
+      type: `reading`,
+      gauge: `Heap capacity after collection`,
+      thread: span.thread,
+      metric: BYTES_METRIC,
+      time: end,
+      value: heapCapacityAfter,
+    })
+  }
 
   return {
     event: {
       ...span,
-      category: `garbage-collection-pause`,
+      category: concurrent ? `garbage-collection` : `garbage-collection-pause`,
       attributes,
     },
     readings,
