@@ -1966,8 +1966,8 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |    0.3ms |    42 |  7.3µs | 46.0µs | `V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP`     |
 | <0.1% |    0.3ms |   348 |  0.8µs |  5.0µs | `Parallel scavenge started`                     |
 | <0.1% |    0.2ms |     5 | 41.4µs |  0.1ms | `LiveObjectVisitor::VisitMarkedObjects`         |
-| <0.1% |    0.2ms |    96 |  1.8µs |  6.0µs | `FullEvacuator::RawEvacuatePage`                |
 | <0.1% |    0.2ms |    96 |  1.8µs |  9.0µs | `Evacuator::EvacuatePage`                       |
+| <0.1% |    0.2ms |    96 |  1.8µs |  6.0µs | `FullEvacuator::RawEvacuatePage`                |
 | <0.1% |    0.1ms |    42 |  2.3µs |  5.0µs | `V8.GC_MINOR_MS_BACKGROUND_SWEEPING`            |
 | <0.1% |    0.1ms |     2 | 31.0µs | 32.0µs | `MarkCompactCollector::EvacuatePagesInParallel` |
 | <0.1% |   45.0µs |     3 | 15.0µs | 22.0µs | `V8.GC_MC_BACKGROUND_EVACUATE_COPY`             |

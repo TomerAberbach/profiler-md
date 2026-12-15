@@ -88,7 +88,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -28.6% | -11.50ms |  0.4% → 0.3% |   40.2ms → 28.7ms |         2 |   20.1ms → 14.3ms |   25.3ms → 16.8ms | `GlobalDCEPass`                        |
 |   -5.9% |  -5.96ms |  1.0% → 0.9% |  100.3ms → 94.4ms |         2 |   50.2ms → 47.2ms |   71.9ms → 65.5ms | `GlobalOptPass`                        |
 |   -6.8% |  -5.78ms |  0.9% → 0.8% |   85.5ms → 79.7ms |         1 |   85.5ms → 79.7ms |   85.5ms → 79.7ms | `IPSCCPPass`                           |
-|   -1.1% |  -4.53ms |  4.3% → 4.1% | 414.1ms → 409.6ms |         1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `OptModule`                            |
+|   -1.1% |  -4.52ms |  4.3% → 4.1% | 414.1ms → 409.6ms |         1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `OptModule`                            |
 |   -2.2% |  -3.84ms |  1.8% → 1.7% | 173.7ms → 169.9ms | 143 → 145 |             1.2ms |     5.6ms → 5.0ms | `ParseClass`                           |
 |  -12.5% |  -2.18ms |         0.2% |   17.4ms → 15.2ms |   19 → 16 |     0.9ms → 1.0ms |     2.5ms → 2.3ms | `SROAPass`                             |
 |   -8.8% |  -1.81ms |         0.2% |   20.5ms → 18.7ms |   15 → 14 |     1.4ms → 1.3ms |     4.1ms → 4.3ms | `CorrelatedValuePropagationPass`       |
@@ -104,7 +104,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -49.8% |  -0.62ms |        <0.1% |     1.3ms → 0.6ms |     2 → 1 |             0.6ms |     0.7ms → 0.6ms | `IndVarSimplifyPass`                   |
 |  -17.4% |  -0.56ms |        <0.1% |     3.2ms → 2.6ms |         1 |     3.2ms → 2.6ms |     3.2ms → 2.6ms | `RecomputeGlobalsAAPass`               |
 | removed |  -0.53ms | <0.1% → 0.0% |       0.5ms → 0ms |     1 → 0 |       0.5ms → 0ms |       0.5ms → 0ms | `EliminateAvailableExternallyPass`     |
-|   -5.4% |  -0.51ms |         0.1% |     9.3ms → 8.8ms |   21 → 22 |             0.4ms |     3.6ms → 3.3ms | `MemCpyOptPass`                        |
+|   -5.4% |  -0.50ms |         0.1% |     9.3ms → 8.8ms |   21 → 22 |             0.4ms |     3.6ms → 3.3ms | `MemCpyOptPass`                        |
 
 ##### Compilation
 
@@ -113,7 +113,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -28.6% | -11.50ms |  0.4% → 0.3% |   40.2ms → 28.7ms |       2 |   20.1ms → 14.3ms |   25.3ms → 16.8ms | `GlobalDCEPass`                     |
 |   -5.9% |  -5.96ms |  1.0% → 0.9% |  100.3ms → 94.4ms |       2 |   50.2ms → 47.2ms |   71.9ms → 65.5ms | `GlobalOptPass`                     |
 |   -6.8% |  -5.78ms |  0.9% → 0.8% |   85.5ms → 79.7ms |       1 |   85.5ms → 79.7ms |   85.5ms → 79.7ms | `IPSCCPPass`                        |
-|   -1.1% |  -4.53ms |  4.3% → 4.1% | 414.1ms → 409.6ms |       1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `OptModule`                         |
+|   -1.1% |  -4.52ms |  4.3% → 4.1% | 414.1ms → 409.6ms |       1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `OptModule`                         |
 |  -12.5% |  -2.18ms |         0.2% |   17.4ms → 15.2ms | 19 → 16 |     0.9ms → 1.0ms |     2.5ms → 2.3ms | `SROAPass`                          |
 |   -8.8% |  -1.81ms |         0.2% |   20.5ms → 18.7ms | 15 → 14 |     1.4ms → 1.3ms |     4.1ms → 4.3ms | `CorrelatedValuePropagationPass`    |
 |   -0.5% |  -1.50ms |  3.4% → 3.3% | 330.3ms → 328.8ms |       6 |   55.0ms → 54.8ms | 117.5ms → 119.0ms | `ModuleToFunctionPassAdaptor`       |
@@ -127,7 +127,7 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -49.8% |  -0.62ms |        <0.1% |     1.3ms → 0.6ms |   2 → 1 |             0.6ms |     0.7ms → 0.6ms | `IndVarSimplifyPass`                |
 |  -17.4% |  -0.56ms |        <0.1% |     3.2ms → 2.6ms |       1 |     3.2ms → 2.6ms |     3.2ms → 2.6ms | `RecomputeGlobalsAAPass`            |
 | removed |  -0.53ms | <0.1% → 0.0% |       0.5ms → 0ms |   1 → 0 |       0.5ms → 0ms |       0.5ms → 0ms | `EliminateAvailableExternallyPass`  |
-|   -5.4% |  -0.51ms |         0.1% |     9.3ms → 8.8ms | 21 → 22 |             0.4ms |     3.6ms → 3.3ms | `MemCpyOptPass`                     |
+|   -5.4% |  -0.50ms |         0.1% |     9.3ms → 8.8ms | 21 → 22 |             0.4ms |     3.6ms → 3.3ms | `MemCpyOptPass`                     |
 |   -6.2% |  -0.50ms |         0.1% |     8.1ms → 7.6ms |       1 |     8.1ms → 7.6ms |     8.1ms → 7.6ms | `ReversePostOrderFunctionAttrsPass` |
 |   -4.9% |  -0.48ms |         0.1% |     9.7ms → 9.2ms |       2 |     4.9ms → 4.6ms |     6.6ms → 6.5ms | `LazyCallGraphAnalysis`             |
 
@@ -296,7 +296,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |              Time | Count |              Mean |               Max | Parent          |
 | -----: | ------: | -----: | ----------------: | ----: | ----------------: | ----------------: | --------------- |
-|  -1.1% | -4.53ms | 100.0% | 414.1ms → 409.6ms |     1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `CodeGenPasses` |
+|  -1.1% | -4.52ms | 100.0% | 414.1ms → 409.6ms |     1 | 414.1ms → 409.6ms | 414.1ms → 409.6ms | `CodeGenPasses` |
 
 ##### `ParseClass`
 
@@ -397,7 +397,7 @@ Parent spans with the largest change in contribution to each span's self time.
 
 | Change |   Delta |      % |          Time |   Count |  Mean |           Max | Parent                  |
 | -----: | ------: | -----: | ------------: | ------: | ----: | ------------: | ----------------------- |
-|  -5.4% | -0.51ms | 100.0% | 9.3ms → 8.8ms | 21 → 22 | 0.4ms | 3.6ms → 3.3ms | `PassManager<Function>` |
+|  -5.4% | -0.50ms | 100.0% | 9.3ms → 8.8ms | 21 → 22 | 0.4ms | 3.6ms → 3.3ms | `PassManager<Function>` |
 
 ##### `ReversePostOrderFunctionAttrsPass`
 

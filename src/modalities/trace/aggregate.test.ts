@@ -108,3 +108,31 @@ test(`measures shares of a recording that outlasts its events`, () => {
     tablesAt(md, [`Longest thread spans`, `Total time`, `Longest instances`]),
   ).toStrictEqual([[{ '%': `100.0%`, Time: `10.0ms`, Start: `40.0ms` }]])
 })
+
+test(`gives no self time to a span whose children take all of its time`, () => {
+  const md = traceMd(
+    makeAggregatedTrace(
+      [
+        span(`outer`, { start: 0, duration: 1_300_000 }),
+        span(`inner`, { start: 0, duration: 600_000, parent: 0 }),
+        span(`inner`, { start: 600_000, duration: 700_000, parent: 0 }),
+      ],
+      { millisecondsPerTimeUnit: 1e-6 },
+    ),
+  )
+
+  expect(
+    tablesAt(md, [`Longest thread spans`, `Self time`, `Categories`, `Other`]),
+  ).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Time: `1.3ms`,
+        Count: `2`,
+        Mean: `0.7ms`,
+        Max: `0.7ms`,
+        Span: `inner`,
+      },
+    ],
+  ])
+})

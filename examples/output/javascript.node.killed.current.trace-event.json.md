@@ -74,7 +74,7 @@ Categories accounting for at least 1.0% of self time.
 | <0.1% |   0.1ms |    66 |  2.1µs | 13.0µs | `RememberedSetUpdatingItem::Process`            |
 | <0.1% |   0.1ms |    31 |  3.1µs |  9.0µs | `FullEvacuator::RawEvacuatePage`                |
 | <0.1% |   0.1ms |    31 |  2.5µs |  5.0µs | `Evacuator::EvacuatePage`                       |
-| <0.1% |   0.1ms |     4 | 17.3µs | 31.0µs | `V8.GC_MC_BACKGROUND_EVACUATE_COPY`             |
+| <0.1% |   0.1ms |     4 | 17.2µs | 31.0µs | `V8.GC_MC_BACKGROUND_EVACUATE_COPY`             |
 | <0.1% |  30.0µs |     2 | 15.0µs | 24.0µs | `V8.GC_BACKGROUND_FULL_ARRAY_BUFFER_SWEEP`      |
 | <0.1% |  16.0µs |     2 |  8.0µs |  9.0µs | `V8.GCHandleGCRequest`                          |
 | <0.1% |  15.0µs |     1 | 15.0µs | 15.0µs | `Major concurrent marking paused`               |
