@@ -1,5 +1,6 @@
 import { concatUint8Arrays, streamChunks } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
+import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
 import type {
   CallStackProfile,
   Observation,
@@ -849,21 +850,7 @@ function* observationsOf(
       continue
     }
 
-    // The aggregator scales an observation's values by its count, so the
-    // bytes go on an observation of one and the stack's remaining
-    // allocations follow as an observation of no bytes. Dividing them across
-    // the count instead would multiply back to a total off by an ulp, which a
-    // diff reports as a change.
-    yield { id, values: [bytes], frameIndices, count: 1 }
-
-    if (count > 1) {
-      yield {
-        id,
-        values: [0],
-        frameIndices,
-        count: count - 1,
-      }
-    }
+    yield* totalObservations({ id, values: [bytes], frameIndices, count })
   }
 }
 
