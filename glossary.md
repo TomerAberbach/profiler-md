@@ -218,7 +218,7 @@ of any modality.
 | **Current**         | The side a diff compares to                                                                                                                              | after, new, right                 |
 | **Entry match**     | The name and location overrides an entry's match key is built from, with identifiers that differ per run or build stripped                               | match normalization               |
 | **Match key**       | The key, built from an entry's entry match, that pairs the entry across a diff's sides                                                                   | id, entry key, normalized key     |
-| **Own key**         | The key built from an entry's own name and location, ignoring its entry match                                                                            | raw key                           |
+| **Own key**         | The key built from an entry's own display name, or name where it has none, and location, ignoring its entry match                                        | raw key                           |
 | **Merged entity**   | An entity a diff side combines from its entities with no line that share a match key and that the other side lacks, named and located by the entry match | collapsed entity, combined entity |
 | **Unmerged entity** | An entity of a diff side before a merge combines it into a merged entity                                                                                 | member, constituent               |
 | **Anchor**          | An entry that is the only one with its match key on each side, whose offset pairs its file's unpaired entries                                            | —                                 |
