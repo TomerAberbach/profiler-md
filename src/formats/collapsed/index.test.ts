@@ -57,6 +57,16 @@ describe(`matches`, () => {
     expect(collapsedFormatSpec.matches(new Uint8Array(0))).toBe(false)
   })
 
+  test(`rejects a spindump report, whose first line ends in a time zone`, () => {
+    const spindump = makeCollapsed([
+      `Date/Time:        2024-02-02 12:32:28.938 -0600`,
+      `End time:         2024-02-02 12:32:38.942 -0600`,
+      `OS Version:       macOS 14.2.1 (Build 23C71)`,
+    ])
+
+    expect(collapsedFormatSpec.matches(spindump)).toBe(false)
+  })
+
   test(`rejects comment-only and blank input`, () => {
     expect(
       collapsedFormatSpec.matches(makeCollapsed([`# a comment`, ``])),

@@ -19,6 +19,11 @@ export const matchesCollapsed = (bytes: Uint8Array): boolean => {
   // parser's own line grammar keeps detection and parsing agreeing on what a
   // stack line is.
   for (const line of decodeUtf8Lines(bytes)) {
+    // A `spindump` report opens with its date, whose time zone reads as a count:
+    // `Date/Time:        2024-02-02 12:32:28.938 -0600`.
+    if (line.startsWith(`Date/Time: `)) {
+      return false
+    }
     const parsed = parseCollapsedLine(line)
     if (parsed !== undefined) {
       return typeof parsed === `object`
