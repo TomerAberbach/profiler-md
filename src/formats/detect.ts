@@ -53,9 +53,13 @@ export const jsonFormatSpecs = formatSpecs.filter(
   formatSpec => formatSpec.type === `json`,
 )
 
-export const binaryFormatSpecs = formatSpecs.filter(
-  formatSpec => formatSpec.type === `binary`,
-)
+export const binaryFormatSpecs = formatSpecs
+  .filter(formatSpec => formatSpec.type === `binary`)
+  .toSorted(
+    (formatSpec1: FormatSpec, formatSpec2: FormatSpec) =>
+      Number(formatSpec2.isMatchedByOtherFormats ?? false) -
+      Number(formatSpec1.isMatchedByOtherFormats ?? false),
+  )
 
 /**
  * The spec of the format to parse an input as when detection failed with

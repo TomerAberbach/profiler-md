@@ -67,6 +67,14 @@ type FormatMeta = {
    */
   filenamePattern?: RegExp
 
+  /**
+   * Whether another format's `matches` accepts this format's inputs, because
+   * that format has no structure of its own to recognize (e.g. collapsed).
+   * Detection tries this format before the formats that omit it, so set it only
+   * where `matches` accepts no other format's inputs.
+   */
+  isMatchedByOtherFormats?: boolean
+
   /** The languages whose profilers emit this format. */
   languages: readonly LanguageId[]
 
