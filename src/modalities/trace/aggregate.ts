@@ -482,8 +482,8 @@ class EventsAggregator {
       position,
       thread,
       countedStats,
-      time: time ?? 0,
-      cpuTime,
+      duration: event.duration ?? 0,
+      cpuDuration: event.cpuDuration ?? 0,
     })
   }
 
@@ -535,18 +535,19 @@ class EventsAggregator {
     position,
     thread,
     countedStats,
-    time,
-    cpuTime,
+    duration,
+    cpuDuration,
   }: Pick<
     OpenSpan,
-    `span` | `position` | `thread` | `countedStats` | `time` | `cpuTime`
+    `span` | `position` | `thread` | `countedStats` | `duration` | `cpuDuration`
   > & { parent: OpenSpan | undefined }): void {
+    const time = duration * this.#scale
     if (parent) {
       if (!span.async) {
         this.#hasNesting = true
       }
-      parent.childTime += time
-      parent.childCpuTime += cpuTime
+      parent.childDuration += duration
+      parent.childCpuDuration += cpuDuration
       this.#addStats(span.parentIdToStats, parent.span.id, time, countedStats)
       this.#addStats(parent.span.childIdToStats, span.id, time, countedStats)
     }
@@ -555,7 +556,7 @@ class EventsAggregator {
     const openCount = this.#openCounts[span.id] ?? 0
     if (openCount === 0) {
       span.totalTime += time
-      span.totalCpuTime += cpuTime
+      span.totalCpuTime += cpuDuration * this.#scale
     }
     // An untimed span has no time to include the spans nested in it.
     if (countedStats) {
@@ -570,10 +571,10 @@ class EventsAggregator {
       exclusiveCategory: EXCLUSIVE_TRACE_EVENT_CATEGORIES.has(span.category)
         ? span.category
         : parent?.exclusiveCategory,
-      time,
-      cpuTime,
-      childTime: 0,
-      childCpuTime: 0,
+      duration,
+      cpuDuration,
+      childDuration: 0,
+      childCpuDuration: 0,
     })
   }
 
@@ -602,10 +603,10 @@ class EventsAggregator {
     thread,
     countedStats,
     exclusiveCategory,
-    time,
-    cpuTime,
-    childTime,
-    childCpuTime,
+    duration,
+    cpuDuration,
+    childDuration,
+    childCpuDuration,
   }: OpenSpan): void {
     if (countedStats) {
       this.#openCounts[span.id]!--
@@ -615,8 +616,11 @@ class EventsAggregator {
     }
     // A span partly overlapping its parent can make the nested time exceed
     // the parent's own.
-    const selfTime = span.async ? 0 : Math.max(time - childTime, 0)
-    const selfCpuTime = Math.max(cpuTime - childCpuTime, 0)
+    const selfTime = span.async
+      ? 0
+      : Math.max(duration - childDuration, 0) * this.#scale
+    const selfCpuTime =
+      Math.max(cpuDuration - childCpuDuration, 0) * this.#scale
     span.selfTime += selfTime
     span.maxSelfTime = Math.max(span.maxSelfTime, selfTime)
     if (parent) {
@@ -863,10 +867,18 @@ type OpenSpan = {
    * in that has one.
    */
   exclusiveCategory: TraceEventCategory | undefined
-  time: number
-  cpuTime: number
-  childTime: number
-  childCpuTime: number
+
+  /**
+   * In the trace's time unit, like the other durations here. Scaling each one
+   * to milliseconds before subtracting them would leave a rounding error as the
+   * self time of a span whose children take all of its time.
+   */
+  duration: number
+  cpuDuration: number
+
+  /** The summed durations of the spans nested directly in the span. */
+  childDuration: number
+  childCpuDuration: number
 }
 
 /**

@@ -84,9 +84,10 @@ const makeAttributes = (
   }))
 
 /**
- * Aggregates {@link events}, whose times are in milliseconds. A span's `parent`
- * is the index in {@link events} of the span it is nested in, and an event's
- * `thread` is an index in {@link threads}.
+ * Aggregates {@link events}, whose times are in milliseconds unless
+ * {@link millisecondsPerTimeUnit} states otherwise. A span's `parent` is the
+ * index in {@link events} of the span it is nested in, and an event's `thread`
+ * is an index in {@link threads}.
  */
 export const makeAggregatedTrace = (
   events: (TraceEvent | TraceReading)[],
@@ -95,16 +96,18 @@ export const makeAggregatedTrace = (
     context = { format: `trace-event`, origin: `unknown` },
     recordingStart,
     recordingEnd,
+    millisecondsPerTimeUnit = 1,
   }: {
     threads?: string[]
     context?: ProfileToMdContext
     recordingStart?: number
     recordingEnd?: number
+    millisecondsPerTimeUnit?: number
   } = {},
 ): AggregatedTrace =>
   new TraceAggregator({
     type: `trace`,
-    millisecondsPerTimeUnit: 1,
+    millisecondsPerTimeUnit,
     recordingStart,
     recordingEnd,
     threads: threads.map(name => ({ name })),

@@ -171,8 +171,8 @@ Thread spans with the largest decrease in time, excluding child spans. Categorie
 |  -7.4% | -23.00µs | <0.1% |           0.3ms |       350 |   0.9µs → 0.8µs |   8.0µs → 5.0µs | `V8.GC_HEAP_DUMP_STATISTICS`                           |
 |  -4.1% | -19.00µs | <0.1% |   0.5ms → 0.4ms |       348 |           1.3µs |   8.0µs → 7.0µs | `V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS`                  |
 |  -2.6% | -15.00µs | <0.1% |           0.6ms |       348 |   1.7µs → 1.6µs | 25.0µs → 13.0µs | `V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS` |
-| -40.9% |  -9.00µs | <0.1% | 22.0µs → 13.0µs |         2 |  11.0µs → 6.5µs |  14.0µs → 7.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`                  |
 | -69.2% |  -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                            |
+| -40.9% |  -9.00µs | <0.1% | 22.0µs → 13.0µs |         2 |  11.0µs → 6.5µs |  14.0µs → 7.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`                  |
 |  -6.8% |  -7.00µs | <0.1% |           0.1ms |         2 |  0.1ms → 48.0µs |           0.1ms | `V8.GC_MC_FINISH`                                      |
 | -24.1% |  -7.00µs | <0.1% | 29.0µs → 22.0µs |         4 |   7.3µs → 5.5µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`                      |
 |  -8.3% |  -4.00µs | <0.1% | 48.0µs → 44.0µs |         2 | 24.0µs → 22.0µs | 35.0µs → 25.0µs | `V8.GC_MC_EVACUATE_COPY_PARALLEL`                      |
@@ -544,17 +544,17 @@ Parent spans with the largest change in contribution to each span's self time.
 |  -0.6% | -3.00µs | 99.2% → 99.4% |         0.5ms | 665 → 611 | 0.7µs → 0.8µs | 2.0µs | `V8.GC_MC_INCREMENTAL`                |
 | -50.0% | -1.00µs |   0.4% → 0.2% | 2.0µs → 1.0µs |         2 | 1.0µs → 0.5µs | 1.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL` |
 
-##### `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`
-
-| Change |   Delta |      % |            Time | Count |           Mean |            Max | Parent          |
-| -----: | ------: | -----: | --------------: | ----: | -------------: | -------------: | --------------- |
-| -40.9% | -9.00µs | 100.0% | 22.0µs → 13.0µs |     2 | 11.0µs → 6.5µs | 14.0µs → 7.0µs | `V8.GC_MC_MARK` |
-
 ##### `V8.GC_MC_SWEEP_START_JOBS`
 
 | Change |   Delta |      % |           Time | Count |          Mean |            Max | Parent            |
 | -----: | ------: | -----: | -------------: | ----: | ------------: | -------------: | ----------------- |
 | -69.2% | -9.00µs | 100.0% | 13.0µs → 4.0µs |     2 | 6.5µs → 2.0µs | 11.0µs → 2.0µs | `V8.GC_MC_FINISH` |
+
+##### `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`
+
+| Change |   Delta |      % |            Time | Count |           Mean |            Max | Parent          |
+| -----: | ------: | -----: | --------------: | ----: | -------------: | -------------: | --------------- |
+| -40.9% | -9.00µs | 100.0% | 22.0µs → 13.0µs |     2 | 11.0µs → 6.5µs | 14.0µs → 7.0µs | `V8.GC_MC_MARK` |
 
 ##### `V8.GC_MC_FINISH`
 
@@ -2101,10 +2101,10 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 | -69.2% |  -9.00µs |       <0.1% |  13.0µs → 4.0µs |             2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                    |
 |  -1.4% |  -7.00µs |       <0.1% |           0.5ms |     669 → 615 |   0.7µs → 0.8µs |           3.0µs | `Major concurrent marking rescheduled`         |
 | -23.3% |  -7.00µs |       <0.1% | 30.0µs → 23.0µs |             4 |   7.5µs → 5.8µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`              |
-| -23.5% |  -4.00µs |       <0.1% | 17.0µs → 13.0µs |             2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
 | -19.0% |  -4.00µs |       <0.1% | 21.0µs → 17.0µs |       13 → 14 |   1.6µs → 1.2µs |   2.0µs → 4.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
 | -44.4% |  -4.00µs |       <0.1% |   9.0µs → 5.0µs |             2 |   4.5µs → 2.5µs |   7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
-| -15.0% |  -3.00µs |       <0.1% | 20.0µs → 17.0µs |             2 |  10.0µs → 8.5µs |  11.0µs → 9.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS`            |
+| -23.5% |  -4.00µs |       <0.1% | 17.0µs → 13.0µs |             2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
+|  -3.0% |  -3.00µs |       <0.1% |           0.1ms |             2 |  0.1ms → 48.5µs |           0.1ms | `V8.GC_MC_FINISH`                              |
 
 ##### Garbage collection
 
@@ -2128,12 +2128,12 @@ Thread spans with the largest decrease in time on a CPU, excluding child spans. 
 |  -7.6% |  -0.36ms |  0.1% |   4.7ms → 4.4ms | 667 → 613 |           7.1µs |   0.1ms → 0.2ms | `V8.GC_MC_INCREMENTAL`                         |
 | -69.2% |  -9.00µs | <0.1% |  13.0µs → 4.0µs |         2 |   6.5µs → 2.0µs |  11.0µs → 2.0µs | `V8.GC_MC_SWEEP_START_JOBS`                    |
 | -23.3% |  -7.00µs | <0.1% | 30.0µs → 23.0µs |         4 |   7.5µs → 5.8µs |   9.0µs → 7.0µs | `V8.GC_MC_MARK_EMBEDDER_PROLOGUE`              |
-| -23.5% |  -4.00µs | <0.1% | 17.0µs → 13.0µs |         2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
 | -19.0% |  -4.00µs | <0.1% | 21.0µs → 17.0µs |   13 → 14 |   1.6µs → 1.2µs |   2.0µs → 4.0µs | `V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS` |
 | -44.4% |  -4.00µs | <0.1% |   9.0µs → 5.0µs |         2 |   4.5µs → 2.5µs |   7.0µs → 3.0µs | `V8.GC_MC_EVACUATE_CLEAN_UP`                   |
-| -15.0% |  -3.00µs | <0.1% | 20.0µs → 17.0µs |         2 |  10.0µs → 8.5µs |  11.0µs → 9.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS`            |
+| -23.5% |  -4.00µs | <0.1% | 17.0µs → 13.0µs |         2 |   8.5µs → 6.5µs |  11.0µs → 8.0µs | `V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL`          |
 |  -3.0% |  -3.00µs | <0.1% |           0.1ms |         2 |  0.1ms → 48.5µs |           0.1ms | `V8.GC_MC_FINISH`                              |
 | -30.0% |  -3.00µs | <0.1% |  10.0µs → 7.0µs |         1 |  10.0µs → 7.0µs |  10.0µs → 7.0µs | `V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES`      |
+| -15.0% |  -3.00µs | <0.1% | 20.0µs → 17.0µs |         2 |  10.0µs → 8.5µs |  11.0µs → 9.0µs | `V8.GC_MC_EVACUATE_UPDATE_POINTERS`            |
 |  -1.5% |  -2.00µs | <0.1% |           0.1ms |   43 → 44 |   3.1µs → 3.0µs |  12.0µs → 8.0µs | `V8.GC_MINOR_MS_FINISH_SWEEP_ARRAY_BUFFERS`    |
 | -28.6% |  -2.00µs | <0.1% |   7.0µs → 5.0µs |         2 |   3.5µs → 2.5µs |   4.0µs → 3.0µs | `V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE`         |
 | -50.0% |  -1.00µs | <0.1% |   2.0µs → 1.0µs |         1 |   2.0µs → 1.0µs |   2.0µs → 1.0µs | `V8.GC_MINOR_MS_SWEEP`                         |
