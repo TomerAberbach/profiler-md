@@ -35,6 +35,10 @@ export class RecordTallyCounts implements RecordTally, RecordReader {
     }
   }
 
+  public get isCutShort(): boolean {
+    return this.#decodedEndsBefore !== undefined
+  }
+
   public skipped(unit: string, reason: string, count = 1): void {
     if (count === 0) {
       return
