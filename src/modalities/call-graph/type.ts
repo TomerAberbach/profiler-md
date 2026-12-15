@@ -37,11 +37,14 @@ export type CallGraph = {
 /**
  * Which calls' costs each arc's {@link CallGraphArc.totalValues} sum.
  *
- * - `all-calls`: every call's. A call's cost includes the calls nested in it, so
- *   the sum counts a recursive call again for each call of the arc it is nested
- *   in
- * - `outermost-calls`: those nested in no other call of the same arc, so the sum
- *   counts every cost once. Every function then states its own total
+ * - `all-calls`: every call's. A call's cost includes the calls nested in it,
+ *   so the sum counts a recursive call again for each call of the arc it is
+ *   nested in. Where every function states its own total, the Markdown shows
+ *   the cost of an arc in a recursion cycle and notes that it may be
+ *   overcounted. Derived totals exclude such an arc, so the Markdown shows its
+ *   call count alone
+ * - `outermost-calls`: those nested in no other call of the same arc, so the
+ *   sum counts every cost once. Every function then states its own total
  * - `unrecorded`: none, because the profiler records how many calls an arc made
  *   and not what they cost. Every function then states its own total
  */
@@ -58,6 +61,9 @@ export type CallGraphFunction = {
    * The cost recorded in the function and its callees, counting a recursive
    * call's cost once. Omit it when the profiler records no such total, and the
    * aggregator derives one from the arcs.
+   *
+   * The total of functions that merge is the sum of theirs, limited to the
+   * graph's, so it counts a cost again where one called another.
    */
   totalValues?: number[]
 

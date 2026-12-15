@@ -9,7 +9,7 @@ Spent 1.58s.
 | Standard library  |  8.5% | 134.0ms |
 | Ours              |  0.1% |   2.0ms |
 
-`—` stands for a recursive call's cost, which may be overcounted.
+The cost of recursive calls may be overcounted.
 
 ## Hottest functions
 
@@ -412,7 +412,7 @@ Lines with the largest contribution to each function's self time.
 
 ### Total time
 
-Functions with the most time spent within the function and its callees, counting recursive calls once.
+Functions with the most time spent within the function and its callees.
 
 |      % |    Time | Function                         | Location                                                      |
 | -----: | ------: | -------------------------------- | ------------------------------------------------------------- |
@@ -641,13 +641,13 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 ##### `Visitor.visit` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
-|     % |    Time | Samples | Caller                           | Location                                               |
-| ----: | ------: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 48.2% | 345.0ms |     345 | `_format_str_once`               | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-|     — |       — |   1,815 | `Visitor.visit_default`          | `/venv/lib/python3.15/site-packages/black/nodes.py`    |
-|     — |       — |     607 | `LineGenerator.visit_stmt`       | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
-|     — |       — |     339 | `LineGenerator.visit_funcdef`    | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
-|     — |       — |       3 | `LineGenerator.visit_decorators` | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|      % |    Time | Samples | Caller                           | Location                                               |
+| -----: | ------: | ------: | -------------------------------- | ------------------------------------------------------ |
+| 253.5% |   1.82s |   1,815 | `Visitor.visit_default`          | `/venv/lib/python3.15/site-packages/black/nodes.py`    |
+|  84.8% | 607.0ms |     607 | `LineGenerator.visit_stmt`       | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|  48.2% | 345.0ms |     345 | `_format_str_once`               | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+|  47.3% | 339.0ms |     339 | `LineGenerator.visit_funcdef`    | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|   0.4% |   3.0ms |       3 | `LineGenerator.visit_decorators` | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
 
 ##### `Parser.addtoken` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
 
@@ -680,8 +680,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 |     % |   Time | Samples | Caller                | Location         |
 | ----: | -----: | ------: | --------------------- | ---------------- |
+| 50.0% | 76.0ms |      76 | `_get_module_details` | `<frozen runpy>` |
 | 50.0% | 76.0ms |      76 | `run_module`          | `<frozen runpy>` |
-|     — |      — |      76 | `_get_module_details` | `<frozen runpy>` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
@@ -939,13 +939,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `Visitor.visit` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
-|    % |  Time | Samples | Callee                       | Location                                                |
-| ---: | ----: | ------: | ---------------------------- | ------------------------------------------------------- |
-| 1.1% | 8.0ms |       8 | `(garbage collector)`        | `<unknown>`                                             |
-| 0.6% | 4.0ms |       4 | `LineGenerator.visit_STRING` | `/venv/lib/python3.15/site-packages/black/linegen.py`   |
-| 0.1% | 1.0ms |       1 | `LineGenerator.visit_test`   | `/venv/lib/python3.15/site-packages/black/linegen.py`   |
-| 0.1% | 1.0ms |       1 | `LineGenerator.visit_INDENT` | `/venv/lib/python3.15/site-packages/black/linegen.py`   |
-| 0.1% | 1.0ms |       1 | `type_repr`                  | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py` |
+|      % |    Time | Samples | Callee                            | Location                                              |
+| -----: | ------: | ------: | --------------------------------- | ----------------------------------------------------- |
+| 144.6% |   1.04s |   1,035 | `LineGenerator.visit_default`     | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  95.4% | 683.0ms |     683 | `LineGenerator.visit_suite`       | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  91.5% | 655.0ms |     655 | `LineGenerator.visit_stmt`        | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  47.5% | 340.0ms |     340 | `LineGenerator.visit_funcdef`     | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  37.2% | 266.0ms |     266 | `LineGenerator.visit_simple_stmt` | `/venv/lib/python3.15/site-packages/black/linegen.py` |
 
 ##### `Parser.addtoken` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
 
@@ -968,9 +968,9 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 |     % |   Time | Samples | Callee                | Location                  |
 | ----: | -----: | ------: | --------------------- | ------------------------- |
+| 50.0% | 76.0ms |      76 | `_get_module_details` | `<frozen runpy>`          |
 | 49.3% | 75.0ms |      75 | `(native)`            | `<unknown>`               |
 |  0.7% |  1.0ms |       1 | `find_spec`           | `<frozen importlib.util>` |
-|     — |      — |      76 | `_get_module_details` | `<frozen runpy>`          |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 

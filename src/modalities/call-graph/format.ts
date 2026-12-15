@@ -68,7 +68,10 @@ const formatView = (
   const showsArcCosts =
     base.arcCosts !== `unrecorded` && current.arcCosts !== `unrecorded`
   const ranking = functionRanking(diff, showsArcCosts)
-  const notation: ArcNotation = { showsRecursive: false }
+  const notation: ArcNotation = {
+    showsMissingCost: false,
+    showsOvercount: false,
+  }
   return formatBlock(
     section({
       title: formatViewTitle(
@@ -79,7 +82,7 @@ const formatView = (
         paragraph(phrasing`${formatMetricTotals(view, diff)}.`),
         formatCategoryTable(view, diff, measures),
         formatBaseURLNote(options),
-        () => formatRecursionNote(notation),
+        () => formatRecursionNotes(notation),
         formatMeasures(measures, measure =>
           isZeroTotal(measure)
             ? formatZeroTotalNote(measure.metric, ``)
@@ -101,12 +104,19 @@ const formatView = (
   )
 }
 
-const formatRecursionNote = ({ showsRecursive }: ArcNotation): Block =>
-  showsRecursive
+const formatRecursionNotes = ({
+  showsMissingCost,
+  showsOvercount,
+}: ArcNotation): Block => [
+  showsMissingCost
     ? paragraph(
         phrasing`${inlineCode(EMPTY)} stands for a recursive call's cost, which may be overcounted.`,
       )
-    : []
+    : [],
+  showsOvercount
+    ? paragraph(phrasing`The cost of recursive calls may be overcounted.`)
+    : [],
+]
 
 const functionRanking = (
   { base, current, callCountMetric }: AggregatedCallGraphDiff,
@@ -120,12 +130,20 @@ const functionRanking = (
       ? CALL_COUNT_ARCS
       : [],
   totalDescriptionOf: metric =>
-    phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees, ${
-      base.hasRecordedTotals && current.hasRecordedTotals
-        ? `counting recursive calls once`
-        : `excluding recursive calls`
-    }`,
+    phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees${recursionClause([base, current])}`,
 })
+
+const recursionClause = (sides: AggregatedCallGraph[]): string => {
+  if (!sides.some(side => side.hasRecordedTotals)) {
+    return `, excluding recursive calls`
+  }
+  // Where an arc counts a recursive call again, so can a function's total.
+  return sides.every(
+    side => side.hasRecordedTotals && side.arcCosts !== `all-calls`,
+  )
+    ? `, counting recursive calls once`
+    : ``
+}
 
 const callerRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
   func,
@@ -152,13 +170,19 @@ const calleeRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
 const arcRowOf = (
   func: AggregatedCallGraphFunction,
   neighbor: AggregatedCallGraphFunction,
-  { callCount, lacksCost, totalValues }: AggregatedCallGraphArcMetrics,
+  {
+    callCount,
+    lacksCost,
+    mayOvercount,
+    totalValues,
+  }: AggregatedCallGraphArcMetrics,
   measure: Measure,
 ): NeighborRow<AggregatedCallGraphFunction> => ({
   func: neighbor,
   value: totalValueOf(measure, { totalValues }),
   count: callCount,
   lacksCost,
+  mayOvercount: mayOvercount || func.mayOvercountTotal,
   total: totalValueOf(measure, func),
 })
 
@@ -192,7 +216,7 @@ const CALL_COUNT_ARCS: readonly Neighbors<AggregatedCallGraphFunction>[] = [
   },
 ]
 
-/** Drops the costs of the side that has them in a diff with one that lacks them. */
+/** Drops the costs of one side of a diff whose other side may lack them. */
 function* withoutCosts(
   rows: ReturnType<Neighbors<AggregatedCallGraphFunction>[`rowsOf`]>,
 ): ReturnType<Neighbors<AggregatedCallGraphFunction>[`rowsOf`]> {

@@ -10,7 +10,7 @@ Spent 1.18s.
 | Ours              |  0.2% |   2.0ms |
 | Native            |  0.1% |   1.0ms |
 
-`—` stands for a recursive call's cost, which may be overcounted.
+The cost of recursive calls may be overcounted.
 
 ## Hottest functions
 
@@ -366,7 +366,7 @@ Lines with the largest contribution to each function's self time.
 
 ### Total time
 
-Functions with the most time spent within the function and its callees, counting recursive calls once.
+Functions with the most time spent within the function and its callees.
 
 |      % |    Time | Function                         | Location                                                      |
 | -----: | ------: | -------------------------------- | ------------------------------------------------------------- |
@@ -601,38 +601,38 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 ##### `Visitor.visit` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
-|     % |    Time | Samples | Caller                           | Location                                               |
-| ----: | ------: | ------: | -------------------------------- | ------------------------------------------------------ |
-| 43.2% | 223.0ms |     223 | `_format_str_once`               | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-|     — |       — |   1,110 | `Visitor.visit_default`          | `/venv/lib/python3.15/site-packages/black/nodes.py`    |
-|     — |       — |     424 | `LineGenerator.visit_stmt`       | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
-|     — |       — |     213 | `LineGenerator.visit_funcdef`    | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
-|     — |       — |       4 | `LineGenerator.visit_decorators` | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|      % |    Time | Samples | Caller                           | Location                                               |
+| -----: | ------: | ------: | -------------------------------- | ------------------------------------------------------ |
+| 215.1% |   1.11s |   1,110 | `Visitor.visit_default`          | `/venv/lib/python3.15/site-packages/black/nodes.py`    |
+|  82.2% | 424.0ms |     424 | `LineGenerator.visit_stmt`       | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|  43.2% | 223.0ms |     223 | `_format_str_once`               | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+|  41.3% | 213.0ms |     213 | `LineGenerator.visit_funcdef`    | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+|   0.8% |   4.0ms |       4 | `LineGenerator.visit_decorators` | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
 
 ##### `Parser._addtoken` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
 
 |     % |    Time | Samples | Caller                | Location                                                      |
 | ----: | ------: | ------: | --------------------- | ------------------------------------------------------------- |
 | 98.3% | 506.0ms |     506 | `Parser.addtoken`     | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`  |
+|  1.2% |   6.0ms |       6 | `TokenProxy.__next__` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 |  0.6% |   3.0ms |       3 | `(native)`            | `<unknown>`                                                   |
-|     — |       — |       6 | `TokenProxy.__next__` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `(garbage collector)` (`<unknown>`)
 
-|     % |   Time | Samples | Caller                            | Location                                                      |
-| ----: | -----: | ------: | --------------------------------- | ------------------------------------------------------------- |
-| 14.8% | 69.0ms |      69 | `Visitor.visit`                   | `/venv/lib/python3.15/site-packages/black/nodes.py`           |
-|  3.2% | 15.0ms |      15 | `Driver.parse_tokens`             | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
-|  3.0% | 14.0ms |      14 | `LineGenerator.visit_default`     | `/venv/lib/python3.15/site-packages/black/linegen.py`         |
-|  2.4% | 11.0ms |      11 | `__create_fn__.<locals>.__init__` | `<string>`                                                    |
-|  2.2% | 10.0ms |      10 | `Base.__new__`                    | `/venv/lib/python3.15/site-packages/blib2to3/pytree.py`       |
+|     % |    Time | Samples | Caller                            | Location                                                      |
+| ----: | ------: | ------: | --------------------------------- | ------------------------------------------------------------- |
+| 62.2% | 289.0ms |     289 | `Parser._addtoken`                | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`  |
+| 14.8% |  69.0ms |      69 | `Visitor.visit`                   | `/venv/lib/python3.15/site-packages/black/nodes.py`           |
+|  3.2% |  15.0ms |      15 | `Driver.parse_tokens`             | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
+|  3.0% |  14.0ms |      14 | `LineGenerator.visit_default`     | `/venv/lib/python3.15/site-packages/black/linegen.py`         |
+|  2.4% |  11.0ms |      11 | `__create_fn__.<locals>.__init__` | `<string>`                                                    |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
 |     % |   Time | Samples | Caller                | Location         |
 | ----: | -----: | ------: | --------------------- | ---------------- |
+| 50.0% | 27.0ms |      27 | `_get_module_details` | `<frozen runpy>` |
 | 50.0% | 27.0ms |      27 | `run_module`          | `<frozen runpy>` |
-|     — |      — |      27 | `_get_module_details` | `<frozen runpy>` |
 
 ##### `parse` (`/usr/local/lib/python3.15/ast.py`)
 
@@ -715,9 +715,9 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 ##### `_parse` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|  % | Time | Samples | Caller       | Location                                  |
-| -: | ---: | ------: | ------------ | ----------------------------------------- |
-|  — |    — |       8 | `_parse_sub` | `/usr/local/lib/python3.15/re/_parser.py` |
+|      % |  Time | Samples | Caller       | Location                                  |
+| -----: | ----: | ------: | ------------ | ----------------------------------------- |
+| 160.0% | 8.0ms |       8 | `_parse_sub` | `/usr/local/lib/python3.15/re/_parser.py` |
 
 ##### `_FuncBuilder.add_fns_to_class` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -729,8 +729,8 @@ Callers with the largest contribution to each function's total time. Inlining ca
 
 |      % |  Time | Samples | Caller   | Location                                  |
 | -----: | ----: | ------: | -------- | ----------------------------------------- |
+| 200.0% | 6.0ms |       6 | `_parse` | `/usr/local/lib/python3.15/re/_parser.py` |
 | 100.0% | 3.0ms |       3 | `parse`  | `/usr/local/lib/python3.15/re/_parser.py` |
-|      — |     — |       6 | `_parse` | `/usr/local/lib/python3.15/re/_parser.py` |
 
 #### Callees
 
@@ -891,35 +891,35 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `Visitor.visit` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
-|     % |   Time | Samples | Callee                        | Location                                              |
-| ----: | -----: | ------: | ----------------------------- | ----------------------------------------------------- |
-| 13.4% | 69.0ms |      69 | `(garbage collector)`         | `<unknown>`                                           |
-|  0.2% |  1.0ms |       1 | `LineGenerator.visit_INDENT`  | `/venv/lib/python3.15/site-packages/black/linegen.py` |
-|     — |      — |     549 | `LineGenerator.visit_default` | `/venv/lib/python3.15/site-packages/black/linegen.py` |
-|     — |      — |     455 | `LineGenerator.visit_suite`   | `/venv/lib/python3.15/site-packages/black/linegen.py` |
-|     — |      — |     441 | `LineGenerator.visit_stmt`    | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|      % |    Time | Samples | Callee                            | Location                                              |
+| -----: | ------: | ------: | --------------------------------- | ----------------------------------------------------- |
+| 106.4% | 549.0ms |     549 | `LineGenerator.visit_default`     | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  88.2% | 455.0ms |     455 | `LineGenerator.visit_suite`       | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  85.5% | 441.0ms |     441 | `LineGenerator.visit_stmt`        | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  41.3% | 213.0ms |     213 | `LineGenerator.visit_funcdef`     | `/venv/lib/python3.15/site-packages/black/linegen.py` |
+|  30.2% | 156.0ms |     156 | `LineGenerator.visit_simple_stmt` | `/venv/lib/python3.15/site-packages/black/linegen.py` |
 
 ##### `Parser._addtoken` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py`)
 
-|    % |  Time | Samples | Callee                | Location                                                     |
-| ---: | ----: | ------: | --------------------- | ------------------------------------------------------------ |
-| 1.0% | 5.0ms |       5 | `Parser.push`         | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
-|    — |     — |     289 | `(garbage collector)` | `<unknown>`                                                  |
-|    — |     — |      31 | `Parser.shift`        | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
-|    — |     — |      27 | `Parser.pop`          | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
+|     % |    Time | Samples | Callee                | Location                                                     |
+| ----: | ------: | ------: | --------------------- | ------------------------------------------------------------ |
+| 56.1% | 289.0ms |     289 | `(garbage collector)` | `<unknown>`                                                  |
+|  6.0% |  31.0ms |      31 | `Parser.shift`        | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
+|  5.2% |  27.0ms |      27 | `Parser.pop`          | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
+|  1.0% |   5.0ms |       5 | `Parser.push`         | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/parse.py` |
 
 ##### `(garbage collector)` (`<unknown>`)
 
-|  % | Time | Samples | Callee                | Location                                                      |
-| -: | ---: | ------: | --------------------- | ------------------------------------------------------------- |
-|  — |    — |       1 | `TokenProxy.__next__` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
+|    % |  Time | Samples | Callee                | Location                                                      |
+| ---: | ----: | ------: | --------------------- | ------------------------------------------------------------- |
+| 0.2% | 1.0ms |       1 | `TokenProxy.__next__` | `/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py` |
 
 ##### `_get_module_details` (`<frozen runpy>`)
 
 |     % |   Time | Samples | Callee                | Location         |
 | ----: | -----: | ------: | --------------------- | ---------------- |
 | 50.0% | 27.0ms |      27 | `(native)`            | `<unknown>`      |
-|     — |      — |      27 | `_get_module_details` | `<frozen runpy>` |
+| 50.0% | 27.0ms |      27 | `_get_module_details` | `<frozen runpy>` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
@@ -991,13 +991,13 @@ Callees with the largest contribution to each function's total time. Inlining ca
 
 ##### `_parse` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|  % | Time | Samples | Callee       | Location                                  |
-| -: | ---: | ------: | ------------ | ----------------------------------------- |
-|  — |    — |       6 | `_parse_sub` | `/usr/local/lib/python3.15/re/_parser.py` |
+|      % |  Time | Samples | Callee       | Location                                  |
+| -----: | ----: | ------: | ------------ | ----------------------------------------- |
+| 120.0% | 6.0ms |       6 | `_parse_sub` | `/usr/local/lib/python3.15/re/_parser.py` |
 
 ##### `_parse_sub` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|     % |  Time | Samples | Callee             | Location                                  |
-| ----: | ----: | ------: | ------------------ | ----------------------------------------- |
-| 33.3% | 1.0ms |       1 | `Tokenizer.__next` | `/usr/local/lib/python3.15/re/_parser.py` |
-|     — |     — |       8 | `_parse`           | `/usr/local/lib/python3.15/re/_parser.py` |
+|      % |  Time | Samples | Callee             | Location                                  |
+| -----: | ----: | ------: | ------------------ | ----------------------------------------- |
+| 266.7% | 8.0ms |       8 | `_parse`           | `/usr/local/lib/python3.15/re/_parser.py` |
+|  33.3% | 1.0ms |       1 | `Tokenizer.__next` | `/usr/local/lib/python3.15/re/_parser.py` |

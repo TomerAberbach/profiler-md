@@ -337,8 +337,10 @@ of any modality.
 - A **call graph** contains **functions** connected by **arcs**. It has at least
   one **metric** because it counts nothing to fall back on
 - A **call graph** **function**'s **total** is the one its **input** records, or
-  else derives from its **arcs**. A derived **total** excludes **arcs** inside a
-  **recursion cycle**, and cycle detection ignores **runtime-inserted arcs**
+  else derives from its **arcs**. **Functions** that merge sum their recorded
+  **totals**, limited to the **absolute total**. A derived **total** excludes
+  **arcs** inside a **recursion cycle**, and cycle detection ignores
+  **runtime-inserted arcs**
 - A **heap snapshot** contains **nodes** connected by **edges**
 - A **node**'s **retained size** is computed via the **dominator** graph
 - A **heap snapshot** **node**'s or **retainer**'s **entry** `id` is its
