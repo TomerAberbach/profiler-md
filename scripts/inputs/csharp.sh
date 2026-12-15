@@ -54,6 +54,18 @@ capture_allocations() {
     dotnet "$app_dll"
 }
 
+# capture_fn for emit: $1=out  $2=side
+capture_gcdump() {
+  local out=$1 side=$2
+  local build="$WORKDIR/csharp-heap"
+  fresh_run_dir "$build" "$assets/Heap.csproj" "$assets/Heap.cs" || return 1
+  dotnet build "$build/Heap.csproj" --configuration Release \
+    -p:NewtonsoftJsonVersion="${NEWTONSOFT_JSON_VERSION[$side]}" || return 1
+
+  notice "Dumping the Newtonsoft.Json heap using dotnet-gcdump ($side)"
+  dump_dotnet_heap "$out" "$build/bin/Release/net8.0/Store.dll"
+}
+
 DOTNET_10_IMAGE="mcr.microsoft.com/dotnet/sdk:10.0.405"
 # The first dotnet-trace with collect-linux needs the .NET 10 runtime.
 DOTNET_10_TRACE_VERSION="10.0.750501"
@@ -107,6 +119,8 @@ for side in base current; do
     copy_from_run profile.nettrace run_dotnet_trace "$side"
   try emit "$prefix.alloc.$side.nettrace" capture_allocations "$side"
   try emit "$prefix.collect-linux.$side.nettrace" capture_collect_linux "$side"
+  try emit "$GENERATED_INPUTS/csharp.dotnet-gcdump.$side.gcdump" \
+    capture_gcdump "$side"
 done
 
 verify_pairs

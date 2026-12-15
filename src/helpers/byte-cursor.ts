@@ -87,6 +87,10 @@ export class ByteCursor {
     )
   }
 
+  public float32(): number {
+    return this.#view.getFloat32(this.skip(4), true)
+  }
+
   /** Reads an unsigned LEB128 integer of at most 32 bits. */
   public varUint32(): number {
     let value = 0

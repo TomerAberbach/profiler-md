@@ -40,12 +40,26 @@ run_dotnet_trace() {
     dotnet "$app_dll"
 }
 
+# capture_fn for emit: $1=out  $2=side
+capture_gcdump() {
+  local out=$1 side=$2
+  local build="$WORKDIR/fsharp-heap"
+  fresh_run_dir "$build" "$assets/Heap.fsproj" "$assets/Heap.fs" || return 1
+  dotnet build "$build/Heap.fsproj" --configuration Release \
+    -p:ArguVersion="${ARGU_VERSION[$side]}" || return 1
+
+  notice "Dumping the Argu heap using dotnet-gcdump ($side)"
+  dump_dotnet_heap "$out" "$build/bin/Release/net8.0/Inventory.dll"
+}
+
 for side in base current; do
   prefix="$GENERATED_INPUTS/fsharp.dotnet-trace"
   try emit "$prefix.$side.speedscope.json" \
     copy_from_run profile.speedscope.json run_dotnet_trace "$side"
   try emit "$prefix.$side.nettrace" \
     copy_from_run profile.nettrace run_dotnet_trace "$side"
+  try emit "$GENERATED_INPUTS/fsharp.dotnet-gcdump.$side.gcdump" \
+    capture_gcdump "$side"
 done
 
 verify_pairs
