@@ -1,0 +1,1439 @@
+[0.007s][info][gc,init] CardTable entry size: 512
+[0.007s][info][gc     ] Using G1
+[0.009s][info][gc,init] Version: 21.0.11+10-LTS (release)
+[0.009s][info][gc,init] CPUs: 10 total, 10 available
+[0.009s][info][gc,init] Memory: 32768M
+[0.009s][info][gc,init] Large Page Support: Disabled
+[0.009s][info][gc,init] NUMA Support: Disabled
+[0.009s][info][gc,init] Compressed Oops: Enabled (Zero based)
+[0.009s][info][gc,init] Heap Region Size: 1M
+[0.009s][info][gc,init] Heap Min Capacity: 8M
+[0.009s][info][gc,init] Heap Initial Capacity: 400M
+[0.009s][info][gc,init] Heap Max Capacity: 400M
+[0.009s][info][gc,init] Pre-touch: Disabled
+[0.009s][info][gc,init] Parallel Workers: 9
+[0.009s][info][gc,init] Concurrent Workers: 2
+[0.009s][info][gc,init] Concurrent Refinement Workers: 9
+[0.009s][info][gc,init] Periodic GC: Disabled
+[0.013s][info][gc,metaspace] CDS archive(s) mapped at: [0x0000007000000000-0x0000007000cfc000-0x0000007000cfc000), size 13615104, SharedBaseAddress: 0x0000007000000000, ArchiveRelocationMode: 1.
+[0.013s][info][gc,metaspace] Compressed class space mapped at: 0x0000007001000000-0x0000007041000000, reserved size: 1073741824
+[0.014s][info][gc,metaspace] Narrow klass base: 0x0000007000000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[0.418s][info][safepoint   ] Safepoint "ICBufferFull", Time since last: 400187584 ns, Reaching safepoint: 2250 ns, Cleanup: 63125 ns, At safepoint: 1000 ns, Leaving safepoint: 500 ns, Total: 66875 ns
+[0.585s][info][gc,start    ] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[0.586s][info][gc,task     ] GC(0) Using 9 workers of 9 for evacuation
+[0.603s][info][gc,phases   ] GC(0)   Pre Evacuate Collection Set: 0.20ms
+[0.603s][info][gc,phases   ] GC(0)   Merge Heap Roots: 0.16ms
+[0.603s][info][gc,phases   ] GC(0)   Evacuate Collection Set: 16.43ms
+[0.603s][info][gc,phases   ] GC(0)   Post Evacuate Collection Set: 0.62ms
+[0.604s][info][gc,phases   ] GC(0)   Other: 0.66ms
+[0.604s][info][gc,heap     ] GC(0) Eden regions: 23->0(41)
+[0.604s][info][gc,heap     ] GC(0) Survivor regions: 0->3(3)
+[0.604s][info][gc,heap     ] GC(0) Old regions: 2->3
+[0.604s][info][gc,heap     ] GC(0) Humongous regions: 0->0
+[0.604s][info][gc,metaspace] GC(0) Metaspace: 8807K(8960K)->8807K(8960K) NonClass: 7661K(7744K)->7661K(7744K) Class: 1145K(1216K)->1145K(1216K)
+[0.604s][info][gc          ] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->4M(400M) 19.343ms
+[0.604s][info][gc,cpu      ] GC(0) User=0.01s Sys=0.00s Real=0.02s
+[0.604s][info][safepoint   ] Safepoint "G1CollectForAllocation", Time since last: 167069666 ns, Reaching safepoint: 29084 ns, Cleanup: 75000 ns, At safepoint: 19381000 ns, Leaving safepoint: 6791 ns, Total: 19491875 ns
+[0.676s][info][gc,start    ] GC(1) Pause Young (Normal) (G1 Evacuation Pause)
+[0.676s][info][gc,task     ] GC(1) Using 9 workers of 9 for evacuation
+[0.684s][info][gc,phases   ] GC(1)   Pre Evacuate Collection Set: 0.11ms
+[0.684s][info][gc,phases   ] GC(1)   Merge Heap Roots: 0.05ms
+[0.684s][info][gc,phases   ] GC(1)   Evacuate Collection Set: 7.48ms
+[0.684s][info][gc,phases   ] GC(1)   Post Evacuate Collection Set: 0.26ms
+[0.684s][info][gc,phases   ] GC(1)   Other: 0.09ms
+[0.684s][info][gc,heap     ] GC(1) Eden regions: 41->0(39)
+[0.684s][info][gc,heap     ] GC(1) Survivor regions: 3->6(6)
+[0.684s][info][gc,heap     ] GC(1) Old regions: 3->18
+[0.684s][info][gc,heap     ] GC(1) Humongous regions: 1->1
+[0.684s][info][gc,metaspace] GC(1) Metaspace: 8807K(8960K)->8807K(8960K) NonClass: 7662K(7744K)->7662K(7744K) Class: 1145K(1216K)->1145K(1216K)
+[0.684s][info][gc          ] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 46M->23M(400M) 8.380ms
+[0.684s][info][gc,cpu      ] GC(1) User=0.03s Sys=0.01s Real=0.01s
+[0.684s][info][safepoint   ] Safepoint "G1CollectForAllocation", Time since last: 71446125 ns, Reaching safepoint: 5334 ns, Cleanup: 36583 ns, At safepoint: 8424000 ns, Leaving safepoint: 3208 ns, Total: 8469125 ns
+[0.711s][info][gc,start    ] GC(2) Pause Young (Normal) (G1 Evacuation Pause)
+[0.711s][info][gc,task     ] GC(2) Using 9 workers of 9 for evacuation
+[0.720s][info][gc,phases   ] GC(2)   Pre Evacuate Collection Set: 0.15ms
+[0.720s][info][gc,phases   ] GC(2)   Merge Heap Roots: 0.07ms
+[0.720s][info][gc,phases   ] GC(2)   Evacuate Collection Set: 8.36ms
+[0.720s][info][gc,phases   ] GC(2)   Post Evacuate Collection Set: 0.12ms
+[0.720s][info][gc,phases   ] GC(2)   Other: 0.13ms
+[0.720s][info][gc,heap     ] GC(2) Eden regions: 39->0(46)
+[0.720s][info][gc,heap     ] GC(2) Survivor regions: 6->6(6)
+[0.720s][info][gc,heap     ] GC(2) Old regions: 18->37
+[0.720s][info][gc,heap     ] GC(2) Humongous regions: 2->2
+[0.720s][info][gc,metaspace] GC(2) Metaspace: 8807K(8960K)->8807K(8960K) NonClass: 7662K(7744K)->7662K(7744K) Class: 1145K(1216K)->1145K(1216K)
+[0.720s][info][gc          ] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 63M->43M(400M) 9.088ms
+[0.720s][info][gc,cpu      ] GC(2) User=0.03s Sys=0.00s Real=0.01s
+[0.720s][info][safepoint   ] Safepoint "G1CollectForAllocation", Time since last: 26122167 ns, Reaching safepoint: 5833 ns, Cleanup: 6042 ns, At safepoint: 9128042 ns, Leaving safepoint: 3291 ns, Total: 9143208 ns
+[0.867s][info][gc,start    ] GC(3) Pause Young (Normal) (G1 Evacuation Pause)
+[0.867s][info][gc,task     ] GC(3) Using 9 workers of 9 for evacuation
+[0.875s][info][gc,phases   ] GC(3)   Pre Evacuate Collection Set: 0.10ms
+[0.875s][info][gc,phases   ] GC(3)   Merge Heap Roots: 0.10ms
+[0.875s][info][gc,phases   ] GC(3)   Evacuate Collection Set: 7.49ms
+[0.875s][info][gc,phases   ] GC(3)   Post Evacuate Collection Set: 0.39ms
+[0.875s][info][gc,phases   ] GC(3)   Other: 0.07ms
+[0.875s][info][gc,heap     ] GC(3) Eden regions: 45->0(57)
+[0.875s][info][gc,heap     ] GC(3) Survivor regions: 6->7(7)
+[0.875s][info][gc,heap     ] GC(3) Old regions: 37->57
+[0.875s][info][gc,heap     ] GC(3) Humongous regions: 4->4
+[0.875s][info][gc,metaspace] GC(3) Metaspace: 8807K(8960K)->8807K(8960K) NonClass: 7662K(7744K)->7662K(7744K) Class: 1145K(1216K)->1145K(1216K)
+[0.875s][info][gc          ] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 90M->66M(400M) 8.558ms
+[0.875s][info][gc,cpu      ] GC(3) User=0.03s Sys=0.01s Real=0.01s
+[0.875s][info][safepoint   ] Safepoint "G1CollectForAllocation", Time since last: 146883709 ns, Reaching safepoint: 2791 ns, Cleanup: 2667 ns, At safepoint: 8592667 ns, Leaving safepoint: 4208 ns, Total: 8602333 ns
+[0.952s][info][gc,start    ] GC(4) Pause Full (System.gc())
+[0.952s][info][gc,task     ] GC(4) Using 9 workers of 9 for full compaction
+[0.952s][info][gc,phases,start] GC(4) Phase 1: Mark live objects
+[0.976s][info][gc,phases      ] GC(4) Phase 1: Mark live objects 24.490ms
+[0.977s][info][gc,phases,start] GC(4) Phase 2: Prepare compaction
+[0.980s][info][gc,phases      ] GC(4) Phase 2: Prepare compaction 3.155ms
+[0.980s][info][gc,phases,start] GC(4) Phase 3: Adjust pointers
+[0.989s][info][gc,phases      ] GC(4) Phase 3: Adjust pointers 9.205ms
+[0.989s][info][gc,phases,start] GC(4) Phase 4: Compact heap
+[1.000s][info][gc,phases      ] GC(4) Phase 4: Compact heap 10.960ms
+[1.000s][info][gc,phases,start] GC(4) Phase 5: Reset Metadata
+[1.003s][info][gc,phases      ] GC(4) Phase 5: Reset Metadata 3.065ms
+[1.004s][info][gc,heap        ] GC(4) Eden regions: 52->0(64)
+[1.004s][info][gc,heap        ] GC(4) Survivor regions: 7->0(7)
+[1.004s][info][gc,heap        ] GC(4) Old regions: 57->85
+[1.004s][info][gc,heap        ] GC(4) Humongous regions: 7->3
+[1.004s][info][gc,metaspace   ] GC(4) Metaspace: 8817K(8960K)->8817K(8960K) NonClass: 7671K(7744K)->7671K(7744K) Class: 1146K(1216K)->1146K(1216K)
+[1.004s][info][gc             ] GC(4) Pause Full (System.gc()) 121M->83M(294M) 52.289ms
+[1.004s][info][gc,cpu         ] GC(4) User=0.15s Sys=0.01s Real=0.05s
+[1.004s][info][safepoint      ] Safepoint "G1CollectFull", Time since last: 76495542 ns, Reaching safepoint: 4333 ns, Cleanup: 15417 ns, At safepoint: 52323458 ns, Leaving safepoint: 3417 ns, Total: 52346625 ns
+[1.210s][info][gc,start       ] GC(5) Pause Young (Normal) (G1 Evacuation Pause)
+[1.210s][info][gc,task        ] GC(5) Using 8 workers of 9 for evacuation
+[1.218s][info][gc,phases      ] GC(5)   Pre Evacuate Collection Set: 0.42ms
+[1.218s][info][gc,phases      ] GC(5)   Merge Heap Roots: 0.03ms
+[1.218s][info][gc,phases      ] GC(5)   Evacuate Collection Set: 6.73ms
+[1.218s][info][gc,phases      ] GC(5)   Post Evacuate Collection Set: 0.32ms
+[1.218s][info][gc,phases      ] GC(5)   Other: 0.04ms
+[1.218s][info][gc,heap        ] GC(5) Eden regions: 66->0(95)
+[1.218s][info][gc,heap        ] GC(5) Survivor regions: 0->2(9)
+[1.218s][info][gc,heap        ] GC(5) Old regions: 85->85
+[1.218s][info][gc,heap        ] GC(5) Humongous regions: 4->4
+[1.218s][info][gc,metaspace   ] GC(5) Metaspace: 11928K(12160K)->11928K(12160K) NonClass: 10385K(10496K)->10385K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.218s][info][gc             ] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 150M->86M(294M) 7.733ms
+[1.218s][info][gc,cpu         ] GC(5) User=0.00s Sys=0.00s Real=0.00s
+[1.218s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 205868541 ns, Reaching safepoint: 86084 ns, Cleanup: 41208 ns, At safepoint: 7773250 ns, Leaving safepoint: 15042 ns, Total: 7915584 ns
+[1.283s][info][gc,start       ] GC(6) Pause Young (Normal) (G1 Evacuation Pause)
+[1.283s][info][gc,task        ] GC(6) Using 7 workers of 9 for evacuation
+[1.285s][info][gc,phases      ] GC(6)   Pre Evacuate Collection Set: 0.06ms
+[1.285s][info][gc,phases      ] GC(6)   Merge Heap Roots: 0.04ms
+[1.285s][info][gc,phases      ] GC(6)   Evacuate Collection Set: 1.17ms
+[1.285s][info][gc,phases      ] GC(6)   Post Evacuate Collection Set: 0.29ms
+[1.285s][info][gc,phases      ] GC(6)   Other: 0.05ms
+[1.285s][info][gc,heap        ] GC(6) Eden regions: 95->0(169)
+[1.285s][info][gc,heap        ] GC(6) Survivor regions: 2->2(13)
+[1.285s][info][gc,heap        ] GC(6) Old regions: 85->85
+[1.285s][info][gc,heap        ] GC(6) Humongous regions: 6->6
+[1.285s][info][gc,metaspace   ] GC(6) Metaspace: 11932K(12160K)->11932K(12160K) NonClass: 10390K(10496K)->10390K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.285s][info][gc             ] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 183M->87M(294M) 1.941ms
+[1.285s][info][gc,cpu         ] GC(6) User=0.01s Sys=0.00s Real=0.00s
+[1.285s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 65501666 ns, Reaching safepoint: 58042 ns, Cleanup: 22375 ns, At safepoint: 2001875 ns, Leaving safepoint: 17625 ns, Total: 2099917 ns
+[1.392s][info][gc,start       ] GC(7) Pause Young (Normal) (G1 Evacuation Pause)
+[1.392s][info][gc,task        ] GC(7) Using 7 workers of 9 for evacuation
+[1.395s][info][gc,phases      ] GC(7)   Pre Evacuate Collection Set: 0.35ms
+[1.395s][info][gc,phases      ] GC(7)   Merge Heap Roots: 0.22ms
+[1.395s][info][gc,phases      ] GC(7)   Evacuate Collection Set: 2.30ms
+[1.395s][info][gc,phases      ] GC(7)   Post Evacuate Collection Set: 0.33ms
+[1.395s][info][gc,phases      ] GC(7)   Other: 0.11ms
+[1.395s][info][gc,heap        ] GC(7) Eden regions: 169->0(171)
+[1.395s][info][gc,heap        ] GC(7) Survivor regions: 2->3(22)
+[1.395s][info][gc,heap        ] GC(7) Old regions: 85->85
+[1.395s][info][gc,heap        ] GC(7) Humongous regions: 9->9
+[1.395s][info][gc,metaspace   ] GC(7) Metaspace: 11941K(12160K)->11941K(12160K) NonClass: 10398K(10496K)->10398K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.395s][info][gc             ] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 259M->92M(294M) 3.748ms
+[1.395s][info][gc,cpu         ] GC(7) User=0.00s Sys=0.01s Real=0.00s
+[1.395s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 105763542 ns, Reaching safepoint: 345833 ns, Cleanup: 19458 ns, At safepoint: 3814667 ns, Leaving safepoint: 20458 ns, Total: 4200416 ns
+[1.548s][info][gc,start       ] GC(8) Pause Young (Normal) (G1 Evacuation Pause)
+[1.548s][info][gc,task        ] GC(8) Using 7 workers of 9 for evacuation
+[1.550s][info][gc,phases      ] GC(8)   Pre Evacuate Collection Set: 0.05ms
+[1.550s][info][gc,phases      ] GC(8)   Merge Heap Roots: 0.04ms
+[1.550s][info][gc,phases      ] GC(8)   Evacuate Collection Set: 0.99ms
+[1.550s][info][gc,phases      ] GC(8)   Post Evacuate Collection Set: 0.28ms
+[1.550s][info][gc,phases      ] GC(8)   Other: 0.05ms
+[1.550s][info][gc,heap        ] GC(8) Eden regions: 171->0(174)
+[1.550s][info][gc,heap        ] GC(8) Survivor regions: 3->2(22)
+[1.550s][info][gc,heap        ] GC(8) Old regions: 85->85
+[1.550s][info][gc,heap        ] GC(8) Humongous regions: 13->13
+[1.550s][info][gc,metaspace   ] GC(8) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10399K(10496K)->10399K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.550s][info][gc             ] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 267M->94M(294M) 1.746ms
+[1.550s][info][gc,cpu         ] GC(8) User=0.00s Sys=0.00s Real=0.01s
+[1.550s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 152772709 ns, Reaching safepoint: 133791 ns, Cleanup: 14792 ns, At safepoint: 1802542 ns, Leaving safepoint: 19500 ns, Total: 1970625 ns
+[1.654s][info][gc,start       ] GC(9) Pause Young (Normal) (G1 Evacuation Pause)
+[1.655s][info][gc,task        ] GC(9) Using 7 workers of 9 for evacuation
+[1.660s][info][gc,phases      ] GC(9)   Pre Evacuate Collection Set: 0.18ms
+[1.660s][info][gc,phases      ] GC(9)   Merge Heap Roots: 0.14ms
+[1.660s][info][gc,phases      ] GC(9)   Evacuate Collection Set: 4.73ms
+[1.660s][info][gc,phases      ] GC(9)   Post Evacuate Collection Set: 0.32ms
+[1.660s][info][gc,phases      ] GC(9)   Other: 0.08ms
+[1.660s][info][gc,heap        ] GC(9) Eden regions: 174->0(173)
+[1.660s][info][gc,heap        ] GC(9) Survivor regions: 2->3(22)
+[1.660s][info][gc,heap        ] GC(9) Old regions: 85->85
+[1.660s][info][gc,heap        ] GC(9) Humongous regions: 16->16
+[1.660s][info][gc,metaspace   ] GC(9) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.660s][info][gc             ] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 271M->99M(294M) 5.840ms
+[1.660s][info][gc,cpu         ] GC(9) User=0.01s Sys=0.00s Real=0.01s
+[1.660s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 104157625 ns, Reaching safepoint: 110416 ns, Cleanup: 19375 ns, At safepoint: 5951209 ns, Leaving safepoint: 16208 ns, Total: 6097208 ns
+[1.775s][info][gc,start       ] GC(10) Pause Young (Normal) (G1 Evacuation Pause)
+[1.775s][info][gc,task        ] GC(10) Using 7 workers of 9 for evacuation
+[1.777s][info][gc,phases      ] GC(10)   Pre Evacuate Collection Set: 0.12ms
+[1.777s][info][gc,phases      ] GC(10)   Merge Heap Roots: 0.16ms
+[1.777s][info][gc,phases      ] GC(10)   Evacuate Collection Set: 0.98ms
+[1.777s][info][gc,phases      ] GC(10)   Post Evacuate Collection Set: 0.33ms
+[1.777s][info][gc,phases      ] GC(10)   Other: 0.08ms
+[1.777s][info][gc,heap        ] GC(10) Eden regions: 173->0(171)
+[1.777s][info][gc,heap        ] GC(10) Survivor regions: 3->2(22)
+[1.777s][info][gc,heap        ] GC(10) Old regions: 85->85
+[1.777s][info][gc,heap        ] GC(10) Humongous regions: 20->20
+[1.777s][info][gc,metaspace   ] GC(10) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.777s][info][gc             ] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 276M->102M(294M) 1.868ms
+[1.777s][info][gc,cpu         ] GC(10) User=0.01s Sys=0.01s Real=0.00s
+[1.777s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 114490083 ns, Reaching safepoint: 32834 ns, Cleanup: 4458 ns, At safepoint: 1902083 ns, Leaving safepoint: 9625 ns, Total: 1949000 ns
+[1.914s][info][gc,start       ] GC(11) Pause Young (Normal) (G1 Evacuation Pause)
+[1.915s][info][gc,task        ] GC(11) Using 7 workers of 9 for evacuation
+[1.918s][info][gc,phases      ] GC(11)   Pre Evacuate Collection Set: 0.28ms
+[1.918s][info][gc,phases      ] GC(11)   Merge Heap Roots: 0.13ms
+[1.918s][info][gc,phases      ] GC(11)   Evacuate Collection Set: 2.76ms
+[1.918s][info][gc,phases      ] GC(11)   Post Evacuate Collection Set: 0.11ms
+[1.918s][info][gc,phases      ] GC(11)   Other: 0.07ms
+[1.918s][info][gc,heap        ] GC(11) Eden regions: 171->0(166)
+[1.918s][info][gc,heap        ] GC(11) Survivor regions: 2->4(22)
+[1.918s][info][gc,heap        ] GC(11) Old regions: 85->85
+[1.918s][info][gc,heap        ] GC(11) Humongous regions: 23->23
+[1.918s][info][gc,metaspace   ] GC(11) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[1.918s][info][gc             ] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 276M->106M(294M) 4.024ms
+[1.918s][info][gc,cpu         ] GC(11) User=0.00s Sys=0.00s Real=0.00s
+[1.918s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 137134042 ns, Reaching safepoint: 71458 ns, Cleanup: 8834 ns, At safepoint: 4067208 ns, Leaving safepoint: 5750 ns, Total: 4153250 ns
+[2.023s][info][gc,start       ] GC(12) Pause Young (Normal) (G1 Evacuation Pause)
+[2.023s][info][gc,task        ] GC(12) Using 7 workers of 9 for evacuation
+[2.024s][info][gc,phases      ] GC(12)   Pre Evacuate Collection Set: 0.05ms
+[2.025s][info][gc,phases      ] GC(12)   Merge Heap Roots: 0.03ms
+[2.025s][info][gc,phases      ] GC(12)   Evacuate Collection Set: 1.00ms
+[2.025s][info][gc,phases      ] GC(12)   Post Evacuate Collection Set: 0.28ms
+[2.025s][info][gc,phases      ] GC(12)   Other: 0.05ms
+[2.025s][info][gc,heap        ] GC(12) Eden regions: 166->0(164)
+[2.025s][info][gc,heap        ] GC(12) Survivor regions: 4->2(22)
+[2.025s][info][gc,heap        ] GC(12) Old regions: 85->85
+[2.025s][info][gc,heap        ] GC(12) Humongous regions: 27->27
+[2.025s][info][gc,metaspace   ] GC(12) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.025s][info][gc             ] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 276M->108M(294M) 1.732ms
+[2.025s][info][gc,cpu         ] GC(12) User=0.00s Sys=0.00s Real=0.00s
+[2.025s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 104822833 ns, Reaching safepoint: 62625 ns, Cleanup: 11542 ns, At safepoint: 1787083 ns, Leaving safepoint: 17417 ns, Total: 1878667 ns
+[2.123s][info][gc,start       ] GC(13) Pause Young (Normal) (G1 Evacuation Pause)
+[2.123s][info][gc,task        ] GC(13) Using 7 workers of 9 for evacuation
+[2.127s][info][gc,phases      ] GC(13)   Pre Evacuate Collection Set: 0.16ms
+[2.127s][info][gc,phases      ] GC(13)   Merge Heap Roots: 0.28ms
+[2.127s][info][gc,phases      ] GC(13)   Evacuate Collection Set: 2.94ms
+[2.127s][info][gc,phases      ] GC(13)   Post Evacuate Collection Set: 0.34ms
+[2.127s][info][gc,phases      ] GC(13)   Other: 0.08ms
+[2.127s][info][gc,heap        ] GC(13) Eden regions: 164->0(160)
+[2.127s][info][gc,heap        ] GC(13) Survivor regions: 2->3(21)
+[2.127s][info][gc,heap        ] GC(13) Old regions: 85->85
+[2.127s][info][gc,heap        ] GC(13) Humongous regions: 30->30
+[2.127s][info][gc,metaspace   ] GC(13) Metaspace: 11942K(12160K)->11942K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.127s][info][gc             ] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 275M->112M(294M) 4.197ms
+[2.127s][info][gc,cpu         ] GC(13) User=0.01s Sys=0.00s Real=0.00s
+[2.127s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 98001000 ns, Reaching safepoint: 300875 ns, Cleanup: 14917 ns, At safepoint: 4268333 ns, Leaving safepoint: 23125 ns, Total: 4607250 ns
+[2.259s][info][gc,start       ] GC(14) Pause Young (Normal) (G1 Evacuation Pause)
+[2.259s][info][gc,task        ] GC(14) Using 7 workers of 9 for evacuation
+[2.261s][info][gc,phases      ] GC(14)   Pre Evacuate Collection Set: 0.12ms
+[2.261s][info][gc,phases      ] GC(14)   Merge Heap Roots: 0.12ms
+[2.261s][info][gc,phases      ] GC(14)   Evacuate Collection Set: 1.36ms
+[2.261s][info][gc,phases      ] GC(14)   Post Evacuate Collection Set: 0.27ms
+[2.261s][info][gc,phases      ] GC(14)   Other: 0.05ms
+[2.261s][info][gc,heap        ] GC(14) Eden regions: 160->0(156)
+[2.261s][info][gc,heap        ] GC(14) Survivor regions: 3->4(21)
+[2.261s][info][gc,heap        ] GC(14) Old regions: 85->85
+[2.261s][info][gc,heap        ] GC(14) Humongous regions: 33->33
+[2.261s][info][gc,metaspace   ] GC(14) Metaspace: 11943K(12160K)->11943K(12160K) NonClass: 10400K(10496K)->10400K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.261s][info][gc             ] GC(14) Pause Young (Normal) (G1 Evacuation Pause) 275M->116M(294M) 2.281ms
+[2.261s][info][gc,cpu         ] GC(14) User=0.01s Sys=0.00s Real=0.01s
+[2.261s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 128606750 ns, Reaching safepoint: 2589958 ns, Cleanup: 6250 ns, At safepoint: 2346042 ns, Leaving safepoint: 9333 ns, Total: 4951583 ns
+[2.343s][info][gc,start       ] GC(15) Pause Young (Normal) (G1 Evacuation Pause)
+[2.343s][info][gc,task        ] GC(15) Using 7 workers of 9 for evacuation
+[2.345s][info][gc,phases      ] GC(15)   Pre Evacuate Collection Set: 0.08ms
+[2.345s][info][gc,phases      ] GC(15)   Merge Heap Roots: 0.03ms
+[2.345s][info][gc,phases      ] GC(15)   Evacuate Collection Set: 1.40ms
+[2.345s][info][gc,phases      ] GC(15)   Post Evacuate Collection Set: 0.45ms
+[2.345s][info][gc,phases      ] GC(15)   Other: 0.05ms
+[2.345s][info][gc,heap        ] GC(15) Eden regions: 156->0(152)
+[2.345s][info][gc,heap        ] GC(15) Survivor regions: 4->5(20)
+[2.345s][info][gc,heap        ] GC(15) Old regions: 85->85
+[2.345s][info][gc,heap        ] GC(15) Humongous regions: 36->36
+[2.345s][info][gc,metaspace   ] GC(15) Metaspace: 11943K(12160K)->11943K(12160K) NonClass: 10401K(10496K)->10401K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.345s][info][gc             ] GC(15) Pause Young (Normal) (G1 Evacuation Pause) 275M->120M(294M) 2.590ms
+[2.345s][info][gc,cpu         ] GC(15) User=0.01s Sys=0.00s Real=0.00s
+[2.345s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 81731167 ns, Reaching safepoint: 3708 ns, Cleanup: 11209 ns, At safepoint: 2648833 ns, Leaving safepoint: 1625 ns, Total: 2665375 ns
+[2.428s][info][gc,start       ] GC(16) Pause Young (Normal) (G1 Evacuation Pause)
+[2.428s][info][gc,task        ] GC(16) Using 7 workers of 9 for evacuation
+[2.434s][info][gc,phases      ] GC(16)   Pre Evacuate Collection Set: 0.19ms
+[2.434s][info][gc,phases      ] GC(16)   Merge Heap Roots: 0.15ms
+[2.434s][info][gc,phases      ] GC(16)   Evacuate Collection Set: 5.04ms
+[2.434s][info][gc,phases      ] GC(16)   Post Evacuate Collection Set: 0.30ms
+[2.434s][info][gc,phases      ] GC(16)   Other: 0.08ms
+[2.434s][info][gc,heap        ] GC(16) Eden regions: 152->0(151)
+[2.434s][info][gc,heap        ] GC(16) Survivor regions: 5->2(20)
+[2.434s][info][gc,heap        ] GC(16) Old regions: 85->85
+[2.434s][info][gc,heap        ] GC(16) Humongous regions: 40->40
+[2.434s][info][gc,metaspace   ] GC(16) Metaspace: 11944K(12160K)->11944K(12160K) NonClass: 10401K(10496K)->10401K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.434s][info][gc             ] GC(16) Pause Young (Normal) (G1 Evacuation Pause) 276M->121M(294M) 6.148ms
+[2.434s][info][gc,cpu         ] GC(16) User=0.00s Sys=0.00s Real=0.01s
+[2.434s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 82466750 ns, Reaching safepoint: 85750 ns, Cleanup: 15833 ns, At safepoint: 6216875 ns, Leaving safepoint: 19125 ns, Total: 6337583 ns
+[2.529s][info][gc,start       ] GC(17) Pause Young (Normal) (G1 Evacuation Pause)
+[2.529s][info][gc,task        ] GC(17) Using 7 workers of 9 for evacuation
+[2.532s][info][gc,phases      ] GC(17)   Pre Evacuate Collection Set: 0.60ms
+[2.532s][info][gc,phases      ] GC(17)   Merge Heap Roots: 0.16ms
+[2.532s][info][gc,phases      ] GC(17)   Evacuate Collection Set: 1.66ms
+[2.532s][info][gc,phases      ] GC(17)   Post Evacuate Collection Set: 0.57ms
+[2.532s][info][gc,phases      ] GC(17)   Other: 0.08ms
+[2.532s][info][gc,heap        ] GC(17) Eden regions: 151->0(148)
+[2.532s][info][gc,heap        ] GC(17) Survivor regions: 2->2(20)
+[2.532s][info][gc,heap        ] GC(17) Old regions: 85->85
+[2.532s][info][gc,heap        ] GC(17) Humongous regions: 43->43
+[2.532s][info][gc,metaspace   ] GC(17) Metaspace: 11944K(12160K)->11944K(12160K) NonClass: 10401K(10496K)->10401K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.533s][info][gc             ] GC(17) Pause Young (Normal) (G1 Evacuation Pause) 275M->125M(294M) 3.500ms
+[2.533s][info][gc,cpu         ] GC(17) User=0.00s Sys=0.00s Real=0.01s
+[2.533s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 94704250 ns, Reaching safepoint: 109750 ns, Cleanup: 19792 ns, At safepoint: 3569167 ns, Leaving safepoint: 16958 ns, Total: 3715667 ns
+[2.623s][info][gc,start       ] GC(18) Pause Young (Normal) (G1 Evacuation Pause)
+[2.624s][info][gc,task        ] GC(18) Using 7 workers of 9 for evacuation
+[2.626s][info][gc,phases      ] GC(18)   Pre Evacuate Collection Set: 0.19ms
+[2.626s][info][gc,phases      ] GC(18)   Merge Heap Roots: 0.10ms
+[2.626s][info][gc,phases      ] GC(18)   Evacuate Collection Set: 2.11ms
+[2.626s][info][gc,phases      ] GC(18)   Post Evacuate Collection Set: 0.19ms
+[2.626s][info][gc,phases      ] GC(18)   Other: 0.14ms
+[2.626s][info][gc,heap        ] GC(18) Eden regions: 148->0(144)
+[2.626s][info][gc,heap        ] GC(18) Survivor regions: 2->3(19)
+[2.626s][info][gc,heap        ] GC(18) Old regions: 85->85
+[2.627s][info][gc,heap        ] GC(18) Humongous regions: 46->46
+[2.627s][info][gc,metaspace   ] GC(18) Metaspace: 11944K(12160K)->11944K(12160K) NonClass: 10402K(10496K)->10402K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.627s][info][gc             ] GC(18) Pause Young (Normal) (G1 Evacuation Pause) 276M->128M(294M) 3.135ms
+[2.627s][info][gc,cpu         ] GC(18) User=0.01s Sys=0.00s Real=0.00s
+[2.627s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 90771000 ns, Reaching safepoint: 68292 ns, Cleanup: 6541 ns, At safepoint: 3228292 ns, Leaving safepoint: 15083 ns, Total: 3318208 ns
+[2.665s][info][gc,start       ] GC(19) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[2.666s][info][gc,task        ] GC(19) Using 7 workers of 9 for evacuation
+[2.668s][info][gc,phases      ] GC(19)   Pre Evacuate Collection Set: 0.20ms
+[2.668s][info][gc,phases      ] GC(19)   Merge Heap Roots: 0.06ms
+[2.668s][info][gc,phases      ] GC(19)   Evacuate Collection Set: 1.80ms
+[2.668s][info][gc,phases      ] GC(19)   Post Evacuate Collection Set: 0.32ms
+[2.668s][info][gc,phases      ] GC(19)   Other: 0.10ms
+[2.668s][info][gc,heap        ] GC(19) Eden regions: 84->0(141)
+[2.668s][info][gc,heap        ] GC(19) Survivor regions: 3->5(19)
+[2.668s][info][gc,heap        ] GC(19) Old regions: 85->85
+[2.668s][info][gc,heap        ] GC(19) Humongous regions: 47->47
+[2.668s][info][gc,metaspace   ] GC(19) Metaspace: 11944K(12160K)->11944K(12160K) NonClass: 10402K(10496K)->10402K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.668s][info][gc             ] GC(19) Pause Young (Concurrent Start) (G1 Humongous Allocation) 213M->132M(294M) 3.052ms
+[2.668s][info][gc,cpu         ] GC(19) User=0.01s Sys=0.00s Real=0.00s
+[2.668s][info][gc             ] GC(20) Concurrent Undo Cycle
+[2.668s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 38569250 ns, Reaching safepoint: 6292 ns, Cleanup: 9750 ns, At safepoint: 3092917 ns, Leaving safepoint: 9375 ns, Total: 3118334 ns
+[2.668s][info][gc,marking     ] GC(20) Concurrent Clear Claimed Marks
+[2.668s][info][gc,marking     ] GC(20) Concurrent Clear Claimed Marks 0.040ms
+[2.668s][info][gc,marking     ] GC(20) Concurrent Cleanup for Next Mark
+[2.669s][info][gc,marking     ] GC(20) Concurrent Cleanup for Next Mark 0.090ms
+[2.669s][info][gc             ] GC(20) Concurrent Undo Cycle 0.268ms
+[2.710s][info][gc,start       ] GC(21) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[2.710s][info][gc,task        ] GC(21) Using 7 workers of 9 for evacuation
+[2.718s][info][gc,phases      ] GC(21)   Pre Evacuate Collection Set: 0.15ms
+[2.718s][info][gc,phases      ] GC(21)   Merge Heap Roots: 0.06ms
+[2.718s][info][gc,phases      ] GC(21)   Evacuate Collection Set: 7.08ms
+[2.718s][info][gc,phases      ] GC(21)   Post Evacuate Collection Set: 0.36ms
+[2.718s][info][gc,phases      ] GC(21)   Other: 0.07ms
+[2.718s][info][gc,heap        ] GC(21) Eden regions: 51->0(139)
+[2.718s][info][gc,heap        ] GC(21) Survivor regions: 5->4(19)
+[2.718s][info][gc,heap        ] GC(21) Old regions: 85->87
+[2.718s][info][gc,heap        ] GC(21) Humongous regions: 48->48
+[2.718s][info][gc,metaspace   ] GC(21) Metaspace: 11945K(12160K)->11945K(12160K) NonClass: 10403K(10496K)->10403K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.718s][info][gc             ] GC(21) Pause Young (Concurrent Start) (G1 Humongous Allocation) 183M->133M(294M) 7.927ms
+[2.718s][info][gc,cpu         ] GC(21) User=0.01s Sys=0.01s Real=0.00s
+[2.718s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 41533875 ns, Reaching safepoint: 3291 ns, Cleanup: 2875 ns, At safepoint: 7964250 ns, Leaving safepoint: 3792 ns, Total: 7974208 ns
+[2.718s][info][gc             ] GC(22) Concurrent Mark Cycle
+[2.718s][info][gc,marking     ] GC(22) Concurrent Scan Root Regions
+[2.730s][info][gc,marking     ] GC(22) Concurrent Scan Root Regions 12.368ms
+[2.730s][info][gc,marking     ] GC(22) Concurrent Mark
+[2.730s][info][gc,marking     ] GC(22) Concurrent Mark From Roots
+[2.730s][info][gc,task        ] GC(22) Using 2 workers of 2 for marking
+[2.766s][info][gc,marking     ] GC(22) Concurrent Mark From Roots 35.779ms
+[2.766s][info][gc,marking     ] GC(22) Concurrent Preclean
+[2.766s][info][gc,marking     ] GC(22) Concurrent Preclean 0.019ms
+[2.766s][info][gc,start       ] GC(22) Pause Remark
+[2.768s][info][gc             ] GC(22) Pause Remark 149M->104M(294M) 1.651ms
+[2.768s][info][gc,cpu         ] GC(22) User=0.00s Sys=0.00s Real=0.00s
+[2.768s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 48496958 ns, Reaching safepoint: 62625 ns, Cleanup: 8709 ns, At safepoint: 1775625 ns, Leaving safepoint: 12333 ns, Total: 1859292 ns
+[2.768s][info][gc,marking     ] GC(22) Concurrent Mark 37.790ms
+[2.768s][info][gc,marking     ] GC(22) Concurrent Rebuild Remembered Sets and Scrub Regions
+[2.786s][info][gc,marking     ] GC(22) Concurrent Rebuild Remembered Sets and Scrub Regions 18.033ms
+[2.786s][info][gc,start       ] GC(22) Pause Cleanup
+[2.787s][info][gc             ] GC(22) Pause Cleanup 121M->121M(294M) 0.160ms
+[2.787s][info][gc,cpu         ] GC(22) User=0.00s Sys=0.00s Real=0.00s
+[2.787s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 18155958 ns, Reaching safepoint: 45792 ns, Cleanup: 6042 ns, At safepoint: 199125 ns, Leaving safepoint: 6125 ns, Total: 257084 ns
+[2.787s][info][gc,marking     ] GC(22) Concurrent Clear Claimed Marks
+[2.787s][info][gc,marking     ] GC(22) Concurrent Clear Claimed Marks 0.016ms
+[2.787s][info][gc,marking     ] GC(22) Concurrent Cleanup for Next Mark
+[2.787s][info][gc,marking     ] GC(22) Concurrent Cleanup for Next Mark 0.297ms
+[2.787s][info][gc             ] GC(22) Concurrent Mark Cycle 69.143ms
+[2.848s][info][gc,start       ] GC(23) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[2.848s][info][gc,task        ] GC(23) Using 7 workers of 9 for evacuation
+[2.853s][info][gc,phases      ] GC(23)   Pre Evacuate Collection Set: 0.57ms
+[2.853s][info][gc,phases      ] GC(23)   Merge Heap Roots: 0.10ms
+[2.853s][info][gc,phases      ] GC(23)   Evacuate Collection Set: 3.37ms
+[2.853s][info][gc,phases      ] GC(23)   Post Evacuate Collection Set: 0.37ms
+[2.853s][info][gc,phases      ] GC(23)   Other: 0.08ms
+[2.853s][info][gc,heap        ] GC(23) Eden regions: 139->0(173)
+[2.853s][info][gc,heap        ] GC(23) Survivor regions: 4->3(18)
+[2.853s][info][gc,heap        ] GC(23) Old regions: 87->87
+[2.853s][info][gc,heap        ] GC(23) Humongous regions: 6->6
+[2.853s][info][gc,metaspace   ] GC(23) Metaspace: 11945K(12160K)->11945K(12160K) NonClass: 10403K(10496K)->10403K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[2.853s][info][gc             ] GC(23) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 230M->89M(294M) 4.961ms
+[2.853s][info][gc,cpu         ] GC(23) User=0.01s Sys=0.00s Real=0.01s
+[2.853s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 61476958 ns, Reaching safepoint: 6792 ns, Cleanup: 5458 ns, At safepoint: 5021458 ns, Leaving safepoint: 5917 ns, Total: 5039625 ns
+[2.998s][info][gc,start       ] GC(24) Pause Young (Mixed) (G1 Evacuation Pause)
+[2.998s][info][gc,task        ] GC(24) Using 7 workers of 9 for evacuation
+[3.001s][info][gc,phases      ] GC(24)   Pre Evacuate Collection Set: 0.05ms
+[3.001s][info][gc,phases      ] GC(24)   Merge Heap Roots: 0.04ms
+[3.001s][info][gc,phases      ] GC(24)   Evacuate Collection Set: 2.66ms
+[3.001s][info][gc,phases      ] GC(24)   Post Evacuate Collection Set: 0.45ms
+[3.001s][info][gc,phases      ] GC(24)   Other: 0.04ms
+[3.001s][info][gc,heap        ] GC(24) Eden regions: 173->0(174)
+[3.001s][info][gc,heap        ] GC(24) Survivor regions: 3->2(22)
+[3.001s][info][gc,heap        ] GC(24) Old regions: 87->86
+[3.001s][info][gc,heap        ] GC(24) Humongous regions: 10->10
+[3.001s][info][gc,metaspace   ] GC(24) Metaspace: 11945K(12160K)->11945K(12160K) NonClass: 10403K(10496K)->10403K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.001s][info][gc             ] GC(24) Pause Young (Mixed) (G1 Evacuation Pause) 266M->92M(294M) 3.518ms
+[3.002s][info][gc,cpu         ] GC(24) User=0.01s Sys=0.01s Real=0.01s
+[3.002s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 144723042 ns, Reaching safepoint: 67500 ns, Cleanup: 15333 ns, At safepoint: 3602083 ns, Leaving safepoint: 9000 ns, Total: 3693916 ns
+[3.106s][info][gc,start       ] GC(25) Pause Young (Normal) (G1 Evacuation Pause)
+[3.106s][info][gc,task        ] GC(25) Using 7 workers of 9 for evacuation
+[3.110s][info][gc,phases      ] GC(25)   Pre Evacuate Collection Set: 0.05ms
+[3.110s][info][gc,phases      ] GC(25)   Merge Heap Roots: 0.04ms
+[3.110s][info][gc,phases      ] GC(25)   Evacuate Collection Set: 2.99ms
+[3.110s][info][gc,phases      ] GC(25)   Post Evacuate Collection Set: 0.22ms
+[3.110s][info][gc,phases      ] GC(25)   Other: 0.04ms
+[3.110s][info][gc,heap        ] GC(25) Eden regions: 174->0(175)
+[3.110s][info][gc,heap        ] GC(25) Survivor regions: 2->1(22)
+[3.110s][info][gc,heap        ] GC(25) Old regions: 86->86
+[3.110s][info][gc,heap        ] GC(25) Humongous regions: 14->14
+[3.110s][info][gc,metaspace   ] GC(25) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.110s][info][gc             ] GC(25) Pause Young (Normal) (G1 Evacuation Pause) 270M->95M(294M) 3.520ms
+[3.110s][info][gc,cpu         ] GC(25) User=0.00s Sys=0.00s Real=0.01s
+[3.110s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 104536000 ns, Reaching safepoint: 41625 ns, Cleanup: 10792 ns, At safepoint: 3546583 ns, Leaving safepoint: 4917 ns, Total: 3603917 ns
+[3.217s][info][gc,start       ] GC(26) Pause Young (Normal) (G1 Evacuation Pause)
+[3.217s][info][gc,task        ] GC(26) Using 7 workers of 9 for evacuation
+[3.219s][info][gc,phases      ] GC(26)   Pre Evacuate Collection Set: 0.24ms
+[3.219s][info][gc,phases      ] GC(26)   Merge Heap Roots: 0.07ms
+[3.219s][info][gc,phases      ] GC(26)   Evacuate Collection Set: 1.44ms
+[3.219s][info][gc,phases      ] GC(26)   Post Evacuate Collection Set: 0.25ms
+[3.219s][info][gc,phases      ] GC(26)   Other: 0.07ms
+[3.219s][info][gc,heap        ] GC(26) Eden regions: 175->0(173)
+[3.219s][info][gc,heap        ] GC(26) Survivor regions: 1->2(22)
+[3.219s][info][gc,heap        ] GC(26) Old regions: 86->86
+[3.219s][info][gc,heap        ] GC(26) Humongous regions: 17->17
+[3.219s][info][gc,metaspace   ] GC(26) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.219s][info][gc             ] GC(26) Pause Young (Normal) (G1 Evacuation Pause) 273M->100M(294M) 2.296ms
+[3.219s][info][gc,cpu         ] GC(26) User=0.01s Sys=0.00s Real=0.00s
+[3.219s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 103104500 ns, Reaching safepoint: 3859750 ns, Cleanup: 20833 ns, At safepoint: 2467125 ns, Leaving safepoint: 19042 ns, Total: 6366750 ns
+[3.387s][info][gc,start       ] GC(27) Pause Young (Normal) (G1 Evacuation Pause)
+[3.387s][info][gc,task        ] GC(27) Using 7 workers of 9 for evacuation
+[3.393s][info][gc,phases      ] GC(27)   Pre Evacuate Collection Set: 0.21ms
+[3.393s][info][gc,phases      ] GC(27)   Merge Heap Roots: 0.16ms
+[3.393s][info][gc,phases      ] GC(27)   Evacuate Collection Set: 5.18ms
+[3.393s][info][gc,phases      ] GC(27)   Post Evacuate Collection Set: 0.17ms
+[3.393s][info][gc,phases      ] GC(27)   Other: 0.11ms
+[3.393s][info][gc,heap        ] GC(27) Eden regions: 173->0(170)
+[3.393s][info][gc,heap        ] GC(27) Survivor regions: 2->1(22)
+[3.393s][info][gc,heap        ] GC(27) Old regions: 86->86
+[3.393s][info][gc,heap        ] GC(27) Humongous regions: 21->21
+[3.393s][info][gc,metaspace   ] GC(27) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.393s][info][gc             ] GC(27) Pause Young (Normal) (G1 Evacuation Pause) 277M->103M(294M) 6.097ms
+[3.393s][info][gc,cpu         ] GC(27) User=0.01s Sys=0.01s Real=0.01s
+[3.393s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 167988000 ns, Reaching safepoint: 90708 ns, Cleanup: 5875 ns, At safepoint: 6141167 ns, Leaving safepoint: 18542 ns, Total: 6256292 ns
+[3.506s][info][gc,start       ] GC(28) Pause Young (Normal) (G1 Evacuation Pause)
+[3.506s][info][gc,task        ] GC(28) Using 7 workers of 9 for evacuation
+[3.509s][info][gc,phases      ] GC(28)   Pre Evacuate Collection Set: 0.14ms
+[3.509s][info][gc,phases      ] GC(28)   Merge Heap Roots: 0.05ms
+[3.509s][info][gc,phases      ] GC(28)   Evacuate Collection Set: 2.84ms
+[3.509s][info][gc,phases      ] GC(28)   Post Evacuate Collection Set: 0.20ms
+[3.509s][info][gc,phases      ] GC(28)   Other: 0.05ms
+[3.509s][info][gc,heap        ] GC(28) Eden regions: 170->0(166)
+[3.509s][info][gc,heap        ] GC(28) Survivor regions: 1->2(22)
+[3.509s][info][gc,heap        ] GC(28) Old regions: 86->86
+[3.509s][info][gc,heap        ] GC(28) Humongous regions: 24->24
+[3.509s][info][gc,metaspace   ] GC(28) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.509s][info][gc             ] GC(28) Pause Young (Normal) (G1 Evacuation Pause) 276M->107M(294M) 3.476ms
+[3.509s][info][gc,cpu         ] GC(28) User=0.01s Sys=0.00s Real=0.00s
+[3.509s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 112186875 ns, Reaching safepoint: 132791 ns, Cleanup: 41167 ns, At safepoint: 3511250 ns, Leaving safepoint: 9250 ns, Total: 3694458 ns
+[3.672s][info][gc,start       ] GC(29) Pause Young (Normal) (G1 Evacuation Pause)
+[3.673s][info][gc,task        ] GC(29) Using 7 workers of 9 for evacuation
+[3.680s][info][gc,phases      ] GC(29)   Pre Evacuate Collection Set: 0.09ms
+[3.680s][info][gc,phases      ] GC(29)   Merge Heap Roots: 0.03ms
+[3.680s][info][gc,phases      ] GC(29)   Evacuate Collection Set: 3.90ms
+[3.680s][info][gc,phases      ] GC(29)   Post Evacuate Collection Set: 3.37ms
+[3.680s][info][gc,phases      ] GC(29)   Other: 0.05ms
+[3.680s][info][gc,heap        ] GC(29) Eden regions: 166->0(163)
+[3.680s][info][gc,heap        ] GC(29) Survivor regions: 2->1(21)
+[3.680s][info][gc,heap        ] GC(29) Old regions: 86->86
+[3.680s][info][gc,heap        ] GC(29) Humongous regions: 28->28
+[3.680s][info][gc,metaspace   ] GC(29) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.680s][info][gc             ] GC(29) Pause Young (Normal) (G1 Evacuation Pause) 277M->109M(294M) 7.752ms
+[3.680s][info][gc,cpu         ] GC(29) User=0.00s Sys=0.00s Real=0.01s
+[3.680s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 159993750 ns, Reaching safepoint: 3127875 ns, Cleanup: 52375 ns, At safepoint: 7816667 ns, Leaving safepoint: 19333 ns, Total: 11016250 ns
+[3.784s][info][gc,start       ] GC(30) Pause Young (Normal) (G1 Evacuation Pause)
+[3.784s][info][gc,task        ] GC(30) Using 7 workers of 9 for evacuation
+[3.786s][info][gc,phases      ] GC(30)   Pre Evacuate Collection Set: 0.11ms
+[3.786s][info][gc,phases      ] GC(30)   Merge Heap Roots: 0.08ms
+[3.786s][info][gc,phases      ] GC(30)   Evacuate Collection Set: 0.95ms
+[3.786s][info][gc,phases      ] GC(30)   Post Evacuate Collection Set: 0.09ms
+[3.786s][info][gc,phases      ] GC(30)   Other: 0.23ms
+[3.786s][info][gc,heap        ] GC(30) Eden regions: 163->0(159)
+[3.786s][info][gc,heap        ] GC(30) Survivor regions: 1->2(21)
+[3.786s][info][gc,heap        ] GC(30) Old regions: 86->86
+[3.786s][info][gc,heap        ] GC(30) Humongous regions: 31->31
+[3.786s][info][gc,metaspace   ] GC(30) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.786s][info][gc             ] GC(30) Pause Young (Normal) (G1 Evacuation Pause) 275M->113M(294M) 1.706ms
+[3.786s][info][gc,cpu         ] GC(30) User=0.00s Sys=0.00s Real=0.00s
+[3.786s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 103480417 ns, Reaching safepoint: 369125 ns, Cleanup: 12041 ns, At safepoint: 1743792 ns, Leaving safepoint: 12125 ns, Total: 2137083 ns
+[3.942s][info][gc,start       ] GC(31) Pause Young (Normal) (G1 Evacuation Pause)
+[3.942s][info][gc,task        ] GC(31) Using 7 workers of 9 for evacuation
+[3.957s][info][gc,phases      ] GC(31)   Pre Evacuate Collection Set: 1.63ms
+[3.957s][info][gc,phases      ] GC(31)   Merge Heap Roots: 0.07ms
+[3.957s][info][gc,phases      ] GC(31)   Evacuate Collection Set: 12.22ms
+[3.957s][info][gc,phases      ] GC(31)   Post Evacuate Collection Set: 0.74ms
+[3.957s][info][gc,phases      ] GC(31)   Other: 0.08ms
+[3.957s][info][gc,heap        ] GC(31) Eden regions: 159->0(156)
+[3.957s][info][gc,heap        ] GC(31) Survivor regions: 2->2(21)
+[3.958s][info][gc,heap        ] GC(31) Old regions: 86->86
+[3.958s][info][gc,heap        ] GC(31) Humongous regions: 34->34
+[3.958s][info][gc,metaspace   ] GC(31) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[3.958s][info][gc             ] GC(31) Pause Young (Normal) (G1 Evacuation Pause) 275M->117M(294M) 15.383ms
+[3.958s][info][gc,cpu         ] GC(31) User=0.01s Sys=0.00s Real=0.01s
+[3.958s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 95503667 ns, Reaching safepoint: 60763000 ns, Cleanup: 11125 ns, At safepoint: 15462750 ns, Leaving safepoint: 10333 ns, Total: 76247208 ns
+[4.059s][info][gc,start       ] GC(32) Pause Young (Normal) (G1 Evacuation Pause)
+[4.059s][info][gc,task        ] GC(32) Using 7 workers of 9 for evacuation
+[4.065s][info][gc,phases      ] GC(32)   Pre Evacuate Collection Set: 0.15ms
+[4.065s][info][gc,phases      ] GC(32)   Merge Heap Roots: 0.13ms
+[4.065s][info][gc,phases      ] GC(32)   Evacuate Collection Set: 4.63ms
+[4.065s][info][gc,phases      ] GC(32)   Post Evacuate Collection Set: 0.34ms
+[4.065s][info][gc,phases      ] GC(32)   Other: 0.08ms
+[4.065s][info][gc,heap        ] GC(32) Eden regions: 156->0(152)
+[4.065s][info][gc,heap        ] GC(32) Survivor regions: 2->3(20)
+[4.065s][info][gc,heap        ] GC(32) Old regions: 86->86
+[4.065s][info][gc,heap        ] GC(32) Humongous regions: 37->37
+[4.065s][info][gc,metaspace   ] GC(32) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.065s][info][gc             ] GC(32) Pause Young (Normal) (G1 Evacuation Pause) 276M->121M(294M) 5.704ms
+[4.065s][info][gc,cpu         ] GC(32) User=0.01s Sys=0.00s Real=0.01s
+[4.065s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 101315208 ns, Reaching safepoint: 97834 ns, Cleanup: 5750 ns, At safepoint: 5757583 ns, Leaving safepoint: 8042 ns, Total: 5869209 ns
+[4.204s][info][gc,start       ] GC(33) Pause Young (Normal) (G1 Evacuation Pause)
+[4.204s][info][gc,task        ] GC(33) Using 7 workers of 9 for evacuation
+[4.206s][info][gc,phases      ] GC(33)   Pre Evacuate Collection Set: 0.18ms
+[4.206s][info][gc,phases      ] GC(33)   Merge Heap Roots: 0.19ms
+[4.206s][info][gc,phases      ] GC(33)   Evacuate Collection Set: 0.96ms
+[4.206s][info][gc,phases      ] GC(33)   Post Evacuate Collection Set: 0.47ms
+[4.206s][info][gc,phases      ] GC(33)   Other: 0.08ms
+[4.206s][info][gc,heap        ] GC(33) Eden regions: 152->0(150)
+[4.206s][info][gc,heap        ] GC(33) Survivor regions: 3->1(20)
+[4.206s][info][gc,heap        ] GC(33) Old regions: 86->86
+[4.206s][info][gc,heap        ] GC(33) Humongous regions: 41->41
+[4.206s][info][gc,metaspace   ] GC(33) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.206s][info][gc             ] GC(33) Pause Young (Normal) (G1 Evacuation Pause) 277M->122M(294M) 2.272ms
+[4.206s][info][gc,cpu         ] GC(33) User=0.00s Sys=0.00s Real=0.00s
+[4.206s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 138526708 ns, Reaching safepoint: 108875 ns, Cleanup: 5542 ns, At safepoint: 2334041 ns, Leaving safepoint: 17959 ns, Total: 2466417 ns
+[4.311s][info][gc,start       ] GC(34) Pause Young (Normal) (G1 Evacuation Pause)
+[4.312s][info][gc,task        ] GC(34) Using 7 workers of 9 for evacuation
+[4.316s][info][gc,phases      ] GC(34)   Pre Evacuate Collection Set: 0.20ms
+[4.316s][info][gc,phases      ] GC(34)   Merge Heap Roots: 0.17ms
+[4.316s][info][gc,phases      ] GC(34)   Evacuate Collection Set: 3.29ms
+[4.316s][info][gc,phases      ] GC(34)   Post Evacuate Collection Set: 0.30ms
+[4.316s][info][gc,phases      ] GC(34)   Other: 0.08ms
+[4.316s][info][gc,heap        ] GC(34) Eden regions: 150->0(147)
+[4.316s][info][gc,heap        ] GC(34) Survivor regions: 1->1(19)
+[4.316s][info][gc,heap        ] GC(34) Old regions: 86->86
+[4.316s][info][gc,heap        ] GC(34) Humongous regions: 44->44
+[4.316s][info][gc,metaspace   ] GC(34) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.316s][info][gc             ] GC(34) Pause Young (Normal) (G1 Evacuation Pause) 275M->125M(294M) 4.408ms
+[4.316s][info][gc,cpu         ] GC(34) User=0.01s Sys=0.00s Real=0.00s
+[4.316s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 105372791 ns, Reaching safepoint: 130375 ns, Cleanup: 14292 ns, At safepoint: 4477917 ns, Leaving safepoint: 21750 ns, Total: 4644334 ns
+[4.383s][info][gc,start       ] GC(35) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[4.384s][info][gc,task        ] GC(35) Using 7 workers of 9 for evacuation
+[4.385s][info][gc,phases      ] GC(35)   Pre Evacuate Collection Set: 0.18ms
+[4.386s][info][gc,phases      ] GC(35)   Merge Heap Roots: 0.05ms
+[4.386s][info][gc,phases      ] GC(35)   Evacuate Collection Set: 1.29ms
+[4.386s][info][gc,phases      ] GC(35)   Post Evacuate Collection Set: 0.22ms
+[4.386s][info][gc,phases      ] GC(35)   Other: 0.11ms
+[4.386s][info][gc,heap        ] GC(35) Eden regions: 139->0(142)
+[4.386s][info][gc,heap        ] GC(35) Survivor regions: 1->4(19)
+[4.386s][info][gc,heap        ] GC(35) Old regions: 86->86
+[4.386s][info][gc,heap        ] GC(35) Humongous regions: 46->46
+[4.386s][info][gc,metaspace   ] GC(35) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.386s][info][gc             ] GC(35) Pause Young (Concurrent Start) (G1 Humongous Allocation) 266M->131M(294M) 2.265ms
+[4.386s][info][gc,cpu         ] GC(35) User=0.01s Sys=0.00s Real=0.00s
+[4.386s][info][gc             ] GC(36) Concurrent Undo Cycle
+[4.386s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 67553625 ns, Reaching safepoint: 7125 ns, Cleanup: 5000 ns, At safepoint: 2333125 ns, Leaving safepoint: 6708 ns, Total: 2351958 ns
+[4.386s][info][gc,marking     ] GC(36) Concurrent Clear Claimed Marks
+[4.386s][info][gc,marking     ] GC(36) Concurrent Clear Claimed Marks 0.066ms
+[4.386s][info][gc,marking     ] GC(36) Concurrent Cleanup for Next Mark
+[4.386s][info][gc,marking     ] GC(36) Concurrent Cleanup for Next Mark 0.058ms
+[4.386s][info][gc             ] GC(36) Concurrent Undo Cycle 0.324ms
+[4.413s][info][gc,start       ] GC(37) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[4.413s][info][gc,task        ] GC(37) Using 7 workers of 9 for evacuation
+[4.418s][info][gc,phases      ] GC(37)   Pre Evacuate Collection Set: 0.18ms
+[4.418s][info][gc,phases      ] GC(37)   Merge Heap Roots: 0.07ms
+[4.418s][info][gc,phases      ] GC(37)   Evacuate Collection Set: 3.99ms
+[4.418s][info][gc,phases      ] GC(37)   Post Evacuate Collection Set: 0.20ms
+[4.418s][info][gc,phases      ] GC(37)   Other: 0.12ms
+[4.418s][info][gc,heap        ] GC(37) Eden regions: 48->0(142)
+[4.418s][info][gc,heap        ] GC(37) Survivor regions: 4->3(19)
+[4.418s][info][gc,heap        ] GC(37) Old regions: 86->86
+[4.418s][info][gc,heap        ] GC(37) Humongous regions: 47->47
+[4.418s][info][gc,metaspace   ] GC(37) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.418s][info][gc             ] GC(37) Pause Young (Concurrent Start) (G1 Humongous Allocation) 179M->131M(294M) 4.954ms
+[4.418s][info][gc,cpu         ] GC(37) User=0.01s Sys=0.00s Real=0.00s
+[4.418s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 27209417 ns, Reaching safepoint: 6375 ns, Cleanup: 5416 ns, At safepoint: 5001792 ns, Leaving safepoint: 2792 ns, Total: 5016375 ns
+[4.418s][info][gc             ] GC(38) Concurrent Mark Cycle
+[4.418s][info][gc,marking     ] GC(38) Concurrent Scan Root Regions
+[4.430s][info][gc,marking     ] GC(38) Concurrent Scan Root Regions 11.897ms
+[4.430s][info][gc,marking     ] GC(38) Concurrent Mark
+[4.430s][info][gc,marking     ] GC(38) Concurrent Mark From Roots
+[4.430s][info][gc,task        ] GC(38) Using 2 workers of 2 for marking
+[4.481s][info][gc,marking     ] GC(38) Concurrent Mark From Roots 51.127ms
+[4.481s][info][gc,marking     ] GC(38) Concurrent Preclean
+[4.481s][info][gc,marking     ] GC(38) Concurrent Preclean 0.018ms
+[4.484s][info][gc,start       ] GC(38) Pause Remark
+[4.485s][info][gc             ] GC(38) Pause Remark 172M->128M(294M) 1.172ms
+[4.485s][info][gc,cpu         ] GC(38) User=0.00s Sys=0.00s Real=0.00s
+[4.485s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 63268875 ns, Reaching safepoint: 2525375 ns, Cleanup: 8833 ns, At safepoint: 1244750 ns, Leaving safepoint: 4875 ns, Total: 3783833 ns
+[4.485s][info][gc,marking     ] GC(38) Concurrent Mark 55.046ms
+[4.485s][info][gc,marking     ] GC(38) Concurrent Rebuild Remembered Sets and Scrub Regions
+[4.497s][info][gc,marking     ] GC(38) Concurrent Rebuild Remembered Sets and Scrub Regions 11.905ms
+[4.497s][info][gc,start       ] GC(38) Pause Cleanup
+[4.498s][info][gc             ] GC(38) Pause Cleanup 141M->141M(294M) 0.240ms
+[4.498s][info][gc,cpu         ] GC(38) User=0.00s Sys=0.00s Real=0.00s
+[4.498s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 12224833 ns, Reaching safepoint: 97959 ns, Cleanup: 5291 ns, At safepoint: 300792 ns, Leaving safepoint: 10625 ns, Total: 414667 ns
+[4.498s][info][gc,marking     ] GC(38) Concurrent Clear Claimed Marks
+[4.498s][info][gc,marking     ] GC(38) Concurrent Clear Claimed Marks 0.032ms
+[4.498s][info][gc,marking     ] GC(38) Concurrent Cleanup for Next Mark
+[4.502s][info][gc,marking     ] GC(38) Concurrent Cleanup for Next Mark 3.806ms
+[4.502s][info][gc             ] GC(38) Concurrent Mark Cycle 83.636ms
+[4.562s][info][gc,start       ] GC(39) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[4.562s][info][gc,task        ] GC(39) Using 7 workers of 9 for evacuation
+[4.567s][info][gc,phases      ] GC(39)   Pre Evacuate Collection Set: 0.05ms
+[4.567s][info][gc,phases      ] GC(39)   Merge Heap Roots: 0.03ms
+[4.567s][info][gc,phases      ] GC(39)   Evacuate Collection Set: 4.69ms
+[4.567s][info][gc,phases      ] GC(39)   Post Evacuate Collection Set: 0.13ms
+[4.567s][info][gc,phases      ] GC(39)   Other: 0.04ms
+[4.567s][info][gc,heap        ] GC(39) Eden regions: 142->0(173)
+[4.567s][info][gc,heap        ] GC(39) Survivor regions: 3->3(19)
+[4.567s][info][gc,heap        ] GC(39) Old regions: 86->86
+[4.567s][info][gc,heap        ] GC(39) Humongous regions: 6->6
+[4.567s][info][gc,metaspace   ] GC(39) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.568s][info][gc             ] GC(39) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 232M->89M(294M) 5.137ms
+[4.568s][info][gc,cpu         ] GC(39) User=0.01s Sys=0.00s Real=0.00s
+[4.568s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 64660125 ns, Reaching safepoint: 3167 ns, Cleanup: 2291 ns, At safepoint: 5174334 ns, Leaving safepoint: 4041 ns, Total: 5183833 ns
+[4.697s][info][gc,start       ] GC(40) Pause Young (Mixed) (G1 Evacuation Pause)
+[4.697s][info][gc,task        ] GC(40) Using 7 workers of 9 for evacuation
+[4.702s][info][gc,phases      ] GC(40)   Pre Evacuate Collection Set: 0.60ms
+[4.702s][info][gc,phases      ] GC(40)   Merge Heap Roots: 0.17ms
+[4.702s][info][gc,phases      ] GC(40)   Evacuate Collection Set: 3.35ms
+[4.702s][info][gc,phases      ] GC(40)   Post Evacuate Collection Set: 0.26ms
+[4.702s][info][gc,phases      ] GC(40)   Other: 0.08ms
+[4.702s][info][gc,heap        ] GC(40) Eden regions: 173->0(174)
+[4.702s][info][gc,heap        ] GC(40) Survivor regions: 3->2(22)
+[4.702s][info][gc,heap        ] GC(40) Old regions: 86->85
+[4.702s][info][gc,heap        ] GC(40) Humongous regions: 10->10
+[4.702s][info][gc,metaspace   ] GC(40) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.702s][info][gc             ] GC(40) Pause Young (Mixed) (G1 Evacuation Pause) 266M->92M(294M) 4.851ms
+[4.702s][info][gc,cpu         ] GC(40) User=0.01s Sys=0.00s Real=0.01s
+[4.702s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 125762834 ns, Reaching safepoint: 3902000 ns, Cleanup: 9916 ns, At safepoint: 4921084 ns, Leaving safepoint: 20375 ns, Total: 8853375 ns
+[4.818s][info][gc,start       ] GC(41) Pause Young (Normal) (G1 Evacuation Pause)
+[4.818s][info][gc,task        ] GC(41) Using 7 workers of 9 for evacuation
+[4.820s][info][gc,phases      ] GC(41)   Pre Evacuate Collection Set: 0.13ms
+[4.820s][info][gc,phases      ] GC(41)   Merge Heap Roots: 0.11ms
+[4.820s][info][gc,phases      ] GC(41)   Evacuate Collection Set: 1.59ms
+[4.820s][info][gc,phases      ] GC(41)   Post Evacuate Collection Set: 0.28ms
+[4.820s][info][gc,phases      ] GC(41)   Other: 0.07ms
+[4.820s][info][gc,heap        ] GC(41) Eden regions: 174->0(175)
+[4.820s][info][gc,heap        ] GC(41) Survivor regions: 2->1(22)
+[4.820s][info][gc,heap        ] GC(41) Old regions: 85->85
+[4.820s][info][gc,heap        ] GC(41) Humongous regions: 14->14
+[4.820s][info][gc,metaspace   ] GC(41) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.820s][info][gc             ] GC(41) Pause Young (Normal) (G1 Evacuation Pause) 270M->95M(294M) 2.592ms
+[4.820s][info][gc,cpu         ] GC(41) User=0.01s Sys=0.00s Real=0.01s
+[4.820s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 115520291 ns, Reaching safepoint: 77542 ns, Cleanup: 28083 ns, At safepoint: 2659250 ns, Leaving safepoint: 18292 ns, Total: 2783167 ns
+[4.895s][info][gc,start       ] GC(42) Pause Young (Normal) (G1 Evacuation Pause)
+[4.895s][info][gc,task        ] GC(42) Using 7 workers of 9 for evacuation
+[4.912s][info][gc,phases      ] GC(42)   Pre Evacuate Collection Set: 5.25ms
+[4.912s][info][gc,phases      ] GC(42)   Merge Heap Roots: 0.06ms
+[4.912s][info][gc,phases      ] GC(42)   Evacuate Collection Set: 11.45ms
+[4.912s][info][gc,phases      ] GC(42)   Post Evacuate Collection Set: 0.37ms
+[4.912s][info][gc,phases      ] GC(42)   Other: 0.09ms
+[4.912s][info][gc,heap        ] GC(42) Eden regions: 175->0(174)
+[4.912s][info][gc,heap        ] GC(42) Survivor regions: 1->2(22)
+[4.912s][info][gc,heap        ] GC(42) Old regions: 85->85
+[4.912s][info][gc,heap        ] GC(42) Humongous regions: 17->17
+[4.912s][info][gc,metaspace   ] GC(42) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[4.912s][info][gc             ] GC(42) Pause Young (Normal) (G1 Evacuation Pause) 273M->100M(294M) 17.609ms
+[4.912s][info][gc,cpu         ] GC(42) User=0.00s Sys=0.00s Real=0.02s
+[4.912s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 74230583 ns, Reaching safepoint: 59000 ns, Cleanup: 8625 ns, At safepoint: 17697334 ns, Leaving safepoint: 20083 ns, Total: 17785042 ns
+[4.995s][info][gc,start       ] GC(43) Pause Young (Normal) (G1 Evacuation Pause)
+[4.995s][info][gc,task        ] GC(43) Using 7 workers of 9 for evacuation
+[4.999s][info][gc,phases      ] GC(43)   Pre Evacuate Collection Set: 0.53ms
+[4.999s][info][gc,phases      ] GC(43)   Merge Heap Roots: 0.16ms
+[4.999s][info][gc,phases      ] GC(43)   Evacuate Collection Set: 3.48ms
+[5.000s][info][gc,phases      ] GC(43)   Post Evacuate Collection Set: 0.33ms
+[5.000s][info][gc,phases      ] GC(43)   Other: 0.08ms
+[5.000s][info][gc,heap        ] GC(43) Eden regions: 174->0(171)
+[5.000s][info][gc,heap        ] GC(43) Survivor regions: 2->1(22)
+[5.000s][info][gc,heap        ] GC(43) Old regions: 85->85
+[5.000s][info][gc,heap        ] GC(43) Humongous regions: 21->21
+[5.000s][info][gc,metaspace   ] GC(43) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.000s][info][gc             ] GC(43) Pause Young (Normal) (G1 Evacuation Pause) 278M->103M(294M) 4.977ms
+[5.000s][info][gc,cpu         ] GC(43) User=0.01s Sys=0.00s Real=0.01s
+[5.000s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 82028292 ns, Reaching safepoint: 127208 ns, Cleanup: 16833 ns, At safepoint: 5050334 ns, Leaving safepoint: 21125 ns, Total: 5215500 ns
+[5.105s][info][gc,start       ] GC(44) Pause Young (Normal) (G1 Evacuation Pause)
+[5.105s][info][gc,task        ] GC(44) Using 7 workers of 9 for evacuation
+[5.117s][info][gc,phases      ] GC(44)   Pre Evacuate Collection Set: 0.18ms
+[5.117s][info][gc,phases      ] GC(44)   Merge Heap Roots: 0.26ms
+[5.117s][info][gc,phases      ] GC(44)   Evacuate Collection Set: 11.49ms
+[5.117s][info][gc,phases      ] GC(44)   Post Evacuate Collection Set: 0.27ms
+[5.117s][info][gc,phases      ] GC(44)   Other: 0.08ms
+[5.117s][info][gc,heap        ] GC(44) Eden regions: 171->0(167)
+[5.117s][info][gc,heap        ] GC(44) Survivor regions: 1->2(22)
+[5.117s][info][gc,heap        ] GC(44) Old regions: 85->85
+[5.117s][info][gc,heap        ] GC(44) Humongous regions: 24->24
+[5.117s][info][gc,metaspace   ] GC(44) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.117s][info][gc             ] GC(44) Pause Young (Normal) (G1 Evacuation Pause) 277M->107M(294M) 12.653ms
+[5.117s][info][gc,cpu         ] GC(44) User=0.01s Sys=0.00s Real=0.01s
+[5.117s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 104969166 ns, Reaching safepoint: 39000 ns, Cleanup: 5084 ns, At safepoint: 12724291 ns, Leaving safepoint: 18084 ns, Total: 12786459 ns
+[5.220s][info][gc,start       ] GC(45) Pause Young (Normal) (G1 Evacuation Pause)
+[5.220s][info][gc,task        ] GC(45) Using 7 workers of 9 for evacuation
+[5.224s][info][gc,phases      ] GC(45)   Pre Evacuate Collection Set: 0.12ms
+[5.224s][info][gc,phases      ] GC(45)   Merge Heap Roots: 0.15ms
+[5.224s][info][gc,phases      ] GC(45)   Evacuate Collection Set: 2.85ms
+[5.224s][info][gc,phases      ] GC(45)   Post Evacuate Collection Set: 0.26ms
+[5.224s][info][gc,phases      ] GC(45)   Other: 0.05ms
+[5.224s][info][gc,heap        ] GC(45) Eden regions: 167->0(164)
+[5.224s][info][gc,heap        ] GC(45) Survivor regions: 2->1(22)
+[5.224s][info][gc,heap        ] GC(45) Old regions: 85->85
+[5.224s][info][gc,heap        ] GC(45) Humongous regions: 28->28
+[5.224s][info][gc,metaspace   ] GC(45) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.224s][info][gc             ] GC(45) Pause Young (Normal) (G1 Evacuation Pause) 278M->110M(294M) 3.627ms
+[5.224s][info][gc,cpu         ] GC(45) User=0.00s Sys=0.00s Real=0.00s
+[5.224s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 102609583 ns, Reaching safepoint: 57000 ns, Cleanup: 5167 ns, At safepoint: 3672416 ns, Leaving safepoint: 14750 ns, Total: 3749333 ns
+[5.368s][info][gc,start       ] GC(46) Pause Young (Normal) (G1 Evacuation Pause)
+[5.368s][info][gc,task        ] GC(46) Using 7 workers of 9 for evacuation
+[5.373s][info][gc,phases      ] GC(46)   Pre Evacuate Collection Set: 0.19ms
+[5.373s][info][gc,phases      ] GC(46)   Merge Heap Roots: 0.31ms
+[5.373s][info][gc,phases      ] GC(46)   Evacuate Collection Set: 3.80ms
+[5.373s][info][gc,phases      ] GC(46)   Post Evacuate Collection Set: 0.15ms
+[5.373s][info][gc,phases      ] GC(46)   Other: 0.06ms
+[5.373s][info][gc,heap        ] GC(46) Eden regions: 164->0(160)
+[5.373s][info][gc,heap        ] GC(46) Survivor regions: 1->2(21)
+[5.373s][info][gc,heap        ] GC(46) Old regions: 85->85
+[5.373s][info][gc,heap        ] GC(46) Humongous regions: 31->31
+[5.373s][info][gc,metaspace   ] GC(46) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.373s][info][gc             ] GC(46) Pause Young (Normal) (G1 Evacuation Pause) 277M->114M(294M) 4.727ms
+[5.373s][info][gc,cpu         ] GC(46) User=0.01s Sys=0.00s Real=0.01s
+[5.373s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 137451459 ns, Reaching safepoint: 6873583 ns, Cleanup: 55417 ns, At safepoint: 4772041 ns, Leaving safepoint: 8334 ns, Total: 11709375 ns
+[5.452s][info][gc,start       ] GC(47) Pause Young (Normal) (G1 Evacuation Pause)
+[5.454s][info][gc,task        ] GC(47) Using 7 workers of 9 for evacuation
+[5.460s][info][gc,phases      ] GC(47)   Pre Evacuate Collection Set: 0.53ms
+[5.460s][info][gc,phases      ] GC(47)   Merge Heap Roots: 0.11ms
+[5.460s][info][gc,phases      ] GC(47)   Evacuate Collection Set: 5.44ms
+[5.460s][info][gc,phases      ] GC(47)   Post Evacuate Collection Set: 0.31ms
+[5.460s][info][gc,phases      ] GC(47)   Other: 0.10ms
+[5.460s][info][gc,heap        ] GC(47) Eden regions: 160->0(156)
+[5.460s][info][gc,heap        ] GC(47) Survivor regions: 2->3(21)
+[5.460s][info][gc,heap        ] GC(47) Old regions: 85->85
+[5.460s][info][gc,heap        ] GC(47) Humongous regions: 34->34
+[5.460s][info][gc,metaspace   ] GC(47) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.460s][info][gc             ] GC(47) Pause Young (Normal) (G1 Evacuation Pause) 276M->117M(294M) 7.897ms
+[5.460s][info][gc,cpu         ] GC(47) User=0.01s Sys=0.00s Real=0.01s
+[5.460s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 79437916 ns, Reaching safepoint: 5625 ns, Cleanup: 4667 ns, At safepoint: 7969083 ns, Leaving safepoint: 8459 ns, Total: 7987834 ns
+[5.573s][info][gc,start       ] GC(48) Pause Young (Normal) (G1 Evacuation Pause)
+[5.573s][info][gc,task        ] GC(48) Using 7 workers of 9 for evacuation
+[5.577s][info][gc,phases      ] GC(48)   Pre Evacuate Collection Set: 0.09ms
+[5.577s][info][gc,phases      ] GC(48)   Merge Heap Roots: 0.04ms
+[5.577s][info][gc,phases      ] GC(48)   Evacuate Collection Set: 3.37ms
+[5.577s][info][gc,phases      ] GC(48)   Post Evacuate Collection Set: 0.22ms
+[5.577s][info][gc,phases      ] GC(48)   Other: 0.05ms
+[5.577s][info][gc,heap        ] GC(48) Eden regions: 156->0(153)
+[5.577s][info][gc,heap        ] GC(48) Survivor regions: 3->2(20)
+[5.577s][info][gc,heap        ] GC(48) Old regions: 85->85
+[5.577s][info][gc,heap        ] GC(48) Humongous regions: 38->38
+[5.577s][info][gc,metaspace   ] GC(48) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.577s][info][gc             ] GC(48) Pause Young (Normal) (G1 Evacuation Pause) 277M->120M(294M) 3.933ms
+[5.577s][info][gc,cpu         ] GC(48) User=0.00s Sys=0.00s Real=0.00s
+[5.577s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 108397125 ns, Reaching safepoint: 3873500 ns, Cleanup: 8416 ns, At safepoint: 3988625 ns, Leaving safepoint: 9750 ns, Total: 7880291 ns
+[5.665s][info][gc,start       ] GC(49) Pause Young (Normal) (G1 Evacuation Pause)
+[5.665s][info][gc,task        ] GC(49) Using 7 workers of 9 for evacuation
+[5.667s][info][gc,phases      ] GC(49)   Pre Evacuate Collection Set: 0.19ms
+[5.667s][info][gc,phases      ] GC(49)   Merge Heap Roots: 0.22ms
+[5.667s][info][gc,phases      ] GC(49)   Evacuate Collection Set: 1.18ms
+[5.667s][info][gc,phases      ] GC(49)   Post Evacuate Collection Set: 0.10ms
+[5.667s][info][gc,phases      ] GC(49)   Other: 0.05ms
+[5.667s][info][gc,heap        ] GC(49) Eden regions: 153->0(151)
+[5.667s][info][gc,heap        ] GC(49) Survivor regions: 2->1(20)
+[5.667s][info][gc,heap        ] GC(49) Old regions: 85->85
+[5.667s][info][gc,heap        ] GC(49) Humongous regions: 41->41
+[5.667s][info][gc,metaspace   ] GC(49) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.667s][info][gc             ] GC(49) Pause Young (Normal) (G1 Evacuation Pause) 276M->123M(294M) 1.888ms
+[5.667s][info][gc,cpu         ] GC(49) User=0.00s Sys=0.00s Real=0.00s
+[5.667s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 88499500 ns, Reaching safepoint: 56292 ns, Cleanup: 2875 ns, At safepoint: 1921000 ns, Leaving safepoint: 7292 ns, Total: 1987459 ns
+[5.742s][info][gc,start       ] GC(50) Pause Young (Normal) (G1 Evacuation Pause)
+[5.742s][info][gc,task        ] GC(50) Using 7 workers of 9 for evacuation
+[5.744s][info][gc,phases      ] GC(50)   Pre Evacuate Collection Set: 0.14ms
+[5.744s][info][gc,phases      ] GC(50)   Merge Heap Roots: 0.11ms
+[5.744s][info][gc,phases      ] GC(50)   Evacuate Collection Set: 1.47ms
+[5.744s][info][gc,phases      ] GC(50)   Post Evacuate Collection Set: 0.22ms
+[5.744s][info][gc,phases      ] GC(50)   Other: 0.05ms
+[5.744s][info][gc,heap        ] GC(50) Eden regions: 151->0(148)
+[5.744s][info][gc,heap        ] GC(50) Survivor regions: 1->1(19)
+[5.744s][info][gc,heap        ] GC(50) Old regions: 85->85
+[5.744s][info][gc,heap        ] GC(50) Humongous regions: 44->44
+[5.744s][info][gc,metaspace   ] GC(50) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.744s][info][gc             ] GC(50) Pause Young (Normal) (G1 Evacuation Pause) 277M->126M(294M) 2.318ms
+[5.744s][info][gc,cpu         ] GC(50) User=0.00s Sys=0.00s Real=0.00s
+[5.744s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 74348750 ns, Reaching safepoint: 80791 ns, Cleanup: 4125 ns, At safepoint: 2377584 ns, Leaving safepoint: 19500 ns, Total: 2482000 ns
+[5.837s][info][gc,start       ] GC(51) Pause Young (Normal) (G1 Evacuation Pause)
+[5.837s][info][gc,task        ] GC(51) Using 7 workers of 9 for evacuation
+[5.849s][info][gc,phases      ] GC(51)   Pre Evacuate Collection Set: 0.06ms
+[5.849s][info][gc,phases      ] GC(51)   Merge Heap Roots: 0.03ms
+[5.849s][info][gc,phases      ] GC(51)   Evacuate Collection Set: 11.31ms
+[5.849s][info][gc,phases      ] GC(51)   Post Evacuate Collection Set: 0.13ms
+[5.849s][info][gc,phases      ] GC(51)   Other: 0.04ms
+[5.849s][info][gc,heap        ] GC(51) Eden regions: 148->0(145)
+[5.849s][info][gc,heap        ] GC(51) Survivor regions: 1->1(19)
+[5.849s][info][gc,heap        ] GC(51) Old regions: 85->85
+[5.849s][info][gc,heap        ] GC(51) Humongous regions: 47->47
+[5.849s][info][gc,metaspace   ] GC(51) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.849s][info][gc             ] GC(51) Pause Young (Normal) (G1 Evacuation Pause) 277M->129M(294M) 11.728ms
+[5.849s][info][gc,cpu         ] GC(51) User=0.01s Sys=0.00s Real=0.01s
+[5.849s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 93162083 ns, Reaching safepoint: 64208 ns, Cleanup: 3125 ns, At safepoint: 11763792 ns, Leaving safepoint: 8625 ns, Total: 11839750 ns
+[5.858s][info][gc,start       ] GC(52) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[5.858s][info][gc,task        ] GC(52) Using 7 workers of 9 for evacuation
+[5.859s][info][gc,phases      ] GC(52)   Pre Evacuate Collection Set: 0.06ms
+[5.859s][info][gc,phases      ] GC(52)   Merge Heap Roots: 0.02ms
+[5.860s][info][gc,phases      ] GC(52)   Evacuate Collection Set: 1.22ms
+[5.860s][info][gc,phases      ] GC(52)   Post Evacuate Collection Set: 0.20ms
+[5.860s][info][gc,phases      ] GC(52)   Other: 0.06ms
+[5.860s][info][gc,heap        ] GC(52) Eden regions: 35->0(142)
+[5.860s][info][gc,heap        ] GC(52) Survivor regions: 1->4(19)
+[5.860s][info][gc,heap        ] GC(52) Old regions: 85->85
+[5.860s][info][gc,heap        ] GC(52) Humongous regions: 47->47
+[5.860s][info][gc,metaspace   ] GC(52) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.860s][info][gc             ] GC(52) Pause Young (Concurrent Start) (G1 Humongous Allocation) 163M->131M(294M) 1.873ms
+[5.860s][info][gc             ] GC(53) Concurrent Undo Cycle
+[5.860s][info][gc,cpu         ] GC(52) User=0.00s Sys=0.00s Real=0.01s
+[5.860s][info][gc,marking     ] GC(53) Concurrent Clear Claimed Marks
+[5.860s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 8747542 ns, Reaching safepoint: 3666 ns, Cleanup: 2917 ns, At safepoint: 1922833 ns, Leaving safepoint: 3250 ns, Total: 1932666 ns
+[5.860s][info][gc,marking     ] GC(53) Concurrent Clear Claimed Marks 0.011ms
+[5.860s][info][gc,marking     ] GC(53) Concurrent Cleanup for Next Mark
+[5.860s][info][gc,marking     ] GC(53) Concurrent Cleanup for Next Mark 0.025ms
+[5.860s][info][gc             ] GC(53) Concurrent Undo Cycle 0.083ms
+[5.885s][info][gc,start       ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[5.885s][info][gc,task        ] GC(54) Using 7 workers of 9 for evacuation
+[5.886s][info][gc,phases      ] GC(54)   Pre Evacuate Collection Set: 0.06ms
+[5.886s][info][gc,phases      ] GC(54)   Merge Heap Roots: 0.02ms
+[5.886s][info][gc,phases      ] GC(54)   Evacuate Collection Set: 1.07ms
+[5.886s][info][gc,phases      ] GC(54)   Post Evacuate Collection Set: 0.12ms
+[5.886s][info][gc,phases      ] GC(54)   Other: 0.04ms
+[5.886s][info][gc,heap        ] GC(54) Eden regions: 49->0(141)
+[5.886s][info][gc,heap        ] GC(54) Survivor regions: 4->4(19)
+[5.886s][info][gc,heap        ] GC(54) Old regions: 85->85
+[5.886s][info][gc,heap        ] GC(54) Humongous regions: 48->48
+[5.886s][info][gc,metaspace   ] GC(54) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[5.886s][info][gc             ] GC(54) Pause Young (Concurrent Start) (G1 Humongous Allocation) 181M->132M(294M) 1.455ms
+[5.886s][info][gc,cpu         ] GC(54) User=0.01s Sys=0.00s Real=0.00s
+[5.886s][info][gc             ] GC(55) Concurrent Mark Cycle
+[5.886s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 24946209 ns, Reaching safepoint: 3375 ns, Cleanup: 3041 ns, At safepoint: 1484167 ns, Leaving safepoint: 3208 ns, Total: 1493791 ns
+[5.886s][info][gc,marking     ] GC(55) Concurrent Scan Root Regions
+[5.900s][info][gc,marking     ] GC(55) Concurrent Scan Root Regions 14.253ms
+[5.900s][info][gc,marking     ] GC(55) Concurrent Mark
+[5.900s][info][gc,marking     ] GC(55) Concurrent Mark From Roots
+[5.901s][info][gc,task        ] GC(55) Using 2 workers of 2 for marking
+[5.950s][info][gc,marking     ] GC(55) Concurrent Mark From Roots 49.647ms
+[5.950s][info][gc,marking     ] GC(55) Concurrent Preclean
+[5.950s][info][gc,marking     ] GC(55) Concurrent Preclean 0.028ms
+[5.951s][info][gc,start       ] GC(55) Pause Remark
+[5.951s][info][gc             ] GC(55) Pause Remark 185M->140M(294M) 0.684ms
+[5.951s][info][gc,cpu         ] GC(55) User=0.00s Sys=0.00s Real=0.00s
+[5.952s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 64091334 ns, Reaching safepoint: 426750 ns, Cleanup: 4708 ns, At safepoint: 807583 ns, Leaving safepoint: 15834 ns, Total: 1254875 ns
+[5.952s][info][gc,marking     ] GC(55) Concurrent Mark 51.235ms
+[5.952s][info][gc,marking     ] GC(55) Concurrent Rebuild Remembered Sets and Scrub Regions
+[5.967s][info][gc,marking     ] GC(55) Concurrent Rebuild Remembered Sets and Scrub Regions 15.645ms
+[5.968s][info][gc,start       ] GC(55) Pause Cleanup
+[5.968s][info][gc             ] GC(55) Pause Cleanup 142M->142M(294M) 0.264ms
+[5.968s][info][gc,cpu         ] GC(55) User=0.00s Sys=0.00s Real=0.00s
+[5.968s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 15962625 ns, Reaching safepoint: 59500 ns, Cleanup: 5708 ns, At safepoint: 322167 ns, Leaving safepoint: 24583 ns, Total: 411958 ns
+[5.968s][info][gc,marking     ] GC(55) Concurrent Clear Claimed Marks
+[5.968s][info][gc,marking     ] GC(55) Concurrent Clear Claimed Marks 0.035ms
+[5.968s][info][gc,marking     ] GC(55) Concurrent Cleanup for Next Mark
+[5.968s][info][gc,marking     ] GC(55) Concurrent Cleanup for Next Mark 0.202ms
+[5.973s][info][gc             ] GC(55) Concurrent Mark Cycle 86.874ms
+[6.021s][info][gc,start       ] GC(56) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[6.021s][info][gc,task        ] GC(56) Using 7 workers of 9 for evacuation
+[6.023s][info][gc,phases      ] GC(56)   Pre Evacuate Collection Set: 0.05ms
+[6.023s][info][gc,phases      ] GC(56)   Merge Heap Roots: 0.03ms
+[6.023s][info][gc,phases      ] GC(56)   Evacuate Collection Set: 1.43ms
+[6.023s][info][gc,phases      ] GC(56)   Post Evacuate Collection Set: 0.38ms
+[6.023s][info][gc,phases      ] GC(56)   Other: 0.04ms
+[6.023s][info][gc,heap        ] GC(56) Eden regions: 141->0(173)
+[6.023s][info][gc,heap        ] GC(56) Survivor regions: 4->3(19)
+[6.023s][info][gc,heap        ] GC(56) Old regions: 85->85
+[6.023s][info][gc,heap        ] GC(56) Humongous regions: 6->6
+[6.023s][info][gc,metaspace   ] GC(56) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.023s][info][gc             ] GC(56) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 231M->90M(294M) 2.064ms
+[6.023s][info][gc,cpu         ] GC(56) User=0.00s Sys=0.00s Real=0.00s
+[6.023s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 53293500 ns, Reaching safepoint: 3167 ns, Cleanup: 2625 ns, At safepoint: 2095500 ns, Leaving safepoint: 3375 ns, Total: 2104667 ns
+[6.125s][info][gc,start       ] GC(57) Pause Young (Mixed) (G1 Evacuation Pause)
+[6.125s][info][gc,task        ] GC(57) Using 7 workers of 9 for evacuation
+[6.127s][info][gc,phases      ] GC(57)   Pre Evacuate Collection Set: 0.17ms
+[6.127s][info][gc,phases      ] GC(57)   Merge Heap Roots: 0.12ms
+[6.127s][info][gc,phases      ] GC(57)   Evacuate Collection Set: 1.52ms
+[6.127s][info][gc,phases      ] GC(57)   Post Evacuate Collection Set: 0.28ms
+[6.127s][info][gc,phases      ] GC(57)   Other: 0.07ms
+[6.127s][info][gc,heap        ] GC(57) Eden regions: 173->0(174)
+[6.127s][info][gc,heap        ] GC(57) Survivor regions: 3->2(22)
+[6.127s][info][gc,heap        ] GC(57) Old regions: 85->84
+[6.127s][info][gc,heap        ] GC(57) Humongous regions: 10->10
+[6.127s][info][gc,metaspace   ] GC(57) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.127s][info][gc             ] GC(57) Pause Young (Mixed) (G1 Evacuation Pause) 267M->92M(294M) 2.527ms
+[6.127s][info][gc,cpu         ] GC(57) User=0.00s Sys=0.00s Real=0.00s
+[6.127s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 101393833 ns, Reaching safepoint: 101333 ns, Cleanup: 5334 ns, At safepoint: 2587250 ns, Leaving safepoint: 15541 ns, Total: 2709458 ns
+[6.138s][info][gc,start       ] GC(58) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[6.138s][info][gc,task        ] GC(58) Using 7 workers of 9 for evacuation
+[6.140s][info][gc,phases      ] GC(58)   Pre Evacuate Collection Set: 0.08ms
+[6.140s][info][gc,phases      ] GC(58)   Merge Heap Roots: 0.02ms
+[6.140s][info][gc,phases      ] GC(58)   Evacuate Collection Set: 1.69ms
+[6.140s][info][gc,phases      ] GC(58)   Post Evacuate Collection Set: 0.08ms
+[6.140s][info][gc,phases      ] GC(58)   Other: 0.04ms
+[6.140s][info][gc,heap        ] GC(58) Eden regions: 26->0(173)
+[6.140s][info][gc,heap        ] GC(58) Survivor regions: 2->3(22)
+[6.140s][info][gc,heap        ] GC(58) Old regions: 84->84
+[6.140s][info][gc,heap        ] GC(58) Humongous regions: 10->10
+[6.140s][info][gc,metaspace   ] GC(58) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.140s][info][gc             ] GC(58) Pause Young (Concurrent Start) (G1 Humongous Allocation) 118M->94M(294M) 2.122ms
+[6.140s][info][gc,cpu         ] GC(58) User=0.01s Sys=0.00s Real=0.01s
+[6.140s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 10555709 ns, Reaching safepoint: 3583 ns, Cleanup: 2917 ns, At safepoint: 2163833 ns, Leaving safepoint: 2958 ns, Total: 2173291 ns
+[6.140s][info][gc             ] GC(59) Concurrent Mark Cycle
+[6.140s][info][gc,marking     ] GC(59) Concurrent Scan Root Regions
+[6.154s][info][gc,marking     ] GC(59) Concurrent Scan Root Regions 13.754ms
+[6.154s][info][gc,marking     ] GC(59) Concurrent Mark
+[6.154s][info][gc,marking     ] GC(59) Concurrent Mark From Roots
+[6.154s][info][gc,task        ] GC(59) Using 2 workers of 2 for marking
+[6.196s][info][gc,marking     ] GC(59) Concurrent Mark From Roots 41.625ms
+[6.196s][info][gc,marking     ] GC(59) Concurrent Preclean
+[6.196s][info][gc,marking     ] GC(59) Concurrent Preclean 0.023ms
+[6.196s][info][gc,start       ] GC(59) Pause Remark
+[6.198s][info][gc             ] GC(59) Pause Remark 186M->179M(294M) 1.794ms
+[6.198s][info][gc,cpu         ] GC(59) User=0.00s Sys=0.00s Real=0.00s
+[6.198s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 55862042 ns, Reaching safepoint: 91417 ns, Cleanup: 6208 ns, At safepoint: 1919292 ns, Leaving safepoint: 4875 ns, Total: 2021792 ns
+[6.198s][info][gc,marking     ] GC(59) Concurrent Mark 43.799ms
+[6.198s][info][gc,marking     ] GC(59) Concurrent Rebuild Remembered Sets and Scrub Regions
+[6.212s][info][gc,marking     ] GC(59) Concurrent Rebuild Remembered Sets and Scrub Regions 13.719ms
+[6.212s][info][gc,start       ] GC(59) Pause Cleanup
+[6.212s][info][gc             ] GC(59) Pause Cleanup 195M->195M(294M) 0.183ms
+[6.212s][info][gc,cpu         ] GC(59) User=0.00s Sys=0.00s Real=0.00s
+[6.212s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 13848833 ns, Reaching safepoint: 51875 ns, Cleanup: 6417 ns, At safepoint: 353916 ns, Leaving safepoint: 6917 ns, Total: 419125 ns
+[6.212s][info][gc,marking     ] GC(59) Concurrent Clear Claimed Marks
+[6.212s][info][gc,marking     ] GC(59) Concurrent Clear Claimed Marks 0.052ms
+[6.212s][info][gc,marking     ] GC(59) Concurrent Cleanup for Next Mark
+[6.218s][info][gc,marking     ] GC(59) Concurrent Cleanup for Next Mark 5.206ms
+[6.218s][info][gc             ] GC(59) Concurrent Mark Cycle 77.361ms
+[6.255s][info][gc,start       ] GC(60) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[6.255s][info][gc,task        ] GC(60) Using 7 workers of 9 for evacuation
+[6.256s][info][gc,phases      ] GC(60)   Pre Evacuate Collection Set: 0.07ms
+[6.256s][info][gc,phases      ] GC(60)   Merge Heap Roots: 0.16ms
+[6.256s][info][gc,phases      ] GC(60)   Evacuate Collection Set: 1.21ms
+[6.256s][info][gc,phases      ] GC(60)   Post Evacuate Collection Set: 0.34ms
+[6.257s][info][gc,phases      ] GC(60)   Other: 0.05ms
+[6.257s][info][gc,heap        ] GC(60) Eden regions: 173->0(174)
+[6.257s][info][gc,heap        ] GC(60) Survivor regions: 3->2(22)
+[6.257s][info][gc,heap        ] GC(60) Old regions: 84->84
+[6.257s][info][gc,heap        ] GC(60) Humongous regions: 7->7
+[6.257s][info][gc,metaspace   ] GC(60) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.257s][info][gc             ] GC(60) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 264M->90M(294M) 2.013ms
+[6.257s][info][gc,cpu         ] GC(60) User=0.01s Sys=0.00s Real=0.00s
+[6.257s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 42185083 ns, Reaching safepoint: 75209 ns, Cleanup: 8458 ns, At safepoint: 2066208 ns, Leaving safepoint: 6625 ns, Total: 2156500 ns
+[6.395s][info][gc,start       ] GC(61) Pause Young (Mixed) (G1 Evacuation Pause)
+[6.395s][info][gc,task        ] GC(61) Using 7 workers of 9 for evacuation
+[6.399s][info][gc,phases      ] GC(61)   Pre Evacuate Collection Set: 0.14ms
+[6.399s][info][gc,phases      ] GC(61)   Merge Heap Roots: 0.05ms
+[6.399s][info][gc,phases      ] GC(61)   Evacuate Collection Set: 2.96ms
+[6.399s][info][gc,phases      ] GC(61)   Post Evacuate Collection Set: 0.66ms
+[6.399s][info][gc,phases      ] GC(61)   Other: 0.07ms
+[6.399s][info][gc,heap        ] GC(61) Eden regions: 174->0(175)
+[6.399s][info][gc,heap        ] GC(61) Survivor regions: 2->1(22)
+[6.399s][info][gc,heap        ] GC(61) Old regions: 84->84
+[6.399s][info][gc,heap        ] GC(61) Humongous regions: 11->11
+[6.399s][info][gc,metaspace   ] GC(61) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.399s][info][gc             ] GC(61) Pause Young (Mixed) (G1 Evacuation Pause) 268M->92M(294M) 4.296ms
+[6.399s][info][gc,cpu         ] GC(61) User=0.00s Sys=0.00s Real=0.00s
+[6.399s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 138264250 ns, Reaching safepoint: 66417 ns, Cleanup: 8458 ns, At safepoint: 4406625 ns, Leaving safepoint: 12167 ns, Total: 4493667 ns
+[6.410s][info][gc,start       ] GC(62) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[6.410s][info][gc,task        ] GC(62) Using 7 workers of 9 for evacuation
+[6.412s][info][gc,phases      ] GC(62)   Pre Evacuate Collection Set: 0.89ms
+[6.412s][info][gc,phases      ] GC(62)   Merge Heap Roots: 0.03ms
+[6.412s][info][gc,phases      ] GC(62)   Evacuate Collection Set: 1.11ms
+[6.412s][info][gc,phases      ] GC(62)   Post Evacuate Collection Set: 0.07ms
+[6.412s][info][gc,phases      ] GC(62)   Other: 0.36ms
+[6.412s][info][gc,heap        ] GC(62) Eden regions: 45->0(172)
+[6.412s][info][gc,heap        ] GC(62) Survivor regions: 1->4(22)
+[6.412s][info][gc,heap        ] GC(62) Old regions: 84->84
+[6.412s][info][gc,heap        ] GC(62) Humongous regions: 11->11
+[6.412s][info][gc,metaspace   ] GC(62) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.413s][info][gc             ] GC(62) Pause Young (Concurrent Start) (G1 Humongous Allocation) 137M->95M(294M) 2.841ms
+[6.413s][info][gc             ] GC(63) Concurrent Mark Cycle
+[6.413s][info][gc,cpu         ] GC(62) User=0.01s Sys=0.00s Real=0.00s
+[6.413s][info][gc,marking     ] GC(63) Concurrent Scan Root Regions
+[6.413s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 10294542 ns, Reaching safepoint: 5291 ns, Cleanup: 4875 ns, At safepoint: 2906875 ns, Leaving safepoint: 3792 ns, Total: 2920833 ns
+[6.435s][info][gc,marking     ] GC(63) Concurrent Scan Root Regions 22.439ms
+[6.435s][info][gc,marking     ] GC(63) Concurrent Mark
+[6.435s][info][gc,marking     ] GC(63) Concurrent Mark From Roots
+[6.435s][info][gc,task        ] GC(63) Using 2 workers of 2 for marking
+[6.488s][info][gc,marking     ] GC(63) Concurrent Mark From Roots 52.614ms
+[6.488s][info][gc,marking     ] GC(63) Concurrent Preclean
+[6.488s][info][gc,marking     ] GC(63) Concurrent Preclean 0.027ms
+[6.488s][info][gc,start       ] GC(63) Pause Remark
+[6.489s][info][gc             ] GC(63) Pause Remark 198M->190M(294M) 0.939ms
+[6.489s][info][gc,cpu         ] GC(63) User=0.00s Sys=0.00s Real=0.00s
+[6.489s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 75218167 ns, Reaching safepoint: 25875 ns, Cleanup: 3791 ns, At safepoint: 982959 ns, Leaving safepoint: 4875 ns, Total: 1017500 ns
+[6.489s][info][gc,marking     ] GC(63) Concurrent Mark 53.755ms
+[6.489s][info][gc,marking     ] GC(63) Concurrent Rebuild Remembered Sets and Scrub Regions
+[6.514s][info][gc,marking     ] GC(63) Concurrent Rebuild Remembered Sets and Scrub Regions 25.217ms
+[6.514s][info][gc,start       ] GC(63) Pause Cleanup
+[6.514s][info][gc             ] GC(63) Pause Cleanup 205M->205M(294M) 0.239ms
+[6.515s][info][gc,cpu         ] GC(63) User=0.00s Sys=0.00s Real=0.00s
+[6.515s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 25312416 ns, Reaching safepoint: 133084 ns, Cleanup: 5291 ns, At safepoint: 280959 ns, Leaving safepoint: 9500 ns, Total: 428834 ns
+[6.515s][info][gc,marking     ] GC(63) Concurrent Clear Claimed Marks
+[6.515s][info][gc,marking     ] GC(63) Concurrent Clear Claimed Marks 0.022ms
+[6.515s][info][gc,marking     ] GC(63) Concurrent Cleanup for Next Mark
+[6.516s][info][gc,marking     ] GC(63) Concurrent Cleanup for Next Mark 1.017ms
+[6.516s][info][gc             ] GC(63) Concurrent Mark Cycle 103.094ms
+[6.554s][info][gc,start       ] GC(64) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[6.554s][info][gc,task        ] GC(64) Using 7 workers of 9 for evacuation
+[6.557s][info][gc,phases      ] GC(64)   Pre Evacuate Collection Set: 0.11ms
+[6.557s][info][gc,phases      ] GC(64)   Merge Heap Roots: 0.08ms
+[6.557s][info][gc,phases      ] GC(64)   Evacuate Collection Set: 1.78ms
+[6.557s][info][gc,phases      ] GC(64)   Post Evacuate Collection Set: 0.41ms
+[6.557s][info][gc,phases      ] GC(64)   Other: 0.04ms
+[6.557s][info][gc,heap        ] GC(64) Eden regions: 172->0(174)
+[6.557s][info][gc,heap        ] GC(64) Survivor regions: 4->2(22)
+[6.557s][info][gc,heap        ] GC(64) Old regions: 84->84
+[6.557s][info][gc,heap        ] GC(64) Humongous regions: 7->7
+[6.557s][info][gc,metaspace   ] GC(64) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.557s][info][gc             ] GC(64) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 263M->90M(294M) 2.567ms
+[6.557s][info][gc,cpu         ] GC(64) User=0.00s Sys=0.00s Real=0.00s
+[6.557s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 36703583 ns, Reaching safepoint: 2489417 ns, Cleanup: 9458 ns, At safepoint: 2978333 ns, Leaving safepoint: 7542 ns, Total: 5484750 ns
+[6.648s][info][gc,start       ] GC(65) Pause Young (Mixed) (G1 Evacuation Pause)
+[6.648s][info][gc,task        ] GC(65) Using 7 workers of 9 for evacuation
+[6.649s][info][gc,phases      ] GC(65)   Pre Evacuate Collection Set: 0.05ms
+[6.649s][info][gc,phases      ] GC(65)   Merge Heap Roots: 0.04ms
+[6.649s][info][gc,phases      ] GC(65)   Evacuate Collection Set: 0.97ms
+[6.649s][info][gc,phases      ] GC(65)   Post Evacuate Collection Set: 0.22ms
+[6.649s][info][gc,phases      ] GC(65)   Other: 0.04ms
+[6.649s][info][gc,heap        ] GC(65) Eden regions: 174->0(175)
+[6.649s][info][gc,heap        ] GC(65) Survivor regions: 2->1(22)
+[6.649s][info][gc,heap        ] GC(65) Old regions: 84->83
+[6.649s][info][gc,heap        ] GC(65) Humongous regions: 11->11
+[6.649s][info][gc,metaspace   ] GC(65) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.649s][info][gc             ] GC(65) Pause Young (Mixed) (G1 Evacuation Pause) 268M->92M(294M) 1.492ms
+[6.649s][info][gc,cpu         ] GC(65) User=0.00s Sys=0.00s Real=0.00s
+[6.649s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 90840333 ns, Reaching safepoint: 59209 ns, Cleanup: 53083 ns, At safepoint: 1523750 ns, Leaving safepoint: 14167 ns, Total: 1650209 ns
+[6.664s][info][gc,start       ] GC(66) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[6.664s][info][gc,task        ] GC(66) Using 7 workers of 9 for evacuation
+[6.665s][info][gc,phases      ] GC(66)   Pre Evacuate Collection Set: 0.10ms
+[6.665s][info][gc,phases      ] GC(66)   Merge Heap Roots: 0.02ms
+[6.665s][info][gc,phases      ] GC(66)   Evacuate Collection Set: 0.86ms
+[6.665s][info][gc,phases      ] GC(66)   Post Evacuate Collection Set: 0.11ms
+[6.665s][info][gc,phases      ] GC(66)   Other: 0.07ms
+[6.665s][info][gc,heap        ] GC(66) Eden regions: 44->0(172)
+[6.665s][info][gc,heap        ] GC(66) Survivor regions: 1->4(22)
+[6.665s][info][gc,heap        ] GC(66) Old regions: 83->83
+[6.665s][info][gc,heap        ] GC(66) Humongous regions: 11->11
+[6.665s][info][gc,metaspace   ] GC(66) Metaspace: 11947K(12160K)->11947K(12160K) NonClass: 10404K(10496K)->10404K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.665s][info][gc             ] GC(66) Pause Young (Concurrent Start) (G1 Humongous Allocation) 136M->96M(294M) 1.303ms
+[6.665s][info][gc             ] GC(67) Concurrent Mark Cycle
+[6.665s][info][gc,cpu         ] GC(66) User=0.01s Sys=0.00s Real=0.00s
+[6.665s][info][gc,marking     ] GC(67) Concurrent Scan Root Regions
+[6.665s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 14272083 ns, Reaching safepoint: 3958 ns, Cleanup: 3209 ns, At safepoint: 1351500 ns, Leaving safepoint: 3458 ns, Total: 1362125 ns
+[6.680s][info][gc,marking     ] GC(67) Concurrent Scan Root Regions 14.811ms
+[6.680s][info][gc,marking     ] GC(67) Concurrent Mark
+[6.680s][info][gc,marking     ] GC(67) Concurrent Mark From Roots
+[6.680s][info][gc,task        ] GC(67) Using 2 workers of 2 for marking
+[6.732s][info][gc,marking     ] GC(67) Concurrent Mark From Roots 52.376ms
+[6.732s][info][gc,marking     ] GC(67) Concurrent Preclean
+[6.732s][info][gc,marking     ] GC(67) Concurrent Preclean 0.025ms
+[6.733s][info][gc,start       ] GC(67) Pause Remark
+[6.733s][info][gc             ] GC(67) Pause Remark 227M->219M(294M) 0.604ms
+[6.733s][info][gc,cpu         ] GC(67) User=0.00s Sys=0.00s Real=0.00s
+[6.734s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 67299667 ns, Reaching safepoint: 701291 ns, Cleanup: 6000 ns, At safepoint: 647584 ns, Leaving safepoint: 11750 ns, Total: 1366625 ns
+[6.734s][info][gc,marking     ] GC(67) Concurrent Mark 53.850ms
+[6.734s][info][gc,marking     ] GC(67) Concurrent Rebuild Remembered Sets and Scrub Regions
+[6.745s][info][gc,marking     ] GC(67) Concurrent Rebuild Remembered Sets and Scrub Regions 11.927ms
+[6.746s][info][gc,start       ] GC(67) Pause Cleanup
+[6.746s][info][gc             ] GC(67) Pause Cleanup 239M->239M(294M) 0.151ms
+[6.746s][info][gc,cpu         ] GC(67) User=0.00s Sys=0.00s Real=0.00s
+[6.746s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 12087541 ns, Reaching safepoint: 105209 ns, Cleanup: 4625 ns, At safepoint: 206708 ns, Leaving safepoint: 17125 ns, Total: 333667 ns
+[6.746s][info][gc,marking     ] GC(67) Concurrent Clear Claimed Marks
+[6.746s][info][gc,marking     ] GC(67) Concurrent Clear Claimed Marks 0.025ms
+[6.746s][info][gc,marking     ] GC(67) Concurrent Cleanup for Next Mark
+[6.753s][info][gc,marking     ] GC(67) Concurrent Cleanup for Next Mark 6.855ms
+[6.753s][info][gc             ] GC(67) Concurrent Mark Cycle 88.511ms
+[6.766s][info][gc,start       ] GC(68) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[6.766s][info][gc,task        ] GC(68) Using 7 workers of 9 for evacuation
+[6.768s][info][gc,phases      ] GC(68)   Pre Evacuate Collection Set: 0.14ms
+[6.769s][info][gc,phases      ] GC(68)   Merge Heap Roots: 0.18ms
+[6.769s][info][gc,phases      ] GC(68)   Evacuate Collection Set: 1.80ms
+[6.769s][info][gc,phases      ] GC(68)   Post Evacuate Collection Set: 0.37ms
+[6.769s][info][gc,phases      ] GC(68)   Other: 0.07ms
+[6.769s][info][gc,heap        ] GC(68) Eden regions: 172->0(174)
+[6.769s][info][gc,heap        ] GC(68) Survivor regions: 4->2(22)
+[6.769s][info][gc,heap        ] GC(68) Old regions: 83->83
+[6.769s][info][gc,heap        ] GC(68) Humongous regions: 7->7
+[6.769s][info][gc,metaspace   ] GC(68) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.769s][info][gc             ] GC(68) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 264M->90M(294M) 2.928ms
+[6.769s][info][gc,cpu         ] GC(68) User=0.01s Sys=0.01s Real=0.00s
+[6.769s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 19707375 ns, Reaching safepoint: 123292 ns, Cleanup: 7791 ns, At safepoint: 2995459 ns, Leaving safepoint: 19125 ns, Total: 3145667 ns
+[6.884s][info][gc,start       ] GC(69) Pause Young (Mixed) (G1 Evacuation Pause)
+[6.884s][info][gc,task        ] GC(69) Using 7 workers of 9 for evacuation
+[6.886s][info][gc,phases      ] GC(69)   Pre Evacuate Collection Set: 0.06ms
+[6.886s][info][gc,phases      ] GC(69)   Merge Heap Roots: 0.04ms
+[6.886s][info][gc,phases      ] GC(69)   Evacuate Collection Set: 1.52ms
+[6.886s][info][gc,phases      ] GC(69)   Post Evacuate Collection Set: 0.11ms
+[6.886s][info][gc,phases      ] GC(69)   Other: 0.03ms
+[6.886s][info][gc,heap        ] GC(69) Eden regions: 174->0(175)
+[6.886s][info][gc,heap        ] GC(69) Survivor regions: 2->1(22)
+[6.886s][info][gc,heap        ] GC(69) Old regions: 83->83
+[6.886s][info][gc,heap        ] GC(69) Humongous regions: 11->11
+[6.886s][info][gc,metaspace   ] GC(69) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.886s][info][gc             ] GC(69) Pause Young (Mixed) (G1 Evacuation Pause) 268M->93M(294M) 1.921ms
+[6.886s][info][gc,cpu         ] GC(69) User=0.01s Sys=0.00s Real=0.00s
+[6.886s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 115120625 ns, Reaching safepoint: 114000 ns, Cleanup: 3500 ns, At safepoint: 1948416 ns, Leaving safepoint: 8625 ns, Total: 2074541 ns
+[6.897s][info][gc,start       ] GC(70) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[6.897s][info][gc,task        ] GC(70) Using 7 workers of 9 for evacuation
+[6.899s][info][gc,phases      ] GC(70)   Pre Evacuate Collection Set: 0.07ms
+[6.899s][info][gc,phases      ] GC(70)   Merge Heap Roots: 0.02ms
+[6.899s][info][gc,phases      ] GC(70)   Evacuate Collection Set: 1.91ms
+[6.899s][info][gc,phases      ] GC(70)   Post Evacuate Collection Set: 0.37ms
+[6.899s][info][gc,phases      ] GC(70)   Other: 0.05ms
+[6.899s][info][gc,heap        ] GC(70) Eden regions: 43->0(173)
+[6.899s][info][gc,heap        ] GC(70) Survivor regions: 1->3(22)
+[6.899s][info][gc,heap        ] GC(70) Old regions: 83->83
+[6.899s][info][gc,heap        ] GC(70) Humongous regions: 11->11
+[6.899s][info][gc,metaspace   ] GC(70) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[6.899s][info][gc             ] GC(70) Pause Young (Concurrent Start) (G1 Humongous Allocation) 135M->95M(294M) 2.561ms
+[6.899s][info][gc,cpu         ] GC(70) User=0.00s Sys=0.00s Real=0.00s
+[6.899s][info][gc             ] GC(71) Concurrent Mark Cycle
+[6.899s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 10520834 ns, Reaching safepoint: 3375 ns, Cleanup: 3500 ns, At safepoint: 2600125 ns, Leaving safepoint: 5750 ns, Total: 2612750 ns
+[6.899s][info][gc,marking     ] GC(71) Concurrent Scan Root Regions
+[6.927s][info][gc,marking     ] GC(71) Concurrent Scan Root Regions 28.230ms
+[6.927s][info][gc,marking     ] GC(71) Concurrent Mark
+[6.927s][info][gc,marking     ] GC(71) Concurrent Mark From Roots
+[6.927s][info][gc,task        ] GC(71) Using 2 workers of 2 for marking
+[6.979s][info][gc,marking     ] GC(71) Concurrent Mark From Roots 51.052ms
+[6.979s][info][gc,marking     ] GC(71) Concurrent Preclean
+[6.979s][info][gc,marking     ] GC(71) Concurrent Preclean 0.025ms
+[6.979s][info][gc,start       ] GC(71) Pause Remark
+[6.979s][info][gc             ] GC(71) Pause Remark 211M->203M(294M) 0.466ms
+[6.979s][info][gc,cpu         ] GC(71) User=0.00s Sys=0.00s Real=0.00s
+[6.979s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 79499541 ns, Reaching safepoint: 84375 ns, Cleanup: 4459 ns, At safepoint: 495916 ns, Leaving safepoint: 6292 ns, Total: 591042 ns
+[6.979s][info][gc,marking     ] GC(71) Concurrent Mark 51.747ms
+[6.979s][info][gc,marking     ] GC(71) Concurrent Rebuild Remembered Sets and Scrub Regions
+[7.011s][info][gc,marking     ] GC(71) Concurrent Rebuild Remembered Sets and Scrub Regions 32.037ms
+[7.012s][info][gc,start       ] GC(71) Pause Cleanup
+[7.012s][info][gc             ] GC(71) Pause Cleanup 259M->259M(294M) 0.057ms
+[7.012s][info][gc,cpu         ] GC(71) User=0.00s Sys=0.00s Real=0.00s
+[7.012s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 32109208 ns, Reaching safepoint: 186542 ns, Cleanup: 2833 ns, At safepoint: 91167 ns, Leaving safepoint: 6625 ns, Total: 287167 ns
+[7.012s][info][gc,marking     ] GC(71) Concurrent Clear Claimed Marks
+[7.012s][info][gc,marking     ] GC(71) Concurrent Clear Claimed Marks 0.023ms
+[7.012s][info][gc,marking     ] GC(71) Concurrent Cleanup for Next Mark
+[7.014s][info][gc,start       ] GC(72) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[7.014s][info][gc,task        ] GC(72) Using 7 workers of 9 for evacuation
+[7.016s][info][gc,phases      ] GC(72)   Pre Evacuate Collection Set: 0.18ms
+[7.016s][info][gc,phases      ] GC(72)   Merge Heap Roots: 0.14ms
+[7.016s][info][gc,phases      ] GC(72)   Evacuate Collection Set: 1.57ms
+[7.016s][info][gc,phases      ] GC(72)   Post Evacuate Collection Set: 0.10ms
+[7.016s][info][gc,phases      ] GC(72)   Other: 0.06ms
+[7.016s][info][gc,heap        ] GC(72) Eden regions: 173->0(174)
+[7.016s][info][gc,heap        ] GC(72) Survivor regions: 3->2(22)
+[7.016s][info][gc,heap        ] GC(72) Old regions: 83->83
+[7.016s][info][gc,heap        ] GC(72) Humongous regions: 7->7
+[7.016s][info][gc,metaspace   ] GC(72) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.016s][info][gc             ] GC(72) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 264M->90M(294M) 2.428ms
+[7.016s][info][gc,cpu         ] GC(72) User=0.01s Sys=0.00s Real=0.00s
+[7.016s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 2040583 ns, Reaching safepoint: 38167 ns, Cleanup: 4292 ns, At safepoint: 2465416 ns, Leaving safepoint: 7959 ns, Total: 2515834 ns
+[7.019s][info][gc,marking     ] GC(71) Concurrent Cleanup for Next Mark 7.370ms
+[7.019s][info][gc             ] GC(71) Concurrent Mark Cycle 119.941ms
+[7.087s][info][gc,start       ] GC(73) Pause Young (Mixed) (G1 Evacuation Pause)
+[7.088s][info][gc,task        ] GC(73) Using 7 workers of 9 for evacuation
+[7.090s][info][gc,phases      ] GC(73)   Pre Evacuate Collection Set: 0.12ms
+[7.090s][info][gc,phases      ] GC(73)   Merge Heap Roots: 0.08ms
+[7.090s][info][gc,phases      ] GC(73)   Evacuate Collection Set: 1.30ms
+[7.090s][info][gc,phases      ] GC(73)   Post Evacuate Collection Set: 0.11ms
+[7.090s][info][gc,phases      ] GC(73)   Other: 0.06ms
+[7.090s][info][gc,heap        ] GC(73) Eden regions: 174->0(175)
+[7.090s][info][gc,heap        ] GC(73) Survivor regions: 2->1(22)
+[7.090s][info][gc,heap        ] GC(73) Old regions: 83->83
+[7.090s][info][gc,heap        ] GC(73) Humongous regions: 11->11
+[7.090s][info][gc,metaspace   ] GC(73) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.090s][info][gc             ] GC(73) Pause Young (Mixed) (G1 Evacuation Pause) 268M->93M(294M) 3.082ms
+[7.090s][info][gc,cpu         ] GC(73) User=0.01s Sys=0.00s Real=0.01s
+[7.090s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 69770958 ns, Reaching safepoint: 788083 ns, Cleanup: 9000 ns, At safepoint: 3125042 ns, Leaving safepoint: 10625 ns, Total: 3932750 ns
+[7.101s][info][gc,start       ] GC(74) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[7.101s][info][gc,task        ] GC(74) Using 7 workers of 9 for evacuation
+[7.103s][info][gc,phases      ] GC(74)   Pre Evacuate Collection Set: 0.11ms
+[7.103s][info][gc,phases      ] GC(74)   Merge Heap Roots: 0.05ms
+[7.103s][info][gc,phases      ] GC(74)   Evacuate Collection Set: 1.21ms
+[7.103s][info][gc,phases      ] GC(74)   Post Evacuate Collection Set: 0.15ms
+[7.103s][info][gc,phases      ] GC(74)   Other: 0.04ms
+[7.103s][info][gc,heap        ] GC(74) Eden regions: 44->0(172)
+[7.103s][info][gc,heap        ] GC(74) Survivor regions: 1->4(22)
+[7.103s][info][gc,heap        ] GC(74) Old regions: 83->83
+[7.103s][info][gc,heap        ] GC(74) Humongous regions: 11->11
+[7.103s][info][gc,metaspace   ] GC(74) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.103s][info][gc             ] GC(74) Pause Young (Concurrent Start) (G1 Humongous Allocation) 136M->95M(294M) 1.696ms
+[7.103s][info][gc             ] GC(75) Concurrent Mark Cycle
+[7.103s][info][gc,cpu         ] GC(74) User=0.01s Sys=0.00s Real=0.00s
+[7.103s][info][gc,marking     ] GC(75) Concurrent Scan Root Regions
+[7.103s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 11354000 ns, Reaching safepoint: 4000 ns, Cleanup: 19292 ns, At safepoint: 1743375 ns, Leaving safepoint: 2750 ns, Total: 1769417 ns
+[7.115s][info][gc,marking     ] GC(75) Concurrent Scan Root Regions 12.276ms
+[7.115s][info][gc,marking     ] GC(75) Concurrent Mark
+[7.115s][info][gc,marking     ] GC(75) Concurrent Mark From Roots
+[7.115s][info][gc,task        ] GC(75) Using 2 workers of 2 for marking
+[7.236s][info][gc,marking     ] GC(75) Concurrent Mark From Roots 120.598ms
+[7.236s][info][gc,marking     ] GC(75) Concurrent Preclean
+[7.236s][info][gc,marking     ] GC(75) Concurrent Preclean 0.021ms
+[7.236s][info][gc,start       ] GC(75) Pause Remark
+[7.237s][info][gc             ] GC(75) Pause Remark 190M->182M(294M) 0.720ms
+[7.237s][info][gc,cpu         ] GC(75) User=0.00s Sys=0.00s Real=0.00s
+[7.237s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 132990708 ns, Reaching safepoint: 4083 ns, Cleanup: 4459 ns, At safepoint: 767500 ns, Leaving safepoint: 1250 ns, Total: 777292 ns
+[7.237s][info][gc,marking     ] GC(75) Concurrent Mark 121.484ms
+[7.237s][info][gc,marking     ] GC(75) Concurrent Rebuild Remembered Sets and Scrub Regions
+[7.252s][info][gc,marking     ] GC(75) Concurrent Rebuild Remembered Sets and Scrub Regions 14.949ms
+[7.253s][info][gc,start       ] GC(75) Pause Cleanup
+[7.253s][info][gc             ] GC(75) Pause Cleanup 192M->192M(294M) 0.176ms
+[7.253s][info][gc,cpu         ] GC(75) User=0.00s Sys=0.00s Real=0.00s
+[7.253s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 15038333 ns, Reaching safepoint: 790208 ns, Cleanup: 6500 ns, At safepoint: 229167 ns, Leaving safepoint: 15292 ns, Total: 1041167 ns
+[7.253s][info][gc,marking     ] GC(75) Concurrent Clear Claimed Marks
+[7.253s][info][gc,marking     ] GC(75) Concurrent Clear Claimed Marks 0.017ms
+[7.253s][info][gc,marking     ] GC(75) Concurrent Cleanup for Next Mark
+[7.265s][info][gc,marking     ] GC(75) Concurrent Cleanup for Next Mark 11.890ms
+[7.265s][info][gc             ] GC(75) Concurrent Mark Cycle 161.903ms
+[7.302s][info][gc,start       ] GC(76) Pause Young (Prepare Mixed) (G1 Evacuation Pause)
+[7.302s][info][gc,task        ] GC(76) Using 7 workers of 9 for evacuation
+[7.304s][info][gc,phases      ] GC(76)   Pre Evacuate Collection Set: 0.07ms
+[7.304s][info][gc,phases      ] GC(76)   Merge Heap Roots: 0.08ms
+[7.304s][info][gc,phases      ] GC(76)   Evacuate Collection Set: 1.09ms
+[7.304s][info][gc,phases      ] GC(76)   Post Evacuate Collection Set: 0.23ms
+[7.304s][info][gc,phases      ] GC(76)   Other: 0.04ms
+[7.304s][info][gc,heap        ] GC(76) Eden regions: 172->0(174)
+[7.304s][info][gc,heap        ] GC(76) Survivor regions: 4->2(22)
+[7.304s][info][gc,heap        ] GC(76) Old regions: 83->83
+[7.304s][info][gc,heap        ] GC(76) Humongous regions: 7->7
+[7.304s][info][gc,metaspace   ] GC(76) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.304s][info][gc             ] GC(76) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 263M->90M(294M) 1.739ms
+[7.304s][info][gc,cpu         ] GC(76) User=0.01s Sys=0.00s Real=0.00s
+[7.304s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 49290875 ns, Reaching safepoint: 49166 ns, Cleanup: 3875 ns, At safepoint: 1770167 ns, Leaving safepoint: 9458 ns, Total: 1832666 ns
+[7.399s][info][gc,start       ] GC(77) Pause Young (Mixed) (G1 Evacuation Pause)
+[7.399s][info][gc,task        ] GC(77) Using 7 workers of 9 for evacuation
+[7.403s][info][gc,phases      ] GC(77)   Pre Evacuate Collection Set: 0.17ms
+[7.406s][info][gc,phases      ] GC(77)   Merge Heap Roots: 0.11ms
+[7.406s][info][gc,phases      ] GC(77)   Evacuate Collection Set: 2.98ms
+[7.406s][info][gc,phases      ] GC(77)   Post Evacuate Collection Set: 0.28ms
+[7.406s][info][gc,phases      ] GC(77)   Other: 0.10ms
+[7.406s][info][gc,heap        ] GC(77) Eden regions: 174->0(175)
+[7.406s][info][gc,heap        ] GC(77) Survivor regions: 2->1(22)
+[7.406s][info][gc,heap        ] GC(77) Old regions: 83->82
+[7.406s][info][gc,heap        ] GC(77) Humongous regions: 11->11
+[7.406s][info][gc,metaspace   ] GC(77) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.406s][info][gc             ] GC(77) Pause Young (Mixed) (G1 Evacuation Pause) 268M->93M(294M) 7.420ms
+[7.406s][info][gc,cpu         ] GC(77) User=0.00s Sys=0.00s Real=0.01s
+[7.406s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 94884750 ns, Reaching safepoint: 100084 ns, Cleanup: 8666 ns, At safepoint: 7473417 ns, Leaving safepoint: 10750 ns, Total: 7592917 ns
+[7.419s][info][gc,start       ] GC(78) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[7.420s][info][gc,task        ] GC(78) Using 7 workers of 9 for evacuation
+[7.421s][info][gc,phases      ] GC(78)   Pre Evacuate Collection Set: 0.07ms
+[7.421s][info][gc,phases      ] GC(78)   Merge Heap Roots: 0.02ms
+[7.421s][info][gc,phases      ] GC(78)   Evacuate Collection Set: 1.16ms
+[7.421s][info][gc,phases      ] GC(78)   Post Evacuate Collection Set: 0.08ms
+[7.421s][info][gc,phases      ] GC(78)   Other: 0.04ms
+[7.421s][info][gc,heap        ] GC(78) Eden regions: 42->0(173)
+[7.421s][info][gc,heap        ] GC(78) Survivor regions: 1->3(22)
+[7.421s][info][gc,heap        ] GC(78) Old regions: 82->82
+[7.421s][info][gc,heap        ] GC(78) Humongous regions: 11->11
+[7.421s][info][gc,metaspace   ] GC(78) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.421s][info][gc             ] GC(78) Pause Young (Concurrent Start) (G1 Humongous Allocation) 134M->95M(294M) 1.503ms
+[7.421s][info][gc             ] GC(79) Concurrent Mark Cycle
+[7.421s][info][gc,cpu         ] GC(78) User=0.00s Sys=0.00s Real=0.00s
+[7.421s][info][gc,marking     ] GC(79) Concurrent Scan Root Regions
+[7.421s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 13005625 ns, Reaching safepoint: 3042 ns, Cleanup: 3083 ns, At safepoint: 1550625 ns, Leaving safepoint: 2458 ns, Total: 1559208 ns
+[7.449s][info][gc,marking     ] GC(79) Concurrent Scan Root Regions 28.293ms
+[7.449s][info][gc,marking     ] GC(79) Concurrent Mark
+[7.449s][info][gc,marking     ] GC(79) Concurrent Mark From Roots
+[7.449s][info][gc,task        ] GC(79) Using 2 workers of 2 for marking
+[7.519s][info][gc,marking     ] GC(79) Concurrent Mark From Roots 69.122ms
+[7.519s][info][gc,marking     ] GC(79) Concurrent Preclean
+[7.519s][info][gc,marking     ] GC(79) Concurrent Preclean 0.025ms
+[7.519s][info][gc,start       ] GC(79) Pause Remark
+[7.519s][info][gc             ] GC(79) Pause Remark 247M->239M(294M) 0.479ms
+[7.519s][info][gc,cpu         ] GC(79) User=0.00s Sys=0.00s Real=0.00s
+[7.519s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 97603125 ns, Reaching safepoint: 40875 ns, Cleanup: 3959 ns, At safepoint: 514375 ns, Leaving safepoint: 2291 ns, Total: 561500 ns
+[7.519s][info][gc,marking     ] GC(79) Concurrent Mark 69.792ms
+[7.519s][info][gc,marking     ] GC(79) Concurrent Rebuild Remembered Sets and Scrub Regions
+[7.544s][info][gc,start       ] GC(80) Pause Young (Normal) (G1 Evacuation Pause)
+[7.544s][info][gc,task        ] GC(80) Using 7 workers of 9 for evacuation
+[7.547s][info][gc,phases      ] GC(80)   Pre Evacuate Collection Set: 0.07ms
+[7.547s][info][gc,phases      ] GC(80)   Merge Heap Roots: 0.03ms
+[7.547s][info][gc,phases      ] GC(80)   Evacuate Collection Set: 1.48ms
+[7.547s][info][gc,phases      ] GC(80)   Post Evacuate Collection Set: 1.55ms
+[7.547s][info][gc,phases      ] GC(80)   Other: 0.05ms
+[7.548s][info][gc,heap        ] GC(80) Eden regions: 173->0(174)
+[7.548s][info][gc,heap        ] GC(80) Survivor regions: 3->2(22)
+[7.548s][info][gc,heap        ] GC(80) Old regions: 82->82
+[7.548s][info][gc,heap        ] GC(80) Humongous regions: 7->7
+[7.548s][info][gc,metaspace   ] GC(80) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.548s][info][gc             ] GC(80) Pause Young (Normal) (G1 Evacuation Pause) 264M->90M(294M) 3.742ms
+[7.548s][info][gc,cpu         ] GC(80) User=0.01s Sys=0.00s Real=0.00s
+[7.548s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 11640209 ns, Reaching safepoint: 13305666 ns, Cleanup: 6250 ns, At safepoint: 3782209 ns, Leaving safepoint: 271625 ns, Total: 17365750 ns
+[7.573s][info][gc,marking     ] GC(79) Concurrent Rebuild Remembered Sets and Scrub Regions 53.355ms
+[7.573s][info][gc,start       ] GC(79) Pause Cleanup
+[7.573s][info][gc             ] GC(79) Pause Cleanup 157M->157M(294M) 0.073ms
+[7.573s][info][gc,cpu         ] GC(79) User=0.00s Sys=0.00s Real=0.00s
+[7.573s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 24423750 ns, Reaching safepoint: 3500 ns, Cleanup: 2541 ns, At safepoint: 101167 ns, Leaving safepoint: 2958 ns, Total: 110166 ns
+[7.573s][info][gc,marking     ] GC(79) Concurrent Clear Claimed Marks
+[7.573s][info][gc,marking     ] GC(79) Concurrent Clear Claimed Marks 0.015ms
+[7.573s][info][gc,marking     ] GC(79) Concurrent Cleanup for Next Mark
+[7.584s][info][gc,marking     ] GC(79) Concurrent Cleanup for Next Mark 11.048ms
+[7.584s][info][gc             ] GC(79) Concurrent Mark Cycle 162.922ms
+[7.649s][info][gc,start       ] GC(81) Pause Young (Normal) (G1 Evacuation Pause)
+[7.649s][info][gc,task        ] GC(81) Using 7 workers of 9 for evacuation
+[7.651s][info][gc,phases      ] GC(81)   Pre Evacuate Collection Set: 0.41ms
+[7.651s][info][gc,phases      ] GC(81)   Merge Heap Roots: 0.16ms
+[7.651s][info][gc,phases      ] GC(81)   Evacuate Collection Set: 1.32ms
+[7.651s][info][gc,phases      ] GC(81)   Post Evacuate Collection Set: 0.21ms
+[7.651s][info][gc,phases      ] GC(81)   Other: 0.06ms
+[7.651s][info][gc,heap        ] GC(81) Eden regions: 174->0(175)
+[7.651s][info][gc,heap        ] GC(81) Survivor regions: 2->1(22)
+[7.651s][info][gc,heap        ] GC(81) Old regions: 82->82
+[7.651s][info][gc,heap        ] GC(81) Humongous regions: 11->11
+[7.651s][info][gc,metaspace   ] GC(81) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.651s][info][gc             ] GC(81) Pause Young (Normal) (G1 Evacuation Pause) 268M->93M(294M) 2.412ms
+[7.651s][info][gc,cpu         ] GC(81) User=0.01s Sys=0.01s Real=0.01s
+[7.651s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 75798625 ns, Reaching safepoint: 35042 ns, Cleanup: 6333 ns, At safepoint: 2450500 ns, Leaving safepoint: 8042 ns, Total: 2499917 ns
+[7.668s][info][gc,start       ] GC(82) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[7.668s][info][gc,task        ] GC(82) Using 7 workers of 9 for evacuation
+[7.670s][info][gc,phases      ] GC(82)   Pre Evacuate Collection Set: 0.12ms
+[7.670s][info][gc,phases      ] GC(82)   Merge Heap Roots: 0.05ms
+[7.670s][info][gc,phases      ] GC(82)   Evacuate Collection Set: 1.24ms
+[7.670s][info][gc,phases      ] GC(82)   Post Evacuate Collection Set: 1.13ms
+[7.670s][info][gc,phases      ] GC(82)   Other: 0.21ms
+[7.670s][info][gc,heap        ] GC(82) Eden regions: 42->0(173)
+[7.670s][info][gc,heap        ] GC(82) Survivor regions: 1->3(22)
+[7.670s][info][gc,heap        ] GC(82) Old regions: 82->82
+[7.670s][info][gc,heap        ] GC(82) Humongous regions: 11->11
+[7.670s][info][gc,metaspace   ] GC(82) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.670s][info][gc             ] GC(82) Pause Young (Concurrent Start) (G1 Humongous Allocation) 134M->95M(294M) 2.918ms
+[7.670s][info][gc,cpu         ] GC(82) User=0.01s Sys=0.00s Real=0.01s
+[7.670s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 16520333 ns, Reaching safepoint: 3750 ns, Cleanup: 3500 ns, At safepoint: 2961000 ns, Leaving safepoint: 1292 ns, Total: 2969542 ns
+[7.671s][info][gc             ] GC(83) Concurrent Mark Cycle
+[7.671s][info][gc,marking     ] GC(83) Concurrent Scan Root Regions
+[7.702s][info][gc,marking     ] GC(83) Concurrent Scan Root Regions 31.081ms
+[7.702s][info][gc,marking     ] GC(83) Concurrent Mark
+[7.702s][info][gc,marking     ] GC(83) Concurrent Mark From Roots
+[7.702s][info][gc,task        ] GC(83) Using 2 workers of 2 for marking
+[7.786s][info][gc,start       ] GC(84) Pause Young (Normal) (G1 Evacuation Pause)
+[7.786s][info][gc,task        ] GC(84) Using 7 workers of 9 for evacuation
+[7.788s][info][gc,phases      ] GC(84)   Pre Evacuate Collection Set: 0.06ms
+[7.788s][info][gc,phases      ] GC(84)   Merge Heap Roots: 0.06ms
+[7.788s][info][gc,phases      ] GC(84)   Evacuate Collection Set: 1.11ms
+[7.788s][info][gc,phases      ] GC(84)   Post Evacuate Collection Set: 0.09ms
+[7.788s][info][gc,phases      ] GC(84)   Other: 0.04ms
+[7.788s][info][gc,heap        ] GC(84) Eden regions: 173->0(174)
+[7.788s][info][gc,heap        ] GC(84) Survivor regions: 3->2(22)
+[7.788s][info][gc,heap        ] GC(84) Old regions: 82->82
+[7.788s][info][gc,heap        ] GC(84) Humongous regions: 15->15
+[7.788s][info][gc,metaspace   ] GC(84) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.788s][info][gc             ] GC(84) Pause Young (Normal) (G1 Evacuation Pause) 272M->98M(294M) 1.494ms
+[7.788s][info][gc,cpu         ] GC(84) User=0.01s Sys=0.00s Real=0.00s
+[7.788s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 115259458 ns, Reaching safepoint: 401500 ns, Cleanup: 3250 ns, At safepoint: 1520167 ns, Leaving safepoint: 6083 ns, Total: 1931000 ns
+[7.810s][info][gc,marking     ] GC(83) Concurrent Mark From Roots 108.628ms
+[7.810s][info][gc,marking     ] GC(83) Concurrent Preclean
+[7.810s][info][gc,marking     ] GC(83) Concurrent Preclean 0.019ms
+[7.810s][info][gc,start       ] GC(83) Pause Remark
+[7.811s][info][gc             ] GC(83) Pause Remark 171M->163M(294M) 0.605ms
+[7.811s][info][gc,cpu         ] GC(83) User=0.00s Sys=0.00s Real=0.00s
+[7.811s][info][safepoint      ] Safepoint "G1PauseRemark", Time since last: 22741667 ns, Reaching safepoint: 46625 ns, Cleanup: 4125 ns, At safepoint: 636458 ns, Leaving safepoint: 2834 ns, Total: 690042 ns
+[7.811s][info][gc,marking     ] GC(83) Concurrent Mark 109.420ms
+[7.811s][info][gc,marking     ] GC(83) Concurrent Rebuild Remembered Sets and Scrub Regions
+[7.844s][info][gc,marking     ] GC(83) Concurrent Rebuild Remembered Sets and Scrub Regions 32.923ms
+[7.844s][info][gc,start       ] GC(83) Pause Cleanup
+[7.844s][info][gc             ] GC(83) Pause Cleanup 205M->205M(294M) 0.096ms
+[7.844s][info][gc,cpu         ] GC(83) User=0.00s Sys=0.00s Real=0.00s
+[7.844s][info][safepoint      ] Safepoint "G1PauseCleanup", Time since last: 33086583 ns, Reaching safepoint: 6208 ns, Cleanup: 4459 ns, At safepoint: 205666 ns, Leaving safepoint: 2084 ns, Total: 218417 ns
+[7.844s][info][gc,marking     ] GC(83) Concurrent Clear Claimed Marks
+[7.844s][info][gc,marking     ] GC(83) Concurrent Clear Claimed Marks 0.043ms
+[7.844s][info][gc,marking     ] GC(83) Concurrent Cleanup for Next Mark
+[7.845s][info][gc,marking     ] GC(83) Concurrent Cleanup for Next Mark 0.206ms
+[7.845s][info][gc             ] GC(83) Concurrent Mark Cycle 174.154ms
+[7.894s][info][gc,start       ] GC(85) Pause Young (Normal) (G1 Evacuation Pause)
+[7.894s][info][gc,task        ] GC(85) Using 7 workers of 9 for evacuation
+[7.896s][info][gc,phases      ] GC(85)   Pre Evacuate Collection Set: 0.08ms
+[7.896s][info][gc,phases      ] GC(85)   Merge Heap Roots: 0.04ms
+[7.896s][info][gc,phases      ] GC(85)   Evacuate Collection Set: 1.70ms
+[7.896s][info][gc,phases      ] GC(85)   Post Evacuate Collection Set: 0.15ms
+[7.897s][info][gc,phases      ] GC(85)   Other: 0.04ms
+[7.897s][info][gc,heap        ] GC(85) Eden regions: 174->0(175)
+[7.897s][info][gc,heap        ] GC(85) Survivor regions: 2->1(22)
+[7.897s][info][gc,heap        ] GC(85) Old regions: 82->82
+[7.897s][info][gc,heap        ] GC(85) Humongous regions: 11->11
+[7.897s][info][gc,metaspace   ] GC(85) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.897s][info][gc             ] GC(85) Pause Young (Normal) (G1 Evacuation Pause) 268M->93M(294M) 2.141ms
+[7.897s][info][gc,cpu         ] GC(85) User=0.00s Sys=0.00s Real=0.00s
+[7.897s][info][safepoint      ] Safepoint "G1CollectForAllocation", Time since last: 49803000 ns, Reaching safepoint: 61000 ns, Cleanup: 8916 ns, At safepoint: 2273500 ns, Leaving safepoint: 12750 ns, Total: 2356166 ns
+[7.906s][info][gc,start       ] GC(86) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[7.907s][info][gc,task        ] GC(86) Using 7 workers of 9 for evacuation
+[7.909s][info][gc,phases      ] GC(86)   Pre Evacuate Collection Set: 0.17ms
+[7.909s][info][gc,phases      ] GC(86)   Merge Heap Roots: 0.05ms
+[7.909s][info][gc,phases      ] GC(86)   Evacuate Collection Set: 2.51ms
+[7.909s][info][gc,phases      ] GC(86)   Post Evacuate Collection Set: 0.12ms
+[7.909s][info][gc,phases      ] GC(86)   Other: 0.06ms
+[7.909s][info][gc,heap        ] GC(86) Eden regions: 44->0(172)
+[7.909s][info][gc,heap        ] GC(86) Survivor regions: 1->4(22)
+[7.909s][info][gc,heap        ] GC(86) Old regions: 82->82
+[7.909s][info][gc,heap        ] GC(86) Humongous regions: 11->11
+[7.909s][info][gc,metaspace   ] GC(86) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.909s][info][gc             ] GC(86) Pause Young (Concurrent Start) (G1 Humongous Allocation) 136M->96M(294M) 3.053ms
+[7.910s][info][gc             ] GC(87) Concurrent Undo Cycle
+[7.910s][info][gc,cpu         ] GC(86) User=0.00s Sys=0.00s Real=0.01s
+[7.910s][info][gc,marking     ] GC(87) Concurrent Clear Claimed Marks
+[7.910s][info][gc,marking     ] GC(87) Concurrent Clear Claimed Marks 0.093ms
+[7.910s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 9843959 ns, Reaching safepoint: 3916 ns, Cleanup: 3459 ns, At safepoint: 3185791 ns, Leaving safepoint: 13125 ns, Total: 3206291 ns
+[7.910s][info][gc,marking     ] GC(87) Concurrent Cleanup for Next Mark
+[7.910s][info][gc,marking     ] GC(87) Concurrent Cleanup for Next Mark 0.242ms
+[7.910s][info][gc             ] GC(87) Concurrent Undo Cycle 0.378ms
+[7.931s][info][gc,start       ] GC(88) Pause Young (Concurrent Start) (G1 Humongous Allocation)
+[7.931s][info][gc,task        ] GC(88) Using 7 workers of 9 for evacuation
+[7.933s][info][gc,phases      ] GC(88)   Pre Evacuate Collection Set: 0.09ms
+[7.933s][info][gc,phases      ] GC(88)   Merge Heap Roots: 0.02ms
+[7.933s][info][gc,phases      ] GC(88)   Evacuate Collection Set: 1.47ms
+[7.933s][info][gc,phases      ] GC(88)   Post Evacuate Collection Set: 0.12ms
+[7.933s][info][gc,phases      ] GC(88)   Other: 0.05ms
+[7.933s][info][gc,heap        ] GC(88) Eden regions: 49->0(172)
+[7.933s][info][gc,heap        ] GC(88) Survivor regions: 4->4(22)
+[7.933s][info][gc,heap        ] GC(88) Old regions: 82->82
+[7.933s][info][gc,heap        ] GC(88) Humongous regions: 12->12
+[7.933s][info][gc,metaspace   ] GC(88) Metaspace: 11948K(12160K)->11948K(12160K) NonClass: 10405K(10496K)->10405K(10496K) Class: 1542K(1664K)->1542K(1664K)
+[7.933s][info][gc             ] GC(88) Pause Young (Concurrent Start) (G1 Humongous Allocation) 146M->96M(294M) 1.941ms
+[7.933s][info][gc,cpu         ] GC(88) User=0.01s Sys=0.00s Real=0.00s
+[7.933s][info][safepoint      ] Safepoint "G1TryInitiateConcMark", Time since last: 21661417 ns, Reaching safepoint: 8042 ns, Cleanup: 5833 ns, At safepoint: 1984250 ns, Leaving safepoint: 833 ns, Total: 1998958 ns
+[7.934s][info][gc             ] GC(89) Concurrent Mark Cycle
+[7.935s][info][gc,marking     ] GC(89) Concurrent Scan Root Regions
+[7.949s][info][gc,marking     ] GC(89) Concurrent Scan Root Regions 14.698ms
+[7.949s][info][gc,marking     ] GC(89) Concurrent Mark
+[7.949s][info][gc,marking     ] GC(89) Concurrent Mark From Roots
+[7.949s][info][gc,task        ] GC(89) Using 2 workers of 2 for marking
+[8.003s][info][gc,marking     ] GC(89) Concurrent Mark From Roots 54.074ms
+[8.003s][info][gc,marking     ] GC(89) Concurrent Mark Abort
+[8.003s][info][gc             ] GC(89) Concurrent Mark Cycle 68.961ms
+[8.003s][info][gc,heap,exit   ] Heap
+[8.003s][info][gc,heap,exit   ]  garbage-first heap   total 301056K, used 154393K [0x000000012c000000, 0x0000000145000000)
+[8.003s][info][gc,heap,exit   ]   region size 1024K, 56 young (57344K), 4 survivors (4096K)
+[8.003s][info][gc,heap,exit   ]  Metaspace       used 12079K, committed 12352K, reserved 1114112K
+[8.003s][info][gc,heap,exit   ]   class space    used 1562K, committed 1664K, reserved 1048576K

@@ -203,6 +203,8 @@ of any modality.
 | **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, summed across events | —                                    |
 | **Declared category**  | A category name a format records for an event, which the origin maps to a category                          | raw category                         |
 | **Exclusive category** | A category whose spans stop every other activity of their thread                                            | blocking category, covering category |
+| **Safepoint**          | A period in which the JVM stopped every thread of the program, as a collection's pause requires             | pause, stop-the-world                |
+| **Stall**              | A period in which one thread of the program waited for the garbage collector                                | pause                                |
 | **Thread**             | The thread an event was recorded on, named with its process where a trace records several processes         | track, lane                          |
 | **Elapsed time**       | The time from an async span's start to its end                                                              | wall time                            |
 | **CPU time**           | The time a thread spent executing during a span, where the input records it                                 | thread time                          |

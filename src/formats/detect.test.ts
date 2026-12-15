@@ -24,6 +24,8 @@ test.each([
   [`profile.systing.gz`, `systing`],
   [`heap.hprof.lz4`, `hprof`],
   [`cpu.jfr.br`, `jfr`],
+  [`gc.log`, `hotspot-gc-log`],
+  [`gc-1234.log.2`, `hotspot-gc-log`],
 ])(`formatSpecOfFilename resolves %s to %s`, (filename, expected) => {
   expect(formatSpecOfFilename(filename)?.id).toBe(expected)
 })

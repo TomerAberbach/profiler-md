@@ -26,6 +26,11 @@
 # collector but G1, the JVM's default, sets:
 #
 #   JVM_COLLECTORS        capture the AP_COLLECTOR_CONFIGS
+#
+# A workload script that also captures the JVM's log of each garbage collector
+# sets:
+#
+#   JVM_GC_LOGS           capture the GC_LOG_CONFIGS
 
 # Resolves libasyncProfiler once per run. Call it directly rather than in a
 # command substitution, whose subshell would discard the memoization.
@@ -201,6 +206,34 @@ capture_jdk_jfr() {
   mv "$capture" "$out"
 }
 
+declare -A GC_LOG_JVM_ARGS=(
+  [serial-gc]="-XX:+UseSerialGC"
+  [parallel-gc]="-XX:+UseParallelGC"
+  [g1-gc]="-XX:+UseG1GC"
+  [shenandoah-gc]="-XX:+UseShenandoahGC"
+  [z-gc]="-XX:+UseZGC"
+  [z-generational-gc]="-XX:+UseZGC -XX:+ZGenerational"
+)
+GC_LOG_CONFIGS=(serial-gc parallel-gc g1-gc shenandoah-gc z-gc z-generational-gc)
+
+# The JVM's default maximum is a share of the machine's memory. Under a heap this
+# small, G1 also marks the old generation and ZGC also stalls allocations.
+GC_LOG_MAX_HEAP=400m
+
+# capture_fn for emit: $1=out  $2=side  $3=config
+#
+# The default decorators leave out the host's name.
+capture_gc_log() {
+  local out=$1 side=$2 cfg=$3 capture collector_args
+  capture="$(capture_path "$out")"
+  read -ra collector_args <<<"${GC_LOG_JVM_ARGS[$cfg]}"
+  notice "Logging $JVM_WORKLOAD's garbage collections ($side, ${collector_args[*]})"
+  run_jvm_workload "$cfg" gc.log "$side" "${collector_args[@]}" \
+    "-Xmx$GC_LOG_MAX_HEAP" "-Xlog:gc*,safepoint:file=$capture:uptime,level,tags:filecount=0" \
+    || return 1
+  mv "$capture" "$out"
+}
+
 emit_jvm_captures() {
   local side cfg out
   for side in base current; do
@@ -234,6 +267,13 @@ emit_jvm_captures() {
     if [[ -n "${JVM_HEAP_DUMP:-}" ]]; then
       try emit "$GENERATED_INPUTS/$JVM_LANGUAGE.jdk.$side.hprof" \
         capture_jdk_heap_dump "$side"
+    fi
+
+    if [[ -n "${JVM_GC_LOGS:-}" ]]; then
+      for cfg in "${GC_LOG_CONFIGS[@]}"; do
+        try emit "$GENERATED_INPUTS/$JVM_LANGUAGE.jdk.$cfg.$side.gc.log" \
+          capture_gc_log "$side" "$cfg"
+      done
     fi
   done
 }
