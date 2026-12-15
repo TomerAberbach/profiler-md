@@ -7,6 +7,7 @@ import {
   nativeLibraryCategory,
   pathCategory,
 } from './categorize.ts'
+import { matchEntryFromRules } from './spec.ts'
 
 /**
  * A compiled extension module keeps its package's category, so the
@@ -28,3 +29,15 @@ export const pythonThirdPartyCategory: CategoryRule = entry =>
 
 export const pythonStdlibCategory: CategoryRule = entry =>
   pathCategory(entry, `stdlib`, /^<frozen |\/lib\/python\d/u)
+
+/**
+ * Strips the memory address from the `repr` a tracing profiler names a C
+ * function with, e.g. `<built-in method __new__ of type object at 0x942fc8>`.
+ * CPython's own address differs per build, and a heap object's per run.
+ *
+ * Every function whose `repr` differs only in its address shares a match key,
+ * such as the `__new__` of several classes.
+ */
+export const cpythonMatchEntry = matchEntryFromRules({
+  name: [[/ at 0x[0-9a-fA-F]+>$/u, `>`]],
+})

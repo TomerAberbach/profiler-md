@@ -165,3 +165,14 @@ describe(`categorizeEntry`, () => {
     expect(categorizeEntry(relativeEntry(`(native)`))).toBe(`native`)
   })
 })
+
+describe(`hasRuntimeInsertedArcs`, () => {
+  const { hasRuntimeInsertedArcs } = tachyonOriginSpec
+
+  test.each([
+    { name: `(native)`, expected: true },
+    { name: `main`, expected: false },
+  ])(`is $expected for $name`, ({ name, expected }) => {
+    expect(hasRuntimeInsertedArcs({ name })).toBe(expected)
+  })
+})

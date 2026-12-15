@@ -12,6 +12,7 @@ PY_SPY_VERSION="0.4.0"
 MEMRAY_V12_VERSION="1.19.3"
 MEMRAY_V13_VERSION="1.20.0"
 PYINSTRUMENT_VERSION="5.1.3"
+YAPPI_VERSION="1.7.6"
 # Base and current profile consecutive Black releases, and the Hypothesis
 # captures consecutive Hypothesis releases, so a diff compares two versions of
 # the same code.
@@ -256,6 +257,52 @@ run_pyinstrument() {
     -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
+# Every profiler that writes pstats from inside the interpreter, in one container.
+#
+# cProfile runs Black as a module, and the others as its console script. The
+# pure-Python `profile` names its outermost call with the script's code object,
+# which marshal encodes unlike every other value of a pstats file. yappi writes C
+# functions only under -b. The tracing profilers slow Black severalfold.
+#
+# Black is installed from a checkout for the same reason memray's capture
+# installs one.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_pstats() {
+  local dir=$1 side=$2
+  fetch_pydecimal || return 1
+  cp "$TARGET" "$dir/_pydecimal.py" || return 1
+
+  notice "Profiling black with the pstats profilers ($side)"
+  docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends python3 python3-venv python3-pip git
+
+      git clone --quiet --depth 1 --branch "$BLACK_VERSION" \
+        https://github.com/psf/black /src/black
+
+      python3 -m venv /venv
+      /venv/bin/pip install --quiet "yappi==$YAPPI_VERSION" \
+        "pyinstrument==$PYINSTRUMENT_VERSION"
+      /venv/bin/pip install --quiet -e /src/black
+
+      # Each capture formats a fresh copy of the input so Black always has work.
+      cap() {
+        cp /out/_pydecimal.py /tmp/work.py
+        "$@" /tmp/work.py
+      }
+      cap /venv/bin/python -m cProfile -o /out/cprofile.pstats -m black
+      cap /venv/bin/python -m profile -o /out/profile.pstats /venv/bin/black
+      cap /venv/bin/yappi -b -o /out/yappi.pstats /venv/bin/black
+      cap /venv/bin/pyinstrument -r pstats -o /out/pyinstrument.pstats \
+        /venv/bin/black
+    ' -e YAPPI_VERSION="$YAPPI_VERSION" \
+    -e PYINSTRUMENT_VERSION="$PYINSTRUMENT_VERSION" \
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
+}
+
 # Tachyon is the sampling profiler CPython 3.15 ships in its standard library.
 # It reads the profiled interpreter's memory from outside the process. On macOS
 # that requires root (task_for_pid), so the captures run in the official Python
@@ -279,13 +326,13 @@ TACHYON_BLACK_CONFIGS=(
   "native --native"
 )
 
-# run function for copy_from_run: $1=dir  $2=side
+# run function for copy_from_run: $1=dir  $2=side  $3=output format
 run_tachyon() {
-  local dir=$1 side=$2
+  local dir=$1 side=$2 format=$3
   fetch_pydecimal || return 1
   cp "$TARGET" "$dir/_pydecimal.py" || return 1
 
-  notice "Profiling black with tachyon ($side)"
+  notice "Profiling black with tachyon --$format ($side)"
   DOCKER_IMAGE="$TACHYON_PYTHON_IMAGE" docker_capture "$dir" '
       python -m venv /venv
       /venv/bin/pip install --quiet "black==$BLACK_VERSION"
@@ -294,8 +341,8 @@ run_tachyon() {
       while read -r config flags; do
         cp /out/_pydecimal.py /tmp/work.py
         # shellcheck disable=SC2086
-        /venv/bin/python -m profiling.sampling run $flags --collapsed \
-          -o "/out/$config.collapsed" -m black /tmp/work.py
+        /venv/bin/python -m profiling.sampling run $flags "--$FORMAT" \
+          -o "/out/$config.$FORMAT" -m black /tmp/work.py
       done <<<"$TACHYON_CONFIGS"
 
       cp /out/_pydecimal.py /tmp/work.py
@@ -303,6 +350,7 @@ run_tachyon() {
         -o /out/gecko.json -m black /tmp/work.py
     ' --cap-add SYS_PTRACE \
     -e BLACK_VERSION="${BLACK_VERSION[$side]}" \
+    -e FORMAT="$format" \
     -e TACHYON_CONFIGS="$(printf '%s\n' "${TACHYON_BLACK_CONFIGS[@]}")"
 }
 
@@ -365,9 +413,17 @@ for side in base current; do
     copy_from_run py310.memray.bin run_memray_py310 "$side"
   try emit "$GENERATED_INPUTS/python.pyinstrument.$side.speedscope.json" \
     copy_from_run default.speedscope.json run_pyinstrument "$side"
+  for profiler in cprofile profile yappi pyinstrument; do
+    try emit "$GENERATED_INPUTS/python.$profiler.$side.pstats" \
+      copy_from_run "$profiler.pstats" run_pstats "$side"
+  done
   for config in "${TACHYON_BLACK_CONFIGS[@]%% *}"; do
     try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.collapsed" \
-      copy_from_run "$config.collapsed" run_tachyon "$side"
+      copy_from_run "$config.collapsed" run_tachyon "$side" collapsed
+  done
+  for config in wall native; do
+    try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.pstats" \
+      copy_from_run "$config.pstats" run_tachyon "$side" pstats
   done
   try emit "$GENERATED_INPUTS/python.tachyon.$side.firefox-profile.json" \
     copy_from_run gecko.json run_tachyon "$side"

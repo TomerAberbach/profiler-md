@@ -2,6 +2,7 @@ import { asyncProfilerOriginSpec } from './async-profiler.ts'
 import { bunOriginSpec } from './bun.ts'
 import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
+import { cprofileOriginSpec } from './cprofile.ts'
 import { denoOriginSpec } from './deno.ts'
 import { dhatRsOriginSpec } from './dhat-rs.ts'
 import { dotnetGcdumpOriginSpec } from './dotnet-gcdump.ts'
@@ -21,6 +22,7 @@ import { perfOriginSpec } from './perf.ts'
 import { pprofJlOriginSpec } from './pprof-jl.ts'
 import { pprofRsOriginSpec } from './pprof-rs.ts'
 import { profileJlOriginSpec } from './profile-jl.ts'
+import { profileOriginSpec } from './profile.ts'
 import { pySpyOriginSpec } from './py-spy.ts'
 import { pyinstrumentOriginSpec } from './pyinstrument.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
@@ -35,6 +37,7 @@ import { unknownOriginSpec } from './unknown.ts'
 import { valgrindOriginSpec } from './valgrind.ts'
 import { vernierOriginSpec } from './vernier.ts'
 import { wasmtimeOriginSpec } from './wasmtime.ts'
+import { yappiOriginSpec } from './yappi.ts'
 
 /**
  * All origin specs in global detection-priority order.
@@ -59,6 +62,7 @@ export const originSpecs = [
   pyinstrumentOriginSpec,
   pySpyOriginSpec,
   tachyonOriginSpec,
+  cprofileOriginSpec,
   asyncProfilerOriginSpec,
   jdkOriginSpec,
   dotnetTraceOriginSpec,
@@ -77,6 +81,8 @@ export const originSpecs = [
   valgrindOriginSpec,
   dhatRsOriginSpec,
   memrayOriginSpec,
+  profileOriginSpec,
+  yappiOriginSpec,
   ghcOriginSpec,
   firefoxOriginSpec,
   vernierOriginSpec,
