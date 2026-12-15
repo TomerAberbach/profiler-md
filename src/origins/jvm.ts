@@ -2,6 +2,7 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { HeapSnapshotNodeCategory } from '../modalities/heap-snapshot/type.ts'
+import type { ModuleCategorizer } from '../modalities/stack-frame.ts'
 import type { ProfileEntry } from '../options.ts'
 import type { CategoryRule } from './categorize.ts'
 import {
@@ -59,6 +60,7 @@ export const categorizeJvmEntry = (
   entry: DeepReadonly<ProfileEntry>,
 ): FunctionCategory =>
   pathCategory(entry, `stdlib`, JVM_STDLIB_PACKAGE) ??
+  entry.module?.category ??
   hotspotRuntimeCategory(entry) ??
   unresolvedFrameCategory(entry) ??
   nativeLibraryCategory(entry) ??
@@ -68,6 +70,18 @@ export const categorizeJvmEntry = (
   // internals, malloc, unresolved native code) rather than Java code.
   locationlessCategory(entry) ??
   `ours`
+
+/**
+ * Categorizes the JDK's own modules, which cover its packages outside
+ * {@link JVM_STDLIB_PACKAGE}, such as `org.xml.sax` in `java.xml`.
+ *
+ * @see https://openjdk.org/jeps/200
+ */
+export const categorizeJvmModule: ModuleCategorizer = module =>
+  JDK_MODULE.test(module) ? `stdlib` : undefined
+
+/** The prefixes of the names of the modules that make up the JDK. */
+const JDK_MODULE = /^(?:java|jdk)\./u
 
 /**
  * Whether a raw async-profiler frame name is in a JVM standard-library package,

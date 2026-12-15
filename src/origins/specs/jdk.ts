@@ -1,5 +1,6 @@
 import {
   categorizeJvmEntry,
+  categorizeJvmModule,
   jvmConstructorCategory,
   jvmMatchEntry,
 } from '../jvm.ts'
@@ -21,6 +22,7 @@ export const jdkOriginSpec = {
   formats: [`jfr`, `hprof`],
   isMarkerEntry: () => false,
   categorizeEntry: categorizeJvmEntry,
+  categorizeModules: () => categorizeJvmModule,
   categorizeHeapSnapshotConstructor: jvmConstructorCategory,
   matchEntry: jvmMatchEntry,
 } as const satisfies OriginSpec

@@ -1,6 +1,7 @@
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import {
   categorizeJvmEntry,
+  categorizeJvmModule,
   hotspotRuntimeCategory,
   isJvmStdlibNameStackFrame,
   isNativeLibraryStackFrame,
@@ -22,6 +23,7 @@ export const asyncProfilerOriginSpec = {
     hotspotRuntimeCategory(entry) !== undefined ||
     isNativeLibraryStackFrame(entry),
   categorizeEntry: categorizeJvmEntry,
+  categorizeModules: () => categorizeJvmModule,
   matchEntry: jvmMatchEntry,
   normalizeStackFrame: input => {
     // A sourced (JFR) frame already has its declaring class. Only collapsed

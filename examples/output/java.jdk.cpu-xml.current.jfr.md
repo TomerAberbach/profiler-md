@@ -4,8 +4,8 @@ Collected 697 samples in a 33.28s recording.
 
 | Category         |     % | Samples |
 | ---------------- | ----: | ------: |
-| Standard library | 77.3% |     539 |
-| Ours             | 22.7% |     158 |
+| Standard library | 79.1% |     551 |
+| Ours             | 20.9% |     146 |
 
 `…` stands for omitted frames.
 
@@ -91,28 +91,28 @@ Categories accounting for at least 1.0% of self samples.
 
 ##### Standard library
 
-|    % | Samples | Function                                  | Location                                                                                       |
-| ---: | ------: | ----------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 7.3% |      51 | `scanQName(QName, XMLScanner$NameType)`   | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-| 5.7% |      40 | `addValue(int, String, int)`              | `com.sun.org.apache.xerces.internal.utils.XMLLimitAnalyzer`                                    |
-| 5.6% |      39 | `getURI(String)`                          | `com.sun.org.apache.xerces.internal.util.NamespaceSupport`                                     |
-| 4.7% |      33 | `addSymbol(char[], int, int)`             | `com.sun.org.apache.xerces.internal.util.SymbolTable`                                          |
-| 4.2% |      29 | `scanContent(XMLString)`                  | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-| 3.9% |      27 | `hash(char[], int, int)`                  | `com.sun.org.apache.xerces.internal.util.SymbolTable`                                          |
-| 3.2% |      22 | `scanLiteral(int, XMLString, boolean)`    | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-| 2.7% |      19 | `skipString(String)`                      | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-| 2.4% |      17 | `scanAttribute(XMLAttributesImpl)`        | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
-| 2.4% |      17 | `outputCharacters(char[], int, int)`      | `com.sun.org.apache.xml.internal.serializer.ToStream`                                          |
-| 2.4% |      17 | `hashCode()`                              | `java.lang.String`                                                                             |
-| 2.2% |      15 | `scanStartElement()`                      | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
-| 2.0% |      14 | `next()`                                  | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver` |
-| 2.0% |      14 | `skipSpaces()`                            | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
-| 2.0% |      14 | `match(Matcher, int, CharSequence)`       | `java.util.regex.Pattern$BmpCharProperty`                                                      |
-| 1.1% |       8 | `match(int, int)`                         | `java.util.regex.Matcher`                                                                      |
-| 1.1% |       8 | `scanDocument(boolean)`                   | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl`                       |
-| 1.1% |       8 | `getNode(Object)`                         | `java.util.HashMap`                                                                            |
-| 1.1% |       8 | `reset()`                                 | `java.util.regex.Matcher`                                                                      |
-| 1.1% |       8 | `mismatch(byte[], int, byte[], int, int)` | `jdk.internal.util.ArraysSupport`                                                              |
+|    % | Samples | Function                                | Location                                                                                       |
+| ---: | ------: | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 7.3% |      51 | `scanQName(QName, XMLScanner$NameType)` | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
+| 5.7% |      40 | `addValue(int, String, int)`            | `com.sun.org.apache.xerces.internal.utils.XMLLimitAnalyzer`                                    |
+| 5.6% |      39 | `getURI(String)`                        | `com.sun.org.apache.xerces.internal.util.NamespaceSupport`                                     |
+| 4.7% |      33 | `addSymbol(char[], int, int)`           | `com.sun.org.apache.xerces.internal.util.SymbolTable`                                          |
+| 4.2% |      29 | `scanContent(XMLString)`                | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
+| 3.9% |      27 | `hash(char[], int, int)`                | `com.sun.org.apache.xerces.internal.util.SymbolTable`                                          |
+| 3.2% |      22 | `scanLiteral(int, XMLString, boolean)`  | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
+| 2.7% |      19 | `skipString(String)`                    | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
+| 2.4% |      17 | `scanAttribute(XMLAttributesImpl)`      | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
+| 2.4% |      17 | `outputCharacters(char[], int, int)`    | `com.sun.org.apache.xml.internal.serializer.ToStream`                                          |
+| 2.4% |      17 | `hashCode()`                            | `java.lang.String`                                                                             |
+| 2.2% |      15 | `scanStartElement()`                    | `com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl`                             |
+| 2.0% |      14 | `next()`                                | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver` |
+| 2.0% |      14 | `skipSpaces()`                          | `com.sun.org.apache.xerces.internal.impl.XMLEntityScanner`                                     |
+| 2.0% |      14 | `match(Matcher, int, CharSequence)`     | `java.util.regex.Pattern$BmpCharProperty`                                                      |
+| 1.6% |      11 | `ensureCapacity(int)`                   | `org.xml.sax.helpers.AttributesImpl`                                                           |
+| 1.1% |       8 | `match(int, int)`                       | `java.util.regex.Matcher`                                                                      |
+| 1.1% |       8 | `scanDocument(boolean)`                 | `com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl`                       |
+| 1.1% |       8 | `getNode(Object)`                       | `java.util.HashMap`                                                                            |
+| 1.1% |       8 | `reset()`                               | `java.util.regex.Matcher`                                                                      |
 
 ##### Ours
 
@@ -121,7 +121,6 @@ Categories accounting for at least 1.0% of self samples.
 | 6.5% |      45 | `detect(InputStream, Metadata)`                                                                            | `org.apache.tika.detect.MagicDetector`                                   |
 | 2.9% |      20 | `startElement(String, String, String, Attributes)`                                                         | `org.apache.tika.parser.odf.NSNormalizerContentHandler`                  |
 | 2.3% |      16 | `filter(char[], int, int, SafeContentHandler$Output)`                                                      | `org.apache.tika.sax.SafeContentHandler`                                 |
-| 1.6% |      11 | `ensureCapacity(int)`                                                                                      | `org.xml.sax.helpers.AttributesImpl`                                     |
 | 1.3% |       9 | `isInvalid(String)`                                                                                        | `org.apache.tika.sax.SafeContentHandler`                                 |
 | 1.1% |       8 | `get()`                                                                                                    | `org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder` |
 | 1.0% |       7 | `characters(char[], int, int)`                                                                             | `org.apache.tika.sax.ContentHandlerDecorator`                            |
@@ -138,6 +137,7 @@ Categories accounting for at least 1.0% of self samples.
 | 0.1% |       1 | `handleZipFile(ZipFile, Metadata, ParseContext, EndDocumentShieldingContentHandler, EmbeddedDocumentUtil)` | `org.apache.tika.parser.odf.OpenDocumentParser`                          |
 | 0.1% |       1 | `startElement(String, String, String, Attributes)`                                                         | `org.apache.tika.parser.odf.OpenDocumentBodyHandler`                     |
 | 0.1% |       1 | `startElement(String, String, String, Attributes)`                                                         | `org.apache.tika.sax.ContentHandlerDecorator`                            |
+| 0.1% |       1 | `ignorableWhitespace(char[], int, int)`                                                                    | `org.apache.tika.sax.ContentHandlerDecorator`                            |
 
 #### Lines
 
@@ -316,12 +316,6 @@ Lines with the largest contribution to each function's self samples.
 | -----: | ------: | ----------------------------- |
 | 100.0% |       8 | `java.util.regex.Matcher:453` |
 
-##### `mismatch(byte[], int, byte[], int, int)` (`jdk.internal.util.ArraysSupport`)
-
-|      % | Samples | Location                              |
-| -----: | ------: | ------------------------------------- |
-| 100.0% |       8 | `jdk.internal.util.ArraysSupport:401` |
-
 ##### `get()` (`org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder`)
 
 |      % | Samples | Location                                                                     |
@@ -418,6 +412,12 @@ Lines with the largest contribution to each function's self samples.
 |      % | Samples | Location                                          |
 | -----: | ------: | ------------------------------------------------- |
 | 100.0% |       1 | `org.apache.tika.sax.ContentHandlerDecorator:125` |
+
+##### `ignorableWhitespace(char[], int, int)` (`org.apache.tika.sax.ContentHandlerDecorator`)
+
+|      % | Samples | Location                                          |
+| -----: | ------: | ------------------------------------------------- |
+| 100.0% |       1 | `org.apache.tika.sax.ContentHandlerDecorator:152` |
 
 #### Callers
 
@@ -578,12 +578,6 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | -----: | ------: | ------------------ | ------------------------- |
 | 100.0% |       8 | `region(int, int)` | `java.util.regex.Matcher` |
 
-##### `mismatch(byte[], int, byte[], int, int)` (`jdk.internal.util.ArraysSupport`)
-
-|      % | Samples | Caller                    | Location           |
-| -----: | ------: | ------------------------- | ------------------ |
-| 100.0% |       8 | `startsWith(String, int)` | `java.lang.String` |
-
 ##### `get()` (`org.apache.commons.io.input.UnsynchronizedByteArrayInputStream$Builder`)
 
 |      % | Samples | Caller         | Location                          |
@@ -680,6 +674,12 @@ Callers with the largest contribution to each function's self samples. Inlining 
 |      % | Samples | Caller                                              | Location                                                       |
 | -----: | ------: | --------------------------------------------------- | -------------------------------------------------------------- |
 | 100.0% |       1 | `startElement(QName, XMLAttributes, Augmentations)` | `com.sun.org.apache.xerces.internal.parsers.AbstractSAXParser` |
+
+##### `ignorableWhitespace(char[], int, int)` (`org.apache.tika.sax.ContentHandlerDecorator`)
+
+|      % | Samples | Caller                                  | Location                                   |
+| -----: | ------: | --------------------------------------- | ------------------------------------------ |
+| 100.0% |       1 | `ignorableWhitespace(char[], int, int)` | `org.apache.tika.sax.SecureContentHandler` |
 
 ### Total samples
 

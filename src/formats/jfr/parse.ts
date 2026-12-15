@@ -243,6 +243,9 @@ type Jfr = {
 type JfrMethod = JvmMethodFrame & {
   /** The declaring class name in source form, e.g. `com.example.Bench`. */
   className: string
+
+  /** The name of the class's module. Absent for an unnamed module. */
+  module?: string
 }
 
 type JfrSampleEvent = {
@@ -1273,6 +1276,8 @@ class JfrParser {
         symbols: this.#pool(pools, `jdk.types.Symbol`),
         methods: this.#pool(pools, `jdk.types.Method`),
         classes: this.#pool(pools, `java.lang.Class`),
+        packages: this.#pool(pools, `jdk.types.Package`),
+        modules: this.#pool(pools, `jdk.types.Module`),
         stacks,
         strings:
           this.#stringTypeId === undefined
@@ -1339,6 +1344,8 @@ class ChunkResolver {
   readonly #symbolPool: Map<number, unknown>
   readonly #methodPool: Map<number, unknown>
   readonly #classPool: Map<number, unknown>
+  readonly #packagePool: Map<number, unknown>
+  readonly #modulePool: Map<number, unknown>
   readonly #stackPool: Map<number, FlatStackTrace | number>
   readonly #stringPool: Map<number, unknown> | undefined
 
@@ -1355,6 +1362,8 @@ class ChunkResolver {
       symbols: Map<number, unknown>
       methods: Map<number, unknown>
       classes: Map<number, unknown>
+      packages: Map<number, unknown>
+      modules: Map<number, unknown>
       stacks: Map<number, FlatStackTrace | number>
       strings: Map<number, unknown> | undefined
     },
@@ -1366,6 +1375,8 @@ class ChunkResolver {
     this.#symbolPool = pools.symbols
     this.#methodPool = pools.methods
     this.#classPool = pools.classes
+    this.#packagePool = pools.packages
+    this.#modulePool = pools.modules
     this.#stackPool = pools.stacks
     this.#stringPool = pools.strings
     this.#methods = methods
@@ -1448,26 +1459,24 @@ class ChunkResolver {
       return undefined
     }
 
-    const declaringClass = isNumber(raw.type)
-      ? this.#classPool.get(raw.type)
-      : undefined
+    const declaringClass = poolRecord(this.#classPool, raw.type)
     const bareName = this.#symbol(raw.name)
-    const className = jvmSourceClassName(
-      this.#symbol(isRecord(declaringClass) ? declaringClass.name : undefined),
-    )
+    const className = jvmSourceClassName(this.#symbol(declaringClass?.name))
     const descriptor = this.#symbol(raw.descriptor)
+    const module = this.#moduleName(declaringClass?.package)
 
     // Merge methods that recur across chunks: chunk-local pool keys differ,
-    // but the same method has the same name, class, and descriptor everywhere.
-    // The full descriptor is part of the identity so overloads (and bridge
-    // methods differing only by return type) stay distinct.
-    const identity = `${className}\n${bareName}\n${descriptor}`
+    // but the same method has the same module, class, name, and descriptor
+    // everywhere. The full descriptor is part of the identity so overloads (and
+    // bridge methods differing only by return type) stay distinct.
+    const identity = `${module}\n${className}\n${bareName}\n${descriptor}`
     let index = this.#methodIndexByIdentity.get(identity)
     if (index === undefined) {
       index = this.#methods.length
       this.#methods.push({
         ...jvmMethodFrame(bareName, descriptor),
         className,
+        ...(module && { module }),
       })
       this.#methodIndexByIdentity.set(identity, index)
     }
@@ -1475,9 +1484,17 @@ class ChunkResolver {
     return index
   }
 
+  /**
+   * Returns an empty string for a package in an unnamed module, such as every
+   * package on the class path.
+   */
+  #moduleName(packageKey: unknown): string {
+    const pkg = poolRecord(this.#packagePool, packageKey)
+    return this.#symbol(poolRecord(this.#modulePool, pkg?.module)?.name)
+  }
+
   #symbol(key: unknown): string {
-    const entry = isNumber(key) ? this.#symbolPool.get(key) : undefined
-    return this.#resolveString(isRecord(entry) ? entry.string : undefined) ?? ``
+    return this.#resolveString(poolRecord(this.#symbolPool, key)?.string) ?? ``
   }
 
   #resolveString(value: unknown): string | null {
@@ -1491,6 +1508,14 @@ class ChunkResolver {
     }
     return null
   }
+}
+
+const poolRecord = (
+  pool: Map<number, unknown>,
+  key: unknown,
+): Record<string, unknown> | undefined => {
+  const entry = isNumber(key) ? pool.get(key) : undefined
+  return isRecord(entry) ? entry : undefined
 }
 
 /**
