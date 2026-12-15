@@ -236,14 +236,14 @@ of any modality.
 
 ## Examples and inputs
 
-| Term              | Definition                                                                                                                                 | Aliases to avoid    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| **Example**       | The committed inputs in `examples/input/` that share a language, origin, and configuration, one per variant, with their generated Markdown | fixture             |
-| **Variant**       | An example input's side, `base` or `current`, or the `diff` of the two                                                                     | mode, role          |
-| **Configuration** | The optional example filename part naming the profiler settings an input was recorded with (e.g. `cpu`, `alloc`)                           | config, mode, setup |
-| **Example pair**  | A committed base example input and current example input whose filenames differ only in their variant                                      | diff pair           |
-| **Workload**      | The runnable program a `scripts/inputs/` script profiles to produce an input                                                               | benchmark           |
-| **Capture**       | One profiler run over a workload that writes one input                                                                                     | recording           |
+| Term              | Definition                                                                                                                                                               | Aliases to avoid    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| **Example**       | The committed inputs in `examples/input/` that share a language, origin, and configuration, one per variant, with their generated Markdown                               | fixture             |
+| **Variant**       | An example input's side, `base` or `current`, or the `diff` of the two                                                                                                   | mode, role          |
+| **Configuration** | The optional example filename part naming how an input was recorded, such as the profiler settings (`alloc`), the runtime version (`py310`), or the workload (`cpu-xml`) | config, mode, setup |
+| **Example pair**  | A committed base example input and current example input whose filenames differ only in their variant                                                                    | diff pair           |
+| **Workload**      | The runnable program a `scripts/inputs/` script profiles to produce an input                                                                                             | benchmark           |
+| **Capture**       | One profiler run over a workload that writes one input                                                                                                                   | recording           |
 
 ## Diff matching evaluation
 
