@@ -211,11 +211,11 @@ capture_callgrind() {
 }
 
 # run function for copy_from_run: $1=dir  $2=side
-#   Runs both DHAT modes over one build.
-run_dhat() {
+#   Runs every DHAT and Massif configuration over one build.
+run_valgrind_memory() {
   local dir=$1 side=$2
 
-  notice "Profiling zstd with DHAT ($side)"
+  notice "Profiling zstd with DHAT and Massif ($side)"
 
   docker_capture "$dir" '
       export DEBIAN_FRONTEND=noninteractive
@@ -248,6 +248,18 @@ run_dhat() {
       profile --tool=dhat --num-callers=50 --dhat-out-file=/out/heap.dhat.json
       profile --tool=dhat --num-callers=50 --mode=copy \
         --dhat-out-file=/out/copy.dhat.json
+
+      # zstd sizes its window by the file, so the peak depends on the size of
+      # one file instead of on the number of files.
+      profile_peak() {
+        valgrind --fullpath-after= --tool=massif "$@" \
+          "$ZSTD" -3 -T1 -f -q /work/input.bin -o /work/out/input.zst
+      }
+      profile_peak --massif-out-file=/out/heap.massif
+      profile_peak --stacks=yes --time-unit=ms \
+        --massif-out-file=/out/stacks.massif
+      profile_peak --pages-as-heap=yes \
+        --massif-out-file=/out/pages.massif
     '
 }
 
@@ -397,8 +409,11 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/c.systing.cpu.$side.systing"   copy_from_run "cpu.$side.systing" run_systing
   try emit "$GENERATED_INPUTS/c.valgrind.$side.callgrind"    capture_callgrind "$side"
-  try emit "$GENERATED_INPUTS/c.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_dhat "$side"
-  try emit "$GENERATED_INPUTS/c.valgrind.copy.$side.dhat.json" copy_from_run copy.dhat.json run_dhat "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.copy.$side.dhat.json" copy_from_run copy.dhat.json run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.$side.massif"       copy_from_run heap.massif run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.stacks.$side.massif" copy_from_run stacks.massif run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.pages.$side.massif" copy_from_run pages.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"

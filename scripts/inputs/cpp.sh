@@ -58,14 +58,12 @@ run_gperftools() {
     '"$SYMBOLIZE_GPERFTOOLS_PROFILES"
 }
 
-# capture_fn for emit: $1=out  $2=side
-#   Runs in its own container, so regenerating it skips the other captures.
-capture_dhat() {
-  local out=$1 side=$2
-  notice "Profiling fmt with DHAT ($side)"
+# run function for copy_from_run: $1=dir  $2=side
+run_valgrind_memory() {
+  local dir=$1 side=$2
 
-  local dir="$WORKDIR/cpp-dhat-$side"
-  mkdir -p "$dir" || return 1
+  notice "Profiling fmt with DHAT and Massif ($side)"
+
   cp "$profile" "$dir/profile.cpp" || return 1
 
   docker_capture "$dir" '
@@ -84,9 +82,9 @@ capture_dhat() {
       # --fullpath-after is set. An empty prefix keeps the whole path.
       valgrind --fullpath-after= --tool=dhat --num-callers=50 \
         --dhat-out-file=/out/heap.dhat.json /tmp/binary
-    ' || return 1
-
-  cp "$dir/heap.dhat.json" "$out"
+      valgrind --fullpath-after= --tool=massif \
+        --massif-out-file=/out/heap.massif /tmp/binary
+    '
 }
 
 # capture_fn for emit: $1=out  $2=side
@@ -164,7 +162,8 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/cpp.gperftools.cpu.$side.pprof"  copy_from_run cpu.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/cpp.gperftools.heap.$side.pprof" copy_from_run heap.pprof run_gperftools "$side"
   try emit "$GENERATED_INPUTS/cpp.perf.cpu.$side.perf.data"    capture_perf "$side"
-  try emit "$GENERATED_INPUTS/cpp.valgrind.$side.dhat.json"    capture_dhat "$side"
+  try emit "$GENERATED_INPUTS/cpp.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/cpp.valgrind.$side.massif"       copy_from_run heap.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/cpp.clang.$side.trace-event.json" capture_clang_time_trace "$side"
 done
 

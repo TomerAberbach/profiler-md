@@ -131,6 +131,13 @@ export const RETAINED_HEAP_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
   pastParticipleVerbPhrase: `bytes retained`,
 })
 
+/** Bytes of the pages a program has mapped, whatever it uses them for. */
+export const MAPPED_PAGES_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
+  titleNoun: `mapped pages`,
+  pastTenseVerb: `held`,
+  pastParticipleVerbPhrase: `bytes of mapped pages held`,
+})
+
 /** Bytes allocated outside the managed heap. */
 export const ALLOCATED_NATIVE_MEMORY_METRIC: Metric = metricWithPhrases(
   BYTES_METRIC,

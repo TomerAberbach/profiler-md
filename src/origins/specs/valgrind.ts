@@ -6,7 +6,8 @@ import type { OriginSpec } from '../spec.ts'
 
 /**
  * Valgrind's tools: callgrind, which counts every executed instruction and
- * records the call graph, and DHAT, which records every heap block.
+ * records the call graph, DHAT, which records every heap block, and Massif,
+ * which records how much memory the program holds over time.
  *
  * Markerless: its frames are native symbols with system source paths (plus
  * locationless symbols and quirks like `(below main)`) that any native
@@ -19,7 +20,7 @@ import type { OriginSpec } from '../spec.ts'
 export const valgrindOriginSpec = {
   id: `valgrind`,
   title: `Valgrind`,
-  formats: [`callgrind`, `dhat`],
+  formats: [`callgrind`, `dhat`, `massif`],
   isMarkerEntry: () => false,
   // A native frame from Valgrind looks like one from any other native
   // profiler, so only a header identifies it: callgrind's versioned `creator:`,

@@ -44,9 +44,13 @@ example pair	functions	found	paired	correct	weighted recall	weighted precision
 c.valgrind.callgrind	524	524	524	524	100.0%	100.0%
 c.valgrind.copy.dhat.json	35	35	35	35	100.0%	100.0%
 c.valgrind.dhat.json	101	101	101	101	100.0%	100.0%
+c.valgrind.massif	24	24	24	24	100.0%	100.0%
+c.valgrind.pages.massif	43	43	43	43	100.0%	100.0%
+c.valgrind.stacks.massif	24	24	24	24	100.0%	100.0%
 cpp.gperftools.cpu.pprof	30	30	30	30	100.0%	100.0%
 cpp.gperftools.heap.pprof	8	8	8	8	100.0%	100.0%
 cpp.valgrind.dhat.json	26	26	26	26	100.0%	100.0%
+cpp.valgrind.massif	12	12	12	12	100.0%	100.0%
 fortran.gperftools.cpu.pprof	238	238	239	238	100.0%	99.9%
 fortran.gperftools.heap.pprof	91	91	93	91	100.0%	99.8%
 javascript.bun.cpuprofile	1677	1676	1676	1676	100.0%	100.0%
@@ -124,8 +128,12 @@ version change, lines
 
 example pair	lines	found	paired	correct	weighted recall	weighted precision
 c.valgrind.callgrind	7854	7792	7812	7792	92.1%	96.7%
+c.valgrind.massif	2	2	2	2	100.0%	100.0%
+c.valgrind.pages.massif	1	1	1	1	100.0%	100.0%
+c.valgrind.stacks.massif	2	2	2	2	100.0%	100.0%
 cpp.gperftools.cpu.pprof	6	6	6	6	100.0%	100.0%
 cpp.gperftools.heap.pprof	2	2	2	2	100.0%	100.0%
+cpp.valgrind.massif	2	2	2	2	100.0%	100.0%
 fortran.gperftools.cpu.pprof	62	61	61	61	100.0%	100.0%
 fortran.gperftools.heap.pprof	33	31	31	31	100.0%	100.0%
 javascript.bun.cpuprofile	638	631	632	631	99.2%	100.0%

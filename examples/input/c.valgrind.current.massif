@@ -1,0 +1,940 @@
+desc: --massif-out-file=/out/heap.massif
+cmd: /src/zstd/zstd -3 -T1 -f -q /work/input.bin -o /work/out/input.zst
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=99502
+mem_heap_B=136
+mem_heap_extra_B=16
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=99587
+mem_heap_B=176
+mem_heap_extra_B=32
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=100374
+mem_heap_B=240
+mem_heap_extra_B=40
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=100533
+mem_heap_B=368
+mem_heap_extra_B=64
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=109165
+mem_heap_B=5656
+mem_heap_extra_B=80
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=109287
+mem_heap_B=5848
+mem_heap_extra_B=88
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=110146
+mem_heap_B=6096
+mem_heap_extra_B=104
+mem_stacks_B=0
+heap_tree=detailed
+n7: 6096 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 5288 0x127943: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 5288 0x127943: ZSTD_createCCtx_advanced (/src/zstd/lib//compress/zstd_compress.c:119)
+   n1: 5288 0x127943: ZSTD_createCCtx (/src/zstd/lib//compress/zstd_compress.c:99)
+    n1: 5288 0x1C98DB: FIO_createCResources (/src/zstd/programs/fileio.c:1122)
+     n1: 5288 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 5288 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 248 0x112303: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:42)
+  n1: 248 0x112303: ZSTD_customCalloc (/src/zstd/lib//common/../common/allocations.h:33)
+   n1: 248 0x112303: POOL_create_advanced (/src/zstd/lib//common/pool.c:122)
+    n1: 248 0x1123A7: POOL_create (/src/zstd/lib//common/pool.c:112)
+     n1: 248 0x1D1FDF: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+      n1: 248 0x1D1FDF: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+       n1: 248 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+        n1: 248 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+         n1: 248 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+          n0: 248 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 192 0x1D33BF: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:383)
+  n1: 192 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+   n1: 192 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+    n0: 192 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 136 0x1CF353: FIO_createPreferences (/src/zstd/programs/fileio.c:280)
+  n0: 136 0x10CB43: main (/src/zstd/programs/zstdcli.c:876)
+ n2: 128 0x1D7B57: UTIL_allocateFileNamesTable (/src/zstd/programs/util.c:740)
+  n0: 64 0x10CC1F: main (/src/zstd/programs/zstdcli.c:885)
+  n0: 64 0x10CC3B: main (/src/zstd/programs/zstdcli.c:886)
+ n1: 64 0x1D7B67: UTIL_assembleFileNamesTable2 (/src/zstd/programs/util.c:715)
+  n1: 64 0x1D7B67: UTIL_assembleFileNamesTable (/src/zstd/programs/util.c:727)
+   n1: 64 0x1D7B67: UTIL_allocateFileNamesTable (/src/zstd/programs/util.c:743)
+    n0: 64 in 2 places, all below massif's threshold (1.00%)
+ n0: 40 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=8
+#-----------
+time=110204
+mem_heap_B=6240
+mem_heap_extra_B=112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=111021
+mem_heap_B=6248
+mem_heap_extra_B=128
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=113113
+mem_heap_B=6520
+mem_heap_extra_B=136
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=113745
+mem_heap_B=6568
+mem_heap_extra_B=144
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=113949
+mem_heap_B=269846
+mem_heap_extra_B=194
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=114153
+mem_heap_B=533124
+mem_heap_extra_B=244
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=114357
+mem_heap_B=796402
+mem_heap_extra_B=294
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=114561
+mem_heap_B=1059680
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=detailed
+n2: 1059680 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1052728 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n1: 1052728 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1052728 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+    n1: 1052728 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+     n1: 1052728 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1052728 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n0: 6952 in 11 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=16
+#-----------
+time=114791
+mem_heap_B=1323286
+mem_heap_extra_B=402
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=114949
+mem_heap_B=1323534
+mem_heap_extra_B=418
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=115154
+mem_heap_B=1323686
+mem_heap_extra_B=442
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=115503
+mem_heap_B=1323958
+mem_heap_extra_B=450
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=116108
+mem_heap_B=1324006
+mem_heap_extra_B=458
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=116312
+mem_heap_B=1586246
+mem_heap_extra_B=490
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=116516
+mem_heap_B=1848486
+mem_heap_extra_B=522
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=116720
+mem_heap_B=2110726
+mem_heap_extra_B=554
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=116924
+mem_heap_B=2372966
+mem_heap_extra_B=586
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=117135
+mem_heap_B=2897302
+mem_heap_extra_B=618
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=120212
+mem_heap_B=2897774
+mem_heap_extra_B=634
+mem_stacks_B=0
+heap_tree=detailed
+n3: 2897774 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2626630 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 2626630 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1315910 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+    n1: 1315910 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+     n1: 1315910 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1315910 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n1: 1310720 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 1310720 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 1310720 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1310720 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 262144 0x1D3913: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:552)
+  n1: 262144 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+   n1: 262144 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+    n0: 262144 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n0: 9000 in 13 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=27
+#-----------
+time=128202
+mem_heap_B=2901870
+mem_heap_extra_B=642
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=133064
+mem_heap_B=2902342
+mem_heap_extra_B=658
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=134153
+mem_heap_B=2906438
+mem_heap_extra_B=666
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=137105
+mem_heap_B=2909574
+mem_heap_extra_B=674
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=137445
+mem_heap_B=2909846
+mem_heap_extra_B=714
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=137794
+mem_heap_B=2910118
+mem_heap_extra_B=722
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=138433
+mem_heap_B=2911974
+mem_heap_extra_B=730
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=138816
+mem_heap_B=2912070
+mem_heap_extra_B=738
+mem_stacks_B=0
+heap_tree=detailed
+n3: 2912070 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 2626630 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 2626630 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1315910 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+    n1: 1315910 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+     n1: 1315910 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1315910 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n1: 1310720 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 1310720 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 1310720 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1310720 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 262144 0x1D3913: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:552)
+  n1: 262144 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+   n1: 262144 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+    n0: 262144 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n0: 23296 in 18 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=35
+#-----------
+time=139013
+mem_heap_B=2912238
+mem_heap_extra_B=762
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=139190
+mem_heap_B=2917534
+mem_heap_extra_B=794
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=140424
+mem_heap_B=2917630
+mem_heap_extra_B=802
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=140534
+mem_heap_B=2917646
+mem_heap_extra_B=810
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=141341
+mem_heap_B=36472078
+mem_heap_extra_B=4850
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=439043
+mem_heap_B=44893454
+mem_heap_extra_B=8890
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=1947946
+mem_heap_B=46191750
+mem_heap_extra_B=8906
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=81065459
+mem_heap_B=46191750
+mem_heap_extra_B=8906
+mem_stacks_B=0
+heap_tree=peak
+n5: 46191750 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 33554432 0x18414B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 33554432 0x18414B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1331)
+   n1: 33554432 0x12694B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6408)
+    n1: 33554432 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+     n1: 33554432 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+      n1: 33554432 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+       n1: 33554432 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+        n1: 33554432 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+         n1: 33554432 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 33554432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 8421376 0x1821B3: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 8421376 0x1821B3: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+   n1: 8421376 0x182F1B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:706)
+    n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+     n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+      n1: 8421376 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+       n0: 8421376 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 2626630 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 2626630 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1315910 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+    n1: 1315910 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+     n1: 1315910 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1315910 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n1: 1310720 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 1310720 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 1310720 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1310720 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 1298296 0x11C4EB: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 1298296 0x11C4EB: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:690)
+   n1: 1298296 0x11C4EB: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2173)
+    n1: 1298296 0x1239E3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5264)
+     n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5296)
+      n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5285)
+       n1: 1298296 0x182B6B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:742)
+        n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+         n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+          n1: 1298296 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+           n0: 1298296 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n0: 291016 in 23 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=43
+#-----------
+time=81065605
+mem_heap_B=46187182
+mem_heap_extra_B=8882
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=81068094
+mem_heap_B=46183086
+mem_heap_extra_B=8874
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=81068240
+mem_heap_B=46182614
+mem_heap_extra_B=8858
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=81072448
+mem_heap_B=46182470
+mem_heap_extra_B=8850
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=81072666
+mem_heap_B=45918984
+mem_heap_extra_B=8776
+mem_stacks_B=0
+heap_tree=detailed
+n5: 45918984 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 33554432 0x18414B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 33554432 0x18414B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1331)
+   n1: 33554432 0x12694B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6408)
+    n1: 33554432 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+     n1: 33554432 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+      n1: 33554432 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+       n1: 33554432 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+        n1: 33554432 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+         n1: 33554432 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 33554432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 8421376 0x1821B3: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 8421376 0x1821B3: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+   n1: 8421376 0x182F1B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:706)
+    n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+     n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+      n1: 8421376 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+       n0: 8421376 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 2363448 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 2363448 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1310720 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 1310720 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 1310720 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1310720 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n1: 1052728 0x1D33DB: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+    n1: 1052728 0x1C9927: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+     n1: 1052728 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1052728 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 1298296 0x11C4EB: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 1298296 0x11C4EB: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:690)
+   n1: 1298296 0x11C4EB: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2173)
+    n1: 1298296 0x1239E3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5264)
+     n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5296)
+      n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5285)
+       n1: 1298296 0x182B6B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:742)
+        n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+         n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+          n1: 1298296 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+           n0: 1298296 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n0: 281432 in 23 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=48
+#-----------
+time=81072816
+mem_heap_B=45655706
+mem_heap_extra_B=8726
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=81073041
+mem_heap_B=45260789
+mem_heap_extra_B=8651
+mem_stacks_B=0
+heap_tree=detailed
+n5: 45260789 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 33554432 0x18414B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 33554432 0x18414B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1331)
+   n1: 33554432 0x12694B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6408)
+    n1: 33554432 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+     n1: 33554432 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+      n1: 33554432 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+       n1: 33554432 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+        n1: 33554432 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+         n1: 33554432 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 33554432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 8421376 0x1821B3: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 8421376 0x1821B3: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+   n1: 8421376 0x182F1B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:706)
+    n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+     n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+      n1: 8421376 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+       n0: 8421376 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 1705493 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 1705493 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 1310720 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 1310720 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 1310720 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 1310720 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n0: 394773 in 1 place, below massif's threshold (1.00%)
+ n1: 1298296 0x11C4EB: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 1298296 0x11C4EB: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:690)
+   n1: 1298296 0x11C4EB: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2173)
+    n1: 1298296 0x1239E3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5264)
+     n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5296)
+      n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5285)
+       n1: 1298296 0x182B6B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:742)
+        n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+         n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+          n1: 1298296 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+           n0: 1298296 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n0: 281192 in 23 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=50
+#-----------
+time=81073116
+mem_heap_B=45129150
+mem_heap_extra_B=8626
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=81073191
+mem_heap_B=44997511
+mem_heap_extra_B=8601
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=81073266
+mem_heap_B=44865872
+mem_heap_extra_B=8576
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=81073347
+mem_heap_B=44865632
+mem_heap_extra_B=8560
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=81074693
+mem_heap_B=44865488
+mem_heap_extra_B=8552
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=81074775
+mem_heap_B=44865232
+mem_heap_extra_B=8520
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=81074836
+mem_heap_B=44734160
+mem_heap_extra_B=8512
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=81074911
+mem_heap_B=44603040
+mem_heap_extra_B=8496
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=81074986
+mem_heap_B=44471920
+mem_heap_extra_B=8480
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=81075061
+mem_heap_B=44340800
+mem_heap_extra_B=8464
+mem_stacks_B=0
+heap_tree=detailed
+n5: 44340800 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 33554432 0x18414B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 33554432 0x18414B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1331)
+   n1: 33554432 0x12694B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6408)
+    n1: 33554432 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+     n1: 33554432 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+      n1: 33554432 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+       n1: 33554432 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+        n1: 33554432 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+         n1: 33554432 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 33554432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 8421376 0x1821B3: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 8421376 0x1821B3: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+   n1: 8421376 0x182F1B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:706)
+    n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+     n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+      n1: 8421376 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+       n0: 8421376 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 1298296 0x11C4EB: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 1298296 0x11C4EB: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:690)
+   n1: 1298296 0x11C4EB: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2173)
+    n1: 1298296 0x1239E3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5264)
+     n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5296)
+      n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5285)
+       n1: 1298296 0x182B6B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:742)
+        n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+         n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+          n1: 1298296 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+           n0: 1298296 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 786432 0x1D1F83: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+  n2: 786432 0x1D1F83: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+   n1: 786432 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+    n1: 786432 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+     n1: 786432 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+      n0: 786432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+   n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 280264 in 23 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=60
+#-----------
+time=81075136
+mem_heap_B=44209680
+mem_heap_extra_B=8448
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=81075211
+mem_heap_B=44078560
+mem_heap_extra_B=8432
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=81075286
+mem_heap_B=43947440
+mem_heap_extra_B=8416
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=81075361
+mem_heap_B=43816320
+mem_heap_extra_B=8400
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=81075436
+mem_heap_B=43685200
+mem_heap_extra_B=8384
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=81075511
+mem_heap_B=43554080
+mem_heap_extra_B=8368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=81075588
+mem_heap_B=43291888
+mem_heap_extra_B=8352
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=81076849
+mem_heap_B=43291496
+mem_heap_extra_B=8328
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=81076931
+mem_heap_B=43291240
+mem_heap_extra_B=8296
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=81077549
+mem_heap_B=43289384
+mem_heap_extra_B=8288
+mem_stacks_B=0
+heap_tree=detailed
+n4: 43289384 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 33554432 0x18414B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 33554432 0x18414B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1331)
+   n1: 33554432 0x12694B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6408)
+    n1: 33554432 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+     n1: 33554432 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+      n1: 33554432 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+       n1: 33554432 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+        n1: 33554432 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+         n1: 33554432 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 33554432 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n1: 8421376 0x1821B3: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 8421376 0x1821B3: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+   n1: 8421376 0x182F1B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:706)
+    n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+     n1: 8421376 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+      n1: 8421376 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+       n0: 8421376 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n1: 1298296 0x11C4EB: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+  n1: 1298296 0x11C4EB: ZSTD_cwksp_create (/src/zstd/lib//compress/zstd_cwksp.h:690)
+   n1: 1298296 0x11C4EB: ZSTD_resetCCtx_internal (/src/zstd/lib//compress/zstd_compress.c:2173)
+    n1: 1298296 0x1239E3: ZSTD_compressBegin_internal (/src/zstd/lib//compress/zstd_compress.c:5264)
+     n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5296)
+      n1: 1298296 0x12495F: ZSTD_compressBegin_advanced_internal (/src/zstd/lib//compress/zstd_compress.c:5285)
+       n1: 1298296 0x182B6B: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:742)
+        n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:94)
+         n1: 1298296 0x11202F: POOL_thread (/src/zstd/lib//common/pool.c:67)
+          n1: 1298296 0x4931A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+           n0: 1298296 0x499B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+ n0: 15280 in 24 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=70
+#-----------
+time=81077676
+mem_heap_B=34867928
+mem_heap_extra_B=4240
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=81077843
+mem_heap_B=33569536
+mem_heap_extra_B=4216
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=81077931
+mem_heap_B=33564240
+mem_heap_extra_B=4184
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=81078029
+mem_heap_B=33564136
+mem_heap_extra_B=4160
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=81078220
+mem_heap_B=9608
+mem_heap_extra_B=112
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=81078312
+mem_heap_B=1184
+mem_heap_extra_B=88
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=81078399
+mem_heap_B=1008
+mem_heap_extra_B=56
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=81078498
+mem_heap_B=912
+mem_heap_extra_B=40
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=81078595
+mem_heap_B=816
+mem_heap_extra_B=24
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=81086724
+mem_heap_B=544
+mem_heap_extra_B=16
+mem_stacks_B=0
+heap_tree=detailed
+n2: 544 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 544 0x400F4E3: calloc (elf/../include/rtld-malloc.h:44)
+  n1: 544 0x400F4E3: allocate_dtv (elf/./elf/dl-tls.c:401)
+   n1: 544 0x400FF8F: _dl_allocate_tls (elf/./elf/dl-tls.c:670)
+    n1: 544 0x4932443: allocate_stack (nptl/./nptl/allocatestack.c:423)
+     n1: 544 0x4932443: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+      n2: 544 0x1122CB: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+       n1: 272 0x1123A7: POOL_create (/src/zstd/lib//common/pool.c:112)
+        n1: 272 0x1D1FDF: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+         n2: 272 0x1D1FDF: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+          n1: 272 0x1D390B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+           n1: 272 0x1C993B: FIO_createCResources (/src/zstd/programs/fileio.c:1142)
+            n1: 272 0x1CFFDB: FIO_compressFilename (/src/zstd/programs/fileio.c:2146)
+             n0: 272 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n1: 272 0x1833F7: ZSTDMT_createCCtx_advanced_internal (/src/zstd/lib//compress/zstdmt_compress.c:973)
+        n1: 272 0x1833F7: ZSTDMT_createCCtx_advanced (/src/zstd/lib//compress/zstdmt_compress.c:995)
+         n1: 272 0x126A27: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6403)
+          n1: 272 0x128EE7: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6480)
+           n1: 272 0x1CDAD3: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1565)
+            n1: 272 0x1CDAD3: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1750)
+             n1: 272 0x1CDAD3: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1867)
+              n1: 272 0x1CDAD3: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2076)
+               n1: 272 0x1D0033: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+                n0: 272 0x10EE07: main (/src/zstd/programs/zstdcli.c:1624)
+ n0: 0 in 26 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=80
+#-----------
+time=81087121
+mem_heap_B=272
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=81087518
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty

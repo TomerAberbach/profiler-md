@@ -1,0 +1,1399 @@
+desc: --pages-as-heap=yes --massif-out-file=/out/pages.massif
+cmd: /src/zstd/zstd -3 -T1 -f -q /work/input.bin -o /work/out/input.zst
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=987136
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=0
+mem_heap_B=995328
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=0
+mem_heap_B=999424
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=0
+mem_heap_B=1159168
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=0
+mem_heap_B=1175552
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=0
+mem_heap_B=1179648
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=0
+mem_heap_B=1183744
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=0
+mem_heap_B=1187840
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=0
+mem_heap_B=1191936
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=0
+mem_heap_B=1196032
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n2: 1196032 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n0: 1191936 0x0: ???
+ n0: 4096 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=10
+#-----------
+time=0
+mem_heap_B=1196032
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n2: 1196032 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n0: 1191936 0x0: ???
+ n0: 4096 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=11
+#-----------
+time=0
+mem_heap_B=1191936
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=0
+mem_heap_B=1191936
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=10473
+mem_heap_B=1200128
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=11064
+mem_heap_B=1400832
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=11089
+mem_heap_B=1536000
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=11112
+mem_heap_B=1536000
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 1536000 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n0: 1191936 0x0: ???
+ n1: 344064 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 344064 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 200704 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 200704 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 200704 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 200704 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 200704 0x40160FF: map_doit (elf/./elf/rtld.c:647)
+        n1: 200704 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 200704 0x40143EF: _dl_catch_error (elf/./elf/dl-error-skeleton.c:227)
+          n1: 200704 0x40161E3: do_preload (elf/./elf/rtld.c:824)
+           n1: 200704 0x4017073: handle_preload_list (elf/./elf/rtld.c:900)
+            n1: 200704 0x4019A07: dl_main (elf/./elf/rtld.c:1889)
+             n1: 200704 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+              n1: 200704 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+               n1: 200704 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+                n0: 200704 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+   n1: 135168 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 135168 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 135168 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 135168 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 135168 0x40160FF: map_doit (elf/./elf/rtld.c:647)
+        n1: 135168 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 135168 0x40143EF: _dl_catch_error (elf/./elf/dl-error-skeleton.c:227)
+          n1: 135168 0x40161E3: do_preload (elf/./elf/rtld.c:824)
+           n1: 135168 0x4017073: handle_preload_list (elf/./elf/rtld.c:900)
+            n1: 135168 0x4019A07: dl_main (elf/./elf/rtld.c:1889)
+             n1: 135168 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+              n1: 135168 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+               n1: 135168 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+                n0: 135168 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+   n0: 8192 in 1 place, below massif's threshold (1.00%)
+ n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=17
+#-----------
+time=11112
+mem_heap_B=1531904
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=11139
+mem_heap_B=1474560
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=11235
+mem_heap_B=1478656
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=13882
+mem_heap_B=1486848
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=15818
+mem_heap_B=3317760
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=15843
+mem_heap_B=5083136
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=15866
+mem_heap_B=5083136
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 5083136 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 3891200 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3891200 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1966080 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1966080 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1966080 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1966080 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1830912 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1830912 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1830912 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1830912 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1830912 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1830912 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1830912 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1830912 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n1: 135168 0x40160FF: map_doit (elf/./elf/rtld.c:647)
+        n1: 135168 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 135168 0x40143EF: _dl_catch_error (elf/./elf/dl-error-skeleton.c:227)
+          n1: 135168 0x40161E3: do_preload (elf/./elf/rtld.c:824)
+           n1: 135168 0x4017073: handle_preload_list (elf/./elf/rtld.c:900)
+            n1: 135168 0x4019A07: dl_main (elf/./elf/rtld.c:1889)
+             n1: 135168 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+              n1: 135168 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+               n1: 135168 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+                n0: 135168 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n1: 135168 0x40160FF: map_doit (elf/./elf/rtld.c:647)
+        n1: 135168 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 135168 0x40143EF: _dl_catch_error (elf/./elf/dl-error-skeleton.c:227)
+          n1: 135168 0x40161E3: do_preload (elf/./elf/rtld.c:824)
+           n1: 135168 0x4017073: handle_preload_list (elf/./elf/rtld.c:900)
+            n1: 135168 0x4019A07: dl_main (elf/./elf/rtld.c:1889)
+             n1: 135168 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+              n1: 135168 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+               n1: 135168 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+                n0: 135168 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+   n0: 24576 in 3 places, all below massif's threshold (1.00%)
+ n0: 1191936 0x0: ???
+ n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=24
+#-----------
+time=15866
+mem_heap_B=5079040
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=15893
+mem_heap_B=5017600
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=15973
+mem_heap_B=5042176
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=16236
+mem_heap_B=5095424
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=21530
+mem_heap_B=5103616
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=86416
+mem_heap_B=5099520
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=91048
+mem_heap_B=5230592
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=105929
+mem_heap_B=13684736
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=108060
+mem_heap_B=13819904
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=108671
+mem_heap_B=13955072
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n4: 13955072 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 8724480 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n2: 8724480 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 8454144 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 8454144 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n1: 8454144 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 8454144 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 8454144 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n1: 8454144 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 270336 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 270336 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 270336 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n1: 270336 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 270336 0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+        n1: 270336 0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+         n1: 270336 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 270336 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 270336 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 270336 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1191936 0x0: ???
+ n0: 135168 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=34
+#-----------
+time=109282
+mem_heap_B=14090240
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=109893
+mem_heap_B=14225408
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=110504
+mem_heap_B=14360576
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=111115
+mem_heap_B=14495744
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=111726
+mem_heap_B=14630912
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=112337
+mem_heap_B=14766080
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=112948
+mem_heap_B=14901248
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=113559
+mem_heap_B=15036416
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=115201
+mem_heap_B=23490560
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=116557
+mem_heap_B=23625728
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n4: 23625728 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 18395136 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n2: 18395136 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 16908288 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 16908288 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n1: 16908288 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 1486848 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 1486848 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 1486848 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n1: 1486848 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 1486848 0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+        n2: 1486848 0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+         n1: 1351680 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 1351680 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 1351680 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 1351680 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n0: 135168 in 1 place, below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1191936 0x0: ???
+ n0: 135168 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=44
+#-----------
+time=117168
+mem_heap_B=23760896
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=117779
+mem_heap_B=23896064
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=118390
+mem_heap_B=24031232
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=119001
+mem_heap_B=24166400
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=119612
+mem_heap_B=24301568
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=120223
+mem_heap_B=24436736
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=120834
+mem_heap_B=24571904
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=121445
+mem_heap_B=24707072
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=122056
+mem_heap_B=24842240
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=122443
+mem_heap_B=25108480
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n4: 25108480 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 19877888 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n2: 19877888 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 16908288 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 16908288 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n1: 16908288 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 2969600 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 2969600 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 2969600 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n2: 2969600 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 2703360 0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+        n2: 2703360 0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+         n1: 1351680 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 1351680 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 1351680 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 1351680 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 1351680 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 1351680 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 1351680 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 1351680 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+       n1: 266240 0x1D2E73: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:552)
+        n1: 266240 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+         n1: 266240 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+          n0: 266240 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1191936 0x0: ???
+ n0: 135168 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=54
+#-----------
+time=133703
+mem_heap_B=159326208
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=133721
+mem_heap_B=159326208
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 159326208 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 154095616 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 154095616 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 134217728 0x490E967: alloc_new_heap (malloc/./malloc/arena.c:518)
+    n1: 134217728 0x490EE17: _int_new_arena (malloc/./malloc/arena.c:744)
+     n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:963)
+      n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:924)
+       n1: 134217728 0x491141F: tcache_init.part.0 (malloc/./malloc/malloc.c:3238)
+        n1: 134217728 0x4911DD7: tcache_init (malloc/./malloc/malloc.c:3235)
+         n1: 134217728 0x4911DD7: malloc (malloc/./malloc/malloc.c:3300)
+          n1: 134217728 0x48ED12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)
+           n1: 134217728 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:347)
+            n1: 134217728 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:342)
+             n1: 134217728 0x48F9BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)
+              n1: 134217728 0x48EE127: fread (libio/./libio/iofread.c:38)
+               n1: 134217728 0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)
+                n1: 134217728 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+                 n1: 134217728 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+                  n1: 134217728 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                   n0: 134217728 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+   n1: 16908288 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 16908288 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n1: 16908288 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 2969600 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 2969600 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 2969600 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n2: 2969600 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 2703360 0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+        n1: 2703360 0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+         n0: 2703360 in 2 places, all below massif's threshold (1.00%)
+       n0: 266240 in 1 place, below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1327104 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=56
+#-----------
+time=133721
+mem_heap_B=159322112
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=133732
+mem_heap_B=122769408
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=147785
+mem_heap_B=100671488
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=153545
+mem_heap_B=117452800
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=304407
+mem_heap_B=251670528
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=304429
+mem_heap_B=251670528
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=peak
+n3: 251670528 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 246439936 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 246439936 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 201326592 0x490E967: alloc_new_heap (malloc/./malloc/arena.c:518)
+    n1: 201326592 0x490EE17: _int_new_arena (malloc/./malloc/arena.c:744)
+     n1: 201326592 0x490EE17: arena_get2 (malloc/./malloc/arena.c:963)
+      n1: 201326592 0x490EE17: arena_get2 (malloc/./malloc/arena.c:924)
+       n1: 201326592 0x491141F: tcache_init.part.0 (malloc/./malloc/malloc.c:3238)
+        n1: 201326592 0x4911DD7: tcache_init (malloc/./malloc/malloc.c:3235)
+         n2: 201326592 0x4911DD7: malloc (malloc/./malloc/malloc.c:3300)
+          n1: 134217728 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+           n1: 134217728 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+            n1: 134217728 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+             n1: 134217728 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+              n1: 134217728 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+               n1: 134217728 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                n0: 134217728 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+          n1: 67108864 0x48ED12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)
+           n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:347)
+            n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:342)
+             n1: 67108864 0x48F9BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)
+              n1: 67108864 0x48EE127: fread (libio/./libio/iofread.c:38)
+               n1: 67108864 0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)
+                n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+                 n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+                  n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                   n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+   n1: 25362432 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 25362432 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n2: 25362432 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+      n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced_internal (/src/zstd/lib//compress/zstdmt_compress.c:957)
+       n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced (/src/zstd/lib//compress/zstdmt_compress.c:979)
+        n1: 8454144 0x126D5F: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6270)
+         n1: 8454144 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+          n1: 8454144 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+           n1: 8454144 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+            n1: 8454144 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+             n1: 8454144 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+              n1: 8454144 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+               n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 19750912 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 19750912 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 19750912 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n3: 19750912 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 16781312 0x18358B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+        n1: 16781312 0x18358B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1318)
+         n1: 16781312 0x126C7B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6275)
+          n1: 16781312 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+           n1: 16781312 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+            n1: 16781312 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+             n1: 16781312 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+              n1: 16781312 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+               n1: 16781312 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+                n0: 16781312 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+       n1: 2703360 0x1D14E3: AIO_IOPool_createIoJob (/src/zstd/programs/fileio_asyncio.c:148)
+        n1: 2703360 0x1D14E3: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:190)
+         n0: 2703360 in 2 places, all below massif's threshold (1.00%)
+       n0: 266240 in 1 place, below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n1: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n0: 3903488 in 6 places, all below massif's threshold (1.00%)
+ n0: 1327104 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=62
+#-----------
+time=304429
+mem_heap_B=251666432
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=305497
+mem_heap_B=188776448
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=306464
+mem_heap_B=190074880
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=39542005
+mem_heap_B=190070784
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=39542227
+mem_heap_B=189935616
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=39542449
+mem_heap_B=189800448
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=39542671
+mem_heap_B=189665280
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=39542893
+mem_heap_B=189530112
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=39543115
+mem_heap_B=189394944
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=39543337
+mem_heap_B=189259776
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 189259776 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 184029184 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 184029184 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 134217728 0x490E967: alloc_new_heap (malloc/./malloc/arena.c:518)
+    n1: 134217728 0x490EE17: _int_new_arena (malloc/./malloc/arena.c:744)
+     n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:963)
+      n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:924)
+       n1: 134217728 0x491141F: tcache_init.part.0 (malloc/./malloc/malloc.c:3238)
+        n1: 134217728 0x4911DD7: tcache_init (malloc/./malloc/malloc.c:3235)
+         n2: 134217728 0x4911DD7: malloc (malloc/./malloc/malloc.c:3300)
+          n1: 67108864 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+           n1: 67108864 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+            n1: 67108864 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+             n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+              n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+               n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+          n1: 67108864 0x48ED12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)
+           n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:347)
+            n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:342)
+             n1: 67108864 0x48F9BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)
+              n1: 67108864 0x48EE127: fread (libio/./libio/iofread.c:38)
+               n1: 67108864 0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)
+                n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+                 n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+                  n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                   n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+   n1: 25362432 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 25362432 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n2: 25362432 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+      n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced_internal (/src/zstd/lib//compress/zstdmt_compress.c:957)
+       n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced (/src/zstd/lib//compress/zstdmt_compress.c:979)
+        n1: 8454144 0x126D5F: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6270)
+         n1: 8454144 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+          n1: 8454144 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+           n1: 8454144 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+            n1: 8454144 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+             n1: 8454144 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+              n1: 8454144 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+               n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 24449024 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 24449024 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 24449024 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n3: 24449024 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 16781312 0x18358B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+        n1: 16781312 0x18358B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1318)
+         n1: 16781312 0x126C7B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6275)
+          n1: 16781312 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+           n1: 16781312 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+            n1: 16781312 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+             n1: 16781312 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+              n1: 16781312 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+               n1: 16781312 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+                n0: 16781312 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+       n1: 4214784 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+        n1: 4214784 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+         n1: 4214784 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+          n1: 4214784 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+           n1: 4214784 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+            n1: 4214784 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+             n0: 4214784 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+       n0: 3452928 in 3 places, all below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n0: 1900544 in 2 places, all below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n0: 1900544 in 2 places, all below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1327104 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=72
+#-----------
+time=39543559
+mem_heap_B=189124608
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=39543822
+mem_heap_B=188989440
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=39544085
+mem_heap_B=188854272
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=39546716
+mem_heap_B=188719104
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=39546979
+mem_heap_B=188583936
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=39547242
+mem_heap_B=188448768
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=39547505
+mem_heap_B=188313600
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=39547768
+mem_heap_B=188178432
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=80
+#-----------
+time=39548031
+mem_heap_B=188043264
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=39548294
+mem_heap_B=187908096
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 187908096 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 182677504 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 182677504 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 134217728 0x490E967: alloc_new_heap (malloc/./malloc/arena.c:518)
+    n1: 134217728 0x490EE17: _int_new_arena (malloc/./malloc/arena.c:744)
+     n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:963)
+      n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:924)
+       n1: 134217728 0x491141F: tcache_init.part.0 (malloc/./malloc/malloc.c:3238)
+        n1: 134217728 0x4911DD7: tcache_init (malloc/./malloc/malloc.c:3235)
+         n2: 134217728 0x4911DD7: malloc (malloc/./malloc/malloc.c:3300)
+          n1: 67108864 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+           n1: 67108864 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+            n1: 67108864 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+             n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+              n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+               n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+          n1: 67108864 0x48ED12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)
+           n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:347)
+            n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:342)
+             n1: 67108864 0x48F9BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)
+              n1: 67108864 0x48EE127: fread (libio/./libio/iofread.c:38)
+               n1: 67108864 0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)
+                n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+                 n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+                  n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                   n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+   n1: 25362432 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 25362432 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n2: 25362432 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 16908288 0x112237: POOL_create (/src/zstd/lib//common/pool.c:112)
+       n1: 16908288 0x1D153F: AIO_IOPool_createThreadPool (/src/zstd/programs/fileio_asyncio.c:173)
+        n2: 16908288 0x1D153F: AIO_IOPool_init (/src/zstd/programs/fileio_asyncio.c:184)
+         n1: 8454144 0x1D293B: AIO_WritePool_create (/src/zstd/programs/fileio_asyncio.c:385)
+          n1: 8454144 0x1C8C17: FIO_createCResources (/src/zstd/programs/fileio.c:1140)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+         n1: 8454144 0x1D2E6B: AIO_ReadPool_create (/src/zstd/programs/fileio_asyncio.c:550)
+          n1: 8454144 0x1C8C2B: FIO_createCResources (/src/zstd/programs/fileio.c:1141)
+           n1: 8454144 0x1CF30B: FIO_compressFilename (/src/zstd/programs/fileio.c:2147)
+            n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+      n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced_internal (/src/zstd/lib//compress/zstdmt_compress.c:957)
+       n1: 8454144 0x18288B: ZSTDMT_createCCtx_advanced (/src/zstd/lib//compress/zstdmt_compress.c:979)
+        n1: 8454144 0x126D5F: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6270)
+         n1: 8454144 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+          n1: 8454144 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+           n1: 8454144 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+            n1: 8454144 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+             n1: 8454144 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+              n1: 8454144 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+               n0: 8454144 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+   n1: 23097344 0x490F25B: sysmalloc_mmap.constprop.0 (malloc/./malloc/malloc.c:2435)
+    n1: 23097344 0x490FFFB: sysmalloc (malloc/./malloc/malloc.c:2588)
+     n1: 23097344 0x49112BB: _int_malloc (malloc/./malloc/malloc.c:4403)
+      n3: 23097344 0x4911D0F: malloc (malloc/./malloc/malloc.c:3323)
+       n1: 16781312 0x18358B: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+        n1: 16781312 0x18358B: ZSTDMT_initCStream_internal (/src/zstd/lib//compress/zstdmt_compress.c:1318)
+         n1: 16781312 0x126C7B: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6275)
+          n1: 16781312 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+           n1: 16781312 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+            n1: 16781312 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+             n1: 16781312 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+              n1: 16781312 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+               n1: 16781312 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+                n0: 16781312 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+       n1: 4214784 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+        n1: 4214784 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+         n1: 4214784 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+          n1: 4214784 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+           n1: 4214784 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+            n1: 4214784 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+             n0: 4214784 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+       n0: 2101248 in 3 places, all below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n0: 1900544 in 2 places, all below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n1: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n0: 1900544 in 2 places, all below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1327104 in 3 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=82
+#-----------
+time=39548557
+mem_heap_B=187772928
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=39548820
+mem_heap_B=187637760
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=84
+#-----------
+time=39549083
+mem_heap_B=187502592
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=85
+#-----------
+time=39549348
+mem_heap_B=187367424
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=86
+#-----------
+time=39552451
+mem_heap_B=187101184
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=87
+#-----------
+time=39552914
+mem_heap_B=182886400
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=88
+#-----------
+time=39553838
+mem_heap_B=181587968
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=89
+#-----------
+time=39561740
+mem_heap_B=164806656
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=90
+#-----------
+time=39562070
+mem_heap_B=156352512
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=91
+#-----------
+time=39562400
+mem_heap_B=147898368
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 147898368 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n1: 142667776 0x49677BC: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 142667776 0x49677BC: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 134217728 0x490E967: alloc_new_heap (malloc/./malloc/arena.c:518)
+    n1: 134217728 0x490EE17: _int_new_arena (malloc/./malloc/arena.c:744)
+     n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:963)
+      n1: 134217728 0x490EE17: arena_get2 (malloc/./malloc/arena.c:924)
+       n1: 134217728 0x491141F: tcache_init.part.0 (malloc/./malloc/malloc.c:3238)
+        n1: 134217728 0x4911DD7: tcache_init (malloc/./malloc/malloc.c:3235)
+         n2: 134217728 0x4911DD7: malloc (malloc/./malloc/malloc.c:3300)
+          n1: 67108864 0x181623: ZSTD_customMalloc (/src/zstd/lib//compress/../common/allocations.h:30)
+           n1: 67108864 0x181623: ZSTDMT_getBuffer (/src/zstd/lib//compress/zstdmt_compress.c:216)
+            n1: 67108864 0x182393: ZSTDMT_compressionJob (/src/zstd/lib//compress/zstdmt_compress.c:695)
+             n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+              n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+               n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+          n1: 67108864 0x48ED12B: _IO_file_doallocate (libio/./libio/filedoalloc.c:101)
+           n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:347)
+            n1: 67108864 0x48FB93F: _IO_doallocbuf (libio/./libio/genops.c:342)
+             n1: 67108864 0x48F9BEB: _IO_file_xsgetn (libio/./libio/fileops.c:1287)
+              n1: 67108864 0x48EE127: fread (libio/./libio/iofread.c:38)
+               n1: 67108864 0x1D129F: AIO_ReadPool_executeReadJob (/src/zstd/programs/fileio_asyncio.c:496)
+                n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:94)
+                 n1: 67108864 0x111EBF: POOL_thread (/src/zstd/lib//common/pool.c:67)
+                  n1: 67108864 0x4901A4F: start_thread (nptl/./nptl/pthread_create.c:442)
+                   n0: 67108864 0x496B95B: thread_start (misc/../sysdeps/unix/sysv/linux/aarch64/clone.S:79)
+   n1: 8450048 0x49023CB: allocate_stack (nptl/./nptl/allocatestack.c:366)
+    n1: 8450048 0x49023CB: pthread_create@@GLIBC_2.34 (nptl/./nptl/pthread_create.c:650)
+     n2: 8450048 0x11215B: POOL_create_advanced (/src/zstd/lib//common/pool.c:151)
+      n1: 8450048 0x18288B: ZSTDMT_createCCtx_advanced_internal (/src/zstd/lib//compress/zstdmt_compress.c:957)
+       n1: 8450048 0x18288B: ZSTDMT_createCCtx_advanced (/src/zstd/lib//compress/zstdmt_compress.c:979)
+        n1: 8450048 0x126D5F: ZSTD_CCtx_init_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6270)
+         n1: 8450048 0x1291FF: ZSTD_compressStream2 (/src/zstd/lib//compress/zstd_compress.c:6347)
+          n1: 8450048 0x1CBF93: FIO_compressZstdFrame (/src/zstd/programs/fileio.c:1566)
+           n1: 8450048 0x1CBF93: FIO_compressFilename_internal (/src/zstd/programs/fileio.c:1751)
+            n1: 8450048 0x1CBF93: FIO_compressFilename_dstFile (/src/zstd/programs/fileio.c:1868)
+             n1: 8450048 0x1CBF93: FIO_compressFilename_srcFile (/src/zstd/programs/fileio.c:2077)
+              n1: 8450048 0x1CF363: FIO_compressFilename (/src/zstd/programs/fileio.c:2148)
+               n0: 8450048 0x10EC23: main (/src/zstd/programs/zstdcli.c:1591)
+      n0: 0 in 1 place, below massif's threshold (1.00%)
+   n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 3903488 0x401B89C: __mmap64 (misc/../sysdeps/unix/sysv/linux/mmap64.c:58)
+  n3: 3903488 0x401B89C: mmap (misc/../sysdeps/unix/sysv/linux/mmap64.c:46)
+   n1: 1900544 0x400701F: _dl_map_segment (elf/./dl-map-segments.h:37)
+    n1: 1900544 0x400701F: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400701F: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n1: 1900544 0x400705B: _dl_map_segment (elf/./dl-map-segments.h:45)
+    n1: 1900544 0x400705B: _dl_map_segments (elf/./dl-map-segments.h:101)
+     n1: 1900544 0x400705B: _dl_map_object_from_fd (elf/./elf/dl-load.c:1268)
+      n2: 1900544 0x40076DF: _dl_map_object (elf/./elf/dl-load.c:2272)
+       n1: 1765376 0x400200B: openaux (elf/./elf/dl-deps.c:64)
+        n1: 1765376 0x401436F: _dl_catch_exception (elf/./elf/dl-error-skeleton.c:208)
+         n1: 1765376 0x40024BB: _dl_map_object_deps (elf/./elf/dl-deps.c:232)
+          n1: 1765376 0x40186F7: dl_main (elf/./elf/rtld.c:2012)
+           n1: 1765376 0x4015897: _dl_sysdep_start (elf/../sysdeps/unix/sysv/linux/dl-sysdep.c:140)
+            n1: 1765376 0x4016E6F: _dl_start_final (elf/./elf/rtld.c:497)
+             n1: 1765376 0x4016E6F: _dl_start (elf/./elf/rtld.c:584)
+              n0: 1765376 0x401AE93: (below main) (elf/../sysdeps/aarch64/dl-start.S:30)
+       n0: 135168 in 1 place, below massif's threshold (1.00%)
+   n0: 102400 in 4 places, all below massif's threshold (1.00%)
+ n0: 1327104 in 3 places, all below massif's threshold (1.00%)

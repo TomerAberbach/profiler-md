@@ -47,6 +47,12 @@ const EXCEPTIONS: ReadonlyMap<string, `accepted` | `todo`> = new Map([
     `only single: Peak memory profile › Hottest functions › Total size › category subsections`,
     `accepted`,
   ],
+  // In cpp.valgrind.massif, only the standard library and native code are large
+  // enough for a subsection, and none of their functions differs.
+  [
+    `only single: Retained heap profile › Hottest functions › Total size › category subsections`,
+    `accepted`,
+  ],
 ])
 
 const table = (...columns: string[]): string =>
