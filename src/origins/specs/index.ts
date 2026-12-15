@@ -33,11 +33,13 @@ import { simpleperfOriginSpec } from './simpleperf.ts'
 import { stackprofOriginSpec } from './stackprof.ts'
 import { systingOriginSpec } from './systing.ts'
 import { tachyonOriginSpec } from './tachyon.ts'
+import { tidewaysOriginSpec } from './tideways.ts'
 import { tscOriginSpec } from './tsc.ts'
 import { unknownOriginSpec } from './unknown.ts'
 import { valgrindOriginSpec } from './valgrind.ts'
 import { vernierOriginSpec } from './vernier.ts'
 import { wasmtimeOriginSpec } from './wasmtime.ts'
+import { xhprofOriginSpec } from './xhprof.ts'
 import { yappiOriginSpec } from './yappi.ts'
 
 /**
@@ -73,6 +75,8 @@ export const originSpecs = [
   safariOriginSpec,
   systingOriginSpec,
   excimerOriginSpec,
+  tidewaysOriginSpec,
+  xhprofOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,

@@ -221,6 +221,26 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
     script: `php`,
     pin: `COMPOSER_VERSION`,
   },
+  {
+    // XHProf and Tideways record classes instead of files. The classes that the
+    // build generates, and the namespace of a function outside any class, are
+    // also in no file of a tag.
+    name: `composer vendor classes`,
+    path: /^(?<path>(?:JsonSchema|Psr|React|Seld|Symfony)\\.+|Composer(?:\\(?:Autoload|Console))?|Composer\\(?:Autoload\\ComposerStaticInit|CaBundle\\|ClassMapGenerator\\|MetadataMinifier\\|Pcre\\|Semver\\|Spdx\\|XdebugHandler\\).+)$/u,
+    script: `php`,
+    pin: `COMPOSER_VERSION`,
+  },
+  {
+    name: `composer classes`,
+    path: /^(?<path>Composer\\.+)$/u,
+    script: `php`,
+    pin: `COMPOSER_VERSION`,
+    download: (version, className) =>
+      githubDownload(`composer/composer`)(
+        version,
+        `src/${className.replaceAll(`\\`, `/`)}.php`,
+      ),
+  },
 ]
 
 const DOTNET_REASON = `the .NET profilers record class and assembly names, which identify no file`
