@@ -10,6 +10,7 @@ import { jfrFormatSpec } from './jfr/index.ts'
 import { jscHeapSnapshotFormatSpec } from './jsc-heap-snapshot/index.ts'
 import { massifFormatSpec } from './massif/index.ts'
 import { memrayFormatSpec } from './memray/index.ts'
+import { nettraceFormatSpec } from './nettrace/index.ts'
 import { perfFormatSpec } from './perf/index.ts'
 import { pprofFormatSpec } from './pprof/index.ts'
 import type { FormatSpec } from './spec.ts'
@@ -42,6 +43,7 @@ export const formatSpecs = [
   jscHeapSnapshotFormatSpec,
   massifFormatSpec,
   memrayFormatSpec,
+  nettraceFormatSpec,
   perfFormatSpec,
   pprofFormatSpec,
   speedscopeFormatSpec,

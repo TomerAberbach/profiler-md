@@ -23,29 +23,29 @@ build_for_side() {
     -p:ArguVersion="${ARGU_VERSION[$side]}"
 }
 
-# capture_fn for emit: $1=out  $2=side
-capture_dotnet_trace() {
-  local out=$1 side=$2
+# One recording in both of the formats dotnet-trace writes it to.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_dotnet_trace() {
+  local dir=$1 side=$2
   build_for_side "$side" || return 1
 
+  # The whole run would record a nettrace file of about 10 MB.
   notice "Profiling Argu using dotnet-trace ($side)"
-
-  local prefix="$WORKDIR/fsharp-$side"
   dotnet-trace collect \
     --format speedscope \
-    -o "$prefix.nettrace" \
+    --duration 00:00:00:05 \
+    -o "$dir/profile.nettrace" \
     -- \
     dotnet "$app_dll"
-
-  local produced
-  produced=$(ls "$prefix"*.speedscope.json 2>/dev/null | head -1)
-  [[ -n "$produced" ]] || { echo "  No speedscope output from dotnet-trace" >&2; return 1; }
-  mv "$produced" "$out"
 }
 
 for side in base current; do
-  out="$GENERATED_INPUTS/fsharp.dotnet-trace.$side.speedscope.json"
-  try emit "$out" capture_dotnet_trace "$side"
+  prefix="$GENERATED_INPUTS/fsharp.dotnet-trace"
+  try emit "$prefix.$side.speedscope.json" \
+    copy_from_run profile.speedscope.json run_dotnet_trace "$side"
+  try emit "$prefix.$side.nettrace" \
+    copy_from_run profile.nettrace run_dotnet_trace "$side"
 done
 
 verify_pairs

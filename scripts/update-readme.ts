@@ -97,6 +97,7 @@ const configNames: Record<string, string> = {
   [`cpu-xml`]: `CPU (XML)`,
   [`cpu-threads-ann-sig`]: `CPU (threads, ann, sig)`,
   [`cpu-dot`]: `CPU (dot)`,
+  [`collect-linux`]: `CPU (Linux)`,
   [`alloc-dot`]: `alloc (dot)`,
   [`cpu-stackdepth-64`]: `CPU (stackdepth=64)`,
   [`wall-maxdepth-16`]: `wall (max depth 16)`,
