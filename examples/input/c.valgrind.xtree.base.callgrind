@@ -1,0 +1,1591 @@
+# callgrind format
+version: 1
+creator: xtree-1
+pid: 4063
+cmd: /src/zstd/zstd -3 -T1 -f -q /work/chapter-00 /work/chapter-01 /work/chapter-02 /work/chapter-03 /work/chapter-04 /work/chapter-05 /work/chapter-06 /work/chapter-07 /work/chapter-08 /work/chapter-09 /work/chapter-10 /work/chapter-11 /work/chapter-12 /work/chapter-13 /work/chapter-14 /work/chapter-15 --output-dir-flat /work/out
+
+positions: line
+event: curB : currently allocated Bytes
+event: curBk : currently allocated Blocks
+event: totB : total allocated Bytes
+event: totBk : total allocated Blocks
+event: totFdB : total Freed Bytes
+event: totFdBk : total Freed Blocks
+events: curB  curBk  totB  totBk  totFdB  totFdBk 
+fl=(1) /src/zstd/programs/zstdcli.c
+fn=(1) main
+863
+cfi=(2) /src/zstd/programs/fileio.c
+cfn=(2) FIO_createPreferences
+calls=0 280
+863 0 0 136 1 0 0
+fl=(2)
+fn=(2)
+280 0 0 136 1 0 0
+
+fl=(1)
+fn=(1)
+864
+cfi=(2)
+cfn=(3) FIO_createContext
+calls=0 316
+864 0 0 40 1 0 0
+fl=(2)
+fn=(3)
+316 0 0 40 1 0 0
+
+fl=(1)
+fn=(1)
+872
+cfi=(3) /src/zstd/programs/util.c
+cfn=(4) UTIL_allocateFileNamesTable
+calls=0 745
+872 0 0 184 1 0 0
+fl=(3)
+fn=(4)
+745 0 0 184 1 0 0
+
+fl=(1)
+fn=(1)
+872
+cfi=(3)
+cfn=(4)
+calls=0 720
+872 0 0 32 1 0 0
+fl=(3)
+fn=(4)
+720 0 0 32 1 0 0
+
+fl=(1)
+fn=(1)
+873
+cfi=(3)
+cfn=(4)
+calls=0 745
+873 0 0 184 1 0 0
+fl=(3)
+fn=(4)
+745 0 0 184 1 0 0
+
+fl=(1)
+fn=(1)
+873
+cfi=(3)
+cfn=(4)
+calls=0 720
+873 0 0 32 1 0 0
+fl=(3)
+fn=(4)
+720 0 0 32 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5) FIO_compressMultipleFilenames
+calls=0 2229
+1593 0 0 5256 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6) FIO_createCResources
+calls=0 1121
+2229 0 0 5256 1 0 0
+fl=(2)
+fn=(6)
+1121
+cfi=(4) /src/zstd/lib//compress/../common/allocations.h
+cfn=(7) ZSTD_createCCtx
+calls=0 30
+1121 0 0 5256 1 0 0
+fl=(4)
+fn=(7)
+30 0 0 5256 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 192 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 192 1 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5) /src/zstd/programs/fileio_asyncio.c
+cfn=(8) AIO_WritePool_create
+calls=0 383
+1140 0 0 192 1 0 0
+fl=(5)
+fn=(8)
+383 0 0 192 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 248 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 248 1 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 248 1 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9) AIO_IOPool_init
+calls=0 173
+385 0 0 248 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6) /src/zstd/lib//common/pool.c
+cfn=(10) POOL_create
+calls=0 112
+173 0 0 248 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7) /src/zstd/lib//common/../common/allocations.h
+cfn=(11) POOL_create_advanced
+calls=0 42
+112 0 0 248 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 248 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 144 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 144 1 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 144 1 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9)
+calls=0 173
+385 0 0 144 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 144 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7)
+cfn=(11)
+calls=0 42
+112 0 0 144 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 144 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 8 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 8 1 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 8 1 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9)
+calls=0 173
+385 0 0 8 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 8 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7)
+cfn=(11)
+calls=0 42
+112 0 0 8 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 8 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 272 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 272 1 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 272 1 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9)
+calls=0 173
+385 0 0 272 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 272 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(6)
+cfn=(11)
+calls=0 151
+112 0 0 272 1 0 0
+fl=(6)
+fn=(11)
+151
+cfi=(8) ./nptl/./nptl/allocatestack.c
+cfn=(12) pthread_create@@GLIBC_2.34
+calls=0 423
+151 0 0 272 1 0 0
+fl=(8)
+fn=(12)
+423
+cfi=(9) ./elf/./elf/dl-tls.c
+cfn=(13) _dl_allocate_tls
+calls=0 670
+423 0 0 272 1 0 0
+fl=(9)
+fn=(13)
+670
+cfi=(10) ./elf/../include/rtld-malloc.h
+cfn=(14) allocate_dtv
+calls=0 44
+670 0 0 272 1 0 0
+fl=(10)
+fn=(14)
+44 0 0 272 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 480 10 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 480 10 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 480 10 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9)
+calls=0 147
+385 0 0 480 10 0 0
+fl=(5)
+fn=(9)
+147 0 0 480 10 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 1315910 10 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1140
+2229 0 0 1315910 10 0 0
+fl=(2)
+fn=(6)
+1140
+cfi=(5)
+cfn=(8)
+calls=0 385
+1140 0 0 1315910 10 0 0
+fl=(5)
+fn=(8)
+385
+cfi=(5)
+cfn=(9)
+calls=0 148
+385 0 0 1315910 10 0 0
+fl=(5)
+fn=(9)
+148 0 0 1315910 10 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 376 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 376 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15) AIO_ReadPool_create
+calls=0 548
+1141 0 0 376 1 0 0
+fl=(5)
+fn=(15)
+548 0 0 376 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 248 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 248 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 248 1 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 173
+550 0 0 248 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 248 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7)
+cfn=(11)
+calls=0 42
+112 0 0 248 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 248 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 144 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 144 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 144 1 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 173
+550 0 0 144 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 144 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7)
+cfn=(11)
+calls=0 42
+112 0 0 144 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 144 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 8 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 8 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 8 1 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 173
+550 0 0 8 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 8 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(7)
+cfn=(11)
+calls=0 42
+112 0 0 8 1 0 0
+fl=(7)
+fn=(11)
+42 0 0 8 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 272 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 272 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 272 1 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 173
+550 0 0 272 1 0 0
+fl=(5)
+fn=(9)
+173
+cfi=(6)
+cfn=(10)
+calls=0 112
+173 0 0 272 1 0 0
+fl=(6)
+fn=(10)
+112
+cfi=(6)
+cfn=(11)
+calls=0 151
+112 0 0 272 1 0 0
+fl=(6)
+fn=(11)
+151
+cfi=(8)
+cfn=(12)
+calls=0 423
+151 0 0 272 1 0 0
+fl=(8)
+fn=(12)
+423
+cfi=(9)
+cfn=(13)
+calls=0 670
+423 0 0 272 1 0 0
+fl=(9)
+fn=(13)
+670
+cfi=(10)
+cfn=(14)
+calls=0 44
+670 0 0 272 1 0 0
+fl=(10)
+fn=(14)
+44 0 0 272 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 480 10 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 480 10 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 480 10 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 147
+550 0 0 480 10 0 0
+fl=(5)
+fn=(9)
+147 0 0 480 10 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 1310720 10 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 1310720 10 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 550
+1141 0 0 1310720 10 0 0
+fl=(5)
+fn=(15)
+550
+cfi=(5)
+cfn=(9)
+calls=0 148
+550 0 0 1310720 10 0 0
+fl=(5)
+fn=(9)
+148 0 0 1310720 10 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2229
+1593 0 0 262144 1 0 0
+fl=(2)
+fn=(5)
+2229
+cfi=(2)
+cfn=(6)
+calls=0 1141
+2229 0 0 262144 1 0 0
+fl=(2)
+fn=(6)
+1141
+cfi=(5)
+cfn=(15)
+calls=0 552
+1141 0 0 262144 1 0 0
+fl=(5)
+fn=(15)
+552 0 0 262144 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2273
+1593 0 0 400 16 0 0
+fl=(2)
+fn=(5)
+2273
+cfi=(2)
+cfn=(16) FIO_determineCompressedName
+calls=0 2175
+2273 0 0 400 16 0 0
+fl=(2)
+fn=(16)
+2175
+cfi=(2)
+cfn=(17) FIO_createFilename_fromOutDir
+calls=0 934
+2175 0 0 400 16 0 0
+fl=(2)
+fn=(17)
+934 0 0 400 16 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2273
+1593 54 1 54 1 0 0
+fl=(2)
+fn=(5)
+2273
+cfi=(2)
+cfn=(16)
+calls=0 2184
+2273 54 1 54 1 0 0
+fl=(2)
+fn=(16)
+2184 54 1 54 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2273
+1593 0 0 0 0 400 16
+fl=(2)
+fn=(5)
+2273
+cfi=(2)
+cfn=(16)
+calls=0 2193
+2273 0 0 0 0 400 16
+fl=(2)
+fn=(16)
+2193 0 0 0 0 400 16
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 7552 16 0 0
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18) FIO_compressFilename_srcFile
+calls=0 2062
+2275 0 0 7552 16 0 0
+fl=(2)
+fn=(18)
+2062
+cfi=(2)
+cfn=(19) FIO_openSrcFile
+calls=0 569
+2062 0 0 7552 16 0 0
+fl=(2)
+fn=(19)
+569
+cfi=(11) ./libio/./libio/iofopen.c
+cfn=(20) __fopen_internal
+calls=0 65
+569 0 0 7552 16 0 0
+fl=(11)
+fn=(20)
+65 0 0 7552 16 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 65536 16 0 0
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 2076
+2275 0 0 65536 16 0 0
+fl=(2)
+fn=(18)
+2076
+cfi=(5)
+cfn=(21) AIO_ReadPool_setFile
+calls=0 306
+2076 0 0 65536 16 0 0
+fl=(5)
+fn=(21)
+306
+cfi=(5)
+cfn=(22) AIO_ReadPool_executeReadJob
+calls=0 496
+306 0 0 65536 16 0 0
+fl=(5)
+fn=(22)
+496
+cfi=(12) ./libio/./libio/iofread.c
+cfn=(23) fread
+calls=0 38
+496 0 0 65536 16 0 0
+fl=(12)
+fn=(23)
+38
+cfi=(13) ./libio/./libio/fileops.c
+cfn=(24) _IO_file_xsgetn
+calls=0 1287
+38 0 0 65536 16 0 0
+fl=(13)
+fn=(24)
+1287
+cfi=(14) ./libio/./libio/genops.c
+cfn=(25) _IO_doallocbuf
+calls=0 347
+1287 0 0 65536 16 0 0
+fl=(14)
+fn=(25)
+347
+cfi=(15) ./libio/./libio/filedoalloc.c
+cfn=(26) _IO_file_doallocate
+calls=0 101
+347 0 0 65536 16 0 0
+fl=(15)
+fn=(26)
+101 0 0 65536 16 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 7552 16 0 0
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 1856
+2275 0 0 7552 16 0 0
+fl=(2)
+fn=(18)
+1856
+cfi=(2)
+cfn=(27) FIO_openDstFile
+calls=0 654
+1856 0 0 7552 16 0 0
+fl=(2)
+fn=(27)
+654
+cfi=(16) ./libio/./libio/iofdopen.c
+cfn=(28) fdopen@@GLIBC_2.17
+calls=0 122
+654 0 0 7552 16 0 0
+fl=(16)
+fn=(28)
+122 0 0 7552 16 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 65536 16 0 0
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 1856
+2275 0 0 65536 16 0 0
+fl=(2)
+fn=(18)
+1856
+cfi=(2)
+cfn=(27)
+calls=0 673
+1856 0 0 65536 16 0 0
+fl=(2)
+fn=(27)
+673
+cfi=(17) ./libio/./libio/iosetvbuf.c
+cfn=(29) setvbuf
+calls=0 60
+673 0 0 65536 16 0 0
+fl=(17)
+fn=(29)
+60
+cfi=(15)
+cfn=(26)
+calls=0 101
+60 0 0 65536 16 0 0
+fl=(15)
+fn=(26)
+101 0 0 65536 16 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 856217 1 0 0
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 1566
+2275 0 0 856217 1 0 0
+fl=(2)
+fn=(18)
+1566
+cfi=(18) /src/zstd/lib//compress/zstd_compress.c
+cfn=(30) ZSTD_compressStream2
+calls=0 6347
+1566 0 0 856217 1 0 0
+fl=(18)
+fn=(30)
+6347
+cfi=(18)
+cfn=(31) ZSTD_CCtx_init_compressStream2
+calls=0 6289
+6347 0 0 856217 1 0 0
+fl=(18)
+fn=(31)
+6289
+cfi=(18)
+cfn=(32) ZSTD_compressBegin_internal
+calls=0 5139
+6289 0 0 856217 1 0 0
+fl=(18)
+fn=(32)
+5139
+cfi=(4)
+cfn=(33) ZSTD_resetCCtx_internal
+calls=0 30
+5139 0 0 856217 1 0 0
+fl=(4)
+fn=(33)
+30 0 0 856217 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 0 0 65536 16
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 1878
+2275 0 0 0 0 65536 16
+fl=(2)
+fn=(18)
+1878
+cfi=(19) ./libio/./libio/iofclose.c
+cfn=(34) fclose@@GLIBC_2.17
+calls=0 53
+1878 0 0 0 0 65536 16
+fl=(19)
+fn=(34)
+53
+cfi=(13)
+cfn=(35) _IO_file_close_it@@GLIBC_2.17
+calls=0 153
+53 0 0 0 0 65536 16
+fl=(13)
+fn=(35)
+153
+cfi=(14)
+cfn=(36) _IO_setb
+calls=0 331
+153 0 0 0 0 65536 16
+fl=(14)
+fn=(36)
+331 0 0 0 0 65536 16
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 0 0 7552 16
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 1878
+2275 0 0 0 0 7552 16
+fl=(2)
+fn=(18)
+1878
+cfi=(20) ./libio/./libio/libioP.h
+cfn=(34)
+calls=0 862
+1878 0 0 0 0 7552 16
+fl=(20)
+fn=(34)
+862 0 0 0 0 7552 16
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 0 0 65536 16
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 2081
+2275 0 0 0 0 65536 16
+fl=(2)
+fn=(18)
+2081
+cfi=(19)
+cfn=(34)
+calls=0 53
+2081 0 0 0 0 65536 16
+fl=(19)
+fn=(34)
+53
+cfi=(13)
+cfn=(35)
+calls=0 153
+53 0 0 0 0 65536 16
+fl=(13)
+fn=(35)
+153
+cfi=(14)
+cfn=(36)
+calls=0 331
+153 0 0 0 0 65536 16
+fl=(14)
+fn=(36)
+331 0 0 0 0 65536 16
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2275
+1593 0 0 0 0 7552 16
+fl=(2)
+fn=(5)
+2275
+cfi=(2)
+cfn=(18)
+calls=0 2081
+2275 0 0 0 0 7552 16
+fl=(2)
+fn=(18)
+2081
+cfi=(20)
+cfn=(34)
+calls=0 862
+2081 0 0 0 0 7552 16
+fl=(20)
+fn=(34)
+862 0 0 0 0 7552 16
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2281
+1593 0 0 128 1 0 0
+fl=(2)
+fn=(5)
+2281
+cfi=(2)
+cfn=(37) FIO_checkFilenameCollisions
+calls=0 875
+2281 0 0 128 1 0 0
+fl=(2)
+fn=(37)
+875 0 0 128 1 0 0
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 2281
+1593 0 0 0 0 128 1
+fl=(2)
+fn=(5)
+2281
+cfi=(2)
+cfn=(37)
+calls=0 899
+2281 0 0 0 0 128 1
+fl=(2)
+fn=(37)
+899 0 0 0 0 128 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 144 1
+fl=(2)
+fn=(5)
+1205
+cfi=(5)
+cfn=(38) AIO_WritePool_free
+calls=0 396
+1205 0 0 0 0 144 1
+fl=(5)
+fn=(38)
+396
+cfi=(5)
+cfn=(39) AIO_IOPool_destroy
+calls=0 257
+396 0 0 0 0 144 1
+fl=(5)
+fn=(39)
+257
+cfi=(7)
+cfn=(40) POOL_free.part.0
+calls=0 51
+257 0 0 0 0 144 1
+fl=(7)
+fn=(40)
+51 0 0 0 0 144 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 8 1
+fl=(2)
+fn=(5)
+1205
+cfi=(5)
+cfn=(38)
+calls=0 396
+1205 0 0 0 0 8 1
+fl=(5)
+fn=(38)
+396
+cfi=(5)
+cfn=(39)
+calls=0 257
+396 0 0 0 0 8 1
+fl=(5)
+fn=(39)
+257
+cfi=(7)
+cfn=(40)
+calls=0 51
+257 0 0 0 0 8 1
+fl=(7)
+fn=(40)
+51 0 0 0 0 8 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 248 1
+fl=(2)
+fn=(5)
+1205
+cfi=(5)
+cfn=(38)
+calls=0 396
+1205 0 0 0 0 248 1
+fl=(5)
+fn=(38)
+396
+cfi=(5)
+cfn=(39)
+calls=0 257
+396 0 0 0 0 248 1
+fl=(5)
+fn=(39)
+257 0 0 0 0 248 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 1315910 10
+fl=(2)
+fn=(5)
+1205
+cfi=(5)
+cfn=(38)
+calls=0 396
+1205 0 0 0 0 1315910 10
+fl=(5)
+fn=(38)
+396
+cfi=(5)
+cfn=(39)
+calls=0 263
+396 0 0 0 0 1315910 10
+fl=(5)
+fn=(39)
+263 0 0 0 0 1315910 10
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 480 10
+fl=(2)
+fn=(5)
+1205
+cfi=(5)
+cfn=(38)
+calls=0 396
+1205 0 0 0 0 480 10
+fl=(5)
+fn=(38)
+396
+cfi=(5)
+cfn=(39)
+calls=0 264
+396 0 0 0 0 480 10
+fl=(5)
+fn=(39)
+264 0 0 0 0 480 10
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1205
+1593 0 0 0 0 192 1
+fl=(2)
+fn=(5)
+1205 0 0 0 0 192 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 144 1
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41) AIO_ReadPool_free
+calls=0 573
+1206 0 0 0 0 144 1
+fl=(5)
+fn=(41)
+573
+cfi=(5)
+cfn=(39)
+calls=0 257
+573 0 0 0 0 144 1
+fl=(5)
+fn=(39)
+257
+cfi=(7)
+cfn=(40)
+calls=0 51
+257 0 0 0 0 144 1
+fl=(7)
+fn=(40)
+51 0 0 0 0 144 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 8 1
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41)
+calls=0 573
+1206 0 0 0 0 8 1
+fl=(5)
+fn=(41)
+573
+cfi=(5)
+cfn=(39)
+calls=0 257
+573 0 0 0 0 8 1
+fl=(5)
+fn=(39)
+257
+cfi=(7)
+cfn=(40)
+calls=0 51
+257 0 0 0 0 8 1
+fl=(7)
+fn=(40)
+51 0 0 0 0 8 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 248 1
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41)
+calls=0 573
+1206 0 0 0 0 248 1
+fl=(5)
+fn=(41)
+573
+cfi=(5)
+cfn=(39)
+calls=0 257
+573 0 0 0 0 248 1
+fl=(5)
+fn=(39)
+257 0 0 0 0 248 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 1310720 10
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41)
+calls=0 573
+1206 0 0 0 0 1310720 10
+fl=(5)
+fn=(41)
+573
+cfi=(5)
+cfn=(39)
+calls=0 263
+573 0 0 0 0 1310720 10
+fl=(5)
+fn=(39)
+263 0 0 0 0 1310720 10
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 480 10
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41)
+calls=0 573
+1206 0 0 0 0 480 10
+fl=(5)
+fn=(41)
+573
+cfi=(5)
+cfn=(39)
+calls=0 264
+573 0 0 0 0 480 10
+fl=(5)
+fn=(39)
+264 0 0 0 0 480 10
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 262144 1
+fl=(2)
+fn=(5)
+1206
+cfi=(5)
+cfn=(41)
+calls=0 574
+1206 0 0 0 0 262144 1
+fl=(5)
+fn=(41)
+574 0 0 0 0 262144 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1206
+1593 0 0 0 0 376 1
+fl=(2)
+fn=(5)
+1206 0 0 0 0 376 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1207
+1593 0 0 0 0 856217 1
+fl=(2)
+fn=(5)
+1207
+cfi=(4)
+cfn=(42) ZSTD_freeCStream
+calls=0 51
+1207 0 0 0 0 856217 1
+fl=(4)
+fn=(42)
+51 0 0 0 0 856217 1
+
+fl=(1)
+fn=(1)
+1593
+cfi=(2)
+cfn=(5)
+calls=0 1207
+1593 0 0 0 0 5256 1
+fl=(2)
+fn=(5)
+1207
+cfi=(4)
+cfn=(42)
+calls=0 51
+1207 0 0 0 0 5256 1
+fl=(4)
+fn=(42)
+51 0 0 0 0 5256 1
+
+fl=(1)
+fn=(1)
+1615 0 0 0 0 136 1
+
+fl=(1)
+fn=(1)
+1616 0 0 0 0 40 1
+
+fl=(1)
+fn=(1)
+1618
+cfi=(3)
+cfn=(43) UTIL_freeFileNamesTable
+calls=0 738
+1618 0 0 0 0 184 1
+fl=(3)
+fn=(43)
+738 0 0 0 0 184 1
+
+fl=(1)
+fn=(1)
+1618 0 0 0 0 32 1
+
+fl=(1)
+fn=(1)
+1619
+cfi=(3)
+cfn=(43)
+calls=0 738
+1619 0 0 0 0 184 1
+fl=(3)
+fn=(43)
+738 0 0 0 0 184 1
+
+fl=(1)
+fn=(1)
+1619 0 0 0 0 32 1
+
+fl=(21) ./csu/../sysdeps/nptl/libc_start_call_main.h
+fn=(44) (below main)
+74
+cfi=(22) ./stdlib/./stdlib/exit.c
+cfn=(45) exit
+calls=0 146
+74 0 0 0 0 544 2
+fl=(22)
+fn=(45)
+146
+cfi=(22)
+cfn=(46) __run_exit_handlers
+calls=0 139
+146 0 0 0 0 544 2
+fl=(22)
+fn=(46)
+139
+cfi=(23) UnknownFile???
+cfn=(47) _vgnU_freeres
+calls=0 0
+139 0 0 0 0 544 2
+fl=(23)
+fn=(47)
+0
+cfi=(23)
+cfn=(48) __libc_freeres
+calls=0 0
+0 0 0 0 0 544 2
+fl=(23)
+fn=(48)
+0
+cfi=(24) ./nptl/./nptl/nptl-stack.c
+cfn=(49) __nptl_free_stacks
+calls=0 78
+0 0 0 0 0 544 2
+fl=(24)
+fn=(49)
+78
+cfi=(10)
+cfn=(50) _dl_deallocate_tls
+calls=0 50
+78 0 0 0 0 544 2
+fl=(10)
+fn=(50)
+50 0 0 0 0 544 2
+
+totals: 54 1 3900485 141 3900431 140

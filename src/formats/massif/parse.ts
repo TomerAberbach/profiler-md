@@ -80,7 +80,7 @@ export class MassifBuilder {
   #addHeader(line: string): void {
     if (line.startsWith(`desc: ${XTREE_DESCRIPTION}`)) {
       throw new FormatParseError(
-        `unsupported execution tree of Valgrind's --xtree-memory, expected the snapshots of --tool=massif`,
+        `unsupported execution tree of Valgrind's --xtree-memory, expected the snapshots of --tool=massif\n  hint: pass an --xtree-memory-file without .ms in its name`,
       )
     }
     if (line.startsWith(`desc:`)) {
