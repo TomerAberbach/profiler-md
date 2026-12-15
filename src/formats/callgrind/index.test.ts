@@ -5,6 +5,7 @@ import { selfValuesTables } from '../../modalities/call-graph/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import {
   calleesTables,
+  categoryTables,
   expectWarnings,
   linesTables,
   profileTitles,
@@ -477,6 +478,31 @@ describe(`convert`, () => {
           Function: `memcpy`,
           Location: `/usr/lib/libc.so.6`,
         },
+      ],
+    ])
+  })
+
+  test(`categorizes a source relative to where a system library was built by its object`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `events: Ir`,
+        `ob=/app/program`,
+        `fl=./main.c`,
+        `fn=main`,
+        `1 100`,
+        `ob=/usr/lib/libc.so.6`,
+        `fl=./string/strcmp.S`,
+        `fn=strcmp`,
+        `1 300`,
+      ]),
+      options,
+    )
+
+    expect(categoryTables(md)).toStrictEqual([
+      [
+        { Category: `Native`, '%': `75.0%`, Instructions: `300` },
+        { Category: `Ours`, '%': `25.0%`, Instructions: `100` },
       ],
     ])
   })

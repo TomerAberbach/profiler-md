@@ -795,18 +795,19 @@ const callgrindStackFrame = (func: CallgrindFunction): StackFrame => ({
   name:
     func.name === UNKNOWN ? undefined : func.name.replace(RECURSION_SUFFIX, ``),
   // A function compiled without debug info has no source file. Its ELF object
-  // (e.g. `/usr/lib/libc.so.6`) is the next best location, so categorization by
-  // path still applies to system libraries.
+  // (e.g. `/usr/lib/libc.so.6`) is the next best location. Without one, a
+  // function of the program itself would categorize as native.
   definition: sourceOf(func.file) ?? sourceOf(func.object),
+  ...(isKnown(func.object) && { module: func.object }),
 })
 
 /** Callgrind's recursion-separation suffix, e.g. `_dl_start'2`. */
 const RECURSION_SUFFIX = /'\d+$/u
 
 const sourceOf = (file: string): UnresolvedSourceReference | undefined =>
-  file === `` || file === UNKNOWN
-    ? undefined
-    : { type: `file`, urlOrPath: file }
+  isKnown(file) ? { type: `file`, urlOrPath: file } : undefined
+
+const isKnown = (path: string): boolean => path !== `` && path !== UNKNOWN
 
 const UNKNOWN = `???`
 
