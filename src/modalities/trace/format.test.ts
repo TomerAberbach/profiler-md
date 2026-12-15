@@ -48,6 +48,42 @@ describe(`summary`, () => {
     ])
   })
 
+  test(`counts the readings of every gauge in a trace with no events`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        reading(`heap`, 10, { time: 0 }),
+        reading(`heap`, 20, { time: 30 }),
+        reading(`stack`, 5, { time: 10 }),
+      ]),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([`Recorded 3 readings over 30.0ms.`])
+  })
+
+  test(`states no duration for readings that are untimed`, () => {
+    const md = traceMd(makeAggregatedTrace([reading(`heap`, 10)]))
+
+    expect(summaryLines(md)).toStrictEqual([`Recorded 1 reading.`])
+  })
+
+  test(`counts the events alone in a trace with events and readings`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        instant(`mark`, { time: 0 }),
+        reading(`heap`, 10, { time: 10 }),
+        reading(`heap`, 20, { time: 30 }),
+      ]),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([`Recorded 1 event over 30.0ms.`])
+  })
+
+  test(`counts no events in an empty trace`, () => {
+    const md = traceMd(makeAggregatedTrace([]))
+
+    expect(summaryLines(md)).toStrictEqual([`Recorded 0 events.`])
+  })
+
   test(`an async span that is its thread's work adds the time no later span covers to its category`, () => {
     const md = traceMd(
       makeAggregatedTrace(
@@ -1389,7 +1425,7 @@ describe(`gauges`, () => {
     )
 
     expect(headings(md, 3)).toStrictEqual([`# Trace`, `## Gauges`])
-    expect(summaryLines(md)).toStrictEqual([`Recorded 0 events over 40.0ms.`])
+    expect(summaryLines(md)).toStrictEqual([`Recorded 3 readings over 40.0ms.`])
     expect(tablesAt(md, [`Gauges`])).toStrictEqual([
       [
         {

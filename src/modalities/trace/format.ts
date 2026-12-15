@@ -119,17 +119,40 @@ const formatSummaryLine = ({
   type,
   sides: { base, current },
 }: TraceView): string => {
-  const isSingle = type === `single`
-  const events = isSingle
-    ? formatCount(current.eventCount, `event`)
-    : `${formatCountArrow(base.eventCount, current.eventCount, `event`)}${formatChange(base.eventCount, current.eventCount, formatCount)}`
+  const { unit, countOf } =
+    [EVENT_COUNT, READING_COUNT].find(
+      ({ countOf }) => countOf(base) > 0 || countOf(current) > 0,
+    ) ?? EVENT_COUNT
+  const baseCount = countOf(base)
+  const currentCount = countOf(current)
+  const recorded =
+    type === `single`
+      ? formatCount(currentCount, unit)
+      : `${formatCountArrow(baseCount, currentCount, unit)}${formatChange(baseCount, currentCount, formatCount)}`
   if (base.duration === undefined || current.duration === undefined) {
-    return `Recorded ${events}.`
+    return `Recorded ${recorded}.`
   }
-  return `Recorded ${events} over ${formatArrow(
+  return `Recorded ${recorded} over ${formatArrow(
     formatMilliseconds(base.duration),
     formatMilliseconds(current.duration),
   )}${formatChange(base.duration, current.duration, formatMillisecondsDelta)}.`
+}
+
+/** What a trace's summary counts. */
+type SummaryCount = {
+  unit: string
+  countOf: (trace: AggregatedTrace) => number
+}
+
+const EVENT_COUNT: SummaryCount = {
+  unit: `event`,
+  countOf: ({ eventCount }) => eventCount,
+}
+
+/** What the summary counts where neither side of the view has an event. */
+const READING_COUNT: SummaryCount = {
+  unit: `reading`,
+  countOf: ({ gauges }) => gauges.reduce((sum, { count }) => sum + count, 0),
 }
 
 const formatCategoryTable = (
