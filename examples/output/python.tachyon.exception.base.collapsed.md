@@ -4,9 +4,10 @@ Collected 1,434 samples.
 
 | Category          |     % | Samples |
 | ----------------- | ----: | ------: |
-| Ours              | 86.2% |   1,236 |
+| Ours              | 86.1% |   1,235 |
 | Garbage collector | 10.9% |     156 |
 | Standard library  |  2.9% |      42 |
+| Native            |  0.1% |       1 |
 
 `…` stands for omitted frames.
 

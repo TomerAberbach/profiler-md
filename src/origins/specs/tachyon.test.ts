@@ -64,6 +64,12 @@ describe(`normalizeStackFrame`, () => {
     })
   })
 
+  test(`drops the placeholder file of the interpreter's __init__ frame`, () => {
+    expect(
+      normalizeStackFrame({ name: `__init__:__init__:-1` }, `collapsed`),
+    ).toStrictEqual({ name: `__init__` })
+  })
+
   test(`drops the thread frame every stack is rooted at`, () => {
     expect(
       normalizeStackFrame({ name: `tid:15522692` }, `collapsed`),
@@ -86,10 +92,10 @@ describe(`normalizeStackFrame`, () => {
 
   test(`drops the -1 line of a frame whose line tachyon could not resolve`, () => {
     expect(
-      normalizeStackFrame({ name: `__init__:__init__:-1` }, `collapsed`),
+      normalizeStackFrame({ name: `app.py:main:-1` }, `collapsed`),
     ).toStrictEqual({
-      name: `__init__`,
-      definition: { type: `file`, urlOrPath: `__init__` },
+      name: `main`,
+      definition: { type: `file`, urlOrPath: `app.py` },
     })
   })
 })

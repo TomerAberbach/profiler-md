@@ -620,7 +620,7 @@ Callers with the largest change in contribution to each function's self samples.
 
 | Change | Delta |            % | Samples | Caller                 | Location     |
 | -----: | ----: | -----------: | ------: | ---------------------- | ------------ |
-|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `__init__`             | `__init__`   |
+|    new |    +1 | 0.0% → 33.3% |   0 → 1 | `__init__`             | `<unknown>`  |
 |    new |    +1 | 0.0% → 33.3% |   0 → 1 | `LinesBlock.all_lines` | `lines.py`   |
 |    new |    +1 | 0.0% → 33.3% |   0 → 1 | `transform_line`       | `linegen.py` |
 
