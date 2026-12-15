@@ -205,7 +205,7 @@ class FunctionsAggregator {
   }
 
   /**
-   * A function's identity is its normalized name and location, so parsed
+   * A function's identity is its display name and location, so parsed
    * functions that normalize alike (e.g. callgrind's `fn` and its
    * recursion-separated `fn'2`) merge into one function. A frame the origin
    * dropped merges into a single shared anonymous function.
