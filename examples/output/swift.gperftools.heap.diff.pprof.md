@@ -2,10 +2,9 @@
 
 Allocated 75.6 MiB → 114 MiB (+38.057 MiB, +50.3%) over 141,208 → 92,777 objects (562 B → 1.25 KiB per object).
 
-| Category | Change |       Delta |      % |                Size |          Objects |
-| -------- | -----: | ----------: | -----: | ------------------: | ---------------: |
-| Native   | +50.3% | +38.064 MiB | 100.0% |  75.6 MiB → 114 MiB | 140,732 → 92,711 |
-| Ours     | -53.9% |  -6.695 KiB |  <0.1% | 12.4 KiB → 5.73 KiB |         476 → 66 |
+| Category | Change |       Delta |      % |               Size |          Objects |
+| -------- | -----: | ----------: | -----: | -----------------: | ---------------: |
+| Native   | +50.3% | +38.057 MiB | 100.0% | 75.6 MiB → 114 MiB | 141,208 → 92,777 |
 
 Paths starting with `./` or `../` are relative to `/src/`.
 
@@ -55,7 +54,7 @@ Call paths to the hottest and most changed functions.
 │   ├── 3.29 MiB → 3.96 MiB (4.3% → 3.5%) $s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ at ./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22
 │   │   └── 3.29 MiB → 3.96 MiB (4.3% → 3.5%) $s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ at ./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278 → 200 …
 │   └── 13.7 KiB → 2.62 MiB (<0.1% → 2.3%) $s11SwiftSyntax0B7VisitorC4walkyyxAA0B8ProtocolRzlF at ./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:36 → 34 …
-└── 23.1 MiB → 21.8 MiB (30.5% → 19.1%) 67 more root frames, led by (3.9% → 3.7%) profile_main at ./Sources/profile/main.swift:1
+└── 23.1 MiB → 21.8 MiB (30.5% → 19.1%) 68 more root frames, led by (3.9% → 3.7%) profile_main at ./Sources/profile/main.swift:1
 ```
 
 ## Hottest functions
@@ -66,20 +65,18 @@ Call paths to the hottest and most changed functions.
 
 Functions with the largest increase in bytes allocated within the function body, excluding callees. Categories account for at least 1.0% of self size on the base or the current side.
 
+##### Native
+
 | Change |       Delta |      % |               Size |          Objects | Function                                   | Location       |
 | -----: | ----------: | -----: | -----------------: | ---------------: | ------------------------------------------ | -------------- |
 | +50.3% | +38.064 MiB | 100.0% | 75.6 MiB → 114 MiB | 140,720 → 92,700 | `swift_slowAlloc`                          | `<unknown>`    |
 |  +5.6% |       +16 B |  <0.1% |      288 B → 304 B |            4 → 5 | `swift::ConcurrentReadableHashMap::resize` | `Metadata.cpp` |
 
-##### Native
-
-| Change |       Delta |      % |               Size |          Objects | Function          | Location    |
-| -----: | ----------: | -----: | -----------------: | ---------------: | ----------------- | ----------- |
-| +50.3% | +38.064 MiB | 100.0% | 75.6 MiB → 114 MiB | 140,720 → 92,700 | `swift_slowAlloc` | `<unknown>` |
-
 #### Improvements
 
 Functions with the largest decrease in bytes allocated within the function body, excluding callees. Categories account for at least 1.0% of self size on the base or the current side.
+
+##### Native
 
 |  Change |      Delta |            % |                Size | Objects | Function                           | Location                                           |
 | ------: | ---------: | -----------: | ------------------: | ------: | ---------------------------------- | -------------------------------------------------- |
@@ -87,12 +84,6 @@ Functions with the largest decrease in bytes allocated within the function body,
 |   -9.9% |     -296 B |        <0.1% | 2.92 KiB → 2.63 KiB | 21 → 19 | `_swift_getGenericMetadata`        | `Metadata.cpp`                                     |
 |  -16.7% |      -48 B |        <0.1% |       288 B → 240 B |   6 → 5 | `swift::Lazy::defaultInitCallback` | `Metadata.cpp`                                     |
 | removed |       -4 B | <0.1% → 0.0% |           4 B → 0 B |   1 → 0 | `0x117df`                          | `/usr/lib/aarch64-linux-gnu/libtcmalloc.so.4.5.16` |
-
-##### Native
-
-|  Change | Delta |            % |      Size | Objects | Function  | Location                                           |
-| ------: | ----: | -----------: | --------: | ------: | --------- | -------------------------------------------------- |
-| removed |  -4 B | <0.1% → 0.0% | 4 B → 0 B |   1 → 0 | `0x117df` | `/usr/lib/aarch64-linux-gnu/libtcmalloc.so.4.5.16` |
 
 #### Callers
 
@@ -125,7 +116,7 @@ Callers with the largest change in contribution to each function's self size. In
 | Change |  Delta |             % |                Size | Objects | Caller                                                      | Location     |
 | -----: | -----: | ------------: | ------------------: | ------: | ----------------------------------------------------------- | ------------ |
 |  -9.7% | -272 B | 93.9% → 94.1% | 2.74 KiB → 2.48 KiB |  10 → 9 | `__swift_instantiateCanonicalPrespecializedGenericMetadata` | `crtstuff.c` |
-| -14.3% |  -24 B |   5.6% → 5.3% |       168 B → 144 B |  10 → 9 | `__swift_instantiateGenericMetadata`                        | `crtstuff.c` |
+| -15.8% |  -24 B |   5.1% → 4.7% |       152 B → 128 B |   9 → 8 | `__swift_instantiateGenericMetadata (libswiftCore.so)`      | `crtstuff.c` |
 
 ##### `swift::Lazy::defaultInitCallback` (`Metadata.cpp`)
 
@@ -1330,10 +1321,9 @@ Call stacks with the largest decrease in bytes allocated in their leaf frame.
 
 Retained 5.82 MiB (-120 B, ~0%) over 359 → 357 objects (16.6 KiB → 16.7 KiB per object).
 
-| Category | Change |  Delta |      % |                Size |   Objects |
-| -------- | -----: | -----: | -----: | ------------------: | --------: |
-| Native   |    ~0% |  -16 B | 100.0% |            5.81 MiB | 318 → 317 |
-| Ours     |  -3.5% | -104 B |  <0.1% | 2.89 KiB → 2.79 KiB |   41 → 40 |
+| Category | Change |  Delta |      % |     Size |   Objects |
+| -------- | -----: | -----: | -----: | -------: | --------: |
+| Native   |    ~0% | -120 B | 100.0% | 5.82 MiB | 359 → 357 |
 
 Paths starting with `./` or `../` are relative to `/src/`.
 
@@ -1366,7 +1356,9 @@ Call paths to the hottest and most changed functions.
 
 #### Regressions
 
-Functions with the largest increase in bytes retained within the function body, excluding callees.
+Functions with the largest increase in bytes retained within the function body, excluding callees. Categories account for at least 1.0% of self size on the base or the current side.
+
+##### Native
 
 |  Change |  Delta |     % |         Size | Objects | Function                                             | Location       |
 | ------: | -----: | ----: | -----------: | ------: | ---------------------------------------------------- | -------------- |
@@ -1376,17 +1368,13 @@ Functions with the largest increase in bytes retained within the function body, 
 
 Functions with the largest decrease in bytes retained within the function body, excluding callees. Categories account for at least 1.0% of self size on the base or the current side.
 
+##### Native
+
 | Change |  Delta |     % |             Size |   Objects | Function                           | Location       |
 | -----: | -----: | ----: | ---------------: | --------: | ---------------------------------- | -------------- |
 | -24.0% | -280 B | <0.1% | 1.14 KiB → 888 B |   14 → 13 | `_swift_getGenericMetadata`        | `Metadata.cpp` |
 | -16.7% |  -48 B | <0.1% |    288 B → 240 B |     6 → 5 | `swift::Lazy::defaultInitCallback` | `Metadata.cpp` |
 |    ~0% |  -16 B | 99.8% |          5.8 MiB | 308 → 307 | `swift_slowAlloc`                  | `<unknown>`    |
-
-##### Native
-
-| Change | Delta |     % |    Size |   Objects | Function          | Location    |
-| -----: | ----: | ----: | ------: | --------: | ----------------- | ----------- |
-|    ~0% | -16 B | 99.8% | 5.8 MiB | 308 → 307 | `swift_slowAlloc` | `<unknown>` |
 
 #### Callers
 
@@ -1403,7 +1391,7 @@ Callers with the largest change in contribution to each function's self size. In
 | Change |  Delta |             % |            Size | Objects | Caller                                                      | Location     |
 | -----: | -----: | ------------: | --------------: | ------: | ----------------------------------------------------------- | ------------ |
 | -27.2% | -272 B | 85.6% → 82.0% | 1,000 B → 728 B |   4 → 3 | `__swift_instantiateCanonicalPrespecializedGenericMetadata` | `crtstuff.c` |
-|  -5.3% |   -8 B | 13.0% → 16.2% |   152 B → 144 B |       9 | `__swift_instantiateGenericMetadata`                        | `crtstuff.c` |
+|  -5.9% |   -8 B | 11.6% → 14.4% |   136 B → 128 B |       8 | `__swift_instantiateGenericMetadata (libswiftCore.so)`      | `crtstuff.c` |
 
 ##### `swift::Lazy::defaultInitCallback` (`Metadata.cpp`)
 
@@ -1434,10 +1422,11 @@ Functions with the largest increase in bytes retained within the function and it
 
 ##### Native
 
-| Change |  Delta |     % |               Size | Objects | Function                                          | Location     |
-| -----: | -----: | ----: | -----------------: | ------: | ------------------------------------------------- | ------------ |
-| +53.8% | +224 B | <0.1% |      416 B → 640 B |  9 → 10 | `swift_getCanonicalPrespecializedGenericMetadata` | `<unknown>`  |
-| +11.5% | +176 B | <0.1% | 1.5 KiB → 1.67 KiB |      31 | `swift::threading_impl::once_slow`                | `crtstuff.c` |
+| Change |  Delta |     % |               Size | Objects | Function                                             | Location       |
+| -----: | -----: | ----: | -----------------: | ------: | ---------------------------------------------------- | -------------- |
+| +53.8% | +224 B | <0.1% |      416 B → 640 B |  9 → 10 | `cacheCanonicalSpecializedMetadata()::$_0::__invoke` | `Metadata.cpp` |
+| +53.8% | +224 B | <0.1% |      416 B → 640 B |  9 → 10 | `swift_getCanonicalPrespecializedGenericMetadata`    | `<unknown>`    |
+| +11.5% | +176 B | <0.1% | 1.5 KiB → 1.67 KiB |      31 | `swift::threading_impl::once_slow`                   | `crtstuff.c`   |
 
 #### Improvements
 
@@ -1470,6 +1459,7 @@ Functions with the largest decrease in bytes retained within the function and it
 
 |  Change |  Delta |            % |                Size |   Objects | Function                                                                                                                                        | Location                               |
 | ------: | -----: | -----------: | ------------------: | --------: | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+|  -15.8% | -280 B |        <0.1% | 1.73 KiB → 1.46 KiB |   25 → 24 | `_swift_getGenericMetadata`                                                                                                                     | `Metadata.cpp`                         |
 | removed | -248 B | <0.1% → 0.0% |         248 B → 0 B |     1 → 0 | `$s11SwiftSyntax0B7VisitorC5visit33_F966D2E530B0A562820FA4876E472C28LLyyAA0B0VzFAA0bC12ContinueKindOAA010SourceFileB0VcACYbcfu911_AiKcfu912_`   | `<unknown>`                            |
 | removed | -248 B | <0.1% → 0.0% |         248 B → 0 B |     1 → 0 | `$s11SwiftSyntax0B7VisitorC5visit33_F966D2E530B0A562820FA4876E472C28LLyyAA0B0VzFAA0bC12ContinueKindOAA010SourceFileB0VcACYbcfu911_AiKcfu912_TA` | `<unknown>`                            |
 | removed | -248 B | <0.1% → 0.0% |         248 B → 0 B |     1 → 0 | `$s11SwiftSyntax010SourceFileB0VAA0B19VisitorContinueKindOIggd_AcEIegnd_TR`                                                                     | `<unknown>`                            |
@@ -1480,8 +1470,9 @@ Functions with the largest decrease in bytes retained within the function and it
 | removed |  -64 B | <0.1% → 0.0% |          64 B → 0 B |     2 → 0 | `$s11SwiftSyntax0B14InfoRepository33_144A0750A39B358DE708645CE8EF6248LLV7_BufferCMa`                                                            | `<unknown>`                            |
 | removed |  -64 B | <0.1% → 0.0% |          64 B → 0 B |     2 → 0 | `$s7profile11KindCounterC8viewModeAC11SwiftSyntax0g8TreeViewE0O_tcfc`                                                                           | `<unknown>`                            |
 |   -3.1% |  -48 B |        <0.1% | 1.51 KiB → 1.46 KiB |        14 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`                                                                                     | `crtstuff.c`                           |
+|  -16.7% |  -48 B |        <0.1% |       288 B → 240 B |     6 → 5 | `swift::Lazy::defaultInitCallback`                                                                                                              | `Metadata.cpp`                         |
 |     ~0% |  -16 B |        99.8% |             5.8 MiB | 308 → 307 | `swift_slowAlloc`                                                                                                                               | `<unknown>`                            |
-|   -1.4% |   -8 B |        <0.1% |       584 B → 576 B |        18 | `__swift_instantiateGenericMetadata`                                                                                                            | `crtstuff.c`                           |
+|   -1.5% |   -8 B |        <0.1% |       520 B → 512 B |        16 | `__swift_instantiateGenericMetadata (libswiftCore.so)`                                                                                          | `crtstuff.c`                           |
 
 #### Callers
 
@@ -1529,7 +1520,7 @@ Callers with the largest change in contribution to each function's total size. I
 | Change |  Delta |             % |            Size | Objects | Caller                                                      | Location     |
 | -----: | -----: | ------------: | --------------: | ------: | ----------------------------------------------------------- | ------------ |
 | -24.1% | -272 B | 63.5% → 57.2% | 1.1 KiB → 856 B |   5 → 4 | `__swift_instantiateCanonicalPrespecializedGenericMetadata` | `crtstuff.c` |
-|  -1.4% |   -8 B | 32.9% → 38.5% |   584 B → 576 B |      18 | `__swift_instantiateGenericMetadata`                        | `crtstuff.c` |
+|  -1.5% |   -8 B | 29.3% → 34.2% |   520 B → 512 B |      16 | `__swift_instantiateGenericMetadata (libswiftCore.so)`      | `crtstuff.c` |
 
 ##### `$s11SwiftSyntax0B7VisitorC5visit33_F966D2E530B0A562820FA4876E472C28LLyyAA0B0VzFAA0bC12ContinueKindOAA010SourceFileB0VcACYbcfu911_AiKcfu912_` (`<unknown>`)
 
@@ -1632,6 +1623,12 @@ Callers with the largest change in contribution to each function's total size. I
 |  Change | Delta |             % |       Size | Objects | Caller         | Location                         |
 | ------: | ----: | ------------: | ---------: | ------: | -------------- | -------------------------------- |
 | removed | -64 B | 100.0% → 0.0% | 64 B → 0 B |   2 → 0 | `profile_main` | `./Sources/profile/main.swift:1` |
+
+##### `swift::Lazy::defaultInitCallback` (`Metadata.cpp`)
+
+| Change | Delta |      % |          Size | Objects | Caller                             | Location     |
+| -----: | ----: | -----: | ------------: | ------: | ---------------------------------- | ------------ |
+| -16.7% | -48 B | 100.0% | 288 B → 240 B |   6 → 5 | `swift::threading_impl::once_slow` | `crtstuff.c` |
 
 ##### `swift_slowAlloc` (`<unknown>`)
 
@@ -1790,11 +1787,11 @@ Callees with the largest change in contribution to each function's total size. I
 | -24.1% | -272 B | 73.1% → 57.2% | 1.1 KiB → 856 B |   5 → 4 | `_swift_getGenericMetadata`                       | `Metadata.cpp` |
 | +53.8% | +224 B | 26.9% → 42.8% |   416 B → 640 B |  9 → 10 | `swift_getCanonicalPrespecializedGenericMetadata` | `<unknown>`    |
 
-##### `__swift_instantiateGenericMetadata` (`crtstuff.c`)
+##### `__swift_instantiateGenericMetadata (libswiftCore.so)` (`crtstuff.c`)
 
 | Change | Delta |      % |          Size | Objects | Callee                      | Location       |
 | -----: | ----: | -----: | ------------: | ------: | --------------------------- | -------------- |
-|  -1.4% |  -8 B | 100.0% | 584 B → 576 B |      18 | `_swift_getGenericMetadata` | `Metadata.cpp` |
+|  -1.5% |  -8 B | 100.0% | 520 B → 512 B |      16 | `_swift_getGenericMetadata` | `Metadata.cpp` |
 
 ## Hottest call stacks
 
@@ -1821,4 +1818,4 @@ Call stacks with the largest decrease in bytes retained in their leaf frame.
 | removed |  -48 B | <0.1% → 0.0% |      48 B → 0 B |   1 → 0 | `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `getCache` (`Metadata.cpp`) ← `_swift_getGenericMetadata` ← `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` (`MetadataLookup.cpp`) ← `swift::Demangle::__runtime::TypeDecoder::decodeMangledType` ← `swift::Demangle::__runtime::TypeDecoder::decodeGenericArgs` ← `swift::Demangle::__runtime::TypeDecoder::decodeMangledType` ← `swift_getTypeByMangledNode` ← `swift_getTypeByMangledName` ← `swift_getTypeByMangledNameInContextImpl` (`MetadataLookup.cpp`) ← `__swift_instantiateConcreteTypeFromMangledName` ← `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF11SwiftParser18EitherTokenSpecSetOyAH22PureDeclarationKeywordO0P6Syntax019ValueBindingPatternY0VAHE23BindingSpecifierOptionsOG_Tg5` ← `$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtF11SwiftParser18EitherTokenSpecSetOyAG22PureDeclarationKeywordO0N6Syntax019ValueBindingPatternW0VAGE0Y16SpecifierOptionsOG_Tg5` ← `$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSay11SwiftParser22PureDeclarationKeywordOG_AF18EitherTokenSpecSetOyAH0D6Syntax019ValueBindingPatternM0VAFE0O16SpecifierOptionsOGs5NeverOTg505$sx11d8Parser18ijkl16Oyxq_GIgnr_xADs5s33OIegnrzr_AA0deF0RzAaGR_r0_lTRAA22fgh14O_0A6Syntax019nop10K0VAAE0M16qR132OTG504$s11a8Parser18cdef53O8allCasesSayACyxq_GGvgZAExYbcAEmYbcfu_AExYbcfu0_AA22hij14O_0A6Syntax019lmn10L0VAAE0N16oP6OTt1G5Tf3nnnpf_nTf1cn_nTm` (`Attributes.swift.o`) ← `$s11SwiftParser18EitherTokenSpecSetO8allCasesSayACyxq_GGvgZAA22PureDeclarationKeywordO_0A6Syntax019ValueBindingPatternL0VAAE0N16SpecifierOptionsOTtg5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift:56`) ← `$s11SwiftParser18EitherTokenSpecSetOyxq_Gs12CaseIterableAAsAEP8allCases03AllJ0QzvgZTWAA22PureDeclarationKeywordO_0A6Syntax019ValueBindingPatternO0VAAE0Q16SpecifierOptionsOTt0g5` ← `$s11SwiftParser0B0V9LookaheadV12canRecoverTo5anyIn26overrideRecoveryPrecedencex5match_AA0J17ConsumptionHandleV6handletSgxm_AA05TokenK0OSgtAA0P7SpecSetRzlFAA06EitherpqR0OyAA22PureDeclarationKeywordO0A6Syntax019ValueBindingPatternW0VAAE0Y16SpecifierOptionsOG_Tt0g5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Recovery.swift:164`) ← `$s11SwiftParser13TokenConsumerPAAE20atStartOfDeclaration12isAtTopLevel13allowInitDecl0M8RecoveryS2b_S2btFAA0B0V_Tg5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift:55`) ← `$s11SwiftParser0B0V9parseItem33_008C1B0E0A90478841CED0DF9A7053A1LL12isAtTopLevel13allowInitDecl0A6Syntax012RawCodeBlockdT0V0D0OSb_SbtF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:213`) ← `$s11SwiftParser0B0V18parseCodeBlockItem12isAtTopLevel13allowInitDecl0A6Syntax03RawdefN0VSgSb_SbtF` (130) ← `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF04$s11a9Syntax017defg6B0V0A6b35E5parse4fromAcD0G0Vz_tFZAA03RawcdefT19VAHzXEfU_SbAHzXEfU_Tf1nncn_nTm` (`Attributes.swift.o`) ← `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`) ← `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` (46) ← `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`) ← `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22`) ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start` |
 | removed |  -16 B | <0.1% → 0.0% |      16 B → 0 B |   1 → 0 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` (`MetadataLookup.cpp`) ← `swift::Demangle::__runtime::TypeDecoder::decodeMangledType` ← `swift::Demangle::__runtime::TypeDecoder::decodeGenericArgs` ← `swift::Demangle::__runtime::TypeDecoder::decodeMangledType` ← `swift_getTypeByMangledNode` ← `swift_getTypeByMangledName` ← `swift_getTypeByMangledNameInContextImpl` (`MetadataLookup.cpp`) ← `__swift_instantiateConcreteTypeFromMangledName` ← `$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF11SwiftParser18EitherTokenSpecSetOyAH22PureDeclarationKeywordO0P6Syntax019ValueBindingPatternY0VAHE23BindingSpecifierOptionsOG_Tg5` ← `$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtF11SwiftParser18EitherTokenSpecSetOyAG22PureDeclarationKeywordO0N6Syntax019ValueBindingPatternW0VAGE0Y16SpecifierOptionsOG_Tg5` ← `$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSay11SwiftParser22PureDeclarationKeywordOG_AF18EitherTokenSpecSetOyAH0D6Syntax019ValueBindingPatternM0VAFE0O16SpecifierOptionsOGs5NeverOTg505$sx11d8Parser18ijkl16Oyxq_GIgnr_xADs5s33OIegnrzr_AA0deF0RzAaGR_r0_lTRAA22fgh14O_0A6Syntax019nop10K0VAAE0M16qR132OTG504$s11a8Parser18cdef53O8allCasesSayACyxq_GGvgZAExYbcAEmYbcfu_AExYbcfu0_AA22hij14O_0A6Syntax019lmn10L0VAAE0N16oP6OTt1G5Tf3nnnpf_nTf1cn_nTm` (`Attributes.swift.o`) ← `$s11SwiftParser18EitherTokenSpecSetO8allCasesSayACyxq_GGvgZAA22PureDeclarationKeywordO_0A6Syntax019ValueBindingPatternL0VAAE0N16SpecifierOptionsOTtg5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TokenSpecSet.swift:56`) ← `$s11SwiftParser18EitherTokenSpecSetOyxq_Gs12CaseIterableAAsAEP8allCases03AllJ0QzvgZTWAA22PureDeclarationKeywordO_0A6Syntax019ValueBindingPatternO0VAAE0Q16SpecifierOptionsOTt0g5` ← `$s11SwiftParser0B0V9LookaheadV12canRecoverTo5anyIn26overrideRecoveryPrecedencex5match_AA0J17ConsumptionHandleV6handletSgxm_AA05TokenK0OSgtAA0P7SpecSetRzlFAA06EitherpqR0OyAA22PureDeclarationKeywordO0A6Syntax019ValueBindingPatternW0VAAE0Y16SpecifierOptionsOG_Tt0g5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Recovery.swift:164`) ← `$s11SwiftParser13TokenConsumerPAAE20atStartOfDeclaration12isAtTopLevel13allowInitDecl0M8RecoveryS2b_S2btFAA0B0V_Tg5` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/Declarations.swift:55`) ← `$s11SwiftParser0B0V9parseItem33_008C1B0E0A90478841CED0DF9A7053A1LL12isAtTopLevel13allowInitDecl0A6Syntax012RawCodeBlockdT0V0D0OSb_SbtF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:213`) ← `$s11SwiftParser0B0V18parseCodeBlockItem12isAtTopLevel13allowInitDecl0A6Syntax03RawdefN0VSgSb_SbtF` (130) ← `$s11SwiftParser0B0V22parseCodeBlockItemList12isAtTopLevel13allowInitDecl5until0A6Syntax03RawdefgP0VSb_S2bACzXEtF04$s11a9Syntax017defg6B0V0A6b35E5parse4fromAcD0G0Vz_tFZAA03RawcdefT19VAHzXEfU_SbAHzXEfU_Tf1nncn_nTm` (`Attributes.swift.o`) ← `$s11SwiftParser0B0V27parseTopLevelCodeBlockItems0A6Syntax03Rawfg8ItemListI0VyF` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/TopLevel.swift:90`) ← `$s11SwiftParser0B0V15parseSourceFile0A6Syntax03RawdeF0VyF` (46) ← `$s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:278`) ← `$s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ` (`./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22`) ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                              |
 | removed |  -16 B | <0.1% → 0.0% |      16 B → 0 B |   1 → 0 | `swift_slowAlloc` ← `swift_getSingletonMetadata` ← `$s11SwiftSyntax0B14InfoRepository33_144A0750A39B358DE708645CE8EF6248LLV7_BufferCMa` ← `$ss13ManagedBufferC6create15minimumCapacity16makingHeaderWithAByxq_GSi_xAFKXEtKFZSi_11SwiftSyntax0J0V4InfoCSgTg5` ← `$s11SwiftSyntax0B14InfoRepository33_144A0750A39B358DE708645CE8EF6248LLVADycfC` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/SyntaxNodeFactory.swift:28`) ← `$s11SwiftSyntax0B11NodeFactoryVACycfC` (59) ← `$s11SwiftSyntax0B7VisitorC8viewModeAcA0b8TreeViewE0O_tcfc` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:30`) ← `$s11SwiftSyntax0B10AnyVisitorC8viewModeAcA0b8TreeViewF0O_tcfc` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxAnyVisitor.swift:39`) ← `$s7profile11KindCounterC8viewModeAC11SwiftSyntax0g8TreeViewE0O_tcfc` ← `$s7profile11KindCounterC8viewModeAC11SwiftSyntax0g8TreeViewE0O_tcfC` (`./Sources/profile/main.swift:5`) ← `profile_main` (1) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|   -5.3% |   -8 B |        <0.1% |   152 B → 144 B |       9 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `__swift_instantiateGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|   -5.9% |   -8 B |        <0.1% |   136 B → 128 B |       8 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `__swift_instantiateGenericMetadata (libswiftCore.so)` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |

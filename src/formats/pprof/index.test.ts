@@ -822,6 +822,78 @@ describe(`convert`, () => {
     ])
   })
 
+  test(`tells a function apart by the mapping each of its locations is in`, () => {
+    const pprof = makePprof({
+      functions: [{ id: 1, name: `_init`, filename: `/src/crtstuff.c` }],
+      mappings: [
+        { id: 1, memoryStart: 0x10_00_00, filename: `/app/program` },
+        { id: 2, memoryStart: 0x20_00_00, filename: `/usr/lib/libc.so.6` },
+      ],
+      locations: [
+        { id: 1, mappingId: 1, lines: [{ functionId: 1, line: 5 }] },
+        { id: 2, mappingId: 2, lines: [{ functionId: 1, line: 5 }] },
+      ],
+      samples: [
+        { locationIds: [1], values: [3_000_000] },
+        { locationIds: [2], values: [1_000_000] },
+      ],
+    })
+
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      pprof,
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `75.0%`,
+          Time: `3.0ms`,
+          Samples: `1`,
+          Function: `_init (program)`,
+          Location: `/src/crtstuff.c`,
+        },
+        {
+          '%': `25.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `_init (libc.so.6)`,
+          Location: `/src/crtstuff.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`keeps a symbolized location referencing an absent mapping, with a warning`, () => {
+    const pprof = makePprof({
+      functions: [{ id: 1, name: `main`, filename: `/src/main.c` }],
+      locations: [
+        { id: 1, mappingId: 99, lines: [{ functionId: 1, line: 5 }] },
+      ],
+      samples: [{ locationIds: [1], values: [1_000_000] }],
+    })
+
+    const md = convertBytesToMd(
+      pprofFormatSpec,
+      pprof,
+      normalizeProfileToMdOptions(),
+    )
+
+    expect(selfTimeTables(md)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `1.0ms`,
+          Samples: `1`,
+          Function: `main`,
+          Location: `/src/main.c`,
+        },
+      ],
+    ])
+    expectWarnings([`warn: skipped 1 location referencing a missing mapping`])
+  })
+
   test(`names a location referencing an absent mapping by its address, with a warning`, () => {
     const data = makePprof({
       functions: [],

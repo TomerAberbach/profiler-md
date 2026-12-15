@@ -2,10 +2,9 @@
 
 Allocated 114 MiB over 92,777 objects (1.25 KiB per object).
 
-| Category |      % |     Size | Objects |
-| -------- | -----: | -------: | ------: |
-| Native   | 100.0% |  114 MiB |  92,711 |
-| Ours     |  <0.1% | 5.73 KiB |      66 |
+| Category |      % |    Size | Objects |
+| -------- | -----: | ------: | ------: |
+| Native   | 100.0% | 114 MiB |  92,777 |
 
 Paths starting with `./` or `../` are relative to `/src/`.
 
@@ -55,7 +54,7 @@ Call paths to the hottest functions.
 ├── 3.56 MiB (3.1%) 0x284c3 at /usr/lib/aarch64-linux-gnu/libc.so.6
 │   └── 3.56 MiB (3.1%) profile_main at ./Sources/profile/main.swift:1
 │       └── 3.56 MiB (3.1%) 2 more callees, led by (2.2%) $s11SwiftParser0B0V5parse6source0A6Syntax010SourceFileE0VSS_tFZ at ./.build/checkouts/swift-syntax/Sources/SwiftParser/ParseSourceFile.swift:22
-└── 17.6 MiB (15.4%) 56 more root frames, led by (2.3%) $s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ at ./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:200
+└── 17.6 MiB (15.4%) 57 more root frames, led by (2.3%) $s11SwiftSyntax010SourceFileB0V0A6ParserE5parse4fromAcD0E0Vz_tFZ at ./.build/checkouts/swift-syntax/Sources/SwiftParser/generated/LayoutNodes+Parsable.swift:200
 ```
 
 ## Hottest functions
@@ -63,6 +62,12 @@ Call paths to the hottest functions.
 ### Self size
 
 Functions with the most bytes allocated within the function body, excluding callees.
+
+#### Categories
+
+Categories accounting for at least 1.0% of self size.
+
+##### Native
 
 |      % |     Size | Objects | Function                                             | Location                               |
 | -----: | -------: | ------: | ---------------------------------------------------- | -------------------------------------- |
@@ -80,23 +85,6 @@ Functions with the most bytes allocated within the function body, excluding call
 |  <0.1% |     64 B |       4 | `swift_getWitnessTable`                              | `<unknown>`                            |
 |  <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                            |
 |  <0.1% |     16 B |       1 | `swift_allocBox`                                     | `<unknown>`                            |
-
-#### Categories
-
-Categories accounting for at least 1.0% of self size.
-
-##### Native
-
-|      % |     Size | Objects | Function                        | Location                               |
-| -----: | -------: | ------: | ------------------------------- | -------------------------------------- |
-| 100.0% |  114 MiB |  92,700 | `swift_slowAlloc`               | `<unknown>`                            |
-|  <0.1% | 4.25 KiB |       1 | `0xdd2c3`                       | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  <0.1% |    4 KiB |       1 | `_IO_file_doallocate`           | `<unknown>`                            |
-|  <0.1% |    264 B |       2 | `ConformanceState::cacheResult` | `crtstuff.c`                           |
-|  <0.1% |     72 B |       1 | `fts_open`                      | `<unknown>`                            |
-|  <0.1% |     64 B |       4 | `swift_getWitnessTable`         | `<unknown>`                            |
-|  <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`  | `<unknown>`                            |
-|  <0.1% |     16 B |       1 | `swift_allocBox`                | `<unknown>`                            |
 
 #### Callers
 
@@ -128,8 +116,9 @@ Callers with the largest contribution to each function's self size. Inlining can
 |     % |     Size | Objects | Caller                                                                  | Location             |
 | ----: | -------: | ------: | ----------------------------------------------------------------------- | -------------------- |
 | 94.1% | 2.48 KiB |       9 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`             | `crtstuff.c`         |
-|  5.3% |    144 B |       9 | `__swift_instantiateGenericMetadata`                                    | `crtstuff.c`         |
+|  4.7% |    128 B |       8 | `__swift_instantiateGenericMetadata (libswiftCore.so)`                  | `crtstuff.c`         |
 |  0.6% |     16 B |       1 | `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` | `MetadataLookup.cpp` |
+|  0.6% |     16 B |       1 | `__swift_instantiateGenericMetadata (libFoundationEssentials.so)`       | `crtstuff.c`         |
 
 ##### `cacheCanonicalSpecializedMetadata()::$_0::__invoke` (`Metadata.cpp`)
 
@@ -757,8 +746,7 @@ Retained 5.82 MiB over 357 objects (16.7 KiB per object).
 
 | Category |      % |     Size | Objects |
 | -------- | -----: | -------: | ------: |
-| Native   | 100.0% | 5.81 MiB |     317 |
-| Ours     |  <0.1% | 2.79 KiB |      40 |
+| Native   | 100.0% | 5.82 MiB |     357 |
 
 Paths starting with `./` or `../` are relative to `/src/`.
 
@@ -805,6 +793,12 @@ Call paths to the hottest functions.
 
 Functions with the most bytes retained within the function body, excluding callees.
 
+#### Categories
+
+Categories accounting for at least 1.0% of self size.
+
+##### Native
+
 |     % |     Size | Objects | Function                                             | Location                               |
 | ----: | -------: | ------: | ---------------------------------------------------- | -------------------------------------- |
 | 99.8% |  5.8 MiB |     307 | `swift_slowAlloc`                                    | `<unknown>`                            |
@@ -821,23 +815,6 @@ Functions with the most bytes retained within the function body, excluding calle
 | <0.1% |     64 B |       4 | `swift_getWitnessTable`                              | `<unknown>`                            |
 | <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`                       | `<unknown>`                            |
 | <0.1% |     16 B |       1 | `swift_allocBox`                                     | `<unknown>`                            |
-
-#### Categories
-
-Categories accounting for at least 1.0% of self size.
-
-##### Native
-
-|     % |     Size | Objects | Function                        | Location                               |
-| ----: | -------: | ------: | ------------------------------- | -------------------------------------- |
-| 99.8% |  5.8 MiB |     307 | `swift_slowAlloc`               | `<unknown>`                            |
-|  0.1% | 4.25 KiB |       1 | `0xdd2c3`                       | `/usr/lib/aarch64-linux-gnu/libc.so.6` |
-|  0.1% |    4 KiB |       1 | `_IO_file_doallocate`           | `<unknown>`                            |
-| <0.1% |    248 B |       1 | `ConformanceState::cacheResult` | `crtstuff.c`                           |
-| <0.1% |     72 B |       1 | `fts_open`                      | `<unknown>`                            |
-| <0.1% |     64 B |       4 | `swift_getWitnessTable`         | `<unknown>`                            |
-| <0.1% |     16 B |       1 | `swift_getForeignTypeMetadata`  | `<unknown>`                            |
-| <0.1% |     16 B |       1 | `swift_allocBox`                | `<unknown>`                            |
 
 #### Callers
 
@@ -867,8 +844,9 @@ Callers with the largest contribution to each function's self size. Inlining can
 |     % |  Size | Objects | Caller                                                                  | Location             |
 | ----: | ----: | ------: | ----------------------------------------------------------------------- | -------------------- |
 | 82.0% | 728 B |       3 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`             | `crtstuff.c`         |
-| 16.2% | 144 B |       9 | `__swift_instantiateGenericMetadata`                                    | `crtstuff.c`         |
+| 14.4% | 128 B |       8 | `__swift_instantiateGenericMetadata (libswiftCore.so)`                  | `crtstuff.c`         |
 |  1.8% |  16 B |       1 | `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` | `MetadataLookup.cpp` |
+|  1.8% |  16 B |       1 | `__swift_instantiateGenericMetadata (libFoundationEssentials.so)`       | `crtstuff.c`         |
 
 ##### `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`)
 
@@ -986,9 +964,9 @@ Categories accounting for at least 1.0% of self size.
 |   0.1% |    4 KiB |       1 | `_IO_file_xsputn`                                                                                                                                                                                                                                 | `<unknown>`                            |
 |   0.1% |    4 KiB |       1 | `fwrite`                                                                                                                                                                                                                                          | `<unknown>`                            |
 |  <0.1% | 1.67 KiB |      31 | `swift::threading_impl::once_slow`                                                                                                                                                                                                                | `crtstuff.c`                           |
+|  <0.1% | 1.46 KiB |      24 | `_swift_getGenericMetadata`                                                                                                                                                                                                                       | `Metadata.cpp`                         |
 |  <0.1% | 1.46 KiB |      14 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`                                                                                                                                                                                       | `crtstuff.c`                           |
-|  <0.1% |    640 B |      10 | `swift_getCanonicalPrespecializedGenericMetadata`                                                                                                                                                                                                 | `<unknown>`                            |
-|  <0.1% |    576 B |      18 | `__swift_instantiateGenericMetadata`                                                                                                                                                                                                              | `crtstuff.c`                           |
+|  <0.1% |    768 B |      16 | `swift::Lazy::getWithInit()::Data::init`                                                                                                                                                                                                          | `Metadata.cpp`                         |
 
 #### Callers
 
@@ -1180,11 +1158,20 @@ Callers with the largest contribution to each function's total size. Inlining ca
 | 11.2% | 192 B |       4 | `swift_getWitnessTable`                               | `<unknown>`    |
 |  8.4% | 144 B |       3 | `$s20FoundationEssentials11FileManagerC7defaultACvgZ` | `<unknown>`    |
 
-##### `swift_getCanonicalPrespecializedGenericMetadata` (`<unknown>`)
+##### `_swift_getGenericMetadata` (`Metadata.cpp`)
 
-|      % |  Size | Objects | Caller                                                      | Location     |
-| -----: | ----: | ------: | ----------------------------------------------------------- | ------------ |
-| 100.0% | 640 B |      10 | `__swift_instantiateCanonicalPrespecializedGenericMetadata` | `crtstuff.c` |
+|     % |  Size | Objects | Caller                                                                  | Location             |
+| ----: | ----: | ------: | ----------------------------------------------------------------------- | -------------------- |
+| 57.2% | 856 B |       4 | `__swift_instantiateCanonicalPrespecializedGenericMetadata`             | `crtstuff.c`         |
+| 34.2% | 512 B |      16 | `__swift_instantiateGenericMetadata (libswiftCore.so)`                  | `crtstuff.c`         |
+|  4.3% |  64 B |       2 | `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` | `MetadataLookup.cpp` |
+|  4.3% |  64 B |       2 | `__swift_instantiateGenericMetadata (libFoundationEssentials.so)`       | `crtstuff.c`         |
+
+##### `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`)
+
+|      % |  Size | Objects | Caller                             | Location     |
+| -----: | ----: | ------: | ---------------------------------- | ------------ |
+| 100.0% | 768 B |      16 | `swift::threading_impl::once_slow` | `crtstuff.c` |
 
 #### Callees
 
@@ -1363,24 +1350,19 @@ Callees with the largest contribution to each function's total size. Inlining ca
 | 12.1% | 208 B |       3 | `$ss11CommandLineO10_arguments_WZ`                                                        | `Swift.o`      |
 |  8.4% | 144 B |       3 | `$s20FoundationEssentials11FileManagerC8_default33_4B6A618D85B5F48D5161F10C5C6F1651LL_WZ` | `crtstuff.c`   |
 
+##### `_swift_getGenericMetadata` (`Metadata.cpp`)
+
+|     % |  Size | Objects | Callee                                     | Location       |
+| ----: | ----: | ------: | ------------------------------------------ | -------------- |
+| 32.1% | 480 B |      10 | `getCache`                                 | `Metadata.cpp` |
+|  8.6% | 128 B |       1 | `swift::ConcurrentReadableHashMap::resize` | `Metadata.cpp` |
+
 ##### `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)
 
 |     % |  Size | Objects | Callee                                            | Location       |
 | ----: | ----: | ------: | ------------------------------------------------- | -------------- |
 | 57.2% | 856 B |       4 | `_swift_getGenericMetadata`                       | `Metadata.cpp` |
 | 42.8% | 640 B |      10 | `swift_getCanonicalPrespecializedGenericMetadata` | `<unknown>`    |
-
-##### `swift_getCanonicalPrespecializedGenericMetadata` (`<unknown>`)
-
-|      % |  Size | Objects | Callee                             | Location     |
-| -----: | ----: | ------: | ---------------------------------- | ------------ |
-| 100.0% | 640 B |      10 | `swift::threading_impl::once_slow` | `crtstuff.c` |
-
-##### `__swift_instantiateGenericMetadata` (`crtstuff.c`)
-
-|      % |  Size | Objects | Callee                      | Location       |
-| -----: | ----: | ------: | --------------------------- | -------------- |
-| 100.0% | 576 B |      18 | `_swift_getGenericMetadata` | `Metadata.cpp` |
 
 ## Hottest call stacks
 
@@ -1394,13 +1376,13 @@ Call stacks with the most bytes retained in their leaf frame.
 |  0.1% |    4 KiB |       1 | `_IO_file_doallocate` ← `_IO_doallocbuf` ← `_IO_file_overflow` ← `_IO_file_xsputn` ← `fwrite` ← `$sSS8withUTF8yxxSRys5UInt8VGKXEKlFSi_Tg5030$ss7_StdoutV5writeyySSFSiSRys5C7VGXEfU_Tf1cn_n` (`crtstuff.c`) ← `$ss7_StdoutVs16TextOutputStreamssACP5writeyySSFTW` (`Swift.o`) ← `$ss15_print_unlockedyyx_q_zts16TextOutputStreamR_r0_lF` ← `$ss6_print_9separator10terminator2toySayypG_S2Sxzts16TextOutputStreamRzlFs7_StdoutV_Tg5Tm` (`Swift.o`) ← `$ss5print_9separator10terminatoryypd_S2StFTm` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | <0.1% |    728 B |       3 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | <0.1% |    480 B |       1 | `__CFGetConverter` (`CFStringEncodingConverter.c`) ← `CFStringEncodingGetConverter` (`crtstuff.c`) ← `CFStringFileSystemEncoding` ← `CFStringGetFileSystemRepresentation` ← `$s20FoundationEssentials11FileManagerC0A0E26__fileSystemRepresentation8withPathSPys4Int8VGSS_tKFTf4nd_n` (`crtstuff.c`) ← `$s20FoundationEssentials11FileManagerC0A0E24NSURLDirectoryEnumeratorC3url7options12errorHandlerAfA3URLV_AC27DirectoryEnumerationOptionsVSbAK_s5Error_ptcSgtcfc` ← `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| <0.1% |    432 B |       9 | `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `getCache` (`Metadata.cpp`) ← `_swift_getGenericMetadata` ← `__swift_instantiateGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| <0.1% |    384 B |       8 | `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `getCache` (`Metadata.cpp`) ← `_swift_getGenericMetadata` ← `__swift_instantiateGenericMetadata (libswiftCore.so)` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | <0.1% |    288 B |       3 | `cacheCanonicalSpecializedMetadata()::$_0::__invoke` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `swift_getCanonicalPrespecializedGenericMetadata` ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | <0.1% |    288 B |       6 | `swift::Lazy::getWithInit()::Data::init` (`Metadata.cpp`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `getCache` (`Metadata.cpp`) ← `cacheCanonicalSpecializedMetadata()::$_0::__invoke` ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `swift_getCanonicalPrespecializedGenericMetadata` ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | <0.1% |    248 B |       1 | `ConformanceState::cacheResult` (`crtstuff.c`) ← `swift_conformsToProtocolMaybeInstantiateSuperclasses()::$_1::operator()() const::{lambda(swift::TargetProtocolConformanceDescriptor const&)#1}::operator()` (`ProtocolConformance.cpp`) ← `swift_conformsToProtocolMaybeInstantiateSuperclasses` ← `swift_conformsToProtocolCommon` ← `swift::_conformsToProtocol` (`crtstuff.c`) ← `swift::_checkGenericRequirements` ← `_gatherGenericParameters` (`MetadataLookup.cpp`) ← `(anonymous namespace)::DecodedMetadataBuilder::createBoundGenericType` ← `swift::Demangle::__runtime::TypeDecoder::decodeMangledType` ← `swift_getTypeByMangledNode` ← `swift_getTypeByMangledName` ← `swift_getTypeByMangledNameInContextImpl` (`MetadataLookup.cpp`) ← `__swift_instantiateConcreteTypeFromMangledName` ← `$ss17_NativeDictionaryV20_copyOrMoveAndResize8capacity12moveElementsySi_SbtF11SwiftSyntax0L4KindO_SiTg5` ← `$ss17_NativeDictionaryV12ensureUnique02isD08capacityS2b_SitF11SwiftSyntax0H4KindO_SiTg5` (`./Sources/profile/main.swift`) ← `$sSD_7defaultq_x_q_yXKtciM11SwiftSyntax0C4KindO_SiTg5` ← `$s7profile11KindCounterC8visitAnyy11SwiftSyntax0g15VisitorContinueB0OAE0G0VF` (`./Sources/profile/main.swift:8`) ← `$s11SwiftSyntax0B10AnyVisitorC5visityAA0bD12ContinueKindOAA010BorrowExprB0VF` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxAnyVisitor.swift:298`) ← `$s11SwiftSyntax0B7VisitorC015visitSourceFileB4Impl33_F966D2E530B0A562820FA4876E472C28LLyyAA0B0VF` (`./.build/checkouts/swift-syntax/Sources/SwiftSyntax/generated/SyntaxVisitor.swift:5422`) ← `$s11SwiftSyntax0B7VisitorC4walkyyxAA0B8ProtocolRzlF` (34) ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start` |
 | <0.1% |    220 B |       1 | `swift_slowAlloc` ← `swift_allocObject` ← `$s20FoundationEssentials13RFC3986ParserV5parse33_31868D1C31BFEFFCE02B2C4A2D7F16BELL9urlString13compatibilityAA12URLParseInfoCSgSS_AA22URLParserCompatibilityVtFZTf4nnd_n` (`crtstuff.c`) ← `$s20FoundationEssentials13RFC3986ParserV5parse9urlString25encodingInvalidCharacters13compatibilityAA12URLParseInfoCSgSS_SbAA22URLParserCompatibilityVtFZTf4nnnd_n` ← `$s20FoundationEssentials13URLComponentsV3urlAA3URLVSgvg` ← `$s20FoundationEssentials3URLV8filePath13directoryHint10relativeToACSS_AC09DirectoryG0OACSgtcfC` ← `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| <0.1% |    144 B |       9 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `__swift_instantiateGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | <0.1% |    137 B |       2 | `swift_slowAlloc` ← `swift_allocObject` ← `$s20FoundationEssentials11FileManagerC0A0E10enumerator6atPathAcDE19DirectoryEnumeratorCSgSS_tF` ← `profile_main` (`./Sources/profile/main.swift:1`) ← `0x284c3` (`/usr/lib/aarch64-linux-gnu/libc.so.6`) ← `__libc_start_main` ← `_start`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| <0.1% |    128 B |       8 | `_swift_getGenericMetadata` (`Metadata.cpp`) ← `__swift_instantiateGenericMetadata (libswiftCore.so)` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | <0.1% |    128 B |       2 | `swift_slowAlloc` ← `swift_allocObject` ← `$ss22_allocateStringStorage33_A317BBF16F3432B4D1DDED3E0452DA4DLL16codeUnitCapacitys02__bC0C_s01_N8AndFlagsABLLVtSi_tF` (`Swift.o`) ← `$ss15__StringStorageC6create16initializingFrom16codeUnitCapacity7isASCIIABSRys5UInt8VG_SiSbtFZTf4nnnd_n` (`crtstuff.c`) ← `$sSS18_uncheckedFromUTF8_7isASCIISSSRys5UInt8VG_SbtFZTf4nnd_nTm` (`Swift.o`) ← `$sSS18_fromUTF8RepairingySS6result_Sb11repairsMadetSRys5UInt8VGFZTf4nd_n` (`crtstuff.c`) ← `$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSnySiG_SSs5NeverOTg549$ss11CommandLineO10_argumentsSaySSGvpZfiSSSiXEfU_Tf1cn_n` ← `$ss11CommandLineO10_arguments_WZ` (`Swift.o`) ← `swift::threading_impl::once_slow` (`crtstuff.c`) ← `$ss11CommandLineO9argumentsSaySSGvgZ`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | <0.1% |    128 B |       1 | `swift::ConcurrentReadableHashMap::resize` (`Metadata.cpp`) ← `_swift_getGenericMetadata` ← `__swift_instantiateCanonicalPrespecializedGenericMetadata` (`crtstuff.c`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | <0.1% |    112 B |       2 | `swift_slowAlloc` ← `swift_allocObject` ← `$s20FoundationEssentials11FileManagerC8_default33_4B6A618D85B5F48D5161F10C5C6F1651LL_WZ` (`crtstuff.c`) ← `swift::threading_impl::once_slow` ← `$s20FoundationEssentials11FileManagerC7defaultACvgZ`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
