@@ -486,7 +486,7 @@ class ObservationsAggregator {
       return cached
     }
 
-    // A function's identity is its normalized name and location, so frames that
+    // A function's identity is its display name and location, so frames that
     // normalize alike (e.g. one function recorded at several lines) merge into
     // one function.
     const frameFunction = this.#functions.function(index)

@@ -171,15 +171,15 @@ export type ProfileToMdOptions = {
    *
    * `profileToMd` and `profileToMdAsync` ignore it and log a warning.
    *
-   * A call stack profile or call graph diff first pairs entries whose own names
-   * and locations are equal, and pairs only the rest by their entry matches.
-   * Where an entry match gives distinct entities one key, the diff still pairs
-   * each entity whose identifier is unchanged with itself. Each side of a call
-   * stack profile or heap snapshot diff merges its entities with no line that
-   * share a match key and that the other side lacks into one entity, named and
-   * located by the entry match, because the diff has no position to pair them
-   * by. The entity it pairs with on the other side takes the same name and
-   * location.
+   * A call stack profile or call graph diff first pairs entries whose own
+   * display names and locations are equal, and pairs only the rest by their
+   * entry matches. Where an entry match gives distinct entities one key, the
+   * diff still pairs each entity whose identifier is unchanged with itself.
+   * Each side of a call stack profile or heap snapshot diff merges its entities
+   * with no line that share a match key and that the other side lacks into one
+   * entity, named and located by the entry match, because the diff has no
+   * position to pair them by. The entity it pairs with on the other side takes
+   * the same name and location.
    *
    * Matched entries display the _current_ profile's name and location (not
    * _base_).
@@ -317,7 +317,8 @@ export type ProfileEntry = {
    *
    * It is {@link name}, ended with text that tells the function apart where the
    * input has others with its name and location, such as a JVM method's return
-   * type (`run(): Map`). Undefined for an entry other than a function.
+   * type (`run(): Map`). Set only for a function of a call stack profile or call
+   * graph.
    */
   displayName?: string
 

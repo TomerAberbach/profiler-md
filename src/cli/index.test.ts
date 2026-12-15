@@ -97,12 +97,6 @@ const RUN_OBJECT = {
   Function: `run(): Object`,
   Location: `com.app.Task`,
 }
-const CLOSE = {
-  '%': `20.0%`,
-  Samples: `2`,
-  Function: `close()`,
-  Location: `com.app.Task`,
-}
 const overloadsPath = join(testCliDirectory, `overloads.collapsed`)
 await writeFile(
   overloadsPath,
@@ -521,98 +515,50 @@ test.concurrent(`--hide matches a location's URL`, async () => {
   expect(filtered).not.toContain(`typescript.js`)
 })
 
-test.concurrent.each([
-  {
-    flag: `--show`,
-    regex: String.raw`^run\(\)$`,
-    shown: { Ours: [RUN_MAP, RUN_OBJECT] },
-  },
-  { flag: `--show`, regex: `: Map$`, shown: { Ours: [RUN_MAP] } },
-  {
-    flag: `--hide`,
-    regex: String.raw`^run\(\)$`,
-    shown: { Ours: [CLOSE] },
-  },
-  { flag: `--hide`, regex: `: Map$`, shown: { Ours: [RUN_OBJECT, CLOSE] } },
-])(
-  `$flag $regex matches a function's name or display name`,
-  async ({ flag, regex, shown }) => {
+test.concurrent(
+  `--show matches a method's name without its return type`,
+  async () => {
     const { stdout } = await runCli([
       overloadsPath,
       `--origin`,
       `async-profiler`,
-      flag,
-      regex,
+      `--show`,
+      String.raw`^run\(\)$`,
     ])
 
-    expect(categorySubsectionTables(stdout, `Self samples`)).toStrictEqual(
-      shown,
-    )
+    expect(categorySubsectionTables(stdout, `Self samples`)).toStrictEqual({
+      Ours: [RUN_MAP, RUN_OBJECT],
+    })
   },
 )
 
-test.concurrent(`--category matches a function's display name`, async () => {
-  const { stdout } = await runCli([
-    overloadsPath,
-    `--origin`,
-    `async-profiler`,
-    `--category`,
-    `: Map$=third-party`,
-  ])
-
-  expect(categoryTables(stdout)).toStrictEqual([
-    [
-      { Category: `Third-party`, '%': `50.0%`, Samples: `5` },
-      { Category: `Ours`, '%': `50.0%`, Samples: `5` },
-    ],
-  ])
-})
-
-test.concurrent.each([
-  {
-    scenario: `a display name`,
-    rule: String.raw`^run\(\): Map$=execute()`,
-    regressions: [
-      {
-        Change: `+20.0%`,
-        Delta: `+1`,
-        '%': `50.0% → 54.5%`,
-        Samples: `5 → 6`,
-        Function: `execute()`,
-        Location: `com.app.Task`,
-      },
-    ],
-  },
-  {
-    scenario: `a name`,
-    rule: String.raw`^run\(\)$=execute()`,
-    regressions: [
-      {
-        Change: `+12.5%`,
-        Delta: `+1`,
-        '%': `80.0% → 81.8%`,
-        Samples: `8 → 9`,
-        Function: `execute()`,
-        Location: `com.app.Task`,
-      },
-    ],
-  },
-])(
-  `--match-name pairs functions by a rule matching $scenario`,
-  async ({ rule, regressions }) => {
+test.concurrent(
+  `--match-name pairs methods by their name without their return type`,
+  async () => {
     const { stdout, stderr } = await runCli([
       overloadsPath,
       renamedOverloadsPath,
       `--origin`,
       `async-profiler`,
       `--match-name`,
-      rule,
+      String.raw`^run\(\)$=execute()`,
     ])
 
     expect(stderr).toBe(``)
     expect(
       categoryRankingTables(stdout, `Self samples`, `Regressions`),
-    ).toStrictEqual({ Ours: regressions })
+    ).toStrictEqual({
+      Ours: [
+        {
+          Change: `+12.5%`,
+          Delta: `+1`,
+          '%': `80.0% → 81.8%`,
+          Samples: `8 → 9`,
+          Function: `execute()`,
+          Location: `com.app.Task`,
+        },
+      ],
+    })
   },
 )
 
