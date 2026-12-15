@@ -486,7 +486,8 @@ class FunctionsAggregator {
    * records one per method entry), and the largest would leave out the rest.
    * The sum counts a cost again where one of them called another, so the
    * graph's cost limits it. A total recorded above the graph's cost, as
-   * cProfile's can be, stays as recorded.
+   * cProfile's can be, stays as recorded. So does one below the function's self
+   * cost, where a callee's cost is negative because it freed memory.
    *
    * Any other function's total is its self cost plus its outgoing arcs' total
    * costs, with exceptions handled on the parsed graph, before the identity
@@ -504,8 +505,8 @@ class FunctionsAggregator {
    * - When several parsed functions merge into one function, their subtrees
    *   overlap rather than add: a recursion level's cost is already inside the
    *   outer level's arcs. The merged function reports the largest instance's
-   *   total, floored at its (summed) self cost so no total falls below its
-   *   self cost.
+   *   total, floored at its (summed) self cost so no derived total falls below
+   *   its self cost.
    */
   #computeTotals(): void {
     const recursiveFunctions = this.#recursiveFunctions()
@@ -529,6 +530,9 @@ class FunctionsAggregator {
       }
     }
 
+    if (this.#hasRecordedTotals) {
+      return
+    }
     for (const func of this.#keyToFunction.values()) {
       floorValues(func.totalValues, func.selfValues)
     }
