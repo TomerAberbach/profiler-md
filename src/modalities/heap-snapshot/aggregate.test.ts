@@ -12,6 +12,7 @@ import { HeapSnapshotAggregator } from './aggregate.ts'
 import { formatHeapSnapshot } from './format.ts'
 import {
   aggregateHeapSnapshot,
+  largestStringsTables,
   makeHeapSnapshot,
   makeJointlyRetainedHeapSnapshot,
   makeNodeAdjacencyGraph,
@@ -126,6 +127,39 @@ test(`passes the origin's category for an instance's class to the entry filter`,
         Size: `300 B`,
         Nodes: `2`,
         Path: `Array ← (GC root)`,
+      },
+    ],
+  ])
+})
+
+test(`passes a string's retained size to the entry filter`, () => {
+  const snapshot = makeHeapSnapshot({
+    nodes: [
+      { name: `joined`, type: `string`, category: `string`, selfSize: 20 },
+      { name: `part`, type: `string`, category: `string`, selfSize: 100 },
+    ],
+    edges: [
+      [0, 1],
+      [1, 2],
+    ],
+  })
+
+  const md = snapshotToMd(
+    snapshot,
+    resolveProfileToMdOptions({
+      showEntry: entry => entry.type !== `node` || entry.retainedSize > 100,
+    }),
+  )
+
+  expect(largestStringsTables(md)).toStrictEqual([
+    [
+      {
+        '%': `16.7%`,
+        Size: `20 B`,
+        Instances: `1`,
+        Paths: `1`,
+        Value: `joined`,
+        'Example path': `joined ← (GC root)`,
       },
     ],
   ])
