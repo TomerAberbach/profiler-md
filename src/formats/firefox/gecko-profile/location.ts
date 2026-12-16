@@ -1,6 +1,10 @@
 import { isString } from '../../../helpers/decode.ts'
-import type { SourcePosition } from '../../../location.ts'
+import type {
+  SourcePosition,
+  UnresolvedSourceReference,
+} from '../../../location.ts'
 import type { StackFrame } from '../../../modalities/stack-frame.ts'
+import { isAnonymousMapping } from '../../../origins/linux.ts'
 import { isIndex } from '../thread-tables.ts'
 import type { Libraries } from './libraries.ts'
 import { isGeckoTable, readColumn } from './table.ts'
@@ -27,7 +31,8 @@ export class LocationParser {
   public parse(text: string): StackFrame {
     return ADDRESS.test(text)
       ? this.#parseAddress(text)
-      : (this.#parseScriptCode(text) ?? { name: text })
+      : (parseLibraryFunction(text) ??
+          this.#parseScriptCode(text) ?? { name: text })
   }
 
   #parseAddress(text: string): StackFrame {
@@ -77,6 +82,39 @@ export class LocationParser {
 }
 
 const ADDRESS = /^0x[0-9a-f]+$/u
+
+/**
+ * Parses `name (in library)`, which a profiler writes for a function it resolved
+ * the name of.
+ *
+ * @see https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py
+ */
+const parseLibraryFunction = (text: string): StackFrame | undefined => {
+  const nameEnd = text.lastIndexOf(LIBRARY_START)
+  if (nameEnd === -1 || !text.endsWith(`)`)) {
+    return undefined
+  }
+  const name = text.slice(0, nameEnd)
+  const library = text.slice(nameEnd + LIBRARY_START.length, -1)
+  return {
+    ...(name !== UNKNOWN && { name }),
+    ...(library !== UNKNOWN && {
+      definition: libraryReference(library),
+      module: library,
+    }),
+  }
+}
+
+const LIBRARY_START = ` (in `
+
+/** What `perf` writes for a symbol or a library it did not resolve. */
+const UNKNOWN = `[unknown]`
+
+/** A name such as `[kernel.kallsyms]` is of a mapping no file backs. */
+const libraryReference = (library: string): UnresolvedSourceReference =>
+  /[/\\]/u.test(library) && !isAnonymousMapping(library)
+    ? { type: `file`, urlOrPath: library }
+    : { type: `logical`, name: library }
 
 const SCRIPT_INDEX = /\[(?<index>\d+)\]$/u
 

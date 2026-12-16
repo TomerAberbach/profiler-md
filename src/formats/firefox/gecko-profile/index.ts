@@ -7,8 +7,9 @@ export const geckoProfileFormatSpec = {
   id: `gecko-profile`,
   title: `Gecko profile`,
   extension: `gecko-profile.json`,
-  languages: [`javascript`],
-  // Firefox's profiler defines the format.
+  languages: [`c`, `javascript`],
+  // Firefox's profiler defines the format. The parser sets an origin hint for a
+  // profile another profiler wrote.
   fallbackOrigin: `firefox`,
   type: `json`,
   recordPaths: [

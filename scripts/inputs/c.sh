@@ -316,6 +316,46 @@ capture_perf() {
   cp "$dir/cpu.perf.data" "$out"
 }
 
+# capture_fn for emit: $1=out  $2=side
+#   Debian 12's perf has no gecko.py, so this records in Debian 13.
+capture_perf_gecko() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/c-perf-gecko-$side"
+  mkdir -p "$dir" || return 1
+
+  notice "Profiling zstd with perf and converting to a Gecko profile ($side)"
+
+  # --privileged and the paranoia level are for what capture_perf describes.
+  DOCKER_IMAGE="$CLANG_DOCKER_IMAGE" docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends \
+        linux-perf build-essential git ca-certificates curl unzip
+
+      sysctl -w kernel.perf_event_paranoid=-1 >/dev/null 2>&1 || true
+
+      git clone --depth 1 --branch "'"${ZSTD_TAG[$side]}"'" "'"$ZSTD_REPO"'" /src/zstd
+      make -C /src/zstd -j"$(nproc)" zstd CFLAGS="-O2 -g -fno-omit-frame-pointer"
+      ZSTD=/src/zstd/zstd
+      [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
+
+      # Extracted in two steps as in run_gperftools.
+      mkdir -p /work
+      curl -fsSL --retry 5 -o /work/dickens.zip "'"$SILESIA_DICKENS_URL"'"
+      unzip -p /work/dickens.zip dickens >/work/dickens.full
+      head -c 4194304 /work/dickens.full >/work/input.bin
+
+      cd /work
+      perf record -F 999 -e cpu-clock --call-graph fp -o perf.data \
+        -- "$ZSTD" -19 -T1 -f -q input.bin -o /dev/null
+      # The script reads perf.data from the working directory.
+      perf script report gecko --save-only=/out/cpu.gecko-profile.json
+    ' --privileged || return 1
+
+  cp "$dir/cpu.gecko-profile.json" "$out"
+}
+
 # simpleperf is Android's perf, built as a static executable that runs on any
 # aarch64 Linux kernel, so the Android prebuilt runs unchanged in the Debian
 # container. Because gitiles serves a file's bytes base64-encoded, the asset is
@@ -490,6 +530,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.valgrind.stacks.$side.massif" copy_from_run stacks.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.pages.$side.massif" copy_from_run pages.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
+  try emit "$GENERATED_INPUTS/c.perf.cpu.$side.gecko-profile.json" capture_perf_gecko "$side"
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
   try emit "$GENERATED_INPUTS/c.samply.$side.firefox-profile.json" capture_samply "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"

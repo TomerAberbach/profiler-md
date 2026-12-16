@@ -69,6 +69,13 @@ perf record -F 999 -g -o perf.data -- ./program args
 perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
 ```
 
+To see function names, convert the recording in the working directory to a Gecko
+profile. It needs `perf` 6.6 or later, built with Python support:
+
+```sh
+perf script report gecko --save-only=profile.gecko-profile.json
+```
+
 ### samply
 
 [samply](https://github.com/mstange/samply) samples a command on Linux, macOS,

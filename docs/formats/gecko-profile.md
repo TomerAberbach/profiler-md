@@ -4,7 +4,9 @@ A Gecko profile is the JSON format
 [Firefox's built-in profiler](https://firefox-source-docs.mozilla.org/tools/profiler/)
 writes. The [Firefox Profiler](https://profiler.firefox.com) web app opens one
 and saves it as a processed profile
-(`profiler-md --help firefox-processed-profile`).
+(`profiler-md --help firefox-processed-profile`). Linux `perf` includes
+[a script that converts a `perf.data` file](https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py)
+to one.
 
 A profile lists the threads of Firefox's parent process, and nests each child
 process, such as the one that runs a page, with threads of its own. Each thread
@@ -14,10 +16,10 @@ The output adds up every thread of every process. Where the profiler recorded
 the CPU time a thread spent between two samples, the output reports it beside
 the samples, because the profiler also samples a thread that is waiting.
 
-A native function is an address, shown as its offset in the library that
-contains it. To see function names, open the profile in the web app, wait for it
-to resolve them, and save it from there. An address with no location is code
-that the JavaScript engine generated.
+In a profile from Firefox, a native function is an address, shown as its offset
+in the library that contains it. To see function names, open the profile in the
+web app, wait for it to resolve them, and save it from there. An address with no
+location is code that the JavaScript engine generated.
 
 It supports multiple metrics per profile and a single profile per file.
 
