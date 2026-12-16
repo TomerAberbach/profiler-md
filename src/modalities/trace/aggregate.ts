@@ -167,6 +167,11 @@ export type AggregatedTraceAmount = {
   /** The number of events recording an amount, and their summed time. */
   count: number
   time: number
+
+  /**
+   * The events' summed amounts. A span nested in another of the same name adds
+   * nothing, because the outer span's amount already includes it.
+   */
   total: number
   max: number
 }
@@ -701,9 +706,10 @@ class EventsAggregator {
         entity.attributeToAmount.set(key, amount)
       }
       amount.count++
-      amount.total += value.amount
       amount.max = Math.max(amount.max, value.amount)
-      this.#addTime(amount, time, countedStats)
+      if (this.#addTime(amount, time, countedStats)) {
+        amount.total += value.amount
+      }
     }
   }
 
@@ -727,19 +733,23 @@ class EventsAggregator {
    * Adds an event's time to {@link stats}, unless the event is nested in a span
    * whose time is in them already. Records {@link stats} in {@link countedStats},
    * which is `undefined` when no event's time includes another's.
+   *
+   * Returns whether it added the time.
    */
   #addTime(
     stats: CountedStats[number],
     time: number,
     countedStats: CountedStats | undefined,
-  ): void {
-    if (!countedStats) {
-      stats.time += time
-    } else if (!this.#openStats.has(stats)) {
-      stats.time += time
+  ): boolean {
+    if (countedStats) {
+      if (this.#openStats.has(stats)) {
+        return false
+      }
       this.#openStats.add(stats)
       countedStats.push(stats)
     }
+    stats.time += time
+    return true
   }
 
   #aggregateReading({

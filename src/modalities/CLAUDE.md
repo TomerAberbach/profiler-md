@@ -123,6 +123,9 @@ modalities
   so two threads' readings are two gauges
 - An amount sums across events, so it is an attribute. A level does not, so it
   is a gauge reading. NEVER make a level an attribute
+- Make a span's amount include the amounts of the spans nested in it, as its
+  duration does, because an entity's total leaves out the amount of a span
+  nested in another of the same name
 - Set a span's parent only from nesting the input states, or from containment
   within one thread where the format's spans nest by construction
 - Mark a span async when its duration is elapsed time that no thread spent on it
