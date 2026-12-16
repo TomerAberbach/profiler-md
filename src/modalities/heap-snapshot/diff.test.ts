@@ -841,6 +841,39 @@ describe(`diffAggregatedHeapSnapshots`, () => {
     ])
   })
 
+  test(`diffs a snapshot whose GC root is a string without a known value`, () => {
+    const makeSnapshot = (selfSize: number) =>
+      aggregateHeapSnapshot(
+        {
+          ...makeHeapSnapshot({ nodes: [], edges: [] }),
+          nodes: [{ type: `string` }],
+          selfSizeOf: () => selfSize,
+        },
+        defaultOptions,
+      )
+
+    const diff = diffAggregatedHeapSnapshots(
+      makeSnapshot(10),
+      makeSnapshot(30),
+      defaultOptions,
+    )
+    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+
+    expect(rankingTables(md, `Largest strings`, `Regressions`)).toStrictEqual([
+      [
+        {
+          Change: `+200.0%`,
+          Delta: `+20 B`,
+          '%': `100.0%`,
+          Size: `10 B → 30 B`,
+          Instances: `1`,
+          Paths: `1`,
+          'Example path': `(root) ← (GC root)`,
+        },
+      ],
+    ])
+  })
+
   test(`excludes the strings the entry filter hides from a merged string`, () => {
     const makeSnapshot = (shownSize: number) =>
       makeAggregatedHeapSnapshot({

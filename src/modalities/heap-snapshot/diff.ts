@@ -409,7 +409,8 @@ const unknownStringPathOf = (
   const chain: number[] = []
   return nodeOrdinal => {
     let ordinal = nodeOrdinal
-    while (ordinalToPath[ordinal] === UNSET) {
+    // The GC root dominates itself.
+    while (ordinalToPath[ordinal] === UNSET && chain.at(-1) !== ordinal) {
       chain.push(ordinal)
       ordinal = snapshot.dominatorOf(ordinal)
     }
