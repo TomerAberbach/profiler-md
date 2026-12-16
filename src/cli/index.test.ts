@@ -10,7 +10,7 @@ import {
   writeFile,
 } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { promisify, stripVTControlCharacters } from 'node:util'
 import { gzip } from 'node:zlib'
 import { expect, test, vi } from 'vitest'
@@ -873,6 +873,66 @@ test.concurrent.each([
 
     expect(status).toBe(0)
     expect(stdout).toContain(`maps/src/original.ts`)
+
+    await rm(dir, { recursive: true })
+  },
+)
+
+test.concurrent(
+  `--source-maps resolves a source map's relative source root against its directory`,
+  async () => {
+    const dir = await mkdtemp(join(tmpdir(), `profiler-md-`))
+    const sourceMapDir = join(dir, `maps`)
+    await mkdir(sourceMapDir)
+    await writeFile(
+      join(sourceMapDir, `tsc-workload.mjs.map`),
+      JSON.stringify({
+        version: 3,
+        file: tscWorkloadUrl,
+        sourceRoot: `../root`,
+        sources: [`src/original.ts`],
+        names: [],
+        mappings: typeCheckProjectMappings,
+      }),
+    )
+
+    const { status, stdout } = await runCli([
+      cpuProfilePath,
+      `--source-maps`,
+      `${sourceMapDir}/*.map`,
+    ])
+
+    expect(status).toBe(0)
+    expect(stdout).toContain(`${basename(dir)}/root/src/original.ts`)
+
+    await rm(dir, { recursive: true })
+  },
+)
+
+test.concurrent(
+  `--source-maps keeps converting when a sourceRoot is an invalid URL`,
+  async () => {
+    const dir = await mkdtemp(join(tmpdir(), `profiler-md-test-`))
+    const sourceMapPath = join(dir, `unmatched.js.map`)
+    await writeFile(
+      sourceMapPath,
+      JSON.stringify({
+        version: 3,
+        sourceRoot: `http://`,
+        sources: [`original.ts`],
+        names: [],
+        mappings: ``,
+      }),
+    )
+
+    const { status, stdout } = await runCli([
+      cpuProfilePath,
+      `--source-maps`,
+      sourceMapPath,
+    ])
+
+    expect(status).toBe(0)
+    expect(stdout).toContain(`# CPU profile`)
 
     await rm(dir, { recursive: true })
   },
