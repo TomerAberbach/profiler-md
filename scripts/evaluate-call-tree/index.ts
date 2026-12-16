@@ -54,10 +54,9 @@ import { selfValueOf } from '../../src/modalities/function/index.ts'
 import type { Measure } from '../../src/modalities/function/index.ts'
 import { resolveProfileToMdOptions } from '../../src/options.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
+import { EXAMPLE_INPUT_DIRECTORY } from '../helpers/example-inputs.ts'
 import { formatTable, ratio } from '../helpers/table.ts'
 import type { Column } from '../helpers/table.ts'
-
-const INPUT_DIRECTORY = `examples/input`
 
 /** A row's scores, summed over its trees so rows merge into a total. */
 type Scores = {
@@ -89,7 +88,7 @@ const main = (): void => {
   const options = resolveProfileToMdOptions({ baseURL: null })
 
   const rows = new Map<string, Scores>()
-  const filenames = readdirSync(INPUT_DIRECTORY)
+  const filenames = readdirSync(EXAMPLE_INPUT_DIRECTORY)
     .filter(filename => !values.filter || filename.includes(values.filter))
     .sort()
   for (const filename of filenames) {
@@ -111,7 +110,10 @@ const callStackProfiles = (
   options: FormattingProfileToMdOptions,
 ): AggregatedCallStackProfile[] =>
   aggregateInput(
-    { data: readFileSync(join(INPUT_DIRECTORY, filename)), name: filename },
+    {
+      data: readFileSync(join(EXAMPLE_INPUT_DIRECTORY, filename)),
+      name: filename,
+    },
     options,
   ).filter(input => input.type === `call-stack-profile`)
 

@@ -17,6 +17,7 @@ import { presetRecommend } from '@secretlint/core/builtin'
 import { parseCookie, parseSetCookie } from 'cookie'
 import { Address4, Address6 } from 'ip-address'
 import { decompress } from '../src/formats/compression.ts'
+import { EXAMPLE_INPUT_DIRECTORY } from './helpers/example-inputs.ts'
 import { runOnWorkers } from './helpers/worker-pool.ts'
 
 /** A rule's matches in an input, in a form a worker thread can send. */
@@ -695,12 +696,10 @@ const ALLOWLIST: readonly { value: string; reason: string }[] = [
 ]
 
 const committedInputs = (): string[] =>
-  readdirSync(INPUT_DIRECTORY)
-    .map(name => join(INPUT_DIRECTORY, name))
+  readdirSync(EXAMPLE_INPUT_DIRECTORY)
+    .map(name => join(EXAMPLE_INPUT_DIRECTORY, name))
     .filter(path => statSync(path).isFile())
     .sort()
-
-const INPUT_DIRECTORY = `examples/input`
 
 const report = (path: string, findings: Finding[]): void => {
   console.error(`${relative(process.cwd(), path)}:`)

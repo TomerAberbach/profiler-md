@@ -812,13 +812,13 @@ const renderToken = (
   // ~0.15) and then slows down until hitting a max of tint 0.75 for an input
   // of 1 (full red or green is too bright).
   const tint = Math.abs(intensity) ** 0.5 * 0.75
-  const { red, green, blue } =
+  const foreground =
     intensity > 0
       ? tintHeat(baseRgb, tint)
       : intensity < 0
         ? tintCool(baseRgb, tint)
         : baseRgb
-  let styled = ansis.rgb(red, green, blue)(token.content)
+  let styled = ansis.rgb(...foreground)(token.content)
   if (token.fontStyle) {
     if (token.fontStyle & FONT_STYLE_BOLD) {
       styled = ansis.bold(styled)
@@ -833,17 +833,17 @@ const renderToken = (
   return styled
 }
 
-const tintHeat = ({ red, green, blue }: Rgb, intensity: number): Rgb => ({
-  red: Math.round(red + (255 - red) * intensity),
-  green: Math.round(green * (1 - intensity * 0.7)),
-  blue: Math.round(blue * (1 - intensity * 0.7)),
-})
+const tintHeat = ([red, green, blue]: Rgb, intensity: number): Rgb => [
+  Math.round(red + (255 - red) * intensity),
+  Math.round(green * (1 - intensity * 0.7)),
+  Math.round(blue * (1 - intensity * 0.7)),
+]
 
-const tintCool = ({ red, green, blue }: Rgb, intensity: number): Rgb => ({
-  red: Math.round(red * (1 - intensity * 0.7)),
-  green: Math.round(green + (255 - green) * intensity),
-  blue: Math.round(blue * (1 - intensity * 0.7)),
-})
+const tintCool = ([red, green, blue]: Rgb, intensity: number): Rgb => [
+  Math.round(red * (1 - intensity * 0.7)),
+  Math.round(green + (255 - green) * intensity),
+  Math.round(blue * (1 - intensity * 0.7)),
+]
 
 const FONT_STYLE_ITALIC = 1
 const FONT_STYLE_BOLD = 2

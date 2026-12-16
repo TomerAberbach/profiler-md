@@ -6,8 +6,7 @@ import type { DeepReadonly } from '../src/helpers/types.ts'
 import type { FunctionCategory } from '../src/modalities/category-sets.ts'
 import type { ProfileEntry } from '../src/options.ts'
 import { defaultCategorizeFunctions } from '../src/options.ts'
-
-const INPUT_DIRECTORY = `examples/input`
+import { EXAMPLE_INPUT_DIRECTORY } from './helpers/example-inputs.ts'
 
 /**
  * Reports the function names {@link pattern} matches across every committed
@@ -45,10 +44,10 @@ const matchNamesByCategory = async (
   const categoryToNames = new Map<string, Set<string>>()
   const withoutFunctions: string[] = []
   const unparseable: string[] = []
-  for (const filename of readdirSync(INPUT_DIRECTORY)) {
+  for (const filename of readdirSync(EXAMPLE_INPUT_DIRECTORY)) {
     try {
       const categorized = await categorizeInput(
-        join(INPUT_DIRECTORY, filename),
+        join(EXAMPLE_INPUT_DIRECTORY, filename),
         (entries, categories) =>
           recordMatchingNames(entries, categories, rule, categoryToNames),
       )
