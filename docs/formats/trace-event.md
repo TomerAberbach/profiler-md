@@ -2,10 +2,10 @@
 
 The
 [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview)
-is the JSON trace format of Chromium's trace viewer. Chrome and Node.js write
-it, as do tools that trace their own work, such as Clang and the TypeScript
-compiler, and libraries that trace a program, such as VizTracer and the PyTorch
-profiler.
+is the JSON trace format of Chromium's trace viewer. Chrome, Node.js, and the
+Dart VM write it, as do tools that trace their own work, such as Clang and the
+TypeScript compiler, and libraries that trace a program, such as VizTracer and
+the PyTorch profiler.
 
 A file is an array of events, or an object whose `traceEvents` property is that
 array. Each event has a name, a phase, a timestamp in microseconds, and the

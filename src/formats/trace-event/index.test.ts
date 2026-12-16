@@ -586,6 +586,33 @@ describe(`convert`, () => {
   })
 
   describe(`counter events`, () => {
+    test(`reads an integer the writer states as a string`, () => {
+      const md = convertTraceEvents([
+        {
+          ph: `C`,
+          name: `RSS`,
+          pid: 1,
+          ts: 0,
+          args: { value: `4096`, isolateId: `isolates/1` },
+        },
+      ])
+
+      expect(gaugeTables(md)).toStrictEqual([
+        [
+          {
+            Gauge: `RSS`,
+            Readings: `1`,
+            Min: `4,096 at 0ms`,
+            Mean: `4,096`,
+            Max: `4,096 at 0ms`,
+            First: `4,096`,
+            Last: `4,096`,
+            Trend: `▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`,
+          },
+        ],
+      ])
+    })
+
     test(`reads a counter's single series as a gauge`, () => {
       const md = convertTraceEvents([
         { ph: `C`, name: `queue`, pid: 1, ts: 0, args: { length: 2 } },

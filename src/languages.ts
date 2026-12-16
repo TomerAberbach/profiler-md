@@ -44,6 +44,15 @@ export const languageMetas = [
     },
   ],
   [
+    `dart`,
+    {
+      name: `Dart`,
+      icon: `dart`,
+      aliases: [],
+      extensions: [],
+    },
+  ],
+  [
     `elixir`,
     {
       name: `Elixir`,

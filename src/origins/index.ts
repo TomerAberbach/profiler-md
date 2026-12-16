@@ -313,6 +313,8 @@ const ORIGIN_SPEC_DEFAULTS = {
   categorizeModules: () => () => undefined,
   categorizeTraceEvent: () => undefined,
   normalizeTraceEvent: event => event,
+  gaugeMetric: () => undefined,
+  gaugeOwners: () => () => undefined,
 } as const satisfies Partial<OriginSpec>
 
 const resolveOriginSpec = (

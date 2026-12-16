@@ -19,6 +19,7 @@ import type {
   TraceEvent,
   TraceEventCategory,
   TraceEventWithReadings,
+  TraceReading,
 } from '../modalities/trace/type.ts'
 import type { EntryMatch, ProfileEntry } from '../options.ts'
 
@@ -323,6 +324,26 @@ export type OriginSpec = {
    * Defaults to the identity when omitted.
    */
   normalizeTraceEvent?: (input: TraceEvent) => NormalizedTraceEvent
+
+  /**
+   * Returns what the gauge named {@link gauge} measures where the format records
+   * its readings without a unit, or `undefined` to keep the format's own answer.
+   */
+  gaugeMetric?: (gauge: string) => Metric | undefined
+
+  /**
+   * Returns a function from an event of the trace to the name of what the gauges
+   * read beside it are quantities of, such as the one of several heaps that a
+   * collection collected. It returns `undefined` where they are the program's.
+   *
+   * Receives every event before {@link OriginSpec.normalizeTraceEvent}, because
+   * an event can record the name of what another event refers to by an ID.
+   *
+   * Defaults to every gauge being the program's when omitted.
+   */
+  gaugeOwners?: (
+    events: Iterable<DeepReadonly<TraceEvent | TraceReading>>,
+  ) => (event: DeepReadonly<TraceEvent>) => string | undefined
 }
 
 export type NormalizedTraceEvent = TraceEvent | TraceEventWithReadings | null

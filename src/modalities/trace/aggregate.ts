@@ -269,6 +269,8 @@ class EventsAggregator {
   readonly #normalize: (event: TraceEvent) => NormalizedTraceEvent
   readonly #categorize: ResolvedOriginSpec[`categorizeTraceEvent`]
   readonly #isThreadWork: ResolvedOriginSpec[`isThreadWork`]
+  readonly #gaugeMetric: ResolvedOriginSpec[`gaugeMetric`]
+  readonly #gaugeOwnerOf: ReturnType<ResolvedOriginSpec[`gaugeOwners`]>
   readonly #scale: number
 
   /**
@@ -320,8 +322,15 @@ class EventsAggregator {
   public constructor(trace: Trace, context: ProfileToMdContext) {
     this.#trace = trace
     this.#context = context
-    const { normalizeTraceEvent, categorizeTraceEvent, isThreadWork } =
-      originSpecOf(context.origin)
+    const {
+      normalizeTraceEvent,
+      categorizeTraceEvent,
+      isThreadWork,
+      gaugeMetric,
+      gaugeOwners,
+    } = originSpecOf(context.origin)
+    this.#gaugeMetric = gaugeMetric
+    this.#gaugeOwnerOf = gaugeOwners(trace.events)
     this.#normalize = normalizeTraceEvent
     this.#categorize = categorizeTraceEvent
     this.#isThreadWork = isThreadWork
@@ -415,8 +424,13 @@ class EventsAggregator {
     let event
     if (`event` in normalized) {
       ;({ event } = normalized)
+      const owner = this.#gaugeOwnerOf(parsed)
       for (const reading of normalized.readings) {
-        this.#aggregateReading(reading)
+        this.#aggregateReading(
+          owner === undefined
+            ? reading
+            : { ...reading, gauge: `${owner} / ${reading.gauge}` },
+        )
       }
     } else {
       event = normalized
@@ -768,7 +782,7 @@ class EventsAggregator {
       readings = {
         name: gauge,
         thread: thread?.name,
-        metric,
+        metric: this.#gaugeMetric(gauge) ?? metric,
         times: [],
         values: [],
       }

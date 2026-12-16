@@ -167,6 +167,7 @@ const FENCE_LANGUAGES: ReadonlyMap<
   () => Promise<{ default: LanguageRegistration[] }>
 > = new Map([
   [`c`, () => import(`@shikijs/langs/c`)],
+  [`dart`, () => import(`@shikijs/langs/dart`)],
   [`elixir`, () => import(`@shikijs/langs/elixir`)],
   [`erlang`, () => import(`@shikijs/langs/erlang`)],
   [`fortran`, () => import(`@shikijs/langs/fortran-free-form`)],
