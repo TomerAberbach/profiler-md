@@ -1,4 +1,4 @@
-import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { detectionLines } from '../../helpers/bytes.ts'
 
 /**
  * Detects a report by its title. Redirecting `sample`'s output and errors to
@@ -6,11 +6,8 @@ import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
  * warnings of the frameworks it uses.
  */
 export const matchesSample = (bytes: Uint8Array): boolean => {
-  if (hasLeadingNulByte(bytes)) {
-    return false
-  }
   let hasProgressMessages = false
-  for (const line of decodeUtf8Lines(bytes)) {
+  for (const line of detectionLines(bytes)) {
     if (REPORT_TITLE.test(line)) {
       return true
     }

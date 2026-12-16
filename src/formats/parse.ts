@@ -19,7 +19,6 @@ import type {
   JsonFormatSpec,
   Parse,
   RecordPath,
-  RecordTally,
 } from './spec.ts'
 
 export type ParseResult = {
@@ -68,12 +67,9 @@ export const parseAsFormatAsync = async (
           )
         : parseDecoded(formatSpec, await parseJsonDocumentAsync(data))
     }
-    return await runParseAsync(formatSpec, recordTally =>
-      parseBinaryStream(
-        formatSpec,
-        guardStreamReads(dataToStream(data)),
-        recordTally,
-      ),
+    return await parseBinaryStream(
+      formatSpec,
+      guardStreamReads(dataToStream(data)),
     )
   } catch (error: unknown) {
     rethrowInputReadFailure(error)
@@ -126,11 +122,16 @@ export const parseBytes = (
 export const parseBinaryStream = async (
   formatSpec: BinaryFormatSpec,
   stream: ReadableStream<Uint8Array>,
-  recordTally: RecordTally,
-): Promise<ParsedInput[]> =>
-  formatSpec.parseAsync
-    ? formatSpec.parseAsync(stream, recordTally)
-    : formatSpec.parse(await streamToUint8Array(stream), recordTally)
+): Promise<ParseResult> => {
+  if (!formatSpec.parseAsync) {
+    return parseBytes(formatSpec, await streamToUint8Array(stream))
+  }
+  const recordTally = new RecordTallyCounts(formatSpec)
+  return {
+    parsed: await formatSpec.parseAsync(stream, recordTally),
+    recordTally,
+  }
+}
 
 /**
  * Parses a decoded input as the format, without the record it was cut short
@@ -202,14 +203,6 @@ const isOnRecordPath = (
       ? typeof openPath[index] === `number`
       : step === openPath[index],
   )
-
-export const runParseAsync = async (
-  formatSpec: FormatSpec,
-  parse: (recordTally: RecordTally) => Promise<ParsedInput[]>,
-): Promise<ParseResult> => {
-  const recordTally = new RecordTallyCounts(formatSpec)
-  return { parsed: await parse(recordTally), recordTally }
-}
 
 /**
  * Decodes JSON text that is complete, wrapping a decoding failure in a

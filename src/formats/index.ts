@@ -377,25 +377,8 @@ const detectInputAsync = async (
     if (!formatSpec) {
       throw error
     }
-    return await parseAsFallbackAsync(formatSpec, buffered, error, options)
-  }
-}
-
-const parseAsFallbackAsync = async (
-  formatSpec: RegisteredFormatSpec,
-  buffered: Blob | Uint8Array,
-  detectError: unknown,
-  options: AggregationProfileToMdOptions,
-): Promise<DetectedInput> => {
-  try {
-    const result =
-      buffered instanceof Blob
-        ? await parseAsFormatAsync(formatSpec, buffered)
-        : parseAsFormat(formatSpec, buffered)
-    logFormat(formatSpec.id, `fallback`, options)
-    return { ...result, format: formatSpec.id, detectError }
-  } catch (error: unknown) {
-    throw withFallbackRejection(detectError, error)
+    const bytes = buffered instanceof Blob ? await buffered.bytes() : buffered
+    return parseAsFallback(formatSpec, bytes, error, options)
   }
 }
 

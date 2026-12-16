@@ -1,4 +1,4 @@
-import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { detectionLines } from '../../helpers/bytes.ts'
 import { isGcMessage, isOpeningMessage, parseDecoratedLine } from './line.ts'
 
 /**
@@ -9,12 +9,8 @@ import { isGcMessage, isOpeningMessage, parseDecoratedLine } from './line.ts'
  * it, and so can another program's bracketed log.
  */
 export const matchesHotspotGcLog = (bytes: Uint8Array): boolean => {
-  if (hasLeadingNulByte(bytes)) {
-    return false
-  }
-
   let count = 0
-  for (const text of decodeUtf8Lines(bytes, CHUNK_SIZE)) {
+  for (const text of detectionLines(bytes)) {
     if (text.trim() === ``) {
       continue
     }
@@ -34,9 +30,6 @@ export const matchesHotspotGcLog = (bytes: Uint8Array): boolean => {
   }
   return false
 }
-
-/** Small, because the first line alone rejects most other inputs. */
-const CHUNK_SIZE = 64 * 1024
 
 /**
  * A log of every subsystem (`-Xlog:all`) writes its first line about the

@@ -1,12 +1,6 @@
-import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { detectionLines } from '../../helpers/bytes.ts'
 
 export const matchesCallgrind = (bytes: Uint8Array): boolean => {
-  // A NUL byte never appears in callgrind text, so it identifies a binary
-  // input that decodes as valid UTF-8.
-  if (hasLeadingNulByte(bytes)) {
-    return false
-  }
-
   // The optional first-line `# callgrind format` marker is definitive. Without
   // it, require an `events:` header and a file/function position spec near the
   // top: `events:` alone could appear in unrelated text, and specs alone could
@@ -15,7 +9,7 @@ export const matchesCallgrind = (bytes: Uint8Array): boolean => {
   let sawEvents = false
   let sawPositionSpec = false
   let index = 0
-  for (const line of decodeUtf8Lines(bytes)) {
+  for (const line of detectionLines(bytes)) {
     if (index === 0 && line === `# callgrind format`) {
       return true
     }
