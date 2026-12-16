@@ -22,6 +22,7 @@ import type {
 } from '../../modalities/trace/index.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
+import { parseV8CpuProfile } from '../v8/cpu-profile/parse.ts'
 import {
   functionCallStackProfile,
   isFunctionCallCategory,
@@ -62,7 +63,10 @@ const isTraceEvent = object({
   tdur: optional(isNumber),
   args: isUnknown,
 
-  /** Identifies an async event's tree, or a counter among those of its name. */
+  /**
+   * Identifies an async event's tree, or a counter among those of its name. The
+   * specification gives a duration event no ID, though webpack writes one.
+   */
   id: isUnknown,
 
   /** An ID that is `local` to its process, or `global`. */
@@ -82,7 +86,9 @@ export const parseTraceEvent = (
   if (!isArray(events)) {
     throw new FormatParseError(`traceEvents must be an array`)
   }
-  const { trace, calls } = new TraceEventParser(recordTally).parse(events)
+  const { trace, calls, cpuProfiles } = new TraceEventParser(recordTally).parse(
+    events,
+  )
   const hasCalls = calls.length > 0
   const originHint =
     documentOrigin(file) ??
@@ -93,6 +99,7 @@ export const parseTraceEvent = (
     ...(hasCalls && trace.events.length === 0
       ? []
       : [{ ...trace, originHint }]),
+    ...cpuProfiles,
   ]
 }
 
@@ -144,6 +151,8 @@ class TraceEventParser {
    */
   readonly #threadless: (TraceEvent | TraceReading)[] = []
 
+  readonly #cpuProfiles: CallStackProfile[] = []
+
   #lastThread: ParsedThread | undefined
   #unreadPhaseCount = 0
   #unbegunEndCount = 0
@@ -158,6 +167,7 @@ class TraceEventParser {
 
     /** The function calls, which {@link trace} excludes. */
     calls: TraceSpan[]
+    cpuProfiles: CallStackProfile[]
   } {
     for (const event of events) {
       if (isTraceEvent(event)) {
@@ -174,7 +184,10 @@ class TraceEventParser {
     const traceEvents = this.#threadless
     const calls: TraceSpan[] = []
     for (const thread of parsedThreads) {
-      nestSpans(thread.spans, traceEvents)
+      nestSpans(
+        thread.spans.filter(span => !span.async),
+        traceEvents,
+      )
       for (const instant of thread.instants) {
         traceEvents.push(instant)
       }
@@ -195,6 +208,7 @@ class TraceEventParser {
         events: traceEvents,
       },
       calls,
+      cpuProfiles: this.#cpuProfiles,
     }
   }
 
@@ -258,8 +272,7 @@ class TraceEventParser {
       case `B`: {
         const thread = this.#threadOf(record)
         const span = this.#spanOf(record, thread.index)
-        thread.spans.push(span)
-        thread.open.push({ span, threadClock: record.tts ?? undefined })
+        beginSpan(thread, span, record)
         break
       }
       case `E`:
@@ -278,11 +291,9 @@ class TraceEventParser {
       }
       case `i`:
       case `I`:
-      case `R`: {
-        const thread = this.#threadOf(record)
-        thread.instants.push(this.#instantOf(record, thread.index))
+      case `R`:
+        this.#readInstant(record)
         break
-      }
       case `C`:
         this.#readCounter(record)
         break
@@ -297,6 +308,34 @@ class TraceEventParser {
         break
       default:
         this.#unreadPhaseCount++
+    }
+  }
+
+  #readInstant(record: TraceEventRecord): void {
+    const data = isRecord(record.args) ? record.args.data : undefined
+    if (record.name === `CpuProfile` && isRecord(data)) {
+      this.#readCpuProfile(data.cpuProfile)
+      return
+    }
+    const thread = this.#threadOf(record)
+    thread.instants.push(this.#instantOf(record, thread.index))
+  }
+
+  /**
+   * Reads the V8 CPU profile a `CpuProfile` event holds, as speedscope does.
+   *
+   * @see https://github.com/jlfwong/speedscope/blob/main/src/import/chrome.ts
+   */
+  #readCpuProfile(cpuProfile: unknown): void {
+    try {
+      this.#cpuProfiles.push(
+        ...parseV8CpuProfile(cpuProfile, this.#recordTally),
+      )
+    } catch (error: unknown) {
+      if (!(error instanceof FormatParseError)) {
+        throw error
+      }
+      this.#recordTally.skipped(`CPU profile`, `of another shape`)
     }
   }
 
@@ -340,6 +379,8 @@ class TraceEventParser {
         tid,
         name: undefined,
         open: [],
+        openSync: [],
+        idToOpen: new Map(),
         spans: [],
         calls: [],
         instants: [],
@@ -351,21 +392,45 @@ class TraceEventParser {
   }
 
   /**
-   * Ends the innermost span begun on the thread, as the specification's
-   * nesting of duration events requires. The end event's arguments add to the
-   * begin event's, and replace one of the same key.
+   * Ends the span begun with the end event's ID, or else the innermost span, as
+   * the specification's nesting of duration events requires. An end event whose
+   * ID no open span has ends no span that has another ID. The end event's
+   * arguments add to the begin event's, and replace one of the same key.
    */
   #endSpan(record: TraceEventRecord): void {
     const thread = this.#threadOf(record)
-    const begun = thread.open.pop()
+    const begun = takeBegunSpan(thread, record.id)
     if (!begun) {
       this.#unbegunEndCount++
       return
     }
+    this.#makePendingSpansAsync(thread, begun)
     const { span, threadClock } = begun
     closeSpan(span, record)
     if (threadClock !== undefined && isNumber(record.tts)) {
       span.cpuDuration = record.tts - threadClock
+    }
+  }
+
+  /**
+   * Makes the spans begun after the one that ends async, and stops counting it
+   * and them among the thread's synchronous spans.
+   *
+   * A synchronous call ends after the calls it made, so a span still open when
+   * one begun before it ends was pending. The span that ends can have been
+   * pending too, which the trace doesn't record.
+   */
+  #makePendingSpansAsync(thread: ParsedThread, ending: BegunSpan): void {
+    const { openSync } = thread
+    while (openSync.length > 0 && openSync.at(-1)!.order > ending.order) {
+      const { span } = openSync.pop()!
+      span.async = true
+      span.thread = undefined
+      span.beginThread = thread.index
+      this.#threadless.push(span)
+    }
+    if (openSync.at(-1) === ending) {
+      openSync.pop()
     }
   }
 
@@ -523,20 +588,39 @@ type ParsedThread = {
   name: string | undefined
 
   /**
-   * The duration events begun and not yet ended, outermost first, each with
-   * its begin event's reading of the thread's clock.
+   * The duration events begun, outermost first. One that ended before a later
+   * one stays until it is last.
    */
-  open: { span: TraceSpan; threadClock: number | undefined }[]
+  open: BegunSpan[]
+
+  /** The spans of {@link open} that are not ended and not async. */
+  openSync: BegunSpan[]
+
+  /** Per ID, the spans of {@link open} that are not ended, outermost first. */
+  idToOpen: Map<TraceEventId, BegunSpan[]>
 
   /**
    * The thread's spans in the order their events begin them, so a span follows
    * the span it is nested in where the two begin and end at the same times.
+   * Includes the spans that turned out to be async.
    */
   spans: TraceSpan[]
 
   /** The function calls, which {@link spans} excludes. */
   calls: TraceSpan[]
   instants: TraceInstant[]
+}
+
+type BegunSpan = {
+  span: TraceSpan
+  id: TraceEventId | undefined
+
+  /** The begin event's reading of the thread's clock. */
+  threadClock: number | undefined
+
+  /** The span's position among the thread's, in the order they began. */
+  order: number
+  ended: boolean
 }
 
 const COUNTER_METRIC = parseMetric({ name: `value`, unit: `none` })
@@ -553,6 +637,58 @@ const counterValue = (value: unknown): number | undefined => {
 }
 
 const INTEGER = /^-?\d{1,19}$/u
+
+const beginSpan = (
+  thread: ParsedThread,
+  span: TraceSpan,
+  { id, tts }: TraceEventRecord,
+): void => {
+  const begun: BegunSpan = {
+    span,
+    id: isTraceEventId(id) ? id : undefined,
+    threadClock: tts ?? undefined,
+    order: thread.spans.push(span),
+    ended: false,
+  }
+  thread.open.push(begun)
+  thread.openSync.push(begun)
+  if (begun.id !== undefined) {
+    const sharing = thread.idToOpen.get(begun.id)
+    if (sharing) {
+      sharing.push(begun)
+    } else {
+      thread.idToOpen.set(begun.id, [begun])
+    }
+  }
+}
+
+/**
+ * Removes the span an end event of the given ID ends from the thread's open
+ * spans, or returns `undefined` where it ends none.
+ */
+const takeBegunSpan = (
+  { open, idToOpen }: ParsedThread,
+  id: unknown,
+): BegunSpan | undefined => {
+  const matching = isTraceEventId(id) ? idToOpen.get(id) : undefined
+  const begun = matching?.at(-1) ?? open.at(-1)
+  if (!begun || (!matching && isTraceEventId(id) && begun.id !== undefined)) {
+    return undefined
+  }
+
+  begun.ended = true
+  if (begun.id !== undefined) {
+    const sharing = idToOpen.get(begun.id)!
+    sharing.pop()
+    if (sharing.length === 0) {
+      idToOpen.delete(begun.id)
+    }
+  }
+  while (open.at(-1)?.ended) {
+    open.pop()
+  }
+  return begun
+}
 
 const closeSpan = (span: TraceSpan, { ts, args }: TraceEventRecord): void => {
   if (span.start !== undefined && isNumber(ts)) {

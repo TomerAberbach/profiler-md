@@ -112,6 +112,13 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
     minified: true,
   },
   {
+    name: `webpack`,
+    path: /\/node_modules\/webpack\/(?<path>.+\.js)$/u,
+    script: `javascript`,
+    pin: `WEBPACK_VERSION`,
+    download: npmDownload(`webpack`),
+  },
+  {
     name: `JSON3`,
     path: /\/packages\/JSON3\/[^/]+\/(?<path>src\/.+\.jl)$/u,
     script: `julia`,

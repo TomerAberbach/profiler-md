@@ -31,6 +31,15 @@ NODE_IMAGE=node:22-bookworm-slim
 FIREFOX_BUILD="https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-14-09-57-40-mozilla-central/firefox-164.0a1.en-US.linux-aarch64"
 FIREFOX_SHA256="7ec011de24335b80cbea69e7cf245dea66c9ead1754ffe61178450231e17d9b6"
 FIREFOX_SYMBOLS_SHA256="71c0c812390b15d4732b0aa3d1772f27b9c86708b4fbe56a7b9faf9312fae52b"
+# Base and current build TodoMVC's React app with consecutive webpack releases.
+declare -A WEBPACK_VERSION=([base]=5.112.2 [current]=5.113.0)
+# The app's webpack configuration requires the plugin, which webpack stopped
+# depending on.
+TERSER_WEBPACK_PLUGIN_VERSION=5.6.1
+TODOMVC_REV=ff43b02e59dfa604386bb382034b2cd07c2bcd8a
+TODOMVC_SHA256=22fd7c5251b636773561cc0ab606896f48c8dbcad80e79b427989bfc0e134718
+# The date npm resolves the packages that no version pins as of.
+WEBPACK_PACKAGES_BEFORE=2026-12-16
 ZOD_REPO=https://github.com/colinhacks/zod
 ZOD_TAG=v3.23.8
 
@@ -327,6 +336,37 @@ capture_perf() {
   cp "$dir/cpu.perf.data" "$out"
 }
 
+# webpack records absolute paths, so it runs in a container, where the app is at
+# /src/todomvc on every machine.
+capture_webpack() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/javascript-webpack-$side"
+  mkdir -p "$dir" || return 1
+  fetch_asset "TodoMVC" \
+    "https://github.com/tastejs/todomvc/archive/$TODOMVC_REV.tar.gz" \
+    "$TODOMVC_SHA256" "$WORKDIR/todomvc.tar.gz" || return 1
+  cp "$WORKDIR/todomvc.tar.gz" "$assets/webpack-profile.config.mjs" "$dir/" \
+    || return 1
+
+  notice "Tracing TodoMVC's React build using webpack ($side)"
+  DOCKER_IMAGE="node:22.18.0" docker_capture "$dir" '
+      mkdir -p /src/todomvc
+      tar -xzf /out/todomvc.tar.gz -C /src/todomvc --strip-components 1
+      cd /src/todomvc/examples/react
+      # The repository contains a build, which webpack would compare its own to.
+      rm -r dist
+      npm install --no-save --no-audit --no-fund --ignore-scripts \
+        --before "$WEBPACK_PACKAGES_BEFORE" "webpack@$WEBPACK_VERSION" \
+        "terser-webpack-plugin@$TERSER_WEBPACK_PLUGIN_VERSION"
+      cp /out/webpack-profile.config.mjs ./
+      node node_modules/webpack/bin/webpack.js --config webpack-profile.config.mjs
+    ' -e WEBPACK_VERSION="${WEBPACK_VERSION[$side]}" \
+    -e TERSER_WEBPACK_PLUGIN_VERSION="$TERSER_WEBPACK_PLUGIN_VERSION" \
+    -e WEBPACK_PACKAGES_BEFORE="$WEBPACK_PACKAGES_BEFORE" || return 1
+
+  cp "$dir/events.json" "$out"
+}
+
 ensure_docker
 
 # Firefox writes a raw Gecko profile of addresses. The Firefox Profiler web app
@@ -421,6 +461,8 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/javascript.node.gc.$side.v8-trace.txt" \
     capture_node_trace_output "$side" --trace-gc-nvp --trace-opt \
     --trace-file-names
+  try emit "$GENERATED_INPUTS/javascript.webpack.$side.trace-event.json" \
+    capture_webpack "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu.$side.pprof" \
     capture_pprof_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu-lines.$side.pprof" \

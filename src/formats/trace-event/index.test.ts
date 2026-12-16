@@ -4,8 +4,13 @@ import {
   expectLogs,
   expectWarnings,
   ORIGIN_CANDIDATES_LOG,
+  profileTitles,
   summaryLines,
 } from '../../testing.ts'
+import {
+  makeV8CallFrame,
+  makeV8CpuProfileRoot,
+} from '../v8/cpu-profile/testing.ts'
 import { traceEventFormatSpec } from './index.ts'
 import {
   breakdownTables,
@@ -23,6 +28,14 @@ const hintedOriginLogs = (origin: string) => [
   `info: detected origin: ${origin}`,
   `debug: ${origin} is named by the format's metadata`,
 ]
+
+/** The cells of a row of one span that took {@link time}. */
+const oneSpanCells = (time: string) => ({
+  Time: time,
+  Count: `1`,
+  Mean: time,
+  Max: time,
+})
 
 describe(`matches`, () => {
   test(`accepts an array whose first element is an event`, () => {
@@ -109,6 +122,79 @@ describe(`convert`, () => {
           },
         ],
       ])
+    })
+
+    test(`ends the span sharing an end event's ID`, () => {
+      const md = convertTraceEvents([
+        { ph: `B`, name: `build`, id: 1, pid: 1, tid: 1, ts: 0 },
+        { ph: `B`, name: `resolve`, id: 2, pid: 1, tid: 1, ts: 1000 },
+        { ph: `E`, id: 2, pid: 1, tid: 1, ts: 4000 },
+        { ph: `E`, id: 1, pid: 1, tid: 1, ts: 10_000 },
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [
+          { '%': `100.0%`, ...oneSpanCells(`10.0ms`), Span: `build` },
+          { '%': `30.0%`, ...oneSpanCells(`3.0ms`), Span: `resolve` },
+        ],
+      ])
+    })
+
+    test(`makes a span async where one begun before it ends first`, () => {
+      const md = convertTraceEvents([
+        { ph: `B`, name: `build`, id: 1, pid: 1, tid: 1, ts: 0 },
+        { ph: `B`, name: `first`, id: 2, pid: 1, tid: 1, ts: 1000 },
+        { ph: `B`, name: `second`, id: 3, pid: 1, tid: 1, ts: 2000 },
+        { ph: `E`, id: 2, pid: 1, tid: 1, ts: 5000 },
+        { ph: `E`, id: 3, pid: 1, tid: 1, ts: 8000 },
+        { ph: `E`, id: 1, pid: 1, tid: 1, ts: 10_000 },
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [
+          { '%': `100.0%`, ...oneSpanCells(`10.0ms`), Span: `build` },
+          { '%': `40.0%`, ...oneSpanCells(`4.0ms`), Span: `first` },
+        ],
+      ])
+      expect(spanTables(md, `Elapsed time`)).toStrictEqual([
+        [{ ...oneSpanCells(`6.0ms`), Span: `second` }],
+      ])
+    })
+
+    test(`keeps the span around one that never ends on its thread`, () => {
+      const md = convertTraceEvents([
+        { ph: `B`, name: `build`, id: 1, pid: 1, tid: 1, ts: 0 },
+        { ph: `B`, name: `unended`, id: 2, pid: 1, tid: 1, ts: 1000 },
+        { ph: `E`, id: 1, pid: 1, tid: 1, ts: 10_000 },
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [{ '%': `100.0%`, ...oneSpanCells(`10.0ms`), Span: `build` }],
+      ])
+    })
+
+    test(`ends the innermost span of no ID where none shares the end event's`, () => {
+      const md = convertTraceEvents([
+        { ph: `B`, name: `task`, pid: 1, tid: 1, ts: 0 },
+        { ph: `E`, id: 7, pid: 1, tid: 1, ts: 2000 },
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [{ '%': `100.0%`, ...oneSpanCells(`2.0ms`), Span: `task` }],
+      ])
+    })
+
+    test(`skips an end event whose ID differs from the innermost span's`, () => {
+      const md = convertTraceEvents([
+        { ph: `B`, name: `task`, id: 1, pid: 1, tid: 1, ts: 0 },
+        { ph: `E`, id: 7, pid: 1, tid: 1, ts: 1000 },
+        { ph: `E`, id: 1, pid: 1, tid: 1, ts: 2000 },
+      ])
+
+      expect(spanTables(md, `Total time`)).toStrictEqual([
+        [{ '%': `100.0%`, ...oneSpanCells(`2.0ms`), Span: `task` }],
+      ])
+      expectWarnings([`warn: skipped 1 end event ending nothing begun`])
     })
 
     test(`nests a span in the one begun before it when both begin and end together`, () => {
@@ -892,6 +978,60 @@ describe(`convert`, () => {
       expect(instantTables(md)).toStrictEqual([
         [{ '%': `100.0%`, Count: `2`, Instant: `headers` }],
       ])
+    })
+  })
+
+  describe(`CpuProfile events`, () => {
+    test(`converts the V8 CPU profile to a call stack profile beside the trace`, () => {
+      const md = convertTraceEvents([
+        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 2000 },
+        {
+          ph: `I`,
+          name: `CpuProfile`,
+          pid: 1,
+          tid: 1,
+          ts: 2000,
+          args: {
+            data: {
+              cpuProfile: {
+                nodes: [
+                  makeV8CpuProfileRoot([2]),
+                  {
+                    id: 2,
+                    hitCount: 2,
+                    callFrame: makeV8CallFrame(`run`, `file:///a.js`),
+                  },
+                ],
+                startTime: 0,
+                endTime: 2000,
+              },
+            },
+          },
+        },
+      ])
+
+      expect(profileTitles(md)).toStrictEqual([`Trace`, `CPU profile`])
+      expect(summaryLines(md)).toStrictEqual([
+        `Recorded 1 event over 2.0ms.`,
+        `Spent 2.0ms over 2 samples (1.0ms per sample).`,
+      ])
+    })
+
+    test(`skips a profile of another shape`, () => {
+      const md = convertTraceEvents([
+        { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 2000 },
+        {
+          ph: `I`,
+          name: `CpuProfile`,
+          pid: 1,
+          tid: 1,
+          ts: 2000,
+          args: { data: { cpuProfile: { nodes: [] } } },
+        },
+      ])
+
+      expect(profileTitles(md)).toStrictEqual([`Trace`])
+      expectWarnings([`warn: skipped 1 CPU profile of another shape`])
     })
   })
 

@@ -4,8 +4,8 @@ The
 [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview)
 is the JSON trace format of Chromium's trace viewer. Chrome, Node.js, and the
 Dart VM write it, as do tools that trace their own work, such as Bazel, Clang,
-CMake, and the TypeScript compiler, and libraries that trace a program, such as
-VizTracer and the PyTorch profiler.
+CMake, the TypeScript compiler, and webpack, and libraries that trace a program,
+such as VizTracer and the PyTorch profiler.
 
 A file is an array of events, or an object whose `traceEvents` property is that
 array. Each event has a name, a phase, a timestamp in microseconds, and the
@@ -19,6 +19,9 @@ become its attributes.
 The function calls VizTracer records convert to a profile instead, which shows
 each function's time and calls, its callers and callees, and the call stacks it
 ran in. Any other events in the file convert to a trace beside it.
+
+A `CpuProfile` event, such as the one webpack writes, contains a V8 CPU profile.
+It converts to a call stack profile beside the trace.
 
 It supports a single trace per file.
 
