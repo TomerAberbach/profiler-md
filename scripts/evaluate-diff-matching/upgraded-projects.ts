@@ -265,6 +265,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`csharp:NEWTONSOFT_JSON_VERSION`, DOTNET_REASON],
   [`fsharp:ARGU_VERSION`, DOTNET_REASON],
   [`groovy:CODENARC_VERSION`, JVM_REASON],
+  [`java:GOOGLE_JAVA_FORMAT_VERSION`, TRACE_REASON],
   [`java:RENAISSANCE_VERSION`, JVM_REASON],
   [`java:TIKA_VERSION`, JVM_REASON],
   [`powershell:PESTER_VERSION`, `Profiler records no file of a function`],

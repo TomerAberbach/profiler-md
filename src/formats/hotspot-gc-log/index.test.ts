@@ -28,7 +28,14 @@ describe(`matches`, () => {
     [`a process ID and a thread ID`, `[7][8] ${pause}`],
     [`no decorators`, pause],
     [`a safepoint`, `[0.4s][info][safepoint] Leaving safepoint region`],
-    [`Native Image's format`, `[0.4s] GC(0) Pause Full GC (X) 1M->1M 1.000ms`],
+    [
+      `GraalVM Native Image's layout`,
+      `[0.824s] GC(0) Pause Full GC (Collect on allocation) 48.86M->26.77M 91.429ms`,
+    ],
+    [
+      `GraalVM Native Image's layout before GraalVM for JDK 22`,
+      `[0.802s] GC(0) Full GC (Collect on allocation) 48.62M->13.62M 211.635ms`,
+    ],
   ])(`accepts a log with %s`, (_, line) => {
     expect(hotspotGcLogFormatSpec.matches(encodeLines([line]))).toBe(true)
   })
@@ -919,6 +926,95 @@ describe(`convert`, () => {
             Mean: `5.0ms`,
             Max: `5.0ms`,
             Child: `Evacuate Collection Set`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test.each([`Pause Full GC`, `Full GC`])(
+    `reads a collection GraalVM Native Image titles %s among its verbose lines`,
+    title => {
+      const md = convertGcLog([
+        `[0.395s] GC(0) Using Serial GC`,
+        `[0.399s] GC(0)   Memory: 19969M`,
+        `[0.403s] GC(0)   GC policy: adaptive`,
+        `[0.424s] GC(0) Collect on allocation`,
+        `[0.515s] GC(0)   Eden: 48.50M->0.00M`,
+        `[0.530s] GC(0)   Old: 0.00M->25.25M`,
+        `[0.545s] GC(0) ${title} (Collect on allocation) 48.50M->25.25M 88.269ms`,
+      ])
+
+      expect(summaryTables(md)).toStrictEqual([
+        [
+          {
+            '%': `58.8%`,
+            Category: `Garbage collection pause`,
+            Count: `1`,
+            Time: `88.3ms`,
+          },
+        ],
+      ])
+      expect(
+        tablesBySubheading(md, [
+          THREAD_SPANS,
+          `Total time`,
+          `Longest instances`,
+        ]),
+      ).toStrictEqual({
+        'Pause Full GC': [
+          [
+            {
+              '%': `100.0%`,
+              Attributes: `cause=Collect on allocation, reclaimed=23.3 MiB`,
+              Start: `61.7ms`,
+              Time: `88.3ms`,
+            },
+          ],
+        ],
+      })
+      expect(tablesAt(md, [`Gauges`])).toStrictEqual([
+        [
+          {
+            First: `48.5 MiB`,
+            Gauge: `Heap used before collection`,
+            Last: `48.5 MiB`,
+            Max: `48.5 MiB at 61.7ms`,
+            Mean: `48.5 MiB`,
+            Min: `48.5 MiB at 61.7ms`,
+            Readings: `1`,
+            Trend: `········▄▄▄▄▄▄▄▄▄▄▄▄`,
+          },
+          {
+            First: `25.3 MiB`,
+            Gauge: `Heap used after collection`,
+            Last: `25.3 MiB`,
+            Max: `25.3 MiB at 150.0ms`,
+            Mean: `25.3 MiB`,
+            Min: `25.3 MiB at 150.0ms`,
+            Readings: `1`,
+            Trend: `···················▄`,
+          },
+        ],
+      ])
+    },
+  )
+
+  test(`reads a cause GraalVM Native Image ends with a space`, () => {
+    const md = convertGcLog([
+      `[0.545s] GC(0) Full GC (Heap Dump Initiated GC ) 48.50M->25.25M 88.269ms`,
+    ])
+
+    expect(
+      tablesBySubheading(md, [THREAD_SPANS, `Total time`, `Longest instances`]),
+    ).toStrictEqual({
+      'Pause Full GC': [
+        [
+          {
+            '%': `100.0%`,
+            Attributes: `cause=Heap Dump Initiated GC, reclaimed=23.3 MiB`,
+            Start: `0ms`,
+            Time: `88.3ms`,
           },
         ],
       ],

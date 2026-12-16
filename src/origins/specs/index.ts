@@ -18,6 +18,7 @@ import { jdkOriginSpec } from './jdk.ts'
 import { leanOriginSpec } from './lean.ts'
 import { memprofOriginSpec } from './memprof.ts'
 import { memrayOriginSpec } from './memray.ts'
+import { nativeImageOriginSpec } from './native-image.ts'
 import { nixOriginSpec } from './nix.ts'
 import { nodePprofOriginSpec } from './node-pprof.ts'
 import { nodeOriginSpec } from './node.ts'
@@ -75,6 +76,7 @@ export const originSpecs = [
   tachyonOriginSpec,
   cprofileOriginSpec,
   asyncProfilerOriginSpec,
+  nativeImageOriginSpec,
   jdkOriginSpec,
   dotnetTraceOriginSpec,
   eflambeOriginSpec,

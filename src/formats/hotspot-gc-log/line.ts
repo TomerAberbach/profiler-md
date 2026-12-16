@@ -105,7 +105,7 @@ export const isGcMessage = (message: string): boolean =>
   GC_MESSAGE.test(message)
 
 const GC_MESSAGE =
-  /^(?:GC\(\d+\) (?:[OYy]: )?(?:Pause |Concurrent |(?:Garbage|Major|Minor) Collection|Using )|Using (?:Serial|Parallel|G1|Shenandoah|Epsilon|The Z Garbage Collector|Concurrent Mark Sweep)$|Safepoint "\w+", Time since last: |Application time: \d+[.,]\d+ seconds$|Entering safepoint region: |Total time for which application threads were stopped: )/u
+  /^(?:GC\(\d+\) (?:[OYy]: )?(?:Pause |Concurrent |(?:Garbage|Major|Minor) Collection|(?:Full|Incremental) GC \(|Using )|Using (?:Serial|Parallel|G1|Shenandoah|Epsilon|The Z Garbage Collector|Concurrent Mark Sweep)$|Safepoint "\w+", Time since last: |Application time: \d+[.,]\d+ seconds$|Entering safepoint region: |Total time for which application threads were stopped: )/u
 
 /**
  * Matches the first message of a log written without decorators, which is the

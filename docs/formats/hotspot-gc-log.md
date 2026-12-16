@@ -25,6 +25,12 @@ can stall at once, so the category's time can exceed the log's duration.
 Shenandoah logs no line for a whole collection, so its pauses and phases are
 nested in no collection.
 
+A
+[GraalVM Native Image](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/MemoryManagement/)
+executable run with `-XX:+PrintGC` or `-XX:+VerboseGC` logs each collection in
+the same layout, with the uptime as its only decorator. The program stops for
+the whole of a collection, so each is one pause without phases.
+
 It supports a single trace per file.
 
 Files use the `.log` extension.

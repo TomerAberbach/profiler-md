@@ -28,6 +28,19 @@ declare -A TIKA_SHA256=(
 TIKA_DOCUMENT_URL="https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.odt"
 TIKA_DOCUMENT_SHA256="1fd30cb217f7a832dc3740ee3c79b435f578bd1e14adb0ca996f55578c666f71"
 
+# Consecutive google-java-format releases format Guava's sources. Google builds
+# each release's executable with GraalVM Native Image.
+declare -A GOOGLE_JAVA_FORMAT_VERSION=([base]="1.37.0" [current]="2.0.0")
+declare -A GOOGLE_JAVA_FORMAT_SHA256=(
+  [base]="e8c1c4ae92f5a86367500d78ff0d09ad12bf8ad213fa35b372468fcabf281bd3"
+  [current]="3193ae2e3a32634a45effc9f575005e7adf202699ab4d9d6488ff1a715588d10"
+)
+GUAVA_VERSION="33.8.0-jre"
+GUAVA_SHA256="4f183ff540044f5ce4f9c1084888510632dfac2953ced0da45760bc74d99f4ca"
+
+# The default maximum is a share of the machine's memory.
+NATIVE_IMAGE_MAX_HEAP=256m
+
 # Extracting the document once takes about a second, most of it JVM startup.
 TIKA_REPETITIONS=100
 
@@ -113,11 +126,46 @@ run_jvm_workload() {
     --scratch-base "$WORKDIR" -r "$repetitions" fj-kmeans
 }
 
+# capture_fn for emit: $1=out  $2=side
+capture_native_image_gc_log() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/java-native-image-$side"
+  local version="${GOOGLE_JAVA_FORMAT_VERSION[$side]}"
+  local assets="$REPO/scripts/inputs/assets/java"
+  local executable="$assets/google-java-format-$version"
+  local sources="$assets/guava-$GUAVA_VERSION-sources.jar"
+  fetch_asset "google-java-format $version executable" \
+    "https://github.com/google/google-java-format/releases/download/v$version/google-java-format_linux-arm64" \
+    "${GOOGLE_JAVA_FORMAT_SHA256[$side]}" "$executable" || return 1
+  fetch_asset "Guava $GUAVA_VERSION sources" \
+    "https://repo1.maven.org/maven2/com/google/guava/guava/$GUAVA_VERSION/guava-$GUAVA_VERSION-sources.jar" \
+    "$GUAVA_SHA256" "$sources" || return 1
+  mkdir -p "$dir/guava" || return 1
+  cp "$executable" "$dir/google-java-format" || return 1
+  unzip -qo "$sources" '*.java' -d "$dir/guava" || return 1
+
+  notice "Logging the garbage collections of google-java-format's native image ($side)"
+  docker_capture "$dir" '
+      cp /out/google-java-format /usr/local/bin/
+      chmod +x /usr/local/bin/google-java-format
+      find /out/guava -name "*.java" | sort >/tmp/sources
+      google-java-format -Xmx"$NATIVE_IMAGE_MAX_HEAP" -XX:+PrintGC \
+        @/tmp/sources >/dev/null 2>/out/gc.log
+    ' -e NATIVE_IMAGE_MAX_HEAP="$NATIVE_IMAGE_MAX_HEAP" || return 1
+
+  mv "$dir/gc.log" "$out"
+}
+
 emit_jvm_captures
 JVM_WORKLOAD="Apache Tika"
 for side in base current; do
   try emit "$GENERATED_INPUTS/java.jdk.cpu-xml.$side.jfr" \
     capture_jdk_jfr "$side" cpu-xml "${JDK_JFR_OPTS[cpu]}"
+done
+ensure_docker
+for side in base current; do
+  try emit "$GENERATED_INPUTS/java.native-image.$side.gc.log" \
+    capture_native_image_gc_log "$side"
 done
 verify_pairs
 

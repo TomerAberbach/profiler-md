@@ -232,7 +232,9 @@ const splitTitle = (
     name = name.slice(0, failure.index)
   }
   const causeStart = name.lastIndexOf(` (`)
-  let cause: string | undefined = name.slice(causeStart + 2, -1)
+  // GraalVM for JDK 21 to 23 ends a cause with a space:
+  // https://github.com/oracle/graal/blob/jdk-23.0.2/substratevm/src/com.oracle.svm.core/src/com/oracle/svm/core/heap/GCCause.java
+  let cause: string | undefined = name.slice(causeStart + 2, -1).trimEnd()
   if (causeStart !== -1 && name.endsWith(`)`) && CAUSES.has(cause)) {
     name = name.slice(0, causeStart)
   } else {
@@ -240,7 +242,7 @@ const splitTitle = (
   }
 
   return {
-    name,
+    name: UNPREFIXED_PAUSE.test(name) ? `Pause ${name}` : name,
     cause,
     attributes,
     duration: duration?.groups,
@@ -287,8 +289,19 @@ const NOT_TITLE =
 const WORKER = /#\d+\)$| task \(\d+\)$/u
 
 /**
- * Every cause a collection can have, from JDK 9 to 27. See
- * https://github.com/openjdk/jdk/blob/jdk-27%2B35/src/hotspot/share/gc/shared/gcCause.cpp.
+ * The titles GraalVM for JDK 21 writes for what later versions title
+ * `Pause Full GC` and `Pause Incremental GC`. See
+ * https://github.com/oracle/graal/blob/jdk-21.0.2/substratevm/src/com.oracle.svm.core.genscavenge/src/com/oracle/svm/core/genscavenge/GCImpl.java.
+ */
+const UNPREFIXED_PAUSE = /^(?:Full|Incremental) GC$/u
+
+/**
+ * Every cause a collection can have, from JDK 9 to 27 and in GraalVM Native
+ * Image. See
+ * https://github.com/openjdk/jdk/blob/jdk-27%2B35/src/hotspot/share/gc/shared/gcCause.cpp,
+ * https://github.com/oracle/graal/blob/jdk-25.0.2/substratevm/src/com.oracle.svm.core/src/com/oracle/svm/core/heap/GCCause.java,
+ * and
+ * https://github.com/oracle/graal/blob/jdk-25.0.2/substratevm/src/com.oracle.svm.core.genscavenge/src/com/oracle/svm/core/genscavenge/GenScavengeGCCause.java.
  */
 const CAUSES: ReadonlySet<string> = new Set([
   `Allocation Failure`,
@@ -302,9 +315,11 @@ const CAUSES: ReadonlySet<string> = new Set([
   `CMS Initial Mark`,
   `CodeCache GC Aggressive`,
   `CodeCache GC Threshold`,
+  `Collect on allocation`,
   `Concurrent GC`,
   `Diagnostic Command`,
   `Ergonomics`,
+  `Forced GC in unit test`,
   `Full GC for -Xshare:dump`,
   `FullGCAlot`,
   `G1 Compaction Pause`,
@@ -316,6 +331,7 @@ const CAUSES: ReadonlySet<string> = new Set([
   `Heap Dump Initiated GC`,
   `Heap Inspection Initiated GC`,
   `High Usage`,
+  `Hinted GC`,
   `Humongous Allocation Failure`,
   `JvmtiEnv ForceGarbageCollection`,
   `Metadata GC Clear Soft References`,
@@ -328,6 +344,7 @@ const CAUSES: ReadonlySet<string> = new Set([
   `Stopping VM`,
   `System.gc()`,
   `Tenured Generation Full`,
+  `Test GC in deoptimizer`,
   `Timer`,
   `Update Allocation Context Stats`,
   `Upgrade To Full GC`,
@@ -336,6 +353,7 @@ const CAUSES: ReadonlySet<string> = new Set([
   `WhiteBox Initiated Full GC`,
   `WhiteBox Initiated Run to Breakpoint`,
   `WhiteBox Initiated Young GC`,
+  `java.lang.System.gc()`,
   `unknown GCCause`,
 ])
 
