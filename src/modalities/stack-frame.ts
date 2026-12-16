@@ -204,9 +204,10 @@ export class StackFrameTable {
  * normalization changed the name, because such a frame has no function name.
  *
  * Unrelated profilers converged on this idiom (e.g. Excimer, rbspy), so it
- * applies to every origin and format. Only a file reference qualifies, because
- * a function can share its logical reference's name, like a method named after
- * its class or module.
+ * applies to every origin and format. Only a file reference qualifies,
+ * because a function can share its logical reference's name, like a method named
+ * after its class or module. A reference normalization dropped or moved into a
+ * logical reference was no file, so it says nothing about the name.
  */
 const dropLocationName = (
   frame: StackFrame,
@@ -216,7 +217,8 @@ const dropLocationName = (
   frame.name !== undefined &&
   frame.definition?.type === `file` &&
   frame.name === frame.definition.urlOrPath &&
-  normalized.name === frame.name
+  normalized.name === frame.name &&
+  normalized.definition?.type === `file`
     ? { ...normalized, name: undefined }
     : normalized
 

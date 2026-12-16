@@ -10,15 +10,19 @@ import type { OriginSpec } from '../spec.ts'
  * Its collapsed stacks pack each frame's location into the name as
  * `file:func:line` (e.g. `script.py:main:10`), unlike py-spy's
  * `func (file:line)`. Both observe CPython, so they share standard-library and
- * installed-package categorization.
+ * installed-package categorization. Its pstats files store each location
+ * separately.
  */
 export const tachyonOriginSpec = {
   id: `tachyon`,
-  formats: [`collapsed`, `firefox-processed-profile`],
+  formats: [`collapsed`, `firefox-processed-profile`, `pstats`],
   isMarkerEntry: entry => isTachyonStackFrame(entry.name),
   isOriginHint: hint => hint === `Tachyon Sampling Profiler`,
   categorizeEntry: entry =>
     syntheticFrameCategory(entry) ?? categorizeCPythonEntry(entry),
+  // Every stretch of non-Python code is one function, so its arcs would join the
+  // Python functions before and after any of them into one recursion cycle.
+  hasRuntimeInsertedArcs: ({ name }) => name === NATIVE_LABEL,
   normalizeStackFrame: (input, format) => {
     if (format === `firefox-processed-profile`) {
       return normalizeGeckoStackFrame(input)
@@ -62,6 +66,8 @@ const TACHYON_FRAME =
 
 const normalizePackedStackFrame = packedLocationNormalizer(TACHYON_FRAME)
 
+const NATIVE_LABEL = `(native)`
+
 /**
  * The label for each "special" frame tachyon writes without a file or line:
  * the `<GC>` leaf of a sample taken while the interpreter was collecting
@@ -72,7 +78,7 @@ const normalizePackedStackFrame = packedLocationNormalizer(TACHYON_FRAME)
  */
 const SPECIAL_FRAME_LABELS: ReadonlyMap<string, string> = new Map([
   [`<GC>`, `(garbage collector)`],
-  [`<native>`, `(native)`],
+  [`<native>`, NATIVE_LABEL],
 ])
 
 /**

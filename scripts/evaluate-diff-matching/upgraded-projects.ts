@@ -129,8 +129,9 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
     download: githubDownload(`NixOS/nixpkgs`),
   },
   {
+    // Building Black writes `src/_black_version.py`, which the repository lacks.
     name: `black`,
-    path: /^\/src\/black\/(?<path>src\/.+\.py)$/u,
+    path: /^\/src\/black\/(?<path>src\/(?:black|blackd|blib2to3)\/.+\.py)$/u,
     script: `python`,
     pin: `BLACK_VERSION`,
     download: githubDownload(`psf/black`),

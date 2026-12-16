@@ -4,17 +4,17 @@ import { categorizeCPythonEntry } from '../cpython.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
- * Pyinstrument, a Python sampling profiler whose speedscope export stores each
- * frame's location separately and records the function's definition line, so
+ * Pyinstrument, a Python sampling profiler whose exports store each
+ * frame's location separately and record the function's definition line, so
  * the line needs no reinterpreting.
  *
  * A `[self]` frame appears only when a run leaves it beside sibling calls, so
  * detection also relies on the speedscope parser's origin hint from the file's
- * `exporter` field.
+ * `exporter` field, and the pstats parser's from its missing call counts.
  */
 export const pyinstrumentOriginSpec = {
   id: `pyinstrument`,
-  formats: [`speedscope`],
+  formats: [`pstats`, `speedscope`],
   isMarkerEntry: entry =>
     isSelfTimeFrame(entry.name) || builtInCategory(entry) !== undefined,
   categorizeEntry: entry =>

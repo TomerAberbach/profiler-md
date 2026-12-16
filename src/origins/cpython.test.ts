@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { categorizeCPythonEntry } from './cpython.ts'
+import { categorizeCPythonEntry, cpythonMatchEntry } from './cpython.ts'
 import { relativeEntry } from './testing.ts'
 
 describe(`categorizeCPythonEntry`, () => {
@@ -43,5 +43,23 @@ describe(`categorizeCPythonEntry`, () => {
 
   test(`a source outside the interpreter and its packages is ours`, () => {
     expect(categorizeCPythonEntry(relativeEntry(`f`, `script.py`))).toBe(`ours`)
+  })
+})
+
+describe(`cpythonMatchEntry`, () => {
+  test.each([
+    [
+      `<built-in method __new__ of type object at 0x942fc8>`,
+      `<built-in method __new__ of type object>`,
+    ],
+    [`<function Random.seed at 0xffff8593b240>`, `<function Random.seed>`],
+  ])(`strips the address from %s`, (name, expected) => {
+    expect(cpythonMatchEntry({ name })).toStrictEqual({ name: expected })
+  })
+
+  test(`matches a name with no address by itself`, () => {
+    expect(
+      cpythonMatchEntry({ name: `<built-in method builtins.len>` }),
+    ).toBeUndefined()
   })
 })

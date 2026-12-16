@@ -294,15 +294,16 @@ Log levels:
 Formats:
   callgrind, collapsed, dhat, firefox-processed-profile, gcdump, ghc-eventlog,
   ghc-json-profile, hotspot-gc-log, hprof, jfr, jsc-heap-snapshot, massif,
-  memray, nettrace, perf, pprof, sample, speedscope, systing, trace-event,
-  v8-cpu-profile, v8-heap-profile, v8-heap-snapshot, webkit-timeline-recording
+  memray, nettrace, perf, pprof, pstats, sample, speedscope, systing,
+  trace-event, v8-cpu-profile, v8-heap-profile, v8-heap-snapshot,
+  webkit-timeline-recording
 
 Origins:
-  async-profiler, bun, chrome, clang, deno, dhat-rs, dotnet-gcdump,
+  async-profiler, bun, chrome, clang, cprofile, deno, dhat-rs, dotnet-gcdump,
   dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, memray,
-  nix, node, node-pprof, perf, pprof-jl, pprof-rs, profile-jl, py-spy,
+  nix, node, node-pprof, perf, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
   pyinstrument, rbspy, safari, sample, samply, simpleperf, systing, tachyon,
-  tsc, unknown, valgrind, vernier, wasmtime
+  tsc, unknown, valgrind, vernier, wasmtime, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -431,7 +432,7 @@ generate and read it.
 <td align="center" width="25%"><br /><a href="docs/languages/julia.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/julia/julia-original.svg" alt="Julia" width="40" height="40" /><br /><b>Julia</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/v8-heap-snapshot.md">V8&nbsp;heap&nbsp;snapshot</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/nix.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nixos/nixos-original.svg" alt="Nix" width="40" height="40" /><br /><b>Nix</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="40" height="40" /><br /><b>PHP</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="40" height="40" /><br /><b>Python</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/memray.md">memray</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="40" height="40" /><br /><b>Python</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/memray.md">memray</a> · <a href="docs/formats/pstats.md">pstats</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
 </tr>
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="40" height="40" /><br /><b>Ruby</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
@@ -447,7 +448,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 179 examples</b></summary>
+<summary><b>Browse 185 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -596,7 +597,7 @@ the diff between them.
 <tr><td>Excimer wall (max depth 16)</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall-maxdepth-16.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Excimer wall</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/php.excimer.wall.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>Excimer wall (max depth 16)</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/php.excimer.wall-maxdepth-16.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.diff.speedscope.json.md">diff</a></td></tr>
-<tr><td rowspan="20" align="center"><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="32" height="32" /><br /><sub><b>Python</b></sub></a></td><td>py-spy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.collapsed.md">diff</a></td></tr>
+<tr><td rowspan="26" align="center"><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="32" height="32" /><br /><sub><b>Python</b></sub></a></td><td>py-spy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy function</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.function.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy native</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.native.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy wall</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.wall.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.wall.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.wall.diff.collapsed.md">diff</a></td></tr>
@@ -612,6 +613,12 @@ the diff between them.
 <tr><td>memray native</td><td><a href="docs/formats/memray.md">memray</a></td><td><a href="examples/output/python.memray.native.base.memray.bin.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.native.current.memray.bin.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.native.diff.memray.bin.md">diff</a></td></tr>
 <tr><td>memray Python 3.10</td><td><a href="docs/formats/memray.md">memray</a></td><td><a href="examples/output/python.memray.py310.base.memray.bin.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.py310.current.memray.bin.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.py310.diff.memray.bin.md">diff</a></td></tr>
 <tr><td>memray v13</td><td><a href="docs/formats/memray.md">memray</a></td><td><a href="examples/output/python.memray.v13.base.memray.bin.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.v13.current.memray.bin.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.memray.v13.diff.memray.bin.md">diff</a></td></tr>
+<tr><td>cProfile</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.cprofile.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.cprofile.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.cprofile.diff.pstats.md">diff</a></td></tr>
+<tr><td>profile</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.profile.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.profile.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.profile.diff.pstats.md">diff</a></td></tr>
+<tr><td>pyinstrument</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.pyinstrument.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.diff.pstats.md">diff</a></td></tr>
+<tr><td>tachyon native</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.tachyon.native.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.tachyon.native.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.tachyon.native.diff.pstats.md">diff</a></td></tr>
+<tr><td>tachyon wall</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.tachyon.wall.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.tachyon.wall.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.tachyon.wall.diff.pstats.md">diff</a></td></tr>
+<tr><td>yappi</td><td><a href="docs/formats/pstats.md">pstats</a></td><td><a href="examples/output/python.yappi.base.pstats.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.yappi.current.pstats.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.yappi.diff.pstats.md">diff</a></td></tr>
 <tr><td>py-spy CPU</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.py-spy.cpu.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>py-spy function</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.py-spy.function.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>py-spy native</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.py-spy.native.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.diff.speedscope.json.md">diff</a></td></tr>

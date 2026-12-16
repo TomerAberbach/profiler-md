@@ -87,7 +87,7 @@ python -m profiling.sampling run --mode exception --collapsed -o exception.colla
 
 [pyinstrument](https://github.com/joerick/pyinstrument) samples the call stack
 from inside the interpreter, so it needs no ptrace access. Its speedscope
-renderer writes a format this tool reads.
+renderer keeps the call stacks.
 
 ```sh
 # Profile a script
@@ -107,6 +107,63 @@ export covers only the imports. `--show-all` can trim the run the same way.
 
 By default the export keeps the frames above 1% of the total and folds the rest
 into the self time of the frame that called them.
+
+## Call tracing
+
+Times every function call instead of sampling. Useful for exact call counts and
+for short programs. Tracing slows a program several times and adds its cost to
+each call, so a function called many times looks slower than it is.
+
+### cProfile
+
+[`cProfile`](https://docs.python.org/3/library/profile.html) ships with Python,
+and measures wall-clock time. Python 3.15 also names it `profiling.tracing`.
+
+#### CLI
+
+```sh
+# Profile a script
+python -m cProfile -o profile.pstats script.py
+
+# Profile a module, as `python -m` would run it
+python -m cProfile -o profile.pstats -m black file.py
+```
+
+#### Programmatic API
+
+```py
+import cProfile
+
+with cProfile.Profile() as profiler:
+    main()
+profiler.dump_stats("profile.pstats")
+```
+
+### yappi
+
+[yappi](https://github.com/sumerc/yappi) traces every thread of the program, and
+names a method with its class. It measures CPU time unless `-c wall` is set.
+
+#### CLI
+
+```sh
+# Profile a script, including the C functions it calls
+yappi -b -o profile.pstats script.py
+```
+
+#### Programmatic API
+
+```py
+import yappi
+
+yappi.start(builtins=True)
+main()
+yappi.stop()
+yappi.get_func_stats().save("profile.pstats", type="pstat")
+```
+
+Pass `-b` or `builtins=True`, because the time C functions take is otherwise
+missing from the program's total.
 
 ## Call stack dump
 
@@ -138,30 +195,30 @@ py-spy dump --pid <pid> --locals
 
 ## Tachyon CLI flags
 
-| Flag                     | Default | Description                                                           |
-| ------------------------ | ------- | --------------------------------------------------------------------- |
-| `--collapsed`            | off     | Write collapsed stacks instead of the default `pstats` output         |
-| `-o` / `--output`        | —       | Output file path                                                      |
-| `-r` / `--sampling-rate` | `1khz`  | Samples per second                                                    |
-| `-d` / `--duration`      | —       | Duration in seconds (default: until the program exits)                |
-| `--mode`                 | `wall`  | What to sample: `wall`, `cpu`, `gil`, or `exception`                  |
-| `-a` / `--all-threads`   | off     | Sample every thread instead of the main thread                        |
-| `--native`               | off     | Include a `<native>` frame where the interpreter runs non-Python code |
-| `--no-gc`                | off     | Omit the `<GC>` frames garbage collection adds                        |
-| `--subprocesses`         | off     | Also profile subprocesses of the target                               |
+| Flag                     | Default | Description                                                                                |
+| ------------------------ | ------- | ------------------------------------------------------------------------------------------ |
+| `--collapsed`            | off     | Write collapsed stacks instead of the default `pstats` output, which stores no call stacks |
+| `-o` / `--output`        | —       | Output file path                                                                           |
+| `-r` / `--sampling-rate` | `1khz`  | Samples per second                                                                         |
+| `-d` / `--duration`      | —       | Duration in seconds (default: until the program exits)                                     |
+| `--mode`                 | `wall`  | What to sample: `wall`, `cpu`, `gil`, or `exception`                                       |
+| `-a` / `--all-threads`   | off     | Sample every thread instead of the main thread                                             |
+| `--native`               | off     | Include a `<native>` frame where the interpreter runs non-Python code                      |
+| `--no-gc`                | off     | Omit the `<GC>` frames garbage collection adds                                             |
+| `--subprocesses`         | off     | Also profile subprocesses of the target                                                    |
 
 ## pyinstrument CLI flags
 
-| Flag                  | Default   | Description                                                   |
-| --------------------- | --------- | ------------------------------------------------------------- |
-| `-r` / `--renderer`   | see below | Output format. `speedscope` writes the format this tool reads |
-| `-o` / `--outfile`    | —         | Output file path                                              |
-| `-m`                  | —         | Run a library module as a script                              |
-| `-i` / `--interval`   | `0.001`   | Minimum seconds between stack samples                         |
-| `--show-all`          | off       | Keep every frame, including the standard library's            |
-| `--hide`              | —         | Glob matching the file paths whose frames to hide             |
-| `-t` / `--timeline`   | off       | Keep call ordering instead of condensing repeated calls       |
-| `--use-timing-thread` | off       | Time the sampling interval on a separate thread               |
+| Flag                  | Default   | Description                                                             |
+| --------------------- | --------- | ----------------------------------------------------------------------- |
+| `-r` / `--renderer`   | see below | Output format. Use `speedscope`, because `pstats` stores no call stacks |
+| `-o` / `--outfile`    | —         | Output file path                                                        |
+| `-m`                  | —         | Run a library module as a script                                        |
+| `-i` / `--interval`   | `0.001`   | Minimum seconds between stack samples                                   |
+| `--show-all`          | off       | Keep every frame, including the standard library's                      |
+| `--hide`              | —         | Glob matching the file paths whose frames to hide                       |
+| `-t` / `--timeline`   | off       | Keep call ordering instead of condensing repeated calls                 |
+| `--use-timing-thread` | off       | Time the sampling interval on a separate thread                         |
 
 Without `-r`, pyinstrument picks the renderer from the `-o` filename's
 extension, and writes text when there is no `-o`.

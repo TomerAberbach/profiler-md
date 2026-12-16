@@ -4,13 +4,14 @@ import { ByteCursor, ByteCursorEndError } from './byte-cursor.ts'
 const cursorOver = (...bytes: number[]): ByteCursor =>
   new ByteCursor(Uint8Array.from(bytes))
 
-describe(`fixed-width integers`, () => {
+describe(`fixed-width numbers`, () => {
   test.each([
     [`uint8`, [0xff], 255],
     [`uint16`, [0x01, 0x80], 0x80_01],
     [`int32`, [0xff, 0xff, 0xff, 0xff], -1],
     [`uint32`, [0xff, 0xff, 0xff, 0xff], 2 ** 32 - 1],
     [`float32`, [0, 0, 0x20, 0x40], 2.5],
+    [`float64`, [0, 0, 0, 0, 0, 0, 0x04, 0x40], 2.5],
     [`int64`, [1, 0, 0, 0, 1, 0, 0, 0], 2 ** 32 + 1],
     [`int64`, [0xfe, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff], -2],
   ] as const)(`%s reads %j as %i`, (read, bytes, expected) => {
