@@ -55,6 +55,58 @@ describe(`summary`, () => {
     expect(summaryLines(md)).toStrictEqual([`Recorded 1 event.`])
   })
 
+  test(`states each side's reading count when neither side has an event`, () => {
+    const md = traceDiffMd(
+      makeAggregatedTrace([
+        reading(`heap`, 10, { time: 0 }),
+        reading(`heap`, 20, { time: 100 }),
+      ]),
+      makeAggregatedTrace([
+        reading(`heap`, 10, { time: 0 }),
+        reading(`heap`, 20, { time: 100 }),
+        reading(`stack`, 5, { time: 150 }),
+      ]),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([
+      `Recorded 2 → 3 readings (+1, +50.0%) over 100.0ms → 150.0ms (+50.00ms, +50.0%).`,
+    ])
+  })
+
+  test(`states no duration for readings that are untimed`, () => {
+    const md = traceDiffMd(
+      makeAggregatedTrace([reading(`heap`, 10), reading(`heap`, 20)]),
+      makeAggregatedTrace([reading(`heap`, 10), reading(`heap`, 30)]),
+    )
+
+    expect(summaryLines(md)).toStrictEqual([`Recorded 2 readings.`])
+  })
+
+  test.each([
+    {
+      side: `current`,
+      base: [reading(`heap`, 10)],
+      current: [reading(`heap`, 10), instant(`mark`)],
+      expected: `Recorded 0 → 1 event (+1, new).`,
+    },
+    {
+      side: `base`,
+      base: [reading(`heap`, 10), instant(`mark`)],
+      current: [reading(`heap`, 10)],
+      expected: `Recorded 1 → 0 events (-1, removed).`,
+    },
+  ])(
+    `counts events when only the $side side has any`,
+    ({ base, current, expected }) => {
+      const md = traceDiffMd(
+        makeAggregatedTrace(base),
+        makeAggregatedTrace(current),
+      )
+
+      expect(summaryLines(md)).toStrictEqual([expected])
+    },
+  )
+
   test(`diffs each category and each thread`, () => {
     const md = traceDiffMd(
       makeAggregatedTrace(

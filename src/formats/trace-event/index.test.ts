@@ -593,7 +593,9 @@ describe(`convert`, () => {
         { ph: `C`, name: `queue`, pid: 1, ts: 4000, args: { length: 4 } },
       ])
 
-      expect(summaryLines(md)).toStrictEqual([`Recorded 0 events over 4.0ms.`])
+      expect(summaryLines(md)).toStrictEqual([
+        `Recorded 3 readings over 4.0ms.`,
+      ])
       // The mean weighs 2 for 1ms and 8 for 3ms.
       expect(gaugeTables(md)).toStrictEqual([
         [
