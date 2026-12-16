@@ -222,7 +222,7 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
   },
 ]
 
-const DOTNET_TRACE_REASON = `dotnet-trace records namespaces and classes, which identify no file`
+const DOTNET_REASON = `the .NET profilers record class and assembly names, which identify no file`
 const JVM_REASON = `the JVM profilers record class names, which identify no file`
 
 /**
@@ -238,8 +238,8 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   ],
   [`javascript:SHARP_VERSION`, `perf records addresses, which have no line`],
   [`elixir:JASON_PIN`, `eflambe records module names, which identify no file`],
-  [`csharp:NEWTONSOFT_JSON_VERSION`, DOTNET_TRACE_REASON],
-  [`fsharp:ARGU_VERSION`, DOTNET_TRACE_REASON],
+  [`csharp:NEWTONSOFT_JSON_VERSION`, DOTNET_REASON],
+  [`fsharp:ARGU_VERSION`, DOTNET_REASON],
   [`groovy:CODENARC_VERSION`, JVM_REASON],
   [`java:RENAISSANCE_VERSION`, JVM_REASON],
   [`java:TIKA_VERSION`, JVM_REASON],

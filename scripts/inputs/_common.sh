@@ -357,6 +357,23 @@ fresh_run_dir() {
   cp "$@" "$dir/"
 }
 
+# dump_dotnet_heap <out> <app_dll>
+#   Dumps the heap of a .NET program once it prints a line starting with
+#   `ready`, and then ends the program.
+dump_dotnet_heap() {
+  local out=$1 app_dll=$2 log="$WORKDIR/dotnet-heap.log" pid result=0
+  dotnet "$app_dll" >"$log" &
+  pid=$!
+  until grep -q ^ready "$log"; do
+    kill -0 "$pid" || return 1
+    sleep 0.1
+  done
+  dotnet-gcdump collect --process-id "$pid" --output "$out" || result=1
+  kill "$pid"
+  wait "$pid" || true
+  return "$result"
+}
+
 # Wrap each capture in `try`, so a failing capture sets `status`, which the
 # script exits with, instead of aborting the script under set -e. A function
 # `try` calls runs in a `||` context, where set -e is off, so guard each of its

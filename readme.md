@@ -292,17 +292,17 @@ Log levels:
   none, error, warn, info, debug
 
 Formats:
-  callgrind, collapsed, dhat, firefox-processed-profile, ghc-eventlog,
+  callgrind, collapsed, dhat, firefox-processed-profile, gcdump, ghc-eventlog,
   ghc-json-profile, hotspot-gc-log, hprof, jfr, jsc-heap-snapshot, massif,
   memray, nettrace, perf, pprof, speedscope, systing, trace-event,
   v8-cpu-profile, v8-heap-profile, v8-heap-snapshot, webkit-timeline-recording
 
 Origins:
-  async-profiler, bun, chrome, clang, deno, dhat-rs, dotnet-trace, eflambe,
-  excimer, firefox, ghc, go, gperftools, jdk, memray, nix, node, node-pprof,
-  perf, pprof-jl, pprof-rs, profile-jl, py-spy, pyinstrument, rbspy, safari,
-  samply, simpleperf, systing, tachyon, tsc, unknown, valgrind, vernier,
-  wasmtime
+  async-profiler, bun, chrome, clang, deno, dhat-rs, dotnet-gcdump,
+  dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, memray,
+  nix, node, node-pprof, perf, pprof-jl, pprof-rs, profile-jl, py-spy,
+  pyinstrument, rbspy, safari, samply, simpleperf, systing, tachyon, tsc,
+  unknown, valgrind, vernier, wasmtime
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -417,7 +417,7 @@ generate and read it.
 <table>
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40" /><br /><b>C⁠/⁠C++</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/massif.md">Massif</a> · <a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="40" height="40" /><br /><b>C#⁠/⁠F#</b></a><br /><sub><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="40" height="40" /><br /><b>C#⁠/⁠F#</b></a><br /><sub><a href="docs/formats/gcdump.md">.NET&nbsp;GC&nbsp;dump</a> · <a href="docs/formats/nettrace.md">.NET&nbsp;trace</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/elixir.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" alt="Elixir" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/erlang/erlang-original.svg" alt="Erlang" width="40" height="40" /><br /><b>Elixir⁠/⁠Erlang</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/fortran.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fortran/fortran-original.svg" alt="Fortran" width="40" height="40" /><br /><b>Fortran</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
 </tr>
@@ -447,7 +447,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 174 examples</b></summary>
+<summary><b>Browse 176 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -473,7 +473,9 @@ the diff between them.
 <tr><td>C systing CPU</td><td><a href="docs/formats/systing.md">systing</a></td><td><a href="examples/output/c.systing.cpu.base.systing.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.systing.cpu.current.systing.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.systing.cpu.diff.systing.md">diff</a></td></tr>
 <tr><td>C Clang</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/c.clang.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.clang.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.clang.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td>C++ Clang</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/cpp.clang.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.clang.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.clang.diff.trace-event.json.md">diff</a></td></tr>
-<tr><td rowspan="6" align="center"><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="32" height="32" /><br /><sub><b>C#⁠/⁠F#</b></sub></a></td><td>C# dotnet-trace</td><td><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a></td><td><a href="examples/output/csharp.dotnet-trace.base.nettrace.md">base</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.current.nettrace.md">current</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.diff.nettrace.md">diff</a></td></tr>
+<tr><td rowspan="8" align="center"><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="32" height="32" /><br /><sub><b>C#⁠/⁠F#</b></sub></a></td><td>C# dotnet-gcdump</td><td><a href="docs/formats/gcdump.md">.NET&nbsp;GC&nbsp;dump</a></td><td><a href="examples/output/csharp.dotnet-gcdump.base.gcdump.md">base</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-gcdump.current.gcdump.md">current</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-gcdump.diff.gcdump.md">diff</a></td></tr>
+<tr><td>F# dotnet-gcdump</td><td><a href="docs/formats/gcdump.md">.NET&nbsp;GC&nbsp;dump</a></td><td><a href="examples/output/fsharp.dotnet-gcdump.base.gcdump.md">base</a>&nbsp;·&nbsp;<a href="examples/output/fsharp.dotnet-gcdump.current.gcdump.md">current</a>&nbsp;·&nbsp;<a href="examples/output/fsharp.dotnet-gcdump.diff.gcdump.md">diff</a></td></tr>
+<tr><td>C# dotnet-trace</td><td><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a></td><td><a href="examples/output/csharp.dotnet-trace.base.nettrace.md">base</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.current.nettrace.md">current</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.diff.nettrace.md">diff</a></td></tr>
 <tr><td>C# dotnet-trace alloc</td><td><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a></td><td><a href="examples/output/csharp.dotnet-trace.alloc.base.nettrace.md">base</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.alloc.current.nettrace.md">current</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.alloc.diff.nettrace.md">diff</a></td></tr>
 <tr><td>C# dotnet-trace CPU (Linux)</td><td><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a></td><td><a href="examples/output/csharp.dotnet-trace.collect-linux.base.nettrace.md">base</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.collect-linux.current.nettrace.md">current</a>&nbsp;·&nbsp;<a href="examples/output/csharp.dotnet-trace.collect-linux.diff.nettrace.md">diff</a></td></tr>
 <tr><td>F# dotnet-trace</td><td><a href="docs/formats/nettrace.md">.NET&nbsp;trace</a></td><td><a href="examples/output/fsharp.dotnet-trace.base.nettrace.md">base</a>&nbsp;·&nbsp;<a href="examples/output/fsharp.dotnet-trace.current.nettrace.md">current</a>&nbsp;·&nbsp;<a href="examples/output/fsharp.dotnet-trace.diff.nettrace.md">diff</a></td></tr>

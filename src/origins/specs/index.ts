@@ -4,6 +4,7 @@ import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
 import { denoOriginSpec } from './deno.ts'
 import { dhatRsOriginSpec } from './dhat-rs.ts'
+import { dotnetGcdumpOriginSpec } from './dotnet-gcdump.ts'
 import { dotnetTraceOriginSpec } from './dotnet-trace.ts'
 import { eflambeOriginSpec } from './eflambe.ts'
 import { excimerOriginSpec } from './excimer.ts'
@@ -70,6 +71,7 @@ export const originSpecs = [
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,
   clangOriginSpec,
+  dotnetGcdumpOriginSpec,
   tscOriginSpec,
   valgrindOriginSpec,
   dhatRsOriginSpec,

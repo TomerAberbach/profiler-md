@@ -32,14 +32,21 @@
           # already has aeson's profiling libraries registered.
           ghcWithProfiling = pkgs.haskellPackages.ghcWithPackages (p: [ p.aeson ]);
 
-          # dotnet-trace is a .NET global tool published on NuGet.
-          # buildDotnetGlobalTool pins it in the toolchain instead of
-          # `dotnet tool install`ing it at capture time.
+          # dotnet-trace and dotnet-gcdump are .NET global tools published on
+          # NuGet. buildDotnetGlobalTool pins them in the toolchain instead of
+          # `dotnet tool install`ing them at capture time.
           dotnet-trace = pkgs.buildDotnetGlobalTool {
             pname = "dotnet-trace";
             version = "8.0.532401";
             executables = "dotnet-trace";
             nugetHash = "sha256-QBmHKujgFYM/kDBcmX3jp0ZnSbkisjhUdbVaNmL/sHI=";
+          };
+
+          dotnet-gcdump = pkgs.buildDotnetGlobalTool {
+            pname = "dotnet-gcdump";
+            version = "8.0.532401";
+            executables = "dotnet-gcdump";
+            nugetHash = "sha256-zVSXyZy1eVLhe3vOGVudoCFMKnRIJaY90oeGaRRJ/Fg=";
           };
         in
         with pkgs;
@@ -54,6 +61,7 @@
           julia
           dotnet-sdk
           dotnet-trace
+          dotnet-gcdump
           jdk
           kotlin
           phpWithExcimer
