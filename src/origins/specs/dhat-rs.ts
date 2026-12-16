@@ -30,7 +30,6 @@ export const dhatRsOriginSpec = {
   title: `dhat-rs`,
   formats: [`dhat`],
   isMarkerEntry: () => false,
-  isOriginHint: hint => hint === `dhat-rs`,
   categorizeEntry: entry =>
     stdlibCategory(entry) ??
     pathCategory(entry, `third-party`, REGISTRY_CRATE_PATH) ??

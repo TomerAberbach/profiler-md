@@ -320,12 +320,8 @@ const UNRESOLVED_FRAME: ReadonlySet<string> = new Set([
  * while native symbols are bare (`__CFRunLoopRun`), so a signature-less name
  * disambiguates.
  */
-const nativeModuleCategory: CategoryRule = ({ name = ``, location }) =>
-  location &&
-  !sourceReferencePathOrName(location).includes(`.`) &&
-  !name.includes(`(`)
-    ? `native`
-    : undefined
+const nativeModuleCategory: CategoryRule = entry =>
+  entry.location && isHotspotNativeStackFrame(entry) ? `native` : undefined
 
 /**
  * Whether a frame reports a native shared library as its location while its

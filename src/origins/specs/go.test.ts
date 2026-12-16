@@ -181,6 +181,7 @@ describe(`categorizeEntry`, () => {
     // location categorizes them.
     test.each([
       [`cmpbody`, `internal/bytealg/compare_arm64.s`, `stdlib`],
+      [`main`, `runtime/rt0_linux_amd64.s`, `stdlib`],
       [`aeshashbody`, `runtime/asm_arm64.s`, `stdlib`],
       [`myasm`, `github.com/example/subject/asm_arm64.s`, `ours`],
     ])(`the bare %s symbol is %s`, (name, path, category) => {
