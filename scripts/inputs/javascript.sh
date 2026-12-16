@@ -293,7 +293,8 @@ run_firefox() {
   fetch_asset "Firefox nightly symbols" "$FIREFOX_BUILD.crashreporter-symbols.zip" \
     "$FIREFOX_SYMBOLS_SHA256" "$WORKDIR/firefox-symbols.zip" || return 1
   cp "$TWITTER_JSON" "$WORKDIR/firefox.tar.xz" "$WORKDIR/firefox-symbols.zip" \
-    "$assets/firefox.mjs" "$assets/chrome-workload.mjs" "$dir/" || return 1
+    "$assets/firefox.mjs" "$assets/firefox-page.mjs" \
+    "$assets/chrome-workload.mjs" "$dir/" || return 1
 
   notice "Profiling d3 charting twitter.json using Firefox ($side)"
   DOCKER_IMAGE="node:24-bookworm" docker_capture "$dir" '
