@@ -4,17 +4,24 @@ import type {
   StackFrame,
 } from '../../modalities/stack-frame.ts'
 import type { CategoryRule } from '../categorize.ts'
-import { locationlessCategory } from '../categorize.ts'
+import {
+  locationlessCategory,
+  nativeLibraryCategory,
+  pathCategory,
+} from '../categorize.ts'
+import { categorizeLinuxEntry } from '../linux.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { EntryMatchRule, OriginSpec } from '../spec.ts'
 
 /**
  * The method table address the runtime writes for a parameter type it cannot
  * name, which differs per run: a compiled regex's
- * `Regex2_Scan(pMT: 0x105526b78,pMT: 0x104f4f7f0<wchar>)`. The kept `pMT`
- * and the parameter list around it identify the method across runs.
+ * `Regex2_Scan(pMT: 0x105526b78,pMT: 0x104f4f7f0<wchar>)`, or the comment
+ * `MT: 0xffff4418d308` after a type in the name of a compiled expression in a
+ * `perf` map. The kept `pMT` or `MT` and the parameter list around it identify
+ * the method across runs.
  */
-const METHOD_TABLE_ADDRESS_REGEX = /(?<kept>\bpMT): 0x[0-9a-fA-F]+/gu
+const METHOD_TABLE_ADDRESS_REGEX = /(?<kept>\bp?MT): 0x[0-9a-fA-F]+/gu
 
 const DOTNET_NAME_MATCH_RULES: EntryMatchRule[] = [
   [METHOD_TABLE_ADDRESS_REGEX, `$<kept>`],
@@ -27,7 +34,7 @@ const DOTNET_NAME_MATCH_RULES: EntryMatchRule[] = [
  */
 export const dotnetTraceOriginSpec = {
   id: `dotnet-trace`,
-  formats: [`speedscope`],
+  formats: [`speedscope`, `nettrace`],
   isMarkerEntry: entry => isDotnetTraceStackFrame(entry.name),
   // `dotnet-trace` exports speedscope with the name of its exporting library,
   // TraceEvent.
@@ -35,18 +42,21 @@ export const dotnetTraceOriginSpec = {
     hint.startsWith(`Microsoft.Diagnostics.Tracing.TraceEvent`),
   categorizeEntry: entry =>
     dotnetFrameworkCategory(entry) ??
+    generatedCodeCategory(entry) ??
     entry.module?.category ??
-    unknownAssemblyCategory(entry) ??
+    unidentifiedCategory(entry) ??
     locationlessCategory(entry) ??
-    `ours`,
+    nativeLibraryCategory(entry) ??
+    hostCategory(entry) ??
+    categorizeLinuxEntry(entry),
   categorizeModules: frames => categorizeAssemblies(frames),
   matchEntry: matchEntryFromRules({ name: DOTNET_NAME_MATCH_RULES }),
   normalizeStackFrame: input => {
+    const name = input.name ?? ``
     if (input.definition) {
-      return input
+      return normalizeLocatedFrame(name, input)
     }
 
-    const name = input.name ?? ``
     if (isPseudoFrame(name)) {
       return null
     }
@@ -95,6 +105,76 @@ export const dotnetTraceOriginSpec = {
     }
   },
 } as const satisfies OriginSpec
+
+/**
+ * Normalizes a frame of a nettrace file, which states a method's type and
+ * module apart from its name. Code compiled just in time is the exception in a
+ * `dotnet-trace collect-linux` trace, where its name packs them like the names
+ * the runtime writes to a `perf` map.
+ */
+const normalizeLocatedFrame = (name: string, input: StackFrame): StackFrame => {
+  const compiled = parsePerfMapMethod(name)
+  if (compiled) {
+    return compiled
+  }
+  if (input.module !== undefined) {
+    return {
+      ...input,
+      name: simplifyParameters(name),
+      module: input.module.toLowerCase(),
+    }
+  }
+
+  // Code compiled ahead of time is in the assembly's file, which is the only
+  // place a frame without a symbol states its assembly.
+  const { definition } = input
+  const assembly =
+    definition?.type === `file` &&
+    ASSEMBLY_FILE.exec(definition.urlOrPath)?.groups!.name
+  return assembly ? { ...input, module: assembly.toLowerCase() } : input
+}
+
+/**
+ * Splits the name of a method compiled just in time, e.g.
+ * `instance void [System.Linq] System.Linq.Enumerable::ToLookup()[Tier0]`.
+ * A type in the return type or the parameters can have its own bracketed
+ * assembly, with no space after it.
+ *
+ * @see https://github.com/dotnet/runtime/blob/v10.0.0/src/coreclr/vm/perfmap.cpp
+ */
+const parsePerfMapMethod = (name: string): StackFrame | undefined => {
+  const tier = PERF_MAP_TIER.exec(name)
+  const assembly = PERF_MAP_ASSEMBLY.exec(name)
+  if (!tier || !assembly) {
+    return undefined
+  }
+
+  const typeStart = assembly.index + assembly[0].length
+  const typeEnd = name.indexOf(`::`, typeStart)
+  if (typeEnd === -1) {
+    return undefined
+  }
+  return {
+    name: simplifyParameters(name.slice(typeEnd + 2, tier.index + 1)),
+    definition: { type: `logical`, name: name.slice(typeStart, typeEnd) },
+    module: assembly.groups!.name!.toLowerCase(),
+  }
+}
+
+const PERF_MAP_ASSEMBLY = / \[(?<name>[^[\]]+)\] /u
+
+/** A parameter list's end and the tier the method was compiled at. */
+const PERF_MAP_TIER = /\)\[\w+\]$/u
+
+const ASSEMBLY_FILE = /(?:^|\/)(?<name>[^/]+)\.dll$/u
+
+/** Simplifies the parameter list a method's name ends with. */
+const simplifyParameters = (name: string): string => {
+  const paren = name.indexOf(`(`)
+  return paren === -1
+    ? name
+    : name.slice(0, paren) + simplifySignature(name.slice(paren))
+}
 
 const isDotnetTraceStackFrame = (name: string | undefined): boolean =>
   name !== undefined &&
@@ -171,7 +251,7 @@ const isProgramEntryPoint = ({ name, definition }: StackFrame): boolean =>
  * @see https://github.com/dotnet/roslyn/blob/main/src/Compilers/CSharp/Portable/Symbols/Synthesized/SynthesizedEntryPointSymbol.cs
  * @see https://github.com/dotnet/fsharp/blob/main/src/Compiler/CodeGen/IlxGen.fs
  */
-const ENTRY_POINT = /^(?:[Mm]ain|<Main>\$?|main@)\((?:String\[\])?\)$/u
+const ENTRY_POINT = /^(?:[Mm]ain|<Main>\$?|main@)\((?:[Ss]tring\[\])?\)$/u
 
 /**
  * The namespaces whose entry point hosts the program's code instead of being
@@ -206,16 +286,35 @@ const dotnetFrameworkCategory: CategoryRule = ({ location }) => {
 const DOTNET_STDLIB_NAMESPACE = /^(?:System|Microsoft|Internal)(?:[.+`]|$)/u
 
 /**
- * A `?!?` frame is TraceEvent reporting that it resolved neither the assembly
- * nor the method, so it records nothing about what the code is.
+ * Categorizes a method the program generated through `System.Reflection.Emit`,
+ * such as a compiled expression tree or regex, whose type the runtime names
+ * `dynamicClass`, and code in the memory the runtime writes compiled code to
+ * that no symbol covers.
+ */
+const generatedCodeCategory: CategoryRule = entry =>
+  pathCategory(entry, `jit`, GENERATED_CODE)
+
+const GENERATED_CODE = /^dynamicClass(?:\.|$)|^\/?memfd:doublemapper/u
+
+/**
+ * Categorizes a frame that records nothing about what the code is: TraceEvent's
+ * `?!?`, for which it resolved neither the assembly nor the method, and an
+ * address that neither a method nor a mapped file contains.
+ *
  * `UNMANAGED_CODE_TIME`, also location-less, does record something: time in
  * CoreCLR's own compiled code outside the managed stack, which falls through to
  * `native`.
  */
-const unknownAssemblyCategory: CategoryRule = ({ name }) =>
-  name?.startsWith(UNKNOWN_ASSEMBLY_PREFIX) === true ? `unknown` : undefined
+const unidentifiedCategory: CategoryRule = ({ name, location }) =>
+  !location && name !== undefined && UNIDENTIFIED.test(name)
+    ? `unknown`
+    : undefined
 
-const UNKNOWN_ASSEMBLY_PREFIX = `?!`
+const UNIDENTIFIED = /^\?!|^0x[0-9a-f]+$/u
+
+/** Categorizes the `dotnet` executable, which loads the runtime. */
+const hostCategory: CategoryRule = entry =>
+  pathCategory(entry, `native`, /(?:^|\/)dotnet$/u)
 
 /**
  * Whether a frame is a TraceEvent pseudo-frame rather than a function: the
@@ -242,15 +341,17 @@ const THREAD_FRAME = /^Thread \(\d+\)$/u
 
 /**
  * Rewrites a TraceEvent IL-style parameter list the way JFR writes method
- * parameters: `class`/`value class` modifiers dropped, every
- * namespace-qualified type reduced to its simple name, and parameters separated
- * by `, `, so `(class System.String,value class System.Threading.CancellationToken)`
- * becomes `(String, CancellationToken)`. Pointer/byref suffixes (`wchar**`),
+ * parameters: `class`/`value class`/`valuetype` modifiers and a type's assembly
+ * (`[System.Runtime]System.Type`) dropped, every namespace-qualified type
+ * reduced to its simple name, and parameters separated by `, `, so
+ * `(class System.String,value class System.Threading.CancellationToken)` becomes
+ * `(String, CancellationToken)`. Pointer/byref suffixes (`wchar**`),
  * IL primitives (`int32`), and generic parameter references (`!0`) pass
  * through unchanged.
  */
 const simplifySignature = (signature: string): string =>
   signature
-    .replaceAll(/\b(?:value )?class /gu, ``)
+    .replaceAll(/\b(?:valuetype |(?:value )?class )/gu, ``)
+    .replaceAll(/(?<![\w`])\[[\w.-]+\]\b/gu, ``)
     .replaceAll(/[\w.]+\.\b/gu, ``)
     .replaceAll(`,`, `, `)

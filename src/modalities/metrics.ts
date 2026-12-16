@@ -64,6 +64,15 @@ export const WALL_TIME_METRIC: TimeMetric = metricWithPhrases(
   },
 )
 
+export const OFF_CPU_TIME_METRIC: TimeMetric = metricWithPhrases(
+  { ...MICROSECONDS_METRIC, clock: `wall` },
+  {
+    titleNoun: `off-CPU time`,
+    pastTenseVerb: `waited`,
+    pastParticipleVerbPhrase: `time spent off a CPU`,
+  },
+)
+
 export const THREAD_PARK_TIME_METRIC: TimeMetric = metricWithPhrases(
   { ...NANOSECONDS_METRIC, clock: `wall` },
   {

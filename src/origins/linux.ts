@@ -36,14 +36,15 @@ const kernelMappingCategory: CategoryRule = entry =>
   pathCategory(entry, `kernel`, KERNEL_MAPPING)
 
 /**
- * A bracketed mapping name, or a kernel module's object file, `ext4.ko`, which
- * the kernel may store compressed under `/lib/modules/<release>/`.
+ * A bracketed mapping name, the kernel's image without a path, or a kernel
+ * module's object file, `ext4.ko`, which the kernel may store compressed under
+ * `/lib/modules/<release>/`.
  *
  * `perf` reads every bracketed name but the kernel's, the vDSO's, and the ones
  * the kernel gives a process's own memory as a module (`kmod_path__parse` in
  * `tools/perf/util/dso.c`).
  */
-const KERNEL_MAPPING = /^\[.*\]$|\.ko(?:\.(?:gz|xz|zst))?$/u
+const KERNEL_MAPPING = /^\[.*\]$|^vmlinux$|\.ko(?:\.(?:gz|xz|zst))?$/u
 
 /**
  * The name the kernel's own mappings share, whatever section each covers,

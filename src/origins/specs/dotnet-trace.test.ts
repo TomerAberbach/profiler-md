@@ -168,6 +168,64 @@ describe(`normalizeStackFrame`, () => {
     })
   })
 
+  test(`simplifies the parameters of a nettrace method and lowercases its assembly`, () => {
+    expect(
+      normalizeStackFrame({
+        name: `Parse(class System.String,valuetype System.Span\`1<char>)`,
+        definition: { type: `logical`, name: `System.Number` },
+        module: `System.Private.CoreLib`,
+      }),
+    ).toStrictEqual({
+      name: `Parse(String, Span\`1<char>)`,
+      definition: { type: `logical`, name: `System.Number` },
+      module: `system.private.corelib`,
+    })
+  })
+
+  test.each([
+    {
+      name: `instance void [System.Linq] System.Linq.Lookup\`2[System.Int32,System.__Canon]::Resize()[Tier0]`,
+      expected: {
+        name: `Resize()`,
+        definition: {
+          type: `logical`,
+          name: `System.Linq.Lookup\`2[System.Int32,System.__Canon]`,
+        },
+        module: `system.linq`,
+      },
+    },
+    {
+      name: `class [System.Runtime]System.Type [App] Work::TypeOf(class [System.Runtime]System.Object)[OptimizedTier1]`,
+      expected: {
+        name: `TypeOf(Object)`,
+        definition: { type: `logical`, name: `Work` },
+        module: `app`,
+      },
+    },
+  ])(`splits the perf map name $name`, ({ name, expected }) => {
+    expect(
+      normalizeStackFrame({
+        name,
+        definition: { type: `file`, urlOrPath: `/memfd:doublemapper` },
+      }),
+    ).toStrictEqual(expected)
+  })
+
+  test(`takes the assembly of precompiled code from its file`, () => {
+    const input: StackFrame = {
+      name: `0x1234`,
+      definition: {
+        type: `file`,
+        urlOrPath: `/usr/share/dotnet/shared/System.Private.CoreLib.dll`,
+      },
+    }
+
+    expect(normalizeStackFrame(input)).toStrictEqual({
+      ...input,
+      module: `system.private.corelib`,
+    })
+  })
+
   test(`leaves an already-located frame unchanged`, () => {
     const input: StackFrame = {
       name: `Profile!Profile.Program.Main()`,
@@ -217,6 +275,30 @@ describe(`categorizeEntry`, () => {
   // nothing about what the code is.
   test(`the unknown-assembly ?!? frame is unknown`, () => {
     expect(categorizeEntry(logicalEntry(`?!?`))).toBe(`unknown`)
+  })
+
+  test(`an address no method or mapped file contains is unknown`, () => {
+    expect(categorizeEntry(logicalEntry(`0x10a4a44ec`))).toBe(`unknown`)
+  })
+
+  test.each([
+    logicalEntry(`GetName(Object)`, `dynamicClass`),
+    logicalEntry(`Go(Regex, Span\`1<char>)`, `dynamicClass.Regex1`),
+    relativeEntry(`0x3c`, `/memfd:doublemapper`),
+  ])(`$name in memory the runtime generates code in is jit`, entry => {
+    expect(categorizeEntry(entry)).toBe(`jit`)
+  })
+
+  test.each([
+    `/usr/share/dotnet/dotnet`,
+    `/usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.0/libcoreclr.so`,
+    `/usr/lib/aarch64-linux-gnu/libc.so.6`,
+  ])(`an address in %s is native`, path => {
+    expect(categorizeEntry(relativeEntry(`0x1234`, path))).toBe(`native`)
+  })
+
+  test(`a kernel function is kernel`, () => {
+    expect(categorizeEntry(logicalEntry(`do_futex`, `vmlinux`))).toBe(`kernel`)
   })
 })
 
@@ -402,15 +484,19 @@ const makeThreads = (...threads: string[][][]): SpeedscopeProfile => {
 describe(`matchEntry`, () => {
   const { matchEntry } = dotnetTraceOriginSpec
 
-  test(`strips the method table addresses from a signature`, () => {
-    expect(
-      matchEntry(
-        logicalEntry(
-          `Regex2_Scan(pMT: 0x105526b78, pMT: 0x104f4f7f0<wchar>)`,
-          `dynamicClass`,
-        ),
-      ),
-    ).toStrictEqual({ name: `Regex2_Scan(pMT, pMT<wchar>)` })
+  test.each([
+    {
+      name: `Regex2_Scan(pMT: 0x105526b78, pMT: 0x104f4f7f0<wchar>)`,
+      match: `Regex2_Scan(pMT, pMT<wchar>)`,
+    },
+    {
+      name: `lambda_method3(Closure /* MT: 0xffff4418d308 */, object)`,
+      match: `lambda_method3(Closure /* MT */, object)`,
+    },
+  ])(`strips the method table addresses from $name`, ({ name, match }) => {
+    expect(matchEntry(logicalEntry(name, `dynamicClass`))).toStrictEqual({
+      name: match,
+    })
   })
 
   test(`an entry without an address has no entry match`, () => {

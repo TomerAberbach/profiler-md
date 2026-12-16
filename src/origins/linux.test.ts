@@ -7,7 +7,7 @@ import {
 import { logicalEntry, relativeEntry } from './testing.ts'
 
 describe(`categorizeLinuxEntry`, () => {
-  test.each([`[kernel.kallsyms]`, `[vdso]`, `[ext4]`])(
+  test.each([`[kernel.kallsyms]`, `[vdso]`, `[ext4]`, `vmlinux`])(
     `an address in the kernel's %s mapping is kernel`,
     mapping => {
       expect(categorizeLinuxEntry(logicalEntry(`0x1000`, mapping))).toBe(
