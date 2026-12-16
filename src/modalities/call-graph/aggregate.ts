@@ -101,9 +101,9 @@ export type AggregatedCallGraphFunction = {
   /** The lines of the code inlined into the function from each other file. */
   inlinedLines: AggregatedCallGraphInlinedLines[]
 
-  callerIdToMetrics: Map<number, AggregatedCallGraphCallerMetrics>
+  callerIdToMetrics: Map<number, AggregatedCallGraphArc>
 
-  calleeIdToMetrics: Map<number, AggregatedCallGraphCalleeMetrics>
+  calleeIdToMetrics: Map<number, AggregatedCallGraphArc>
 }
 
 type AggregatedCallGraphInlinedLines = {
@@ -111,15 +111,10 @@ type AggregatedCallGraphInlinedLines = {
   lineToMetrics: Map<number, FunctionMetrics>
 }
 
-type AggregatedCallGraphCallerMetrics = AggregatedCallGraphArcMetrics & {
+/** The calls from {@link caller} to {@link callee}, which both functions reference. */
+export type AggregatedCallGraphArc = {
   caller: AggregatedCallGraphFunction
-}
-
-type AggregatedCallGraphCalleeMetrics = AggregatedCallGraphArcMetrics & {
   callee: AggregatedCallGraphFunction
-}
-
-export type AggregatedCallGraphArcMetrics = {
   callCount: number
 
   /**
@@ -416,16 +411,12 @@ class FunctionsAggregator {
     const lacksCost =
       this.#arcCosts === `unrecorded` ||
       (isRecounted && !this.#hasRecordedTotals)
-    for (const metrics of [
-      this.#calleeMetricsOf(func, callee),
-      this.#callerMetricsOf(func, callee),
-    ]) {
-      metrics.callCount += arc.callCount
-      if (!lacksCost) {
-        metrics.lacksCost = false
-        metrics.mayOvercount ||= isRecounted
-        addValues(metrics.totalValues, arc.totalValues)
-      }
+    const metrics = this.#arcOf(func, callee)
+    metrics.callCount += arc.callCount
+    if (!lacksCost) {
+      metrics.lacksCost = false
+      metrics.mayOvercount ||= isRecounted
+      addValues(metrics.totalValues, arc.totalValues)
     }
   }
 
@@ -442,40 +433,24 @@ class FunctionsAggregator {
     return this.#componentIndices[arc.callee] === this.#componentIndices[index]
   }
 
-  #calleeMetricsOf(
-    func: AggregatedCallGraphFunction,
+  #arcOf(
+    caller: AggregatedCallGraphFunction,
     callee: AggregatedCallGraphFunction,
-  ): AggregatedCallGraphCalleeMetrics {
-    let calleeMetrics = func.calleeIdToMetrics.get(callee.id)
-    if (!calleeMetrics) {
-      calleeMetrics = {
+  ): AggregatedCallGraphArc {
+    let arc = caller.calleeIdToMetrics.get(callee.id)
+    if (!arc) {
+      arc = {
+        caller,
         callee,
         callCount: 0,
         lacksCost: true,
         mayOvercount: false,
         totalValues: new Float64Array(this.#metrics.length),
       }
-      func.calleeIdToMetrics.set(callee.id, calleeMetrics)
+      caller.calleeIdToMetrics.set(callee.id, arc)
+      callee.callerIdToMetrics.set(caller.id, arc)
     }
-    return calleeMetrics
-  }
-
-  #callerMetricsOf(
-    func: AggregatedCallGraphFunction,
-    callee: AggregatedCallGraphFunction,
-  ): AggregatedCallGraphCallerMetrics {
-    let callerMetrics = callee.callerIdToMetrics.get(func.id)
-    if (!callerMetrics) {
-      callerMetrics = {
-        caller: func,
-        callCount: 0,
-        lacksCost: true,
-        mayOvercount: false,
-        totalValues: new Float64Array(this.#metrics.length),
-      }
-      callee.callerIdToMetrics.set(func.id, callerMetrics)
-    }
-    return callerMetrics
+    return arc
   }
 
   /**

@@ -195,9 +195,9 @@ export type AggregatedCallStackProfileFunction = {
   /** Keyed by 1-based line number. */
   lineToMetrics: Map<number, AggregatedCallStackProfileLineMetrics>
 
-  callerIdToMetrics: Map<number, AggregatedCallStackProfileCallerMetrics>
+  callerIdToMetrics: Map<number, AggregatedCallStackProfileFramePair>
 
-  calleeIdToMetrics: Map<number, AggregatedCallStackProfileCalleeMetrics>
+  calleeIdToMetrics: Map<number, AggregatedCallStackProfileFramePair>
 }
 
 type AggregatedCallStackProfileLineMetrics = {
@@ -206,23 +206,15 @@ type AggregatedCallStackProfileLineMetrics = {
   values: Float64Array
 }
 
-/**
- * The observations whose leaf frame is a function that {@link caller} called.
- */
-type AggregatedCallStackProfileCallerMetrics = {
+/** The observations whose call stacks contain {@link caller}'s call to {@link callee}. */
+type AggregatedCallStackProfileFramePair = {
   caller: AggregatedCallStackProfileFunction
+  callee: AggregatedCallStackProfileFunction
 
+  /** Counts the observations whose leaf frame is {@link callee}. */
   selfCount: number
 
   selfValues: Float64Array
-}
-
-/**
- * The observations whose call stacks contain the function's call to
- * {@link callee}.
- */
-type AggregatedCallStackProfileCalleeMetrics = {
-  callee: AggregatedCallStackProfileFunction
 
   totalCount: number
 
@@ -577,8 +569,8 @@ class ObservationsAggregator {
     // repeats its previous caller more often than not. The cache then replaces
     // the frame pair's hash lookup with two indexed reads.
     const lastCallerIdByCalleeId = new Int32Array(functionCount).fill(-1)
-    const lastMetricsByCalleeId = new Array<
-      AggregatedCallStackProfileCalleeMetrics | undefined
+    const lastPairByCalleeId = new Array<
+      AggregatedCallStackProfileFramePair | undefined
     >(functionCount)
 
     for (let epoch = 1; epoch <= callStacks.length; epoch++) {
@@ -588,23 +580,6 @@ class ObservationsAggregator {
       leaf.selfCount += selfCount
       for (let i = 0; i < metricCount; i++) {
         leaf.selfValues[i]! += selfValues[i]!
-      }
-
-      const leafCaller = frames[1]
-      if (leafCaller) {
-        let callerMetrics = leaf.callerIdToMetrics.get(leafCaller.id)
-        if (!callerMetrics) {
-          callerMetrics = {
-            caller: leafCaller,
-            selfCount: 0,
-            selfValues: new Float64Array(metricCount),
-          }
-          leaf.callerIdToMetrics.set(leafCaller.id, callerMetrics)
-        }
-        callerMetrics.selfCount += selfCount
-        for (let i = 0; i < metricCount; i++) {
-          callerMetrics.selfValues[i]! += selfValues[i]!
-        }
       }
 
       // An epoch per call stack deduplicates functions that recur within it, so
@@ -627,48 +602,55 @@ class ObservationsAggregator {
         }
         const caller = frames[i + 1]!
 
-        let calleeMetrics: AggregatedCallStackProfileCalleeMetrics
+        let pair: AggregatedCallStackProfileFramePair
         if (lastCallerIdByCalleeId[callee.id] === caller.id) {
-          calleeMetrics = lastMetricsByCalleeId[callee.id]!
+          pair = lastPairByCalleeId[callee.id]!
         } else {
-          let metrics = caller.calleeIdToMetrics.get(callee.id)
-          if (!metrics) {
-            metrics = {
-              callee,
-              totalCount: 0,
-              totalValues: new Float64Array(metricCount),
-              lastSeenEpoch: 0,
-            }
-            caller.calleeIdToMetrics.set(callee.id, metrics)
-
-            // Mirror the new frame pair on the callee, so its set of direct
-            // callers is complete even when it never appears as a leaf. Its
-            // self metrics then stay zero.
-            if (!callee.callerIdToMetrics.has(caller.id)) {
-              callee.callerIdToMetrics.set(caller.id, {
-                caller,
-                selfCount: 0,
-                selfValues: new Float64Array(metricCount),
-              })
-            }
-          }
+          pair = framePairOf(caller, callee, metricCount)
           lastCallerIdByCalleeId[callee.id] = caller.id
-          lastMetricsByCalleeId[callee.id] = metrics
-          calleeMetrics = metrics
+          lastPairByCalleeId[callee.id] = pair
         }
 
-        if (calleeMetrics.lastSeenEpoch === epoch) {
+        if (i === 0) {
+          pair.selfCount += selfCount
+          for (let j = 0; j < metricCount; j++) {
+            pair.selfValues[j]! += selfValues[j]!
+          }
+        }
+        if (pair.lastSeenEpoch === epoch) {
           continue
         }
-        calleeMetrics.lastSeenEpoch = epoch
+        pair.lastSeenEpoch = epoch
 
-        calleeMetrics.totalCount += selfCount
+        pair.totalCount += selfCount
         for (let j = 0; j < metricCount; j++) {
-          calleeMetrics.totalValues[j]! += selfValues[j]!
+          pair.totalValues[j]! += selfValues[j]!
         }
       }
     }
   }
+}
+
+const framePairOf = (
+  caller: AggregatedCallStackProfileFunction,
+  callee: AggregatedCallStackProfileFunction,
+  metricCount: number,
+): AggregatedCallStackProfileFramePair => {
+  let pair = caller.calleeIdToMetrics.get(callee.id)
+  if (!pair) {
+    pair = {
+      caller,
+      callee,
+      selfCount: 0,
+      selfValues: new Float64Array(metricCount),
+      totalCount: 0,
+      totalValues: new Float64Array(metricCount),
+      lastSeenEpoch: 0,
+    }
+    caller.calleeIdToMetrics.set(callee.id, pair)
+    callee.callerIdToMetrics.set(caller.id, pair)
+  }
+  return pair
 }
 
 const sameStackFrameIds = (
