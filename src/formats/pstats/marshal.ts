@@ -180,7 +180,7 @@ export class MarshalReader {
         return OPAQUE
 
       case TYPE_BYTES:
-        return this.#bytes(this.#length())
+        return this.#cursor.take(this.#length())
       case TYPE_SHORT_ASCII:
       case TYPE_SHORT_ASCII_INTERNED:
         return this.#string(this.#cursor.uint8())
@@ -293,7 +293,7 @@ export class MarshalReader {
   #long(): number {
     const signedCount = this.#cursor.int32()
     const count = Math.abs(signedCount)
-    const digits = this.#bytes(count * 2)
+    const digits = this.#cursor.take(count * 2)
     let magnitude = 0
     for (let index = count - 1; index >= 0; index--) {
       const digit = digits[index * 2]! | (digits[index * 2 + 1]! << 8)
@@ -303,12 +303,7 @@ export class MarshalReader {
   }
 
   #string(length: number): string {
-    return textDecoder.decode(this.#bytes(length))
-  }
-
-  #bytes(length: number): Uint8Array {
-    const start = this.#cursor.skip(length)
-    return this.#cursor.bytes.subarray(start, start + length)
+    return textDecoder.decode(this.#cursor.take(length))
   }
 
   #length(): number {

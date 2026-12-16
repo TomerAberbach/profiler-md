@@ -98,7 +98,7 @@ export const makeMemray = ({
         break
       case `push`:
         writer.byte(RECORD_FRAME_PUSH | 1)
-        writer.varint(record.codeObjectId)
+        writer.leb128(record.codeObjectId)
         writer.signedVarint(record.instructionOffset ?? 0)
         break
       case `pop`:
@@ -120,19 +120,19 @@ export const makeMemray = ({
         break
       case `memory`:
         writer.byte(RECORD_MEMORY)
-        writer.varint(record.residentBytes)
-        writer.varint(record.milliseconds)
+        writer.leb128(record.residentBytes)
+        writer.leb128(record.milliseconds)
         break
       case `memoryMap`:
         writer.byte(RECORD_MEMORY_MAP_START)
         writer.byte(RECORD_SEGMENT_HEADER)
         writer.string(record.filename)
-        writer.varint(record.segments.length)
+        writer.leb128(record.segments.length)
         writer.uint64(record.address)
         for (const segment of record.segments) {
           writer.byte(RECORD_SEGMENT)
           writer.uint64(segment.address)
-          writer.varint(segment.size)
+          writer.leb128(segment.size)
         }
         break
       case `raw`:
@@ -190,23 +190,23 @@ export const makeAggregatedMemray = ({
 
   for (const [index, frame] of frames.entries()) {
     writer.byte(AGGREGATED_PYTHON_FRAME_INDEX)
-    writer.varint(index)
-    writer.varint(frame.codeObjectId)
+    writer.leb128(index)
+    writer.leb128(frame.codeObjectId)
     writer.signedVarint(frame.instructionOffset ?? 0)
     writer.byte(1) // Whether the frame is an entry frame
   }
 
   for (const { frame, parent } of stacks) {
     writer.byte(AGGREGATED_PYTHON_TRACE_INDEX)
-    writer.varint(frame)
-    writer.varint(parent)
+    writer.leb128(frame)
+    writer.leb128(parent)
   }
 
   for (const address of survivingObjects) {
     writer.byte(AGGREGATED_SURVIVING_OBJECT)
-    writer.varint(address / 8)
+    writer.leb128(address / 8)
     if (header.nativeTraces) {
-      writer.varint(1) // The native frame the object was created in
+      writer.leb128(1) // The native frame the object was created in
     }
   }
 
@@ -228,42 +228,15 @@ export const makeAggregatedMemray = ({
 }
 
 /** Writes a capture's little-endian records. */
-class ByteWriter {
-  readonly #buffer = new ByteBuffer()
-
-  public byte(value: number): void {
-    this.#buffer.byte(value)
-  }
-
-  public uint32(value: number): void {
-    this.#buffer.uint32(value)
-  }
-
-  public uint64(value: number): void {
-    this.uint32(value % 0x1_00_00_00_00)
-    this.uint32(Math.floor(value / 0x1_00_00_00_00))
-  }
-
-  public varint(value: number): void {
-    this.#buffer.leb128(value)
-  }
-
+class ByteWriter extends ByteBuffer {
   public signedVarint(value: number): void {
-    this.varint(value < 0 ? -value * 2 - 1 : value * 2)
+    this.leb128(value < 0 ? -value * 2 - 1 : value * 2)
   }
 
   /** Writes a null-terminated string. */
   public string(value: string): void {
     this.bytes(new TextEncoder().encode(value))
     this.byte(0)
-  }
-
-  public bytes(bytes: Uint8Array): void {
-    this.#buffer.bytes(bytes)
-  }
-
-  public toBytes(): Uint8Array {
-    return this.#buffer.toBytes()
   }
 }
 
@@ -345,12 +318,12 @@ const writeCodeObjectBody = (
     lineTable = [],
   }: MemrayTestCodeObject,
 ): void => {
-  writer.varint(id)
+  writer.leb128(id)
   writer.string(functionName)
   writer.string(filename)
   writer.signedVarint(firstLineNumber - state.lastFirstLineNumber)
   state.lastFirstLineNumber = firstLineNumber
-  writer.varint(lineTable.length)
+  writer.leb128(lineTable.length)
   writer.bytes(Uint8Array.from(lineTable))
 }
 
@@ -385,7 +358,7 @@ const writeAllocation = (
     writeNativeFrameId(writer, state, state.lastNativeFrameId + 1)
   }
   if (!simpleDeallocation) {
-    writer.varint(size)
+    writer.leb128(size)
   }
 }
 

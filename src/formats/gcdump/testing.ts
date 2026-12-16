@@ -1,3 +1,4 @@
+import { ByteBuffer } from '../../helpers/testing.ts'
 import { GCDUMP_TYPE } from './parse.ts'
 
 export type GcdumpTestNode = {
@@ -58,16 +59,16 @@ export const makeGcdump = ({
   writer.string(`!FastSerialization.1`)
   writer.beginObject(GCDUMP_TYPE, version, minReaderVersion)
   writer.beginObject(`Graphs.MemoryGraph`, 1, graphMinReaderVersion)
-  writer.int64(nodes.reduce((sum, { size = 0 }) => sum + size, 0))
-  writer.int32(root)
+  writer.uint64(nodes.reduce((sum, { size = 0 }) => sum + size, 0))
+  writer.uint32(root)
 
   // The type of a node without a record comes first.
   const types: GcdumpTestNode[] = [{ type: `UNDEFINED` }, ...nodes]
-  writer.int32(types.length)
+  writer.uint32(types.length)
   for (const { type, module, size = 0 } of types) {
     writer.string(typeof type === `number` ? undefined : type)
     // A node's record states its size where it differs from its type's.
-    writer.int32(size % 2 === 0 ? size : 0)
+    writer.uint32(size % 2 === 0 ? size : 0)
     writer.string(typeof type === `number` ? undefined : module)
   }
 
@@ -75,17 +76,17 @@ export const makeGcdump = ({
   records.compressedInt(0)
   records.compressedInt(0)
   const firstRecordOffset = records.length
-  writer.int32(nodes.length)
+  writer.uint32(nodes.length)
   for (const [
     index,
     { size = 0, references = [], isUndescribed, isOutOfRange },
   ] of nodes.entries()) {
     if (isUndescribed) {
-      writer.int32(0)
+      writer.uint32(0)
     } else if (isOutOfRange) {
-      writer.int32(OUT_OF_RANGE_OFFSET)
+      writer.uint32(OUT_OF_RANGE_OFFSET)
     } else {
-      writer.int32(sharesFirstRecord ? firstRecordOffset : records.length)
+      writer.uint32(sharesFirstRecord ? firstRecordOffset : records.length)
     }
     const typeIndex = index + 1
     if (size % 2 === 0) {
@@ -99,15 +100,15 @@ export const makeGcdump = ({
       records.compressedInt(reference - index)
     }
   }
-  writer.int32(declaredRecordsLength ?? records.length)
+  writer.uint32(declaredRecordsLength ?? records.length)
   writer.bytes(records.toBytes())
 
   if (graphMinReaderVersion > 0) {
     writer.deferredTypes(types)
   }
-  writer.int32(nodes.length)
+  writer.uint32(nodes.length)
   for (const [index, { address = 0x1000 + index }] of nodes.entries()) {
-    writer.int64(address)
+    writer.uint64(address)
   }
   if (version >= 9) {
     writer.byte(BYTE)
@@ -130,48 +131,20 @@ const BEGIN_OBJECT = 4
 const END_OBJECT = 6
 const BYTE = 8
 
-class GcdumpWriter {
-  readonly #bytes: number[] = []
-
+class GcdumpWriter extends ByteBuffer {
   /** The offset of each type and module written so far. */
   readonly #typeOffsets = new Map<string, number>()
   readonly #moduleOffsets = new Map<string, number>()
 
-  public get length(): number {
-    return this.#bytes.length
-  }
-
-  public byte(value: number): void {
-    this.#bytes.push(value & 0xff)
-  }
-
-  public bytes(bytes: Iterable<number>): void {
-    for (const byte of bytes) {
-      this.byte(byte)
-    }
-  }
-
-  public int32(value: number): void {
-    this.#scalar(4, view => view.setInt32(0, value, true))
-  }
-
-  public int64(value: number): void {
-    this.#scalar(8, view => view.setBigInt64(0, BigInt(value), true))
-  }
-
   public float32(value: number): void {
-    this.#scalar(4, view => view.setFloat32(0, value, true))
-  }
-
-  #scalar(byteLength: number, set: (view: DataView) => void): void {
-    const bytes = new Uint8Array(byteLength)
-    set(new DataView(bytes.buffer))
+    const bytes = new Uint8Array(4)
+    new DataView(bytes.buffer).setFloat32(0, value, true)
     this.bytes(bytes)
   }
 
   /** Writes a string of characters that UTF-8 encodes in up to three bytes. */
   public string(value: string | undefined): void {
-    this.int32(value === undefined ? -1 : value.length)
+    this.uint32(value === undefined ? -1 : value.length)
     this.bytes(new TextEncoder().encode(value))
   }
 
@@ -197,15 +170,15 @@ class GcdumpWriter {
     const typeOffset = this.#typeOffsets.get(type)
     if (typeOffset !== undefined) {
       this.byte(OBJECT_REFERENCE)
-      this.int32(typeOffset)
+      this.uint32(typeOffset)
       return
     }
 
     this.#typeOffsets.set(type, this.length)
     this.byte(BEGIN_OBJECT)
     this.byte(NULL_REFERENCE)
-    this.int32(version)
-    this.int32(minReaderVersion)
+    this.uint32(version)
+    this.uint32(minReaderVersion)
     this.string(type)
     this.byte(END_OBJECT)
   }
@@ -213,11 +186,11 @@ class GcdumpWriter {
   public deferredTypes(
     types: readonly Pick<GcdumpTestNode, `type` | `module`>[],
   ): void {
-    this.int32(0) // The forward reference to the end
-    this.int32(types.length)
+    this.uint32(0) // The forward reference to the end
+    this.uint32(types.length)
     for (const { type, module } of types) {
       const isDeferred = typeof type === `number`
-      this.int32(isDeferred ? type : 0)
+      this.uint32(isDeferred ? type : 0)
       if (isDeferred && module !== undefined) {
         this.#module(module)
       } else {
@@ -232,23 +205,19 @@ class GcdumpWriter {
     const offset = this.#moduleOffsets.get(path)
     if (offset !== undefined) {
       this.byte(OBJECT_REFERENCE)
-      this.int32(offset)
+      this.uint32(offset)
       return
     }
 
     this.#moduleOffsets.set(path, this.length)
     this.beginObject(`Graphs.Module`, 0, 0)
     this.string(path)
-    this.int64(0) // The base address
-    this.int32(0) // The size
-    this.int64(0) // The build time
+    this.uint64(0) // The base address
+    this.uint32(0) // The size
+    this.uint64(0) // The build time
     this.string(undefined) // The PDB's path
     this.bytes(new Uint8Array(16)) // The PDB's GUID
-    this.int32(0) // The PDB's age
+    this.uint32(0) // The PDB's age
     this.byte(END_OBJECT)
-  }
-
-  public toBytes(): Uint8Array {
-    return Uint8Array.from(this.#bytes)
   }
 }

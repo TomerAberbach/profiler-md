@@ -372,7 +372,7 @@ class MarshalReader {
   /** Reads an integer's magnitude, approximated past 2^53. */
   #readBignum(): number {
     const isNegative = this.#cursor.uint8() === CHAR_MINUS
-    const digits = this.#readSlice(this.#readCount() * 2)
+    const digits = this.#cursor.take(this.#readCount() * 2)
     let magnitude = 0
     for (let index = digits.length - 1; index >= 0; index--) {
       magnitude = magnitude * 256 + digits[index]!
@@ -381,7 +381,7 @@ class MarshalReader {
   }
 
   #readByteSequence(): Uint8Array {
-    return this.#readSlice(this.#readCount())
+    return this.#cursor.take(this.#readCount())
   }
 
   #readCount(): number {
@@ -417,11 +417,6 @@ class MarshalReader {
 
   #readType(): string {
     return String.fromCodePoint(this.#cursor.uint8())
-  }
-
-  #readSlice(length: number): Uint8Array {
-    const start = this.#cursor.skip(length)
-    return this.#cursor.bytes.subarray(start, start + length)
   }
 }
 

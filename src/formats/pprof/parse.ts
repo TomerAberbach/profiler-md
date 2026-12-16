@@ -1,4 +1,5 @@
 import { Profile as PprofProto } from 'pprof-format'
+import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
 import type { SourcePosition } from '../../location.ts'
 import type {
   CallStackProfile,
@@ -67,47 +68,28 @@ const decodeProfile = (bytes: Uint8Array): PprofProto => {
  * one, so the top-level fields alone establish that the profile is complete.
  */
 const endsInsideTopLevelField = (bytes: Uint8Array): boolean => {
-  let offset = 0
-  while (offset < bytes.length) {
-    // A tag is one byte, as `pprof-format` reads it, because every field number
-    // of `profile.proto` is below 16.
-    const wireType = bytes[offset++]! & 0b111
-    const varintEnd = endOfVarint(bytes, offset)
-    if (varintEnd === undefined) {
-      return true
-    }
-    if (wireType === WIRE_TYPE_LENGTH_DELIMITED) {
-      offset = varintEnd + readVarint(bytes, offset, varintEnd)
-      if (offset > bytes.length) {
-        return true
-      }
-    } else {
+  const cursor = new ByteCursor(bytes)
+  try {
+    while (cursor.remaining > 0) {
+      // A tag is one byte, as `pprof-format` reads it, because every field number
+      // of `profile.proto` is below 16.
+      const wireType = cursor.uint8() & 0b111
+      const value = cursor.varInt64()
       // Decoding rejects every other wire type but a varint.
-      offset = varintEnd
+      if (wireType === WIRE_TYPE_LENGTH_DELIMITED) {
+        cursor.skip(value)
+      }
     }
+    return false
+  } catch (error: unknown) {
+    if (!(error instanceof ByteCursorEndError)) {
+      throw error
+    }
+    return true
   }
-  return false
 }
 
 const WIRE_TYPE_LENGTH_DELIMITED = 2
-
-/** The offset after the varint at {@link offset}, or `undefined` past the end. */
-const endOfVarint = (bytes: Uint8Array, offset: number): number | undefined => {
-  for (let index = offset; index < bytes.length; index++) {
-    if (!(bytes[index]! & 0x80)) {
-      return index + 1
-    }
-  }
-  return undefined
-}
-
-const readVarint = (bytes: Uint8Array, start: number, end: number): number => {
-  let value = 0
-  for (let index = end - 1; index >= start; index--) {
-    value = value * 128 + (bytes[index]! & 0x7f)
-  }
-  return value
-}
 
 type StringReader = (index: number | bigint) => string
 
