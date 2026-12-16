@@ -125,6 +125,7 @@ export const parseGhcJsonProfile = (
     tick_interval: tickInterval,
   } = profile
   const { frames, idToFrameIndex } = costCentreFrames(costCentres, recordTally)
+  const stacks = costCentreStacks(root, idToFrameIndex, recordTally)
 
   return [
     {
@@ -135,12 +136,7 @@ export const parseGhcJsonProfile = (
       // cost centre collects.
       metrics: [WALL_TIME_METRIC],
       countMetric: SAMPLES,
-      observations: timeObservations(
-        root,
-        idToFrameIndex,
-        tickInterval,
-        recordTally,
-      ),
+      observations: timeObservations(stacks, tickInterval, recordTally),
     },
     {
       type: `call-stack-profile`,
@@ -151,7 +147,7 @@ export const parseGhcJsonProfile = (
       // entered no times still allocates, and one it entered many times may
       // allocate nothing.
       countMetric: null,
-      observations: allocationObservations(root, idToFrameIndex, recordTally),
+      observations: allocationObservations(stacks, recordTally),
     },
   ]
 }
@@ -196,43 +192,29 @@ const costCentreFrames = (
 
 /** A tick is one sample, so a stack's ticks are its count. */
 function* timeObservations(
-  root: unknown,
-  idToFrameIndex: Map<number, number>,
+  stacks: readonly CostCentreStack[],
   tickInterval: number,
   recordTally: RecordTally,
 ): Iterable<Observation> {
   let skippedTickCount = 0
-  let undecodedNodeCount = 0
-  for (const { node, id, path, resolved } of costCentreStacks(
-    root,
-    idToFrameIndex,
-    () => undecodedNodeCount++,
-  )) {
-    if (node.ticks === 0) {
+  for (const stack of stacks) {
+    const { ticks } = stack.node
+    if (ticks === 0) {
       continue
     }
-    if (!resolved) {
-      skippedTickCount += node.ticks
+    const frameIndices = frameIndicesOf(stack)
+    if (!frameIndices) {
+      skippedTickCount += ticks
       continue
     }
-    yield {
-      id,
-      // The aggregator scales values by the sample count, so a value is what
-      // one tick measured.
-      values: [tickInterval],
-      frameIndices: path.toReversed(),
-      count: node.ticks,
-    }
+    // The aggregator scales values by the sample count, so a value is what one
+    // tick measured.
+    yield { values: [tickInterval], frameIndices, count: ticks }
   }
   recordTally.skipped(
     `sample`,
     `of a stack referencing a missing cost centre`,
     skippedTickCount,
-  )
-  recordTally.skipped(
-    `cost-centre stack`,
-    `of another shape`,
-    undecodedNodeCount,
   )
 }
 
@@ -242,29 +224,21 @@ function* timeObservations(
  * the runtime counts them independently.
  */
 function* allocationObservations(
-  root: unknown,
-  idToFrameIndex: Map<number, number>,
+  stacks: readonly CostCentreStack[],
   recordTally: RecordTally,
 ): Iterable<Observation> {
   let skippedStackCount = 0
-  for (const { node, id, path, resolved } of costCentreStacks(
-    root,
-    idToFrameIndex,
-    // The time observations tally these.
-    () => {},
-  )) {
-    if (node.alloc === 0 && node.entries === 0) {
+  for (const stack of stacks) {
+    const { alloc, entries } = stack.node
+    if (alloc === 0 && entries === 0) {
       continue
     }
-    if (!resolved) {
+    const frameIndices = frameIndicesOf(stack)
+    if (!frameIndices) {
       skippedStackCount++
       continue
     }
-    yield {
-      id,
-      values: [node.alloc, node.entries],
-      frameIndices: path.toReversed(),
-    }
+    yield { values: [alloc, entries], frameIndices }
   }
   recordTally.skipped(
     `cost-centre stack`,
@@ -273,65 +247,58 @@ function* allocationObservations(
   )
 }
 
-/** A cost-centre stack tree node paired with the call stack it represents. */
 type CostCentreStack = {
   node: GhcJsonProfileNode
 
-  /**
-   * The node's visit order, a stable ID for the call stack it represents. The
-   * aggregator memoizes the resolved stack by this ID.
-   */
-  id: number
+  /** Undefined where the profile doesn't define the node's cost centre. */
+  frameIndex: number | undefined
 
-  /**
-   * The stack's frame indices, outermost first, valid until the walk moves on.
-   *
-   * The walk mutates one array rather than copying the path per node, so a
-   * consumer that keeps the stack must copy it, and only for the nodes it
-   * keeps. Copying every node's path costs the tree's size times its depth.
-   */
-  path: readonly number[]
-
-  /** Whether every cost centre in the stack is one the profile defines. */
-  resolved: boolean
+  /** The stack this one extends. */
+  parent: CostCentreStack | undefined
 }
 
 /**
- * Walks the cost-centre stack tree depth first, pairing each node with the
- * call stack it represents.
+ * The stack of each node of the tree, depth first.
  *
  * The walk is iterative, so a deeply recursive program's tree cannot overflow
  * the stack.
  */
-function* costCentreStacks(
+const costCentreStacks = (
   root: unknown,
   idToFrameIndex: Map<number, number>,
-  onUndecodedNode: () => void,
-): Iterable<CostCentreStack> {
-  const path: number[] = []
-  const pending: { node: unknown; depth: number; resolved: boolean }[] = [
-    { node: root, depth: 0, resolved: true },
+  recordTally: RecordTally,
+): CostCentreStack[] => {
+  const stacks: CostCentreStack[] = []
+  const pending: { node: unknown; parent: CostCentreStack | undefined }[] = [
+    { node: root, parent: undefined },
   ]
-  let id = 0
   for (let next = pending.pop(); next; next = pending.pop()) {
-    const { node, depth } = next
+    const { node, parent } = next
     if (!isGhcJsonProfileNode(node)) {
-      onUndecodedNode()
+      recordTally.skipped(`cost-centre stack`, `of another shape`)
       continue
     }
-
-    const frameIndex = idToFrameIndex.get(node.id)
-    // A node below a missing cost centre represents a stack containing it too.
-    const resolved = next.resolved && frameIndex !== undefined
-    path.length = depth
-    path.push(frameIndex ?? MISSING_FRAME)
-    yield { node, id: id++, path, resolved }
-
-    const children = node.children ?? []
-    for (let index = children.length - 1; index >= 0; index--) {
-      pending.push({ node: children[index], depth: depth + 1, resolved })
+    const stack = { node, frameIndex: idToFrameIndex.get(node.id), parent }
+    stacks.push(stack)
+    for (const child of node.children?.toReversed() ?? []) {
+      pending.push({ node: child, parent: stack })
     }
   }
+  return stacks
 }
 
-const MISSING_FRAME = -1
+/** Returns undefined where a cost centre of the stack is missing. */
+const frameIndicesOf = (stack: CostCentreStack): number[] | undefined => {
+  const frameIndices: number[] = []
+  for (
+    let ancestor: CostCentreStack | undefined = stack;
+    ancestor;
+    ancestor = ancestor.parent
+  ) {
+    if (ancestor.frameIndex === undefined) {
+      return undefined
+    }
+    frameIndices.push(ancestor.frameIndex)
+  }
+  return frameIndices
+}
