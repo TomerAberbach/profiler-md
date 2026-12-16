@@ -98,6 +98,10 @@ ruby.rbspy.cpu.callgrind	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.collapsed	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.pprof	570	570	570	570	100.0%	100.0%
 ruby.rbspy.cpu.speedscope.json	570	570	570	570	100.0%	100.0%
+ruby.stackprof.cpu-combined.stackprof	687	687	687	687	100.0%	100.0%
+ruby.stackprof.cpu.stackprof	555	555	556	555	100.0%	100.0%
+ruby.stackprof.object.stackprof	1022	1022	1023	1022	100.0%	100.0%
+ruby.stackprof.wall.stackprof	536	536	536	536	100.0%	100.0%
 ruby.vernier.firefox-profile.json	691	691	692	691	100.0%	100.0%
 ruby.vernier.retained.firefox-profile.json	5480	5474	5483	5474	100.0%	100.0%
 rust.dhat-rs.ad-hoc.dhat.json	30	30	30	30	100.0%	100.0%
@@ -141,6 +145,10 @@ python.profile.pstats	278	278	278	278	100.0%	100.0%
 python.pyinstrument.pstats	2	2	2	2	100.0%	100.0%
 python.pyinstrument.speedscope.json	2	2	2	2	100.0%	100.0%
 python.yappi.pstats	151	151	151	151	100.0%	100.0%
+ruby.stackprof.cpu-combined.stackprof	8	8	8	8	100.0%	100.0%
+ruby.stackprof.cpu.stackprof	1	1	1	1	100.0%	100.0%
+ruby.stackprof.object.stackprof	8	8	8	8	100.0%	100.0%
+ruby.stackprof.wall.stackprof	1	1	1	1	100.0%	100.0%
 ruby.vernier.firefox-profile.json	1	1	1	1	100.0%	100.0%
 ruby.vernier.retained.firefox-profile.json	253	247	254	247	99.8%	99.8%
 zig.gperftools.cpu.pprof	0	0	7	0	-	0.0%
@@ -189,6 +197,10 @@ ruby.rbspy.cpu.callgrind	549	545	545	545	99.4%	100.0%
 ruby.rbspy.cpu.collapsed	95	92	92	92	94.7%	100.0%
 ruby.rbspy.cpu.pprof	104	101	101	101	95.1%	100.0%
 ruby.rbspy.cpu.speedscope.json	104	101	101	101	95.1%	100.0%
+ruby.stackprof.cpu-combined.stackprof	29	29	29	29	100.0%	100.0%
+ruby.stackprof.cpu.stackprof	15	15	15	15	100.0%	100.0%
+ruby.stackprof.object.stackprof	2065	2063	2063	2063	99.7%	100.0%
+ruby.stackprof.wall.stackprof	14	14	14	14	100.0%	100.0%
 ruby.vernier.firefox-profile.json	13	13	13	13	100.0%	100.0%
 ruby.vernier.retained.firefox-profile.json	21587	21541	21552	21541	99.8%	100.0%
 rust.dhat-rs.heap.dhat.json	3	3	3	3	100.0%	100.0%

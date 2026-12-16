@@ -18,6 +18,7 @@ import { pstatsFormatSpec } from './pstats/index.ts'
 import { sampleFormatSpec } from './sample/index.ts'
 import type { FormatSpec } from './spec.ts'
 import { speedscopeFormatSpec } from './speedscope/index.ts'
+import { stackprofFormatSpec } from './stackprof/index.ts'
 import { systingFormatSpec } from './systing/index.ts'
 import { traceEventFormatSpec } from './trace-event/index.ts'
 import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
@@ -53,6 +54,7 @@ export const formatSpecs = [
   pstatsFormatSpec,
   sampleFormatSpec,
   speedscopeFormatSpec,
+  stackprofFormatSpec,
   systingFormatSpec,
   traceEventFormatSpec,
   v8CpuProfileFormatSpec,
