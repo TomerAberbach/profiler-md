@@ -3,15 +3,9 @@
  * format's inputs are checked without a rule for it.
  */
 
-import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import {
-  isMainThread,
-  parentPort,
-  Worker,
-  workerData,
-} from 'node:worker_threads'
+import { isMainThread, parentPort, Worker } from 'node:worker_threads'
 import { lintSource } from '@secretlint/core'
 import { presetRecommend } from '@secretlint/core/builtin'
 import { parseCookie, parseSetCookie } from 'cookie'
@@ -41,12 +35,7 @@ type Rule = {
 const checkInputs = async (): Promise<boolean> => {
   const paths =
     process.argv.length > 2 ? process.argv.slice(2) : committedInputs()
-  const allowed = new Set([
-    ...(await assetMatches()),
-    ...ALLOWLIST.map(({ value }) => value),
-  ])
-
-  const failed = await reportFindings(paths, allowed)
+  const failed = await reportFindings(paths)
   if (failed > 0) {
     console.error(
       `\n${failed} of ${paths.length} inputs contain sensitive data about the generating machine. Regenerate them without it (see docs/languages/ for the profiler's flags), or redact it.`,
@@ -61,14 +50,10 @@ const checkInputs = async (): Promise<boolean> => {
 }
 
 /** Returns how many inputs have findings. */
-const reportFindings = async (
-  paths: string[],
-  allowed: Set<string>,
-): Promise<number> => {
+const reportFindings = async (paths: string[]): Promise<number> => {
   let failed = 0
   await runOnWorkers<string, Finding[]>({
-    createWorker: () =>
-      new Worker(new URL(import.meta.url), { workerData: allowed }),
+    createWorker: () => new Worker(new URL(import.meta.url)),
     // Largest first, so no worker starts a large input as the others finish.
     tasks: paths.toSorted(
       (path1, path2) => statSync(path2).size - statSync(path1).size,
@@ -85,13 +70,10 @@ const reportFindings = async (
 }
 
 const postFindings = async (path: string): Promise<void> => {
-  parentPort!.postMessage(await checkInput(path, workerData as Set<string>))
+  parentPort!.postMessage(await checkInput(path))
 }
 
-const checkInput = async (
-  path: string,
-  allowed: Set<string>,
-): Promise<Finding[]> => {
+const checkInput = async (path: string): Promise<Finding[]> => {
   // Strips what the pipeline strips, so the check reads what the parsers read.
   const bytes = decompress(new Uint8Array(readFileSync(path)))
   const text = [textOf(bytes), ...embeddedTexts(bytes)].join(`\n`)
@@ -101,7 +83,7 @@ const checkInput = async (
     findings.push(opaque)
   }
   for (const rule of RULES) {
-    const finding = await ruleFinding(rule, text, allowed)
+    const finding = await ruleFinding(rule, text)
     if (finding) {
       findings.push(finding)
     }
@@ -236,11 +218,10 @@ const ENTROPY_SAMPLE_BYTES = 8 * 1024 * 1024
 const ruleFinding = async (
   rule: Rule,
   text: string,
-  allowed: Set<string>,
 ): Promise<Finding | undefined> => {
   const values = new Map<string, number>()
   for (const value of await rule.matches(text)) {
-    if (allowed.has(value)) {
+    if (ALLOWED_VALUES.has(value)) {
       continue
     }
     values.set(value, (values.get(value) ?? 0) + 1)
@@ -377,9 +358,7 @@ const RULES: readonly Rule[] = [
         ...text.matchAll(
           /@(?<=(?<![\w.+-])(?<local>[A-Z0-9][\w.%+-]*)@)[A-Z][\w.-]*\.(?:com|org|net|edu|gov|mil|io|dev|app|me|co|us|uk|ca|au|de|fr|ch|nl|se|no|fi|dk|ie|at|be|it|es|pl|cz|pt|il|in|jp|kr|cn|tw|hk|sg|nz|za|br|mx|ar|cl|ru|ai|info|email|xyz)(?![\w.-])/giu,
         ),
-      ]
-        .map(match => `${match.groups!.local}${match[0]}`)
-        .filter(address => !FIREFOX_ADD_ON_IDS.has(address)),
+      ].map(match => `${match.groups!.local}${match[0]}`),
   },
   {
     name: `ipv4`,
@@ -456,54 +435,14 @@ const RULES: readonly Rule[] = [
 ]
 
 /**
- * The IDs of the add-ons Firefox ships with, which have the shape of an address
- * and which every Firefox profile lists.
- */
-const FIREFOX_ADD_ON_IDS: ReadonlySet<string> = new Set([
-  `addons-search-detection@mozilla.com`,
-  `default-theme@mozilla.org`,
-  `formautofill@mozilla.org`,
-  `ipp-activator@mozilla.com`,
-  `newtab@mozilla.org`,
-  `pictureinpicture@mozilla.org`,
-  `webcompat@mozilla.org`,
-])
-
-/**
  * A version has the same shape as an address, so an address requires an octet
  * past 31.
  */
-const isPublicIpv4 = (candidate: string): boolean => {
-  if (!Address4.isValid(candidate)) {
-    return false
-  }
-  const octets = candidate.split(`.`).map(Number)
-  if (!octets.some(octet => octet >= 32) || isObjectIdentifier(candidate)) {
-    return false
-  }
-  const address = new Address4(candidate)
-  return !NON_PUBLIC_IPV4.some(range => address.isInSubnet(range))
-}
-
-/**
- * The IPv4 ranges that address no host on the internet: private, loopback,
- * link-local, carrier NAT, multicast, documentation, and the unspecified and
- * broadcast addresses.
- */
-const NON_PUBLIC_IPV4 = [
-  `0.0.0.0/8`,
-  `10.0.0.0/8`,
-  `100.64.0.0/10`,
-  `127.0.0.0/8`,
-  `169.254.0.0/16`,
-  `172.16.0.0/12`,
-  `192.0.2.0/24`,
-  `192.168.0.0/16`,
-  `198.51.100.0/24`,
-  `203.0.113.0/24`,
-  `224.0.0.0/4`,
-  `255.255.255.255/32`,
-].map(range => new Address4(range))
+const isPublicIpv4 = (candidate: string): boolean =>
+  Address4.isValid(candidate) &&
+  candidate.split(`.`).some(octet => Number(octet) >= 32) &&
+  !isObjectIdentifier(candidate) &&
+  new Address4(candidate).isGlobal()
 
 /**
  * Whether four dotted numbers are an object identifier (e.g. `2.5.29.32`)
@@ -552,75 +491,12 @@ const isPublicIpv6 = (candidate: string): boolean =>
   Address6.isValid(candidate) &&
   new Address6(candidate).getType() === `Global unicast`
 
-const assetMatches = async (): Promise<Set<string>> => {
-  const allowed = new Set<string>()
-  for (const path of committedAssets()) {
-    const text = textOf(new Uint8Array(readFileSync(path)))
-    for (const rule of RULES) {
-      for (const value of await rule.matches(text)) {
-        allowed.add(value)
-      }
-    }
-  }
-  return allowed
-}
-
 /**
- * The text the rules match: the printable ASCII runs of the bytes. UTF-16 text
- * has a zero byte between every two ASCII characters, so it is decoded first,
- * or no run would reach the length a rule needs.
+ * The text the rules match: the printable ASCII runs of the bytes, and those of
+ * the UTF-16LE strings a binary format stores among other bytes.
  */
-const textOf = (bytes: Uint8Array): string => {
-  const encoding = utf16Encoding(bytes)
-  return printableRuns(
-    encoding
-      ? new TextEncoder().encode(new TextDecoder(encoding).decode(bytes))
-      : bytes,
-  )
-}
-
-/**
- * The UTF-16 encoding of the bytes, by their byte order mark or by the zero
- * bytes at one parity of a leading sample, or `undefined` for any other bytes.
- */
-const utf16Encoding = (
-  bytes: Uint8Array,
-): `utf-16le` | `utf-16be` | undefined => {
-  if (bytes[0] === 0xff && bytes[1] === 0xfe) {
-    return `utf-16le`
-  }
-  if (bytes[0] === 0xfe && bytes[1] === 0xff) {
-    return `utf-16be`
-  }
-  const length = Math.min(bytes.length, UTF16_SAMPLE_BYTES) & ~1
-  if (length < MIN_UTF16_BYTES) {
-    return undefined
-  }
-  let evenZeros = 0
-  let oddZeros = 0
-  for (let i = 0; i < length; i += 2) {
-    evenZeros += bytes[i] === 0 ? 1 : 0
-    oddZeros += bytes[i + 1] === 0 ? 1 : 0
-  }
-  const pairs = length / 2
-  const most = pairs * UTF16_ZERO_FRACTION
-  const few = pairs * (1 - UTF16_ZERO_FRACTION)
-  if (oddZeros >= most && evenZeros <= few) {
-    return `utf-16le`
-  }
-  return evenZeros >= most && oddZeros <= few ? `utf-16be` : undefined
-}
-
-const UTF16_SAMPLE_BYTES = 4096
-
-/**
- * Inputs shorter than this count as UTF-16 only with a byte order mark, because
- * a few code units of anything can alternate with zero bytes.
- */
-const MIN_UTF16_BYTES = 64
-
-/** The fraction of a parity's bytes that must be zero for UTF-16 text. */
-const UTF16_ZERO_FRACTION = 0.9
+const textOf = (bytes: Uint8Array): string =>
+  `${printableRuns(bytes)}\n${utf16Runs(bytes)}`
 
 /** The printable ASCII runs of the bytes, joined by newlines. */
 const printableRuns = (bytes: Uint8Array): string => {
@@ -658,42 +534,35 @@ const printableRuns = (bytes: Uint8Array): string => {
 
 const MIN_RUN_LENGTH = 6
 
-/**
- * The committed assets, listed by version control so a fetched asset, which
- * is gitignored and absent in CI, exempts nothing locally either. A jj
- * workspace without a colocated git repository has no `.git`, so jj lists
- * its tracked files instead.
- */
-const committedAssets = (): string[] =>
-  existsSync(`.jj`) && !existsSync(`.git`)
-    ? execFileSync(`jj`, [`file`, `list`, ASSETS_DIRECTORY], {
-        encoding: `utf8`,
-      })
-        .split(`\n`)
-        .filter(path => path.length > 0)
-    : execFileSync(`git`, [`ls-files`, `-z`, ASSETS_DIRECTORY], {
-        encoding: `utf8`,
-      })
-        .split(`\0`)
-        .filter(path => path.length > 0)
+/** The printable ASCII runs of the bytes' UTF-16LE text, joined by newlines. */
+const utf16Runs = (bytes: Uint8Array): string =>
+  Array.from(
+    Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+      .toString(`latin1`)
+      .matchAll(UTF16_RUN),
+    ([run]) => run.replaceAll(`\0`, ``),
+  ).join(`\n`)
 
-const ASSETS_DIRECTORY = `scripts/inputs/assets`
+const UTF16_RUN = new RegExp(
+  String.raw`(?:[\t\x20-\x7e]\0){${MIN_RUN_LENGTH},}`,
+  `gu`,
+)
 
-/**
- * A match found in a committed file under `scripts/inputs/assets/` needs no
- * entry here. A fetched asset is gitignored, so CI has none, and a match in
- * one needs an entry.
- */
-const ALLOWLIST: readonly { value: string; reason: string }[] = [
-  {
-    value: `sindresorhus@gmail.com`,
-    reason: `the author field of an npm package the Node heap snapshot workload loads`,
-  },
-  {
-    value: `nonestep.revival@gmail.com`,
-    reason: `a tweet in simdjson's twitter.json sample the heap snapshot workloads parse, read with the \`n\` of the escaped newline before it`,
-  },
-]
+/** Values that match a rule and are public. */
+const ALLOWED_VALUES: ReadonlySet<string> = new Set([
+  // A tweet in simdjson's twitter.json sample the heap snapshot workloads parse,
+  // read with the `n` of the escaped newline before it
+  `nonestep.revival@gmail.com`,
+
+  // The IDs of add-ons Firefox ships with and every profile lists
+  `addons-search-detection@mozilla.com`,
+  `default-theme@mozilla.org`,
+  `formautofill@mozilla.org`,
+  `ipp-activator@mozilla.com`,
+  `newtab@mozilla.org`,
+  `pictureinpicture@mozilla.org`,
+  `webcompat@mozilla.org`,
+])
 
 const committedInputs = (): string[] =>
   readdirSync(EXAMPLE_INPUT_DIRECTORY)
