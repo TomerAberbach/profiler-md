@@ -516,16 +516,16 @@ const resolveSourceMapSources = (sourceMap: unknown, path: string): unknown => {
       ),
     }
   }
-  if (sourceMap.sourceRoot || !isArray(sourceMap.sources)) {
-    return sourceMap
-  }
 
-  return {
-    ...sourceMap,
-    sources: sourceMap.sources.map(source =>
-      !isString(source) || absoluteFileReference(source)
-        ? source
-        : new URL(source, pathToFileURL(resolve(path))).href,
-    ),
+  const baseURL = pathToFileURL(resolve(path)).href
+  const resolveSource = (source: unknown): unknown =>
+    !isString(source) || absoluteFileReference(source)
+      ? source
+      : (URL.parse(source, baseURL)?.href ?? source)
+  if (sourceMap.sourceRoot) {
+    return { ...sourceMap, sourceRoot: resolveSource(sourceMap.sourceRoot) }
   }
+  return isArray(sourceMap.sources)
+    ? { ...sourceMap, sources: sourceMap.sources.map(resolveSource) }
+    : sourceMap
 }
