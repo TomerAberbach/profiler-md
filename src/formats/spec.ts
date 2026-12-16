@@ -15,7 +15,47 @@ export type JsonFormatSpec = FormatMeta &
      * cannot read as absent.
      */
     recordPaths: readonly RecordPath[]
+
+    /**
+     * The encoding a profiler writes the same document in besides JSON text
+     * (e.g. its language's own serialization).
+     */
+    binaryEncoding?: BinaryEncoding
   } & Parse<unknown>
+
+/** An encoding of a document that decodes to the value its JSON text would. */
+type BinaryEncoding = Detect<Uint8Array> & {
+  /**
+   * The bytes that start every document in the encoding and no JSON text. A
+   * document of a specified format that starts with them is decoded as the
+   * encoding even where {@link Detect.matches} rejects it.
+   */
+  signature: Uint8Array
+
+  /**
+   * Decodes the bytes, throwing a `FormatParseError` where they violate the
+   * encoding.
+   */
+  decode: (bytes: Uint8Array) => DecodedInput<unknown>
+}
+
+export type DecodedInput<Input> = {
+  value: Input
+
+  /**
+   * Where decoding found that the input is cut short.
+   * {@link DecodedInput.value} is then the part that decoded.
+   */
+  cutShort?: {
+    endsBefore: string
+
+    /**
+     * The keys and indexes from {@link DecodedInput.value} to the innermost
+     * array or object that the cut left open.
+     */
+    openPath: readonly (string | number)[]
+  }
+}
 
 /** Matches every index of an array in a {@link RecordPath}. */
 export const anyIndex = Symbol(`anyIndex`)
@@ -90,7 +130,7 @@ type FormatMeta = {
  * reports the parser's reason. Never throw, because detection runs every
  * format's `matches` on each input it can't otherwise identify.
  */
-export type Detect<Input> = {
+type Detect<Input> = {
   matches: (input: Input) => boolean
 }
 
