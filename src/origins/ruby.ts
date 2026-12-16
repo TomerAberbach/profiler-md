@@ -17,9 +17,14 @@ const GEM_SOURCE = /\/gems\//u
  * in Ruby inside it, or
  * `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>`
  * for one of its prelude files.
+ *
+ * `gem update --system` installs RubyGems and Bundler to the `site_ruby`
+ * directory, e.g. `/usr/local/lib/ruby/site_ruby/3.4.0/rubygems/version.rb`,
+ * which other code can also be installed to. See
+ * https://github.com/ruby/rubygems/blob/v3.6.9/lib/rubygems/commands/setup_command.rb.
  */
 const RUBY_STDLIB_SOURCE =
-  /^<internal:|\/usr\/lib\/ruby\/|vendor_ruby|\/ruby\/\d/u
+  /^<internal:|\/usr\/lib\/ruby\/|vendor_ruby|\/ruby\/\d|\/site_ruby\/(?:\d[^/]*\/)?(?:rubygems|bundler)(?:\/|\.rb$)/u
 
 /**
  * The `inspect` string of an anonymous method owner, whose heap address differs
