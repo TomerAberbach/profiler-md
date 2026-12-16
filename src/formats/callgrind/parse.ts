@@ -553,7 +553,9 @@ export class CallgrindProfileBuilder {
     return [
       {
         type: `call-graph`,
-        originHint: this.#creator,
+        originHint:
+          this.#creator ??
+          (this.#eventIndices.has(MEMPROF_SIZE_EVENT) ? `memprof` : undefined),
         metrics: this.#eventNames.map(name =>
           callgrindEventMetric(
             name,
@@ -754,6 +756,13 @@ const callgrindEventMetric = (
     parseMetric({ name: displayName, unit: displayName })
   )
 }
+
+/**
+ * The event that identifies memprof, which is its only writer and records its
+ * own name nowhere in a profile, see
+ * https://github.com/arnaud-lb/php-memory-profiler/blob/3.1.0/memprof.c#L1423-L1530.
+ */
+const MEMPROF_SIZE_EVENT = `Memory_Size_(bytes)`
 
 /**
  * The metric of an event of Valgrind's `--xtree-memory` report or Memcheck's

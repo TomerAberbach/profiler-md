@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import {
   dropIncludedFile,
   matchPhpEntry,
+  movePhpClosureLine,
   normalizePhpInternalFrame,
   phpFileFunctionCategory,
   phpFunctionCategory,
@@ -267,6 +268,12 @@ describe(`dropIncludedFile`, () => {
     },
   )
 
+  test(`names the code a program starts in main`, () => {
+    const frame = { name: `main /srv/app/Report.php`, definition }
+
+    expect(dropIncludedFile(frame)).toStrictEqual({ name: `main`, definition })
+  })
+
   test.each([
     { scenario: `another file`, name: `require::/srv/app/Page.php` },
     { scenario: `no file`, name: `includeIfExists` },
@@ -274,6 +281,63 @@ describe(`dropIncludedFile`, () => {
     const frame = { name, definition }
 
     expect(dropIncludedFile(frame)).toStrictEqual(frame)
+  })
+})
+
+describe(`movePhpClosureLine`, () => {
+  test.each([
+    {
+      scenario: `defined in a method`,
+      name: String.raw`{closure:App\Report::rows():12}`,
+      expected: String.raw`{closure:App\Report::rows()}`,
+    },
+    {
+      scenario: `bound to another class`,
+      name: String.raw`App\Page::{closure:App\Report::rows():12}`,
+      expected: String.raw`App\Page::{closure:App\Report::rows()}`,
+    },
+    {
+      scenario: `defined in another closure`,
+      name: `{closure:{closure:/srv/app/Report.php:10}:12}`,
+      expected: `{closure:{closure}}`,
+    },
+    {
+      scenario: `defined outside any function and bound to a class`,
+      name: String.raw`App\Page::{closure:/srv/app/Report.php:12}`,
+      expected: String.raw`App\Page::{closure}`,
+    },
+    {
+      scenario: `defined outside any function`,
+      name: `{closure:/srv/app/Report.php:12}`,
+      expected: undefined,
+    },
+  ])(`locates a closure $scenario at its line`, ({ name, expected }) => {
+    const definition = {
+      type: `file`,
+      urlOrPath: `/srv/app/Report.php`,
+    } as const
+
+    const frame = movePhpClosureLine({ name, definition })
+
+    expect(frame).toStrictEqual({
+      name: expected,
+      definition: { ...definition, position: { line: 12 } },
+    })
+  })
+
+  test.each([
+    { scenario: `a function`, name: `render_report` },
+    {
+      scenario: `a closure the profiler cut short`,
+      name: String.raw`{closure:App\Report::ro`,
+    },
+  ])(`keeps the frame of $scenario`, ({ name }) => {
+    const frame = {
+      name,
+      definition: { type: `file`, urlOrPath: `/srv/app/Report.php` },
+    } as const
+
+    expect(movePhpClosureLine(frame)).toStrictEqual(frame)
   })
 })
 

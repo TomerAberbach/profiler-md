@@ -613,6 +613,33 @@ test(`tells apart two closures that start on one line by where they end`, () => 
   ])
 })
 
+test(`drops the line of a self cost where the origin records none`, () => {
+  const graph = makeAggregatedCallGraph(
+    [
+      {
+        name: `render`,
+        selfValues: [100],
+        lineToValues: new Map([[1, [100]]]),
+      },
+    ],
+    { origin: `memprof` },
+  )
+
+  const md = callGraphToMd(graph, options)
+
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `render`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+  expect(linesTables(md, `render`)).toStrictEqual([])
+})
+
 test(`locates inlined lines in the file they were inlined from`, () => {
   const graph = makeAggregatedCallGraph([
     {
