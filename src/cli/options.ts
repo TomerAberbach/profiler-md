@@ -127,22 +127,12 @@ const buildMatchEntry = (
   diff: boolean,
   logger: Logger,
 ): RuleOption<ProfileToMdOptions[`matchEntry`]> => {
-  const nameFlagRules = trackFlagRules(
-    `--match-name`,
-    nameRules,
-    formatRegexRule,
-    logger,
-  )
-  const locationFlagRules = trackFlagRules(
-    `--match-location`,
-    locationRules,
-    formatRegexRule,
-    logger,
-  )
+  const nameFlagRules = newFlagRules(`--match-name`, nameRules)
+  const locationFlagRules = newFlagRules(`--match-location`, locationRules)
   const warnUnmatched = () => {
     for (const flagRules of [nameFlagRules, locationFlagRules]) {
       if (diff) {
-        flagRules.warnUnmatched()
+        warnUnmatchedRules(flagRules, formatRegexRule, logger)
       } else {
         warnIgnoredWithoutDiff(flagRules, logger)
       }
@@ -174,13 +164,9 @@ const buildCategorizeFunctions = (
   rules: readonly RegexCategory[],
   logger: Logger,
 ): RuleOption<ProfileToMdOptions[`categorizeFunctions`]> => {
-  const categoryRules = trackFlagRules(
-    `--category`,
-    rules,
-    formatRegexRule,
-    logger,
-  )
-  const { warnUnmatched } = categoryRules
+  const categoryRules = newFlagRules(`--category`, rules)
+  const warnUnmatched = () =>
+    warnUnmatchedRules(categoryRules, formatRegexRule, logger)
   if (rules.length === 0) {
     return { option: undefined, warnUnmatched }
   }
@@ -193,7 +179,7 @@ const buildCategorizeFunctions = (
         if (!rule) {
           return categories[index]!
         }
-        categoryRules.recordMatch(rule)
+        categoryRules.matched.add(rule)
         return rule[1]
       })
     },
@@ -215,11 +201,11 @@ const buildShowEntry = (
   },
   logger: Logger,
 ): RuleOption<ProfileToMdOptions[`showEntry`]> => {
-  const hideRules = trackFlagRules(`--hide`, hide, formatRegex, logger)
-  const showRules = trackFlagRules(`--show`, show, formatRegex, logger)
+  const hideRules = newFlagRules(`--hide`, hide)
+  const showRules = newFlagRules(`--show`, show)
   const warnUnmatched = () => {
-    hideRules.warnUnmatched()
-    showRules.warnUnmatched()
+    warnUnmatchedRules(hideRules, formatRegex, logger)
+    warnUnmatchedRules(showRules, formatRegex, logger)
   }
   if (
     hide.length === 0 &&
@@ -250,85 +236,62 @@ const buildShowEntry = (
   }
 }
 
+/** A flag's rules, and those that matched an entry so far. */
 type FlagRules<Rule> = {
   flag: string
   rules: readonly Rule[]
-  /**
-   * Returns whether matching the rule would record anything: false once it
-   * matched, and always false when warnings are disabled.
-   */
-  wouldRecordMatch: (rule: Rule) => boolean
-  recordMatch: (rule: Rule) => void
-  warnUnmatched: () => void
+  matched: Set<Rule>
 }
 
+const newFlagRules = <Rule>(
+  flag: string,
+  rules: readonly Rule[],
+): FlagRules<Rule> => ({ flag, rules, matched: new Set() })
+
 /**
- * Tracks which of the flag's rules match, and warns that each rule that
- * matched no entry changed nothing in the output. Tracks nothing when the
- * logger's `warn` is undefined.
+ * Warns that each rule that matched no entry changed nothing in the output.
  *
  * The warning claims no effect on the output rather than no match in the input,
  * because a formatter tests only the entries it may show.
  */
-const trackFlagRules = <Rule>(
-  flag: string,
-  rules: readonly Rule[],
+const warnUnmatchedRules = <Rule>(
+  { flag, rules, matched }: FlagRules<Rule>,
   format: (rule: Rule) => string,
   logger: Logger,
-): FlagRules<Rule> => {
-  const { warn } = logger
-  if (!warn) {
-    return {
-      flag,
-      rules,
-      wouldRecordMatch: () => false,
-      recordMatch: () => {},
-      warnUnmatched: () => {},
+): void => {
+  for (const rule of rules) {
+    if (!matched.has(rule)) {
+      logger.warn?.(
+        `${flag} changed nothing in the output, got: ${format(rule)}`,
+      )
     }
-  }
-
-  const matched = new Set<Rule>()
-  return {
-    flag,
-    rules,
-    wouldRecordMatch: rule => !matched.has(rule),
-    recordMatch: rule => {
-      matched.add(rule)
-    },
-    warnUnmatched: () => {
-      for (const rule of rules) {
-        if (!matched.has(rule)) {
-          warn(`${flag} changed nothing in the output, got: ${format(rule)}`)
-        }
-      }
-    },
   }
 }
 
 const warnIgnoredWithoutDiff = (
-  flagRules: FlagRules<RegexReplacement>,
+  { flag, rules }: FlagRules<RegexReplacement>,
   logger: Logger,
 ): void => {
-  if (flagRules.rules.length > 0) {
+  if (rules.length > 0) {
     logger.warn?.(
-      `${flagRules.flag} ignored because it pairs entries only across a diff\n  hint: pass a CURRENT profile to diff against`,
+      `${flag} ignored because it pairs entries only across a diff\n  hint: pass a CURRENT profile to diff against`,
     )
   }
 }
 
 const applyReplacements = (
   value: string | undefined,
-  flagRules: FlagRules<RegexReplacement>,
+  { rules, matched }: FlagRules<RegexReplacement>,
 ): string | undefined => {
   if (value === undefined) {
     return undefined
   }
-  for (const rule of flagRules.rules) {
+  for (const rule of rules) {
     const [regex, replacement] = rule
     // `search` ignores the global regex's `lastIndex`, which `test` advances.
     // eslint-disable-next-line unicorn/prefer-regexp-test
-    if (flagRules.wouldRecordMatch(rule) && value.search(regex) !== -1) {
-      flagRules.recordMatch(rule)
+    if (!matched.has(rule) && value.search(regex) !== -1) {
+      matched.add(rule)
     }
     value = value.replace(regex, replacement)
   }
@@ -340,25 +303,25 @@ const formatRegex = (regex: RegExp): string => regex.source
 /**
  * Returns whether any rule matches the entry, recording each one that does.
  * Once the result is known, or `resultIgnored` is true, tests only the rules
- * whose match would be recorded. A rule that decides nothing because another
- * rule already did still counts as matched.
+ * that matched no entry yet. A rule that decides nothing because another rule
+ * already did still counts as matched.
  */
 const testRules = (
-  flagRules: FlagRules<RegExp>,
+  { rules, matched }: FlagRules<RegExp>,
   entry: DeepReadonly<AggregatedProfileEntry>,
   resultIgnored: boolean,
 ): boolean => {
-  let matched = false
-  for (const rule of flagRules.rules) {
-    if ((resultIgnored || matched) && !flagRules.wouldRecordMatch(rule)) {
+  let matches = false
+  for (const rule of rules) {
+    if ((resultIgnored || matches) && matched.has(rule)) {
       continue
     }
     if (matchesEntry(rule, entry)) {
-      flagRules.recordMatch(rule)
-      matched = true
+      matched.add(rule)
+      matches = true
     }
   }
-  return matched
+  return matches
 }
 
 /**

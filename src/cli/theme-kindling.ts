@@ -153,14 +153,7 @@ const kindlingTheme: ThemeInput = {
       settings: { foreground: dimAmber },
     },
     {
-      scope: [
-        `heading.1.markdown`,
-        `heading.2.markdown`,
-        `heading.3.markdown`,
-        `heading.4.markdown`,
-        `heading.5.markdown`,
-        `heading.6.markdown`,
-      ],
+      scope: `heading`,
       settings: { foreground: goldenAmber, fontStyle: `bold` },
     },
     {
@@ -218,17 +211,11 @@ const kindlingTheme: ThemeInput = {
       settings: { foreground: mutedSage, fontStyle: `italic` },
     },
     {
-      scope: [
-        `keyword`,
-        `keyword.control`,
-        `keyword.other`,
-        `storage.type`,
-        `storage.modifier`,
-      ],
+      scope: [`keyword`, `storage.type`, `storage.modifier`],
       settings: { foreground: goldenAmber },
     },
     {
-      scope: [`string`, `string.template`],
+      scope: `string`,
       settings: { foreground: richOrange },
     },
     {
@@ -236,11 +223,7 @@ const kindlingTheme: ThemeInput = {
       settings: { foreground: warmOrange },
     },
     {
-      scope: [
-        `entity.name.function`,
-        `support.function`,
-        `meta.function-call entity.name.function`,
-      ],
+      scope: [`entity.name.function`, `support.function`],
       settings: { foreground: softRed },
     },
     {

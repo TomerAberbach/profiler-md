@@ -7,8 +7,7 @@ import { promisify } from 'node:util'
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { normalizeLogger } from '../logger.ts'
 import { expectLogs } from '../testing.ts'
-import type { Output } from './output.ts'
-import { openPager } from './pager.ts'
+import { writeToPager } from './pager.ts'
 
 const execFileAsync = promisify(execFile)
 
@@ -25,15 +24,8 @@ afterEach(() => {
 
 afterAll(() => rm(dir, { recursive: true }))
 
-const page = async (text: string): Promise<string[]> => {
-  const fallback = recordingOutput()
-
-  const output = await openPager(fallback, normalizeLogger({}, `none`))
-  expect(output).not.toBeNull()
-  await output!.write(text)
-
-  return fallback.texts
-}
+const page = (text: string): Promise<boolean> =>
+  writeToPager(text, normalizeLogger({}, `none`))
 
 // Runs the script through `sh` instead of executing it, because Linux refuses
 // to execute a file that a child forked by a concurrent test's spawn still
@@ -47,30 +39,16 @@ const pagerScript = async (name: string, body: string): Promise<string> => {
 /** Windows does not run a pager that is a shell command. */
 const isWindows = process.platform === `win32`
 
-const recordingOutput = (): Output & { texts: string[] } => {
-  const texts: string[] = []
-  return {
-    texts,
-    write: text => {
-      texts.push(text)
-      return Promise.resolve()
-    },
-  }
-}
+test.skipIf(isWindows)(`passes the output to the pager`, async () => {
+  const received = join(dir, `received.txt`)
+  vi.stubEnv(`PAGER`, await pagerScript(`cat-pager`, `cat > "${received}"`))
 
-test.skipIf(isWindows)(
-  `passes the output to the pager and writes nothing else`,
-  async () => {
-    const received = join(dir, `received.txt`)
-    vi.stubEnv(`PAGER`, await pagerScript(`cat-pager`, `cat > "${received}"`))
+  const shown = await page(`# Hello\n`)
 
-    const fallback = await page(`# Hello\n`)
-
-    await expect(readFile(received, `utf8`)).resolves.toBe(`# Hello\n`)
-    expect(fallback).toStrictEqual([])
-    expectLogs([])
-  },
-)
+  await expect(readFile(received, `utf8`)).resolves.toBe(`# Hello\n`)
+  expect(shown).toBe(true)
+  expectLogs([])
+})
 
 test.skipIf(isWindows).each([
   {
@@ -96,13 +74,13 @@ test.skipIf(isWindows).each([
 })
 
 test.skipIf(isWindows)(
-  `falls back to the output and warns when the pager exits non-zero`,
+  `reports the output unshown and warns when the pager exits non-zero`,
   async () => {
     vi.stubEnv(`PAGER`, `false`)
 
-    const fallback = await page(`# Hello\n`)
+    const shown = await page(`# Hello\n`)
 
-    expect(fallback).toStrictEqual([`# Hello\n`])
+    expect(shown).toBe(false)
     expectLogs([
       `warn: pager false exited with a non-zero status, got: 1\n  hint: set PAGER to another pager, or pass --no-pager`,
     ])
@@ -114,10 +92,10 @@ test.skipIf(isWindows)(`runs PAGER through a shell`, async () => {
   vi.stubEnv(`RECEIVED`, received)
   vi.stubEnv(`PAGER`, `tr 'a-z' "A-Z" | cat > "$RECEIVED"`)
 
-  const fallback = await page(`# Hello\n`)
+  const shown = await page(`# Hello\n`)
 
   await expect(readFile(received, `utf8`)).resolves.toBe(`# HELLO\n`)
-  expect(fallback).toStrictEqual([])
+  expect(shown).toBe(true)
   expectLogs([])
 })
 
@@ -125,13 +103,13 @@ test.skipIf(isWindows).each([
   { failure: `is not found`, pager: `no-such-pager 2>/dev/null`, status: 127 },
   { failure: `is not executable`, pager: `/dev/null 2>/dev/null`, status: 126 },
 ])(
-  `falls back to the output and warns when PAGER $failure`,
+  `reports the output unshown and warns when PAGER $failure`,
   async ({ pager, status }) => {
     vi.stubEnv(`PAGER`, pager)
 
-    const fallback = await page(`# Hello\n`)
+    const shown = await page(`# Hello\n`)
 
-    expect(fallback).toStrictEqual([`# Hello\n`])
+    expect(shown).toBe(false)
     expectLogs([
       `warn: pager ${pager} exited with a non-zero status, got: ${status}\n  hint: set PAGER to another pager, or pass --no-pager`,
     ])
@@ -144,9 +122,9 @@ test.skipIf(isWindows)(
     // Quitting `less` closes its stdin before the write finishes, and exits 0.
     vi.stubEnv(`PAGER`, await pagerScript(`quit-pager`, `exit 0`))
 
-    const fallback = await page(`# Hello\n`.repeat(100_000))
+    const shown = await page(`# Hello\n`.repeat(100_000))
 
-    expect(fallback).toStrictEqual([])
+    expect(shown).toBe(true)
     expectLogs([])
   },
 )
@@ -163,12 +141,8 @@ test.skipIf(isWindows)(
         `cat > /dev/null; while [ ! -e "${gate}" ]; do sleep 0.05; done`,
       ),
     )
-    const output = await openPager(
-      recordingOutput(),
-      normalizeLogger({}, `none`),
-    )
 
-    const writePromise = output!.write(`# Hello\n`)
+    const writePromise = page(`# Hello\n`)
     await vi.waitFor(() =>
       expect(process.listenerCount(`SIGINT`)).toBe(listenersBefore + 1),
     )
@@ -183,9 +157,8 @@ test.skipIf(isWindows)(
 const opensDefaultPager = async (cwd: string): Promise<boolean> => {
   const pagerUrl = pathToFileURL(join(import.meta.dirname, `pager.ts`)).href
   const script = `
-    import { openPager } from ${JSON.stringify(pagerUrl)}
-    const output = await openPager({ write: async () => {} }, {})
-    console.log(output !== null)
+    import { writeToPager } from ${JSON.stringify(pagerUrl)}
+    console.log(await writeToPager('', {}))
     process.exit()
   `
   const { stdout } = await execFileAsync(
