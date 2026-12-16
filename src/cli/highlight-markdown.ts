@@ -319,18 +319,18 @@ type HeadingSection = {
   level: Heading[`depth`]
 
   /**
-   * The intensity of the ancestor table row naming this heading's function, or
+   * The intensity of the ancestor table row naming this heading's entity, or
    * null where none names it.
    */
   intensity: number | null
 
-  /** Whether the heading names a function, as a breakdown's heading does. */
-  isFunction: boolean
+  /** Whether the heading names an entity, as a breakdown's heading does. */
+  isEntity: boolean
 
   /**
    * The total the diff tables in this scope imply for their profile section,
-   * or null where none has. A table under a function heading breaks down that
-   * function's value, so it implies none.
+   * or null where none has. A table under an entity's heading breaks down that
+   * entity's value, so it implies none.
    */
   profileTotal: number | null
 
@@ -371,7 +371,7 @@ const visitHeading = (
   sections.push({
     level: heading.depth,
     intensity,
-    isFunction: key !== null,
+    isEntity: key !== null,
     profileTotal: null,
     nameLocationToIntensity: new Map(),
     regressionSign:
@@ -634,15 +634,15 @@ const UNITLESS_DELTA_REGEX = /^[+-]?[\d.]+$/u
  *
  * Every table of a profile section's rankings implies one total, which this
  * records on the table's section and each enclosing section that has none. A
- * table under a function heading breaks down that function's value, so its `%`
- * column holds shares of the function: it takes the nearest section's total,
- * and implies its own only where no section has one.
+ * table under an entity's heading breaks down that entity's value, so its `%`
+ * column holds shares of the entity: it takes the nearest section's total, and
+ * implies its own only where no section has one.
  */
 const profileTotalOf = (
   diffRows: readonly DiffRow[],
   sections: HeadingSection[],
 ): number | null => {
-  if (sections.at(-1)?.isFunction) {
+  if (sections.at(-1)?.isEntity) {
     const recorded = sections.findLast(
       section => section.profileTotal !== null,
     )?.profileTotal
@@ -722,9 +722,10 @@ type PercentColumnIndexes = {
 }
 
 /**
- * A row naming a function registers its intensity under the section's
- * `name (location)` key, from which a later heading for that function takes its
- * own tint.
+ * A ranking's row registers its intensity under the section's
+ * `name (location)` key, from which a later heading for that entity takes its
+ * own tint. A breakdown's row registers nothing, because its percentage is a
+ * share of the entity it breaks down.
  */
 const visitPercentTable = (
   dataRows: Table[`children`],
@@ -746,7 +747,7 @@ const visitPercentTable = (
     }
 
     const intensity = (headingSection?.intensity ?? 1) * percentage
-    if (columnIndexes.location !== -1 && headingSection !== undefined) {
+    if (headingSection !== undefined && !headingSection.isEntity) {
       if (nameColumnIndex === -1) {
         nameColumnIndex = cells.findIndex(
           cell =>
@@ -756,9 +757,11 @@ const visitPercentTable = (
       }
       const nameCell = cells[nameColumnIndex]
       const locationCell = cells[columnIndexes.location]
-      if (nameCell !== undefined && locationCell !== undefined) {
+      if (nameCell !== undefined) {
+        const location =
+          locationCell === undefined ? `` : nodeText(locationCell)
         headingSection.nameLocationToIntensity.set(
-          nameLocationKey(nodeText(nameCell), nodeText(locationCell)),
+          nameLocationKey(nodeText(nameCell), location),
           { intensity, registeredLevel: headingSection.level },
         )
       }

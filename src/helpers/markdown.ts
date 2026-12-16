@@ -132,8 +132,8 @@ export const text = (value: string): Text => ({
 
 /**
  * Extracts the {@link nameLocationKey} key from a heading with the
- * {@link nameLocationPhrasing} shape, or returns null if the heading doesn't
- * have that shape.
+ * {@link nameLocationPhrasing} shape or from one that is only a name, whose
+ * location is empty. Returns null for any other heading.
  */
 export const headingNameLocationKey = (heading: Heading): string | null => {
   const nameIndex = heading.children.findIndex(
@@ -149,6 +149,9 @@ export const headingNameLocationKey = (heading: Heading): string | null => {
     .map(nodeText)
     .join(``)
     .trim()
+  if (after === ``) {
+    return nameLocationKey(name, ``)
+  }
   return after.startsWith(`(`) && after.endsWith(`)`)
     ? nameLocationKey(name, after.slice(1, -1))
     : null
