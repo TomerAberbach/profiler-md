@@ -3,16 +3,16 @@ import {
   selfSamplesTables,
   selfSizeTables,
   selfTimeTables,
-} from '../../modalities/call-stack-profile/testing.ts'
-import { normalizeProfileToMdOptions } from '../../options.ts'
+} from '../../../modalities/call-stack-profile/testing.ts'
+import { normalizeProfileToMdOptions } from '../../../options.ts'
 import {
   callersTables,
   expectWarnings,
   linesTables,
   profileTitles,
   summaryLines,
-} from '../../testing.ts'
-import { convertJsonToMd, noopRecordTally } from '../testing.ts'
+} from '../../../testing.ts'
+import { convertJsonToMd, noopRecordTally } from '../../testing.ts'
 import { firefoxProcessedProfileFormatSpec } from './index.ts'
 import {
   makeFirefoxProfile,

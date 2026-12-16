@@ -5,22 +5,15 @@ import {
   isString,
   isUnknown,
   object,
-  optional,
-} from '../../helpers/decode.ts'
-import type { Decoded } from '../../helpers/decode.ts'
-import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
-import type {
-  CallStackProfile,
-  Observation,
-} from '../../modalities/call-stack-profile/index.ts'
-import { metricWithPhrases } from '../../modalities/metric.ts'
-import type { Metric } from '../../modalities/metric.ts'
+} from '../../../helpers/decode.ts'
+import type { Decoded } from '../../../helpers/decode.ts'
+import type { CallStackProfile } from '../../../modalities/call-stack-profile/index.ts'
+import { metricWithPhrases } from '../../../modalities/metric.ts'
+import type { Metric } from '../../../modalities/metric.ts'
 import {
   ALLOCATED_HEAP_METRIC,
   ALLOCATED_NATIVE_MEMORY_METRIC,
   BYTES_METRIC,
-  CPU_CYCLES_METRIC,
-  CPU_TIME_METRIC,
   LEAKED_MEMORY_METRIC,
   MILLISECONDS_METRIC,
   PEAK_MEMORY_METRIC,
@@ -28,12 +21,22 @@ import {
   RETAINED_HEAP_METRIC,
   RETAINED_NATIVE_MEMORY_METRIC,
   SAMPLES,
-} from '../../modalities/metrics.ts'
-import { FormatParseError } from '../error.ts'
-import type { RecordTally } from '../spec.ts'
+} from '../../../modalities/metrics.ts'
+import { FormatParseError } from '../../error.ts'
+import type { RecordTally } from '../../spec.ts'
+import {
+  isSampleTable,
+  observations,
+  recordedDuration,
+  sampledProfile,
+} from '../sample-tables.ts'
+import type {
+  SampleSource,
+  SampleTable,
+  TableProfile,
+} from '../sample-tables.ts'
 import { isRawGeckoProfile } from './matches.ts'
 import { ThreadTablesReader } from './tables.ts'
-import type { ThreadTables } from './tables.ts'
 
 /**
  * A profile the Firefox Profiler web app saves and loads.
@@ -102,35 +105,8 @@ const isThread = object({
 
 type Thread = Decoded<typeof isThread>
 
-/** A table of columns, each with one element per row. */
-const isSampleTable = object({
-  /** Each row's index into the stack table, or `null` for none. */
-  stack: isArray,
-
-  /** What each row counts for, defaulting to 1. */
-  weight: optional(isArray),
-
-  /** `samples`, `tracing-ms`, or `bytes`. */
-  weightType: isUnknown,
-
-  /** The name of {@link weight} in an allocation table before version 29. */
-  duration: optional(isArray),
-
-  time: optional(isArray),
-
-  /** Replaces {@link time} since version 50. */
-  timeDeltas: optional(isArray),
-
-  /** The CPU time or cycles the thread spent since its previous sample. */
-  threadCPUDelta: optional(isArray),
-
-  /** The address each native allocation returned or deallocation freed. */
-  memoryAddress: optional(isArray),
-})
-
-type SampleTable = Decoded<typeof isSampleTable>
-
-type Source = { table: SampleTable; tables: ThreadTables; threadName: unknown }
+/** The tables of a thread's samples or allocations. */
+type Source = SampleSource & { threadName: unknown }
 
 export const parseFirefoxProcessedProfile = (
   profile: unknown,
@@ -255,25 +231,6 @@ const isDerivedThread = ({ processType, processName, pid }: Thread): boolean =>
   processType === `merged` ||
   (processName === `CPU` && (pid === `0` || pid === 0))
 
-/** Adds what a table's row measures to the sums of the row's call stack. */
-type Weigh = (
-  table: SampleTable,
-) => (
-  row: number,
-  weight: number,
-  sums: CallStackSums,
-  callStack: number,
-) => void
-
-type CallStackSums = { counts: Float64Array; values: Float64Array[] }
-
-type TableProfile = {
-  sources: readonly Source[]
-  metrics: Metric[]
-  countMetric: Metric | null
-  weigh: Weigh
-}
-
 /**
  * One profile per unit the samples' weights are in, because two units don't
  * sum.
@@ -333,63 +290,6 @@ const RECORDED_SIZE_METRIC = metricWithPhrases(BYTES_METRIC, {
   pastTenseVerb: `recorded`,
   pastParticipleVerbPhrase: `bytes recorded`,
 })
-
-/**
- * A profile of samples taken of every thread on a schedule, whether or not the
- * thread was running. The CPU time each thread spent since its previous sample
- * separates the two, so both measures rank the functions.
- */
-const sampledProfile = (
-  sources: readonly Source[],
-  sampleUnits: unknown,
-): TableProfile => {
-  const cpuUnit = hasCpuUnit(sampleUnits)
-    ? CPU_UNITS.get(sampleUnits.threadCPUDelta)
-    : undefined
-  const hasCpuDeltas =
-    cpuUnit !== undefined &&
-    sources.some(({ table }) => table.threadCPUDelta?.some(isPositive))
-  if (!hasCpuDeltas) {
-    return {
-      sources,
-      metrics: [],
-      countMetric: SAMPLES,
-      weigh: () => (_row, weight, sums, callStack) => {
-        sums.counts[callStack]! += weight
-      },
-    }
-  }
-
-  const { metric, scale } = cpuUnit
-  return {
-    sources,
-    metrics: [metric, SAMPLES],
-    countMetric: null,
-    weigh:
-      ({ threadCPUDelta }) =>
-      (row, weight, { values }, callStack) => {
-        // The specification ignores a thread's first delta, which has no
-        // previous sample to start from. Firefox writes `null` for a sample
-        // taken before it could read the thread's CPU time.
-        const cpuDelta = row > 0 ? threadCPUDelta?.[row] : undefined
-        values[0]![callStack]! += isNumber(cpuDelta) ? cpuDelta * scale : 0
-        values[1]![callStack]! += weight
-      },
-  }
-}
-
-// Wasmtime's command line passes a delta of 0 for each sample instead of
-// measuring one.
-const isPositive = (value: unknown): boolean => isNumber(value) && value > 0
-
-const hasCpuUnit = object({ threadCPUDelta: isString })
-
-const CPU_UNITS: ReadonlyMap<string, { metric: Metric; scale: number }> =
-  new Map([
-    [`ns`, { metric: CPU_TIME_METRIC, scale: 1 }],
-    [`µs`, { metric: CPU_TIME_METRIC, scale: 1000 }],
-    [`variable CPU cycles`, { metric: CPU_CYCLES_METRIC, scale: 1 }],
-  ])
 
 /** A profile whose weights are its only measure. */
 const weightProfile = (
@@ -524,109 +424,6 @@ const retainedAllocations = ({
   }
   return isRetained
 }
-
-/** One observation per distinct call stack, with its rows' measures summed. */
-function* observations(
-  { sources, metrics, countMetric, weigh }: TableProfile,
-  recordTally: RecordTally,
-): Iterable<Observation> {
-  const tablesToSources = Map.groupBy(sources, ({ tables }) => tables)
-
-  let missingWeightCount = 0
-  let missingStackCount = 0
-  for (const [tables, tablesSources] of tablesToSources) {
-    // The slot after the last call stack is for rows without one.
-    const stackless = tables.callStackCount
-    const isObserved = new Uint8Array(stackless + 1)
-    const sums: CallStackSums = {
-      counts: new Float64Array(stackless + 1),
-      values: metrics.map(() => new Float64Array(stackless + 1)),
-    }
-    for (const { table } of tablesSources) {
-      const weights = table.weight ?? table.duration
-      const weighRow = weigh(table)
-      for (let row = 0; row < table.stack.length; row++) {
-        const weight = weights ? weights[row] : 1
-        if (!isNumber(weight)) {
-          missingWeightCount++
-          continue
-        }
-        const callStack = table.stack[row] ?? stackless
-        if (
-          !isNumber(callStack) ||
-          (callStack !== stackless && !tables.hasCallStack(callStack))
-        ) {
-          missingStackCount++
-          continue
-        }
-        isObserved[callStack] = 1
-        weighRow(row, weight, sums, callStack)
-      }
-    }
-
-    for (let callStack = 0; callStack <= stackless; callStack++) {
-      if (!isObserved[callStack]) {
-        continue
-      }
-      // A profile whose counts measure nothing has one observation per call
-      // stack.
-      const count = countMetric === null ? 1 : sums.counts[callStack]!
-      // Every row of the call stack is a deallocation.
-      if (count === 0) {
-        continue
-      }
-      const values = sums.values.map(columns => columns[callStack]!)
-      const frameIndices =
-        callStack === stackless ? [] : tables.frameIndices(callStack)
-      if (values.length === 0) {
-        yield { count, values, frameIndices }
-      } else {
-        yield* totalObservations({ count, values, frameIndices })
-      }
-    }
-  }
-  recordTally.skipped(`sample`, `without a weight`, missingWeightCount)
-  recordTally.skipped(
-    `sample`,
-    `referencing a missing call stack`,
-    missingStackCount,
-  )
-}
-
-/**
- * The milliseconds from the start of the recording to its end, which only
- * Firefox states, or the time the samples span.
- */
-const recordedDuration = (
-  meta: ProcessedProfile[`meta`],
-  sources: readonly Source[],
-): number | undefined => {
-  if (isNumber(meta.profilingStartTime) && isNumber(meta.profilingEndTime)) {
-    return meta.profilingEndTime - meta.profilingStartTime
-  }
-  // A size profile's times are offsets into a file.
-  if (hasByteTimes(meta.sampleUnits)) {
-    return undefined
-  }
-
-  let start = Infinity
-  let end = -Infinity
-  for (const { table } of sources) {
-    let time = 0
-    const times = table.time ?? table.timeDeltas ?? []
-    for (const value of times) {
-      if (isNumber(value)) {
-        time = table.time ? value : time + value
-        start = Math.min(start, time)
-        end = Math.max(end, time)
-      }
-    }
-  }
-  return end > start ? end - start : undefined
-}
-
-const hasByteTimes = (sampleUnits: unknown): boolean =>
-  isRecord(sampleUnits) && sampleUnits.time === `bytes`
 
 /**
  * The tool that recorded the profile.
