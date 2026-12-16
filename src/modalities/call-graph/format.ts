@@ -17,7 +17,12 @@ import {
   metricDiffMeasure,
   totalValueOf,
 } from '../function/index.ts'
-import type { FunctionRanking, Measure, Neighbors } from '../function/index.ts'
+import type {
+  FunctionRanking,
+  Measure,
+  NeighborRow,
+  Neighbors,
+} from '../function/index.ts'
 import { phraseOf } from '../measure.ts'
 import { EMPTY } from '../table.ts'
 import { formatMeasures, formatViewTitle, resolveViewFilter } from '../view.ts'
@@ -60,6 +65,9 @@ const formatView = (
     },
   )
   const matchers = functionMatchers(type, diff)
+  const showsArcCosts =
+    base.arcCosts !== `unrecorded` && current.arcCosts !== `unrecorded`
+  const ranking = functionRanking(diff, showsArcCosts)
   const notation: ArcNotation = { showsRecursive: false }
   return formatBlock(
     section({
@@ -76,11 +84,15 @@ const formatView = (
           isZeroTotal(measure)
             ? formatZeroTotalNote(measure.metric, ``)
             : formatHottestFunctions(view, {
-                ranking: FUNCTION_RANKING,
+                ranking,
                 functions,
                 matchers,
                 measure,
-                neighborColumnsOf: arcColumnsOf(diff.callCountMetric, notation),
+                neighborColumnsOf: arcColumnsOf(
+                  diff.callCountMetric,
+                  showsArcCosts,
+                  notation,
+                ),
               }),
         ),
       ],
@@ -96,46 +108,95 @@ const formatRecursionNote = ({ showsRecursive }: ArcNotation): Block =>
       )
     : []
 
-const CALLER_ARCS: Neighbors<AggregatedCallGraphFunction> = {
-  entity: `Caller`,
-  caveat: ``,
-  rowsOf: (func, measure) =>
-    func.callerIdToMetrics
-      .entries()
-      .map(([id, { caller, ...metrics }]) => [
-        id,
-        arcRowOf(func, caller, metrics, measure),
-      ]),
-}
+const functionRanking = (
+  { base, current, callCountMetric }: AggregatedCallGraphDiff,
+  showsArcCosts: boolean,
+): FunctionRanking<AggregatedCallGraphFunction> => ({
+  selfNeighbors: [],
+  totalNeighbors: showsArcCosts
+    ? COST_ARCS
+    : // A side can record costs alone where the other records counts alone.
+      callCountMetric
+      ? CALL_COUNT_ARCS
+      : [],
+  totalDescriptionOf: metric =>
+    phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees, ${
+      base.hasRecordedTotals && current.hasRecordedTotals
+        ? `counting recursive calls once`
+        : `excluding recursive calls`
+    }`,
+})
 
-const CALLEE_ARCS: Neighbors<AggregatedCallGraphFunction> = {
-  entity: `Callee`,
-  caveat: ``,
-  rowsOf: (func, measure) =>
-    func.calleeIdToMetrics
-      .entries()
-      .map(([id, { callee, ...metrics }]) => [
-        id,
-        arcRowOf(func, callee, metrics, measure),
-      ]),
-}
+const callerRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
+  func,
+  measure,
+) =>
+  func.callerIdToMetrics
+    .entries()
+    .map(([id, { caller, ...metrics }]) => [
+      id,
+      arcRowOf(func, caller, metrics, measure),
+    ])
+
+const calleeRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
+  func,
+  measure,
+) =>
+  func.calleeIdToMetrics
+    .entries()
+    .map(([id, { callee, ...metrics }]) => [
+      id,
+      arcRowOf(func, callee, metrics, measure),
+    ])
 
 const arcRowOf = (
   func: AggregatedCallGraphFunction,
   neighbor: AggregatedCallGraphFunction,
-  { callCount, isRecursive, totalValues }: AggregatedCallGraphArcMetrics,
+  { callCount, lacksCost, totalValues }: AggregatedCallGraphArcMetrics,
   measure: Measure,
-) => ({
+): NeighborRow<AggregatedCallGraphFunction> => ({
   func: neighbor,
   value: totalValueOf(measure, { totalValues }),
   count: callCount,
-  isRecursive,
+  lacksCost,
   total: totalValueOf(measure, func),
 })
 
-const FUNCTION_RANKING: FunctionRanking<AggregatedCallGraphFunction> = {
-  selfNeighbors: [],
-  totalNeighbors: [CALLER_ARCS, CALLEE_ARCS],
-  totalDescriptionOf: metric =>
-    phrasing`${phraseOf(metric, `pastParticipleVerbPhrase`)} within the function and its callees, excluding recursive calls`,
+const COST_ARCS: readonly Neighbors<AggregatedCallGraphFunction>[] = [
+  { entity: `Caller`, caveat: ``, rowsOf: callerRowsOf },
+  { entity: `Callee`, caveat: ``, rowsOf: calleeRowsOf },
+]
+
+/**
+ * Ranks a function's arcs by their call counts, for a graph that records no arc
+ * costs, or a diff with such a side.
+ */
+const CALL_COUNT_ARCS: readonly Neighbors<AggregatedCallGraphFunction>[] = [
+  {
+    entity: `Caller`,
+    caveat: ``,
+    sentenceOf: ({ type }) =>
+      type === `single`
+        ? phrasing`Callers with the most calls to each function.`
+        : phrasing`Callers with the largest change in calls to each function.`,
+    rowsOf: (func, measure) => withoutCosts(callerRowsOf(func, measure)),
+  },
+  {
+    entity: `Callee`,
+    caveat: ``,
+    sentenceOf: ({ type }) =>
+      type === `single`
+        ? phrasing`Callees with the most calls from each function.`
+        : phrasing`Callees with the largest change in calls from each function.`,
+    rowsOf: (func, measure) => withoutCosts(calleeRowsOf(func, measure)),
+  },
+]
+
+/** Drops the costs of the side that has them in a diff with one that lacks them. */
+function* withoutCosts(
+  rows: ReturnType<Neighbors<AggregatedCallGraphFunction>[`rowsOf`]>,
+): ReturnType<Neighbors<AggregatedCallGraphFunction>[`rowsOf`]> {
+  for (const [id, row] of rows) {
+    yield [id, { ...row, lacksCost: true }]
+  }
 }

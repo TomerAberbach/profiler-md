@@ -9,6 +9,7 @@ export type ArcNotation = { showsRecursive: boolean }
 export const arcColumnsOf =
   (
     callCountMetric: Metric | null,
+    showsCosts: boolean,
     notation: ArcNotation,
   ): NeighborColumnsOf<AggregatedCallGraphFunction> =>
   (measure, entity, options) => {
@@ -17,15 +18,18 @@ export const arcColumnsOf =
       countMetric: callCountMetric,
     })
     return [
-      // An arc within a recursion cycle has no cost.
-      ...[share!, value!].map(column => ({
-        ...column,
-        cellOf: (row: NeighborRow<AggregatedCallGraphFunction>) => {
-          notation.showsRecursive ||= row.isRecursive ?? false
-          return row.isRecursive ? emptyCell : column.cellOf(row)
-        },
-      })),
-      ...callCount,
+      ...(showsCosts
+        ? [share!, value!].map(column => ({
+            ...column,
+            cellOf: (row: NeighborRow<AggregatedCallGraphFunction>) => {
+              // Only a recursion cycle leaves an arc of a graph with costs
+              // without one.
+              notation.showsRecursive ||= row.lacksCost ?? false
+              return row.lacksCost ? emptyCell : column.cellOf(row)
+            },
+          }))
+        : []),
+      ...callCount.map(column => ({ ...column, primary: !showsCosts })),
       ...functionNameColumns(entity, options),
     ]
   }

@@ -15,7 +15,9 @@ import {
   INSTRUCTIONS,
   makeAggregatedCallGraph,
   selfValuesTables,
+  totalValuesTables,
 } from './testing.ts'
+import type { ArcCosts } from './type.ts'
 
 const options = resolveProfileToMdOptions({ baseURL: `/project` })
 
@@ -254,6 +256,153 @@ describe(`recursion cycles`, () => {
           Instructions: `50 → —`,
           Calls: `4 → 3`,
           Caller: `ping`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+})
+
+describe(`a graph whose arcs sum the cost of outermost calls`, () => {
+  test(`shows a recursive call's cost and each function's recorded total`, () => {
+    // `visit` spent 30 in its 4 calls to itself, which its total of 90 includes.
+    const graph = makeAggregatedCallGraph(
+      [
+        {
+          name: `main`,
+          selfValues: [10],
+          totalValues: [100],
+          arcs: [{ callee: 1, callCount: 1, totalValues: [90] }],
+        },
+        {
+          name: `visit`,
+          selfValues: [90],
+          totalValues: [90],
+          arcs: [{ callee: 1, callCount: 4, totalValues: [30] }],
+        },
+      ],
+      { arcCosts: `outermost-calls` },
+    )
+
+    const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+    expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
+    expect(md).toContain(
+      `the function and its callees, counting recursive calls once.`,
+    )
+    expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Instructions: `100`,
+          Function: `main`,
+          Location: `./src/a.c`,
+        },
+        {
+          '%': `90.0%`,
+          Instructions: `90`,
+          Function: `visit`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+    expect(totalCallersTables(md, `visit`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Instructions: `90`,
+          Calls: `1`,
+          Caller: `main`,
+          Location: `./src/a.c`,
+        },
+        {
+          '%': `33.3%`,
+          Instructions: `30`,
+          Calls: `4`,
+          Caller: `visit`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+})
+
+describe(`a graph that records no arc costs`, () => {
+  /** `lex` and `parse` each call `read`. */
+  const makeCountedGraph = ({
+    lexCalls = 2,
+    parseCalls = 5,
+    readSelf = 40,
+    arcCosts = `unrecorded`,
+  }: {
+    lexCalls?: number
+    parseCalls?: number
+    readSelf?: number
+    arcCosts?: ArcCosts
+  } = {}) =>
+    makeAggregatedCallGraph(
+      [
+        {
+          name: `lex`,
+          selfValues: [20],
+          totalValues: [50],
+          arcs: [{ callee: 2, callCount: lexCalls, totalValues: [30] }],
+        },
+        {
+          name: `parse`,
+          selfValues: [40],
+          totalValues: [50],
+          arcs: [{ callee: 2, callCount: parseCalls, totalValues: [10] }],
+        },
+        { name: `read`, selfValues: [readSelf], totalValues: [readSelf] },
+      ],
+      { arcCosts },
+    )
+
+  test(`ranks a function's callers by their calls alone`, () => {
+    const md = mdastToMarkdown(formatCallGraph(makeCountedGraph(), options))
+
+    expect(md).toContain(`Callers with the most calls to each function.`)
+    expect(md).toContain(`Callees with the most calls from each function.`)
+    expect(totalCallersTables(md, `read`)).toStrictEqual([
+      [
+        { Calls: `5`, Caller: `parse`, Location: `./src/a.c` },
+        { Calls: `2`, Caller: `lex`, Location: `./src/a.c` },
+      ],
+    ])
+  })
+
+  test(`diffs with a graph that records them by the calls both record`, () => {
+    const diff = diffCallGraphs(
+      makeCountedGraph({ lexCalls: 2, parseCalls: 5 }),
+      makeCountedGraph({
+        lexCalls: 12,
+        parseCalls: 6,
+        readSelf: 60,
+        arcCosts: `outermost-calls`,
+      }),
+      options,
+    )
+
+    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+
+    expect(md).toContain(
+      `Callers with the largest change in calls to each function.`,
+    )
+    expect(totalCallersTables(md, `read`)).toStrictEqual([
+      [
+        {
+          Change: `+500.0%`,
+          Delta: `+10`,
+          Calls: `2 → 12`,
+          Caller: `lex`,
+          Location: `./src/a.c`,
+        },
+        {
+          Change: `+20.0%`,
+          Delta: `+1`,
+          Calls: `5 → 6`,
+          Caller: `parse`,
           Location: `./src/a.c`,
         },
       ],

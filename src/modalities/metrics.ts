@@ -19,6 +19,11 @@ export const SAMPLES: CountMetric = metricWithPhrases(
   },
 )
 
+/** What one count measures for a profiler that records every call. */
+export const CALLS: CountMetric = countMetricOf(`call`, {
+  improvement: `decrease`,
+})
+
 /**
  * Samples of one kind among several a profiler takes (e.g. `wall clock`),
  * which headings and columns name with the qualifier and prose calls samples.

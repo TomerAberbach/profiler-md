@@ -28,7 +28,7 @@ import type {
   StackFrameFunction,
   StackFrameFunctionTable,
 } from '../stack-frame.ts'
-import type { CallGraph, CallGraphFunction } from './type.ts'
+import type { ArcCosts, CallGraph, CallGraphFunction } from './type.ts'
 
 export type AggregatedCallGraph = {
   type: `call-graph`
@@ -39,6 +39,12 @@ export type AggregatedCallGraph = {
 
   /** @see {@link CallGraph.callCountMetric} */
   callCountMetric: Metric | null
+
+  /** @see {@link CallGraph.arcCosts} */
+  arcCosts: ArcCosts
+
+  /** Whether the profiler recorded each function's total. */
+  hasRecordedTotals: boolean
 
   /**
    * The sum of every function's self values.
@@ -77,9 +83,9 @@ export type AggregatedCallGraphFunction = {
   selfValues: Float64Array
 
   /**
-   * The function's self values plus its outgoing arcs' total values, excluding
-   * the arcs to functions in its own recursion cycle, which re-count the same
-   * work.
+   * The total the profiler recorded, or else the function's self values plus its
+   * outgoing arcs' total values, excluding the arcs to functions in its own
+   * recursion cycle, which re-count the same work.
    */
   totalValues: Float64Array
 
@@ -110,10 +116,13 @@ type AggregatedCallGraphCalleeMetrics = AggregatedCallGraphArcMetrics & {
 export type AggregatedCallGraphArcMetrics = {
   callCount: number
 
-  /** Whether every call is within a recursion cycle, so none has a cost. */
-  isRecursive: boolean
+  /**
+   * Whether no call has a cost, because each is within a recursion cycle that
+   * counts its cost again, or because the profiler recorded none.
+   */
+  lacksCost: boolean
 
-  /** Excludes the cost of the calls within a recursion cycle. */
+  /** Excludes the calls that lack a cost. */
   totalValues: Float64Array
 }
 
@@ -147,6 +156,7 @@ export class CallGraphAggregator implements InputAggregator<AggregatedCallGraph>
 class FunctionsAggregator {
   readonly #metrics: Metric[]
   readonly #callCountMetric: Metric | null
+  readonly #arcCosts: ArcCosts
   readonly #functions: CallGraphFunction[]
 
   /** Indexed like {@link CallGraph.functions}. */
@@ -189,6 +199,7 @@ class FunctionsAggregator {
     const { metrics, callCountMetric } = callGraphMeasuresOf(graph, context)
     this.#metrics = metrics
     this.#callCountMetric = callCountMetric
+    this.#arcCosts = graph.arcCosts
     this.#functions = graph.functions
     this.#frameFunctions = frameFunctions
     this.#options = options
@@ -286,6 +297,8 @@ class FunctionsAggregator {
       context: this.#context,
       metrics: this.#metrics,
       callCountMetric: this.#callCountMetric,
+      arcCosts: this.#arcCosts,
+      hasRecordedTotals: this.#functions.every(func => func.totalValues),
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
       categoryToMetrics: assignCategories(
@@ -362,16 +375,27 @@ class FunctionsAggregator {
   #aggregateArc(index: number, arc: CallGraphFunction[`arcs`][number]): void {
     const func = this.#mergedFunctions[index]!
     const callee = this.#mergedFunctions[arc.callee]!
-    const isRecursive = this.#isRecursiveArc(index, arc)
+    const lacksCost = this.#lacksCost(index, arc)
     for (const metrics of [
       this.#calleeMetricsOf(func, callee),
       this.#callerMetricsOf(func, callee),
     ]) {
       metrics.callCount += arc.callCount
-      if (!isRecursive) {
-        metrics.isRecursive = false
+      if (!lacksCost) {
+        metrics.lacksCost = false
         addValues(metrics.totalValues, arc.totalValues)
       }
+    }
+  }
+
+  #lacksCost(index: number, arc: CallGraphFunction[`arcs`][number]): boolean {
+    switch (this.#arcCosts) {
+      case `all-calls`:
+        return this.#isRecursiveArc(index, arc)
+      case `outermost-calls`:
+        return false
+      case `unrecorded`:
+        return true
     }
   }
 
@@ -397,7 +421,7 @@ class FunctionsAggregator {
       calleeMetrics = {
         callee,
         callCount: 0,
-        isRecursive: true,
+        lacksCost: true,
         totalValues: new Float64Array(this.#metrics.length),
       }
       func.calleeIdToMetrics.set(callee.id, calleeMetrics)
@@ -414,7 +438,7 @@ class FunctionsAggregator {
       callerMetrics = {
         caller: func,
         callCount: 0,
-        isRecursive: true,
+        lacksCost: true,
         totalValues: new Float64Array(this.#metrics.length),
       }
       callee.callerIdToMetrics.set(func.id, callerMetrics)
@@ -425,7 +449,7 @@ class FunctionsAggregator {
   /**
    * Computes each merged function's total values.
    *
-   * A function's total is its self cost plus its outgoing arcs' total
+   * A function's total is the one the profiler recorded, or else its self cost plus its outgoing arcs' total
    * costs, with exceptions handled on the parsed graph, before the identity
    * merge, because an origin that separates recursion levels (callgrind's
    * `fn'2`) keeps the parsed graph acyclic where the merged graph is not:
@@ -448,6 +472,11 @@ class FunctionsAggregator {
     const enteringValues = this.#cycleEnteringValues()
     for (let index = 0; index < this.#functions.length; index++) {
       const { totalValues } = this.#mergedFunctions[index]!
+      const { totalValues: recordedValues } = this.#functions[index]!
+      if (recordedValues) {
+        raiseValues(totalValues, recordedValues)
+        continue
+      }
       raiseValues(totalValues, this.#acyclicTotalValues(index))
       const entering = enteringValues.get(index)
       if (entering) {

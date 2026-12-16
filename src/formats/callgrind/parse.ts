@@ -6,6 +6,7 @@ import type {
 import { countMetricOf, metricWithPhrases } from '../../modalities/metric.ts'
 import type { Metric, MetricPhrases } from '../../modalities/metric.ts'
 import {
+  CALLS,
   MILLISECONDS_METRIC,
   NANOSECONDS_METRIC,
   parseMetric,
@@ -547,6 +548,10 @@ export class CallgrindProfileBuilder {
           ),
         ),
         callCountMetric: CALLS,
+        // A `calls=` line's cost sums every call, including one nested in
+        // another, see
+        // https://valgrind.org/docs/manual/cl-manual.html#cl-manual.cycles
+        arcCosts: `all-calls`,
         frames: functions.map(callgrindStackFrame),
         functions: functions.map(callGraphFunction),
       },
@@ -810,9 +815,6 @@ const sourceOf = (file: string): UnresolvedSourceReference | undefined =>
 const isKnown = (path: string): boolean => path !== `` && path !== UNKNOWN
 
 const UNKNOWN = `???`
-
-/** What one unit of a `calls=` line's count measures. */
-const CALLS = countMetricOf(`call`, { improvement: `decrease` })
 
 const callGraphFunction = (func: CallgrindFunction): CallGraphFunction => ({
   selfValues: func.selfValues,

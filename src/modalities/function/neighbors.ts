@@ -26,6 +26,12 @@ export type Neighbors<Func> = {
   /** Ends the sentence on how far to trust the section's values. */
   caveat: string
 
+  /**
+   * Names the neighbors and what ranks them, where that is not their
+   * contribution to the function's value.
+   */
+  sentenceOf?: (view: View) => Phrase
+
   /** A function's neighbors as rows for one measure, keyed by their IDs. */
   rowsOf: (
     func: Func,
@@ -36,8 +42,8 @@ export type Neighbors<Func> = {
 export type NeighborRow<Func> = MeasureRow & {
   func: Func
 
-  /** Whether every call is within a recursion cycle, so none has a cost. */
-  isRecursive?: boolean
+  /** Whether the neighbor's calls have no cost, so only their count is known. */
+  lacksCost?: boolean
 }
 
 export type NeighborColumnsOf<Func> = (
@@ -51,7 +57,7 @@ export const formatNeighbors = <
 >(
   view: View,
   {
-    neighbors: { entity, caveat, rowsOf },
+    neighbors: { entity, caveat, sentenceOf, rowsOf },
     whole,
     functions,
     matchFunctionIds,
@@ -70,7 +76,7 @@ export const formatNeighbors = <
 ): Block =>
   formatBreakdown(view, {
     title: `${entity}s`,
-    sentence: phrasing`${breakdownSentence(view, `${entity}s`, whole)} Inlining can make ${entity.toLowerCase()} attribution imprecise${caveat}.`,
+    sentence: phrasing`${sentenceOf?.(view) ?? breakdownSentence(view, `${entity}s`, whole)} Inlining can make ${entity.toLowerCase()} attribution imprecise${caveat}.`,
     entities: functions,
     nameOf: func => formatFunctionName(func, view.options),
     rowsOf: ({ base, current }) =>
@@ -88,26 +94,26 @@ export const formatNeighbors = <
   })
 
 /**
- * A neighbor within a recursion cycle on a side has no cost to compare, so it
- * ranks after every one that has a cost, by its call count.
+ * A neighbor that lacks a cost on a side has none to compare, so it ranks after
+ * every one that has a cost, by its call count.
  */
 const selectLargestNeighbors = <Func>(
   view: View,
   rows: Diff<NeighborRow<Func>>[],
   limit: number,
 ): Diff<NeighborRow<Func>>[] => {
-  const isRecursive = ({ base, current }: Diff<NeighborRow<Func>>) =>
-    (base?.isRecursive ?? false) || (current?.isRecursive ?? false)
+  const lacksCost = ({ base, current }: Diff<NeighborRow<Func>>) =>
+    (base?.lacksCost ?? false) || (current?.lacksCost ?? false)
   const costs = selectLargestChanges(
-    rows.filter(row => !isRecursive(row)),
+    rows.filter(row => !lacksCost(row)),
     limit,
     ({ base, current }) => (current?.value ?? 0) - (base?.value ?? 0),
   )
-  const recursive = selectLargest(
+  const uncosted = selectLargest(
     view,
-    rows.filter(isRecursive),
+    rows.filter(lacksCost),
     limit - costs.length,
     ({ base, current }) => (current?.count ?? 0) - (base?.count ?? 0),
   )
-  return [...costs, ...recursive]
+  return [...costs, ...uncosted]
 }

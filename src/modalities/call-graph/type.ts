@@ -21,6 +21,8 @@ export type CallGraph = {
    */
   callCountMetric: Metric | null
 
+  arcCosts: ArcCosts
+
   /**
    * Each function's frame record (name and definition location),
    * index-aligned with {@link CallGraph.functions}. The aggregator merges
@@ -32,12 +34,32 @@ export type CallGraph = {
   functions: CallGraphFunction[]
 }
 
+/**
+ * Which calls' costs each arc's {@link CallGraphArc.totalValues} sum.
+ *
+ * - `all-calls`: every call's. A call's cost includes the calls nested in it, so
+ *   the sum counts a recursive call again for each call of the arc it is nested
+ *   in
+ * - `outermost-calls`: those nested in no other call of the same arc, so the sum
+ *   counts every cost once. Every function then states its own total
+ * - `unrecorded`: none, because the profiler records how many calls an arc made
+ *   and not what they cost. Every function then states its own total
+ */
+export type ArcCosts = `all-calls` | `outermost-calls` | `unrecorded`
+
 export type CallGraphFunction = {
   /**
    * Indexed like {@link CallGraph.metrics}, as is every other array of values
    * in a call graph.
    */
   selfValues: number[]
+
+  /**
+   * The cost recorded in the function and its callees, counting a recursive
+   * call's cost once. Omit it when the profiler records no such total, and the
+   * aggregator derives one from the arcs.
+   */
+  totalValues?: number[]
 
   /** The self cost recorded at each 1-based line. */
   lineToValues: Map<number, number[]>
@@ -63,6 +85,9 @@ type CallGraphArc = {
 
   callCount: number
 
-  /** The cost recorded in the callee and its callees during the calls. */
+  /**
+   * The cost recorded in the callee and its callees during the calls, per
+   * {@link CallGraph.arcCosts}.
+   */
   totalValues: number[]
 }
