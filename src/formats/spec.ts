@@ -156,6 +156,12 @@ export type Parse<Input> = {
  */
 export type RecordTally = {
   /**
+   * Whether decoding found the input cut short, so a number it states of itself
+   * can exceed what it contains.
+   */
+  isCutShort: boolean
+
+  /**
    * Records that the parser skipped `count` records of `unit` (e.g. `sample`)
    * for `reason`, a participle phrase (e.g. `referencing a missing node`). A
    * `count` of `0` records nothing.

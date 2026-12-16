@@ -97,6 +97,7 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
 
 /** Records nothing, for a test that calls a parse directly. */
 export const noopRecordTally: RecordTally = {
+  isCutShort: false,
   skipped: () => {},
   endsBefore: () => {},
 }
