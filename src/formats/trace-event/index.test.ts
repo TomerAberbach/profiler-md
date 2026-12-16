@@ -1033,6 +1033,7 @@ describe(`convert`, () => {
   test.each([
     [`viztracer`, { viztracer_metadata: { version: `1.1.1` } }],
     [`pytorch`, { schemaVersion: 1, deviceProperties: [] }],
+    [`bazel`, { otherData: { build_id: `1`, output_base: `/base` } }],
   ])(
     `hints the origin by its own keys over the process's name: %s`,
     (origin, keys) => {

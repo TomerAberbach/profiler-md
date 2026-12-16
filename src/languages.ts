@@ -200,6 +200,17 @@ export const languageMetas = [
     },
   ],
   [
+    `starlark`,
+    {
+      name: `Starlark`,
+      // Devicon has no Starlark icon. Bazel is the build tool Starlark was
+      // created for.
+      icon: `bazel`,
+      aliases: [],
+      extensions: [`bzl`, `bazel`],
+    },
+  ],
+  [
     `swift`,
     {
       name: `Swift`,
