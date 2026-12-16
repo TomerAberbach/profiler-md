@@ -1,9 +1,7 @@
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
-import type { SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   FunctionCategory,
-  ProfileEntryModule,
   ProfileToMdContext,
 } from '../../options.ts'
 import { resolveCountMetric } from '../../origins/index.ts'
@@ -13,12 +11,12 @@ import { assignCategories } from '../function/index.ts'
 import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
-  FunctionMerger,
+  FunctionRegistry,
   StackFrameTable,
   STACKLESS_FUNCTION,
 } from '../stack-frame.ts'
 import type {
-  StackFrameFunction,
+  RegisteredFunction,
   StackFrameFunctionTable,
 } from '../stack-frame.ts'
 import type {
@@ -126,7 +124,7 @@ export class CallStackProfileAggregator implements InputAggregator<AggregatedCal
       functions,
       options,
       context,
-      otherSide && otherSideFunctionKeys(otherSide),
+      otherSide,
     )
     for (const observation of observations) {
       aggregator.addObservation(observation)
@@ -152,37 +150,7 @@ export const callStackProfileMeasuresOf = (
   countMetric: resolveCountMetric(countMetric, context),
 })
 
-/** Returns none when the other side's input is another modality's. */
-const otherSideFunctionKeys = ({
-  aggregator,
-  context,
-}: OtherSideInput): ReadonlySet<string> =>
-  aggregator instanceof CallStackProfileAggregator
-    ? aggregator.linelessFunctionKeys(context)
-    : new Set()
-
-export type AggregatedCallStackProfileFunction = {
-  type: `function`
-
-  /** An index that uniquely identifies this function. */
-  id: number
-
-  name: string
-
-  displayName: string
-
-  location?: SourceLocation
-
-  module?: ProfileEntryModule
-
-  /**
-   * Whether the function merges several functions of a diff side, so the entry
-   * match names and locates it.
-   */
-  merged?: boolean
-
-  category: FunctionCategory
-
+export type AggregatedCallStackProfileFunction = RegisteredFunction & {
   selfCount: number
 
   /** An observation whose call stack repeats the function counts once. */
@@ -245,7 +213,7 @@ class ObservationsAggregator {
   readonly #duration: number | undefined
 
   /** Indexed by {@link Observation.frameIndices}. */
-  readonly #functions: StackFrameFunctionTable
+  readonly #frameFunctions: StackFrameFunctionTable
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
 
@@ -280,28 +248,21 @@ class ObservationsAggregator {
   > = { frames: [], truncated: false }
 
   readonly #idToCallStack: AggregatedCallStackProfileCallStack[]
-  readonly #keyToFunction: Map<
-    number | string | symbol,
-    AggregatedCallStackProfileFunction
-  >
-
-  readonly #frameIndexToFunction: AggregatedCallStackProfileFunction[]
-
-  readonly #functionMerger: FunctionMerger
+  readonly #functions: FunctionRegistry<AggregatedCallStackProfileFunction>
 
   public constructor(
     metrics: Metric[],
     countMetric: Metric | null,
     duration: number | undefined,
-    functions: StackFrameFunctionTable,
+    frameFunctions: StackFrameFunctionTable,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
-    otherSideKeys: ReadonlySet<string> | undefined,
+    otherSide: OtherSideInput | undefined,
   ) {
     this.#metrics = metrics
     this.#countMetric = countMetric
     this.#duration = duration
-    this.#functions = functions
+    this.#frameFunctions = frameFunctions
     this.#options = options
     this.#context = context
 
@@ -310,9 +271,13 @@ class ObservationsAggregator {
     this.#absoluteTotalValues = new Float64Array(this.#metrics.length)
 
     this.#idToCallStack = []
-    this.#keyToFunction = new Map()
-    this.#frameIndexToFunction = []
-    this.#functionMerger = new FunctionMerger(options, context, otherSideKeys)
+    this.#functions = new FunctionRegistry(
+      frameFunctions,
+      func => this.#newFunction(func),
+      options,
+      context,
+      otherSide,
+    )
   }
 
   /**
@@ -345,7 +310,7 @@ class ObservationsAggregator {
       leafLine =
         leafIndex === undefined
           ? undefined
-          : this.#functions.executingLine(leafIndex)
+          : this.#frameFunctions.executingLine(leafIndex)
     }
 
     const lineMetrics =
@@ -370,7 +335,7 @@ class ObservationsAggregator {
   }
 
   public addLineMetrics({ frame, lines }: ObservationLineMetrics): void {
-    const func = this.#getOrCreateFunction(frame)
+    const func = this.#functions.ofFrame(frame)
     if (!func) {
       return
     }
@@ -411,11 +376,11 @@ class ObservationsAggregator {
 
     const hasMarker =
       frameIndices.length > 0 &&
-      this.#functions.isTruncationMarker(frameIndices.at(-1)!)
+      this.#frameFunctions.isTruncationMarker(frameIndices.at(-1)!)
     const rootEnd = frameIndices.length - (hasMarker ? 1 : 0)
     const frames: AggregatedCallStackProfileFunction[] = []
     for (let i = 0; i < rootEnd; i++) {
-      const func = this.#getOrCreateFunction(frameIndices[i]!)
+      const func = this.#functions.ofFrame(frameIndices[i]!)
       if (func) {
         frames.push(func)
       }
@@ -427,14 +392,16 @@ class ObservationsAggregator {
         // A marker with no frame below it is the only record of the call
         // stack, so it stays a frame rather than joining the stackless
         // observations.
-        const marker = this.#getOrCreateFunction(frameIndices[rootEnd]!)
+        const marker = this.#functions.ofFrame(frameIndices[rootEnd]!)
         if (marker) {
           frames.push(marker)
         }
       }
     }
     if (frames.length === 0) {
-      frames.push(this.#getOrCreateStacklessFunction())
+      frames.push(
+        this.#functions.ofKey(STACKLESS_FUNCTION_KEY, STACKLESS_FUNCTION),
+      )
     }
     const callStack = this.#internCallStack(frames, truncated)
 
@@ -444,13 +411,6 @@ class ObservationsAggregator {
       this.#idToCallStack[id] = callStack
     }
     return callStack
-  }
-
-  #getOrCreateStacklessFunction(): AggregatedCallStackProfileFunction {
-    return (
-      this.#keyToFunction.get(STACKLESS_FUNCTION_KEY) ??
-      this.#registerFunction(STACKLESS_FUNCTION_KEY, STACKLESS_FUNCTION)
-    )
   }
 
   #internCallStack(
@@ -469,44 +429,9 @@ class ObservationsAggregator {
     return this.#callStackInterner.items[index]!
   }
 
-  /** Returns the frame's function, or `undefined` for a dropped frame. */
-  #getOrCreateFunction(
-    index: number,
-  ): AggregatedCallStackProfileFunction | undefined {
-    const cached = this.#frameIndexToFunction[index]
-    if (cached) {
-      return cached
-    }
-
-    // A function's identity is its display name and location, so frames that
-    // normalize alike (e.g. one function recorded at several lines) merge into
-    // one function.
-    const frameFunction = this.#functions.function(index)
-    if (!frameFunction) {
-      return undefined
-    }
-    const func = this.#functionMerger.resolve(
-      frameFunction,
-      this.#keyToFunction,
-      (key, func) => this.#registerFunction(key, func),
-    )
-    this.#frameIndexToFunction[index] = func
-    return func
-  }
-
-  #registerFunction(
-    key: number | string | symbol,
-    { name, displayName, location, module }: StackFrameFunction,
-  ): AggregatedCallStackProfileFunction {
-    const func: AggregatedCallStackProfileFunction = {
-      type: `function`,
-      id: this.#keyToFunction.size,
-      name,
-      displayName,
-      location,
-      module,
-      // `aggregate` assigns this in one pass over every function.
-      category: `unknown`,
+  #newFunction(func: RegisteredFunction): AggregatedCallStackProfileFunction {
+    return {
+      ...func,
       selfCount: 0,
       totalCount: 0,
       selfValues: new Float64Array(this.#metrics.length),
@@ -515,8 +440,6 @@ class ObservationsAggregator {
       callerIdToMetrics: new Map(),
       calleeIdToMetrics: new Map(),
     }
-    this.#keyToFunction.set(key, func)
-    return func
   }
 
   public aggregate(): AggregatedCallStackProfile {
@@ -529,7 +452,7 @@ class ObservationsAggregator {
       }
     }
 
-    const functions = [...this.#keyToFunction.values()]
+    const functions = this.#functions.functions()
     const callStacks = this.#callStackInterner.items
 
     return {
@@ -562,7 +485,7 @@ class ObservationsAggregator {
   #propagateCallStackMetrics(): void {
     const callStacks = this.#callStackInterner.items
     const metricCount = this.#metrics.length
-    const functionCount = this.#keyToFunction.size
+    const functionCount = this.#functions.size
     const functionIdToLastSeenEpoch = new Uint32Array(functionCount)
 
     // A function is called from few sites, so across call stacks a callee

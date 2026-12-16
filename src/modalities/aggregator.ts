@@ -23,6 +23,13 @@ export type InputAggregator<Aggregated> = {
     context: ProfileToMdContext,
     otherSide?: OtherSideInput,
   ) => Aggregated
+
+  /**
+   * The identity keys of the input's functions with no line, which a diff's
+   * other side merges its own such functions against. Absent where the
+   * modality merges none.
+   */
+  linelessFunctionKeys?: (context: ProfileToMdContext) => ReadonlySet<string>
 }
 
 /** An input's aggregator, under the context of the raw input it is part of. */
