@@ -323,7 +323,10 @@ export type OriginSpec = {
    *
    * Defaults to the identity when omitted.
    */
-  normalizeTraceEvent?: (input: TraceEvent) => NormalizedTraceEvent
+  normalizeTraceEvent?: (
+    input: TraceEvent,
+    format: Format,
+  ) => NormalizedTraceEvent
 
   /**
    * Returns what the gauge named {@link gauge} measures where the format records

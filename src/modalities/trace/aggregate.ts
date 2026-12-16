@@ -4,7 +4,6 @@ import type {
 } from '../../options.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
-import type { NormalizedTraceEvent } from '../../origins/spec.ts'
 import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
 import type { Metric } from '../metric.ts'
 import { nameOrUnnamed } from '../name.ts'
@@ -304,7 +303,7 @@ class EventsAggregator {
   readonly #functions: FunctionRegistry<AggregatedTraceFunction>
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
-  readonly #normalize: (event: TraceEvent) => NormalizedTraceEvent
+  readonly #normalize: ResolvedOriginSpec[`normalizeTraceEvent`]
   readonly #categorize: ResolvedOriginSpec[`categorizeTraceEvent`]
   readonly #isThreadWork: ResolvedOriginSpec[`isThreadWork`]
   readonly #gaugeMetric: ResolvedOriginSpec[`gaugeMetric`]
@@ -471,7 +470,7 @@ class EventsAggregator {
       return
     }
 
-    const normalized = this.#normalize(parsed)
+    const normalized = this.#normalize(parsed, this.#context.format)
     if (normalized === null) {
       if (parsed.type === `span`) {
         this.#droppedSpanToParent.set(
