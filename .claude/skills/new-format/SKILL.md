@@ -99,6 +99,8 @@ $ARGUMENTS
     - Keep `matches` strict enough not to claim other text or JSON
     - For line-based text, build `parse` and `parseAsync` with `lineParsers` in
       `src/formats/lines.ts`
+    - Read a little-endian binary format with `ByteCursor` in
+      `src/helpers/byte-cursor.ts`
     - For a binary format, define `parseAsync` only when the parser reads the
       stream incrementally. Without it, the pipeline buffers the stream for
       `parse`
