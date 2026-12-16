@@ -302,9 +302,9 @@ Origins:
   async-profiler, bun, chrome, clang, cprofile, deno, dhat-rs, dotnet-gcdump,
   dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, memray,
   nix, node, node-pprof, perf, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
-  pyinstrument, rbspy, safari, sample, samply, simpleperf, stackprof, systing,
-  tachyon, tideways, tsc, unknown, valgrind, vernier, viztracer, wasmtime,
-  xhprof, yappi
+  pyinstrument, pytorch, rbspy, safari, sample, samply, simpleperf, stackprof,
+  systing, tachyon, tideways, tsc, unknown, valgrind, vernier, viztracer,
+  wasmtime, xhprof, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -449,7 +449,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 195 examples</b></summary>
+<summary><b>Browse 196 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -603,7 +603,7 @@ the diff between them.
 <tr><td>Tideways XHProf alloc</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.tideways.alloc.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.alloc.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.alloc.diff.xhprof.md">diff</a></td></tr>
 <tr><td>XHProf</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.xhprof.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.diff.xhprof.md">diff</a></td></tr>
 <tr><td>XHProf sampled</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.xhprof.sampled.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.sampled.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.sampled.diff.xhprof.md">diff</a></td></tr>
-<tr><td rowspan="27" align="center"><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="32" height="32" /><br /><sub><b>Python</b></sub></a></td><td>py-spy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.collapsed.md">diff</a></td></tr>
+<tr><td rowspan="28" align="center"><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="32" height="32" /><br /><sub><b>Python</b></sub></a></td><td>py-spy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy function</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.function.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy native</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.native.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy wall</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.wall.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.wall.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.wall.diff.collapsed.md">diff</a></td></tr>
@@ -629,6 +629,7 @@ the diff between them.
 <tr><td>py-spy function</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.py-spy.function.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>py-spy native</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.py-spy.native.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>pyinstrument</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.pyinstrument.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.diff.speedscope.json.md">diff</a></td></tr>
+<tr><td>PyTorch profiler</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/python.pytorch.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.pytorch.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.pytorch.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td>VizTracer</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/python.viztracer.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.viztracer.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.viztracer.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td rowspan="10" align="center"><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="32" height="32" /><br /><sub><b>Ruby</b></sub></a></td><td>rbspy CPU</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.callgrind.md">diff</a></td></tr>
 <tr><td>rbspy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.collapsed.md">diff</a></td></tr>

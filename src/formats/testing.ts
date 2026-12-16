@@ -64,8 +64,9 @@ export const detectionLogs = (filename: string, md: string): unknown[] => {
 }
 
 /**
- * The warnings converting a committed input logs, which only a profiler bug
- * the input reflects or a profiler killed before it finished writing causes.
+ * The warnings converting a committed input logs. Only a profiler bug the input
+ * reflects, a profiler killed before it finished writing, or events its format's
+ * parser leaves unread cause one.
  */
 export const inputWarnings = (filename: string): readonly string[] =>
   INPUT_WARNINGS.get(filename) ?? []
@@ -92,6 +93,20 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
   [
     `javascript.node.killed.current.trace-event.json`,
     [`warn: the input ends before the end of its JSON document`],
+  ],
+  // The flows that link a forward operator to its backward one:
+  // https://github.com/TomerAberbach/profiler-md/issues/738
+  [
+    `python.pytorch.base.trace-event.json`,
+    [
+      `warn: skipped 3,830 events in a phase this format's parser leaves unread`,
+    ],
+  ],
+  [
+    `python.pytorch.current.trace-event.json`,
+    [
+      `warn: skipped 3,830 events in a phase this format's parser leaves unread`,
+    ],
   ],
 ])
 

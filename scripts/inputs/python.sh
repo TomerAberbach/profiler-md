@@ -352,6 +352,52 @@ EOF
     -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
+# torch runs the operators the profiler records, so each side installs its own
+# release.
+declare -A TORCH_VERSION=([base]="2.14.1" [current]="2.15.0")
+NUMPY_VERSION="2.5.5"
+NANOGPT_REPO="https://github.com/karpathy/nanoGPT"
+NANOGPT_REV="3adf61e154c3fe3fca428ad6bc3818b27a3b8291"
+
+# nanoGPT's bench.py trains GPT-2 (124M parameters) under the PyTorch profiler
+# and exports the trace of five of its training steps. On a machine without a
+# GPU, it can only train on tokens it draws at random, and a small batch keeps a
+# step short.
+#
+# The trace records the host's name, so the container sets a fixed one.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_pytorch() {
+  local dir=$1 side=$2
+
+  notice "Profiling nanoGPT with the PyTorch profiler ($side)"
+  DOCKER_IMAGE="$PYTHON_IMAGE" docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends git ca-certificates
+
+      git init --quiet /src/nanoGPT
+      cd /src/nanoGPT
+      git fetch --quiet --depth 1 "$NANOGPT_REPO" "$NANOGPT_REV"
+      git -c advice.detachedHead=false checkout --quiet FETCH_HEAD
+
+      python -m venv /venv
+      /venv/bin/pip install --quiet "numpy==$NUMPY_VERSION"
+      /venv/bin/pip install --quiet "torch==$TORCH_VERSION" \
+        --index-url https://download.pytorch.org/whl/cpu
+
+      /venv/bin/python bench.py --profile=True --device=cpu --dtype=float32 \
+        --compile=False --real_data=False --batch_size=2 --block_size=64
+      mv bench_log/*.pt.trace.json /out/trace.json
+    ' --hostname profiler-md \
+    -e OMP_NUM_THREADS=4 \
+    -e NANOGPT_REPO="$NANOGPT_REPO" \
+    -e NANOGPT_REV="$NANOGPT_REV" \
+    -e NUMPY_VERSION="$NUMPY_VERSION" \
+    -e TORCH_VERSION="${TORCH_VERSION[$side]}"
+}
+
 # Tachyon is the sampling profiler CPython 3.15 ships in its standard library.
 # It reads the profiled interpreter's memory from outside the process. On macOS
 # that requires root (task_for_pid), so the captures run in the official Python
@@ -468,6 +514,8 @@ for side in base current; do
   done
   try emit "$GENERATED_INPUTS/python.viztracer.$side.trace-event.json" \
     copy_from_run trace.json run_viztracer "$side"
+  try emit "$GENERATED_INPUTS/python.pytorch.$side.trace-event.json" \
+    copy_from_run trace.json run_pytorch "$side"
   for config in "${TACHYON_BLACK_CONFIGS[@]%% *}"; do
     try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.collapsed" \
       copy_from_run "$config.collapsed" run_tachyon "$side" collapsed
