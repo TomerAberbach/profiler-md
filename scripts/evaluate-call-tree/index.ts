@@ -37,11 +37,9 @@ import { parseExampleFilename } from '../../src/formats/examples.ts'
 import { aggregateInput } from '../../src/formats/index.ts'
 import type { AggregatedCallStackProfile } from '../../src/modalities/call-stack-profile/aggregate.ts'
 import { currentCallStackProfile } from '../../src/modalities/call-stack-profile/diff.ts'
-import { memoizeShowEntry } from '../../src/modalities/call-stack-profile/format.ts'
 import {
   measuresOf,
   NEGLIGIBLE_SHARE,
-  selfRankedFunctions,
 } from '../../src/modalities/call-stack-profile/measure.ts'
 import {
   calleesOf,
@@ -99,7 +97,7 @@ const main = (): void => {
       ? filename
       : parseExampleFilename(filename).origin
     for (const profile of callStackProfiles(filename, options)) {
-      const scores = scoreProfile(profile, memoizeShowEntry(profile, options))
+      const scores = scoreProfile(profile, options)
       if (scores !== undefined) {
         rows.set(row, mergeScores(rows.get(row) ?? emptyScores(), scores))
       }
@@ -139,9 +137,20 @@ const scoreProfile = (
   profile: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
 ): Scores | undefined => {
-  const measure = measuresOf(currentCallStackProfile(profile))[0]!.current
+  const diff = currentCallStackProfile(profile)
+  const diffMeasure = measuresOf(diff)[0]!
+  const measure = diffMeasure.current
+  const shownByIndex = profile.functions.map(func =>
+    options.showEntry(func, profile.context),
+  )
   const start = performance.now()
-  const tree = drawCallTree({ profile, measure, options })
+  const tree = drawCallTree({
+    type: `single`,
+    diff,
+    shownByIndex,
+    measure: diffMeasure,
+    options,
+  })
   const milliseconds = performance.now() - start
   const { lines, joinedRuns, summaries } = tree.formatted
   if (lines.length === 0) {
@@ -166,7 +175,7 @@ const scoreProfile = (
     lines: lines.length,
     functions: tree.terminals.size,
     selfCoverage: drawnSelf / measure.total,
-    rankPrefix: rankPrefixOf(profile, measure, options, drawnFunctionIds),
+    rankPrefix: rankPrefixOf(profile, measure, shownByIndex, drawnFunctionIds),
     nodeSelfDrawn: nodeSelf.drawn,
     nodeSelfTotal: nodeSelf.total,
     summarized: summarized / measure.total,
@@ -187,12 +196,16 @@ const scoreProfile = (
 const rankPrefixOf = (
   profile: AggregatedCallStackProfile,
   measure: Measure,
-  options: FormattingProfileToMdOptions,
+  shownByIndex: readonly boolean[],
   drawnFunctionIds: Set<number>,
 ): number => {
-  const ranked = selfRankedFunctions(profile, measure, options).sort(
-    (left, right) => selfValueOf(measure, right) - selfValueOf(measure, left),
-  )
+  const ranked = profile.functions
+    .filter(
+      (func, index) => shownByIndex[index] && selfValueOf(measure, func) !== 0,
+    )
+    .sort(
+      (left, right) => selfValueOf(measure, right) - selfValueOf(measure, left),
+    )
   const prefix = ranked.findIndex(func => !drawnFunctionIds.has(func.id))
   return prefix === -1 ? ranked.length : prefix
 }

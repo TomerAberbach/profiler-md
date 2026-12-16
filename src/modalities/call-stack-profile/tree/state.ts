@@ -1,6 +1,7 @@
 import { PERCENT_RESOLUTION } from '../../../helpers/format.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import type { Measure } from '../../function/index.ts'
+import type { Metric } from '../../metric.ts'
 import { NEGLIGIBLE_SHARE, shareOf } from '../measure.ts'
 import type { CallTreeInput } from './build.ts'
 import {
@@ -26,6 +27,8 @@ export type DrawnCallTree = {
   named: Set<CallTreeNode>
 
   lineBudget: number
+
+  metric: Metric
 
   /** @see {@link CallTreeInput.measures} */
   measures: readonly Measure[]

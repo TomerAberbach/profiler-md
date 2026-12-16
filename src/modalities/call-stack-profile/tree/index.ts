@@ -1,18 +1,14 @@
 import type { RootContent } from 'mdast'
-import { selectTopN } from '../../../helpers/heap.ts'
 import { code, paragraph } from '../../../helpers/markdown.ts'
 import { isSyntheticEntry } from '../../../options.ts'
 import type { FormattingProfileToMdOptions } from '../../../options.ts'
 import { selfValueOf } from '../../function/index.ts'
-import type { DiffMeasure, Measure } from '../../function/index.ts'
+import type { DiffMeasure } from '../../function/index.ts'
 import { phraseOf } from '../../measure.ts'
 import { selectLargestChanges, unchangedDiffSentence } from '../../ranking.ts'
-import type {
-  AggregatedCallStackProfile,
-  AggregatedCallStackProfileFunction,
-} from '../aggregate.ts'
+import type { View } from '../../view.ts'
 import type { AggregatedCallStackProfileDiff } from '../diff.ts'
-import { selfRankedFunctions, sideSelfValueOf } from '../measure.ts'
+import { sideSelfValueOf } from '../measure.ts'
 import type { ShownFrameNotation } from '../table.ts'
 import { buildCallTree } from './build.ts'
 import type { CallTreeInput } from './build.ts'
@@ -40,53 +36,32 @@ export type { CallTreeRoot } from './node.ts'
  */
 export const lineBudgetOf = ({ topN }: { topN: number }): number => 2 * topN
 
-/**
- * Formats nothing when no path is drawn. Records the frame notation the tree
- * uses in {@link notation}.
- */
-export const formatCallTree = ({
-  profile,
-  measure,
-  options,
-  notation,
-}: {
-  profile: AggregatedCallStackProfile
-  measure: Measure
-  options: FormattingProfileToMdOptions
-  notation: ShownFrameNotation
-}): RootContent[] =>
-  formatDrawnCallTree(
-    drawCallTree({ profile, measure, options }).formatted,
-    `hottest functions`,
-    notation,
-  )
-
-/**
- * The diffing counterpart to {@link formatCallTree}: one tree over both sides'
- * call stacks, keyed by the function diffs their frames belong to, with the
- * paths to the functions whose self value changed the most.
- *
- * A frame shows when its function diff shows on either side
- * ({@link shownByIndex}, indexed like the diff's functions).
- */
-export const formatDiffCallTree = ({
-  diff,
-  shownByIndex,
-  measure,
-  options,
-  notation,
-}: {
+export type CallTreeArgs = {
+  type: View[`type`]
   diff: AggregatedCallStackProfileDiff
+
+  /** Whether each function diff shows on either side. */
   shownByIndex: readonly boolean[]
   measure: DiffMeasure
   options: FormattingProfileToMdOptions
-  notation: ShownFrameNotation
-}): RootContent[] => {
-  const { root, formatted } = drawTree(
-    diffCallTreeInput(diff, shownByIndex, measure, options),
-    options,
-  )
-  if (formatted.lines.length > 0 && !hasChangedNode(root)) {
+}
+
+/**
+ * Formats nothing when no path is drawn. Records the frame notation the tree
+ * uses in {@link notation}.
+ *
+ * A diff's tree is over both sides' call stacks.
+ */
+export const formatCallTree = ({
+  notation,
+  ...args
+}: CallTreeArgs & { notation: ShownFrameNotation }): RootContent[] => {
+  const { root, formatted } = drawCallTree(args)
+  const { type, measure } = args
+  if (formatted.lines.length === 0) {
+    return []
+  }
+  if (type === `diff` && !hasChangedNode(root)) {
     return [
       paragraph(
         unchangedDiffSentence(
@@ -96,11 +71,15 @@ export const formatDiffCallTree = ({
       ),
     ]
   }
-  return formatDrawnCallTree(
-    formatted,
-    `hottest and most changed functions`,
-    notation,
-  )
+
+  notation.omitsFrames ||= formatted.notation.omitsFrames
+  notation.showsTruncated ||= formatted.notation.showsTruncated
+  return [
+    paragraph(
+      `Call paths to the ${type === `single` ? `hottest` : `hottest and most changed`} functions.`,
+    ),
+    code(formatted.lines),
+  ]
 }
 
 const hasChangedNode = (root: CallTreeRoot): boolean => {
@@ -116,89 +95,23 @@ const hasChangedNode = (root: CallTreeRoot): boolean => {
   return false
 }
 
-const formatDrawnCallTree = (
-  formatted: FormattedCallTree,
-  terminals: string,
-  notation: ShownFrameNotation,
-): RootContent[] => {
-  if (formatted.lines.length === 0) {
-    return []
-  }
-
-  notation.omitsFrames ||= formatted.notation.omitsFrames
-  notation.showsTruncated ||= formatted.notation.showsTruncated
-  return [paragraph(`Call paths to the ${terminals}.`), code(formatted.lines)]
-}
-
 export type CallTree = {
   root: CallTreeRoot
   terminals: ReadonlySet<FunctionNode>
   formatted: FormattedCallTree
 }
 
-export const drawCallTree = ({
-  profile,
-  measure,
-  options,
-}: {
-  profile: AggregatedCallStackProfile
-  measure: Measure
-  options: FormattingProfileToMdOptions
-}): CallTree => {
-  const { callStacks, functions, context } = profile
-  const { showEntry } = options
-  return drawTree(
-    {
-      measures: [measure],
-      functionCount: functions.length,
-      hottest: hottestFunctions(
-        profile,
-        measure,
-        options,
-        lineBudgetOf(options),
-      ),
-      // A profile's function IDs index its functions.
-      isShown: ({ id }) => showEntry(functions[id]!, context),
-      isSynthetic: ({ id }) => isSyntheticEntry(functions[id]!),
-      forEachCallStack: visit => {
-        for (const callStack of callStacks) {
-          visit(
-            0,
-            callStack.frames,
-            callStack.truncated,
-            selfValueOf(measure, callStack),
-          )
-        }
-      },
-      sideFunctionsOf: ({ id }) => [functions[id]],
-    },
-    options,
-  )
-}
-
-const hottestFunctions = (
-  profile: AggregatedCallStackProfile,
-  measure: Measure,
-  options: FormattingProfileToMdOptions,
-  lineBudget: number,
-): AggregatedCallStackProfileFunction[] =>
-  selectTopN(
-    selfRankedFunctions(profile, measure, options),
-    // No tree draws more functions than it has lines.
-    lineBudget,
-    func => Math.abs(selfValueOf(measure, func)),
-  )
-
 /**
  * Each tree function stands for a function diff, with the function diff's index
  * as its ID.
  */
-const diffCallTreeInput = (
-  diff: AggregatedCallStackProfileDiff,
-  shownByIndex: readonly boolean[],
-  measure: DiffMeasure,
-  options: FormattingProfileToMdOptions,
-): CallTreeInput => {
+const callTreeInput = ({
+  type,
+  diff,
+  shownByIndex,
+  measure,
+  options,
+}: CallTreeArgs): CallTreeInput => {
   const treeFunctions = diff.functions.map(
     ({ displayName }, id): TreeFunction => ({
       type: `function`,
@@ -206,11 +119,12 @@ const diffCallTreeInput = (
       displayName,
     }),
   )
-  const sides = [`base`, `current`] as const
+  const sides =
+    type === `single` ? ([`current`] as const) : ([`base`, `current`] as const)
   // Reused across call stacks, so mapping a stack's frames allocates nothing.
   const frames: TreeFunction[] = []
   return {
-    measures: [measure.base, measure.current],
+    measures: sides.map(side => measure[side]),
     functionCount: treeFunctions.length,
     hottest: largestSelfChanges(
       diff,
@@ -238,10 +152,7 @@ const diffCallTreeInput = (
         }
       }
     },
-    sideFunctionsOf: ({ id }) => {
-      const { base, current } = diff.functions[id]!
-      return [base, current]
-    },
+    sideFunctionsOf: ({ id }) => sides.map(side => diff.functions[id]![side]),
   }
 }
 
@@ -259,10 +170,9 @@ const largestSelfChanges = (
     )
   })
 
-const drawTree = (
-  input: CallTreeInput,
-  options: FormattingProfileToMdOptions,
-): CallTree => {
+export const drawCallTree = (args: CallTreeArgs): CallTree => {
+  const { options } = args
+  const input = callTreeInput(args)
   const { measures, sideFunctionsOf } = input
   const lineBudget = lineBudgetOf(options)
   const { root, hiddenStacks, nodesOfHottest } = buildCallTree(input)
@@ -271,6 +181,7 @@ const drawTree = (
     terminals: new Set(),
     named: new Set(),
     lineBudget,
+    metric: args.measure.metric,
     measures,
     sideFunctionsOf,
     options,

@@ -1,6 +1,5 @@
 import { phrasing } from '../../helpers/markdown.ts'
 import type { Phrase } from '../../helpers/markdown.ts'
-import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { metricDiffMeasure, selfValueOf } from '../function/index.ts'
 import type { DiffMeasure, Measure, MeasureColumns } from '../function/index.ts'
 import { proseUnitOf } from '../measure.ts'
@@ -51,19 +50,13 @@ export const measuresOf = ({
       type: `count`,
       metric: countMetric,
       countMetric,
-      base: countMeasure(countMetric, base),
-      current: countMeasure(countMetric, current),
+      base: countMeasure(base),
+      current: countMeasure(current),
     },
   ]
 }
 
-const countMeasure = (
-  countMetric: Metric,
-  profile: AggregatedCallStackProfile,
-): Measure => ({
-  type: `count`,
-  metric: countMetric,
-  countMetric,
+const countMeasure = (profile: AggregatedCallStackProfile): Measure => ({
   valueOf: (_values, count) => count,
   total: profile.absoluteTotalCount,
 })
@@ -75,19 +68,6 @@ export const sideSelfValueOf = (
 
 export const shareOf = (value: number, { total }: Measure): number =>
   total === 0 ? 0 : value / total
-
-/**
- * The functions a ranking by self value ranks: those the entry filter shows
- * that the profile recorded executing.
- */
-export const selfRankedFunctions = (
-  { functions, context }: AggregatedCallStackProfile,
-  measure: Measure,
-  { showEntry }: FormattingProfileToMdOptions,
-): AggregatedCallStackProfile[`functions`] =>
-  functions.filter(
-    func => selfValueOf(measure, func) !== 0 && showEntry(func, context),
-  )
 
 /**
  * The scope of a measure's zero total, for the note shown in place of its

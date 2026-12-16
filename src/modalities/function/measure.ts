@@ -8,11 +8,8 @@ import { formatProseSides } from '../measure.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
 import type { View } from '../view.ts'
 
-/**
- * What a function ranking ranks, percentages, and tabulates by, resolved
- * against one input.
- */
-export type Measure = MeasureColumns & {
+/** How one input's entities and totals are read for a {@link DiffMeasure}. */
+export type Measure = {
   /** The value an entity contributes: its metric value, or its count. */
   valueOf: (values: Float64Array, count: number) => number
 
@@ -44,23 +41,13 @@ export type DiffMeasure = MeasureColumns & {
   current: Measure
 }
 
-/**
- * The absolute totals are indexed like the input's metrics. An input that
- * counts nothing lacks a count metric.
- */
-type MeasuredInput = {
-  absoluteTotalValues: Float64Array
-  countMetric?: Metric | null
-}
+/** Indexed like the input's metrics. */
+type MeasuredInput = { absoluteTotalValues: Float64Array }
 
 const metricMeasure = (
-  metric: Metric,
   index: number,
-  { absoluteTotalValues, countMetric = null }: MeasuredInput,
+  { absoluteTotalValues }: MeasuredInput,
 ): Measure => ({
-  type: `metric`,
-  metric,
-  countMetric,
   valueOf: values => values[index]!,
   total: absoluteTotalValues[index]!,
 })
@@ -74,8 +61,8 @@ export const metricDiffMeasure = (
   type: `metric`,
   metric,
   countMetric,
-  base: metricMeasure(metric, baseIndex, base),
-  current: metricMeasure(metric, currentIndex, current),
+  base: metricMeasure(baseIndex, base),
+  current: metricMeasure(currentIndex, current),
 })
 
 export const isZeroTotal = ({ base, current }: DiffMeasure): boolean =>
