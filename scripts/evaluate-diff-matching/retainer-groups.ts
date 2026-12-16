@@ -14,11 +14,7 @@ import {
   retainerEdgeMatchKey,
   RetainerPaths,
 } from '../../src/modalities/heap-snapshot/diff.ts'
-import type {
-  DiffedConstructorRetainerGroup,
-  DiffedRetainedNodeGroup,
-  RetainerGroup,
-} from '../../src/modalities/heap-snapshot/diff.ts'
+import type { DiffedNodeGroup } from '../../src/modalities/heap-snapshot/diff.ts'
 import type {
   FormattingProfileToMdOptions,
   ProfileToMdContext,
@@ -39,11 +35,11 @@ import { pickRandom, randomEdits } from './synthetic-edits.ts'
  * each grouped from every node the diff shows, and how the diff pairs a set's
  * groups.
  */
-export type RetainerGroupInput<Group extends RetainerGroup> = {
+export type RetainerGroupInput = {
   base: AggregatedHeapSnapshot
   current: AggregatedHeapSnapshot
   paths: RetainerPaths
-  sets: { base: Group[]; current: Group[] }[]
+  sets: { base: DiffedNodeGroup[]; current: DiffedNodeGroup[] }[]
 }
 
 /**
@@ -55,8 +51,8 @@ export const retainerGroupInputs = (
   current: AggregatedHeapSnapshot,
   options: FormattingProfileToMdOptions,
 ): {
-  instanceGroups: RetainerGroupInput<DiffedConstructorRetainerGroup>
-  retainedNodeGroups: RetainerGroupInput<DiffedRetainedNodeGroup>
+  instanceGroups: RetainerGroupInput
+  retainedNodeGroups: RetainerGroupInput
 } => {
   const diff = diffAggregatedHeapSnapshots(base, current, options)
   const paths = new RetainerPaths(options)
@@ -114,8 +110,8 @@ export const retainerGroupInputs = (
  *
  * A group weighs its share of the base heap snapshot's size.
  */
-export const evaluateRetainerGroups = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
+export const evaluateRetainerGroups = (
+  input: RetainerGroupInput,
   options: FormattingProfileToMdOptions,
   {
     positionMap,
@@ -132,7 +128,7 @@ export const evaluateRetainerGroups = <Group extends RetainerGroup>(
   const evaluation = emptyEvaluation(performance.now() - start)
 
   const groupKey = (
-    group: Group,
+    group: DiffedNodeGroup,
     side: `base` | `current`,
     maps: { positionMap: PositionMap; sourceReferenceMap?: SourceReferenceMap },
   ) => {
@@ -263,13 +259,13 @@ const locatedKey = (
  * because a same-code example pair's groups pair by path before any pairs by
  * position.
  */
-export const applyRetainerGroupEdit = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
+export const applyRetainerGroupEdit = (
+  input: RetainerGroupInput,
   options: FormattingProfileToMdOptions,
   random: () => number,
 ):
   | {
-      input: RetainerGroupInput<Group>
+      input: RetainerGroupInput
       positionMap: PositionMap
       sourceReference: string
     }
@@ -305,7 +301,7 @@ export const applyRetainerGroupEdit = <Group extends RetainerGroup>(
     const moved = move(position)!
     return { ...location!, line: moved.line, column: moved.column }
   }
-  const editGroup = (group: Group): Group => {
+  const editGroup = (group: DiffedNodeGroup): DiffedNodeGroup => {
     if (!isLocatedIn(input, group, sourceReference)) {
       return group
     }
@@ -344,9 +340,9 @@ export const applyRetainerGroupEdit = <Group extends RetainerGroup>(
   }
 }
 
-const isLocatedIn = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
-  group: Group,
+const isLocatedIn = (
+  input: RetainerGroupInput,
+  group: DiffedNodeGroup,
   sourceReference: string,
 ): boolean =>
   locationsOf(input, group).some(
@@ -354,8 +350,8 @@ const isLocatedIn = <Group extends RetainerGroup>(
       sourceReferencePositionOf(location)?.sourceReference === sourceReference,
   )
 
-const pairedSourceReferences = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
+const pairedSourceReferences = (
+  input: RetainerGroupInput,
   options: FormattingProfileToMdOptions,
 ): Set<string> => {
   const sourceReferences = new Set<string>()
@@ -374,18 +370,18 @@ const pairedSourceReferences = <Group extends RetainerGroup>(
   return sourceReferences
 }
 
-const matchSets = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
+const matchSets = (
+  input: RetainerGroupInput,
   options: FormattingProfileToMdOptions,
-): EntryDiff<Group>[][] =>
+): EntryDiff<DiffedNodeGroup>[][] =>
   input.sets.map(groups =>
     matchRetainerGroups(groups, input, input.paths, options),
   )
 
 /** The locations of a group's steps' retainers, then of its nodes. */
-const locationsOf = <Group extends RetainerGroup>(
-  { paths }: RetainerGroupInput<Group>,
-  group: Group,
+const locationsOf = (
+  { paths }: RetainerGroupInput,
+  group: DiffedNodeGroup,
 ): (SourceLocation | undefined)[] => [
   ...paths.stepsOf(group.path).map(({ retainer }) => retainer.location),
   group.node?.location,

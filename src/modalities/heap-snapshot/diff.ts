@@ -385,7 +385,7 @@ const mergeSideStrings = (
 /**
  * Returns the function that interns the path that a string without a known value
  * merges by: the retainer path of the outermost such string that retains it
- * through others, with each element edge as any element.
+ * through others.
  *
  * V8 stores a string built by appending as a chain of concatenated strings, each
  * retaining the next. An array's elements move between the sides, and one array
@@ -438,7 +438,10 @@ export const stringValueKey = ({
 }: AggregatedHeapSnapshotString): string =>
   valueType === `prefix` ? `${selfSize}:${fullValue}` : fullValue
 
-export type MergedHeapSnapshotString = AggregatedHeapSnapshotEntity & {
+export type MergedHeapSnapshotString = Omit<
+  AggregatedHeapSnapshotEntity,
+  `retainedSize`
+> & {
   instanceOrdinals: number[]
 }
 
@@ -457,7 +460,6 @@ export const mergeStrings = <Key>(
     const merged = keyToMerged.get(key)
     if (merged) {
       merged.selfSize += string.selfSize
-      merged.retainedSize += string.selfSize
       merged.instanceOrdinals.push(string.id)
     } else {
       keyToMerged.set(key, {
@@ -466,7 +468,6 @@ export const mergeStrings = <Key>(
         name: string.name,
         category: string.category,
         selfSize: string.selfSize,
-        retainedSize: string.selfSize,
         instanceOrdinals: [string.id],
       })
     }
@@ -476,7 +477,7 @@ export const mergeStrings = <Key>(
 
 export type PathSnapshot = Pick<
   AggregatedHeapSnapshot,
-  `nodeCount` | `retainerHopOf` | `isUnreachableNode` | `retainerOf`
+  `nodeCount` | `retainerHopOf` | `dominatorOf` | `retainerOf`
 >
 
 /**
@@ -503,14 +504,14 @@ export class RetainerPaths {
   readonly #rests: number[] = [-1, -1]
   readonly #stepKeyToPath = new Map<string, number>()
 
-  /** By path ID, the ID of the path with each element edge as any element. */
-  readonly #pathToAnyElements: number[] = [
+  /** By path ID, the ID of the path from its first step with a line. */
+  readonly #pathToLocated: number[] = [
     RetainerPaths.ROOT,
     RetainerPaths.UNREACHABLE,
   ]
 
-  /** By path ID, the ID of the path from its first step with a line. */
-  readonly #pathToLocated: number[] = [
+  /** By path ID, the ID of the path with each element edge as any element. */
+  readonly #pathToAnyElements: number[] = [
     RetainerPaths.ROOT,
     RetainerPaths.UNREACHABLE,
   ]
@@ -626,9 +627,10 @@ export class RetainerPaths {
       while (path === -1) {
         const hop = snapshot.retainerHopOf(ordinal)
         if (!hop) {
-          path = snapshot.isUnreachableNode(ordinal)
-            ? RetainerPaths.UNREACHABLE
-            : RetainerPaths.ROOT
+          path =
+            snapshot.dominatorOf(ordinal) === -1
+              ? RetainerPaths.UNREACHABLE
+              : RetainerPaths.ROOT
           memoizePath(ordinal, path)
           break
         }
@@ -741,6 +743,7 @@ export class RetainerPaths {
     return this.pathOfSteps([...this.stepsOf(path), step])
   }
 
+  /** Interns {@link path} with each element edge as any element. */
   public withAnyElements(path: number): number {
     const unmerged: number[] = []
     let merged = this.#pathToAnyElements[path]
@@ -939,35 +942,50 @@ export type RetainerGroup = {
   node?: AggregatedHeapSnapshotNode
 }
 
-export type DiffedConstructorRetainerGroup = (
-  DiffedInstanceGroup | DiffedJointlyRetainedNodeGroup
-) & {
+/** One side's nodes of an entity that share a retainer path, and their sizes. */
+export type DiffedNodeGroup = RetainerGroup & {
   /** The group's first node. */
   nodeOrdinal: number
 
   nodeCount: number
-}
-
-/** One side's instances of a constructor that share a retainer path. */
-type DiffedInstanceGroup = RetainerGroup & {
-  node?: undefined
 
   /**
-   * The summed retained sizes of the instances. Instances with one path can't
-   * dominate one another, so their retained nodes are disjoint.
+   * The summed retained sizes of the nodes. Nodes with one path can't dominate
+   * one another, so their retained nodes are disjoint.
    */
   retainedSize: number
 }
 
-/**
- * One side's jointly retained nodes of a constructor that share a retainer path,
- * name, category, and location. They are not instances, so they add no self size.
- */
-type DiffedJointlyRetainedNodeGroup = RetainerGroup & {
+type PathedNode = {
+  path: number
   node: AggregatedHeapSnapshotNode
-  selfSize: 0
 
-  retainedSize: number
+  /** Whether the node is a constructor's instance, which groups by path alone. */
+  isInstance: boolean
+}
+
+const groupNodes = (nodes: Iterable<PathedNode>): DiffedNodeGroup[] => {
+  const keyToGroup = new Map<number | string, DiffedNodeGroup>()
+  for (const { path, node, isInstance } of nodes) {
+    const sharedNode = isInstance ? undefined : node
+    const key = retainerGroupKey(path, sharedNode)
+    let group = keyToGroup.get(key)
+    if (!group) {
+      group = {
+        path,
+        node: sharedNode,
+        nodeOrdinal: node.id,
+        nodeCount: 0,
+        selfSize: 0,
+        retainedSize: 0,
+      }
+      keyToGroup.set(key, group)
+    }
+    group.nodeCount++
+    group.selfSize += node.selfSize
+    group.retainedSize += node.retainedSize
+  }
+  return [...keyToGroup.values()]
 }
 
 export const matchConstructorRetainerGroups = (
@@ -975,7 +993,7 @@ export const matchConstructorRetainerGroups = (
   constructor: AggregatedHeapSnapshotEntityDiff,
   paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
-): EntryDiff<DiffedConstructorRetainerGroup>[] =>
+): EntryDiff<DiffedNodeGroup>[] =>
   matchRetainerGroups(
     {
       base: groupConstructorNodes(
@@ -1013,97 +1031,26 @@ export const groupConstructorNodes = (
   constructorName: string,
   paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
-): DiffedConstructorRetainerGroup[] => [
-  ...groupInstancesByPath(
-    (constructor?.instanceOrdinals ?? [])
+): DiffedNodeGroup[] => {
+  const pathOf = paths.pathOfNodeIn(snapshot)
+  return groupNodes([
+    ...(constructor?.instanceOrdinals ?? [])
       .map(snapshot.instanceOf)
-      .filter(instance => options.showEntry(instance, snapshot.context)),
-    paths.pathOfNodeIn(snapshot),
-  ),
-  ...groupJointlyRetainedNodes(
-    snapshot,
-    constructor?.jointlyRetainedOrdinals ?? [],
-    constructorName,
-    paths,
-    options,
-  ),
-]
-
-const groupJointlyRetainedNodes = (
-  snapshot: PathSnapshot &
-    Pick<AggregatedHeapSnapshot, `nodeOf` | `context` | `isInternalNode`>,
-  jointlyRetainedOrdinals: readonly number[],
-  entityName: string,
-  paths: RetainerPaths,
-  options: FormattingProfileToMdOptions,
-): DiffedConstructorRetainerGroup[] => {
-  const keyToGroup = new Map<number | string, DiffedConstructorRetainerGroup>()
-  for (const nodeOrdinal of jointlyRetainedOrdinals) {
-    const node = snapshot.nodeOf(nodeOrdinal, options)
-    if (!isShownRetainedNode(node, snapshot, options)) {
-      continue
-    }
-    const path = paths.pathOfJointlyRetainedNodeIn(
-      snapshot,
-      nodeOrdinal,
-      entityName,
-    )
-    const key = retainerGroupKey(path, node)
-    let group = keyToGroup.get(key)
-    if (!group) {
-      group = {
-        path,
+      .filter(instance => options.showEntry(instance, snapshot.context))
+      .map(node => ({ path: pathOf(node.id), node, isInstance: true })),
+    ...(constructor?.jointlyRetainedOrdinals ?? [])
+      .map(ordinal => snapshot.nodeOf(ordinal, options))
+      .filter(node => isShownRetainedNode(node, snapshot, options))
+      .map(node => ({
+        path: paths.pathOfJointlyRetainedNodeIn(
+          snapshot,
+          node.id,
+          constructorName,
+        ),
         node,
-        nodeOrdinal,
-        nodeCount: 0,
-        selfSize: 0,
-        retainedSize: 0,
-      }
-      keyToGroup.set(key, group)
-    }
-    group.nodeCount++
-    group.retainedSize += node.retainedSize
-  }
-  return [...keyToGroup.values()]
-}
-
-const groupInstancesByPath = (
-  instances: readonly AggregatedHeapSnapshotNode[],
-  pathOf: (nodeOrdinal: number) => number,
-): DiffedConstructorRetainerGroup[] => {
-  const pathToGroup = new Map<number, DiffedConstructorRetainerGroup>()
-  for (const instance of instances) {
-    const path = pathOf(instance.id)
-    let group = pathToGroup.get(path)
-    if (!group) {
-      group = {
-        path,
-        nodeOrdinal: instance.id,
-        nodeCount: 0,
-        selfSize: 0,
-        retainedSize: 0,
-      }
-      pathToGroup.set(path, group)
-    }
-    group.nodeCount++
-    group.selfSize += instance.selfSize
-    group.retainedSize += instance.retainedSize
-  }
-  return [...pathToGroup.values()]
-}
-
-/**
- * One side's retained nodes of a function that share a name, a category, a
- * location, and a retainer path within the instance retaining them.
- */
-export type DiffedRetainedNodeGroup = RetainerGroup & {
-  node: AggregatedHeapSnapshotNode
-
-  /**
-   * The summed retained sizes of the nodes. Nodes with one path can't dominate
-   * one another, so their retained nodes are disjoint.
-   */
-  retainedSize: number
+        isInstance: false,
+      })),
+  ])
 }
 
 export const matchFunctionRetainedNodeGroups = (
@@ -1111,7 +1058,7 @@ export const matchFunctionRetainedNodeGroups = (
   fn: AggregatedHeapSnapshotEntityDiff,
   withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
-): EntryDiff<DiffedRetainedNodeGroup>[] =>
+): EntryDiff<DiffedNodeGroup>[] =>
   matchRetainerGroups(
     {
       base: groupFunctionRetainedNodes(diff, fn, `base`, withinPaths, options),
@@ -1134,27 +1081,21 @@ export const groupFunctionRetainedNodes = (
   side: `base` | `current`,
   withinPaths: RetainerPaths,
   options: FormattingProfileToMdOptions,
-): DiffedRetainedNodeGroup[] => {
+): DiffedNodeGroup[] => {
   const entity = fn[side]
   if (!entity) {
     return []
   }
   const pathOf = newRetainedNodePathOf(entity, diff[side], withinPaths, options)
-  const keyToGroup = new Map<number | string, DiffedRetainedNodeGroup>()
-  for (const retainedNode of shownRetainedNodes(entity, diff[side], options)) {
-    const { node } = retainedNode
-    const path = pathOf(retainedNode)
-    const key = retainerGroupKey(path, node)
-    const group = keyToGroup.get(key)
-    if (group) {
-      group.selfSize += node.selfSize
-      group.retainedSize += node.retainedSize
-    } else {
-      const { selfSize, retainedSize } = node
-      keyToGroup.set(key, { path, node, selfSize, retainedSize })
-    }
-  }
-  return [...keyToGroup.values()]
+  return groupNodes(
+    Iterator.from(shownRetainedNodes(entity, diff[side], options)).map(
+      retainedNode => ({
+        path: pathOf(retainedNode),
+        node: retainedNode.node,
+        isInstance: false,
+      }),
+    ),
+  )
 }
 
 /**
@@ -1214,7 +1155,18 @@ export const matchRetainerGroups = <Group extends RetainerGroup>(
   paths: RetainerPaths,
   options: FormattingProfileToMdOptions,
 ): EntryDiff<Group>[] => {
+  if (groups.base.length === 0) {
+    // Skips computing the keys of every group of a single input.
+    return groups.current.map(current => ({ current, byPosition: false }))
+  }
+
   const { paired, leftovers } = pairGroupsByKey(groups.base, groups.current)
+  if (leftovers.base.length === 0) {
+    for (const current of leftovers.current) {
+      paired.push({ current, byPosition: false })
+    }
+    return paired
+  }
   const entries = locatedRetainerGroupEntries(
     { groups: leftovers.base, context: base.context },
     { groups: leftovers.current, context: current.context },

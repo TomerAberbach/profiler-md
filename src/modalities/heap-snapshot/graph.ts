@@ -293,12 +293,9 @@ export const computeImmediateDominatorGraph = (
       dominatorOrdinalToDominateeCount[dominatorOrdinal]!++
     }
   }
-  const immediateDominateeOrdinalToStartOffset = new Int32Array(nodeCount + 1)
-  for (let offset = 0; offset < nodeCount; offset++) {
-    immediateDominateeOrdinalToStartOffset[offset + 1] =
-      immediateDominateeOrdinalToStartOffset[offset]! +
-      dominatorOrdinalToDominateeCount[offset]!
-  }
+  const immediateDominateeOrdinalToStartOffset = computeStartOffsets(
+    dominatorOrdinalToDominateeCount,
+  )
   const offsetToImmediateDominateeOrdinal = new Int32Array(
     immediateDominateeOrdinalToStartOffset[nodeCount]!,
   )

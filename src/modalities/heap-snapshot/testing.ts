@@ -22,7 +22,7 @@ import type {
   RetainerPathStep,
 } from './aggregate.ts'
 import type { PathSnapshot } from './diff.ts'
-import { computeStartOffsets } from './graph.ts'
+import { nodeAdjacencyGraphFromSuccessors } from './graph.ts'
 import type { NodeAdjacencyGraph } from './graph.ts'
 import type {
   HeapSnapshot,
@@ -127,56 +127,25 @@ export const makeJointlyRetainedHeapSnapshot = (
 
 /**
  * Builds a node adjacency graph from `[fromOrdinal, toOrdinal]` edges. A node's
- * successors and predecessors follow the order of the edges that connect them,
- * and each edge's index is its position in `edges`.
+ * successors follow the order of the edges that connect them, and each edge's
+ * index is its position in `edges`.
  */
 export const makeNodeAdjacencyGraph = (
   nodeCount: number,
   edges: readonly (readonly [number, number])[],
 ): NodeAdjacencyGraph => {
   const ordinalToSuccessorCount = new Int32Array(nodeCount)
-  const ordinalToPredecessorCount = new Int32Array(nodeCount)
-  for (const [fromOrdinal, toOrdinal] of edges) {
+  for (const [fromOrdinal] of edges) {
     ordinalToSuccessorCount[fromOrdinal]!++
-    ordinalToPredecessorCount[toOrdinal]!++
   }
-
-  const ordinalToSuccessorStartOffset = computeStartOffsets(
+  const sorted = [...edges.entries()].sort(
+    ([, [left]], [, [right]]) => left - right,
+  )
+  return nodeAdjacencyGraphFromSuccessors(
     ordinalToSuccessorCount,
+    Int32Array.from(sorted, ([, [, toOrdinal]]) => toOrdinal),
+    Int32Array.from(sorted, ([edgeIndex]) => edgeIndex),
   )
-  const ordinalToPredecessorStartOffset = computeStartOffsets(
-    ordinalToPredecessorCount,
-  )
-  const offsetToSuccessorOrdinal = new Int32Array(edges.length)
-  const offsetToSuccessorEdgeIndex = new Int32Array(edges.length)
-  const offsetToPredecessorOrdinal = new Int32Array(edges.length)
-  const offsetToPredecessorEdgeIndex = new Int32Array(edges.length)
-  const ordinalToSuccessorOffset = ordinalToSuccessorStartOffset.slice(
-    0,
-    nodeCount,
-  )
-  const ordinalToPredecessorOffset = ordinalToPredecessorStartOffset.slice(
-    0,
-    nodeCount,
-  )
-  for (const [edgeIndex, [fromOrdinal, toOrdinal]] of edges.entries()) {
-    const successorOffset = ordinalToSuccessorOffset[fromOrdinal]!++
-    offsetToSuccessorOrdinal[successorOffset] = toOrdinal
-    offsetToSuccessorEdgeIndex[successorOffset] = edgeIndex
-
-    const predecessorOffset = ordinalToPredecessorOffset[toOrdinal]!++
-    offsetToPredecessorOrdinal[predecessorOffset] = fromOrdinal
-    offsetToPredecessorEdgeIndex[predecessorOffset] = edgeIndex
-  }
-
-  return {
-    ordinalToSuccessorStartOffset,
-    offsetToSuccessorOrdinal,
-    offsetToSuccessorEdgeIndex,
-    ordinalToPredecessorStartOffset,
-    offsetToPredecessorOrdinal,
-    offsetToPredecessorEdgeIndex,
-  }
 }
 
 export const makeAggregatedHeapSnapshot = ({
@@ -229,8 +198,7 @@ export const makeAggregatedHeapSnapshot = ({
   unreachableStats: { size: 0, nodeCount: 0 },
   retentionsOf,
   retainerHopOf: () => undefined,
-  dominatorOf: () => -1,
-  isUnreachableNode: () => false,
+  dominatorOf: () => 0,
   retainerOf: nodeOrdinal => ({ id: nodeOrdinal, name: `` }),
   nodeOf: () => {
     throw new Error(`expected no jointly retained nodes`)
@@ -268,7 +236,7 @@ export const fixedRetentions =
 export const makeRetainerHops = (
   paths: readonly (readonly RetainerPathStep[])[],
   endOrdinals: readonly (number | undefined)[] = [],
-): PathSnapshot & Pick<AggregatedHeapSnapshot, `dominatorOf`> => {
+): PathSnapshot => {
   const hops: RetainerHop[] = []
   const retainers: RetainerNode[] = []
   let nodeCount = paths.length
@@ -295,8 +263,7 @@ export const makeRetainerHops = (
   return {
     nodeCount,
     retainerHopOf,
-    dominatorOf: nodeOrdinal => hops[nodeOrdinal]?.dominatorOrdinal ?? -1,
-    isUnreachableNode: () => false,
+    dominatorOf: nodeOrdinal => hops[nodeOrdinal]?.dominatorOrdinal ?? 0,
     retainerOf,
   }
 }
@@ -347,34 +314,16 @@ export const makeAggregatedHeapSnapshotConstructor = ({
 })
 
 export const makeAggregatedHeapSnapshotFunction = ({
-  name,
-  location,
-  selfSize,
-  retainedSize,
   instanceCount = 1,
   category = `function`,
-}: {
-  name: string
-  location?: SourceLocation
-  selfSize: number
-  retainedSize: number
+  ...fields
+}: Omit<
+  Parameters<typeof makeAggregatedHeapSnapshotConstructor>[0],
+  `nameLocation` | `instanceCount`
+> & {
   instanceCount?: number
-  category?: HeapSnapshotNodeCategory
-}): AggregatedHeapSnapshotRetainingEntity => ({
-  type: `node`,
-  id: 0,
-  name,
-  location,
-  category,
-  selfSize,
-  retainedSize,
-  instanceOrdinals: Array.from({ length: instanceCount }, (_, index) => index),
-  outermostInstanceOrdinals: Array.from(
-    { length: instanceCount },
-    (_, index) => index,
-  ),
-  jointlyRetainedOrdinals: [],
-})
+}): AggregatedHeapSnapshotRetainingEntity =>
+  makeAggregatedHeapSnapshotConstructor({ ...fields, instanceCount, category })
 
 export const makeAggregatedHeapSnapshotString = ({
   value,

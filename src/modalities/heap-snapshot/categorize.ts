@@ -9,8 +9,8 @@ import type { HeapSnapshot, HeapSnapshotNodeCategory } from './type.ts'
  */
 export const nodeCategorizer = (
   origin: Origin,
-  constructors: readonly { name: string }[],
-  nodeOrdinalToConstructorIndex: Int32Array,
+  entityConstructorNames: readonly (string | undefined)[],
+  nodeOrdinalToEntityIndex: Int32Array,
   unresolvedCategoryOf: HeapSnapshot[`unresolvedCategoryOf`],
 ): ((nodeOrdinal: number) => HeapSnapshotNodeCategory) => {
   const {
@@ -18,8 +18,8 @@ export const nodeCategorizer = (
     categorizeHeapSnapshotDeclaredType,
   } = originSpecOf(origin)
   // Resolved per constructor, so a node reads its class's category by index.
-  const constructorIndexToCategory = constructors.map(({ name }) =>
-    categorizeHeapSnapshotConstructor(name),
+  const entityIndexToCategory = entityConstructorNames.map(name =>
+    name === undefined ? undefined : categorizeHeapSnapshotConstructor(name),
   )
   // A snapshot declaring its own type names can hold thousands of them.
   const declaredTypeToCategory = new Map<string, HeapSnapshotNodeCategory>()
@@ -32,11 +32,10 @@ export const nodeCategorizer = (
     return category
   }
   return nodeOrdinal => {
-    const constructorIndex = nodeOrdinalToConstructorIndex[nodeOrdinal]!
+    const entityIndex = nodeOrdinalToEntityIndex[nodeOrdinal]!
+    // V8 reads an array's index -1 slowly.
     const constructorCategory =
-      constructorIndex === -1
-        ? undefined
-        : constructorIndexToCategory[constructorIndex]
+      entityIndex === -1 ? undefined : entityIndexToCategory[entityIndex]
     if (constructorCategory !== undefined) {
       return constructorCategory
     }
