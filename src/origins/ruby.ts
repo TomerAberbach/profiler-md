@@ -1,4 +1,25 @@
+import { pathCategory } from './categorize.ts'
+import type { CategoryRule } from './categorize.ts'
+import { matchEntryFromRules } from './spec.ts'
 import type { EntryMatchRule } from './spec.ts'
+
+/** Categorizes a frame whose source is an installed gem's or Ruby's own. */
+export const rubyLibraryCategory: CategoryRule = entry =>
+  pathCategory(entry, `third-party`, GEM_SOURCE) ??
+  pathCategory(entry, `stdlib`, RUBY_STDLIB_SOURCE)
+
+/** An installed gem's source, e.g. `…/gems/rake-13.0.6/lib/rake.rb`. */
+const GEM_SOURCE = /\/gems\//u
+
+/**
+ * A source in a Ruby library directory, e.g. `/ruby/3.1.0/psych.rb`, or one
+ * compiled into the interpreter, e.g. `<internal:kernel>` for a method written
+ * in Ruby inside it, or
+ * `<internal:/usr/local/lib/ruby/3.4.0/rubygems/core_ext/kernel_require.rb>`
+ * for one of its prelude files.
+ */
+const RUBY_STDLIB_SOURCE =
+  /^<internal:|\/usr\/lib\/ruby\/|vendor_ruby|\/ruby\/\d/u
 
 /**
  * The `inspect` string of an anonymous method owner, whose heap address differs
@@ -32,3 +53,26 @@ export const RUBY_NAME_MATCH_RULES: readonly EntryMatchRule[] = [
   [ANONYMOUS_OWNER_ADDRESS_REGEX, `$<kept>>`],
   [ACTION_VIEW_TEMPLATE_ID_REGEX, `$<kept>`],
 ]
+
+/**
+ * The version of an installed gem's directory, e.g. the `-8.1.3.1` of
+ * `/usr/local/bundle/gems/actionpack-8.1.3.1/lib/action_dispatch.rb`, and a
+ * platform gem's platform after it (`nokogiri-1.16.0-arm64-darwin`). The path
+ * without the version,
+ * `/usr/local/bundle/gems/actionpack/lib/action_dispatch.rb`, identifies the
+ * file across versions, because RubyGems installs each gem version to its own
+ * `<name>-<version>` directory. Bundler activates one version of a gem per
+ * process, so no two entries of one profile share a match key once the rule
+ * strips the version. The rule requires the gem name to start with a letter, so
+ * it skips the Ruby version directory in `gems/3.4.0/gems/`.
+ */
+const GEM_VERSION_REGEX = /(?<prefix>\/gems\/[A-Za-z][\w.-]*?)-\d[^/]*(?=\/)/u
+
+/**
+ * Strips what differs per run from a Ruby frame's label and what differs per
+ * gem version from its path.
+ */
+export const matchRubyEntry = matchEntryFromRules({
+  name: RUBY_NAME_MATCH_RULES,
+  location: [[GEM_VERSION_REGEX, `$<prefix>`]],
+})
