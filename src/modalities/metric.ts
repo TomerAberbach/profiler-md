@@ -140,6 +140,7 @@ export const matchDiffedMetrics = (
   currentMetrics: Metric[],
 ): DiffMetric[] => {
   const matchedMetrics: DiffMetric[] = []
+  const matchedCurrentIndexes = new Set<number>()
   for (let baseIndex = 0; baseIndex < baseMetrics.length; baseIndex++) {
     for (
       let currentIndex = 0;
@@ -147,6 +148,7 @@ export const matchDiffedMetrics = (
       currentIndex++
     ) {
       if (
+        !matchedCurrentIndexes.has(currentIndex) &&
         metricsEqual(baseMetrics[baseIndex]!, currentMetrics[currentIndex]!)
       ) {
         matchedMetrics.push({
@@ -154,6 +156,7 @@ export const matchDiffedMetrics = (
           baseIndex,
           currentIndex,
         })
+        matchedCurrentIndexes.add(currentIndex)
         break
       }
     }
