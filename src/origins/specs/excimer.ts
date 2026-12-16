@@ -1,5 +1,5 @@
 import { oursIfLocatedCategory } from '../categorize.ts'
-import { splitPhpQualifier, vendorCategory } from '../php.ts'
+import { matchPhpEntry, splitPhpQualifier, vendorCategory } from '../php.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -30,6 +30,7 @@ export const excimerOriginSpec = {
   // compiled code, so it is `unknown` rather than `native`.
   categorizeEntry: entry =>
     vendorCategory(entry) ?? oursIfLocatedCategory(entry),
+  matchEntry: matchPhpEntry,
   isTruncationMarker: ({ name }) => name === TRUNCATION_FRAME,
   normalizeStackFrame: input => {
     const { name, definition } = input
