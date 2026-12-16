@@ -25,6 +25,12 @@ declare -A HEAP_SNAPSHOT_COPIES=([base]=1 [current]=2)
 # libvips, a native library, on threads that a JavaScript profiler doesn't sample.
 declare -A SHARP_VERSION=([base]=0.35.4 [current]=0.35.5)
 PERF_NODE_IMAGE=node:22-bookworm-slim
+# A nightly build, because Mozilla publishes the symbol files of nightlies beside
+# them and no release's. Both sides profile with one build, so only the profiled
+# page differs.
+FIREFOX_BUILD="https://archive.mozilla.org/pub/firefox/nightly/2026/12/2026-12-14-09-57-40-mozilla-central/firefox-164.0a1.en-US.linux-aarch64"
+FIREFOX_SHA256="7ec011de24335b80cbea69e7cf245dea66c9ead1754ffe61178450231e17d9b6"
+FIREFOX_SYMBOLS_SHA256="71c0c812390b15d4732b0aa3d1772f27b9c86708b4fbe56a7b9faf9312fae52b"
 ZOD_REPO=https://github.com/colinhacks/zod
 ZOD_TAG=v3.23.8
 
@@ -272,6 +278,67 @@ capture_perf() {
 
 ensure_docker
 
+# Firefox writes a raw Gecko profile of addresses. The Firefox Profiler web app
+# turns it into a processed profile and symbolicates it with a server, so this
+# runs the app's code against a local server.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_firefox() {
+  local dir=$1 side=$2
+  fetch_twitter_json || return 1
+  stage_container_samply "$dir" || return 1
+  stage_profiler_edit "$dir" || return 1
+  fetch_asset "Firefox nightly" "$FIREFOX_BUILD.tar.xz" "$FIREFOX_SHA256" \
+    "$WORKDIR/firefox.tar.xz" || return 1
+  fetch_asset "Firefox nightly symbols" "$FIREFOX_BUILD.crashreporter-symbols.zip" \
+    "$FIREFOX_SYMBOLS_SHA256" "$WORKDIR/firefox-symbols.zip" || return 1
+  cp "$TWITTER_JSON" "$WORKDIR/firefox.tar.xz" "$WORKDIR/firefox-symbols.zip" \
+    "$assets/firefox.mjs" "$assets/chrome-workload.mjs" "$dir/" || return 1
+
+  notice "Profiling d3 charting twitter.json using Firefox ($side)"
+  DOCKER_IMAGE="node:24-bookworm" docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends \
+        libasound2 libdbus-glib-1-2 libgtk-3-0 libx11-xcb1 libxt6 unzip >/dev/null
+      mkdir -p /opt /symbols /work
+      tar -xJf /out/firefox.tar.xz -C /opt
+      unzip -q /out/firefox-symbols.zip -d /symbols
+      cd /work
+      npm install --silent --no-audit --no-fund "d3@$D3_VERSION"
+      cp /out/*.mjs ./
+
+      capture() {
+        local name=$1 features=$2 passes=$3 server token
+        node firefox.mjs /out/twitter.json /opt/firefox/firefox "$features" \
+          "$passes" /tmp/raw.json
+        node /out/profiler-edit.js -i /tmp/raw.json -o /tmp/processed.json
+
+        # The URL samply prints for the web app contains its symbol server,
+        # whose path is a random token.
+        /out/samply load --no-open --port 3111 --breakpad-symbol-dir /symbols \
+          /tmp/processed.json >/tmp/samply.log 2>&1 &
+        server=$!
+        for _ in $(seq 1 60); do
+          grep -q symbolServer= /tmp/samply.log && break
+          sleep 1
+        done
+        token=$(sed -nE "s|.*symbolServer=http%3A%2F%2F127.0.0.1%3A3111%2F([a-z0-9]+).*|\1|p" /tmp/samply.log)
+        [ -n "$token" ]
+        # Firefox runs each site in a process of its own named Isolated Web
+        # Content. The other processes are of the browser itself.
+        node /out/profiler-edit.js -i /tmp/processed.json -o "/out/$name.json" \
+          --symbolicate-with-server "http://127.0.0.1:3111/$token" \
+          --only-keep-processes-with-name-prefix "Isolated Web Content"
+        kill "$server"
+        wait "$server" || true
+      }
+      capture cpu js,stackwalk 100
+      capture allocations js,stackwalk,jsallocations,nativeallocations 5
+    ' --shm-size 2g \
+    -e D3_VERSION="${D3_VERSION[$side]}" || return 1
+}
+
 for side in base current; do
   try emit "$GENERATED_INPUTS/javascript.perf.cpu.$side.perf.data" \
     capture_perf "$side"
@@ -307,6 +374,10 @@ for side in base current; do
     capture_chrome_heap "$side"
   try emit "$GENERATED_INPUTS/javascript.chrome.$side.heapsnapshot" \
     capture_chrome_heap_snapshot "$side"
+  try emit "$GENERATED_INPUTS/javascript.firefox.$side.firefox-profile.json" \
+    copy_from_run cpu.json run_firefox "$side"
+  try emit "$GENERATED_INPUTS/javascript.firefox.allocations.$side.firefox-profile.json" \
+    copy_from_run allocations.json run_firefox "$side"
 done
 
 verify_pairs

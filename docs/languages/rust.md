@@ -4,7 +4,10 @@
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
-Add [pprof-rs](https://github.com/tikv/pprof-rs) to `Cargo.toml`:
+### pprof-rs
+
+[pprof-rs](https://github.com/tikv/pprof-rs) profiles a section of code from
+inside the program. Add it to `Cargo.toml`:
 
 ```toml
 [dependencies]
@@ -28,12 +31,39 @@ guard.report().build()?.pprof()?.encode(&mut buf)?;
 std::fs::write("cpu.pprof", &buf)?;
 ```
 
-### `ProfilerGuardBuilder` options
+#### `ProfilerGuardBuilder` options
 
 | Method               | Default | Description                              |
 | -------------------- | ------- | ---------------------------------------- |
 | `.frequency(hz)`     | `99`    | Samples per second                       |
 | `.blocklist(frames)` | `[]`    | Stack frames to exclude from the profile |
+
+### samply
+
+[samply](https://github.com/mstange/samply) samples a command on Linux, macOS,
+or Windows.
+
+```sh
+# Record a command, then open the profile in the Firefox Profiler
+samply record ./target/release/program
+
+# Or sample a running process for 30 seconds
+samply record --duration 30 --pid <pid>
+```
+
+Save the profile from the Firefox Profiler, which names the functions before it
+saves. `samply record --save-only -o cpu.json.gz` skips the web app and writes
+addresses in place of names.
+
+### Wasmtime
+
+[Wasmtime](https://wasmtime.dev) samples the WebAssembly functions of a program
+compiled for it, and names them by the module's `name` section, so build without
+`strip`.
+
+```sh
+wasmtime run --profile=guest,cpu.json,1ms program.wasm
+```
 
 ## Memory profiling
 
@@ -71,6 +101,16 @@ each call stack by default, which rarely reach `main`.
 To count something other than allocations, build the profiler with `.ad_hoc()`
 and call `dhat::ad_hoc_event(weight)` where it happens. The profile totals the
 events and their weights by call stack, in `dhat-ad-hoc.json`.
+
+## samply CLI flags
+
+| Flag                 | Default        | Description                                         |
+| -------------------- | -------------- | --------------------------------------------------- |
+| `-r` / `--rate`      | `1000`         | Samples per second                                  |
+| `-d` / `--duration`  | —              | Seconds to record (default: until the program ends) |
+| `-p` / `--pid`       | —              | PID of a running process to attach to               |
+| `-o` / `--output`    | `profile.json` | Output file path                                    |
+| `-s` / `--save-only` | off            | Save the profile without opening it                 |
 
 ## System profiling
 

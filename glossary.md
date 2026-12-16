@@ -83,6 +83,7 @@ of any modality.
 | **Module**                      | The assembly, library, or executable a profiler records as containing a function's code                    | —                              |
 | **Name location**               | The file reference a URL-shaped entity or retainer name parses as, shown in place of the name              | name URL                       |
 | **Base URL**                    | The URL or directory relative to which the Markdown shows file references                                  | root, cwd                      |
+| **Symbol server**               | A server that resolves an address in a library to a function and its source reference                      | —                              |
 | **Source map**                  | A mapping from generated-file positions to original source positions                                       | —                              |
 
 ## Costs and functions

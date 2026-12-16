@@ -6,6 +6,7 @@ import type { OriginSpec } from '../spec.ts'
 
 /**
  * Tachyon, the sampling profiler CPython 3.15 ships as `profiling.sampling`.
+ *
  * Its collapsed stacks pack each frame's location into the name as
  * `file:func:line` (e.g. `script.py:main:10`), unlike py-spy's
  * `func (file:line)`. Both observe CPython, so they share standard-library and
@@ -13,11 +14,15 @@ import type { OriginSpec } from '../spec.ts'
  */
 export const tachyonOriginSpec = {
   id: `tachyon`,
-  formats: [`collapsed`],
+  formats: [`collapsed`, `firefox-processed-profile`],
   isMarkerEntry: entry => isTachyonStackFrame(entry.name),
+  isOriginHint: hint => hint === `Tachyon Sampling Profiler`,
   categorizeEntry: entry =>
     syntheticFrameCategory(entry) ?? categorizeCPythonEntry(entry),
-  normalizeStackFrame: input => {
+  normalizeStackFrame: (input, format) => {
+    if (format === `firefox-processed-profile`) {
+      return normalizeGeckoStackFrame(input)
+    }
     if (THREAD_FRAME.test(input.name ?? ``)) {
       return null
     }
@@ -67,6 +72,34 @@ const SPECIAL_FRAME_LABELS: ReadonlyMap<string, string> = new Map([
   [`<GC>`, `(garbage collector)`],
   [`<native>`, `(native)`],
 ])
+
+/**
+ * Normalizes a frame `--gecko` writes.
+ *
+ * The function's line there is the first line tachyon saw the function at, not
+ * the one the function is defined at, so it differs between runs. A special
+ * frame's file is the placeholder `~`.
+ *
+ * @see https://github.com/python/cpython/blob/v3.15.0rc1/Lib/profiling/sampling/gecko_collector.py#L584
+ */
+const normalizeGeckoStackFrame = (input: StackFrame): StackFrame => {
+  const { definition, ...frame } = input
+  const label = input.name && SPECIAL_FRAME_LABELS.get(input.name)
+  if (label) {
+    return { name: label }
+  }
+  if (!definition) {
+    return input
+  }
+  // The frame the interpreter pushes below a constructor it called is named
+  // `__init__` and has that for a file too:
+  // https://github.com/python/cpython/blob/v3.15.0rc1/Python/specialize.c#L3077
+  if (definition.type === `file` && definition.urlOrPath === `__init__`) {
+    return frame
+  }
+  const { position: _, ...reference } = definition
+  return { ...frame, definition: reference }
+}
 
 const dropUnresolvedLine = (input: StackFrame): StackFrame => {
   if (input.executing === undefined || input.executing.line >= 0) {

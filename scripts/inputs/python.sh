@@ -297,6 +297,10 @@ run_tachyon() {
         /venv/bin/python -m profiling.sampling run $flags --collapsed \
           -o "/out/$config.collapsed" -m black /tmp/work.py
       done <<<"$TACHYON_CONFIGS"
+
+      cp /out/_pydecimal.py /tmp/work.py
+      /venv/bin/python -m profiling.sampling run --gecko \
+        -o /out/gecko.json -m black /tmp/work.py
     ' --cap-add SYS_PTRACE \
     -e BLACK_VERSION="${BLACK_VERSION[$side]}" \
     -e TACHYON_CONFIGS="$(printf '%s\n' "${TACHYON_BLACK_CONFIGS[@]}")"
@@ -365,6 +369,8 @@ for side in base current; do
     try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.collapsed" \
       copy_from_run "$config.collapsed" run_tachyon "$side"
   done
+  try emit "$GENERATED_INPUTS/python.tachyon.$side.firefox-profile.json" \
+    copy_from_run gecko.json run_tachyon "$side"
   try emit "$GENERATED_INPUTS/python.tachyon.exception.$side.collapsed" \
     copy_from_run exception.collapsed run_tachyon_exception "$side"
 done

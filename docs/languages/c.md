@@ -69,6 +69,23 @@ perf record -F 999 -g -o perf.data -- ./program args
 perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
 ```
 
+### samply
+
+[samply](https://github.com/mstange/samply) samples a command on Linux, macOS,
+or Windows. Build with frame pointers as for `perf`.
+
+```sh
+# Record a command, then open the profile in the Firefox Profiler
+samply record ./program args
+
+# Or sample a running process for 30 seconds
+samply record --duration 30 --pid <pid>
+```
+
+Save the profile from the Firefox Profiler, which names the functions before it
+saves. `samply record --save-only -o cpu.json.gz` skips the web app and writes
+addresses in place of names.
+
 ### simpleperf
 
 [simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md)

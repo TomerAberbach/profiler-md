@@ -376,7 +376,9 @@ const RULES: readonly Rule[] = [
         ...text.matchAll(
           /@(?<=(?<![\w.+-])(?<local>[A-Z0-9][\w.%+-]*)@)[A-Z][\w.-]*\.(?:com|org|net|edu|gov|mil|io|dev|app|me|co|us|uk|ca|au|de|fr|ch|nl|se|no|fi|dk|ie|at|be|it|es|pl|cz|pt|il|in|jp|kr|cn|tw|hk|sg|nz|za|br|mx|ar|cl|ru|ai|info|email|xyz)(?![\w.-])/giu,
         ),
-      ].map(match => `${match.groups!.local}${match[0]}`),
+      ]
+        .map(match => `${match.groups!.local}${match[0]}`)
+        .filter(address => !FIREFOX_ADD_ON_IDS.has(address)),
   },
   {
     name: `ipv4`,
@@ -451,6 +453,20 @@ const RULES: readonly Rule[] = [
     threshold: 3,
   },
 ]
+
+/**
+ * The IDs of the add-ons Firefox ships with, which have the shape of an address
+ * and which every Firefox profile lists.
+ */
+const FIREFOX_ADD_ON_IDS: ReadonlySet<string> = new Set([
+  `addons-search-detection@mozilla.com`,
+  `default-theme@mozilla.org`,
+  `formautofill@mozilla.org`,
+  `ipp-activator@mozilla.com`,
+  `newtab@mozilla.org`,
+  `pictureinpicture@mozilla.org`,
+  `webcompat@mozilla.org`,
+])
 
 /**
  * A version has the same shape as an address, so an address requires an octet

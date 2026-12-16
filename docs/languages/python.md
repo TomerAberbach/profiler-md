@@ -43,6 +43,11 @@ python -m profiling.sampling run --mode cpu --collapsed -o cpu.collapsed -m blac
 python -m profiling.sampling attach --mode cpu --collapsed -o cpu.collapsed <pid>
 ```
 
+`--gecko` writes a profile for the Firefox Profiler, which this tool also reads.
+Prefer `--collapsed`, because `--gecko` shortens each path to its filename,
+hiding whether code is the program's own, a package's, or the standard
+library's.
+
 ## Wall-clock profiling
 
 Samples wall-clock time rather than CPU time, including time threads spend

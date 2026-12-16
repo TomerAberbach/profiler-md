@@ -7,6 +7,7 @@ import { dhatRsOriginSpec } from './dhat-rs.ts'
 import { dotnetTraceOriginSpec } from './dotnet-trace.ts'
 import { eflambeOriginSpec } from './eflambe.ts'
 import { excimerOriginSpec } from './excimer.ts'
+import { firefoxOriginSpec } from './firefox.ts'
 import { ghcOriginSpec } from './ghc.ts'
 import { goOriginSpec } from './go.ts'
 import { gperftoolsOriginSpec } from './gperftools.ts'
@@ -23,12 +24,15 @@ import { pySpyOriginSpec } from './py-spy.ts'
 import { pyinstrumentOriginSpec } from './pyinstrument.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
 import { safariOriginSpec } from './safari.ts'
+import { samplyOriginSpec } from './samply.ts'
 import { simpleperfOriginSpec } from './simpleperf.ts'
 import { systingOriginSpec } from './systing.ts'
 import { tachyonOriginSpec } from './tachyon.ts'
 import { tscOriginSpec } from './tsc.ts'
 import { unknownOriginSpec } from './unknown.ts'
 import { valgrindOriginSpec } from './valgrind.ts'
+import { vernierOriginSpec } from './vernier.ts'
+import { wasmtimeOriginSpec } from './wasmtime.ts'
 
 /**
  * All origin specs in global detection-priority order.
@@ -71,6 +75,10 @@ export const originSpecs = [
   dhatRsOriginSpec,
   memrayOriginSpec,
   ghcOriginSpec,
+  firefoxOriginSpec,
+  vernierOriginSpec,
+  samplyOriginSpec,
+  wasmtimeOriginSpec,
   simpleperfOriginSpec,
   perfOriginSpec,
   unknownOriginSpec,

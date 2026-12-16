@@ -60,3 +60,27 @@ export const cargoRegistryCategory: CategoryRule = entry =>
 
 /** A crate Cargo unpacked from a registry, e.g. `…/registry/src/index…/serde-1.0.0/`. */
 const CARGO_REGISTRY_SOURCE = /\/registry\/src\//u
+
+/**
+ * Categorizes a function of the standard library by its crate, where its name
+ * ends in the hash only a Rust compiler writes, so another language's `std`
+ * namespace does not match.
+ */
+export const rustStdlibNameCategory: CategoryRule = ({ name }) =>
+  name !== undefined && RUST_STDLIB_NAME.test(name) ? `stdlib` : undefined
+
+const RUST_STDLIB_NAME = /^<?(?:alloc|core|std)::.*::h[0-9a-f]{16}$/u
+
+/**
+ * The hash of a symbol and of a crate, which a change to the compiler, the
+ * crate's version, or its dependencies changes: the `h91e9fba482bc056e` of
+ * `regex_automata::hybrid::search::find_fwd::h91e9fba482bc056e`, and the
+ * `de2ca18b4c54d5b8` of `__rustc[de2ca18b4c54d5b8]::__rust_dealloc`.
+ *
+ * The instances of one generic function share a match key once the rules strip
+ * the hash.
+ */
+export const RUST_NAME_MATCH_RULES: readonly EntryMatchRule[] = [
+  [/::h[0-9a-f]{16}$/u, ``],
+  [/(?<kept>\b__rustc)\[[0-9a-f]+\]/u, `$<kept>`],
+]

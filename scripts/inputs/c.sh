@@ -377,6 +377,51 @@ capture_simpleperf() {
 }
 
 # capture_fn for emit: $1=out  $2=side
+#   Writes what `samply record --save-only` writes, which leaves every address
+#   unsymbolized.
+capture_samply() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/c-samply-$side"
+  mkdir -p "$dir" || return 1
+  stage_container_samply "$dir" || return 1
+
+  notice "Profiling zstd with samply ($side)"
+
+  # perf_event_open reaches the host kernel, as for the `perf` capture, so the
+  # container is `--privileged` and runs natively.
+  docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends \
+        build-essential git ca-certificates curl unzip procps
+
+      sysctl -w kernel.perf_event_paranoid=-1 >/dev/null 2>&1 || true
+
+      git clone --depth 1 --branch "$ZSTD_TAG" "$ZSTD_REPO" /src/zstd
+      make -C /src/zstd -j"$(nproc)" zstd CFLAGS="-O2 -g -fno-omit-frame-pointer"
+      ZSTD=/src/zstd/zstd
+      [ -x "$ZSTD" ] || ZSTD=/src/zstd/programs/zstd
+
+      # Extracted in two steps as in run_gperftools.
+      mkdir -p /work
+      INPUT=/work/input.bin
+      curl -fsSL --retry 5 -o /work/dickens.zip "$SILESIA_DICKENS_URL"
+      unzip -p /work/dickens.zip dickens >/work/dickens.full
+      head -c 4194304 /work/dickens.full >"$INPUT"
+      rm -f /work/dickens.full
+
+      /out/samply record --save-only --rate 1000 -o /out/profile.json \
+        -- "$ZSTD" -19 -T1 -f -q "$INPUT" -o /dev/null
+    ' --privileged \
+    -e ZSTD_REPO="$ZSTD_REPO" \
+    -e ZSTD_TAG="${ZSTD_TAG[$side]}" \
+    -e SILESIA_DICKENS_URL="$SILESIA_DICKENS_URL" || return 1
+
+  cp "$dir/profile.json" "$out" || return 1
+}
+
+# capture_fn for emit: $1=out  $2=side
 capture_clang_time_trace() {
   local out=$1 side=$2
   local dir="$WORKDIR/c-clang-$side"
@@ -416,6 +461,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.valgrind.pages.$side.massif" copy_from_run pages.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.perf.cpu.$side.perf.data"    capture_perf "$side"
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
+  try emit "$GENERATED_INPUTS/c.samply.$side.firefox-profile.json" capture_samply "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"
 done
 
