@@ -21,7 +21,8 @@ type MakeAnsisOptions = {
 
 export const makeAnsis = ({ isTTY }: MakeAnsisOptions): Ansis => {
   if (isTTY) {
-    return new Ansis()
+    // Ansis checks whether stdout is a TTY, whatever stream the caller writes.
+    return new Ansis({ process: { ...process, stdout: { isTTY } } })
   }
 
   // `FORCE_COLOR` and the color flags still override this default
