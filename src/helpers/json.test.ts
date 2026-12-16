@@ -4,18 +4,11 @@ import { maybeJson, startsJsonDocument, startsJsonObject } from './json.ts'
 test.each([
   [`{"a":1}`, true],
   [`[1,2]`, true],
-  [`"text"`, true],
-  [`-42`, true],
-  [`true`, true],
-  [`false`, true],
-  [`null`, true],
-  [`0`, true],
-  [`9`, true],
   [` \t\r\n{"a":1}`, true],
+  [`"text"`, false],
+  [`42`, false],
+  [`true`, false],
   [`<svg>`, false],
-  [`hello`, false],
-  [`+1`, false],
-  [`.5`, false],
   [`\u{1F}\u{8B}`, false],
 ])(`maybeJson reports %j as maybe-JSON: %s`, (input, expected) => {
   expect(maybeJson(input)).toBe(expected)

@@ -1,43 +1,17 @@
 /**
- * Whether the input could parse as JSON.
+ * Whether the input could be a JSON object or array, the only shapes a profile
+ * in JSON takes.
  *
- * A JSON value's first non-whitespace character is one of a small set, so
- * anything else (e.g. a binary format's magic bytes) rules JSON out without the
- * parse attempt, which would otherwise decode the entire input to a string
- * before failing on that character.
- *
- * Scans only a bounded prefix; an all-whitespace prefix conservatively reports
- * possible-JSON so the parser makes the call.
+ * Scans only a bounded prefix. An all-whitespace prefix conservatively reports
+ * possible JSON, so the parser decides.
  */
-export const maybeJson = (data: string | Uint8Array): boolean => {
-  const code = firstNonWhitespaceCode(data)
-  switch (code) {
-    case undefined:
-    case 0x7b: // {
-    case 0x5b: // [
-    case 0x22: // "
-    case 0x2d: // -
-    case 0x74: // `t(rue)`
-    case 0x66: // `f(alse)`
-    case 0x6e: // `n(ull)`
-      return true
-    default:
-      // 0-9
-      return code >= 0x30 && code <= 0x39
-  }
-}
+export const maybeJson = (data: string | Uint8Array): boolean =>
+  firstNonWhitespaceCode(data) === undefined || startsJsonDocument(data)
 
 /** The most of an input {@link maybeJson} and {@link startsJsonDocument} read. */
 export const JSON_PREFIX_LENGTH = 1024
 
-/**
- * Whether the input opens a JSON object or array, the only shapes a profile in
- * JSON takes.
- *
- * {@link maybeJson} also admits a bare JSON value, so text starting with `t`
- * or a digit passes it. This is the stricter check, for deciding whether a
- * failed JSON parse is worth reporting as the reason the input was unusable.
- */
+/** Whether the input opens a JSON object or array. */
 export const startsJsonDocument = (data: string | Uint8Array): boolean => {
   const code = firstNonWhitespaceCode(data)
   return code === 0x7b || code === 0x5b // { or [
