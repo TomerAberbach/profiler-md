@@ -48,6 +48,7 @@ c.valgrind.dhat.json	101	101	101	101	100.0%	100.0%
 c.valgrind.massif	24	24	24	24	100.0%	100.0%
 c.valgrind.pages.massif	43	43	43	43	100.0%	100.0%
 c.valgrind.stacks.massif	24	24	24	24	100.0%	100.0%
+c.valgrind.xtree.callgrind	52	52	52	52	100.0%	100.0%
 cpp.gperftools.cpu.pprof	30	30	30	30	100.0%	100.0%
 cpp.gperftools.heap.pprof	8	8	8	8	100.0%	100.0%
 cpp.sample.sample.txt	14	14	14	14	100.0%	100.0%
@@ -166,6 +167,7 @@ c.valgrind.callgrind	7854	7792	7812	7792	92.1%	96.7%
 c.valgrind.massif	2	2	2	2	100.0%	100.0%
 c.valgrind.pages.massif	1	1	1	1	100.0%	100.0%
 c.valgrind.stacks.massif	2	2	2	2	100.0%	100.0%
+c.valgrind.xtree.callgrind	84	81	81	81	100.0%	100.0%
 cpp.gperftools.cpu.pprof	6	6	6	6	100.0%	100.0%
 cpp.gperftools.heap.pprof	2	2	2	2	100.0%	100.0%
 cpp.sample.sample.txt	4	4	4	4	100.0%	100.0%

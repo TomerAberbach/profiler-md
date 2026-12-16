@@ -250,6 +250,25 @@ Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
 of each source path, and `--time-unit=ms`, because Massif otherwise times its
 snapshots in instructions.
 
+### Memcheck
+
+[Memcheck](https://valgrind.org/docs/manual/mc-manual.html) is the Valgrind tool
+that finds memory errors. It can also record how many bytes and blocks each
+function allocated and freed, and how many were still allocated at exit. Runs
+the program many times slower. Requires Linux or another Valgrind-supported
+platform.
+
+Build with debug info (`-g`) so functions resolve to source files and lines.
+
+```sh
+valgrind --fullpath-after= --num-callers=50 --xtree-memory=full \
+  --xtree-memory-file=program.callgrind ./program
+```
+
+Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
+of each source path. Raise `--num-callers`, because Valgrind drops the callers
+past it.
+
 ## DHAT CLI flags
 
 | Flag               | Default       | Description                                                            |
@@ -269,6 +288,15 @@ snapshots in instructions.
 | `--stacks`          | `no`            | Also measure the threads' stacks, which slows the program further                       |
 | `--pages-as-heap`   | `no`            | Measure every page the program maps instead of the blocks it allocates                  |
 | `--massif-out-file` | `massif.out.%p` | Output filename (`%p` expands to the PID)                                               |
+
+## Memcheck CLI flags
+
+| Flag                  | Default           | Description                                                                  |
+| --------------------- | ----------------- | ---------------------------------------------------------------------------- |
+| `--xtree-memory`      | `none`            | Memory to record: `none`, `allocs` (only what is still allocated), or `full` |
+| `--xtree-memory-file` | `xtmemory.kcg.%p` | Output filename (`%p` expands to the PID)                                    |
+| `--num-callers`       | `12`              | Most frames to record per call stack                                         |
+| `--fullpath-after`    | —                 | Record source paths after this prefix, or whole paths when it is empty       |
 
 ## gperftools memory profiling environment variables
 

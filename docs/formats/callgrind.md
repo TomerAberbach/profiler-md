@@ -4,7 +4,8 @@ Callgrind is the plain-text call graph profiling format written by
 [Valgrind](https://valgrind.org)'s
 [Callgrind](https://valgrind.org/docs/manual/cl-manual.html) tool.
 `callgrind_annotate` and KCachegrind/QCachegrind read it, and other profilers
-(e.g. rbspy, R's proftools) emit it too.
+(e.g. rbspy, R's proftools) emit it too. Valgrind's Memcheck writes it for
+`--xtree-memory`, with the bytes and blocks each function allocated.
 
 A header declares the cost events (`events:`, e.g. `Ir` for instructions
 executed) and position columns (`positions:`). The body attributes per-line

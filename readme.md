@@ -448,14 +448,15 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 193 examples</b></summary>
+<summary><b>Browse 194 examples</b></summary>
 <br />
 <table>
 <thead>
 <tr><th>Language</th><th>Profile</th><th>Format</th><th>Markdown</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="21" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
+<tr><td rowspan="22" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
+<tr><td>C Valgrind memory (xtree)</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.xtree.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.xtree.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.xtree.diff.callgrind.md">diff</a></td></tr>
 <tr><td>C Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.dhat.json.md">diff</a></td></tr>
 <tr><td>C Valgrind copy</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.copy.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.diff.dhat.json.md">diff</a></td></tr>
 <tr><td>C++ Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/cpp.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.diff.dhat.json.md">diff</a></td></tr>

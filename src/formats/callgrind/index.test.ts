@@ -9,8 +9,11 @@ import {
   expectWarnings,
   linesTables,
   profileTitles,
+  rankingTables,
   summaryLines,
+  totalCallersTables,
 } from '../../testing.ts'
+import { diffProfiles } from '../index.ts'
 import {
   convertBytesToMd,
   convertToMdAsync,
@@ -730,6 +733,124 @@ describe(`convert`, () => {
     )
 
     expect(profileTitles(md)).toStrictEqual([`Exotic happenings profile`])
+  })
+
+  test(`reads the bytes and blocks of Valgrind's memory reports as sizes and counts`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `event: totB : total allocated Bytes`,
+        `event: totBk : total allocated Blocks`,
+        `event: DB : Definitely lost Bytes (direct plus indirect)`,
+        `event: iDBk : increase Definitely lost Blocks`,
+        `events: totB totBk DB iDBk`,
+        `fl=/app/a.c`,
+        `fn=make`,
+        `4 2048 2 1024 1`,
+      ]),
+      options,
+    )
+
+    expect(profileTitles(md)).toStrictEqual([
+      `Allocated bytes, allocated blocks, definitely lost bytes, and newly definitely lost blocks profile`,
+    ])
+    expect(summaryLines(md)).toStrictEqual([
+      `Allocated 2\u{A0}KiB, recorded 2 allocated blocks, definitely lost 1\u{A0}KiB, and recorded 1 newly definitely lost block.`,
+    ])
+  })
+
+  test.each([
+    {
+      longName: `total allocated Bytes`,
+      noun: `allocated bytes`,
+      column: `Allocated bytes`,
+      ranking: `Regressions`,
+    },
+    {
+      longName: `decrease Definitely lost Bytes`,
+      noun: `no longer definitely lost bytes`,
+      column: `No longer definitely lost bytes`,
+      ranking: `Increases`,
+    },
+    {
+      longName: `total Freed Bytes`,
+      noun: `freed bytes`,
+      column: `Freed bytes`,
+      ranking: `Increases`,
+    },
+  ])(
+    `ranks a function whose $longName grew under $ranking`,
+    ({ longName, noun, column, ranking }) => {
+      const reportOf = (bytes: number) =>
+        makeCallgrind([
+          `event: B : ${longName}`,
+          `events: B`,
+          `fl=/app/a.c`,
+          `fn=make`,
+          `4 ${bytes}`,
+        ])
+
+      const md = diffProfiles(reportOf(1024), reportOf(2048), {
+        baseURL: `/app`,
+      })
+
+      expect(rankingTables(md, `Self ${noun}`, ranking)).toStrictEqual([
+        [
+          {
+            Change: `+100.0%`,
+            Delta: `+1 KiB`,
+            '%': `100.0%`,
+            [column]: `1 KiB → 2 KiB`,
+            Function: `make`,
+            Location: `./a.c`,
+          },
+        ],
+      ])
+    },
+  )
+
+  test(`names an unknown event that counts bytes by its long name`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `event: B : cc @octocat Bytes`,
+        `events: B`,
+        `fl=/app/a.c`,
+        `fn=send`,
+        `4 2048`,
+      ]),
+      options,
+    )
+
+    expect(md).toContain(`Recorded 2,048 \`cc @octocat Bytes\`.`)
+  })
+
+  test(`omits the call counts of a report that records 0 for every call`, () => {
+    const md = convertBytesToMd(
+      callgrindFormatSpec,
+      makeCallgrind([
+        `events: Ir`,
+        `fl=/app/a.c`,
+        `fn=main`,
+        `cfn=make`,
+        `calls=0 4`,
+        `5 10`,
+        `fn=make`,
+        `4 10`,
+      ]),
+      options,
+    )
+
+    expect(totalCallersTables(md, `make`)).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Instructions: `10`,
+          Caller: `main`,
+          Location: `/app/a.c`,
+        },
+      ],
+    ])
   })
 
   test(`formats a lone samples event as a count-ranked profile`, () => {

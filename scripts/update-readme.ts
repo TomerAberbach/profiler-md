@@ -104,6 +104,7 @@ const configNames: Record<string, string> = {
   [`wall-maxdepth-16`]: `wall (max depth 16)`,
   [`heap-delta`]: `heap delta`,
   goroutineleak: `goroutine leak`,
+  xtree: `memory (xtree)`,
   py310: `Python 3.10`,
 }
 

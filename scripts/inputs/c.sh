@@ -215,7 +215,7 @@ capture_callgrind() {
 run_valgrind_memory() {
   local dir=$1 side=$2
 
-  notice "Profiling zstd with DHAT and Massif ($side)"
+  notice "Profiling zstd with DHAT, Massif, and Memcheck ($side)"
 
   docker_capture "$dir" '
       export DEBIAN_FRONTEND=noninteractive
@@ -248,6 +248,10 @@ run_valgrind_memory() {
       profile --tool=dhat --num-callers=50 --dhat-out-file=/out/heap.dhat.json
       profile --tool=dhat --num-callers=50 --mode=copy \
         --dhat-out-file=/out/copy.dhat.json
+      # Valgrind writes the Callgrind format unless the file name contains
+      # `.ms`.
+      profile --tool=memcheck --num-callers=50 --xtree-memory=full \
+        --xtree-memory-file=/out/xtree.callgrind
 
       # zstd sizes its window by the file, so the peak depends on the size of
       # one file instead of on the number of files.
@@ -481,6 +485,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.valgrind.$side.callgrind"    capture_callgrind "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.$side.dhat.json"    copy_from_run heap.dhat.json run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.copy.$side.dhat.json" copy_from_run copy.dhat.json run_valgrind_memory "$side"
+  try emit "$GENERATED_INPUTS/c.valgrind.xtree.$side.callgrind" copy_from_run xtree.callgrind run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.$side.massif"       copy_from_run heap.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.stacks.$side.massif" copy_from_run stacks.massif run_valgrind_memory "$side"
   try emit "$GENERATED_INPUTS/c.valgrind.pages.$side.massif" copy_from_run pages.massif run_valgrind_memory "$side"

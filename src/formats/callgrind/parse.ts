@@ -4,8 +4,13 @@ import type {
   CallGraphFunction,
 } from '../../modalities/call-graph/index.ts'
 import { countMetricOf, metricWithPhrases } from '../../modalities/metric.ts'
-import type { Metric, MetricPhrases } from '../../modalities/metric.ts'
+import type {
+  Metric,
+  MetricImprovement,
+  MetricPhrases,
+} from '../../modalities/metric.ts'
 import {
+  BYTES_METRIC,
   CALLS,
   MILLISECONDS_METRIC,
   NANOSECONDS_METRIC,
@@ -547,7 +552,10 @@ export class CallgrindProfileBuilder {
             this.#eventIndices.has(SYSTEM_CPU_TIME_EVENT),
           ),
         ),
-        callCountMetric: CALLS,
+        // Valgrind's `--xtree-memory` and `--xtree-leak` reports write 0 as the
+        // count of every call, see
+        // https://sourceware.org/git/?p=valgrind.git;a=blob;f=coregrind/m_xtree.c
+        callCountMetric: recordsCallCounts(functions) ? CALLS : null,
         // A `calls=` line's cost sums every call, including one nested in
         // another, see
         // https://valgrind.org/docs/manual/cl-manual.html#cl-manual.cycles
@@ -730,8 +738,93 @@ const callgrindEventMetric = (
   }
 
   const displayName = longName ?? name
-  return parseMetric({ name: displayName, unit: displayName })
+  return (
+    memoryMetric(displayName) ??
+    parseMetric({ name: displayName, unit: displayName })
+  )
 }
+
+/**
+ * The metric of an event of Valgrind's `--xtree-memory` report or Memcheck's
+ * `--xtree-leak` report, or `undefined` for any other name.
+ *
+ * @see https://sourceware.org/git/?p=valgrind.git;a=blob;f=coregrind/m_xtmemory.c
+ * @see https://sourceware.org/git/?p=valgrind.git;a=blob;f=memcheck/mc_leakcheck.c
+ */
+const memoryMetric = (longName: string): Metric | undefined => {
+  const match = MEMORY_EVENT.exec(longName.toLowerCase())
+  const memoryState = MEMORY_STATES.get(match?.groups!.state ?? ``)
+  if (!match || !memoryState) {
+    return undefined
+  }
+
+  const { change, state, unit } = match.groups!
+  const prefix = change === undefined ? `` : CHANGE_PREFIXES.get(change)!
+  // Memory that leaves one leak state can enter a worse one.
+  const improvement =
+    change === `decrease` ? `unknown` : memoryState.improvement
+  const count = countMetricOf(`${prefix}${state!} ${unit!.slice(0, -1)}`, {
+    improvement,
+  })
+  const named = metricWithPhrases(count, {
+    titleNoun: count.phrases.columnNoun,
+  })
+  return unit === `blocks`
+    ? named
+    : metricWithPhrases(
+        { ...BYTES_METRIC, improvement },
+        {
+          ...named.phrases,
+          pastTenseVerb: `${prefix}${memoryState.pastTenseVerb}`,
+        },
+      )
+}
+
+/**
+ * E.g. `total allocated bytes`, `increase possibly lost blocks`, and
+ * `definitely lost bytes (direct plus indirect)`.
+ *
+ * Leaves `total` out of the state, because every event's values are sums.
+ */
+const MEMORY_EVENT =
+  /^(?:total )?(?:(?<change>increase|decrease) )?(?<state>[a-z ]+) (?<unit>bytes|blocks)(?: \([a-z ]+\))?$/u
+
+const MEMORY_STATES: ReadonlyMap<
+  string,
+  { pastTenseVerb: string; improvement: MetricImprovement }
+> = new Map([
+  [
+    `currently allocated`,
+    { pastTenseVerb: `retained`, improvement: `decrease` },
+  ],
+  [`allocated`, { pastTenseVerb: `allocated`, improvement: `decrease` }],
+  // Freeing more memory is neither better nor worse without knowing how much
+  // the program allocated.
+  [`freed`, { pastTenseVerb: `freed`, improvement: `unknown` }],
+  [`reachable`, { pastTenseVerb: `reached`, improvement: `decrease` }],
+  [
+    `possibly lost`,
+    { pastTenseVerb: `possibly lost`, improvement: `decrease` },
+  ],
+  [
+    `indirectly lost`,
+    { pastTenseVerb: `indirectly lost`, improvement: `decrease` },
+  ],
+  [
+    `definitely lost`,
+    { pastTenseVerb: `definitely lost`, improvement: `decrease` },
+  ],
+  [
+    `definitely indirectly lost`,
+    { pastTenseVerb: `definitely indirectly lost`, improvement: `decrease` },
+  ],
+])
+
+/** How a leak report's values changed since the leak check before it. */
+const CHANGE_PREFIXES: ReadonlyMap<string, string> = new Map([
+  [`increase`, `newly `],
+  [`decrease`, `no longer `],
+])
 
 /** The event `--collect-systime=nsec` adds to `sysCount` and `sysTime`. */
 const SYSTEM_CPU_TIME_EVENT = `sysCpuTime`
@@ -789,6 +882,20 @@ const KNOWN_EVENTS: ReadonlyMap<string, string> = new Map([
   [`Ge`, `global bus event`],
   [`sysCount`, `system call`],
 ])
+
+/** Whether the calls state how many there were. True without any calls. */
+const recordsCallCounts = (functions: CallgrindFunction[]): boolean => {
+  let hasCalls = false
+  for (const { calleeToCalls } of functions) {
+    for (const { callCount } of calleeToCalls.values()) {
+      if (callCount !== 0) {
+        return true
+      }
+      hasCalls = true
+    }
+  }
+  return !hasCalls
+}
 
 const callgrindStackFrame = (func: CallgrindFunction): StackFrame => ({
   // Callgrind writes `???` for an unknown function name, and dropping it shows

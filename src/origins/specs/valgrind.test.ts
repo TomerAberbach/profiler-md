@@ -18,15 +18,18 @@ describe(`detection`, () => {
     ).toBe(`valgrind`)
   })
 
-  test(`the callgrind parser's creator origin hint resolves to valgrind`, () => {
-    expect(
-      determineOrigin({
-        format: `callgrind`,
-        entries: [relativeEntry(`main`, `/src/main.c`)],
-        hint: `callgrind-3.22.0`,
-      }),
-    ).toBe(`valgrind`)
-  })
+  test.each([`callgrind-3.22.0`, `xtree-1`])(
+    `the callgrind parser's creator origin hint %s resolves to valgrind`,
+    hint => {
+      expect(
+        determineOrigin({
+          format: `callgrind`,
+          entries: [relativeEntry(`main`, `/src/main.c`)],
+          hint,
+        }),
+      ).toBe(`valgrind`)
+    },
+  )
 
   test(`the dhat parser's mode origin hint resolves to valgrind`, () => {
     expect(
