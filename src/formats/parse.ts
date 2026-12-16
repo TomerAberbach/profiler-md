@@ -81,7 +81,7 @@ export const parseAsFormatAsync = async (
  * A format whose parse can start from bytes that are not JSON text: a binary
  * format, or a JSON format whose document has a binary encoding too.
  */
-export type BytesFormatSpec =
+type BytesFormatSpec =
   | BinaryFormatSpec
   | (JsonFormatSpec & Required<Pick<JsonFormatSpec, `binaryEncoding`>>)
 

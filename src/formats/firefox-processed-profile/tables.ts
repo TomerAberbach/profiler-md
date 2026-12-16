@@ -135,7 +135,7 @@ export class ThreadTables {
       const isReadable =
         stackFrames[stack] !== UNREADABLE &&
         (parent === ROOT_PARENT ||
-          (isIndex(parent, stack) && this.hasCallStack(parent)))
+          (isIndex(parent, stack) && this.#parents[parent] !== UNREADABLE))
       this.#parents[stack] = isReadable ? parent : UNREADABLE
     }
   }

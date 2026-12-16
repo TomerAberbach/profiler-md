@@ -15,17 +15,11 @@ export class CallTree {
   public readonly cycleCount: number
 
   /**
-   * Builds the tree from each node's parent, where a parent that is no node's
-   * index, such as `-1`, makes the node a root.
+   * Builds the tree from each node's parent: `-1` for a root, or another node's
+   * index.
    */
   public constructor(indexToParentIndex: ArrayLike<number>) {
-    const nodeCount = indexToParentIndex.length
-    this.#indexToParentIndex = new Int32Array(nodeCount)
-    for (let index = 0; index < nodeCount; index++) {
-      const parentIndex = indexToParentIndex[index]!
-      this.#indexToParentIndex[index] =
-        parentIndex >= 0 && parentIndex < nodeCount ? parentIndex : ROOT
-    }
+    this.#indexToParentIndex = new Int32Array(indexToParentIndex)
     this.cycleCount = this.#breakCycles()
   }
 
@@ -57,7 +51,7 @@ export class CallTree {
       let index = leafIndex
       while (index !== ROOT) {
         callStack.push(index)
-        index = this.#indexToParentIndex[index] ?? ROOT
+        index = this.#indexToParentIndex[index]!
       }
       this.#indexToCallStack[leafIndex] = callStack
     }

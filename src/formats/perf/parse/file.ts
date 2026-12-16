@@ -480,9 +480,7 @@ export class PerfFile {
     const metric = eventMetric(attr, samples.includesIdle)
     return {
       type: `call-stack-profile`,
-      ...(this.#originHint === undefined
-        ? {}
-        : { originHint: this.#originHint }),
+      originHint: this.#originHint,
       frames: this.#frames,
       metrics: metric ? [metric] : [],
       countMetric: SAMPLES,

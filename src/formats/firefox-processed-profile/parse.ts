@@ -158,17 +158,14 @@ export const parseFirefoxProcessedProfile = (
   return [
     ...sampleProfiles(observedSamples, meta),
     ...allocationProfiles(jsAllocations, nativeAllocations, meta.importedFrom),
-  ].map(({ sources, metrics, countMetric, weigh }) => ({
+  ].map(profile => ({
     type: `call-stack-profile`,
-    ...(originHint !== undefined && { originHint }),
+    originHint,
     frames: reader.frames,
-    metrics,
-    countMetric,
+    metrics: profile.metrics,
+    countMetric: profile.countMetric,
     ...(duration !== undefined && { duration }),
-    observations: observations(
-      { sources, metrics, countMetric, weigh },
-      recordTally,
-    ),
+    observations: observations(profile, recordTally),
   }))
 }
 
@@ -197,7 +194,7 @@ const OLDEST_VERSION = 4
 
 /** Every thread's tables of each type. */
 const sourcesOf = (
-  threads: Iterable<Thread>,
+  threads: readonly Thread[],
   reader: ThreadTablesReader,
   recordTally: RecordTally,
 ): Record<`samples` | `jsAllocations` | `nativeAllocations`, Source[]> => {
@@ -229,10 +226,10 @@ const sourcesOf = (
  * The threads the profiler recorded, without those that repeat other threads'
  * samples.
  */
-function* recordedThreads(
+const recordedThreads = (
   values: readonly unknown[],
   recordTally: RecordTally,
-): Iterable<Thread> {
+): Thread[] => {
   const threads: Thread[] = []
   for (const value of values) {
     if (isThread(value)) {
@@ -242,7 +239,7 @@ function* recordedThreads(
     }
   }
   const recorded = threads.filter(thread => !isDerivedThread(thread))
-  yield* recorded.length > 0 ? recorded : threads
+  return recorded.length > 0 ? recorded : threads
 }
 
 /**

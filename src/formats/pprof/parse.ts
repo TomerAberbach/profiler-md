@@ -497,8 +497,8 @@ const parseFunctions = (
 }
 
 const knownPprofPosition = (
-  line: number | bigint | undefined,
-  column?: number | bigint,
+  line: number | bigint,
+  column: number | bigint = 0,
 ): SourcePosition | undefined => {
   const knownLine = knownPprofLine(line)
   if (knownLine === undefined) {
@@ -520,12 +520,7 @@ const knownPprofPosition = (
  * `pprof-format` decodes as the unsigned 64-bit value, so a line is read back
  * as the signed integer the field is declared as.
  */
-const knownPprofLine = (
-  line: number | bigint | undefined,
-): number | undefined => {
-  if (line === undefined) {
-    return undefined
-  }
+const knownPprofLine = (line: number | bigint): number | undefined => {
   const signedLine = signedPprofInt64(line)
   return signedLine > 0 ? signedLine : undefined
 }

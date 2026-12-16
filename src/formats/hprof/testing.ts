@@ -18,7 +18,6 @@ type HprofClass = {
   id: number
   name: string
   superId?: number
-  loaderId?: number
 
   /** Static fields holding an object reference, by field name. */
   staticFields?: Record<string, number>
@@ -76,7 +75,6 @@ const HPROF_LONG = 11
 export const HPROF_ROOT_JNI_GLOBAL = 0x01
 export const HPROF_ROOT_JAVA_FRAME = 0x03
 export const HPROF_ROOT_STICKY_CLASS = 0x05
-const HPROF_ROOT_THREAD_OBJECT = 0x08
 
 export const makeHprof = ({
   header = `JAVA PROFILE 1.0.2`,
@@ -149,7 +147,7 @@ export const makeHprof = ({
     heap.id(dumpedClass.id)
     heap.u4(0)
     heap.id(dumpedClass.superId ?? 0)
-    heap.id(dumpedClass.loaderId ?? 0)
+    heap.id(0)
     heap.id(0)
     heap.id(0)
     heap.id(0)
@@ -224,7 +222,6 @@ export const makeHprof = ({
         heap.id(0)
         break
       case HPROF_ROOT_JAVA_FRAME:
-      case HPROF_ROOT_THREAD_OBJECT:
         heap.u4(0)
         heap.u4(0)
         break

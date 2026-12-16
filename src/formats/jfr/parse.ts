@@ -663,7 +663,9 @@ class JfrParser {
       }
       return `whose metadata has ${error.reason}`
     }
-    this.#typeIdsByName = indexTypeIdsByName(this.#types)
+    this.#typeIdsByName = new Map(
+      Array.from(this.#types, ([id, type]) => [type.name, id]),
+    )
     this.#stringTypeId = this.#typeIdsByName.get(`java.lang.String`)
     if (!this.#isAsyncProfiler) {
       for (const name of this.#typeIdsByName.keys()) {
@@ -1286,7 +1288,7 @@ class JfrParser {
       },
       this.#methods,
       this.#methodIndexByIdentity,
-      stack => this.#internStack(stack),
+      stack => this.#stackInterner.intern(stack, () => stack),
       this.#recordTally,
     )
   }
@@ -1301,11 +1303,6 @@ class JfrParser {
       (id === undefined ? undefined : pools.get(id)) ??
       new Map<number, unknown>()
     )
-  }
-
-  /** Deduplicates a resolved stack across chunks, returning its global index. */
-  #internStack(stack: JfrStackTrace): number {
-    return this.#stackInterner.intern(stack, () => stack)
   }
 }
 
@@ -1341,13 +1338,7 @@ const coveredDuration = (periods: readonly ChunkPeriod[]): number => {
  * resolved index.
  */
 class ChunkResolver {
-  readonly #symbolPool: Map<number, unknown>
-  readonly #methodPool: Map<number, unknown>
-  readonly #classPool: Map<number, unknown>
-  readonly #packagePool: Map<number, unknown>
-  readonly #modulePool: Map<number, unknown>
-  readonly #stackPool: Map<number, FlatStackTrace | number>
-  readonly #stringPool: Map<number, unknown> | undefined
+  readonly #pools: ChunkPools
 
   // The global tables accumulated across chunks, shared with the parser.
   readonly #methods: JfrMethod[]
@@ -1358,27 +1349,13 @@ class ChunkResolver {
   #emptyStackIndex: number | undefined
 
   public constructor(
-    pools: {
-      symbols: Map<number, unknown>
-      methods: Map<number, unknown>
-      classes: Map<number, unknown>
-      packages: Map<number, unknown>
-      modules: Map<number, unknown>
-      stacks: Map<number, FlatStackTrace | number>
-      strings: Map<number, unknown> | undefined
-    },
+    pools: ChunkPools,
     methods: JfrMethod[],
     methodIndexByIdentity: Map<string, number>,
     internStack: (stack: JfrStackTrace) => number,
     recordTally: RecordTally,
   ) {
-    this.#symbolPool = pools.symbols
-    this.#methodPool = pools.methods
-    this.#classPool = pools.classes
-    this.#packagePool = pools.packages
-    this.#modulePool = pools.modules
-    this.#stackPool = pools.stacks
-    this.#stringPool = pools.strings
+    this.#pools = pools
     this.#methods = methods
     this.#methodIndexByIdentity = methodIndexByIdentity
     this.#internStack = internStack
@@ -1390,7 +1367,7 @@ class ChunkResolver {
    * `undefined` when the pool has no entry for the key.
    */
   public resolveStack(key: number): number | undefined {
-    const raw = this.#stackPool.get(key)
+    const raw = this.#pools.stacks.get(key)
     if (raw === undefined) {
       return undefined
     }
@@ -1399,7 +1376,7 @@ class ChunkResolver {
     }
 
     // The method keys are resolved in place, which is safe because
-    // `#stackPool` replaces the entry with the resolved index. A frame whose
+    // `pools.stacks` replaces the entry with the resolved index. A frame whose
     // method is missing from the pool is dropped.
     const methodIds = raw.methods
     const frameCount = methodIds.length
@@ -1428,7 +1405,7 @@ class ChunkResolver {
       leafLine,
       truncated: raw.truncated,
     })
-    this.#stackPool.set(key, index)
+    this.#pools.stacks.set(key, index)
     return index
   }
 
@@ -1451,7 +1428,7 @@ class ChunkResolver {
    * `undefined` when the pool has no entry for the key.
    */
   #resolveMethod(key: number): number | undefined {
-    const raw = this.#methodPool.get(key)
+    const raw = this.#pools.methods.get(key)
     if (typeof raw === `number`) {
       return raw
     }
@@ -1459,7 +1436,7 @@ class ChunkResolver {
       return undefined
     }
 
-    const declaringClass = poolRecord(this.#classPool, raw.type)
+    const declaringClass = poolRecord(this.#pools.classes, raw.type)
     const bareName = this.#symbol(raw.name)
     const className = jvmSourceClassName(this.#symbol(declaringClass?.name))
     const descriptor = this.#symbol(raw.descriptor)
@@ -1480,7 +1457,7 @@ class ChunkResolver {
       })
       this.#methodIndexByIdentity.set(identity, index)
     }
-    this.#methodPool.set(key, index)
+    this.#pools.methods.set(key, index)
     return index
   }
 
@@ -1489,12 +1466,14 @@ class ChunkResolver {
    * package on the class path.
    */
   #moduleName(packageKey: unknown): string {
-    const pkg = poolRecord(this.#packagePool, packageKey)
-    return this.#symbol(poolRecord(this.#modulePool, pkg?.module)?.name)
+    const pkg = poolRecord(this.#pools.packages, packageKey)
+    return this.#symbol(poolRecord(this.#pools.modules, pkg?.module)?.name)
   }
 
   #symbol(key: unknown): string {
-    return this.#resolveString(poolRecord(this.#symbolPool, key)?.string) ?? ``
+    return (
+      this.#resolveString(poolRecord(this.#pools.symbols, key)?.string) ?? ``
+    )
   }
 
   #resolveString(value: unknown): string | null {
@@ -1504,10 +1483,20 @@ class ChunkResolver {
       if (current.type === `inline`) {
         return current.value
       }
-      current = this.#stringPool?.get(current.index)
+      current = this.#pools.strings?.get(current.index)
     }
     return null
   }
+}
+
+type ChunkPools = {
+  symbols: Map<number, unknown>
+  methods: Map<number, unknown>
+  classes: Map<number, unknown>
+  packages: Map<number, unknown>
+  modules: Map<number, unknown>
+  stacks: Map<number, FlatStackTrace | number>
+  strings: Map<number, unknown> | undefined
 }
 
 const poolRecord = (
@@ -1562,16 +1551,6 @@ class UnreadableRecordError extends Error {
     this.name = `UnreadableRecordError`
     this.reason = reason
   }
-}
-
-const indexTypeIdsByName = (
-  types: Map<number, TypeDef>,
-): Map<string, number> => {
-  const typeIdsByName = new Map<string, number>()
-  for (const [id, type] of types) {
-    typeIdsByName.set(type.name, id)
-  }
-  return typeIdsByName
 }
 
 const typesFromMetadata = (

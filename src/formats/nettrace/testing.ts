@@ -75,7 +75,6 @@ export const allocationTick = (
 export const method = (
   {
     address,
-    size = 0x100,
     module = 0,
     type = ``,
     name,
@@ -83,7 +82,6 @@ export const method = (
     isHelper = false,
   }: {
     address: number
-    size?: number
     module?: number
     type?: string
     name: string
@@ -102,7 +100,7 @@ export const method = (
     writer.uint64(0) // Method ID
     writer.uint64(module)
     writer.uint64(address)
-    writer.uint32(size)
+    writer.uint32(0x100) // Size
     writer.uint32(0) // Metadata token
     writer.uint32(isHelper ? 0x10 : 0)
     writer.utf16(type)
