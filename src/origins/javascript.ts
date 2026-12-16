@@ -195,24 +195,6 @@ const CATEGORY_CLASS_NAMES: readonly (readonly [
     ],
   ],
   [`regexp`, [`RegExp`]],
-  // The primitive wrappers (`Number`, `String`, `Boolean`, `Symbol`, `BigInt`)
-  // are absent: a wrapper is an object holding a primitive, and every format
-  // types the primitives themselves directly.
-  [
-    `object`,
-    [
-      `Object`,
-      `Arguments`,
-      `Generator`,
-      `AsyncGenerator`,
-      `Map Iterator`,
-      `Set Iterator`,
-      `String Iterator`,
-      `RegExp String Iterator`,
-      `AsyncIterator`,
-      `AsyncFromSyncIterator`,
-    ],
-  ],
 ]
 
 /**
