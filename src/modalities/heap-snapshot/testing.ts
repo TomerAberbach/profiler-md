@@ -1,4 +1,5 @@
 import type { Root } from 'mdast'
+import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import {
   allTablesAfterHeading,
   allTablesAfterHeadingContaining,
@@ -10,6 +11,7 @@ import { makeFileReference } from '../../location.ts'
 import type { FileReference, SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
+  FormattingProfileToMdOptions,
   ProfileToMdContext,
 } from '../../options.ts'
 import { HeapSnapshotAggregator } from './aggregate.ts'
@@ -21,7 +23,9 @@ import type {
   RetainerHop,
   RetainerPathStep,
 } from './aggregate.ts'
+import { currentHeapSnapshot } from './diff.ts'
 import type { PathSnapshot } from './diff.ts'
+import { formatHeapSnapshot } from './format.ts'
 import { nodeAdjacencyGraphFromSuccessors } from './graph.ts'
 import type { NodeAdjacencyGraph } from './graph.ts'
 import type {
@@ -342,6 +346,12 @@ export const makeAggregatedHeapSnapshotString = ({
   selfSize,
   retainedSize: selfSize,
 })
+
+export const heapSnapshotToMd = (
+  snapshot: AggregatedHeapSnapshot,
+  options: FormattingProfileToMdOptions,
+): string =>
+  mdastToMarkdown(formatHeapSnapshot(currentHeapSnapshot(snapshot), options))
 
 export const selfSizeTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self size`)

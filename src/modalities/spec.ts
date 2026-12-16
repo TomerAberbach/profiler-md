@@ -12,6 +12,7 @@ export type ModalitySpec<
   Parsed extends { type: string },
   Aggregated extends { type: Parsed[`type`]; context: ProfileToMdContext },
   Entry extends ProfileEntry,
+  Diff,
   Match = undefined,
 > = {
   /** Must be unique across modalities. */
@@ -28,11 +29,6 @@ export type ModalitySpec<
     reader: RecordReader,
   ) => InputAggregator<Aggregated>
 
-  format: (
-    input: Aggregated,
-    options: FormattingProfileToMdOptions,
-  ) => RootContent[]
-
   /** Names the input in a message, such as `lock contention profile`. */
   name: (input: DiffedInput<Parsed>) => string
 
@@ -46,12 +42,17 @@ export type ModalitySpec<
     current: DiffedInput<Parsed>,
   ) => DiffInputMatch<Match>
 
-  formatDiff: (
+  /** Returns the input as the current side of a diff with an empty base side. */
+  current: (input: Aggregated, options: FormattingProfileToMdOptions) => Diff
+
+  diff: (
     base: Aggregated,
     current: Aggregated,
     match: Match,
     options: FormattingProfileToMdOptions,
-  ) => RootContent[]
+  ) => Diff
+
+  format: (diff: Diff, options: FormattingProfileToMdOptions) => RootContent[]
 
   locations: (input: Aggregated) => Iterable<EntityLocation>
 

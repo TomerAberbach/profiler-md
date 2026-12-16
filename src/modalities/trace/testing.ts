@@ -15,8 +15,8 @@ import type { Metric } from '../metric.ts'
 import { BYTES_METRIC } from '../metrics.ts'
 import { TraceAggregator } from './aggregate.ts'
 import type { AggregatedTrace } from './aggregate.ts'
-import { diffAggregatedTraces } from './diff.ts'
-import { formatTrace, formatTraceDiff } from './format.ts'
+import { currentTrace, diffAggregatedTraces } from './diff.ts'
+import { formatTrace } from './format.ts'
 import type {
   TraceAttribute,
   TraceEvent,
@@ -117,7 +117,7 @@ export const makeAggregatedTrace = (
 export const traceMd = (
   trace: AggregatedTrace,
   options: FormattingProfileToMdOptions = resolveProfileToMdOptions(),
-): string => mdastToMarkdown(formatTrace(trace, options))
+): string => mdastToMarkdown(formatTrace(currentTrace(trace, options), options))
 
 export const traceDiffMd = (
   base: AggregatedTrace,
@@ -125,7 +125,7 @@ export const traceDiffMd = (
   options: FormattingProfileToMdOptions = resolveProfileToMdOptions(),
 ): string =>
   mdastToMarkdown(
-    formatTraceDiff(diffAggregatedTraces(base, current, options), options),
+    formatTrace(diffAggregatedTraces(base, current, options), options),
   )
 
 /** The headings down to {@link maxDepth}, each prefixed with its `#`s. */

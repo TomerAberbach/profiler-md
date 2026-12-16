@@ -9,9 +9,12 @@ import type {
   AggregatedCallStackProfile,
   AggregatedCallStackProfileFunction,
 } from './aggregate.ts'
-import { matchCallStackProfiles } from './diff.ts'
-import type { CallStackProfileMatch } from './diff.ts'
-import { formatCallStackProfile, formatCallStackProfileDiff } from './format.ts'
+import { currentCallStackProfile, matchCallStackProfiles } from './diff.ts'
+import type {
+  AggregatedCallStackProfileDiff,
+  CallStackProfileMatch,
+} from './diff.ts'
+import { formatCallStackProfile } from './format.ts'
 import { namingMetricsOf } from './measure.ts'
 import type { CallStackProfile } from './type.ts'
 
@@ -25,7 +28,6 @@ export const callStackProfileModalitySpec = {
         lineMetrics: reader.iterable(profile.lineMetrics),
       }),
     }),
-  format: formatCallStackProfile,
   name: ({ input, context }) =>
     formatProfileName(
       namingMetricsOf(callStackProfileMeasuresOf(input, context)),
@@ -35,15 +37,14 @@ export const callStackProfileModalitySpec = {
       callStackProfileMeasuresOf(base.input, base.context),
       callStackProfileMeasuresOf(current.input, current.context),
     ),
-  formatDiff: (base, current, match, options) =>
-    formatCallStackProfileDiff(
-      diffFunctionInputs(base, current, match, options),
-      options,
-    ),
+  current: currentCallStackProfile,
+  diff: diffFunctionInputs<AggregatedCallStackProfile, CallStackProfileMatch>,
+  format: formatCallStackProfile,
   ...functionEntities<AggregatedCallStackProfileFunction>(),
 } as const satisfies ModalitySpec<
   CallStackProfile,
   AggregatedCallStackProfile,
   AggregatedCallStackProfileFunction,
+  AggregatedCallStackProfileDiff,
   CallStackProfileMatch
 >

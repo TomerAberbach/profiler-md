@@ -6,9 +6,9 @@ import type {
   AggregatedCallGraph,
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
-import { matchCallGraphs } from './diff.ts'
-import type { CallGraphMatch } from './diff.ts'
-import { formatCallGraph, formatCallGraphDiff } from './format.ts'
+import { currentCallGraph, matchCallGraphs } from './diff.ts'
+import type { AggregatedCallGraphDiff, CallGraphMatch } from './diff.ts'
+import { formatCallGraph } from './format.ts'
 import type { CallGraph } from './type.ts'
 
 export const callGraphModalitySpec = {
@@ -17,22 +17,20 @@ export const callGraphModalitySpec = {
     reader.parsed(graph.functions.length)
     return new CallGraphAggregator(graph)
   },
-  format: formatCallGraph,
   name: ({ input }) => formatProfileName(input.metrics),
   matchDiffed: (base, current) =>
     matchCallGraphs(
       callGraphMeasuresOf(base.input, base.context),
       callGraphMeasuresOf(current.input, current.context),
     ),
-  formatDiff: (base, current, match, options) =>
-    formatCallGraphDiff(
-      diffFunctionInputs(base, current, match, options),
-      options,
-    ),
+  current: currentCallGraph,
+  diff: diffFunctionInputs<AggregatedCallGraph, CallGraphMatch>,
+  format: formatCallGraph,
   ...functionEntities<AggregatedCallGraphFunction>(),
 } as const satisfies ModalitySpec<
   CallGraph,
   AggregatedCallGraph,
   AggregatedCallGraphFunction,
+  AggregatedCallGraphDiff,
   CallGraphMatch
 >

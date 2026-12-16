@@ -67,7 +67,6 @@ import type {
   AggregatedCallStackProfileCallStack,
   AggregatedCallStackProfileFunction,
 } from './aggregate.ts'
-import { currentCallStackProfile } from './diff.ts'
 import type { AggregatedCallStackProfileDiff } from './diff.ts'
 import { measuresOf, NEGLIGIBLE_SHARE, zeroTotalScope } from './measure.ts'
 import {
@@ -82,18 +81,6 @@ import type { ShownFrame, ShownFrameNotation } from './table.ts'
 import { formatCallTree } from './tree/index.ts'
 
 export const formatCallStackProfile = (
-  profile: AggregatedCallStackProfile,
-  options: FormattingProfileToMdOptions,
-): RootContent[] =>
-  formatView(`single`, currentCallStackProfile(profile), options)
-
-export const formatCallStackProfileDiff = (
-  diff: AggregatedCallStackProfileDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`diff`, diff, options)
-
-const formatView = (
-  type: View[`type`],
   diff: AggregatedCallStackProfileDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
@@ -101,14 +88,14 @@ const formatView = (
   const measures = measuresOf(diff)
   const measureWithValue = measures.find(measure => !isZeroTotal(measure))
   const view = resolveViewFilter(
-    { type, sides: diff, options },
+    { type: diff.type, sides: diff, options },
     {
       entities: functions,
       formatsAnyEntity: functions.length > 0 && measureWithValue !== undefined,
       noun: `function`,
     },
   )
-  const matchers = functionMatchers(type, diff)
+  const matchers = functionMatchers(diff)
   const shownByIndex = functions.map(func => showsEntity(view, func))
   const callStacks = matchDiffedCallStacks(diff, shownByIndex)
   const notation = newShownFrameNotation()
@@ -348,7 +335,7 @@ const truncatedShareOf = (
 }
 
 const formatCallTreeSection = (
-  { type, options }: View,
+  { options }: View,
   diff: AggregatedCallStackProfileDiff,
   shownByIndex: readonly boolean[],
   measure: DiffMeasure | undefined,
@@ -359,7 +346,6 @@ const formatCallTreeSection = (
     : section({
         title: `Call tree`,
         children: formatCallTree({
-          type,
           diff,
           shownByIndex,
           measure,

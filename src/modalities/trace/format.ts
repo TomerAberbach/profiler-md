@@ -45,7 +45,6 @@ import type {
   AggregatedTraceSpan,
   AggregatedTraceStats,
 } from './aggregate.ts'
-import { diffAggregatedTraces, emptyTrace } from './diff.ts'
 import type { AggregatedTraceDiff, AggregatedTraceEventDiff } from './diff.ts'
 import {
   amountColumns,
@@ -66,34 +65,18 @@ import type {
 } from './table.ts'
 import type { TraceAttribute, TraceEventCategory } from './type.ts'
 
-export const formatTrace = (
-  trace: AggregatedTrace,
-  options: FormattingProfileToMdOptions,
-): RootContent[] =>
-  formatView(
-    `single`,
-    diffAggregatedTraces(emptyTrace(trace), trace, options),
-    options,
-  )
-
-export const formatTraceDiff = (
-  diff: AggregatedTraceDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`diff`, diff, options)
-
 type TraceView = View & {
   sides: Record<keyof DiffSides, AggregatedTrace>
   indexes: Record<keyof DiffSides, TraceIndex>
 }
 
-const formatView = (
-  type: View[`type`],
+export const formatTrace = (
   diff: AggregatedTraceDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
   const view = resolveViewFilter<TraceView>(
     {
-      type,
+      type: diff.type,
       sides: diff,
       options,
       indexes: {

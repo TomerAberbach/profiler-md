@@ -26,29 +26,16 @@ import type {
 import { phraseOf } from '../measure.ts'
 import { EMPTY } from '../table.ts'
 import { formatMeasures, formatViewTitle, resolveViewFilter } from '../view.ts'
-import type { View } from '../view.ts'
 import type {
   AggregatedCallGraph,
   AggregatedCallGraphArc,
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
-import { currentCallGraph } from './diff.ts'
 import type { AggregatedCallGraphDiff } from './diff.ts'
 import { arcColumnsOf } from './table.ts'
 import type { ArcNotation } from './table.ts'
 
 export const formatCallGraph = (
-  graph: AggregatedCallGraph,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`single`, currentCallGraph(graph), options)
-
-export const formatCallGraphDiff = (
-  diff: AggregatedCallGraphDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`diff`, diff, options)
-
-const formatView = (
-  type: View[`type`],
   diff: AggregatedCallGraphDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
@@ -57,14 +44,14 @@ const formatView = (
     metricDiffMeasure(metric, base, current, null),
   )
   const view = resolveViewFilter(
-    { type, sides: diff, options },
+    { type: diff.type, sides: diff, options },
     {
       entities: functions,
       formatsAnyEntity: functions.length > 0 && !measures.every(isZeroTotal),
       noun: `function`,
     },
   )
-  const matchers = functionMatchers(type, diff)
+  const matchers = functionMatchers(diff)
   const showsArcCosts =
     base.arcCosts !== `unrecorded` && current.arcCosts !== `unrecorded`
   const ranking = functionRanking(diff, showsArcCosts)

@@ -1,14 +1,9 @@
 import { describe, expect, test } from 'vitest'
-import { mdastToMarkdown } from '../helpers/markdown.ts'
 import { parseMd } from '../helpers/testing.ts'
-import { resolveProfileToMdOptions } from '../options.ts'
 import { categoryTables } from '../testing.ts'
 import {
-  formatCallStackProfile,
-  formatCallStackProfileDiff,
-} from './call-stack-profile/format.ts'
-import {
-  diffCallStackProfiles,
+  callStackProfileDiffToMd,
+  callStackProfileToMd,
   makeAggregatedCallStackProfile,
 } from './call-stack-profile/testing.ts'
 import { metricColumnNouns } from './measure.ts'
@@ -55,9 +50,7 @@ const makeUnitProfile = (unit: string, value = 10) =>
   )
 
 const formatUnitProfile = (unit: string): string =>
-  mdastToMarkdown(
-    formatCallStackProfile(makeUnitProfile(unit), resolveProfileToMdOptions()),
-  )
+  callStackProfileToMd(makeUnitProfile(unit))
 
 describe(`a metric named by the profiler`, () => {
   test.each([
@@ -104,14 +97,10 @@ describe(`a metric named by the profiler`, () => {
   )
 
   test(`shows in a code span in a diff`, () => {
-    const options = resolveProfileToMdOptions()
-    const diff = diffCallStackProfiles(
+    const md = callStackProfileDiffToMd(
       makeUnitProfile(`@user`),
       makeUnitProfile(`@user`, 20),
-      options,
     )
-
-    const md = mdastToMarkdown(formatCallStackProfileDiff(diff, options))
 
     expect(md).toContain(
       `Recorded 10 → 20 \`@user\` (+10 \`@user\`, +100.0%) over 1 sample (10 \`@user\` → 20 \`@user\` per sample).`,

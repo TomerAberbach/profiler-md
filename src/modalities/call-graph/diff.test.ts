@@ -10,7 +10,7 @@ import {
 } from '../../testing.ts'
 import { BYTES_METRIC } from '../metrics.ts'
 import { matchCallGraphs } from './diff.ts'
-import { formatCallGraphDiff } from './format.ts'
+import { formatCallGraph } from './format.ts'
 import {
   diffCallGraphs,
   INSTRUCTIONS,
@@ -45,7 +45,7 @@ test(`pairs each function and its calls across the sides`, () => {
     ])
 
   const diff = diffCallGraphs(makeGraph(100, 200), makeGraph(80, 300), options)
-  const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+  const md = mdastToMarkdown(formatCallGraph(diff, options))
 
   expect(summaryLines(md)).toStrictEqual([
     `Recorded 300 → 380 instructions (+80 instructions, +26.7%).`,
@@ -123,7 +123,7 @@ test(`pairs a function's inlined lines by the file they were inlined from`, () =
     ])
 
   const diff = diffCallGraphs(makeGraph(50, 10), makeGraph(80, 5), options)
-  const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+  const md = mdastToMarkdown(formatCallGraph(diff, options))
 
   expect(linesTables(md, `main`)).toStrictEqual([
     [

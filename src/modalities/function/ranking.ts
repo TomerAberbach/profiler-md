@@ -80,11 +80,11 @@ type FunctionMatchers = {
 }
 
 export const functionMatchers = (
-  type: View[`type`],
-  diff: Parameters<typeof lineMatcher<FunctionMetrics>>[0] &
+  diff: Pick<View, `type`> &
+    Parameters<typeof lineMatcher<FunctionMetrics>>[0] &
     Parameters<typeof functionIdMatcher>[0],
 ): FunctionMatchers => ({
-  matchLines: type === `single` ? currentLines : lineMatcher(diff),
+  matchLines: diff.type === `single` ? currentLines : lineMatcher(diff),
   matchFunctionIds: functionIdMatcher(diff),
 })
 
