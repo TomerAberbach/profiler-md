@@ -64,3 +64,37 @@ test(`rejects a public IPv4 address`, () => {
   expect(stderr).toContain(`ipv4: a public IPv4 address\n    160.1.2.3\n`)
   expect(status).toBe(1)
 })
+
+test.each([
+  { layout: `compact`, indent: undefined },
+  { layout: `indented`, indent: 2 },
+])(`rejects a cookie in $layout JSON`, ({ indent }) => {
+  const header = { name: `Cookie`, value: `session=secret` }
+
+  const { status, stderr } = checkInput(
+    Buffer.from(JSON.stringify({ headers: [header] }, undefined, indent)),
+  )
+
+  expect(stderr).toContain(`cookie: session=secret\n`)
+  expect(status).toBe(1)
+})
+
+test.each([
+  { order: `before`, fields: [`text`, `encoding`] },
+  { order: `after`, fields: [`encoding`, `text`] },
+])(
+  `rejects a private path in a base64 body $order its encoding`,
+  ({ fields }) => {
+    const body = {
+      text: Buffer.from(`/Users/alice/.ssh/id_rsa`).toString(`base64`),
+      encoding: `base64`,
+    }
+
+    const { status, stderr } = checkInput(
+      Buffer.from(JSON.stringify(body, fields)),
+    )
+
+    expect(stderr).toContain(`/Users/alice/.ssh/id_rsa\n`)
+    expect(status).toBe(1)
+  },
+)
