@@ -474,6 +474,36 @@ test(`keeps a recorded total that a callee's negative cost puts below the self c
   ])
 })
 
+test(`derives a total below the self cost from a callee's negative cost`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `load`,
+      selfValues: [100],
+      arcs: [{ callee: 1, callCount: 1, totalValues: [-40] }],
+    },
+    { name: `release`, selfValues: [-40] },
+  ])
+
+  const md = callGraphToMd(graph, options)
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `42.9%`,
+        Instructions: `60`,
+        Function: `load`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `-28.6%`,
+        Instructions: `-40`,
+        Function: `release`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
 test(`keeps a recorded total that exceeds the profile's cost`, () => {
   const graph = makeAggregatedCallGraph([
     { name: `run`, selfValues: [100], totalValues: [103] },

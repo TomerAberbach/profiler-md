@@ -480,8 +480,9 @@ class FunctionsAggregator {
    * - When several parsed functions merge into one function, their subtrees
    *   overlap rather than add: a recursion level's cost is already inside the
    *   outer level's arcs. The merged function reports the largest instance's
-   *   total, floored at its (summed) self cost so no derived total falls below
-   *   its self cost.
+   *   total, floored at its (summed) self cost, which that total can be below.
+   *   The total of any other function stays below its self cost where a callee's
+   *   cost is negative.
    */
   #computeTotals(): void {
     const recursiveFunctions = this.#recursiveFunctions()
@@ -505,11 +506,23 @@ class FunctionsAggregator {
       }
     }
 
-    if (this.#hasRecordedTotals) {
+    if (!this.#hasRecordedTotals) {
+      this.#floorMergedTotals()
+    }
+  }
+
+  #floorMergedTotals(): void {
+    if (this.#keyToFunction.size === this.#functions.length) {
       return
     }
+    const idToParsedCount = new Uint32Array(this.#keyToFunction.size)
+    for (const { id } of this.#mergedFunctions) {
+      idToParsedCount[id]!++
+    }
     for (const func of this.#keyToFunction.values()) {
-      floorValues(func.totalValues, func.selfValues)
+      if (idToParsedCount[func.id]! > 1) {
+        floorValues(func.totalValues, func.selfValues)
+      }
     }
   }
 
