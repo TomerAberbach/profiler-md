@@ -1,14 +1,8 @@
-import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { detectionLines } from '../../helpers/bytes.ts'
 
 export const matchesMassif = (bytes: Uint8Array): boolean => {
-  // A NUL byte never appears in Massif's text, so it identifies a binary input
-  // that decodes as valid UTF-8.
-  if (hasLeadingNulByte(bytes)) {
-    return false
-  }
-
   let index = 0
-  for (const line of decodeUtf8Lines(bytes)) {
+  for (const line of detectionLines(bytes)) {
     if (index < FIRST_HEADERS.length) {
       if (!line.startsWith(FIRST_HEADERS[index]!)) {
         return false

@@ -1,14 +1,8 @@
-import { decodeUtf8Lines, hasLeadingNulByte } from '../../helpers/bytes.ts'
+import { detectionLines } from '../../helpers/bytes.ts'
 import { startsJsonObject } from '../../helpers/json.ts'
 import { parseCollapsedLine } from './parse.ts'
 
 export const matchesCollapsed = (bytes: Uint8Array): boolean => {
-  // A NUL byte never appears in real collapsed text and reveals a binary input
-  // that decodes as valid UTF-8.
-  if (hasLeadingNulByte(bytes)) {
-    return false
-  }
-
   // JSON cut short after a space and digits ends like a stack line.
   if (startsJsonObject(bytes)) {
     return false
@@ -18,7 +12,7 @@ export const matchesCollapsed = (bytes: Uint8Array): boolean => {
   // let collapsed match any blank or unknown text during auto-detection. The
   // parser's own line grammar keeps detection and parsing agreeing on what a
   // stack line is.
-  for (const line of decodeUtf8Lines(bytes)) {
+  for (const line of detectionLines(bytes)) {
     const parsed = parseCollapsedLine(line)
     if (parsed !== undefined) {
       return typeof parsed === `object`

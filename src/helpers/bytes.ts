@@ -164,6 +164,19 @@ export async function* decodeUtf8LinesAsync(
   yield* decoder.flush()
 }
 
+/**
+ * Lazily decodes the lines of {@link bytes} for format detection, or yields none
+ * for a binary input, whose leading bytes contain a NUL. Decodes in small chunks
+ * because detection reads few lines.
+ */
+export function* detectionLines(bytes: Uint8Array): Iterable<string> {
+  if (!hasLeadingNulByte(bytes)) {
+    yield* decodeUtf8Lines(bytes, DETECTION_CHUNK_SIZE)
+  }
+}
+
+const DETECTION_CHUNK_SIZE = 64 * 1024
+
 export const startsWith = (bytes: Uint8Array, prefix: Uint8Array): boolean => {
   if (bytes.length < prefix.length) {
     return false
@@ -184,7 +197,7 @@ export const startsWith = (bytes: Uint8Array, prefix: Uint8Array): boolean => {
  * rejects a binary input at constant cost instead of reading a large text
  * input end to end.
  */
-export const hasLeadingNulByte = (bytes: Uint8Array): boolean =>
+const hasLeadingNulByte = (bytes: Uint8Array): boolean =>
   bytes.subarray(0, NUL_SCAN_LENGTH).includes(0)
 
 const NUL_SCAN_LENGTH = 4096

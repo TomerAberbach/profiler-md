@@ -9,7 +9,7 @@ import { aggregatePreparedInputs, prepareParseResult } from './aggregate.ts'
 import { parseExampleFilename } from './examples.ts'
 import { formatAggregatedInputs } from './format.ts'
 import type { Format } from './index.ts'
-import { parseBinaryStream, parseDecoded, runParseAsync } from './parse.ts'
+import { parseBinaryStream, parseDecoded } from './parse.ts'
 import type { ParseResult } from './parse.ts'
 import type {
   BinaryFormatSpec,
@@ -134,9 +134,7 @@ export const convertToMdAsync = async (
 ): Promise<string> =>
   convertParseResultToMd(
     formatSpec,
-    await runParseAsync(formatSpec, recordTally =>
-      parseBinaryStream(formatSpec, stream, recordTally),
-    ),
+    await parseBinaryStream(formatSpec, stream),
     options,
   )
 
