@@ -117,6 +117,7 @@ rust.dhat-rs.ad-hoc.dhat.json	30	30	30	100.0%	100.0%
 rust.dhat-rs.heap.dhat.json	167	167	167	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	68	68	68	100.0%	100.0%
 rust.samply.firefox-profile.json	205	205	205	100.0%	100.0%
+starlark.bazel.pprof	24	24	24	100.0%	100.0%
 swift.gperftools.cpu.pprof	514	515	514	100.0%	100.0%
 swift.gperftools.heap.pprof	352	352	352	100.0%	100.0%
 swift.sample.sample.txt	358	358	358	100.0%	100.0%

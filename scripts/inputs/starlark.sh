@@ -34,6 +34,7 @@ profile_build() {
         --invocation_id=00000000-0000-4000-8000-000000000000 \
         --jobs=5 \
         --profile=/out/build.json \
+        --starlark_cpu_profile=/out/starlark.pprof \
         --color=no --curses=no --show_progress=no \
         //:protoc
       bazel --output_base=/src/output_base shutdown
@@ -69,6 +70,8 @@ ensure_docker
 for side in base current; do
   try emit "$GENERATED_INPUTS/starlark.bazel.$side.trace-event.json" \
     copy_from_run "$side/build.json" profile_builds
+  try emit "$GENERATED_INPUTS/starlark.bazel.$side.pprof" \
+    copy_from_run "$side/starlark.pprof" profile_builds
 done
 
 verify_pairs
