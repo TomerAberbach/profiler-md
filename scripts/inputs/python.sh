@@ -13,6 +13,7 @@ MEMRAY_V12_VERSION="1.19.3"
 MEMRAY_V13_VERSION="1.20.0"
 PYINSTRUMENT_VERSION="5.1.3"
 YAPPI_VERSION="1.7.6"
+VIZTRACER_VERSION="1.1.1"
 # Base and current profile consecutive Black releases, and the Hypothesis
 # captures consecutive Hypothesis releases, so a diff compares two versions of
 # the same code.
@@ -23,6 +24,11 @@ CPYTHON_VERSION="3.13.2"
 TARGET="$REPO/scripts/inputs/assets/python/_pydecimal.py"
 TARGET_URL="https://raw.githubusercontent.com/python/cpython/v$CPYTHON_VERSION/Lib/_pydecimal.py"
 TARGET_SHA256="87a3372df4c4269adcdac5725e04675d306abcfa8d65e8dda59c1846e3d202ac"
+# viztracer writes an event per function call, so its capture formats CPython's
+# decimal.py, which is 3 KB instead of 230 KB.
+SMALL_TARGET="$REPO/scripts/inputs/assets/python/decimal.py"
+SMALL_TARGET_URL="https://raw.githubusercontent.com/python/cpython/v$CPYTHON_VERSION/Lib/decimal.py"
+SMALL_TARGET_SHA256="ed070025c9742f71f7ea92ec1a3d24f85b3199dd79b9d15a141716154e647989"
 
 fetch_pydecimal() {
   fetch_asset "CPython $CPYTHON_VERSION _pydecimal.py" \
@@ -303,6 +309,49 @@ run_pstats() {
     -e BLACK_VERSION="${BLACK_VERSION[$side]}"
 }
 
+PYTHON_IMAGE="python:3.13.18-slim-bookworm"
+
+# viztracer traces the calls Black makes once it is imported, because the
+# imports would take most of the trace. By default the trace embeds the source
+# of every file with a traced function, whose comments contain the email
+# addresses of CPython's authors.
+#
+# Black is installed from a checkout for the same reason memray's capture
+# installs one.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_viztracer() {
+  local dir=$1 side=$2
+  fetch_asset "CPython $CPYTHON_VERSION decimal.py" \
+    "$SMALL_TARGET_URL" "$SMALL_TARGET_SHA256" "$SMALL_TARGET" || return 1
+  cp "$SMALL_TARGET" "$dir/decimal.py" || return 1
+
+  notice "Profiling black with viztracer ($side)"
+  DOCKER_IMAGE="$PYTHON_IMAGE" docker_capture "$dir" '
+      export DEBIAN_FRONTEND=noninteractive
+
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends git ca-certificates
+
+      git clone --quiet --depth 1 --branch "$BLACK_VERSION" \
+        https://github.com/psf/black /src/black
+
+      python -m venv /venv
+      /venv/bin/pip install --quiet "viztracer==$VIZTRACER_VERSION" -e /src/black
+
+      cat >/tmp/trace.py <<EOF
+import black
+from viztracer import VizTracer
+
+with VizTracer(output_file="/out/trace.json", file_info=False):
+    black.main(["/tmp/work.py"], standalone_mode=False)
+EOF
+      cp /out/decimal.py /tmp/work.py
+      /venv/bin/python /tmp/trace.py
+    ' -e VIZTRACER_VERSION="$VIZTRACER_VERSION" \
+    -e BLACK_VERSION="${BLACK_VERSION[$side]}"
+}
+
 # Tachyon is the sampling profiler CPython 3.15 ships in its standard library.
 # It reads the profiled interpreter's memory from outside the process. On macOS
 # that requires root (task_for_pid), so the captures run in the official Python
@@ -417,6 +466,8 @@ for side in base current; do
     try emit "$GENERATED_INPUTS/python.$profiler.$side.pstats" \
       copy_from_run "$profiler.pstats" run_pstats "$side"
   done
+  try emit "$GENERATED_INPUTS/python.viztracer.$side.trace-event.json" \
+    copy_from_run trace.json run_viztracer "$side"
   for config in "${TACHYON_BLACK_CONFIGS[@]%% *}"; do
     try emit "$GENERATED_INPUTS/python.tachyon.$config.$side.collapsed" \
       copy_from_run "$config.collapsed" run_tachyon "$side" collapsed

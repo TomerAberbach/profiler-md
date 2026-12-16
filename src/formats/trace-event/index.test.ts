@@ -1002,4 +1002,19 @@ describe(`convert`, () => {
       expectLogs(hintedOriginLogs(origin))
     },
   )
+
+  test.each([[`viztracer`, { viztracer_metadata: { version: `1.1.1` } }]])(
+    `hints the origin by its own keys over the process's name: %s`,
+    (origin, keys) => {
+      convertTraceEvents({
+        traceEvents: [
+          processName(1, `node`),
+          { ph: `X`, name: `task`, pid: 1, tid: 1, ts: 0, dur: 1000 },
+        ],
+        ...keys,
+      })
+
+      expectLogs(hintedOriginLogs(origin))
+    },
+  )
 })

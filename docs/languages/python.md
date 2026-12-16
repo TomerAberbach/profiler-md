@@ -165,6 +165,36 @@ yappi.get_func_stats().save("profile.pstats", type="pstat")
 Pass `-b` or `builtins=True`, because the time C functions take is otherwise
 missing from the program's total.
 
+### VizTracer
+
+[VizTracer](https://github.com/gaogaotiantian/viztracer) measures wall-clock
+time.
+
+#### CLI
+
+```sh
+# Trace a script
+viztracer -o trace.json script.py
+
+# Trace a module, as `python -m` would run it
+viztracer -o trace.json -m black file.py
+```
+
+#### Programmatic API
+
+```py
+from viztracer import VizTracer
+
+with VizTracer(output_file="trace.json", file_info=False):
+    main()
+```
+
+Trace the part of the program you are interested in, because imports alone can
+make hundreds of thousands of calls. VizTracer keeps only the last million calls
+unless `--tracer_entries` or `tracer_entries=` raises the limit. Pass
+`file_info=False` to leave the source code of every traced file out of the
+trace.
+
 ## Call stack dump
 
 Captures the current call stacks of all threads in a running process. Useful for
