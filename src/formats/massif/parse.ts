@@ -161,7 +161,7 @@ export class MassifBuilder {
 
     const trace: Trace = {
       type: `trace`,
-      millisecondsPerTimeUnit: this.#millisecondsPerTimeUnit ?? 1,
+      millisecondsPerTimeUnit: 1,
       threads: [],
       events: this.#readings(),
     }
@@ -183,12 +183,10 @@ export class MassifBuilder {
     ]
   }
 
-  get #millisecondsPerTimeUnit(): number | undefined {
-    return TIME_UNIT_MILLISECONDS.get(this.#timeUnit ?? ``)
-  }
-
   *#readings(): Iterable<TraceReading> {
-    const isTimed = this.#millisecondsPerTimeUnit !== undefined
+    // Massif counts instructions (`i`) by default, or the bytes allocated and
+    // freed (`B`).
+    const isTimed = this.#timeUnit === `ms`
     for (const { gauge, sizeOf } of this.#gauges()) {
       for (const snapshot of this.#snapshots) {
         yield {
@@ -276,12 +274,6 @@ const TREE_TYPES: ReadonlySet<string> = new Set([`empty`, `detailed`, `peak`])
 const XTREE_DESCRIPTION = `xtree.`
 
 const PAGES_AS_HEAP = /\s--pages-as-heap=yes(?:\s|$)/u
-
-/**
- * The time units that measure time. Massif counts instructions (`i`) by
- * default, or the bytes allocated and freed (`B`).
- */
-const TIME_UNIT_MILLISECONDS: ReadonlyMap<string, number> = new Map([[`ms`, 1]])
 
 /** The distinct frames of every tree, parsed once per text. */
 class FrameTable {
