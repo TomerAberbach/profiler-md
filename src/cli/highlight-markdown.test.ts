@@ -166,6 +166,53 @@ describe(`heat intensity`, () => {
     expect(maxRed(highlighted, 11)).toBe(220)
   })
 
+  test(`a breakdown of an entity with no location is tinted relative to the entity's row`, async () => {
+    const markdown = [
+      `### Longest spans`,
+      ``,
+      `| %   | Span    |`,
+      `| --- | ------- |`,
+      `| 75% | \`foo\` |`,
+      ``,
+      `#### Parents`,
+      ``,
+      `##### \`foo\``,
+      ``,
+      `| %    | Parent |`,
+      `| ---- | ------ |`,
+      `| 100% | bar    |`,
+    ].join(`\n`)
+
+    const highlighted = await highlight(markdown)
+
+    expect(maxRed(highlighted, 12)).toBe(240)
+  })
+
+  test(`a heading takes its tint from its ranking's row rather than from a breakdown's row`, async () => {
+    const markdown = [
+      `### Functions`,
+      ``,
+      `| Name  | %   | Location |`,
+      `| ----- | --- | -------- |`,
+      `| \`foo\` | 75% | a.ts     |`,
+      `| \`bar\` | 0%  | b.ts     |`,
+      ``,
+      `#### Callers`,
+      ``,
+      `##### \`foo\` (a.ts)`,
+      ``,
+      `| Name  | %    | Location |`,
+      `| ----- | ---- | -------- |`,
+      `| \`bar\` | 100% | b.ts     |`,
+      ``,
+      `##### \`bar\` (b.ts)`,
+    ].join(`\n`)
+
+    const highlighted = await highlight(markdown)
+
+    expect(maxRed(highlighted, 15)).toBe(defaultHeadingRed)
+  })
+
   describe(`heading state resets`, () => {
     test.each([
       { level: `H1`, reset: `# Reset` },
