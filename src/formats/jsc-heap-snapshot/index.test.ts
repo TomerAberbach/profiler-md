@@ -287,6 +287,22 @@ describe(`malformed snapshots`, () => {
     },
   )
 
+  test(`rejects nodes cut short within a node`, () => {
+    const nodes = snapshot.nodes.slice(0, -1)
+
+    expect(() => convert({ ...snapshot, nodes })).toThrow(
+      `nodes length is not a multiple of the 4 node fields, got: 7`,
+    )
+  })
+
+  test(`rejects edges cut short within an edge`, () => {
+    const edges = snapshot.edges.slice(0, -1)
+
+    expect(() => convert({ ...snapshot, edges })).toThrow(
+      `edges length is not a multiple of the 4 edge fields, got: 3`,
+    )
+  })
+
   test(`reads a class name that is not a string as a missing one`, () => {
     convert({ ...snapshot, nodeClassNames: [`<root>`, 5] })
 
