@@ -35,6 +35,13 @@ workload_assets="$REPO/scripts/inputs/assets/php"
 # WORKDIR, which mktemp names anew per run.
 WORKLOAD_DIR="/tmp/profiler-md-php-workload"
 
+setup_workload() {
+  local side=$1
+  setup_workload_dir || return 1
+  setup_composer "$side" || return 1
+  setup_guzzle || return 1
+}
+
 workload_ready=""
 setup_workload_dir() {
   [[ -n "$workload_ready" ]] && return 0
@@ -93,9 +100,7 @@ setup_guzzle() {
 # run function for copy_from_run: $1=dir  $2=side  $3=config (cpu|wall)
 run_excimer() {
   local dir=$1 side=$2 cfg=$3
-  setup_workload_dir || return 1
-  setup_composer "$side" || return 1
-  setup_guzzle || return 1
+  setup_workload "$side" || return 1
 
   notice "Profiling composer dump-autoload using excimer ($cfg, $side)"
   php "$WORKLOAD_DIR/profile.php" "$dir" "${cfg%%-*}" "$composer_src" \
@@ -123,9 +128,9 @@ TIDEWAYS_IMAGE="php:8.1.34-cli-trixie"
 TIDEWAYS_TAG="v5.0.4"
 TIDEWAYS_SHA256="a414e5d30cba360fbbc54ce929a6db4ae8a9b93a2e58d447e6a5dd7af6fecf72"
 
-# Builds the extension in /out/extension.tgz, then profiles the workload once
-# per mode.
-CALL_GRAPH_SCRIPT='
+# The start of a container script, which builds the extension in
+# /out/extension.tgz.
+BUILD_EXTENSION='
   export DEBIAN_FRONTEND=noninteractive
 
   apt-get update -qq
@@ -138,7 +143,10 @@ CALL_GRAPH_SCRIPT='
   ./configure >/dev/null
   make -j"$(nproc)" >/dev/null
   make install >/dev/null
+'
 
+# Profiles the workload once per mode.
+CALL_GRAPH_SCRIPT="$BUILD_EXTENSION"'
   # Reading the mount takes longer than the rest of the workload.
   cp -r /mounted-workload /workload
 
@@ -155,9 +163,7 @@ CALL_GRAPH_SCRIPT='
 # run function for copy_from_run: $1=dir  $2=side
 run_xhprof() {
   local dir=$1 side=$2
-  setup_workload_dir || return 1
-  setup_composer "$side" || return 1
-  setup_guzzle || return 1
+  setup_workload "$side" || return 1
   fetch_asset "xhprof $XHPROF_VERSION" \
     "https://pecl.php.net/get/xhprof-$XHPROF_VERSION.tgz" \
     "$XHPROF_SHA256" "$dir/extension.tgz" || return 1
@@ -172,9 +178,7 @@ run_xhprof() {
 # run function for copy_from_run: $1=dir  $2=side
 run_tideways() {
   local dir=$1 side=$2
-  setup_workload_dir || return 1
-  setup_composer "$side" || return 1
-  setup_guzzle || return 1
+  setup_workload "$side" || return 1
   fetch_asset "tideways_xhprof $TIDEWAYS_TAG" \
     "https://github.com/tideways/php-xhprof-extension/archive/refs/tags/$TIDEWAYS_TAG.tar.gz" \
     "$TIDEWAYS_SHA256" "$dir/extension.tgz" || return 1
