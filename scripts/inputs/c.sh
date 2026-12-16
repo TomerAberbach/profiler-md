@@ -447,6 +447,31 @@ capture_clang_time_trace() {
   cp "$dir/zstd_compress.json" "$out" || return 1
 }
 
+# capture_fn for emit: $1=out  $2=side
+capture_sample() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/c-sample"
+  rm -rf "$dir" && mkdir -p "$dir" || return 1
+
+  notice "Profiling zstd with sample ($side)"
+
+  git clone -q --depth 1 --branch "${ZSTD_TAG[$side]}" "$ZSTD_REPO" "$dir/zstd" || return 1
+
+  # The prefix map records the source paths of the container captures instead of
+  # this machine's.
+  with_apple_toolchain make -C "$dir/zstd" -j8 zstd-release \
+    MOREFLAGS="-g -ffile-prefix-map=$(realpath "$dir")=/src" || return 1
+  with_apple_toolchain dsymutil "$dir/zstd/programs/zstd" || return 1
+
+  # The whole `dickens` text, which zstd takes longer than the sampling to
+  # compress.
+  curl -fsSL --retry 5 -o "$dir/dickens.zip" "$SILESIA_DICKENS_URL" || return 1
+  unzip -p "$dir/dickens.zip" dickens >"$dir/dickens" || return 1
+
+  sample_capture "$out" 3 \
+    "$dir/zstd/programs/zstd" -19 -T1 -f -q "$dir/dickens" -o /dev/null
+}
+
 ensure_docker
 
 for side in base current; do
@@ -463,6 +488,7 @@ for side in base current; do
   try emit "$GENERATED_INPUTS/c.simpleperf.cpu.$side.perf.data" capture_simpleperf "$side"
   try emit "$GENERATED_INPUTS/c.samply.$side.firefox-profile.json" capture_samply "$side"
   try emit "$GENERATED_INPUTS/c.clang.$side.trace-event.json" capture_clang_time_trace "$side"
+  try emit "$GENERATED_INPUTS/c.sample.$side.sample.txt"     capture_sample "$side"
 done
 
 verify_pairs

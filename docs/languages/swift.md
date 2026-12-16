@@ -1,15 +1,15 @@
 # Swift
 
-CPU and memory profiling require Linux and
-[gperftools](https://github.com/gperftools/gperftools).
-
 ## CPU profiling
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
-Build with debug info so frames resolve to source files and lines, and link
-`-lprofiler` with `--as-needed` disabled, because the linker would otherwise
-drop a library the program references no symbol from:
+### gperftools
+
+[gperftools](https://github.com/gperftools/gperftools) profiles a program on
+Linux. Build with debug info so frames resolve to source files and lines, and
+link `-lprofiler` with `--as-needed` disabled, because the linker would
+otherwise drop a library the program references no symbol from:
 
 ```sh
 # A single file
@@ -19,7 +19,7 @@ swiftc -O -g program.swift -o program -Xlinker --no-as-needed -Xlinker -lprofile
 swift build -c release -Xswiftc -g -Xlinker --no-as-needed -Xlinker -lprofiler
 ```
 
-### CLI
+#### CLI
 
 ```sh
 # Generate a CPU profile
@@ -29,16 +29,7 @@ CPUPROFILE=cpu.prof ./program
 pprof --proto ./program cpu.prof > cpu.pprof
 ```
 
-#### Environment variables
-
-| Variable               | Default | Description                                                                      |
-| ---------------------- | ------- | -------------------------------------------------------------------------------- |
-| `CPUPROFILE`           | —       | Output filename that enables profiling when set                                  |
-| `CPUPROFILE_FREQUENCY` | `100`   | Samples per second                                                               |
-| `CPUPROFILE_REALTIME`  | —       | Use wall-clock time (`ITIMER_REAL`) instead of CPU time (`ITIMER_PROF`) when set |
-| `CPUPROFILESIGNAL`     | —       | Signal number to toggle profiling on/off at runtime                              |
-
-### Programmatic API
+#### Programmatic API
 
 Declare gperftools' C entry points with `@_silgen_name` and link `-lprofiler`:
 
@@ -55,10 +46,47 @@ _ = "cpu.prof".withCString { ProfilerStart($0) }
 ProfilerStop()
 ```
 
+### sample
+
+macOS includes `sample`, which records the call stack of every thread of a
+running process, whether the thread is running or blocked. It needs no setup in
+the program.
+
+Build with debug info and extract it, so the report contains source files and
+lines. Stop the linker from merging functions that compile to the same code,
+because the report names each such group `<deduplicated_symbol>`:
+
+```sh
+# A single file
+swiftc -O -g program.swift -o program -Xlinker -no_deduplicate
+dsymutil program
+
+# A SwiftPM package
+swift build -c release -Xswiftc -g -Xlinker -no_deduplicate
+dsymutil .build/release/program
+```
+
+```sh
+# Sample a running process for 10 seconds
+sample <pid> 10 -mayDie -fullPaths -file profile.sample.txt
+
+# Or wait for a program to start
+sample program 10 -wait -mayDie -fullPaths -file profile.sample.txt
+```
+
+## sample CLI flags
+
+| Flag         | Default | Description                                                             |
+| ------------ | ------- | ----------------------------------------------------------------------- |
+| `-wait`      | off     | Wait for a process with the given name to start                         |
+| `-mayDie`    | off     | Read symbols before sampling, so a process that exits early keeps names |
+| `-fullPaths` | off     | Write full source paths instead of file names                           |
+| `-file`      | —       | Output path                                                             |
+
 ## Memory profiling
 
 Periodically dumps the live heap, capturing allocation stack traces. Useful for
-finding memory leaks and allocation hot spots.
+finding memory leaks and allocation hot spots. Requires Linux and gperftools.
 
 Swift allocates class instances and buffers through `malloc`, so tcmalloc
 records them. Link `-ltcmalloc` the same way:
@@ -88,6 +116,15 @@ pprof --proto ./program heap.prof.0001.heap > heap.pprof
 | `HEAP_PROFILE_TIME_INTERVAL`       | `0`          | Dump a profile every this many seconds (disabled by default)                                                                                                                |
 | `HEAPPROFILESIGNAL`                | —            | Signal number to dump a profile on demand                                                                                                                                   |
 | `HEAP_PROFILE_MMAP`                | `false`      | Also profile `mmap`/`mremap`/`sbrk` calls                                                                                                                                   |
+
+## gperftools CPU profiling environment variables
+
+| Variable               | Default | Description                                                                      |
+| ---------------------- | ------- | -------------------------------------------------------------------------------- |
+| `CPUPROFILE`           | —       | Output filename that enables profiling when set                                  |
+| `CPUPROFILE_FREQUENCY` | `100`   | Samples per second                                                               |
+| `CPUPROFILE_REALTIME`  | —       | Use wall-clock time (`ITIMER_REAL`) instead of CPU time (`ITIMER_PROF`) when set |
+| `CPUPROFILESIGNAL`     | —       | Signal number to toggle profiling on/off at runtime                              |
 
 ## Tips
 

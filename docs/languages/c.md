@@ -86,6 +86,30 @@ Save the profile from the Firefox Profiler, which names the functions before it
 saves. `samply record --save-only -o cpu.json.gz` skips the web app and writes
 addresses in place of names.
 
+### sample
+
+macOS includes `sample`, which records the call stack of every thread of a
+running process, whether the thread is running or blocked. It needs no setup in
+the program.
+
+Build with debug info and extract it, so the report contains source files and
+lines. Stop the linker from merging functions that compile to the same code,
+because the report names each such group `<deduplicated_symbol>`:
+
+```sh
+clang -O2 -g -Wl,-no_deduplicate -o program program.c      # C
+clang++ -O2 -g -Wl,-no_deduplicate -o program program.cpp  # C++
+dsymutil program
+```
+
+```sh
+# Sample a running process for 10 seconds
+sample <pid> 10 -mayDie -fullPaths -file profile.sample.txt
+
+# Or wait for a program to start
+sample program 10 -wait -mayDie -fullPaths -file profile.sample.txt
+```
+
 ### simpleperf
 
 [simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md)
@@ -118,6 +142,25 @@ Both write a `perf.data` that contains addresses rather than function names. See
 | `--call-graph` | `fp`        | How to unwind: `fp` or `lbr`                                         |
 | `-o`           | `perf.data` | Output path                                                          |
 | `-a`           | off         | Sample every CPU on the system rather than one command               |
+
+## samply CLI flags
+
+| Flag                 | Default        | Description                                         |
+| -------------------- | -------------- | --------------------------------------------------- |
+| `-r` / `--rate`      | `1000`         | Samples per second                                  |
+| `-d` / `--duration`  | —              | Seconds to record (default: until the program ends) |
+| `-p` / `--pid`       | —              | PID of a running process to attach to               |
+| `-o` / `--output`    | `profile.json` | Output file path                                    |
+| `-s` / `--save-only` | off            | Save the profile without opening it                 |
+
+## sample CLI flags
+
+| Flag         | Default | Description                                                             |
+| ------------ | ------- | ----------------------------------------------------------------------- |
+| `-wait`      | off     | Wait for a process with the given name to start                         |
+| `-mayDie`    | off     | Read symbols before sampling, so a process that exits early keeps names |
+| `-fullPaths` | off     | Write full source paths instead of file names                           |
+| `-file`      | —       | Output path                                                             |
 
 ## simpleperf CLI flags
 
