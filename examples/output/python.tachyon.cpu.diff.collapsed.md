@@ -792,9 +792,9 @@ Callers with the largest change in contribution to each function's self samples.
 
 ##### `__create_fn__.<locals>.__init__` (`<string>`)
 
-|  Change | Delta |             % | Samples | Caller     | Location   |
-| ------: | ----: | ------------: | ------: | ---------- | ---------- |
-| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `__init__` | `__init__` |
+|  Change | Delta |             % | Samples | Caller     | Location    |
+| ------: | ----: | ------------: | ------: | ---------- | ----------- |
+| removed |    -1 | 100.0% → 0.0% |   1 → 0 | `__init__` | `<unknown>` |
 
 ##### `LineGenerator.line` (`linegen.py`)
 

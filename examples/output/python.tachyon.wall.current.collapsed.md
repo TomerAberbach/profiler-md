@@ -503,7 +503,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 
 |     % | Samples | Caller                     | Location     |
 | ----: | ------: | -------------------------- | ------------ |
-| 60.0% |      12 | `__init__`                 | `__init__`   |
+| 60.0% |      12 | `__init__`                 | `<unknown>`  |
 | 15.0% |       3 | `LineGenerator.line`       | `linegen.py` |
 | 10.0% |       2 | `LinesBlock.all_lines`     | `lines.py`   |
 |  5.0% |       1 | `bracket_split_build_line` | `linegen.py` |

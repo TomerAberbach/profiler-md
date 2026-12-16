@@ -2,11 +2,12 @@
 
 Collected 1,434 → 1,596 samples (+162 samples, +11.3%).
 
-| Category          | Change | Delta |             % |       Samples |
-| ----------------- | -----: | ----: | ------------: | ------------: |
-| Ours              |  +6.4% |   +79 | 86.2% → 82.4% | 1,236 → 1,315 |
-| Garbage collector | +48.1% |   +75 | 10.9% → 14.5% |     156 → 231 |
-| Standard library  | +19.0% |    +8 |   2.9% → 3.1% |       42 → 50 |
+| Category          |  Change | Delta |             % |       Samples |
+| ----------------- | ------: | ----: | ------------: | ------------: |
+| Ours              |   +6.5% |   +80 | 86.1% → 82.4% | 1,235 → 1,315 |
+| Garbage collector |  +48.1% |   +75 | 10.9% → 14.5% |     156 → 231 |
+| Standard library  |  +19.0% |    +8 |   2.9% → 3.1% |       42 → 50 |
+| Native            | removed |    -1 |   0.1% → 0.0% |         1 → 0 |
 
 `…` stands for omitted frames.
 
@@ -689,7 +690,7 @@ Callers with the largest change in contribution to each function's self samples.
 | -----: | ----: | -------------: | ------: | ----------------------------- | -------------- |
 | -10.0% |    -8 | 100.0% → 97.3% | 80 → 72 | `extract_tb`                  | `traceback.py` |
 |    new |    +1 |    0.0% → 1.4% |   0 → 1 | `TracebackException.__init__` | `traceback.py` |
-|    new |    +1 |    0.0% → 1.4% |   0 → 1 | `__init__`                    | `__init__`     |
+|    new |    +1 |    0.0% → 1.4% |   0 → 1 | `__init__`                    | `<unknown>`    |
 
 ##### `ConjectureRunner.cached_test_function` (`engine.py`)
 
@@ -1556,7 +1557,7 @@ Callees with the largest change in contribution to each function's total samples
 |  Change | Delta |             % | Samples | Callee                        | Location       |
 | ------: | ----: | ------------: | ------: | ----------------------------- | -------------- |
 |   +9.4% |    +5 | 80.3% → 93.5% | 53 → 58 | `StackSummary.format`         | `traceback.py` |
-| removed |    -1 |   1.5% → 0.0% |   1 → 0 | `__init__`                    | `__init__`     |
+| removed |    -1 |   1.5% → 0.0% |   1 → 0 | `__init__`                    | `<unknown>`    |
 |     new |    +1 |   0.0% → 1.6% |   0 → 1 | `_ExceptionPrintContext.emit` | `traceback.py` |
 
 ##### `test_minimize_duplicated_characters_within_a_choice` (`test_shrink_quality.py`)

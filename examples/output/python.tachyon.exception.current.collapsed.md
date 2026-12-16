@@ -337,7 +337,7 @@ Callers with the largest contribution to each function's self samples. Inlining 
 | ----: | ------: | ----------------------------- | -------------- |
 | 97.3% |      72 | `extract_tb`                  | `traceback.py` |
 |  1.4% |       1 | `TracebackException.__init__` | `traceback.py` |
-|  1.4% |       1 | `__init__`                    | `__init__`     |
+|  1.4% |       1 | `__init__`                    | `<unknown>`    |
 
 ##### `checkcache` (`<frozen linecache>`)
 

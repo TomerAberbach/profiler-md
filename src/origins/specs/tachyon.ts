@@ -1,7 +1,7 @@
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { syntheticFrameCategory } from '../categorize.ts'
 import { categorizeCPythonEntry } from '../cpython.ts'
-import { packedLocationNormalizer } from '../spec.ts'
+import { packedLocationNormalizer, placeholderPathNormalizer } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -29,7 +29,9 @@ export const tachyonOriginSpec = {
     const label = input.name && SPECIAL_FRAME_LABELS.get(input.name)
     return label
       ? { ...input, name: label }
-      : dropUnresolvedLine(normalizePackedStackFrame(input))
+      : dropPlaceholderPath(
+          dropUnresolvedLine(normalizePackedStackFrame(input)),
+        )
   },
 } as const satisfies OriginSpec
 
@@ -83,21 +85,15 @@ const SPECIAL_FRAME_LABELS: ReadonlyMap<string, string> = new Map([
  * @see https://github.com/python/cpython/blob/v3.15.0rc1/Lib/profiling/sampling/gecko_collector.py#L584
  */
 const normalizeGeckoStackFrame = (input: StackFrame): StackFrame => {
-  const { definition, ...frame } = input
   const label = input.name && SPECIAL_FRAME_LABELS.get(input.name)
   if (label) {
     return { name: label }
   }
-  if (!definition) {
-    return input
-  }
-  // The frame the interpreter pushes below a constructor it called is named
-  // `__init__` and has that for a file too:
-  // https://github.com/python/cpython/blob/v3.15.0rc1/Python/specialize.c#L3077
-  if (definition.type === `file` && definition.urlOrPath === `__init__`) {
+  const frame = dropPlaceholderPath(input)
+  if (!frame.definition) {
     return frame
   }
-  const { position: _, ...reference } = definition
+  const { position: _, ...reference } = frame.definition
   return { ...frame, definition: reference }
 }
 
@@ -108,3 +104,11 @@ const dropUnresolvedLine = (input: StackFrame): StackFrame => {
   const { executing: _, ...frame } = input
   return frame
 }
+
+/**
+ * Drops the file name CPython gives the code it runs between a call to a class
+ * and the class's `__init__`. The code is the interpreter's own and has no file.
+ *
+ * @see https://github.com/python/cpython/blob/v3.15.0rc1/Python/specialize.c#L3077-L3087
+ */
+const dropPlaceholderPath = placeholderPathNormalizer(new Set([`__init__`]))
