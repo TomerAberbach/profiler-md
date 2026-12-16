@@ -113,25 +113,16 @@ const goPackageCategory = ({
   name,
   location,
 }: DeepReadonly<ProfileEntry>): FunctionCategory => {
-  const stdlibLocated = isStdlibLocated(location)
-  if (name === undefined) {
-    return stdlibLocated ? `stdlib` : `ours`
-  }
-  if (name === `main` || name.startsWith(`main.`)) {
+  // A package of the profiled program may take a standard-library package's
+  // name.
+  if (!isStdlibLocated(location)) {
     return `ours`
   }
-
-  const packagePath = goPackagePath(name)
-  if (packagePath === undefined) {
-    // A bare linker symbol declares no package, so its location alone
-    // categorizes it (the standard library's assembly routines, such as
-    // `cmpbody`).
-    return stdlibLocated ? `stdlib` : `ours`
-  }
-
-  // The location must agree, since a package of the profiled program may take
-  // a standard-library package's name.
-  return GO_STDLIB_PACKAGES.has(packagePath.split(`/`)[0]!) && stdlibLocated
+  // A bare linker symbol declares no package (the standard library's assembly
+  // routines, such as `cmpbody`).
+  const packagePath = name === undefined ? undefined : goPackagePath(name)
+  return packagePath === undefined ||
+    GO_STDLIB_PACKAGES.has(packagePath.split(`/`)[0]!)
     ? `stdlib`
     : `ours`
 }
