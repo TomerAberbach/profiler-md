@@ -82,6 +82,16 @@ export const parseJSCHeapSnapshot = (
     )
   }
   const { nodes, edges, edgeTypes, nodeClassNames } = snapshot
+  if (nodes.length % NODE_FIELD_COUNT !== 0) {
+    throw new FormatParseError(
+      `nodes length is not a multiple of the ${NODE_FIELD_COUNT} node fields, got: ${nodes.length}`,
+    )
+  }
+  if (edges.length % EDGE_FIELD_COUNT !== 0) {
+    throw new FormatParseError(
+      `edges length is not a multiple of the ${EDGE_FIELD_COUNT} edge fields, got: ${edges.length}`,
+    )
+  }
   const nodeCount = nodes.length / NODE_FIELD_COUNT
 
   const indexEdgeType = edgeTypes.indexOf(`Index`)
