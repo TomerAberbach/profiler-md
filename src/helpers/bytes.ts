@@ -202,9 +202,8 @@ class Utf8LineDecoder {
   #pending = ``
 
   public *push(bytes: Uint8Array): Iterable<string> {
-    this.#pending += this.#decoder.decode(bytes, { stream: true })
-
-    const lines = this.#pending.split(`\n`)
+    const lines = this.#decoder.decode(bytes, { stream: true }).split(`\n`)
+    lines[0] = this.#pending + lines[0]!
     // The last element is an unterminated line, which the next push or flush
     // completes
     this.#pending = lines.pop()!
