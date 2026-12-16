@@ -8,7 +8,8 @@ import {
   object,
   optional,
 } from '../../helpers/decode.ts'
-import type { Decoded } from '../../helpers/decode.ts'
+import type { Decoded, Decoder } from '../../helpers/decode.ts'
+import type { CallGraph } from '../../modalities/call-graph/index.ts'
 import { parseMetric } from '../../modalities/metrics.ts'
 import { nameOrUnnamed } from '../../modalities/name.ts'
 import type {
@@ -21,6 +22,7 @@ import type {
 } from '../../modalities/trace/index.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
+import { functionCallGraph, isFunctionCallCategory } from './function-calls.ts'
 
 /** A process, thread, or event ID. */
 const isTraceEventId = either(isNumber, isString)
@@ -72,13 +74,38 @@ export const isTraceEventFile = object({ traceEvents: isArray })
 export const parseTraceEvent = (
   file: unknown,
   recordTally: RecordTally,
-): Trace[] => {
+): (Trace | CallGraph)[] => {
   const events = isTraceEventFile(file) ? file.traceEvents : file
   if (!isArray(events)) {
     throw new FormatParseError(`traceEvents must be an array`)
   }
-  return [new TraceEventParser(recordTally).parse(events)]
+  const { trace, calls } = new TraceEventParser(recordTally).parse(events)
+  const hasCalls = calls.length > 0
+  const originHint =
+    documentOrigin(file) ??
+    // VizTracer writes its own keys last, so an input cut short lacks them.
+    (hasCalls ? `viztracer` : trace.originHint)
+  return [
+    ...(hasCalls ? [{ ...functionCallGraph(calls), originHint }] : []),
+    ...(hasCalls && trace.events.length === 0
+      ? []
+      : [{ ...trace, originHint }]),
+  ]
 }
+
+/**
+ * The ID of the origin whose own keys the document has beside its events.
+ *
+ * Takes precedence over the process's name, which is the traced program's
+ * where the writer is a library inside that program.
+ */
+const documentOrigin = (file: unknown): string | undefined =>
+  DOCUMENT_ORIGINS.find(([isWrittenBy]) => isWrittenBy(file))?.[1]
+
+const DOCUMENT_ORIGINS: readonly (readonly [Decoder<unknown>, string])[] = [
+  // https://github.com/gaogaotiantian/viztracer/blob/1.1.1/src/viztracer/modules/snaptrace.c#L1625
+  [object({ viztracer_metadata: isRecord }), `viztracer`],
+]
 
 class TraceEventParser {
   readonly #recordTally: RecordTally
@@ -113,7 +140,12 @@ class TraceEventParser {
     this.#recordTally = recordTally
   }
 
-  public parse(events: readonly unknown[]): Trace {
+  public parse(events: readonly unknown[]): {
+    trace: Trace & { events: (TraceEvent | TraceReading)[] }
+
+    /** The function calls, which {@link trace} excludes. */
+    calls: TraceSpan[]
+  } {
     for (const event of events) {
       if (isTraceEvent(event)) {
         this.#read(event)
@@ -127,19 +159,29 @@ class TraceEventParser {
     const parsedThreads = [...this.#threads.values()]
     const threads = this.#nameThreadsAndGauges(parsedThreads)
     const traceEvents = this.#threadless
+    const calls: TraceSpan[] = []
     for (const thread of parsedThreads) {
-      nestThreadSpans(thread, traceEvents)
+      nestSpans(thread.spans, traceEvents)
+      for (const instant of thread.instants) {
+        traceEvents.push(instant)
+      }
+      // VizTracer writes a call when it returns, so of two calls with one start
+      // and end, the caller is the later.
+      nestSpans(thread.calls.reverse(), calls)
     }
 
     const [processName] = this.#pidToName.values()
     return {
-      type: `trace`,
-      // The process's name is the writer's own, so it is a hint only where an
-      // origin accepts it.
-      originHint: processName?.toLowerCase(),
-      millisecondsPerTimeUnit: 0.001,
-      threads,
-      events: traceEvents,
+      trace: {
+        type: `trace`,
+        // The process's name is the writer's own, so it is a hint only where an
+        // origin accepts it.
+        originHint: processName?.toLowerCase(),
+        millisecondsPerTimeUnit: 0.001,
+        threads,
+        events: traceEvents,
+      },
+      calls,
     }
   }
 
@@ -215,7 +257,10 @@ class TraceEventParser {
         const span = this.#spanOf(record, thread.index)
         span.duration = record.dur ?? undefined
         span.cpuDuration = record.tdur ?? undefined
-        thread.spans.push(span)
+        const spans = isFunctionCallCategory(record.cat)
+          ? thread.calls
+          : thread.spans
+        spans.push(span)
         break
       }
       case `i`:
@@ -283,6 +328,7 @@ class TraceEventParser {
         name: undefined,
         open: [],
         spans: [],
+        calls: [],
         instants: [],
       }
       this.#threads.set(key, thread)
@@ -469,6 +515,9 @@ type ParsedThread = {
    * the span it is nested in where the two begin and end at the same times.
    */
   spans: TraceSpan[]
+
+  /** The function calls, which {@link spans} excludes. */
+  calls: TraceSpan[]
   instants: TraceInstant[]
 }
 
@@ -508,20 +557,21 @@ const asyncKey = ({ cat, scope, id, id2, pid }: TraceEventRecord): string => {
 const stringOrEmpty = (value: unknown): string => (isString(value) ? value : ``)
 
 /**
- * Appends a thread's events to {@link events}, each span after the span it is
- * nested in, and sets each span's parent to the innermost span containing it.
+ * Appends a thread's spans to {@link events}, each after the span it is nested
+ * in, and sets each span's parent to the innermost span containing it.
  *
  * The specification nests a thread's duration events and lets complete events
  * appear in any order, so nesting is by containment over the thread's spans
  * sorted by start. A span that overlaps another without being contained is
  * nested in the innermost span that does contain it, and the span it overlaps
  * contains no later span.
+ *
+ * A span contains one that ends up to {@link TIME_ROUNDING} after it.
  */
-const nestThreadSpans = (
-  thread: ParsedThread,
+const nestSpans = (
+  spans: TraceSpan[],
   events: (TraceEvent | TraceReading)[],
 ): void => {
-  const { spans, instants } = thread
   const endOf = ({ start = 0, duration = 0 }: TraceSpan) => start + duration
   spans.sort(
     (span1, span2) =>
@@ -537,17 +587,24 @@ const nestThreadSpans = (
     // nested in it, so that candidate contains nothing later either.
     while (
       containing.length > 0 &&
-      (isBefore(containing.at(-1)!, start, end) || containing.at(-1)!.end < end)
+      (isBefore(containing.at(-1)!, start, end) ||
+        containing.at(-1)!.end + TIME_ROUNDING < end)
     ) {
       containing.pop()
     }
     span.parent = containing.at(-1)?.position
     containing.push({ position: events.push(span) - 1, start, end })
   }
-  for (const instant of instants) {
-    events.push(instant)
-  }
 }
+
+/**
+ * The microseconds by which the computed ends of two spans that ended at once
+ * can differ. VizTracer rounds a start to the nanosecond and writes a duration
+ * unrounded, and a coarse clock reads one time for a function's end and its
+ * caller's. See
+ * https://github.com/gaogaotiantian/viztracer/blob/1.1.1/src/viztracer/modules/quicktime.h.
+ */
+const TIME_ROUNDING = 0.001
 
 /**
  * Whether {@link candidate} ended before a span from {@link start} to

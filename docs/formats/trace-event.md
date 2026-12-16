@@ -4,7 +4,7 @@ The
 [Trace Event Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU/preview)
 is the JSON trace format of Chromium's trace viewer. Chrome and Node.js write
 it, as do tools that trace their own work, such as Clang and the TypeScript
-compiler.
+compiler, and libraries that trace a program, such as VizTracer.
 
 A file is an array of events, or an object whose `traceEvents` property is that
 array. Each event has a name, a phase, a timestamp in microseconds, and the
@@ -14,6 +14,10 @@ A file converts to a trace. Duration and complete events become spans nested per
 thread, async events become async spans, instant events become instants, and
 each series of a counter event becomes a gauge. An event's string arguments
 become its attributes.
+
+The function calls VizTracer records convert to a profile instead, which shows
+each function's time, callers, and callees. Any other events in the file convert
+to a trace beside it.
 
 It supports a single trace per file.
 
