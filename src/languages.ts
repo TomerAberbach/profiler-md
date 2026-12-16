@@ -21,6 +21,9 @@ type LanguageAlias = {
 
 export const DEVICON_VERSION = `2.17.0`
 
+/** Devicon's own logo, for a language with no icon in the set. */
+const NO_LANGUAGE_ICON = `devicon`
+
 export const languageMetas = [
   [
     `c`,
@@ -104,6 +107,15 @@ export const languageMetas = [
       icon: `julia`,
       aliases: [],
       extensions: [`jl`],
+    },
+  ],
+  [
+    `lean`,
+    {
+      name: `Lean`,
+      icon: NO_LANGUAGE_ICON,
+      aliases: [],
+      extensions: [],
     },
   ],
   [
