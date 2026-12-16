@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import { resolveProfileToMdOptions } from '../options.ts'
 import { expectLogs } from '../testing.ts'
-import { countMetricOf, metricsEqual, warnUnmatchedMetrics } from './metric.ts'
+import {
+  countMetricOf,
+  matchDiffedMetrics,
+  metricsEqual,
+  warnUnmatchedMetrics,
+} from './metric.ts'
 import {
   ALLOCATED_HEAP_METRIC,
   BYTES_METRIC,
@@ -55,6 +60,15 @@ describe(`metricsEqual`, () => {
   ])(`returns false for $scenario`, ({ left, right }) => {
     expect(metricsEqual(left, right)).toBe(false)
   })
+})
+
+test(`matchDiffedMetrics pairs several equal metrics in order`, () => {
+  const metrics = [NANOSECONDS_METRIC, NANOSECONDS_METRIC]
+
+  expect(matchDiffedMetrics(metrics, metrics)).toStrictEqual([
+    { metric: NANOSECONDS_METRIC, baseIndex: 0, currentIndex: 0 },
+    { metric: NANOSECONDS_METRIC, baseIndex: 1, currentIndex: 1 },
+  ])
 })
 
 test(`states each unmatched metric of a diff on one line`, () => {
