@@ -549,6 +549,70 @@ test(`takes the shares of negative values from the values' summed magnitudes`, (
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([rows])
 })
 
+test(`locates a function at its self cost's line where the origin records definition lines`, () => {
+  const graph = makeAggregatedCallGraph(
+    [
+      {
+        name: `render`,
+        selfValues: [100],
+        lineToValues: new Map([[12, [100]]]),
+      },
+    ],
+    { origin: `xdebug` },
+  )
+
+  const md = callGraphToMd(graph, options)
+
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `100`,
+        Function: `render`,
+        Location: `./src/a.c:12`,
+      },
+    ],
+  ])
+  expect(linesTables(md, `render`)).toStrictEqual([])
+})
+
+test(`tells apart two closures that start on one line by where they end`, () => {
+  const graph = makeAggregatedCallGraph(
+    [
+      {
+        name: `{closure:/project/src/a.c:12-12}`,
+        selfValues: [100],
+        lineToValues: new Map([[12, [100]]]),
+      },
+      {
+        name: `{closure:/project/src/a.c:12-15}`,
+        selfValues: [300],
+        lineToValues: new Map([[12, [300]]]),
+      },
+    ],
+    { origin: `xdebug` },
+  )
+
+  const md = callGraphToMd(graph, options)
+
+  expect(selfValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `75.0%`,
+        Instructions: `300`,
+        Function: `(anonymous) (/project/src/a.c:12-15)`,
+        Location: `./src/a.c:12`,
+      },
+      {
+        '%': `25.0%`,
+        Instructions: `100`,
+        Function: `(anonymous) (/project/src/a.c:12-12)`,
+        Location: `./src/a.c:12`,
+      },
+    ],
+  ])
+})
+
 test(`locates inlined lines in the file they were inlined from`, () => {
   const graph = makeAggregatedCallGraph([
     {

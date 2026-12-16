@@ -4,8 +4,8 @@ Callgrind is the plain-text call graph profiling format written by
 [Valgrind](https://valgrind.org)'s
 [Callgrind](https://valgrind.org/docs/manual/cl-manual.html) tool.
 `callgrind_annotate` and KCachegrind/QCachegrind read it, and other profilers
-(e.g. rbspy, R's proftools) emit it too. Valgrind's Memcheck writes it for
-`--xtree-memory`, with the bytes and blocks each function allocated.
+(e.g. rbspy, Xdebug, R's proftools) emit it too. Valgrind's Memcheck writes it
+for `--xtree-memory`, with the bytes and blocks each function allocated.
 
 A header declares the cost events (`events:`, e.g. `Ir` for instructions
 executed) and position columns (`positions:`). The body attributes per-line
@@ -19,8 +19,11 @@ self cost plus its outgoing calls' inclusive costs. It excludes the calls within
 a recursion cycle, which re-count the same work. Those calls still appear as
 callers and callees, so their percentages can exceed 100%.
 
+Xdebug records the line a function is defined at instead of the line each cost
+was incurred at, so its profiles have no per-line costs.
+
 It supports arbitrary metric units, multiple metrics per call graph, and a
 single call graph per file.
 
-Files have no standard extension. `callgrind.out.<pid>` and `.callgrind` are
-common.
+Files have no standard extension. `callgrind.out.<pid>`, `cachegrind.out.<pid>`,
+and `.callgrind` are common.

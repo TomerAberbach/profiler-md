@@ -19,6 +19,7 @@ import {
   ALLOCATED_HEAP_METRIC,
   BYTES_METRIC,
   CALLS,
+  MEMORY_GROWTH_METRIC,
   MICROSECONDS_METRIC,
   SAMPLES,
   WALL_TIME_METRIC,
@@ -436,18 +437,6 @@ const SYSTEM_TIME_METRIC: Metric = metricWithPhrases(CPU_MICROSECONDS_METRIC, {
   columnNoun: `system time`,
   pastTenseVerb: `ran in the kernel for`,
   pastParticipleVerbPhrase: `system time spent`,
-})
-
-/**
- * How much more memory PHP's allocator had in use after the calls than before
- * them. It is negative where the calls freed more than they allocated.
- */
-const MEMORY_GROWTH_METRIC: Metric = metricWithPhrases(BYTES_METRIC, {
-  titleNoun: `memory growth`,
-  columnNoun: `memory growth`,
-  proseNoun: `memory growth`,
-  pastTenseVerb: `raised memory use by`,
-  pastParticipleVerbPhrase: `memory growth`,
 })
 
 /** How far the calls raised the highest memory use so far. */

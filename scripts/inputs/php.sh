@@ -52,7 +52,7 @@ setup_workload_dir() {
   # The profiling script is one of the sampled frames, and the manifest names
   # the sources composer dumps a classmap for, so both are copied beside the
   # workload rather than read from the repo.
-  cp "$workload_assets/composer.json" "$workload_assets/profile.php" \
+  cp "$workload_assets"/composer*.json "$workload_assets/profile.php" \
     "$workload_assets/profile-call-graph.php" "$WORKLOAD_DIR" || return 1
 
   workload_ready=1
@@ -116,8 +116,9 @@ for side in base current; do
   done
 done
 
-# XHProf runs under PHP 8.4, which names a closure by the function that defines it.
-XHPROF_IMAGE="php:8.4.28-cli-trixie"
+# XHProf and Xdebug run under PHP 8.4, which names a closure by the
+# function that defines it.
+PHP_8_4_IMAGE="php:8.4.28-cli-trixie"
 XHPROF_VERSION="2.3.10"
 XHPROF_SHA256="251aee99c2726ebc6126e1ff0bb2db6e2d5fd22056aa335e84db9f1055d59d95"
 
@@ -169,7 +170,7 @@ run_xhprof() {
     "$XHPROF_SHA256" "$dir/extension.tgz" || return 1
 
   notice "Profiling composer dump-autoload using xhprof ($side)"
-  DOCKER_IMAGE="$XHPROF_IMAGE" docker_capture "$dir" "$CALL_GRAPH_SCRIPT" \
+  DOCKER_IMAGE="$PHP_8_4_IMAGE" docker_capture "$dir" "$CALL_GRAPH_SCRIPT" \
     -v "$WORKLOAD_DIR:/mounted-workload:ro" \
     -e EXTENSION=xhprof -e EXTENSION_DIR=extension \
     -e MODES="xhprof xhprof-sampled"
@@ -190,6 +191,41 @@ run_tideways() {
     -e MODES="tideways tideways-alloc"
 }
 
+XDEBUG_VERSION="3.5.3"
+XDEBUG_SHA256="f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2d"
+
+# The path is the one the Excimer inputs record. Xdebug writes every call apart,
+# so the manifest lists only Guzzle's sources, which keeps the input small.
+XDEBUG_SCRIPT="$BUILD_EXTENSION"'
+  cp -r /mounted-workload "$WORKLOAD_DIR"
+  cd "$WORKLOAD_DIR"
+  COMPOSER=composer-guzzle.json php \
+    -d zend_extension=xdebug \
+    -d xdebug.mode=profile \
+    -d xdebug.start_with_request=yes \
+    -d xdebug.use_compression=false \
+    -d xdebug.output_dir=/out \
+    -d xdebug.profiler_output_name=xdebug.callgrind \
+    composer/bin/composer dump-autoload --optimize
+'
+
+# Composer restarts itself without Xdebug unless COMPOSER_ALLOW_XDEBUG is set.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_xdebug() {
+  local dir=$1 side=$2
+  setup_workload "$side" || return 1
+  fetch_asset "xdebug $XDEBUG_VERSION" \
+    "https://pecl.php.net/get/xdebug-$XDEBUG_VERSION.tgz" \
+    "$XDEBUG_SHA256" "$dir/extension.tgz" || return 1
+
+  notice "Profiling composer dump-autoload using xdebug ($side)"
+  DOCKER_IMAGE="$PHP_8_4_IMAGE" docker_capture "$dir" "$XDEBUG_SCRIPT" \
+    -v "$WORKLOAD_DIR:/mounted-workload:ro" \
+    -e EXTENSION_DIR=. -e WORKLOAD_DIR="$WORKLOAD_DIR" \
+    -e COMPOSER_ALLOW_XDEBUG=1 -e COMPOSER_ALLOW_SUPERUSER=1
+}
+
 for side in base current; do
   try emit "$GENERATED_INPUTS/php.xhprof.$side.xhprof" \
     copy_from_run xhprof.xhprof run_xhprof "$side"
@@ -199,6 +235,8 @@ for side in base current; do
     copy_from_run tideways.xhprof run_tideways "$side"
   try emit "$GENERATED_INPUTS/php.tideways.alloc.$side.xhprof" \
     copy_from_run tideways-alloc.xhprof run_tideways "$side"
+  try emit "$GENERATED_INPUTS/php.xdebug.$side.callgrind" \
+    copy_from_run xdebug.callgrind run_xdebug "$side"
 done
 
 verify_pairs

@@ -1,0 +1,7 @@
+{
+  "name": "profiler-md/php-workload",
+  "description": "The package composer dumps an optimized autoloader for, classmapping Guzzle's sources alone",
+  "autoload": {
+    "classmap": ["guzzle/src"]
+  }
+}

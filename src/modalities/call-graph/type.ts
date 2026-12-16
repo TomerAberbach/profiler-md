@@ -15,6 +15,13 @@ export type CallGraph = {
   metrics: Metric[]
 
   /**
+   * The name the input records for each of {@link metrics}, by which an origin
+   * overrides the metric with `OriginSpec.metric`. Absent where the format
+   * itself defines what every metric measures.
+   */
+  metricNames?: string[]
+
+  /**
    * What one unit of an arc's {@link CallGraphArc.callCount} measures, or
    * `null` when the call counts measure nothing (counts the profiler estimated
    * rather than recorded).
@@ -50,6 +57,16 @@ export type CallGraph = {
  */
 export type ArcCosts = `all-calls` | `outermost-calls` | `unrecorded`
 
+/**
+ * What each line of {@link CallGraphFunction.lineToValues} is.
+ *
+ * - `executing`: where the function was when it incurred the cost
+ * - `definition`: where the function is defined. A function with self costs at
+ *   several lines has no definition line
+ * - `unrecorded`: nothing, because the profiler writes a constant
+ */
+export type SelfCostLine = `executing` | `definition` | `unrecorded`
+
 export type CallGraphFunction = {
   /**
    * Indexed like {@link CallGraph.metrics}, as is every other array of values
@@ -67,7 +84,10 @@ export type CallGraphFunction = {
    */
   totalValues?: number[]
 
-  /** The self cost recorded at each 1-based line. */
+  /**
+   * The self cost recorded at each 1-based line, which is an executing line
+   * unless the origin's `selfCostLine` states otherwise.
+   */
   lineToValues: Map<number, number[]>
 
   /**

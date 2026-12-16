@@ -2,6 +2,7 @@ import type { Format } from '../formats/registry.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId } from '../location.ts'
 import type { SourceReferenceNormalizer } from '../location.ts'
+import type { SelfCostLine } from '../modalities/call-graph/type.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type {
   HeapSnapshotDeclaredTypeEntity,
@@ -151,6 +152,17 @@ export type OriginSpec = {
   countMetric?: (format: Format) => Metric | null | undefined
 
   /**
+   * What the values {@link format} records under {@link name} measure, or
+   * `undefined` to keep the format's own answer, for an origin that writes
+   * metric names the format's specification leaves undefined.
+   *
+   * Applies to a call graph whose parser sets `CallGraph.metricNames`.
+   *
+   * Defaults to keeping the format's metrics when omitted.
+   */
+  metric?: (name: string, format: Format) => Metric | undefined
+
+  /**
    * Returns whether this origin's runtime makes {@link entry}'s outgoing call
    * graph arcs rather than the profiled program, so the cycle analysis skips
    * them and the functions they intersperse cannot form one cycle through
@@ -265,6 +277,13 @@ export type OriginSpec = {
    * Defaults to `definition` when omitted.
    */
   functionIdentity?: FunctionIdentity
+
+  /**
+   * What the line of a function's self cost is in this origin's call graphs.
+   *
+   * Defaults to `executing` when omitted.
+   */
+  selfCostLine?: SelfCostLine
 
   /**
    * Returns the category of a trace event under this origin's naming, from the

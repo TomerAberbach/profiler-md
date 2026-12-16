@@ -44,6 +44,7 @@ import { valgrindOriginSpec } from './valgrind.ts'
 import { vernierOriginSpec } from './vernier.ts'
 import { viztracerOriginSpec } from './viztracer.ts'
 import { wasmtimeOriginSpec } from './wasmtime.ts'
+import { xdebugOriginSpec } from './xdebug.ts'
 import { xhprofOriginSpec } from './xhprof.ts'
 import { yappiOriginSpec } from './yappi.ts'
 
@@ -84,6 +85,7 @@ export const originSpecs = [
   powershellProfilerOriginSpec,
   tidewaysOriginSpec,
   xhprofOriginSpec,
+  xdebugOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,

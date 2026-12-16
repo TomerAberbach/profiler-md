@@ -387,6 +387,8 @@ Follow the requirements in `security.md` in every change.
   profiles), or a missing count
 - Where a format's origins disagree on what one count measures, the origin
   overrides the same field with `OriginSpec.countMetric`
+- Where an origin writes a metric name the format's specification leaves
+  undefined, the origin states what the metric measures with `OriginSpec.metric`
 - NEVER count what the profiler did not record. Dropping the count costs a
   column; keeping it states a rate nothing measured
 - Remove or rename a value the profiler recorded only after its source shows
