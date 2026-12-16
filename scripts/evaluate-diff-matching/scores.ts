@@ -1,9 +1,18 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { formatLineDiff } from '../helpers/line-diff.ts'
-import type { Column } from '../helpers/table.ts'
-import type { Evaluation } from './score.ts'
-import { SCORE_KINDS, scoredRows, weightedColumns } from './table.ts'
-import type { ScoreTables } from './table.ts'
+import { ratio } from '../helpers/table.ts'
+import type { Evaluation, Scores } from './score.ts'
+
+/** A kind of ground truth's evaluations by row, and what they evaluate. */
+export type ScoreTable = { rows: Map<string, Evaluation>; entities: string }
+
+export type ScoreTables = Record<TableName, ScoreTable>
+
+export type TableName = GroundTruthName | `${GroundTruthName}, ${GroupsName}`
+
+export type GroundTruthName = `same code` | `version change` | `synthetic edits`
+
+export type GroupsName = `instance groups` | `retained nodes`
 
 export const updateScores = (tables: ScoreTables): void =>
   writeFileSync(SCORES_PATH, formatScores(tables))
@@ -21,38 +30,44 @@ export const scoreProblems = (tables: ScoreTables): string[] => {
       ]
 }
 
+const SCORES_PATH = `scripts/evaluate-diff-matching/scores.txt`
+
 /**
- * Formats the exact counts of each evaluation, because a percentage rounds away
- * a few wrong pairs among many. Omits the timings, which differ per run. Tabs
- * separate the cells, because padding one to a longer cell changes every row.
+ * Formats one table of every entity's scores, one of the scores by position,
+ * and one of the executing lines' scores, each where its kind scored any.
+ *
+ * States exact counts, because a percentage rounds away a few wrong pairs among
+ * many. Tabs separate the cells, because padding one to a longer cell changes
+ * every row.
  */
-const formatScores = (tables: ScoreTables): string =>
+export const formatScores = (tables: ScoreTables): string =>
   Object.entries(tables)
     .flatMap(([name, { rows, entities }]) =>
       SCORE_KINDS.flatMap(({ suffix, counted = entities, scoresOf }) => {
-        const scored = scoredRows(rows, scoresOf)
+        // An example pair whose functions have no positions scores nothing.
+        const scored = [...rows]
+          .map(([row, evaluation]) => [row, scoresOf(evaluation)] as const)
+          .filter(([, { count }]) => count.expected > 0 || count.predicted > 0)
+          .sort(([left], [right]) => left.localeCompare(right))
         if (scored.length === 0) {
           return []
         }
-        const countColumns = [
-          [counted, `expected`],
-          [`found`, `found`],
-          [`paired`, `predicted`],
-          [`correct`, `correct`],
-        ] as const
-        const columns: Column<Evaluation>[] = [
-          ...countColumns.map(([header, count]) => ({
-            header,
-            cell: (evaluation: Evaluation) =>
-              String(scoresOf(evaluation).count[count]),
-          })),
-          ...weightedColumns(scoresOf),
-        ]
         const lines = [
-          [`example pair`, ...columns.map(({ header }) => header)],
-          ...scored.map(([row, evaluation]) => [
+          [
+            `row`,
+            counted,
+            `paired`,
+            `correct`,
+            `weighted recall`,
+            `weighted precision`,
+          ],
+          ...scored.map(([row, { count, weight }]) => [
             row,
-            ...columns.map(({ cell }) => cell(evaluation)),
+            count.expected,
+            count.predicted,
+            count.correct,
+            ratio(weight.correct, weight.expected),
+            ratio(weight.correct, weight.predicted),
           ]),
         ]
         const table = lines.map(line => line.join(`\t`)).join(`\n`)
@@ -61,4 +76,17 @@ const formatScores = (tables: ScoreTables): string =>
     )
     .join(`\n`)
 
-const SCORES_PATH = `scripts/evaluate-diff-matching/scores.txt`
+type ScoreKind = {
+  /** What a table's title ends with. */
+  suffix: string
+
+  /** What the kind counts, when it is not its evaluation's entities. */
+  counted?: string
+  scoresOf: (evaluation: Evaluation) => Scores
+}
+
+const SCORE_KINDS: ScoreKind[] = [
+  { suffix: ``, scoresOf: ({ all }) => all },
+  { suffix: `, by position`, scoresOf: ({ byPosition }) => byPosition },
+  { suffix: `, lines`, counted: `lines`, scoresOf: ({ lines }) => lines },
+]
