@@ -463,7 +463,7 @@ const unusableJsonError = (
   json: DecodedInput<unknown> | undefined,
   jsonError: unknown,
 ): unknown => {
-  // `maybeJson` also admits text starting like a bare JSON value.
+  // `maybeJson` also admits an input that starts with only whitespace.
   if (!startsJsonDocument(prefix)) {
     return undefined
   }
