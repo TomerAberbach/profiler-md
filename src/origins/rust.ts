@@ -1,3 +1,5 @@
+import type { CategoryRule } from './categorize.ts'
+import { pathCategory } from './categorize.ts'
 import type { EntryMatchRule } from './spec.ts'
 
 /**
@@ -5,7 +7,7 @@ import type { EntryMatchRule } from './spec.ts'
  * source locations, e.g.
  * `/rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/rt.rs`.
  */
-export const RUSTC_COMMIT_HASH_PATH = `rustc/[0-9a-f]{40}`
+const RUSTC_COMMIT_HASH_PATH = `rustc/[0-9a-f]{40}`
 
 // The rustc commit hash varies per toolchain build.
 const RUSTC_HASH_REGEX = new RegExp(
@@ -39,3 +41,22 @@ export const RUST_LOCATION_MATCH_RULES: readonly EntryMatchRule[] = [
   [CARGO_BUILD_HASH_REGEX, `$<prefix>$<dir>`],
   [CARGO_REGISTRY_VERSION_REGEX, `$<prefix>`],
 ]
+
+export const rustStdlibCategory: CategoryRule = entry =>
+  pathCategory(entry, `stdlib`, RUST_STDLIB_PATH)
+
+/**
+ * Rust stdlib sources come from the rustc build, under a `/rustc/` path bearing
+ * the commit hash, or from a local rustup toolchain, under a
+ * `/lib/rustlib/src/rust/` path.
+ */
+const RUST_STDLIB_PATH = new RegExp(
+  `/${RUSTC_COMMIT_HASH_PATH}/|/lib/rustlib/src/rust/`,
+  `u`,
+)
+
+export const cargoRegistryCategory: CategoryRule = entry =>
+  pathCategory(entry, `third-party`, CARGO_REGISTRY_SOURCE)
+
+/** A crate Cargo unpacked from a registry, e.g. `…/registry/src/index…/serde-1.0.0/`. */
+const CARGO_REGISTRY_SOURCE = /\/registry\/src\//u
