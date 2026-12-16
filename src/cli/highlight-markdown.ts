@@ -175,6 +175,7 @@ const FENCE_LANGUAGES: ReadonlyMap<
   [`js`, () => import(`@shikijs/langs/js`)],
   [`julia`, () => import(`@shikijs/langs/julia`)],
   [`php`, () => import(`@shikijs/langs/php`)],
+  [`powershell`, () => import(`@shikijs/langs/powershell`)],
   [`py`, () => import(`@shikijs/langs/py`)],
   [`ruby`, () => import(`@shikijs/langs/ruby`)],
   [`rust`, () => import(`@shikijs/langs/rust`)],

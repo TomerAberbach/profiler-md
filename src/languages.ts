@@ -125,6 +125,15 @@ export const languageMetas = [
     },
   ],
   [
+    `powershell`,
+    {
+      name: `PowerShell`,
+      icon: `powershell`,
+      aliases: [],
+      extensions: [`ps1`, `psm1`, `psd1`],
+    },
+  ],
+  [
     `python`,
     {
       name: `Python`,
