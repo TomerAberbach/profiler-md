@@ -44,6 +44,10 @@ const DATE = String.raw`\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[.,]\d{3}[+-]\d{4}`
  *
  * A repeated clock decorator captures its last value. That one counts from the
  * JVM's start, which a change of the system's clock leaves alone.
+ *
+ * A message has at most 5 tags. See
+ * https://github.com/openjdk/jdk/blob/jdk-27%2B35/src/hotspot/share/logging/logTag.hpp.
+ * An unbounded repeat would overflow the regex engine's stack on a long list.
  */
 const DECORATED_LINE = new RegExp(
   [
@@ -55,7 +59,7 @@ const DECORATED_LINE = new RegExp(
     String.raw`(?:\[(?<host>(?!\d+ *\]|(?:trace|debug|info|warning|error) *\])[\w.\-]+) *\])?`,
     String.raw`(?:\[\d+ *\]){0,2}`,
     String.raw`(?:\[(?<level>trace|debug|info|warning|error) *\])?`,
-    String.raw`(?:\[(?<tags>[a-z0-9_]+(?:,[a-z0-9_]+)*) *\])?`,
+    String.raw`(?:\[(?<tags>[a-z0-9_]+(?:,[a-z0-9_]+){0,4}) *\])?`,
     `(?: |$)`,
   ].join(``),
   `u`,

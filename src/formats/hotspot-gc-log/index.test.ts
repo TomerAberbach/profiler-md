@@ -61,6 +61,12 @@ describe(`matches`, () => {
     expect(hotspotGcLogFormatSpec.matches(makeGcLog([line]))).toBe(false)
   })
 
+  test(`rejects a long JSON array of numbers on one line`, () => {
+    const bytes = makeGcLog([`[${`1,`.repeat(5_000_000)}1]`])
+
+    expect(hotspotGcLogFormatSpec.matches(bytes)).toBe(false)
+  })
+
   test(`rejects prose that quotes a log`, () => {
     const bytes = makeGcLog([`The log contains:`, `[0.1s][info][gc] ${pause}`])
 
