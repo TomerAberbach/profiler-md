@@ -28,6 +28,16 @@ describe(`detection`, () => {
     ).toBe(`valgrind`)
   })
 
+  test(`the dhat parser's mode origin hint resolves to valgrind`, () => {
+    expect(
+      determineOrigin({
+        format: `dhat`,
+        entries: [relativeEntry(`main`, `/src/main.c`)],
+        hint: `valgrind`,
+      }),
+    ).toBe(`valgrind`)
+  })
+
   test(`the creator origin hint outranks an rbspy-shaped frame`, () => {
     // `<main>` is one of rbspy's markers, and a native symbol could be named
     // anything, so Valgrind's self-identification decides.
@@ -44,8 +54,77 @@ describe(`detection`, () => {
   })
 })
 
+describe(`normalizeStackFrame`, () => {
+  const { normalizeStackFrame } = valgrindOriginSpec
+
+  test.each([
+    {
+      scenario: `a function in a tool's preloaded object`,
+      frame: {
+        name: `malloc`,
+        definition: {
+          type: `file`,
+          urlOrPath: `/usr/libexec/valgrind/vgpreload_dhat-amd64-linux.so`,
+        },
+        module: `/usr/libexec/valgrind/vgpreload_dhat-amd64-linux.so`,
+      },
+    },
+    {
+      scenario: `an allocation function with Valgrind's debug information`,
+      frame: {
+        name: `malloc`,
+        definition: {
+          type: `file`,
+          urlOrPath: `coregrind/m_replacemalloc/vg_replace_malloc.c`,
+        },
+      },
+    },
+  ] as const)(`drops $scenario from a DHAT call stack`, ({ frame }) => {
+    expect(normalizeStackFrame(frame, `dhat`)).toBeNull()
+  })
+
+  test(`keeps the program's own malloc`, () => {
+    const frame = {
+      name: `malloc`,
+      definition: { type: `file`, urlOrPath: `/src/malloc.c` },
+    } as const
+
+    expect(normalizeStackFrame(frame, `dhat`)).toStrictEqual(frame)
+  })
+
+  test(`keeps a preloaded object's function in a callgrind call graph`, () => {
+    const frame = {
+      name: `malloc`,
+      module: `/usr/libexec/valgrind/vgpreload_core-amd64-linux.so`,
+    }
+
+    expect(normalizeStackFrame(frame, `callgrind`)).toStrictEqual(frame)
+  })
+})
+
 describe(`categorizeEntry`, () => {
   const { categorizeEntry } = valgrindOriginSpec
+
+  test.each([
+    `elf/dl-map-segments.h`,
+    `elf/elf/rtld.c`,
+    `include/rtld-malloc.h`,
+    `malloc/malloc/malloc.c`,
+    `sysdeps/aarch64/dl-start.S`,
+    `sysdeps/unix/sysv/linux/mmap64.c`,
+  ])(`glibc's own %s is native`, path => {
+    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(`native`)
+  })
+
+  test.each([
+    `elf/reader.c`,
+    `malloc/pool.c`,
+    `malloc.c`,
+    `sysdeps/clock.c`,
+    `/src/elf/reader.c`,
+  ])(`the program's own %s is ours`, path => {
+    expect(categorizeEntry(relativeEntry(`f`, path))).toBe(`ours`)
+  })
 
   // `below main` names where the frame is on the stack rather than what the
   // code is, so it categorizes by location like any other frame.

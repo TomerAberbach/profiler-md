@@ -42,8 +42,11 @@ version change
 
 example pair	functions	found	paired	correct	weighted recall	weighted precision
 c.valgrind.callgrind	524	524	524	524	100.0%	100.0%
+c.valgrind.copy.dhat.json	35	35	35	35	100.0%	100.0%
+c.valgrind.dhat.json	101	101	101	101	100.0%	100.0%
 cpp.gperftools.cpu.pprof	30	30	30	30	100.0%	100.0%
 cpp.gperftools.heap.pprof	8	8	8	8	100.0%	100.0%
+cpp.valgrind.dhat.json	26	26	26	26	100.0%	100.0%
 fortran.gperftools.cpu.pprof	238	238	239	238	100.0%	99.9%
 fortran.gperftools.heap.pprof	91	91	93	91	100.0%	99.8%
 javascript.bun.cpuprofile	1677	1676	1676	1676	100.0%	100.0%
@@ -81,6 +84,8 @@ ruby.rbspy.cpu.callgrind	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.collapsed	544	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.pprof	570	570	570	570	100.0%	100.0%
 ruby.rbspy.cpu.speedscope.json	570	570	570	570	100.0%	100.0%
+rust.dhat-rs.ad-hoc.dhat.json	30	30	30	30	100.0%	100.0%
+rust.dhat-rs.heap.dhat.json	167	167	167	167	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	68	68	68	68	100.0%	100.0%
 swift.gperftools.cpu.pprof	514	514	515	514	100.0%	100.0%
 swift.gperftools.heap.pprof	352	352	352	352	100.0%	100.0%
@@ -148,6 +153,7 @@ ruby.rbspy.cpu.callgrind	549	545	545	545	99.4%	100.0%
 ruby.rbspy.cpu.collapsed	95	92	92	92	94.7%	100.0%
 ruby.rbspy.cpu.pprof	104	101	101	101	95.1%	100.0%
 ruby.rbspy.cpu.speedscope.json	104	101	101	101	95.1%	100.0%
+rust.dhat-rs.heap.dhat.json	3	3	3	3	100.0%	100.0%
 rust.pprof-rs.cpu.pprof	14	12	12	12	97.9%	100.0%
 swift.gperftools.cpu.pprof	149	146	146	146	99.7%	100.0%
 zig.gperftools.cpu.pprof	214	197	200	197	98.0%	99.9%

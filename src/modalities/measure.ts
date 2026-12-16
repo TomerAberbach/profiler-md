@@ -153,7 +153,7 @@ const formatProseCountArrow = (
 ): Phrase => {
   const unit = proseUnitOf(metric)
   return typeof unit === `string`
-    ? formatCountArrow(base, current, unit)
+    ? formatCountArrow(base, current, unit, metric.proseUnitPlural)
     : phrasing`${formatArrow(formatCount(base), formatCount(current))} ${unit}`
 }
 
@@ -167,7 +167,7 @@ export const formatProseCount = (
 ): Phrase => {
   const unit = proseUnitOf(metric)
   return typeof unit === `string`
-    ? formatCount(count, unit)
+    ? formatCount(count, unit, metric.proseUnitPlural)
     : phrasing`${formatCount(count)} ${unit}`
 }
 

@@ -3,6 +3,7 @@ import { bunOriginSpec } from './bun.ts'
 import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
 import { denoOriginSpec } from './deno.ts'
+import { dhatRsOriginSpec } from './dhat-rs.ts'
 import { dotnetTraceOriginSpec } from './dotnet-trace.ts'
 import { eflambeOriginSpec } from './eflambe.ts'
 import { excimerOriginSpec } from './excimer.ts'
@@ -67,6 +68,7 @@ export const originSpecs = [
   clangOriginSpec,
   tscOriginSpec,
   valgrindOriginSpec,
+  dhatRsOriginSpec,
   memrayOriginSpec,
   ghcOriginSpec,
   simpleperfOriginSpec,

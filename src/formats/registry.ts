@@ -1,5 +1,6 @@
 import { callgrindFormatSpec } from './callgrind/index.ts'
 import { collapsedFormatSpec } from './collapsed/index.ts'
+import { dhatFormatSpec } from './dhat/index.ts'
 import { ghcEventlogFormatSpec } from './ghc/eventlog/index.ts'
 import { ghcJsonProfileFormatSpec } from './ghc/json-profile/index.ts'
 import { hotspotGcLogFormatSpec } from './hotspot-gc-log/index.ts'
@@ -30,6 +31,7 @@ export const formatSpecs = [
   // `CardTable entry size: 512`.
   hotspotGcLogFormatSpec,
   collapsedFormatSpec,
+  dhatFormatSpec,
   ghcEventlogFormatSpec,
   ghcJsonProfileFormatSpec,
   hprofFormatSpec,

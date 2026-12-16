@@ -1,0 +1,67 @@
+{"dhatFileVersion":2
+,"mode":"heap","verb":"Allocated"
+,"bklt":true,"bkacc":true
+,"tu":"instrs","Mtu":"Minstr"
+,"tuth":500
+,"cmd":"/tmp/binary"
+,"pid":3696
+,"te":8136234137
+,"tg":8136205514
+,"pps":
+ [{"tb":72704,"tbk":1
+  ,"tl":8134773702
+  ,"mb":72704,"mbk":1
+  ,"gb":72704,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":16
+  ,"fs":[1,2,3,4,5,6]
+  }
+ ,{"tb":8192,"tbk":1
+  ,"tl":8134758751
+  ,"mb":8192,"mbk":1
+  ,"gb":8192,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":4000,"wb":8000
+  ,"fs":[7,8,9,10,11,12]
+  }
+ ,{"tb":116788890,"tbk":1500000
+  ,"tl":1023540501783
+  ,"mb":18388,"mbk":251
+  ,"gb":18388,"gbk":251
+  ,"eb":0,"ebk":0
+  ,"rb":0,"wb":116788890
+  ,"fs":[7,13,14,15,16,17,18]
+  }
+ ,{"tb":8846000,"tbk":498000
+  ,"tl":2420334000
+  ,"mb":0,"mbk":0
+  ,"gb":19,"gbk":1
+  ,"eb":0,"ebk":0
+  ,"rb":8348000,"wb":8846000
+  ,"fs":[7,13,14,15,16,19,20]
+  }
+ ]
+,"ftbl":
+ ["[root]"
+ ,"0x48850C8: malloc (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x495E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)"
+ ,"0x4004537: call_init (elf/./elf/dl-init.c:74)"
+ ,"0x4004537: call_init (elf/./elf/dl-init.c:26)"
+ ,"0x4004643: _dl_init (elf/./elf/dl-init.c:121)"
+ ,"0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)"
+ ,"0x4885828: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_dhat-arm64-linux.so)"
+ ,"0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)"
+ ,"0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)"
+ ,"0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)"
+ ,"0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)"
+ ,"0x10998F: main (/out/profile.cpp:27)"
+ ,"0x10D0D7: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)"
+ ,"0x10D0D7: basic_string (/usr/include/c++/12/bits/basic_string.h:620)"
+ ,"0x10D0D7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v11::to_string<500ul>(fmt::v11::basic_memory_buffer<char, 500ul, fmt::v11::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:886)"
+ ,"0x11A107: fmt::v11::vformat[abi:cxx11](fmt::v11::basic_string_view<char>, fmt::v11::basic_format_args<fmt::v11::context>) (/src/fmt/include/fmt/format-inl.h:1447)"
+ ,"0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4200)"
+ ,"0x109AB3: main (/out/profile.cpp:34)"
+ ,"0x109A6B: format<char const* const&, int&> (/src/fmt/include/fmt/format.h:4200)"
+ ,"0x109A6B: main (/out/profile.cpp:34)"
+ ]
+}

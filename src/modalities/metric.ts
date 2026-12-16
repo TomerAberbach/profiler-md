@@ -31,6 +31,9 @@ export type Metric = (
        * event its verb already names, use `time` → "slept 84 times".
        */
       proseUnit: string
+
+      /** The plural of {@link proseUnit}, where the profiler states it. */
+      proseUnitPlural?: string
     }
 ) & {
   phrases: MetricPhrases
@@ -88,6 +91,9 @@ type CountMetricOptions = {
    * improves as it grows.
    */
   improvement: MetricImprovement
+
+  /** The plural of the noun, where the profiler states it. */
+  plural?: string
 }
 
 /**
@@ -100,12 +106,13 @@ type CountMetricOptions = {
  */
 export const countMetricOf = (
   noun: string,
-  { improvement }: CountMetricOptions,
+  { improvement, plural: statedPlural }: CountMetricOptions,
 ): CountMetric => {
-  const plural = plur(noun, 2)
+  const plural = statedPlural ?? plur(noun, 2)
   return {
     type: `count`,
     proseUnit: noun,
+    ...(statedPlural !== undefined && { proseUnitPlural: statedPlural }),
     improvement,
     phrases: {
       titleNoun: noun,
