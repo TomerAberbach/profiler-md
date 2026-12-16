@@ -1,3 +1,4 @@
+import { capitalizeFirst } from '../helpers/format.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import type { EntryCategory } from './registry.ts'
 
@@ -110,45 +111,16 @@ const shareOf = (value: number, total: number): number =>
   total > 0 ? Math.abs(value) / total : 0
 
 /**
- * Spells out the abbreviations and run-together words a reader would otherwise
- * expand. Categories that several modalities define share a name.
+ * The category's name as a reader sees it: its ID in words, or the name in
+ * {@link CATEGORY_NAMES} where the ID abbreviates it or needs its hyphen.
  */
 export const formatCategory = (category: EntryCategory): string =>
-  CATEGORY_NAMES[category]
+  CATEGORY_NAMES[category] ?? capitalizeFirst(category.replaceAll(`-`, ` `))
 
-const CATEGORY_NAMES: Record<EntryCategory, string> = {
-  ours: `Ours`,
+const CATEGORY_NAMES: Partial<Record<EntryCategory, string>> = {
   'third-party': `Third-party`,
   stdlib: `Standard library`,
-  native: `Native`,
-  unknown: `Unknown`,
-  'garbage-collector': `Garbage collector`,
-  compiler: `Compiler`,
   jit: `JIT`,
-  kernel: `Kernel`,
-  idle: `Idle`,
-  object: `Object`,
-  array: `Array`,
-  string: `String`,
-  'concatenated-string': `Concatenated string`,
-  'sliced-string': `Sliced string`,
-  function: `Function`,
-  code: `Code`,
   regexp: `Regular expression`,
-  number: `Number`,
-  'big-number': `Big number`,
-  symbol: `Symbol`,
-  'object-shape': `Object shape`,
-  internal: `Internal`,
-  synthetic: `Synthetic`,
-  script: `Script`,
-  parsing: `Parsing`,
-  compilation: `Compilation`,
-  'garbage-collection-pause': `Garbage collection pause`,
-  'garbage-collection': `Garbage collection`,
-  style: `Style`,
-  layout: `Layout`,
-  paint: `Paint`,
   io: `I/O`,
-  other: `Other`,
 }
