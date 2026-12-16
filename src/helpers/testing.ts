@@ -64,13 +64,17 @@ export const lz4FrameOf = (
  * A growable buffer of bytes written for a test.
  *
  * It encodes the parts binary formats share: single bytes, byte runs,
- * little-endian unsigned 32-bit integers, and unsigned LEB128. A format's
- * writer wraps it and adds the remaining integer widths, endianness, and
- * record framing its own encoding uses.
+ * little-endian unsigned integers, and unsigned LEB128. A format's writer
+ * extends it with the remaining integer widths, endianness, and record framing
+ * its own encoding uses.
  */
 export class ByteBuffer {
   readonly #bytes = new DynamicTypedArray(new Uint8Array(1024))
   #length = 0
+
+  public get length(): number {
+    return this.#length
+  }
 
   public byte(value: number): void {
     this.#bytes.ensureCapacity(this.#length + 1)[this.#length++] = value & 0xff
@@ -88,6 +92,12 @@ export class ByteBuffer {
     for (let shift = 0; shift < 32; shift += 8) {
       this.byte((value >>> shift) & 0xff)
     }
+  }
+
+  /** Writes a little-endian 64-bit integer. */
+  public uint64(value: number): void {
+    this.uint32(value % 2 ** 32)
+    this.uint32(Math.floor(value / 2 ** 32))
   }
 
   /** Writes an unsigned LEB128 integer. */

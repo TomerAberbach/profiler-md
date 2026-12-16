@@ -1,3 +1,4 @@
+import { ByteCursor, ByteCursorEndError } from '../../helpers/byte-cursor.ts'
 import { concatUint8Arrays, streamChunks } from '../../helpers/bytes.ts'
 import { HASH_SEED, HashInterner, mixHash } from '../../helpers/intern.ts'
 import { totalObservations } from '../../modalities/call-stack-profile/index.ts'
@@ -62,7 +63,7 @@ export const parseMemrayAsync = async (
  */
 class MemrayParser {
   readonly #recordTally: RecordTally
-  readonly #reader = new ByteReader()
+  #reader = new ByteCursor(new Uint8Array(0))
   #capture: Capture | undefined
   /** How the records ended, after which the rest is ignored. */
   #recordsEnd: RecordsEnd | undefined
@@ -76,8 +77,13 @@ class MemrayParser {
       return
     }
 
-    const reader = this.#reader
-    reader.append(bytes)
+    const { bytes: buffered, offset, remaining } = this.#reader
+    const reader = new ByteCursor(
+      remaining === 0
+        ? bytes
+        : concatUint8Arrays([buffered.subarray(offset), bytes]),
+    )
+    this.#reader = reader
     while (true) {
       const start = reader.offset
       try {
@@ -90,8 +96,8 @@ class MemrayParser {
           return
         }
       } catch (error) {
-        if (error instanceof InputExhaustedError) {
-          reader.rewind(start)
+        if (error instanceof ByteCursorEndError) {
+          reader.seek(start, reader.bytes.length)
           return
         }
         throw error
@@ -178,9 +184,9 @@ type MemrayHeader = {
   skippedFramesOnMainThread: number
 }
 
-const readHeader = (reader: ByteReader): MemrayHeader => {
+const readHeader = (reader: ByteCursor): MemrayHeader => {
   for (const byte of MEMRAY_MAGIC) {
-    if (reader.byte() !== byte) {
+    if (reader.uint8() !== byte) {
       throw new FormatParseError(`missing magic`)
     }
   }
@@ -193,17 +199,17 @@ const readHeader = (reader: ByteReader): MemrayHeader => {
   }
 
   const pythonVersion = reader.int32()
-  const nativeTraces = reader.byte() !== 0
+  const nativeTraces = reader.uint8() !== 0
   const fileFormat = readFileFormat(reader)
 
   reader.skip(16) // Allocation and frame counts
-  const startTime = reader.uint64()
-  const endTime = reader.uint64()
+  const startTime = reader.int64()
+  const endTime = reader.int64()
 
-  reader.string() // Command line
+  reader.nullTerminatedUtf8() // Command line
   reader.skip(4) // PID
-  const mainThreadId = reader.uint64()
-  const skippedFramesOnMainThread = reader.uint64()
+  const mainThreadId = reader.int64()
+  const skippedFramesOnMainThread = reader.int64()
   reader.skip(1) // Python allocator
   reader.skip(1) // Whether Python allocators were traced
   reader.skip(1) // Whether object lifetimes were tracked
@@ -227,17 +233,17 @@ const readHeader = (reader: ByteReader): MemrayHeader => {
  * then the site-packages directories and the `sys.path` entries, each list
  * terminated by an empty string. Only memray's reporters read them.
  */
-const skipSearchPaths = (reader: ByteReader): void => {
-  reader.string() // Install destination
+const skipSearchPaths = (reader: ByteCursor): void => {
+  reader.nullTerminatedUtf8() // Install destination
   for (let list = 0; list < 2; list++) {
-    while (reader.string() !== ``) {
+    while (reader.nullTerminatedUtf8() !== ``) {
       // Advance to the empty string terminating the list.
     }
   }
 }
 
-const readFileFormat = (reader: ByteReader): FileFormat => {
-  const fileFormat = reader.byte()
+const readFileFormat = (reader: ByteCursor): FileFormat => {
+  const fileFormat = reader.uint8()
   switch (fileFormat) {
     case FILE_FORMAT_ALL_ALLOCATIONS:
       return `all-allocations`
@@ -407,8 +413,8 @@ class Capture {
    * Reads everything the record holds before changing any state, so that a
    * record the input cuts short can be read again whole.
    */
-  public readRecord(reader: ByteReader): RecordsEnd | undefined {
-    const token = reader.byte()
+  public readRecord(reader: ByteCursor): RecordsEnd | undefined {
+    const token = reader.uint8()
     return this.#header.fileFormat === `aggregated`
       ? this.#readAggregatedRecord(reader, token)
       : this.#readAllocationsRecord(reader, token)
@@ -451,7 +457,7 @@ class Capture {
   }
 
   #readAllocationsRecord(
-    reader: ByteReader,
+    reader: ByteCursor,
     token: number,
   ): RecordsEnd | undefined {
     // A record type that packs flags into its discriminator claims every byte
@@ -461,8 +467,8 @@ class Capture {
     if (token & RECORD_ALLOCATION) {
       this.#readAllocation(reader, token & 0x7f)
     } else if (token & RECORD_FRAME_PUSH) {
-      const codeObjectId = reader.varint()
-      const instructionOffset = reader.signedVarint()
+      const codeObjectId = reader.varInt64()
+      const instructionOffset = readSignedVarint(reader)
       this.#pushFrame(codeObjectId, instructionOffset)
     } else if (token & RECORD_OBJECT) {
       this.#readObject(reader, token & 0x1f)
@@ -471,8 +477,8 @@ class Capture {
     } else if (token === RECORD_TRAILER || token === 0) {
       return token === RECORD_TRAILER ? `trailer` : `zero fill`
     } else if (token === RECORD_MEMORY) {
-      reader.varint() // Resident bytes
-      reader.varint() // Milliseconds since tracking started
+      reader.varInt64() // Resident bytes
+      reader.varInt64() // Milliseconds since tracking started
     } else {
       this.#readSharedRecord(reader, token)
     }
@@ -485,7 +491,7 @@ class Capture {
    * behind them.
    */
   #readAggregatedRecord(
-    reader: ByteReader,
+    reader: ByteCursor,
     recordType: number,
   ): RecordsEnd | undefined {
     switch (recordType) {
@@ -501,15 +507,15 @@ class Capture {
         this.#readAggregatedAllocation(reader)
         break
       case AGGREGATED_PYTHON_TRACE_INDEX: {
-        const frame = reader.varint()
-        const parent = reader.varint()
+        const frame = reader.varInt64()
+        const parent = reader.varInt64()
         this.#stackTree.addStack(parent, frame)
         break
       }
       case AGGREGATED_PYTHON_FRAME_INDEX: {
-        reader.varint() // The frame's own index, which is its position here
-        const codeObjectId = reader.varint()
-        const instructionOffset = reader.signedVarint()
+        reader.varInt64() // The frame's own index, which is its position here
+        const codeObjectId = reader.varInt64()
+        const instructionOffset = readSignedVarint(reader)
         reader.skip(1) // Whether the frame is an entry frame
         this.#stackTree.addFrame({ codeObjectId, instructionOffset })
         break
@@ -517,9 +523,9 @@ class Capture {
       case AGGREGATED_SURVIVING_OBJECT:
         // An object still alive when tracking ended, written only under
         // `--track-object-lifetimes`.
-        reader.varint() // Its address
+        reader.varInt64() // Its address
         if (this.#header.nativeTraces) {
-          reader.varint() // The native frame it was created in
+          reader.varInt64() // The native frame it was created in
         }
         break
       default:
@@ -529,16 +535,16 @@ class Capture {
   }
 
   /** Reads a record encoded the same way in both capture file formats. */
-  #readSharedRecord(reader: ByteReader, recordType: number): void {
+  #readSharedRecord(reader: ByteCursor, recordType: number): void {
     switch (recordType) {
       case RECORD_CODE_OBJECT: {
-        const id = reader.varint()
-        const functionName = reader.string()
-        const filename = reader.string()
-        const firstLineNumberDelta = reader.signedVarint()
+        const id = reader.varInt64()
+        const functionName = reader.nullTerminatedUtf8()
+        const filename = reader.nullTerminatedUtf8()
+        const firstLineNumberDelta = readSignedVarint(reader)
         // A copy, since the buffer the view is of is released as reading
         // moves on.
-        const lineTable = new Uint8Array(reader.bytes(reader.varint()))
+        const lineTable = new Uint8Array(reader.take(reader.varInt64()))
 
         this.#lastFirstLineNumber += firstLineNumberDelta
         this.#codeObjects.set(id, {
@@ -552,42 +558,42 @@ class Capture {
       case RECORD_NATIVE_TRACE_INDEX:
         // A native frame's instruction pointer and ID, both deltas against the
         // last one, and both unresolvable without the traced binaries.
-        reader.signedVarint()
-        reader.signedVarint()
+        readSignedVarint(reader)
+        readSignedVarint(reader)
         break
       case RECORD_MEMORY_MAP_START:
         break
       case RECORD_SEGMENT_HEADER: {
-        reader.string() // The mapped file's name
-        const segmentCount = reader.varint()
+        reader.nullTerminatedUtf8() // The mapped file's name
+        const segmentCount = reader.varInt64()
         reader.skip(8) // The address the file is mapped at
         for (let index = 0; index < segmentCount; index++) {
-          if (reader.byte() !== RECORD_SEGMENT) {
+          if (reader.uint8() !== RECORD_SEGMENT) {
             throw new FormatParseError(`expected a segment record`)
           }
           reader.skip(8) // Virtual address
-          reader.varint() // Size in memory
+          reader.varInt64() // Size in memory
         }
         break
       }
       case RECORD_THREAD:
-        reader.string()
+        reader.nullTerminatedUtf8()
         break
       case RECORD_CONTEXT_SWITCH:
-        this.#switchToThread(reader.uint64())
+        this.#switchToThread(reader.int64())
         break
       default:
         throw new FormatParseError(`unknown record type, got: ${recordType}`)
     }
   }
 
-  #readAllocation(reader: ByteReader, flags: number): void {
+  #readAllocation(reader: ByteCursor, flags: number): void {
     const cacheIndex = (flags >> 3) & 0x0f
     const address = this.#readAddress(reader, cacheIndex)
 
     let allocator = flags & 0x07
     if (allocator === 0) {
-      allocator = reader.byte()
+      allocator = reader.uint8()
       // The allocator decides whether a size follows, so the rest of the
       // capture is unreadable past one the parser doesn't know.
       if (allocator < ALLOCATOR_PYMALLOC_FREE || allocator > ALLOCATOR_MUNMAP) {
@@ -597,9 +603,9 @@ class Capture {
 
     const simpleDeallocation = isSimpleDeallocator(allocator)
     if (this.#header.nativeTraces && !simpleDeallocation) {
-      reader.signedVarint() // The native frame the allocation came from
+      readSignedVarint(reader) // The native frame the allocation came from
     }
-    const size = simpleDeallocation ? 0 : reader.varint()
+    const size = simpleDeallocation ? 0 : reader.varInt64()
 
     // Only a record naming its address in full changes the cache and the
     // delta base, so the records after one naming an unfilled slot still
@@ -623,11 +629,11 @@ class Capture {
    * cache, so it is read for the cache's sake even though the profile ignores
    * tracked objects.
    */
-  #readObject(reader: ByteReader, flags: number): void {
+  #readObject(reader: ByteCursor, flags: number): void {
     const cacheIndex = (flags >> 1) & 0x0f
     const address = this.#readAddress(reader, cacheIndex)
     if (this.#header.nativeTraces && (flags & 1) !== 0) {
-      reader.signedVarint() // The native frame the object was created in
+      readSignedVarint(reader) // The native frame the object was created in
     }
     if (address !== undefined) {
       this.#cacheAddress(cacheIndex, address)
@@ -645,9 +651,9 @@ class Capture {
    *   filled, which a capture truncated or corrupted before this record leaves
    *   behind.
    */
-  #readAddress(reader: ByteReader, cacheIndex: number): number | undefined {
+  #readAddress(reader: ByteCursor, cacheIndex: number): number | undefined {
     if (cacheIndex === UNCACHED_ADDRESS) {
-      return (this.#lastDataPointer + reader.signedVarint()) * 8
+      return (this.#lastDataPointer + readSignedVarint(reader)) * 8
     }
 
     return cacheIndex < this.#cachedAddressCount
@@ -667,16 +673,16 @@ class Capture {
     this.#cachedAddressCount = Math.min(this.#cachedAddressCount + 1, 15)
   }
 
-  #readAggregatedAllocation(reader: ByteReader): void {
-    const threadId = reader.uint64()
+  #readAggregatedAllocation(reader: ByteCursor): void {
+    const threadId = reader.int64()
     reader.skip(8) // The allocator, and the padding aligning what follows
     reader.skip(8) // Native frame ID
-    const stack = reader.uint64()
+    const stack = reader.int64()
     reader.skip(8) // Native segment generation
-    const peakCount = reader.uint64()
-    const leakedCount = reader.uint64()
-    const peakBytes = reader.uint64()
-    const leakedBytes = reader.uint64()
+    const peakCount = reader.int64()
+    const leakedCount = reader.int64()
+    const peakBytes = reader.int64()
+    const leakedBytes = reader.int64()
 
     if (threadId === this.#header.mainThreadId) {
       this.#mainThreadStacks.add(stack)
@@ -1456,122 +1462,9 @@ const lineNumberFromLineDeltas = (
   return line
 }
 
-/**
- * A cursor over a capture's bytes, which arrive in chunks.
- *
- * A read past the buffered bytes throws {@link InputExhaustedError}, for the caller
- * to {@link rewind} and retry once more bytes are appended.
- */
-class ByteReader {
-  #bytes: Uint8Array = new Uint8Array(0)
-  #view = new DataView(this.#bytes.buffer)
-  readonly #decoder = new TextDecoder()
-  #offset = 0
-
-  public get offset(): number {
-    return this.#offset
-  }
-
-  public get remaining(): number {
-    return this.#bytes.length - this.#offset
-  }
-
-  /**
-   * Appends {@link bytes} after the unread ones, dropping the read ones. The
-   * offset is then relative to the unread bytes, so rewind only to an offset
-   * taken since the last append.
-   */
-  public append(bytes: Uint8Array): void {
-    const unread = this.#bytes.subarray(this.#offset)
-    this.#bytes =
-      unread.length === 0 ? bytes : concatUint8Arrays([unread, bytes])
-    this.#view = new DataView(
-      this.#bytes.buffer,
-      this.#bytes.byteOffset,
-      this.#bytes.byteLength,
-    )
-    this.#offset = 0
-  }
-
-  public rewind(offset: number): void {
-    this.#offset = offset
-  }
-
-  public byte(): number {
-    this.#require(1)
-    return this.#bytes[this.#offset++]!
-  }
-
-  public int32(): number {
-    this.#require(4)
-    const value = this.#view.getInt32(this.#offset, true)
-    this.#offset += 4
-    return value
-  }
-
-  /**
-   * Reads an unsigned 64-bit integer as two halves, staying exact for every
-   * value a capture holds and avoiding a `BigInt` per read.
-   */
-  public uint64(): number {
-    this.#require(8)
-    const low = this.#view.getUint32(this.#offset, true)
-    const high = this.#view.getUint32(this.#offset + 4, true)
-    this.#offset += 8
-    return high * 0x1_00_00_00_00 + low
-  }
-
-  public varint(): number {
-    let value = 0
-    let scale = 1
-    while (true) {
-      const byte = this.byte()
-      value += (byte & 0x7f) * scale
-      if ((byte & 0x80) === 0) {
-        return value
-      }
-      scale *= 128
-    }
-  }
-
-  /** Reads a zigzag-encoded varint, which folds a sign into the low bit. */
-  public signedVarint(): number {
-    const value = this.varint()
-    const half = Math.floor(value / 2)
-    return value % 2 === 0 ? half : -(half + 1)
-  }
-
-  /** Reads a null-terminated string. */
-  public string(): string {
-    const start = this.#offset
-    while (this.byte() !== 0) {
-      // Advance to the terminator.
-    }
-    return this.#decoder.decode(this.#bytes.subarray(start, this.#offset - 1))
-  }
-
-  /** Reads {@link count} bytes as a view, valid until the next append. */
-  public bytes(count: number): Uint8Array {
-    const start = this.#offset
-    this.skip(count)
-    return this.#bytes.subarray(start, this.#offset)
-  }
-
-  public skip(count: number): void {
-    this.#require(count)
-    this.#offset += count
-  }
-
-  #require(count: number): void {
-    if (this.#offset + count > this.#bytes.length) {
-      throw new InputExhaustedError()
-    }
-  }
-}
-
-class InputExhaustedError extends Error {
-  public constructor() {
-    super(`input exhausted`)
-    this.name = `InputExhaustedError`
-  }
+/** Reads a zigzag-encoded varint, which folds a sign into the low bit. */
+const readSignedVarint = (cursor: ByteCursor): number => {
+  const value = cursor.varInt64()
+  const half = Math.floor(value / 2)
+  return value % 2 === 0 ? half : -(half + 1)
 }

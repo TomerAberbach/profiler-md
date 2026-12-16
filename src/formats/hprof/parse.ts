@@ -842,7 +842,6 @@ const addInstanceReferences = (
   const { ordinalOf } = nodes
 
   const fields = flattenedFieldsOf(
-    dump,
     nodes,
     ordinalOf.get(readId(body + idSize + 4)),
   )
@@ -1012,8 +1011,8 @@ function* heapSnapshotNodes(
   nodes: Nodes,
   names: NodeNames,
 ): Iterable<HeapSnapshotNode> {
-  const { bytes, idSize, readId } = dump
-  const { nodeCount, recordOffsets, ordinalOf } = nodes
+  const { bytes } = dump
+  const { nodeCount, recordOffsets } = nodes
 
   yield {}
 
@@ -1025,9 +1024,7 @@ function* heapSnapshotNodes(
       name:
         tag === HPROF_GC_CLASS_DUMP
           ? CLASS_CONSTRUCTOR_NAME
-          : tag === HPROF_GC_INSTANCE_DUMP
-            ? names.classNameOf(ordinalOf.get(readId(body + idSize + 4)))
-            : names.labelOf(ordinal),
+          : names.labelOf(ordinal),
     }
   }
 }
@@ -1122,7 +1119,6 @@ const instanceFieldEdge = (
   const { ordinalOf } = nodes
 
   const fields = flattenedFieldsOf(
-    dump,
     nodes,
     ordinalOf.get(readId(body + idSize + 4)),
   )
@@ -1144,7 +1140,6 @@ const instanceFieldEdge = (
  * missing layout is what says how wide they are.
  */
 const flattenedFieldsOf = (
-  dump: Dump,
   nodes: Nodes,
   classOrdinal: number,
 ): FlattenedFields => {
@@ -1162,7 +1157,7 @@ const flattenedFieldsOf = (
   const superFields =
     superObjectId === 0
       ? NO_SUPERCLASS_FIELDS
-      : flattenedFieldsOf(dump, nodes, nodes.ordinalOf.get(superObjectId))
+      : flattenedFieldsOf(nodes, nodes.ordinalOf.get(superObjectId))
   const { fieldNameStringIds, fieldTypes } = dumpedClass
   const nameStringIds = new Float64Array(
     fieldNameStringIds.length + superFields.nameStringIds.length,

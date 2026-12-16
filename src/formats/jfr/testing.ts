@@ -229,11 +229,11 @@ export const makeJfr = ({
 
   // Constant pool event.
   const pool = new ByteWriter()
-  pool.varint(0) // Start time
-  pool.varint(0) // Duration
-  pool.varint(0) // Delta
+  pool.leb128(0) // Start time
+  pool.leb128(0) // Duration
+  pool.leb128(0) // Delta
   pool.byte(0) // Flush flags
-  pool.varint(
+  pool.leb128(
     6 +
       emptyUnknownPools.length +
       (doublingTypes ? 1 : 0) +
@@ -242,91 +242,91 @@ export const makeJfr = ({
   ) // Pool count
 
   for (const typeId of emptyUnknownPools) {
-    pool.varint(typeId)
-    pool.varint(0)
+    pool.leb128(typeId)
+    pool.leb128(0)
   }
 
-  pool.varint(SYMBOL)
-  pool.varint(symbolKeys.size + (unknownStringEncoding ? 1 : 0))
+  pool.leb128(SYMBOL)
+  pool.leb128(symbolKeys.size + (unknownStringEncoding ? 1 : 0))
   for (const [string, key] of symbolKeys) {
-    pool.varint(key)
+    pool.leb128(key)
     pool.string(string)
   }
   if (unknownStringEncoding) {
-    pool.varint(symbolKeys.size + 1)
+    pool.leb128(symbolKeys.size + 1)
     pool.byte(9) // Encoding
   }
 
-  pool.varint(CLASS)
-  pool.varint(classes.size)
+  pool.leb128(CLASS)
+  pool.leb128(classes.size)
   for (const [className, { key }] of classes) {
-    pool.varint(key)
-    pool.varint(symbolKey(className)) // Name symbol reference
-    pool.varint(key) // Package reference
+    pool.leb128(key)
+    pool.leb128(symbolKey(className)) // Name symbol reference
+    pool.leb128(key) // Package reference
   }
 
   // Each class has its own package and module, which share its key.
-  pool.varint(PACKAGE)
-  pool.varint(classes.size)
+  pool.leb128(PACKAGE)
+  pool.leb128(classes.size)
   for (const { key } of classes.values()) {
-    pool.varint(key)
-    pool.varint(key) // Module reference
+    pool.leb128(key)
+    pool.leb128(key) // Module reference
   }
 
-  pool.varint(MODULE)
-  pool.varint(classes.size)
+  pool.leb128(MODULE)
+  pool.leb128(classes.size)
   for (const { key, module } of classes.values()) {
-    pool.varint(key)
-    pool.varint(symbolKey(module)) // Name symbol reference
+    pool.leb128(key)
+    pool.leb128(symbolKey(module)) // Name symbol reference
   }
 
-  pool.varint(METHOD)
-  pool.varint(methodEntries.length)
+  pool.leb128(METHOD)
+  pool.leb128(methodEntries.length)
   for (const { key, classKey, nameKey, descriptorKey } of methodEntries) {
-    pool.varint(key)
-    pool.varint(classKey)
-    pool.varint(nameKey)
-    pool.varint(descriptorKey)
+    pool.leb128(key)
+    pool.leb128(classKey)
+    pool.leb128(nameKey)
+    pool.leb128(descriptorKey)
   }
 
-  pool.varint(STACK_TRACE)
-  pool.varint(stackTraces.length)
+  pool.leb128(STACK_TRACE)
+  pool.leb128(stackTraces.length)
   for (const [index, { frames, truncated }] of stackTraces.entries()) {
-    pool.varint(index + 1)
+    pool.leb128(index + 1)
     if (!untruncatableStackTraces) {
       pool.byte(truncated ? 1 : 0)
     }
-    pool.varint(frames.length + (overlongStackTraces.includes(index) ? 1 : 0))
+    pool.leb128(frames.length + (overlongStackTraces.includes(index) ? 1 : 0))
     for (const { method, line = 0xff_ff_ff_ff } of frames) {
-      pool.varint(method + 1) // Method key
+      pool.leb128(method + 1) // Method key
       // Line number, or -1 (as an unsigned 32-bit int) when unknown.
-      pool.varint(line)
+      pool.leb128(line)
       if (unrecognizedFrameLayout) {
-        pool.varint(0) // Empty `tags` array
+        pool.leb128(0) // Empty `tags` array
       }
     }
   }
 
   if (doublingTypes) {
-    pool.varint(FIRST_DOUBLING_TYPE)
-    pool.varint(1)
-    pool.varint(1) // Key
+    pool.leb128(FIRST_DOUBLING_TYPE)
+    pool.leb128(1)
+    pool.leb128(1) // Key
   }
 
   if (emptyElementArrays > 0) {
-    pool.varint(EMPTY_ELEMENT_ARRAY)
-    pool.varint(emptyElementArrays)
+    pool.leb128(EMPTY_ELEMENT_ARRAY)
+    pool.leb128(emptyElementArrays)
     for (let index = 0; index < emptyElementArrays; index++) {
-      pool.varint(index)
+      pool.leb128(index)
       // A key and a length are at least two bytes.
-      pool.varint(2 * (emptyElementArrays - index - 1))
+      pool.leb128(2 * (emptyElementArrays - index - 1))
     }
   }
 
   if (overlongEmptyPool) {
-    pool.varint(EMPTY)
-    pool.varint(2 ** 31)
-    pool.varint(1) // Key
+    pool.leb128(EMPTY)
+    pool.leb128(2 ** 31)
+    pool.leb128(1) // Key
   }
 
   // Events. Field order in each body must match the metadata declaration. A
@@ -343,60 +343,60 @@ export const makeJfr = ({
     const body = new ByteWriter()
     switch (type) {
       case `cpu`:
-        body.varint(stack + 1)
+        body.leb128(stack + 1)
         eventWriters.push(sizedEvent(EXECUTION_SAMPLE, body))
         break
       case `native-method`:
-        body.varint(stack + 1)
+        body.leb128(stack + 1)
         eventWriters.push(sizedEvent(NATIVE_METHOD_SAMPLE, body))
         break
       case `park`:
-        body.varint(value)
-        body.varint(stack + 1)
+        body.leb128(value)
+        body.leb128(stack + 1)
         eventWriters.push(sizedEvent(THREAD_PARK, body))
         break
       case `wallclock`:
-        body.varint(stack + 1)
-        body.varint(samples)
+        body.leb128(stack + 1)
+        body.leb128(samples)
         eventWriters.push(sizedEvent(WALL_CLOCK_SAMPLE, body))
         break
       case `alloc`:
-        body.varint(stack + 1)
-        body.varint(value)
+        body.leb128(stack + 1)
+        body.leb128(value)
         eventWriters.push(sizedEvent(OBJECT_ALLOCATION_SAMPLE, body))
         break
       case `alloc-tlab`:
-        body.varint(stack + 1)
-        body.varint(objectSize)
-        body.varint(value)
+        body.leb128(stack + 1)
+        body.leb128(objectSize)
+        body.leb128(value)
         eventWriters.push(sizedEvent(OBJECT_ALLOCATION_IN_NEW_TLAB, body))
         break
       case `nativemem`:
-        body.varint(stack + 1)
-        body.varint(0) // Allocation address, read generically and ignored
-        body.varint(value)
+        body.leb128(stack + 1)
+        body.leb128(0) // Allocation address, read generically and ignored
+        body.leb128(value)
         eventWriters.push(sizedEvent(MALLOC, body))
         break
       case `live`:
-        body.varint(stack + 1)
+        body.leb128(stack + 1)
         if (!eventTypesWithoutValueField.includes(`live`)) {
-          body.varint(value)
+          body.leb128(value)
         }
         eventWriters.push(sizedEvent(OLD_OBJECT_SAMPLE, body))
         break
       case `liveobject`:
-        body.varint(stack + 1)
-        body.varint(value)
+        body.leb128(stack + 1)
+        body.leb128(value)
         eventWriters.push(sizedEvent(LIVE_OBJECT, body))
         break
       case `lock`:
-        body.varint(value)
-        body.varint(stack + 1)
+        body.leb128(value)
+        body.leb128(stack + 1)
         eventWriters.push(sizedEvent(JAVA_MONITOR_ENTER, body))
         break
       case `nativelock`:
-        body.varint(value)
-        body.varint(stack + 1)
+        body.leb128(value)
+        body.leb128(stack + 1)
         eventWriters.push(sizedEvent(NATIVE_LOCK, body))
         break
     }
@@ -451,30 +451,12 @@ export const makeJfr = ({
   return bytes
 }
 
-class ByteWriter {
-  readonly #buffer = new ByteBuffer()
-
-  public byte(value: number): void {
-    this.#buffer.byte(value)
-  }
-
-  public varint(value: number): void {
-    this.#buffer.leb128(value)
-  }
-
+class ByteWriter extends ByteBuffer {
   public string(value: string): void {
     const utf8 = new TextEncoder().encode(value)
     this.byte(3) // UTF-8 encoding
-    this.varint(utf8.length)
-    this.append(utf8)
-  }
-
-  public append(bytes: Uint8Array): void {
-    this.#buffer.bytes(bytes)
-  }
-
-  public toBytes(): Uint8Array {
-    return this.#buffer.toBytes()
+    this.leb128(utf8.length)
+    this.bytes(utf8)
   }
 }
 
@@ -663,23 +645,23 @@ const makeMetadata = (
   internElement(root)
 
   const body = new ByteWriter()
-  body.varint(0) // Start time
-  body.varint(0) // Duration
-  body.varint(0) // Metadata ID
+  body.leb128(0) // Start time
+  body.leb128(0) // Duration
+  body.leb128(0) // Metadata ID
 
-  body.varint(overlongMetadataStrings ? 2 ** 35 - 1 : strings.list.length)
+  body.leb128(overlongMetadataStrings ? 2 ** 35 - 1 : strings.list.length)
   for (const string of strings.list) {
     body.string(string)
   }
 
   const writeElement = (element: El): void => {
-    body.varint(strings.index(element.name))
-    body.varint(element.attrs.length)
+    body.leb128(strings.index(element.name))
+    body.leb128(element.attrs.length)
     for (const [key, value] of element.attrs) {
-      body.varint(strings.index(key))
-      body.varint(strings.index(value))
+      body.leb128(strings.index(key))
+      body.leb128(strings.index(value))
     }
-    body.varint(element.children.length)
+    body.leb128(element.children.length)
     for (const child of element.children) {
       writeElement(child)
     }
@@ -729,8 +711,8 @@ const METADATA_EVENT = 0
 /** Wraps a body in `[size][typeId][body]` with `size` covering the whole event. */
 const sizedEvent = (typeId: number, body: ByteWriter): ByteWriter => {
   const inner = new ByteWriter()
-  inner.varint(typeId)
-  inner.append(body.toBytes())
+  inner.leb128(typeId)
+  inner.bytes(body.toBytes())
   const innerBytes = inner.toBytes()
 
   let size = innerBytes.length + 1
@@ -739,8 +721,8 @@ const sizedEvent = (typeId: number, body: ByteWriter): ByteWriter => {
   }
 
   const event = new ByteWriter()
-  event.varint(size)
-  event.append(innerBytes)
+  event.leb128(size)
+  event.bytes(innerBytes)
   return event
 }
 

@@ -113,11 +113,16 @@ export class ByteCursor {
    * with the same bits, exact up to a magnitude of 2^53.
    */
   public varInt64(): number {
+    const first = this.uint8()
+    if (first < 0x80) {
+      return first
+    }
+
     // Each part holds 28 bits, so every shift stays within 32 bits.
-    let low = 0
+    let low = first & 0x7f
     let middle = 0
     let high = 0
-    for (let index = 0; index < 10; index++) {
+    for (let index = 1; index < 10; index++) {
       const byte = this.uint8()
       const bits = byte & 0x7f
       if (index < 4) {
@@ -135,18 +140,30 @@ export class ByteCursor {
     throw new ByteCursorEndError(`cannot read an integer of more than 10 bytes`)
   }
 
+  /** Reads {@link count} bytes as a view of the cursor's bytes. */
+  public take(count: number): Uint8Array {
+    const offset = this.skip(count)
+    return this.#bytes.subarray(offset, offset + count)
+  }
+
   public utf8(byteLength: number): string {
-    const offset = this.skip(byteLength)
-    return UTF_8_DECODER.decode(
-      this.#bytes.subarray(offset, offset + byteLength),
-    )
+    return UTF_8_DECODER.decode(this.take(byteLength))
+  }
+
+  /** Reads a UTF-8 string and the null byte that ends it. */
+  public nullTerminatedUtf8(): string {
+    const start = this.#offset
+    let end = start
+    while (end < this.#end && this.#bytes[end] !== 0) {
+      end++
+    }
+    const value = this.utf8(end - start)
+    this.skip(1)
+    return value
   }
 
   public utf16(byteLength: number): string {
-    const offset = this.skip(byteLength)
-    return UTF_16_DECODER.decode(
-      this.#bytes.subarray(offset, offset + byteLength),
-    )
+    return UTF_16_DECODER.decode(this.take(byteLength))
   }
 
   /** Reads a UTF-16 string and the null character that ends it. */

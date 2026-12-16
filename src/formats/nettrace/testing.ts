@@ -435,32 +435,10 @@ const NULL_REFERENCE = 1
 const BEGIN_PRIVATE_OBJECT = 5
 const END_OBJECT = 6
 
-class ByteWriter {
-  readonly #buffer = new ByteBuffer()
-  #length = 0
-
-  public bytes(bytes: Uint8Array): void {
-    this.#buffer.bytes(bytes)
-    this.#length += bytes.length
-  }
-
-  public byte(value: number): void {
-    this.bytes(Uint8Array.of(value))
-  }
-
+class ByteWriter extends ByteBuffer {
   public uint16(value: number): void {
     this.byte(value)
     this.byte(value >>> 8)
-  }
-
-  public uint32(value: number): void {
-    this.uint16(value % 2 ** 16)
-    this.uint16(value / 2 ** 16)
-  }
-
-  public uint64(value: number): void {
-    this.uint32(value % 2 ** 32)
-    this.uint32(Math.floor(value / 2 ** 32))
   }
 
   /** Writes the 64 bits of a value, which can be negative. */
@@ -521,10 +499,6 @@ class ByteWriter {
 
   /** Pads to a multiple of four bytes. */
   public align(): void {
-    this.bytes(new Uint8Array(-this.#length & 3))
-  }
-
-  public toBytes(): Uint8Array {
-    return this.#buffer.toBytes()
+    this.bytes(new Uint8Array(-this.length & 3))
   }
 }
