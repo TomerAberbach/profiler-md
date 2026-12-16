@@ -327,7 +327,6 @@ describe(`convert`, () => {
 
     expect([...timeProfile!.observations]).toStrictEqual([
       {
-        id: depth,
         values: [1000],
         frameIndices: Array.from({ length: depth + 1 }, () => 0),
         count: 1,
