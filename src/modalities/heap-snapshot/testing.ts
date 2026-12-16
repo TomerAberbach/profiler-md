@@ -33,7 +33,7 @@ import type {
 
 export type HeapSnapshotGraphNode = {
   name: string
-  type?: `constructor` | `function`
+  type?: `constructor` | `function` | `string`
   category?: HeapSnapshotNodeCategory
   selfSize?: number
 

@@ -426,7 +426,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     nodeOrdinal: number,
     node: Extract<HeapSnapshotNode, { type: `string` }>,
   ): void {
-    const selfSize = this.#selfSizeOf(nodeOrdinal)
     this.#strings.push({
       type: `node`,
       id: nodeOrdinal,
@@ -435,8 +434,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       // `aggregate` assigns these once the origin is known.
       valueType: `unknown`,
       category: `string`,
-      selfSize,
-      retainedSize: selfSize,
+      selfSize: this.#selfSizeOf(nodeOrdinal),
+      retainedSize: this.#nodeOrdinalToRetainedSize[nodeOrdinal]!,
     })
   }
 
