@@ -1,10 +1,10 @@
+import { parseDocument } from '../../helpers/document.ts'
+import type { Section } from '../../helpers/document.ts'
 import { PERCENT_RESOLUTION } from '../../helpers/format.ts'
 import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import {
-  allCodeBlocksAfterHeading,
   allTablesAfterHeading,
   allTablesAfterHeadingContaining,
-  markdownSectionsUnderHeading,
   nodesUnderHeading,
   parseMd,
 } from '../../helpers/testing.ts'
@@ -287,10 +287,16 @@ const sizeTables = (
 export const callStackTables = (md: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Hottest call stacks`)
 
+/** The lines of each call tree in {@link md}. */
 export const callTreeLines = (md: string): string[][] =>
-  markdownSectionsUnderHeading(md, `Call tree`).flatMap(section =>
-    allCodeBlocksAfterHeading(parseMd(section), `Call tree`),
-  )
+  callTreesIn(parseDocument(md))
+
+const callTreesIn = ({ heading, blocks, children }: Section): string[][] =>
+  heading === `Call tree`
+    ? blocks
+        .filter(block => block.type === `code`)
+        .map(({ text }) => text.split(`\n`))
+    : children.flatMap(callTreesIn)
 
 /**
  * How each call tree in {@link md} breaks the properties every call tree has,

@@ -131,117 +131,47 @@ export type Table = Row[]
  * under the category every ranked entry falls in.
  */
 export const allTablesAfterHeading = (root: Root, heading: string): Table[] =>
-  allNodesAfterHeading(root.children, text => text === heading, `table`).map(
+  firstTablesAfterHeading(root.children, text => text === heading).map(
     rowsFromTable,
   )
-
-/** The lines of each code block that first follows a {@link heading}. */
-export const allCodeBlocksAfterHeading = (
-  root: Root,
-  heading: string,
-): string[][] =>
-  allNodesAfterHeading(root.children, text => text === heading, `code`).map(
-    ({ value }) => value.split(`\n`),
-  )
-
-/**
- * The Markdown of each section under an ATX {@link heading}, from the heading
- * to the next heading of the same or a lower depth. Parsing these instead of
- * the whole document spares a large document's other sections.
- */
-export const markdownSectionsUnderHeading = (
-  markdown: string,
-  heading: string,
-): string[] => {
-  const sections: string[] = []
-  const lines = markdown.split(`\n`)
-  // The opening fence of the code block the current line is in. A run of the
-  // same character at least as long closes it.
-  let fence: string | undefined
-  let section: { depth: number; start: number } | undefined
-  for (const [index, line] of lines.entries()) {
-    if (fence) {
-      const closing = line.trimEnd()
-      if (
-        closing.length >= fence.length &&
-        closing === fence[0]!.repeat(closing.length)
-      ) {
-        fence = undefined
-      }
-      continue
-    }
-    const fenceMatch = FENCE_REGEX.exec(line)
-    if (fenceMatch) {
-      fence = fenceMatch[0]
-      continue
-    }
-    const headingMatch = HEADING_REGEX.exec(line)
-    if (!headingMatch) {
-      continue
-    }
-    const depth = headingMatch.groups!.hashes!.length
-    if (section && depth <= section.depth) {
-      sections.push(lines.slice(section.start, index).join(`\n`))
-      section = undefined
-    }
-    if (!section && headingMatch.groups!.text === heading) {
-      section = { depth, start: index }
-    }
-  }
-  if (section) {
-    sections.push(lines.slice(section.start).join(`\n`))
-  }
-  return sections
-}
-
-const FENCE_REGEX = /^(?:`{3,}|~{3,})/u
-const HEADING_REGEX = /^(?<hashes>#{1,6})(?: (?<text>.*))?$/u
 
 export const allTablesAfterHeadingContaining = (
   nodes: readonly Nodes[],
   substring: string,
 ): Table[] =>
-  allNodesAfterHeading(nodes, text => text.includes(substring), `table`).map(
+  firstTablesAfterHeading(nodes, text => text.includes(substring)).map(
     rowsFromTable,
   )
 
-type ContentOfType<Type extends RootContent[`type`]> = Extract<
-  RootContent,
-  { type: Type }
->
-
-/** The first node of a type in each section whose heading matches. */
-const allNodesAfterHeading = <Type extends `table` | `code`>(
+/** The first table of each section whose heading matches. */
+const firstTablesAfterHeading = (
   nodes: readonly Nodes[],
   matches: (headingText: string) => boolean,
-  type: Type,
-): ContentOfType<Type>[] => {
-  const results: ContentOfType<Type>[] = []
-  for (let i = 0; i < nodes.length; i++) {
-    const node = nodes[i]!
+): MdastTable[] => {
+  const tables: MdastTable[] = []
+  for (const [index, node] of nodes.entries()) {
     if (node.type === `heading` && matches(nodeText(node))) {
-      const found = firstInSection(nodes, i + 1, node.depth, type)
-      if (found) {
-        results.push(found)
+      const table = firstTableInSection(nodes, index + 1, node.depth)
+      if (table) {
+        tables.push(table)
       }
     }
   }
-  return results
+  return tables
 }
 
-const firstInSection = <Type extends `table` | `code`>(
+const firstTableInSection = (
   nodes: readonly Nodes[],
   from: number,
   depth: number,
-  type: Type,
-): ContentOfType<Type> | undefined => {
+): MdastTable | undefined => {
   for (let i = from; i < nodes.length; i++) {
     const node = nodes[i]!
     if (node.type === `heading` && node.depth <= depth) {
       break
     }
-    if (node.type === type) {
-      return node as ContentOfType<Type>
+    if (node.type === `table`) {
+      return node
     }
   }
   return undefined
