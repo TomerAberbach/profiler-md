@@ -29,6 +29,7 @@ import { pySpyOriginSpec } from './py-spy.ts'
 import { pyinstrumentOriginSpec } from './pyinstrument.ts'
 import { pytorchOriginSpec } from './pytorch.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
+import { rocqOriginSpec } from './rocq.ts'
 import { safariOriginSpec } from './safari.ts'
 import { sampleOriginSpec } from './sample.ts'
 import { samplyOriginSpec } from './samply.ts'
@@ -76,6 +77,7 @@ export const originSpecs = [
   eflambeOriginSpec,
   nixOriginSpec,
   rbspyOriginSpec,
+  rocqOriginSpec,
   safariOriginSpec,
   systingOriginSpec,
   excimerOriginSpec,
