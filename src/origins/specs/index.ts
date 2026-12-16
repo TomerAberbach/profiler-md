@@ -2,6 +2,7 @@ import { asyncProfilerOriginSpec } from './async-profiler.ts'
 import { bunOriginSpec } from './bun.ts'
 import { chromeOriginSpec } from './chrome.ts'
 import { clangOriginSpec } from './clang.ts'
+import { cmakeOriginSpec } from './cmake.ts'
 import { cprofileOriginSpec } from './cprofile.ts'
 import { dartOriginSpec } from './dart.ts'
 import { denoOriginSpec } from './deno.ts'
@@ -91,6 +92,7 @@ export const originSpecs = [
   xhprofOriginSpec,
   xdebugOriginSpec,
   dartOriginSpec,
+  cmakeOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin
   // hint, or an explicit origin, so their position has no effect.
   gperftoolsOriginSpec,
