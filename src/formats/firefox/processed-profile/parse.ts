@@ -24,6 +24,8 @@ import {
 } from '../../../modalities/metrics.ts'
 import { FormatParseError } from '../../error.ts'
 import type { RecordTally } from '../../spec.ts'
+import { geckoProfileFormatSpec } from '../gecko-profile/index.ts'
+import { matchesGeckoProfile } from '../gecko-profile/matches.ts'
 import {
   isSampleTable,
   observations,
@@ -35,7 +37,6 @@ import type {
   SampleTable,
   TableProfile,
 } from '../sample-tables.ts'
-import { isRawGeckoProfile } from './matches.ts'
 import { ThreadTablesReader } from './tables.ts'
 
 /**
@@ -146,12 +147,12 @@ export const parseFirefoxProcessedProfile = (
 }
 
 const requireProcessedProfile = (profile: unknown): ProcessedProfile => {
-  if (isRawGeckoProfile(profile)) {
-    throw new FormatParseError(
-      `the profile is a raw Gecko profile, not a processed one\n  hint: open it in the Firefox Profiler and save it from there`,
-    )
-  }
   if (!isProcessedProfile(profile)) {
+    if (matchesGeckoProfile(profile)) {
+      throw new FormatParseError(
+        `the profile is a raw Gecko profile, not a processed one\n  hint: specify the format ${geckoProfileFormatSpec.id} instead`,
+      )
+    }
     throw new FormatParseError(
       `meta.preprocessedProfileVersion must be a number and threads must be an array`,
     )

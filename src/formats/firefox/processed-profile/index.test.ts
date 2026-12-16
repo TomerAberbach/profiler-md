@@ -34,18 +34,10 @@ const RAW_GECKO_PROFILE = {
 }
 
 describe(`matches`, () => {
-  test.each([
-    {
-      scenario: `a processed profile`,
-      json: makeFirefoxProfile({ threads: [] }),
-    },
-    { scenario: `a raw Gecko profile`, json: RAW_GECKO_PROFILE },
-    {
-      scenario: `a raw Gecko profile with threads in its subprocesses alone`,
-      json: { meta: { version: 34 }, threads: [], processes: [] },
-    },
-  ])(`accepts $scenario`, ({ json }) => {
-    expect(firefoxProcessedProfileFormatSpec.matches(json)).toBe(true)
+  test(`accepts a processed profile`, () => {
+    const profile = makeFirefoxProfile({ threads: [] })
+
+    expect(firefoxProcessedProfileFormatSpec.matches(profile)).toBe(true)
   })
 
   test.each([
@@ -55,10 +47,7 @@ describe(`matches`, () => {
       scenario: `an object without threads`,
       json: { meta: { preprocessedProfileVersion: 48 } },
     },
-    {
-      scenario: `a versioned object whose threads have no samples`,
-      json: { meta: { version: 1 }, threads: [{}] },
-    },
+    { scenario: `a raw Gecko profile`, json: RAW_GECKO_PROFILE },
   ])(`rejects $scenario`, ({ json }) => {
     expect(firefoxProcessedProfileFormatSpec.matches(json)).toBe(false)
   })
@@ -115,22 +104,21 @@ describe(`origin hint`, () => {
 })
 
 describe(`convert`, () => {
-  test.each([
-    {
-      scenario: `a raw Gecko profile`,
-      json: RAW_GECKO_PROFILE,
-      reason: `the profile is a raw Gecko profile, not a processed one\n  hint: open it in the Firefox Profiler and save it from there`,
-    },
-    {
-      scenario: `a version that packs locations into names`,
-      json: makeFirefoxProfile({
-        meta: { preprocessedProfileVersion: 3 },
-        threads: [],
-      }),
-      reason: `the profile's version must be at least 4, got: 3\n  hint: open it in the Firefox Profiler and save it from there`,
-    },
-  ])(`rejects $scenario`, ({ json, reason }) => {
-    expect(() => convert(json)).toThrow(reason)
+  test(`rejects a version that packs locations into names`, () => {
+    const profile = makeFirefoxProfile({
+      meta: { preprocessedProfileVersion: 3 },
+      threads: [],
+    })
+
+    expect(() => convert(profile)).toThrow(
+      `the profile's version must be at least 4, got: 3\n  hint: open it in the Firefox Profiler and save it from there`,
+    )
+  })
+
+  test(`rejects a raw Gecko profile with the format that reads it`, () => {
+    expect(() => convert(RAW_GECKO_PROFILE)).toThrow(
+      `the profile is a raw Gecko profile, not a processed one\n  hint: specify the format gecko-profile instead`,
+    )
   })
 
   test(`reads tables the thread holds`, () => {

@@ -23,16 +23,17 @@ import {
  * Firefox's built-in profiler, which samples the JavaScript of pages and of the
  * browser's own interface, and the browser's native code.
  *
- * Firefox writes a raw Gecko profile, and the Firefox Profiler saves it as a
+ * Firefox writes a Gecko profile, and the Firefox Profiler saves it as a
  * processed one, with native functions resolved by Mozilla's symbol server.
  *
- * Markerless: a page's frames look as they do in any browser's profile, so the
- * parser detects Firefox from the profile's metadata.
+ * Markerless: a page's frames look as they do in any browser's profile. The
+ * parser of a processed profile detects Firefox from the profile's metadata, and
+ * Firefox is the fallback origin of a Gecko profile.
  */
 export const firefoxOriginSpec = {
   id: `firefox`,
   title: `Firefox`,
-  formats: [`firefox-processed-profile`],
+  formats: [`firefox-processed-profile`, `gecko-profile`],
   isMarkerEntry: () => false,
   categorizeEntry: entry =>
     generatedCodeCategory(entry) ??
@@ -73,11 +74,19 @@ const activityLabelCategory: CategoryRule = ({ name, location }) => {
   if (location || name === undefined) {
     return undefined
   }
-  if (name === `Minor GC`) {
+  if (COLLECTION_LABEL.test(name)) {
     return `garbage-collector`
   }
   return COMPILATION_LABEL.test(name) ? `compiler` : undefined
 }
+
+/**
+ * Matches a label of the JavaScript engine's garbage collector, of the cycle
+ * collector that frees what spans JavaScript and C++, or of what starts either.
+ * Misses the labels of the tasks that schedule a collection.
+ */
+const COLLECTION_LABEL =
+  /^(?:(?:Major|Minor|Incremental) GC|Incremental CC|CC \(.+\)|js::GCRuntime::\w+|nsJSContext::GarbageCollectNow .+|nsCycleCollector_\w+|UnmarkGrayGCThing)$/u
 
 const COMPILATION_LABEL =
   /^(?:(?:Baseline|Ion) script compilation|script parsing)$/u

@@ -85,6 +85,19 @@ samples the page's JavaScript and Firefox's native code:
 4. Click the button again, then **Capture**. The profile opens in a tab.
 5. Save the profile from the tab.
 
+#### CLI
+
+Firefox can also profile from startup and write the profile when it exits. This
+profile contains the addresses of Firefox's native functions rather than their
+names, until the web app resolves them:
+
+```sh
+MOZ_PROFILER_STARTUP=1 \
+MOZ_PROFILER_STARTUP_FEATURES=js,stackwalk,cpu \
+MOZ_PROFILER_SHUTDOWN=profile.json \
+firefox https://example.com
+```
+
 ### Linux perf
 
 [Linux `perf`](https://perfwiki.github.io/main/) samples every thread of the

@@ -62,6 +62,7 @@ javascript.chrome.heapprofile	89	89	89	100.0%	100.0%
 javascript.deno.cpuprofile	1236	1236	1236	100.0%	100.0%
 javascript.firefox.allocations.firefox-profile.json	4895	4894	4893	100.0%	100.0%
 javascript.firefox.firefox-profile.json	761	761	761	100.0%	100.0%
+javascript.firefox.gecko-profile.json	688	689	688	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	2066	2062	2061	100.0%	100.0%
 javascript.node-pprof.cpu.pprof	1961	1955	1955	100.0%	100.0%
 javascript.node-pprof.heap.pprof	612	611	611	99.9%	100.0%
@@ -133,6 +134,7 @@ javascript.chrome.heapprofile	41	41	41	100.0%	100.0%
 javascript.deno.cpuprofile	103	103	103	100.0%	100.0%
 javascript.firefox.allocations.firefox-profile.json	156	154	154	99.9%	100.0%
 javascript.firefox.firefox-profile.json	36	36	36	100.0%	100.0%
+javascript.firefox.gecko-profile.json	39	39	39	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	240	235	235	99.9%	100.0%
 javascript.node-pprof.cpu.pprof	150	144	144	99.4%	100.0%
 javascript.node-pprof.heap.pprof	42	41	41	99.2%	100.0%
@@ -183,6 +185,7 @@ javascript.chrome.cpuprofile	12	12	12	100.0%	100.0%
 javascript.deno.cpuprofile	300	291	290	97.6%	99.9%
 javascript.firefox.allocations.firefox-profile.json	25	25	25	100.0%	100.0%
 javascript.firefox.firefox-profile.json	28	28	28	100.0%	100.0%
+javascript.firefox.gecko-profile.json	2	2	2	100.0%	100.0%
 javascript.node-pprof.cpu-lines.pprof	1936	1897	1867	96.5%	98.3%
 javascript.node-pprof.cpu.pprof	1069	1061	1061	99.3%	100.0%
 javascript.node-pprof.heap.pprof	77	71	71	97.1%	100.0%

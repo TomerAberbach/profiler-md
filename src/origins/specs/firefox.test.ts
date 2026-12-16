@@ -60,6 +60,16 @@ describe(`categorizeEntry`, () => {
       expected: `garbage-collector`,
     },
     {
+      scenario: `the label of a cycle collection is the garbage collector`,
+      entry: relativeEntry(`CC (Build Graph)`),
+      expected: `garbage-collector`,
+    },
+    {
+      scenario: `the label of a message that requests a collection is native`,
+      entry: relativeEntry(`PIdleScheduler::Msg_RequestGC`),
+      expected: `native`,
+    },
+    {
       scenario: `the label of a compilation is the compiler`,
       entry: relativeEntry(`Ion script compilation`),
       expected: `compiler`,

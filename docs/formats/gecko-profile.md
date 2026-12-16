@@ -1,0 +1,24 @@
+# Gecko profile
+
+A Gecko profile is the JSON format
+[Firefox's built-in profiler](https://firefox-source-docs.mozilla.org/tools/profiler/)
+writes. The [Firefox Profiler](https://profiler.firefox.com) web app opens one
+and saves it as a processed profile
+(`profiler-md --help firefox-processed-profile`).
+
+A profile lists the threads of Firefox's parent process, and nests each child
+process, such as the one that runs a page, with threads of its own. Each thread
+has a table of samples that reference call stacks.
+
+The output adds up every thread of every process. Where the profiler recorded
+the CPU time a thread spent between two samples, the output reports it beside
+the samples, because the profiler also samples a thread that is waiting.
+
+A native function is an address, shown as its offset in the library that
+contains it. To see function names, open the profile in the web app, wait for it
+to resolve them, and save it from there. An address with no location is code
+that the JavaScript engine generated.
+
+It supports multiple metrics per profile and a single profile per file.
+
+Files have no standard extension. `.json` and `.json.gz` are common.
