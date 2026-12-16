@@ -6,9 +6,9 @@ import {
 } from '../../modalities/trace/testing.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import { expectWarnings, summaryLines } from '../../testing.ts'
-import { convertBytesToMd } from '../testing.ts'
+import { convertBytesToMd, encodeLines } from '../testing.ts'
 import { hotspotGcLogFormatSpec } from './index.ts'
-import { convertGcLog, makeGcLog } from './testing.ts'
+import { convertGcLog } from './testing.ts'
 
 describe(`matches`, () => {
   const pause = `GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(400M) 1.500ms`
@@ -30,11 +30,11 @@ describe(`matches`, () => {
     [`a safepoint`, `[0.4s][info][safepoint] Leaving safepoint region`],
     [`Native Image's format`, `[0.4s] GC(0) Pause Full GC (X) 1M->1M 1.000ms`],
   ])(`accepts a log with %s`, (_, line) => {
-    expect(hotspotGcLogFormatSpec.matches(makeGcLog([line]))).toBe(true)
+    expect(hotspotGcLogFormatSpec.matches(encodeLines([line]))).toBe(true)
   })
 
   test(`accepts a log whose first lines are about another subsystem`, () => {
-    const bytes = makeGcLog([
+    const bytes = encodeLines([
       `[0.001s][info][os,thread] Thread attached`,
       `[0.002s][info][gc       ] Using G1`,
     ])
@@ -58,17 +58,20 @@ describe(`matches`, () => {
     [`a collapsed stack`, `[main tid=1];java/lang/Thread.run 12`],
     [`a NUL byte`, `[0.007s][info][gc] Using\0G1`],
   ])(`rejects %s`, (_, line) => {
-    expect(hotspotGcLogFormatSpec.matches(makeGcLog([line]))).toBe(false)
+    expect(hotspotGcLogFormatSpec.matches(encodeLines([line]))).toBe(false)
   })
 
   test(`rejects a long JSON array of numbers on one line`, () => {
-    const bytes = makeGcLog([`[${`1,`.repeat(5_000_000)}1]`])
+    const bytes = encodeLines([`[${`1,`.repeat(5_000_000)}1]`])
 
     expect(hotspotGcLogFormatSpec.matches(bytes)).toBe(false)
   })
 
   test(`rejects prose that quotes a log`, () => {
-    const bytes = makeGcLog([`The log contains:`, `[0.1s][info][gc] ${pause}`])
+    const bytes = encodeLines([
+      `The log contains:`,
+      `[0.1s][info][gc] ${pause}`,
+    ])
 
     expect(hotspotGcLogFormatSpec.matches(bytes)).toBe(false)
   })
@@ -1237,14 +1240,14 @@ describe(`convert`, () => {
   })
 
   test(`warns of a last line cut short and leaves out the span it would start`, () => {
-    const lines = makeGcLog([
+    const bytes = encodeLines([
       `[0.110s][info][gc] GC(0) Pause Full (System.gc()) 24M->4M(400M) 10.000ms`,
       `[0.210s][info][gc] GC(1) Pause Young (Normal) (G1 Evac`,
     ])
 
     const md = convertBytesToMd(
       hotspotGcLogFormatSpec,
-      lines.subarray(0, -1),
+      bytes.subarray(0, -1),
       normalizeProfileToMdOptions(),
     )
 

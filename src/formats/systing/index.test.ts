@@ -11,7 +11,7 @@ import {
   summaryLines,
 } from '../../testing.ts'
 import { FormatParseError } from '../error.ts'
-import { convertBytesToMd, noopRecordTally } from '../testing.ts'
+import { convertBytesToMd, encodeLines, noopRecordTally } from '../testing.ts'
 import { systingFormatSpec } from './index.ts'
 import { makeSysting, systingHeader } from './testing.ts'
 
@@ -319,16 +319,13 @@ describe(`convert`, () => {
   ])(`$scenario is skipped, with a warning`, ({ lines, warning }) => {
     const md = convertBytesToMd(
       systingFormatSpec,
-      new TextEncoder().encode(
-        [
-          JSON.stringify(systingHeader),
-          JSON.stringify([`f`, 0, `work (app) <0x1000>`]),
-          JSON.stringify([`s`, 0, [0]]),
-          ...lines,
-          JSON.stringify([`x`, 1, 0, 1, 2]),
-          ``,
-        ].join(`\n`),
-      ),
+      encodeLines([
+        JSON.stringify(systingHeader),
+        JSON.stringify([`f`, 0, `work (app) <0x1000>`]),
+        JSON.stringify([`s`, 0, [0]]),
+        ...lines,
+        JSON.stringify([`x`, 1, 0, 1, 2]),
+      ]),
       options(),
     )
 

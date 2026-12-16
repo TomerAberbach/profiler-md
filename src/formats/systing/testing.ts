@@ -1,10 +1,10 @@
+import { encodeLines } from '../testing.ts'
+
 export const makeSysting = (
   records: unknown[],
   header: object = systingHeader,
 ): Uint8Array =>
-  new TextEncoder().encode(
-    [header, ...records].map(value => JSON.stringify(value)).join(`\n`),
-  )
+  encodeLines([header, ...records].map(value => JSON.stringify(value)))
 
 export const systingHeader = {
   systing_profile_export: 1,

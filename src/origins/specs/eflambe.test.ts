@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { collapsedFormatSpec } from '../../formats/collapsed/index.ts'
-import { makeCollapsed } from '../../formats/collapsed/testing.ts'
-import { convertBytesToMd } from '../../formats/testing.ts'
+import { convertBytesToMd, encodeLines } from '../../formats/testing.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
 import { normalizeProfileToMdOptions } from '../../options.ts'
 import { profileTitles, summaryLines } from '../../testing.ts'
@@ -28,7 +27,7 @@ describe(`countMetric`, () => {
   test(`counts a collapsed count as a microsecond of wall time`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([
+      encodeLines([
         `<0.94.0>;Elixir.Profile:run/1 1500`,
         `<0.94.0>;Elixir.Profile:run/1;Elixir.Jason:encode!/1 500`,
       ]),

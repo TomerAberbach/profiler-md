@@ -17,10 +17,10 @@ import { diffProfiles } from '../index.ts'
 import {
   convertBytesToMd,
   convertToMdAsync,
+  encodeLines,
   noopRecordTally,
 } from '../testing.ts'
 import { callgrindFormatSpec } from './index.ts'
-import { makeCallgrind } from './testing.ts'
 
 const options = normalizeProfileToMdOptions({
   baseURL: `/`,
@@ -30,14 +30,14 @@ const options = normalizeProfileToMdOptions({
 describe(`matches`, () => {
   test(`accepts a file with the format marker as its first line`, () => {
     expect(
-      callgrindFormatSpec.matches(makeCallgrind([`# callgrind format`])),
+      callgrindFormatSpec.matches(encodeLines([`# callgrind format`])),
     ).toBe(true)
   })
 
   test(`accepts a marker-less file with events and position specs`, () => {
     expect(
       callgrindFormatSpec.matches(
-        makeCallgrind([`events: Ir`, `fn=main`, `1 10`]),
+        encodeLines([`events: Ir`, `fn=main`, `1 10`]),
       ),
     ).toBe(true)
   })
@@ -45,16 +45,16 @@ describe(`matches`, () => {
   test.each([
     {
       scenario: `an events header with no position spec`,
-      bytes: makeCallgrind([`events: Ir`]),
+      bytes: encodeLines([`events: Ir`]),
     },
     {
       scenario: `collapsed stack text`,
-      bytes: makeCallgrind([`main;work 1`]),
+      bytes: encodeLines([`main;work 1`]),
     },
     { scenario: `empty input`, bytes: new Uint8Array(0) },
     {
       scenario: `callgrind-shaped text containing a NUL byte`,
-      bytes: makeCallgrind([`events: Ir`, `fn=ma\0in`, `1 10`]),
+      bytes: encodeLines([`events: Ir`, `fn=ma\0in`, `1 10`]),
     },
     {
       scenario: `non-UTF-8 bytes`,
@@ -99,13 +99,13 @@ describe(`parse`, () => {
     },
   ])(`rejects $scenario`, ({ lines, message }) => {
     expect(() =>
-      callgrindFormatSpec.parse(makeCallgrind(lines), noopRecordTally),
+      callgrindFormatSpec.parse(encodeLines(lines), noopRecordTally),
     ).toThrow(message)
   })
 
   test(`defines a compressed name written with extra spaces after its ID`, () => {
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=(1)  main`,
@@ -123,7 +123,7 @@ describe(`parse`, () => {
 
   test(`reads a calls= count written after spaces`, () => {
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -147,7 +147,7 @@ describe(`parse`, () => {
   test(`reads a relative subposition after one before position 0`, () => {
     // `+4` moves from the skipped line's -2, not from 3.
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -172,7 +172,7 @@ describe(`parse`, () => {
 
   test(`reads a cost line whose last value is followed by a space`, () => {
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([`events: Ir`, `fl=/app/a.c`, `fn=main`, `1 10 `, `2 20 `]),
+      encodeLines([`events: Ir`, `fl=/app/a.c`, `fn=main`, `1 10 `, `2 20 `]),
       noopRecordTally,
     )
 
@@ -190,7 +190,7 @@ describe(`parse`, () => {
 
   test(`defines a compressed name written with spaces before its ID`, () => {
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl= (1) /app/a.c`,
         `fn= (1) main`,
@@ -211,7 +211,7 @@ describe(`parse`, () => {
     // A position spec holds until it is written again, so the second `calls=`
     // targets `work` too rather than needing its own `cfn=`.
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -244,7 +244,7 @@ describe(`parse`, () => {
     // inclusive cost. `work`'s first cost line is its own self cost, not an
     // arc to the stale `missing` callee.
     const [graph] = callgrindFormatSpec.parse(
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -269,7 +269,7 @@ describe(`calls without a cost line`, () => {
     // A `calls=` before `fn=`, before a new part, and at the end of the file.
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -298,7 +298,7 @@ describe(`calls without a cost line`, () => {
   test(`are skipped with a warning before another calls=`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -332,7 +332,7 @@ describe(`unreadable cost lines and calls`, () => {
   test(`are skipped with a warning`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -363,7 +363,7 @@ describe(`unreadable cost lines and calls`, () => {
   test(`skip a calls= without a preceding cfn= with a warning`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -384,7 +384,7 @@ describe(`cost lines with a subposition before position 0`, () => {
   test(`are skipped with a warning`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -457,7 +457,7 @@ describe(`convert`, () => {
   test(`locates a function with no source file in its object`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind(BASIC),
+      encodeLines(BASIC),
       options,
     )
 
@@ -488,7 +488,7 @@ describe(`convert`, () => {
   test(`categorizes a source relative to where a system library was built by its object`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `ob=/app/program`,
         `fl=./main.c`,
@@ -513,7 +513,7 @@ describe(`convert`, () => {
   test(`reads a relative subposition from the previous cost line's`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind(BASIC),
+      encodeLines(BASIC),
       options,
     )
 
@@ -534,7 +534,7 @@ describe(`convert`, () => {
   test(`reads a cost line at line 0 as having no line`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind(BASIC),
+      encodeLines(BASIC),
       options,
     )
 
@@ -544,7 +544,7 @@ describe(`convert`, () => {
   test(`reads a call into another file and into another object`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind(BASIC),
+      encodeLines(BASIC),
       options,
     )
 
@@ -575,7 +575,7 @@ describe(`convert`, () => {
   test(`drops a function's calls to itself, whose costs are in its own`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=recur`,
@@ -593,7 +593,7 @@ describe(`convert`, () => {
   test(`reads recursion levels Valgrind separated as one function`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=work`,
@@ -620,7 +620,7 @@ describe(`convert`, () => {
   })
 
   test(`streaming parse across chunk boundaries matches buffered parse`, async () => {
-    const bytes = makeCallgrind(BASIC)
+    const bytes = encodeLines(BASIC)
 
     const buffered = convertBytesToMd(callgrindFormatSpec, bytes, options)
     const streamed = await convertToMdAsync(
@@ -637,7 +637,7 @@ describe(`convert`, () => {
     // `sysTime` in nanoseconds too.
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir sysCount sysTime sysCpuTime`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -655,7 +655,7 @@ describe(`convert`, () => {
   test(`reads each event as a metric, with 0 for the values a cost line omits`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir Dr`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -690,7 +690,7 @@ describe(`convert`, () => {
   test(`parses instr subpositions and hex numbers under positions: instr line`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `positions: instr line`,
         `events: Ir`,
         `fl=/app/a.c`,
@@ -722,7 +722,7 @@ describe(`convert`, () => {
   test(`names an unknown event by its event: long name`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `event: Xy : exotic happenings`,
         `events: Xy`,
         `fl=/app/a.c`,
@@ -738,7 +738,7 @@ describe(`convert`, () => {
   test(`reads the bytes and blocks of Valgrind's memory reports as sizes and counts`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `event: totB : total allocated Bytes`,
         `event: totBk : total allocated Blocks`,
         `event: DB : Definitely lost Bytes (direct plus indirect)`,
@@ -782,7 +782,7 @@ describe(`convert`, () => {
     `ranks a function whose $longName grew under $ranking`,
     ({ longName, noun, column, ranking }) => {
       const reportOf = (bytes: number) =>
-        makeCallgrind([
+        encodeLines([
           `event: B : ${longName}`,
           `events: B`,
           `fl=/app/a.c`,
@@ -812,7 +812,7 @@ describe(`convert`, () => {
   test(`names an unknown event that counts bytes by its long name`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `event: B : cc @octocat Bytes`,
         `events: B`,
         `fl=/app/a.c`,
@@ -828,7 +828,7 @@ describe(`convert`, () => {
   test(`omits the call counts of a report that records 0 for every call`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,
@@ -857,7 +857,7 @@ describe(`convert`, () => {
     // Sampling profilers exporting callgrind (e.g. rbspy) count samples.
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([`events: Samples`, `fl=/app/foo.rb`, `fn=work`, `3 12`]),
+      encodeLines([`events: Samples`, `fl=/app/foo.rb`, `fn=work`, `3 12`]),
       options,
     )
 
@@ -878,7 +878,7 @@ describe(`convert`, () => {
   test(`reads a negative cost`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=grow`,
@@ -910,7 +910,7 @@ describe(`convert`, () => {
   test(`locates fi= inlined costs in the file they were inlined from`, () => {
     const md = convertBytesToMd(
       callgrindFormatSpec,
-      makeCallgrind([
+      encodeLines([
         `events: Ir`,
         `fl=/app/a.c`,
         `fn=main`,

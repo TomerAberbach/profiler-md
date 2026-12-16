@@ -14,9 +14,9 @@ import {
   summaryLines,
 } from '../../testing.ts'
 import { diffProfiles } from '../index.ts'
-import { convertBytesToMd, noopRecordTally } from '../testing.ts'
+import { convertBytesToMd, encodeLines, noopRecordTally } from '../testing.ts'
 import { sampleFormatSpec } from './index.ts'
-import { encodeLines, makeSampleReport } from './testing.ts'
+import { makeSampleReport } from './testing.ts'
 
 const toMd = (bytes: Uint8Array): string =>
   convertBytesToMd(sampleFormatSpec, bytes, normalizeProfileToMdOptions())

@@ -1,3 +1,5 @@
+import { encodeLines } from '../testing.ts'
+
 /**
  * Builds a report from its call graph's lines and the paths of its binary
  * images. The images start at `0x1000`, `0x2000`, and so on.
@@ -26,6 +28,3 @@ export const makeSampleReport = (
       return `       0x${digit}000 -        0x${digit}fff +image (0) <699392FF-CC71-37BD-8415-9D81679B1E24> ${path}`
     }),
   ])
-
-export const encodeLines = (lines: readonly string[]): Uint8Array =>
-  new TextEncoder().encode(lines.map(line => `${line}\n`).join(``))
