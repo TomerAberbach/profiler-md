@@ -1028,6 +1028,16 @@ describe(`malformed recordings`, () => {
     ).toThrow(`truncated header, got: 64 bytes`)
   })
 
+  test(`rejects a file shorter than its header whose sections are empty`, () => {
+    const bytes = new Uint8Array(103)
+    bytes.set(new TextEncoder().encode(`PERFILE2`))
+    bytes[8] = 104
+
+    expect(() => perfFormatSpec.parse(bytes, noopRecordTally)).toThrow(
+      `truncated header, got: 103 bytes`,
+    )
+  })
+
   const cpuClock = { config: 0, ids: [1], sampleType: MULTI_EVENT_SAMPLE_TYPE }
   const cpuClockAgain = {
     config: 0,

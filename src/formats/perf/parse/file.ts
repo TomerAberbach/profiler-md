@@ -98,7 +98,7 @@ export class PerfFile {
     this.#data = this.#requireSection(40, `data section`)
     this.#recordTally = recordTally
 
-    const features = this.#readFeatures(recordTally)
+    const features = this.#readFeatures()
     if (features.has(FEATURE_COMPRESSED)) {
       throw new FormatParseError(
         `compressed with \`perf record -z\`, which is unsupported`,
@@ -111,7 +111,7 @@ export class PerfFile {
     }
     this.#originHint = originHintOf(features)
 
-    this.#attrs = this.#readAttrs(attrsSection, attrSize, recordTally)
+    this.#attrs = this.#readAttrs(attrsSection, attrSize)
     this.#idLayout = this.#attrs[0].layout
 
     this.#nameEvents(features.get(FEATURE_EVENT_DESC))
@@ -746,7 +746,6 @@ export class PerfFile {
   #readAttrs(
     section: FileSection,
     attrSize: number,
-    recordTally: RecordTally,
   ): [EventAttr, ...EventAttr[]] {
     // An attribute is a `perf_event_attr` of whatever length the recording
     // kernel's was, followed by the section listing the sample ids it owns.
@@ -759,7 +758,7 @@ export class PerfFile {
     if (!count) {
       throw new FormatParseError(`no recorded events`)
     }
-    recordTally.skipped(
+    this.#recordTally.skipped(
       `byte`,
       `after the last event attribute`,
       section.size - count * attrSize,
@@ -873,11 +872,9 @@ export class PerfFile {
    * descriptor points past the end of the file maps to no section, since the
    * bit alone still states that the recording wrote that feature, and so does a
    * bit whose descriptor is itself past the end. Both are recorded on
-   * {@link recordTally}.
+   * the record tally.
    */
-  #readFeatures(
-    recordTally: RecordTally,
-  ): Map<number, FileSection | undefined> {
+  #readFeatures(): Map<number, FileSection | undefined> {
     const features = new Map<number, FileSection | undefined>()
     let offset = this.#data.offset + this.#data.size
     let skippedCount = 0
@@ -901,7 +898,7 @@ export class PerfFile {
       offset += SECTION_SIZE
     }
 
-    recordTally.skipped(
+    this.#recordTally.skipped(
       `feature section`,
       `running past the end of the input`,
       skippedCount,
@@ -1158,13 +1155,6 @@ class EventSamples {
     for (let index = 0; index < this.#count; index++) {
       const start = offsets[index]!
       const end = offsets[index + 1]!
-      if (start === end) {
-        yield {
-          values: hasMetric ? [periods[index]!] : [],
-          frameIndices: STACKLESS,
-        }
-        continue
-      }
       const stack = new Array<number>(end - start)
       for (let frame = start; frame < end; frame++) {
         stack[frame - start] = frameIndices[frame]!
@@ -1176,6 +1166,3 @@ class EventSamples {
     }
   }
 }
-
-/** The call stack of every stackless observation, which nothing mutates. */
-const STACKLESS: number[] = []
