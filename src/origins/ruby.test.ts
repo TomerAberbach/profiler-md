@@ -18,14 +18,18 @@ describe(`rubyLibraryCategory`, () => {
     [`accept`, `/usr/lib/ruby/3.1.0/psych/visitors/visitor.rb`],
     [`activate`, `/usr/lib/ruby/vendor_ruby/rubygems.rb`],
     [`tap`, `<internal:kernel>`],
+    [`activate`, `/usr/local/lib/ruby/site_ruby/3.4.0/rubygems.rb`],
+    [`<=>`, `/usr/local/lib/ruby/site_ruby/3.4.0/rubygems/version.rb`],
+    [`setup`, `/usr/local/lib/ruby/site_ruby/3.4.0/bundler/runtime.rb`],
   ])(`the standard-library %s method at %s is stdlib`, (name, path) => {
     expect(rubyLibraryCategory(relativeEntry(name, path))).toBe(`stdlib`)
   })
 
-  test(`leaves application code to the origin's other rules`, () => {
-    expect(
-      rubyLibraryCategory(relativeEntry(`<main>`, `/usr/local/bin/rubocop`)),
-    ).toBeUndefined()
+  test.each([
+    `/usr/local/bin/rubocop`,
+    `/usr/local/lib/ruby/site_ruby/3.4.0/deploy.rb`,
+  ])(`leaves application code at %s to the origin's other rules`, path => {
+    expect(rubyLibraryCategory(relativeEntry(`<main>`, path))).toBeUndefined()
   })
 })
 
