@@ -436,10 +436,12 @@ const RULES: readonly Rule[] = [
 
 /**
  * A version has the same shape as an address, so an address requires an octet
- * past 31.
+ * past 31. No host has an address ending in three zeros, but a browser's user
+ * agent states only its major version that way (`Chrome/160.0.0.0`).
  */
 const isPublicIpv4 = (candidate: string): boolean =>
   Address4.isValid(candidate) &&
+  !candidate.endsWith(`.0.0.0`) &&
   candidate.split(`.`).some(octet => Number(octet) >= 32) &&
   !isObjectIdentifier(candidate) &&
   new Address4(candidate).isGlobal()
