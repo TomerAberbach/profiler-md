@@ -17,7 +17,7 @@ import type {
   ProfileToMdContext,
 } from '../options.ts'
 import { OriginDetector } from '../origins/index.ts'
-import type { Origin, OriginEvidence } from '../origins/index.ts'
+import type { Origin, OriginEvidence, OriginMarker } from '../origins/index.ts'
 import type { ParseResult } from './parse.ts'
 import { formatToSpec } from './registry.ts'
 import type { Format } from './registry.ts'
@@ -303,8 +303,17 @@ const describeOriginEvidence = (
   evidence: OriginEvidence & { type: `marker` | `hint` },
 ): string =>
   evidence.type === `marker`
-    ? `${origin} is marked by the entry ${describeEntry(evidence.entry)}`
+    ? `${origin} is marked by the ${describeMarker(evidence.marker)}`
     : `${origin} is named by the format's metadata`
+
+const describeMarker = (marker: OriginMarker): string => {
+  switch (marker.type) {
+    case `entry`:
+      return `entry ${describeEntry(marker.entry)}`
+    case `event`:
+      return `event ${toOneLine(marker.event.name)}`
+  }
+}
 
 const describeEntry = ({
   name = `<anonymous>`,

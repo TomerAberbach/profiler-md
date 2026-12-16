@@ -247,6 +247,7 @@ export class TraceAggregator implements InputAggregator<AggregatedTrace> {
     if (this.#trace.originHint !== undefined) {
       detector.hint(this.#trace.originHint)
     }
+    detector.addTraceEvents(this.#trace.events)
   }
 
   public aggregate(

@@ -64,6 +64,19 @@ export type OriginSpec = {
   isMarkerEntry: (entry: DeepReadonly<ProfileEntry>) => boolean
 
   /**
+   * Returns whether {@link event} is a discriminating marker of this origin, the
+   * counterpart of {@link OriginSpec.isMarkerEntry} for a trace's events. Match
+   * on what the profiler writes into the event, never on what the profiled
+   * program chose.
+   *
+   * Receives the event before {@link OriginSpec.normalizeTraceEvent}.
+   *
+   * Omit it when no event is a marker. Detection then skips reading the events
+   * for this origin.
+   */
+  isMarkerTraceEvent?: (event: DeepReadonly<TraceEvent>) => boolean
+
+  /**
    * Returns whether a parser's origin hint names this origin besides its ID,
    * which always does. The hint is the writer's name as the format's metadata
    * spells it (e.g. speedscope's `exporter` or an executable's

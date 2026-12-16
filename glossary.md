@@ -25,30 +25,31 @@ of any modality.
 
 ## Conversion pipeline
 
-| Term                | Definition                                                                                                               | Aliases to avoid              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| **Decode**          | Convert raw bytes to a generic value (JSON, protobuf) or strip their compression before a parser reads them              | —                             |
-| **Decoder**         | A check that narrows a decoded value to the type a parser reads                                                          | —                             |
-| **Binary encoding** | The encoding other than JSON text in which a profiler writes a JSON format's document (e.g. Ruby's Marshal)              | —                             |
-| **Parse**           | Convert raw input bytes to a parsed input                                                                                | deserialize                   |
-| **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                               | row, item                     |
-| **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                               | skip count                    |
-| **Open path**       | The keys and indexes from a JSON document cut short to the innermost array or object the cut leaves open                 | cut path                      |
-| **Record path**     | A path from a JSON document's root to an array whose elements are records, matching every index of an array along it     | record pattern                |
-| **Rejection**       | A format's failure to parse an input it was specified for, recognized, or was the fallback format for                    | refusal                       |
-| **Placeholder**     | A value a profiler writes in a frame's or node's field to mean the information is unknown                                | sentinel, dummy               |
-| **Detect**          | Infer an input's format or origin when the user doesn't specify one                                                      | sniff, guess                  |
-| **Marker entry**    | An entry carrying evidence unique to an origin; the unit of detection                                                    | signature, signal             |
-| **Origin hint**     | Format metadata identifying the writer, set by a parser when entries carry no marker                                     | —                             |
-| **Origin evidence** | What detection resolved an input's origin by: a specified origin, a marker entry, an origin hint, or the fallback origin | forced origin (for specified) |
-| **Entry**           | A name + location pair; the unit of filtering                                                                            | —                             |
-| **Category**        | A classification of an entity in an input, drawn from a closed set per entity type                                       | type, group                   |
-| **Fallback format** | The format an input's name states, which the input is parsed as when no format accepts its content                       | —                             |
-| **Fallback origin** | The origin a format resolves to when no specific origin matches any entry                                                | default origin                |
-| **Normalize**       | An origin's rewrite of a raw stack frame (split packed names, move misfiled positions, drop pseudo-frames)               | clean, fix up                 |
-| **Prepare**         | Create a raw input's aggregators and detect its origin, the step before aggregating                                      | —                             |
-| **Aggregate**       | Combine data from an input into an aggregated form                                                                       | accumulate, summarize         |
-| **Format (verb)**   | Convert an aggregated input to Markdown output                                                                           | render, rendering             |
+| Term                | Definition                                                                                                                        | Aliases to avoid              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| **Decode**          | Convert raw bytes to a generic value (JSON, protobuf) or strip their compression before a parser reads them                       | —                             |
+| **Decoder**         | A check that narrows a decoded value to the type a parser reads                                                                   | —                             |
+| **Binary encoding** | The encoding other than JSON text in which a profiler writes a JSON format's document (e.g. Ruby's Marshal)                       | —                             |
+| **Parse**           | Convert raw input bytes to a parsed input                                                                                         | deserialize                   |
+| **Record**          | A unit of a format's input a parser reads (e.g. a V8 CPU profile sample, a collapsed line)                                        | row, item                     |
+| **Record tally**    | A parse's count of the records it skipped and of what is missing from the end of its input                                        | skip count                    |
+| **Open path**       | The keys and indexes from a JSON document cut short to the innermost array or object the cut leaves open                          | cut path                      |
+| **Record path**     | A path from a JSON document's root to an array whose elements are records, matching every index of an array along it              | record pattern                |
+| **Rejection**       | A format's failure to parse an input it was specified for, recognized, or was the fallback format for                             | refusal                       |
+| **Placeholder**     | A value a profiler writes in a frame's or node's field to mean the information is unknown                                         | sentinel, dummy               |
+| **Detect**          | Infer an input's format or origin when the user doesn't specify one                                                               | sniff, guess                  |
+| **Marker entry**    | An entry carrying evidence unique to an origin; the unit of detection                                                             | signature, signal             |
+| **Marker event**    | A trace event carrying evidence unique to an origin, as a marker entry does                                                       | signature, signal             |
+| **Origin hint**     | Format metadata identifying the writer, set by a parser when entries carry no marker                                              | —                             |
+| **Origin evidence** | What detection resolved an input's origin by: a specified origin, a marker entry or event, an origin hint, or the fallback origin | forced origin (for specified) |
+| **Entry**           | A name + location pair; the unit of filtering                                                                                     | —                             |
+| **Category**        | A classification of an entity in an input, drawn from a closed set per entity type                                                | type, group                   |
+| **Fallback format** | The format an input's name states, which the input is parsed as when no format accepts its content                                | —                             |
+| **Fallback origin** | The origin a format resolves to when no specific origin matches any entry                                                         | default origin                |
+| **Normalize**       | An origin's rewrite of a raw stack frame (split packed names, move misfiled positions, drop pseudo-frames)                        | clean, fix up                 |
+| **Prepare**         | Create a raw input's aggregators and detect its origin, the step before aggregating                                               | —                             |
+| **Aggregate**       | Combine data from an input into an aggregated form                                                                                | accumulate, summarize         |
+| **Format (verb)**   | Convert an aggregated input to Markdown output                                                                                    | render, rendering             |
 
 ### Formatting
 
@@ -293,7 +294,8 @@ of any modality.
   **fallback origin** unless an **origin hint** identifies it or the user
   specifies it
 - **Origin evidence** is exactly one of a specified **origin**, one or more
-  **marker entries**, an **origin hint**, or the **fallback origin**
+  **marker entries** or a **marker event**, an **origin hint**, or the
+  **fallback origin**
 - A raw **input** is **decoded**, then **parsed** to one or more parsed
   **inputs**, each **formatted** as its own **profile section**
 - A raw **input** is **prepared** before it is **aggregated**. A **diff**

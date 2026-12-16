@@ -27,6 +27,9 @@ export type Trace = {
    * The events and readings as a lazily consumed iterable. A span follows the
    * span it is nested in, at the position its {@link TraceSpan.parent} states,
    * and precedes every later span outside that one.
+   *
+   * Origin detection reads the events before aggregation does where an origin
+   * of the format marks events, so each iteration must then start over.
    */
   events: Iterable<TraceEvent | TraceReading>
 }
