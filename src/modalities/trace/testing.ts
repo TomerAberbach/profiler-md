@@ -13,6 +13,7 @@ import type {
 } from '../../options.ts'
 import type { Metric } from '../metric.ts'
 import { BYTES_METRIC } from '../metrics.ts'
+import type { StackFrame } from '../stack-frame.ts'
 import { TraceAggregator } from './aggregate.ts'
 import type { AggregatedTrace } from './aggregate.ts'
 import { currentTrace, diffAggregatedTraces } from './diff.ts'
@@ -86,33 +87,77 @@ const makeAttributes = (
 /**
  * Aggregates {@link events}, whose times are in milliseconds unless
  * {@link millisecondsPerTimeUnit} states otherwise. A span's `parent` is the
- * index in {@link events} of the span it is nested in, and an event's `thread`
- * is an index in {@link threads}.
+ * index in {@link events} of the span it is nested in, an event's `thread` is
+ * an index in {@link threads}, and its `frame` is an index in
+ * {@link frames}.
  */
 export const makeAggregatedTrace = (
   events: (TraceEvent | TraceReading)[],
+  { context = DEFAULT_CONTEXT, ...options }: TraceOptions = {},
+): AggregatedTrace =>
+  traceAggregator(events, options).aggregate(
+    resolveProfileToMdOptions(),
+    context,
+  )
+
+/**
+ * Aggregates a diff's sides, each given the other to merge functions against.
+ *
+ * @see {@link makeAggregatedTrace}
+ */
+export const makeAggregatedTraceSides = (
+  base: { events: TraceEvent[]; frames: StackFrame[] },
+  current: { events: TraceEvent[]; frames: StackFrame[] },
+  context: ProfileToMdContext,
+): [base: AggregatedTrace, current: AggregatedTrace] => {
+  const options = resolveProfileToMdOptions()
+  const baseAggregator = traceAggregator(base.events, base)
+  const currentAggregator = traceAggregator(current.events, current)
+  return [
+    baseAggregator.aggregate(options, context, {
+      aggregator: currentAggregator,
+      context,
+    }),
+    currentAggregator.aggregate(options, context, {
+      aggregator: baseAggregator,
+      context,
+    }),
+  ]
+}
+
+type TraceOptions = {
+  threads?: string[]
+  frames?: StackFrame[]
+  context?: ProfileToMdContext
+  recordingStart?: number
+  recordingEnd?: number
+  millisecondsPerTimeUnit?: number
+}
+
+const DEFAULT_CONTEXT: ProfileToMdContext = {
+  format: `trace-event`,
+  origin: `unknown`,
+}
+
+const traceAggregator = (
+  events: (TraceEvent | TraceReading)[],
   {
     threads = [],
-    context = { format: `trace-event`, origin: `unknown` },
+    frames,
     recordingStart,
     recordingEnd,
     millisecondsPerTimeUnit = 1,
-  }: {
-    threads?: string[]
-    context?: ProfileToMdContext
-    recordingStart?: number
-    recordingEnd?: number
-    millisecondsPerTimeUnit?: number
-  } = {},
-): AggregatedTrace =>
+  }: Omit<TraceOptions, `context`>,
+): TraceAggregator =>
   new TraceAggregator({
     type: `trace`,
     millisecondsPerTimeUnit,
     recordingStart,
     recordingEnd,
     threads: threads.map(name => ({ name })),
+    frames,
     events,
-  }).aggregate(resolveProfileToMdOptions(), context)
+  })
 
 export const traceMd = (
   trace: AggregatedTrace,

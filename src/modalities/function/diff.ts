@@ -16,18 +16,20 @@ import type { DiffMetric, Metric } from '../metric.ts'
 import type { View } from '../view.ts'
 import type { FunctionMetrics } from './measure.ts'
 
+type DiffedFunction = {
+  id: number
+  name: string
+  displayName: string
+  location?: SourceLocation
+  merged?: boolean
+  category: FunctionCategory
+}
+
 type FunctionInput = {
   context: ProfileToMdContext
   metrics: Metric[]
   categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
-  functions: {
-    id: number
-    name: string
-    displayName: string
-    location?: SourceLocation
-    merged?: boolean
-    category: FunctionCategory
-  }[]
+  functions: DiffedFunction[]
 }
 
 /**
@@ -50,7 +52,7 @@ export type FunctionInputDiff<Input extends FunctionInput> = {
  * The names, location, and category come from the current input when the
  * function is present in it, and from the base input otherwise.
  */
-type FunctionDiff<Func extends FunctionInput[`functions`][number]> = Pick<
+export type FunctionDiff<Func extends DiffedFunction> = Pick<
   Func,
   `name` | `displayName` | `location` | `category`
 > &
@@ -72,16 +74,6 @@ export const diffFunctionInputs = <
     options.logger,
   )
 
-  const matches = matchDiffedInputEntries(
-    base,
-    current,
-    ({ functions }): Input[`functions`][number][] => functions,
-    options,
-  )
-  copyMergedIdentities(matches)
-  const functions = matches.map(({ base, current }) =>
-    functionDiffOf(base, current),
-  )
   return {
     ...match,
     type: `diff`,
@@ -91,9 +83,32 @@ export const diffFunctionInputs = <
       base.categoryToMetrics,
       current.categoryToMetrics,
     ),
-    functions,
-    functionIdIndexes: functionIdIndexes(functions),
+    ...diffFunctions<Input[`functions`][number]>(base, current, options),
   }
+}
+
+type FunctionSide<Func> = { context: ProfileToMdContext; functions: Func[] }
+
+/** Pairs the functions of two inputs by their match keys. */
+export const diffFunctions = <Func extends DiffedFunction>(
+  base: FunctionSide<Func>,
+  current: FunctionSide<Func>,
+  options: FormattingProfileToMdOptions,
+): {
+  functions: FunctionDiff<Func>[]
+  functionIdIndexes: FunctionIdIndexes
+} => {
+  const matches = matchDiffedInputEntries(
+    base,
+    current,
+    ({ functions }) => functions,
+    options,
+  )
+  copyMergedIdentities(matches)
+  const functions = matches.map(({ base, current }) =>
+    functionDiffOf(base, current),
+  )
+  return { functions, functionIdIndexes: functionIdIndexes(functions) }
 }
 
 /**
@@ -122,7 +137,7 @@ export const currentFunctionInput = <Input extends FunctionInput>(
   }
 }
 
-const functionDiffOf = <Func extends FunctionInput[`functions`][number]>(
+const functionDiffOf = <Func extends DiffedFunction>(
   base: Func | undefined,
   current: Func | undefined,
 ): FunctionDiff<Func> => {

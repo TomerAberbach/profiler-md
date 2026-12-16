@@ -5,9 +5,11 @@ import type {
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
 import type { NormalizedTraceEvent } from '../../origins/spec.ts'
-import type { InputAggregator } from '../aggregator.ts'
+import type { InputAggregator, OtherSideInput } from '../aggregator.ts'
 import type { Metric } from '../metric.ts'
 import { nameOrUnnamed } from '../name.ts'
+import { FunctionRegistry, StackFrameTable } from '../stack-frame.ts'
+import type { RegisteredFunction, StackFrame } from '../stack-frame.ts'
 import { forEachAsyncWork } from './thread-work.ts'
 import type { ThreadInterval } from './thread-work.ts'
 import { EXCLUSIVE_TRACE_EVENT_CATEGORIES } from './type.ts'
@@ -56,6 +58,9 @@ export type AggregatedTrace = {
   spans: AggregatedTraceSpan[]
   instants: AggregatedTraceInstant[]
   gauges: AggregatedTraceGauge[]
+
+  /** The functions events are about, each at the index its ID is. */
+  functions: AggregatedTraceFunction[]
 }
 
 /** A number of events and the milliseconds of span time they account for. */
@@ -75,6 +80,8 @@ export type AggregatedTraceThread = AggregatedTraceStats & {
   id: number
   name: string
 }
+
+export type AggregatedTraceFunction = RegisteredFunction
 
 /** Every span sharing a name. */
 export type AggregatedTraceSpan = {
@@ -137,6 +144,8 @@ export type AggregatedTraceSpan = {
 
   threadIdToStats: Map<number, AggregatedTraceBreakdownStats>
 
+  functionIdToStats: Map<number, AggregatedTraceBreakdownStats>
+
   /** Parent span ID to the spans nested directly in a span of that name. */
   parentIdToStats: Map<number, AggregatedTraceBreakdownStats>
 
@@ -193,6 +202,8 @@ export type AggregatedTraceInstant = {
   attributeToAmount: Map<string, AggregatedTraceAmount>
 
   threadIdToStats: Map<number, AggregatedTraceBreakdownStats>
+
+  functionIdToStats: Map<number, AggregatedTraceBreakdownStats>
 }
 
 export type AggregatedTraceEntity = AggregatedTraceSpan | AggregatedTraceInstant
@@ -243,28 +254,55 @@ export type AggregatedTraceGauge = {
 
 export class TraceAggregator implements InputAggregator<AggregatedTrace> {
   readonly #trace: Trace
+  readonly #frames: StackFrame[]
 
   public constructor(trace: Trace) {
     this.#trace = trace
+    this.#frames = trace.frames ?? []
   }
 
   public detectOrigin(detector: OriginDetector): void {
     if (this.#trace.originHint !== undefined) {
       detector.hint(this.#trace.originHint)
     }
+    StackFrameTable.for(this.#frames).addToDetector(detector)
     detector.addTraceEvents(this.#trace.events)
   }
 
-  public aggregate(
-    _options: AggregationProfileToMdOptions,
+  public linelessFunctionKeys(
     context: ProfileToMdContext,
+  ): ReadonlySet<string> {
+    return StackFrameTable.for(this.#frames)
+      .resolve(context)
+      .linelessFunctionKeys()
+  }
+
+  public aggregate(
+    options: AggregationProfileToMdOptions,
+    context: ProfileToMdContext,
+    otherSide?: OtherSideInput,
   ): AggregatedTrace {
-    return new EventsAggregator(this.#trace, context).aggregate()
+    return new EventsAggregator(
+      this.#trace,
+      new FunctionRegistry(
+        StackFrameTable.for(this.#frames).resolve(context),
+        func => func,
+        options,
+        context,
+        otherSide,
+      ),
+      options,
+      context,
+    ).aggregate()
   }
 }
 
 class EventsAggregator {
   readonly #trace: Trace
+
+  /** The functions events are about, whose frames are {@link Trace.frames}. */
+  readonly #functions: FunctionRegistry<AggregatedTraceFunction>
+  readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
   readonly #normalize: (event: TraceEvent) => NormalizedTraceEvent
   readonly #categorize: ResolvedOriginSpec[`categorizeTraceEvent`]
@@ -319,8 +357,15 @@ class EventsAggregator {
   #hasNesting = false
   #hasCpuTime = false
 
-  public constructor(trace: Trace, context: ProfileToMdContext) {
+  public constructor(
+    trace: Trace,
+    functions: FunctionRegistry<AggregatedTraceFunction>,
+    options: AggregationProfileToMdOptions,
+    context: ProfileToMdContext,
+  ) {
     this.#trace = trace
+    this.#functions = functions
+    this.#options = options
     this.#context = context
     const {
       normalizeTraceEvent,
@@ -379,7 +424,23 @@ class EventsAggregator {
       gauges: [...this.#keyToGauge.values()].map(readings =>
         aggregateGauge(readings, this.#start, this.#end - this.#start),
       ),
+      functions: this.#categorizedFunctions(),
     }
+  }
+
+  #categorizedFunctions(): AggregatedTraceFunction[] {
+    const functions = this.#functions.functions()
+    if (functions.length === 0) {
+      return functions
+    }
+    const categories = this.#options.categorizeFunctions(
+      functions,
+      this.#context,
+    )
+    for (const [index, func] of functions.entries()) {
+      func.category = categories[index]!
+    }
+    return functions
   }
 
   // Kept out of `aggregate`, so V8 never switches into Maglev's code for
@@ -683,6 +744,13 @@ class EventsAggregator {
       thread.count++
       this.#addStats(entity.threadIdToStats, thread.id, time, countedStats)
     }
+    const func =
+      event.frame === undefined
+        ? undefined
+        : this.#functions.ofFrame(event.frame)
+    if (func) {
+      this.#addStats(entity.functionIdToStats, func.id, time, countedStats)
+    }
     const attributes = namedAttributes(attributesOf(event))
     this.#addAttributes(entity, attributes, time, countedStats)
     return { thread, attributes }
@@ -832,6 +900,7 @@ class EventsAggregator {
         attributeToValues: new Map(),
         attributeToAmount: new Map(),
         threadIdToStats: new Map(),
+        functionIdToStats: new Map(),
         parentIdToStats: new Map(),
         parentIdToSelfStats: new Map(),
         childIdToStats: new Map(),
@@ -855,6 +924,7 @@ class EventsAggregator {
         attributeToValues: new Map(),
         attributeToAmount: new Map(),
         threadIdToStats: new Map(),
+        functionIdToStats: new Map(),
       }
       this.#nameToInstant.set(name, instant)
     }

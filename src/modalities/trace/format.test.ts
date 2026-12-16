@@ -1157,6 +1157,85 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`functions show the functions the spans are about`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`compile`, { start: 0, duration: 10, frame: 0 }),
+          span(`compile`, { start: 10, duration: 20, frame: 1 }),
+          span(`compile`, { start: 30, duration: 5, frame: 0 }),
+          span(`compile`, { start: 35, duration: 5 }),
+        ],
+        {
+          frames: [
+            {
+              name: `parse`,
+              definition: {
+                type: `file`,
+                urlOrPath: `src/parse.js`,
+                position: { line: 3, column: 7 },
+              },
+            },
+            { name: `print` },
+          ],
+        },
+      ),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            '%': `50.0%`,
+            Time: `20.0ms`,
+            Count: `1`,
+            Mean: `20.0ms`,
+            Max: `20.0ms`,
+            Function: `print`,
+            Location: `<unknown>`,
+          },
+          {
+            '%': `37.5%`,
+            Time: `15.0ms`,
+            Count: `2`,
+            Mean: `7.5ms`,
+            Max: `10.0ms`,
+            Function: `parse`,
+            Location: `src/parse.js:3:7`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test(`a span nested in another about its function adds nothing to the function's row`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`compile`, { start: 0, duration: 10, frame: 0 }),
+          span(`compile`, { start: 2, duration: 4, parent: 0, frame: 0 }),
+        ],
+        { frames: [{ name: `parse` }] },
+      ),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            '%': `100.0%`,
+            Time: `10.0ms`,
+            Count: `2`,
+            Mean: `5.0ms`,
+            Max: `10.0ms`,
+            Function: `parse`,
+            Location: `<unknown>`,
+          },
+        ],
+      ],
+    })
+  })
+
   test(`parents and children show the spans nested directly`, () => {
     const md = traceMd(
       makeAggregatedTrace([
@@ -1454,6 +1533,40 @@ describe(`most frequent instants`, () => {
   })
 })
 
+test(`functions break down an instant by count`, () => {
+  const md = traceMd(
+    makeAggregatedTrace(
+      [
+        instant(`deopt`, { frame: 0 }),
+        instant(`deopt`, { frame: 1 }),
+        instant(`deopt`, { frame: 0 }),
+      ],
+      { frames: [{ name: `parse` }, { name: `print` }] },
+    ),
+  )
+
+  expect(
+    tablesBySubheading(md, [`Most frequent instants`, `Count`, `Functions`]),
+  ).toStrictEqual({
+    deopt: [
+      [
+        {
+          '%': `66.7%`,
+          Count: `2`,
+          Function: `parse`,
+          Location: `<unknown>`,
+        },
+        {
+          '%': `33.3%`,
+          Count: `1`,
+          Function: `print`,
+          Location: `<unknown>`,
+        },
+      ],
+    ],
+  })
+})
+
 describe(`gauges`, () => {
   test(`weighs the mean by the time each reading held, and orders by time`, () => {
     const md = traceMd(
@@ -1649,6 +1762,16 @@ describe(`gauges`, () => {
 })
 
 describe(`entry filter`, () => {
+  const traceWithFunctions = () =>
+    makeAggregatedTrace(
+      [
+        span(`compile`, { start: 0, duration: 10, frame: 0 }),
+        span(`compile`, { start: 10, duration: 30, frame: 1 }),
+        span(`collect`, { start: 40, duration: 10 }),
+      ],
+      { frames: [{ name: `parse` }, { name: `print` }] },
+    )
+
   const trace = () =>
     makeAggregatedTrace([
       span(`shown`, { start: 0, duration: 10 }),
@@ -1676,6 +1799,112 @@ describe(`entry filter`, () => {
         },
       ],
     ])
+  })
+
+  test(`hides a function from an event's functions and keeps the event`, () => {
+    const md = traceMd(
+      makeAggregatedTrace(
+        [
+          span(`compile`, { start: 0, duration: 10, frame: 0 }),
+          span(`compile`, { start: 10, duration: 30, frame: 1 }),
+        ],
+        { frames: [{ name: `parse` }, { name: `hidden` }] },
+      ),
+      resolveProfileToMdOptions({ showEntry: ({ name }) => name !== `hidden` }),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            '%': `25.0%`,
+            Time: `10.0ms`,
+            Count: `1`,
+            Mean: `10.0ms`,
+            Max: `10.0ms`,
+            Function: `parse`,
+            Location: `<unknown>`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test(`selecting an event shows every function of it`, () => {
+    const md = traceMd(
+      traceWithFunctions(),
+      resolveProfileToMdOptions({
+        showEntry: ({ name }) => name === `compile`,
+      }),
+    )
+
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            '%': `75.0%`,
+            Time: `30.0ms`,
+            Count: `1`,
+            Mean: `30.0ms`,
+            Max: `30.0ms`,
+            Function: `print`,
+            Location: `<unknown>`,
+          },
+          {
+            '%': `25.0%`,
+            Time: `10.0ms`,
+            Count: `1`,
+            Mean: `10.0ms`,
+            Max: `10.0ms`,
+            Function: `parse`,
+            Location: `<unknown>`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test(`selecting a function shows every event and that function alone`, () => {
+    const md = traceMd(
+      traceWithFunctions(),
+      resolveProfileToMdOptions({ showEntry: ({ name }) => name === `parse` }),
+    )
+
+    expect(spanRanking(md, `Total time`)).toStrictEqual([
+      [
+        {
+          '%': `80.0%`,
+          Time: `40.0ms`,
+          Count: `2`,
+          Mean: `20.0ms`,
+          Max: `30.0ms`,
+          Span: `compile`,
+        },
+        {
+          '%': `20.0%`,
+          Time: `10.0ms`,
+          Count: `1`,
+          Mean: `10.0ms`,
+          Max: `10.0ms`,
+          Span: `collect`,
+        },
+      ],
+    ])
+    expect(spanBreakdown(md, `Total time`, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            '%': `25.0%`,
+            Time: `10.0ms`,
+            Count: `1`,
+            Mean: `10.0ms`,
+            Max: `10.0ms`,
+            Function: `parse`,
+            Location: `<unknown>`,
+          },
+        ],
+      ],
+    })
   })
 
   test(`is ignored with a warning when it hides every event`, () => {

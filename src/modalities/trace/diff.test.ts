@@ -6,6 +6,7 @@ import {
   headings,
   instant,
   makeAggregatedTrace,
+  makeAggregatedTraceSides,
   reading,
   span,
   summaryTables,
@@ -811,6 +812,176 @@ describe(`span breakdowns`, () => {
       ],
     })
   })
+
+  test(`functions pair by name and file where their lines moved`, () => {
+    const parseAt = (line: number) => ({
+      name: `parse`,
+      definition: {
+        type: `file` as const,
+        urlOrPath: `src/parse.js`,
+        position: { line },
+      },
+    })
+    const md = traceDiffMd(
+      makeAggregatedTrace(
+        [span(`compile`, { start: 0, duration: 10, frame: 0 })],
+        { frames: [parseAt(3)] },
+      ),
+      makeAggregatedTrace(
+        [
+          span(`compile`, { start: 0, duration: 15, frame: 0 }),
+          span(`compile`, { start: 15, duration: 5, frame: 1 }),
+        ],
+        { frames: [{ name: `print` }, parseAt(9)] },
+      ),
+    )
+
+    expect(spanBreakdown(md, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            Change: `new`,
+            Delta: `+15.00ms`,
+            '%': `0.0% → 75.0%`,
+            Time: `0ms → 15.0ms`,
+            Count: `0 → 1`,
+            Mean: `0ms → 15.0ms`,
+            Max: `0ms → 15.0ms`,
+            Function: `print`,
+            Location: `<unknown>`,
+          },
+          {
+            Change: `-50.0%`,
+            Delta: `-5.00ms`,
+            '%': `100.0% → 25.0%`,
+            Time: `10.0ms → 5.0ms`,
+            Count: `1`,
+            Mean: `10.0ms → 5.0ms`,
+            Max: `10.0ms → 5.0ms`,
+            Function: `parse`,
+            Location: `src/parse.js:3 → 9`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test(`functions with no line whose names differ per run merge into one row`, () => {
+    const lambda = (address: string) => ({
+      name: `apply`,
+      definition: {
+        type: `logical` as const,
+        name: `App$$Lambda.${address}`,
+      },
+    })
+    const [base, current] = makeAggregatedTraceSides(
+      {
+        events: [
+          span(`compile`, { start: 0, duration: 10, frame: 0 }),
+          span(`compile`, { start: 10, duration: 10, frame: 1 }),
+        ],
+        frames: [lambda(`0x0000700001186000`), lambda(`0x0000700001187000`)],
+      },
+      {
+        events: [span(`compile`, { start: 0, duration: 30, frame: 0 })],
+        frames: [lambda(`0x0000700001199000`)],
+      },
+      { format: `jfr`, origin: `jdk` },
+    )
+
+    const md = traceDiffMd(base, current)
+
+    expect(spanBreakdown(md, `Functions`)).toStrictEqual({
+      compile: [
+        [
+          {
+            Change: `+50.0%`,
+            Delta: `+10.00ms`,
+            '%': `100.0%`,
+            Time: `20.0ms → 30.0ms`,
+            Count: `2 → 1`,
+            Mean: `10.0ms → 30.0ms`,
+            Max: `10.0ms → 30.0ms`,
+            Function: `apply`,
+            Location: `App$$Lambda`,
+          },
+        ],
+      ],
+    })
+  })
+
+  test.each([
+    {
+      selected: `an event`,
+      name: `compile`,
+      functionRows: [
+        {
+          Change: `+50.0%`,
+          Delta: `+15.00ms`,
+          '%': `75.0% → 69.2%`,
+          Time: `30.0ms → 45.0ms`,
+          Count: `1`,
+          Mean: `30.0ms → 45.0ms`,
+          Max: `30.0ms → 45.0ms`,
+          Function: `print`,
+          Location: `<unknown>`,
+        },
+        {
+          Change: `+100.0%`,
+          Delta: `+10.00ms`,
+          '%': `25.0% → 30.8%`,
+          Time: `10.0ms → 20.0ms`,
+          Count: `1`,
+          Mean: `10.0ms → 20.0ms`,
+          Max: `10.0ms → 20.0ms`,
+          Function: `parse`,
+          Location: `<unknown>`,
+        },
+      ],
+    },
+    {
+      selected: `a function`,
+      name: `parse`,
+      functionRows: [
+        {
+          Change: `+100.0%`,
+          Delta: `+10.00ms`,
+          '%': `25.0% → 30.8%`,
+          Time: `10.0ms → 20.0ms`,
+          Count: `1`,
+          Mean: `10.0ms → 20.0ms`,
+          Max: `10.0ms → 20.0ms`,
+          Function: `parse`,
+          Location: `<unknown>`,
+        },
+      ],
+    },
+  ])(
+    `an entry filter selecting $selected keeps the event and its functions`,
+    ({ name, functionRows }) => {
+      const compileTrace = (parseDuration: number, printDuration: number) =>
+        makeAggregatedTrace(
+          [
+            span(`compile`, { start: 0, duration: parseDuration, frame: 0 }),
+            span(`compile`, {
+              start: parseDuration,
+              duration: printDuration,
+              frame: 1,
+            }),
+          ],
+          { frames: [{ name: `parse` }, { name: `print` }] },
+        )
+      const md = traceDiffMd(
+        compileTrace(10, 30),
+        compileTrace(20, 45),
+        resolveProfileToMdOptions({ showEntry: entry => entry.name === name }),
+      )
+
+      expect(spanBreakdown(md, `Functions`)).toStrictEqual({
+        compile: [functionRows],
+      })
+    },
+  )
 
   test(`parents and children show the change in each nested span's share`, () => {
     const md = traceDiffMd(

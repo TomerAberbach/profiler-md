@@ -21,7 +21,7 @@ export const functionEntities = <Func extends CategorizedFunction>() =>
       functions,
   }) as const
 
-function* functionLocations(
+export function* functionLocations(
   functions: readonly CategorizedFunction[],
 ): Iterable<EntityLocation> {
   for (const func of functions) {
