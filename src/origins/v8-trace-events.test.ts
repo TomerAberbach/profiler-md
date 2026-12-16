@@ -84,6 +84,32 @@ describe(`v8TraceEventCategory`, () => {
     ).toBe(`compilation`)
   })
 
+  test.each([
+    [`V8.ParseFunction`, `parsing`],
+    [`V8.ParseProgram`, `parsing`],
+    [`V8.CompileIgnition`, `compilation`],
+    [`V8.MaglevBackground`, `compilation`],
+    [`FlushInstructionCache`, `compilation`],
+  ])(`the compile category's event %s is %s`, (name, expected) => {
+    expect(
+      v8TraceEventCategory({
+        type: `span`,
+        name,
+        declaredCategories: [`disabled-by-default-v8.compile`],
+      }),
+    ).toBe(expected)
+  })
+
+  test(`the program's own run is script`, () => {
+    expect(
+      v8TraceEventCategory({
+        type: `span`,
+        name: `V8.Execute`,
+        declaredCategories: [`v8`],
+      }),
+    ).toBe(`script`)
+  })
+
   test(`an event of the v8.execute category is script`, () => {
     expect(
       v8TraceEventCategory({
@@ -209,12 +235,16 @@ describe(`normalizeV8TraceEvent`, () => {
     })
   })
 
-  test(`the heap statistics instant loses its JSON document argument`, () => {
+  test.each([
+    [`V8.GC_Heap_Stats`, `stats`, `{"isolate":"0x148018000"}`],
+    [`V8.GCTraceGCNVP`, `value`, `{"pause":14.457}`],
+    [`FlushInstructionCache`, `start`, `0xaaaaf0a757c0`],
+  ])(`%s loses its %s argument`, (name, key, value) => {
     const instant: TraceInstant = {
       type: `instant`,
-      name: `V8.GC_Heap_Stats`,
+      name,
       time: 0,
-      arguments: { stats: `{"isolate":"0x148018000"}`, other: `kept` },
+      arguments: { [key]: value, other: `kept` },
     }
 
     expect(normalizeV8TraceEvent(instant)).toStrictEqual({

@@ -1,0 +1,9 @@
+{
+  "included_categories": [
+    "v8",
+    "v8.execute",
+    "devtools.timeline",
+    "disabled-by-default-v8.compile",
+    "disabled-by-default-v8.gc"
+  ]
+}

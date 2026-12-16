@@ -25,6 +25,7 @@ declare -A HEAP_SNAPSHOT_COPIES=([base]=1 [current]=2)
 # libvips, a native library, on threads that a JavaScript profiler doesn't sample.
 declare -A SHARP_VERSION=([base]=0.35.4 [current]=0.35.5)
 NODE_IMAGE=node:22-bookworm-slim
+FULL_NODE_IMAGE=node:22.18.0
 # A nightly build, because Mozilla publishes the symbol files of nightlies beside
 # them and no release's. Both sides profile with one build, so only the profiled
 # page differs.
@@ -40,6 +41,18 @@ TODOMVC_REV=ff43b02e59dfa604386bb382034b2cd07c2bcd8a
 TODOMVC_SHA256=22fd7c5251b636773561cc0ab606896f48c8dbcad80e79b427989bfc0e134718
 # The date npm resolves the packages that no version pins as of.
 WEBPACK_PACKAGES_BEFORE=2026-12-16
+# Base and current run the last build the archive has of consecutive V8
+# milestones. V8 14.9 moved most trace events to macros that only a build with
+# Perfetto records.
+D8_BUILDS=https://storage.googleapis.com/chromium-v8/official/canary
+declare -A D8_VERSION=([base]=14.7.173 [current]=14.8.180)
+declare -A D8_SHA256=(
+  [base]=1558e173ca9041e26fb3d199b8e1e2b95b3ac4e62cd6504bc6ab77760d23cc1d
+  [current]=5ce6f5571cab02bda594acc687d19408926d18a7a8fc33126a6de70270b966b7
+)
+# The nightly builds in TYPESCRIPT_VERSION export nothing to a script, only to a
+# CommonJS module, which d8 cannot load.
+D8_TYPESCRIPT_VERSION=5.5.4
 ZOD_REPO=https://github.com/colinhacks/zod
 ZOD_TAG=v3.23.8
 
@@ -201,6 +214,34 @@ capture_node_trace_output() {
   mv "$dir/trace.txt" "$out"
 }
 
+capture_d8_trace_events() {
+  local out=$1 side=$2
+  local dir="$WORKDIR/javascript-d8-$side"
+  mkdir -p "$dir" || return 1
+  fetch_asset "d8 ${D8_VERSION[$side]}" \
+    "$D8_BUILDS/v8-linux-arm64-rel-${D8_VERSION[$side]}.zip" \
+    "${D8_SHA256[$side]}" "$dir/d8.zip" || return 1
+  cp "$assets/d8-tsc.js" "$assets/d8-trace-config.json" "$dir/" || return 1
+
+  notice "Tracing TypeScript transpiling zod using d8 ($side)"
+  DOCKER_IMAGE="$FULL_NODE_IMAGE" docker_capture "$dir" '
+      apt-get update -qq
+      apt-get install -y -qq --no-install-recommends unzip >/dev/null
+      mkdir -p /opt/d8 /src /typescript /work
+      unzip -q /out/d8.zip -d /opt/d8
+      git clone --depth 1 --branch "$ZOD_TAG" "$ZOD_REPO" /src/zod
+      npm install --prefix /typescript --silent --no-audit --no-fund \
+        "typescript@$D8_TYPESCRIPT_VERSION"
+      find /src/zod/src -name "*.ts" | sort >/work/paths.txt
+      /opt/d8/d8 --enable-tracing --trace-config=/out/d8-trace-config.json \
+        --trace-path=/out/v8_trace.json /out/d8-tsc.js -- \
+        /typescript/node_modules/typescript/lib/typescript.js /work/paths.txt
+    ' -e ZOD_TAG="$ZOD_TAG" -e ZOD_REPO="$ZOD_REPO" \
+    -e D8_TYPESCRIPT_VERSION="$D8_TYPESCRIPT_VERSION" || return 1
+
+  cp "$dir/v8_trace.json" "$out"
+}
+
 capture_pprof_cpu() {
   local out=$1 side=$2
   setup_node "$side" || return 1
@@ -349,7 +390,7 @@ capture_webpack() {
     || return 1
 
   notice "Tracing TodoMVC's React build using webpack ($side)"
-  DOCKER_IMAGE="node:22.18.0" docker_capture "$dir" '
+  DOCKER_IMAGE="$FULL_NODE_IMAGE" docker_capture "$dir" '
       mkdir -p /src/todomvc
       tar -xzf /out/todomvc.tar.gz -C /src/todomvc --strip-components 1
       cd /src/todomvc/examples/react
@@ -463,6 +504,8 @@ for side in base current; do
     --trace-file-names
   try emit "$GENERATED_INPUTS/javascript.webpack.$side.trace-event.json" \
     capture_webpack "$side"
+  try emit "$GENERATED_INPUTS/javascript.d8.$side.trace-event.json" \
+    capture_d8_trace_events "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu.$side.pprof" \
     capture_pprof_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu-lines.$side.pprof" \

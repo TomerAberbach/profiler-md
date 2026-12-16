@@ -29,10 +29,19 @@ export const v8TraceEventCategory = ({
   if (V8_GC_PAUSES.has(name)) {
     return `garbage-collection-pause`
   }
-  if (name === `V8.DeoptimizeCode`) {
+  if (V8_PARSE_NAME.test(name)) {
+    return `parsing`
+  }
+  if (
+    name === `V8.DeoptimizeCode` ||
+    declaredCategories?.includes(`disabled-by-default-v8.compile`)
+  ) {
     return `compilation`
   }
-  return declaredCategories?.includes(`v8.execute`) ? `script` : undefined
+  // V8 records the program's own run under its `v8` category.
+  return name === `V8.Execute` || declaredCategories?.includes(`v8.execute`)
+    ? `script`
+    : undefined
 }
 
 /** The category of a timer V8 times itself with, such as `V8.GCScavenger`. */
@@ -77,17 +86,20 @@ const V8_GC_PAUSES: ReadonlySet<string> = new Set([
   `V8.GCIncrementalMarking`,
 ])
 
+/** V8's parsing events, which it records under its `compile` category. */
+const V8_PARSE_NAME = /^V8\.(?:Pre)?Parse/u
+
 /**
  * Turns V8's `MinorGC` and `MajorGC` spans, which state the heap's size before
  * and after the collection, into a collection's events, and removes the
- * argument that is no attribute.
+ * arguments that are no attribute.
  */
 export const normalizeV8TraceEvent = (
   event: TraceEvent,
 ): NormalizedTraceEvent => {
-  // V8 writes the heap's statistics as one JSON document in a string argument.
-  if (event.name === `V8.GC_Heap_Stats`) {
-    const { stats: _stats, ...rest } = event.arguments ?? {}
+  const omittedArgument = OMITTED_ARGUMENTS.get(event.name)
+  if (omittedArgument !== undefined) {
+    const { [omittedArgument]: _omitted, ...rest } = event.arguments ?? {}
     return { ...event, arguments: rest }
   }
   if (event.type !== `span` || !V8_COLLECTIONS.has(event.name)) {
@@ -106,5 +118,16 @@ export const normalizeV8TraceEvent = (
       typeof usedHeapSizeAfter === `number` ? usedHeapSizeAfter : undefined,
   })
 }
+
+/**
+ * The string argument of each event whose value differs between any two events,
+ * so no two would share it as an attribute: statistics V8 writes as one JSON
+ * document, and the address of the code an event is about.
+ */
+const OMITTED_ARGUMENTS: ReadonlyMap<string, string> = new Map([
+  [`V8.GC_Heap_Stats`, `stats`],
+  [`V8.GCTraceGCNVP`, `value`],
+  [`FlushInstructionCache`, `start`],
+])
 
 const V8_COLLECTIONS: ReadonlySet<string> = new Set([`MinorGC`, `MajorGC`])

@@ -327,11 +327,13 @@ Node.js names the profile
 ## Runtime tracing
 
 Records what the runtime did and when: each garbage collection with the heap's
-size before and after it, the collector's phases on every thread, synchronous
-file system calls, and the lifetime of each async resource. Useful for finding
-how much of a run was spent paused in garbage collection, and why.
+size before and after it, and the collector's phases on every thread. Useful for
+finding how much of a run was spent paused in garbage collection, and why.
 
-### Trace events
+### Node.js
+
+Also records synchronous file system calls and the lifetime of each async
+resource.
 
 #### CLI
 
@@ -356,10 +358,39 @@ tracing.enable()
 tracing.disable()
 ```
 
+### d8
+
+V8's shell [traces](https://v8.dev/docs/trace) the engine without a runtime
+around it. Use a build of V8 14.8 or earlier, because later builds record few
+events.
+
+#### CLI
+
+```sh
+# List the categories to record
+cat > trace-config.json <<'EOF'
+{
+  "included_categories": [
+    "v8",
+    "v8.execute",
+    "devtools.timeline",
+    "disabled-by-default-v8.compile",
+    "disabled-by-default-v8.gc"
+  ]
+}
+EOF
+
+d8 --enable-tracing --trace-config=trace-config.json script.js
+```
+
+d8 keeps the last 65,536 events, so leave out the categories you don't need. For
+example, `disabled-by-default-v8.runtime` records an event per call of a runtime
+function.
+
 ### V8 trace output
 
-V8 can print each garbage collection to stdout instead, with the heap's size
-before and after it:
+V8 can print each garbage collection to stdout instead of writing a trace, with
+the heap's size before and after it:
 
 ```sh
 node --trace-gc script.js > v8-trace.txt
@@ -368,7 +399,7 @@ node --trace-gc script.js > v8-trace.txt
 Pass `--trace-gc-nvp` in place of `--trace-gc` to print the time of each phase
 of a collection too.
 
-## Trace event CLI flags
+## Node.js tracing CLI flags
 
 | Flag                                | Default                      | Description                                             |
 | ----------------------------------- | ---------------------------- | ------------------------------------------------------- |
@@ -379,6 +410,14 @@ The `devtools.timeline` category records each garbage collection, and
 `disabled-by-default-v8.gc` its phases. The `node.environment` category records
 the process's command line, and `node.fs.async` the path of each file opened, so
 leave both out of a trace you share.
+
+## d8 tracing CLI flags
+
+| Flag                    | Default         | Description                           |
+| ----------------------- | --------------- | ------------------------------------- |
+| `--enable-tracing`      | Off             | Record a trace                        |
+| `--trace-config=<path>` | `v8` events     | JSON file of the categories to record |
+| `--trace-path=<path>`   | `v8_trace.json` | Path for the trace                    |
 
 ## Engine optimization tracing
 
