@@ -71,6 +71,7 @@ export type HeapSnapshotNode =
       type: `function`
       name: string
       location?: SourceLocation
+      nameLocation?: undefined
     }
   | {
       type: `string`

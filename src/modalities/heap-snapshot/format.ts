@@ -54,7 +54,6 @@ import {
 } from './aggregate.ts'
 import {
   currentHeapSnapshot,
-  groupConstructorNodes,
   hasUnknownValue,
   matchConstructorRetainerGroups,
   matchFunctionRetainedNodeGroups,
@@ -66,8 +65,8 @@ import {
 import type {
   AggregatedHeapSnapshotDiff,
   AggregatedHeapSnapshotEntityDiff,
-  DiffedConstructorRetainerGroup,
   DiffedHeapSnapshotEntity,
+  DiffedNodeGroup,
   HeapSnapshotStringDiff,
   MergedHeapSnapshotString,
   PathSnapshot,
@@ -374,35 +373,30 @@ const RETAINED_SIZE: ConstructorSize = {
 
 type ConstructorRetainerGroups = (
   constructor: AggregatedHeapSnapshotEntityDiff,
-) => Diff<DiffedConstructorRetainerGroup>[]
+) => Diff<DiffedNodeGroup>[]
 
 /**
  * Memoizes the groups, because both constructor rankings break down the same
  * ones.
  */
 const constructorRetainerGroups = ({
-  type,
   sides,
   shownPaths: { paths },
   options,
 }: HeapSnapshotView): ConstructorRetainerGroups => {
   const constructorToGroups = new Map<
     AggregatedHeapSnapshotEntityDiff,
-    Diff<DiffedConstructorRetainerGroup>[]
+    Diff<DiffedNodeGroup>[]
   >()
   return constructor => {
     let groups = constructorToGroups.get(constructor)
     if (!groups) {
-      groups =
-        type === `single`
-          ? groupConstructorNodes(
-              sides.current,
-              constructor.current,
-              formatRetainerName(constructor, options),
-              paths,
-              options,
-            ).map(current => ({ current }))
-          : matchConstructorRetainerGroups(sides, constructor, paths, options)
+      groups = matchConstructorRetainerGroups(
+        sides,
+        constructor,
+        paths,
+        options,
+      )
       constructorToGroups.set(constructor, groups)
     }
     return groups
@@ -455,7 +449,7 @@ const formatRetainerPaths = (
  * scaled so it ranks below any change in size, which is at least 1 B.
  */
 const groupChange = (
-  { base, current }: Diff<DiffedConstructorRetainerGroup>,
+  { base, current }: Diff<DiffedNodeGroup>,
   { sizeOf }: ConstructorSize,
 ): number =>
   (current ? sizeOf(current) : 0) - (base ? sizeOf(base) : 0) ||
@@ -471,7 +465,7 @@ const retainerGroupLabel = (
     node,
     nodeCount,
     nodeOrdinal,
-  }: Pick<DiffedConstructorRetainerGroup, `node` | `nodeCount` | `nodeOrdinal`>,
+  }: Pick<DiffedNodeGroup, `node` | `nodeCount` | `nodeOrdinal`>,
   { retainerOf }: Pick<AggregatedHeapSnapshot, `retainerOf`>,
   constructor: NodeLabel,
 ): NodeLabel => {
@@ -483,10 +477,8 @@ const retainerGroupLabel = (
 }
 
 /** Jointly retained nodes lack a self size. */
-const hasSize = (
-  { node }: DiffedConstructorRetainerGroup,
-  size: ConstructorSize,
-): boolean => size === RETAINED_SIZE || node === undefined
+const hasSize = ({ node }: DiffedNodeGroup, size: ConstructorSize): boolean =>
+  size === RETAINED_SIZE || node === undefined
 
 const formatLargestFunctions = (view: HeapSnapshotView): Block =>
   formatRanking(view, {
@@ -601,12 +593,12 @@ const retainedNodeGroupRows = (
     ({ base, current }) => (current?.selfSize ?? 0) - (base?.selfSize ?? 0),
   ).map(group =>
     mapDiff(group, ({ node, selfSize, retainedSize, path }, side) => ({
-      entity: node,
+      entity: node!,
       size: selfSize,
       retainedSize,
       // Only a function a side has groups nodes on it.
       total: fn[side]!.retainedSize,
-      path: shownPaths.ofSteps(node, withinPaths.stepsOf(path)),
+      path: shownPaths.ofSteps(node!, withinPaths.stepsOf(path)),
     })),
   )
 

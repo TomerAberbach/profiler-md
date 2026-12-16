@@ -1,5 +1,4 @@
 import type { ExampleDiffPair } from '../../src/formats/examples.ts'
-import type { RetainerGroup } from '../../src/modalities/heap-snapshot/diff.ts'
 import type { FormattingProfileToMdOptions } from '../../src/options.ts'
 import { seededRandom } from '../helpers/random.ts'
 import { hasFileDiff, profiledUpgradedFiles } from './ground-truth.ts'
@@ -101,8 +100,8 @@ const evaluateHeapSnapshots = (
   ]
 }
 
-const evaluateGroups = <Group extends RetainerGroup>(
-  input: RetainerGroupInput<Group>,
+const evaluateGroups = (
+  input: RetainerGroupInput,
   groups: GroupsName,
   versionChange: ReturnType<typeof versionChangeMap>,
   { edits, random, options }: Context,

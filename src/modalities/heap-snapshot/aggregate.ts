@@ -83,8 +83,6 @@ export type AggregatedHeapSnapshot = {
   /** The node's immediate dominator's ordinal, or `-1` for an unreachable node. */
   dominatorOf: (nodeOrdinal: number) => number
 
-  isUnreachableNode: (nodeOrdinal: number) => boolean
-
   retainerOf: (nodeOrdinal: number) => RetainerNode
 
   nodeOf: (
@@ -231,13 +229,16 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   readonly #immediateDominatorGraph: ImmediateDominatorGraph
   readonly #nodeOrdinalToRetainedSize: Float64Array
 
-  readonly #constructors: AggregatedHeapSnapshotRetainingEntity[] = []
-  readonly #keyToConstructorIndex = new Map<string, number>()
-  readonly #nodeOrdinalToConstructorIndex: Int32Array
+  /** The constructors and functions. A node is an instance of at most one. */
+  readonly #entities: AggregatedHeapSnapshotRetainingEntity[] = []
+  readonly #constructors = new Set<AggregatedHeapSnapshotRetainingEntity>()
+  readonly #functions = new Set<AggregatedHeapSnapshotRetainingEntity>()
+  readonly #keyToEntityIndex = {
+    constructor: new Map<string, number>(),
+    function: new Map<string, number>(),
+  }
 
-  readonly #functions: AggregatedHeapSnapshotRetainingEntity[] = []
-  readonly #keyToFunctionIndex = new Map<string, number>()
-  readonly #nodeOrdinalToFunctionIndex: Int32Array
+  readonly #nodeOrdinalToEntityIndex: Int32Array
 
   readonly #strings: AggregatedHeapSnapshotString[] = []
 
@@ -262,19 +263,6 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
 
   readonly #isUnreachableNode = (nodeOrdinal: number): boolean =>
     this.#dominatorOf(nodeOrdinal) === -1
-
-  readonly #entityLocationOf = (
-    nodeOrdinal: number,
-  ): SourceLocation | undefined => {
-    const functionIndex = this.#nodeOrdinalToFunctionIndex[nodeOrdinal]!
-    if (functionIndex !== -1) {
-      return this.#functions[functionIndex]!.location
-    }
-    const constructorIndex = this.#nodeOrdinalToConstructorIndex[nodeOrdinal]!
-    return constructorIndex === -1
-      ? undefined
-      : this.#constructors[constructorIndex]!.location
-  }
 
   public constructor(snapshot: HeapSnapshot) {
     const {
@@ -320,17 +308,14 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       this.#immediateDominatorGraph,
     )
 
-    this.#nodeOrdinalToConstructorIndex = new Int32Array(nodeCount).fill(-1)
-    this.#nodeOrdinalToFunctionIndex = new Int32Array(nodeCount).fill(-1)
+    this.#nodeOrdinalToEntityIndex = new Int32Array(nodeCount).fill(-1)
 
     let nodeOrdinal = 0
     for (const node of nodes) {
       switch (node.type) {
         case `constructor`:
-          this.#addConstructorNode(nodeOrdinal, node)
-          break
         case `function`:
-          this.#addFunctionNode(nodeOrdinal, node.name, node.location)
+          this.#addInstance(nodeOrdinal, node)
           break
         case `string`:
           this.#addStringNode(nodeOrdinal, node)
@@ -354,17 +339,18 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     detector.addAll(this.#entries)
   }
 
-  #addConstructorNode(
+  #addInstance(
     nodeOrdinal: number,
-    node: Extract<HeapSnapshotNode, { type: `constructor` }>,
+    node: Extract<HeapSnapshotNode, { name: string }>,
   ): void {
-    const { location, nameLocation } = node
+    const { type, location, nameLocation } = node
     const name = nameOrUnnamed(node.name)
     const key = nodeKey(name, location)
-    let constructorIndex = this.#keyToConstructorIndex.get(key)
-    if (constructorIndex === undefined) {
-      constructorIndex = this.#constructors.length
-      this.#constructors.push({
+    const keyToEntityIndex = this.#keyToEntityIndex[type]
+    let entityIndex = keyToEntityIndex.get(key)
+    if (entityIndex === undefined) {
+      entityIndex = this.#entities.length
+      const entity: AggregatedHeapSnapshotRetainingEntity = {
         type: `node`,
         id: nodeOrdinal,
         name,
@@ -377,49 +363,23 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
         instanceOrdinals: [],
         outermostInstanceOrdinals: [],
         jointlyRetainedOrdinals: [],
-      })
-      this.#keyToConstructorIndex.set(key, constructorIndex)
+      }
+      this.#entities.push(entity)
+      ;(type === `function` ? this.#functions : this.#constructors).add(entity)
+      keyToEntityIndex.set(key, entityIndex)
     }
 
-    const constructor = this.#constructors[constructorIndex]!
-    constructor.selfSize += this.#selfSizeOf(nodeOrdinal)
-    constructor.instanceOrdinals.push(nodeOrdinal)
-    this.#nodeOrdinalToConstructorIndex[nodeOrdinal] = constructorIndex
-  }
-
-  #addFunctionNode(
-    nodeOrdinal: number,
-    name: string,
-    location?: SourceLocation,
-  ): void {
-    const key = nodeKey(name, location)
-    const retainedSize = this.#nodeOrdinalToRetainedSize[nodeOrdinal]!
-    let functionIndex = this.#keyToFunctionIndex.get(key)
-    if (functionIndex === undefined) {
-      functionIndex = this.#functions.length
-      this.#functions.push({
-        type: `node`,
-        id: nodeOrdinal,
-        name,
-        location,
-        // `aggregate` assigns this once the origin is known.
-        category: `function`,
-        selfSize: 0,
-        retainedSize: 0,
-        instanceOrdinals: [],
-        outermostInstanceOrdinals: [],
-        jointlyRetainedOrdinals: [],
-      })
-      this.#keyToFunctionIndex.set(key, functionIndex)
+    const entity = this.#entities[entityIndex]!
+    entity.selfSize += this.#selfSizeOf(nodeOrdinal)
+    entity.instanceOrdinals.push(nodeOrdinal)
+    if (
+      type === `function` &&
+      this.#nodeOrdinalToRetainedSize[nodeOrdinal]! >
+        this.#nodeOrdinalToRetainedSize[entity.id]!
+    ) {
+      entity.id = nodeOrdinal
     }
-
-    const fn = this.#functions[functionIndex]!
-    fn.selfSize += this.#selfSizeOf(nodeOrdinal)
-    fn.instanceOrdinals.push(nodeOrdinal)
-    if (retainedSize > this.#nodeOrdinalToRetainedSize[fn.id]!) {
-      fn.id = nodeOrdinal
-    }
-    this.#nodeOrdinalToFunctionIndex[nodeOrdinal] = functionIndex
+    this.#nodeOrdinalToEntityIndex[nodeOrdinal] = entityIndex
   }
 
   #addStringNode(
@@ -472,7 +432,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       switch (entity.type) {
         case `constructor`: {
           const { type, name = recordedName } = entity
-          this.#addConstructorNode(nodeOrdinal, { type, name })
+          this.#addInstance(nodeOrdinal, { type, name })
           break
         }
         case `string`: {
@@ -525,8 +485,10 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
 
     const categoryOf = nodeCategorizer(
       context.origin,
-      this.#constructors,
-      this.#nodeOrdinalToConstructorIndex,
+      this.#entities.map(entity =>
+        this.#constructors.has(entity) ? entity.name : undefined,
+      ),
+      this.#nodeOrdinalToEntityIndex,
       this.#unresolvedCategoryOf,
     )
     this.#categorizeEntities(categoryOf)
@@ -547,7 +509,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       category: categoryOf(ordinal),
       selfSize: this.#selfSizeOf(ordinal),
       retainedSize: this.#nodeOrdinalToRetainedSize[ordinal]!,
-      location: this.#entityLocationOf(ordinal),
+      location:
+        this.#entities[this.#nodeOrdinalToEntityIndex[ordinal]!]?.location,
     })
     const nodeOf: AggregatedHeapSnapshot[`nodeOf`] = (ordinal, options) => {
       const { name, nameLocation } = this.#retainerOf(ordinal)
@@ -560,8 +523,8 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
       nodeCount: this.#nodeCount,
       edgeCount: this.#edgeCount,
       ...this.#sumNodes(categoryOf),
-      constructors: this.#constructors,
-      functions: this.#functions,
+      constructors: [...this.#constructors],
+      functions: [...this.#functions],
       strings: this.#strings,
       retentionsOf: instanceOrdinalSets =>
         this.#computeRetentions(
@@ -572,14 +535,12 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
         ),
       retainerHopOf: this.#retainerHopOf,
       dominatorOf: this.#dominatorOf,
-      isUnreachableNode: this.#isUnreachableNode,
       retainerOf: this.#retainerOf,
       nodeOf,
       instanceOf: ordinal =>
         namedNodeOf(
           ordinal,
-          this.#constructors[this.#nodeOrdinalToConstructorIndex[ordinal]!]!
-            .name,
+          this.#entities[this.#nodeOrdinalToEntityIndex[ordinal]!]!.name,
         ),
       retainedNodesOf: (nodeOrdinal, options) =>
         computeRetainedNodes(
@@ -594,7 +555,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   #normalizeLocations(
     normalizeLocation: (location: SourceLocation) => SourceLocation,
   ): void {
-    for (const entity of [...this.#constructors, ...this.#functions]) {
+    for (const entity of this.#entities) {
       if (entity.location) {
         entity.location = normalizeLocation(entity.location)
       }
@@ -609,31 +570,15 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     preorder: DominatorTreePreorder,
     logLowerBound: () => void,
   ): void {
-    const entities = [...this.#constructors, ...this.#functions]
     const retentions = this.#computeRetentions(
       preorder,
-      this.#newNodeOrdinalToEntityIndex(),
-      entities.length,
+      this.#nodeOrdinalToEntityIndex,
+      this.#entities.length,
       logLowerBound,
     )
-    for (const [index, entity] of entities.entries()) {
+    for (const [index, entity] of this.#entities.entries()) {
       Object.assign(entity, retentions[index])
     }
-  }
-
-  /** Indexes the constructors, then the functions, as one list of entities. */
-  #newNodeOrdinalToEntityIndex(): Int32Array {
-    const constructorCount = this.#constructors.length
-    const nodeOrdinalToEntityIndex = new Int32Array(
-      this.#nodeOrdinalToConstructorIndex,
-    )
-    for (let ordinal = 0; ordinal < this.#nodeCount; ordinal++) {
-      const functionIndex = this.#nodeOrdinalToFunctionIndex[ordinal]!
-      if (functionIndex !== -1) {
-        nodeOrdinalToEntityIndex[ordinal] = constructorCount + functionIndex
-      }
-    }
-    return nodeOrdinalToEntityIndex
   }
 
   #newNodeOrdinalToSetIndex(
@@ -766,20 +711,15 @@ const computeRetainerHop = (
   retainerEdgeOf: HeapSnapshot[`retainerEdgeOf`],
   isInternalNode: (nodeOrdinal: number) => boolean,
 ): RetainerHop | undefined => {
-  const predecessorStartOffset = ordinalToPredecessorStartOffset[nodeOrdinal]!
-  const predecessorEndOffset = ordinalToPredecessorStartOffset[nodeOrdinal + 1]!
-  if (predecessorStartOffset === predecessorEndOffset) {
-    return undefined
-  }
-
   const dominatorOrdinal = ordinalToImmediateDominatorOrdinal[nodeOrdinal]!
   // An unreachable node has no dominator, and the GC root dominates itself.
   if (dominatorOrdinal === -1 || dominatorOrdinal === nodeOrdinal) {
     return undefined
   }
   let edge: RetainerPathEdge = SEVERAL_RETAINERS_EDGE
+  const predecessorEndOffset = ordinalToPredecessorStartOffset[nodeOrdinal + 1]!
   for (
-    let offset = predecessorStartOffset;
+    let offset = ordinalToPredecessorStartOffset[nodeOrdinal]!;
     offset < predecessorEndOffset;
     offset++
   ) {
