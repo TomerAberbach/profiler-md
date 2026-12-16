@@ -19,7 +19,6 @@ export const traceModalitySpec = {
   // An event has a name and no location.
   locations: () => [],
   entries: entities,
-  categories: trace => trace.categoryToStats.keys(),
 } as const satisfies ModalitySpec<Trace, AggregatedTrace, AggregatedTraceEntity>
 
 function* entities({

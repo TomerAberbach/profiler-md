@@ -57,9 +57,6 @@ export type ModalitySpec<
 
   /** The entries a diff pairs by match key. */
   entries: (input: Aggregated) => Iterable<Entry>
-
-  /** Each category the input assigned to one of its entities. */
-  categories: (input: Aggregated) => Iterable<string>
 }
 
 export type DiffedInput<Parsed> = {
