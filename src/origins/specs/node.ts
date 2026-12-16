@@ -27,6 +27,7 @@ export const nodeOriginSpec = {
     `v8-heap-snapshot`,
     `v8-heap-profile`,
     `v8-log`,
+    `v8-trace-output`,
     `trace-event`,
   ],
   // Node sets V8's embedder version, e.g. `-node.56`.

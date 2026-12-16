@@ -90,6 +90,7 @@ const languageNameById: ReadonlyMap<string, string> = new Map(
 const configNames: Record<string, string> = {
   [`all-allocations`]: `all allocations`,
   [`all-threads`]: `all threads`,
+  gc: `GC`,
   gil: `GIL`,
   cpu: `CPU`,
   [`cpu-trimpath`]: `CPU (-trimpath)`,
