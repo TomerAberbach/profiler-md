@@ -106,6 +106,7 @@ const configNames: Record<string, string> = {
   goroutineleak: `goroutine leak`,
   xtree: `memory (xtree)`,
   py310: `Python 3.10`,
+  prof: `ticks and timers`,
 }
 
 type VariantGroup = {

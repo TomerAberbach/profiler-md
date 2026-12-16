@@ -96,6 +96,21 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
       `warn: skipped 1 sample referencing a missing node, whose 1.47\u{A0}MiB stay out of the totals`,
     ],
   ],
+  // https://github.com/TomerAberbach/profiler-md/issues/752
+  [
+    `javascript.node.events.base.v8.log`,
+    [
+      `warn: skipped 14,404 map-create records of an unsupported type`,
+      `warn: skipped 14,460 map-details records of an unsupported type`,
+    ],
+  ],
+  [
+    `javascript.node.events.current.v8.log`,
+    [
+      `warn: skipped 14,439 map-create records of an unsupported type`,
+      `warn: skipped 14,496 map-details records of an unsupported type`,
+    ],
+  ],
   [
     `javascript.node.killed.base.trace-event.json`,
     [`warn: the input ends before the end of its JSON document`],

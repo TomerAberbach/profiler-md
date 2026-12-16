@@ -26,8 +26,13 @@ export const nodeOriginSpec = {
     `v8-cpu-profile`,
     `v8-heap-snapshot`,
     `v8-heap-profile`,
+    `v8-log`,
     `trace-event`,
   ],
+  // Node sets V8's embedder version, e.g. `-node.56`.
+  // https://github.com/nodejs/node/blob/v22.22.3/common.gypi#L41
+  isOriginHint: (hint, format) =>
+    format === `v8-log` && hint.startsWith(`-node.`),
   isMarkerEntry: ({ location }) =>
     hasProtocol(location, NODE_PROTOCOLS) ||
     // Node loads a dependency from a file. A browser page loads one over

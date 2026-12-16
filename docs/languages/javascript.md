@@ -43,6 +43,19 @@ const { profile } = await session.post(`Profiler.stop`)
 writeFileSync(`cpu.cpuprofile`, JSON.stringify(profile))
 ```
 
+### V8 log
+
+V8's `--prof` also names the engine's own code a sample was in: a builtin, an
+inline cache handler, a regular expression, or a shared library.
+
+```sh
+node --prof --no-log-source-code --no-log-source-position script.js
+```
+
+Node.js writes a `*-v8.log` file per thread to the working directory. The
+`--no-log-source-*` flags leave out the program's source and the positions in
+it, which are most of the file's size and which samples don't use.
+
 ### @datadog/pprof
 
 The [`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) package
@@ -352,6 +365,48 @@ tracing.enable()
 
 tracing.disable()
 ```
+
+## Engine optimization tracing
+
+Records what V8 did to each function: when it parsed, compiled, optimized, and
+deoptimized it, which of its property accesses missed an inline cache, and which
+hidden classes it changed. Useful for finding why a function stays slow.
+
+### CLI
+
+```sh
+node --log-deopt --log-ic --log-maps --no-log-maps-details --log-function-events --no-log-source-position script.js
+```
+
+Node.js writes a `*-v8.log` file per thread to the working directory.
+
+#### Flags
+
+| Flag                       | Default                   | Description                                                       |
+| -------------------------- | ------------------------- | ----------------------------------------------------------------- |
+| `--log-deopt`              | off                       | Record each deoptimization and its reason                         |
+| `--log-ic`                 | off                       | Record each inline cache miss and the state it left the cache in  |
+| `--log-maps`               | off                       | Record each change of an object's hidden class                    |
+| `--log-function-events`    | off                       | Record each parse, compilation, and first execution of a function |
+| `--log-timer-events`       | off                       | Record the time spent in each activity, such as executing         |
+| `--log-code`               | set by `--log-ic`, others | Record the functions that the other records refer to              |
+| `--log-source-code`        | set by `--log-code`       | Record the program's source                                       |
+| `--logfile=<path>`         | `v8.log`                  | Path for the log                                                  |
+| `--no-logfile-per-isolate` | —                         | Write one log at the path, instead of prefixing it per thread     |
+
+- Pass `--no-logfile-per-isolate` only for a program without worker threads,
+  because threads that write to one log overwrite each other's records
+- Pass `--log-code` with `--log-deopt` or `--log-function-events` alone, or the
+  log cannot name the functions of its deoptimizations
+- Pass `--no-log-maps-details`, or the log lists every property of every hidden
+  class, which can take hundreds of megabytes
+- Keep `--log-source-code` on with `--log-function-events`. The log records a
+  function's offset into its script, and only the source converts that to a line
+- Pass either `--log-function-events` or `--log-timer-events`, because both time
+  the same compilations, and the trace would count that time twice
+
+The log contains the program's source code and the keys of the properties it
+accesses, so review it before you share it.
 
 ## Type check tracing
 

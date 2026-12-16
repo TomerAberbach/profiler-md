@@ -24,7 +24,7 @@ declare -A HEAP_SNAPSHOT_COPIES=([base]=1 [current]=2)
 # Base and current resize an image with consecutive sharp releases. sharp runs
 # libvips, a native library, on threads that a JavaScript profiler doesn't sample.
 declare -A SHARP_VERSION=([base]=0.35.4 [current]=0.35.5)
-PERF_NODE_IMAGE=node:22-bookworm-slim
+NODE_IMAGE=node:22-bookworm-slim
 # A nightly build, because Mozilla publishes the symbol files of nightlies beside
 # them and no release's. Both sides profile with one build, so only the profiled
 # page differs.
@@ -141,6 +141,44 @@ capture_node_trace_events_killed() {
   [[ $exit_code -eq 137 ]]
 }
 
+# V8 12.4 records the wrong addresses for libraries on macOS, so the V8 logs come
+# from Linux.
+#
+# $1=out $2=side $3=passes, then the flags
+capture_node_log() {
+  local out=$1 side=$2 passes=$3
+  local dir="$WORKDIR/node-log"
+  shift 3
+  setup_node "$side" || return 1
+  mkdir -p "$dir" || return 1
+  # V8 writes the log while the program runs, so writing it to the mounted
+  # directory would fill a profile with waits for the host's file system.
+  # `--log-deopt` also prints each deoptimization to stdout.
+  DOCKER_IMAGE="$NODE_IMAGE" docker_capture "$dir" \
+    "node $* --logfile=/tmp/v8.log --no-logfile-per-isolate \
+      /zod/tsc-run.mjs /zod $passes >/dev/null && cp /tmp/v8.log /out/v8.log" \
+    -v "$node_proj:/zod:ro" || return 1
+  mv "$dir/v8.log" "$out"
+}
+
+capture_node_log_events() {
+  local out=$1 side=$2
+  notice "Logging deoptimization, inline cache, map, and function events of zod type-check using node ($side)"
+  # Map details and source positions are most of a log's size.
+  capture_node_log "$out" "$side" 1 --log-deopt --log-ic \
+    --log-maps --no-log-maps-details --log-function-events \
+    --no-log-source-position
+}
+
+capture_node_log_ticks() {
+  local out=$1 side=$2
+  notice "Logging ticks and timer events of zod type-check using node ($side)"
+  # Sources are most of a log's size, and state nothing about a tick.
+  capture_node_log "$out" "$side" 3 --prof --prof-sampling-interval=4000 \
+    --log-timer-events --log-internal-timer-events \
+    --no-log-source-code --no-log-source-position
+}
+
 capture_pprof_cpu() {
   local out=$1 side=$2
   setup_node "$side" || return 1
@@ -252,7 +290,7 @@ capture_perf() {
   # `--privileged` (Docker's default seccomp profile blocks the syscall) and
   # the platform cannot be emulated. DOCKER_PLATFORM is the host's, so
   # docker_capture's default already runs natively.
-  DOCKER_IMAGE="$PERF_NODE_IMAGE" docker_capture "$dir" '
+  DOCKER_IMAGE="$NODE_IMAGE" docker_capture "$dir" '
       export DEBIAN_FRONTEND=noninteractive
 
       apt-get update -qq
@@ -359,6 +397,10 @@ for side in base current; do
     capture_node_trace_events "$side"
   try emit "$GENERATED_INPUTS/javascript.node.killed.$side.trace-event.json" \
     capture_node_trace_events_killed "$side"
+  try emit "$GENERATED_INPUTS/javascript.node.events.$side.v8.log" \
+    capture_node_log_events "$side"
+  try emit "$GENERATED_INPUTS/javascript.node.prof.$side.v8.log" \
+    capture_node_log_ticks "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu.$side.pprof" \
     capture_pprof_cpu "$side"
   try emit "$GENERATED_INPUTS/javascript.node-pprof.cpu-lines.$side.pprof" \
