@@ -12,6 +12,7 @@ formats
 │   ├── matches.ts        # Cheap auto-detection check for the format
 │   ├── parse.ts          # Parses input into a modality's parsed type (a parse/ directory when it spans files, e.g. perf/parse/)
 │   └── index.ts          # Exports the format's spec
+├── v8/common.ts          # Decoders, constructors, and labels several V8 formats share
 ├── examples.ts           # Parses example input and output filenames, and pairs each base input with its current input
 └── testing.ts            # Test-only utilities for running a format spec and reading example inputs
 ```
@@ -77,10 +78,10 @@ formats
   stated it, the check was validation
 - Parse a specified format to its specification, accepting every shape the
   specification allows, whether or not a committed input contains it. An
-  origin's rules instead cover only the shapes committed inputs contain, because
-  no specification states what those rules match. Add handling for a shape the
-  specification forbids only when an input contains it, and name the origin that
-  writes it in a comment
+  origin's rules instead cover only the shapes committed inputs contain and the
+  closed sets its profiler lists in full, because no specification states what
+  those rules match. Add handling for a shape the specification forbids only
+  when an input contains it, and name the origin that writes it in a comment
 - Where a parser skips a record the specification forbids (e.g. a sample
   referencing a missing node) or a record of a part of the specification the
   parser doesn't support (e.g. an event type or string encoding outside those it

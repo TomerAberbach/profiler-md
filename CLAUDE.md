@@ -360,6 +360,10 @@ Follow the requirements in `security.md` in every change.
   the position in `StackFrame.callSite` and declares
   `OriginSpec.functionIdentity: 'call-site'`. Functions are then keyed and
   located by call site
+- An origin whose call graphs record a self cost at a line other than the
+  executing line declares `OriginSpec.selfCostLine`: `definition` where the line
+  is the one the function is defined at, and `unrecorded` where the profiler
+  writes a constant
 - `src/origins/inputs.test.ts` bounds, per origin over the committed inputs, the
   share of a function's executing lines that are before its definition line, so
   a slot misfiled wholesale fails the test. PProf.jl is exempt, because Julia

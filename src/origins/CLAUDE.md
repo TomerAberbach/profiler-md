@@ -31,6 +31,9 @@ origins
   side lacks, which it has nothing to pair by
 - Drop a pseudo-frame (`[tid=16387]`) in `normalizeStackFrame`, never by
   matching it
+- Check the `format` param in `normalizeTraceEvent` where an origin writes
+  several trace formats, because one event name or argument can mean a different
+  thing in each
 - `src/origins/inputs.test.ts` fails when an unpaired base key and an unpaired
   current key differ only by an address or a hex ID. It cannot tell a decimal ID
   from a compiler's numbering, so read a new input's unpaired rows for one
@@ -53,9 +56,13 @@ origins
 - Match on a name alone only behind a guard that excludes the profiled program's
   own code, and state it: a JavaScript engine locates every function the program
   defines, so a missing location is that guard
-- Write a rule only for a shape a committed input contains. Measure a rule that
-  matches a long tail of symbols, and record what it matches and misses in its
-  doc comment (e.g. `HOTSPOT_COMPILER` in `src/origins/jvm.ts`)
+- Write a rule only for a shape a committed input contains, or for a member of a
+  closed set the profiler's source or documentation lists in full (e.g. Bazel's
+  `ProfilerTask`s, or the directories PowerShell installs modules to). Cover the
+  whole set. In the rule's doc comment, link where the set is listed and state
+  why any member is absent. Measure a rule that matches a long tail of symbols,
+  and record what it matches and misses in its doc comment (e.g.
+  `HOTSPOT_COMPILER` in `src/origins/jvm.ts`)
 - `src/origins/categorize.test.ts` contains the cross-origin invariants, and
   `src/categories.test.ts` requires an example to emit every category, or a
   listed reason why nothing reaches it
