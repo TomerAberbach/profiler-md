@@ -9,7 +9,7 @@ Spent 1.34s → 1.67s (+328.00ms, +24.5%).
 | Standard library  | +63.0% |  +58.00ms |   6.9% → 9.0% |  92.0ms → 150.0ms |
 | Ours              |   0.0% |       0ms |          0.1% |             1.0ms |
 
-`—` stands for a recursive call's cost, which may be overcounted.
+The cost of recursive calls may be overcounted.
 
 ## Hottest functions
 
@@ -648,7 +648,7 @@ Lines with the largest change in contribution to each function's self time.
 
 #### Regressions
 
-Functions with the largest increase in time spent within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self time on the base or the current side.
+Functions with the largest increase in time spent within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.
 
 | Change |     Delta |             % |              Time | Function                          | Location                                                      |
 | -----: | --------: | ------------: | ----------------: | --------------------------------- | ------------------------------------------------------------- |
@@ -731,7 +731,7 @@ Functions with the largest increase in time spent within the function and its ca
 
 #### Improvements
 
-Functions with the largest decrease in time spent within the function and its callees, counting recursive calls once. Categories account for at least 1.0% of self time on the base or the current side.
+Functions with the largest decrease in time spent within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.
 
 |  Change |   Delta |           % |            Time | Function                       | Location                                                      |
 | ------: | ------: | ----------: | --------------: | ------------------------------ | ------------------------------------------------------------- |
@@ -810,16 +810,16 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `run_module` (`<frozen runpy>`)
 
-| Change | Delta |  % | Time |       Samples | Caller      | Location         |
-| -----: | ----: | -: | ---: | ------------: | ----------- | ---------------- |
-|      — |     — |  — |    — | 1,340 → 1,668 | `_run_code` | `<frozen runpy>` |
+| Change |     Delta |      % |          Time |       Samples | Caller      | Location         |
+| -----: | --------: | -----: | ------------: | ------------: | ----------- | ---------------- |
+| +24.5% | +328.00ms | 100.0% | 1.34s → 1.67s | 1,340 → 1,668 | `_run_code` | `<frozen runpy>` |
 
 ##### `_run_code` (`<frozen runpy>`)
 
-| Change |     Delta |      % |          Time |       Samples | Caller                | Location         |
-| -----: | --------: | -----: | ------------: | ------------: | --------------------- | ---------------- |
-| +24.5% | +328.00ms | 100.0% | 1.34s → 1.67s | 1,340 → 1,668 | `_run_module_as_main` | `<frozen runpy>` |
-|      — |         — |      — |             — | 1,285 → 1,591 | `_run_module_code`    | `<frozen runpy>` |
+| Change |     Delta |             % |          Time |       Samples | Caller                | Location         |
+| -----: | --------: | ------------: | ------------: | ------------: | --------------------- | ---------------- |
+| +24.5% | +328.00ms |        100.0% | 1.34s → 1.67s | 1,340 → 1,668 | `_run_module_as_main` | `<frozen runpy>` |
+| +23.8% | +306.00ms | 95.9% → 95.4% | 1.29s → 1.59s | 1,285 → 1,591 | `_run_module_code`    | `<frozen runpy>` |
 
 ##### `Command.main` (`/venv/lib/python3.15/site-packages/click/core.py`)
 
@@ -871,9 +871,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `_run_module_code` (`<frozen runpy>`)
 
-| Change | Delta |  % | Time |       Samples | Caller       | Location         |
-| -----: | ----: | -: | ---: | ------------: | ------------ | ---------------- |
-|      — |     — |  — |    — | 1,286 → 1,591 | `run_module` | `<frozen runpy>` |
+| Change |     Delta |      % |          Time |       Samples | Caller       | Location         |
+| -----: | --------: | -----: | ------------: | ------------: | ------------ | ---------------- |
+| +23.7% | +305.00ms | 100.0% | 1.29s → 1.59s | 1,286 → 1,591 | `run_module` | `<frozen runpy>` |
 
 ##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -966,8 +966,8 @@ Callers with the largest change in contribution to each function's total time. I
 
 | Change |    Delta |     % |            Time | Samples | Caller                | Location         |
 | -----: | -------: | ----: | --------------: | ------: | --------------------- | ---------------- |
+| +42.6% | +23.00ms | 50.0% | 54.0ms → 77.0ms | 54 → 77 | `_get_module_details` | `<frozen runpy>` |
 | +42.6% | +23.00ms | 50.0% | 54.0ms → 77.0ms | 54 → 77 | `run_module`          | `<frozen runpy>` |
-|      — |        — |     — |               — | 54 → 77 | `_get_module_details` | `<frozen runpy>` |
 
 ##### `parse` (`/usr/local/lib/python3.15/ast.py`)
 
@@ -977,41 +977,41 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time |   Samples | Caller                    | Location                        |
-| -----: | ----: | -: | ---: | --------: | ------------------------- | ------------------------------- |
-|      — |     — |  — |    — | 182 → 265 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+| Change |    Delta |               % |              Time |   Samples | Caller                    | Location                        |
+| -----: | -------: | --------------: | ----------------: | --------: | ------------------------- | ------------------------------- |
+| +45.6% | +83.00ms | 330.9% → 304.6% | 182.0ms → 265.0ms | 182 → 265 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time |   Samples | Caller           | Location                        |
-| -----: | ----: | -: | ---: | --------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — | 182 → 274 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| Change |    Delta |               % |              Time |   Samples | Caller           | Location                        |
+| -----: | -------: | --------------: | ----------------: | --------: | ---------------- | ------------------------------- |
+| +50.5% | +92.00ms | 337.0% → 322.4% | 182.0ms → 274.0ms | 182 → 274 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
-| Change | Delta |  % | Time |   Samples | Caller           | Location                        |
-| -----: | ----: | -: | ---: | --------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — | 179 → 250 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+| Change |    Delta |               % |              Time |   Samples | Caller           | Location                        |
+| -----: | -------: | --------------: | ----------------: | --------: | ---------------- | ------------------------------- |
+| +39.7% | +71.00ms | 235.5% → 245.1% | 179.0ms → 250.0ms | 179 → 250 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time |   Samples | Caller                              | Location                                 |
-| -----: | ----: | -: | ---: | --------: | ----------------------------------- | ---------------------------------------- |
-|      — |     — |  — |    — | 156 → 225 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
-|      — |     — |  — |    — |    1 → 10 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
-|      — |     — |  — |    — |    7 → 13 | `_handle_fromlist`                  | `<frozen importlib._bootstrap>`          |
-|      — |     — |  — |    — |     2 → 5 | `ExtensionFileLoader.exec_module`   | `<frozen importlib._bootstrap_external>` |
-|      — |     — |  — |    — |   10 → 13 | `SourceLoader.source_to_code`       | `<frozen importlib._bootstrap_external>` |
+|  Change |    Delta |               % |              Time |   Samples | Caller                              | Location                                 |
+| ------: | -------: | --------------: | ----------------: | --------: | ----------------------------------- | ---------------------------------------- |
+|  +44.2% | +69.00ms | 288.9% → 292.2% | 156.0ms → 225.0ms | 156 → 225 | `_LoaderBasics.exec_module`         | `<frozen importlib._bootstrap_external>` |
+| +900.0% |  +9.00ms |    1.9% → 13.0% |    1.0ms → 10.0ms |    1 → 10 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
+|  +85.7% |  +6.00ms |   13.0% → 16.9% |    7.0ms → 13.0ms |    7 → 13 | `_handle_fromlist`                  | `<frozen importlib._bootstrap>`          |
+| +150.0% |  +3.00ms |     3.7% → 6.5% |     2.0ms → 5.0ms |     2 → 5 | `ExtensionFileLoader.exec_module`   | `<frozen importlib._bootstrap_external>` |
+|     new |  +3.00ms |     0.0% → 3.9% |       0ms → 3.0ms |     0 → 3 | `_find_and_load_unlocked`           | `<frozen importlib._bootstrap>`          |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
 |  Change |    Delta |             % |            Time | Samples | Caller                | Location                                               |
 | ------: | -------: | ------------: | --------------: | ------: | --------------------- | ------------------------------------------------------ |
 |  +42.6% | +23.00ms | 98.2% → 98.7% | 54.0ms → 77.0ms | 54 → 77 | `_get_module_details` | `<frozen runpy>`                                       |
-|       — |        — |             — |               — | 54 → 75 | `<module>`            | `/venv/lib/python3.15/site-packages/black/__init__.py` |
-|       — |        — |             — |               — |  3 → 20 | `<module>`            | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
-|       — |        — |             — |               — |  6 → 22 | `<module>`            | `/venv/lib/python3.15/site-packages/black/cache.py`    |
-| removed |        — |             — |               — |  11 → 0 | `<module>`            | `/venv/lib/python3.15/site-packages/black/ranges.py`   |
+|  +38.9% | +21.00ms | 98.2% → 96.2% | 54.0ms → 75.0ms | 54 → 75 | `<module>`            | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+| +566.7% | +17.00ms |  5.5% → 25.6% |  3.0ms → 20.0ms |  3 → 20 | `<module>`            | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+| +266.7% | +16.00ms | 10.9% → 28.2% |  6.0ms → 22.0ms |  6 → 22 | `<module>`            | `/venv/lib/python3.15/site-packages/black/cache.py`    |
+| removed | -11.00ms |  20.0% → 0.0% |    11.0ms → 0ms |  11 → 0 | `<module>`            | `/venv/lib/python3.15/site-packages/black/ranges.py`   |
 
 ##### `catch_warnings.__exit__` (`/usr/local/lib/python3.15/_py_warnings.py`)
 
@@ -1021,21 +1021,21 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/usr/local/lib/python3.15/hashlib.py`)
 
-| Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| -----: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-|      — |     — |  — |    — |  3 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |    Delta |      % |           Time | Samples | Caller                      | Location                        |
+| ------: | -------: | -----: | -------------: | ------: | --------------------------- | ------------------------------- |
+| +333.3% | +10.00ms | 100.0% | 3.0ms → 13.0ms |  3 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
 
-| Change | Delta |  % | Time | Samples | Caller             | Location                        |
-| -----: | ----: | -: | ---: | ------: | ------------------ | ------------------------------- |
-|      — |     — |  — |    — |  1 → 10 | `module_from_spec` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |      % |           Time | Samples | Caller             | Location                        |
+| ------: | ------: | -----: | -------------: | ------: | ------------------ | ------------------------------- |
+| +900.0% | +9.00ms | 100.0% | 1.0ms → 10.0ms |  1 → 10 | `module_from_spec` | `<frozen importlib._bootstrap>` |
 
 ##### `module_from_spec` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time | Samples | Caller           | Location                        |
-| -----: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — |  1 → 10 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |      % |           Time | Samples | Caller           | Location                        |
+| ------: | ------: | -----: | -------------: | ------: | ---------------- | ------------------------------- |
+| +900.0% | +9.00ms | 100.0% | 1.0ms → 10.0ms |  1 → 10 | `_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `dataclass` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -1072,9 +1072,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/ranges.py`)
 
-| Change | Delta |          % |      Time | Samples | Caller                      | Location                        |
-| -----: | ----: | ---------: | --------: | ------: | --------------------------- | ------------------------------- |
-|      — |     — | — → 100.0% | — → 2.0ms |  11 → 2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |           Time | Samples | Caller                      | Location                        |
+| -----: | ------: | -----: | -------------: | ------: | --------------------------- | ------------------------------- |
+| -81.8% | -9.00ms | 100.0% | 11.0ms → 2.0ms |  11 → 2 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `is_docstring` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
@@ -1114,9 +1114,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/comments.py`)
 
-| Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| -----: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-|      — |     — |  — |    — | 16 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |            Time | Samples | Caller                      | Location                        |
+| -----: | ------: | -----: | --------------: | ------: | --------------------------- | ------------------------------- |
+| -18.7% | -3.00ms | 100.0% | 16.0ms → 13.0ms | 16 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `load_grammar` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
 
@@ -1138,28 +1138,28 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/usr/local/lib/python3.15/traceback.py`)
 
-|  Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| ------: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-| removed |     — |  — |    — |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                      | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------- | ------------------------------- |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`/usr/local/lib/python3.15/pickle.py`)
 
-|  Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| ------: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-| removed |     — |  — |    — |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                      | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------- | ------------------------------- |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/strings.py`)
 
-|  Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| ------: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-| removed |     — |  — |    — |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                      | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------- | ------------------------------- |
+| removed | -2.00ms | 100.0% → 0.0% | 2.0ms → 0ms |   2 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `SubPattern.getwidth` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|  Change |   Delta |            % |        Time | Samples | Caller                | Location                                    |
-| ------: | ------: | -----------: | ----------: | ------: | --------------------- | ------------------------------------------- |
-| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_compile_info`       | `/usr/local/lib/python3.15/re/_compiler.py` |
-| removed |       — |            — |           — |   3 → 0 | `SubPattern.getwidth` | `/usr/local/lib/python3.15/re/_parser.py`   |
+|  Change |   Delta |             % |        Time | Samples | Caller                | Location                                    |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------- | ------------------------------------------- |
+| removed | -3.00ms | 150.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `SubPattern.getwidth` | `/usr/local/lib/python3.15/re/_parser.py`   |
+| removed | -1.00ms |  50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_compile_info`       | `/usr/local/lib/python3.15/re/_compiler.py` |
 
 ##### `Field.__init__` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -1224,9 +1224,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
-| Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| -----: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-|      — |     — |  — |    — | 15 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |            Time | Samples | Caller                      | Location                        |
+| -----: | ------: | -----: | --------------: | ------: | --------------------------- | ------------------------------- |
+| -13.3% | -2.00ms | 100.0% | 15.0ms → 13.0ms | 15 → 13 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `EmptyLineTracker.maybe_empty_lines` (`/venv/lib/python3.15/site-packages/black/lines.py`)
 
@@ -1236,9 +1236,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/click/__init__.py`)
 
-| Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| -----: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-|      — |     — |  — |    — |   4 → 3 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |          Time | Samples | Caller                      | Location                        |
+| -----: | ------: | -----: | ------------: | ------: | --------------------------- | ------------------------------- |
+| -25.0% | -1.00ms | 100.0% | 4.0ms → 3.0ms |   4 → 3 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`/usr/local/lib/python3.15/tokenize.py`)
 
@@ -1300,9 +1300,9 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/usr/local/lib/python3.15/tomllib/__init__.py`)
 
-|  Change | Delta |  % | Time | Samples | Caller                      | Location                        |
-| ------: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-| removed |     — |  — |    — |   1 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |             % |        Time | Samples | Caller                      | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------------- | ------------------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 #### Callees
 
@@ -1310,17 +1310,17 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `run_module` (`<frozen runpy>`)
 
-| Change |    Delta |           % |            Time |       Samples | Callee                | Location         |
-| -----: | -------: | ----------: | --------------: | ------------: | --------------------- | ---------------- |
-| +42.6% | +23.00ms | 4.0% → 4.6% | 54.0ms → 77.0ms |       54 → 77 | `_get_module_details` | `<frozen runpy>` |
-|      — |        — |           — |               — | 1,286 → 1,591 | `_run_module_code`    | `<frozen runpy>` |
+| Change |     Delta |             % |            Time |       Samples | Callee                | Location         |
+| -----: | --------: | ------------: | --------------: | ------------: | --------------------- | ---------------- |
+| +23.7% | +305.00ms | 96.0% → 95.4% |   1.29s → 1.59s | 1,286 → 1,591 | `_run_module_code`    | `<frozen runpy>` |
+| +42.6% |  +23.00ms |   4.0% → 4.6% | 54.0ms → 77.0ms |       54 → 77 | `_get_module_details` | `<frozen runpy>` |
 
 ##### `_run_code` (`<frozen runpy>`)
 
 | Change |     Delta |             % |          Time |       Samples | Callee       | Location                                               |
 | -----: | --------: | ------------: | ------------: | ------------: | ------------ | ------------------------------------------------------ |
+| +24.5% | +328.00ms |        100.0% | 1.34s → 1.67s | 1,340 → 1,668 | `run_module` | `<frozen runpy>`                                       |
 | +23.8% | +306.00ms | 95.9% → 95.4% | 1.29s → 1.59s | 1,285 → 1,591 | `<module>`   | `/venv/lib/python3.15/site-packages/black/__main__.py` |
-|      — |         — |             — |             — | 1,340 → 1,668 | `run_module` | `<frozen runpy>`                                       |
 
 ##### `_run_module_as_main` (`<frozen runpy>`)
 
@@ -1380,9 +1380,9 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `_run_module_code` (`<frozen runpy>`)
 
-| Change | Delta |  % | Time |       Samples | Callee      | Location         |
-| -----: | ----: | -: | ---: | ------------: | ----------- | ---------------- |
-|      — |     — |  — |    — | 1,285 → 1,591 | `_run_code` | `<frozen runpy>` |
+| Change |     Delta |              % |          Time |       Samples | Callee      | Location         |
+| -----: | --------: | -------------: | ------------: | ------------: | ----------- | ---------------- |
+| +23.8% | +306.00ms | 99.9% → 100.0% | 1.29s → 1.59s | 1,285 → 1,591 | `_run_code` | `<frozen runpy>` |
 
 ##### `reformat_one` (`/venv/lib/python3.15/site-packages/black/__init__.py`)
 
@@ -1480,46 +1480,46 @@ Callees with the largest change in contribution to each function's total time. I
 | Change |    Delta |     % |            Time | Samples | Callee                | Location                        |
 | -----: | -------: | ----: | --------------: | ------: | --------------------- | ------------------------------- |
 | +42.6% | +23.00ms | 50.0% | 54.0ms → 77.0ms | 54 → 77 | `_find_and_load`      | `<frozen importlib._bootstrap>` |
-|      — |        — |     — |               — | 54 → 77 | `_get_module_details` | `<frozen runpy>`                |
+| +42.6% | +23.00ms | 50.0% | 54.0ms → 77.0ms | 54 → 77 | `_get_module_details` | `<frozen runpy>`                |
 
 ##### `_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time |   Samples | Callee                            | Location                                 |
-| -----: | ----: | -: | ---: | --------: | --------------------------------- | ---------------------------------------- |
-|      — |     — |  — |    — | 179 → 250 | `_LoaderBasics.exec_module`       | `<frozen importlib._bootstrap_external>` |
-|      — |     — |  — |    — |    1 → 10 | `module_from_spec`                | `<frozen importlib._bootstrap>`          |
-|      — |     — |  — |    — |     2 → 5 | `ExtensionFileLoader.exec_module` | `<frozen importlib._bootstrap_external>` |
+|  Change |    Delta |               % |              Time |   Samples | Callee                            | Location                                 |
+| ------: | -------: | --------------: | ----------------: | --------: | --------------------------------- | ---------------------------------------- |
+|  +39.7% | +71.00ms | 325.5% → 287.4% | 179.0ms → 250.0ms | 179 → 250 | `_LoaderBasics.exec_module`       | `<frozen importlib._bootstrap_external>` |
+| +900.0% |  +9.00ms |    1.8% → 11.5% |    1.0ms → 10.0ms |    1 → 10 | `module_from_spec`                | `<frozen importlib._bootstrap>`          |
+| +150.0% |  +3.00ms |     3.6% → 5.7% |     2.0ms → 5.0ms |     2 → 5 | `ExtensionFileLoader.exec_module` | `<frozen importlib._bootstrap_external>` |
 
 ##### `_find_and_load_unlocked` (`<frozen importlib._bootstrap>`)
 
-| Change |   Delta |           % |        Time |   Samples | Callee                      | Location                        |
-| -----: | ------: | ----------: | ----------: | --------: | --------------------------- | ------------------------------- |
-|    new | +6.00ms | 0.0% → 7.1% | 0ms → 6.0ms |     0 → 6 | `_find_spec`                | `<frozen importlib._bootstrap>` |
-|      — |       — |           — |           — | 182 → 265 | `_load_unlocked`            | `<frozen importlib._bootstrap>` |
-|    new |       — |           — |           — |     0 → 3 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+| Change |    Delta |               % |              Time |   Samples | Callee                      | Location                        |
+| -----: | -------: | --------------: | ----------------: | --------: | --------------------------- | ------------------------------- |
+| +45.6% | +83.00ms | 337.0% → 311.8% | 182.0ms → 265.0ms | 182 → 265 | `_load_unlocked`            | `<frozen importlib._bootstrap>` |
+|    new |  +6.00ms |     0.0% → 7.1% |       0ms → 6.0ms |     0 → 6 | `_find_spec`                | `<frozen importlib._bootstrap>` |
+|    new |  +3.00ms |     0.0% → 3.5% |       0ms → 3.0ms |     0 → 3 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `_LoaderBasics.exec_module` (`<frozen importlib._bootstrap_external>`)
 
-| Change | Delta |  % | Time |   Samples | Callee                      | Location                                 |
-| -----: | ----: | -: | ---: | --------: | --------------------------- | ---------------------------------------- |
-|      — |     — |  — |    — | 156 → 225 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
-|      — |     — |  — |    — |   23 → 25 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
+| Change |    Delta |               % |              Time |   Samples | Callee                      | Location                                 |
+| -----: | -------: | --------------: | ----------------: | --------: | --------------------------- | ---------------------------------------- |
+| +44.2% | +69.00ms | 205.3% → 220.6% | 156.0ms → 225.0ms | 156 → 225 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>`          |
+|  +8.7% |  +2.00ms |   30.3% → 24.5% |   23.0ms → 25.0ms |   23 → 25 | `SourceLoader.get_code`     | `<frozen importlib._bootstrap_external>` |
 
 ##### `_call_with_frames_removed` (`<frozen importlib._bootstrap>`)
 
-|  Change |   Delta |           % |          Time | Samples | Callee     | Location                                                 |
-| ------: | ------: | ----------: | ------------: | ------: | ---------- | -------------------------------------------------------- |
-| +300.0% | +3.00ms | 1.9% → 5.2% | 1.0ms → 4.0ms |   1 → 4 | `<module>` | `/venv/lib/python3.15/site-packages/black/lines.py`      |
-| removed | -1.00ms | 1.9% → 0.0% |   1.0ms → 0ms |   1 → 0 | `<module>` | `/usr/local/lib/python3.15/tokenize.py`                  |
-| removed | -1.00ms | 1.9% → 0.0% |   1.0ms → 0ms |   1 → 0 | `<module>` | `/usr/local/lib/python3.15/textwrap.py`                  |
-| removed | -1.00ms | 1.9% → 0.0% |   1.0ms → 0ms |   1 → 0 | `<module>` | `/venv/lib/python3.15/site-packages/mypy_extensions.py`  |
-| removed | -1.00ms | 1.9% → 0.0% |   1.0ms → 0ms |   1 → 0 | `<module>` | `/venv/lib/python3.15/site-packages/pathspec/pattern.py` |
+|  Change |    Delta |             % |            Time | Samples | Callee           | Location                                               |
+| ------: | -------: | ------------: | --------------: | ------: | ---------------- | ------------------------------------------------------ |
+|  +42.6% | +23.00ms |        100.0% | 54.0ms → 77.0ms | 54 → 77 | `<module>`       | `/venv/lib/python3.15/site-packages/black/__init__.py` |
+| +283.3% | +17.00ms | 11.1% → 29.9% |  6.0ms → 23.0ms |  6 → 23 | `<module>`       | `/venv/lib/python3.15/site-packages/black/cache.py`    |
+| +566.7% | +17.00ms |  5.6% → 26.0% |  3.0ms → 20.0ms |  3 → 20 | `<module>`       | `/venv/lib/python3.15/site-packages/black/linegen.py`  |
+| +333.3% | +10.00ms |  5.6% → 16.9% |  3.0ms → 13.0ms |  3 → 13 | `<module>`       | `/usr/local/lib/python3.15/hashlib.py`                 |
+| +128.6% |  +9.00ms | 13.0% → 20.8% |  7.0ms → 16.0ms |  7 → 16 | `_find_and_load` | `<frozen importlib._bootstrap>`                        |
 
 ##### `_find_and_load` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time |   Samples | Callee                    | Location                        |
-| -----: | ----: | -: | ---: | --------: | ------------------------- | ------------------------------- |
-|      — |     — |  — |    — | 182 → 274 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
+| Change |    Delta |               % |              Time |   Samples | Callee                    | Location                        |
+| -----: | -------: | --------------: | ----------------: | --------: | ------------------------- | ------------------------------- |
+| +50.5% | +92.00ms | 330.9% → 351.3% | 182.0ms → 274.0ms | 182 → 274 | `_find_and_load_unlocked` | `<frozen importlib._bootstrap>` |
 
 ##### `catch_warnings.__exit__` (`/usr/local/lib/python3.15/_py_warnings.py`)
 
@@ -1529,21 +1529,21 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/usr/local/lib/python3.15/hashlib.py`)
 
-| Change | Delta |  % | Time | Samples | Callee           | Location                        |
-| -----: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — |  3 → 13 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+|  Change |    Delta |      % |           Time | Samples | Callee           | Location                        |
+| ------: | -------: | -----: | -------------: | ------: | ---------------- | ------------------------------- |
+| +333.3% | +10.00ms | 100.0% | 3.0ms → 13.0ms |  3 → 13 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `ExtensionFileLoader.create_module` (`<frozen importlib._bootstrap_external>`)
 
-| Change | Delta |  % | Time | Samples | Callee                      | Location                        |
-| -----: | ----: | -: | ---: | ------: | --------------------------- | ------------------------------- |
-|      — |     — |  — |    — |  1 → 10 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |      % |           Time | Samples | Callee                      | Location                        |
+| ------: | ------: | -----: | -------------: | ------: | --------------------------- | ------------------------------- |
+| +900.0% | +9.00ms | 100.0% | 1.0ms → 10.0ms |  1 → 10 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>` |
 
 ##### `module_from_spec` (`<frozen importlib._bootstrap>`)
 
-| Change | Delta |  % | Time | Samples | Callee                              | Location                                 |
-| -----: | ----: | -: | ---: | ------: | ----------------------------------- | ---------------------------------------- |
-|      — |     — |  — |    — |  1 → 10 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
+|  Change |   Delta |      % |           Time | Samples | Callee                              | Location                                 |
+| ------: | ------: | -----: | -------------: | ------: | ----------------------------------- | ---------------------------------------- |
+| +900.0% | +9.00ms | 100.0% | 1.0ms → 10.0ms |  1 → 10 | `ExtensionFileLoader.create_module` | `<frozen importlib._bootstrap_external>` |
 
 ##### `dataclass` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -1579,10 +1579,10 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/ranges.py`)
 
-|  Change |   Delta |             % |        Time | Samples | Callee           | Location                                   |
-| ------: | ------: | ------------: | ----------: | ------: | ---------------- | ------------------------------------------ |
-|     new | +2.00ms | 0.0% → 100.0% | 0ms → 2.0ms |   0 → 2 | `dataclass`      | `/usr/local/lib/python3.15/dataclasses.py` |
-| removed |       — |             — |           — |  11 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
+|  Change |    Delta |             % |         Time | Samples | Callee           | Location                                   |
+| ------: | -------: | ------------: | -----------: | ------: | ---------------- | ------------------------------------------ |
+| removed | -11.00ms | 100.0% → 0.0% | 11.0ms → 0ms |  11 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
+|     new |  +2.00ms | 0.0% → 100.0% |  0ms → 2.0ms |   0 → 2 | `dataclass`      | `/usr/local/lib/python3.15/dataclasses.py` |
 
 ##### `is_docstring` (`/venv/lib/python3.15/site-packages/black/nodes.py`)
 
@@ -1627,9 +1627,9 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/comments.py`)
 
-| Change | Delta |  % | Time | Samples | Callee           | Location                        |
-| -----: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — | 16 → 13 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |            Time | Samples | Callee           | Location                        |
+| -----: | ------: | -----: | --------------: | ------: | ---------------- | ------------------------------- |
+| -18.8% | -3.00ms | 100.0% | 16.0ms → 13.0ms | 16 → 13 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `load_grammar` (`/venv/lib/python3.15/site-packages/blib2to3/pgen2/driver.py`)
 
@@ -1653,27 +1653,27 @@ Callees with the largest change in contribution to each function's total time. I
 
 |  Change |   Delta |            % |        Time | Samples | Callee           | Location                                   |
 | ------: | ------: | -----------: | ----------: | ------: | ---------------- | ------------------------------------------ |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `compile`        | `/usr/local/lib/python3.15/re/__init__.py` |
-| removed |       — |            — |           — |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
 
 ##### `<module>` (`/usr/local/lib/python3.15/pickle.py`)
 
-|  Change | Delta |  % | Time | Samples | Callee           | Location                        |
-| ------: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-| removed |     — |  — |    — |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |            % |        Time | Samples | Callee           | Location                        |
+| ------: | ------: | -----------: | ----------: | ------: | ---------------- | ------------------------------- |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/black/strings.py`)
 
 |  Change |   Delta |            % |        Time | Samples | Callee           | Location                                   |
 | ------: | ------: | -----------: | ----------: | ------: | ---------------- | ------------------------------------------ |
+| removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
 | removed | -1.00ms | 50.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `compile`        | `/usr/local/lib/python3.15/re/__init__.py` |
-| removed |       — |            — |           — |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>`            |
 
 ##### `SubPattern.getwidth` (`/usr/local/lib/python3.15/re/_parser.py`)
 
-|  Change | Delta |  % | Time | Samples | Callee                | Location                                  |
-| ------: | ----: | -: | ---: | ------: | --------------------- | ----------------------------------------- |
-| removed |     — |  — |    — |   3 → 0 | `SubPattern.getwidth` | `/usr/local/lib/python3.15/re/_parser.py` |
+|  Change |   Delta |             % |        Time | Samples | Callee                | Location                                  |
+| ------: | ------: | ------------: | ----------: | ------: | --------------------- | ----------------------------------------- |
+| removed | -3.00ms | 150.0% → 0.0% | 3.0ms → 0ms |   3 → 0 | `SubPattern.getwidth` | `/usr/local/lib/python3.15/re/_parser.py` |
 
 ##### `Field.__init__` (`/usr/local/lib/python3.15/dataclasses.py`)
 
@@ -1735,9 +1735,9 @@ Callees with the largest change in contribution to each function's total time. I
 
 |  Change |   Delta |             % |           Time | Samples | Callee             | Location                                                |
 | ------: | ------: | ------------: | -------------: | ------: | ------------------ | ------------------------------------------------------- |
+| +150.0% | +3.00ms | 13.3% → 38.5% |  2.0ms → 5.0ms |   2 → 5 | `_handle_fromlist` | `<frozen importlib._bootstrap>`                         |
 |  -27.3% | -3.00ms | 73.3% → 61.5% | 11.0ms → 8.0ms |  11 → 8 | `initialize`       | `/venv/lib/python3.15/site-packages/blib2to3/pygram.py` |
-|       — |       — |             — |              — |   2 → 5 | `_handle_fromlist` | `<frozen importlib._bootstrap>`                         |
-| removed |       — |             — |              — |   2 → 0 | `_find_and_load`   | `<frozen importlib._bootstrap>`                         |
+| removed | -2.00ms |  13.3% → 0.0% |    2.0ms → 0ms |   2 → 0 | `_find_and_load`   | `<frozen importlib._bootstrap>`                         |
 
 ##### `EmptyLineTracker.maybe_empty_lines` (`/venv/lib/python3.15/site-packages/black/lines.py`)
 
@@ -1749,9 +1749,9 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/venv/lib/python3.15/site-packages/click/__init__.py`)
 
-| Change | Delta |  % | Time | Samples | Callee           | Location                        |
-| -----: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-|      — |     — |  — |    — |   4 → 3 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+| Change |   Delta |      % |          Time | Samples | Callee           | Location                        |
+| -----: | ------: | -----: | ------------: | ------: | ---------------- | ------------------------------- |
+| -25.0% | -1.00ms | 100.0% | 4.0ms → 3.0ms |   4 → 3 | `_find_and_load` | `<frozen importlib._bootstrap>` |
 
 ##### `<module>` (`/usr/local/lib/python3.15/tokenize.py`)
 
@@ -1791,6 +1791,6 @@ Callees with the largest change in contribution to each function's total time. I
 
 ##### `<module>` (`/usr/local/lib/python3.15/tomllib/__init__.py`)
 
-|  Change | Delta |  % | Time | Samples | Callee           | Location                        |
-| ------: | ----: | -: | ---: | ------: | ---------------- | ------------------------------- |
-| removed |     — |  — |    — |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>` |
+|  Change |   Delta |             % |        Time | Samples | Callee           | Location                        |
+| ------: | ------: | ------------: | ----------: | ------: | ---------------- | ------------------------------- |
+| removed | -1.00ms | 100.0% → 0.0% | 1.0ms → 0ms |   1 → 0 | `_find_and_load` | `<frozen importlib._bootstrap>` |

@@ -375,6 +375,94 @@ test(`sums the calls to merged functions, totalling them at least their summed s
   ])
 })
 
+test(`totals a function in a recursion cycle by its recorded total`, () => {
+  const graph = makeAggregatedCallGraph([
+    {
+      name: `ping`,
+      selfValues: [30],
+      totalValues: [90],
+      arcs: [{ callee: 1, callCount: 1, totalValues: [80] }],
+    },
+    {
+      name: `pong`,
+      selfValues: [60],
+      totalValues: [80],
+      arcs: [{ callee: 0, callCount: 1, totalValues: [25] }],
+    },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `100.0%`,
+        Instructions: `90`,
+        Function: `ping`,
+        Location: `./src/a.c`,
+      },
+      {
+        '%': `88.9%`,
+        Instructions: `80`,
+        Function: `pong`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test.each([
+  {
+    scenario: `sums the recorded totals of merged functions`,
+    totals: [35, 30],
+    expectedRow: { '%': `65.0%`, Instructions: `65` },
+  },
+  {
+    scenario: `limits the summed recorded totals of merged functions to the profile's`,
+    totals: [80, 70],
+    expectedRow: { '%': `100.0%`, Instructions: `100` },
+  },
+])(`$scenario`, ({ totals: [first, second], expectedRow }) => {
+  const graph = makeAggregatedCallGraph([
+    { name: `work`, selfValues: [30], totalValues: [first!] },
+    { name: `work`, selfValues: [30], totalValues: [second!] },
+    { name: `helper`, selfValues: [40], totalValues: [40] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      { ...expectedRow, Function: `work`, Location: `./src/a.c` },
+      {
+        '%': `40.0%`,
+        Instructions: `40`,
+        Function: `helper`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
+test(`keeps a recorded total that exceeds the profile's cost`, () => {
+  const graph = makeAggregatedCallGraph([
+    { name: `run`, selfValues: [100], totalValues: [103] },
+  ])
+
+  const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+  expect(totalValuesTables(md, `instructions`)).toStrictEqual([
+    [
+      {
+        '%': `103.0%`,
+        Instructions: `103`,
+        Function: `run`,
+        Location: `./src/a.c`,
+      },
+    ],
+  ])
+})
+
 test(`takes the shares of negative values from the values' summed magnitudes`, () => {
   const graph = makeAggregatedCallGraph([
     { name: `grow`, selfValues: [10] },

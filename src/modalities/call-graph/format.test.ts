@@ -23,6 +23,8 @@ const options = resolveProfileToMdOptions({ baseURL: `/project` })
 
 const RECURSION_NOTE = `\`—\` stands for a recursive call's cost, which may be overcounted.`
 
+const OVERCOUNT_NOTE = `The cost of recursive calls may be overcounted.`
+
 test(`ranks functions by each metric under one title`, () => {
   const graph = makeAggregatedCallGraph(
     [{ name: `main`, selfValues: [150, 40] }],
@@ -191,6 +193,95 @@ describe(`recursion cycles`, () => {
     expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
   })
 
+  test(`shows a recursive call's cost, ranked by it, when the graph records totals`, () => {
+    const graph = makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [10],
+        totalValues: [100],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [20] }],
+      },
+      {
+        name: `ping`,
+        selfValues: [30],
+        totalValues: [90],
+        arcs: [{ callee: 2, callCount: 1, totalValues: [85] }],
+      },
+      {
+        name: `pong`,
+        selfValues: [60],
+        totalValues: [85],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [70] }],
+      },
+    ])
+
+    const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+    expect(paragraphsUnderTitle(md)).toContain(OVERCOUNT_NOTE)
+    expect(totalCallersTables(md, `ping`)).toStrictEqual([
+      [
+        {
+          '%': `77.8%`,
+          Instructions: `70`,
+          Calls: `1`,
+          Caller: `pong`,
+          Location: `./src/a.c`,
+        },
+        {
+          '%': `22.2%`,
+          Instructions: `20`,
+          Calls: `1`,
+          Caller: `main`,
+          Location: `./src/a.c`,
+        },
+      ],
+    ])
+  })
+
+  test(`notes that a merged function's total may be overcounted where its functions nest`, () => {
+    // `each` runs a block that calls `each` again, recorded as two functions.
+    const graph = makeAggregatedCallGraph([
+      {
+        name: `each`,
+        selfValues: [0],
+        totalValues: [50],
+        arcs: [{ callee: 1, callCount: 1, totalValues: [50] }],
+      },
+      {
+        name: `block`,
+        selfValues: [0],
+        totalValues: [50],
+        arcs: [{ callee: 2, callCount: 1, totalValues: [50] }],
+      },
+      { name: `each`, selfValues: [50], totalValues: [50] },
+      { name: `rest`, selfValues: [50], totalValues: [50] },
+    ])
+
+    const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+    expect(paragraphsUnderTitle(md)).toContain(OVERCOUNT_NOTE)
+  })
+
+  test(`omits the note where the functions that merge run apart`, () => {
+    const graph = makeAggregatedCallGraph([
+      {
+        name: `main`,
+        selfValues: [0],
+        totalValues: [100],
+        arcs: [
+          { callee: 1, callCount: 1, totalValues: [60] },
+          { callee: 2, callCount: 1, totalValues: [40] },
+        ],
+      },
+      { name: `each`, selfValues: [60], totalValues: [60] },
+      { name: `each`, selfValues: [40], totalValues: [40] },
+    ])
+
+    const md = mdastToMarkdown(formatCallGraph(graph, options))
+
+    expect(paragraphsUnderTitle(md)).not.toContain(OVERCOUNT_NOTE)
+  })
+
   test(`diffs a recursive call by its call count alone`, () => {
     const diff = diffCallGraphs(
       makeCyclicGraph({ pongCalls: 2, pingSelf: 32 }),
@@ -325,6 +416,62 @@ describe(`a graph whose arcs sum the cost of outermost calls`, () => {
       ],
     ])
   })
+})
+
+describe(`the description of total values`, () => {
+  const makeGraph = ({
+    totalValues,
+    arcCosts = `outermost-calls`,
+  }: {
+    totalValues?: number[]
+    arcCosts?: ArcCosts
+  }) =>
+    makeAggregatedCallGraph([{ name: `main`, selfValues: [10], totalValues }], {
+      arcCosts,
+    })
+
+  const DERIVED = {}
+  const RECORDED = { totalValues: [10] }
+  const RECORDED_PER_CALL = {
+    totalValues: [10],
+    arcCosts: `all-calls`,
+  } as const
+
+  test.each([
+    {
+      scenario: `derived totals on both sides`,
+      base: DERIVED,
+      current: DERIVED,
+      clause: `, excluding recursive calls`,
+    },
+    {
+      scenario: `recorded totals on both sides`,
+      base: RECORDED,
+      current: RECORDED,
+      clause: `, counting recursive calls once`,
+    },
+    {
+      scenario: `recorded and derived totals`,
+      base: RECORDED,
+      current: DERIVED,
+      clause: ``,
+    },
+    {
+      scenario: `derived totals and totals that count every recursive call`,
+      base: DERIVED,
+      current: RECORDED_PER_CALL,
+      clause: ``,
+    },
+  ])(
+    `states how a diff of $scenario counts recursive calls`,
+    ({ base, current, clause }) => {
+      const diff = diffCallGraphs(makeGraph(base), makeGraph(current), options)
+
+      const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+
+      expect(md).toContain(`within the function and its callees${clause}.`)
+    },
+  )
 })
 
 describe(`a graph that records no arc costs`, () => {

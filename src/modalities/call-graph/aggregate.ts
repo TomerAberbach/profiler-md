@@ -83,11 +83,17 @@ export type AggregatedCallGraphFunction = {
   selfValues: Float64Array
 
   /**
-   * The total the profiler recorded, or else the function's self values plus its
-   * outgoing arcs' total values, excluding the arcs to functions in its own
+   * The total the profiler recorded, or else the function's self values plus
+   * its outgoing arcs' total values, excluding the arcs to functions in its own
    * recursion cycle, which re-count the same work.
    */
   totalValues: Float64Array
+
+  /**
+   * Whether {@link totalValues} may count a cost again, because it sums the
+   * totals recorded for several functions and the function is recursive.
+   */
+  mayOvercountTotal: boolean
 
   /** Keyed by 1-based line number. */
   lineToMetrics: Map<number, FunctionMetrics>
@@ -117,10 +123,14 @@ export type AggregatedCallGraphArcMetrics = {
   callCount: number
 
   /**
-   * Whether no call has a cost, because each is within a recursion cycle that
-   * counts its cost again, or because the profiler recorded none.
+   * Whether no call has a cost, because the profiler recorded none, or because
+   * each is within a recursion cycle that counts its cost again and that the
+   * functions' derived totals exclude.
    */
   lacksCost: boolean
+
+  /** Whether {@link totalValues} may count a call nested in another again. */
+  mayOvercount: boolean
 
   /** Excludes the calls that lack a cost. */
   totalValues: Float64Array
@@ -158,6 +168,7 @@ class FunctionsAggregator {
   readonly #callCountMetric: Metric | null
   readonly #arcCosts: ArcCosts
   readonly #functions: CallGraphFunction[]
+  readonly #hasRecordedTotals: boolean
 
   /** Indexed like {@link CallGraph.functions}. */
   readonly #frameFunctions: StackFrameFunctionTable
@@ -184,7 +195,15 @@ class FunctionsAggregator {
    */
   readonly #cycleArcs: CallGraphFunction[`arcs`][]
 
-  /** Per parsed function index, its recursion cycle's index. */
+  /**
+   * Per parsed function index, its recursion cycle's index.
+   *
+   * The cycles are the merged functions' where each has a recorded total,
+   * because a total or a cost summed from functions that merge counts a cost
+   * again where they are nested. They are the parsed functions' where the
+   * totals are derived, for the reason
+   * {@link FunctionsAggregator.#computeTotals} states.
+   */
   readonly #componentIndices: number[]
 
   readonly #totalValues: Float64Array
@@ -201,16 +220,16 @@ class FunctionsAggregator {
     this.#callCountMetric = callCountMetric
     this.#arcCosts = graph.arcCosts
     this.#functions = graph.functions
+    this.#hasRecordedTotals = graph.functions.every(func => func.totalValues)
     this.#frameFunctions = frameFunctions
     this.#options = options
     this.#context = context
 
     this.#mergedFunctions = this.#mergeFunctions()
     this.#cycleArcs = this.#cycleAnalysisArcs()
-    this.#componentIndices = stronglyConnectedComponents(
-      this.#cycleArcs,
-      arc => arc.callee,
-    )
+    this.#componentIndices = this.#hasRecordedTotals
+      ? this.#mergedComponentIndices()
+      : stronglyConnectedComponents(this.#cycleArcs, arc => arc.callee)
     this.#totalValues = new Float64Array(metrics.length)
     this.#absoluteTotalValues = new Float64Array(metrics.length)
   }
@@ -257,6 +276,7 @@ class FunctionsAggregator {
       category: `unknown`,
       selfValues: new Float64Array(this.#metrics.length),
       totalValues: new Float64Array(this.#metrics.length),
+      mayOvercountTotal: false,
       lineToMetrics: new Map(),
       inlinedLines: [],
       callerIdToMetrics: new Map(),
@@ -287,6 +307,22 @@ class FunctionsAggregator {
     )
   }
 
+  /** Returns, per parsed function index, its merged function's component. */
+  #mergedComponentIndices(): number[] {
+    const idToCalleeIds = Array.from(
+      this.#keyToFunction.values(),
+      (): number[] => [],
+    )
+    for (const [index, arcs] of this.#cycleArcs.entries()) {
+      const calleeIds = idToCalleeIds[this.#mergedFunctions[index]!.id]!
+      for (const { callee } of arcs) {
+        calleeIds.push(this.#mergedFunctions[callee]!.id)
+      }
+    }
+    const idToComponent = stronglyConnectedComponents(idToCalleeIds, id => id)
+    return this.#mergedFunctions.map(({ id }) => idToComponent[id]!)
+  }
+
   public aggregate(): AggregatedCallGraph {
     this.#aggregateCosts()
     this.#computeTotals()
@@ -298,7 +334,7 @@ class FunctionsAggregator {
       metrics: this.#metrics,
       callCountMetric: this.#callCountMetric,
       arcCosts: this.#arcCosts,
-      hasRecordedTotals: this.#functions.every(func => func.totalValues),
+      hasRecordedTotals: this.#hasRecordedTotals,
       totalValues: this.#totalValues,
       absoluteTotalValues: this.#absoluteTotalValues,
       categoryToMetrics: assignCategories(
@@ -375,7 +411,11 @@ class FunctionsAggregator {
   #aggregateArc(index: number, arc: CallGraphFunction[`arcs`][number]): void {
     const func = this.#mergedFunctions[index]!
     const callee = this.#mergedFunctions[arc.callee]!
-    const lacksCost = this.#lacksCost(index, arc)
+    const isRecounted =
+      this.#arcCosts === `all-calls` && this.#isRecursiveArc(index, arc)
+    const lacksCost =
+      this.#arcCosts === `unrecorded` ||
+      (isRecounted && !this.#hasRecordedTotals)
     for (const metrics of [
       this.#calleeMetricsOf(func, callee),
       this.#callerMetricsOf(func, callee),
@@ -383,19 +423,9 @@ class FunctionsAggregator {
       metrics.callCount += arc.callCount
       if (!lacksCost) {
         metrics.lacksCost = false
+        metrics.mayOvercount ||= isRecounted
         addValues(metrics.totalValues, arc.totalValues)
       }
-    }
-  }
-
-  #lacksCost(index: number, arc: CallGraphFunction[`arcs`][number]): boolean {
-    switch (this.#arcCosts) {
-      case `all-calls`:
-        return this.#isRecursiveArc(index, arc)
-      case `outermost-calls`:
-        return false
-      case `unrecorded`:
-        return true
     }
   }
 
@@ -422,6 +452,7 @@ class FunctionsAggregator {
         callee,
         callCount: 0,
         lacksCost: true,
+        mayOvercount: false,
         totalValues: new Float64Array(this.#metrics.length),
       }
       func.calleeIdToMetrics.set(callee.id, calleeMetrics)
@@ -439,6 +470,7 @@ class FunctionsAggregator {
         caller: func,
         callCount: 0,
         lacksCost: true,
+        mayOvercount: false,
         totalValues: new Float64Array(this.#metrics.length),
       }
       callee.callerIdToMetrics.set(func.id, callerMetrics)
@@ -449,7 +481,14 @@ class FunctionsAggregator {
   /**
    * Computes each merged function's total values.
    *
-   * A function's total is the one the profiler recorded, or else its self cost plus its outgoing arcs' total
+   * A function's total is the one the profiler recorded. Functions that merge
+   * sum theirs, because a profiler can record one function as many (StackProf
+   * records one per method entry), and the largest would leave out the rest.
+   * The sum counts a cost again where one of them called another, so the
+   * graph's cost limits it. A total recorded above the graph's cost, as
+   * cProfile's can be, stays as recorded.
+   *
+   * Any other function's total is its self cost plus its outgoing arcs' total
    * costs, with exceptions handled on the parsed graph, before the identity
    * merge, because an origin that separates recursion levels (callgrind's
    * `fn'2`) keeps the parsed graph acyclic where the merged graph is not:
@@ -469,12 +508,18 @@ class FunctionsAggregator {
    *   self cost.
    */
   #computeTotals(): void {
+    const recursiveFunctions = this.#recursiveFunctions()
     const enteringValues = this.#cycleEnteringValues()
     for (let index = 0; index < this.#functions.length; index++) {
-      const { totalValues } = this.#mergedFunctions[index]!
+      const func = this.#mergedFunctions[index]!
+      const { totalValues } = func
       const { totalValues: recordedValues } = this.#functions[index]!
       if (recordedValues) {
-        raiseValues(totalValues, recordedValues)
+        func.mayOvercountTotal ||=
+          recursiveFunctions.has(func) &&
+          totalValues.some(value => value !== 0) &&
+          recordedValues.some(value => value !== 0)
+        addTotalValues(totalValues, recordedValues, this.#absoluteTotalValues)
         continue
       }
       raiseValues(totalValues, this.#acyclicTotalValues(index))
@@ -487,6 +532,17 @@ class FunctionsAggregator {
     for (const func of this.#keyToFunction.values()) {
       floorValues(func.totalValues, func.selfValues)
     }
+  }
+
+  /** Returns the functions with an arc within a recursion cycle. */
+  #recursiveFunctions(): Set<AggregatedCallGraphFunction> {
+    const recursive = new Set<AggregatedCallGraphFunction>()
+    for (const [index, { arcs }] of this.#functions.entries()) {
+      if (arcs.some(arc => this.#isRecursiveArc(index, arc))) {
+        recursive.add(this.#mergedFunctions[index]!)
+      }
+    }
+    return recursive
   }
 
   /**
@@ -572,6 +628,23 @@ const floorValues = (target: Float64Array, floor: Float64Array): void => {
     if (target[i]! >= 0) {
       target[i] = Math.max(target[i]!, floor[i]!)
     }
+  }
+}
+
+/**
+ * Adds {@link values} to {@link target}, and limits each sum's magnitude to the
+ * {@link limit}'s, or to the larger addend's where that exceeds it.
+ */
+const addTotalValues = (
+  target: Float64Array,
+  values: ArrayLike<number>,
+  limit: Float64Array,
+): void => {
+  for (let i = 0; i < target.length; i++) {
+    const current = target[i]!
+    const value = values[i] ?? 0
+    const magnitude = Math.max(limit[i]!, Math.abs(current), Math.abs(value))
+    target[i] = Math.max(-magnitude, Math.min(current + value, magnitude))
   }
 }
 

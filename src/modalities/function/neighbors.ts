@@ -44,6 +44,12 @@ export type NeighborRow<Func> = MeasureRow & {
 
   /** Whether the neighbor's calls have no cost, so only their count is known. */
   lacksCost?: boolean
+
+  /**
+   * Whether the calls' cost, or the total it is a share of, may count a call
+   * nested in another again.
+   */
+  mayOvercount?: boolean
 }
 
 export type NeighborColumnsOf<Func> = (
