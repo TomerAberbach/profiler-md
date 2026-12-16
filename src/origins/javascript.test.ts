@@ -69,8 +69,6 @@ describe(`javaScriptConstructorCategory`, () => {
     [`Array Iterator`, `array`],
     [`Function`, `function`],
     [`AsyncGeneratorFunction`, `function`],
-    [`Object`, `object`],
-    [`Map Iterator`, `object`],
     [`RegExp`, `regexp`],
   ])(`categorizes the language's %s class as %s`, (name, category) => {
     expect(javaScriptConstructorCategory(name)).toBe(category)
@@ -96,6 +94,7 @@ describe(`javaScriptConstructorCategory`, () => {
 
   test.each([
     [`a global the language defines`, `Promise`],
+    [`a class whose instances every format types as objects`, `Map Iterator`],
     [`a namespace object`, `Math`],
     [`a user-defined class`, `MyClass`],
     [`a JavaScriptCore class`, `FunctionExecutable`],

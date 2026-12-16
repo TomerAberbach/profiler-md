@@ -25,8 +25,6 @@ describe(`jscConstructorCategory`, () => {
     [`JSLexicalEnvironment`, `internal`],
     [`<root>`, `internal`],
     [`SparseArrayValueMap`, `array`],
-    [`Int8ArrayPrototype`, `object`],
-    [`InternalPromise`, `object`],
     [`TextEncoderStreamEncoder`, `native`],
     [`symbol`, `symbol`],
   ])(`categorizes the engine's %s class as %s`, (name, category) => {
@@ -35,6 +33,7 @@ describe(`jscConstructorCategory`, () => {
 
   test.each([
     [`a class the language defines`, `Promise`],
+    [`an engine class the snapshot's flags categorize`, `InternalPromise`],
     [`a user-defined class`, `MyClass`],
   ])(`leaves %s uncategorized`, (_description, name) => {
     expect(jscConstructorCategory(name)).toBeUndefined()

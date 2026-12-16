@@ -17,8 +17,9 @@ const REGEXP_LITERAL = /^\/.+\/[dgimsuvy]*$/su
  * to, a scope it allocated on the heap, or one of the objects it implements
  * natively.
  *
- * Returns `undefined` for a name JavaScriptCore doesn't define, which is the
- * language's (see `javaScriptConstructorCategory`) or the program's own.
+ * Returns `undefined` for a class the snapshot's flags already categorize, and
+ * for a name JavaScriptCore doesn't define, which is the language's (see
+ * `javaScriptConstructorCategory`) or the program's own.
  */
 export const jscConstructorCategory = (
   name: string,
@@ -43,9 +44,6 @@ const CLASS_NAME_TO_CATEGORY = new Map<string, HeapSnapshotNodeCategory>(
     ModuleRecord: `code`,
     JSSourceCode: `code`,
     symbol: `symbol`,
-    PropertyTable: `internal`,
-    StructureRareData: `internal`,
-    StructureChain: `internal`,
     JSLexicalEnvironment: `internal`,
     JSModuleEnvironment: `internal`,
     JSGlobalLexicalEnvironment: `internal`,
@@ -53,22 +51,6 @@ const CLASS_NAME_TO_CATEGORY = new Map<string, HeapSnapshotNodeCategory>(
     InjectedScriptHost: `internal`,
     CommandLineAPIHost: `internal`,
     '<root>': `internal`,
-    Prototype: `object`,
-    Int8ArrayPrototype: `object`,
-    Uint8ArrayPrototype: `object`,
-    Uint8ClampedArrayPrototype: `object`,
-    Int16ArrayPrototype: `object`,
-    Uint16ArrayPrototype: `object`,
-    Int32ArrayPrototype: `object`,
-    Uint32ArrayPrototype: `object`,
-    Float32ArrayPrototype: `object`,
-    Float64ArrayPrototype: `object`,
-    Float16ArrayPrototype: `object`,
-    BigInt64ArrayPrototype: `object`,
-    BigUint64ArrayPrototype: `object`,
-    InternalPromise: `object`,
-    InternalPromisePrototype: `object`,
-    ModuleNamespaceObject: `object`,
     WindowProperties: `native`,
     TextEncoderStreamEncoder: `native`,
     ModuleLoader: `native`,
