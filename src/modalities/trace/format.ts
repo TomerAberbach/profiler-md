@@ -45,7 +45,7 @@ import type {
   AggregatedTraceSpan,
   AggregatedTraceStats,
 } from './aggregate.ts'
-import { currentTrace } from './diff.ts'
+import { diffAggregatedTraces, emptyTrace } from './diff.ts'
 import type { AggregatedTraceDiff, AggregatedTraceEventDiff } from './diff.ts'
 import {
   amountColumns,
@@ -69,7 +69,12 @@ import type { TraceAttribute, TraceEventCategory } from './type.ts'
 export const formatTrace = (
   trace: AggregatedTrace,
   options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`single`, currentTrace(trace), options)
+): RootContent[] =>
+  formatView(
+    `single`,
+    diffAggregatedTraces(emptyTrace(trace), trace, options),
+    options,
+  )
 
 export const formatTraceDiff = (
   diff: AggregatedTraceDiff,
@@ -180,44 +185,40 @@ const formatCategoryTable = (
 }
 
 /**
- * The categories by time, then by count. A diff compares each side's shares of
- * them, because its sides can differ in duration.
+ * The categories by time, then by count, as each side's share of its own total,
+ * because the sides can differ in duration.
  */
 const sortCategories = (
-  { type, sides: { base, current } }: TraceView,
+  { sides: { base, current } }: TraceView,
   categoryToStats: AggregatedTraceDiff[`categoryToStats`],
 ): [TraceEventCategory, Diff<AggregatedTraceStats>][] =>
-  type === `single`
-    ? [...categoryToStats].sort(
-        ([, { current: left }], [, { current: right }]) =>
-          right!.time - left!.time || right!.count - left!.count,
-      )
-    : sortDiffCategories(categoryToStats, [
-        {
-          valueOf: ({ time }) => time,
-          baseTotal: timeTotal(base),
-          currentTotal: timeTotal(current),
-        },
-        {
-          valueOf: ({ count }) => count,
-          baseTotal: base.eventCount,
-          currentTotal: current.eventCount,
-        },
-      ])
+  sortDiffCategories(categoryToStats, [
+    {
+      valueOf: ({ time }) => time,
+      baseTotal: timeTotal(base),
+      currentTotal: timeTotal(current),
+    },
+    {
+      valueOf: ({ count }) => count,
+      baseTotal: base.eventCount,
+      currentTotal: current.eventCount,
+    },
+  ])
 
 /**
  * The time a category's share of a trace's time is of: the recorded duration,
  * which the `%` column divides by, or the categories' summed time when the
- * trace times no event's start.
+ * trace times no event's start or records a duration of 0.
  */
 const timeTotal = (trace: AggregatedTrace): number =>
-  trace.duration ?? categoriesTime(trace)
+  trace.duration === undefined || trace.duration === 0
+    ? categoriesTime(trace)
+    : trace.duration
 
 const formatConcurrencyNote = (...traces: AggregatedTrace[]): Block =>
   traces.some(
     trace =>
-      trace.duration !== undefined &&
-      categoriesTime(trace) > trace.duration * (1 + PERCENT_RESOLUTION),
+      categoriesTime(trace) > timeTotal(trace) * (1 + PERCENT_RESOLUTION),
   )
     ? paragraph(
         `Threads run concurrently, so percentages can sum to more than 100%.`,

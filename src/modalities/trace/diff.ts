@@ -62,23 +62,15 @@ export const diffAggregatedTraces = (
   gauges: matchGauges(base.gauges, current.gauges),
 })
 
-/** {@link trace} as the current side of a diff with an empty base side. */
-export const currentTrace = (trace: AggregatedTrace): AggregatedTraceDiff => ({
-  base: {
-    ...trace,
-    eventCount: 0,
-    threads: [],
-    categoryToStats: new Map(),
-    spans: [],
-    instants: [],
-    gauges: [],
-  },
-  current: trace,
-  categoryToStats: matchDiffedMaps([], trace.categoryToStats),
-  threads: trace.threads.map(current => ({ current })),
-  spans: trace.spans.map(span => eventDiffOf(undefined, span)),
-  instants: trace.instants.map(instant => eventDiffOf(undefined, instant)),
-  gauges: trace.gauges.map(current => ({ current })),
+/** A base side with no entities, for a diff whose current side is {@link trace}. */
+export const emptyTrace = (trace: AggregatedTrace): AggregatedTrace => ({
+  ...trace,
+  eventCount: 0,
+  threads: [],
+  categoryToStats: new Map(),
+  spans: [],
+  instants: [],
+  gauges: [],
 })
 
 const matchEvents = <

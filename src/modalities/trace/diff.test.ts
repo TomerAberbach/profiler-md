@@ -28,6 +28,21 @@ const repeat = <T>(count: number, make: () => T): T[] =>
   Array.from({ length: count }, make)
 
 describe(`summary`, () => {
+  test(`categories are sorted by time when the recorded duration is 0`, () => {
+    const trace = makeAggregatedTrace([
+      span(`slow`, { duration: 5, category: `compilation` }),
+      span(`fast`, { duration: 1, category: `script` }),
+      span(`fast`, { duration: 1, category: `script` }),
+      instant(`mark`, { time: 7, category: `other` }),
+    ])
+
+    const md = traceDiffMd(trace, trace)
+
+    expect(
+      summaryTables(md).map(rows => rows.map(({ Category }) => Category)),
+    ).toStrictEqual([[`Compilation`, `Script`, `Other`]])
+  })
+
   test(`states each side's event count and recorded duration`, () => {
     const md = traceDiffMd(
       makeAggregatedTrace([

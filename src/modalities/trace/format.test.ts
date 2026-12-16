@@ -219,6 +219,7 @@ describe(`summary`, () => {
         { Category: `Other`, Time: `0ms`, Count: `1` },
       ],
     ])
+    expect(md).not.toContain(`percentages can sum to more than 100%`)
   })
 
   test(`a trace of instants alone counts each category`, () => {
