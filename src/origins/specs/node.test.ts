@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
+import { absoluteEntry, determineOrigin } from '../testing.ts'
 import { nodeOriginSpec } from './node.ts'
 
 describe(`detection`, () => {
@@ -33,27 +33,6 @@ describe(`detection`, () => {
         ],
       }),
     ).toBe(`chrome`)
-  })
-})
-
-describe(`categorizeEntry`, () => {
-  const { categorizeEntry } = nodeOriginSpec
-
-  test.each([`node:fs`, `node:internal/streams/readable`])(
-    `the %s builtin is stdlib`,
-    url => {
-      expect(categorizeEntry(absoluteEntry(`f`, url))).toBe(`stdlib`)
-    },
-  )
-
-  test(`bun: specifiers are not treated as Node stdlib`, () => {
-    // Reachable: a Bun profile with `node:` entries but no location-less JSC
-    // builtin frames resolves to node, whose categorization then sees `bun:`.
-    expect(categorizeEntry(absoluteEntry(`f`, `bun:sqlite`))).toBe(`ours`)
-  })
-
-  test(`V8 regexp frames are regexp`, () => {
-    expect(categorizeEntry(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
   })
 })
 

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import {
   javaScriptCategory,
   javaScriptConstructorCategory,
+  nodeJavaScriptCategory,
   v8JavaScriptCategory,
   v8StringValueType,
 } from './javascript.ts'
@@ -14,6 +15,27 @@ describe(`v8JavaScriptCategory`, () => {
 
   test(`any other frame takes its JavaScript category`, () => {
     expect(v8JavaScriptCategory(relativeEntry(`(idle)`))).toBe(`idle`)
+  })
+})
+
+describe(`nodeJavaScriptCategory`, () => {
+  test.each([`node:fs`, `node:internal/streams/readable`])(
+    `the %s builtin is stdlib`,
+    url => {
+      expect(nodeJavaScriptCategory(absoluteEntry(`f`, url))).toBe(`stdlib`)
+    },
+  )
+
+  test(`bun: specifiers are not treated as Node stdlib`, () => {
+    // Reachable: a Bun profile with `node:` entries but no location-less JSC
+    // builtin frames resolves to node, whose categorization then sees `bun:`.
+    expect(nodeJavaScriptCategory(absoluteEntry(`f`, `bun:sqlite`))).toBe(
+      `ours`,
+    )
+  })
+
+  test(`V8 regexp frames are regexp`, () => {
+    expect(nodeJavaScriptCategory(relativeEntry(`RegExp: /a/`))).toBe(`regexp`)
   })
 })
 
