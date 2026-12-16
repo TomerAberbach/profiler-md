@@ -267,6 +267,7 @@ version change, instance groups
 
 row	groups	paired	correct	weighted recall	weighted precision
 javascript.chrome.heapsnapshot	1934	1934	1934	100.0%	100.0%
+javascript.firefox.fxsnapshot	6101	6099	6099	100.0%	100.0%
 
 version change, instance groups, by position
 

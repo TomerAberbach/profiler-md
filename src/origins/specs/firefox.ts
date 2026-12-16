@@ -9,31 +9,41 @@ import {
   pathCategory,
   protocolCategory,
 } from '../categorize.ts'
-import { javaScriptCategory } from '../javascript.ts'
+import {
+  javaScriptCategory,
+  javaScriptConstructorCategory,
+  javaScriptMatchHeapSnapshotEdgeName,
+} from '../javascript.ts'
 import { NATIVE_LOCATION_MATCH_RULES } from '../native.ts'
 import { rustStdlibCategory } from '../rust.ts'
 import { matchEntryFromRules } from '../spec.ts'
 import type { OriginSpec } from '../spec.ts'
+import { spiderMonkeyConstructorCategory } from '../spidermonkey.ts'
 import {
   rustRepositoryCategory,
   SYMBOL_SERVER_LOCATION_MATCH_RULES,
 } from '../symbol-servers.ts'
 
 /**
- * Firefox's built-in profiler, which samples the JavaScript of pages and of the
- * browser's own interface, and the browser's native code.
+ * Firefox, whose built-in profiler samples the JavaScript of pages and of the
+ * browser's own interface, and the browser's native code, and whose developer
+ * tools save heap snapshots.
  *
  * Firefox writes a Gecko profile, and the Firefox Profiler saves it as a
  * processed one, with native functions resolved by Mozilla's symbol server.
  *
  * Markerless: a page's frames look as they do in any browser's profile. The
  * parser of a processed profile detects Firefox from the profile's metadata, and
- * Firefox is the fallback origin of a Gecko profile.
+ * Firefox is the fallback origin of its other formats.
  */
 export const firefoxOriginSpec = {
   id: `firefox`,
   title: `Firefox`,
-  formats: [`firefox-processed-profile`, `gecko-profile`],
+  formats: [
+    `firefox-processed-profile`,
+    `gecko-profile`,
+    `spidermonkey-heap-snapshot`,
+  ],
   isMarkerEntry: () => false,
   categorizeEntry: entry =>
     generatedCodeCategory(entry) ??
@@ -52,6 +62,10 @@ export const firefoxOriginSpec = {
   matchEntry: entry => matchGeneratedCode(entry) ?? matchNativeEntry(entry),
   normalizeStackFrame: input =>
     isRootFrame(input) || isAllocationHook(input) ? null : input,
+  categorizeHeapSnapshotConstructor: name =>
+    spiderMonkeyConstructorCategory(name) ??
+    javaScriptConstructorCategory(name),
+  matchHeapSnapshotEdgeName: javaScriptMatchHeapSnapshotEdgeName,
 } as const satisfies OriginSpec
 
 /** The pseudo-frame Firefox roots every call stack at. */
