@@ -896,9 +896,9 @@ describe(`convert`, () => {
       expect(
         breakdownTables(md, `Parents`, `request`, `Longest async spans`),
       ).toStrictEqual([])
-      // Async spans have no self time, so they add no time to a category.
+      // Async spans have no self time, so a category of them alone has no time.
       expect(summaryTables(md)).toStrictEqual([
-        [{ Category: `Other`, '%': `0.0%`, Time: `0ms`, Count: `3` }],
+        [{ Category: `Other`, Count: `3` }],
       ])
       expect(spanTables(md, `Total time`)).toStrictEqual([])
     })

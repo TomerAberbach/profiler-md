@@ -62,14 +62,24 @@ export type AggregatedTrace = {
   functions: AggregatedTraceFunction[]
 }
 
-/** A number of events and the milliseconds of span time they account for. */
-export type AggregatedTraceStats = { time: number; count: number }
+/** A number of events and the milliseconds their threads spent in them. */
+export type AggregatedTraceStats = {
+  /**
+   * `undefined` where no event's time is its thread's, as no instant's and no
+   * untimed span's is, nor an async span's unless it is its thread's work.
+   */
+  time: number | undefined
+  count: number
+}
 
 /**
  * The events sharing one of an entity's breakdown keys. A span's time excludes
  * the spans nested in it that share its entity and the key.
  */
-export type AggregatedTraceBreakdownStats = AggregatedTraceStats & {
+export type AggregatedTraceBreakdownStats = {
+  time: number
+  count: number
+
   /** The longest event's milliseconds. */
   max: number
 }
@@ -384,7 +394,7 @@ class EventsAggregator {
       const name = nameOrUnnamed(parsed.name)
       let thread = nameToThread.get(name)
       if (!thread) {
-        thread = { id: nameToThread.size, name, time: 0, count: 0 }
+        thread = { id: nameToThread.size, name, time: undefined, count: 0 }
         nameToThread.set(name, thread)
       }
       return thread
@@ -587,19 +597,23 @@ class EventsAggregator {
       this.#threadIntervals.set(thread, intervals)
     }
     intervals.push({ start, end: start + time, category, isAsync })
+    if (isAsync) {
+      addTime(this.#categoryStats(category), 0)
+      addTime(this.#parsedThreads[thread]!, 0)
+    }
   }
 
   /** Counts each thread's time in its async work toward that work's category. */
   #categorizeAsyncWork(): void {
     for (const [index, intervals] of this.#threadIntervals) {
       forEachAsyncWork(intervals, (from, to, time) => {
-        this.#categoryStats(to).time += time
+        addTime(this.#categoryStats(to), time)
         if (from === undefined) {
-          this.#parsedThreads[index]!.time += time
+          addTime(this.#parsedThreads[index]!, time)
         } else {
           const stats = this.#categoryStats(from)
           // Rounding can leave the difference just below zero.
-          stats.time = Math.max(stats.time - time, 0)
+          stats.time = Math.max((stats.time ?? 0) - time, 0)
         }
       })
     }
@@ -712,16 +726,19 @@ class EventsAggregator {
       exclusiveCategory ?? span.category,
     )
     categoryStats.count++
-    categoryStats.time += selfTime
+    if (span.async || !countedStats) {
+      return
+    }
+    addTime(categoryStats, selfTime)
     if (thread) {
-      thread.time += selfTime
+      addTime(thread, selfTime)
     }
   }
 
   #categoryStats(category: TraceEventCategory): AggregatedTraceStats {
     let stats = this.#categoryToStats.get(category)
     if (!stats) {
-      stats = { time: 0, count: 0 }
+      stats = { time: undefined, count: 0 }
       this.#categoryToStats.set(category, stats)
     }
     return stats
@@ -1138,6 +1155,10 @@ const gaugeTrend = (
     level = lastInPart[part] ?? level
   }
   return trend
+}
+
+const addTime = (stats: AggregatedTraceStats, time: number): void => {
+  stats.time = (stats.time ?? 0) + time
 }
 
 const GAUGE_TREND_LENGTH = 20
