@@ -172,6 +172,24 @@ Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
 of each source path. Raise `--num-callers`, because Valgrind drops the callers
 past it and a stack then begins below `main`.
 
+### Massif
+
+[Massif](https://valgrind.org/docs/manual/ms-manual.html) is the Valgrind tool
+that records how much memory the program holds over time, and which call stacks
+hold it at the peak. Runs the program many times slower. Requires Linux or
+another Valgrind-supported platform.
+
+Build with debug info (`-g`) so functions resolve to source files and lines.
+
+```sh
+valgrind --tool=massif --fullpath-after= --time-unit=ms \
+  --massif-out-file=program.massif ./program
+```
+
+Pass `--fullpath-after=`, because Valgrind otherwise records only the last part
+of each source path, and `--time-unit=ms`, because Massif otherwise times its
+snapshots in instructions.
+
 ## DHAT CLI flags
 
 | Flag               | Default       | Description                                                            |
@@ -180,6 +198,17 @@ past it and a stack then begins below `main`.
 | `--num-callers`    | `12`          | Most frames to record per call stack                                   |
 | `--fullpath-after` | —             | Record source paths after this prefix, or whole paths when it is empty |
 | `--dhat-out-file`  | `dhat.out.%p` | Output filename (`%p` expands to the PID)                              |
+
+## Massif CLI flags
+
+| Flag                | Default         | Description                                                                             |
+| ------------------- | --------------- | --------------------------------------------------------------------------------------- |
+| `--time-unit`       | `i`             | What to time snapshots in: instructions (`i`), `ms`, or bytes allocated and freed (`B`) |
+| `--threshold`       | `1.0`           | Merge call stacks that hold less than this percentage of the memory                     |
+| `--depth`           | `30`            | Most frames to record per call stack                                                    |
+| `--stacks`          | `no`            | Also measure the threads' stacks, which slows the program further                       |
+| `--pages-as-heap`   | `no`            | Measure every page the program maps instead of the blocks it allocates                  |
+| `--massif-out-file` | `massif.out.%p` | Output filename (`%p` expands to the PID)                                               |
 
 ## gperftools memory profiling environment variables
 

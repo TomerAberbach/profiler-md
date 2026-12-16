@@ -293,8 +293,8 @@ Log levels:
 
 Formats:
   callgrind, collapsed, dhat, ghc-eventlog, ghc-json-profile, hotspot-gc-log,
-  hprof, jfr, jsc-heap-snapshot, memray, perf, pprof, speedscope, systing,
-  trace-event, v8-cpu-profile, v8-heap-profile, v8-heap-snapshot,
+  hprof, jfr, jsc-heap-snapshot, massif, memray, perf, pprof, speedscope,
+  systing, trace-event, v8-cpu-profile, v8-heap-profile, v8-heap-snapshot,
   webkit-timeline-recording
 
 Origins:
@@ -415,7 +415,7 @@ generate and read it.
 
 <table>
 <tr>
-<td align="center" width="25%"><br /><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40" /><br /><b>C⁠/⁠C++</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40" /><br /><b>C⁠/⁠C++</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/massif.md">Massif</a> · <a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/csharp.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/csharp/csharp-original.svg" alt="C#" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fsharp/fsharp-original.svg" alt="F#" width="40" height="40" /><br /><b>C#⁠/⁠F#</b></a><br /><sub><a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/elixir.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/elixir/elixir-original.svg" alt="Elixir" width="40" height="40" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/erlang/erlang-original.svg" alt="Erlang" width="40" height="40" /><br /><b>Elixir⁠/⁠Erlang</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/fortran.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fortran/fortran-original.svg" alt="Fortran" width="40" height="40" /><br /><b>Fortran</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
@@ -446,17 +446,21 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 158 examples</b></summary>
+<summary><b>Browse 162 examples</b></summary>
 <br />
 <table>
 <thead>
 <tr><th>Language</th><th>Profile</th><th>Format</th><th>Markdown</th></tr>
 </thead>
 <tbody>
-<tr><td rowspan="14" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
+<tr><td rowspan="18" align="center"><a href="docs/languages/c.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/c/c-original.svg" alt="C" width="32" height="32" /> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/cplusplus/cplusplus-original.svg" alt="C++" width="32" height="32" /><br /><sub><b>C⁠/⁠C++</b></sub></a></td><td>C Valgrind</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/c.valgrind.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.callgrind.md">diff</a></td></tr>
 <tr><td>C Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.dhat.json.md">diff</a></td></tr>
 <tr><td>C Valgrind copy</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/c.valgrind.copy.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.copy.diff.dhat.json.md">diff</a></td></tr>
 <tr><td>C++ Valgrind</td><td><a href="docs/formats/dhat.md">DHAT</a></td><td><a href="examples/output/cpp.valgrind.base.dhat.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.current.dhat.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.diff.dhat.json.md">diff</a></td></tr>
+<tr><td>C Valgrind</td><td><a href="docs/formats/massif.md">Massif</a></td><td><a href="examples/output/c.valgrind.base.massif.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.current.massif.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.diff.massif.md">diff</a></td></tr>
+<tr><td>C Valgrind pages</td><td><a href="docs/formats/massif.md">Massif</a></td><td><a href="examples/output/c.valgrind.pages.base.massif.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.pages.current.massif.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.pages.diff.massif.md">diff</a></td></tr>
+<tr><td>C Valgrind stacks</td><td><a href="docs/formats/massif.md">Massif</a></td><td><a href="examples/output/c.valgrind.stacks.base.massif.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.stacks.current.massif.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.valgrind.stacks.diff.massif.md">diff</a></td></tr>
+<tr><td>C++ Valgrind</td><td><a href="docs/formats/massif.md">Massif</a></td><td><a href="examples/output/cpp.valgrind.base.massif.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.current.massif.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.valgrind.diff.massif.md">diff</a></td></tr>
 <tr><td>C perf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/c.perf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.perf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.perf.cpu.diff.perf.data.md">diff</a></td></tr>
 <tr><td>C simpleperf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/c.simpleperf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/c.simpleperf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/c.simpleperf.cpu.diff.perf.data.md">diff</a></td></tr>
 <tr><td>C++ perf CPU</td><td><a href="docs/formats/perf.md">perf.data</a></td><td><a href="examples/output/cpp.perf.cpu.base.perf.data.md">base</a>&nbsp;·&nbsp;<a href="examples/output/cpp.perf.cpu.current.perf.data.md">current</a>&nbsp;·&nbsp;<a href="examples/output/cpp.perf.cpu.diff.perf.data.md">diff</a></td></tr>

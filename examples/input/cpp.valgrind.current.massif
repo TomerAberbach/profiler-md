@@ -1,0 +1,741 @@
+desc: --massif-out-file=/out/heap.massif
+cmd: /tmp/binary
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=164261046
+mem_heap_B=81341
+mem_heap_extra_B=115
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=334816448
+mem_heap_B=81758
+mem_heap_extra_B=210
+mem_stacks_B=0
+heap_tree=detailed
+n3: 81758 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+ n1: 862 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 862 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 862 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 862 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 862 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 862 0x109AB3: main (/out/profile.cpp:34)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=3
+#-----------
+time=454818344
+mem_heap_B=81991
+mem_heap_extra_B=281
+mem_stacks_B=0
+heap_tree=detailed
+n3: 81991 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+ n1: 1095 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 1095 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 1095 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 1095 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 1078 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 1078 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=4
+#-----------
+time=561362682
+mem_heap_B=82206
+mem_heap_extra_B=306
+mem_stacks_B=0
+heap_tree=detailed
+n3: 82206 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+ n1: 1310 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 1310 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 1310 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 1310 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 1310 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 1310 0x109AB3: main (/out/profile.cpp:34)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=5
+#-----------
+time=720557192
+mem_heap_B=82553
+mem_heap_extra_B=383
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=854072936
+mem_heap_B=82845
+mem_heap_extra_B=443
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=1009291842
+mem_heap_B=83228
+mem_heap_extra_B=516
+mem_stacks_B=0
+heap_tree=detailed
+n3: 83228 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+ n1: 2332 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 2332 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 2332 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 2332 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 2332 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 2332 0x109AB3: main (/out/profile.cpp:34)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=8
+#-----------
+time=1116076501
+mem_heap_B=83430
+mem_heap_extra_B=562
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=1283255241
+mem_heap_B=83812
+mem_heap_extra_B=636
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=1416737476
+mem_heap_B=84087
+mem_heap_extra_B=697
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=1523527805
+mem_heap_B=84306
+mem_heap_extra_B=742
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=1667299701
+mem_heap_B=84618
+mem_heap_extra_B=822
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=1760415351
+mem_heap_B=84834
+mem_heap_extra_B=846
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=1876810110
+mem_heap_B=85126
+mem_heap_extra_B=906
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=2007881752
+mem_heap_B=85421
+mem_heap_extra_B=987
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=2100997427
+mem_heap_B=85564
+mem_heap_extra_B=996
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=2217392186
+mem_heap_B=85856
+mem_heap_extra_B=1056
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=2341949502
+mem_heap_B=86151
+mem_heap_extra_B=1137
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=2435065177
+mem_heap_B=86294
+mem_heap_extra_B=1146
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=2551459936
+mem_heap_B=86586
+mem_heap_extra_B=1206
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=2722574902
+mem_heap_B=86934
+mem_heap_extra_B=1282
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=2833079060
+mem_heap_B=87170
+mem_heap_extra_B=1326
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=2972218282
+mem_heap_B=87462
+mem_heap_extra_B=1386
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=3100110548
+mem_heap_B=87754
+mem_heap_extra_B=1446
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=3228002814
+mem_heap_B=88046
+mem_heap_extra_B=1506
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=3434189531
+mem_heap_B=88466
+mem_heap_extra_B=1598
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=3640375951
+mem_heap_B=88905
+mem_heap_extra_B=1687
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=3768268217
+mem_heap_B=89197
+mem_heap_extra_B=1747
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=3896160483
+mem_heap_B=89489
+mem_heap_extra_B=1807
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=4103744820
+mem_heap_B=89926
+mem_heap_extra_B=1898
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=4231637086
+mem_heap_B=90218
+mem_heap_extra_B=1958
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=4356505837
+mem_heap_B=90511
+mem_heap_extra_B=2017
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=4496185400
+mem_heap_B=90823
+mem_heap_extra_B=2097
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=4589306780
+mem_heap_B=91042
+mem_heap_extra_B=2142
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=4723958860
+mem_heap_B=91258
+mem_heap_extra_B=2190
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=4863642953
+mem_heap_B=91606
+mem_heap_extra_B=2242
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=4956764333
+mem_heap_B=91825
+mem_heap_extra_B=2287
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=5091433385
+mem_heap_B=92061
+mem_heap_extra_B=2355
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=5231117478
+mem_heap_B=92409
+mem_heap_extra_B=2407
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=5324238858
+mem_heap_B=92628
+mem_heap_extra_B=2452
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=5458907910
+mem_heap_B=92864
+mem_heap_extra_B=2520
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=5598590454
+mem_heap_B=93231
+mem_heap_extra_B=2593
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=5691714448
+mem_heap_B=93453
+mem_heap_extra_B=2611
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=5828293671
+mem_heap_B=93753
+mem_heap_extra_B=2687
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=5921417462
+mem_heap_B=93953
+mem_heap_extra_B=2711
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=6061103416
+mem_heap_B=94271
+mem_heap_extra_B=2785
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=6199081396
+mem_heap_B=94567
+mem_heap_extra_B=2841
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=6385328921
+mem_heap_B=94933
+mem_heap_extra_B=2915
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=6557014944
+mem_heap_B=95377
+mem_heap_extra_B=2999
+mem_stacks_B=0
+heap_tree=detailed
+n3: 95377 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 14481 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 14481 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 14481 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 14481 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 14464 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 14464 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+#-----------
+snapshot=50
+#-----------
+time=6650133151
+mem_heap_B=95525
+mem_heap_extra_B=3027
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=6743251426
+mem_heap_B=95747
+mem_heap_extra_B=3069
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=6836369701
+mem_heap_B=95969
+mem_heap_extra_B=3111
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=6929487976
+mem_heap_B=96191
+mem_heap_extra_B=3153
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=6961510644
+mem_heap_B=96265
+mem_heap_extra_B=3167
+mem_stacks_B=0
+heap_tree=detailed
+n3: 96265 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 15369 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 15369 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 15369 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 15369 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 15352 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 15352 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+#-----------
+snapshot=55
+#-----------
+time=7054628851
+mem_heap_B=96413
+mem_heap_extra_B=3195
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=7147747126
+mem_heap_B=96635
+mem_heap_extra_B=3237
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=7240865401
+mem_heap_B=96857
+mem_heap_extra_B=3279
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=7333983676
+mem_heap_B=97079
+mem_heap_extra_B=3321
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=7366006344
+mem_heap_B=97153
+mem_heap_extra_B=3335
+mem_stacks_B=0
+heap_tree=detailed
+n3: 97153 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 16257 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 16257 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 16257 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 16257 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 16240 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 16240 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+#-----------
+snapshot=60
+#-----------
+time=7459124551
+mem_heap_B=97301
+mem_heap_extra_B=3363
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=7552242826
+mem_heap_B=97523
+mem_heap_extra_B=3405
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=7645361101
+mem_heap_B=97745
+mem_heap_extra_B=3447
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=7738479376
+mem_heap_B=97967
+mem_heap_extra_B=3489
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=7770502044
+mem_heap_B=98041
+mem_heap_extra_B=3503
+mem_stacks_B=0
+heap_tree=detailed
+n3: 98041 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 17145 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 17145 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 17145 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 17145 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 17128 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 17128 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+#-----------
+snapshot=65
+#-----------
+time=7863620251
+mem_heap_B=98189
+mem_heap_extra_B=3531
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=7956738526
+mem_heap_B=98411
+mem_heap_extra_B=3573
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=8049856801
+mem_heap_B=98633
+mem_heap_extra_B=3615
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=8142975076
+mem_heap_B=98855
+mem_heap_extra_B=3657
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=8174997744
+mem_heap_B=98929
+mem_heap_extra_B=3671
+mem_stacks_B=0
+heap_tree=peak
+n3: 98929 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x494E757: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:74)
+   n1: 72704 0x4004537: call_init (elf/./elf/dl-init.c:26)
+    n1: 72704 0x4004643: _dl_init (elf/./elf/dl-init.c:121)
+     n0: 72704 0x401AEB7: (below main) (elf/../sysdeps/aarch64/dl-start.S:46)
+ n1: 18033 0x10CB97: _M_construct<char const*> (/usr/include/c++/12/bits/basic_string.tcc:225)
+  n1: 18033 0x10CB97: basic_string (/usr/include/c++/12/bits/basic_string.h:620)
+   n1: 18033 0x10CB97: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > fmt::v12::to_string<500ul>(fmt::v12::basic_memory_buffer<char, 500ul, fmt::v12::detail::allocator<char> > const&) (/src/fmt/include/fmt/format.h:914)
+    n2: 18033 0x11BB37: fmt::v12::vformat[abi:cxx11](fmt::v12::basic_string_view<char>, fmt::v12::basic_format_args<fmt::v12::context>) (/src/fmt/include/fmt/format-inl.h:1451)
+     n1: 18016 0x109AB3: format<char const* const&, int&, int const&, double const&, double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (/src/fmt/include/fmt/format.h:4337)
+      n0: 18016 0x109AB3: main (/out/profile.cpp:34)
+     n0: 17 in 1 place, below massif's threshold (1.00%)
+ n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/new_allocator.h:137)
+  n1: 8192 0x10998F: allocate (/usr/include/c++/12/bits/alloc_traits.h:464)
+   n1: 8192 0x10998F: _M_allocate (/usr/include/c++/12/bits/stl_vector.h:378)
+    n1: 8192 0x10998F: reserve (/usr/include/c++/12/bits/vector.tcc:79)
+     n0: 8192 0x10998F: main (/out/profile.cpp:27)
+#-----------
+snapshot=70
+#-----------
+time=8268115951
+mem_heap_B=99077
+mem_heap_extra_B=3699
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=8361234226
+mem_heap_B=99299
+mem_heap_extra_B=3741
+mem_stacks_B=0
+heap_tree=empty

@@ -7,6 +7,7 @@ import { hotspotGcLogFormatSpec } from './hotspot-gc-log/index.ts'
 import { hprofFormatSpec } from './hprof/index.ts'
 import { jfrFormatSpec } from './jfr/index.ts'
 import { jscHeapSnapshotFormatSpec } from './jsc-heap-snapshot/index.ts'
+import { massifFormatSpec } from './massif/index.ts'
 import { memrayFormatSpec } from './memray/index.ts'
 import { perfFormatSpec } from './perf/index.ts'
 import { pprofFormatSpec } from './pprof/index.ts'
@@ -37,6 +38,7 @@ export const formatSpecs = [
   hprofFormatSpec,
   jfrFormatSpec,
   jscHeapSnapshotFormatSpec,
+  massifFormatSpec,
   memrayFormatSpec,
   perfFormatSpec,
   pprofFormatSpec,
