@@ -2,6 +2,7 @@ import { callgrindFormatSpec } from './callgrind/index.ts'
 import { collapsedFormatSpec } from './collapsed/index.ts'
 import { ghcEventlogFormatSpec } from './ghc/eventlog/index.ts'
 import { ghcJsonProfileFormatSpec } from './ghc/json-profile/index.ts'
+import { hotspotGcLogFormatSpec } from './hotspot-gc-log/index.ts'
 import { hprofFormatSpec } from './hprof/index.ts'
 import { jfrFormatSpec } from './jfr/index.ts'
 import { jscHeapSnapshotFormatSpec } from './jsc-heap-snapshot/index.ts'
@@ -17,9 +18,17 @@ import { v8HeapProfileFormatSpec } from './v8/heap-profile/index.ts'
 import { v8HeapSnapshotFormatSpec } from './v8/heap-snapshot/index.ts'
 import { webkitTimelineRecordingFormatSpec } from './webkit-timeline-recording/index.ts'
 
-/** Every supported format's spec, in canonical order. */
+/**
+ * Every supported format's spec, in the order detection tries them.
+ *
+ * Put a format before any other whose `matches` accepts its inputs. Keep the
+ * rest sorted by ID.
+ */
 export const formatSpecs = [
   callgrindFormatSpec,
+  // Collapsed accepts any line ending in an integer, such as a log's first one,
+  // `CardTable entry size: 512`.
+  hotspotGcLogFormatSpec,
   collapsedFormatSpec,
   ghcEventlogFormatSpec,
   ghcJsonProfileFormatSpec,
@@ -48,4 +57,5 @@ export const formatToSpec = Object.fromEntries(
   formatSpecs.map(formatSpec => [formatSpec.id, formatSpec]),
 ) as { [C in RegisteredFormatSpec as C[`id`]]: C }
 
-export const formats = formatSpecs.map(formatSpec => formatSpec.id)
+/** Every supported format's ID, sorted for display. */
+export const formats = formatSpecs.map(formatSpec => formatSpec.id).sort()

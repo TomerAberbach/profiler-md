@@ -19,7 +19,7 @@ import type { OriginSpec } from '../spec.ts'
 export const jdkOriginSpec = {
   id: `jdk`,
   title: `JDK`,
-  formats: [`jfr`, `hprof`],
+  formats: [`jfr`, `hprof`, `hotspot-gc-log`],
   isMarkerEntry: () => false,
   categorizeEntry: categorizeJvmEntry,
   categorizeModules: () => categorizeJvmModule,

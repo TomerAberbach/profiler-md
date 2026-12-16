@@ -33,12 +33,14 @@ TIKA_REPETITIONS=100
 
 REPETITIONS=4
 
-# A capture per collector adds ten inputs, so each covers one repetition.
+# A capture per collector adds an input pair for each, so each covers one
+# repetition.
 COLLECTOR_REPETITIONS=1
 
 JVM_HEAP_DUMP=1
 JVM_TRUNCATED_JFR=1
 JVM_COLLECTORS=1
+JVM_GC_LOGS=1
 
 # The heap dump is taken from a running JVM, so its run is bounded by wall-clock
 # time rather than repetitions and outlives the warmup below on any machine.
@@ -77,7 +79,7 @@ run_tika() {
 }
 
 run_jvm_workload() {
-  local cfg=$1 side=$3
+  local cfg=$1 ext=$2 side=$3
   local jvm_args=("${@:4}")
   if [[ "$cfg" == cpu-xml ]]; then
     run_tika "$side" "${jvm_args[@]}"
@@ -104,7 +106,7 @@ run_jvm_workload() {
     return
   fi
   local repetitions=$REPETITIONS
-  if [[ -n "${AP_COLLECTOR_JVM_ARGS[$cfg]:-}" ]]; then
+  if [[ "$ext" == gc.log || -n "${AP_COLLECTOR_JVM_ARGS[$cfg]:-}" ]]; then
     repetitions=$COLLECTOR_REPETITIONS
   fi
   java "${jvm_args[@]}" -jar "$jar" \

@@ -1,0 +1,730 @@
+[0.008s][info][gc,init] CardTable entry size: 512
+[0.008s][info][gc     ] Using Parallel
+[0.009s][info][gc,init] Version: 21.0.11+10-LTS (release)
+[0.009s][info][gc,init] CPUs: 10 total, 10 available
+[0.009s][info][gc,init] Memory: 32768M
+[0.009s][info][gc,init] Large Page Support: Disabled
+[0.009s][info][gc,init] NUMA Support: Disabled
+[0.009s][info][gc,init] Compressed Oops: Enabled (Zero based)
+[0.009s][info][gc,init] Alignments: Space 512K, Generation 512K, Heap 8M
+[0.009s][info][gc,init] Heap Min Capacity: 8M
+[0.009s][info][gc,init] Heap Initial Capacity: 400M
+[0.009s][info][gc,init] Heap Max Capacity: 400M
+[0.009s][info][gc,init] Pre-touch: Disabled
+[0.009s][info][gc,init] Parallel Workers: 9
+[0.014s][info][gc,metaspace] CDS archive(s) mapped at: [0x0000007000000000-0x0000007000cfc000-0x0000007000cfc000), size 13615104, SharedBaseAddress: 0x0000007000000000, ArchiveRelocationMode: 1.
+[0.014s][info][gc,metaspace] Compressed class space mapped at: 0x0000007001000000-0x0000007041000000, reserved size: 1073741824
+[0.014s][info][gc,metaspace] Narrow klass base: 0x0000007000000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[0.587s][info][safepoint   ] Safepoint "ICBufferFull", Time since last: 567300667 ns, Reaching safepoint: 4458 ns, Cleanup: 116833 ns, At safepoint: 1042 ns, Leaving safepoint: 5917 ns, Total: 128250 ns
+[1.261s][info][safepoint   ] Safepoint "ICBufferFull", Time since last: 674345583 ns, Reaching safepoint: 3625 ns, Cleanup: 84792 ns, At safepoint: 875 ns, Leaving safepoint: 1166 ns, Total: 90458 ns
+[1.373s][info][gc,start    ] GC(0) Pause Young (Allocation Failure)
+[1.394s][info][gc,heap     ] GC(0) PSYoungGen: 102400K(119296K)->16865K(119296K) Eden: 102400K(102400K)->0K(102400K) From: 0K(16896K)->16865K(16896K)
+[1.394s][info][gc,heap     ] GC(0) ParOldGen: 1067K(273408K)->14419K(273408K)
+[1.394s][info][gc,metaspace] GC(0) Metaspace: 12507K(12736K)->12507K(12736K) NonClass: 10865K(11008K)->10865K(11008K) Class: 1642K(1728K)->1642K(1728K)
+[1.394s][info][gc          ] GC(0) Pause Young (Allocation Failure) 101M->30M(383M) 21.493ms
+[1.394s][info][gc,cpu      ] GC(0) User=0.06s Sys=0.01s Real=0.03s
+[1.394s][info][safepoint   ] Safepoint "ParallelGCFailedAllocation", Time since last: 111744334 ns, Reaching safepoint: 3541 ns, Cleanup: 27834 ns, At safepoint: 21546416 ns, Leaving safepoint: 4959 ns, Total: 21582750 ns
+[1.457s][info][gc,start    ] GC(1) Pause Young (Allocation Failure)
+[1.518s][info][gc,heap     ] GC(1) PSYoungGen: 119265K(119296K)->16885K(119296K) Eden: 102400K(102400K)->0K(102400K) From: 16865K(16896K)->16885K(16896K)
+[1.518s][info][gc,heap     ] GC(1) ParOldGen: 14419K(273408K)->58755K(273408K)
+[1.518s][info][gc,metaspace] GC(1) Metaspace: 12508K(12736K)->12508K(12736K) NonClass: 10866K(11008K)->10866K(11008K) Class: 1642K(1728K)->1642K(1728K)
+[1.518s][info][gc          ] GC(1) Pause Young (Allocation Failure) 130M->73M(383M) 61.921ms
+[1.518s][info][gc,cpu      ] GC(1) User=0.20s Sys=0.01s Real=0.06s
+[1.519s][info][safepoint   ] Safepoint "ParallelGCFailedAllocation", Time since last: 62025458 ns, Reaching safepoint: 5625 ns, Cleanup: 6042 ns, At safepoint: 61999125 ns, Leaving safepoint: 791 ns, Total: 62011583 ns
+[1.788s][info][gc,start    ] GC(2) Pause Young (System.gc())
+[1.816s][info][gc,heap     ] GC(2) PSYoungGen: 40649K(119296K)->16885K(119296K) Eden: 23763K(102400K)->0K(102400K) From: 16885K(16896K)->16885K(16896K)
+[1.816s][info][gc,heap     ] GC(2) ParOldGen: 58755K(273408K)->68942K(273408K)
+[1.816s][info][gc,metaspace] GC(2) Metaspace: 12518K(12736K)->12518K(12736K) NonClass: 10875K(11008K)->10875K(11008K) Class: 1643K(1728K)->1643K(1728K)
+[1.816s][info][gc          ] GC(2) Pause Young (System.gc()) 97M->83M(383M) 27.789ms
+[1.816s][info][gc,cpu      ] GC(2) User=0.03s Sys=0.01s Real=0.03s
+[1.816s][info][gc,start    ] GC(3) Pause Full (System.gc())
+[1.816s][info][gc,phases,start] GC(3) Marking Phase
+[1.963s][info][gc,phases      ] GC(3) Marking Phase 147.443ms
+[1.967s][info][gc,phases,start] GC(3) Summary Phase
+[1.967s][info][gc,phases      ] GC(3) Summary Phase 0.046ms
+[1.967s][info][gc,phases,start] GC(3) Adjust Roots
+[1.978s][info][gc,phases      ] GC(3) Adjust Roots 11.435ms
+[1.978s][info][gc,phases,start] GC(3) Compaction Phase
+[2.127s][info][gc,phases      ] GC(3) Compaction Phase 148.196ms
+[2.127s][info][gc,phases,start] GC(3) Post Compact
+[2.128s][info][gc,phases      ] GC(3) Post Compact 1.180ms
+[2.128s][info][gc,heap        ] GC(3) PSYoungGen: 16885K(119296K)->0K(119296K) Eden: 0K(102400K)->0K(102400K) From: 16885K(16896K)->0K(16896K)
+[2.128s][info][gc,heap        ] GC(3) ParOldGen: 68942K(273408K)->85366K(273408K)
+[2.128s][info][gc,metaspace   ] GC(3) Metaspace: 12518K(12736K)->12518K(12736K) NonClass: 10875K(11008K)->10875K(11008K) Class: 1643K(1728K)->1643K(1728K)
+[2.128s][info][gc             ] GC(3) Pause Full (System.gc()) 83M->83M(383M) 312.064ms
+[2.128s][info][gc,cpu         ] GC(3) User=0.40s Sys=0.01s Real=0.31s
+[2.128s][info][safepoint      ] Safepoint "ParallelGCSystemGC", Time since last: 269578125 ns, Reaching safepoint: 2667 ns, Cleanup: 4542 ns, At safepoint: 339980958 ns, Leaving safepoint: 6875 ns, Total: 339995042 ns
+[2.334s][info][gc,start       ] GC(4) Pause Young (Allocation Failure)
+[2.383s][info][gc,heap        ] GC(4) PSYoungGen: 102400K(119296K)->2380K(119296K) Eden: 102400K(102400K)->0K(102400K) From: 0K(16896K)->2380K(16896K)
+[2.383s][info][gc,heap        ] GC(4) ParOldGen: 85366K(273408K)->85374K(273408K)
+[2.383s][info][gc,metaspace   ] GC(4) Metaspace: 12700K(12992K)->12700K(12992K) NonClass: 11026K(11200K)->11026K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.383s][info][gc             ] GC(4) Pause Young (Allocation Failure) 183M->85M(383M) 49.385ms
+[2.383s][info][gc,cpu         ] GC(4) User=0.00s Sys=0.05s Real=0.05s
+[2.383s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 205594833 ns, Reaching safepoint: 3917 ns, Cleanup: 48417 ns, At safepoint: 49446208 ns, Leaving safepoint: 3125 ns, Total: 49501667 ns
+[2.562s][info][gc,start       ] GC(5) Pause Young (Allocation Failure)
+[2.573s][info][gc,heap        ] GC(5) PSYoungGen: 104757K(119296K)->2739K(119296K) Eden: 102376K(102400K)->0K(102400K) From: 2380K(16896K)->2739K(16896K)
+[2.573s][info][gc,heap        ] GC(5) ParOldGen: 85374K(273408K)->85374K(273408K)
+[2.573s][info][gc,metaspace   ] GC(5) Metaspace: 12704K(12992K)->12704K(12992K) NonClass: 11030K(11200K)->11030K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.573s][info][gc             ] GC(5) Pause Young (Allocation Failure) 185M->86M(383M) 11.451ms
+[2.573s][info][gc,cpu         ] GC(5) User=0.00s Sys=0.00s Real=0.01s
+[2.573s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 178468583 ns, Reaching safepoint: 3417 ns, Cleanup: 22208 ns, At safepoint: 11541875 ns, Leaving safepoint: 4542 ns, Total: 11572042 ns
+[2.635s][info][gc,start       ] GC(6) Pause Young (Allocation Failure)
+[2.647s][info][gc,heap        ] GC(6) PSYoungGen: 104931K(119296K)->2712K(62976K) Eden: 102192K(102400K)->0K(46080K) From: 2739K(16896K)->2712K(16896K)
+[2.647s][info][gc,heap        ] GC(6) ParOldGen: 85374K(273408K)->85374K(273408K)
+[2.647s][info][gc,metaspace   ] GC(6) Metaspace: 12711K(12992K)->12711K(12992K) NonClass: 11038K(11200K)->11038K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.647s][info][gc             ] GC(6) Pause Young (Allocation Failure) 185M->86M(328M) 11.805ms
+[2.647s][info][gc,cpu         ] GC(6) User=0.01s Sys=0.00s Real=0.01s
+[2.647s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 62059750 ns, Reaching safepoint: 160250 ns, Cleanup: 19750 ns, At safepoint: 11912000 ns, Leaving safepoint: 3833 ns, Total: 12095833 ns
+[2.681s][info][gc,start       ] GC(7) Pause Young (Allocation Failure)
+[2.691s][info][gc,heap        ] GC(7) PSYoungGen: 48751K(62976K)->2387K(91136K) Eden: 46038K(46080K)->0K(46080K) From: 2712K(16896K)->2387K(45056K)
+[2.692s][info][gc,heap        ] GC(7) ParOldGen: 85374K(273408K)->85382K(273408K)
+[2.692s][info][gc,metaspace   ] GC(7) Metaspace: 12711K(12992K)->12711K(12992K) NonClass: 11038K(11200K)->11038K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.692s][info][gc             ] GC(7) Pause Young (Allocation Failure) 130M->85M(356M) 10.700ms
+[2.692s][info][gc,cpu         ] GC(7) User=0.00s Sys=0.00s Real=0.01s
+[2.692s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 33539459 ns, Reaching safepoint: 2958 ns, Cleanup: 2542 ns, At safepoint: 10799000 ns, Leaving safepoint: 8500 ns, Total: 10813000 ns
+[2.736s][info][gc,start       ] GC(8) Pause Young (Allocation Failure)
+[2.747s][info][gc,heap        ] GC(8) PSYoungGen: 48467K(91136K)->2400K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 2387K(45056K)->2400K(45056K)
+[2.747s][info][gc,heap        ] GC(8) ParOldGen: 85382K(273408K)->85390K(273408K)
+[2.747s][info][gc,metaspace   ] GC(8) Metaspace: 12712K(12992K)->12712K(12992K) NonClass: 11039K(11200K)->11039K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.747s][info][gc             ] GC(8) Pause Young (Allocation Failure) 130M->85M(356M) 11.522ms
+[2.747s][info][gc,cpu         ] GC(8) User=0.00s Sys=0.00s Real=0.01s
+[2.747s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 43953916 ns, Reaching safepoint: 73000 ns, Cleanup: 4792 ns, At safepoint: 11618000 ns, Leaving safepoint: 6208 ns, Total: 11702000 ns
+[2.801s][info][gc,start       ] GC(9) Pause Young (Allocation Failure)
+[2.811s][info][gc,heap        ] GC(9) PSYoungGen: 48480K(91136K)->1806K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 2400K(45056K)->1806K(45056K)
+[2.811s][info][gc,heap        ] GC(9) ParOldGen: 85390K(273408K)->85488K(273408K)
+[2.811s][info][gc,metaspace   ] GC(9) Metaspace: 12712K(12992K)->12712K(12992K) NonClass: 11039K(11200K)->11039K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.811s][info][gc             ] GC(9) Pause Young (Allocation Failure) 130M->85M(356M) 10.688ms
+[2.811s][info][gc,cpu         ] GC(9) User=0.00s Sys=0.00s Real=0.01s
+[2.811s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 53003125 ns, Reaching safepoint: 109875 ns, Cleanup: 4084 ns, At safepoint: 10781666 ns, Leaving safepoint: 17834 ns, Total: 10913459 ns
+[2.832s][info][gc,start       ] GC(10) Pause Young (Allocation Failure)
+[2.833s][info][gc,heap        ] GC(10) PSYoungGen: 47886K(91136K)->1759K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 1806K(45056K)->1759K(45056K)
+[2.833s][info][gc,heap        ] GC(10) ParOldGen: 85488K(273408K)->85488K(273408K)
+[2.833s][info][gc,metaspace   ] GC(10) Metaspace: 12713K(12992K)->12713K(12992K) NonClass: 11039K(11200K)->11039K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.833s][info][gc             ] GC(10) Pause Young (Allocation Failure) 130M->85M(356M) 0.990ms
+[2.833s][info][gc,cpu         ] GC(10) User=0.01s Sys=0.00s Real=0.00s
+[2.833s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 20538125 ns, Reaching safepoint: 34291 ns, Cleanup: 13417 ns, At safepoint: 1037333 ns, Leaving safepoint: 5375 ns, Total: 1090416 ns
+[2.865s][info][gc,start       ] GC(11) Pause Young (Allocation Failure)
+[2.865s][info][gc,heap        ] GC(11) PSYoungGen: 47839K(91136K)->1563K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 1759K(45056K)->1563K(45056K)
+[2.865s][info][gc,heap        ] GC(11) ParOldGen: 85488K(273408K)->85488K(273408K)
+[2.865s][info][gc,metaspace   ] GC(11) Metaspace: 12713K(12992K)->12713K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.865s][info][gc             ] GC(11) Pause Young (Allocation Failure) 130M->85M(356M) 0.858ms
+[2.865s][info][gc,cpu         ] GC(11) User=0.00s Sys=0.00s Real=0.00s
+[2.865s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 31513625 ns, Reaching safepoint: 61042 ns, Cleanup: 4958 ns, At safepoint: 912500 ns, Leaving safepoint: 3084 ns, Total: 981584 ns
+[2.885s][info][gc,start       ] GC(12) Pause Young (Allocation Failure)
+[2.892s][info][gc,heap        ] GC(12) PSYoungGen: 47643K(91136K)->1294K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 1563K(45056K)->1294K(45056K)
+[2.892s][info][gc,heap        ] GC(12) ParOldGen: 85488K(273408K)->85488K(273408K)
+[2.892s][info][gc,metaspace   ] GC(12) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.892s][info][gc             ] GC(12) Pause Young (Allocation Failure) 130M->84M(356M) 7.131ms
+[2.892s][info][gc,cpu         ] GC(12) User=0.00s Sys=0.00s Real=0.00s
+[2.892s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 15920708 ns, Reaching safepoint: 3813292 ns, Cleanup: 15666 ns, At safepoint: 7212334 ns, Leaving safepoint: 6416 ns, Total: 11047708 ns
+[2.913s][info][gc,start       ] GC(13) Pause Young (Allocation Failure)
+[2.924s][info][gc,heap        ] GC(13) PSYoungGen: 47374K(91136K)->1014K(91136K) Eden: 46079K(46080K)->0K(46080K) From: 1294K(45056K)->1014K(45056K)
+[2.924s][info][gc,heap        ] GC(13) ParOldGen: 85488K(273408K)->85488K(273408K)
+[2.925s][info][gc,metaspace   ] GC(13) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.925s][info][gc             ] GC(13) Pause Young (Allocation Failure) 129M->84M(356M) 11.629ms
+[2.925s][info][gc,cpu         ] GC(13) User=0.00s Sys=0.00s Real=0.02s
+[2.925s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 20433709 ns, Reaching safepoint: 58208 ns, Cleanup: 12125 ns, At safepoint: 11691042 ns, Leaving safepoint: 8416 ns, Total: 11769791 ns
+[2.953s][info][gc,start       ] GC(14) Pause Young (Allocation Failure)
+[2.963s][info][gc,heap        ] GC(14) PSYoungGen: 47094K(91136K)->780K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 1014K(45056K)->780K(45056K)
+[2.964s][info][gc,heap        ] GC(14) ParOldGen: 85488K(273408K)->85488K(273408K)
+[2.964s][info][gc,metaspace   ] GC(14) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[2.964s][info][gc             ] GC(14) Pause Young (Allocation Failure) 129M->84M(356M) 10.894ms
+[2.964s][info][gc,cpu         ] GC(14) User=0.00s Sys=0.00s Real=0.01s
+[2.964s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 21322875 ns, Reaching safepoint: 6642792 ns, Cleanup: 8667 ns, At safepoint: 11009708 ns, Leaving safepoint: 12208 ns, Total: 17673375 ns
+[3.016s][info][gc,start       ] GC(15) Pause Young (Allocation Failure)
+[3.028s][info][gc,heap        ] GC(15) PSYoungGen: 46860K(91136K)->426K(91136K) Eden: 46080K(46080K)->0K(46080K) From: 780K(45056K)->426K(45056K)
+[3.028s][info][gc,heap        ] GC(15) ParOldGen: 85488K(273408K)->85488K(273408K)
+[3.028s][info][gc,metaspace   ] GC(15) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.028s][info][gc             ] GC(15) Pause Young (Allocation Failure) 129M->83M(356M) 12.074ms
+[3.028s][info][gc,cpu         ] GC(15) User=0.00s Sys=0.01s Real=0.01s
+[3.028s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 52545792 ns, Reaching safepoint: 31750 ns, Cleanup: 13000 ns, At safepoint: 12137667 ns, Leaving safepoint: 5125 ns, Total: 12187542 ns
+[3.055s][info][gc,start       ] GC(16) Pause Young (Allocation Failure)
+[3.056s][info][gc,heap        ] GC(16) PSYoungGen: 46506K(91136K)->128K(90112K) Eden: 46080K(46080K)->0K(46080K) From: 426K(45056K)->128K(44032K)
+[3.056s][info][gc,heap        ] GC(16) ParOldGen: 85488K(273408K)->85488K(273408K)
+[3.056s][info][gc,metaspace   ] GC(16) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.056s][info][gc             ] GC(16) Pause Young (Allocation Failure) 128M->83M(355M) 1.780ms
+[3.056s][info][gc,cpu         ] GC(16) User=0.00s Sys=0.00s Real=0.00s
+[3.057s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 26314125 ns, Reaching safepoint: 6500 ns, Cleanup: 19083 ns, At safepoint: 1852000 ns, Leaving safepoint: 2167 ns, Total: 1879750 ns
+[3.068s][info][gc,start       ] GC(17) Pause Young (Allocation Failure)
+[3.079s][info][gc,heap        ] GC(17) PSYoungGen: 46133K(90112K)->2408K(48640K) Eden: 46005K(46080K)->0K(46080K) From: 128K(44032K)->2408K(2560K)
+[3.079s][info][gc,heap        ] GC(17) ParOldGen: 85488K(273408K)->85504K(273408K)
+[3.079s][info][gc,metaspace   ] GC(17) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.079s][info][gc             ] GC(17) Pause Young (Allocation Failure) 128M->85M(314M) 10.590ms
+[3.079s][info][gc,cpu         ] GC(17) User=0.00s Sys=0.00s Real=0.01s
+[3.079s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 11647125 ns, Reaching safepoint: 3833 ns, Cleanup: 2875 ns, At safepoint: 10647208 ns, Leaving safepoint: 917 ns, Total: 10654833 ns
+[3.167s][info][gc,start       ] GC(18) Pause Young (Allocation Failure)
+[3.179s][info][gc,heap        ] GC(18) PSYoungGen: 48488K(48640K)->3594K(92672K) Eden: 46080K(46080K)->0K(50688K) From: 2408K(2560K)->3594K(41984K)
+[3.179s][info][gc,heap        ] GC(18) ParOldGen: 85504K(273408K)->85903K(273408K)
+[3.179s][info][gc,metaspace   ] GC(18) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.179s][info][gc             ] GC(18) Pause Young (Allocation Failure) 130M->87M(357M) 11.519ms
+[3.179s][info][gc,cpu         ] GC(18) User=0.00s Sys=0.00s Real=0.01s
+[3.179s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 88639750 ns, Reaching safepoint: 4250 ns, Cleanup: 3458 ns, At safepoint: 11579084 ns, Leaving safepoint: 625 ns, Total: 11587417 ns
+[3.249s][info][gc,start       ] GC(19) Pause Young (Allocation Failure)
+[3.254s][info][gc,heap        ] GC(19) PSYoungGen: 54265K(92672K)->2481K(89600K) Eden: 50671K(50688K)->0K(50688K) From: 3594K(41984K)->2481K(38912K)
+[3.254s][info][gc,heap        ] GC(19) ParOldGen: 85903K(273408K)->87489K(273408K)
+[3.254s][info][gc,metaspace   ] GC(19) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.254s][info][gc             ] GC(19) Pause Young (Allocation Failure) 136M->87M(354M) 4.608ms
+[3.254s][info][gc,cpu         ] GC(19) User=0.00s Sys=0.00s Real=0.00s
+[3.254s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 70380708 ns, Reaching safepoint: 4000 ns, Cleanup: 3708 ns, At safepoint: 4665959 ns, Leaving safepoint: 750 ns, Total: 4674417 ns
+[3.345s][info][gc,start       ] GC(20) Pause Young (Allocation Failure)
+[3.353s][info][gc,heap        ] GC(20) PSYoungGen: 53167K(89600K)->2074K(93696K) Eden: 50685K(50688K)->0K(57344K) From: 2481K(38912K)->2074K(36352K)
+[3.353s][info][gc,heap        ] GC(20) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.353s][info][gc,metaspace   ] GC(20) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.353s][info][gc             ] GC(20) Pause Young (Allocation Failure) 137M->87M(358M) 8.436ms
+[3.353s][info][gc,cpu         ] GC(20) User=0.00s Sys=0.00s Real=0.00s
+[3.353s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 90604041 ns, Reaching safepoint: 6542 ns, Cleanup: 5458 ns, At safepoint: 8514834 ns, Leaving safepoint: 708 ns, Total: 8527542 ns
+[3.383s][info][gc,start       ] GC(21) Pause Young (Allocation Failure)
+[3.386s][info][gc,heap        ] GC(21) PSYoungGen: 59418K(93696K)->2017K(91648K) Eden: 57344K(57344K)->0K(57344K) From: 2074K(36352K)->2017K(34304K)
+[3.386s][info][gc,heap        ] GC(21) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.386s][info][gc,metaspace   ] GC(21) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.386s][info][gc             ] GC(21) Pause Young (Allocation Failure) 143M->87M(356M) 3.579ms
+[3.386s][info][gc,cpu         ] GC(21) User=0.00s Sys=0.00s Real=0.01s
+[3.387s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 29598750 ns, Reaching safepoint: 6292 ns, Cleanup: 5250 ns, At safepoint: 3653958 ns, Leaving safepoint: 5500 ns, Total: 3671000 ns
+[3.429s][info][gc,start       ] GC(22) Pause Young (Allocation Failure)
+[3.429s][info][gc,heap        ] GC(22) PSYoungGen: 59361K(91648K)->522K(99840K) Eden: 57344K(57344K)->0K(67584K) From: 2017K(34304K)->522K(32256K)
+[3.429s][info][gc,heap        ] GC(22) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.429s][info][gc,metaspace   ] GC(22) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.429s][info][gc             ] GC(22) Pause Young (Allocation Failure) 143M->85M(364M) 0.548ms
+[3.429s][info][gc,cpu         ] GC(22) User=0.00s Sys=0.01s Real=0.00s
+[3.429s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 28261667 ns, Reaching safepoint: 13715041 ns, Cleanup: 25084 ns, At safepoint: 608083 ns, Leaving safepoint: 4292 ns, Total: 14352500 ns
+[3.451s][info][gc,start       ] GC(23) Pause Young (Allocation Failure)
+[3.462s][info][gc,heap        ] GC(23) PSYoungGen: 68106K(99840K)->1377K(97792K) Eden: 67584K(67584K)->0K(67584K) From: 522K(32256K)->1377K(30208K)
+[3.463s][info][gc,heap        ] GC(23) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.463s][info][gc,metaspace   ] GC(23) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.463s][info][gc             ] GC(23) Pause Young (Allocation Failure) 151M->86M(362M) 11.125ms
+[3.463s][info][gc,cpu         ] GC(23) User=0.01s Sys=0.00s Real=0.01s
+[3.463s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 21982500 ns, Reaching safepoint: 346916 ns, Cleanup: 5750 ns, At safepoint: 11259000 ns, Leaving safepoint: 10667 ns, Total: 11622333 ns
+[3.579s][info][gc,start       ] GC(24) Pause Young (Allocation Failure)
+[3.586s][info][gc,heap        ] GC(24) PSYoungGen: 68945K(97792K)->2136K(103936K) Eden: 67568K(67584K)->0K(75776K) From: 1377K(30208K)->2136K(28160K)
+[3.586s][info][gc,heap        ] GC(24) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.586s][info][gc,metaspace   ] GC(24) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.586s][info][gc             ] GC(24) Pause Young (Allocation Failure) 152M->87M(368M) 6.999ms
+[3.586s][info][gc,cpu         ] GC(24) User=0.00s Sys=0.00s Real=0.01s
+[3.586s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 106218958 ns, Reaching safepoint: 10200792 ns, Cleanup: 10375 ns, At safepoint: 7121667 ns, Leaving safepoint: 5375 ns, Total: 17338209 ns
+[3.640s][info][gc,start       ] GC(25) Pause Young (Allocation Failure)
+[3.640s][info][gc,heap        ] GC(25) PSYoungGen: 77909K(103936K)->1009K(102400K) Eden: 75773K(75776K)->0K(75776K) From: 2136K(28160K)->1009K(26624K)
+[3.640s][info][gc,heap        ] GC(25) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.640s][info][gc,metaspace   ] GC(25) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.640s][info][gc             ] GC(25) Pause Young (Allocation Failure) 161M->86M(367M) 0.791ms
+[3.640s][info][gc,cpu         ] GC(25) User=0.00s Sys=0.00s Real=0.00s
+[3.640s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 53184708 ns, Reaching safepoint: 141417 ns, Cleanup: 3250 ns, At safepoint: 833833 ns, Leaving safepoint: 5083 ns, Total: 983583 ns
+[3.667s][info][gc,start       ] GC(26) Pause Young (Allocation Failure)
+[3.678s][info][gc,heap        ] GC(26) PSYoungGen: 76770K(102400K)->2398K(107520K) Eden: 75760K(75776K)->0K(83456K) From: 1009K(26624K)->2398K(24064K)
+[3.678s][info][gc,heap        ] GC(26) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.678s][info][gc,metaspace   ] GC(26) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.678s][info][gc             ] GC(26) Pause Young (Allocation Failure) 160M->87M(372M) 10.683ms
+[3.678s][info][gc,cpu         ] GC(26) User=0.00s Sys=0.00s Real=0.01s
+[3.678s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 26714375 ns, Reaching safepoint: 2792 ns, Cleanup: 4125 ns, At safepoint: 10772625 ns, Leaving safepoint: 1542 ns, Total: 10781084 ns
+[3.762s][info][gc,start       ] GC(27) Pause Young (Allocation Failure)
+[3.772s][info][gc,heap        ] GC(27) PSYoungGen: 85854K(107520K)->1336K(106496K) Eden: 83456K(83456K)->0K(83456K) From: 2398K(24064K)->1336K(23040K)
+[3.772s][info][gc,heap        ] GC(27) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.772s][info][gc,metaspace   ] GC(27) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.772s][info][gc             ] GC(27) Pause Young (Allocation Failure) 169M->86M(371M) 9.516ms
+[3.772s][info][gc,cpu         ] GC(27) User=0.00s Sys=0.00s Real=0.01s
+[3.772s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 84375916 ns, Reaching safepoint: 89042 ns, Cleanup: 16625 ns, At safepoint: 9588833 ns, Leaving safepoint: 5292 ns, Total: 9699792 ns
+[3.839s][info][gc,start       ] GC(28) Pause Young (Allocation Failure)
+[3.850s][info][gc,heap        ] GC(28) PSYoungGen: 84792K(106496K)->515K(111616K) Eden: 83456K(83456K)->0K(90112K) From: 1336K(23040K)->515K(21504K)
+[3.850s][info][gc,heap        ] GC(28) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.850s][info][gc,metaspace   ] GC(28) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.850s][info][gc             ] GC(28) Pause Young (Allocation Failure) 168M->85M(376M) 10.823ms
+[3.850s][info][gc,cpu         ] GC(28) User=0.00s Sys=0.00s Real=0.01s
+[3.850s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 58490292 ns, Reaching safepoint: 8436208 ns, Cleanup: 9500 ns, At safepoint: 10923458 ns, Leaving safepoint: 15250 ns, Total: 19384416 ns
+[3.892s][info][gc,start       ] GC(29) Pause Young (Allocation Failure)
+[3.895s][info][gc,heap        ] GC(29) PSYoungGen: 90538K(111616K)->2571K(110592K) Eden: 90022K(90112K)->0K(90112K) From: 515K(21504K)->2571K(20480K)
+[3.896s][info][gc,heap        ] GC(29) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.896s][info][gc,metaspace   ] GC(29) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.896s][info][gc             ] GC(29) Pause Young (Allocation Failure) 173M->87M(375M) 4.048ms
+[3.896s][info][gc,cpu         ] GC(29) User=0.00s Sys=0.00s Real=0.01s
+[3.896s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 41577584 ns, Reaching safepoint: 7000 ns, Cleanup: 5791 ns, At safepoint: 4128834 ns, Leaving safepoint: 708 ns, Total: 4142333 ns
+[3.974s][info][gc,start       ] GC(30) Pause Young (Allocation Failure)
+[3.985s][info][gc,heap        ] GC(30) PSYoungGen: 92683K(110592K)->1986K(114176K) Eden: 90112K(90112K)->0K(95744K) From: 2571K(20480K)->1986K(18432K)
+[3.986s][info][gc,heap        ] GC(30) ParOldGen: 87489K(273408K)->87489K(273408K)
+[3.986s][info][gc,metaspace   ] GC(30) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[3.986s][info][gc             ] GC(30) Pause Young (Allocation Failure) 175M->87M(378M) 11.551ms
+[3.986s][info][gc,cpu         ] GC(30) User=0.00s Sys=0.00s Real=0.02s
+[3.986s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 67523292 ns, Reaching safepoint: 10869250 ns, Cleanup: 7916 ns, At safepoint: 11623209 ns, Leaving safepoint: 7625 ns, Total: 22508000 ns
+[4.104s][info][gc,start       ] GC(31) Pause Young (Allocation Failure)
+[4.112s][info][gc,heap        ] GC(31) PSYoungGen: 97730K(114176K)->1956K(113152K) Eden: 95744K(95744K)->0K(95744K) From: 1986K(18432K)->1956K(17408K)
+[4.112s][info][gc,heap        ] GC(31) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.112s][info][gc,metaspace   ] GC(31) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11040K(11200K)->11040K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.112s][info][gc             ] GC(31) Pause Young (Allocation Failure) 180M->87M(377M) 8.266ms
+[4.112s][info][gc,cpu         ] GC(31) User=0.00s Sys=0.00s Real=0.01s
+[4.112s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 98097500 ns, Reaching safepoint: 19862541 ns, Cleanup: 7209 ns, At safepoint: 8421333 ns, Leaving safepoint: 7750 ns, Total: 28298833 ns
+[4.164s][info][gc,start       ] GC(32) Pause Young (Allocation Failure)
+[4.174s][info][gc,heap        ] GC(32) PSYoungGen: 97700K(113152K)->1680K(117760K) Eden: 95744K(95744K)->0K(101376K) From: 1956K(17408K)->1680K(16384K)
+[4.174s][info][gc,heap        ] GC(32) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.174s][info][gc,metaspace   ] GC(32) Metaspace: 12714K(12992K)->12714K(12992K) NonClass: 11041K(11200K)->11041K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.174s][info][gc             ] GC(32) Pause Young (Allocation Failure) 180M->87M(382M) 10.447ms
+[4.174s][info][gc,cpu         ] GC(32) User=0.00s Sys=0.00s Real=0.02s
+[4.174s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 51590750 ns, Reaching safepoint: 64250 ns, Cleanup: 12375 ns, At safepoint: 10495417 ns, Leaving safepoint: 4291 ns, Total: 10576333 ns
+[4.207s][info][gc,start       ] GC(33) Pause Young (Allocation Failure)
+[4.212s][info][gc,heap        ] GC(33) PSYoungGen: 103056K(117760K)->1752K(116736K) Eden: 101376K(101376K)->0K(101376K) From: 1680K(16384K)->1752K(15360K)
+[4.212s][info][gc,heap        ] GC(33) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.212s][info][gc,metaspace   ] GC(33) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11041K(11200K)->11041K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.212s][info][gc             ] GC(33) Pause Young (Allocation Failure) 186M->87M(381M) 5.589ms
+[4.212s][info][gc,cpu         ] GC(33) User=0.00s Sys=0.00s Real=0.00s
+[4.212s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 32426792 ns, Reaching safepoint: 70375 ns, Cleanup: 17417 ns, At safepoint: 5665708 ns, Leaving safepoint: 5625 ns, Total: 5759125 ns
+[4.291s][info][gc,start       ] GC(34) Pause Young (Allocation Failure)
+[4.303s][info][gc,heap        ] GC(34) PSYoungGen: 103128K(116736K)->1759K(119808K) Eden: 101376K(101376K)->0K(105472K) From: 1752K(15360K)->1759K(14336K)
+[4.303s][info][gc,heap        ] GC(34) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.303s][info][gc,metaspace   ] GC(34) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11041K(11200K)->11041K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.303s][info][gc             ] GC(34) Pause Young (Allocation Failure) 186M->87M(384M) 12.010ms
+[4.303s][info][gc,cpu         ] GC(34) User=0.00s Sys=0.00s Real=0.01s
+[4.303s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 78852458 ns, Reaching safepoint: 57875 ns, Cleanup: 16917 ns, At safepoint: 12087458 ns, Leaving safepoint: 2584 ns, Total: 12164834 ns
+[4.398s][info][gc,start       ] GC(35) Pause Young (Allocation Failure)
+[4.410s][info][gc,heap        ] GC(35) PSYoungGen: 107198K(119808K)->1976K(118784K) Eden: 105439K(105472K)->0K(105472K) From: 1759K(14336K)->1976K(13312K)
+[4.410s][info][gc,heap        ] GC(35) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.410s][info][gc,metaspace   ] GC(35) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11042K(11200K)->11042K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.410s][info][gc             ] GC(35) Pause Young (Allocation Failure) 190M->87M(383M) 11.840ms
+[4.410s][info][gc,cpu         ] GC(35) User=0.00s Sys=0.00s Real=0.01s
+[4.410s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 91220875 ns, Reaching safepoint: 3579916 ns, Cleanup: 13292 ns, At safepoint: 11913542 ns, Leaving safepoint: 7500 ns, Total: 15514250 ns
+[4.449s][info][gc,start       ] GC(36) Pause Young (Allocation Failure)
+[4.461s][info][gc,heap        ] GC(36) PSYoungGen: 107448K(118784K)->2099K(121856K) Eden: 105472K(105472K)->0K(109568K) From: 1976K(13312K)->2099K(12288K)
+[4.461s][info][gc,heap        ] GC(36) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.461s][info][gc,metaspace   ] GC(36) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11042K(11200K)->11042K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.461s][info][gc             ] GC(36) Pause Young (Allocation Failure) 190M->87M(386M) 11.354ms
+[4.461s][info][gc,cpu         ] GC(36) User=0.00s Sys=0.00s Real=0.01s
+[4.461s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 39075041 ns, Reaching safepoint: 44250 ns, Cleanup: 4334 ns, At safepoint: 11409875 ns, Leaving safepoint: 7125 ns, Total: 11465584 ns
+[4.551s][info][gc,start       ] GC(37) Pause Young (Allocation Failure)
+[4.562s][info][gc,heap        ] GC(37) PSYoungGen: 111625K(121856K)->2262K(120832K) Eden: 109525K(109568K)->0K(109568K) From: 2099K(12288K)->2262K(11264K)
+[4.562s][info][gc,heap        ] GC(37) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.562s][info][gc,metaspace   ] GC(37) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11042K(11200K)->11042K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.562s][info][gc             ] GC(37) Pause Young (Allocation Failure) 194M->87M(385M) 11.084ms
+[4.562s][info][gc,cpu         ] GC(37) User=0.00s Sys=0.00s Real=0.01s
+[4.562s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 89858583 ns, Reaching safepoint: 5875 ns, Cleanup: 5125 ns, At safepoint: 11167917 ns, Leaving safepoint: 750 ns, Total: 11179667 ns
+[4.782s][info][gc,start       ] GC(38) Pause Young (Allocation Failure)
+[4.793s][info][gc,heap        ] GC(38) PSYoungGen: 111830K(120832K)->277K(123904K) Eden: 109568K(109568K)->0K(113152K) From: 2262K(11264K)->277K(10752K)
+[4.793s][info][gc,heap        ] GC(38) ParOldGen: 87489K(273408K)->87489K(273408K)
+[4.793s][info][gc,metaspace   ] GC(38) Metaspace: 12715K(12992K)->12715K(12992K) NonClass: 11042K(11200K)->11042K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.793s][info][gc             ] GC(38) Pause Young (Allocation Failure) 194M->85M(388M) 10.431ms
+[4.793s][info][gc,cpu         ] GC(38) User=0.00s Sys=0.00s Real=0.01s
+[4.793s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 220403041 ns, Reaching safepoint: 49917 ns, Cleanup: 12458 ns, At safepoint: 10487625 ns, Leaving safepoint: 11917 ns, Total: 10561917 ns
+[4.833s][info][gc,start       ] GC(39) Pause Young (Allocation Failure)
+[4.845s][info][gc,heap        ] GC(39) PSYoungGen: 113429K(123904K)->975K(123392K) Eden: 113152K(113152K)->0K(113152K) From: 277K(10752K)->975K(10240K)
+[4.845s][info][gc,heap        ] GC(39) ParOldGen: 87489K(273408K)->87505K(273408K)
+[4.845s][info][gc,metaspace   ] GC(39) Metaspace: 12719K(12992K)->12719K(12992K) NonClass: 11046K(11200K)->11046K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.845s][info][gc             ] GC(39) Pause Young (Allocation Failure) 196M->86M(387M) 12.060ms
+[4.845s][info][gc,cpu         ] GC(39) User=0.01s Sys=0.00s Real=0.02s
+[4.845s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 40229500 ns, Reaching safepoint: 136042 ns, Cleanup: 6416 ns, At safepoint: 12176834 ns, Leaving safepoint: 5333 ns, Total: 12324625 ns
+[4.919s][info][gc,start       ] GC(40) Pause Young (Allocation Failure)
+[4.931s][info][gc,heap        ] GC(40) PSYoungGen: 114127K(123392K)->1744K(125440K) Eden: 113152K(113152K)->0K(115712K) From: 975K(10240K)->1744K(9728K)
+[4.931s][info][gc,heap        ] GC(40) ParOldGen: 87505K(273408K)->87505K(273408K)
+[4.931s][info][gc,metaspace   ] GC(40) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[4.931s][info][gc             ] GC(40) Pause Young (Allocation Failure) 196M->87M(389M) 11.459ms
+[4.931s][info][gc,cpu         ] GC(40) User=0.00s Sys=0.00s Real=0.01s
+[4.931s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 71696833 ns, Reaching safepoint: 2425000 ns, Cleanup: 29584 ns, At safepoint: 11536291 ns, Leaving safepoint: 16334 ns, Total: 14007209 ns
+[5.000s][info][gc,start       ] GC(41) Pause Young (Allocation Failure)
+[5.011s][info][gc,heap        ] GC(41) PSYoungGen: 117351K(125440K)->2340K(124928K) Eden: 115606K(115712K)->0K(115712K) From: 1744K(9728K)->2340K(9216K)
+[5.011s][info][gc,heap        ] GC(41) ParOldGen: 87505K(273408K)->87513K(273408K)
+[5.011s][info][gc,metaspace   ] GC(41) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.011s][info][gc             ] GC(41) Pause Young (Allocation Failure) 200M->87M(389M) 10.949ms
+[5.011s][info][gc,cpu         ] GC(41) User=0.00s Sys=0.00s Real=0.01s
+[5.011s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 68937000 ns, Reaching safepoint: 3375 ns, Cleanup: 3208 ns, At safepoint: 11076583 ns, Leaving safepoint: 3584 ns, Total: 11086750 ns
+[5.073s][info][gc,start       ] GC(42) Pause Young (Allocation Failure)
+[5.078s][info][gc,heap        ] GC(42) PSYoungGen: 118052K(124928K)->474K(126464K) Eden: 115712K(115712K)->0K(117760K) From: 2340K(9216K)->474K(8704K)
+[5.078s][info][gc,heap        ] GC(42) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.078s][info][gc,metaspace   ] GC(42) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.078s][info][gc             ] GC(42) Pause Young (Allocation Failure) 200M->85M(390M) 4.929ms
+[5.078s][info][gc,cpu         ] GC(42) User=0.00s Sys=0.00s Real=0.01s
+[5.078s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 61420041 ns, Reaching safepoint: 475584 ns, Cleanup: 16416 ns, At safepoint: 5009667 ns, Leaving safepoint: 19583 ns, Total: 5521250 ns
+[5.182s][info][gc,start       ] GC(43) Pause Young (Allocation Failure)
+[5.194s][info][gc,heap        ] GC(43) PSYoungGen: 118232K(126464K)->1581K(125952K) Eden: 117758K(117760K)->0K(117760K) From: 474K(8704K)->1581K(8192K)
+[5.194s][info][gc,heap        ] GC(43) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.194s][info][gc,metaspace   ] GC(43) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.195s][info][gc             ] GC(43) Pause Young (Allocation Failure) 200M->87M(390M) 12.371ms
+[5.195s][info][gc,cpu         ] GC(43) User=0.01s Sys=0.00s Real=0.02s
+[5.195s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 104049959 ns, Reaching safepoint: 111666 ns, Cleanup: 7917 ns, At safepoint: 12488417 ns, Leaving safepoint: 14083 ns, Total: 12622083 ns
+[5.275s][info][gc,start       ] GC(44) Pause Young (Allocation Failure)
+[5.285s][info][gc,heap        ] GC(44) PSYoungGen: 119341K(125952K)->2128K(127488K) Eden: 117760K(117760K)->0K(119808K) From: 1581K(8192K)->2128K(7680K)
+[5.285s][info][gc,heap        ] GC(44) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.285s][info][gc,metaspace   ] GC(44) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.285s][info][gc             ] GC(44) Pause Young (Allocation Failure) 202M->87M(391M) 10.664ms
+[5.285s][info][gc,cpu         ] GC(44) User=0.00s Sys=0.00s Real=0.01s
+[5.285s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 80151083 ns, Reaching safepoint: 3125 ns, Cleanup: 3375 ns, At safepoint: 10752875 ns, Leaving safepoint: 1417 ns, Total: 10760792 ns
+[5.390s][info][gc,start       ] GC(45) Pause Young (Allocation Failure)
+[5.401s][info][gc,heap        ] GC(45) PSYoungGen: 121936K(127488K)->580K(126976K) Eden: 119808K(119808K)->0K(119808K) From: 2128K(7680K)->580K(7168K)
+[5.401s][info][gc,heap        ] GC(45) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.401s][info][gc,metaspace   ] GC(45) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.401s][info][gc             ] GC(45) Pause Young (Allocation Failure) 204M->86M(391M) 11.409ms
+[5.401s][info][gc,cpu         ] GC(45) User=0.00s Sys=0.00s Real=0.01s
+[5.401s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 98467375 ns, Reaching safepoint: 5554792 ns, Cleanup: 9791 ns, At safepoint: 11493375 ns, Leaving safepoint: 7292 ns, Total: 17065250 ns
+[5.515s][info][gc,start       ] GC(46) Pause Young (Allocation Failure)
+[5.529s][info][gc,heap        ] GC(46) PSYoungGen: 120388K(126976K)->1902K(128000K) Eden: 119808K(119808K)->0K(121344K) From: 580K(7168K)->1902K(6656K)
+[5.530s][info][gc,heap        ] GC(46) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.530s][info][gc,metaspace   ] GC(46) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.530s][info][gc             ] GC(46) Pause Young (Allocation Failure) 203M->87M(392M) 14.987ms
+[5.530s][info][gc,cpu         ] GC(46) User=0.00s Sys=0.00s Real=0.01s
+[5.530s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 113422667 ns, Reaching safepoint: 100083 ns, Cleanup: 14167 ns, At safepoint: 15097916 ns, Leaving safepoint: 12500 ns, Total: 15224666 ns
+[5.577s][info][gc,start       ] GC(47) Pause Young (Allocation Failure)
+[5.588s][info][gc,heap        ] GC(47) PSYoungGen: 123177K(128000K)->2768K(128000K) Eden: 121274K(121344K)->0K(121344K) From: 1902K(6656K)->2768K(6656K)
+[5.592s][info][gc,heap        ] GC(47) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.592s][info][gc,metaspace   ] GC(47) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.592s][info][gc             ] GC(47) Pause Young (Allocation Failure) 205M->88M(392M) 14.335ms
+[5.592s][info][gc,cpu         ] GC(47) User=0.00s Sys=0.00s Real=0.01s
+[5.592s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 47710000 ns, Reaching safepoint: 3500 ns, Cleanup: 3459 ns, At safepoint: 14400416 ns, Leaving safepoint: 1584 ns, Total: 14408959 ns
+[5.673s][info][gc,start       ] GC(48) Pause Young (Allocation Failure)
+[5.678s][info][gc,heap        ] GC(48) PSYoungGen: 124112K(128000K)->1362K(129024K) Eden: 121344K(121344K)->0K(122880K) From: 2768K(6656K)->1362K(6144K)
+[5.678s][info][gc,heap        ] GC(48) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.678s][info][gc,metaspace   ] GC(48) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.678s][info][gc             ] GC(48) Pause Young (Allocation Failure) 206M->86M(393M) 4.914ms
+[5.678s][info][gc,cpu         ] GC(48) User=0.00s Sys=0.00s Real=0.01s
+[5.678s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 81288666 ns, Reaching safepoint: 52375 ns, Cleanup: 12709 ns, At safepoint: 4976500 ns, Leaving safepoint: 7041 ns, Total: 5048625 ns
+[5.761s][info][gc,start       ] GC(49) Pause Young (Allocation Failure)
+[5.772s][info][gc,heap        ] GC(49) PSYoungGen: 124242K(129024K)->2254K(129024K) Eden: 122880K(122880K)->0K(122880K) From: 1362K(6144K)->2254K(6144K)
+[5.772s][info][gc,heap        ] GC(49) ParOldGen: 87513K(273408K)->87513K(273408K)
+[5.772s][info][gc,metaspace   ] GC(49) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.772s][info][gc             ] GC(49) Pause Young (Allocation Failure) 206M->87M(393M) 10.929ms
+[5.772s][info][gc,cpu         ] GC(49) User=0.00s Sys=0.00s Real=0.01s
+[5.772s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 68740792 ns, Reaching safepoint: 14504958 ns, Cleanup: 10667 ns, At safepoint: 11017583 ns, Leaving safepoint: 6334 ns, Total: 25539542 ns
+[5.850s][info][gc,start       ] GC(50) Pause Young (Allocation Failure)
+[5.858s][info][gc,heap        ] GC(50) PSYoungGen: 125134K(129024K)->672K(129536K) Eden: 122880K(122880K)->0K(123904K) From: 2254K(6144K)->672K(5632K)
+[5.858s][info][gc,heap        ] GC(50) ParOldGen: 87513K(273408K)->87521K(273408K)
+[5.858s][info][gc,metaspace   ] GC(50) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.858s][info][gc             ] GC(50) Pause Young (Allocation Failure) 207M->86M(393M) 7.541ms
+[5.861s][info][gc,cpu         ] GC(50) User=0.00s Sys=0.00s Real=0.01s
+[5.861s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 77674000 ns, Reaching safepoint: 226000 ns, Cleanup: 12166 ns, At safepoint: 10606542 ns, Leaving safepoint: 5542 ns, Total: 10850250 ns
+[5.938s][info][gc,start       ] GC(51) Pause Young (Allocation Failure)
+[5.949s][info][gc,heap        ] GC(51) PSYoungGen: 124576K(129536K)->2253K(129536K) Eden: 123904K(123904K)->0K(123904K) From: 672K(5632K)->2253K(5632K)
+[5.950s][info][gc,heap        ] GC(51) ParOldGen: 87521K(273408K)->87521K(273408K)
+[5.950s][info][gc,metaspace   ] GC(51) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[5.950s][info][gc             ] GC(51) Pause Young (Allocation Failure) 207M->87M(393M) 11.868ms
+[5.950s][info][gc,cpu         ] GC(51) User=0.00s Sys=0.00s Real=0.01s
+[5.950s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 77422125 ns, Reaching safepoint: 45833 ns, Cleanup: 3375 ns, At safepoint: 11929458 ns, Leaving safepoint: 5584 ns, Total: 11984250 ns
+[6.056s][info][gc,start       ] GC(52) Pause Young (Allocation Failure)
+[6.067s][info][gc,heap        ] GC(52) PSYoungGen: 126157K(129536K)->729K(129536K) Eden: 123904K(123904K)->0K(124928K) From: 2253K(5632K)->729K(4608K)
+[6.067s][info][gc,heap        ] GC(52) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.067s][info][gc,metaspace   ] GC(52) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.067s][info][gc             ] GC(52) Pause Young (Allocation Failure) 208M->86M(393M) 11.150ms
+[6.067s][info][gc,cpu         ] GC(52) User=0.00s Sys=0.00s Real=0.01s
+[6.067s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 105084375 ns, Reaching safepoint: 88250 ns, Cleanup: 9750 ns, At safepoint: 11247875 ns, Leaving safepoint: 15625 ns, Total: 11361500 ns
+[6.142s][info][gc,start       ] GC(53) Pause Young (Allocation Failure)
+[6.154s][info][gc,heap        ] GC(53) PSYoungGen: 125657K(129536K)->2133K(130048K) Eden: 124928K(124928K)->0K(124928K) From: 729K(4608K)->2133K(5120K)
+[6.154s][info][gc,heap        ] GC(53) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.154s][info][gc,metaspace   ] GC(53) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.154s][info][gc             ] GC(53) Pause Young (Allocation Failure) 208M->87M(394M) 11.882ms
+[6.154s][info][gc,cpu         ] GC(53) User=0.00s Sys=0.00s Real=0.01s
+[6.154s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 64389166 ns, Reaching safepoint: 10533209 ns, Cleanup: 10708 ns, At safepoint: 12007292 ns, Leaving safepoint: 12125 ns, Total: 22563334 ns
+[6.224s][info][gc,start       ] GC(54) Pause Young (Allocation Failure)
+[6.228s][info][gc,heap        ] GC(54) PSYoungGen: 127061K(130048K)->403K(131072K) Eden: 124928K(124928K)->0K(125952K) From: 2133K(5120K)->403K(5120K)
+[6.228s][info][gc,heap        ] GC(54) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.228s][info][gc,metaspace   ] GC(54) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.228s][info][gc             ] GC(54) Pause Young (Allocation Failure) 209M->85M(395M) 3.831ms
+[6.228s][info][gc,cpu         ] GC(54) User=0.00s Sys=0.00s Real=0.00s
+[6.228s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 70624333 ns, Reaching safepoint: 6333 ns, Cleanup: 4959 ns, At safepoint: 3905708 ns, Leaving safepoint: 1917 ns, Total: 3918917 ns
+[6.285s][info][gc,start       ] GC(55) Pause Young (Allocation Failure)
+[6.287s][info][gc,heap        ] GC(55) PSYoungGen: 126355K(131072K)->1812K(128000K) Eden: 125952K(125952K)->0K(125952K) From: 403K(5120K)->1812K(2048K)
+[6.287s][info][gc,heap        ] GC(55) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.288s][info][gc,metaspace   ] GC(55) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.288s][info][gc             ] GC(55) Pause Young (Allocation Failure) 208M->87M(392M) 2.395ms
+[6.288s][info][gc,cpu         ] GC(55) User=0.00s Sys=0.00s Real=0.00s
+[6.288s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 56449333 ns, Reaching safepoint: 354500 ns, Cleanup: 5542 ns, At safepoint: 2466208 ns, Leaving safepoint: 5792 ns, Total: 2832042 ns
+[6.408s][info][gc,start       ] GC(56) Pause Young (Allocation Failure)
+[6.410s][info][gc,heap        ] GC(56) PSYoungGen: 127764K(128000K)->576K(130560K) Eden: 125952K(125952K)->0K(125952K) From: 1812K(2048K)->576K(4608K)
+[6.410s][info][gc,heap        ] GC(56) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.410s][info][gc,metaspace   ] GC(56) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.410s][info][gc             ] GC(56) Pause Young (Allocation Failure) 210M->86M(394M) 1.998ms
+[6.410s][info][gc,cpu         ] GC(56) User=0.00s Sys=0.01s Real=0.00s
+[6.410s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 104538791 ns, Reaching safepoint: 15728834 ns, Cleanup: 11916 ns, At safepoint: 2118375 ns, Leaving safepoint: 6834 ns, Total: 17865959 ns
+[6.530s][info][gc,start       ] GC(57) Pause Young (Allocation Failure)
+[6.539s][info][gc,heap        ] GC(57) PSYoungGen: 126528K(130560K)->1953K(130560K) Eden: 125952K(125952K)->0K(125952K) From: 576K(4608K)->1953K(4608K)
+[6.540s][info][gc,heap        ] GC(57) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.540s][info][gc,metaspace   ] GC(57) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.540s][info][gc             ] GC(57) Pause Young (Allocation Failure) 209M->87M(394M) 9.631ms
+[6.540s][info][gc,cpu         ] GC(57) User=0.00s Sys=0.00s Real=0.01s
+[6.540s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 112961750 ns, Reaching safepoint: 7110583 ns, Cleanup: 10208 ns, At safepoint: 9751125 ns, Leaving safepoint: 14625 ns, Total: 16886541 ns
+[6.596s][info][gc,start       ] GC(58) Pause Young (Allocation Failure)
+[6.606s][info][gc,heap        ] GC(58) PSYoungGen: 127905K(130560K)->472K(131584K) Eden: 125952K(125952K)->0K(126976K) From: 1953K(4608K)->472K(4608K)
+[6.606s][info][gc,heap        ] GC(58) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.606s][info][gc,metaspace   ] GC(58) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.606s][info][gc             ] GC(58) Pause Young (Allocation Failure) 210M->85M(395M) 10.403ms
+[6.606s][info][gc,cpu         ] GC(58) User=0.00s Sys=0.00s Real=0.01s
+[6.606s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 48958709 ns, Reaching safepoint: 6958583 ns, Cleanup: 7000 ns, At safepoint: 10465500 ns, Leaving safepoint: 6167 ns, Total: 17437250 ns
+[6.682s][info][gc,start       ] GC(59) Pause Young (Allocation Failure)
+[6.683s][info][gc,heap        ] GC(59) PSYoungGen: 127448K(131584K)->2105K(131584K) Eden: 126976K(126976K)->0K(126976K) From: 472K(4608K)->2105K(4608K)
+[6.683s][info][gc,heap        ] GC(59) ParOldGen: 87521K(273408K)->87521K(273408K)
+[6.683s][info][gc,metaspace   ] GC(59) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.683s][info][gc             ] GC(59) Pause Young (Allocation Failure) 209M->87M(395M) 1.410ms
+[6.683s][info][gc,cpu         ] GC(59) User=0.00s Sys=0.00s Real=0.00s
+[6.683s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 75723875 ns, Reaching safepoint: 3166 ns, Cleanup: 10875 ns, At safepoint: 1497292 ns, Leaving safepoint: 6583 ns, Total: 1517916 ns
+[6.787s][info][gc,start       ] GC(60) Pause Young (Allocation Failure)
+[6.798s][info][gc,heap        ] GC(60) PSYoungGen: 129081K(131584K)->570K(130560K) Eden: 126976K(126976K)->0K(126976K) From: 2105K(4608K)->570K(3584K)
+[6.798s][info][gc,heap        ] GC(60) ParOldGen: 87521K(273408K)->87529K(273408K)
+[6.798s][info][gc,metaspace   ] GC(60) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.798s][info][gc             ] GC(60) Pause Young (Allocation Failure) 211M->86M(394M) 10.553ms
+[6.798s][info][gc,cpu         ] GC(60) User=0.00s Sys=0.00s Real=0.01s
+[6.798s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 103711875 ns, Reaching safepoint: 70042 ns, Cleanup: 3750 ns, At safepoint: 10610250 ns, Leaving safepoint: 5667 ns, Total: 10689709 ns
+[6.888s][info][gc,start       ] GC(61) Pause Young (Allocation Failure)
+[6.894s][info][gc,heap        ] GC(61) PSYoungGen: 127546K(130560K)->2097K(131072K) Eden: 126976K(126976K)->0K(126976K) From: 570K(3584K)->2097K(4096K)
+[6.894s][info][gc,heap        ] GC(61) ParOldGen: 87529K(273408K)->87529K(273408K)
+[6.894s][info][gc,metaspace   ] GC(61) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.894s][info][gc             ] GC(61) Pause Young (Allocation Failure) 210M->87M(395M) 6.139ms
+[6.894s][info][gc,cpu         ] GC(61) User=0.00s Sys=0.00s Real=0.01s
+[6.894s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 89581375 ns, Reaching safepoint: 607291 ns, Cleanup: 8584 ns, At safepoint: 6221583 ns, Leaving safepoint: 6250 ns, Total: 6843708 ns
+[6.977s][info][gc,start       ] GC(62) Pause Young (Allocation Failure)
+[6.987s][info][gc,heap        ] GC(62) PSYoungGen: 129073K(131072K)->566K(132096K) Eden: 126976K(126976K)->0K(128000K) From: 2097K(4096K)->566K(4096K)
+[6.988s][info][gc,heap        ] GC(62) ParOldGen: 87529K(273408K)->87529K(273408K)
+[6.988s][info][gc,metaspace   ] GC(62) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[6.988s][info][gc             ] GC(62) Pause Young (Allocation Failure) 211M->86M(396M) 11.034ms
+[6.988s][info][gc,cpu         ] GC(62) User=0.00s Sys=0.00s Real=0.01s
+[6.988s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 82242042 ns, Reaching safepoint: 7041 ns, Cleanup: 5417 ns, At safepoint: 11117500 ns, Leaving safepoint: 2708 ns, Total: 11132666 ns
+[7.170s][info][gc,start       ] GC(63) Pause Young (Allocation Failure)
+[7.179s][info][gc,heap        ] GC(63) PSYoungGen: 128566K(132096K)->2120K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 566K(4096K)->2120K(4096K)
+[7.179s][info][gc,heap        ] GC(63) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.179s][info][gc,metaspace   ] GC(63) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.179s][info][gc             ] GC(63) Pause Young (Allocation Failure) 211M->87M(396M) 8.827ms
+[7.179s][info][gc,cpu         ] GC(63) User=0.00s Sys=0.01s Real=0.01s
+[7.179s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 182247584 ns, Reaching safepoint: 3041 ns, Cleanup: 3250 ns, At safepoint: 8930250 ns, Leaving safepoint: 1542 ns, Total: 8938083 ns
+[7.263s][info][gc,start       ] GC(64) Pause Young (Allocation Failure)
+[7.271s][info][gc,heap        ] GC(64) PSYoungGen: 130120K(132096K)->919K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 2120K(4096K)->919K(4096K)
+[7.271s][info][gc,heap        ] GC(64) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.271s][info][gc,metaspace   ] GC(64) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.271s][info][gc             ] GC(64) Pause Young (Allocation Failure) 212M->86M(396M) 8.101ms
+[7.271s][info][gc,cpu         ] GC(64) User=0.00s Sys=0.00s Real=0.01s
+[7.271s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 83612792 ns, Reaching safepoint: 64833 ns, Cleanup: 11458 ns, At safepoint: 8158292 ns, Leaving safepoint: 6667 ns, Total: 8241250 ns
+[7.324s][info][gc,start       ] GC(65) Pause Young (Allocation Failure)
+[7.328s][info][gc,heap        ] GC(65) PSYoungGen: 128856K(132096K)->2096K(132096K) Eden: 127936K(128000K)->0K(128000K) From: 919K(4096K)->2096K(4096K)
+[7.328s][info][gc,heap        ] GC(65) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.328s][info][gc,metaspace   ] GC(65) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.328s][info][gc             ] GC(65) Pause Young (Allocation Failure) 211M->87M(396M) 3.828ms
+[7.328s][info][gc,cpu         ] GC(65) User=0.00s Sys=0.00s Real=0.00s
+[7.328s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 53622666 ns, Reaching safepoint: 6292 ns, Cleanup: 5167 ns, At safepoint: 3902125 ns, Leaving safepoint: 2958 ns, Total: 3916542 ns
+[7.478s][info][gc,start       ] GC(66) Pause Young (Allocation Failure)
+[7.488s][info][gc,heap        ] GC(66) PSYoungGen: 130087K(132096K)->1169K(132096K) Eden: 127990K(128000K)->0K(128000K) From: 2096K(4096K)->1169K(4096K)
+[7.488s][info][gc,heap        ] GC(66) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.488s][info][gc,metaspace   ] GC(66) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.488s][info][gc             ] GC(66) Pause Young (Allocation Failure) 212M->86M(396M) 10.665ms
+[7.489s][info][gc,cpu         ] GC(66) User=0.00s Sys=0.00s Real=0.01s
+[7.489s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 144115250 ns, Reaching safepoint: 5435042 ns, Cleanup: 8333 ns, At safepoint: 10726833 ns, Leaving safepoint: 9209 ns, Total: 16179417 ns
+[7.535s][info][gc,start       ] GC(67) Pause Young (Allocation Failure)
+[7.538s][info][gc,heap        ] GC(67) PSYoungGen: 129169K(132096K)->2089K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 1169K(4096K)->2089K(4096K)
+[7.538s][info][gc,heap        ] GC(67) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.538s][info][gc,metaspace   ] GC(67) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.538s][info][gc             ] GC(67) Pause Young (Allocation Failure) 211M->87M(396M) 2.165ms
+[7.538s][info][gc,cpu         ] GC(67) User=0.01s Sys=0.00s Real=0.00s
+[7.538s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 46881166 ns, Reaching safepoint: 5584 ns, Cleanup: 17000 ns, At safepoint: 2246208 ns, Leaving safepoint: 708 ns, Total: 2269500 ns
+[7.699s][info][gc,start       ] GC(68) Pause Young (Allocation Failure)
+[7.711s][info][gc,heap        ] GC(68) PSYoungGen: 130089K(132096K)->1319K(131072K) Eden: 128000K(128000K)->0K(128000K) From: 2089K(4096K)->1319K(3072K)
+[7.711s][info][gc,heap        ] GC(68) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.711s][info][gc,metaspace   ] GC(68) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.711s][info][gc             ] GC(68) Pause Young (Allocation Failure) 212M->86M(395M) 11.996ms
+[7.711s][info][gc,cpu         ] GC(68) User=0.00s Sys=0.00s Real=0.01s
+[7.711s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 153390459 ns, Reaching safepoint: 8285458 ns, Cleanup: 10292 ns, At safepoint: 12084083 ns, Leaving safepoint: 4958 ns, Total: 20384791 ns
+[7.775s][info][gc,start       ] GC(69) Pause Young (Allocation Failure)
+[7.786s][info][gc,heap        ] GC(69) PSYoungGen: 129287K(131072K)->2569K(131584K) Eden: 127967K(128000K)->0K(128000K) From: 1319K(3072K)->2569K(3584K)
+[7.786s][info][gc,heap        ] GC(69) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.786s][info][gc,metaspace   ] GC(69) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.786s][info][gc             ] GC(69) Pause Young (Allocation Failure) 211M->87M(395M) 10.963ms
+[7.786s][info][gc,cpu         ] GC(69) User=0.01s Sys=0.00s Real=0.01s
+[7.786s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 63525584 ns, Reaching safepoint: 3125 ns, Cleanup: 4000 ns, At safepoint: 11057375 ns, Leaving safepoint: 1541 ns, Total: 11066041 ns
+[7.871s][info][gc,start       ] GC(70) Pause Young (Allocation Failure)
+[7.882s][info][gc,heap        ] GC(70) PSYoungGen: 130569K(131584K)->1725K(132096K) Eden: 128000K(128000K)->0K(128512K) From: 2569K(3584K)->1725K(3584K)
+[7.882s][info][gc,heap        ] GC(70) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.882s][info][gc,metaspace   ] GC(70) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.882s][info][gc             ] GC(70) Pause Young (Allocation Failure) 212M->87M(396M) 11.351ms
+[7.882s][info][gc,cpu         ] GC(70) User=0.01s Sys=0.00s Real=0.01s
+[7.882s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 82707750 ns, Reaching safepoint: 1801042 ns, Cleanup: 6750 ns, At safepoint: 11449500 ns, Leaving safepoint: 15083 ns, Total: 13272375 ns
+[7.936s][info][gc,start       ] GC(71) Pause Young (Allocation Failure)
+[7.937s][info][gc,heap        ] GC(71) PSYoungGen: 130237K(132096K)->280K(132096K) Eden: 128512K(128512K)->0K(128512K) From: 1725K(3584K)->280K(3584K)
+[7.937s][info][gc,heap        ] GC(71) ParOldGen: 87529K(273408K)->87529K(273408K)
+[7.937s][info][gc,metaspace   ] GC(71) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[7.937s][info][gc             ] GC(71) Pause Young (Allocation Failure) 212M->85M(396M) 0.921ms
+[7.937s][info][gc,cpu         ] GC(71) User=0.00s Sys=0.00s Real=0.00s
+[7.937s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 53731834 ns, Reaching safepoint: 57125 ns, Cleanup: 4416 ns, At safepoint: 1006917 ns, Leaving safepoint: 18417 ns, Total: 1086875 ns
+[8.017s][info][gc,start       ] GC(72) Pause Young (Allocation Failure)
+[8.028s][info][gc,heap        ] GC(72) PSYoungGen: 128792K(132096K)->1803K(132608K) Eden: 128512K(128512K)->0K(129024K) From: 280K(3584K)->1803K(3584K)
+[8.028s][info][gc,heap        ] GC(72) ParOldGen: 87529K(273408K)->87537K(273408K)
+[8.028s][info][gc,metaspace   ] GC(72) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.028s][info][gc             ] GC(72) Pause Young (Allocation Failure) 211M->87M(396M) 11.356ms
+[8.028s][info][gc,cpu         ] GC(72) User=0.00s Sys=0.00s Real=0.01s
+[8.028s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 80049750 ns, Reaching safepoint: 84625 ns, Cleanup: 6208 ns, At safepoint: 11439500 ns, Leaving safepoint: 5750 ns, Total: 11536083 ns
+[8.112s][info][gc,start       ] GC(73) Pause Young (Allocation Failure)
+[8.113s][info][gc,heap        ] GC(73) PSYoungGen: 130827K(132608K)->659K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 1803K(3584K)->659K(3584K)
+[8.113s][info][gc,heap        ] GC(73) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.113s][info][gc,metaspace   ] GC(73) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.113s][info][gc             ] GC(73) Pause Young (Allocation Failure) 213M->86M(396M) 0.508ms
+[8.113s][info][gc,cpu         ] GC(73) User=0.00s Sys=0.00s Real=0.00s
+[8.113s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 76686667 ns, Reaching safepoint: 7117125 ns, Cleanup: 8375 ns, At safepoint: 561458 ns, Leaving safepoint: 5208 ns, Total: 7692166 ns
+[8.176s][info][gc,start       ] GC(74) Pause Young (Allocation Failure)
+[8.179s][info][gc,heap        ] GC(74) PSYoungGen: 129683K(132608K)->2001K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 659K(3584K)->2001K(3584K)
+[8.179s][info][gc,heap        ] GC(74) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.179s][info][gc,metaspace   ] GC(74) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.179s][info][gc             ] GC(74) Pause Young (Allocation Failure) 212M->87M(396M) 3.182ms
+[8.179s][info][gc,cpu         ] GC(74) User=0.00s Sys=0.00s Real=0.00s
+[8.179s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 62848542 ns, Reaching safepoint: 76583 ns, Cleanup: 5875 ns, At safepoint: 3270834 ns, Leaving safepoint: 5458 ns, Total: 3358750 ns
+[8.312s][info][gc,start       ] GC(75) Pause Young (Allocation Failure)
+[8.313s][info][gc,heap        ] GC(75) PSYoungGen: 131025K(132608K)->1024K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2001K(3584K)->1024K(3584K)
+[8.313s][info][gc,heap        ] GC(75) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.313s][info][gc,metaspace   ] GC(75) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.313s][info][gc             ] GC(75) Pause Young (Allocation Failure) 213M->86M(396M) 1.014ms
+[8.313s][info][gc,cpu         ] GC(75) User=0.00s Sys=0.00s Real=0.00s
+[8.313s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 130641792 ns, Reaching safepoint: 2608083 ns, Cleanup: 8333 ns, At safepoint: 1091084 ns, Leaving safepoint: 6791 ns, Total: 3714291 ns
+[8.378s][info][gc,start       ] GC(76) Pause Young (Allocation Failure)
+[8.380s][info][gc,heap        ] GC(76) PSYoungGen: 130048K(132608K)->2122K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 1024K(3584K)->2122K(3584K)
+[8.380s][info][gc,heap        ] GC(76) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.380s][info][gc,metaspace   ] GC(76) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.380s][info][gc             ] GC(76) Pause Young (Allocation Failure) 212M->87M(396M) 1.727ms
+[8.380s][info][gc,cpu         ] GC(76) User=0.00s Sys=0.00s Real=0.00s
+[8.380s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 64606959 ns, Reaching safepoint: 6000 ns, Cleanup: 4666 ns, At safepoint: 1792917 ns, Leaving safepoint: 583 ns, Total: 1804166 ns
+[8.473s][info][gc,start       ] GC(77) Pause Young (Allocation Failure)
+[8.484s][info][gc,heap        ] GC(77) PSYoungGen: 131146K(132608K)->1198K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2122K(3584K)->1198K(3584K)
+[8.485s][info][gc,heap        ] GC(77) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.485s][info][gc,metaspace   ] GC(77) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.485s][info][gc             ] GC(77) Pause Young (Allocation Failure) 213M->86M(396M) 12.338ms
+[8.485s][info][gc,cpu         ] GC(77) User=0.00s Sys=0.00s Real=0.02s
+[8.485s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 83317709 ns, Reaching safepoint: 9567958 ns, Cleanup: 7750 ns, At safepoint: 12411958 ns, Leaving safepoint: 7917 ns, Total: 21995583 ns
+[8.601s][info][gc,start       ] GC(78) Pause Young (Allocation Failure)
+[8.612s][info][gc,heap        ] GC(78) PSYoungGen: 129590K(132608K)->3351K(131584K) Eden: 128391K(129024K)->0K(128000K) From: 1198K(3584K)->3351K(3584K)
+[8.612s][info][gc,heap        ] GC(78) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.612s][info][gc,metaspace   ] GC(78) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.612s][info][gc             ] GC(78) Pause Young (Allocation Failure) 212M->88M(395M) 10.731ms
+[8.612s][info][gc,cpu         ] GC(78) User=0.00s Sys=0.00s Real=0.01s
+[8.612s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 116045958 ns, Reaching safepoint: 4209 ns, Cleanup: 3666 ns, At safepoint: 10797500 ns, Leaving safepoint: 1417 ns, Total: 10806792 ns
+[8.682s][info][gc,start       ] GC(79) Pause Young (Allocation Failure)
+[8.683s][info][gc,heap        ] GC(79) PSYoungGen: 131351K(131584K)->1788K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 3351K(3584K)->1788K(4096K)
+[8.683s][info][gc,heap        ] GC(79) ParOldGen: 87537K(273408K)->87537K(273408K)
+[8.683s][info][gc,metaspace   ] GC(79) Metaspace: 12720K(12992K)->12720K(12992K) NonClass: 11047K(11200K)->11047K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.683s][info][gc             ] GC(79) Pause Young (Allocation Failure) 213M->87M(396M) 0.951ms
+[8.683s][info][gc,cpu         ] GC(79) User=0.00s Sys=0.00s Real=0.00s
+[8.683s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 68807500 ns, Reaching safepoint: 845042 ns, Cleanup: 3708 ns, At safepoint: 997875 ns, Leaving safepoint: 5167 ns, Total: 1851792 ns
+[8.771s][info][gc,start       ] GC(80) Pause Young (Allocation Failure)
+[8.771s][info][gc,heap        ] GC(80) PSYoungGen: 129788K(132096K)->280K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 1788K(4096K)->280K(4096K)
+[8.771s][info][gc,heap        ] GC(80) ParOldGen: 87537K(273408K)->87553K(273408K)
+[8.771s][info][gc,metaspace   ] GC(80) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.771s][info][gc             ] GC(80) Pause Young (Allocation Failure) 212M->85M(396M) 0.401ms
+[8.771s][info][gc,cpu         ] GC(80) User=0.01s Sys=0.00s Real=0.00s
+[8.771s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 87798666 ns, Reaching safepoint: 205417 ns, Cleanup: 13917 ns, At safepoint: 445833 ns, Leaving safepoint: 4667 ns, Total: 669834 ns
+[8.824s][info][gc,start       ] GC(81) Pause Young (Allocation Failure)
+[8.835s][info][gc,heap        ] GC(81) PSYoungGen: 128280K(132096K)->1893K(130048K) Eden: 128000K(128000K)->0K(128000K) From: 280K(4096K)->1893K(2048K)
+[8.835s][info][gc,heap        ] GC(81) ParOldGen: 87553K(273408K)->87553K(273408K)
+[8.835s][info][gc,metaspace   ] GC(81) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.835s][info][gc             ] GC(81) Pause Young (Allocation Failure) 210M->87M(394M) 10.940ms
+[8.835s][info][gc,cpu         ] GC(81) User=0.00s Sys=0.00s Real=0.02s
+[8.835s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 51968333 ns, Reaching safepoint: 801583 ns, Cleanup: 5250 ns, At safepoint: 11030667 ns, Leaving safepoint: 15792 ns, Total: 11853292 ns
+[8.913s][info][gc,start       ] GC(82) Pause Young (Allocation Failure)
+[8.924s][info][gc,heap        ] GC(82) PSYoungGen: 129893K(130048K)->513K(131584K) Eden: 128000K(128000K)->0K(128000K) From: 1893K(2048K)->513K(3584K)
+[8.924s][info][gc,heap        ] GC(82) ParOldGen: 87553K(273408K)->87553K(273408K)
+[8.924s][info][gc,metaspace   ] GC(82) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[8.924s][info][gc             ] GC(82) Pause Young (Allocation Failure) 212M->86M(395M) 11.130ms
+[8.924s][info][gc,cpu         ] GC(82) User=0.00s Sys=0.00s Real=0.02s
+[8.924s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 78062416 ns, Reaching safepoint: 88417 ns, Cleanup: 5208 ns, At safepoint: 11203334 ns, Leaving safepoint: 7041 ns, Total: 11304000 ns
+[9.033s][info][gc,start       ] GC(83) Pause Young (Allocation Failure)
+[9.036s][info][gc,heap        ] GC(83) PSYoungGen: 128513K(131584K)->1839K(131584K) Eden: 128000K(128000K)->0K(128000K) From: 513K(3584K)->1839K(3584K)
+[9.036s][info][gc,heap        ] GC(83) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.036s][info][gc,metaspace   ] GC(83) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.036s][info][gc             ] GC(83) Pause Young (Allocation Failure) 211M->87M(395M) 3.399ms
+[9.036s][info][gc,cpu         ] GC(83) User=0.00s Sys=0.00s Real=0.01s
+[9.036s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 96497875 ns, Reaching safepoint: 12193209 ns, Cleanup: 7500 ns, At safepoint: 3464458 ns, Leaving safepoint: 5333 ns, Total: 15670500 ns
+[9.101s][info][gc,start       ] GC(84) Pause Young (Allocation Failure)
+[9.111s][info][gc,heap        ] GC(84) PSYoungGen: 129839K(131584K)->848K(132608K) Eden: 128000K(128000K)->0K(129024K) From: 1839K(3584K)->848K(3584K)
+[9.111s][info][gc,heap        ] GC(84) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.112s][info][gc,metaspace   ] GC(84) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.112s][info][gc             ] GC(84) Pause Young (Allocation Failure) 212M->86M(396M) 10.700ms
+[9.112s][info][gc,cpu         ] GC(84) User=0.00s Sys=0.00s Real=0.01s
+[9.112s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 64278375 ns, Reaching safepoint: 82584 ns, Cleanup: 5583 ns, At safepoint: 10789375 ns, Leaving safepoint: 13875 ns, Total: 10891417 ns
+[9.178s][info][gc,start       ] GC(85) Pause Young (Allocation Failure)
+[9.188s][info][gc,heap        ] GC(85) PSYoungGen: 129863K(132608K)->2192K(132608K) Eden: 129015K(129024K)->0K(129024K) From: 848K(3584K)->2192K(3584K)
+[9.188s][info][gc,heap        ] GC(85) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.188s][info][gc,metaspace   ] GC(85) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.188s][info][gc             ] GC(85) Pause Young (Allocation Failure) 212M->87M(396M) 10.486ms
+[9.188s][info][gc,cpu         ] GC(85) User=0.00s Sys=0.00s Real=0.01s
+[9.188s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 49297375 ns, Reaching safepoint: 16653042 ns, Cleanup: 8666 ns, At safepoint: 10553750 ns, Leaving safepoint: 4125 ns, Total: 27219583 ns
+[9.297s][info][gc,start       ] GC(86) Pause Young (Allocation Failure)
+[9.309s][info][gc,heap        ] GC(86) PSYoungGen: 131216K(132608K)->1145K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2192K(3584K)->1145K(3584K)
+[9.309s][info][gc,heap        ] GC(86) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.309s][info][gc,metaspace   ] GC(86) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.309s][info][gc             ] GC(86) Pause Young (Allocation Failure) 213M->86M(396M) 11.570ms
+[9.309s][info][gc,cpu         ] GC(86) User=0.00s Sys=0.00s Real=0.01s
+[9.309s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 109149167 ns, Reaching safepoint: 59750 ns, Cleanup: 5583 ns, At safepoint: 11686125 ns, Leaving safepoint: 16750 ns, Total: 11768208 ns
+[9.367s][info][gc,start       ] GC(87) Pause Young (Allocation Failure)
+[9.369s][info][gc,heap        ] GC(87) PSYoungGen: 130121K(132608K)->2311K(132608K) Eden: 128976K(129024K)->0K(129024K) From: 1145K(3584K)->2311K(3584K)
+[9.369s][info][gc,heap        ] GC(87) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.369s][info][gc,metaspace   ] GC(87) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.369s][info][gc             ] GC(87) Pause Young (Allocation Failure) 212M->87M(396M) 1.884ms
+[9.369s][info][gc,cpu         ] GC(87) User=0.00s Sys=0.00s Real=0.00s
+[9.369s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 58329750 ns, Reaching safepoint: 3167 ns, Cleanup: 3458 ns, At safepoint: 1941542 ns, Leaving safepoint: 583 ns, Total: 1948750 ns
+[9.477s][info][gc,start       ] GC(88) Pause Young (Allocation Failure)
+[9.478s][info][gc,heap        ] GC(88) PSYoungGen: 131335K(132608K)->1829K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2311K(3584K)->1829K(3584K)
+[9.478s][info][gc,heap        ] GC(88) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.478s][info][gc,metaspace   ] GC(88) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.478s][info][gc             ] GC(88) Pause Young (Allocation Failure) 213M->87M(396M) 1.037ms
+[9.478s][info][gc,cpu         ] GC(88) User=0.00s Sys=0.00s Real=0.00s
+[9.478s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 107850042 ns, Reaching safepoint: 64042 ns, Cleanup: 5375 ns, At safepoint: 1113375 ns, Leaving safepoint: 7333 ns, Total: 1190125 ns
+[9.588s][info][gc,start       ] GC(89) Pause Young (Allocation Failure)
+[9.595s][info][gc,heap        ] GC(89) PSYoungGen: 130853K(132608K)->64K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 1829K(3584K)->64K(3584K)
+[9.595s][info][gc,heap        ] GC(89) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.595s][info][gc,metaspace   ] GC(89) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.595s][info][gc             ] GC(89) Pause Young (Allocation Failure) 213M->85M(396M) 6.967ms
+[9.595s][info][gc,cpu         ] GC(89) User=0.01s Sys=0.00s Real=0.01s
+[9.595s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 100945458 ns, Reaching safepoint: 8572250 ns, Cleanup: 10334 ns, At safepoint: 7054583 ns, Leaving safepoint: 9917 ns, Total: 15647084 ns
+[9.674s][info][gc,start       ] GC(90) Pause Young (Allocation Failure)
+[9.687s][info][gc,heap        ] GC(90) PSYoungGen: 129083K(132608K)->1834K(132608K) Eden: 129019K(129024K)->0K(129024K) From: 64K(3584K)->1834K(3584K)
+[9.687s][info][gc,heap        ] GC(90) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.687s][info][gc,metaspace   ] GC(90) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.687s][info][gc             ] GC(90) Pause Young (Allocation Failure) 211M->87M(396M) 12.731ms
+[9.687s][info][gc,cpu         ] GC(90) User=0.01s Sys=0.00s Real=0.01s
+[9.687s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 79006708 ns, Reaching safepoint: 104583 ns, Cleanup: 5125 ns, At safepoint: 12808875 ns, Leaving safepoint: 7250 ns, Total: 12925833 ns
+[9.796s][info][gc,start       ] GC(91) Pause Young (Allocation Failure)
+[9.796s][info][gc,heap        ] GC(91) PSYoungGen: 130858K(132608K)->537K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 1834K(3584K)->537K(3584K)
+[9.796s][info][gc,heap        ] GC(91) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.796s][info][gc,metaspace   ] GC(91) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.796s][info][gc             ] GC(91) Pause Young (Allocation Failure) 213M->86M(396M) 0.508ms
+[9.796s][info][gc,cpu         ] GC(91) User=0.00s Sys=0.00s Real=0.00s
+[9.796s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 96855167 ns, Reaching safepoint: 11807292 ns, Cleanup: 11125 ns, At safepoint: 589500 ns, Leaving safepoint: 4500 ns, Total: 12412417 ns
+[9.848s][info][gc,start       ] GC(92) Pause Young (Allocation Failure)
+[9.860s][info][gc,heap        ] GC(92) PSYoungGen: 129561K(132608K)->2176K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 537K(3584K)->2176K(3584K)
+[9.861s][info][gc,heap        ] GC(92) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.861s][info][gc,metaspace   ] GC(92) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.861s][info][gc             ] GC(92) Pause Young (Allocation Failure) 212M->87M(396M) 12.446ms
+[9.861s][info][gc,cpu         ] GC(92) User=0.01s Sys=0.00s Real=0.01s
+[9.861s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 52244000 ns, Reaching safepoint: 27833 ns, Cleanup: 3625 ns, At safepoint: 12507542 ns, Leaving safepoint: 4583 ns, Total: 12543583 ns
+[9.924s][info][gc,start       ] GC(93) Pause Young (Allocation Failure)
+[9.929s][info][gc,heap        ] GC(93) PSYoungGen: 131200K(132608K)->936K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2176K(3584K)->936K(3584K)
+[9.929s][info][gc,heap        ] GC(93) ParOldGen: 87553K(273408K)->87553K(273408K)
+[9.929s][info][gc,metaspace   ] GC(93) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[9.929s][info][gc             ] GC(93) Pause Young (Allocation Failure) 213M->86M(396M) 4.793ms
+[9.929s][info][gc,cpu         ] GC(93) User=0.00s Sys=0.00s Real=0.00s
+[9.929s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 63172750 ns, Reaching safepoint: 46375 ns, Cleanup: 3125 ns, At safepoint: 4849500 ns, Leaving safepoint: 6083 ns, Total: 4905083 ns
+[10.026s][info][gc,start       ] GC(94) Pause Young (Allocation Failure)
+[10.037s][info][gc,heap        ] GC(94) PSYoungGen: 129960K(132608K)->2098K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 936K(3584K)->2098K(3584K)
+[10.037s][info][gc,heap        ] GC(94) ParOldGen: 87553K(273408K)->87553K(273408K)
+[10.037s][info][gc,metaspace   ] GC(94) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[10.037s][info][gc             ] GC(94) Pause Young (Allocation Failure) 212M->87M(396M) 10.820ms
+[10.037s][info][gc,cpu         ] GC(94) User=0.00s Sys=0.00s Real=0.01s
+[10.037s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 97311292 ns, Reaching safepoint: 3292 ns, Cleanup: 2958 ns, At safepoint: 10879417 ns, Leaving safepoint: 2125 ns, Total: 10887792 ns
+[10.120s][info][gc,start       ] GC(95) Pause Young (Allocation Failure)
+[10.132s][info][gc,heap        ] GC(95) PSYoungGen: 131122K(132608K)->1237K(132608K) Eden: 129024K(129024K)->0K(129024K) From: 2098K(3584K)->1237K(3584K)
+[10.132s][info][gc,heap        ] GC(95) ParOldGen: 87553K(273408K)->87553K(273408K)
+[10.132s][info][gc,metaspace   ] GC(95) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[10.132s][info][gc             ] GC(95) Pause Young (Allocation Failure) 213M->86M(396M) 11.703ms
+[10.132s][info][gc,cpu         ] GC(95) User=0.01s Sys=0.00s Real=0.01s
+[10.132s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 79864583 ns, Reaching safepoint: 3329625 ns, Cleanup: 5542 ns, At safepoint: 11797000 ns, Leaving safepoint: 8375 ns, Total: 15140542 ns
+[10.187s][info][gc,start       ] GC(96) Pause Young (Allocation Failure)
+[10.200s][info][gc,heap        ] GC(96) PSYoungGen: 130090K(132608K)->2928K(131584K) Eden: 128852K(129024K)->0K(128000K) From: 1237K(3584K)->2928K(3584K)
+[10.200s][info][gc,heap        ] GC(96) ParOldGen: 87553K(273408K)->87553K(273408K)
+[10.200s][info][gc,metaspace   ] GC(96) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[10.200s][info][gc             ] GC(96) Pause Young (Allocation Failure) 212M->88M(395M) 12.910ms
+[10.200s][info][gc,cpu         ] GC(96) User=0.01s Sys=0.00s Real=0.01s
+[10.200s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 55130333 ns, Reaching safepoint: 3208 ns, Cleanup: 2750 ns, At safepoint: 13005667 ns, Leaving safepoint: 1875 ns, Total: 13013500 ns
+[10.302s][info][gc,start       ] GC(97) Pause Young (Allocation Failure)
+[10.311s][info][gc,heap        ] GC(97) PSYoungGen: 130928K(131584K)->1275K(132096K) Eden: 128000K(128000K)->0K(128000K) From: 2928K(3584K)->1275K(4096K)
+[10.311s][info][gc,heap        ] GC(97) ParOldGen: 87553K(273408K)->87553K(273408K)
+[10.311s][info][gc,metaspace   ] GC(97) Metaspace: 12721K(12992K)->12721K(12992K) NonClass: 11048K(11200K)->11048K(11200K) Class: 1673K(1792K)->1673K(1792K)
+[10.311s][info][gc             ] GC(97) Pause Young (Allocation Failure) 213M->86M(396M) 8.846ms
+[10.311s][info][gc,cpu         ] GC(97) User=0.01s Sys=0.00s Real=0.01s
+[10.311s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 101753292 ns, Reaching safepoint: 31708 ns, Cleanup: 5542 ns, At safepoint: 8925125 ns, Leaving safepoint: 3583 ns, Total: 8965958 ns
+[10.466s][info][gc,start       ] GC(98) Pause Young (Allocation Failure)
+[10.476s][info][gc,heap        ] GC(98) PSYoungGen: 129275K(132096K)->256K(132096K) Eden: 128000K(128000K)->0K(128512K) From: 1275K(4096K)->256K(3584K)
+[10.477s][info][gc,heap        ] GC(98) ParOldGen: 87553K(273408K)->87553K(273408K)
+[10.477s][info][gc,metaspace   ] GC(98) Metaspace: 13155K(13504K)->13155K(13504K) NonClass: 11381K(11584K)->11381K(11584K) Class: 1773K(1920K)->1773K(1920K)
+[10.477s][info][gc             ] GC(98) Pause Young (Allocation Failure) 211M->85M(396M) 11.127ms
+[10.477s][info][gc,cpu         ] GC(98) User=0.00s Sys=0.00s Real=0.01s
+[10.477s][info][safepoint      ] Safepoint "ParallelGCFailedAllocation", Time since last: 154373708 ns, Reaching safepoint: 24500 ns, Cleanup: 11167 ns, At safepoint: 11185625 ns, Leaving safepoint: 3917 ns, Total: 11225209 ns
+[10.483s][info][gc,heap,exit   ] Heap
+[10.483s][info][gc,heap,exit   ]  PSYoungGen      total 132096K, used 1725K [0x0000000131b00000, 0x0000000139f80000, 0x000000013a000000)
+[10.483s][info][gc,heap,exit   ]   eden space 128512K, 1% used [0x0000000131b00000,0x0000000131c6f498,0x0000000139880000)
+[10.483s][info][gc,heap,exit   ]   from space 3584K, 7% used [0x0000000139c00000,0x0000000139c40000,0x0000000139f80000)
+[10.483s][info][gc,heap,exit   ]   to   space 3584K, 0% used [0x0000000139880000,0x0000000139880000,0x0000000139c00000)
+[10.483s][info][gc,heap,exit   ]  ParOldGen       total 273408K, used 87553K [0x0000000121000000, 0x0000000131b00000, 0x0000000131b00000)
+[10.483s][info][gc,heap,exit   ]   object space 273408K, 32% used [0x0000000121000000,0x0000000126580648,0x0000000131b00000)
+[10.483s][info][gc,heap,exit   ]  Metaspace       used 13250K, committed 13568K, reserved 1114112K
+[10.483s][info][gc,heap,exit   ]   class space    used 1790K, committed 1920K, reserved 1048576K
