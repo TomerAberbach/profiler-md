@@ -79,17 +79,13 @@ import {
   TRUNCATED_FRAMES,
 } from './table.ts'
 import type { ShownFrame, ShownFrameNotation } from './table.ts'
-import { formatCallTree, formatDiffCallTree } from './tree/index.ts'
+import { formatCallTree } from './tree/index.ts'
 
 export const formatCallStackProfile = (
   profile: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
 ): RootContent[] =>
-  formatView(
-    `single`,
-    currentCallStackProfile(profile),
-    memoizeShowEntry(profile, options),
-  )
+  formatView(`single`, currentCallStackProfile(profile), options)
 
 export const formatCallStackProfileDiff = (
   diff: AggregatedCallStackProfileDiff,
@@ -159,29 +155,6 @@ const formatView = (
     }),
     1,
   )
-}
-
-/**
- * {@link options} with `showEntry` memoized by the profile's function IDs.
- *
- * The option's own per-entry cache is a `WeakMap`, whose lookup is too slow to
- * run once per stack frame. Function IDs are unique only within one profile,
- * so the returned options must format only {@link profile}.
- */
-export const memoizeShowEntry = (
-  profile: AggregatedCallStackProfile,
-  options: FormattingProfileToMdOptions,
-): FormattingProfileToMdOptions => {
-  const { showEntry } = options
-  const shownById = new Array<boolean | undefined>(profile.functions.length)
-  for (const func of profile.functions) {
-    shownById[func.id] = showEntry(func, profile.context)
-  }
-  return {
-    ...options,
-    showEntry: (entry, context) =>
-      shownById[entry.id] ?? showEntry(entry, context),
-  }
 }
 
 const formatSummaryLine = (
@@ -385,21 +358,14 @@ const formatCallTreeSection = (
     ? []
     : section({
         title: `Call tree`,
-        children:
-          type === `single`
-            ? formatCallTree({
-                profile: diff.current,
-                measure: measure.current,
-                options,
-                notation,
-              })
-            : formatDiffCallTree({
-                diff,
-                shownByIndex,
-                measure,
-                options,
-                notation,
-              }),
+        children: formatCallTree({
+          type,
+          diff,
+          shownByIndex,
+          measure,
+          options,
+          notation,
+        }),
       })
 
 const SELF_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {

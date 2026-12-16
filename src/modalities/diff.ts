@@ -770,21 +770,17 @@ export type FunctionIdMatcher = <Value>(
 
 export const functionIdMatcher =
   ({
-    functions,
     functionIdIndexes,
   }: {
-    functions: readonly Diff<{ id: number }>[]
     functionIdIndexes: FunctionIdIndexes
   }): FunctionIdMatcher =>
   (base, current) => [
     ...matchDiffedMaps(
       Iterator.from(base ?? []).map(
-        ([id, value]) =>
-          [functions[functionIdIndexes.base[id]!]!, value] as const,
+        ([id, value]) => [functionIdIndexes.base[id]!, value] as const,
       ),
       Iterator.from(current ?? []).map(
-        ([id, value]) =>
-          [functions[functionIdIndexes.current[id]!]!, value] as const,
+        ([id, value]) => [functionIdIndexes.current[id]!, value] as const,
       ),
     ).values(),
   ]

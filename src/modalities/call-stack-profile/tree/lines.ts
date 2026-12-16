@@ -261,7 +261,7 @@ const formatFrameLine = (
   // Omitted callers are above the frame, so their mark precedes its numbers.
   return (
     (omitsCallers ? `${OMITTED_FRAMES_NAME} ` : ``) +
-    formatMeasured(values, tree.measures, self) +
+    formatMeasured(values, tree, self) +
     nameOf(func, formatted) +
     formatTreeLocation(func, namedAbove, omitsCallers, tree) +
     (omitsCallees ? ` ${OMITTED_FRAMES_NAME}` : ``)
@@ -270,10 +270,9 @@ const formatFrameLine = (
 
 const formatMeasured = (
   values: readonly number[],
-  measures: readonly Measure[],
+  { metric, measures }: DrawnCallTree,
   self = ``,
 ): string => {
-  const { metric } = measures[0]!
   const stated = phraseText(
     formatProseValueArrow(values[0]!, values.at(-1)!, metric),
   )
@@ -405,7 +404,7 @@ const formatSummary = (
     omitsCallers(hottest, tree),
     tree,
   )
-  return `${formatMeasured(summarizedValues, measures)}${branches}, led by (${share}) ${nameOf(func, formatted)}${location}`
+  return `${formatMeasured(summarizedValues, tree)}${branches}, led by (${share}) ${nameOf(func, formatted)}${location}`
 }
 
 /**
