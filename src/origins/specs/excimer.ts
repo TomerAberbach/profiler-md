@@ -1,5 +1,5 @@
-import type { CategoryRule } from '../categorize.ts'
-import { oursIfLocatedCategory, pathCategory } from '../categorize.ts'
+import { oursIfLocatedCategory } from '../categorize.ts'
+import { splitPhpQualifier, vendorCategory } from '../php.ts'
 import type { OriginSpec } from '../spec.ts'
 
 /**
@@ -69,23 +69,7 @@ export const excimerOriginSpec = {
       }
     }
 
-    // The declaring class, or the namespace of a function outside any class,
-    // is the frame's only source reference, so it becomes the source.
-    const classSeparator = name.lastIndexOf(`::`)
-    if (classSeparator !== -1) {
-      return {
-        name: name.slice(classSeparator + 2),
-        definition: { type: `logical`, name: name.slice(0, classSeparator) },
-      }
-    }
-    const namespaceSeparator = name.lastIndexOf(`\\`)
-    if (namespaceSeparator === -1) {
-      return input
-    }
-    return {
-      name: name.slice(namespaceSeparator + 1),
-      definition: { type: `logical`, name: name.slice(0, namespaceSeparator) },
-    }
+    return splitPhpQualifier(input)
   },
 } as const satisfies OriginSpec
 
@@ -118,14 +102,3 @@ const FILE_SCOPE_FRAME = /^\/.*\.php$/su
  * exceeds the configured maximum depth.
  */
 const TRUNCATION_FRAME = `excimer_truncated`
-
-/**
- * A collapsed frame is located by its declaring class or namespace instead of a
- * file. Neither contains an install directory, so only file-scope and closure
- * frames can match this rule.
- */
-const vendorCategory: CategoryRule = entry =>
-  pathCategory(entry, `third-party`, VENDOR_DIRECTORY)
-
-/** Composer's install directory, at the root of a project or of a package. */
-const VENDOR_DIRECTORY = /(?:^|\/)vendor\//u
