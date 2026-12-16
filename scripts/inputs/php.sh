@@ -46,7 +46,7 @@ setup_workload_dir() {
   # the sources composer dumps a classmap for, so both are copied beside the
   # workload rather than read from the repo.
   cp "$workload_assets/composer.json" "$workload_assets/profile.php" \
-    "$WORKLOAD_DIR" || return 1
+    "$workload_assets/profile-call-graph.php" "$WORKLOAD_DIR" || return 1
 
   workload_ready=1
 }
@@ -109,6 +109,92 @@ for side in base current; do
       try emit "$out" copy_from_run "php.$ext" run_excimer "$side" "$cfg"
     done
   done
+done
+
+# XHProf runs under PHP 8.4, which names a closure by the function that defines it.
+XHPROF_IMAGE="php:8.4.28-cli-trixie"
+XHPROF_VERSION="2.3.10"
+XHPROF_SHA256="251aee99c2726ebc6126e1ff0bb2db6e2d5fd22056aa335e84db9f1055d59d95"
+
+# From PHP 8.2, the last Tideways release records each built-in function twice
+# and ends `main()` before the program runs. PHP 8.1 names every closure
+# `{closure}`.
+TIDEWAYS_IMAGE="php:8.1.34-cli-trixie"
+TIDEWAYS_TAG="v5.0.4"
+TIDEWAYS_SHA256="a414e5d30cba360fbbc54ce929a6db4ae8a9b93a2e58d447e6a5dd7af6fecf72"
+
+# Builds the extension in /out/extension.tgz, then profiles the workload once
+# per mode.
+CALL_GRAPH_SCRIPT='
+  export DEBIAN_FRONTEND=noninteractive
+
+  apt-get update -qq
+  apt-get install -y -qq --no-install-recommends $PHPIZE_DEPS >/dev/null
+
+  mkdir /extension
+  tar -xzf /out/extension.tgz -C /extension --strip-components=1
+  cd "/extension/$EXTENSION_DIR"
+  phpize >/dev/null
+  ./configure >/dev/null
+  make -j"$(nproc)" >/dev/null
+  make install >/dev/null
+
+  # Reading the mount takes longer than the rest of the workload.
+  cp -r /mounted-workload /workload
+
+  for mode in $MODES; do
+    rm -rf /workload/vendor
+    php -d "extension=$EXTENSION" -d memory_limit=-1 \
+      /workload/profile-call-graph.php "/out/$mode.xhprof" "$mode" \
+      /workload/composer /workload
+  done
+'
+
+# The container mounts the workload that the Excimer inputs profile.
+#
+# run function for copy_from_run: $1=dir  $2=side
+run_xhprof() {
+  local dir=$1 side=$2
+  setup_workload_dir || return 1
+  setup_composer "$side" || return 1
+  setup_guzzle || return 1
+  fetch_asset "xhprof $XHPROF_VERSION" \
+    "https://pecl.php.net/get/xhprof-$XHPROF_VERSION.tgz" \
+    "$XHPROF_SHA256" "$dir/extension.tgz" || return 1
+
+  notice "Profiling composer dump-autoload using xhprof ($side)"
+  DOCKER_IMAGE="$XHPROF_IMAGE" docker_capture "$dir" "$CALL_GRAPH_SCRIPT" \
+    -v "$WORKLOAD_DIR:/mounted-workload:ro" \
+    -e EXTENSION=xhprof -e EXTENSION_DIR=extension \
+    -e MODES="xhprof xhprof-sampled"
+}
+
+# run function for copy_from_run: $1=dir  $2=side
+run_tideways() {
+  local dir=$1 side=$2
+  setup_workload_dir || return 1
+  setup_composer "$side" || return 1
+  setup_guzzle || return 1
+  fetch_asset "tideways_xhprof $TIDEWAYS_TAG" \
+    "https://github.com/tideways/php-xhprof-extension/archive/refs/tags/$TIDEWAYS_TAG.tar.gz" \
+    "$TIDEWAYS_SHA256" "$dir/extension.tgz" || return 1
+
+  notice "Profiling composer dump-autoload using tideways_xhprof ($side)"
+  DOCKER_IMAGE="$TIDEWAYS_IMAGE" docker_capture "$dir" "$CALL_GRAPH_SCRIPT" \
+    -v "$WORKLOAD_DIR:/mounted-workload:ro" \
+    -e EXTENSION=tideways_xhprof -e EXTENSION_DIR=. \
+    -e MODES="tideways tideways-alloc"
+}
+
+for side in base current; do
+  try emit "$GENERATED_INPUTS/php.xhprof.$side.xhprof" \
+    copy_from_run xhprof.xhprof run_xhprof "$side"
+  try emit "$GENERATED_INPUTS/php.xhprof.sampled.$side.xhprof" \
+    copy_from_run xhprof-sampled.xhprof run_xhprof "$side"
+  try emit "$GENERATED_INPUTS/php.tideways.$side.xhprof" \
+    copy_from_run tideways.xhprof run_tideways "$side"
+  try emit "$GENERATED_INPUTS/php.tideways.alloc.$side.xhprof" \
+    copy_from_run tideways-alloc.xhprof run_tideways "$side"
 done
 
 verify_pairs

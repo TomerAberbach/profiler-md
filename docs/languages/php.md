@@ -1,19 +1,21 @@
 # PHP
 
+## CPU profiling
+
+Periodically samples the call stack. Useful for finding CPU hot spots.
+
 The [Excimer](https://github.com/wikimedia/php-excimer) extension samples from a
 PHP-controlled timer, so start and stop it within the program or a prepended
 bootstrap script.
 
 A new `ExcimerProfiler` samples wall-clock time every 0.1 seconds, so the
-recipes below set the event type and the period.
-
-## CPU profiling
-
-Periodically samples the call stack. Useful for finding CPU hot spots.
+Excimer recipes set the event type and the period.
 
 Excimer defines `EXCIMER_CPU` only where POSIX timers provide a CPU clock, so
 the constant is undefined on macOS, where Excimer uses kqueue instead. Check
 with `defined('EXCIMER_CPU')` and fall back to wall-clock profiling.
+
+### Programmatic API
 
 ```php
 <?php
@@ -34,6 +36,8 @@ file_put_contents('cpu.speedscope.json',
 Samples wall-clock time rather than CPU time, including time threads spend
 waiting. Useful for I/O-bound or latency-sensitive code.
 
+### Excimer
+
 ```php
 <?php
 $prof = new ExcimerProfiler();
@@ -47,6 +51,64 @@ $prof->stop();
 file_put_contents('wall.speedscope.json',
     json_encode($prof->getLog()->getSpeedscopeData()));
 ```
+
+### XHProf
+
+[XHProf](https://github.com/longxinH/xhprof)'s sampling mode records built-in
+functions too. It samples every 0.1 seconds by default, so shorten the interval.
+
+```php
+<?php
+ini_set('xhprof.sampling_interval', '1000'); // microseconds
+xhprof_sample_enable();
+
+// Code to profile...
+
+file_put_contents('wall.xhprof', serialize(xhprof_sample_disable()));
+```
+
+## Call tracing
+
+Records every function call instead of sampling, with its wall-clock time, CPU
+time, and memory. Useful for exact call counts and for finding the functions
+that use the most memory. Tracing slows down small functions the most, so prefer
+a sampled profile for finding CPU hot spots.
+
+Save the profile with `serialize()` instead of `json_encode()`.
+
+### XHProf
+
+```php
+<?php
+xhprof_enable(XHPROF_FLAGS_CPU | XHPROF_FLAGS_MEMORY);
+
+// Code to profile...
+
+file_put_contents('calls.xhprof', serialize(xhprof_disable()));
+```
+
+The files that `XHProfRuns_Default::save_run()` writes convert too.
+
+### Tideways
+
+[Tideways' XHProf extension](https://github.com/tideways/php-xhprof-extension)
+can also count memory allocations. Use it with PHP 8.1 or earlier, because it
+records each built-in function twice from PHP 8.2.
+
+```php
+<?php
+tideways_xhprof_enable(
+    TIDEWAYS_XHPROF_FLAGS_CPU | TIDEWAYS_XHPROF_FLAGS_MEMORY);
+
+// Code to profile...
+
+file_put_contents('calls.xhprof', serialize(tideways_xhprof_disable()));
+```
+
+Pass `TIDEWAYS_XHPROF_FLAGS_MEMORY_ALLOC` to record each function's allocations,
+deallocations, and allocated bytes. Avoid
+`TIDEWAYS_XHPROF_FLAGS_MEMORY_ALLOC_AS_MU`, because it writes the allocated
+bytes as memory growth.
 
 ## Profiling an existing program
 
@@ -70,7 +132,7 @@ register_shutdown_function(function () use ($prof) {
 php -d auto_prepend_file=prepend.php existing_program.phar dump-autoload --optimize
 ```
 
-## Output formats
+## Excimer output formats
 
 `getSpeedscopeData()` writes the sampled time alongside each frame's file, and
 `formatCollapsed()` writes sample counts with each frame's file packed into its
@@ -81,7 +143,7 @@ declaring class rather than its file.
 file_put_contents('wall.collapsed', $prof->getLog()->formatCollapsed());
 ```
 
-## API
+## Excimer API
 
 | Method                          | Description                                           |
 | ------------------------------- | ----------------------------------------------------- |

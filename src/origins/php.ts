@@ -1,6 +1,11 @@
+import type { DeepReadonly } from '../helpers/types.ts'
+import { logicalReferenceName } from '../location.ts'
+import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { StackFrame } from '../modalities/stack-frame.ts'
-import { pathCategory } from './categorize.ts'
+import type { ProfileEntry } from '../options.ts'
+import { oursIfLocatedCategory, pathCategory } from './categorize.ts'
 import type { CategoryRule } from './categorize.ts'
+import { PHP_CLASSES, PHP_FUNCTIONS } from './php-builtins.ts'
 import { matchEntryFromRules } from './spec.ts'
 import type { EntryMatchRule } from './spec.ts'
 
@@ -11,26 +16,153 @@ import type { EntryMatchRule } from './spec.ts'
  * Use it only for a frame with no other source reference.
  */
 export const splitPhpQualifier = (frame: StackFrame): StackFrame => {
-  const name = frame.name ?? ``
-  const match = METHOD.exec(name) ?? NAMESPACED_FUNCTION.exec(name)
-  if (!match) {
-    return frame
+  const groups = matchQualified(frame.name ?? ``)
+  return groups
+    ? {
+        ...frame,
+        name: groups.func!,
+        definition: { type: `logical`, name: groups.qualifier! },
+      }
+    : frame
+}
+
+const matchQualified = (name: string) =>
+  (METHOD.exec(name) ?? NAMESPACED_FUNCTION.exec(name))?.groups
+
+/**
+ * A class or namespace name contains none of the excluded characters, so the
+ * qualifier ends before a closure's name, which can contain the method that
+ * defines the closure, and before a `#`, after which XHProf appends what a call
+ * was given (`curl_exec#https://example.com`).
+ */
+const METHOD = /^(?<qualifier>[^#:{]+)::(?<func>.+)$/su
+const NAMESPACED_FUNCTION = /^(?<qualifier>[^#:{]+)\\(?<func>[^\\]+)$/u
+
+/**
+ * Like {@link splitPhpQualifier}, and moves the line that PHP packs into a
+ * closure's name since 8.4 into its definition, with the file or the class it is
+ * a line of.
+ *
+ * A closure bound to another class than the one whose method defines it keeps
+ * the bound class in its name. The profiler records the closure apart for each
+ * class it is bound to, and a call under one can be nested in a call under
+ * another, so their totals would not add.
+ *
+ * A closure defined in a global function keeps its line in its name, because the
+ * name then contains no source to find the line in.
+ */
+export const splitPhpFunctionName = (frame: StackFrame): StackFrame => {
+  const split = splitPhpQualifier(frame)
+  const closure = CLOSURE.exec(split.name ?? ``)
+  if (!closure) {
+    return split
   }
-  const { qualifier, func } = match.groups!
+  const position = { line: Number(closure.groups!.line) }
+
+  // A closure defined in other closures contains the name of each one.
+  const scope = closure.groups!.scope!.replaceAll(CLOSURE_NESTING, ``)
+  if (FILE_PATH.test(scope)) {
+    const name = frame
+      .name!.replace(`:${scope}`, ``)
+      .replaceAll(CLOSURE_LINE, `}`)
+    return {
+      ...frame,
+      name: ANONYMOUS_CLOSURE.test(name) ? undefined : name,
+      definition: { type: `file`, urlOrPath: scope, position },
+    }
+  }
+
+  const definingClass = matchQualified(scope)?.qualifier
+  if (definingClass === undefined) {
+    return split
+  }
+  const boundClass = matchQualified(frame.name!)?.qualifier ?? definingClass
+  const { name } = boundClass === definingClass ? split : frame
   return {
-    ...frame,
-    name: func!,
-    definition: { type: `logical`, name: qualifier! },
+    ...split,
+    name: name!.replaceAll(CLOSURE_LINE, `}`),
+    definition: { type: `logical`, name: definingClass, position },
   }
 }
 
 /**
- * A class or namespace name contains neither a colon nor a brace, so the
- * qualifier ends before a closure's name, which can contain the method that
- * defines the closure.
+ * A closure's name since PHP 8.4, which is the function or the file that defines
+ * it and its line, see
+ * https://github.com/php/php-src/blob/php-8.4.28/Zend/zend_compile.c#L8165-L8201.
  */
-const METHOD = /^(?<qualifier>[^:{]+)::(?<func>.+)$/su
-const NAMESPACED_FUNCTION = /^(?<qualifier>[^:{]+)\\(?<func>[^\\]+)$/u
+const CLOSURE = /^\{closure:(?<scope>.+):(?<line>\d+)\}$/su
+
+/**
+ * The closures around a closure's scope, on both of its sides. The lookbehind
+ * skips the starts in the middle of a run of lines, each of which would scan the
+ * rest of the run again.
+ */
+const CLOSURE_NESTING = /^(?:\{closure:)+|(?<!:\d+\})(?::\d+\})+$/gu
+const CLOSURE_LINE = /:\d+\}/gu
+const ANONYMOUS_CLOSURE = /^\{closure\}$/u
+
+/** A function's name contains no slash, and no colon before a backslash. */
+const FILE_PATH = /\/|^[A-Za-z]:\\/u
+
+/**
+ * Categorizes a function a profiler records by its PHP name alone, which contains
+ * a file only for a closure defined outside any function.
+ *
+ * Only PHP code can define a closure, a class other than the bundled ones, or a
+ * namespaced function, except that an extension from PECL can define the last
+ * two. Nothing in the profile separates an extension's global function from the
+ * program's own, so a global function that PHP does not bundle is `unknown`.
+ */
+export const phpFunctionCategory = (
+  entry: DeepReadonly<ProfileEntry>,
+): FunctionCategory =>
+  builtinCategory(entry) ??
+  vendorCategory(entry) ??
+  (entry.name !== undefined && CLOSURE_NAME.test(entry.name)
+    ? `ours`
+    : oursIfLocatedCategory(entry))
+
+/**
+ * Categorizes the code the profiler was started in (`main()`), which it names
+ * without a function, and the extension's own functions that end a profile.
+ *
+ * Neither has a location, unlike a method of the program with the same name.
+ */
+export const phpProfilerCategory = (
+  { name, location }: DeepReadonly<ProfileEntry>,
+  disableFunctions: ReadonlySet<string>,
+): FunctionCategory | undefined => {
+  if (location || name === undefined) {
+    return undefined
+  }
+  if (disableFunctions.has(name)) {
+    return `native`
+  }
+  return name === `main()` ? `ours` : undefined
+}
+
+/**
+ * Categorizes a function or a method that PHP or an extension it bundles
+ * implements.
+ *
+ * PHP forbids a program from declaring a function or a class that exists, so a
+ * program's own takes one of these names only where the PHP running it lacks the
+ * extension or predates the function (a polyfill of `array_find`).
+ */
+const builtinCategory: CategoryRule = ({ name, location }) => {
+  if (name === undefined) {
+    return undefined
+  }
+  const source = location && logicalReferenceName(location)
+  const isBuiltin = location
+    ? source !== undefined &&
+      (PHP_CLASSES.has(source) || PHP_FUNCTIONS.has(`${source}\\${name}`))
+    : PHP_FUNCTIONS.has(name)
+  return isBuiltin ? `stdlib` : undefined
+}
+
+/** Every closure's name, such as `{closure}` before PHP 8.4. */
+const CLOSURE_NAME = /^\{closure\b/u
 
 /**
  * A frame located by its declaring class or namespace instead of a file never

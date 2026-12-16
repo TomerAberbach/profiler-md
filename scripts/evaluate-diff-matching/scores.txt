@@ -71,10 +71,14 @@ julia.pprof-jl.alloc.pprof	112	112	113	112	100.0%	100.0%
 julia.pprof-jl.cpu.pprof	271	271	274	271	100.0%	100.0%
 julia.pprof-jl.wall.pprof	279	279	280	279	100.0%	100.0%
 nix.nix.collapsed	1333	1325	1344	1325	99.8%	100.0%
-php.excimer.wall-maxdepth-16.collapsed	166	166	166	166	100.0%	100.0%
+php.excimer.wall-maxdepth-16.collapsed	74	74	74	74	100.0%	100.0%
 php.excimer.wall-maxdepth-16.speedscope.json	74	74	74	74	100.0%	100.0%
-php.excimer.wall.collapsed	165	165	166	165	100.0%	100.0%
+php.excimer.wall.collapsed	70	70	71	70	100.0%	100.0%
 php.excimer.wall.speedscope.json	70	70	70	70	100.0%	100.0%
+php.tideways.alloc.xhprof	348	348	350	348	100.0%	99.9%
+php.tideways.xhprof	348	348	350	348	100.0%	100.0%
+php.xhprof.sampled.xhprof	61	61	63	61	100.0%	100.0%
+php.xhprof.xhprof	349	349	352	349	100.0%	100.0%
 python.cprofile.pstats	1535	1535	1535	1535	100.0%	100.0%
 python.memray.aggregated.memray.bin	621	621	621	621	100.0%	100.0%
 python.memray.memray.bin	617	617	617	617	100.0%	100.0%

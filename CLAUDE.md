@@ -53,6 +53,10 @@ pnpm update-readme        # from src/cli/help.ts, src/languages.ts, and `--help`
 pnpm update-demo          # assets/demo.gif from assets/demo.tape (requires vhs and gifsicle)
 pnpm update-diff-matching # scores of how diffs pair entities, and their ground truth when it is out of date
 
+# Regenerate the names PHP bundles, after a PHP release. Pass the php-src
+# directories the script's doc comment describes, because the output replaces the list
+pnpm update-php-builtins ./php-src-8.0.0 ./php-src-8.0.30
+
 # Run the CLI from source (Node runs the TypeScript directly)
 node src/cli/index.ts ./examples/input/javascript.node.base.cpuprofile
 

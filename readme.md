@@ -296,14 +296,14 @@ Formats:
   ghc-json-profile, hotspot-gc-log, hprof, jfr, jsc-heap-snapshot, massif,
   memray, nettrace, perf, pprof, pstats, sample, speedscope, stackprof, systing,
   trace-event, v8-cpu-profile, v8-heap-profile, v8-heap-snapshot,
-  webkit-timeline-recording
+  webkit-timeline-recording, xhprof
 
 Origins:
   async-profiler, bun, chrome, clang, cprofile, deno, dhat-rs, dotnet-gcdump,
   dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, memray,
   nix, node, node-pprof, perf, pprof-jl, pprof-rs, profile, profile-jl, py-spy,
   pyinstrument, rbspy, safari, sample, samply, simpleperf, stackprof, systing,
-  tachyon, tsc, unknown, valgrind, vernier, wasmtime, yappi
+  tachyon, tideways, tsc, unknown, valgrind, vernier, wasmtime, xhprof, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -431,7 +431,7 @@ generate and read it.
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/julia.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/julia/julia-original.svg" alt="Julia" width="40" height="40" /><br /><b>Julia</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/v8-heap-snapshot.md">V8&nbsp;heap&nbsp;snapshot</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/nix.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nixos/nixos-original.svg" alt="Nix" width="40" height="40" /><br /><b>Nix</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="40" height="40" /><br /><b>PHP</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="40" height="40" /><br /><b>PHP</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/xhprof.md">XHProf</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="40" height="40" /><br /><b>Python</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/memray.md">memray</a> · <a href="docs/formats/pstats.md">pstats</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
 </tr>
 <tr>
@@ -448,7 +448,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 189 examples</b></summary>
+<summary><b>Browse 193 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -593,10 +593,14 @@ the diff between them.
 <tr><td>pprof-jl wall</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/julia.pprof-jl.wall.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.wall.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.wall.diff.pprof.md">diff</a></td></tr>
 <tr><td>Profile</td><td><a href="docs/formats/v8-heap-snapshot.md">V8&nbsp;heap&nbsp;snapshot</a></td><td><a href="examples/output/julia.profile-jl.base.heapsnapshot.md">base</a>&nbsp;·&nbsp;<a href="examples/output/julia.profile-jl.current.heapsnapshot.md">current</a>&nbsp;·&nbsp;<a href="examples/output/julia.profile-jl.diff.heapsnapshot.md">diff</a></td></tr>
 <tr><td rowspan="1" align="center"><a href="docs/languages/nix.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nixos/nixos-original.svg" alt="Nix" width="32" height="32" /><br /><sub><b>Nix</b></sub></a></td><td>Nix</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/nix.nix.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/nix.nix.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/nix.nix.diff.collapsed.md">diff</a></td></tr>
-<tr><td rowspan="4" align="center"><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="32" height="32" /><br /><sub><b>PHP</b></sub></a></td><td>Excimer wall</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.diff.collapsed.md">diff</a></td></tr>
+<tr><td rowspan="8" align="center"><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="32" height="32" /><br /><sub><b>PHP</b></sub></a></td><td>Excimer wall</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Excimer wall (max depth 16)</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall-maxdepth-16.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Excimer wall</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/php.excimer.wall.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>Excimer wall (max depth 16)</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/php.excimer.wall-maxdepth-16.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.diff.speedscope.json.md">diff</a></td></tr>
+<tr><td>Tideways XHProf</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.tideways.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.diff.xhprof.md">diff</a></td></tr>
+<tr><td>Tideways XHProf alloc</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.tideways.alloc.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.alloc.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.tideways.alloc.diff.xhprof.md">diff</a></td></tr>
+<tr><td>XHProf</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.xhprof.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.diff.xhprof.md">diff</a></td></tr>
+<tr><td>XHProf sampled</td><td><a href="docs/formats/xhprof.md">XHProf</a></td><td><a href="examples/output/php.xhprof.sampled.base.xhprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.sampled.current.xhprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.xhprof.sampled.diff.xhprof.md">diff</a></td></tr>
 <tr><td rowspan="26" align="center"><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="32" height="32" /><br /><sub><b>Python</b></sub></a></td><td>py-spy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy function</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.function.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.function.diff.collapsed.md">diff</a></td></tr>
 <tr><td>py-spy native</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/python.py-spy.native.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.py-spy.native.diff.collapsed.md">diff</a></td></tr>

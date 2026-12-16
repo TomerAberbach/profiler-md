@@ -25,6 +25,7 @@ import { v8CpuProfileFormatSpec } from './v8/cpu-profile/index.ts'
 import { v8HeapProfileFormatSpec } from './v8/heap-profile/index.ts'
 import { v8HeapSnapshotFormatSpec } from './v8/heap-snapshot/index.ts'
 import { webkitTimelineRecordingFormatSpec } from './webkit-timeline-recording/index.ts'
+import { xhprofFormatSpec } from './xhprof/index.ts'
 
 /**
  * Every supported format's spec, in the order detection tries them.
@@ -61,6 +62,7 @@ export const formatSpecs = [
   v8HeapProfileFormatSpec,
   v8HeapSnapshotFormatSpec,
   webkitTimelineRecordingFormatSpec,
+  xhprofFormatSpec,
 ] as const satisfies readonly FormatSpec[]
 
 export type RegisteredFormatSpec = (typeof formatSpecs)[number]
