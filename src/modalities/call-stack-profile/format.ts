@@ -425,19 +425,15 @@ const TOTAL_CALLERS: Neighbors<AggregatedCallStackProfileFunction> = {
   entity: `Caller`,
   caveat: TOTAL_CAVEAT,
   rowsOf: (func, measure) =>
-    func.callerIdToMetrics.entries().map(([id, { caller }]) => {
-      // The caller's callee metrics aggregate the same frame pairs.
-      const metrics = caller.calleeIdToMetrics.get(func.id)!
-      return [
-        id,
-        {
-          func: caller,
-          value: totalValueOf(measure, metrics),
-          count: metrics.totalCount,
-          total: totalValueOf(measure, func),
-        },
-      ]
-    }),
+    func.callerIdToMetrics.entries().map(([id, metrics]) => [
+      id,
+      {
+        func: metrics.caller,
+        value: totalValueOf(measure, metrics),
+        count: metrics.totalCount,
+        total: totalValueOf(measure, func),
+      },
+    ]),
 }
 
 const CALLEES: Neighbors<AggregatedCallStackProfileFunction> = {

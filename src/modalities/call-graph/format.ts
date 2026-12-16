@@ -29,7 +29,7 @@ import { formatMeasures, formatViewTitle, resolveViewFilter } from '../view.ts'
 import type { View } from '../view.ts'
 import type {
   AggregatedCallGraph,
-  AggregatedCallGraphArcMetrics,
+  AggregatedCallGraphArc,
   AggregatedCallGraphFunction,
 } from './aggregate.ts'
 import { currentCallGraph } from './diff.ts'
@@ -151,10 +151,7 @@ const callerRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
 ) =>
   func.callerIdToMetrics
     .entries()
-    .map(([id, { caller, ...metrics }]) => [
-      id,
-      arcRowOf(func, caller, metrics, measure),
-    ])
+    .map(([id, arc]) => [id, arcRowOf(func, arc.caller, arc, measure)])
 
 const calleeRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
   func,
@@ -162,27 +159,19 @@ const calleeRowsOf: Neighbors<AggregatedCallGraphFunction>[`rowsOf`] = (
 ) =>
   func.calleeIdToMetrics
     .entries()
-    .map(([id, { callee, ...metrics }]) => [
-      id,
-      arcRowOf(func, callee, metrics, measure),
-    ])
+    .map(([id, arc]) => [id, arcRowOf(func, arc.callee, arc, measure)])
 
 const arcRowOf = (
   func: AggregatedCallGraphFunction,
   neighbor: AggregatedCallGraphFunction,
-  {
-    callCount,
-    lacksCost,
-    mayOvercount,
-    totalValues,
-  }: AggregatedCallGraphArcMetrics,
+  arc: AggregatedCallGraphArc,
   measure: Measure,
 ): NeighborRow<AggregatedCallGraphFunction> => ({
   func: neighbor,
-  value: totalValueOf(measure, { totalValues }),
-  count: callCount,
-  lacksCost,
-  mayOvercount: mayOvercount || func.mayOvercountTotal,
+  value: totalValueOf(measure, arc),
+  count: arc.callCount,
+  lacksCost: arc.lacksCost,
+  mayOvercount: arc.mayOvercount || func.mayOvercountTotal,
   total: totalValueOf(measure, func),
 })
 
