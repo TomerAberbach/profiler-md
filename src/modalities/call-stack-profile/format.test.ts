@@ -10,6 +10,7 @@ import {
   categoryTables,
   expectLogs,
   linesTables,
+  openingParagraphs,
   paragraphsUnderTitle,
   profileTitles,
   rankingTables,
@@ -20,12 +21,14 @@ import { countMetricOf } from '../metric.ts'
 import type { Metric } from '../metric.ts'
 import {
   BYTES_METRIC,
+  CALLS,
   INTERRUPTIBLE_SLEEPS_METRIC,
   MEGABYTES_METRIC,
   MICROSECONDS_METRIC,
   MILLISECONDS_METRIC,
   parseMetric,
   RETAINED_HEAP_METRIC,
+  SAMPLES,
 } from '../metrics.ts'
 import {
   callStackProfileDiffToMd,
@@ -854,6 +857,51 @@ describe(`formatCallStackProfile`, () => {
     ])
   })
 
+  test.each([
+    {
+      scenario: `a count beside the metric`,
+      metrics: [MICROSECONDS_METRIC],
+      countMetric: CALLS,
+      heading: `Total time`,
+      expected: `Functions with the most time spent within the function and its callees. Every value includes callees.`,
+    },
+    {
+      scenario: `a metric with no count`,
+      metrics: [MICROSECONDS_METRIC],
+      countMetric: null,
+      heading: `Total time`,
+      expected: `Functions with the most time spent within the function and its callees.`,
+    },
+    {
+      scenario: `a count with no metric`,
+      metrics: [],
+      countMetric: CALLS,
+      heading: `Total calls`,
+      expected: `Functions with the most calls recorded within the function and its callees.`,
+    },
+  ])(
+    `states that every total includes callees only where a count is beside the metric: $scenario`,
+    ({ metrics, countMetric, heading, expected }) => {
+      const profile = makeAggregatedCallStackProfile(
+        metrics,
+        [
+          {
+            name: `funcA`,
+            url: `file:///project/src/a.ts`,
+            selfCount: 5,
+            selfValues: metrics.map(() => 300),
+          },
+        ],
+        undefined,
+        countMetric,
+      )
+
+      const md = callStackProfileToMd(profile)
+
+      expect(openingParagraphs(md, heading)).toStrictEqual([expected])
+    },
+  )
+
   test(`omits the count column and the rate when the counts measure nothing`, () => {
     const profile = makeAggregatedCallStackProfile(
       [MICROSECONDS_METRIC],
@@ -1069,6 +1117,37 @@ describe(`formatCallStackProfile of a diff`, () => {
       ],
     ])
   })
+
+  test.each([
+    {
+      scenario: `a count beside the metric`,
+      countMetric: SAMPLES,
+      expected: [`Every value includes callees.`],
+    },
+    { scenario: `a metric with no count`, countMetric: null, expected: [] },
+  ])(
+    `states above the changes and their breakdowns that every total includes callees only where a count is beside the metric: $scenario`,
+    ({ countMetric, expected }) => {
+      const profileOf = (selfCount: number) =>
+        makeAggregatedCallStackProfile(
+          [MICROSECONDS_METRIC],
+          [
+            {
+              name: `funcA`,
+              url: `file:///project/src/a.ts`,
+              selfCount,
+              selfValues: [selfCount * 20],
+            },
+          ],
+          undefined,
+          countMetric,
+        )
+
+      const md = callStackProfileDiffToMd(profileOf(5), profileOf(10))
+
+      expect(openingParagraphs(md, `Total time`)).toStrictEqual(expected)
+    },
+  )
 
   test(`states an unchanged total once, with no change`, () => {
     const profile = makeAggregatedCallStackProfile(

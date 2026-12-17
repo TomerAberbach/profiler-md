@@ -41,6 +41,12 @@ type RankingSection<Entity> = {
 
   /** {@link description} for a single entity, where the two differ. */
   singularDescription?: Phrase
+
+  /**
+   * A sentence about every value the section shows, including in its
+   * breakdowns.
+   */
+  valuesSentence?: Phrase
   improvement: MetricImprovement
 
   /** The categories with a ranking of their own. */
@@ -98,6 +104,7 @@ const formatLargestValues = <Entity>(
     title,
     nouns,
     description,
+    valuesSentence,
     categories = [],
     selfValueNoun = ``,
     formatEntities,
@@ -112,9 +119,12 @@ const formatLargestValues = <Entity>(
   )
   const formatRanked = (ranked: ChangedEntity<Entity>[]) =>
     formatEntities(entitiesOf(ranked), shownEntities)
+  const sentence = rankingSentence(nouns.plural, description)
   return section({
     title,
-    intro: paragraph(rankingSentence(nouns.plural, description)),
+    intro: paragraph(
+      valuesSentence ? phrasing`${sentence} ${valuesSentence}` : sentence,
+    ),
     children: [
       formatOverall(ranking, formatRanked),
       section({
@@ -141,6 +151,7 @@ const formatLargestChanges = <Entity>(
     nouns,
     description,
     singularDescription = description,
+    valuesSentence,
     improvement,
     categories = [],
     selfValueNoun = ``,
@@ -177,6 +188,8 @@ const formatLargestChanges = <Entity>(
     formatEntities(entitiesOf(ranked), shownEntities)
   return section({
     title,
+    // Above the partitions, because the breakdowns are their siblings.
+    intro: valuesSentence ? paragraph(valuesSentence) : [],
     children: [
       partitions.map(({ change, title, ranking }) => {
         const sentence = diffRankingSentence(nouns.plural, change, description)

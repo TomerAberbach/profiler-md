@@ -139,6 +139,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -575,6 +577,8 @@ Callers with the largest change in contribution to each function's self size. In
 |  +0.6% | +32 B | 0.6% | 5.13 KiB → 5.16 KiB |      1 | `ZSTD_createCCtx_advanced` | `./lib/compress/zstd_compress.c` |
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

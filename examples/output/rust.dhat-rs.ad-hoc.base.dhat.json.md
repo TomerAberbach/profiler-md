@@ -84,7 +84,7 @@ Callers with the largest contribution to each function's self units. Inlining ca
 
 ### Total units
 
-Functions with the most units recorded within the function and its callees.
+Functions with the most units recorded within the function and its callees. Every value includes callees.
 
 |      % |   Units | Events | Function                                                                                            | Location                                  |
 | -----: | ------: | -----: | --------------------------------------------------------------------------------------------------- | ----------------------------------------- |

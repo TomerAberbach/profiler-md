@@ -79,6 +79,12 @@ export type MeasureRow = {
   total: number
 }
 
+/** Whether {@link measureColumns} shows a count column after the metric's. */
+export const showsCountBesideMetric = ({
+  type,
+  countMetric,
+}: MeasureColumns): boolean => type === `metric` && countMetric !== null
+
 /**
  * The count is the primary column when the measure ranks by it, and the metric
  * value column is dropped there because the two would repeat one number.

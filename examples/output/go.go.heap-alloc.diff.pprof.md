@@ -547,6 +547,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -1381,6 +1383,8 @@ Callers with the largest change in contribution to each function's self size. In
 | removed | -12.164 KiB | 100.0% → 0.0% | 12.2 KiB → 0 B | 111 → 0 | `encoding/json.(*decodeState).valueInterface` | `/nix/store/7ycp8j45iay38g9mjaxmy4jhwdsrb47y-go-1.26.3/share/go/src/encoding/json/decode.go:1035` |
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

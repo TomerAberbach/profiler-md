@@ -676,6 +676,8 @@ Callers with the largest change in contribution to each function's self time. In
 
 ### Total time
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in time blocked within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.
@@ -1458,6 +1460,8 @@ Callers with the largest change in contribution to each function's self time. In
 | -41.2% | -213.96ms | 16.4% → 15.7% | 519.7ms → 305.8ms | 15 → 16 | `park(Object)`            | `java.util.concurrent.locks.LockSupport` |
 
 ### Total time
+
+Every value includes callees.
 
 #### Regressions
 

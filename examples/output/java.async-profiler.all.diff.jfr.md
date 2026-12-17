@@ -5715,6 +5715,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -7246,6 +7248,8 @@ Callers with the largest change in contribution to each function's self time. In
 | -10.7% | -1.42µs | 100.0% | 13.3µs → 11.9µs |           1 | `newDirectoryStream(Path, DirectoryStream$Filter)` | `sun.nio.fs.UnixFileSystemProvider` |
 
 ### Total time
+
+Every value includes callees.
 
 #### Regressions
 

@@ -37,6 +37,8 @@ No function differed in bytes allocated within the function body, excluding call
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees.

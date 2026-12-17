@@ -82,6 +82,8 @@ Callers with the largest change in contribution to each function's self units. I
 
 ### Total units
 
+Every value includes callees.
+
 #### Increases
 
 Functions with the largest increase in units recorded within the function and its callees. Categories account for at least 1.0% of self units on the base or the current side.

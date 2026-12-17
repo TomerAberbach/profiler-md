@@ -650,7 +650,7 @@ Callers with the largest contribution to each function's self time. Inlining can
 
 ### Total time
 
-Functions with the most wall time spent within the function and its callees.
+Functions with the most wall time spent within the function and its callees. Every value includes callees.
 
 |     % |  Time | Wall clock samples | Function                                 | Location                                                                                       |
 | ----: | ----: | -----------------: | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
