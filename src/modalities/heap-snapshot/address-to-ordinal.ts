@@ -27,6 +27,10 @@ export class AddressToOrdinal {
   public set(address: number, ordinal: number): void {
     let slot = hashAddress(address) & this.#mask
     while (this.#addresses[slot] !== 0) {
+      if (this.#addresses[slot] === address) {
+        this.#ordinals[slot] = ordinal
+        return
+      }
       slot = (slot + 1) & this.#mask
     }
 
@@ -75,5 +79,7 @@ export class AddressToOrdinal {
 const hashAddress = (address: number): number => {
   const low = address >>> 0
   const high = (address / 0x1_00_00_00_00) >>> 0
-  return (Math.imul(low ^ high, 0x9e_37_79_b1) >>> 0) ^ (low >>> 16)
+  let hash = Math.imul(low, 0x9e_37_79_b1) ^ Math.imul(high, 0x85_eb_ca_77)
+  hash = Math.imul(hash ^ (hash >>> 15), 0xc2_b2_ae_3d)
+  return hash ^ (hash >>> 16)
 }
