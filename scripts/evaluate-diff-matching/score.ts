@@ -22,8 +22,6 @@ export type Evaluation = {
    * scored against the current lines the ground truth maps them to.
    */
   lines: Scores
-
-  milliseconds: number
 }
 
 /**
@@ -34,7 +32,6 @@ export type Scores = { count: Score; weight: Score }
 
 type Score = {
   expected: number
-  found: number
   predicted: number
   correct: number
 }
@@ -55,14 +52,13 @@ export const evaluate = (
   positionMap: PositionMap,
   sourceReferenceMap?: SourceReferenceMap,
 ): Evaluation => {
-  const start = performance.now()
   const diffs = matchDiffedInputEntries(
     base,
     current,
     ({ functions }): Func[] => functions,
     options,
   )
-  const evaluation = emptyEvaluation(performance.now() - start)
+  const evaluation = emptyEvaluation()
   const currentByPosition = functionsByPosition(current)
   const currentBySourceReference =
     sourceReferenceMap && functionsBySourceReference(current, options)
@@ -206,11 +202,10 @@ const hasInlinedLine = (
       lineToMetrics.has(line),
   )
 
-export const emptyEvaluation = (milliseconds = 0): Evaluation => ({
+export const emptyEvaluation = (): Evaluation => ({
   all: emptyScores(),
   byPosition: emptyScores(),
   lines: emptyScores(),
-  milliseconds,
 })
 
 const emptyScores = (): Scores => ({
@@ -220,7 +215,6 @@ const emptyScores = (): Scores => ({
 
 const emptyScore = (): Score => ({
   expected: 0,
-  found: 0,
   predicted: 0,
   correct: 0,
 })
@@ -293,9 +287,6 @@ export const addOutcome = (
   ] as const) {
     if (hasExpected) {
       score.expected += amount
-      if (correct) {
-        score.found += amount
-      }
     }
     if (predicted) {
       score.predicted += amount
@@ -319,15 +310,11 @@ export const addEvaluation = (
   }
 }
 
-export const mergeEvaluation = (
-  into: Evaluation,
-  evaluation: Evaluation,
-): void => {
+const mergeEvaluation = (into: Evaluation, evaluation: Evaluation): void => {
   for (const scores of [`all`, `byPosition`, `lines`] as const) {
     addScore(into[scores].count, evaluation[scores].count)
     addScore(into[scores].weight, evaluation[scores].weight)
   }
-  into.milliseconds += evaluation.milliseconds
 }
 
 const addScore = (into: Score, score: Score): void => {

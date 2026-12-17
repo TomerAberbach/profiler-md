@@ -216,21 +216,3 @@ export const readGroundTruth = (): GroundTruth =>
   existsSync(GROUND_TRUTH_PATH)
     ? (JSON.parse(readFileSync(GROUND_TRUTH_PATH, `utf8`)) as GroundTruth)
     : {}
-
-/** Throws when the project's ground truth is for versions other than its pins. */
-export const groundTruthOf = (
-  groundTruth: GroundTruth,
-  project: UpgradedProject,
-): GroundTruth[string] => {
-  const entry = groundTruth[project.name]
-  const versions = versionsOf(project)
-  if (
-    entry?.versions.base !== versions.base ||
-    entry.versions.current !== versions.current
-  ) {
-    throw new Error(
-      `${GROUND_TRUTH_PATH} is out of date for ${project.name}, got: ${JSON.stringify(entry?.versions)}\n  hint: ${UPDATE_HINT}`,
-    )
-  }
-  return entry
-}

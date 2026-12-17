@@ -92,14 +92,13 @@ import { committedPairs } from './inputs.ts'
 import type { EditOptions } from './pair.ts'
 import { evaluatePairs } from './pairs.ts'
 import { addEvaluation } from './score.ts'
-import { scoreProblems, updateScores } from './scores.ts'
-import { printTable } from './table.ts'
+import { formatScores, scoreProblems, updateScores } from './scores.ts'
 import type {
   GroundTruthName,
   GroupsName,
   ScoreTable,
   ScoreTables,
-} from './table.ts'
+} from './scores.ts'
 
 const main = async (): Promise<void> => {
   const command = parseCommand()
@@ -114,7 +113,7 @@ const main = async (): Promise<void> => {
       await updateStale()
       break
     case `print`:
-      printScores(await scoreCurrentPairs(command.scoringOptions))
+      console.log(formatScores(await scoreCurrentPairs(command.scoringOptions)))
   }
 }
 
@@ -183,12 +182,6 @@ const updateStale = async (): Promise<void> => {
     await updateAll()
   } else {
     updateScores(tables)
-  }
-}
-
-const printScores = (tables: ScoreTables): void => {
-  for (const [name, { rows, entities }] of Object.entries(tables)) {
-    printTable(name, rows, entities)
   }
 }
 

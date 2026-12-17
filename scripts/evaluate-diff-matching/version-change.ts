@@ -1,10 +1,5 @@
 import type { AggregatedHeapSnapshot } from '../../src/modalities/heap-snapshot/aggregate.ts'
 import { mapPosition } from './file-diff.ts'
-import {
-  GROUND_TRUTH_PATH,
-  groundTruthOf,
-  UPDATE_HINT,
-} from './ground-truth.ts'
 import type { GroundTruth } from './ground-truth.ts'
 import { locatedEntitiesOf } from './inputs.ts'
 import type { FunctionInput } from './inputs.ts'
@@ -20,6 +15,8 @@ import {
  * and any other position to itself, and maps each source reference the same
  * way. Returns `undefined` when no located base entity is in an upgraded
  * project, so the example pair profiles the same code.
+ *
+ * {@link groundTruth} must have the diff of every file the base profiles.
  */
 export const versionChangeMap = (
   base: FunctionInput | AggregatedHeapSnapshot,
@@ -66,12 +63,7 @@ export const versionChangeMap = (
         return currentFile && position
       }
       const { project, path } = currentFile.upgradedFile
-      const diff = groundTruthOf(groundTruth, project).files[path]
-      if (!diff) {
-        throw new Error(
-          `${GROUND_TRUTH_PATH} has no file diff of ${project.name} file ${path}\n  hint: ${UPDATE_HINT}`,
-        )
-      }
+      const diff = groundTruth[project.name]!.files[path]!
       const mapped = mapPosition(diff, position)
       return (
         mapped && { sourceReference: currentFile.sourceReference, ...mapped }

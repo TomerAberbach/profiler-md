@@ -14,8 +14,8 @@ import {
 import type { RetainerGroupInput } from './retainer-groups.ts'
 import { evaluate } from './score.ts'
 import type { Evaluation } from './score.ts'
+import type { GroupsName, TableName } from './scores.ts'
 import { applySyntheticEdit } from './synthetic-edits.ts'
-import type { GroupsName, TableName } from './table.ts'
 import { versionChangeMap } from './version-change.ts'
 
 export type EditOptions = { edits: number; seed: number }

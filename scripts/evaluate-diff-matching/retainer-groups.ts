@@ -123,9 +123,8 @@ export const evaluateRetainerGroups = (
     editedSourceReference?: string
   },
 ): Evaluation => {
-  const start = performance.now()
   const setDiffs = matchSets(input, options)
-  const evaluation = emptyEvaluation(performance.now() - start)
+  const evaluation = emptyEvaluation()
 
   const groupKey = (
     group: DiffedNodeGroup,
