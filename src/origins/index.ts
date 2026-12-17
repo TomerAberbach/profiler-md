@@ -3,6 +3,7 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { Metric } from '../modalities/metric.ts'
+import type { TraceEvent, TraceReading } from '../modalities/trace/type.ts'
 import type { ProfileEntry, ProfileToMdContext } from '../options.ts'
 import type { OriginSpec } from './spec.ts'
 import { originSpecs } from './specs/index.ts'
@@ -54,7 +55,7 @@ const originSourceKey = (
 /**
  * Resolves an input to the origin the caller specified, or else the one a
  * parser's origin hint names. Without either, it resolves to the
- * highest-priority origin with a marker entry among the added entries, or to
+ * highest-priority origin with a marker among the added entries and events, or to
  * the format's fallback origin when none match.
  */
 export class OriginDetector {
@@ -128,14 +129,60 @@ export class OriginDetector {
       if (!this.#candidates[index]!.isMarkerEntry(entry)) {
         continue
       }
-      this.#match = { type: `marker`, index, entry }
+      this.#match = { type: `marker`, index, marker: { type: `entry`, entry } }
       return this.decided
     }
     return false
   }
 
   /**
-   * A hint outranks every marker entry, because it is the writer identifying
+   * Reads {@link events} only where an origin that marks events could outrank
+   * the match so far, because a trace can be large and its events lazily parsed.
+   */
+  public addTraceEvents(
+    events: Iterable<DeepReadonly<TraceEvent | TraceReading>>,
+  ): void {
+    if (this.decided) {
+      return
+    }
+    const markers: {
+      index: number
+      isMarkerTraceEvent: NonNullable<OriginSpec[`isMarkerTraceEvent`]>
+    }[] = []
+    const outranking = this.#candidates.slice(0, matchedIndex(this.#match))
+    for (const [index, { isMarkerTraceEvent }] of outranking.entries()) {
+      if (isMarkerTraceEvent) {
+        markers.push({ index, isMarkerTraceEvent })
+      }
+    }
+    if (markers.length === 0) {
+      return
+    }
+
+    for (const event of events) {
+      if (event.type === `reading`) {
+        continue
+      }
+      const position = markers.findIndex(marker =>
+        marker.isMarkerTraceEvent(event),
+      )
+      if (position === -1) {
+        continue
+      }
+      this.#match = {
+        type: `marker`,
+        index: markers[position]!.index,
+        marker: { type: `event`, event },
+      }
+      if (position === 0) {
+        return
+      }
+      markers.length = position
+    }
+  }
+
+  /**
+   * A hint outranks every marker, because it is the writer identifying
    * itself. A specified origin and an earlier hint ignore it, and so does a
    * hint no candidate for the format accepts.
    */
@@ -181,7 +228,7 @@ export class OriginDetector {
       case `fallback`:
         return { type: match.type }
       case `marker`:
-        return { type: match.type, entry: match.entry }
+        return { type: match.type, marker: match.marker }
     }
   }
 
@@ -193,18 +240,23 @@ export class OriginDetector {
 
 export type OriginEvidence =
   | { type: `specified` }
-  | { type: `marker`; entry: DeepReadonly<ProfileEntry> }
+  | { type: `marker`; marker: OriginMarker }
   | { type: `hint` }
   | { type: `fallback` }
+
+/** What marked an input as an origin's. */
+export type OriginMarker =
+  | { type: `entry`; entry: DeepReadonly<ProfileEntry> }
+  | { type: `event`; event: DeepReadonly<TraceEvent> }
 
 type OriginMatch =
   | { type: `specified`; origin: Origin }
   | { type: `hint`; origin: Origin }
-  | { type: `marker`; index: number; entry: DeepReadonly<ProfileEntry> }
+  | { type: `marker`; index: number; marker: OriginMarker }
   | { type: `fallback` }
 
 /**
- * Returns `Infinity` when no marker entry matched yet, so any candidate
+ * Returns `Infinity` when no marker matched yet, so any candidate
  * outranks it.
  */
 const matchedIndex = (match: OriginMatch): number =>

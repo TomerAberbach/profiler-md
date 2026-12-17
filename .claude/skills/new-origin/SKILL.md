@@ -30,6 +30,9 @@ $ARGUMENTS
      have the format's parser set the parsed input's `originHint`: the writer's
      name as the metadata states it, or the origin's ID where the metadata
      identifies the writer by its structure
+   - `isMarkerTraceEvent`: for a trace, when an event contains something only
+     the profiler writes (e.g. an argument's key). Prefer it to a check in the
+     parser
    - `isOriginHint`: when the writer's name differs from the origin's ID (e.g.
      `py-spy@0.4.0` or `clang-19`), accept it here, checking the `format` param
      where the writer names itself in several formats
