@@ -1,5 +1,4 @@
-import { createWriteStream } from 'node:fs'
-import { access, constants, stat } from 'node:fs/promises'
+import { access, constants, stat, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { toOneLine } from '../helpers/format.ts'
 import type { NormalizedLogger } from '../logger.ts'
@@ -10,7 +9,7 @@ import {
   fileError,
   isClosedReaderError,
 } from './error.ts'
-import { openPager } from './pager.ts'
+import { writeToPager } from './pager.ts'
 
 export type WriteOutputOptions = {
   pager: boolean
@@ -22,10 +21,18 @@ export const writeOutput = async (
   outputPath: string,
   { pager, logger }: WriteOutputOptions,
 ): Promise<void> => {
-  const output = await openOutput(outputPath)
-  const pagerOutput =
-    pager && isTTYOutput(outputPath) ? await openPager(output, logger) : null
-  await (pagerOutput ?? output).write(text)
+  if (outputPath !== `-`) {
+    try {
+      await writeFile(outputPath, text)
+    } catch (error) {
+      throw fileError(`write`, outputPath, error)
+    }
+    return
+  }
+  if (pager && isTTYOutput(outputPath) && (await writeToPager(text, logger))) {
+    return
+  }
+  await writeToStdout(text)
 }
 
 export const isTTYOutput = (outputPath: string): boolean =>
@@ -65,46 +72,19 @@ export const checkOutputPath = async (outputPath: string): Promise<void> => {
   }
 }
 
-export type Output = {
-  write: (text: string) => Promise<void>
-}
-
-const openOutput = async (outputPath: string): Promise<Output> => {
-  if (outputPath === `-`) {
-    return {
-      write: text =>
-        new Promise((resolve, reject) => {
-          // A reader such as `head` can close the pipe before the write
-          // finishes, failing the write and emitting an `error` event that
-          // would otherwise go unhandled. A closed pipe is a normal exit.
-          const finish = (error?: NodeJS.ErrnoException | null) => {
-            if (!error || isClosedReaderError(error)) {
-              resolve()
-            } else {
-              reject(error)
-            }
-          }
-          process.stdout.on(`error`, finish)
-          // eslint-disable-next-line local/no-standard-stream-write -- this writes the Markdown output
-          process.stdout.write(text, finish)
-        }),
+const writeToStdout = (text: string): Promise<void> =>
+  new Promise((resolve, reject) => {
+    // A reader such as `head` can close the pipe before the write finishes,
+    // failing the write and emitting an `error` event that would otherwise go
+    // unhandled. A closed pipe is a normal exit.
+    const finish = (error?: NodeJS.ErrnoException | null) => {
+      if (!error || isClosedReaderError(error)) {
+        resolve()
+      } else {
+        reject(error)
+      }
     }
-  }
-
-  const stream = createWriteStream(outputPath)
-  await new Promise<void>((resolve, reject) => {
-    stream
-      .once(`open`, () => resolve())
-      .once(`error`, error => reject(fileError(`write`, outputPath, error)))
+    process.stdout.on(`error`, finish)
+    // eslint-disable-next-line local/no-standard-stream-write -- this writes the Markdown output
+    process.stdout.write(text, finish)
   })
-  return {
-    write: text =>
-      new Promise((resolve, reject) => {
-        stream.write(text, error =>
-          error
-            ? reject(fileError(`write`, outputPath, error))
-            : stream.end(resolve),
-        )
-      }),
-  }
-}

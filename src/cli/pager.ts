@@ -3,24 +3,21 @@ import type { ChildProcessByStdio } from 'node:child_process'
 import type { Writable } from 'node:stream'
 import type { NormalizedLogger } from '../logger.ts'
 import { isClosedReaderError } from './error.ts'
-import type { Output } from './output.ts'
 
 /**
- * Opens the user's pager, or `less`. Returns `null` when an empty `PAGER` opts
- * out of paging or no pager spawns.
- *
- * A pager that fails before it shows anything would lose the output, so the
- * returned output warns and writes to `fallback` when the pager exits with a
- * non-zero status.
+ * Writes the text to the user's pager, or `less`, and returns whether it showed
+ * the text once it quits. Returns false when an empty `PAGER` opts out of paging
+ * or no pager spawns, and warns too when the pager exits with a non-zero status,
+ * which it may do before showing anything.
  */
-export const openPager = async (
-  fallback: Output,
+export const writeToPager = async (
+  text: string,
   logger: NormalizedLogger,
-): Promise<Output | null> => {
+): Promise<boolean> => {
   const raw = process.env.PAGER
   // Explicit `PAGER=` opts out of paging entirely (matches git/systemctl).
   if (raw?.trim() === ``) {
-    return null
+    return false
   }
 
   if (process.platform === `win32`) {
@@ -32,21 +29,18 @@ export const openPager = async (
 
   const pager = await spawnPager(raw)
   if (!pager) {
-    return null
+    return false
   }
   const { command, child } = pager
 
-  return {
-    write: async text => {
-      const exitCode = await page(child, text)
-      if (exitCode !== 0 && exitCode !== null) {
-        logger.warn?.(
-          `pager ${command} exited with a non-zero status, got: ${exitCode}\n  hint: set PAGER to another pager, or pass --no-pager`,
-        )
-        await fallback.write(text)
-      }
-    },
+  const exitCode = await page(child, text)
+  if (exitCode !== 0 && exitCode !== null) {
+    logger.warn?.(
+      `pager ${command} exited with a non-zero status, got: ${exitCode}\n  hint: set PAGER to another pager, or pass --no-pager`,
+    )
+    return false
   }
+  return true
 }
 
 type PagerProcess = ChildProcessByStdio<Writable, null, null>
