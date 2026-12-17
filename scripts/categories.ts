@@ -1,10 +1,6 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { openInputAsBlob } from '../src/cli/input.ts'
-import { profileToMdAsync } from '../src/formats/index.ts'
-import type { DeepReadonly } from '../src/helpers/types.ts'
-import type { FunctionCategory } from '../src/modalities/category-sets.ts'
-import type { ProfileEntry } from '../src/options.ts'
+import { profileToMd } from '../src/formats/index.ts'
 import { defaultCategorizeFunctions } from '../src/options.ts'
 import { EXAMPLE_INPUT_DIRECTORY } from './helpers/example-inputs.ts'
 
@@ -15,101 +11,13 @@ import { EXAMPLE_INPUT_DIRECTORY } from './helpers/example-inputs.ts'
  * A category the rule matches names in is a category it changes. A rule meant
  * for one category that matches names in several is over-broad.
  */
-const reportRuleMatches = async (pattern: string): Promise<void> => {
-  const { categoryToNames, withoutFunctions, unparseable } =
-    await matchNamesByCategory(new RegExp(pattern, `u`))
-
+const reportRuleMatches = (pattern: string): void => {
+  const categoryToNames = matchNamesByCategory(new RegExp(pattern, `u`))
   const total = [...categoryToNames.values()].reduce(
     (count, names) => count + names.size,
     0,
   )
-  console.log(
-    `/${pattern}/ matches ${total} distinct function names, over every committed input but ${withoutFunctions.length + unparseable.length} (${withoutFunctions.length} with no function entries, ${unparseable.length} unparseable)\n`,
-  )
-  printMatchedNames(categoryToNames)
-}
-
-/**
- * The names {@link rule} matches in each category, plus the inputs that
- * contributed no names: those with no function entries, and those this build
- * can't parse.
- */
-const matchNamesByCategory = async (
-  rule: RegExp,
-): Promise<{
-  categoryToNames: Map<string, Set<string>>
-  withoutFunctions: string[]
-  unparseable: string[]
-}> => {
-  const categoryToNames = new Map<string, Set<string>>()
-  const withoutFunctions: string[] = []
-  const unparseable: string[] = []
-  for (const filename of readdirSync(EXAMPLE_INPUT_DIRECTORY)) {
-    try {
-      const categorized = await categorizeInput(
-        join(EXAMPLE_INPUT_DIRECTORY, filename),
-        (entries, categories) =>
-          recordMatchingNames(entries, categories, rule, categoryToNames),
-      )
-      if (!categorized) {
-        withoutFunctions.push(filename)
-      }
-    } catch {
-      unparseable.push(filename)
-    }
-  }
-  return { categoryToNames, withoutFunctions, unparseable }
-}
-
-/**
- * Converts the input at {@link path}, reporting the category of each of its
- * functions.
- *
- * Returns whether the input has function entries, which a heap snapshot lacks
- * because it records its own node categories.
- */
-const categorizeInput = async (
-  path: string,
-  onCategorized: (
-    entries: readonly DeepReadonly<ProfileEntry>[],
-    categories: readonly FunctionCategory[],
-  ) => void,
-): Promise<boolean> => {
-  let categorized = false
-  await profileToMdAsync(await openInputAsBlob(path), {
-    // The categorization option is the only place the pipeline exposes the
-    // entries.
-    categorizeFunctions: (entries, context) => {
-      const categories = defaultCategorizeFunctions(entries, context)
-      onCategorized(entries, categories)
-      categorized = true
-      return categories
-    },
-  })
-  return categorized
-}
-
-const recordMatchingNames = (
-  entries: readonly DeepReadonly<ProfileEntry>[],
-  categories: readonly FunctionCategory[],
-  rule: RegExp,
-  categoryToNames: Map<string, Set<string>>,
-): void => {
-  for (const [index, entry] of entries.entries()) {
-    if (entry.name === undefined || !rule.test(entry.name)) {
-      continue
-    }
-    const category = categories[index]!
-    let names = categoryToNames.get(category)
-    if (!names) {
-      names = new Set()
-      categoryToNames.set(category, names)
-    }
-    names.add(entry.name)
-  }
-}
-
-const printMatchedNames = (categoryToNames: Map<string, Set<string>>): void => {
+  console.log(`/${pattern}/ matches ${total} distinct function names\n`)
   for (const [category, names] of [...categoryToNames].sort(
     ([, names1], [, names2]) => names2.size - names1.size,
   )) {
@@ -123,9 +31,31 @@ const printMatchedNames = (categoryToNames: Map<string, Set<string>>): void => {
   }
 }
 
+const matchNamesByCategory = (rule: RegExp): Map<string, Set<string>> => {
+  const categoryToNames = new Map<string, Set<string>>()
+  for (const filename of readdirSync(EXAMPLE_INPUT_DIRECTORY)) {
+    profileToMd(readFileSync(join(EXAMPLE_INPUT_DIRECTORY, filename)), {
+      // The categorization option is the only place the pipeline exposes the
+      // entries.
+      categorizeFunctions: (entries, context) => {
+        const categories = defaultCategorizeFunctions(entries, context)
+        for (const [index, { name }] of entries.entries()) {
+          if (name !== undefined && rule.test(name)) {
+            const category = categories[index]!
+            const names = categoryToNames.get(category) ?? new Set()
+            categoryToNames.set(category, names.add(name))
+          }
+        }
+        return categories
+      },
+    })
+  }
+  return categoryToNames
+}
+
 const pattern = process.argv[2]
 if (pattern === undefined) {
   console.error(`usage: pnpm categories <pattern>`)
   process.exit(1)
 }
-await reportRuleMatches(pattern)
+reportRuleMatches(pattern)
