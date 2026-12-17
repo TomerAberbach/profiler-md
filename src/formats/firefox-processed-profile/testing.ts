@@ -1,5 +1,5 @@
 /** A frame, whose `func` and `file` identify its function. */
-export type FirefoxFrame = {
+type FirefoxFrame = {
   func: string
   file?: string
   funcLine?: number

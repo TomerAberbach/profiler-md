@@ -1,4 +1,4 @@
-import { isArray, isRecord } from '../../helpers/decode.ts'
+import { isRecord } from '../../helpers/decode.ts'
 
 export const matchesSysting = (bytes: Uint8Array): boolean => {
   // The signature is in the header line alone. The check verifies identity
@@ -11,11 +11,7 @@ export const matchesSysting = (bytes: Uint8Array): boolean => {
     return false
   }
 
-  return (
-    isRecord(json) &&
-    !isArray(json) &&
-    Number.isSafeInteger(json.systing_profile_export)
-  )
+  return isRecord(json) && Number.isSafeInteger(json.systing_profile_export)
 }
 
 // Decoding stops at the first newline, so detection stays cheap for

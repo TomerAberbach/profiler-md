@@ -697,7 +697,7 @@ const subRecordEnd = (
   body: number,
   recordEnd: number,
 ): number => {
-  const { bytes, view, idSize, typeSizes } = dump
+  const { idSize } = dump
   switch (tag) {
     case HPROF_GC_ROOT_UNKNOWN:
     case HPROF_GC_ROOT_STICKY_CLASS:
@@ -717,19 +717,15 @@ const subRecordEnd = (
     case HPROF_GC_INSTANCE_DUMP:
       return body + idSize * 2 + 8 > recordEnd
         ? Infinity
-        : body + idSize * 2 + 8 + view.getUint32(body + idSize * 2 + 4)
+        : body + idSize * 2 + 8 + dumpedObjectSize(dump, tag, body)
     case HPROF_GC_OBJECT_ARRAY_DUMP:
       return body + idSize + 8 > recordEnd
         ? Infinity
-        : body + idSize * 2 + 8 + view.getUint32(body + idSize + 4) * idSize
-    case HPROF_GC_PRIMITIVE_ARRAY_DUMP: {
-      if (body + idSize + 9 > recordEnd) {
-        return Infinity
-      }
-      const length = view.getUint32(body + idSize + 4)
-      const type = bytes[body + idSize + 8]!
-      return body + idSize + 9 + length * basicTypeSize(typeSizes, type)
-    }
+        : body + idSize * 2 + 8 + dumpedObjectSize(dump, tag, body)
+    case HPROF_GC_PRIMITIVE_ARRAY_DUMP:
+      return body + idSize + 9 > recordEnd
+        ? Infinity
+        : body + idSize + 9 + dumpedObjectSize(dump, tag, body)
     default:
       throw new FormatParseError(
         `unsupported heap dump sub-record tag, got: 0x${tag.toString(16).padStart(2, `0`)}`,
@@ -932,7 +928,7 @@ class NodeNames {
           this.#nodes.ordinalOf.get(readId(body + idSize + 8)),
         )
       default:
-        return `${primitiveTypeName(bytes[body + idSize + 8]!)}[]`
+        return `${PRIMITIVE_TYPE_NAMES.get(bytes[body + idSize + 8]!) ?? `(unknown)`}[]`
     }
   }
 
@@ -978,9 +974,6 @@ const PRIMITIVE_TYPE_NAMES: ReadonlyMap<number, string> = new Map([
   [TYPE_INT, `int`],
   [TYPE_LONG, `long`],
 ])
-
-const primitiveTypeName = (type: number): string =>
-  PRIMITIVE_TYPE_NAMES.get(type) ?? `(unknown)`
 
 /**
  * Converts a class name from the JVM's internal spelling to Java's, so that

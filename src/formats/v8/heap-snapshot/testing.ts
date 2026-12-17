@@ -35,15 +35,13 @@ export const makeV8Node = ({
   id,
   selfSize,
   edgeCount,
-  detachedness = 0,
 }: {
   type: number
   name: number
   id: number
   selfSize: number
   edgeCount: number
-  detachedness?: number
-}): number[] => [type, name, id, selfSize, edgeCount, detachedness]
+}): number[] => [type, name, id, selfSize, edgeCount, 0]
 
 export const makeV8Edge = ({
   type,

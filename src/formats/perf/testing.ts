@@ -27,7 +27,6 @@ type PerfEvent = {
   config?: number
   samplePeriod?: number
   sampleType?: number
-  readFormat?: number
   freq?: boolean
 
   /** The sample ids the event owns, which its samples are matched to. */
@@ -101,7 +100,6 @@ const SECTION_SIZE = 16
 export const sampleRecord = ({
   ip = 0,
   pid = 1,
-  tid = pid,
   time = 1,
   period = 1_000_000,
   callchain = [],
@@ -113,7 +111,6 @@ export const sampleRecord = ({
   /** The sampled address, or `null` for an event without `PERF_SAMPLE_IP`. */
   ip?: Address | null
   pid?: number
-  tid?: number
   time?: number
   period?: number
   callchain?: Address[]
@@ -137,7 +134,7 @@ export const sampleRecord = ({
       writer.address(ip)
     }
     writer.uint32(pid)
-    writer.uint32(tid)
+    writer.uint32(pid)
     writer.uint64(time)
     if (id !== undefined) {
       writer.uint64(id)
@@ -163,7 +160,6 @@ export const sampleRecord = ({
 /** Builds a `PERF_RECORD_MMAP2` naming the file mapped over a range. */
 export const mmapRecord = ({
   pid = 1,
-  tid = pid,
   start = 0,
   length = 0x1000,
   pageOffset = 0,
@@ -173,7 +169,6 @@ export const mmapRecord = ({
   id,
 }: {
   pid?: number
-  tid?: number
   start?: Address
   length?: number
   pageOffset?: number
@@ -184,7 +179,7 @@ export const mmapRecord = ({
 }): Uint8Array =>
   record(RECORD_MMAP2, misc, writer => {
     writer.uint32(pid)
-    writer.uint32(tid)
+    writer.uint32(pid)
     writer.address(start)
     writer.uint64(length)
     writer.uint64(pageOffset)
@@ -193,28 +188,26 @@ export const mmapRecord = ({
     writer.uint32(0)
     writer.uint32(0)
     writer.string(`${path}\0`, padded(path.length + 1))
-    trailer(writer, { pid, tid, time, id })
+    trailer(writer, { pid, time, id })
   })
 
 /** Builds a `PERF_RECORD_COMM`, optionally the one an `execve` writes. */
 export const commRecord = ({
   pid = 1,
-  tid = pid,
   comm = `workload`,
   exec = false,
   time = 1,
 }: {
   pid?: number
-  tid?: number
   comm?: string
   exec?: boolean
   time?: number
 } = {}): Uint8Array =>
   record(RECORD_COMM, exec ? USER_MISC + 0x2000 : USER_MISC, writer => {
     writer.uint32(pid)
-    writer.uint32(tid)
+    writer.uint32(pid)
     writer.string(`${comm}\0`, padded(comm.length + 1))
-    trailer(writer, { pid, tid, time })
+    trailer(writer, { pid, time })
   })
 
 /**
@@ -239,7 +232,7 @@ export const forkRecord = ({
     writer.uint32(pid)
     writer.uint32(parentPid)
     writer.uint64(time)
-    trailer(writer, { pid, tid: pid, time })
+    trailer(writer, { pid, time })
   })
 
 /**
@@ -380,7 +373,6 @@ const writeAttrs = (
     config = CPU_CLOCK,
     samplePeriod = 1_000_000,
     sampleType = SAMPLE_TYPE,
-    readFormat = 0,
     freq = true,
     ids = [],
   } of events) {
@@ -390,7 +382,7 @@ const writeAttrs = (
     writer.uint64(config)
     writer.uint64(samplePeriod)
     writer.uint64(sampleType)
-    writer.uint64(readFormat)
+    writer.uint64(0)
     writer.uint64((freq ? 0x400 : 0) + (sampleIdAll ? 0x4_00_00 : 0))
     writer.skipTo(start + ATTR_SIZE)
     writer.section(idOffset, ids.length * 8)
@@ -459,15 +451,10 @@ const padded = (length: number): number => Math.ceil(length / 8) * 8
  */
 const trailer = (
   writer: Writer,
-  {
-    pid,
-    tid,
-    time,
-    id,
-  }: { pid: number; tid: number; time: number; id?: number },
+  { pid, time, id }: { pid: number; time: number; id?: number },
 ): void => {
   writer.uint32(pid)
-  writer.uint32(tid)
+  writer.uint32(pid)
   writer.uint64(time)
   if (id !== undefined) {
     writer.uint64(id)

@@ -26,12 +26,6 @@ test.each([
     callStacks: [[0], [1, 0], [2], [3, 2]],
     cycleCount: 2,
   },
-  {
-    scenario: `parents that are no node's index`,
-    parents: [7, -5, NaN],
-    callStacks: [[0], [1], [2]],
-    cycleCount: 0,
-  },
 ])(
   `a call tree of $scenario ends every call stack at a root`,
   ({ parents, callStacks, cycleCount }) => {

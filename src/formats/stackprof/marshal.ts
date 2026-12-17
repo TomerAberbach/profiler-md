@@ -398,9 +398,6 @@ class MarshalReader {
    */
   #readInteger(): number {
     const first = (this.#cursor.uint8() << 24) >> 24
-    if (first === 0) {
-      return 0
-    }
     if (first > 4) {
       return first - 5
     }

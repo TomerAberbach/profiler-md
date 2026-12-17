@@ -213,7 +213,9 @@ class Eventlog {
       }
 
       const depth =
-        size > SAMPLE_STACK_DEPTH ? this.#sampleStackDepth(payload) : undefined
+        size > SAMPLE_STACK_DEPTH
+          ? this.#bytes[payload + SAMPLE_STACK_DEPTH]!
+          : undefined
       if (
         depth === undefined ||
         SAMPLE_STACK + depth * COST_CENTRE_ID_SIZE > size
@@ -224,7 +226,11 @@ class Eventlog {
       const frameIndices = new Array<number>(depth)
       for (let index = 0; index < depth; index++) {
         const frameIndex =
-          idToFrameIndex[this.#sampleCostCentreId(payload, index)]
+          idToFrameIndex[
+            this.#view.getUint32(
+              payload + SAMPLE_STACK + index * COST_CENTRE_ID_SIZE,
+            )
+          ]
         if (frameIndex === undefined) {
           skippedSamples++
           continue samples
@@ -291,16 +297,6 @@ class Eventlog {
       offset += size
     }
     return false
-  }
-
-  #sampleStackDepth(payload: number): number {
-    return this.#bytes[payload + SAMPLE_STACK_DEPTH]!
-  }
-
-  #sampleCostCentreId(payload: number, index: number): number {
-    return this.#view.getUint32(
-      payload + SAMPLE_STACK + index * COST_CENTRE_ID_SIZE,
-    )
   }
 }
 

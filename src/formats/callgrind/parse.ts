@@ -227,10 +227,6 @@ export class CallgrindProfileBuilder {
         // the call's inclusive cost. Aggregation ignores the target position.
         this.#pendingCall.replace(this.#pendingCallOf(rest))
         break
-      // Jump specs (`jump=`/`jcnd=`) contain control-flow counts, not costs.
-      case `jump`:
-      case `jcnd`:
-        break
     }
   }
 
@@ -539,12 +535,11 @@ export class CallgrindProfileBuilder {
     }
     this.#pendingCall.skip()
 
-    const originHint = this.#creator
     const functions = [...this.#functions.values()]
     return [
       {
         type: `call-graph`,
-        ...(originHint === undefined ? {} : { originHint }),
+        originHint: this.#creator,
         metrics: this.#eventNames.map(name =>
           callgrindEventMetric(
             name,
@@ -592,6 +587,7 @@ const SPEC_KEYS: ReadonlySet<string> = new Set([
   `cfl`,
   `cfn`,
   `calls`,
+  // Jump specs contain control-flow counts, which the parser ignores.
   `jump`,
   `jcnd`,
 ])

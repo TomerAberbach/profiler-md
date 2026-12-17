@@ -37,7 +37,7 @@ type MemrayTestCodeObject = {
 }
 
 /** One record of a capture written without `--aggregate`. */
-export type MemrayTestRecord =
+type MemrayTestRecord =
   | { type: `thread`; threadId: number }
   | { type: `threadName`; name: string }
   | { type: `push`; codeObjectId: number; instructionOffset?: number }
@@ -82,7 +82,8 @@ export const makeMemray = ({
 
   const state = new WriterState()
   for (const codeObject of codeObjects) {
-    writeCodeObject(writer, state, codeObject)
+    writer.byte(RECORD_CODE_OBJECT)
+    writeCodeObjectBody(writer, state, codeObject)
   }
 
   const nativeTraces = header.nativeTraces ?? false
@@ -296,15 +297,6 @@ class WriterState {
   public lastInstructionPointer = 0
   public lastNativeFrameId = 0
   public readonly recentAddresses = new Float64Array(15)
-}
-
-const writeCodeObject = (
-  writer: ByteWriter,
-  state: WriterState,
-  codeObject: MemrayTestCodeObject,
-): void => {
-  writer.byte(RECORD_CODE_OBJECT)
-  writeCodeObjectBody(writer, state, codeObject)
 }
 
 const writeCodeObjectBody = (
