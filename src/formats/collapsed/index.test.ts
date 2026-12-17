@@ -11,9 +11,8 @@ import {
   profileTitles,
   summaryLines,
 } from '../../testing.ts'
-import { convertBytesToMd, noopRecordTally } from '../testing.ts'
+import { convertBytesToMd, encodeLines, noopRecordTally } from '../testing.ts'
 import { collapsedFormatSpec } from './index.ts'
-import { makeCollapsed } from './testing.ts'
 
 const encodeUtf8 = (text: string): Uint8Array => new TextEncoder().encode(text)
 
@@ -27,9 +26,7 @@ const invalidByteCollapsed = concatUint8Arrays([
 
 describe(`matches`, () => {
   test(`accepts a valid collapsed buffer`, () => {
-    expect(collapsedFormatSpec.matches(makeCollapsed([`main;work 1`]))).toBe(
-      true,
-    )
+    expect(collapsedFormatSpec.matches(encodeLines([`main;work 1`]))).toBe(true)
   })
 
   test(`accepts a buffer whose frame name contains an invalid UTF-8 byte`, () => {
@@ -38,14 +35,14 @@ describe(`matches`, () => {
 
   test(`rejects a buffer whose first stack line has no count`, () => {
     expect(
-      collapsedFormatSpec.matches(makeCollapsed([`name,count`, `a,1`])),
+      collapsedFormatSpec.matches(encodeLines([`name,count`, `a,1`])),
     ).toBe(false)
   })
 
   test(`rejects collapsed-shaped text containing a NUL byte`, () => {
     // Valid UTF-8, so it parses leniently (a user could force it), but a NUL
     // reveals binary input, so detection rejects it.
-    const bytes = makeCollapsed([`main;wo\0rk 1`])
+    const bytes = encodeLines([`main;wo\0rk 1`])
 
     expect(() =>
       collapsedFormatSpec.parse(bytes, noopRecordTally),
@@ -58,9 +55,9 @@ describe(`matches`, () => {
   })
 
   test(`rejects comment-only and blank input`, () => {
-    expect(
-      collapsedFormatSpec.matches(makeCollapsed([`# a comment`, ``])),
-    ).toBe(false)
+    expect(collapsedFormatSpec.matches(encodeLines([`# a comment`, ``]))).toBe(
+      false,
+    )
   })
 })
 
@@ -69,7 +66,7 @@ describe(`lines without a numeric count`, () => {
     // The last line is cut off by the end of the input.
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`main;work 3`, `main work`, `main 2`, `main;wo`]),
+      encodeLines([`main;work 3`, `main work`, `main 2`, `main;wo`]),
       normalizeProfileToMdOptions(),
     )
 
@@ -85,7 +82,7 @@ describe(`convert`, () => {
   test(`reads a stack from its root frame to its leaf frame`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`main;work 6`, `main;work 4`, `main 5`]),
+      encodeLines([`main;work 6`, `main;work 4`, `main 5`]),
       normalizeProfileToMdOptions({ showEntry: () => true }),
     )
 
@@ -118,7 +115,7 @@ describe(`convert`, () => {
   test(`tells apart frames in consecutive stacks where one's name begins the other's`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`main;work 3`, `main;worker 2`, `main;wo 1`]),
+      encodeLines([`main;work 3`, `main;worker 2`, `main;wo 1`]),
       normalizeProfileToMdOptions({ showEntry: () => true }),
     )
 
@@ -165,7 +162,7 @@ describe(`convert`, () => {
   test(`reads a negative count`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`main;grow 40`, `main;shrink -40`]),
+      encodeLines([`main;grow 40`, `main;shrink -40`]),
       normalizeProfileToMdOptions(),
     )
 
@@ -190,7 +187,7 @@ describe(`convert`, () => {
   test(`a stackless sample is counted and formatted as having no call stack`, () => {
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`main;work 6`, ` 4`]),
+      encodeLines([`main;work 6`, ` 4`]),
       normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
     )
 
@@ -218,7 +215,7 @@ describe(`convert`, () => {
     // the leaf frame `b`, which would format it as a distinct `b ` function.
     const md = convertBytesToMd(
       collapsedFormatSpec,
-      makeCollapsed([`a;b  42`]),
+      encodeLines([`a;b  42`]),
       normalizeProfileToMdOptions({ baseURL: `/`, showEntry: () => true }),
     )
 

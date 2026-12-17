@@ -95,6 +95,12 @@ const INPUT_WARNINGS: ReadonlyMap<string, readonly string[]> = new Map([
   ],
 ])
 
+/** Ends every line with a newline, including the last. */
+export const encodeLines = (lines: readonly string[]): Uint8Array =>
+  textEncoder.encode(lines.map(line => `${line}\n`).join(``))
+
+const textEncoder = new TextEncoder()
+
 /** Records nothing, for a test that calls a parse directly. */
 export const noopRecordTally: RecordTally = {
   isCutShort: false,

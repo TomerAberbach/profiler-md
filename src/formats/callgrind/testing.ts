@@ -1,4 +1,0 @@
-export const makeCallgrind = (lines: string[]): Uint8Array =>
-  textEncoder.encode(lines.map(line => `${line}\n`).join(``))
-
-const textEncoder = new TextEncoder()

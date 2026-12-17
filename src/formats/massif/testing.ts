@@ -1,3 +1,5 @@
+import { encodeLines } from '../testing.ts'
+
 type SnapshotFields = {
   time?: number
   heap?: number
@@ -20,34 +22,31 @@ export const makeMassif = (
     timeUnit = `i`,
   }: { desc?: string; cmd?: string; timeUnit?: string } = {},
 ): Uint8Array =>
-  new TextEncoder().encode(
-    [
-      `desc: ${desc}`,
-      `cmd: ${cmd}`,
-      `time_unit: ${timeUnit}`,
-      ...snapshots.flatMap(
-        (
-          {
-            time = 0,
-            heap = 0,
-            extraHeap = 0,
-            stacks = 0,
-            tree = [],
-            treeType = tree.length > 0 ? `detailed` : `empty`,
-          },
-          index,
-        ) => [
-          `#-----------`,
-          `snapshot=${index}`,
-          `#-----------`,
-          `time=${time}`,
-          `mem_heap_B=${heap}`,
-          `mem_heap_extra_B=${extraHeap}`,
-          `mem_stacks_B=${stacks}`,
-          `heap_tree=${treeType}`,
-          ...tree,
-        ],
-      ),
-      ``,
-    ].join(`\n`),
-  )
+  encodeLines([
+    `desc: ${desc}`,
+    `cmd: ${cmd}`,
+    `time_unit: ${timeUnit}`,
+    ...snapshots.flatMap(
+      (
+        {
+          time = 0,
+          heap = 0,
+          extraHeap = 0,
+          stacks = 0,
+          tree = [],
+          treeType = tree.length > 0 ? `detailed` : `empty`,
+        },
+        index,
+      ) => [
+        `#-----------`,
+        `snapshot=${index}`,
+        `#-----------`,
+        `time=${time}`,
+        `mem_heap_B=${heap}`,
+        `mem_heap_extra_B=${extraHeap}`,
+        `mem_stacks_B=${stacks}`,
+        `heap_tree=${treeType}`,
+        ...tree,
+      ],
+    ),
+  ])
