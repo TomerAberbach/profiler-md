@@ -4,9 +4,11 @@ A Gecko profile is the JSON format
 [Firefox's built-in profiler](https://firefox-source-docs.mozilla.org/tools/profiler/)
 writes. The [Firefox Profiler](https://profiler.firefox.com) web app opens one
 and saves it as a processed profile
-(`profiler-md --help firefox-processed-profile`). Linux `perf` includes
-[a script that converts a `perf.data` file](https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py)
-to one.
+(`profiler-md --help firefox-processed-profile`).
+[Linux `perf`](https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py)
+and
+[simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/scripts/gecko_profile_generator.py)
+each include a script that converts a `perf.data` file to one.
 
 A profile lists the threads of Firefox's parent process, and nests each child
 process, such as the one that runs a page, with threads of its own. Each thread

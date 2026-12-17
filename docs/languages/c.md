@@ -136,8 +136,16 @@ simpleperf record -f 999 --call-graph fp -o perf.data --app com.example.app --du
 app_profiler.py -p com.example.app -r "-f 999 --call-graph fp" -o perf.data
 ```
 
-Both write a `perf.data` that contains addresses rather than function names. See
-`profiler-md --help perf` for how frames are named and how to symbolize them.
+To see function names, convert the recording to a Gecko profile with the script
+in the NDK's `simpleperf` directory:
+
+```sh
+gecko_profile_generator.py -i perf.data > profile.gecko-profile.json
+```
+
+`perf` and simpleperf write a `perf.data` that contains addresses rather than
+function names. See `profiler-md --help perf` for how frames are named and how
+to symbolize them.
 
 ## Linux perf CLI flags
 

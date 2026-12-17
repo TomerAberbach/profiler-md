@@ -72,3 +72,9 @@ also reads.
 ```sh
 perf script report gecko --save-only=profile.gecko-profile.json
 ```
+
+For a simpleperf recording, use the script the Android NDK includes.
+
+```sh
+gecko_profile_generator.py -i perf.data > profile.gecko-profile.json
+```

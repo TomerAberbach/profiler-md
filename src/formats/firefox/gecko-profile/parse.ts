@@ -259,24 +259,30 @@ const hasFeatures = object({ features: isArray })
 const ALLOCATION_FEATURES = [`jsallocations`, `nativeallocations`]
 
 /**
- * Returns `perf` for a profile with the categories `User` and `Kernel` alone,
- * which the script `perf` includes writes.
+ * Returns the ID of the origin that writes exactly {@link categories}.
  *
- * Firefox writes more categories, and so does simpleperf's script, whose
- * metadata is otherwise alike.
- *
- * @see https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py
+ * Firefox writes others, and the metadata of the scripts is otherwise alike.
  */
 const originHintOf = (categories: unknown): string | undefined =>
-  isArray(categories) &&
-  categories.length === PERF_CATEGORIES.length &&
-  categories.every(
-    (category, index) =>
-      isCategory(category) && category.name === PERF_CATEGORIES[index],
-  )
-    ? `perf`
+  isArray(categories)
+    ? ORIGIN_CATEGORIES.find(
+        ([, names]) =>
+          categories.length === names.length &&
+          categories.every(
+            (category, index) =>
+              isCategory(category) && category.name === names[index],
+          ),
+      )?.[0]
     : undefined
 
 const isCategory = object({ name: isString })
 
-const PERF_CATEGORIES = [`User`, `Kernel`]
+const ORIGIN_CATEGORIES: readonly (readonly [string, readonly string[]])[] = [
+  // https://github.com/torvalds/linux/blob/v6.12/tools/perf/scripts/python/gecko.py
+  [`perf`, [`User`, `Kernel`]],
+  // https://android.googlesource.com/platform/system/extras/+/refs/tags/android-16.0.0_r2/simpleperf/scripts/gecko_profile_generator.py
+  [
+    `simpleperf`,
+    [`User`, `Kernel`, `Native`, `DEX`, `OAT`, `Off-CPU`, `Other`, `JIT`],
+  ],
+]
