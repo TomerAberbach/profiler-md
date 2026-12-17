@@ -48,9 +48,11 @@ $ARGUMENTS
      - The aggregated form, with the same `type` and a `context` field
      - A `<Name>Aggregator` class implementing `InputAggregator<Aggregated>`
        from `src/modalities/aggregator.ts`
-   - `diff.ts`: aggregated diffing over `src/modalities/diff.ts` primitives
-   - `format.ts`: one function formatting a single input and a diff as a `View`
-     (see `src/modalities/trace/format.ts`), building tables with
+   - `diff.ts`: aggregated diffing over `src/modalities/diff.ts` primitives, and
+     `current<Name>`, which builds the diff of a single input against an empty
+     base side. The diff's `type` states which of the two it is
+   - `format.ts`: one function formatting either diff as a `View` (see
+     `src/modalities/trace/format.ts`), building tables with
      `src/modalities/table.ts` in a colocated `table.ts` like the other
      modalities, following the formatting principles in
      `src/modalities/CLAUDE.md`. If the modality's tables or headings diverge,
@@ -79,8 +81,8 @@ $ARGUMENTS
    - Define it as a `CategorySet` (title, noun, categories) in `type.ts`, like
      `HEAP_SNAPSHOT_NODE_CATEGORY_SET`. `CATEGORY_SETS` derives the set from the
      registry, and `--help` lists it under its title
-   - Give each new category a display name in `CATEGORY_NAMES` in
-     `src/modalities/category.ts`
+   - Add a category to `CATEGORY_NAMES` in `src/modalities/category.ts` only
+     when its ID in words is the wrong display name (e.g. `io`)
    - `src/categories.test.ts` assigns each `examples/output/` file to a category
      set by its H1 heading, so add the modality's heading there. List each
      category no example reaches in `UNEMITTED_CATEGORIES`, with the reason

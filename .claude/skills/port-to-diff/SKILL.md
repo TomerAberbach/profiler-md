@@ -148,9 +148,9 @@ To score a pairing:
 - Find each base row's counterpart by mapping its positions through the ground
   truth's `PositionMap` and `SourceReferenceMap` in `position.ts`, and add a
   table per kind of ground truth: same code, version change, and synthetic edits
-  (`TableName` in `table.ts`, `groupTables` in `index.ts`, and `evaluatePair` in
-  `pair.ts`). Leave a row unscored when a position it is keyed by has no known
-  counterpart
+  (`TableName` in `scores.ts`, `groupTables` in `index.ts`, and `evaluatePair`
+  in `pair.ts`). Leave a row unscored when a position it is keyed by has no
+  known counterpart
 - Apply the synthetic edits to the rows' positions too, and score only the rows
   with a position in the edited source reference
 - Weight each row by its share of its input's total, so a mistake on a large row
