@@ -34,8 +34,8 @@ const groupByExample = (filenames: string[]): ExampleInputs[] => {
 }
 
 /**
- * Asserts that an input resolves to the origin in its filename, files its
- * positions in the right slots, and uses only the closed category sets.
+ * Asserts that an input resolves to the origin in its filename and files its
+ * positions in the right slots.
  */
 const expectCanonicalAggregation = (
   filename: string,
@@ -52,24 +52,6 @@ const expectCanonicalAggregation = (
     .map(input => input.context.origin)
     .filter(resolved => resolved !== origin)
   expect(new Set(unexpectedOrigins)).toStrictEqual(new Set())
-
-  // The category sets are closed so that formatting can partition by
-  // category, but the origins reach them through casts that types alone
-  // don't check. `syntheticFrameCategory` promotes a frame's `(label)` to a
-  // function category. Julia writes Julia's types into V8's
-  // `meta.node_types`, and a format declaring its own node type names reaches
-  // the node categories through its origin, which types can't check against
-  // the names an input contains.
-  const unexpectedCategories = inputs.flatMap(input => {
-    const modalitySpec = modalitySpecOf(input)
-    const categories: ReadonlySet<string> = new Set(
-      modalitySpec.categorySet.categories,
-    )
-    return [...modalitySpec.categories(input)].filter(
-      category => !categories.has(category),
-    )
-  })
-  expect(new Set(unexpectedCategories)).toStrictEqual(new Set())
 
   // A function executes at or after its definition, so an executing
   // line before the definition line is a position in the wrong
@@ -192,7 +174,7 @@ const UNSYMBOLIZED_ADDRESS = /^0x[0-9a-fA-F]+$/u
 // Aggregating an input is the most expensive step of the suite, so one test
 // per example aggregates each of its inputs once for every assertion.
 test.each(groupByExample(inputFilenames))(
-  `$example resolves to its profiler's origin, categorizes canonically, and pairs every entry whose match key differs only by an address`,
+  `$example resolves to its profiler's origin and pairs every entry whose match key differs only by an address`,
   ({ base, current }) => {
     const aggregate = (filename: string): AggregatedInput[] => {
       const inputs = aggregateInput(

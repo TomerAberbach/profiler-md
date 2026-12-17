@@ -27,7 +27,6 @@ export const heapSnapshotModalitySpec = {
     ),
   locations: entityLocations,
   entries: entities,
-  categories: snapshot => snapshot.nodeCategoryToStats.keys(),
 } as const satisfies ModalitySpec<
   HeapSnapshot,
   AggregatedHeapSnapshot,

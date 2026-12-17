@@ -19,8 +19,6 @@ export const functionEntities = <Func extends CategorizedFunction>() =>
       functionLocations(functions),
     entries: ({ functions }: { functions: readonly Func[] }): Iterable<Func> =>
       functions,
-    categories: ({ functions }: { functions: readonly Func[] }) =>
-      functions.map(func => func.category),
   }) as const
 
 function* functionLocations(
