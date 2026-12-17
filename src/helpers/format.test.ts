@@ -26,6 +26,7 @@ test.each([
   [15_749.9, `15.75s`],
   [1999.6, `2.00s`],
   [61_999, `1m 2.00s`],
+  [Infinity, `∞`],
 ])(`formatMilliseconds formats %f as %s`, (milliseconds, expected) => {
   expect(formatMilliseconds(milliseconds)).toBe(expected)
 })
@@ -54,6 +55,7 @@ test.each([
   [1.4, `1.40ms`],
   [1560, `1.560s`],
   [1559.9999999999998, `1.560s`],
+  [Infinity, `∞`],
 ])(`formatMillisecondsDelta formats %f as %s`, (milliseconds, expected) => {
   expect(formatMillisecondsDelta(milliseconds)).toBe(expected)
 })
@@ -64,6 +66,7 @@ test.each([
   [1337, `1.31\u{A0}KiB`, `1.305\u{A0}KiB`],
   [1999, `1.95\u{A0}KiB`, `1.952\u{A0}KiB`],
   [133_712, `131\u{A0}KiB`, `130.578\u{A0}KiB`],
+  [Infinity, `∞`, `∞`],
 ])(
   `formatBytes and formatBytesDelta format %d as %s and %s`,
   (bytes, expected, expectedDelta) => {
