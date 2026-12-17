@@ -62,10 +62,11 @@ $ARGUMENTS
    line). Committed inputs are public, and `pnpm check-input-privacy` rejects
    the classes it recognizes, but a format can record something it does not
 
-7. Confirm every modality the format captures is supported. If any is
-   unsupported, STOP: explain the new modality and how it differs from the
-   supported ones, and ask whether to implement it first by loading
-   `/new-modality` and following its workflow
+7. Choose the format's modality, per origin where its origins record different
+   things, as `src/modalities/CLAUDE.md` describes under "Choosing a modality".
+   If it needs a new one, STOP: explain the output the new modality would have
+   and what the closest supported one would lack, and ask whether to implement
+   it first by loading `/new-modality` and following its workflow
 
 ## Generate inputs first
 
