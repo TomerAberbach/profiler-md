@@ -1,4 +1,5 @@
 import { formatMilliseconds } from '../../helpers/format.ts'
+import type { SourceLocation } from '../../location.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { formatCategory } from '../category.ts'
 import { functionNameColumns } from '../function/index.ts'
@@ -8,6 +9,7 @@ import {
   codeCell,
   countCell,
   emptyCell,
+  locationCell,
   numberCell,
   shareCell,
   textCell,
@@ -198,18 +200,25 @@ export const functionBreakdownColumns = (
 export type AttributeValueRow = BreakdownStatsRow & {
   key: string
   value: string
+
+  /** Set when the value is a location. */
+  location?: SourceLocation
 }
 
-export const attributeValueColumns = ({
-  hasTime,
-}: {
-  hasTime: boolean
-}): Table<AttributeValueRow> => [
+export const attributeValueColumns = (
+  { hasTime }: { hasTime: boolean },
+  options: FormattingProfileToMdOptions,
+): Table<AttributeValueRow> => [
   ...breakdownStatsColumns<AttributeValueRow>(hasTime),
   { header: `Attribute`, cellOf: ({ key }) => codeCell(key) },
   {
     header: `Value`,
-    cellOf: ({ value }) => (value ? codeCell(value) : textCell(``)),
+    cellOf: ({ value, location }) => {
+      if (location) {
+        return locationCell(location, options)
+      }
+      return value ? codeCell(value) : textCell(``)
+    },
   },
 ]
 

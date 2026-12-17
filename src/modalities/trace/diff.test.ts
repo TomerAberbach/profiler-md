@@ -713,6 +713,43 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`attributes pair a location with the line an edit moved it to`, () => {
+    const at = (line: number) => ({
+      location: {
+        source: { type: `file` as const, urlOrPath: `build.txt` },
+        position: { line },
+      },
+    })
+    const md = traceDiffMd(
+      makeAggregatedTrace([
+        span(`set`, { duration: 20, attributes: at(10) }),
+        span(`set`, { duration: 20, attributes: at(12) }),
+      ]),
+      makeAggregatedTrace([
+        span(`set`, { duration: 30, attributes: at(15) }),
+        span(`set`, { duration: 20, attributes: at(17) }),
+      ]),
+    )
+
+    expect(spanBreakdown(md, `Attribute values`)).toStrictEqual({
+      set: [
+        [
+          {
+            Change: `+50.0%`,
+            Delta: `+10.00ms`,
+            '%': `50.0% → 60.0%`,
+            Time: `20.0ms → 30.0ms`,
+            Count: `1`,
+            Mean: `20.0ms → 30.0ms`,
+            Max: `20.0ms → 30.0ms`,
+            Attribute: `location`,
+            Value: `build.txt:10 → 15`,
+          },
+        ],
+      ],
+    })
+  })
+
   test(`attributes show time for a span only the current side ends`, () => {
     const md = traceDiffMd(
       makeAggregatedTrace([span(`job`, { attributes: { kind: `slow` } })]),

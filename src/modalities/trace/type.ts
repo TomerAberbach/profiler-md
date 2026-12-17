@@ -1,3 +1,7 @@
+import type {
+  SourcePosition,
+  UnresolvedSourceReference,
+} from '../../location.ts'
 import type { CategorySet } from '../category-sets.ts'
 import type { Metric } from '../metric.ts'
 import type { StackFrame } from '../stack-frame.ts'
@@ -153,15 +157,21 @@ export type TraceEventWithReadings = {
 }
 
 /**
- * A key and a value on an event: a string, or an amount of something the event
- * consumed or produced, which sums across events. A span's amount includes the
- * amounts of the spans nested in it.
+ * A key and a value on an event: a string, a location, or an amount of
+ * something the event consumed or produced, which sums across events. A span's
+ * amount includes the amounts of the spans nested in it.
  *
  * A level, which does not sum, is a gauge's {@link TraceReading} instead.
  */
 export type TraceAttribute = {
   key: string
-  value: string | TraceAmount
+  value: string | TraceLocation | TraceAmount
+}
+
+/** A location, which a diff pairs across an edit that moved it. */
+export type TraceLocation = {
+  source: UnresolvedSourceReference
+  position: SourcePosition
 }
 
 type TraceAmount = { amount: number; metric: Metric }

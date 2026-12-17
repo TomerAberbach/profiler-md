@@ -12,10 +12,17 @@ import { selectTopN } from '../../helpers/heap.ts'
 import { inlineCode, paragraph, phraseText } from '../../helpers/markdown.ts'
 import { formatBlock, section } from '../../helpers/section.ts'
 import type { Block } from '../../helpers/section.ts'
+import { formatSourceLocation, makeSourceLocation } from '../../location.ts'
+import type { SourceLocation } from '../../location.ts'
 import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
-import { functionIdMatcher, mapDiff, matchDiffedMaps } from '../diff.ts'
+import {
+  functionIdMatcher,
+  mapDiff,
+  matchDiffedInputEntries,
+  matchDiffedMaps,
+} from '../diff.ts'
 import type { Diff, DiffSides, FunctionIdMatcher } from '../diff.ts'
 import { matchShownFunctions } from '../function/index.ts'
 import { formatProseValue } from '../measure.ts'
@@ -39,6 +46,7 @@ import {
 import type { View } from '../view.ts'
 import type {
   AggregatedTrace,
+  AggregatedTraceAttributeValue,
   AggregatedTraceBreakdownStats,
   AggregatedTraceEntity,
   AggregatedTraceGauge,
@@ -661,7 +669,7 @@ const formatBreakdowns = <Event extends AggregatedTraceEntity>(
             nameOf,
             rowsOf: event =>
               attributeValueRows(view, event, totalsOf(event), hasTime),
-            columns: attributeValueColumns({ hasTime }),
+            columns: attributeValueColumns({ hasTime }, view.options),
           }),
           formatBreakdown(view, {
             title: `Attribute amounts`,
@@ -736,7 +744,7 @@ const formatInstances = (
         event,
         sides.current,
         indexes.current,
-        breakdownLimit(options),
+        options,
       )
       return rows.length === 0
         ? []
@@ -759,6 +767,55 @@ const pairByKey = <Value>(
   type === `single`
     ? Array.from(current, ([key, current]) => [key, { current }])
     : [...matchDiffedMaps(base, current)]
+
+/**
+ * Each side's values of one attribute, strings paired by their text and
+ * locations by their source and position, as functions are.
+ */
+const pairAttributeValues = (
+  view: TraceView,
+  { base, current }: Diff<Map<string, AggregatedTraceAttributeValue>>,
+): [string, Diff<AggregatedTraceAttributeValue>][] => {
+  const [baseStrings, baseLocations] = partitionByLocation(base)
+  const [currentStrings, currentLocations] = partitionByLocation(current)
+  return [
+    ...pairByKey(view, baseStrings, currentStrings),
+    ...matchDiffedInputEntries(
+      { context: view.sides.base.context, values: baseLocations },
+      { context: view.sides.current.context, values: currentLocations },
+      ({ values }) => values,
+      view.options,
+    ).map((pair): [string, Diff<AggregatedTraceAttributeValue>] => [
+      (pair.current ?? pair.base)!.value,
+      mapDiff(pair, ({ stats }) => stats),
+    ]),
+  ]
+}
+
+type LocationValue = {
+  value: string
+  location: SourceLocation
+  stats: AggregatedTraceAttributeValue
+}
+
+const partitionByLocation = (
+  values: Iterable<readonly [string, AggregatedTraceAttributeValue]> = [],
+): [
+  strings: (readonly [string, AggregatedTraceAttributeValue])[],
+  locations: LocationValue[],
+] => {
+  const strings: (readonly [string, AggregatedTraceAttributeValue])[] = []
+  const locations: LocationValue[] = []
+  for (const entry of values) {
+    const [value, stats] = entry
+    if (stats.location) {
+      locations.push({ value, location: stats.location, stats })
+    } else {
+      strings.push(entry)
+    }
+  }
+  return [strings, locations]
+}
 
 const selectLargestStats = <Stats extends AggregatedTraceStats>(
   view: View,
@@ -786,7 +843,7 @@ const statsValue = (stats: AggregatedTraceStats, hasTime: boolean): number =>
  * change in a diff, for the attributes whose top value ranks highest.
  */
 const attributeValueRows = (
-  view: View,
+  view: TraceView,
   { base, current }: Diff<AggregatedTraceEntity>,
   totals: Record<keyof DiffSides, number>,
   hasTime: boolean,
@@ -797,12 +854,13 @@ const attributeValueRows = (
       .map(([key, values]) =>
         selectLargestStats(
           view,
-          pairByKey(view, values.base, values.current),
+          pairAttributeValues(view, values),
           hasTime,
         ).map(([value, stats]) =>
           mapDiff(stats, (stats, side) => ({
             key,
             value,
+            location: stats.location,
             stats,
             total: totals[side],
           })),
@@ -880,23 +938,25 @@ const instanceRowsOf = (
   event: AggregatedTraceEntity,
   trace: AggregatedTrace,
   index: TraceIndex,
-  limit: number,
+  options: FormattingProfileToMdOptions,
 ) =>
   event.type === `instant` ||
   // A lone untimed instance restates its span's row.
   (event.instances.length < 2 && trace.duration === undefined)
     ? []
-    : selectTopN(event.instances, limit, ({ time }) => time).map(
-        ({ start, time, cpuTime, threadId, attributes }) => ({
-          start,
-          time,
-          cpuTime,
-          total: event.totalTime,
-          thread:
-            threadId === undefined ? undefined : index.threadName.get(threadId),
-          attributes: formatAttributes(attributes),
-        }),
-      )
+    : selectTopN(
+        event.instances,
+        breakdownLimit(options),
+        ({ time }) => time,
+      ).map(({ start, time, cpuTime, threadId, attributes }) => ({
+        start,
+        time,
+        cpuTime,
+        total: event.totalTime,
+        thread:
+          threadId === undefined ? undefined : index.threadName.get(threadId),
+        attributes: formatAttributes(attributes, options),
+      }))
 
 const instanceColumnsOf = (rows: ReturnType<typeof instanceRowsOf>) =>
   instanceColumns({
@@ -908,17 +968,26 @@ const instanceColumnsOf = (rows: ReturnType<typeof instanceRowsOf>) =>
 
 const formatAttributes = (
   attributes: readonly TraceAttribute[] | undefined,
+  options: FormattingProfileToMdOptions,
 ): string =>
   (attributes ?? [])
-    .map(
-      ({ key, value }) =>
-        `${key}=${
-          typeof value === `string`
-            ? value
-            : phraseText(formatProseValue(value.amount, value.metric))
-        }`,
-    )
+    .map(({ key, value }) => `${key}=${formatAttributeValue(value, options)}`)
     .join(`, `)
+
+const formatAttributeValue = (
+  value: TraceAttribute[`value`],
+  options: FormattingProfileToMdOptions,
+): string => {
+  if (typeof value === `string`) {
+    return value
+  }
+  return `source` in value
+    ? formatSourceLocation(
+        makeSourceLocation(value.source, value.position),
+        options,
+      )
+    : phraseText(formatProseValue(value.amount, value.metric))
+}
 
 const totalCount = (
   events: readonly Diff<AggregatedTraceEntity>[],

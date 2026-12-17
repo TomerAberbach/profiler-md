@@ -1,3 +1,9 @@
+import {
+  formatPosition,
+  makeSourceLocation,
+  unresolvedSourceReferenceString,
+} from '../../location.ts'
+import type { SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   ProfileToMdContext,
@@ -18,6 +24,7 @@ import type {
   TraceEvent,
   TraceEventCategory,
   TraceInstant,
+  TraceLocation,
   TraceReading,
   TraceSpan,
 } from './type.ts'
@@ -84,6 +91,12 @@ export type AggregatedTraceBreakdownStats = {
   max: number
 }
 
+/** The events sharing one of an attribute's string or location values. */
+export type AggregatedTraceAttributeValue = AggregatedTraceBreakdownStats & {
+  /** Set when the value is a location. */
+  location?: SourceLocation
+}
+
 export type AggregatedTraceThread = AggregatedTraceStats & {
   /** An index that uniquely identifies this thread. */
   id: number
@@ -146,8 +159,8 @@ export type AggregatedTraceSpan = {
   /** @see {@link totalTime}, in milliseconds of CPU time. */
   totalCpuTime: number
 
-  /** Attribute key to each of its string values' share of the spans. */
-  attributeToValues: Map<string, Map<string, AggregatedTraceBreakdownStats>>
+  /** Attribute key to each of its string or location values' share of the spans. */
+  attributeToValues: Map<string, Map<string, AggregatedTraceAttributeValue>>
 
   attributeToAmount: Map<string, AggregatedTraceAmount>
 
@@ -205,8 +218,11 @@ export type AggregatedTraceInstant = {
   category: TraceEventCategory
   count: number
 
-  /** Attribute key to the number of instants with each of its string values. */
-  attributeToValues: Map<string, Map<string, AggregatedTraceBreakdownStats>>
+  /**
+   * Attribute key to the number of instants with each of its string or location
+   * values.
+   */
+  attributeToValues: Map<string, Map<string, AggregatedTraceAttributeValue>>
 
   attributeToAmount: Map<string, AggregatedTraceAmount>
 
@@ -782,13 +798,23 @@ class EventsAggregator {
       return
     }
     for (const { key, value } of attributes) {
-      if (typeof value === `string`) {
+      if (typeof value === `string` || `source` in value) {
         let values = entity.attributeToValues.get(key)
         if (!values) {
           values = new Map()
           entity.attributeToValues.set(key, values)
         }
-        this.#addStats(values, value, time, countedStats)
+        if (typeof value === `string`) {
+          this.#addStats(values, value, time, countedStats)
+          continue
+        }
+        const stats: AggregatedTraceAttributeValue = this.#addStats(
+          values,
+          traceLocationString(value),
+          time,
+          countedStats,
+        )
+        stats.location ??= makeSourceLocation(value.source, value.position)
         continue
       }
 
@@ -816,7 +842,7 @@ class EventsAggregator {
     key: Key,
     time: number,
     countedStats: CountedStats | undefined,
-  ): void {
+  ): AggregatedTraceBreakdownStats {
     let stats = keyToStats.get(key)
     if (!stats) {
       stats = { count: 0, time: 0, max: time }
@@ -825,6 +851,7 @@ class EventsAggregator {
     stats.count++
     stats.max = Math.max(stats.max, time)
     this.#addTime(stats, time, countedStats)
+    return stats
   }
 
   /**
@@ -1032,6 +1059,9 @@ const attributesOf = ({
   }
   return all ?? attributes
 }
+
+const traceLocationString = ({ source, position }: TraceLocation): string =>
+  `${unresolvedSourceReferenceString(source)}:${formatPosition(position)}`
 
 type GaugeReadings = {
   name: string

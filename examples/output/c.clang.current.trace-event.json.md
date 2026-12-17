@@ -366,13 +366,15 @@ Attribute values with the largest contribution to each span's total time.
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|     % |  Time | Count |  Mean |   Max | Attribute | Value                                                                                                                         |
-| ----: | ----: | ----: | ----: | ----: | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 14.1% | 3.9ms |     1 | 3.9ms | 3.9ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:770:1`                                                                                |
-|  5.6% | 1.6ms |     1 | 1.6ms | 1.6ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:6103:1`                                                                               |
-|  5.1% | 1.4ms |     1 | 1.4ms | 1.4ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:2100:1`                                                                               |
-|  4.8% | 1.3ms |     1 | 1.3ms | 1.3ms | `detail`  | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:27792:1 <Spelling=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:124:14>` |
-|  4.6% | 1.3ms |     1 | 1.3ms | 1.3ms | `detail`  | `/src/zstd/lib/compress/zstd_compress.c:5061:1`                                                                               |
+|     % |  Time | Count |  Mean |   Max | Attribute  | Value                                                      |
+| ----: | ----: | ----: | ----: | ----: | ---------- | ---------------------------------------------------------- |
+| 14.1% | 3.9ms |     1 | 3.9ms | 3.9ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:770:1`             |
+|  5.6% | 1.6ms |     1 | 1.6ms | 1.6ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:6103:1`            |
+|  5.1% | 1.4ms |     1 | 1.4ms | 1.4ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:2100:1`            |
+|  4.8% | 1.3ms |     1 | 1.3ms | 1.3ms | `detail`   | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:27792:1` |
+|  4.6% | 1.3ms |     1 | 1.3ms | 1.3ms | `detail`   | `/src/zstd/lib/compress/zstd_compress.c:5061:1`            |
+|  9.2% | 2.6ms |     2 | 1.3ms | 1.3ms | `spelling` | `/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:124:14`  |
+|  4.7% | 1.3ms |     2 | 0.6ms | 0.7ms | `spelling` | `/src/zstd/lib/common/compiler.h:97:22`                    |
 
 ##### `ParseFunctionDefinition`
 
@@ -939,13 +941,13 @@ Instances of each span with the most time.
 
 ##### `ParseDeclarationOrFunctionDefinition`
 
-|     % |  Time |   Start | Thread  | Attributes                                                                                                                           |
-| ----: | ----: | ------: | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 14.1% | 3.9ms | 142.6ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:770:1`                                                                                |
-|  5.6% | 1.6ms | 189.5ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:6103:1`                                                                               |
-|  5.1% | 1.4ms | 157.8ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:2100:1`                                                                               |
-|  4.8% | 1.3ms |  46.6ms | `clang` | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:27792:1 <Spelling=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:124:14>` |
-|  4.6% | 1.3ms | 177.5ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:5061:1`                                                                               |
+|     % |  Time |   Start | Thread  | Attributes                                                                                                                          |
+| ----: | ----: | ------: | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 14.1% | 3.9ms | 142.6ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:770:1`                                                                               |
+|  5.6% | 1.6ms | 189.5ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:6103:1`                                                                              |
+|  5.1% | 1.4ms | 157.8ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:2100:1`                                                                              |
+|  4.8% | 1.3ms |  46.6ms | `clang` | `detail=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:27792:1, spelling=/usr/lib/llvm-19/lib/clang/19/include/arm_neon.h:124:14` |
+|  4.6% | 1.3ms | 177.5ms | `clang` | `detail=/src/zstd/lib/compress/zstd_compress.c:5061:1`                                                                              |
 
 ##### `ParseFunctionDefinition`
 

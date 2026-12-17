@@ -426,7 +426,7 @@ export const isBelowURL = (
 export const formatPosition = ({
   line,
   column,
-}: SourceLocation): string | undefined => {
+}: Partial<SourcePosition>): string | undefined => {
   if (!Number.isFinite(line)) {
     return undefined
   }
