@@ -147,7 +147,6 @@ const scoreProfile = (
   )
   const start = performance.now()
   const tree = drawCallTree({
-    type: `single`,
     diff,
     shownByIndex,
     measure: diffMeasure,

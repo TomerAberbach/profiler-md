@@ -21,9 +21,9 @@ import { MICROSECONDS_METRIC, SAMPLES } from '../metrics.ts'
 import type { StackFrame } from '../stack-frame.ts'
 import { CallStackProfileAggregator } from './aggregate.ts'
 import type { AggregatedCallStackProfile } from './aggregate.ts'
-import { matchCallStackProfiles } from './diff.ts'
+import { currentCallStackProfile, matchCallStackProfiles } from './diff.ts'
 import type { AggregatedCallStackProfileDiff } from './diff.ts'
-import { formatCallStackProfile, formatCallStackProfileDiff } from './format.ts'
+import { formatCallStackProfile } from './format.ts'
 import { NEGLIGIBLE_SHARE } from './measure.ts'
 import { lineBudgetOf } from './tree/index.ts'
 import type { CallStackProfile } from './type.ts'
@@ -36,20 +36,12 @@ export const convertCallStackProfile = (
     ...options
   }: ProfileToMdOptions & { context?: ProfileToMdContext } = {},
 ): string => {
-  const resolvedOptions = resolveProfileToMdOptions({
-    baseURL: `/project`,
-    ...options,
-  })
-  return mdastToMarkdown(
-    formatCallStackProfile(
-      new CallStackProfileAggregator({
-        type: `call-stack-profile`,
-        countMetric: SAMPLES,
-        ...profile,
-      }).aggregate(resolvedOptions, context),
-      resolvedOptions,
-    ),
-  )
+  const aggregated = new CallStackProfileAggregator({
+    type: `call-stack-profile`,
+    countMetric: SAMPLES,
+    ...profile,
+  }).aggregate(resolveOptions(options), context)
+  return callStackProfileToMd(aggregated, options)
 }
 
 export const makeAggregatedCallStackProfile = (
@@ -147,7 +139,7 @@ const makeDefinition = ({
     : undefined
 }
 
-export const diffCallStackProfiles = (
+const diffCallStackProfiles = (
   base: AggregatedCallStackProfile,
   current: AggregatedCallStackProfile,
   options: FormattingProfileToMdOptions,
@@ -199,7 +191,12 @@ export const callStackProfileToMd = (
   profile: AggregatedCallStackProfile,
   options: ProfileToMdOptions = {},
 ): string =>
-  mdastToMarkdown(formatCallStackProfile(profile, resolveOptions(options)))
+  mdastToMarkdown(
+    formatCallStackProfile(
+      currentCallStackProfile(profile),
+      resolveOptions(options),
+    ),
+  )
 
 export const callStackProfileDiffToMd = (
   base: AggregatedCallStackProfile,
@@ -208,7 +205,7 @@ export const callStackProfileDiffToMd = (
 ): string => {
   const resolvedOptions = resolveOptions(options)
   return mdastToMarkdown(
-    formatCallStackProfileDiff(
+    formatCallStackProfile(
       diffCallStackProfiles(base, current, resolvedOptions),
       resolvedOptions,
     ),

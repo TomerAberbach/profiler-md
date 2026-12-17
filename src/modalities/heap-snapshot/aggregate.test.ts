@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest'
-import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import { absoluteFileReference } from '../../location.ts'
 import { resolveProfileToMdOptions } from '../../options.ts'
 import {
@@ -9,9 +8,9 @@ import {
   summaryLines,
 } from '../../testing.ts'
 import { HeapSnapshotAggregator } from './aggregate.ts'
-import { formatHeapSnapshot } from './format.ts'
 import {
   aggregateHeapSnapshot,
+  heapSnapshotToMd,
   largestStringsTables,
   makeHeapSnapshot,
   makeJointlyRetainedHeapSnapshot,
@@ -28,10 +27,7 @@ const defaultOptions = resolveProfileToMdOptions({ baseURL: `/project` })
 const snapshotToMd = (
   snapshot: HeapSnapshot,
   options = defaultOptions,
-): string =>
-  mdastToMarkdown(
-    formatHeapSnapshot(aggregateHeapSnapshot(snapshot, options), options),
-  )
+): string => heapSnapshotToMd(aggregateHeapSnapshot(snapshot, options), options)
 
 test(`labels a constructor, a retainer, and a property edge with no name`, () => {
   const options = resolveProfileToMdOptions()
@@ -54,7 +50,7 @@ test(`labels a constructor, a retainer, and a property edge with no name`, () =>
     unresolvedCategoryOf: () => ({ category: `object` }),
   }).aggregate(options, { format: `jsc-heap-snapshot`, origin: `safari` })
 
-  const md = mdastToMarkdown(formatHeapSnapshot(snapshot, options))
+  const md = heapSnapshotToMd(snapshot, options)
 
   expect(selfSizeTables(md)).toStrictEqual([
     [

@@ -6,7 +6,6 @@ import { selfValueOf } from '../../function/index.ts'
 import type { DiffMeasure } from '../../function/index.ts'
 import { phraseOf } from '../../measure.ts'
 import { selectLargestChanges, unchangedDiffSentence } from '../../ranking.ts'
-import type { View } from '../../view.ts'
 import type { AggregatedCallStackProfileDiff } from '../diff.ts'
 import { sideSelfValueOf } from '../measure.ts'
 import type { ShownFrameNotation } from '../table.ts'
@@ -36,8 +35,7 @@ export type { CallTreeRoot } from './node.ts'
  */
 export const lineBudgetOf = ({ topN }: { topN: number }): number => 2 * topN
 
-export type CallTreeArgs = {
-  type: View[`type`]
+type CallTreeArgs = {
   diff: AggregatedCallStackProfileDiff
 
   /** Whether each function diff shows on either side. */
@@ -57,11 +55,11 @@ export const formatCallTree = ({
   ...args
 }: CallTreeArgs & { notation: ShownFrameNotation }): RootContent[] => {
   const { root, formatted } = drawCallTree(args)
-  const { type, measure } = args
+  const { diff, measure } = args
   if (formatted.lines.length === 0) {
     return []
   }
-  if (type === `diff` && !hasChangedNode(root)) {
+  if (diff.type === `diff` && !hasChangedNode(root)) {
     return [
       paragraph(
         unchangedDiffSentence(
@@ -76,7 +74,7 @@ export const formatCallTree = ({
   notation.showsTruncated ||= formatted.notation.showsTruncated
   return [
     paragraph(
-      `Call paths to the ${type === `single` ? `hottest` : `hottest and most changed`} functions.`,
+      `Call paths to the ${diff.type === `single` ? `hottest` : `hottest and most changed`} functions.`,
     ),
     code(formatted.lines),
   ]
@@ -106,7 +104,6 @@ export type CallTree = {
  * as its ID.
  */
 const callTreeInput = ({
-  type,
   diff,
   shownByIndex,
   measure,
@@ -120,7 +117,9 @@ const callTreeInput = ({
     }),
   )
   const sides =
-    type === `single` ? ([`current`] as const) : ([`base`, `current`] as const)
+    diff.type === `single`
+      ? ([`current`] as const)
+      : ([`base`, `current`] as const)
   // Reused across call stacks, so mapping a stack's frames allocates nothing.
   const frames: TreeFunction[] = []
   return {

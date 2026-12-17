@@ -15,10 +15,11 @@ import {
 } from '../../testing.ts'
 import type { RetainerPathEdge } from './aggregate.ts'
 import { diffAggregatedHeapSnapshots } from './diff.ts'
-import { formatHeapSnapshot, formatHeapSnapshotDiff } from './format.ts'
+import { formatHeapSnapshot } from './format.ts'
 import {
   aggregateHeapSnapshot,
   functionTables,
+  heapSnapshotToMd,
   largestStringsTables,
   makeAggregatedHeapSnapshot,
   makeAggregatedHeapSnapshotConstructor,
@@ -63,7 +64,7 @@ describe(`formatHeapSnapshot`, () => {
       ]),
     }
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     expect(selfSizeRetainerPathTables(md, `(unknown)`)).toStrictEqual([
       [
@@ -93,7 +94,7 @@ describe(`formatHeapSnapshot`, () => {
       showEntry: () => false,
     })
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, options))
+    const md = heapSnapshotToMd(snapshot, options)
 
     expectLogs([
       `warn: entry filter ignored because it hides every node, so all nodes are shown`,
@@ -136,7 +137,7 @@ describe(`formatHeapSnapshot`, () => {
       ...makeRetainerHops([holder, holder, holder, other]),
     }
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     expect(largestStringsTables(md)).toStrictEqual([
       [
@@ -172,7 +173,7 @@ describe(`formatHeapSnapshot`, () => {
       ],
     })
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     const row = {
       '%': `50.0%`,
@@ -200,7 +201,7 @@ describe(`formatHeapSnapshot`, () => {
       ...makeRetainerHops([holder, holder, holder, other]),
     }
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     expect(largestStringsTables(md)).toStrictEqual([
       [
@@ -247,7 +248,7 @@ describe(`formatHeapSnapshot`, () => {
       heldSize: 200,
     })
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     expect(largestStringsTables(md)).toStrictEqual([
       [
@@ -303,11 +304,9 @@ describe(`formatHeapSnapshot`, () => {
       ]),
     }
 
-    const md = mdastToMarkdown(
-      formatHeapSnapshot(
-        snapshot,
-        resolveProfileToMdOptions({ baseURL: `/project`, topN: 4 }),
-      ),
+    const md = heapSnapshotToMd(
+      snapshot,
+      resolveProfileToMdOptions({ baseURL: `/project`, topN: 4 }),
     )
 
     expect(selfSizeRetainerPathTables(md, `Widget`)).toStrictEqual([
@@ -345,11 +344,9 @@ describe(`formatHeapSnapshot`, () => {
       ]),
     }
 
-    const md = mdastToMarkdown(
-      formatHeapSnapshot(
-        snapshot,
-        resolveProfileToMdOptions({ baseURL: `/project`, topN: 8 }),
-      ),
+    const md = heapSnapshotToMd(
+      snapshot,
+      resolveProfileToMdOptions({ baseURL: `/project`, topN: 8 }),
     )
 
     expect(selfSizeRetainerPathTables(md, `Widget`)).toStrictEqual([
@@ -376,11 +373,9 @@ describe(`formatHeapSnapshot`, () => {
       edges: [[0, 1]],
     })
 
-    const md = mdastToMarkdown(
-      formatHeapSnapshot(
-        aggregateHeapSnapshot(snapshot, defaultOptions),
-        defaultOptions,
-      ),
+    const md = heapSnapshotToMd(
+      aggregateHeapSnapshot(snapshot, defaultOptions),
+      defaultOptions,
     )
 
     expect(summaryLines(md)).toStrictEqual([
@@ -402,7 +397,7 @@ describe(`formatHeapSnapshot`, () => {
       ],
     })
 
-    const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+    const md = heapSnapshotToMd(snapshot, defaultOptions)
 
     expect(selfSizeTables(md)).toStrictEqual([
       [
@@ -425,9 +420,7 @@ describe(`formatHeapSnapshot`, () => {
         baseURL: `/project`,
         showEntry: entry => entry.category !== hiddenCategory,
       })
-      return mdastToMarkdown(
-        formatHeapSnapshot(aggregateHeapSnapshot(snapshot, options), options),
-      )
+      return heapSnapshotToMd(aggregateHeapSnapshot(snapshot, options), options)
     }
 
     test.each([
@@ -452,7 +445,7 @@ describe(`formatHeapSnapshot`, () => {
           showEntry: entry => entry.category !== category,
         })
 
-        const md = mdastToMarkdown(formatHeapSnapshot(snapshot, options))
+        const md = heapSnapshotToMd(snapshot, options)
 
         expect(functionTables(md)).toHaveLength(shownFunctions)
         expect(largestStringsTables(md)).toHaveLength(shownStrings)
@@ -520,14 +513,12 @@ describe(`formatHeapSnapshot`, () => {
     const jointlyRetainedToMd = (
       ownerType?: HeapSnapshotGraphNode[`type`],
     ): string =>
-      mdastToMarkdown(
-        formatHeapSnapshot(
-          aggregateHeapSnapshot(
-            makeJointlyRetainedHeapSnapshot(800, ownerType),
-            defaultOptions,
-          ),
+      heapSnapshotToMd(
+        aggregateHeapSnapshot(
+          makeJointlyRetainedHeapSnapshot(800, ownerType),
           defaultOptions,
         ),
+        defaultOptions,
       )
 
     test(`are in the retainer paths of a constructor's retained size`, () => {
@@ -640,7 +631,7 @@ describe(`formatHeapSnapshot`, () => {
       ({ entities }) => {
         const snapshot = snapshotOf(entities, { type: `several-retainers` })
 
-        const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+        const md = heapSnapshotToMd(snapshot, defaultOptions)
 
         expect(paragraphsUnderTitle(md)).toContain(SEVERAL_PATHS_NOTE)
       },
@@ -661,7 +652,7 @@ describe(`formatHeapSnapshot`, () => {
         { type: `property`, name: `p` },
       )
 
-      const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+      const md = heapSnapshotToMd(snapshot, defaultOptions)
 
       expect(paragraphsUnderTitle(md)).not.toContain(SEVERAL_PATHS_NOTE)
     })
@@ -696,7 +687,7 @@ describe(`formatHeapSnapshot`, () => {
     })
 
     test(`splits a ranking into a subsection per covered category`, () => {
-      const md = mdastToMarkdown(formatHeapSnapshot(snapshot, defaultOptions))
+      const md = heapSnapshotToMd(snapshot, defaultOptions)
 
       expect(categorySubsectionTables(md, `Self size`)).toStrictEqual({
         Object: [
@@ -727,14 +718,12 @@ describe(`formatHeapSnapshot`, () => {
     })
 
     test(`drops a category covering less than minCategoryShare`, () => {
-      const md = mdastToMarkdown(
-        formatHeapSnapshot(
-          snapshot,
-          resolveProfileToMdOptions({
-            baseURL: `/project`,
-            minCategoryShare: 0.05,
-          }),
-        ),
+      const md = heapSnapshotToMd(
+        snapshot,
+        resolveProfileToMdOptions({
+          baseURL: `/project`,
+          minCategoryShare: 0.05,
+        }),
       )
 
       expect(
@@ -754,7 +743,7 @@ describe(`formatHeapSnapshot`, () => {
         ],
       })
 
-      const md = mdastToMarkdown(formatHeapSnapshot(strings, defaultOptions))
+      const md = heapSnapshotToMd(strings, defaultOptions)
 
       expect(categorySubsectionTables(md, `Largest strings`)).toStrictEqual({
         String: [
@@ -782,7 +771,7 @@ describe(`formatHeapSnapshot`, () => {
   })
 })
 
-describe(`formatHeapSnapshotDiff`, () => {
+describe(`formatHeapSnapshot of a diff`, () => {
   test(`produces expected title and summary line`, () => {
     const base = makeAggregatedHeapSnapshot({
       heldSize: 1024,
@@ -796,7 +785,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     expect(profileTitles(md)).toStrictEqual([`Heap snapshot diff`])
     expect(summaryLines(md)).toStrictEqual([
@@ -812,7 +801,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(snapshot, snapshot, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     expect(summaryLines(md)).toStrictEqual([
       `Held 1\u{A0}KiB over 10 nodes and 20 edges.`,
@@ -854,7 +843,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     const expectedRegressions = [
       {
@@ -934,7 +923,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     expect(rankingTables(md, `Largest functions`, `Regressions`)).toStrictEqual(
       [
@@ -1011,7 +1000,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     expect(rankingTables(md, `Self size`, `Regressions`)).toStrictEqual([
       [
@@ -1077,7 +1066,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(base, current, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, options))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, options))
 
     expect(md).not.toContain(`Hidden`)
     expect(rankingTables(md, `Self size`, `Regressions`)).toStrictEqual([
@@ -1121,7 +1110,7 @@ describe(`formatHeapSnapshotDiff`, () => {
     })
 
     const diff = diffAggregatedHeapSnapshots(snapshot, snapshot, defaultOptions)
-    const md = mdastToMarkdown(formatHeapSnapshotDiff(diff, defaultOptions))
+    const md = mdastToMarkdown(formatHeapSnapshot(diff, defaultOptions))
 
     expect(
       [
@@ -1199,7 +1188,7 @@ describe(`formatHeapSnapshotDiff`, () => {
       current: [number, number, number],
     ) =>
       mdastToMarkdown(
-        formatHeapSnapshotDiff(
+        formatHeapSnapshot(
           diffAggregatedHeapSnapshots(
             makeMixedSnapshot(...base),
             makeMixedSnapshot(...current),
@@ -1265,7 +1254,7 @@ describe(`formatHeapSnapshotDiff`, () => {
       })
 
       const md = mdastToMarkdown(
-        formatHeapSnapshotDiff(
+        formatHeapSnapshot(
           diffAggregatedHeapSnapshots(base, current, defaultOptions),
           defaultOptions,
         ),

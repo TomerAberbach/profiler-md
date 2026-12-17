@@ -17,7 +17,7 @@ export type Modality = RegisteredModalitySpec[`id`]
 
 export type ParsedInput = Parameters<RegisteredModalitySpec[`aggregator`]>[0]
 
-export type AggregatedInput = Parameters<RegisteredModalitySpec[`format`]>[0]
+export type AggregatedInput = Parameters<RegisteredModalitySpec[`current`]>[0]
 
 /** An entry of an aggregated input, which `showEntry` filters. */
 export type AggregatedProfileEntry =
@@ -37,6 +37,7 @@ type AnyModalitySpec = ModalitySpec<
   ParsedInput,
   AggregatedInput,
   AggregatedProfileEntry,
+  unknown,
   unknown
 >
 

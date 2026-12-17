@@ -13,6 +13,7 @@ import {
 import type { Diff, FunctionIdIndexes } from '../diff.ts'
 import { warnUnmatchedMetrics } from '../metric.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
+import type { View } from '../view.ts'
 import type { FunctionMetrics } from './measure.ts'
 
 type FunctionInput = {
@@ -34,6 +35,7 @@ type FunctionInput = {
  * using {@link DiffMetric.baseIndex} and {@link DiffMetric.currentIndex}.
  */
 export type FunctionInputDiff<Input extends FunctionInput> = {
+  type: View[`type`]
   base: Input
   current: Input
   categoryToMetrics: Map<FunctionCategory, Diff<FunctionMetrics>>
@@ -82,6 +84,7 @@ export const diffFunctionInputs = <
   )
   return {
     ...match,
+    type: `diff`,
     base,
     current,
     categoryToMetrics: matchDiffedMaps(
@@ -105,6 +108,7 @@ export const currentFunctionInput = <Input extends FunctionInput>(
     functionDiffOf(undefined, func),
   )
   return {
+    type: `single`,
     base: emptyBase,
     current,
     metrics: current.metrics.map((metric, index) => ({

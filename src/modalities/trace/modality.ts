@@ -1,8 +1,9 @@
 import type { ModalitySpec } from '../spec.ts'
 import { TraceAggregator } from './aggregate.ts'
 import type { AggregatedTrace, AggregatedTraceEntity } from './aggregate.ts'
-import { diffAggregatedTraces } from './diff.ts'
-import { formatTrace, formatTraceDiff } from './format.ts'
+import { currentTrace, diffAggregatedTraces } from './diff.ts'
+import type { AggregatedTraceDiff } from './diff.ts'
+import { formatTrace } from './format.ts'
 import { TRACE_EVENT_CATEGORY_SET } from './type.ts'
 import type { Trace } from './type.ts'
 
@@ -11,15 +12,21 @@ export const traceModalitySpec = {
   categorySet: TRACE_EVENT_CATEGORY_SET,
   aggregator: (trace, reader) =>
     new TraceAggregator({ ...trace, events: reader.records(trace.events) }),
-  format: formatTrace,
   name: () => `trace`,
   matchDiffed: () => ({ type: `matched`, match: undefined }),
-  formatDiff: (base, current, _match, options) =>
-    formatTraceDiff(diffAggregatedTraces(base, current, options), options),
+  current: currentTrace,
+  diff: (base, current, _match, options) =>
+    diffAggregatedTraces(base, current, options),
+  format: formatTrace,
   // An event has a name and no location.
   locations: () => [],
   entries: entities,
-} as const satisfies ModalitySpec<Trace, AggregatedTrace, AggregatedTraceEntity>
+} as const satisfies ModalitySpec<
+  Trace,
+  AggregatedTrace,
+  AggregatedTraceEntity,
+  AggregatedTraceDiff
+>
 
 function* entities({
   spans,

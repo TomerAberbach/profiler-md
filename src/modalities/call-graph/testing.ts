@@ -1,3 +1,4 @@
+import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import { allTablesAfterHeading, parseMd } from '../../helpers/testing.ts'
 import type { Table } from '../../helpers/testing.ts'
 import type {
@@ -11,8 +12,9 @@ import type { Metric } from '../metric.ts'
 import { CALLS } from '../metrics.ts'
 import { CallGraphAggregator } from './aggregate.ts'
 import type { AggregatedCallGraph } from './aggregate.ts'
-import { matchCallGraphs } from './diff.ts'
+import { currentCallGraph, matchCallGraphs } from './diff.ts'
 import type { AggregatedCallGraphDiff } from './diff.ts'
+import { formatCallGraph } from './format.ts'
 import type { ArcCosts, CallGraphFunction } from './type.ts'
 
 export const INSTRUCTIONS = countMetricOf(`instruction`, {
@@ -82,6 +84,11 @@ export const diffCallGraphs = (
   }
   return diffFunctionInputs(base, current, match.match, options)
 }
+
+export const callGraphToMd = (
+  graph: AggregatedCallGraph,
+  options: FormattingProfileToMdOptions,
+): string => mdastToMarkdown(formatCallGraph(currentCallGraph(graph), options))
 
 export const selfValuesTables = (md: string, columnNoun: string): Table[] =>
   allTablesAfterHeading(parseMd(md), `Self ${columnNoun}`)

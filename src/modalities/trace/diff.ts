@@ -2,6 +2,7 @@ import type { FormattingProfileToMdOptions } from '../../options.ts'
 import { matchDiffedInputEntries, matchDiffedMaps } from '../diff.ts'
 import type { Diff } from '../diff.ts'
 import { metricsEqual } from '../metric.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedTrace,
   AggregatedTraceGauge,
@@ -13,6 +14,7 @@ import type {
 import type { TraceEventCategory } from './type.ts'
 
 export type AggregatedTraceDiff = {
+  type: View[`type`]
   base: AggregatedTrace
   current: AggregatedTrace
   categoryToStats: Map<TraceEventCategory, Diff<AggregatedTraceStats>>
@@ -42,6 +44,7 @@ export const diffAggregatedTraces = (
   current: AggregatedTrace,
   options: FormattingProfileToMdOptions,
 ): AggregatedTraceDiff => ({
+  type: `diff`,
   base,
   current,
   categoryToStats: matchDiffedMaps(
@@ -62,15 +65,25 @@ export const diffAggregatedTraces = (
   gauges: matchGauges(base.gauges, current.gauges),
 })
 
-/** A base side with no entities, for a diff whose current side is {@link trace}. */
-export const emptyTrace = (trace: AggregatedTrace): AggregatedTrace => ({
-  ...trace,
-  eventCount: 0,
-  threads: [],
-  categoryToStats: new Map(),
-  spans: [],
-  instants: [],
-  gauges: [],
+/** {@link trace} as the current side of a diff with an empty base side. */
+export const currentTrace = (
+  trace: AggregatedTrace,
+  options: FormattingProfileToMdOptions,
+): AggregatedTraceDiff => ({
+  ...diffAggregatedTraces(
+    {
+      ...trace,
+      eventCount: 0,
+      threads: [],
+      categoryToStats: new Map(),
+      spans: [],
+      instants: [],
+      gauges: [],
+    },
+    trace,
+    options,
+  ),
+  type: `single`,
 })
 
 const matchEvents = <

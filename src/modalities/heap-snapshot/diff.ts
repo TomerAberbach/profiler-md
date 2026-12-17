@@ -17,6 +17,7 @@ import {
   matchDiffedMaps,
   matchLocationOf,
 } from '../diff.ts'
+import type { View } from '../view.ts'
 import type {
   AggregatedHeapSnapshot,
   AggregatedHeapSnapshotEntity,
@@ -42,6 +43,7 @@ import {
 import type { HeapSnapshotNodeCategory, RetainerNode } from './type.ts'
 
 export type AggregatedHeapSnapshotDiff = {
+  type: View[`type`]
   base: AggregatedHeapSnapshot
   current: AggregatedHeapSnapshot
   nodeCategoryToStats: Map<HeapSnapshotNodeCategory, Diff<NodeStats>>
@@ -98,6 +100,7 @@ export const diffAggregatedHeapSnapshots = (
   assignMergedRetentions(base, `base`, entities)
   assignMergedRetentions(current, `current`, entities)
   return {
+    type: `diff`,
     base,
     current,
     nodeCategoryToStats: matchDiffedMaps(
@@ -113,6 +116,7 @@ export const diffAggregatedHeapSnapshots = (
 export const currentHeapSnapshot = (
   snapshot: AggregatedHeapSnapshot,
 ): AggregatedHeapSnapshotDiff => ({
+  type: `single`,
   base: {
     ...snapshot,
     heldSize: 0,

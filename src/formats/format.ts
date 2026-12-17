@@ -26,9 +26,13 @@ export const formatAggregatedInputs = (
   options: NormalizedProfileToMdOptions,
 ): string => {
   const formattingOptions = makeFormattingProfileToMdOptions(options, inputs)
-  const contents = inputs.flatMap(input =>
-    modalitySpecOf(input).format(input, formattingOptions),
-  )
+  const contents = inputs.flatMap(input => {
+    const modalitySpec = modalitySpecOf(input)
+    return modalitySpec.format(
+      modalitySpec.current(input, formattingOptions),
+      formattingOptions,
+    )
+  })
   formattingOptions.sourceMaps.report(formattingOptions.baseURL)
   return toMarkdown(contents)
 }
@@ -56,8 +60,9 @@ export const formatAggregatedDiff = (
     options,
   )
   const contents = pairs.flatMap(
-    ({ base: baseInput, current: currentInput, match }) =>
-      modalitySpecOf(baseInput).formatDiff(baseInput, currentInput, match, {
+    ({ base: baseInput, current: currentInput, match }) => {
+      const modalitySpec = modalitySpecOf(baseInput)
+      const pairOptions: FormattingProfileToMdOptions = {
         ...formattingOptions,
         isSameMatchedSource: (baseLocation, currentLocation) =>
           isSameSourceForOrigins(
@@ -66,7 +71,12 @@ export const formatAggregatedDiff = (
             currentLocation,
             currentInput.context.origin,
           ),
-      }),
+      }
+      return modalitySpec.format(
+        modalitySpec.diff(baseInput, currentInput, match, pairOptions),
+        pairOptions,
+      )
+    },
   )
   formattingOptions.sourceMaps.report(formattingOptions.baseURL)
   return toMarkdown(contents)

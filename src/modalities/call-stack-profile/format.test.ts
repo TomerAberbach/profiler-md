@@ -1035,7 +1035,7 @@ describe(`truncated call stacks`, () => {
   })
 })
 
-describe(`formatCallStackProfileDiff`, () => {
+describe(`formatCallStackProfile of a diff`, () => {
   test(`states each side's totals and the change between them`, () => {
     const profileOf = (selfCount: number) =>
       makeAggregatedCallStackProfile(
@@ -1402,7 +1402,7 @@ describe(`formatCallStackProfileDiff`, () => {
   })
 })
 
-describe(`formatCallStackProfileDiff callers and callees`, () => {
+describe(`formatCallStackProfile of a diff: callers and callees`, () => {
   const base = makeAggregatedCallStackProfile(
     [MICROSECONDS_METRIC],
     [
@@ -1568,7 +1568,7 @@ describe(`formatCallStackProfileDiff callers and callees`, () => {
   })
 })
 
-describe(`formatCallStackProfileDiff call stacks`, () => {
+describe(`formatCallStackProfile of a diff: call stacks`, () => {
   const formatDiff = (
     base: ReturnType<typeof makeFunction>[],
     current: ReturnType<typeof makeFunction>[],

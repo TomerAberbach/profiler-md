@@ -9,8 +9,9 @@ import {
   totalCallersTables,
 } from '../../testing.ts'
 import { BYTES_METRIC } from '../metrics.ts'
-import { formatCallGraph, formatCallGraphDiff } from './format.ts'
+import { formatCallGraph } from './format.ts'
 import {
+  callGraphToMd,
   diffCallGraphs,
   INSTRUCTIONS,
   makeAggregatedCallGraph,
@@ -31,7 +32,7 @@ test(`ranks functions by each metric under one title`, () => {
     { metrics: [INSTRUCTIONS, BYTES_METRIC] },
   )
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(profileTitles(md)).toStrictEqual([`Instruction and heap profile`])
   expect(summaryLines(md)).toStrictEqual([
@@ -73,7 +74,7 @@ test(`splits the self and total rankings into the same category subsections`, ()
     },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   const nativeRows = [
     {
@@ -137,7 +138,7 @@ describe(`recursion cycles`, () => {
     ])
 
   test(`shows a recursive call without its cost, below the calls with one`, () => {
-    const md = mdastToMarkdown(formatCallGraph(makeCyclicGraph(), options))
+    const md = callGraphToMd(makeCyclicGraph(), options)
 
     expect(paragraphsUnderTitle(md)).toContain(RECURSION_NOTE)
     expect(totalCallersTables(md, `ping`)).toStrictEqual([
@@ -161,9 +162,7 @@ describe(`recursion cycles`, () => {
   })
 
   test(`shows a recursive arc that records no calls`, () => {
-    const md = mdastToMarkdown(
-      formatCallGraph(makeCyclicGraph({ pingCalls: 0 }), options),
-    )
+    const md = callGraphToMd(makeCyclicGraph({ pingCalls: 0 }), options)
 
     expect(totalCallersTables(md, `pong`)).toStrictEqual([
       [
@@ -188,7 +187,7 @@ describe(`recursion cycles`, () => {
       { name: `work`, selfValues: [90] },
     ])
 
-    const md = mdastToMarkdown(formatCallGraph(graph, options))
+    const md = callGraphToMd(graph, options)
 
     expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
   })
@@ -215,7 +214,7 @@ describe(`recursion cycles`, () => {
       },
     ])
 
-    const md = mdastToMarkdown(formatCallGraph(graph, options))
+    const md = callGraphToMd(graph, options)
 
     expect(paragraphsUnderTitle(md)).toContain(OVERCOUNT_NOTE)
     expect(totalCallersTables(md, `ping`)).toStrictEqual([
@@ -257,7 +256,7 @@ describe(`recursion cycles`, () => {
       { name: `rest`, selfValues: [50], totalValues: [50] },
     ])
 
-    const md = mdastToMarkdown(formatCallGraph(graph, options))
+    const md = callGraphToMd(graph, options)
 
     expect(paragraphsUnderTitle(md)).toContain(OVERCOUNT_NOTE)
   })
@@ -277,7 +276,7 @@ describe(`recursion cycles`, () => {
       { name: `each`, selfValues: [40], totalValues: [40] },
     ])
 
-    const md = mdastToMarkdown(formatCallGraph(graph, options))
+    const md = callGraphToMd(graph, options)
 
     expect(paragraphsUnderTitle(md)).not.toContain(OVERCOUNT_NOTE)
   })
@@ -289,7 +288,7 @@ describe(`recursion cycles`, () => {
       options,
     )
 
-    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+    const md = mdastToMarkdown(formatCallGraph(diff, options))
 
     expect(paragraphsUnderTitle(md)).toContain(RECURSION_NOTE)
     expect(totalCallersTables(md, `ping`)).toStrictEqual([
@@ -336,7 +335,7 @@ describe(`recursion cycles`, () => {
       options,
     )
 
-    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+    const md = mdastToMarkdown(formatCallGraph(diff, options))
 
     expect(totalCallersTables(md, `pong`)).toStrictEqual([
       [
@@ -375,7 +374,7 @@ describe(`a graph whose arcs sum the cost of outermost calls`, () => {
       { arcCosts: `outermost-calls` },
     )
 
-    const md = mdastToMarkdown(formatCallGraph(graph, options))
+    const md = callGraphToMd(graph, options)
 
     expect(paragraphsUnderTitle(md)).not.toContain(RECURSION_NOTE)
     expect(md).toContain(
@@ -467,7 +466,7 @@ describe(`the description of total values`, () => {
     ({ base, current, clause }) => {
       const diff = diffCallGraphs(makeGraph(base), makeGraph(current), options)
 
-      const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+      const md = mdastToMarkdown(formatCallGraph(diff, options))
 
       expect(md).toContain(`within the function and its callees${clause}.`)
     },
@@ -507,7 +506,7 @@ describe(`a graph that records no arc costs`, () => {
     )
 
   test(`ranks a function's callers by their calls alone`, () => {
-    const md = mdastToMarkdown(formatCallGraph(makeCountedGraph(), options))
+    const md = callGraphToMd(makeCountedGraph(), options)
 
     expect(md).toContain(`Callers with the most calls to each function.`)
     expect(md).toContain(`Callees with the most calls from each function.`)
@@ -531,7 +530,7 @@ describe(`a graph that records no arc costs`, () => {
       options,
     )
 
-    const md = mdastToMarkdown(formatCallGraphDiff(diff, options))
+    const md = mdastToMarkdown(formatCallGraph(diff, options))
 
     expect(md).toContain(
       `Callers with the largest change in calls to each function.`,

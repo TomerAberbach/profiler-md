@@ -4,8 +4,9 @@ import type {
   AggregatedHeapSnapshot,
   AggregatedHeapSnapshotEntity,
 } from './aggregate.ts'
-import { diffAggregatedHeapSnapshots } from './diff.ts'
-import { formatHeapSnapshot, formatHeapSnapshotDiff } from './format.ts'
+import { currentHeapSnapshot, diffAggregatedHeapSnapshots } from './diff.ts'
+import type { AggregatedHeapSnapshotDiff } from './diff.ts'
+import { formatHeapSnapshot } from './format.ts'
 import { HEAP_SNAPSHOT_NODE_CATEGORY_SET } from './type.ts'
 import type { HeapSnapshot } from './type.ts'
 
@@ -17,20 +18,19 @@ export const heapSnapshotModalitySpec = {
       ...snapshot,
       nodes: reader.records(snapshot.nodes),
     }),
-  format: formatHeapSnapshot,
   name: () => `heap snapshot`,
   matchDiffed: () => ({ type: `matched`, match: undefined }),
-  formatDiff: (base, current, _match, options) =>
-    formatHeapSnapshotDiff(
-      diffAggregatedHeapSnapshots(base, current, options),
-      options,
-    ),
+  current: currentHeapSnapshot,
+  diff: (base, current, _match, options) =>
+    diffAggregatedHeapSnapshots(base, current, options),
+  format: formatHeapSnapshot,
   locations: entityLocations,
   entries: entities,
 } as const satisfies ModalitySpec<
   HeapSnapshot,
   AggregatedHeapSnapshot,
-  AggregatedHeapSnapshotEntity
+  AggregatedHeapSnapshotEntity,
+  AggregatedHeapSnapshotDiff
 >
 
 function* entityLocations(

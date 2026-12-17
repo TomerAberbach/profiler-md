@@ -138,6 +138,11 @@ export const matchDiffedEntries = <Entry extends DiffableEntry>(
   leftoverLocationOf: (entry: Entry) => DiffableEntry[`location`] = entry =>
     entry.location,
 ): EntryDiff<Entry>[] => {
+  if (baseEntries.length === 0) {
+    // Skips computing the match keys of a single input.
+    return currentEntries.map(current => ({ current, byPosition: false }))
+  }
+
   const matchedByOwnKeys = matchEntryGroups(
     baseEntries,
     currentEntries,

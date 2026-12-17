@@ -1,13 +1,12 @@
 import { expect, test } from 'vitest'
-import { mdastToMarkdown } from '../../helpers/markdown.ts'
 import { resolveProfileToMdOptions } from '../../options.ts'
 import {
   calleesTables,
   linesTables,
   totalCallersTables,
 } from '../../testing.ts'
-import { formatCallGraph } from './format.ts'
 import {
+  callGraphToMd,
   makeAggregatedCallGraph,
   selfValuesTables,
   totalValuesTables,
@@ -31,7 +30,7 @@ test(`attributes to each caller of a shared callee the calls it made`, () => {
     { name: `shared`, selfValues: [90] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalCallersTables(md, `shared`)).toStrictEqual([
     [
@@ -62,7 +61,7 @@ test(`leaves a function's calls to itself out of its total`, () => {
     },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -102,7 +101,7 @@ test(`totals the function a recursion cycle is entered through by the calls ente
     { name: `lex`, selfValues: [50] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -165,7 +164,7 @@ test(`leaves the calls of a runtime-inserted arc out of those entering a recursi
     { origin: `valgrind` },
   )
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -227,7 +226,7 @@ test(`joins no functions into a recursion cycle through a runtime-inserted arc`,
     { origin: `valgrind` },
   )
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -294,7 +293,7 @@ test(`merges functions sharing a name and a location, totalling the largest one'
     { name: `work`, selfValues: [50] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(selfValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -344,7 +343,7 @@ test(`sums the calls to merged functions, totalling them at least their summed s
     { name: `work`, selfValues: [30] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -391,7 +390,7 @@ test(`totals a function in a recursion cycle by its recorded total`, () => {
     },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -429,7 +428,7 @@ test.each([
     { name: `helper`, selfValues: [40], totalValues: [40] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -455,7 +454,7 @@ test(`keeps a recorded total that a callee's negative cost puts below the self c
     { name: `free`, selfValues: [-30], totalValues: [-30] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -480,7 +479,7 @@ test(`keeps a recorded total that exceeds the profile's cost`, () => {
     { name: `run`, selfValues: [100], totalValues: [103] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(totalValuesTables(md, `instructions`)).toStrictEqual([
     [
@@ -500,7 +499,7 @@ test(`takes the shares of negative values from the values' summed magnitudes`, (
     { name: `shrink`, selfValues: [-40] },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   const rows = [
     {
@@ -538,7 +537,7 @@ test(`locates inlined lines in the file they were inlined from`, () => {
     },
   ])
 
-  const md = mdastToMarkdown(formatCallGraph(graph, options))
+  const md = callGraphToMd(graph, options)
 
   expect(linesTables(md, `main`)).toStrictEqual([
     [

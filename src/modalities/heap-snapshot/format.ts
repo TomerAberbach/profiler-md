@@ -53,7 +53,6 @@ import {
   shownRetainedNodes,
 } from './aggregate.ts'
 import {
-  currentHeapSnapshot,
   hasUnknownValue,
   matchConstructorRetainerGroups,
   matchFunctionRetainedNodeGroups,
@@ -82,29 +81,18 @@ import {
 import type { FunctionRow, RetainedRow, StringRow } from './table.ts'
 import type { NodeLabel } from './type.ts'
 
-export const formatHeapSnapshot = (
-  snapshot: AggregatedHeapSnapshot,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`single`, currentHeapSnapshot(snapshot), options)
-
-export const formatHeapSnapshotDiff = (
-  diff: AggregatedHeapSnapshotDiff,
-  options: FormattingProfileToMdOptions,
-): RootContent[] => formatView(`diff`, diff, options)
-
 type HeapSnapshotView = View & {
   sides: AggregatedHeapSnapshotDiff
   hasLocation: boolean
   shownPaths: ShownRetainerPaths
 }
 
-const formatView = (
-  type: View[`type`],
+export const formatHeapSnapshot = (
   diff: AggregatedHeapSnapshotDiff,
   options: FormattingProfileToMdOptions,
 ): RootContent[] => {
   const filteredView = resolveViewFilter(
-    { type, sides: diff, options },
+    { type: diff.type, sides: diff, options },
     {
       entities: [
         ...diff.constructors,
