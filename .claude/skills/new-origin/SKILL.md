@@ -51,10 +51,7 @@ $ARGUMENTS
      differently from another
    - `matchEntry`, built with `matchEntryFromRules`, when the profiler writes
      identifiers that differ per run or build into names or paths
-   - Set `title`, `categorizeHeapSnapshotConstructor`,
-     `categorizeHeapSnapshotDeclaredType`, `matchHeapSnapshotEdgeName`,
-     `countMetric`, `hasRuntimeInsertedArcs`, and `functionIdentity` where their
-     doc comments apply
+   - Set each remaining field where its doc comment applies
 
    Register it in `originSpecs` (in `src/origins/specs/index.ts`), ordered by
    global detection priority: within a format the detector tries candidates in

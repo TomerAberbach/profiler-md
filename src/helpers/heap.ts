@@ -13,7 +13,7 @@ export const selectTopN = <Value>(
   const heap = new MaxHeap(values, select)
   const top = new Array<Value>(topN)
   for (let i = 0; i < topN; i++) {
-    top[i] = heap.pop()!
+    top[i] = heap.pop()
   }
   return top
 }
@@ -48,15 +48,8 @@ class MaxHeap<Value> {
     }
   }
 
-  public get length(): number {
-    return this.#size
-  }
-
-  public pop(): Value | undefined {
-    if (this.#size === 0) {
-      return undefined
-    }
-
+  /** Removes and returns the largest value of a heap that is not empty. */
+  public pop(): Value {
     const maxIndex = this.#heap[0]!
     this.#heap[0] = this.#heap[--this.#size]!
     this.#siftDown(0)

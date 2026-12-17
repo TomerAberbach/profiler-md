@@ -5,8 +5,8 @@ import type {
 } from '@optique/core/terminal'
 import type { ThemeInput } from '@shikijs/core'
 import { Ansis } from 'ansis'
-import { rgb } from '../helpers/color.ts'
-import type { RgbTuple } from '../helpers/color.ts'
+import { parseRgb } from '../helpers/color.ts'
+import type { Rgb } from '../helpers/color.ts'
 
 const darkSlate = `#2d353b`
 const mutedSage = `#859289`
@@ -24,27 +24,30 @@ const softRed = `#ca6e63`
 
 /** A terminal style restricted to what both Optique and Ansis render. */
 type KindlingStyle = {
-  foreground?: RgbTuple
+  foreground?: Rgb
   bold?: boolean
   italic?: boolean
   underline?: boolean
 }
 
-const label: KindlingStyle = { foreground: rgb(goldenAmber), bold: true }
-const option: KindlingStyle = { foreground: rgb(softRed) }
-const metavar: KindlingStyle = { foreground: rgb(amberBrown), italic: true }
-const punctuation: KindlingStyle = { foreground: rgb(mutedSage) }
-const value: KindlingStyle = { foreground: rgb(richOrange) }
-const commandLine: KindlingStyle = { foreground: rgb(amberBrown) }
-const url: KindlingStyle = { foreground: rgb(amberBrown), underline: true }
-const envVar: KindlingStyle = { foreground: rgb(amberBrown) }
-const comment: KindlingStyle = { foreground: rgb(mutedSage), italic: true }
+const label: KindlingStyle = { foreground: parseRgb(goldenAmber), bold: true }
+const option: KindlingStyle = { foreground: parseRgb(softRed) }
+const metavar: KindlingStyle = {
+  foreground: parseRgb(amberBrown),
+  italic: true,
+}
+const punctuation: KindlingStyle = { foreground: parseRgb(mutedSage) }
+const value: KindlingStyle = { foreground: parseRgb(richOrange) }
+const commandLine: KindlingStyle = { foreground: parseRgb(amberBrown) }
+const url: KindlingStyle = { foreground: parseRgb(amberBrown), underline: true }
+const envVar: KindlingStyle = { foreground: parseRgb(amberBrown) }
+const comment: KindlingStyle = { foreground: parseRgb(mutedSage), italic: true }
 const program: KindlingStyle = { bold: true }
 const logLabels = {
-  error: { foreground: rgb(softRed), bold: true },
-  warning: { foreground: rgb(goldenAmber), bold: true },
-  info: { foreground: rgb(amberBrown), bold: true },
-  debug: { foreground: rgb(mutedSage), bold: true },
+  error: { foreground: parseRgb(softRed), bold: true },
+  warning: { foreground: parseRgb(goldenAmber), bold: true },
+  info: { foreground: parseRgb(amberBrown), bold: true },
+  debug: { foreground: parseRgb(mutedSage), bold: true },
 } satisfies Record<string, KindlingStyle>
 
 const styled =
