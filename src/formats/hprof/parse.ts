@@ -1,4 +1,5 @@
 import { DynamicTypedArray } from '../../helpers/array.ts'
+import { AddressToOrdinal } from '../../modalities/heap-snapshot/address-to-ordinal.ts'
 import { nodeAdjacencyGraphFromSuccessors } from '../../modalities/heap-snapshot/graph.ts'
 import type {
   HeapSnapshot,
@@ -12,7 +13,6 @@ import {
 } from '../../origins/jvm.ts'
 import { FormatParseError } from '../error.ts'
 import type { RecordTally } from '../spec.ts'
-import { ObjectIdToOrdinal } from './object-ids.ts'
 
 /**
  * Parses an HPROF binary heap dump.
@@ -260,7 +260,7 @@ type Nodes = {
   /** Node count, including the synthetic GC root at ordinal 0. */
   nodeCount: number
 
-  ordinalOf: ObjectIdToOrdinal
+  ordinalOf: AddressToOrdinal
 
   /** The offset of each node's sub-record body, by ordinal. */
   recordOffsets: Float64Array
@@ -287,7 +287,7 @@ type Nodes = {
 const readNodes = (dump: Dump, recordTally: RecordTally): Nodes => {
   const { readId } = dump
 
-  const ordinalOf = new ObjectIdToOrdinal()
+  const ordinalOf = new AddressToOrdinal()
   const recordOffsets = new DynamicTypedArray(new Float64Array(1 << 16))
   const selfSizes = new DynamicTypedArray(new Float64Array(1 << 16))
   const classes = new Map<number, DumpedClass>()
@@ -498,7 +498,7 @@ const dumpedObjectSize = (dump: Dump, tag: number, body: number): number => {
  * such as a JNI local of a thread that exited.
  */
 const resolveRootTags = (
-  ordinalOf: ObjectIdToOrdinal,
+  ordinalOf: AddressToOrdinal,
   nodeCount: number,
   rootRecords: readonly number[],
 ): Uint8Array => {
