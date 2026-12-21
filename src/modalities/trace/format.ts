@@ -80,8 +80,8 @@ export const formatTrace = (
       sides: diff,
       options,
       indexes: {
-        base: indexTrace(diff.base),
-        current: indexTrace(diff.current),
+        base: indexTrace(diff, `base`),
+        current: indexTrace(diff, `current`),
       },
     },
     { entities: [...diff.spans, ...diff.instants], noun: `event` },
@@ -576,15 +576,27 @@ const formatEventMeasure = <Event extends AggregatedTraceEntity>(
   })
 }
 
-/** A trace's thread and span names by ID. */
+/**
+ * A side's thread and span names by ID.
+ *
+ * The two spans of a pair have one name here, because a breakdown pairs its rows
+ * by name.
+ */
 type TraceIndex = {
   threadName: Map<number, string>
   spanName: Map<number, string>
 }
 
-const indexTrace = ({ threads, spans }: AggregatedTrace): TraceIndex => ({
-  threadName: new Map(threads.map(({ id, name }) => [id, name])),
-  spanName: new Map(spans.map(({ id, name }) => [id, name])),
+const indexTrace = (
+  diff: AggregatedTraceDiff,
+  side: keyof DiffSides,
+): TraceIndex => ({
+  threadName: new Map(diff[side].threads.map(({ id, name }) => [id, name])),
+  spanName: new Map(
+    diff.spans.flatMap(({ name, [side]: span }) =>
+      span ? [[span.id, name] as const] : [],
+    ),
+  ),
 })
 
 const formatBreakdowns = <Event extends AggregatedTraceEntity>(

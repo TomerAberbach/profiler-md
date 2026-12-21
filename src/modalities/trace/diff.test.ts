@@ -681,6 +681,37 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`pairs the spans whose names differ and share a match key`, () => {
+    const md = traceDiffMd(
+      makeAggregatedTrace([
+        span(`outer:1`, { start: 0, duration: 80 }),
+        span(`inner:5`, { start: 0, duration: 20, parent: 0 }),
+      ]),
+      makeAggregatedTrace([
+        span(`outer:2`, { start: 0, duration: 100 }),
+        span(`inner:6`, { start: 0, duration: 30, parent: 0 }),
+      ]),
+      resolveProfileToMdOptions({
+        matchEntry: ({ name }) => ({ name: name?.replace(/:\d+$/u, ``) }),
+      }),
+    )
+
+    const changedRow = {
+      Change: `+50.0%`,
+      Delta: `+10.00ms`,
+      Time: `20.0ms → 30.0ms`,
+      Count: `1`,
+      Mean: `20.0ms → 30.0ms`,
+      Max: `20.0ms → 30.0ms`,
+    }
+    expect(spanBreakdown(md, `Parents`)).toStrictEqual({
+      'inner:6': [[{ ...changedRow, '%': `100.0%`, Parent: `outer:2` }]],
+    })
+    expect(spanBreakdown(md, `Children`)).toStrictEqual({
+      'outer:2': [[{ ...changedRow, '%': `25.0% → 30.0%`, Child: `inner:6` }]],
+    })
+  })
+
   test(`attributes show time for a span only the current side ends`, () => {
     const md = traceDiffMd(
       makeAggregatedTrace([span(`job`, { attributes: { kind: `slow` } })]),
