@@ -266,6 +266,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`java:RENAISSANCE_VERSION`, JVM_REASON],
   [`java:TIKA_VERSION`, JVM_REASON],
   [`powershell:PESTER_VERSION`, `Profiler records no file of a function`],
+  [`lean:BATTERIES_TAG`, `Lean records trace classes, which have no location`],
   [`rust:DHAT_RESPONSES`, `it pins how many documents each side parses`],
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
   [`python:TORCH_VERSION`, TRACE_REASON],

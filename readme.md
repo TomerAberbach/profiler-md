@@ -300,11 +300,11 @@ Formats:
 
 Origins:
   async-profiler, bun, chrome, clang, cprofile, deno, dhat-rs, dotnet-gcdump,
-  dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, memray,
-  nix, node, node-pprof, perf, powershell-profiler, pprof-jl, pprof-rs, profile,
-  profile-jl, py-spy, pyinstrument, pytorch, rbspy, safari, sample, samply,
-  simpleperf, stackprof, systing, tachyon, tideways, tsc, unknown, valgrind,
-  vernier, viztracer, wasmtime, xhprof, yappi
+  dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, lean,
+  memray, nix, node, node-pprof, perf, powershell-profiler, pprof-jl, pprof-rs,
+  profile, profile-jl, py-spy, pyinstrument, pytorch, rbspy, safari, sample,
+  samply, simpleperf, stackprof, systing, tachyon, tideways, tsc, unknown,
+  valgrind, vernier, viztracer, wasmtime, xhprof, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -321,8 +321,8 @@ Trace event categories:
 
 Languages:
   c/cpp, csharp/fsharp, elixir/erlang, fortran, go, haskell, java/kotlin/groovy,
-  javascript/typescript, julia, nix, php, powershell, python, ruby, rust, swift,
-  zig
+  javascript/typescript, julia, lean, nix, php, powershell, python, ruby, rust,
+  swift, zig
 
 Docs: https://github.com/TomerAberbach/profiler-md
 Bugs: https://github.com/TomerAberbach/profiler-md/issues
@@ -432,19 +432,19 @@ generate and read it.
 </tr>
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/julia.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/julia/julia-original.svg" alt="Julia" width="40" height="40" /><br /><b>Julia</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/v8-heap-snapshot.md">V8&nbsp;heap&nbsp;snapshot</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/lean.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/devicon/devicon-original.svg" alt="Lean" width="40" height="40" /><br /><b>Lean</b></a><br /><sub><a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/nix.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nixos/nixos-original.svg" alt="Nix" width="40" height="40" /><br /><b>Nix</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="40" height="40" /><br /><b>PHP</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/xhprof.md">XHProf</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/powershell.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/powershell/powershell-original.svg" alt="PowerShell" width="40" height="40" /><br /><b>PowerShell</b></a><br /><sub><a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 </tr>
 <tr>
+<td align="center" width="25%"><br /><a href="docs/languages/powershell.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/powershell/powershell-original.svg" alt="PowerShell" width="40" height="40" /><br /><b>PowerShell</b></a><br /><sub><a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="40" height="40" /><br /><b>Python</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/memray.md">memray</a> · <a href="docs/formats/pstats.md">pstats</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="40" height="40" /><br /><b>Ruby</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/stackprof.md">StackProf</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></sub><br /><br /></td>
 </tr>
 <tr>
+<td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/zig.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zig/zig-original.svg" alt="Zig" width="40" height="40" /><br /><b>Zig</b></a><br /><sub><a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
-<td width="25%"></td>
 <td width="25%"></td>
 <td width="25%"></td>
 </tr>
@@ -456,7 +456,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 197 examples</b></summary>
+<summary><b>Browse 198 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -601,6 +601,7 @@ the diff between them.
 <tr><td>pprof-jl CPU</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/julia.pprof-jl.cpu.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.cpu.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.cpu.diff.pprof.md">diff</a></td></tr>
 <tr><td>pprof-jl wall</td><td><a href="docs/formats/pprof.md">pprof</a></td><td><a href="examples/output/julia.pprof-jl.wall.base.pprof.md">base</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.wall.current.pprof.md">current</a>&nbsp;·&nbsp;<a href="examples/output/julia.pprof-jl.wall.diff.pprof.md">diff</a></td></tr>
 <tr><td>Profile</td><td><a href="docs/formats/v8-heap-snapshot.md">V8&nbsp;heap&nbsp;snapshot</a></td><td><a href="examples/output/julia.profile-jl.base.heapsnapshot.md">base</a>&nbsp;·&nbsp;<a href="examples/output/julia.profile-jl.current.heapsnapshot.md">current</a>&nbsp;·&nbsp;<a href="examples/output/julia.profile-jl.diff.heapsnapshot.md">diff</a></td></tr>
+<tr><td rowspan="1" align="center"><a href="docs/languages/lean.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/devicon/devicon-original.svg" alt="Lean" width="32" height="32" /><br /><sub><b>Lean</b></sub></a></td><td>Lean</td><td><a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a></td><td><a href="examples/output/lean.lean.base.firefox-profile.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/lean.lean.current.firefox-profile.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/lean.lean.diff.firefox-profile.json.md">diff</a></td></tr>
 <tr><td rowspan="1" align="center"><a href="docs/languages/nix.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nixos/nixos-original.svg" alt="Nix" width="32" height="32" /><br /><sub><b>Nix</b></sub></a></td><td>Nix</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/nix.nix.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/nix.nix.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/nix.nix.diff.collapsed.md">diff</a></td></tr>
 <tr><td rowspan="8" align="center"><a href="docs/languages/php.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg" alt="PHP" width="32" height="32" /><br /><sub><b>PHP</b></sub></a></td><td>Excimer wall</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall.diff.collapsed.md">diff</a></td></tr>
 <tr><td>Excimer wall (max depth 16)</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/php.excimer.wall-maxdepth-16.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/php.excimer.wall-maxdepth-16.diff.collapsed.md">diff</a></td></tr>

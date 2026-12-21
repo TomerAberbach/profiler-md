@@ -14,6 +14,7 @@ import { ghcOriginSpec } from './ghc.ts'
 import { goOriginSpec } from './go.ts'
 import { gperftoolsOriginSpec } from './gperftools.ts'
 import { jdkOriginSpec } from './jdk.ts'
+import { leanOriginSpec } from './lean.ts'
 import { memrayOriginSpec } from './memray.ts'
 import { nixOriginSpec } from './nix.ts'
 import { nodePprofOriginSpec } from './node-pprof.ts'
@@ -93,6 +94,7 @@ export const originSpecs = [
   profileOriginSpec,
   yappiOriginSpec,
   ghcOriginSpec,
+  leanOriginSpec,
   firefoxOriginSpec,
   vernierOriginSpec,
   samplyOriginSpec,
