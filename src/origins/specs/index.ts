@@ -38,6 +38,7 @@ import { tscOriginSpec } from './tsc.ts'
 import { unknownOriginSpec } from './unknown.ts'
 import { valgrindOriginSpec } from './valgrind.ts'
 import { vernierOriginSpec } from './vernier.ts'
+import { viztracerOriginSpec } from './viztracer.ts'
 import { wasmtimeOriginSpec } from './wasmtime.ts'
 import { xhprofOriginSpec } from './xhprof.ts'
 import { yappiOriginSpec } from './yappi.ts'
@@ -92,6 +93,7 @@ export const originSpecs = [
   firefoxOriginSpec,
   vernierOriginSpec,
   samplyOriginSpec,
+  viztracerOriginSpec,
   wasmtimeOriginSpec,
   sampleOriginSpec,
   simpleperfOriginSpec,

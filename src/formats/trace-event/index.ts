@@ -7,7 +7,7 @@ export const traceEventFormatSpec = {
   id: `trace-event`,
   title: `Trace Event Format`,
   extension: `trace-event.json`,
-  languages: [`c`, `javascript`],
+  languages: [`c`, `javascript`, `python`],
   // Chromium's trace viewer defines the format, and the other origins write it
   // to be openable there.
   fallbackOrigin: `chrome`,

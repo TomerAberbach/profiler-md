@@ -245,6 +245,7 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
 
 const DOTNET_REASON = `the .NET profilers record class and assembly names, which identify no file`
 const JVM_REASON = `the JVM profilers record class names, which identify no file`
+const TRACE_REASON = `a trace's events have a name and no location`
 
 /**
  * Each per-side pin of a workload script that no upgraded project reads, keyed
@@ -266,7 +267,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`java:TIKA_VERSION`, JVM_REASON],
   [`rust:DHAT_RESPONSES`, `it pins how many documents each side parses`],
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
-  [`typescript:ZOD_TAG`, `a trace's events have a name and no location`],
+  [`typescript:ZOD_TAG`, TRACE_REASON],
 ])
 
 /**

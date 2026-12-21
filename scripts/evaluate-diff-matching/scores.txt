@@ -98,6 +98,7 @@ python.pyinstrument.pstats	53	53	53	100.0%	100.0%
 python.pyinstrument.speedscope.json	42	42	42	100.0%	100.0%
 python.tachyon.native.pstats	155	155	155	100.0%	100.0%
 python.tachyon.wall.pstats	175	175	175	100.0%	100.0%
+python.viztracer.trace-event.json	589	589	589	100.0%	100.0%
 python.yappi.pstats	1772	1772	1772	100.0%	100.0%
 ruby.rbspy.cpu.callgrind	544	544	544	100.0%	100.0%
 ruby.rbspy.cpu.collapsed	544	544	544	100.0%	100.0%
@@ -149,6 +150,7 @@ python.memray.v13.memray.bin	49	49	49	100.0%	100.0%
 python.profile.pstats	278	278	278	100.0%	100.0%
 python.pyinstrument.pstats	2	2	2	100.0%	100.0%
 python.pyinstrument.speedscope.json	2	2	2	100.0%	100.0%
+python.viztracer.trace-event.json	11	11	11	100.0%	100.0%
 python.yappi.pstats	151	151	151	100.0%	100.0%
 ruby.stackprof.cpu-combined.stackprof	8	8	8	100.0%	100.0%
 ruby.stackprof.cpu.stackprof	1	1	1	100.0%	100.0%
