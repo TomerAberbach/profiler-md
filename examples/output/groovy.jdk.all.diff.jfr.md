@@ -2804,6 +2804,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -4100,6 +4102,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes retained within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -4931,6 +4935,8 @@ Callers with the largest change in contribution to each function's self time. In
 | removed | -7.96µs | 100.0% → 0.0% | 8.0µs → 0ms |       1 → 0 | `isToDisk()` | `jdk.jfr.Recording` |
 
 ### Total time
+
+Every value includes callees.
 
 #### Regressions
 

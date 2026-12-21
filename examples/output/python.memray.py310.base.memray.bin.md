@@ -667,7 +667,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ### Total size
 
-Functions with the most bytes held at peak memory within the function and its callees.
+Functions with the most bytes held at peak memory within the function and its callees. Every value includes callees.
 
 |      % |     Size | Allocations | Function               | Location                                                       |
 | -----: | -------: | ----------: | ---------------------- | -------------------------------------------------------------- |
@@ -2046,7 +2046,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ### Total size
 
-Functions with the most bytes never freed within the function and its callees.
+Functions with the most bytes never freed within the function and its callees. Every value includes callees.
 
 |      % |     Size | Allocations | Function               | Location                                                       |
 | -----: | -------: | ----------: | ---------------------- | -------------------------------------------------------------- |

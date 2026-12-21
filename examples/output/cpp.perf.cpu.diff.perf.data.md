@@ -648,6 +648,8 @@ Callers with the largest change in contribution to each function's self time. In
 
 ### Total time
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in time spent within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.

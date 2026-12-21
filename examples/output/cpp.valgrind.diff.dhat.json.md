@@ -43,6 +43,8 @@ No function differed in bytes allocated within the function body, excluding call
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees.
@@ -188,6 +190,8 @@ Call paths to the hottest and most changed functions.
 No function differed in bytes held at peak memory within the function body, excluding callees.
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

@@ -3432,6 +3432,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -4863,6 +4865,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes retained within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -5755,6 +5759,8 @@ Callers with the largest change in contribution to each function's self time. In
 
 ### Total time
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in time blocked within the function and its callees. Categories account for at least 1.0% of self time on the base or the current side.
@@ -6466,6 +6472,8 @@ Callers with the largest change in contribution to each function's self time. In
 | -59.2% | -0.20ms | <0.1% | 0.3ms → 0.1ms |               1 | `parkNanos(Object, long)` | `java.util.concurrent.locks.LockSupport` |
 
 ### Total time
+
+Every value includes callees.
 
 #### Regressions
 

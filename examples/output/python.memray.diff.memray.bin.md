@@ -567,6 +567,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes held at peak memory within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -1930,6 +1932,8 @@ Callers with the largest change in contribution to each function's self size. In
 |    ~0% |  -8 B | 100.0% | 20.7 KiB |          14 | `_call_with_frames_removed` | `<frozen importlib._bootstrap>:233` |
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

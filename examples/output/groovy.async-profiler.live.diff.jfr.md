@@ -605,6 +605,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -2027,6 +2029,8 @@ Callers with the largest change in contribution to each function's self size. In
 | removed | -112 B | 100.0% → 0.0% | 112 B → 0 B |           1 → 0 | `parseSig(String, Class)` | `sun.reflect.annotation.AnnotationParser` |
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

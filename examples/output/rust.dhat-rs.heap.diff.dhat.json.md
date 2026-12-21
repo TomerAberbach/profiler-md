@@ -126,6 +126,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -836,6 +838,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes held at peak memory within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -1282,6 +1286,8 @@ Callers with the largest change in contribution to each function's self size. In
 | +100.0% | +695 KiB | 100.0% | 695 KiB → 1.36 MiB | 101 → 201 | `alloc::raw_vec::RawVecInner<A>::finish_grow` | `src/raw_vec/mod.rs` |
 
 ### Total size
+
+Every value includes callees.
 
 #### Regressions
 

@@ -357,7 +357,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ### Total size
 
-Functions with the most bytes allocated within the function and its callees.
+Functions with the most bytes allocated within the function and its callees. Every value includes callees.
 
 |     % |     Size |   Objects | Function                                    | Location                                                                                         |
 | ----: | -------: | --------: | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -1084,7 +1084,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ### Total size
 
-Functions with the most bytes retained within the function and its callees.
+Functions with the most bytes retained within the function and its callees. Every value includes callees.
 
 |      % |      Size |  Objects | Function                                        | Location                                                                                          |
 | -----: | --------: | -------: | ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |

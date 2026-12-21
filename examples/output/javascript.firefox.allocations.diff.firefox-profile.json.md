@@ -8944,6 +8944,8 @@ Callers with the largest change in contribution to each function's self size. In
 
 ### Total size
 
+Every value includes callees.
+
 #### Regressions
 
 Functions with the largest increase in bytes allocated within the function and its callees. Categories account for at least 1.0% of self size on the base or the current side.
@@ -11625,6 +11627,8 @@ Callers with the largest change in contribution to each function's self size. In
 |  -0.1% | -64 B | 100.0% | 56.1 KiB → 56 KiB |   8 → 7 | `a`    | `./node_modules/d3/dist/d3.min.js:2:165070 → 2:165049` |
 
 #### Total size
+
+Every value includes callees.
 
 ##### Regressions
 
@@ -15234,6 +15238,8 @@ Callers with the largest change in contribution to each function's self size. In
 | removed | -176 B | 100.0% → 0.0% | 176 B → 0 B |   1 → 0 | `eachBefore` | `./node_modules/d3/dist/d3.min.js:2:141773 → 2:141754` |
 
 #### Total size
+
+Every value includes callees.
 
 ##### Regressions
 

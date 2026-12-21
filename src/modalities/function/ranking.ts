@@ -33,7 +33,12 @@ import { selfValueOf, totalValueOf } from './measure.ts'
 import type { DiffMeasure, FunctionMetrics, Measure } from './measure.ts'
 import { formatNeighbors } from './neighbors.ts'
 import type { NeighborColumnsOf, Neighbors } from './neighbors.ts'
-import { formatFunctionName, functionColumns, lineColumns } from './table.ts'
+import {
+  formatFunctionName,
+  functionColumns,
+  lineColumns,
+  showsCountBesideMetric,
+} from './table.ts'
 
 export type FunctionRanking<Func> = {
   /** The neighbors each function's self value is attributed to. */
@@ -131,6 +136,9 @@ type FunctionDirection<Func> = {
   neighbors: readonly Neighbors<Func>[]
   valueOf: (measure: Measure, func: RankedFunction) => number
   countOf: (func: RankedFunction) => number
+
+  /** What a count beside the metric includes, which its description omits. */
+  countSentence?: Phrase
 }
 
 const directionsOf = <Func>({
@@ -151,13 +159,21 @@ const directionsOf = <Func>({
     neighbors: totalNeighbors,
     valueOf: totalValueOf,
     countOf: ({ totalCount = 0 }) => totalCount,
+    countSentence: `Every value includes callees.`,
   },
 ]
 
 const formatDirectionFunctions = <Func extends RankedFunction>(
   view: View,
   { functions, matchers, measure, neighborColumnsOf }: FunctionSection<Func>,
-  { type, descriptionOf, neighbors, valueOf, countOf }: FunctionDirection<Func>,
+  {
+    type,
+    descriptionOf,
+    neighbors,
+    valueOf,
+    countOf,
+    countSentence,
+  }: FunctionDirection<Func>,
   categories: FunctionCategory[],
 ): Block => {
   const { metric } = measure
@@ -173,6 +189,7 @@ const formatDirectionFunctions = <Func extends RankedFunction>(
     title: phrasing`${capitalizeFirst(type)} ${phraseOf(metric, `columnNoun`)}`,
     nouns: FUNCTION_NOUN,
     description: descriptionOf(metric),
+    ...(showsCountBesideMetric(measure) && { valuesSentence: countSentence }),
     improvement: metric.improvement,
     entities: functions,
     valueOf: (func: Func, side) => valueOf(measure[side], func),

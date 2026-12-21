@@ -367,7 +367,7 @@ Callers with the largest contribution to each function's self size. Inlining can
 
 ### Total size
 
-Functions with the most bytes recorded within the function and its callees.
+Functions with the most bytes recorded within the function and its callees. Every value includes callees.
 
 |     % |     Size | Samples | Function                       | Location                                    |
 | ----: | -------: | ------: | ------------------------------ | ------------------------------------------- |
