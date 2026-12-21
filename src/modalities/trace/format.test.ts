@@ -538,6 +538,45 @@ describe(`longest spans`, () => {
     ])
   })
 
+  test(`a span nested in a span of its own name adds nothing to their total amount`, () => {
+    const md = traceMd(
+      makeAggregatedTrace([
+        span(`f`, {
+          start: 0,
+          duration: 80,
+          attributes: { allocated: 3072 },
+        }),
+        span(`f`, {
+          start: 10,
+          duration: 50,
+          parent: 0,
+          attributes: { allocated: 2048 },
+        }),
+        span(`f`, {
+          start: 80,
+          duration: 20,
+          attributes: { allocated: 3072 },
+        }),
+      ]),
+    )
+
+    expect(
+      spanBreakdown(md, `Total time`, `Attribute amounts`).f,
+    ).toStrictEqual([
+      [
+        {
+          '%': `100.0%`,
+          Time: `100.0ms`,
+          Count: `3`,
+          Attribute: `allocated`,
+          Total: `6 KiB`,
+          Mean: `2 KiB`,
+          Max: `3 KiB`,
+        },
+      ],
+    ])
+  })
+
   test(`a timed span nested in an untimed span of its own name counts`, () => {
     const md = traceMd(
       makeAggregatedTrace([

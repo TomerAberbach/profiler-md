@@ -187,33 +187,33 @@ of any modality.
 
 ## Trace
 
-| Term                   | Definition                                                                                                  | Aliases to avoid                     |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| **Event**              | A span or an instant. As an entity, every span or every instant sharing a name                              | record, entry                        |
-| **Span**               | A named event with a duration                                                                               | slice, interval, duration event      |
-| **Thread span**        | A span recorded on one thread, timed by that thread's time between its start and end                        | sync span, duration event            |
-| **Async span**         | A span of an operation that stays pending while threads do other work, timed by the time that elapsed       | async event                          |
-| **Thread work**        | An async span that is its thread's own work, so the thread's time in it counts toward its category          | —                                    |
-| **Instant**            | A named event at a moment, with no duration                                                                 | mark, point event                    |
-| **Gauge**              | A named quantity whose level the input records over time                                                    | counter, series                      |
-| **Reading**            | One recorded value of a gauge                                                                               | sample, point                        |
-| **Level**              | The value a gauge has at a moment, which stays the same until its next reading                              | value (of a gauge)                   |
-| **Trend**              | A gauge's level across the trace: the highest reading in each equal part of the recorded duration           | sparkline, line graph                |
-| **Argument**           | A key and a value a format records on an event, before the origin turns it into an attribute or a reading   | arg, parameter                       |
-| **Parent**             | The span another span is nested directly in                                                                 | caller, enclosing span               |
-| **Child**              | A span nested directly in another                                                                           | callee, nested span                  |
-| **Attribute**          | A key and a value on an event: a string, or an amount                                                       | tag, label                           |
-| **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, summed across events | —                                    |
-| **Declared category**  | A category name a format records for an event, which the origin maps to a category                          | raw category                         |
-| **Exclusive category** | A category whose spans stop every other activity of their thread                                            | blocking category, covering category |
-| **Safepoint**          | A period in which the JVM stopped every thread of the program, as a collection's pause requires             | pause, stop-the-world                |
-| **Stall**              | A period in which one thread of the program waited for the garbage collector                                | pause                                |
-| **Thread**             | The thread an event was recorded on, named with its process where a trace records several processes         | track, lane                          |
-| **Elapsed time**       | The time from an async span's start to its end                                                              | wall time                            |
-| **CPU time**           | The time a thread spent executing during a span, where the input records it                                 | thread time                          |
-| **Untimed**            | Describes a span with no duration or a reading with no time, which counts but adds to no time measure       | unended, open                        |
-| **Most frequent**      | Describes the instants with the highest count in a trace                                                    | top, hottest                         |
-| **Longest**            | Describes the spans with the highest time in a trace                                                        | top, hottest                         |
+| Term                   | Definition                                                                                                               | Aliases to avoid                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| **Event**              | A span or an instant. As an entity, every span or every instant sharing a name                                           | record, entry                        |
+| **Span**               | A named event with a duration                                                                                            | slice, interval, duration event      |
+| **Thread span**        | A span recorded on one thread, timed by that thread's time between its start and end                                     | sync span, duration event            |
+| **Async span**         | A span of an operation that stays pending while threads do other work, timed by the time that elapsed                    | async event                          |
+| **Thread work**        | An async span that is its thread's own work, so the thread's time in it counts toward its category                       | —                                    |
+| **Instant**            | A named event at a moment, with no duration                                                                              | mark, point event                    |
+| **Gauge**              | A named quantity whose level the input records over time                                                                 | counter, series                      |
+| **Reading**            | One recorded value of a gauge                                                                                            | sample, point                        |
+| **Level**              | The value a gauge has at a moment, which stays the same until its next reading                                           | value (of a gauge)                   |
+| **Trend**              | A gauge's level across the trace: the highest reading in each equal part of the recorded duration                        | sparkline, line graph                |
+| **Argument**           | A key and a value a format records on an event, before the origin turns it into an attribute or a reading                | arg, parameter                       |
+| **Parent**             | The span another span is nested directly in                                                                              | caller, enclosing span               |
+| **Child**              | A span nested directly in another                                                                                        | callee, nested span                  |
+| **Attribute**          | A key and a value on an event: a string, or an amount                                                                    | tag, label                           |
+| **Amount**             | A numeric attribute value stating how much of something an event consumed or produced, including the events nested in it | —                                    |
+| **Declared category**  | A category name a format records for an event, which the origin maps to a category                                       | raw category                         |
+| **Exclusive category** | A category whose spans stop every other activity of their thread                                                         | blocking category, covering category |
+| **Safepoint**          | A period in which the JVM stopped every thread of the program, as a collection's pause requires                          | pause, stop-the-world                |
+| **Stall**              | A period in which one thread of the program waited for the garbage collector                                             | pause                                |
+| **Thread**             | The thread an event was recorded on, named with its process where a trace records several processes                      | track, lane                          |
+| **Elapsed time**       | The time from an async span's start to its end                                                                           | wall time                            |
+| **CPU time**           | The time a thread spent executing during a span, where the input records it                                              | thread time                          |
+| **Untimed**            | Describes a span with no duration or a reading with no time, which counts but adds to no time measure                    | unended, open                        |
+| **Most frequent**      | Describes the instants with the highest count in a trace                                                                 | top, hottest                         |
+| **Longest**            | Describes the spans with the highest time in a trace                                                                     | top, hottest                         |
 
 ## Diffing
 
@@ -410,6 +410,8 @@ of any modality.
   that **category**, whatever its own
 - An **argument** becomes at most one of an **attribute** or a **reading**. An
   **argument** left holding a string becomes an **attribute**
+- **Amounts** sum across events. A **span** nested in another of its name adds
+  nothing to their sum, because the outer **span**'s **amount** includes it
 - An **attribute**'s value is a string or an **amount**. A level is a
   **gauge**'s **reading**, because levels do not sum
 - A **diff** pairs **events** by **match key**, **attribute** values by key and

@@ -144,7 +144,8 @@ export type TraceEventWithReadings = {
 
 /**
  * A key and a value on an event: a string, or an amount of something the event
- * consumed or produced, which sums across events.
+ * consumed or produced, which sums across events. A span's amount includes the
+ * amounts of the spans nested in it.
  *
  * A level, which does not sum, is a gauge's {@link TraceReading} instead.
  */
