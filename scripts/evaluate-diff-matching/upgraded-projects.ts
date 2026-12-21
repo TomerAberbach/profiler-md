@@ -267,6 +267,7 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`java:TIKA_VERSION`, JVM_REASON],
   [`rust:DHAT_RESPONSES`, `it pins how many documents each side parses`],
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
+  [`python:TORCH_VERSION`, TRACE_REASON],
   [`typescript:ZOD_TAG`, TRACE_REASON],
 ])
 

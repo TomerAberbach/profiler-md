@@ -25,6 +25,7 @@ import { profileJlOriginSpec } from './profile-jl.ts'
 import { profileOriginSpec } from './profile.ts'
 import { pySpyOriginSpec } from './py-spy.ts'
 import { pyinstrumentOriginSpec } from './pyinstrument.ts'
+import { pytorchOriginSpec } from './pytorch.ts'
 import { rbspyOriginSpec } from './rbspy.ts'
 import { safariOriginSpec } from './safari.ts'
 import { sampleOriginSpec } from './sample.ts'
@@ -94,6 +95,7 @@ export const originSpecs = [
   vernierOriginSpec,
   samplyOriginSpec,
   viztracerOriginSpec,
+  pytorchOriginSpec,
   wasmtimeOriginSpec,
   sampleOriginSpec,
   simpleperfOriginSpec,

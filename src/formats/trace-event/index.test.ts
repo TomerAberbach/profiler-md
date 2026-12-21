@@ -1003,7 +1003,10 @@ describe(`convert`, () => {
     },
   )
 
-  test.each([[`viztracer`, { viztracer_metadata: { version: `1.1.1` } }]])(
+  test.each([
+    [`viztracer`, { viztracer_metadata: { version: `1.1.1` } }],
+    [`pytorch`, { schemaVersion: 1, deviceProperties: [] }],
+  ])(
     `hints the origin by its own keys over the process's name: %s`,
     (origin, keys) => {
       convertTraceEvents({

@@ -195,6 +195,34 @@ unless `--tracer_entries` or `tracer_entries=` raises the limit. Pass
 `file_info=False` to leave the source code of every traced file out of the
 trace.
 
+## Operator tracing
+
+Records when each tensor operator of a PyTorch program started and ended, and
+the operator or training step it ran in. Useful for finding which operators a
+model spends its time in.
+
+The [PyTorch profiler](https://docs.pytorch.org/docs/stable/profiler.html) ships
+with PyTorch.
+
+### Programmatic API
+
+```py
+from torch.profiler import ProfilerActivity, profile, schedule
+
+with profile(
+    activities=[ProfilerActivity.CPU],
+    schedule=schedule(wait=1, warmup=1, active=5, repeat=1),
+    on_trace_ready=lambda profiler: profiler.export_chrome_trace("trace.json"),
+) as profiler:
+    for batch in batches:
+        train(batch)
+        profiler.step()
+```
+
+Set a `schedule` that records a few steps, because each step can add megabytes
+to the trace. Wrap a part of a step in `torch.profiler.record_function("name")`
+to record it as a span around the operators it runs.
+
 ## Call stack dump
 
 Captures the current call stacks of all threads in a running process. Useful for

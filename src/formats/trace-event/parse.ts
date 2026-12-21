@@ -108,6 +108,8 @@ const documentOrigin = (file: unknown): string | undefined =>
 const DOCUMENT_ORIGINS: readonly (readonly [Decoder<unknown>, string])[] = [
   // https://github.com/gaogaotiantian/viztracer/blob/1.1.1/src/viztracer/modules/snaptrace.c#L1625
   [object({ viztracer_metadata: isRecord }), `viztracer`],
+  // https://github.com/pytorch/pytorch/blob/v2.15.0/third_party/kineto/libkineto/src/output_json.cpp#L473
+  [object({ schemaVersion: isNumber, deviceProperties: isArray }), `pytorch`],
 ]
 
 class TraceEventParser {
