@@ -244,8 +244,9 @@ export const UPGRADED_PROJECTS: UpgradedProject[] = [
 ]
 
 const DOTNET_REASON = `the .NET profilers record class and assembly names, which identify no file`
-const JVM_REASON = `the JVM profilers record class names, which identify no file`
 const TRACE_REASON = `a trace's events have a name and no location`
+
+const JVM_REASON = `the JVM profilers record class names, which identify no file`
 
 /**
  * Each per-side pin of a workload script that no upgraded project reads, keyed
@@ -267,6 +268,8 @@ const UNSCORED_PINS: ReadonlyMap<string, string> = new Map([
   [`java:TIKA_VERSION`, JVM_REASON],
   [`powershell:PESTER_VERSION`, `Profiler records no file of a function`],
   [`lean:BATTERIES_TAG`, `Lean records trace classes, which have no location`],
+  [`rocq:STDLIB_VERSION`, TRACE_REASON],
+  [`rocq:ROCQ_VERSION`, TRACE_REASON],
   [`rust:DHAT_RESPONSES`, `it pins how many documents each side parses`],
   [`python:HYPOTHESIS_VERSION`, `tachyon records file basenames only`],
   [`python:TORCH_VERSION`, TRACE_REASON],

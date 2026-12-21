@@ -302,9 +302,9 @@ Origins:
   async-profiler, bun, chrome, clang, cprofile, deno, dhat-rs, dotnet-gcdump,
   dotnet-trace, eflambe, excimer, firefox, ghc, go, gperftools, jdk, lean,
   memray, nix, node, node-pprof, perf, powershell-profiler, pprof-jl, pprof-rs,
-  profile, profile-jl, py-spy, pyinstrument, pytorch, rbspy, safari, sample,
-  samply, simpleperf, stackprof, systing, tachyon, tideways, tsc, unknown,
-  valgrind, vernier, viztracer, wasmtime, xhprof, yappi
+  profile, profile-jl, py-spy, pyinstrument, pytorch, rbspy, rocq, safari,
+  sample, samply, simpleperf, stackprof, systing, tachyon, tideways, tsc,
+  unknown, valgrind, vernier, viztracer, wasmtime, xhprof, yappi
 
 Function categories:
   ours, third-party, stdlib, native, unknown, garbage-collector, compiler, jit,
@@ -321,8 +321,8 @@ Trace event categories:
 
 Languages:
   c/cpp, csharp/fsharp, elixir/erlang, fortran, go, haskell, java/kotlin/groovy,
-  javascript/typescript, julia, lean, nix, php, powershell, python, ruby, rust,
-  swift, zig
+  javascript/typescript, julia, lean, nix, php, powershell, python, rocq, ruby,
+  rust, swift, zig
 
 Docs: https://github.com/TomerAberbach/profiler-md
 Bugs: https://github.com/TomerAberbach/profiler-md/issues
@@ -439,13 +439,13 @@ generate and read it.
 <tr>
 <td align="center" width="25%"><br /><a href="docs/languages/powershell.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/powershell/powershell-original.svg" alt="PowerShell" width="40" height="40" /><br /><b>PowerShell</b></a><br /><sub><a href="docs/formats/speedscope.md">Speedscope</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/python.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" width="40" height="40" /><br /><b>Python</b></a><br /><sub><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/memray.md">memray</a> · <a href="docs/formats/pstats.md">pstats</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/systing.md">systing</a> · <a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
+<td align="center" width="25%"><br /><a href="docs/languages/rocq.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/devicon/devicon-original.svg" alt="Rocq" width="40" height="40" /><br /><b>Rocq</b></a><br /><sub><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="40" height="40" /><br /><b>Ruby</b></a><br /><sub><a href="docs/formats/callgrind.md">Callgrind</a> · <a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/speedscope.md">Speedscope</a> · <a href="docs/formats/stackprof.md">StackProf</a></sub><br /><br /></td>
-<td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
 </tr>
 <tr>
+<td align="center" width="25%"><br /><a href="docs/languages/rust.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/rust/rust-original.svg" alt="Rust" width="40" height="40" /><br /><b>Rust</b></a><br /><sub><a href="docs/formats/dhat.md">DHAT</a> · <a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a> · <a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/systing.md">systing</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/swift.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/swift/swift-original.svg" alt="Swift" width="40" height="40" /><br /><b>Swift</b></a><br /><sub><a href="docs/formats/pprof.md">pprof</a> · <a href="docs/formats/sample.md">macOS&nbsp;sample&nbsp;report</a></sub><br /><br /></td>
 <td align="center" width="25%"><br /><a href="docs/languages/zig.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/zig/zig-original.svg" alt="Zig" width="40" height="40" /><br /><b>Zig</b></a><br /><sub><a href="docs/formats/perf.md">perf.data</a> · <a href="docs/formats/pprof.md">pprof</a></sub><br /><br /></td>
-<td width="25%"></td>
 <td width="25%"></td>
 </tr>
 </table>
@@ -456,7 +456,7 @@ Each example links to the Markdown for a base profile, a current profile, and
 the diff between them.
 
 <details>
-<summary><b>Browse 198 examples</b></summary>
+<summary><b>Browse 199 examples</b></summary>
 <br />
 <table>
 <thead>
@@ -640,6 +640,7 @@ the diff between them.
 <tr><td>pyinstrument</td><td><a href="docs/formats/speedscope.md">Speedscope</a></td><td><a href="examples/output/python.pyinstrument.base.speedscope.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.current.speedscope.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.pyinstrument.diff.speedscope.json.md">diff</a></td></tr>
 <tr><td>PyTorch profiler</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/python.pytorch.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.pytorch.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.pytorch.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td>VizTracer</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/python.viztracer.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/python.viztracer.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/python.viztracer.diff.trace-event.json.md">diff</a></td></tr>
+<tr><td rowspan="1" align="center"><a href="docs/languages/rocq.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/devicon/devicon-original.svg" alt="Rocq" width="32" height="32" /><br /><sub><b>Rocq</b></sub></a></td><td>Rocq</td><td><a href="docs/formats/trace-event.md">Trace&nbsp;Event&nbsp;Format</a></td><td><a href="examples/output/rocq.rocq.base.trace-event.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/rocq.rocq.current.trace-event.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/rocq.rocq.diff.trace-event.json.md">diff</a></td></tr>
 <tr><td rowspan="10" align="center"><a href="docs/languages/ruby.md"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/ruby/ruby-original.svg" alt="Ruby" width="32" height="32" /><br /><sub><b>Ruby</b></sub></a></td><td>rbspy CPU</td><td><a href="docs/formats/callgrind.md">Callgrind</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.callgrind.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.callgrind.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.callgrind.md">diff</a></td></tr>
 <tr><td>rbspy CPU</td><td><a href="docs/formats/collapsed.md">Collapsed&nbsp;stacks</a></td><td><a href="examples/output/ruby.rbspy.cpu.base.collapsed.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.current.collapsed.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.rbspy.cpu.diff.collapsed.md">diff</a></td></tr>
 <tr><td>vernier</td><td><a href="docs/formats/firefox-processed-profile.md">Firefox&nbsp;processed&nbsp;profile</a></td><td><a href="examples/output/ruby.vernier.base.firefox-profile.json.md">base</a>&nbsp;·&nbsp;<a href="examples/output/ruby.vernier.current.firefox-profile.json.md">current</a>&nbsp;·&nbsp;<a href="examples/output/ruby.vernier.diff.firefox-profile.json.md">diff</a></td></tr>

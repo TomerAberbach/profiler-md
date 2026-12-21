@@ -155,6 +155,15 @@ export const languageMetas = [
     },
   ],
   [
+    `rocq`,
+    {
+      name: `Rocq`,
+      icon: NO_LANGUAGE_ICON,
+      aliases: [],
+      extensions: [`v`],
+    },
+  ],
+  [
     `ruby`,
     {
       name: `Ruby`,
