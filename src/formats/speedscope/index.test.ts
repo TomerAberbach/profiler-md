@@ -31,6 +31,17 @@ describe(`matches`, () => {
     ).toBe(true)
   })
 
+  test(`accepts a file whose schema key lacks its $`, () => {
+    expect(
+      speedscopeFormatSpec.matches({
+        exporter: `Profiler@4.3.0`,
+        schema: `https://www.speedscope.app/file-format-schema.json`,
+        shared: { frames: [] },
+        profiles: [],
+      }),
+    ).toBe(true)
+  })
+
   test.each([
     { scenario: `null`, json: null },
     { scenario: `a non-object`, json: 42 },

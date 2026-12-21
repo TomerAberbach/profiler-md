@@ -19,6 +19,7 @@ import { nixOriginSpec } from './nix.ts'
 import { nodePprofOriginSpec } from './node-pprof.ts'
 import { nodeOriginSpec } from './node.ts'
 import { perfOriginSpec } from './perf.ts'
+import { powershellProfilerOriginSpec } from './powershell-profiler.ts'
 import { pprofJlOriginSpec } from './pprof-jl.ts'
 import { pprofRsOriginSpec } from './pprof-rs.ts'
 import { profileJlOriginSpec } from './profile-jl.ts'
@@ -77,6 +78,7 @@ export const originSpecs = [
   safariOriginSpec,
   systingOriginSpec,
   excimerOriginSpec,
+  powershellProfilerOriginSpec,
   tidewaysOriginSpec,
   xhprofOriginSpec,
   // Markerless origins, reachable only by format fallback, a parser origin

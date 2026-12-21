@@ -7,7 +7,7 @@ export const speedscopeFormatSpec = {
   id: `speedscope`,
   title: `Speedscope`,
   extension: `speedscope.json`,
-  languages: [`csharp`, `php`, `python`, `ruby`],
+  languages: [`csharp`, `php`, `powershell`, `python`, `ruby`],
   // The speedscope viewer defines the format and profiles nothing itself, so no
   // emitting origin is canonical. The parser sets an origin hint from the
   // file's `exporter` field.
