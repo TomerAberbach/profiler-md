@@ -539,6 +539,7 @@ const buildHeapSnapshot = (
     retainerEdgeOf: (retainerOrdinal, edgeIndex) =>
       retainerEdge(dump, nodes, names, retainerOrdinal, edgeIndex),
     retainerOf: nodeOrdinal => ({
+      type: `node`,
       id: nodeOrdinal,
       name: names.labelOf(nodeOrdinal),
     }),

@@ -160,8 +160,4 @@ describe(`hasRuntimeInsertedArcs`, () => {
       false,
     )
   })
-
-  test(`keeps a nameless frame's arcs`, () => {
-    expect(hasRuntimeInsertedArcs({})).toBe(false)
-  })
 })

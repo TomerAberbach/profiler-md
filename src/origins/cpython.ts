@@ -1,7 +1,6 @@
 import type { DeepReadonly } from '../helpers/types.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { ProfileEntry } from '../options.ts'
-import type { CategoryRule } from './categorize.ts'
+import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import {
   locationlessCategory,
   nativeLibraryCategory,
@@ -16,7 +15,7 @@ import { matchEntryFromRules } from './spec.ts'
  * interpreter's own `libpython3.12.so.1.0`, as `native`.
  */
 export const categorizeCPythonEntry = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   pythonThirdPartyCategory(entry) ??
   pythonStdlibCategory(entry) ??

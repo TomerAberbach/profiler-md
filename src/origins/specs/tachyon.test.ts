@@ -173,6 +173,6 @@ describe(`hasRuntimeInsertedArcs`, () => {
     { name: `(native)`, expected: true },
     { name: `main`, expected: false },
   ])(`is $expected for $name`, ({ name, expected }) => {
-    expect(hasRuntimeInsertedArcs({ name })).toBe(expected)
+    expect(hasRuntimeInsertedArcs(relativeEntry(name))).toBe(expected)
   })
 })

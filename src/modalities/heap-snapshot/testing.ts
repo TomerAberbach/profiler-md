@@ -83,7 +83,11 @@ export const makeHeapSnapshot = ({
       const edge = edges[edgeIndex]![2] ?? { type: `unlabeled` }
       return typeof edge === `string` ? { type: `property`, name: edge } : edge
     },
-    retainerOf: ordinal => ({ id: ordinal, name: allNodes[ordinal]!.name }),
+    retainerOf: ordinal => ({
+      type: `node`,
+      id: ordinal,
+      name: allNodes[ordinal]!.name,
+    }),
     isInternalNode: ordinal => allNodes[ordinal]!.isInternal ?? false,
     unresolvedCategoryOf: ordinal => {
       const { type, category } = allNodes[ordinal]!
@@ -203,7 +207,7 @@ export const makeAggregatedHeapSnapshot = ({
   retentionsOf,
   retainerHopOf: () => undefined,
   dominatorOf: () => 0,
-  retainerOf: nodeOrdinal => ({ id: nodeOrdinal, name: `` }),
+  retainerOf: nodeOrdinal => ({ type: `node`, id: nodeOrdinal, name: `` }),
   nodeOf: () => {
     throw new Error(`expected no jointly retained nodes`)
   },
@@ -231,6 +235,11 @@ export const fixedRetentions =
       outermostInstanceOrdinals: [],
       jointlyRetainedOrdinals: [],
     }))
+
+export const makeRetainer = (
+  name: string,
+  location?: SourceLocation,
+): RetainerNode => ({ type: `node`, id: 0, name, location })
 
 /**
  * The retainer hops of nodes at the given retainer paths, by node ordinal, and
@@ -264,7 +273,7 @@ export const makeRetainerHops = (
   }
   const retainerHopOf = (nodeOrdinal: number) => hops[nodeOrdinal]
   const retainerOf = (nodeOrdinal: number): RetainerNode =>
-    retainers[nodeOrdinal] ?? { id: nodeOrdinal, name: `` }
+    retainers[nodeOrdinal] ?? { type: `node`, id: nodeOrdinal, name: `` }
   return {
     nodeCount,
     retainerHopOf,

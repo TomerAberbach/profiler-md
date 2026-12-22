@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { nodePprofOriginSpec } from './node-pprof.ts'
 
 describe(`detection`, () => {
-  test.each<[string, ProfileEntry]>([
+  test.each<[string, UncategorizedFunctionEntry]>([
     [`its Node.js label`, relativeEntry(`Node.js`)],
     [`its Garbage Collection label`, relativeEntry(`Garbage Collection`)],
     [

@@ -2,13 +2,12 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { logicalReferenceName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { StackFrame } from '../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../options.ts'
 import {
   locationlessCategory,
   oursIfLocatedCategory,
   pathCategory,
 } from './categorize.ts'
-import type { CategoryRule } from './categorize.ts'
+import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import { PHP_CLASSES, PHP_FUNCTIONS } from './php-builtins.ts'
 import { matchEntryFromRules } from './spec.ts'
 import type { EntryMatchRule } from './spec.ts'
@@ -196,7 +195,7 @@ const FILE_PATH = /\/|^[A-Za-z]:\\/u
  * program's own, so a global function that PHP does not bundle is `unknown`.
  */
 export const phpFunctionCategory = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   builtinCategory(entry) ??
   vendorCategory(entry) ??
@@ -212,7 +211,7 @@ export const phpFunctionCategory = (
  * from PECL where PHP does not bundle the function.
  */
 export const phpFileFunctionCategory = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   builtinCategory(entry) ??
   vendorCategory(entry) ??
@@ -226,7 +225,7 @@ export const phpFileFunctionCategory = (
  * Neither has a location, unlike a method of the program with the same name.
  */
 export const phpProfilerCategory = (
-  { name, location }: DeepReadonly<ProfileEntry>,
+  { name, location }: DeepReadonly<EntryIdentity>,
   disableFunctions: ReadonlySet<string>,
 ): FunctionCategory | undefined => {
   if (location || name === undefined) {

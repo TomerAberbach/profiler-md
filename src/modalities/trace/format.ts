@@ -14,8 +14,10 @@ import { inlineCode, paragraph, phraseText } from '../../helpers/markdown.ts'
 import { formatBlock, section } from '../../helpers/section.ts'
 import type { Block } from '../../helpers/section.ts'
 import { formatSourceLocation, makeSourceLocation } from '../../location.ts'
-import type { SourceLocation } from '../../location.ts'
-import type { FormattingProfileToMdOptions } from '../../options.ts'
+import type {
+  FormattingProfileToMdOptions,
+  LocationEntry,
+} from '../../options.ts'
 import { sortDiffCategories, subsectionCategories } from '../category.ts'
 import { formatChange } from '../change.ts'
 import {
@@ -801,9 +803,8 @@ const pairAttributeValues = (
   ]
 }
 
-type LocationValue = {
+type LocationValue = LocationEntry & {
   value: string
-  location: SourceLocation
   stats: AggregatedTraceAttributeValue
 }
 
@@ -818,7 +819,12 @@ const partitionByLocation = (
   for (const entry of values) {
     const [value, stats] = entry
     if (stats.location) {
-      locations.push({ value, location: stats.location, stats })
+      locations.push({
+        type: `location`,
+        value,
+        location: stats.location,
+        stats,
+      })
     } else {
       strings.push(entry)
     }

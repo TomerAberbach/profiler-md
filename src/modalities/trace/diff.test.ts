@@ -713,6 +713,44 @@ describe(`span breakdowns`, () => {
     })
   })
 
+  test(`matchEntry receives the type of each entry the diff pairs`, () => {
+    const source = { type: `file`, urlOrPath: `build.txt` } as const
+    const makeTrace = (duration: number) =>
+      makeAggregatedTrace(
+        [
+          span(`run`, {
+            start: 0,
+            duration,
+            frame: 0,
+            attributes: { location: { source, position: { line: 3 } } },
+          }),
+          instant(`mark`, { time: 5 }),
+        ],
+        { frames: [{ name: `parse` }] },
+      )
+    const received = new Set<string>()
+
+    traceDiffMd(
+      makeTrace(10),
+      makeTrace(20),
+      resolveProfileToMdOptions({
+        matchEntry: ({ type, name }) => {
+          received.add(`${type} ${name}`)
+          return undefined
+        },
+      }),
+    )
+
+    expect(received).toStrictEqual(
+      new Set([
+        `span run`,
+        `instant mark`,
+        `function parse`,
+        `location undefined`,
+      ]),
+    )
+  })
+
   test(`attributes pair a location with the line an edit moved it to`, () => {
     const at = (line: number) => ({
       location: {

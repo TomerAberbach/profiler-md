@@ -1,4 +1,3 @@
-import type { SourceLocation } from '../../location.ts'
 import type {
   FormattingProfileToMdOptions,
   FunctionCategory,
@@ -13,23 +12,15 @@ import {
 import type { Diff, FunctionIdIndexes } from '../diff.ts'
 import { warnUnmatchedMetrics } from '../metric.ts'
 import type { DiffMetric, Metric } from '../metric.ts'
+import type { RegisteredFunction } from '../stack-frame.ts'
 import type { View } from '../view.ts'
 import type { FunctionMetrics } from './measure.ts'
-
-type DiffedFunction = {
-  id: number
-  name: string
-  displayName: string
-  location?: SourceLocation
-  merged?: boolean
-  category: FunctionCategory
-}
 
 type FunctionInput = {
   context: ProfileToMdContext
   metrics: Metric[]
   categoryToMetrics: Map<FunctionCategory, FunctionMetrics>
-  functions: DiffedFunction[]
+  functions: RegisteredFunction[]
 }
 
 /**
@@ -52,7 +43,7 @@ export type FunctionInputDiff<Input extends FunctionInput> = {
  * The names, location, and category come from the current input when the
  * function is present in it, and from the base input otherwise.
  */
-export type FunctionDiff<Func extends DiffedFunction> = Pick<
+export type FunctionDiff<Func extends RegisteredFunction> = Pick<
   Func,
   `name` | `displayName` | `location` | `category`
 > &
@@ -90,7 +81,7 @@ export const diffFunctionInputs = <
 type FunctionSide<Func> = { context: ProfileToMdContext; functions: Func[] }
 
 /** Pairs the functions of two inputs by their match keys. */
-export const diffFunctions = <Func extends DiffedFunction>(
+export const diffFunctions = <Func extends RegisteredFunction>(
   base: FunctionSide<Func>,
   current: FunctionSide<Func>,
   options: FormattingProfileToMdOptions,
@@ -137,7 +128,7 @@ export const currentFunctionInput = <Input extends FunctionInput>(
   }
 }
 
-const functionDiffOf = <Func extends DiffedFunction>(
+const functionDiffOf = <Func extends RegisteredFunction>(
   base: Func | undefined,
   current: Func | undefined,
 ): FunctionDiff<Func> => {

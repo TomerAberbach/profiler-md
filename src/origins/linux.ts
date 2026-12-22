@@ -1,8 +1,7 @@
 import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { ProfileEntry } from '../options.ts'
-import type { CategoryRule } from './categorize.ts'
+import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import {
   oursIfLocatedCategory,
   pathCategory,
@@ -11,7 +10,7 @@ import {
 import { nodeModulesCategory } from './javascript.ts'
 
 export const categorizeLinuxEntry = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   // The kernel also brackets the names of a process's own memory.
   anonymousMappingCategory(entry) ??

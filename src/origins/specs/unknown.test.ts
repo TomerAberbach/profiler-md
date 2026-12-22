@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import type { Format } from '../../formats/registry.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { originSpecOf } from '../index.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { unknownOriginSpec } from './unknown.ts'
 
 describe(`detection`, () => {
-  test.each<[Format, ProfileEntry]>([
+  test.each<[Format, UncategorizedFunctionEntry]>([
     [`pprof`, relativeEntry(`compute`, `compute.c`)],
     [`pprof`, relativeEntry(`compute`, `compute.go`)],
     [`collapsed`, relativeEntry(`frame`)],

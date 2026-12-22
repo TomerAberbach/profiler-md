@@ -15,8 +15,8 @@ import { ownEntryMatchKey } from '../options.ts'
 import type {
   FormattingProfileToMdOptions,
   NormalizedProfileToMdOptions,
-  ProfileEntry,
   ProfileToMdContext,
+  UncategorizedProfileEntry,
 } from '../options.ts'
 import { isSameSourceForOrigins } from '../origins/index.ts'
 import { SourceMapResolver } from '../source-map.ts'
@@ -103,15 +103,23 @@ const matchSourceMappedLocations = (
     resolveSourceLocation(location, formattingOptions)
   // Keyed by the entry, because the match keys are cached by it and each mapped
   // entry is a new object.
-  const entryToMapped = new WeakMap<ProfileEntry, ProfileEntry>()
+  const entryToMapped = new WeakMap<
+    UncategorizedProfileEntry,
+    UncategorizedProfileEntry
+  >()
   return {
     ...formattingOptions,
     resolveMatchLocation,
     entryMatchKeys: (entry, context) => {
       let mapped = entryToMapped.get(entry)
       if (!mapped) {
-        const location = entry.location && resolveMatchLocation(entry.location)
-        mapped = location === entry.location ? entry : { ...entry, location }
+        mapped = entry
+        if (entry.location) {
+          const location = resolveMatchLocation(entry.location)
+          if (location !== entry.location) {
+            mapped = { ...entry, location }
+          }
+        }
         entryToMapped.set(entry, mapped)
       }
       const keys = entryMatchKeys(mapped, context)
@@ -297,7 +305,7 @@ const differOnlyByMatchEntry = (
 const entriesBelow = (
   input: AggregatedInput,
   baseURL: URL,
-): { entries: ProfileEntry[]; context: ProfileToMdContext } => ({
+): { entries: UncategorizedProfileEntry[]; context: ProfileToMdContext } => ({
   entries: Iterator.from(modalitySpecOf(input).entries(input))
     .filter(entry => isBelowURL(entry.location, baseURL))
     .toArray(),

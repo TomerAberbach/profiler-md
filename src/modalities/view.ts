@@ -9,10 +9,7 @@ import { section } from '../helpers/section.ts'
 import type { Block } from '../helpers/section.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { defaultShowEntry } from '../options.ts'
-import type {
-  AggregatedProfileEntry,
-  FormattingProfileToMdOptions,
-} from '../options.ts'
+import type { FormattingProfileToMdOptions, ProfileEntry } from '../options.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import { phraseOf } from './measure.ts'
 import type { Metric } from './metric.ts'
@@ -69,7 +66,7 @@ export const resolveViewFilter = <V extends View>(
   return { ...view, options: { ...options, showEntry: () => true } }
 }
 
-type ViewedEntity = Diff<DeepReadonly<AggregatedProfileEntry>>
+type ViewedEntity = Diff<DeepReadonly<ProfileEntry>>
 
 /** Whether the entry filter shows an entity's entry on either side. */
 export const showsEntity = (

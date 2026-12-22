@@ -1,5 +1,5 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { EntryIdentity } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import {
   cargoRegistryCategory,
@@ -35,6 +35,6 @@ export const pprofRsOriginSpec = {
 } as const satisfies OriginSpec
 
 /** Whether the entry's name contains Rust's demangled closure syntax. */
-const isRustName = ({ name }: DeepReadonly<ProfileEntry>): boolean =>
+const isRustName = ({ name }: DeepReadonly<EntryIdentity>): boolean =>
   name !== undefined &&
   (name.includes(`{{closure}}`) || /::\{closure#\d/u.test(name))

@@ -11,7 +11,7 @@ import {
   defaultShowEntry,
 } from '../index.ts'
 import type {
-  AggregatedProfileEntry,
+  ProfileEntry,
   ProfileToMdOptions,
   SourceLocation,
   SourceMap,
@@ -308,7 +308,7 @@ const formatRegex = (regex: RegExp): string => regex.source
  */
 const testRules = (
   { rules, matched }: FlagRules<RegExp>,
-  entry: DeepReadonly<AggregatedProfileEntry>,
+  entry: DeepReadonly<ProfileEntry>,
   resultIgnored: boolean,
 ): boolean => {
   let matches = false

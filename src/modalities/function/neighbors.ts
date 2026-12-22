@@ -3,7 +3,10 @@ import type { Phrase } from '../../helpers/markdown.ts'
 import { phrasing } from '../../helpers/markdown.ts'
 import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
-import type { FormattingProfileToMdOptions } from '../../options.ts'
+import type {
+  FormattingProfileToMdOptions,
+  FunctionEntry,
+} from '../../options.ts'
 import { compareDiffs, mapDiff } from '../diff.ts'
 import type { Diff, FunctionIdMatcher } from '../diff.ts'
 import type { NamedFunction } from '../format.ts'
@@ -15,7 +18,6 @@ import {
   selectLargest,
   selectLargestChanges,
 } from '../ranking.ts'
-import type { AggregatedProfileEntry } from '../registry.ts'
 import type { Table } from '../table.ts'
 import { showsEntity } from '../view.ts'
 import type { View } from '../view.ts'
@@ -62,7 +64,7 @@ export type NeighborColumnsOf<Func> = (
 ) => Table<NeighborRow<Func>>
 
 export const formatNeighbors = <
-  Func extends NamedFunction & DeepReadonly<AggregatedProfileEntry>,
+  Func extends NamedFunction & DeepReadonly<FunctionEntry>,
 >(
   view: View,
   {
@@ -105,7 +107,7 @@ export const formatNeighbors = <
  * hides.
  */
 export const matchShownFunctions = <
-  Row extends { func: DeepReadonly<AggregatedProfileEntry> },
+  Row extends { func: DeepReadonly<FunctionEntry> },
 >(
   view: View,
   matchFunctionIds: FunctionIdMatcher,
@@ -119,16 +121,14 @@ export const matchShownFunctions = <
   )
 
 export const compareRowFunctions = compareDiffs<{
-  func: DeepReadonly<AggregatedProfileEntry>
+  func: DeepReadonly<FunctionEntry>
 }>((left, right) => compareNamed(left.func, right.func))
 
 /**
  * A neighbor that lacks a cost on a side has none to compare, so it ranks after
  * every one that has a cost, by its call count.
  */
-const selectLargestNeighbors = <
-  Func extends DeepReadonly<AggregatedProfileEntry>,
->(
+const selectLargestNeighbors = <Func extends DeepReadonly<FunctionEntry>>(
   view: View,
   rows: Diff<NeighborRow<Func>>[],
   limit: number,

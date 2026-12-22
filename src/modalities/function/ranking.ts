@@ -7,6 +7,7 @@ import type { Block } from '../../helpers/section.ts'
 import type { DeepReadonly } from '../../helpers/types.ts'
 import { compareSourceLocations } from '../../location.ts'
 import type { SourceLocation } from '../../location.ts'
+import type { FunctionEntry } from '../../options.ts'
 import type { FunctionCategory } from '../category-sets.ts'
 import { subsectionCategories } from '../category.ts'
 import {
@@ -34,7 +35,6 @@ import {
   FUNCTION_NOUN,
   selectLargestChanges,
 } from '../ranking.ts'
-import type { AggregatedProfileEntry } from '../registry.ts'
 import { formatRows, showsEntity } from '../view.ts'
 import type { View } from '../view.ts'
 import { selfValueOf, totalValueOf } from './measure.ts'
@@ -59,9 +59,8 @@ export type FunctionRanking<Func> = {
   totalDescriptionOf: (metric: Metric) => Phrase
 }
 
-type RankedFunction = DeepReadonly<AggregatedProfileEntry> &
+type RankedFunction = DeepReadonly<FunctionEntry> &
   NamedFunction & {
-    category: FunctionCategory
     selfValues: Float64Array
     selfCount?: number
     totalValues: Float64Array

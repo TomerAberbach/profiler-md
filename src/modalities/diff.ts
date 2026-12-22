@@ -5,8 +5,9 @@ import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { FileReference, SourceLocation } from '../location.ts'
 import type {
   FormattingProfileToMdOptions,
-  ProfileEntry,
+  ProfileEntryModule,
   ProfileToMdContext,
+  UncategorizedProfileEntry,
 } from '../options.ts'
 import { ownEntryMatchKey } from '../options.ts'
 import { originSpecOf } from '../origins/index.ts'
@@ -49,7 +50,7 @@ export type DiffSides = {
 
 export const matchDiffedInputEntries = <
   Input extends { context: ProfileToMdContext },
-  Entry extends ProfileEntry,
+  Entry extends UncategorizedProfileEntry,
 >(
   base: Input,
   current: Input,
@@ -78,7 +79,7 @@ export const matchDiffedInputEntries = <
  * than with one of its functions.
  */
 export const compareOwnKeys = <
-  Entry extends ProfileEntry & { merged?: boolean },
+  Entry extends UncategorizedProfileEntry & { merged?: boolean },
 >(
   left: Entry,
   right: Entry,
@@ -93,7 +94,8 @@ export const compareOwnKeys = <
 export const matchLocationOf = ({
   resolveMatchLocation,
 }: Pick<FormattingProfileToMdOptions, `resolveMatchLocation`>):
-  ((entry: ProfileEntry) => SourceLocation | undefined) | undefined =>
+  | ((entry: UncategorizedProfileEntry) => SourceLocation | undefined)
+  | undefined =>
   resolveMatchLocation &&
   (({ location }) => location && resolveMatchLocation(location))
 
@@ -134,7 +136,7 @@ export const copyMergedIdentities = <
 
 type DiffableEntry = {
   location?: DeepReadonly<SourceLocation> | undefined
-  module?: DeepReadonly<ProfileEntry[`module`]>
+  module?: DeepReadonly<ProfileEntryModule>
 }
 
 export type DiffedMatchKeys = {

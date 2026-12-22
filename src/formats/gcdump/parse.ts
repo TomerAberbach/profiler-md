@@ -234,6 +234,7 @@ const buildHeapSnapshot = (
     retainerEdgeOf: () => ({ type: `unlabeled` }),
     // Without the assembly, which each step of a path would repeat.
     retainerOf: nodeOrdinal => ({
+      type: `node`,
       id: nodeOrdinal,
       name: typeOf(nodeOrdinal)?.name ?? UNKNOWN_NAME,
     }),

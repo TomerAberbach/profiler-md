@@ -40,7 +40,7 @@ const matchNamesByCategory = (rule: RegExp): Map<string, Set<string>> => {
       categorizeFunctions: (entries, context) => {
         const categories = defaultCategorizeFunctions(entries, context)
         for (const [index, { name }] of entries.entries()) {
-          if (name !== undefined && rule.test(name)) {
+          if (rule.test(name)) {
             const category = categories[index]!
             const names = categoryToNames.get(category) ?? new Set()
             categoryToNames.set(category, names.add(name))

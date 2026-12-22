@@ -381,8 +381,10 @@ describe(`functions with no line on a diff side`, () => {
 
     const md = diffProfiles(base, current, {
       baseURL: null,
-      matchEntry: ({ module }) =>
-        module?.name === `lib` ? { name: `lib`, location: `` } : undefined,
+      matchEntry: entry =>
+        entry.type === `function` && entry.module?.name === `lib`
+          ? { name: `lib`, location: `` }
+          : undefined,
     })
 
     expect(rankingTables(md, `Self time`, `Improvements`)).toStrictEqual([

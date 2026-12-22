@@ -12,9 +12,11 @@ import type {
 } from '../location.ts'
 import type {
   AggregationProfileToMdOptions,
-  ProfileEntry,
+  FunctionEntry,
   ProfileEntryModule,
   ProfileToMdContext,
+  UncategorizedFunctionEntry,
+  UncategorizedProfileEntry,
 } from '../options.ts'
 import {
   ANONYMOUS_FUNCTION_NAME,
@@ -85,17 +87,7 @@ export type StackFrame = {
   callSite?: UnresolvedSourceReference & { position: SourcePosition }
 }
 
-export type StackFrameFunction = {
-  name: string
-
-  /** The {@link ProfileEntry.displayName}. */
-  displayName: string
-
-  /** The definition, or the call site under `call-site` identity. */
-  location: SourceLocation | undefined
-
-  module?: ProfileEntryModule
-
+export type StackFrameFunction = UncategorizedFunctionEntry & {
   /** The identity key. Frames that parse to the same key are one function. */
   key: string
 }
@@ -155,8 +147,7 @@ export class StackFrameTable {
 
     const { length } = this.#frames
     for (let index = 0; !detector.decided && index < length; index++) {
-      const { name, location, module } = this.#functions.get(index)!
-      detector.add({ name, location, module })
+      detector.add(this.#functions.get(index)!)
     }
   }
 
@@ -336,6 +327,7 @@ export class StackFrameFunctionTable {
 }
 
 export const STACKLESS_FUNCTION: StackFrameFunction = {
+  type: `function`,
   name: STACKLESS_FUNCTION_NAME,
   displayName: STACKLESS_FUNCTION_NAME,
   location: undefined,
@@ -344,6 +336,7 @@ export const STACKLESS_FUNCTION: StackFrameFunction = {
 
 /** The function a frame with no name or location parses to. */
 export const ANONYMOUS_STACK_FRAME_FUNCTION: StackFrameFunction = {
+  type: `function`,
   name: ANONYMOUS_FUNCTION_NAME,
   displayName: ANONYMOUS_FUNCTION_NAME,
   location: undefined,
@@ -438,6 +431,7 @@ const makeStackFrameFunction = (
   // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
   const name = frame.name || ANONYMOUS_FUNCTION_NAME
   return {
+    type: `function`,
     name,
     displayName: frame.displayName ?? name,
     location:
@@ -448,22 +442,15 @@ const makeStackFrameFunction = (
 }
 
 /** What every modality records of a function. */
-export type RegisteredFunction = {
-  type: `function`
-
+export type RegisteredFunction = FunctionEntry & {
   /** An index that uniquely identifies this function. */
   id: number
-  name: string
-  displayName: string
-  location?: SourceLocation
-  module?: ProfileEntryModule
 
   /**
    * Whether the function merges several functions of a diff side, so the entry
    * match names and locates it.
    */
   merged?: boolean
-  category: FunctionCategory
 }
 
 /**
@@ -589,7 +576,7 @@ class FunctionMerger {
     this.#otherSideKeys = otherSideKeys
   }
 
-  public resolve<Func extends ProfileEntry & MergeableFunction>(
+  public resolve<Func extends UncategorizedProfileEntry & MergeableFunction>(
     frameFunction: StackFrameFunction,
     keyToFunction: ReadonlyMap<unknown, Func>,
     register: (key: string, frameFunction: StackFrameFunction) => Func,
@@ -637,15 +624,7 @@ class FunctionMerger {
       return cached
     }
 
-    const keys = this.#options.entryMatchKeys(
-      {
-        name: func.name,
-        displayName: func.displayName,
-        location: func.location,
-        module: func.module,
-      },
-      this.#context,
-    )
+    const keys = this.#options.entryMatchKeys(func, this.#context)
     const match = {
       key: `\0match\0${keys.nameAndLocation}`,
       name: keys.name,

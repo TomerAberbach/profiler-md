@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { nixOriginSpec } from './nix.ts'
 
@@ -97,7 +97,10 @@ describe(`normalizeStackFrame`, () => {
 })
 
 /** A frame as it looks after normalization. */
-const locatedEntry = (name: string | undefined, path: string): ProfileEntry =>
+const locatedEntry = (
+  name: string | undefined,
+  path: string,
+): UncategorizedFunctionEntry =>
   path.startsWith(`/`)
     ? absoluteEntry(name ?? `(anonymous)`, `file://${path}`)
     : relativeEntry(name ?? `(anonymous)`, path)
