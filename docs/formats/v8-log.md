@@ -32,10 +32,9 @@ in V8's garbage collector or compiler is attributed to `(garbage collector)` or
 because V8 records no symbols.
 
 A deoptimization's `reason` is the assumption that failed, and its function is
-the one whose code made the assumption, even where V8 had inlined that function
-into another. Where the log doesn't identify the inlined function, the function
-is the one it was inlined into, and `inlined position` is the position of the
-code.
+the one whose code made the assumption, even where V8 had inlined it into
+another. Where the log doesn't identify the inlined function, the function is
+the one it was inlined into, and `inlined position` is the position of the code.
 
 An inline cache miss's `key` is the property accessed. A cache becomes
 `polymorphic` after accesses to objects of a few hidden classes, and

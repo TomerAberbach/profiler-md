@@ -9,8 +9,7 @@ hot spots, including time spent sleeping, which
 eflambe's default `brendan_gregg` format is collapsed stacks. Add `eflambe` to
 your dependencies, then profile a specific function.
 
-Each line's count is one microsecond of wall time on its stack, not one sample,
-because eflambe derives the counts from the trace's timestamps.
+Each line's count is one microsecond of wall time instead of one sample.
 
 ### Elixir
 
@@ -45,7 +44,7 @@ eflambe:apply({my_module, my_function, [Arg1, Arg2]}, [{output_format, brendan_g
 
 ### Overhead
 
-Keep the profiled call small and its stack shallow. eflambe traces every
-function call and writes each one's full stack, so output and peak memory grow
-with the number of calls times the stack depth. See
+Keep the profiled call small and its stack shallow. eflambe writes the full
+stack of every function call, so output and peak memory grow with the number of
+calls times the stack depth. See
 [Stratus3D/eflambe#52](https://github.com/Stratus3D/eflambe/issues/52).

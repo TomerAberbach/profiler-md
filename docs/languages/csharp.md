@@ -12,13 +12,11 @@ as a global tool:
 dotnet tool install --global dotnet-trace
 ```
 
-The latest `dotnet-trace` needs a matching .NET runtime. If yours is older,
-install a compatible version with `--version`.
+If your .NET runtime is too old for the latest `dotnet-trace`, install a
+compatible version with `--version`.
 
-With no `--profile` or `--providers`, `dotnet-trace collect` enables the
-`dotnet-common` and `dotnet-sampled-thread-time` profiles, sampling thread
-stacks at roughly 100 Hz. It samples waiting threads too, so the output measures
-wall clock time.
+By default, `dotnet-trace collect` samples thread stacks at roughly 100 Hz. It
+samples waiting threads too, so the output measures wall clock time.
 
 ### CLI
 
@@ -77,9 +75,8 @@ dotnet-trace collect --profile gc-verbose -- dotnet exec app.dll
 
 ## Heap dumps
 
-Captures every live object on the managed heap, with the references between
-them. Useful for finding what a leak retains, which the allocation profile above
-doesn't record.
+Captures every live object on the managed heap and the references between them.
+Useful for finding what a leak retains.
 
 Install
 [`dotnet-gcdump`](https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-gcdump)
@@ -96,8 +93,7 @@ dotnet tool install --global dotnet-gcdump
 dotnet-gcdump collect --process-id <pid>
 ```
 
-The dump triggers a full garbage collection and pauses the program while it
-walks the heap.
+The dump triggers a full garbage collection and pauses the program.
 
 #### Flags
 

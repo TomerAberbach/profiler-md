@@ -15,8 +15,7 @@ bazel build --nobuild --starlark_cpu_profile=starlark.pprof //path/to:target
 ```
 
 `--nobuild` stops before running the build's actions. Run `bazel shutdown`
-first, because a running Bazel server keeps the results of earlier evaluation
-and evaluates less code.
+first, because a running Bazel server reuses the results of earlier evaluation.
 
 ## Build tracing
 

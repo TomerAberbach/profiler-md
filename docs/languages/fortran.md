@@ -8,8 +8,8 @@ dynamically linked program, including one built by `gfortran`, `ifx`, or
 
 Periodically samples the call stack. Useful for finding CPU hot spots.
 
-Keep frame pointers so the profiler's unwinder can walk the stack, and debug
-info so its frames contain source locations:
+Keep frame pointers so the profiler can walk the stack, and debug info so frames
+contain source locations:
 
 ```sh
 gfortran -O2 -g -fno-omit-frame-pointer -o program program.f90
@@ -131,12 +131,11 @@ samples to the caller.
 
 ### Threads
 
-An OpenMP program runs its worker threads in the same process, so the profile
-covers all of them. Set `OMP_NUM_THREADS=1` to profile the serial path first,
-because a parallel region spreads one hot loop across every worker's stack.
+The profile covers every OpenMP worker thread. Set `OMP_NUM_THREADS=1` to
+profile the serial path first, because a parallel region spreads one hot loop
+across every worker's stack.
 
 ### Converting
 
-`pprof --proto` requires the Go `pprof`. gperftools stopped shipping a `pprof`
-of its own in 2.17, and the Perl `pprof`/`google-pprof` that earlier releases
-and the distro packages built from them install has no protobuf output.
+`pprof --proto` requires the Go `pprof`. The Perl `pprof` or `google-pprof` that
+gperftools installed before 2.17 has no protobuf output.

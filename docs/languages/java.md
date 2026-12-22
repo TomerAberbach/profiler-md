@@ -5,16 +5,14 @@ is built into the JDK since JDK 11.
 [async-profiler](https://github.com/async-profiler/async-profiler) also resolves
 native frames and works on older JDKs.
 
-JFR keeps only the innermost 64 frames of each stack trace by default, so a
-deeper stack loses its outermost callers. The JFR commands below raise the depth
-with `-XX:FlightRecorderOptions:stackdepth=2048`, which keeps the stacks whole.
+JFR keeps only the innermost 64 frames of each stack trace by default. The JFR
+commands below raise the limit with `-XX:FlightRecorderOptions:stackdepth=2048`.
 
 ## CPU profiling
 
 Periodically samples the call stack while on CPU. Useful for finding CPU hot
-spots. Recorded as `jdk.ExecutionSample` events, plus `jdk.NativeMethodSample`
-events for threads running native methods, which convert to a profile of their
-own.
+spots. JFR samples threads running native methods separately, and those samples
+convert to a profile of their own.
 
 ### Java Flight Recorder
 
@@ -37,9 +35,8 @@ asprof -e cpu -d 30 -o collapsed -f cpu.collapsed <pid>
 
 #### Programmatic API
 
-Add `async-profiler` to your dependencies, then control it in-process. The
-output format follows the file extension (`.jfr` or `.collapsed`), and `event`
-selects the metric:
+Add `async-profiler` to your dependencies. The file extension (`.jfr` or
+`.collapsed`) selects the output format, and `event` selects the metric:
 
 ```java
 import one.profiler.AsyncProfiler;
@@ -59,9 +56,8 @@ waiting. Useful for I/O-bound or latency-sensitive code.
 
 ### Java Flight Recorder
 
-JFR has no wall-clock sampler, so this metric is async-profiler only. JFR does
-record specific waiting events, such as `jdk.ThreadPark`, through the lock
-recipe below.
+JFR has no wall-clock sampler. It does record some waiting events, such as
+`jdk.ThreadPark`, for [lock profiling](#lock-profiling).
 
 ### async-profiler
 
@@ -69,9 +65,8 @@ recipe below.
 asprof -e wall -d 30 -f wall.jfr <pid>
 ```
 
-Recorded as `profiler.WallClockSample` events. To record wall-clock samples
-alongside another event, pass the interval through `--wall` rather than
-`-e wall`, which async-profiler rejects in combination with a second event:
+To record wall-clock samples alongside another event, pass the interval through
+`--wall`, because async-profiler rejects `-e wall` beside a second event:
 
 ```sh
 asprof -e cpu --wall 100ms -d 30 -f combined.jfr <pid>
@@ -79,8 +74,7 @@ asprof -e cpu --wall 100ms -d 30 -f combined.jfr <pid>
 
 ## Memory profiling
 
-Samples memory allocations, in allocated bytes. async-profiler offers three
-variants; JFR offers two:
+Samples memory allocations, in allocated bytes. The variants are:
 
 - **heap allocations**: every heap allocation sampled since profiling started,
   useful for finding allocation hot spots and reducing GC pressure
@@ -99,9 +93,8 @@ java -XX:FlightRecorderOptions:stackdepth=2048 -XX:StartFlightRecording=filename
 java -XX:FlightRecorderOptions:stackdepth=2048 -XX:StartFlightRecording=filename=live.jfr,settings=none,+jdk.OldObjectSample#enabled=true,+jdk.OldObjectSample#stackTrace=true -jar app.jar
 ```
 
-JFR's native memory tracking (`-XX:NativeMemoryTracking`) reports usage by
-category rather than call-stack-attributed allocations, so native allocation
-profiling is async-profiler only.
+JFR cannot profile native memory by call stack. Its native memory tracking
+(`-XX:NativeMemoryTracking`) reports usage by category.
 
 ### async-profiler
 
@@ -118,14 +111,12 @@ asprof -e nativemem -d 30 -f native.jfr <pid>
 
 `--alloc <bytes>` and `--nativemem <bytes>` set the sampling interval for the
 heap and native variants. Without `--nativemem`, async-profiler records every
-malloc and free, so a recording of a JVM's startup alone takes tens of
-megabytes.
+malloc and free, which takes tens of megabytes for a JVM's startup alone.
 
 ## Heap dumps
 
-Captures every live object on the heap, with the references between them. Useful
-for finding what a leak retains, which the allocation profiles above don't
-record. The JVM writes the dump in the HPROF format.
+Captures every live object on the heap and the references between them. Useful
+for finding what a leak retains.
 
 ### CLI
 
@@ -167,10 +158,9 @@ diagnostics.dumpHeap("heap.hprof", /* live= */ true);
 
 ## Lock profiling
 
-Samples contended monitor and `java.util.concurrent` locks. Useful for finding
-lock contention hot spots. The sampled values are nanoseconds spent blocked.
-Recorded as `jdk.JavaMonitorEnter` events, and as `jdk.ThreadPark` events, which
-convert to a thread park profile of their own.
+Samples contended monitor and `java.util.concurrent` locks by the time spent
+blocked. Useful for finding lock contention hot spots. Thread parks convert to a
+profile of their own.
 
 ### Java Flight Recorder
 
@@ -183,8 +173,6 @@ java -XX:FlightRecorderOptions:stackdepth=2048 -XX:StartFlightRecording=filename
 ```sh
 asprof -e lock -d 30 -f lock.jfr <pid>
 ```
-
-Recorded as `profiler.NativeLock` events.
 
 ## Garbage collection logging
 
@@ -226,8 +214,7 @@ phases.
 ### Java Flight Recorder
 
 The `profile` template records execution samples, allocations, locks, GC, and
-many other JVM events at once. JFR rotates the recording into chunks as it
-grows. `-XX:FlightRecorderOptions=maxchunksize=…` controls the threshold.
+many other JVM events at once.
 
 ```sh
 java -XX:FlightRecorderOptions:stackdepth=2048 -XX:StartFlightRecording=filename=all.jfr,settings=profile,+jdk.InitialEnvironmentVariable#enabled=false,+jdk.SystemProcess#enabled=false -jar app.jar
@@ -237,8 +224,8 @@ jfr summary all.jfr
 ### async-profiler
 
 `--all` enables `cpu`, `wall`, `alloc`, `live`, `nativemem`, and `lock` at once.
-Add `--nofree` to suppress the high-volume native `free` events, which otherwise
-dominate the recording.
+Add `--nofree` to leave out native `free` events, which otherwise dominate the
+recording.
 
 ```sh
 asprof --all --nofree -d 30 -f all.jfr <pid>

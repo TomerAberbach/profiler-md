@@ -14,9 +14,9 @@ that allocated the memory.
 
 A file converts to a profile and a trace. The profile has a single byte metric,
 and shows the memory each call stack held at the snapshot Massif marks as the
-peak, titled retained heap, or mapped pages with `--pages-as-heap=yes`. A
-program that never frees memory has no such snapshot, so the profile shows its
-largest one with call stacks instead.
+peak. It is titled retained heap, or mapped pages with `--pages-as-heap=yes`. A
+program that never frees memory has no marked peak, so the profile shows its
+largest snapshot with call stacks instead.
 
 The trace shows the memory held at every snapshot as gauges:
 

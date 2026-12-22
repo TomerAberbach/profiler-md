@@ -24,13 +24,10 @@ instructions, page faults).
 
 ### Addresses instead of function names
 
-`perf` records no symbol tables for the programs it samples, because
-`perf report` reads the recorded program and its shared libraries off the
-machine that recorded them. Every frame is one address, named by its offset into
-the mapped file that contains it and located at the file's path, the same form
-`perf script` prints for a frame it cannot symbolize. An address in memory a
-program obtained without a file (an `//anon` mapping) is located at that name
-and categorized as JIT code.
+`perf` records no symbol tables. Every frame is an address, named by its offset
+into the mapped file that contains it and located at the file's path. An address
+in memory a program obtained without a file (an `//anon` mapping) is located at
+that name and categorized as JIT code.
 
 Resolve an offset against the same build with `addr2line`:
 
@@ -41,28 +38,25 @@ addr2line -fCe ./program 0x5f800
 A caller's offset is its return address, so subtract 1 from it to resolve the
 line of the call.
 
-The offset is file-relative rather than the address the code ran at, so it is
-the same across runs of the same build, and a diff of two recordings pairs the
-addresses that moved. A kernel frame's offset is from the symbol that follows
-`[kernel.kallsyms]` in the name of the recording's kernel mapping, `_text` or
-`_stext`. `perf script --show-mmap-events` prints that mapping. The kernel
-randomizes that symbol's address on every boot, so the offset too pairs across
-boots. Resolve one against the matching `vmlinux` by adding the symbol's address
-from its `System.map`, or from `/proc/kallsyms` on the recording machine.
+An offset is the same across runs of the same build, so a diff pairs the
+addresses.
 
-For function names in the output, symbolize while converting instead: pipe
-`perf script` through FlameGraph's `stackcollapse-perf.pl` and pass the
-collapsed stacks, which this tool also reads. Pass `-F -period` to
-`perf script`, so each count is a number of samples instead of a sum of the
-samples' periods.
+A kernel frame's offset is from the symbol that follows `[kernel.kallsyms]` in
+the name of the kernel mapping, `_text` or `_stext`.
+`perf script --show-mmap-events` prints that mapping. Resolve the offset against
+the matching `vmlinux` by adding the symbol's address from its `System.map`, or
+from `/proc/kallsyms` on the recording machine.
+
+To see function names in the output, convert the recording to collapsed stacks
+with FlameGraph's `stackcollapse-perf.pl`. Pass `-F -period`, so each count is a
+number of samples instead of a sum of the samples' periods:
 
 ```sh
 perf script -i perf.data -F -period | stackcollapse-perf.pl > profile.collapsed
 ```
 
 `perf` 6.6 or later, built with Python support, can instead convert the
-`perf.data` file in the working directory to a Gecko profile, which this tool
-also reads.
+`perf.data` file in the working directory to a Gecko profile:
 
 ```sh
 perf script report gecko --save-only=profile.gecko-profile.json

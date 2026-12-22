@@ -29,9 +29,8 @@ Commas separate the flags in the variable, so name one stream or `all`.
 | `--timeline-recorder=file[:<path>]` | —       | Write the trace to a file, which is `dart-timeline.json` by default |
 | `--timeline-streams=<list>`         | —       | Comma-separated streams to record, or `all`                         |
 
-Name the streams, because the VM records almost nothing without them. The `API`
-and `CompilerVerbose` streams, which `all` includes, record every call into the
-VM and every step of each compilation, so they make up most of a trace.
+Name the streams, because the VM records almost nothing without them. `all`
+includes the `API` and `CompilerVerbose` streams, which make up most of a trace.
 
 ### Programmatic API
 

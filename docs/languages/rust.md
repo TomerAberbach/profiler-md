@@ -51,15 +51,14 @@ samply record ./target/release/program
 samply record --duration 30 --pid <pid>
 ```
 
-Save the profile from the Firefox Profiler, which names the functions before it
-saves. `samply record --save-only -o cpu.json.gz` skips the web app and writes
-addresses in place of names.
+Save the profile from the Firefox Profiler, which resolves the function names.
+`samply record --save-only -o cpu.json.gz` skips the web app, so its profile
+contains addresses instead of names.
 
 ### Wasmtime
 
 [Wasmtime](https://wasmtime.dev) samples the WebAssembly functions of a program
-compiled for it, and names them by the module's `name` section, so build without
-`strip`.
+compiled for it. Build without `strip`, which removes the functions' names.
 
 ```sh
 wasmtime run --profile=guest,cpu.json,1ms program.wasm
@@ -119,7 +118,7 @@ and kernel code. Useful for costs outside the process: off-CPU waits, syscall
 time, and contention across the whole node.
 
 [systing](https://github.com/josefbacik/systing) is a Linux eBPF profiler. It
-needs root (BPF) and a kernel with BTF (`/sys/kernel/btf/vmlinux`).
+requires root and a kernel with BTF (`/sys/kernel/btf/vmlinux`).
 
 ```sh
 # Record a command (and its children) for 30 seconds
@@ -130,8 +129,8 @@ sudo systing --duration 30 --output profile.systing -- ./target/release/program
 
 ### Frame pointers
 
-A frame-pointer unwinder needs frame pointers, which Cargo release builds omit
-by default. Force them on:
+Cargo release builds omit frame pointers by default. Force them on for profilers
+that need them to walk the stack:
 
 ```sh
 RUSTFLAGS="-C force-frame-pointers=yes" cargo build ...

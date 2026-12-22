@@ -25,8 +25,8 @@ times, the output reports them beside the samples.
 Retained native memory is what the program allocated and did not free while
 recording.
 
-A profile contains function names for native code only once the web app has
-resolved them. It stores the names in the profile it saves.
+A profile contains native function names only once the web app has resolved them
+and saved it.
 
 ## Files
 

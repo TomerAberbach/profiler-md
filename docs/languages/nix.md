@@ -2,9 +2,8 @@
 
 ## Evaluation profiling
 
-Samples the Nix function call stack at a fixed rate and writes the samples as
-collapsed stacks. Useful for finding the functions a slow evaluation spends its
-time in. The
+Samples the Nix function call stack at a fixed rate. Useful for finding the
+functions a slow evaluation spends its time in. The
 [evaluation profiler](https://nix.dev/manual/nix/latest/advanced-topics/eval-profiler)
 requires Nix 2.30 or later.
 
@@ -36,10 +35,9 @@ Every Nix command that evaluates accepts the flags, and each is also a
 
 The profiler records where each function was called,
 [by design](https://nix.dev/manual/nix/latest/advanced-topics/eval-profiler), so
-a function appears once per call site and its location is the call site rather
-than its definition. An anonymous lambda has no name, so its call site
-identifies it. When the evaluator cannot resolve a lambda's call site, it prints
-the lambda's definition position in the same shape instead.
+a function appears once per call site. An anonymous lambda has no name, so its
+call site identifies it, or its definition where the evaluator cannot resolve
+the call site.
 
 ### Builtins
 

@@ -27,10 +27,8 @@ py-spy record -f raw --full-filenames -o cpu.collapsed --native -- python script
 
 Tachyon ships with Python 3.15 as
 [`profiling.sampling`](https://docs.python.org/3.15/library/profiling.sampling.html).
-It reads the call stack of another interpreter process through the remote
-debugging interface, so it requires no extension and adds no code to the
-profiled program. Pass `--mode cpu` because the default mode samples wall-clock
-time.
+It samples the program from another process, so the program needs no change.
+Pass `--mode cpu`, because the default mode samples wall-clock time.
 
 ```sh
 # Profile a script
@@ -43,9 +41,8 @@ python -m profiling.sampling run --mode cpu --collapsed -o cpu.collapsed -m blac
 python -m profiling.sampling attach --mode cpu --collapsed -o cpu.collapsed <pid>
 ```
 
-`--gecko` writes a profile for the Firefox Profiler, which this tool also reads.
-Prefer `--collapsed`, because `--gecko` shortens each path to its filename,
-hiding whether code is the program's own, a package's, or the standard
+Prefer `--collapsed` to `--gecko`, which shortens each path to its filename.
+That hides whether code is the program's own, a package's, or the standard
 library's.
 
 ## Wall-clock profiling
@@ -64,9 +61,8 @@ py-spy record -f raw --full-filenames -o wall.collapsed --idle -- python script.
 Wall-clock time is Tachyon's default mode.
 
 Prefer `--collapsed` to `--pstats`, because a pstats file contains no call
-stacks. Tachyon's locates each function by the lines it was executing. A sample
-in which a function called itself from another of its lines counts twice toward
-the function's total.
+stacks. Tachyon's also counts a sample twice toward a function's total where the
+function called itself from another of its lines.
 
 ```sh
 # Profile a script
@@ -91,8 +87,7 @@ python -m profiling.sampling run --mode exception --collapsed -o exception.colla
 ### pyinstrument
 
 [pyinstrument](https://github.com/joerick/pyinstrument) samples the call stack
-from inside the interpreter, so it needs no ptrace access. Its speedscope
-renderer keeps the call stacks.
+from inside the interpreter, so it needs no ptrace access.
 
 ```sh
 # Profile a script
@@ -105,16 +100,15 @@ pyinstrument -r speedscope -o profile.speedscope.json "$(which black)" file.py
 pyinstrument --show-all -r speedscope -o profile.speedscope.json script.py
 ```
 
-Run a console script by its path rather than as `python -m package`. Under `-m`,
-pyinstrument trims the leading `runpy` frames by descending into the first child
-of each. That child is the import subtree rather than the module body, so the
-export covers only the imports. `--show-all` can trim the run the same way.
+Run a console script by its path rather than as `python -m package`, because
+pyinstrument trims a `-m` run down to its imports. `--show-all` can trim the run
+the same way.
 
 By default the export keeps the frames above 1% of the total and folds the rest
 into the self time of the frame that called them.
 
-Prefer `-r speedscope` to `-r pstats`, because a pstats file contains no call
-stacks. pyinstrument's contains times and no counts.
+Prefer `-r speedscope` to `-r pstats`, because pyinstrument's pstats files
+contain no call stacks and no counts.
 
 ## Call tracing
 
@@ -176,8 +170,7 @@ yappi.stop()
 yappi.get_func_stats().save("profile.pstats", type="pstat")
 ```
 
-Pass `-b` or `builtins=True`, because the time C functions take is otherwise
-missing from the program's total.
+Pass `-b` or `builtins=True` to include the time C functions take.
 
 ### VizTracer
 
@@ -203,11 +196,10 @@ with VizTracer(output_file="trace.json", file_info=False):
     main()
 ```
 
-Trace the part of the program you are interested in, because imports alone can
-make hundreds of thousands of calls. VizTracer keeps only the last million calls
+Trace only the part of the program you are interested in, because imports alone
+can make hundreds of thousands of calls. VizTracer keeps the last million calls
 unless `--tracer_entries` or `tracer_entries=` raises the limit. Pass
-`file_info=False` to leave the source code of every traced file out of the
-trace.
+`file_info=False` to leave the source code of traced files out of the trace.
 
 ## Operator tracing
 
@@ -301,8 +293,8 @@ Traces every allocation with the Python call stack it came from. Useful for
 finding where memory was held when the program's memory use was highest, and
 what it never freed.
 
-[memray](https://github.com/bloomberg/memray) traces the allocations the
-interpreter makes, from inside the process.
+[memray](https://github.com/bloomberg/memray) traces the interpreter's
+allocations from inside the process.
 
 ### CLI
 
@@ -320,8 +312,7 @@ memray run --aggregate -o memory.bin script.py
 memray attach --duration 60 -o memory.bin <pid>
 ```
 
-Tracing from inside the process makes the program run several times slower, so
-profile a workload small enough to finish with tracing on.
+Tracing runs the program several times slower, so profile a small workload.
 
 #### Flags
 
@@ -342,9 +333,8 @@ costs outside the process: off-CPU waits, syscall time, and contention across
 the whole node.
 
 [systing](https://github.com/josefbacik/systing) is a Linux eBPF profiler. With
-`--collect-pystacks` it walks CPython interpreter frames and blends them with
-the native stack, so profiles show Python functions alongside the C and kernel
-frames beneath them. It needs root (BPF) and a kernel with BTF
+`--collect-pystacks`, it records Python functions alongside the C and kernel
+frames beneath them. It requires root and a kernel with BTF
 (`/sys/kernel/btf/vmlinux`).
 
 ```sh

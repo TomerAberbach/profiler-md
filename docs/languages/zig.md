@@ -7,8 +7,8 @@ Periodically samples the call stack. Useful for finding CPU hot spots.
 ### gperftools
 
 Install [gperftools](https://github.com/gperftools/gperftools). Link libc
-dynamically so the profiler can be preloaded, and keep frame pointers so its
-unwinder can walk the stack:
+dynamically so the profiler can be preloaded, and keep frame pointers so it can
+walk the stack:
 
 ```sh
 zig build-exe -O ReleaseSafe -fno-omit-frame-pointer -lc program.zig
@@ -54,13 +54,11 @@ zig build-exe -O ReleaseSafe -fno-omit-frame-pointer -lc -lprofiler program.zig
 
 ### Linux perf
 
-[Linux `perf`](https://perfwiki.github.io/main/) samples any native program
-through the kernel's `perf_event` counters, across user and kernel code, and
-writes `perf.data`. It needs a Linux kernel and a
-`/proc/sys/kernel/perf_event_paranoid` low enough to permit sampling (`1` or
-below for kernel stacks).
+[Linux `perf`](https://perfwiki.github.io/main/) samples the user and kernel
+code of any native program and writes `perf.data`. It requires Linux, and a
+`/proc/sys/kernel/perf_event_paranoid` of `1` or below to record kernel stacks.
 
-Build with frame pointers so perf's unwinder can walk the stack:
+Build with frame pointers so `perf` can walk the stack:
 
 ```sh
 zig build-exe -O ReleaseSafe -fno-omit-frame-pointer program.zig
@@ -74,8 +72,8 @@ perf record -F 999 -g -o perf.data -- ./program args
 perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
 ```
 
-A `perf.data` file contains addresses rather than function names. See
-`profiler-md --help perf` for how frames are named and how to symbolize them.
+A `perf.data` file contains addresses instead of function names. See
+`profiler-md --help perf` for how to symbolize them.
 
 ## Linux perf CLI flags
 
@@ -132,9 +130,8 @@ statically linked. Pass `-lc` to link glibc dynamically, or link
 
 ### Symbols
 
-gperftools symbolizes addresses from the binary's symbol table, so profile a
-build that keeps its symbols. `-O ReleaseSafe` and `-O ReleaseFast` keep them,
-and `-fstrip` removes them.
+gperftools names functions from the binary's symbol table. `-O ReleaseSafe` and
+`-O ReleaseFast` keep it, and `-fstrip` removes it.
 
 ### Optimization
 
@@ -144,6 +141,5 @@ attribute some samples to the caller.
 
 ### Converting
 
-`pprof --proto` requires the Go `pprof`. gperftools stopped shipping a `pprof`
-of its own in 2.17, and the Perl `pprof`/`google-pprof` that earlier releases
-and the distro packages built from them install has no protobuf output.
+`pprof --proto` requires the Go `pprof`. The Perl `pprof` or `google-pprof` that
+gperftools installed before 2.17 has no protobuf output.

@@ -15,8 +15,8 @@ A file converts to one profile with a single microsecond metric.
 
 ## Reading the output
 
-The times are the ones V8 measured between samples, rather than a sample count
-multiplied by a nominal sampling rate.
+The times are the ones V8 measured between samples, rather than derived from the
+sampling rate.
 
 ## Files
 

@@ -1,7 +1,7 @@
 # API
 
-The API accepts the same inputs and options as the CLI: pass a profile (or two,
-to diff) and get Markdown back. Every function has a sync and an async variant.
+Pass a profile, or two to diff, and get Markdown back. The API accepts the same
+inputs and options as the CLI. Every function has a sync and an async variant.
 The async variants accept a `Blob`, so large profiles stream instead of loading
 into memory.
 
@@ -46,9 +46,8 @@ console.log(
 )
 ```
 
-The same object takes a `name` for the data's source. It's used for detecting
-the format when the data is ambiguous and for stating which of a diff's inputs
-failed:
+The same object takes a `name` for the data's source, which helps detect an
+ambiguous format and identifies the input in an error:
 
 ```js
 console.log(
@@ -172,17 +171,14 @@ console.log(
 
 ## Compressed inputs
 
-The API decompresses an input before converting it, so a profile converts as its
-profiler wrote it: a gzipped `.pb.gz` pprof profile, an LZ4 memray capture, or a
-profile a user compressed.
-
-The available codecs depend on the runtime:
+The API decompresses an input before converting it, such as a gzipped pprof
+profile or an LZ4 memray capture. The available codecs depend on the runtime:
 
 | Runtime     | Sync API          | Async API                                           |
 | ----------- | ----------------- | --------------------------------------------------- |
 | Node.js     | gzip, brotli, LZ4 | gzip, brotli, LZ4                                   |
 | Other (web) | LZ4               | gzip, LZ4, and brotli where the runtime supports it |
 
-When you pass a format, pass a brotli input as a `Uint8Array`, an array of
-chunks, or a `Blob`. A generator or `ReadableStream` of brotli is not
-decompressed, so it fails to convert or converts to wrong output.
+When you specify the format of a brotli input, pass a `Uint8Array`, an array of
+chunks, or a `Blob`. A generator or `ReadableStream` is not decompressed, so it
+fails to convert or converts to wrong output.

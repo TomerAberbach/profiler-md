@@ -53,17 +53,17 @@ node --prof --no-log-source-code --no-log-source-position script.js
 ```
 
 Node.js writes a `*-v8.log` file per thread to the working directory. The
-`--no-log-source-*` flags leave out the program's source and the positions in
-it, which are most of the file's size and which samples don't use.
+`--no-log-source-*` flags leave out the program's source and its positions,
+which are most of the file's size and which samples don't use.
 
 Code from Node.js's startup snapshot is `(unknown)`, because V8 doesn't log it.
 
 ### @datadog/pprof
 
-The [`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) package
-profiles a section of Node.js code, and emits a
-[pprof](https://github.com/google/pprof) profile. It samples the JavaScript
-thread's wall-clock time, so the profile includes time spent waiting.
+[`@datadog/pprof`](https://www.npmjs.com/package/@datadog/pprof) profiles a
+section of Node.js code and writes a [pprof](https://github.com/google/pprof)
+profile. It samples the JavaScript thread's wall-clock time, so the profile
+includes time spent waiting.
 
 ```js
 import { writeFile } from 'node:fs/promises'
@@ -103,8 +103,8 @@ samples the page's JavaScript and Firefox's native code:
 #### CLI
 
 Firefox can also profile from startup and write the profile when it exits. This
-profile contains the addresses of Firefox's native functions rather than their
-names, until the web app resolves them:
+profile contains addresses in place of Firefox's native function names, until
+the web app resolves them:
 
 ```sh
 MOZ_PROFILER_STARTUP=1 \
@@ -116,9 +116,8 @@ firefox https://example.com
 ### Linux perf
 
 [Linux `perf`](https://perfwiki.github.io/main/) samples every thread of the
-process, so it also records native code. It requires a Linux kernel and a
-`/proc/sys/kernel/perf_event_paranoid` low enough to permit sampling (`1` or
-below for kernel stacks).
+process, including native code. It requires Linux, and a
+`/proc/sys/kernel/perf_event_paranoid` of `1` or below to record kernel stacks.
 
 ```sh
 # Sample a script at 999 Hz, recording call chains
@@ -128,7 +127,7 @@ perf record -F 999 -g -o perf.data -- node script.js
 perf record -F 999 -g -o perf.data --pid <pid> -- sleep 30
 ```
 
-The profile contains addresses rather than function names. See
+The profile contains addresses instead of function names. See
 `profiler-md --help perf` for how to symbolize them. Pass `--perf-basic-prof` to
 Node.js so that `perf script` can name JavaScript functions.
 
@@ -149,16 +148,14 @@ and reducing GC pressure.
 
 ### Runtime profilers
 
-`bun --heap-prof` generates a V8 heap _snapshot_ on exit, not a heap _profile_.
-Deno has no equivalent.
+`bun --heap-prof` writes a V8 heap snapshot instead of a heap profile. Deno has
+no equivalent.
 
-The profiler reports only the sampled objects still alive when the profile is
-written, so a workload that frees most of what it allocates leaves few samples.
-`HeapProfiler.startSampling` takes `includeObjectsCollectedByMajorGC` and
-`includeObjectsCollectedByMinorGC`, which keep the objects a major or a minor
-garbage collection freed. Set both to profile allocation hot spots, and leave
-them off to profile what stays in memory. `--heap-prof` sets neither and has no
-flag for them, so use the programmatic API to set them.
+By default, the profiler reports only the sampled objects still alive when it
+writes the profile, which shows what stays in memory. To find allocation hot
+spots, set `includeObjectsCollectedByMajorGC` and
+`includeObjectsCollectedByMinorGC` through the programmatic API. `--heap-prof`
+has no flag for them.
 
 #### CLI
 
@@ -211,9 +208,8 @@ await writeFile(`heap.pb.gz`, await encode(await heap.profile()))
 ### Firefox Profiler
 
 [Record a CPU profile](#firefox-profiler) with **JavaScript Allocations** or
-**Native Allocations** enabled in the recording settings of Firefox Nightly.
-Firefox samples the allocations, and the sizes in the profile are of the sampled
-ones alone.
+**Native Allocations** enabled in the recording settings of Firefox Nightly. The
+sizes in the profile are of the sampled allocations alone.
 
 ## Heap snapshots
 
@@ -249,7 +245,7 @@ writeHeapSnapshot(`heap.heapsnapshot`)
 
 Bun also offers
 [`Bun.generateHeapSnapshot()`](https://bun.com/reference/bun/generateHeapSnapshot),
-which emits both heap snapshot formats, selectable by argument:
+which writes either heap snapshot format:
 
 ```js
 import { generateHeapSnapshot } from 'bun'
@@ -277,8 +273,8 @@ the page alone.
 [Open the Web Inspector](#connecting-an-inspector), open the **Memory** panel,
 select **Heap Snapshot**, and click **Take Snapshot**.
 
-`console.takeHeapSnapshot()` is a non-standard WebKit extension that takes a
-heap snapshot from JavaScript and adds it to the **Memory** panel:
+`console.takeHeapSnapshot()`, a WebKit extension, takes a heap snapshot from
+JavaScript and adds it to the **Memory** panel:
 
 ```js
 console.takeHeapSnapshot()
@@ -363,8 +359,7 @@ tracing.disable()
 ### d8
 
 V8's shell [traces](https://v8.dev/docs/trace) the engine without a runtime
-around it. Use a build of V8 14.8 or earlier, because later builds record few
-events.
+around it. Use V8 14.8 or earlier, because later builds record few events.
 
 #### CLI
 
@@ -391,8 +386,8 @@ function.
 
 ### V8 trace output
 
-V8 can print each garbage collection to stdout instead of writing a trace, with
-the heap's size before and after it:
+V8 can print each garbage collection to stdout instead, with the heap's size
+before and after it:
 
 ```sh
 node --trace-gc script.js > v8-trace.txt
@@ -503,9 +498,8 @@ tsc --generateTrace trace-directory
 | `--generateTrace <dir>` | —       | Output directory that enables tracing when set |
 
 The compiler writes `trace.json`, which this tool reads, and `types.json` to the
-directory. It records a type comparison only when the comparison is running at
-one of its 10 ms sampling points, so an event's count excludes the comparisons
-that ran between sampling points.
+directory. It records only the type comparisons running at one of its 10 ms
+sampling points, so an event's count excludes the others.
 
 ## Bundle tracing
 
@@ -534,9 +528,9 @@ that a minimizer's worker processes spend shows as idle in the CPU profile.
 
 ## Timeline recording
 
-Records a timeline that combines CPU sampling, browser activity, and optionally
-memory readings and heap allocations, all exported as a single file. Useful for
-finding what a page did while it was slow.
+Records CPU samples, browser activity, and optionally memory readings and heap
+allocations in a single file. Useful for finding what a page did while it was
+slow.
 
 [Open the Web Inspector](#connecting-an-inspector) in Safari, then:
 
@@ -548,19 +542,17 @@ finding what a page did while it was slow.
 5. Click **Stop Recording**.
 6. Click the **Export** button (arrow icon) and save as a `.json` file.
 
-With the **Network** instrument enabled, the export embeds every request and
-response of the recording as a HAR entry: URLs, request and response headers,
-cookies, and request bodies. Those can include session cookies, credentials, and
-your location or public IP address, which some sites store in a cookie or echo
-in a response header. Disable the Network instrument before recording, or redact
-the sensitive headers, cookies, and request bodies before sharing the file.
+With the **Network** instrument enabled, the export contains the URL, headers,
+cookies, and body of every request. Those can include credentials, your
+location, and your IP address. Disable the instrument before recording, or
+redact them before sharing the file.
 
 ## Connecting an inspector
 
 ### Chrome DevTools
 
-Chrome DevTools can profile JavaScript running in the browser or connected to
-Node.js or Deno via `--inspect`. The panels and workflow are identical.
+Chrome DevTools can profile JavaScript in the browser, or in Node.js or Deno via
+`--inspect`.
 
 **In the browser:** open DevTools with ⌥⌘I (macOS) or Ctrl+Shift+I
 (Windows/Linux).
@@ -587,9 +579,9 @@ deno run --inspect script.ts
 
 ### debug.bun.sh
 
-Bun's inspector speaks the WebKit Inspector Protocol rather than V8's, so it
-connects through [debug.bun.sh](https://debug.bun.sh) instead of Chrome
-DevTools. Start the process with `--inspect` and open the URL printed to stderr.
+Bun speaks the WebKit Inspector Protocol, so it connects through
+[debug.bun.sh](https://debug.bun.sh) instead of Chrome DevTools. Start the
+process with `--inspect` and open the URL printed to stderr.
 
 ```sh
 # Bun (auto-assigned port)
@@ -604,12 +596,11 @@ Open the Web Inspector with **Develop → Show Web Inspector** (or ⌥⌘I).
 
 ### Startup
 
-A CPU profile of a Node.js run includes the time spent compiling each module the
-run loads, and stripping types from each TypeScript module. In a short run, this
-time can be a large share of the profile. To exclude it, run the program once
-without profiling to fill the
+A CPU profile of a Node.js run includes the time spent compiling each module and
+stripping types from TypeScript, which can be a large share of a short run. To
+exclude it, run the program once without profiling to fill the
 [compile cache](https://nodejs.org/api/module.html#module-compile-cache), then
-profile a second run that loads from it:
+profile a second run:
 
 ```sh
 export NODE_COMPILE_CACHE=.node-compile-cache
@@ -617,5 +608,4 @@ node script.ts
 node --cpu-prof script.ts
 ```
 
-Give the first run the same arguments as the profiled run, so it loads the same
-modules.
+Give both runs the same arguments, so they load the same modules.

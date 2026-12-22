@@ -76,8 +76,7 @@ StackProf.run(mode: :wall, raw: true, out: "wall.stackprof") do
 end
 ```
 
-Set `raw: true` to also record the time between samples, which the output then
-shows instead of sample counts alone.
+Set `raw: true` to record times as well as sample counts.
 
 ### Vernier
 
@@ -116,8 +115,8 @@ StackProf.run(mode: :object, interval: 1, out: "object.stackprof") do
 end
 ```
 
-An `interval` of 1 records every allocated object. Raise it for a program that
-allocates enough for the recording to slow it down.
+An `interval` of 1 records every allocated object. Raise it if recording slows
+the program down.
 
 ### Vernier
 
@@ -134,8 +133,8 @@ end
 
 ## Call stack dump
 
-Captures a single stack trace from a running process. Useful for quickly
-checking what a process is executing without a full recording.
+Captures a single stack trace from a running process. Useful for checking what a
+process is executing without a full recording.
 
 ```sh
 rbspy snapshot --pid <pid>

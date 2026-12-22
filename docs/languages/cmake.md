@@ -12,9 +12,8 @@ modules that slow down configuring a project. Requires CMake 3.18 or later.
 cmake -S . -B build --profiling-format=google-trace --profiling-output=configure.json
 ```
 
-Trace into a new build directory. CMake caches the results of its checks, so
-configuring the same directory again skips them. To trace a second run instead,
-keep the directory.
+Trace into a new build directory, because CMake caches the results of its
+checks. To trace a second run instead, keep the directory.
 
 #### Flags
 
