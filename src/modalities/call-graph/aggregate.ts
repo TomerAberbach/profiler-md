@@ -11,7 +11,6 @@ import type {
 import type {
   AggregationProfileToMdOptions,
   FunctionCategory,
-  ProfileEntryModule,
   ProfileToMdContext,
 } from '../../options.ts'
 import {
@@ -26,11 +25,12 @@ import type { FunctionMetrics } from '../function/index.ts'
 import type { Metric } from '../metric.ts'
 import {
   ANONYMOUS_STACK_FRAME_FUNCTION,
+  FunctionRegistry,
   StackFrameTable,
 } from '../stack-frame.ts'
 import type {
+  RegisteredFunction,
   StackFrame,
-  StackFrameFunction,
   StackFrameFunctionTable,
 } from '../stack-frame.ts'
 import type { ArcCosts, CallGraph, CallGraphFunction } from './type.ts'
@@ -69,22 +69,7 @@ export type AggregatedCallGraph = {
   functions: AggregatedCallGraphFunction[]
 }
 
-export type AggregatedCallGraphFunction = {
-  type: `function`
-
-  /** An index that uniquely identifies this function. */
-  id: number
-
-  name: string
-
-  displayName: string
-
-  location?: SourceLocation
-
-  module?: ProfileEntryModule
-
-  category: FunctionCategory
-
+export type AggregatedCallGraphFunction = RegisteredFunction & {
   selfValues: Float64Array
 
   /**
@@ -193,15 +178,10 @@ class FunctionsAggregator {
   readonly #functions: CallGraphFunction[]
   readonly #hasRecordedTotals: boolean
 
-  /** Indexed like {@link CallGraph.functions}. */
-  readonly #frameFunctions: StackFrameFunctionTable
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
 
-  readonly #keyToFunction = new Map<
-    string | symbol,
-    AggregatedCallGraphFunction
-  >()
+  readonly #registry: FunctionRegistry<AggregatedCallGraphFunction>
 
   /** Per function ID and source reference ID, the lines inlined from there. */
   readonly #keyToInlinedLines = new Map<
@@ -234,6 +214,7 @@ class FunctionsAggregator {
 
   public constructor(
     graph: CallGraph,
+    /** Indexed like {@link CallGraph.functions}. */
     frameFunctions: StackFrameFunctionTable,
     options: AggregationProfileToMdOptions,
     context: ProfileToMdContext,
@@ -244,10 +225,15 @@ class FunctionsAggregator {
     this.#arcCosts = graph.arcCosts
     this.#functions = graph.functions
     this.#hasRecordedTotals = graph.functions.every(func => func.totalValues)
-    this.#frameFunctions = frameFunctions
     this.#options = options
     this.#context = context
 
+    this.#registry = new FunctionRegistry(
+      frameFunctions,
+      func => this.#newFunction(func),
+      options,
+      context,
+    )
     this.#mergedFunctions = this.#mergeFunctions()
     this.#cycleArcs = this.#cycleAnalysisArcs()
     this.#componentIndices = this.#hasRecordedTotals
@@ -271,32 +257,19 @@ class FunctionsAggregator {
    * choice would report a total the profiler did not measure.
    */
   #mergeFunctions(): AggregatedCallGraphFunction[] {
-    return this.#functions.map((_, index) => {
-      const frameFunction = this.#frameFunctions.function(index)
-      const key = frameFunction?.key ?? ANONYMOUS_FUNCTION_KEY
-      return (
-        this.#keyToFunction.get(key) ??
-        this.#registerFunction(
-          key,
-          frameFunction ?? ANONYMOUS_STACK_FRAME_FUNCTION,
-        )
-      )
-    })
+    return this.#functions.map(
+      (_, index) =>
+        this.#registry.ofFrame(index) ??
+        this.#registry.ofKey(
+          ANONYMOUS_FUNCTION_KEY,
+          ANONYMOUS_STACK_FRAME_FUNCTION,
+        ),
+    )
   }
 
-  #registerFunction(
-    key: string | symbol,
-    { name, displayName, location, module }: StackFrameFunction,
-  ): AggregatedCallGraphFunction {
-    const func: AggregatedCallGraphFunction = {
-      type: `function`,
-      id: this.#keyToFunction.size,
-      name,
-      displayName,
-      location,
-      module,
-      // `aggregate` assigns this in one pass over every function.
-      category: `unknown`,
+  #newFunction(func: RegisteredFunction): AggregatedCallGraphFunction {
+    return {
+      ...func,
       selfValues: new Float64Array(this.#metrics.length),
       totalValues: new Float64Array(this.#metrics.length),
       mayOvercountTotal: false,
@@ -305,8 +278,6 @@ class FunctionsAggregator {
       callerIdToMetrics: new Map(),
       calleeIdToMetrics: new Map(),
     }
-    this.#keyToFunction.set(key, func)
-    return func
   }
 
   /**
@@ -320,7 +291,7 @@ class FunctionsAggregator {
   #cycleAnalysisArcs(): CallGraphFunction[`arcs`][] {
     const runtimeInserted = new Set<AggregatedCallGraphFunction>()
     const { hasRuntimeInsertedArcs } = originSpecOf(this.#context.origin)
-    for (const func of this.#keyToFunction.values()) {
+    for (const func of this.#registry.functions()) {
       if (hasRuntimeInsertedArcs(func)) {
         runtimeInserted.add(func)
       }
@@ -333,7 +304,7 @@ class FunctionsAggregator {
   /** Returns, per parsed function index, its merged function's component. */
   #mergedComponentIndices(): number[] {
     const idToCalleeIds = Array.from(
-      this.#keyToFunction.values(),
+      this.#registry.functions(),
       (): number[] => [],
     )
     for (const [index, arcs] of this.#cycleArcs.entries()) {
@@ -350,7 +321,7 @@ class FunctionsAggregator {
     this.#aggregateCosts()
     this.#computeTotals()
 
-    const functions = [...this.#keyToFunction.values()]
+    const functions = this.#registry.functions()
     return {
       type: `call-graph`,
       context: this.#context,
@@ -551,14 +522,14 @@ class FunctionsAggregator {
   }
 
   #floorMergedTotals(): void {
-    if (this.#keyToFunction.size === this.#functions.length) {
+    if (this.#registry.size === this.#functions.length) {
       return
     }
-    const idToParsedCount = new Uint32Array(this.#keyToFunction.size)
+    const idToParsedCount = new Uint32Array(this.#registry.size)
     for (const { id } of this.#mergedFunctions) {
       idToParsedCount[id]!++
     }
-    for (const func of this.#keyToFunction.values()) {
+    for (const func of this.#registry.functions()) {
       if (idToParsedCount[func.id]! > 1) {
         floorValues(func.totalValues, func.selfValues)
       }

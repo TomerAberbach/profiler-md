@@ -22,6 +22,7 @@ import {
 } from '../origins/categorize.ts'
 import { originSpecOf } from '../origins/index.ts'
 import type { OriginDetector } from '../origins/index.ts'
+import type { OtherSideInput } from './aggregator.ts'
 import type { FunctionCategory } from './category-sets.ts'
 
 /**
@@ -446,6 +447,111 @@ const makeStackFrameFunction = (
   }
 }
 
+/** What every modality records of a function. */
+export type RegisteredFunction = {
+  type: `function`
+
+  /** An index that uniquely identifies this function. */
+  id: number
+  name: string
+  displayName: string
+  location?: SourceLocation
+  module?: ProfileEntryModule
+
+  /**
+   * Whether the function merges several functions of a diff side, so the entry
+   * match names and locates it.
+   */
+  merged?: boolean
+  category: FunctionCategory
+}
+
+/**
+ * An input's functions, each registered when a record first references it.
+ *
+ * A function's identity is its display name and location, so frames that
+ * normalize alike (e.g. one function recorded at several lines) are one
+ * function.
+ */
+export class FunctionRegistry<Func extends RegisteredFunction> {
+  readonly #frameFunctions: StackFrameFunctionTable
+  readonly #newFunction: (func: RegisteredFunction) => Func
+  readonly #merger: FunctionMerger
+
+  readonly #keyToFunction = new Map<string | symbol, Func>()
+  readonly #frameIndexToFunction: Func[] = []
+
+  /** {@link newFunction} adds what the modality records of a function. */
+  public constructor(
+    frameFunctions: StackFrameFunctionTable,
+    newFunction: (func: RegisteredFunction) => Func,
+    options: AggregationProfileToMdOptions,
+    context: ProfileToMdContext,
+    otherSide?: OtherSideInput,
+  ) {
+    this.#frameFunctions = frameFunctions
+    this.#newFunction = newFunction
+    this.#merger = new FunctionMerger(
+      options,
+      context,
+      otherSide &&
+        (otherSide.aggregator.linelessFunctionKeys?.(otherSide.context) ??
+          new Set()),
+    )
+  }
+
+  public get size(): number {
+    return this.#keyToFunction.size
+  }
+
+  /** Returns the functions in the order of their IDs. */
+  public functions(): Func[] {
+    return [...this.#keyToFunction.values()]
+  }
+
+  /** Returns the frame's function, or `undefined` for a dropped frame. */
+  public ofFrame(index: number): Func | undefined {
+    const cached = this.#frameIndexToFunction[index]
+    if (cached) {
+      return cached
+    }
+    const frameFunction = this.#frameFunctions.function(index)
+    if (!frameFunction) {
+      return undefined
+    }
+    const func = this.#merger.resolve(
+      frameFunction,
+      this.#keyToFunction,
+      (key, func) => this.#register(key, func),
+    )
+    this.#frameIndexToFunction[index] = func
+    return func
+  }
+
+  /** Returns a function no frame references. */
+  public ofKey(key: symbol, func: StackFrameFunction): Func {
+    return this.#keyToFunction.get(key) ?? this.#register(key, func)
+  }
+
+  #register(
+    key: string | symbol,
+    { name, displayName, location, module }: StackFrameFunction,
+  ): Func {
+    const func = this.#newFunction({
+      type: `function`,
+      id: this.#keyToFunction.size,
+      name,
+      displayName,
+      location,
+      module,
+      // The aggregator categorizes every function in one pass at its end.
+      category: `unknown`,
+    })
+    this.#keyToFunction.set(key, func)
+    return func
+  }
+}
+
 /**
  * Resolves each frame's function to the aggregated function it adds to.
  *
@@ -458,7 +564,7 @@ const makeStackFrameFunction = (
  * A merged function takes the entry match's name and location once a second
  * function merges into it. A function alone with its match key keeps its own.
  */
-export class FunctionMerger {
+class FunctionMerger {
   readonly #options: AggregationProfileToMdOptions
   readonly #context: ProfileToMdContext
 
