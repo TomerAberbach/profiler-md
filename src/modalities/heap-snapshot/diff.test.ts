@@ -25,6 +25,7 @@ import {
   makeAggregatedHeapSnapshotString,
   makeHeapSnapshot,
   makeJointlyRetainedHeapSnapshot,
+  makeRetainer,
   makeRetainerHops,
   makeSourceLocation,
   retainedNodeTables,
@@ -689,7 +690,9 @@ describe(`diffAggregatedHeapSnapshots`, () => {
 
   test(`pairs strings without a known value by retainer path and placeholder`, () => {
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
-    const pathThrough = (name: string) => [{ edge, retainer: { id: 0, name } }]
+    const pathThrough = (name: string) => [
+      { edge, retainer: makeRetainer(name) },
+    ]
     const holder = pathThrough(`Holder`)
     const other = pathThrough(`Other`)
     const makeSnapshot = (
@@ -760,7 +763,7 @@ describe(`diffAggregatedHeapSnapshots`, () => {
     const elementPath = (index: number): RetainerPathStep[] => [
       {
         edge: { type: `element`, index },
-        retainer: { id: 0, name: `Array` },
+        retainer: makeRetainer(`Array`),
       },
     ]
     const makeSnapshot = (indices: number[]) => ({
@@ -799,11 +802,11 @@ describe(`diffAggregatedHeapSnapshots`, () => {
   test(`groups a string without a known value with the one retaining it`, () => {
     const holderStep: RetainerPathStep = {
       edge: { type: `property`, name: `p` },
-      retainer: { id: 0, name: `Holder` },
+      retainer: makeRetainer(`Holder`),
     }
     const stringStep: RetainerPathStep = {
       edge: { type: `property`, name: `first` },
-      retainer: { id: 0, name: `(concatenated string)` },
+      retainer: makeRetainer(`(concatenated string)`),
     }
     const makeSnapshot = (
       paths: RetainerPathStep[][],
@@ -881,6 +884,7 @@ describe(`diffAggregatedHeapSnapshots`, () => {
           {
             ...makeAggregatedHeapSnapshotString({ value: `a`, selfSize: 50 }),
             id: 0,
+            category: `sliced-string`,
           },
           {
             ...makeAggregatedHeapSnapshotString({
@@ -894,7 +898,7 @@ describe(`diffAggregatedHeapSnapshots`, () => {
       })
     const options = resolveProfileToMdOptions({
       baseURL: null,
-      showEntry: entry => entry.type !== `node` || entry.id !== 0,
+      showEntry: entry => entry.category !== `sliced-string`,
     })
 
     const diff = diffAggregatedHeapSnapshots(
@@ -1041,7 +1045,7 @@ const propertyStep = (
   location?: SourceLocation,
 ): RetainerPathStep => ({
   edge: { type: `property`, name },
-  retainer: { id: 0, name: retainer, location },
+  retainer: makeRetainer(retainer, location),
 })
 
 describe(`formatHeapSnapshot of a diff: instances`, () => {
@@ -1553,7 +1557,12 @@ describe(`formatHeapSnapshot of a diff: retained nodes`, () => {
       },
       {
         notation: `a step through several retainers`,
-        steps: [{ edge: SEVERAL_RETAINERS, retainer: { id: 0, name: `fn` } }],
+        steps: [
+          {
+            edge: SEVERAL_RETAINERS,
+            retainer: makeRetainer(`fn`),
+          },
+        ],
         hasSeveralPathsNote: true,
         opening: OPENING,
       },
@@ -1562,7 +1571,7 @@ describe(`formatHeapSnapshot of a diff: retained nodes`, () => {
         steps: [
           {
             edge: { type: `element`, index: 0 } as const,
-            retainer: { id: 0, name: `Array` },
+            retainer: makeRetainer(`Array`),
           },
           fnStep(`items`),
         ],
@@ -1676,7 +1685,7 @@ describe(`formatHeapSnapshot of a diff: retained nodes`, () => {
         steps: [
           {
             edge: { type: `element`, index },
-            retainer: { id: 0, name: `Array` },
+            retainer: makeRetainer(`Array`),
           },
           fnStep(`items`),
         ],
@@ -1990,9 +1999,15 @@ describe(`formatHeapSnapshot of a diff: retained nodes`, () => {
 
   test(`marks each retainer that holds no edge to the node it retains`, () => {
     const steps = [
-      { edge: SEVERAL_RETAINERS, retainer: { id: 0, name: `Holder` } },
+      {
+        edge: SEVERAL_RETAINERS,
+        retainer: makeRetainer(`Holder`),
+      },
       propertyStep(`holder`, `fn`),
-      { edge: SEVERAL_RETAINERS, retainer: { id: 0, name: `fn` } },
+      {
+        edge: SEVERAL_RETAINERS,
+        retainer: makeRetainer(`fn`),
+      },
     ]
     expect(
       retainedTablesOf(

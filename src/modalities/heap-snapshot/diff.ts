@@ -966,7 +966,11 @@ export class RetainerPaths {
 
 const ANY_ELEMENT_EDGE: RetainerPathEdge = { type: `any-element` }
 
-const GC_ROOT_RETAINER: RetainerNode = { id: 0, name: GC_ROOT_NAME }
+const GC_ROOT_RETAINER: RetainerNode = {
+  type: `node`,
+  id: 0,
+  name: GC_ROOT_NAME,
+}
 
 /**
  * Returns a retainer edge's match key, without the run-varying identifier the
@@ -1181,7 +1185,7 @@ const newRetainedNodePathOf = (
       type: `several-instance-paths`,
       entityName: formatRetainerName(fn, options),
     },
-    retainer: { id: fn.id, name: fn.name, location: fn.location },
+    retainer: { type: `node`, id: fn.id, name: fn.name, location: fn.location },
   }
   return ({ node, retainingOrdinal, isJointlyRetained }) => {
     const path = pathWithin(node.id, retainingOrdinal)

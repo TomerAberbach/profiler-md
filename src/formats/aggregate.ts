@@ -13,8 +13,8 @@ import type {
 import type { DiffedInput, DiffInputMatch } from '../modalities/spec.ts'
 import type {
   AggregationProfileToMdOptions,
-  ProfileEntry,
   ProfileToMdContext,
+  UncategorizedProfileEntry,
 } from '../options.ts'
 import { OriginDetector } from '../origins/index.ts'
 import type { Origin, OriginEvidence, OriginMarker } from '../origins/index.ts'
@@ -318,5 +318,5 @@ const describeMarker = (marker: OriginMarker): string => {
 const describeEntry = ({
   name = `<anonymous>`,
   location,
-}: DeepReadonly<ProfileEntry>): string =>
+}: DeepReadonly<UncategorizedProfileEntry>): string =>
   toOneLine(location ? `${name} in ${sourceReferenceId(location)}` : name)

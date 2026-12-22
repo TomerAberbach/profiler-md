@@ -9,8 +9,8 @@ import type { FileReference, SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   FormattingProfileToMdOptions,
-  ProfileEntry,
   ProfileToMdContext,
+  UncategorizedProfileEntry,
 } from '../../options.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector } from '../../origins/index.ts'
@@ -248,7 +248,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
   /** The nodes whose entity the origin states, so `aggregate` adds them. */
   readonly #declaredTypeOrdinals: number[] = []
 
-  readonly #entries: ProfileEntry[]
+  readonly #entries: UncategorizedProfileEntry[]
 
   readonly #retainerHopOf = (nodeOrdinal: number): RetainerHop | undefined =>
     computeRetainerHop(
@@ -333,6 +333,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
     }
 
     this.#entries = [...this.#constructors, ...this.#functions].map(entity => ({
+      type: `node`,
       name: entity.name,
       location: entityLocation(entity),
     }))
@@ -444,7 +445,7 @@ export class HeapSnapshotAggregator implements InputAggregator<AggregatedHeapSna
         return retainer
       }
       const name = formatStringValue(recordedNameOf(nodeOrdinal))
-      return { id: retainer.id, name: nameOrUnnamed(name) }
+      return { type: `node`, id: retainer.id, name: nameOrUnnamed(name) }
     }
   }
 

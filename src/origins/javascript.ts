@@ -7,8 +7,7 @@ import type {
   HeapSnapshotNodeCategory,
   HeapSnapshotStringValueType,
 } from '../modalities/heap-snapshot/type.ts'
-import type { ProfileEntry } from '../options.ts'
-import type { CategoryRule } from './categorize.ts'
+import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import {
   locationlessCategory,
   protocolCategory,
@@ -24,7 +23,7 @@ export const v8JavaScriptCategory: CategoryRule = entry =>
 
 /** Categorizes an entry of a program that Node.js ran. */
 export const nodeJavaScriptCategory = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   v8JavaScriptCategory(entry) ??
   protocolCategory(entry, `stdlib`, NODE_PROTOCOLS) ??

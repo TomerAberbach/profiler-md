@@ -37,8 +37,12 @@ $ARGUMENTS
    - The uniform parsed type: what a format's `parse` produces so aggregation,
      origin detection, and categorization run in the shared pipeline
    - The diff semantics for base/current pairs
-   - How categorization works: what an entry (name + location) is for this
-     modality, so origin detection and `showEntry` filtering apply uniformly
+   - How categorization works: what an entry is for this modality, so origin
+     detection and `showEntry` filtering apply uniformly. Use an existing
+     variant of `ProfileEntry` in `src/options.ts` where the entities are what
+     it describes. Otherwise add a variant with its own `type`, containing only
+     what identifies the entity and its category, and export it from
+     `src/index.ts`
    - What `detectOrigin` feeds the raw input's shared `OriginDetector`
 
 ## Implement the modality module

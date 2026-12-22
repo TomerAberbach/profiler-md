@@ -11,10 +11,9 @@ import type { SourceLocation } from './location.ts'
 import { LOG_LEVELS, normalizeLogger } from './logger.ts'
 import type { Logger, LogLevel } from './logger.ts'
 import type { FunctionCategory } from './modalities/category-sets.ts'
-import type {
-  AggregatedProfileEntry,
-  EntryCategory,
-} from './modalities/registry.ts'
+import type { HeapSnapshotNodeCategory } from './modalities/heap-snapshot/type.ts'
+import type { EntryCategory } from './modalities/registry.ts'
+import type { TraceEventCategory } from './modalities/trace/type.ts'
 import { STACKLESS_FUNCTION_NAME } from './origins/categorize.ts'
 import { originSpecOf } from './origins/index.ts'
 import type { Origin } from './origins/index.ts'
@@ -59,7 +58,8 @@ export const normalizeProfileInput = <Data>(
     : { data: input, format: undefined, origin: undefined, name: undefined }
 
 export type { FunctionCategory } from './modalities/category-sets.ts'
-export type { AggregatedProfileEntry } from './modalities/registry.ts'
+export type { HeapSnapshotNodeCategory } from './modalities/heap-snapshot/type.ts'
+export type { TraceEventCategory } from './modalities/trace/type.ts'
 
 export type ProfileToMdOptions = {
   /**
@@ -166,8 +166,9 @@ export type ProfileToMdOptions = {
    * and source map resolution use the entry's real name and location, except
    * where a diff side merges functions.
    *
-   * Receives an entry at its source-mapped location, except where a diff side
-   * merges functions.
+   * Receives an entry of any `type`, at its source-mapped location except where
+   * a diff side merges functions. The entry has no category, because a function
+   * is matched before it is categorized.
    *
    * `profileToMd` and `profileToMdAsync` ignore it and log a warning.
    *
@@ -187,7 +188,7 @@ export type ProfileToMdOptions = {
    * Defaults to {@link defaultMatchEntry}.
    */
   matchEntry?: (
-    entry: DeepReadonly<ProfileEntry>,
+    entry: DeepReadonly<UncategorizedProfileEntry>,
     context: ProfileToMdContext,
   ) => EntryMatch | undefined
 
@@ -209,7 +210,7 @@ export type ProfileToMdOptions = {
    * Defaults to {@link defaultCategorizeFunctions}.
    */
   categorizeFunctions?: (
-    entries: readonly DeepReadonly<ProfileEntry>[],
+    entries: readonly DeepReadonly<UncategorizedFunctionEntry>[],
     context: ProfileToMdContext,
   ) => readonly FunctionCategory[]
 
@@ -221,7 +222,7 @@ export type ProfileToMdOptions = {
    * Defaults to {@link defaultShowEntry}.
    */
   showEntry?: (
-    entry: DeepReadonly<AggregatedProfileEntry>,
+    entry: DeepReadonly<ProfileEntry>,
     context: ProfileToMdContext,
   ) => boolean
 }
@@ -253,15 +254,15 @@ export type NormalizedProfileToMdOptions = {
   maxDecompressedSize: number
   logger: Logger
   entryMatchKeys: (
-    entry: ProfileEntry,
+    entry: UncategorizedProfileEntry,
     context: ProfileToMdContext,
   ) => EntryMatchKeys
   categorizeFunctions: (
-    entries: readonly ProfileEntry[],
+    entries: readonly UncategorizedFunctionEntry[],
     context: ProfileToMdContext,
   ) => readonly FunctionCategory[]
   showEntry: (
-    entry: DeepReadonly<AggregatedProfileEntry>,
+    entry: DeepReadonly<ProfileEntry>,
     context: ProfileToMdContext,
   ) => boolean
 }
@@ -309,24 +310,48 @@ export type FormattingProfileToMdOptions = AggregationProfileToMdOptions & {
   ) => boolean
 }
 
-export type ProfileEntry = {
-  /** The name of the entity corresponding to this entry (e.g. a function name). */
-  name?: string
+/**
+ * What identifies an entity the Markdown can show, and the entity's category.
+ *
+ * The `type` states what the entity is. A `function` is one of a call stack
+ * profile, a call graph, or a trace. A `span` or an `instant` is every one of a
+ * trace that shares its name. A `node` is a heap snapshot's constructor,
+ * function, string, or single node.
+ */
+export type ProfileEntry =
+  FunctionEntry | TraceSpanEntry | TraceInstantEntry | HeapSnapshotNodeEntry
+
+/**
+ * What a diff pairs by an entry match: an entry before its category is
+ * determined, or a location alone.
+ */
+export type UncategorizedProfileEntry =
+  Uncategorized<ProfileEntry> | LocationEntry
+
+export type UncategorizedFunctionEntry = Uncategorized<FunctionEntry>
+
+type Uncategorized<Entry> = Entry extends unknown
+  ? Omit<Entry, `category`>
+  : never
+
+export type FunctionEntry = {
+  type: `function`
+  name: string
 
   /**
-   * The name the Markdown shows a function by.
+   * The name the Markdown shows the function by.
    *
    * It is {@link name}, ended with text that tells the function apart where the
    * input has others with its name and location: a JVM method's return type
-   * (`run(): Map`), or the file name of the module (`strcmp (libc.so.6)`). Set
-   * only for a function of a call stack profile, call graph, or trace.
+   * (`run(): Map`), or the file name of the module (`strcmp (libc.so.6)`).
    */
-  displayName?: string
+  displayName: string
 
   /**
-   * The location where the entity corresponding to this entry was defined: a
-   * file, or a logical name such as a JVM class or a BEAM module when the
-   * runtime reports no file. Undefined if unknown.
+   * Where the function was defined: a file, or a logical name such as a JVM
+   * class or a BEAM module when the runtime reports no file. Where the profiler
+   * records only where functions were called, it is the function's call site.
+   * Undefined if unknown.
    */
   location?: SourceLocation
 
@@ -335,6 +360,52 @@ export type ProfileEntry = {
    * function's code. Undefined where the input doesn't record one.
    */
   module?: ProfileEntryModule
+  category: FunctionCategory
+}
+
+export type TraceSpanEntry = {
+  type: `span`
+  name: string
+
+  /** Always undefined, because the input locates no spans. */
+  location?: undefined
+
+  /**
+   * Whether the spans are of an operation that stays pending while threads do
+   * other work.
+   */
+  async: boolean
+  category: TraceEventCategory
+}
+
+export type TraceInstantEntry = {
+  type: `instant`
+  name: string
+
+  /** Always undefined, because the input locates no instants. */
+  location?: undefined
+  category: TraceEventCategory
+}
+
+export type HeapSnapshotNodeEntry = {
+  type: `node`
+
+  /**
+   * The name of a constructor or function, or the value of a string. Undefined
+   * for a string whose value the input doesn't record.
+   */
+  name?: string
+
+  /** Where the constructor or function was defined. Undefined if unknown. */
+  location?: SourceLocation
+  category: HeapSnapshotNodeCategory
+}
+
+/** A location alone, such as the value of a trace event's attribute. */
+export type LocationEntry = {
+  type: `location`
+  name?: undefined
+  location: SourceLocation
 }
 
 export type ProfileEntryModule = {
@@ -429,7 +500,7 @@ export const DEFAULT_MIN_CATEGORY_SHARE = 0.01
  * addresses for `jdk`), or returns `undefined` if the entry contains none.
  */
 export const defaultMatchEntry = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<UncategorizedProfileEntry>,
   { origin }: ProfileToMdContext,
 ): EntryMatch | undefined => originSpecOf(origin).matchEntry(entry)
 
@@ -439,7 +510,7 @@ export const defaultMatchEntry = (
  * Applies the library's origin-aware categorization to each entry.
  */
 export const defaultCategorizeFunctions = (
-  entries: readonly DeepReadonly<ProfileEntry>[],
+  entries: readonly DeepReadonly<UncategorizedFunctionEntry>[],
   { origin }: ProfileToMdContext,
 ): FunctionCategory[] => {
   const { categorizeFunction } = originSpecOf(origin)
@@ -458,9 +529,8 @@ export const defaultCategorizeFunctions = (
  * program. Every function it ran is shown, and each ranking breaks down by
  * category, so a reader chooses which code to read.
  */
-export const defaultShowEntry = (
-  entry: DeepReadonly<AggregatedProfileEntry>,
-): boolean => !isSyntheticEntry(entry)
+export const defaultShowEntry = (entry: DeepReadonly<ProfileEntry>): boolean =>
+  !isSyntheticEntry(entry)
 
 /**
  * Returns whether the profiler invented the entry, so that it corresponds to
@@ -472,7 +542,7 @@ export const defaultShowEntry = (
 export const isSyntheticEntry = ({
   name,
   category,
-}: Pick<DeepReadonly<AggregatedProfileEntry>, `name` | `category`>): boolean =>
+}: Pick<DeepReadonly<ProfileEntry>, `name` | `category`>): boolean =>
   !TEXT_CATEGORIES.has(category) &&
   (name === `(root)` || name === `<root>` || name === `(module)`)
 
@@ -614,15 +684,15 @@ type EntryMatchKeys = {
   ownNameAndLocation: string
 }
 
-export const ownEntryMatchKey = (entry: ProfileEntry): string =>
+export const ownEntryMatchKey = (entry: UncategorizedProfileEntry): string =>
   nameAndLocationKey(
     entry,
-    entry.displayName ?? entry.name ?? ``,
+    displayNameOf(entry),
     entry.location && sourceReferenceId(entry.location),
   )
 
 const entryMatchKeys = (
-  entry: ProfileEntry,
+  entry: UncategorizedProfileEntry,
   context: ProfileToMdContext,
   matchEntry: Exclude<ProfileToMdOptions[`matchEntry`], undefined>,
 ): EntryMatchKeys => {
@@ -637,15 +707,18 @@ const entryMatchKeys = (
     // One side of a diff can lack the functions that a display name tells its
     // function apart from, so an entry match pairs by the name.
     nameAndLocation:
-      match || (entry.displayName ?? entry.name) !== entry.name
+      match || displayNameOf(entry) !== (entry.name ?? ``)
         ? nameAndLocationKey(entry, name, location)
         : ownNameAndLocation,
     ownNameAndLocation,
   }
 }
 
+const displayNameOf = (entry: UncategorizedProfileEntry): string =>
+  entry.type === `function` ? entry.displayName : (entry.name ?? ``)
+
 const nameAndLocationKey = (
-  entry: ProfileEntry,
+  entry: UncategorizedProfileEntry,
   name: string,
   location: string | undefined,
 ): string => {

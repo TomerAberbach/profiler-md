@@ -27,6 +27,7 @@ import {
   makeAggregatedHeapSnapshotString,
   makeHeapSnapshot,
   makeJointlyRetainedHeapSnapshot,
+  makeRetainer,
   makeRetainerHops,
   makeSourceLocation,
   retainedNodeTables,
@@ -58,7 +59,7 @@ describe(`formatHeapSnapshot`, () => {
         [
           {
             edge: { type: `property`, name: `p` },
-            retainer: { id: 1, name: `` },
+            retainer: { type: `node` as const, id: 1, name: `` },
           },
         ],
       ]),
@@ -190,7 +191,10 @@ describe(`formatHeapSnapshot`, () => {
 
   test(`ranks a constructor's retainer paths of one size by length, then by edge, with elements in index order`, () => {
     const pathBy = (...edges: RetainerPathEdge[]) =>
-      edges.map(edge => ({ edge, retainer: { id: 0, name: `Holder` } }))
+      edges.map(edge => ({
+        edge,
+        retainer: makeRetainer(`Holder`),
+      }))
     const snapshot = {
       ...makeAggregatedHeapSnapshot({
         constructors: [
@@ -238,7 +242,7 @@ describe(`formatHeapSnapshot`, () => {
     const pathBy = (...names: string[]) =>
       names.map(name => ({
         edge: { type: `property`, name } as const,
-        retainer: { id: 0, name: `Node` },
+        retainer: makeRetainer(`Node`),
       }))
     const snapshot = {
       ...makeAggregatedHeapSnapshot({
@@ -279,8 +283,8 @@ describe(`formatHeapSnapshot`, () => {
 
   test(`merges the strings that share a value`, () => {
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
-    const holder = [{ edge, retainer: { id: 0, name: `Holder` } }]
-    const other = [{ edge, retainer: { id: 0, name: `Other` } }]
+    const holder = [{ edge, retainer: makeRetainer(`Holder`) }]
+    const other = [{ edge, retainer: makeRetainer(`Other`) }]
     const snapshot = {
       ...makeAggregatedHeapSnapshot({
         strings: [
@@ -416,8 +420,8 @@ describe(`formatHeapSnapshot`, () => {
 
   test(`merges strings whose values are unknown only when they share a size and a path`, () => {
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
-    const holder = [{ edge, retainer: { id: 0, name: `Holder` } }]
-    const other = [{ edge, retainer: { id: 0, name: `Other` } }]
+    const holder = [{ edge, retainer: makeRetainer(`Holder`) }]
+    const other = [{ edge, retainer: makeRetainer(`Other`) }]
     const snapshot = {
       ...makeAggregatedHeapSnapshot({
         strings: [20, 20, 50, 20].map((selfSize, id) => ({
@@ -509,8 +513,8 @@ describe(`formatHeapSnapshot`, () => {
   })
 
   test(`sums every shown instance into its retainer path's row`, () => {
-    const holder = { id: 0, name: `Holder` }
-    const other = { id: 0, name: `Other` }
+    const holder = makeRetainer(`Holder`)
+    const other = makeRetainer(`Other`)
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
     const selfSizes = [50, 10, 10, 30]
     const constructor = makeAggregatedHeapSnapshotConstructor({
@@ -551,8 +555,8 @@ describe(`formatHeapSnapshot`, () => {
 
   test(`lists retainer paths of 0 bytes in the order recorded`, () => {
     const edge: RetainerPathEdge = { type: `property`, name: `p` }
-    const first = { id: 0, name: `First` }
-    const second = { id: 0, name: `Second` }
+    const first = makeRetainer(`First`)
+    const second = makeRetainer(`Second`)
     const selfSizes = [0, 0, 0]
     const constructor = makeAggregatedHeapSnapshotConstructor({
       name: `Widget`,
@@ -817,7 +821,7 @@ describe(`formatHeapSnapshot`, () => {
       edge: RetainerPathEdge,
     ) => ({
       ...makeAggregatedHeapSnapshot(entities),
-      ...makeRetainerHops([[{ edge, retainer: { id: 0, name: `Holder` } }]]),
+      ...makeRetainerHops([[{ edge, retainer: makeRetainer(`Holder`) }]]),
     })
 
     test.each([

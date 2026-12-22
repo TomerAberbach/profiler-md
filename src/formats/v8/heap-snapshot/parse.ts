@@ -155,6 +155,7 @@ export const parseV8HeapSnapshot = (
       nodes: v8SnapshotNodes(tables, nodeOrdinalToLocation),
       retainerEdgeOf: (_, edgeIndex) => retainerEdge(edgeIndex, tables),
       retainerOf: nodeOrdinal => ({
+        type: `node`,
         id: nodeOrdinal,
         ...nodeName(nodeOrdinal, tables),
         location: nodeOrdinalToLocation[nodeOrdinal],

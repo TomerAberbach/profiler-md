@@ -12,6 +12,7 @@ import {
   normalizeProfileToMdOptions,
 } from './options.ts'
 import type { ProfileInput } from './options.ts'
+import { relativeEntry } from './origins/testing.ts'
 
 describe(`normalizeProfileInput`, () => {
   test(`bare data has no explicit format, origin, or name`, () => {
@@ -160,8 +161,8 @@ describe(`normalizeProfileToMdOptions`, () => {
       matchEntry: ({ name }) => ({ name: `f`, location: name }),
     })
 
-    const keysA = entryMatchKeys({ name: `a` }, nodeContext)
-    const keysB = entryMatchKeys({ name: `b` }, nodeContext)
+    const keysA = entryMatchKeys(relativeEntry(`a`), nodeContext)
+    const keysB = entryMatchKeys(relativeEntry(`b`), nodeContext)
 
     expect(keysA.nameAndLocation).not.toBe(keysB.nameAndLocation)
   })
@@ -172,7 +173,10 @@ describe(`normalizeProfileToMdOptions`, () => {
     })
 
     expect(() =>
-      categorizeFunctions([{ name: `a` }, { name: `b` }], nodeContext),
+      categorizeFunctions(
+        [relativeEntry(`a`), relativeEntry(`b`)],
+        nodeContext,
+      ),
     ).toThrow(
       `categorizeFunctions must return one category per entry, aligned by index, got: 1 categories for 2 entries`,
     )

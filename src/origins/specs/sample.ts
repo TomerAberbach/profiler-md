@@ -1,18 +1,17 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
 import {
   oursIfLocatedCategory,
   pathCategory,
   systemDirectoryCategory,
 } from '../categorize.ts'
-import type { CategoryRule } from '../categorize.ts'
+import type { CategoryRule, EntryIdentity } from '../categorize.ts'
 import { systemFrameworkCategory } from '../macos.ts'
 import { nativeMatchEntry } from '../native.ts'
 import type { OriginSpec } from '../spec.ts'
 
 const categorizeFunction = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   waitingCategory(entry) ??
   // The Swift runtime's directory is in a system library directory.

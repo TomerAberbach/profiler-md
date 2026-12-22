@@ -118,6 +118,7 @@ export const parseJSCHeapSnapshot = (
       retainerEdgeOf: (_, edgeIndex) =>
         retainerEdge(edgeIndex, snapshot, indexEdgeType, internalEdgeType),
       retainerOf: nodeOrdinal => ({
+        type: `node`,
         id: nodeOrdinal,
         name: nodeClassName(nodeOrdinal, snapshot),
       }),

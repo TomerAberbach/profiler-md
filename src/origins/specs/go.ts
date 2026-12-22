@@ -1,8 +1,7 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
-import type { CategoryRule } from '../categorize.ts'
+import type { CategoryRule, EntryIdentity } from '../categorize.ts'
 import { locationlessCategory } from '../categorize.ts'
 import { GO_LOCATION_MATCH_RULES } from '../go.ts'
 import { matchEntryFromRules } from '../spec.ts'
@@ -112,7 +111,7 @@ const MODULE_CACHE_VERSION = /@v\d/u
 const goPackageCategory = ({
   name,
   location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory => {
+}: DeepReadonly<EntryIdentity>): FunctionCategory => {
   // A package of the profiled program may take a standard-library package's
   // name.
   if (!isStdlibLocated(location)) {
@@ -164,7 +163,7 @@ const indexOrEnd = (value: string, search: string): number => {
  * path starts with an empty segment, which no package name matches.
  */
 const isStdlibLocated = (
-  location: DeepReadonly<ProfileEntry>[`location`],
+  location: DeepReadonly<EntryIdentity>[`location`],
 ): boolean => {
   if (!location) {
     return false

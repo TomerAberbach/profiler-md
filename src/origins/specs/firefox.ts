@@ -1,8 +1,8 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
 import type { StackFrame } from '../../modalities/stack-frame.ts'
-import type { EntryMatch, ProfileEntry } from '../../options.ts'
-import type { CategoryRule } from '../categorize.ts'
+import type { EntryMatch } from '../../options.ts'
+import type { CategoryRule, EntryIdentity } from '../categorize.ts'
 import {
   hasProtocol,
   nativeLibraryCategory,
@@ -114,7 +114,7 @@ const generatedCodeCategory: CategoryRule = entry =>
 const isGeneratedCode = ({
   name,
   location,
-}: DeepReadonly<ProfileEntry>): boolean =>
+}: DeepReadonly<EntryIdentity>): boolean =>
   location === undefined &&
   name !== undefined &&
   (ADDRESS.test(name) || name === GENERATED_CODE_NAME)
@@ -129,7 +129,7 @@ const ADDRESS = /^0x[0-9a-f]+$/u
  * the engine's memory is at another address in each run.
  */
 const matchGeneratedCode = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): EntryMatch | undefined =>
   isGeneratedCode(entry) ? { name: GENERATED_CODE_NAME } : undefined
 

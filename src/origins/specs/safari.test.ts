@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Format } from '../../formats/registry.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { safariOriginSpec } from './safari.ts'
 
@@ -30,7 +30,7 @@ describe(`categorizeFunction`, () => {
     )
   })
 
-  test.each<[string, ProfileEntry]>([
+  test.each<[string, UncategorizedFunctionEntry]>([
     [`a relative path`, relativeEntry(`f`, `assets/app.js`)],
     [`a full URL`, absoluteEntry(`f`, `https://example.com/app.js`)],
   ])(`page code with %s is ours`, (_description, entry) => {

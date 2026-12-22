@@ -181,6 +181,8 @@ export type RetainerEdge =
 export type NodeLabel = Partial<Pick<RetainerNode, `name` | `nameLocation`>>
 
 export type RetainerNode = {
+  type: `node`
+
   /** The retainer's node ordinal. */
   id: number
 

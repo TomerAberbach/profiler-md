@@ -7,6 +7,8 @@ import type { SourceLocation } from '../../location.ts'
 import type {
   AggregationProfileToMdOptions,
   ProfileToMdContext,
+  TraceInstantEntry,
+  TraceSpanEntry,
 } from '../../options.ts'
 import { originSpecOf } from '../../origins/index.ts'
 import type { OriginDetector, ResolvedOriginSpec } from '../../origins/index.ts'
@@ -106,14 +108,9 @@ export type AggregatedTraceThread = AggregatedTraceStats & {
 export type AggregatedTraceFunction = RegisteredFunction
 
 /** Every span sharing a name. */
-export type AggregatedTraceSpan = {
-  type: `span`
-
+export type AggregatedTraceSpan = TraceSpanEntry & {
   /** An index that uniquely identifies this entity among spans and instants. */
   id: number
-  name: string
-  location?: undefined
-  category: TraceEventCategory
 
   /**
    * Whether the spans are async spans, whose time is the time that elapsed.
@@ -208,14 +205,9 @@ export type AggregatedTraceAmount = {
 }
 
 /** Every instant sharing a name. */
-export type AggregatedTraceInstant = {
-  type: `instant`
-
+export type AggregatedTraceInstant = TraceInstantEntry & {
   /** An index that uniquely identifies this entity among spans and instants. */
   id: number
-  name: string
-  location?: undefined
-  category: TraceEventCategory
   count: number
 
   /**

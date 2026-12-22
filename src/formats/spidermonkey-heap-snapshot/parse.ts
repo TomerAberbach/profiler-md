@@ -59,6 +59,7 @@ export const parseSpiderMonkeyHeapSnapshot = (
         const node = nodes[nodeOrdinal]!
         const location = locationOf(node)
         return {
+          type: `node`,
           id: nodeOrdinal,
           name: nameOf(node) ?? `(unknown)`,
           ...(location && { location }),

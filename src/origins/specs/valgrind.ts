@@ -40,7 +40,7 @@ export const valgrindOriginSpec = {
   // Lazy binding resolves each symbol once, so the recursion the cycle
   // analysis then misses cannot repeat.
   hasRuntimeInsertedArcs: ({ name }) =>
-    name?.startsWith(LAZY_BINDING_TRAMPOLINE) ?? false,
+    name.startsWith(LAZY_BINDING_TRAMPOLINE),
 } as const satisfies OriginSpec
 
 /** Glibc's lazy-binding trampoline, e.g. `_dl_runtime_resolve_xsavec`. */

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { FunctionCategory } from '../../modalities/category-sets.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { pprofJlOriginSpec } from './pprof-jl.ts'
 
@@ -54,7 +54,7 @@ describe(`categorizeFunction`, () => {
 
   test.each<{
     description: string
-    entry: ProfileEntry
+    entry: UncategorizedFunctionEntry
     expected: FunctionCategory
   }>([
     {

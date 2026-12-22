@@ -11,7 +11,8 @@ import { section } from '../helpers/section.ts'
 import type { Block } from '../helpers/section.ts'
 import type { DeepReadonly } from '../helpers/types.ts'
 import { compareSourceLocations } from '../location.ts'
-import type { FormattingProfileToMdOptions, ProfileEntry } from '../options.ts'
+import type { SourceLocation } from '../location.ts'
+import type { FormattingProfileToMdOptions } from '../options.ts'
 import { formatCategory } from './category.ts'
 import type { Diff, DiffSides } from './diff.ts'
 import type { MetricImprovement } from './metric.ts'
@@ -446,7 +447,11 @@ export const compareNamed = (
   compareSourceLocations(left.location, right.location) ||
   compareStrings(left.displayName ?? ``, right.displayName ?? ``)
 
-type Named = Pick<ProfileEntry, `name` | `displayName` | `location`>
+type Named = {
+  name?: string
+  displayName?: string
+  location?: SourceLocation
+}
 
 export const breakdownLimit = ({
   topN,

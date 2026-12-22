@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { TraceInstant, TraceSpan } from '../../modalities/trace/type.ts'
-import { determineOrigin } from '../testing.ts'
+import { determineOrigin, relativeEntry } from '../testing.ts'
 import { pytorchOriginSpec } from './pytorch.ts'
 
 describe(`detection`, () => {
@@ -14,7 +14,7 @@ describe(`detection`, () => {
     expect(
       determineOrigin({
         format: `trace-event`,
-        entries: [{ name: `aten::mm` }],
+        entries: [relativeEntry(`aten::mm`)],
       }),
     ).toBe(`chrome`)
   })

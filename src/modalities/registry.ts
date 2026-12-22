@@ -1,3 +1,4 @@
+import type { ProfileEntry } from '../options.ts'
 import { callGraphModalitySpec } from './call-graph/index.ts'
 import { callStackProfileModalitySpec } from './call-stack-profile/index.ts'
 import { heapSnapshotModalitySpec } from './heap-snapshot/index.ts'
@@ -19,12 +20,6 @@ export type ParsedInput = Parameters<RegisteredModalitySpec[`aggregator`]>[0]
 
 export type AggregatedInput = Parameters<RegisteredModalitySpec[`current`]>[0]
 
-/** An entry of an aggregated input, which `showEntry` filters. */
-export type AggregatedProfileEntry =
-  ReturnType<RegisteredModalitySpec[`entries`]> extends Iterable<infer Entry>
-    ? Entry
-    : never
-
 /** Each distinct closed set of categories the modalities draw from. */
 export const CATEGORY_SETS: readonly RegisteredModalitySpec[`categorySet`][] = [
   ...new Set(modalitySpecs.map(modalitySpec => modalitySpec.categorySet)),
@@ -36,7 +31,7 @@ export type EntryCategory =
 type AnyModalitySpec = ModalitySpec<
   ParsedInput,
   AggregatedInput,
-  AggregatedProfileEntry,
+  ProfileEntry,
   unknown,
   unknown
 >

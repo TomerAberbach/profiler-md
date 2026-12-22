@@ -4,7 +4,10 @@ import { sourceReferenceId, sourceReferenceKind } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { Metric } from '../modalities/metric.ts'
 import type { TraceEvent, TraceReading } from '../modalities/trace/type.ts'
-import type { ProfileEntry, ProfileToMdContext } from '../options.ts'
+import type {
+  ProfileToMdContext,
+  UncategorizedProfileEntry,
+} from '../options.ts'
 import type { OriginSpec } from './spec.ts'
 import { originSpecs } from './specs/index.ts'
 
@@ -67,7 +70,7 @@ const originSourceKey = (
   location: DeepReadonly<SourceLocation>,
   origin: Origin,
 ): string =>
-  originSpecOf(origin).matchEntry({ location })?.location ??
+  originSpecOf(origin).matchEntry({ type: `location`, location })?.location ??
   sourceReferenceId(location)
 
 /**
@@ -134,7 +137,7 @@ export class OriginDetector {
    * Returns whether the origin is now decided, so a caller may stop adding
    * early. Adding further entries is harmless.
    */
-  public add(entry: DeepReadonly<ProfileEntry>): boolean {
+  public add(entry: DeepReadonly<UncategorizedProfileEntry>): boolean {
     if (this.decided) {
       return true
     }
@@ -217,7 +220,9 @@ export class OriginDetector {
     }
   }
 
-  public addAll(entries: readonly DeepReadonly<ProfileEntry>[]): void {
+  public addAll(
+    entries: readonly DeepReadonly<UncategorizedProfileEntry>[],
+  ): void {
     for (const entry of entries) {
       if (this.add(entry)) {
         break
@@ -264,7 +269,7 @@ export type OriginEvidence =
 
 /** What marked an input as an origin's. */
 export type OriginMarker =
-  | { type: `entry`; entry: DeepReadonly<ProfileEntry> }
+  | { type: `entry`; entry: DeepReadonly<UncategorizedProfileEntry> }
   | { type: `event`; event: DeepReadonly<TraceEvent> }
 
 type OriginMatch =

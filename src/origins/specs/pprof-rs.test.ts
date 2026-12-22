@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import type { ProfileEntry } from '../../options.ts'
+import type { UncategorizedFunctionEntry } from '../../options.ts'
 import { absoluteEntry, determineOrigin, relativeEntry } from '../testing.ts'
 import { pprofRsOriginSpec } from './pprof-rs.ts'
 
 describe(`detection`, () => {
-  test.each<[string, ProfileEntry]>([
+  test.each<[string, UncategorizedFunctionEntry]>([
     [
       `a rustc toolchain path`,
       absoluteEntry(

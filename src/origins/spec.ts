@@ -21,7 +21,12 @@ import type {
   TraceEventWithReadings,
   TraceReading,
 } from '../modalities/trace/type.ts'
-import type { EntryMatch, ProfileEntry } from '../options.ts'
+import type {
+  EntryMatch,
+  UncategorizedFunctionEntry,
+  UncategorizedProfileEntry,
+} from '../options.ts'
+import type { EntryIdentity } from './categorize.ts'
 
 /**
  * The internal spec of an origin: a profiler tool or runtime that writes
@@ -49,6 +54,9 @@ export type OriginSpec = {
    * The detector treats the origin as matched once any entry satisfies this, so
    * be strict to avoid false positives.
    *
+   * Receives an input's functions, or a heap snapshot's constructors and
+   * functions.
+   *
    * Match on the entry's name and location, never on the input's format. An
    * input converted to another format keeps its original profiler's markers.
    *
@@ -66,7 +74,7 @@ export type OriginSpec = {
    *
    * Defaults to no entry being a marker when omitted.
    */
-  isMarkerEntry?: (entry: DeepReadonly<ProfileEntry>) => boolean
+  isMarkerEntry?: (entry: DeepReadonly<UncategorizedProfileEntry>) => boolean
 
   /**
    * Returns whether {@link event} is a discriminating marker of this origin, the
@@ -155,16 +163,18 @@ export type OriginSpec = {
   functionIdentity?: FunctionIdentity
 
   /**
-   * Returns the category of {@link entry} under this origin's runtime
+   * Returns the category of {@link func} under this origin's runtime
    * conventions, e.g. which module specifiers denote builtins (`stdlib`) and
    * which denote external dependencies (`third-party`).
    */
-  categorizeFunction: (entry: DeepReadonly<ProfileEntry>) => FunctionCategory
+  categorizeFunction: (
+    func: DeepReadonly<UncategorizedFunctionEntry>,
+  ) => FunctionCategory
 
   /**
    * Returns a function from a {@link StackFrame.module} of a raw input to its
    * category, or to `undefined` where the input doesn't determine one.
-   * {@link categorizeFunction} receives the category in `entry.module.category`.
+   * {@link categorizeFunction} receives the category in `func.module.category`.
    *
    * Receives every normalized frame of the input, because a module's category
    * can depend on another frame, such as the program's entry point. A thread's
@@ -184,7 +194,9 @@ export type OriginSpec = {
    * MUST return `undefined` for an entry with none of the origin's markers, so
    * unmarked entries match by their own name and location.
    */
-  matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
+  matchEntry?: (
+    entry: DeepReadonly<UncategorizedProfileEntry>,
+  ) => EntryMatch | undefined
 
   /**
    * What one unit of {@link format}'s count measures (a call stack profile's
@@ -218,10 +230,10 @@ export type OriginSpec = {
   selfCostLine?: SelfCostLine
 
   /**
-   * Returns whether this origin's runtime makes {@link entry}'s outgoing call
+   * Returns whether this origin's runtime makes {@link func}'s outgoing call
    * graph arcs rather than the profiled program, so the cycle analysis skips
    * them and the functions they intersperse cannot form one cycle through
-   * {@link entry}.
+   * {@link func}.
    *
    * The arcs record real calls, so they still count toward totals and appear
    * in the caller/callee metrics. Dropping the frame instead would lose its
@@ -229,7 +241,9 @@ export type OriginSpec = {
    *
    * Defaults to walking every arc when omitted.
    */
-  hasRuntimeInsertedArcs?: (entry: DeepReadonly<ProfileEntry>) => boolean
+  hasRuntimeInsertedArcs?: (
+    func: DeepReadonly<UncategorizedFunctionEntry>,
+  ) => boolean
 
   /**
    * Returns the heap snapshot category of a constructor named {@link name}
@@ -429,7 +443,7 @@ export const matchEntryFromRules =
     name?: readonly EntryMatchRule[]
     location?: readonly EntryMatchRule[]
   }) =>
-  (entry: DeepReadonly<ProfileEntry>): EntryMatch | undefined => {
+  (entry: DeepReadonly<EntryIdentity>): EntryMatch | undefined => {
     const { name: originalName, location: originalLocation } = entry
 
     let name = originalName

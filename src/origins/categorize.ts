@@ -2,11 +2,18 @@ import type { DeepReadonly } from '../helpers/types.ts'
 import { sourceReferencePathOrName } from '../location.ts'
 import type { SourceLocation } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
-import type { ProfileEntry } from '../options.ts'
+import type { ProfileEntryModule } from '../options.ts'
+
+/** What an origin's rules read of an entry, whatever the entry is of. */
+export type EntryIdentity = {
+  name?: string
+  location?: SourceLocation
+  module?: ProfileEntryModule
+}
 
 /** A rule's category for an entry, or `undefined` where it does not apply. */
 export type CategoryRule = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ) => FunctionCategory | undefined
 
 /**
@@ -14,7 +21,7 @@ export type CategoryRule = (
  * origin with no runtime-specific conventions.
  */
 export const categorizeGenericEntry = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   syntheticFrameCategory(entry) ??
   systemDirectoryCategory(entry) ??
@@ -159,7 +166,7 @@ export const NATIVE_LIBRARY = /\.(?:dylib|so|dll)[\d.]*$/u
  * reference's name.
  */
 export const pathCategory = (
-  { location }: DeepReadonly<ProfileEntry>,
+  { location }: DeepReadonly<EntryIdentity>,
   category: FunctionCategory,
   pattern: RegExp,
 ): FunctionCategory | undefined =>
@@ -168,7 +175,7 @@ export const pathCategory = (
     : undefined
 
 export const protocolCategory = (
-  { location }: DeepReadonly<ProfileEntry>,
+  { location }: DeepReadonly<EntryIdentity>,
   category: FunctionCategory,
   protocols: string[],
 ): FunctionCategory | undefined =>
@@ -181,7 +188,7 @@ export const protocolCategory = (
  */
 export const oursIfLocatedCategory = ({
   location,
-}: DeepReadonly<ProfileEntry>): FunctionCategory =>
+}: DeepReadonly<EntryIdentity>): FunctionCategory =>
   location ? `ours` : `unknown`
 
 export const hasProtocol = (

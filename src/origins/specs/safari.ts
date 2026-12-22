@@ -1,6 +1,6 @@
 import type { DeepReadonly } from '../../helpers/types.ts'
 import { sourceReferencePathOrName } from '../../location.ts'
-import type { ProfileEntry } from '../../options.ts'
+import type { EntryIdentity } from '../categorize.ts'
 import {
   javaScriptCategory,
   javaScriptConstructorCategory,
@@ -12,7 +12,7 @@ import type { OriginSpec } from '../spec.ts'
 const isInjectedScript = ({
   name,
   location,
-}: DeepReadonly<ProfileEntry>): boolean =>
+}: DeepReadonly<EntryIdentity>): boolean =>
   name?.startsWith(INJECTED_SCRIPT_MARKER) === true ||
   (location !== undefined &&
     sourceReferencePathOrName(location).includes(INJECTED_SCRIPT_MARKER))
@@ -45,7 +45,7 @@ export const safariOriginSpec = {
  */
 const isBundledAccessoryScript = ({
   location,
-}: DeepReadonly<ProfileEntry>): boolean => {
+}: DeepReadonly<EntryIdentity>): boolean => {
   if (location?.type !== `relative`) {
     return false
   }

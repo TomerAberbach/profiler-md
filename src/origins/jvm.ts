@@ -3,8 +3,7 @@ import { sourceReferencePathOrName } from '../location.ts'
 import type { FunctionCategory } from '../modalities/category-sets.ts'
 import type { HeapSnapshotNodeCategory } from '../modalities/heap-snapshot/type.ts'
 import type { ModuleCategorizer } from '../modalities/stack-frame.ts'
-import type { ProfileEntry } from '../options.ts'
-import type { CategoryRule } from './categorize.ts'
+import type { CategoryRule, EntryIdentity } from './categorize.ts'
 import {
   locationlessCategory,
   NATIVE_LIBRARY,
@@ -57,7 +56,7 @@ export const jvmMatchEntry = matchEntryFromRules({
 })
 
 export const categorizeJvmEntry = (
-  entry: DeepReadonly<ProfileEntry>,
+  entry: DeepReadonly<EntryIdentity>,
 ): FunctionCategory =>
   pathCategory(entry, `stdlib`, JVM_STDLIB_PACKAGE) ??
   entry.module?.category ??
@@ -148,7 +147,7 @@ export const hotspotRuntimeCategory: CategoryRule = entry => {
 const isHotspotNativeStackFrame = ({
   name = ``,
   location,
-}: DeepReadonly<ProfileEntry>): boolean => {
+}: DeepReadonly<EntryIdentity>): boolean => {
   if (!location) {
     return true
   }
@@ -340,7 +339,7 @@ const nativeModuleCategory: CategoryRule = entry =>
 export const isNativeLibraryStackFrame = ({
   name = ``,
   location,
-}: DeepReadonly<ProfileEntry>): boolean =>
+}: DeepReadonly<EntryIdentity>): boolean =>
   location !== undefined &&
   NATIVE_LIBRARY.test(sourceReferencePathOrName(location)) &&
   !name.includes(`(`)
