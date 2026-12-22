@@ -66,8 +66,12 @@ const formatMicrosecondsToDigits = (
 const formatMillisecondsToDigits = (
   milliseconds: number,
   decimalDigits: number,
-): string =>
-  milliseconds !== 0 && Math.abs(milliseconds) < MIN_MILLISECONDS
+): string => {
+  // Values can sum to Infinity, which pretty-ms rejects.
+  if (!Number.isFinite(milliseconds)) {
+    return formatCount(milliseconds)
+  }
+  return milliseconds !== 0 && Math.abs(milliseconds) < MIN_MILLISECONDS
     ? formatMicrosecondsToDigits(milliseconds * 1000, decimalDigits)
     : prettyMilliseconds(
         roundToSecondsDigits(milliseconds, decimalDigits + 1),
@@ -78,6 +82,7 @@ const formatMillisecondsToDigits = (
           unitCount: 2,
         },
       )
+}
 
 /**
  * The shortest nonzero time shown in milliseconds rather than microseconds.
@@ -102,7 +107,7 @@ const roundToSecondsDigits = (
 }
 
 export const formatBytes = (bytes: number): string =>
-  prettyBytes(bytes, prettyBytesOptions)
+  formatBytesWith(bytes, prettyBytesOptions)
 
 /**
  * Formats a delta magnitude exactly at the unit pretty-bytes picks for it,
@@ -112,7 +117,11 @@ export const formatBytes = (bytes: number): string =>
  * independently and may not sum exactly.
  */
 export const formatBytesDelta = (bytes: number): string =>
-  prettyBytes(bytes, { ...prettyBytesOptions, maximumFractionDigits: 3 })
+  formatBytesWith(bytes, { ...prettyBytesOptions, maximumFractionDigits: 3 })
+
+const formatBytesWith = (bytes: number, options: PrettyBytesOptions): string =>
+  // Values can sum to Infinity, which pretty-bytes rejects.
+  Number.isFinite(bytes) ? prettyBytes(bytes, options) : formatCount(bytes)
 
 const prettyBytesOptions: PrettyBytesOptions = {
   nonBreakingSpace: true,
