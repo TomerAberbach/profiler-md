@@ -631,6 +631,47 @@ describe(`entries`, () => {
     })
   })
 
+  test.each([
+    { order: `the base's`, currentIds: [20, 100] },
+    { order: `another`, currentIds: [100, 20] },
+  ])(
+    `pairs functions at one position by the numbers in their names when recorded in $order order`,
+    ({ currentIds }) => {
+      const idToCount = new Map([
+        [20, 5],
+        [100, 14],
+      ])
+      const free = (id: number, count: number) =>
+        sampledFunc(`mem.Allocator.free__anon_${id}`, ZIG_ALLOCATOR, {
+          line: 10,
+          count,
+        })
+
+      expect(
+        pairingTables(
+          [free(9, 5), free(10, 7)],
+          currentIds.map(id => free(id, idToCount.get(id)!)),
+          ZIG_CONTEXT,
+        ),
+      ).toStrictEqual({
+        regressions: {
+          'Standard library': [
+            {
+              Change: `+100.0%`,
+              Delta: `+7.00µs`,
+              '%': `58.3% → 73.7%`,
+              Time: `7.0µs → 14.0µs`,
+              Samples: `7 → 14`,
+              Function: `mem.Allocator.free__anon_100`,
+              Location: `/opt/zig/lib/std/mem/Allocator.zig:10`,
+            },
+          ],
+        },
+        improvements: {},
+      })
+    },
+  )
+
   test(`leaves unpaired a function its own key's pass left unpaired, whatever else shares its entry match key`, () => {
     // The first pass aligns the `free__anon_1` functions and leaves the one at
     // line 20, which moved alone, unpaired. `free__anon_2` shares the

@@ -24,12 +24,12 @@ Call paths to the hottest and most changed functions.
     │   │   │   ├── … 446.0ms → 486.0ms (8.4% → 8.3%, self 1.3% → 1.1% globally) zig.Ast.Render.renderIdentifier at /opt/zig/lib/std/zig/Ast/Render.zig:2926 → 2812
     │   │   │   │   └── 424.0ms → 461.0ms (8.0% → 7.8%) 9 more callees, led by (4.1% → 3.9%) zig.Ast.Render.renderToken at 2844 → 2720
     │   │   │   ├── … 0ms → 64.0ms (0.0% → 1.1%, self 0.0% → 2.3% globally) mem.findScalarPos__anon_6382 at /opt/zig/lib/std/mem.zig:1241
-    │   │   │   ├── … 28.0ms → 29.0ms (0.5%) zig.Ast.nodeMainToken at /opt/zig/lib/std/zig/Ast.zig:100
-    │   │   │   │   └── 26.0ms → 0ms (0.5% → 0.0%, self 2.1% → <0.1% globally) multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303 at /opt/zig/lib/std/multi_array_list.zig:83 → 100
+    │   │   │   ├── … 11.0ms → 47.0ms (0.2% → 0.8%, self 0.7% → 1.5% globally) zig.Ast.lastToken at /opt/zig/lib/std/zig/Ast.zig:874 → 881
+    │   │   │   │   └── 1.0ms → 15.0ms (<0.1% → 0.3%, self 0.2% → 0.8% globally) zig.Ast.nodeMainToken at 100
     │   │   │   ├── 26.0ms → 20.0ms (0.5% → 0.3%, self 0.9% → 1.1% globally) zig.Ast.nodeTag at /opt/zig/lib/std/zig/Ast.zig:96
     │   │   │   │   └── 24.0ms → 0ms (0.5% → 0.0%, self 1.2% → 2.2% globally) multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_28815 at /opt/zig/lib/std/multi_array_list.zig:83 → 100
-    │   │   │   ├── … 17.0ms → 0ms (0.3% → 0.0%, self 2.3% → 1.4% globally) multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262 at /opt/zig/lib/std/multi_array_list.zig:83 → 100
-    │   │   │   └── 1.64s → 1.63s (30.9% → 27.6%) 57 more callees, led by (5.1%) zig.Ast.Render.renderParamList at /opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600
+    │   │   │   ├── … 17.0ms → 0ms (0.3% → 0.0%, self 2.3% → <0.1% globally) multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303 at /opt/zig/lib/std/multi_array_list.zig:83 → 100
+    │   │   │   └── 1.65s → 1.61s (31.3% → 27.3%) 57 more callees, led by (5.1%) zig.Ast.Render.renderParamList at /opt/zig/lib/std/zig/Ast/Render.zig:2728 → 2600
     │   │   ├── … 811.0ms → 858.0ms (15.3% → 14.6%) zig.Ast.Render.renderVarDecl at /opt/zig/lib/std/zig/Ast/Render.zig:1122 → 1235
     │   │   │   └── 810.0ms → 858.0ms (15.3% → 14.6%) zig.Ast.Render.renderVarDeclWithoutFixups at 1140 → 1253
     │   │   │       ├── 681.0ms → 762.0ms (12.9%, self 0.2% → 0.6%) zig.Ast.Render.renderExpression at 314
@@ -143,12 +143,12 @@ Functions with the largest decrease in time spent within the function body, excl
 
 |  Change |     Delta |            % |              Time |   Samples | Function                                                                                             | Location                                          |
 | ------: | --------: | -----------: | ----------------: | --------: | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-|  -99.1% | -112.00ms | 2.1% → <0.1% |   113.0ms → 1.0ms |   113 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -99.2% | -120.00ms | 2.3% → <0.1% |   121.0ms → 1.0ms |   121 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -88.6% | -109.00ms |  2.3% → 0.2% |  123.0ms → 14.0ms |  123 → 14 | `0x9d200`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -74.00ms |  1.4% → 0.0% |      74.0ms → 0ms |    74 → 0 | `0x9e670`                                                                                            | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -60.00ms |  1.1% → 0.0% |      60.0ms → 0ms |    60 → 0 | `mem.indexOfScalarPos__anon_8996`                                                                    | `/opt/zig/lib/std/mem.zig:1258`                   |
 |  -19.9% |  -57.00ms |  5.4% → 3.9% | 287.0ms → 230.0ms | 287 → 230 | `static_string_map.StaticStringMapWithEql(zig.tokenizer.Token.Tag,(function 'defaultEql')).getIndex` | `/opt/zig/lib/std/static_string_map.zig:198`      |
-|  -31.4% |  -38.00ms |  2.3% → 1.4% |  121.0ms → 83.0ms |  121 → 83 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -26.5% |  -30.00ms |  2.1% → 1.4% |  113.0ms → 83.0ms |  113 → 83 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -39.0% |  -30.00ms |  1.5% → 0.8% |   77.0ms → 47.0ms |   77 → 47 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.items__anon_27682`            | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -39.4% |  -28.00ms |  1.3% → 0.7% |   71.0ms → 43.0ms |   71 → 43 | `mem.eqlBytes`                                                                                       | `/opt/zig/lib/std/mem.zig:729 → 768`              |
 | removed |  -27.00ms |  0.5% → 0.0% |      27.0ms → 0ms |    27 → 0 | `mem.indexOfPosLinear__anon_26200`                                                                   | `/opt/zig/lib/std/mem.zig:1426`                   |
@@ -168,10 +168,10 @@ Functions with the largest decrease in time spent within the function body, excl
 
 |  Change |     Delta |            % |              Time |   Samples | Function                                                                                             | Location                                          |
 | ------: | --------: | -----------: | ----------------: | --------: | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-|  -99.1% | -112.00ms | 2.1% → <0.1% |   113.0ms → 1.0ms |   113 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -99.2% | -120.00ms | 2.3% → <0.1% |   121.0ms → 1.0ms |   121 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 | removed |  -60.00ms |  1.1% → 0.0% |      60.0ms → 0ms |    60 → 0 | `mem.indexOfScalarPos__anon_8996`                                                                    | `/opt/zig/lib/std/mem.zig:1258`                   |
 |  -19.9% |  -57.00ms |  5.4% → 3.9% | 287.0ms → 230.0ms | 287 → 230 | `static_string_map.StaticStringMapWithEql(zig.tokenizer.Token.Tag,(function 'defaultEql')).getIndex` | `/opt/zig/lib/std/static_string_map.zig:198`      |
-|  -31.4% |  -38.00ms |  2.3% → 1.4% |  121.0ms → 83.0ms |  121 → 83 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -26.5% |  -30.00ms |  2.1% → 1.4% |  113.0ms → 83.0ms |  113 → 83 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262`                              | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -39.0% |  -30.00ms |  1.5% → 0.8% |   77.0ms → 47.0ms |   77 → 47 | `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.items__anon_27682`            | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -39.4% |  -28.00ms |  1.3% → 0.7% |   71.0ms → 43.0ms |   71 → 43 | `mem.eqlBytes`                                                                                       | `/opt/zig/lib/std/mem.zig:729 → 768`              |
 | removed |  -27.00ms |  0.5% → 0.0% |      27.0ms → 0ms |    27 → 0 | `mem.indexOfPosLinear__anon_26200`                                                                   | `/opt/zig/lib/std/mem.zig:1426`                   |
@@ -384,12 +384,12 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
-|  Change |    Delta |              % |           Time | Samples | Location                                         |
-| ------: | -------: | -------------: | -------------: | ------: | ------------------------------------------------ |
-|  -98.7% | -76.00ms | 68.1% → 100.0% | 77.0ms → 1.0ms |  77 → 1 | `/opt/zig/lib/std/multi_array_list.zig:85 → 102` |
-| removed | -27.00ms |   23.9% → 0.0% |   27.0ms → 0ms |  27 → 0 | `/opt/zig/lib/std/multi_array_list.zig:88`       |
-| removed |  -8.00ms |    7.1% → 0.0% |    8.0ms → 0ms |   8 → 0 | `/opt/zig/lib/std/multi_array_list.zig:93`       |
-| removed |  -1.00ms |    0.9% → 0.0% |    1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/multi_array_list.zig:92`       |
+|  Change |     Delta |              % |            Time | Samples | Location                                         |
+| ------: | --------: | -------------: | --------------: | ------: | ------------------------------------------------ |
+|  -99.1% | -114.00ms | 95.0% → 100.0% | 115.0ms → 1.0ms | 115 → 1 | `/opt/zig/lib/std/multi_array_list.zig:85 → 102` |
+| removed |   -4.00ms |    3.3% → 0.0% |     4.0ms → 0ms |   4 → 0 | `/opt/zig/lib/std/multi_array_list.zig:88`       |
+| removed |   -1.00ms |    0.8% → 0.0% |     1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/multi_array_list.zig:92`       |
+| removed |   -1.00ms |    0.8% → 0.0% |     1.0ms → 0ms |   1 → 0 | `/opt/zig/lib/std/multi_array_list.zig:93`       |
 
 ##### `mem.indexOfScalarPos__anon_8996` (`/opt/zig/lib/std/mem.zig:1258`)
 
@@ -412,12 +412,12 @@ Lines with the largest change in contribution to each function's self time.
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
-|  Change |    Delta |             % |             Time |  Samples | Location                                         |
-| ------: | -------: | ------------: | ---------------: | -------: | ------------------------------------------------ |
-|  -30.4% | -35.00ms | 95.0% → 96.4% | 115.0ms → 80.0ms | 115 → 80 | `/opt/zig/lib/std/multi_array_list.zig:85 → 102` |
-| removed |  -4.00ms |   3.3% → 0.0% |      4.0ms → 0ms |    4 → 0 | `/opt/zig/lib/std/multi_array_list.zig:88`       |
-| +200.0% |  +2.00ms |   0.8% → 3.6% |    1.0ms → 3.0ms |    1 → 3 | `/opt/zig/lib/std/multi_array_list.zig:92 → 109` |
-| removed |  -1.00ms |   0.8% → 0.0% |      1.0ms → 0ms |    1 → 0 | `/opt/zig/lib/std/multi_array_list.zig:93`       |
+|  Change |    Delta |             % |            Time | Samples | Location                                         |
+| ------: | -------: | ------------: | --------------: | ------: | ------------------------------------------------ |
+| removed | -27.00ms |  23.9% → 0.0% |    27.0ms → 0ms |  27 → 0 | `/opt/zig/lib/std/multi_array_list.zig:88`       |
+| removed |  -8.00ms |   7.1% → 0.0% |     8.0ms → 0ms |   8 → 0 | `/opt/zig/lib/std/multi_array_list.zig:93`       |
+|   +3.9% |  +3.00ms | 68.1% → 96.4% | 77.0ms → 80.0ms | 77 → 80 | `/opt/zig/lib/std/multi_array_list.zig:85 → 102` |
+| +200.0% |  +2.00ms |   0.9% → 3.6% |   1.0ms → 3.0ms |   1 → 3 | `/opt/zig/lib/std/multi_array_list.zig:92 → 109` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.items__anon_27682` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -798,10 +798,11 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
-|  Change |     Delta |             % |          Time | Samples | Caller                  | Location                           |
-| ------: | --------: | ------------: | ------------: | ------: | ----------------------- | ---------------------------------- |
-| removed | -113.00ms | 100.0% → 0.0% | 113.0ms → 0ms | 113 → 0 | `zig.Ast.nodeMainToken` | `/opt/zig/lib/std/zig/Ast.zig:100` |
-|     new |   +1.00ms | 0.0% → 100.0% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.nodeTag`       | `/opt/zig/lib/std/zig/Ast.zig:96`  |
+|  Change |     Delta |             % |          Time | Samples | Caller                                                           | Location                                    |
+| ------: | --------: | ------------: | ------------: | ------: | ---------------------------------------------------------------- | ------------------------------------------- |
+| removed | -120.00ms |  99.2% → 0.0% | 120.0ms → 0ms | 120 → 0 | `zig.Ast.nodeData`                                               | `/opt/zig/lib/std/zig/Ast.zig:104`          |
+| removed |   -1.00ms |   0.8% → 0.0% |   1.0ms → 0ms |   1 → 0 | `multi_array_list.MultiArrayList(zig.Ast.Node).items__anon_3832` | `/opt/zig/lib/std/multi_array_list.zig:236` |
+|     new |   +1.00ms | 0.0% → 100.0% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.nodeTag`                                                | `/opt/zig/lib/std/zig/Ast.zig:96`           |
 
 ##### `0x9d200` (`/usr/lib/aarch64-linux-gnu/libc.so.6`)
 
@@ -840,11 +841,9 @@ Callers with the largest change in contribution to each function's self time. In
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32262` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
-|  Change |     Delta |             % |          Time | Samples | Caller                                                           | Location                                    |
-| ------: | --------: | ------------: | ------------: | ------: | ---------------------------------------------------------------- | ------------------------------------------- |
-| removed | -120.00ms |  99.2% → 0.0% | 120.0ms → 0ms | 120 → 0 | `zig.Ast.nodeData`                                               | `/opt/zig/lib/std/zig/Ast.zig:104`          |
-|     new |  +83.00ms | 0.0% → 100.0% |  0ms → 83.0ms |  0 → 83 | `zig.Ast.nodeMainToken`                                          | `/opt/zig/lib/std/zig/Ast.zig:100`          |
-| removed |   -1.00ms |   0.8% → 0.0% |   1.0ms → 0ms |   1 → 0 | `multi_array_list.MultiArrayList(zig.Ast.Node).items__anon_3832` | `/opt/zig/lib/std/multi_array_list.zig:236` |
+| Change |    Delta |      % |             Time |  Samples | Caller                  | Location                           |
+| -----: | -------: | -----: | ---------------: | -------: | ----------------------- | ---------------------------------- |
+| -26.5% | -30.00ms | 100.0% | 113.0ms → 83.0ms | 113 → 83 | `zig.Ast.nodeMainToken` | `/opt/zig/lib/std/zig/Ast.zig:100` |
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.TokenList__struct_2754).Slice.items__anon_27682` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
@@ -1179,7 +1178,7 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed | -164.00ms |   3.1% → 0.0% |     164.0ms → 0ms |       164 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity`                      | `/opt/zig/lib/std/array_list.zig:1241`            |
 |  -81.4% | -153.00ms |   3.6% → 0.6% |  188.0ms → 35.0ms |      188 → 35 | `zig.Ast.Render.renderBuiltinCall`                                      | `/opt/zig/lib/std/zig/Ast/Render.zig:1582 → 1669` |
 |  -88.2% | -150.00ms |   3.2% → 0.3% |  170.0ms → 20.0ms |      170 → 20 | `Io.Writer.Allocating.drain`                                            | `/opt/zig/lib/std/Io/Writer.zig:2625 → 2698`      |
-|  -99.1% | -112.00ms |  2.1% → <0.1% |   113.0ms → 1.0ms |       113 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -99.2% | -120.00ms |  2.3% → <0.1% |   121.0ms → 1.0ms |       121 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -24.0% | -110.00ms |   8.7% → 5.9% | 458.0ms → 348.0ms |     458 → 348 | `zig.Ast.Render.AutoIndentingStream.writeAll`                           | `/opt/zig/lib/std/zig/Ast/Render.zig:3496 → 3353` |
 |  -88.6% | -109.00ms |   2.3% → 0.2% |  123.0ms → 14.0ms |      123 → 14 | `0x9d200`                                                               | `/usr/lib/aarch64-linux-gnu/libc.so.6`            |
 | removed |  -97.00ms |   1.8% → 0.0% |      97.0ms → 0ms |        97 → 0 | `mem.indexOfPos__anon_23640`                                            | `/opt/zig/lib/std/mem.zig:1513`                   |
@@ -1204,7 +1203,7 @@ Functions with the largest decrease in time spent within the function and its ca
 | removed | -164.00ms |   3.1% → 0.0% |     164.0ms → 0ms |       164 → 0 | `array_list.Aligned(u8,null).ensureUnusedCapacity`                      | `/opt/zig/lib/std/array_list.zig:1241`            |
 |  -81.4% | -153.00ms |   3.6% → 0.6% |  188.0ms → 35.0ms |      188 → 35 | `zig.Ast.Render.renderBuiltinCall`                                      | `/opt/zig/lib/std/zig/Ast/Render.zig:1582 → 1669` |
 |  -88.2% | -150.00ms |   3.2% → 0.3% |  170.0ms → 20.0ms |      170 → 20 | `Io.Writer.Allocating.drain`                                            | `/opt/zig/lib/std/Io/Writer.zig:2625 → 2698`      |
-|  -99.1% | -112.00ms |  2.1% → <0.1% |   113.0ms → 1.0ms |       113 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
+|  -99.2% | -120.00ms |  2.3% → <0.1% |   121.0ms → 1.0ms |       121 → 1 | `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` | `/opt/zig/lib/std/multi_array_list.zig:83 → 100`  |
 |  -24.0% | -110.00ms |   8.7% → 5.9% | 458.0ms → 348.0ms |     458 → 348 | `zig.Ast.Render.AutoIndentingStream.writeAll`                           | `/opt/zig/lib/std/zig/Ast/Render.zig:3496 → 3353` |
 | removed |  -97.00ms |   1.8% → 0.0% |      97.0ms → 0ms |        97 → 0 | `mem.indexOfPos__anon_23640`                                            | `/opt/zig/lib/std/mem.zig:1513`                   |
 |  -51.1% |  -96.00ms |   3.6% → 1.6% |  188.0ms → 92.0ms |      188 → 92 | `Io.Writer.write`                                                       | `/opt/zig/lib/std/Io/Writer.zig:518 → 532`        |
@@ -1548,10 +1547,11 @@ Callers with the largest change in contribution to each function's total time. I
 
 ##### `multi_array_list.MultiArrayList(zig.Ast.Node).Slice.items__anon_32303` (`/opt/zig/lib/std/multi_array_list.zig:100`)
 
-|  Change |     Delta |             % |          Time | Samples | Caller                  | Location                           |
-| ------: | --------: | ------------: | ------------: | ------: | ----------------------- | ---------------------------------- |
-| removed | -113.00ms | 100.0% → 0.0% | 113.0ms → 0ms | 113 → 0 | `zig.Ast.nodeMainToken` | `/opt/zig/lib/std/zig/Ast.zig:100` |
-|     new |   +1.00ms | 0.0% → 100.0% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.nodeTag`       | `/opt/zig/lib/std/zig/Ast.zig:96`  |
+|  Change |     Delta |             % |          Time | Samples | Caller                                                           | Location                                    |
+| ------: | --------: | ------------: | ------------: | ------: | ---------------------------------------------------------------- | ------------------------------------------- |
+| removed | -120.00ms |  99.2% → 0.0% | 120.0ms → 0ms | 120 → 0 | `zig.Ast.nodeData`                                               | `/opt/zig/lib/std/zig/Ast.zig:104`          |
+| removed |   -1.00ms |   0.8% → 0.0% |   1.0ms → 0ms |   1 → 0 | `multi_array_list.MultiArrayList(zig.Ast.Node).items__anon_3832` | `/opt/zig/lib/std/multi_array_list.zig:236` |
+|     new |   +1.00ms | 0.0% → 100.0% |   0ms → 1.0ms |   0 → 1 | `zig.Ast.nodeTag`                                                | `/opt/zig/lib/std/zig/Ast.zig:96`           |
 
 ##### `zig.Ast.Render.AutoIndentingStream.writeAll` (`/opt/zig/lib/std/zig/Ast/Render.zig:3353`)
 

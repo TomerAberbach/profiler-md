@@ -1274,6 +1274,38 @@ describe(`formatHeapSnapshot of a diff: instances`, () => {
       ],
     ])
   })
+
+  test(`pairs the groups whose jQuery data properties differ per page load alike in whatever order they are recorded`, () => {
+    const instance = (id: string, size: number) => ({
+      size,
+      steps: [propertyStep(`jQuery${id}`, `HTMLElement`)],
+    })
+    const base = [
+      instance(`371070616879042118561`, 10),
+      instance(`371070616879042118562`, 20),
+    ]
+    const current = [
+      instance(`37102850593049792913`, 10),
+      instance(`37102850593049792914`, 50),
+    ]
+
+    const tables = instanceTablesOf(base, current)
+    const reorderedTables = instanceTablesOf(base, current.toReversed())
+
+    expect(tables).toStrictEqual([
+      [
+        {
+          Change: `+150.0%`,
+          Delta: `+30 B`,
+          '%': `66.7% → 83.3%`,
+          Size: `20 B → 50 B`,
+          Nodes: `1`,
+          Path: `Foo ←.jQuery37102850593049792914– HTMLElement`,
+        },
+      ],
+    ])
+    expect(reorderedTables).toStrictEqual(tables)
+  })
 })
 
 describe(`formatHeapSnapshot of a diff: nodes an entity's instances retain only together`, () => {
@@ -1866,6 +1898,53 @@ describe(`formatHeapSnapshot of a diff: retained nodes`, () => {
         },
       ],
     ])
+  })
+
+  test(`pairs the nodes whose names differ by a per-run address alike in whatever order they are recorded`, () => {
+    const options = resolveProfileToMdOptions({
+      baseURL: `/project`,
+      matchEntry: ({ name = `` }) => ({
+        name: name.replace(/@0x[0-9a-f]+$/u, ``),
+      }),
+    })
+    const steps = [fnStep(`p`)]
+    const base = {
+      retainedSize: 100,
+      nodes: [
+        { name: `Buf@0x1`, size: 10, steps },
+        { name: `Buf@0x2`, size: 20, steps },
+      ],
+    }
+    const currentNodes = [
+      { name: `Buf@0x3`, size: 10, steps },
+      { name: `Buf@0x4`, size: 50, steps },
+    ]
+
+    const tables = retainedTablesOf(
+      base,
+      { retainedSize: 200, nodes: currentNodes },
+      options,
+    )
+    const reorderedTables = retainedTablesOf(
+      base,
+      { retainedSize: 200, nodes: currentNodes.toReversed() },
+      options,
+    )
+
+    expect(tables).toStrictEqual([
+      [
+        {
+          Change: `+150.0%`,
+          Delta: `+30 B`,
+          '%': `20.0% → 25.0%`,
+          Self: `20 B → 50 B`,
+          Retained: `20 B → 50 B`,
+          Name: `Buf@0x4`,
+          'Path to function': `Buf@0x4 ←.p– fn`,
+        },
+      ],
+    ])
+    expect(reorderedTables).toStrictEqual(tables)
   })
 
   test(`counts the nodes of an instance another instance dominates once`, () => {

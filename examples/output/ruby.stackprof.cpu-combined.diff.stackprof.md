@@ -31,20 +31,20 @@ Functions with the largest increase in samples collected within the function bod
 |  +34.6% |   +37 |   1.8% → 2.4% |   107 → 144 | `Nokogiri::XML::Document#decorate`                                                          | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/document.rb:410`                            |
 |  +20.9% |   +31 |   2.6% → 3.0% |   148 → 179 | `Nokogiri::HTML4::Document.new`                                                             | `<unknown>`                                                                                                            |
 | +966.7% |   +29 |   0.1% → 0.5% |      3 → 32 | `ActiveSupport::NumberHelper::NumberToDelimitedConverter#parts`                             | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper/number_to_delimited_converter.rb:17 → 15` |
-|  +54.1% |   +20 |   0.6% → 1.0% |     37 → 57 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                                                                  |
 | +117.6% |   +20 |   0.3% → 0.6% |     17 → 37 | `Kernel#lambda`                                                                             | `<unknown>`                                                                                                            |
 |   +9.2% |   +20 |   3.8% → 4.0% |   218 → 238 | `Nokogiri::Gumbo.fragment`                                                                  | `<unknown>`                                                                                                            |
 |  +94.4% |   +17 |   0.3% → 0.6% |     18 → 35 | `Rails::HTML::PermitScrubber#scrub_attributes`                                              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112`                                    |
 | +133.3% |   +16 |   0.2% → 0.5% |     12 → 28 | `ActionView::OutputBuffer#safe_concat`                                                      | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:56`                                                |
 |   +8.3% |   +16 |   3.3% → 3.5% |   192 → 208 | `Module#extend_object`                                                                      | `<unknown>`                                                                                                            |
+|  +37.8% |   +14 |   0.6% → 0.9% |     37 → 51 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`                                                                                  |
 |  +26.5% |   +13 |   0.8% → 1.0% |     49 → 62 | `Array#each`                                                                                | `<internal:array>:219`                                                                                                 |
 |  +44.4% |   +12 |   0.5% → 0.7% |     27 → 39 | `Array#join`                                                                                | `<unknown>`                                                                                                            |
 | +100.0% |   +12 |   0.2% → 0.4% |     12 → 24 | `Enumerable#detect`                                                                         | `<unknown>`                                                                                                            |
+|  +23.9% |   +11 |   0.8% → 1.0% |     46 → 57 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                                                                  |
 |  +71.4% |   +10 |   0.2% → 0.4% |     14 → 24 | `I18n::Backend::Base#translate`                                                             | `/usr/local/bundle/gems/i18n-1.15.2/lib/i18n/backend/base.rb:28`                                                       |
 |  +90.9% |   +10 |   0.2% → 0.4% |     11 → 21 | `Nokogiri::XML::Node#to_html`                                                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node.rb:1444`                               |
 |     new |   +10 |   0.0% → 0.2% |      0 → 10 | `String#start_with?`                                                                        | `<unknown>`                                                                                                            |
 |  +12.5% |    +9 |   1.2% → 1.4% |     72 → 81 | `Nokogiri::XML::NodeSet#each`                                                               | `/usr/local/bundle/gems/nokogiri-1.19.7-aarch64-linux-gnu/lib/nokogiri/xml/node_set.rb:233`                            |
-|  +81.8% |    +9 |   0.2% → 0.3% |     11 → 20 | `Rails::HTML::Concern::Scrubber::SafeList#scrub`                                            | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/sanitizer.rb:160`                                    |
 
 ##### Native
 
@@ -137,8 +137,8 @@ Functions with the largest increase in samples collected within the function bod
 
 |  Change | Delta |            % | CPU samples | Function                                                                                    | Location                                     |
 | ------: | ----: | -----------: | ----------: | ------------------------------------------------------------------------------------------- | -------------------------------------------- |
-|  +54.1% |   +20 |  0.6% → 1.0% |     37 → 57 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`        |
-|  +10.9% |    +5 |  0.8% → 0.9% |     46 → 51 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`        |
+|  +37.8% |   +14 |  0.6% → 0.9% |     37 → 51 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`        |
+|  +23.9% |   +11 |  0.8% → 1.0% |     46 → 57 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`        |
 |     new |    +1 | 0.0% → <0.1% |       0 → 1 | `<top (required)>`                                                                          | `./profile.rb`                               |
 | +100.0% |    +1 |        <0.1% |       1 → 2 | `StatusesController#index`                                                                  | `./app/controllers/statuses_controller.rb:4` |
 
@@ -243,9 +243,10 @@ Functions with the largest decrease in samples collected within the function bod
 
 ##### Ours
 
-| Change | Delta |    % | CPU samples | Function                                                                                       | Location                                   |
-| -----: | ----: | ---: | ----------: | ---------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| -40.0% |    -2 | 0.1% |       5 → 3 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960` | `./app/views/layouts/application.html.erb` |
+| Change | Delta |    % | CPU samples | Function                                                                                         | Location                                   |
+| -----: | ----: | ---: | ----------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| -20.0% |    -1 | 0.1% |       5 → 4 | `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` | `./app/views/layouts/application.html.erb` |
+| -25.0% |    -1 | 0.1% |       4 → 3 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960`   | `./app/views/layouts/application.html.erb` |
 
 #### Lines
 
@@ -457,7 +458,7 @@ Lines with the largest change in contribution to each function's self samples.
 | ------: | ----: | ------------: | ----------: | ---------------------- |
 | removed |    -1 | 100.0% → 0.0% |       1 → 0 | `<internal:symbol>:38` |
 
-##### `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960` (`./app/views/layouts/application.html.erb`)
+##### `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` (`./app/views/layouts/application.html.erb`)
 
 |  Change | Delta |            % | CPU samples | Location                                     |
 | ------: | ----: | -----------: | ----------: | -------------------------------------------- |
@@ -586,10 +587,10 @@ Functions with the largest increase in samples collected within the function and
 |  +8.8% |  +382 | 74.8% → 79.6% | 4,341 → 4,723 | `<main>`                                                                                         | `./stackprof.rb`                             |
 |  +8.8% |  +382 | 74.8% → 79.6% | 4,341 → 4,723 | `<top (required)>`                                                                               | `./profile.rb`                               |
 |  +8.8% |  +382 | 74.8% → 79.6% | 4,341 → 4,723 | `block in <main>`                                                                                | `./stackprof.rb:17`                          |
-| +13.8% |  +222 | 27.8% → 30.9% | 1,613 → 1,835 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136`      | `./app/views/statuses/index.html.erb`        |
-|  +6.7% |  +111 | 28.6% → 29.9% | 1,660 → 1,771 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`       | `./app/views/statuses/index.html.erb`        |
-|  +7.2% |    +7 |   1.7% → 1.8% |      97 → 104 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960`   | `./app/views/layouts/application.html.erb`   |
-|  +5.2% |    +5 |          1.7% |      96 → 101 | `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` | `./app/views/layouts/application.html.erb`   |
+| +10.5% |  +175 | 28.6% → 30.9% | 1,660 → 1,835 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136`      | `./app/views/statuses/index.html.erb`        |
+|  +9.8% |  +158 | 27.8% → 29.9% | 1,613 → 1,771 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`       | `./app/views/statuses/index.html.erb`        |
+|  +8.3% |    +8 |   1.7% → 1.8% |      96 → 104 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960`   | `./app/views/layouts/application.html.erb`   |
+|  +4.1% |    +4 |          1.7% |      97 → 101 | `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` | `./app/views/layouts/application.html.erb`   |
 | +50.0% |    +1 |  <0.1% → 0.1% |         2 → 3 | `StatusesController#index`                                                                       | `./app/controllers/statuses_controller.rb:4` |
 
 #### Improvements
@@ -787,8 +788,8 @@ Callers with the largest change in contribution to each function's total samples
 | Change | Delta |             % |   CPU samples | Caller                                                                                      | Location                                                                            |
 | -----: | ----: | ------------: | ------------: | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 |  +7.6% |  +295 | 96.6% → 95.7% | 3,890 → 4,185 | `ActionDispatch::Journey::Router#recognize`                                                 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router.rb:43`  |
-| +14.7% |  +236 | 39.9% → 42.1% | 1,607 → 1,843 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                               |
-|  +6.0% |  +100 | 41.5% → 40.5% | 1,670 → 1,770 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`                                               |
+| +10.4% |  +173 | 41.5% → 42.1% | 1,670 → 1,843 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                               |
+| +10.1% |  +163 | 39.9% → 40.5% | 1,607 → 1,770 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`                                               |
 | +41.2% |   +47 |   2.8% → 3.7% |     114 → 161 | `Rack::ETag#digest_body`                                                                    | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/etag.rb:61`                             |
 | +16.0% |   +43 |   6.7% → 7.1% |     269 → 312 | `Rails::HTML::PermitScrubber#scrub_attributes`                                              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112` |
 
@@ -1111,29 +1112,29 @@ Callers with the largest change in contribution to each function's total samples
 
 ##### `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` (`./app/views/statuses/index.html.erb`)
 
-| Change | Delta |              % |   CPU samples | Caller               | Location               |
-| -----: | ----: | -------------: | ------------: | -------------------- | ---------------------- |
-| +14.6% |  +234 | 99.4% → 100.1% | 1,603 → 1,837 | `Array#each`         | `<internal:array>:219` |
-| +13.8% |  +222 |         100.0% | 1,613 → 1,835 | `Kernel#public_send` | `<unknown>`            |
+| Change | Delta |               % |   CPU samples | Caller               | Location               |
+| -----: | ----: | --------------: | ------------: | -------------------- | ---------------------- |
+| +10.5% |  +175 |          100.0% | 1,660 → 1,835 | `Kernel#public_send` | `<unknown>`            |
+| +10.4% |  +173 | 100.2% → 100.1% | 1,664 → 1,837 | `Array#each`         | `<internal:array>:219` |
 
 ##### `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136` (`./app/views/statuses/index.html.erb`)
 
-| Change | Delta |              % |   CPU samples | Caller               | Location               |
-| -----: | ----: | -------------: | ------------: | -------------------- | ---------------------- |
-|  +6.7% |  +111 |         100.0% | 1,660 → 1,771 | `Kernel#public_send` | `<unknown>`            |
-|  +6.2% |  +103 | 100.2% → 99.8% | 1,664 → 1,767 | `Array#each`         | `<internal:array>:219` |
+| Change | Delta |             % |   CPU samples | Caller               | Location               |
+| -----: | ----: | ------------: | ------------: | -------------------- | ---------------------- |
+| +10.2% |  +164 | 99.4% → 99.8% | 1,603 → 1,767 | `Array#each`         | `<internal:array>:219` |
+|  +9.8% |  +158 |        100.0% | 1,613 → 1,771 | `Kernel#public_send` | `<unknown>`            |
 
 ##### `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960` (`./app/views/layouts/application.html.erb`)
 
 | Change | Delta |      % | CPU samples | Caller               | Location    |
 | -----: | ----: | -----: | ----------: | -------------------- | ----------- |
-|  +7.2% |    +7 | 100.0% |    97 → 104 | `Kernel#public_send` | `<unknown>` |
+|  +8.3% |    +8 | 100.0% |    96 → 104 | `Kernel#public_send` | `<unknown>` |
 
 ##### `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` (`./app/views/layouts/application.html.erb`)
 
 | Change | Delta |      % | CPU samples | Caller               | Location    |
 | -----: | ----: | -----: | ----------: | -------------------- | ----------- |
-|  +5.2% |    +5 | 100.0% |    96 → 101 | `Kernel#public_send` | `<unknown>` |
+|  +4.1% |    +4 | 100.0% |    97 → 101 | `Kernel#public_send` | `<unknown>` |
 
 ##### `StatusesController#index` (`./app/controllers/statuses_controller.rb:4`)
 
@@ -1157,8 +1158,8 @@ Callers with the largest change in contribution to each function's total samples
 
 | Change | Delta |             % | CPU samples | Caller                                                                                      | Location                              |
 | -----: | ----: | ------------: | ----------: | ------------------------------------------------------------------------------------------- | ------------------------------------- |
-| -36.5% |   -27 | 50.3% → 48.5% |     74 → 47 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb` |
-| -31.5% |   -23 | 49.7% → 51.5% |     73 → 50 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb` |
+| -35.6% |   -26 | 49.7% → 48.5% |     73 → 47 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb` |
+| -32.4% |   -24 | 50.3% → 51.5% |     74 → 50 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb` |
 
 ##### `ActionView::Helpers::TagHelper#content_tag` (`/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/tag_helper.rb:516`)
 
@@ -1276,8 +1277,8 @@ Callers with the largest change in contribution to each function's total samples
 
 | Change | Delta |             % | CPU samples | Caller                                                                                      | Location                              |
 | -----: | ----: | ------------: | ----------: | ------------------------------------------------------------------------------------------- | ------------------------------------- |
-| -25.2% |   -32 | 59.9% → 47.3% |    127 → 95 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb` |
-| +24.7% |   +21 | 40.1% → 52.7% |    85 → 106 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb` |
+| -16.5% |   -21 | 59.9% → 52.7% |   127 → 106 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb` |
+| +11.8% |   +10 | 40.1% → 47.3% |     85 → 95 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb` |
 
 ##### `Hash#fetch` (`<unknown>`)
 
@@ -1615,8 +1616,8 @@ Callees with the largest change in contribution to each function's total samples
 | Change | Delta |             % |   CPU samples | Callee                                                                                      | Location                                                                            |
 | -----: | ----: | ------------: | ------------: | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 |  +7.6% |  +295 | 96.6% → 95.7% | 3,890 → 4,185 | `ActionDispatch::Journey::Router#recognize`                                                 | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/journey/router.rb:43`  |
-| +14.6% |  +234 | 39.8% → 42.0% | 1,603 → 1,837 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                               |
-|  +6.2% |  +103 | 41.3% → 40.4% | 1,664 → 1,767 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`                                               |
+| +10.4% |  +173 | 41.3% → 42.0% | 1,664 → 1,837 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` | `./app/views/statuses/index.html.erb`                                               |
+| +10.2% |  +164 | 39.8% → 40.4% | 1,603 → 1,767 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`  | `./app/views/statuses/index.html.erb`                                               |
 | +41.2% |   +47 |   2.8% → 3.7% |     114 → 161 | `Rack::ETag#digest_body`                                                                    | `/usr/local/bundle/gems/rack-3.2.9/lib/rack/etag.rb:61`                             |
 | +16.0% |   +43 |   6.7% → 7.1% |     268 → 311 | `Rails::HTML::PermitScrubber#scrub_attributes`                                              | `/usr/local/bundle/gems/rails-html-sanitizer-1.7.2/lib/rails/html/scrubbers.rb:112` |
 
@@ -1658,11 +1659,11 @@ Callees with the largest change in contribution to each function's total samples
 
 | Change | Delta |             % |   CPU samples | Callee                                                                                           | Location                                                                             |
 | -----: | ----: | ------------: | ------------: | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| +13.8% |  +222 | 46.5% → 48.2% | 1,613 → 1,835 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136`      | `./app/views/statuses/index.html.erb`                                                |
-|  +6.7% |  +111 | 47.9% → 46.5% | 1,660 → 1,771 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`       | `./app/views/statuses/index.html.erb`                                                |
+| +10.5% |  +175 | 47.9% → 48.2% | 1,660 → 1,835 | `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136`      | `./app/views/statuses/index.html.erb`                                                |
+|  +9.8% |  +158 |         46.5% | 1,613 → 1,771 | `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136`       | `./app/views/statuses/index.html.erb`                                                |
 |  +5.7% |   +31 | 15.7% → 15.1% |     545 → 576 | `ActiveSupport::NumberHelper#number_to_delimited`                                                | `/usr/local/bundle/gems/activesupport-8.1.4/lib/active_support/number_helper.rb:264` |
-|  +7.2% |    +7 |   2.8% → 2.7% |      97 → 104 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960`   | `./app/views/layouts/application.html.erb`                                           |
-|  +5.2% |    +5 |   2.8% → 2.7% |      96 → 101 | `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` | `./app/views/layouts/application.html.erb`                                           |
+|  +8.3% |    +8 |   2.8% → 2.7% |      96 → 104 | `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960`   | `./app/views/layouts/application.html.erb`                                           |
+|  +4.1% |    +4 |   2.8% → 2.7% |      97 → 101 | `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` | `./app/views/layouts/application.html.erb`                                           |
 
 ##### `Integer#upto` (`<unknown>`)
 
@@ -1863,43 +1864,43 @@ Callees with the largest change in contribution to each function's total samples
 
 ##### `#<Class:0x0000ffff722f5478>#_app_views_statuses_index_html_erb___3348284371424984921_3136` (`./app/views/statuses/index.html.erb`)
 
-| Change | Delta |              % |   CPU samples | Callee                                                    | Location                                                                                 |
-| -----: | ----: | -------------: | ------------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| +14.7% |  +236 | 99.6% → 100.4% | 1,607 → 1,843 | `Array#each`                                              | `<internal:array>:219`                                                                   |
-| +18.2% |  +193 |  65.6% → 68.2% | 1,058 → 1,251 | `ActionView::Helpers::SanitizeHelper#sanitize`            | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/sanitize_helper.rb:117` |
-| -31.5% |   -23 |    4.5% → 2.7% |       73 → 50 | `ActionView::Helpers::UrlHelper#link_to`                  | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb:198`      |
-| +24.7% |   +21 |    5.3% → 5.8% |      85 → 106 | `block in define_url_helper`                              | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:334`   |
-|  +5.1% |   +15 |  18.2% → 16.8% |     293 → 308 | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb:83`    |
+|  Change | Delta |               % |   CPU samples | Callee                                         | Location                                                                                 |
+| ------: | ----: | --------------: | ------------: | ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
+|  +18.5% |  +195 |   63.6% → 68.2% | 1,056 → 1,251 | `ActionView::Helpers::SanitizeHelper#sanitize` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/sanitize_helper.rb:117` |
+|  +10.4% |  +173 | 100.6% → 100.4% | 1,670 → 1,843 | `Array#each`                                   | `<internal:array>:219`                                                                   |
+|  -32.4% |   -24 |     4.5% → 2.7% |       74 → 50 | `ActionView::Helpers::UrlHelper#link_to`       | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb:198`      |
+|  -16.5% |   -21 |     7.7% → 5.8% |     127 → 106 | `block in define_url_helper`                   | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:334`   |
+| +200.0% |    +8 |     0.2% → 0.7% |        4 → 12 | `ActionView::OutputBuffer#safe_concat`         | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:56`                  |
 
 ##### `#<Class:0x0000ffff8b715008>#_app_views_statuses_index_html_erb___219685939549201912_3136` (`./app/views/statuses/index.html.erb`)
 
-| Change | Delta |              % |   CPU samples | Callee                                                    | Location                                                                                 |
-| -----: | ----: | -------------: | ------------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| +12.9% |  +136 |  63.6% → 67.3% | 1,056 → 1,192 | `ActionView::Helpers::SanitizeHelper#sanitize`            | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/sanitize_helper.rb:117` |
-|  +6.0% |  +100 | 100.6% → 99.9% | 1,670 → 1,770 | `Array#each`                                              | `<internal:array>:219`                                                                   |
-| -25.2% |   -32 |    7.7% → 5.4% |      127 → 95 | `block in define_url_helper`                              | `/usr/local/bundle/gems/actionpack-8.1.4/lib/action_dispatch/routing/route_set.rb:334`   |
-| -36.5% |   -27 |    4.5% → 2.7% |       74 → 47 | `ActionView::Helpers::UrlHelper#link_to`                  | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb:198`      |
-|  +8.3% |   +25 |  18.1% → 18.4% |     301 → 326 | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb:83`    |
+| Change | Delta |             % |   CPU samples | Callee                                                    | Location                                                                                 |
+| -----: | ----: | ------------: | ------------: | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| +10.1% |  +163 | 99.6% → 99.9% | 1,607 → 1,770 | `Array#each`                                              | `<internal:array>:219`                                                                   |
+| +12.7% |  +134 | 65.6% → 67.3% | 1,058 → 1,192 | `ActionView::Helpers::SanitizeHelper#sanitize`            | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/sanitize_helper.rb:117` |
+| +11.3% |   +33 | 18.2% → 18.4% |     293 → 326 | `ActionView::Helpers::NumberHelper#number_with_delimiter` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/number_helper.rb:83`    |
+| -35.6% |   -26 |   4.5% → 2.7% |       73 → 47 | `ActionView::Helpers::UrlHelper#link_to`                  | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/url_helper.rb:198`      |
+| -37.5% |   -15 |   2.5% → 1.4% |       40 → 25 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:42`                  |
 
 ##### `#<Class:0x0000ffff8b715008>#_app_views_layouts_application_html_erb__613115042144648168_3960` (`./app/views/layouts/application.html.erb`)
 
-|  Change | Delta |             % | CPU samples | Callee                                                    | Location                                                                                  |
-| ------: | ----: | ------------: | ----------: | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-|   +8.7% |    +6 | 71.1% → 72.1% |     69 → 75 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb:22`       |
-|  +16.7% |    +3 | 18.6% → 20.2% |     18 → 21 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb:207` |
-|     new |    +3 |   0.0% → 2.9% |       0 → 3 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:42`                   |
-| removed |    -1 |   1.0% → 0.0% |       1 → 0 | `ActionView::Helpers::CspHelper#csp_meta_tag`             | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/csp_helper.rb:17`      |
-|  -50.0% |    -1 |   2.1% → 1.0% |       2 → 1 | `ActionView::OutputBuffer#safe_concat`                    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:56`                   |
+|  Change | Delta |             % | CPU samples | Callee                                                    | Location                                                                                   |
+| ------: | ----: | ------------: | ----------: | --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+|  +13.6% |    +9 | 68.8% → 72.1% |     66 → 75 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb:22`        |
+|  +31.3% |    +5 | 16.7% → 20.2% |     16 → 21 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb:207`  |
+|  -50.0% |    -3 |   6.3% → 2.9% |       6 → 3 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:42`                    |
+|  -66.7% |    -2 |   3.1% → 1.0% |       3 → 1 | `ActionView::TemplateRenderer#render_with_layout`         | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/renderer/template_renderer.rb:71` |
+| removed |    -1 |   1.0% → 0.0% |       1 → 0 | `ActionView::Helpers::CaptureHelper#content_for`          | `/usr/local/bundle/gems/actionview-8.1.3.1/lib/action_view/helpers/capture_helper.rb:172`  |
 
 ##### `#<Class:0x0000ffff722f5478>#_app_views_layouts_application_html_erb___2549950913700509291_3960` (`./app/views/layouts/application.html.erb`)
 
-| Change | Delta |             % | CPU samples | Callee                                                    | Location                                                                                   |
-| -----: | ----: | ------------: | ----------: | --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| +37.5% |    +6 | 16.7% → 21.8% |     16 → 22 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb:207`  |
-|  -4.5% |    -3 | 68.8% → 62.4% |     66 → 63 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb:22`        |
-| +33.3% |    +2 |   6.3% → 7.9% |       6 → 8 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:42`                    |
-| -66.7% |    -2 |   3.1% → 1.0% |       3 → 1 | `ActionView::TemplateRenderer#render_with_layout`         | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/renderer/template_renderer.rb:71` |
-|    new |    +1 |   0.0% → 1.0% |       0 → 1 | `ActionView::Helpers::CspHelper#csp_meta_tag`             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csp_helper.rb:17`         |
+| Change | Delta |             % | CPU samples | Callee                                                    | Location                                                                                  |
+| -----: | ----: | ------------: | ----------: | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+|    new |    +8 |   0.0% → 7.9% |       0 → 8 | `ActionView::OutputBuffer#<<`                             | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:42`                   |
+|  -8.7% |    -6 | 71.1% → 62.4% |     69 → 63 | `ActionView::Helpers::CsrfHelper#csrf_meta_tags`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/csrf_helper.rb:22`       |
+| +22.2% |    +4 | 18.6% → 21.8% |     18 → 22 | `ActionView::Helpers::AssetTagHelper#stylesheet_link_tag` | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/asset_tag_helper.rb:207` |
+|    new |    +1 |   0.0% → 1.0% |       0 → 1 | `ActionView::Helpers::CaptureHelper#content_for`          | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/helpers/capture_helper.rb:172`   |
+| -50.0% |    -1 |   2.1% → 1.0% |       2 → 1 | `ActionView::OutputBuffer#safe_concat`                    | `/usr/local/bundle/gems/actionview-8.1.4/lib/action_view/buffers.rb:56`                   |
 
 ##### `(garbage collector)` (`<unknown>`)
 
