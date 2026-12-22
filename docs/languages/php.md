@@ -125,6 +125,9 @@ It writes `cachegrind.out.<pid>.gz` to the temporary directory. A call that
 frees more memory than it allocates records 0 bytes, so the memory growth of a
 profile can exceed the memory the program used.
 
+Xdebug records each cost at the line its function is defined at instead of the
+line that incurred it, so its profiles have no per-line costs.
+
 Composer restarts itself without Xdebug. Set `COMPOSER_ALLOW_XDEBUG=1` to
 profile it.
 
@@ -148,6 +151,9 @@ Write the profile where the program should hold little memory:
 <?php
 memprof_dump_callgrind(fopen('memory.callgrind', 'w'));
 ```
+
+memprof records no line for an allocation, so its profiles have no per-line
+costs.
 
 Set `MEMPROF_PROFILE=dump_on_limit` to write the profile to `/tmp` when the
 program reaches its memory limit.
