@@ -3,23 +3,28 @@
 A memray capture is the file that [memray](https://github.com/bloomberg/memray),
 Bloomberg's Python memory profiler, writes for its own reporters to read.
 
-A capture is a binary stream of records describing a program's allocations: the
-code objects its functions belong to, each thread's frame pushes and pops, and
-every allocation and deallocation with its address, size, and allocator. A
-capture written with `--aggregate` states each stack's peak and leaked totals
-instead of every allocation. `memray run` compresses either one with LZ4, which
-this tool decompresses itself.
+## Contents
 
-A capture written without `--aggregate` contains no totals, so both measures
-come from replaying the stream: peak memory from the allocations live at the
-moment total memory was highest, and leaked memory from those still live at the
-end. `memray flamegraph` and `memray flamegraph --leaks` report those measures.
-The measures count different allocations, so a capture converts to a profile
-each. Because memray records every allocation, the output states its rate as
-bytes per allocation rather than per sample.
+A capture is a binary stream of records describing a program's allocations: each
+thread's function calls and returns, and every allocation and deallocation with
+its address, size, and allocator. A capture written with `--aggregate` states
+each stack's peak and leaked totals instead of every allocation.
 
-It supports a single byte metric per profile and multiple profiles per file.
+## Conversion
+
+A file converts to a profile each for peak memory and leaked memory, because the
+two count different allocations. Each profile has a single byte metric.
+
+## Reading the output
+
+Peak memory is the allocations live at the moment total memory was highest, and
+leaked memory is those still live at the end. `memray flamegraph` and
+`memray flamegraph --leaks` report the same measures.
+
+Because memray records every allocation, the output states its rate as bytes per
+allocation rather than per sample.
+
+## Files
 
 Files use the `.bin` extension. This tool reads capture versions 12 and 13,
-written by memray 1.19 and 1.20. In version 13 the header ends with the traced
-process's module search paths, and the records are encoded as in version 12.
+written by memray 1.19 and 1.20.

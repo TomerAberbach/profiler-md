@@ -6,26 +6,23 @@ by the kernel's
 [`perf.data` file format documentation](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf.data-file-format.txt)
 and
 [`perf_event.h`](https://github.com/torvalds/linux/blob/master/include/uapi/linux/perf_event.h).
-Android's
-[simpleperf](https://android.googlesource.com/platform/system/extras/+/refs/heads/main/simpleperf/doc/README.md)
-records the same layout, with extra feature sections of its own.
 
-A header names the recorded events and how they were sampled, a data section
-holds the records the kernel produced (samples carrying an instruction pointer,
-a call chain, a thread, and how many event units the sample stands for, plus the
-memory mappings each process made), and feature sections hold the metadata
-`perf` collected about the machine.
+## Contents
 
-Each recorded event converts to its own profile, measured in the units its
-period counts: nanoseconds for the `cpu-clock` and `task-clock` software events,
-and the counted event otherwise (cycles, instructions, page faults).
+A recording lists the recorded events and how they were sampled, the samples,
+and the memory mappings each process made. A sample has an instruction pointer,
+a call chain, a thread, and how many event units it stands for.
 
-It supports a single metric per profile and multiple profiles per file.
+## Conversion
 
-Files use the `perf.data` name and extension, optionally gzipped as
-`perf.data.gz`.
+A file converts to one profile per recorded event, each with a single metric in
+the units the event's period counts: nanoseconds for the `cpu-clock` and
+`task-clock` software events, and the counted event otherwise (cycles,
+instructions, page faults).
 
-## Addresses instead of function names
+## Reading the output
+
+### Addresses instead of function names
 
 `perf` records no symbol tables for the programs it samples, because
 `perf report` reads the recorded program and its shared libraries off the
@@ -42,9 +39,8 @@ Resolve an offset against the same build with `addr2line`:
 addr2line -fCe ./program 0x5f800
 ```
 
-A caller's offset is its return address in a `perf` recording but inside the
-call instruction in a simpleperf one, so subtract 1 from a `perf` caller's
-offset to resolve the line of the call.
+A caller's offset is its return address, so subtract 1 from it to resolve the
+line of the call.
 
 The offset is file-relative rather than the address the code ran at, so it is
 the same across runs of the same build, and a diff of two recordings pairs the
@@ -73,8 +69,7 @@ also reads.
 perf script report gecko --save-only=profile.gecko-profile.json
 ```
 
-For a simpleperf recording, use the script the Android NDK includes.
+## Files
 
-```sh
-gecko_profile_generator.py -i perf.data > profile.gecko-profile.json
-```
+Files use the `perf.data` name and extension, optionally gzipped as
+`perf.data.gz`.

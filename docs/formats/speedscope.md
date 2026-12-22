@@ -1,13 +1,22 @@
 # Speedscope
 
-Speedscope is a JSON profiling format used by
+Speedscope is the JSON profiling format of
 [speedscope.app](https://www.speedscope.app), a flame graph visualizer.
 
-Each profile within a file has a type: `sampled` (call stacks at points in time)
-or `evented` (frame open/close timestamps).
+## Contents
 
-It supports a single metric per profile, measured in one of six units
-(nanoseconds, microseconds, milliseconds, seconds, bytes, or none), and multiple
-profiles per file.
+A file lists profiles, each `sampled` (call stacks at points in time) or
+`evented` (frame open/close timestamps).
+
+## Conversion
+
+Each profile in a file converts to its own profile, with a single metric in one
+of six units (nanoseconds, microseconds, milliseconds, seconds, bytes, or none).
+
+## Reading the output
+
+An `evented` profile records no samples, so its output shows no sample counts.
+
+## Files
 
 Files use the `.speedscope.json` extension.
