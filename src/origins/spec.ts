@@ -93,6 +93,68 @@ export type OriginSpec = {
   isOriginHint?: (hint: string, format: Format) => boolean
 
   /**
+   * Normalizes a raw stack frame to a canonical form.
+   *
+   * Most commonly it splits the frame's display name, source, and optional
+   * executing line out of {@link StackFrame.name}, for profilers that
+   * pack a function's source into its frame string rather than carrying it
+   * separately. It also moves a position into the slot with its semantic, for
+   * an origin that records a position under a different semantic from the one
+   * the format's parser assumed (e.g. a speedscope `line` that is an executing
+   * line rather than a definition line).
+   *
+   * Returning `null` drops the frame: the aggregator removes it from every
+   * call stack, attributing its metrics to the surrounding real frames. For a
+   * profiler whose export wraps stacks in pseudo-frames that aren't functions
+   * (e.g. dotnet-trace's `Threads` grouping and `CPU_TIME` time bucket),
+   * dropping them keeps self and total values on the sampled functions.
+   *
+   * MUST return {@link input} unchanged for a frame lacking the origin's
+   * marker. That keeps it safe to run on every format.
+   *
+   * Defaults to the identity when omitted.
+   */
+  normalizeStackFrame?: (input: StackFrame, format: Format) => StackFrame | null
+
+  /**
+   * Returns the source reference of a function, constructor, or heap snapshot
+   * retainer the format located at {@link reference}. Rewrites a source name
+   * this origin's runtime gives code it compiled into itself, which the format
+   * read as a file reference.
+   *
+   * Applies after {@link normalizeStackFrame}, to the reference that identifies
+   * the function.
+   *
+   * Defaults to the identity when omitted.
+   */
+  normalizeSourceReference?: SourceReferenceNormalizer
+
+  /**
+   * Whether a call stack's root frame is the one the profiler writes in place
+   * of the outermost frames it dropped (e.g. Excimer's `excimer_truncated`). The
+   * aggregator removes the frame and marks the call stack as truncated.
+   *
+   * Receives the raw frame, before {@link normalizeStackFrame}.
+   *
+   * Defaults to no frame being a truncation frame when omitted.
+   */
+  isTruncationFrame?: (input: StackFrame) => boolean
+
+  /**
+   * Which recorded position identifies and locates this origin's functions.
+   *
+   * `call-site` keys and locates each function by {@link StackFrame.callSite}
+   * instead of its source and definition, for a profiler that records only
+   * where each function was called. A function called from several sites is
+   * then one function per site, matching the profiler's own attribution.
+   * Keying by name alone would instead merge every anonymous function into one
+   * row.
+   *
+   * Defaults to `definition` when omitted.
+   */
+  functionIdentity?: FunctionIdentity
+
+  /**
    * Returns the category of {@link entry} under this origin's runtime
    * conventions, e.g. which module specifiers denote builtins (`stdlib`) and
    * which denote external dependencies (`third-party`).
@@ -115,20 +177,14 @@ export type OriginSpec = {
   ) => ModuleCategorizer
 
   /**
-   * Returns the heap snapshot category of a constructor named {@link name}
-   * under this origin's language conventions (e.g. which class names the
-   * language itself defines), or `undefined` to keep the category the format
-   * derived.
+   * Returns an entry match, the name and location to match {@link entry} by
+   * across diffed profiles, with this origin's run-varying identifiers (build
+   * hashes, runtime addresses embedded in names or paths) stripped.
    *
-   * Applies to constructors alone: a function node's name is a function name
-   * and a string's is its value, either of which a class name can collide
-   * with.
-   *
-   * Defaults to keeping the format's category when omitted.
+   * MUST return `undefined` for an entry with none of the origin's markers, so
+   * unmarked entries match by their own name and location.
    */
-  categorizeHeapSnapshotConstructor?: (
-    name: string,
-  ) => HeapSnapshotNodeCategory | undefined
+  matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
 
   /**
    * What one unit of {@link format}'s count measures (a call stack profile's
@@ -155,6 +211,13 @@ export type OriginSpec = {
   metric?: (name: string, format: Format) => Metric | undefined
 
   /**
+   * What the line of a function's self cost is in this origin's call graphs.
+   *
+   * Defaults to `executing` when omitted.
+   */
+  selfCostLine?: SelfCostLine
+
+  /**
    * Returns whether this origin's runtime makes {@link entry}'s outgoing call
    * graph arcs rather than the profiled program, so the cycle analysis skips
    * them and the functions they intersperse cannot form one cycle through
@@ -169,14 +232,20 @@ export type OriginSpec = {
   hasRuntimeInsertedArcs?: (entry: DeepReadonly<ProfileEntry>) => boolean
 
   /**
-   * Returns an entry match, the name and location to match {@link entry} by
-   * across diffed profiles, with this origin's run-varying identifiers (build
-   * hashes, runtime addresses embedded in names or paths) stripped.
+   * Returns the heap snapshot category of a constructor named {@link name}
+   * under this origin's language conventions (e.g. which class names the
+   * language itself defines), or `undefined` to keep the category the format
+   * derived.
    *
-   * MUST return `undefined` for an entry with none of the origin's markers, so
-   * unmarked entries match by their own name and location.
+   * Applies to constructors alone: a function node's name is a function name
+   * and a string's is its value, either of which a class name can collide
+   * with.
+   *
+   * Defaults to keeping the format's category when omitted.
    */
-  matchEntry?: (entry: DeepReadonly<ProfileEntry>) => EntryMatch | undefined
+  categorizeHeapSnapshotConstructor?: (
+    name: string,
+  ) => HeapSnapshotNodeCategory | undefined
 
   /**
    * Returns the category of the heap snapshot nodes of {@link declaredType} and
@@ -213,73 +282,23 @@ export type OriginSpec = {
   matchHeapSnapshotEdgeName?: (name: string) => string | undefined
 
   /**
-   * Returns the source reference of a function, constructor, or heap snapshot
-   * retainer the format located at {@link reference}. Rewrites a source name
-   * this origin's runtime gives code it compiled into itself, which the format
-   * read as a file reference.
+   * Normalizes a parsed trace event to a canonical form: turns one of the
+   * format's {@link TraceEvent.arguments} into an attribute or a gauge reading
+   * recorded beside the event, and removes an argument that is neither. Each
+   * argument left that holds a string becomes an attribute.
    *
-   * Applies after {@link normalizeStackFrame}, to the reference that identifies
-   * the function.
+   * Returning `null` drops the event, for an event the profiler writes to
+   * restate others (e.g. a per-name rollup), whose time would count twice.
    *
-   * Defaults to the identity when omitted.
-   */
-  normalizeSourceReference?: SourceReferenceNormalizer
-
-  /**
-   * Normalizes a raw stack frame to a canonical form.
-   *
-   * Most commonly it splits the frame's display name, source, and optional
-   * executing line out of {@link StackFrame.name}, for profilers that
-   * pack a function's source into its frame string rather than carrying it
-   * separately. It also moves a position into the slot with its semantic, for
-   * an origin that records a position under a different semantic from the one
-   * the format's parser assumed (e.g. a speedscope `line` that is an executing
-   * line rather than a definition line).
-   *
-   * Returning `null` drops the frame: the aggregator removes it from every
-   * call stack, attributing its metrics to the surrounding real frames. For a
-   * profiler whose export wraps stacks in pseudo-frames that aren't functions
-   * (e.g. dotnet-trace's `Threads` grouping and `CPU_TIME` time bucket),
-   * dropping them keeps self and total values on the sampled functions.
-   *
-   * MUST return {@link input} unchanged for a frame lacking the origin's
+   * MUST return {@link input} unchanged for an event lacking the origin's
    * marker. That keeps it safe to run on every format.
    *
    * Defaults to the identity when omitted.
    */
-  normalizeStackFrame?: (input: StackFrame, format: Format) => StackFrame | null
-
-  /**
-   * Whether a call stack's root frame is the one the profiler writes in place
-   * of the outermost frames it dropped (e.g. Excimer's `excimer_truncated`). The
-   * aggregator removes the frame and marks the call stack as truncated.
-   *
-   * Receives the raw frame, before {@link normalizeStackFrame}.
-   *
-   * Defaults to no frame being a truncation frame when omitted.
-   */
-  isTruncationFrame?: (input: StackFrame) => boolean
-
-  /**
-   * Which recorded position identifies and locates this origin's functions.
-   *
-   * `call-site` keys and locates each function by {@link StackFrame.callSite}
-   * instead of its source and definition, for a profiler that records only
-   * where each function was called. A function called from several sites is
-   * then one function per site, matching the profiler's own attribution.
-   * Keying by name alone would instead merge every anonymous function into one
-   * row.
-   *
-   * Defaults to `definition` when omitted.
-   */
-  functionIdentity?: FunctionIdentity
-
-  /**
-   * What the line of a function's self cost is in this origin's call graphs.
-   *
-   * Defaults to `executing` when omitted.
-   */
-  selfCostLine?: SelfCostLine
+  normalizeTraceEvent?: (
+    input: TraceEvent,
+    format: Format,
+  ) => NormalizedTraceEvent
 
   /**
    * Returns the category of a trace event under this origin's naming, from the
@@ -303,25 +322,6 @@ export type OriginSpec = {
    * Defaults to no async span being its thread's work when omitted.
    */
   isThreadWork?: (span: DeepReadonly<Pick<TraceEvent, `name`>>) => boolean
-
-  /**
-   * Normalizes a parsed trace event to a canonical form: turns one of the
-   * format's {@link TraceEvent.arguments} into an attribute or a gauge reading
-   * recorded beside the event, and removes an argument that is neither. Each
-   * argument left that holds a string becomes an attribute.
-   *
-   * Returning `null` drops the event, for an event the profiler writes to
-   * restate others (e.g. a per-name rollup), whose time would count twice.
-   *
-   * MUST return {@link input} unchanged for an event lacking the origin's
-   * marker. That keeps it safe to run on every format.
-   *
-   * Defaults to the identity when omitted.
-   */
-  normalizeTraceEvent?: (
-    input: TraceEvent,
-    format: Format,
-  ) => NormalizedTraceEvent
 
   /**
    * Returns what the gauge named {@link gauge} measures where the format records
